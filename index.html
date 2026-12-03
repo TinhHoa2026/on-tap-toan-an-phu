@@ -1,0 +1,4652 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title translate="no">Cổng Học Tập & Thi Toán Online - Trường THPT An Phú</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e3a8a;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #059669;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; }
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white; padding: 14px 20px; text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        header h1 { margin: 0; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        header p { margin: 4px 0 0; font-size: 0.88rem; opacity: 0.92; }
+        .container { max-width: 1140px; margin: 20px auto; padding: 0 15px; }
+        .card {
+            background: var(--card); border-radius: 12px; padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid var(--border);
+        }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; }
+        input[type="text"], input[type="number"], input[type="password"], select, textarea {
+            width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1;
+            border-radius: 8px; font-size: 0.98rem; outline: none; transition: 0.2s; background: #fff;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+        .btn {
+            background: var(--primary); color: white; border: none; padding: 10px 18px;
+            border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+            transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .btn-full { width: 100%; }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #047857; }
+        .btn-danger { background: var(--danger); }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-outline {
+            background: #fff; color: var(--primary); border: 1.5px solid var(--primary);
+        }
+        .btn-outline:hover { background: #eff6ff; }
+        .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+        .notice-banner {
+            background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
+            border-radius: 8px; padding: 10px 14px; font-size: 0.86rem; margin-bottom: 14px; line-height: 1.45;
+        }
+
+        .portal-topbar {
+            background: #fff; border-bottom: 1px solid var(--border); padding: 10px 20px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .user-chip {
+            display: inline-flex; align-items: center; gap: 8px; background: #eff6ff;
+            color: #1e40af; padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;
+        }
+
+        .grade-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 12px;
+        }
+        .folder-card {
+            background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 22px;
+            cursor: pointer; transition: 0.2s; position: relative; overflow: hidden;
+        }
+        .folder-card:hover {
+            border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+        }
+        .folder-card.recommended {
+            border-color: #2563eb; background: linear-gradient(to bottom right, #ffffff, #eff6ff);
+        }
+        .folder-icon { font-size: 2.4rem; margin-bottom: 8px; }
+        .folder-title { font-size: 1.2rem; font-weight: 800; color: #1e3a8a; margin: 0 0 6px; }
+        .folder-desc { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.5; }
+        .tag-rec {
+            position: absolute; top: 12px; right: 12px; background: #2563eb; color: #fff;
+            font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 12px;
+        }
+
+        .breadcrumb {
+            display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 600;
+            color: var(--muted); margin-bottom: 16px; flex-wrap: wrap;
+        }
+        .breadcrumb span.link { color: var(--primary); cursor: pointer; text-decoration: underline; }
+        .sub-tabs {
+            display: flex; gap: 10px; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 10px; flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer;
+            border: 1.5px solid transparent; background: #e2e8f0; color: #334155; transition: 0.15s; font-size: 0.92rem;
+        }
+        .tab-btn.active { background: var(--primary); color: #fff; }
+
+        .chapter-box {
+            border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; background: #fff; overflow: hidden;
+        }
+        .chapter-head {
+            background: #f8fafc; padding: 12px 16px; font-weight: 700; color: #0f172a;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .lesson-list { padding: 8px 16px; }
+        .lesson-item {
+            display: flex; justify-content: space-between; align-items: center; padding: 10px 8px;
+            border-bottom: 1px dashed #e2e8f0; gap: 10px; flex-wrap: wrap;
+        }
+        .lesson-item:last-child { border-bottom: none; }
+        .q-badge {
+            background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 700;
+        }
+
+        .lecture-card {
+            border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; background: #fff;
+        }
+        .lecture-body {
+            margin-top: 12px; padding: 14px; background: #f8fafc; border-radius: 8px; border-left: 4px solid var(--primary); line-height: 1.6;
+        }
+
+        .matrix-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+        .matrix-table th, .matrix-table td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: center; }
+        .matrix-table th { background: #1e3a8a; color: #fff; }
+        .matrix-table td.left { text-align: left; font-weight: 600; }
+        .matrix-table input[type="number"] { width: 56px; padding: 4px; text-align: center; font-weight: 700; }
+
+        .pw-setup-box {
+            background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+        }
+
+        .kpi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+            display: flex; align-items: center; gap: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .kpi-icon {
+            width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; flex-shrink: 0;
+        }
+        .kpi-val { font-size: 1.55rem; font-weight: 800; color: #0f172a; line-height: 1.1; }
+        .kpi-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 3px; font-weight: 500; }
+
+        .stat-nav {
+            display: flex; gap: 18px; border-bottom: 2px solid var(--border); margin-bottom: 16px; overflow-x: auto; padding-bottom: 2px;
+        }
+        .stat-nav-item {
+            padding: 8px 4px; font-weight: 700; font-size: 0.92rem; color: var(--muted);
+            cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.15s;
+        }
+        .stat-nav-item.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .filter-bar {
+            display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px;
+        }
+        .filter-controls { display: flex; gap: 10px; flex-wrap: wrap; flex: 1; }
+        .filter-controls select, .filter-controls input { max-width: 220px; padding: 8px 12px; font-size: 0.9rem; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fff; }
+        .data-table th, .data-table td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+        .data-table th { background: #f8fafc; font-weight: 700; color: #334155; border-top: 1px solid var(--border); }
+        .data-table tr:hover { background: #f8fafc; }
+        .status-done { color: var(--success); font-weight: 700; }
+        .status-doing { color: var(--warning); font-weight: 700; }
+        .status-none { color: var(--danger); font-weight: 700; }
+        .legend-dots { display: flex; gap: 14px; font-size: 0.85rem; font-weight: 600; justify-content: flex-end; margin-bottom: 8px; }
+        .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+
+        .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .bar-lbl { width: 150px; font-weight: 600; font-size: 0.88rem; }
+        .bar-track { flex: 1; background: #e2e8f0; height: 22px; border-radius: 6px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--primary); transition: 0.4s; display: flex; align-items: center; padding-left: 8px; color: #fff; font-size: 0.8rem; font-weight: 700; }
+
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+            display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px;
+        }
+        .modal-box {
+            background: #fff; border-radius: 14px; padding: 24px; max-width: 440px; width: 100%;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2); border: 1px solid var(--border);
+        }
+
+        .exam-bar {
+            position: sticky; top: 0; z-index: 100; background: #fff;
+            padding: 12px 20px; border-bottom: 2px solid #e5e7eb;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .timer {
+            font-size: 1.15rem; font-weight: bold; color: var(--danger);
+            background: #fef2f2; padding: 6px 14px; border-radius: 8px; border: 1px solid #fecaca;
+        }
+        .violate-badge {
+            font-size: 0.85rem; font-weight: 600; color: var(--warning);
+            background: #fffbeb; padding: 5px 10px; border-radius: 6px; border: 1px solid #fde68a;
+        }
+        .section-header {
+            background: #1e3a8a; color: white; padding: 10px 16px;
+            border-radius: 8px; font-weight: 700; margin: 20px 0 12px; font-size: 1.02rem;
+        }
+        .question-card {
+            background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px;
+            border-left: 4px solid var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .q-title { font-weight: 700; margin-bottom: 12px; line-height: 1.55; }
+        .badge {
+            display: inline-block; padding: 2px 8px; font-size: 0.78rem;
+            border-radius: 4px; background: #dbeafe; color: #1e40af; margin-right: 6px;
+        }
+        .option-label {
+            display: flex; align-items: center; padding: 10px 14px; margin: 8px 0;
+            border: 1.5px solid #e5e7eb; border-radius: 8px; cursor: pointer; transition: 0.15s;
+        }
+        .option-label:hover { background: #f8fafc; border-color: #93c5fd; }
+        .option-label input { width: auto; margin-right: 12px; transform: scale(1.2); }
+        .tf-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        .tf-table th, .tf-table td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+        .tf-table th { background: #f8fafc; font-weight: 700; text-align: center; }
+        .tf-table td.center { text-align: center; width: 75px; }
+        .short-input-wrap { margin-top: 10px; max-width: 280px; }
+        .correct-opt { background: #ecfdf5 !important; border-color: var(--success) !important; font-weight: 600; }
+        .wrong-opt { background: #fef2f2 !important; border-color: var(--danger) !important; }
+        .solution-box {
+            margin-top: 12px; padding: 14px; background: #eff6ff; border-radius: 8px;
+            border-left: 4px solid #3b82f6; font-size: 0.95rem; line-height: 1.55;
+        }
+        .score-banner {
+            text-align: center; padding: 24px; background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border-radius: 12px; border: 2px solid #6ee7b7; margin-bottom: 20px;
+        }
+        .score-big { font-size: 2.5rem; font-weight: 800; color: var(--success); margin: 8px 0; }
+        .hidden { display: none !important; }
+        code.inline { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #b91c1c; }
+    </style>
+</head>
+<body class="notranslate" translate="no">
+
+<header>
+    <h1>TRƯỜNG THPT AN PHÚ – TỔ TOÁN</h1>
+    <p>Cổng Học Liệu Số, Ôn Tập & Kiểm Tra Đánh Giá Trực Tuyến (GV: Lâm Hỏa Tinh)</p>
+</header>
+
+<!-- MÀN HÌNH 1: ĐĂNG NHẬP -->
+<div class="container" id="login-screen" style="max-width: 580px;">
+    <div class="card">
+        <h2 style="margin-top:0; color: var(--primary); text-align:center;">ĐĂNG NHẬP CỔNG HỌC TẬP</h2>
+        <div class="notice-banner">
+            💡 <b>Lưu ý chống dịch tự động:</b> Trang web đã khóa chế độ dịch tên học sinh (<code>translate="no"</code>). Nếu trình duyệt vẫn tự dịch giao diện, hãy bấm biểu tượng dịch ở thanh địa chỉ và chọn <b>Không dịch trang này</b> để giữ nguyên tên thật của học sinh.
+        </div>
+        <div class="form-group">
+            <label for="student-class">1. Chọn Lớp của em (45 lớp – Khối 10, 11, 12):</label>
+            <select id="student-class" onchange="onClassChange()">
+                <option value="">-- Chọn lớp --</option>
+                <optgroup label="Khối 10 (10A1 – 10A15)">
+                    <option value="10A1">10A1</option><option value="10A2">10A2</option><option value="10A3">10A3</option>
+                    <option value="10A4">10A4</option><option value="10A5">10A5</option><option value="10A6">10A6</option>
+                    <option value="10A7">10A7</option><option value="10A8">10A8</option><option value="10A9">10A9</option>
+                    <option value="10A10">10A10</option><option value="10A11">10A11</option><option value="10A12">10A12</option>
+                    <option value="10A13">10A13</option><option value="10A14">10A14</option><option value="10A15">10A15</option>
+                </optgroup>
+                <optgroup label="Khối 11 (11A1 – 11A15)">
+                    <option value="11A1">11A1</option><option value="11A2">11A2</option><option value="11A3">11A3</option>
+                    <option value="11A4">11A4</option><option value="11A5">11A5</option><option value="11A6">11A6</option>
+                    <option value="11A7">11A7</option><option value="11A8">11A8</option><option value="11A9">11A9</option>
+                    <option value="11A10">11A10</option><option value="11A11">11A11</option><option value="11A12">11A12</option>
+                    <option value="11A13">11A13</option><option value="11A14">11A14</option><option value="11A15">11A15</option>
+                </optgroup>
+                <optgroup label="Khối 12 (12A1 – 12A15)">
+                    <option value="12A1">12A1</option><option value="12A2">12A2</option><option value="12A3">12A3</option>
+                    <option value="12A4">12A4</option><option value="12A5">12A5</option><option value="12A6">12A6</option>
+                    <option value="12A7">12A7</option><option value="12A8">12A8</option><option value="12A9">12A9</option>
+                    <option value="12A10">12A10</option><option value="12A11">12A11</option><option value="12A12">12A12</option>
+                    <option value="12A13">12A13</option><option value="12A14">12A14</option><option value="12A15">12A15</option>
+                </optgroup>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="student-name-select">2. Chọn Họ và tên học sinh:</label>
+            <select id="student-name-select" class="notranslate" translate="no">
+                <option value="">-- Vui lòng chọn Lớp ở bước 1 trước --</option>
+            </select>
+        </div>
+        <button class="btn btn-full" onclick="enterPortal()">VÀO KHÔNG GIAN HỌC TẬP & ÔN THI ➔</button>
+    </div>
+</div>
+
+<!-- MÀN HÌNH 2: CỔNG HỌC TẬP CHÍNH -->
+<div id="portal-screen" class="hidden">
+    <div class="portal-topbar">
+        <div class="user-chip">👤 <span id="portal-user-label" class="notranslate" translate="no"></span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-success btn-sm" onclick="openStatsDashboard()">📊 Thống kê & Xuất Excel</button>
+            <button class="btn btn-outline btn-sm" onclick="openTeacherMatrixModal()">⚙️ Soạn đề theo Ma trận</button>
+            <button class="btn btn-outline btn-sm" onclick="logoutPortal()">Đổi học sinh</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 3 Thư mục gốc: TOÁN 10 - TOÁN 11 - TOÁN 12 -->
+        <div id="view-root-folders">
+            <h2 style="margin: 6px 0 4px; color:#0f172a;">📚 KHO HỌC LIỆU & KIỂM TRA TỔ TOÁN (PPCT 2026–2027)</h2>
+            <p style="margin:0 0 16px; color:var(--muted);">Em hãy chọn thư mục khối lớp để xem Cây thư mục Bài giảng, Cây thư mục Ngân hàng câu hỏi / Tự luyện hoặc Đề kiểm tra:</p>
+            <div class="grade-grid" id="grade-folders-container"></div>
+        </div>
+
+        <!-- Chi tiết 1 Khối -->
+        <div id="view-grade-detail" class="hidden">
+            <div class="breadcrumb">
+                <span class="link" onclick="showRootFolders()">🏠 Trang chủ (3 Khối)</span>
+                <span>/</span>
+                <span id="bc-grade-name" style="color:#0f172a;"></span>
+            </div>
+
+            <div class="sub-tabs">
+                <button class="tab-btn active" id="tab-lectures" onclick="switchSubTab('lectures')">📖 Cây thư mục Bài giảng</button>
+                <button class="tab-btn" id="tab-bank" onclick="switchSubTab('bank')">🗂️ Cây thư mục Ngân hàng đề & Tự luyện</button>
+                <button class="tab-btn" id="tab-exams" onclick="switchSubTab('exams')">📝 Đề kiểm tra & Thi theo Ma trận</button>
+            </div>
+
+            <div id="panel-lectures"></div>
+            <div id="panel-bank" class="hidden"></div>
+            <div id="panel-exams" class="hidden"></div>
+        </div>
+
+        <!-- Công cụ Soạn đề theo Ma trận -->
+        <div id="view-matrix-builder" class="hidden">
+            <div class="breadcrumb">
+                <span class="link" onclick="showRootFolders()">🏠 Quay lại Trang chủ</span>
+                <span>/</span>
+                <span style="color:#0f172a;">⚙️ Công cụ Thiết lập Ma trận & Tạo đề</span>
+            </div>
+            <div class="card">
+                <h3 style="margin-top:0; color:var(--primary);">SOẠN ĐỀ KIỂM TRA THEO MA TRẬN TỪ CÂY NGÂN HÀNG CÂU HỎI</h3>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
+                    <div>
+                        <label>1. Chọn Khối:</label>
+                        <select id="mb-grade" onchange="renderMatrixBuilderTable()">
+                            <option value="10">Toán 10</option>
+                            <option value="11">Toán 11</option>
+                            <option value="12">Toán 12</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>2. Tên đề kiểm tra:</label>
+                        <input type="text" id="mb-title" value="Đề kiểm tra Thường xuyên - Sinh theo Ma trận">
+                    </div>
+                    <div>
+                        <label>3. Thời gian làm bài (phút):</label>
+                        <input type="number" id="mb-duration" value="15" min="5" max="120">
+                    </div>
+                    <div>
+                        <label>4. Chế độ thi:</label>
+                        <select id="mb-strict">
+                            <option value="false">Ôn luyện tự do (Làm nhiều lần)</option>
+                            <option value="true">Thi nghiêm túc (Khóa 1 lần + Chống chuyển tab)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pw-setup-box">
+                    <label style="color:#92400e; display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:0;">
+                        <input type="checkbox" id="mb-pw-enable" onchange="toggleMatrixPwInput()" style="width:auto; transform:scale(1.2);">
+                        <span>🔑 Bật khóa mật khẩu mở đề (Chỉ học sinh có mật khẩu mới vào làm bài được)</span>
+                    </label>
+                    <div id="mb-pw-field" class="hidden" style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <input type="text" id="mb-password" placeholder="Nhập mật khẩu đề (VD: AP2026)" style="max-width:260px; font-weight:700; color:#1e3a8a;">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="generateRandomPw()">🎲 Tạo mã ngẫu nhiên</button>
+                    </div>
+                </div>
+
+                <div id="mb-table-container" style="overflow-x:auto;"></div>
+
+                <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
+                    <button class="btn btn-success" onclick="saveAndPublishMatrixExam()">💾 LƯU ĐỀ VÀO DANH SÁCH THI NGAY</button>
+                    <button class="btn" onclick="generateAndRunMatrixExam()">▶ TẠO ĐỀ & THI THỬ NGAY</button>
+                    <button class="btn btn-outline" onclick="exportMatrixConfigCode()">📋 XUẤT MÃ ĐỂ CẬP NHẬT LÊN GITHUB</button>
+                </div>
+                <div id="mb-export-box" class="hidden" style="margin-top:14px;">
+                    <label>Copy đoạn mã này dán vào danh sách <code class="inline">MATRIX_EXAMS</code> trong file <code class="inline">index.html</code>:</label>
+                    <textarea id="mb-export-text" rows="6"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Thống kê & Xuất Excel -->
+        <div id="view-stats-dashboard" class="hidden">
+            <div class="breadcrumb">
+                <span class="link" onclick="showRootFolders()">🏠 Quay lại Trang chủ</span>
+                <span>/</span>
+                <span style="color:#0f172a;">📊 Bảng điều khiển Thống kê & Xuất Excel</span>
+            </div>
+
+            <div class="card" style="padding:16px 20px; margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div style="flex:1; min-width:260px;">
+                        <label style="margin-bottom:4px; font-size:0.88rem; color:var(--muted);">Chọn Đề kiểm tra / Bài luyện tập cần thống kê:</label>
+                        <select id="stat-exam-filter" onchange="refreshStatsDashboard()"></select>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="syncFromGoogleSheets()" id="btn-sync-sheets">🔄 Tải từ Google Sheets</button>
+                        <button class="btn btn-success btn-sm" onclick="exportCurrentViewToExcel()">📥 Xuất Excel (.xlsx)</button>
+                        <button class="btn btn-danger btn-sm" onclick="clearOldExamDataModal()">🗑️ Dọn dữ liệu cũ</button>
+                    </div>
+                </div>
+                <div id="sheets-sync-msg" style="font-size:0.84rem; color:var(--muted); margin-top:8px;"></div>
+            </div>
+
+            <h3 style="margin:0 0 10px; color:#0f172a;">Tổng quan</h3>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:#dbeafe; color:#1d4ed8;">📄</div>
+                    <div>
+                        <div class="kpi-val" id="kpi-sessions">0</div>
+                        <div class="kpi-lbl">lần sử dụng</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:#ccfbf1; color:#0f766e;">👤</div>
+                    <div>
+                        <div class="kpi-val" id="kpi-students">0</div>
+                        <div class="kpi-lbl">người trả lời</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:#e0e7ff; color:#4338ca;">📋</div>
+                    <div>
+                        <div class="kpi-val" id="kpi-submissions">0</div>
+                        <div class="kpi-lbl">lượt trả lời</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:#dcfce7; color:#15803d;">✔</div>
+                    <div>
+                        <div class="kpi-val" id="kpi-accuracy">0%</div>
+                        <div class="kpi-lbl">trả lời đúng</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="background:#fef3c7; color:#b45309;">🏆</div>
+                    <div>
+                        <div class="kpi-val" id="kpi-avg-score">0.00</div>
+                        <div class="kpi-lbl">điểm trung bình</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="padding:18px 20px;">
+                <div class="stat-nav">
+                    <div class="stat-nav-item active" id="snav-students" onclick="switchStatTab('students')">Danh sách học sinh</div>
+                    <div class="stat-nav-item" id="snav-doing" onclick="switchStatTab('doing')">Bài thi (Đang làm)</div>
+                    <div class="stat-nav-item" id="snav-violations" onclick="switchStatTab('violations')">Cảnh báo vi phạm</div>
+                    <div class="stat-nav-item" id="snav-scores" onclick="switchStatTab('scores')">Bảng điểm</div>
+                    <div class="stat-nav-item" id="snav-distribution" onclick="switchStatTab('distribution')">Phổ điểm</div>
+                    <div class="stat-nav-item" id="snav-ranking" onclick="switchStatTab('ranking')">Xếp loại</div>
+                </div>
+
+                <div class="filter-bar" id="stat-filter-bar">
+                    <div class="filter-controls">
+                        <select id="stat-class-filter" onchange="renderStatTabContent()"></select>
+                        <select id="stat-status-filter" onchange="renderStatTabContent()">
+                            <option value="ALL">-- Tất cả trạng thái --</option>
+                            <option value="DONE">Đã làm</option>
+                            <option value="DOING">Đang làm</option>
+                            <option value="NONE">Chưa làm</option>
+                        </select>
+                        <input type="text" id="stat-search-name" placeholder="🔍 Tìm họ tên học sinh..." oninput="renderStatTabContent()">
+                    </div>
+                    <div class="legend-dots">
+                        <span><i class="dot" style="background:var(--success)"></i>Đã làm</span>
+                        <span><i class="dot" style="background:var(--warning)"></i>Đang làm</span>
+                        <span><i class="dot" style="background:var(--danger)"></i>Chưa làm</span>
+                    </div>
+                </div>
+
+                <div id="stat-tab-body" style="overflow-x:auto;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL NHẬP MẬT KHẨU ĐỀ -->
+<div id="password-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <h3 style="margin-top:0; color:var(--primary);">🔑 ĐỀ KIỂM TRA CÓ MẬT KHẨU</h3>
+        <p id="pw-exam-title" style="font-weight:600; font-size:0.95rem; margin-bottom:10px;"></p>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">Vui lòng nhập mật khẩu do Thầy Tinh cung cấp để mở đề và bắt đầu tính giờ:</p>
+        <div class="form-group">
+            <input type="text" id="pw-input" placeholder="Nhập mật khẩu mở đề..." onkeyup="if(event.key==='Enter') confirmExamPassword()">
+            <div id="pw-error" style="color:var(--danger); font-size:0.85rem; font-weight:600; margin-top:6px;" class="hidden">❌ Mật khẩu không chính xác! Vui lòng kiểm tra lại.</div>
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button class="btn btn-full" onclick="confirmExamPassword()">MỞ ĐỀ THI</button>
+            <button class="btn btn-outline" onclick="closePasswordModal()">Hủy</button>
+        </div>
+    </div>
+</div>
+
+<!-- MÀN HÌNH 3: PHÒNG LÀM BÀI THI -->
+<div id="exam-screen" class="hidden">
+    <div class="exam-bar">
+        <div>
+            <strong id="display-student" class="notranslate" translate="no"></strong> | <span id="display-class" class="notranslate" translate="no"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span class="violate-badge" id="violation-display">Chuyển tab: 0/2</span>
+            <div class="timer" id="timer-display">15:00</div>
+        </div>
+    </div>
+    <div class="container" style="max-width: 880px;">
+        <div id="questions-container"></div>
+        <button class="btn btn-success btn-full" id="submit-btn" onclick="confirmSubmit()">NỘP BÀI & XEM KẾT QUẢ</button>
+    </div>
+</div>
+
+<!-- MÀN HÌNH 4: KẾT QUẢ & LỜI GIẢI CHI TIẾT -->
+<div class="container hidden" id="result-screen" style="max-width: 880px;">
+    <div class="score-banner">
+        <h2 style="margin:0; color:#065f46;">HOÀN THÀNH BÀI LÀM</h2>
+        <p id="result-info" style="margin:6px 0;"></p>
+        <div class="score-big" id="score-text">0.00 / 10 điểm</div>
+        <p id="correct-count" style="font-weight:600; margin:0;"></p>
+        <p id="sync-status" style="font-size:0.85rem; color:#047857; margin-top:10px;"></p>
+    </div>
+    <h3 style="color: var(--primary);">Chi tiết bài làm & Lời giải tham khảo:</h3>
+    <div id="review-container"></div>
+    <button class="btn btn-full" onclick="backToPortalAfterExam()">⬅ QUAY VỀ THƯ MỤC HỌC TẬP</button>
+</div>
+
+<script>
+    // =========================================================================
+    // 1. DANH SÁCH 1.992 HỌC SINH CỦA 45 LỚP (TRƯỜNG THPT AN PHÚ)
+    // =========================================================================
+    const STUDENT_ROSTER = {
+    "10A1": [
+        "Võ Hoài An",
+        "Đỗ Tuấn Anh",
+        "Lê Phạm Tuấn Anh",
+        "Nguyễn Đoàn Quỳnh Anh",
+        "Nguyễn Ngọc Ánh",
+        "Trần Quốc Bảo",
+        "Nguyễn Hoàng Khánh Băng",
+        "Phạm Lê Ngọc Diệp",
+        "Trương Thị Ngọc Diệp",
+        "Trần Vũ Duy",
+        "Võ Thị Cẩm Giang",
+        "Nguyễn Thị Mỹ Hạnh",
+        "Mai Thị Hồng",
+        "Tô Anh Huy",
+        "Trần Đức Huy",
+        "Nguyễn Kim Hương",
+        "Tống Gia Kiệt",
+        "Trịnh Thùy Loan",
+        "Nguyễn Tấn Lộc",
+        "Nguyễn Thị Kiều My",
+        "Lê Thị Kim Ngân",
+        "Ngô Nguyễn Tuyền Ngân",
+        "Nguyễn Thị Tuyết Ngân",
+        "Dương Thị Bé Ngoan",
+        "Châu Phương Thảo Nguyên",
+        "Trần Thị Thùy Nguyên",
+        "Nguyễn An Nhi",
+        "Nguyễn Thị Thảo Nhi",
+        "Trần Lê Đông Nhi",
+        "Nguyễn Thị Huỳnh Như",
+        "Nguyễn Trần Huỳnh Như",
+        "Lý Phúc",
+        "Nguyễn Thị Trúc Phương",
+        "Bùi Thảo Quyên",
+        "Nguyễn Mai Phương Quyên",
+        "Nguyễn Thị Như Quỳnh",
+        "Huỳnh Thanh Sử",
+        "Võ Quốc Thái",
+        "Nguyễn Hữu Thiện",
+        "Nguyễn Trương Đức Thịnh",
+        "Diệp Minh Thư",
+        "Lê Thị Ngọc Trâm",
+        "Nguyễn Thị Huyền Trân",
+        "Nguyễn Văn Tú",
+        "Nguyễn Phương Vy",
+        "Võ Thị Tường Vy",
+        "Lý Thị Yến Xuân",
+        "Huỳnh Thị Kim Yến"
+    ],
+    "10A2": [
+        "Nguyễn Quốc Anh",
+        "Nguyễn Thị Trâm Anh",
+        "Trần Ngọc Gia Bảo",
+        "Phạm Thị Chúc",
+        "Phạm Thị Ngọc Diễm",
+        "Nguyễn Thị Tường Dung",
+        "Thái Thị Thùy Dương",
+        "Vũ Linh Đan",
+        "Đỗ Thành Đạt",
+        "Nguyễn Chí Hải",
+        "Lê Ngọc Thảo Hân",
+        "Phạm Thị Ngọc Hân",
+        "Võ Thị Ngọc Hân",
+        "Thái Huy Hoàng",
+        "Nguyễn Thị Ngọc Linh",
+        "Dương Thái Minh",
+        "Nguyễn Trần Khả Minh",
+        "Nguyễn Thị Trà My",
+        "Trần Kim Ngân",
+        "La Hồng Ngọc",
+        "Nguyễn Thị Bích Ngọc",
+        "Nguyễn Phúc Thanh Nguyên",
+        "Phạm Thị Kim Nguyên",
+        "Huỳnh Trí Nguyễn",
+        "Huỳnh Trọng Nhân",
+        "Lâm Thị Tuyết Nhi",
+        "Trần Tâm Như",
+        "Nguyễn Hồ Hồng Phát",
+        "Mã Thị Kim Phượng",
+        "Dương Thị Tú Quyên",
+        "Phan Nguyễn Tuấn Sĩ",
+        "Trần Ngọc Thảo",
+        "Nguyễn Ngọc Thắm",
+        "Cao Chí Thịnh",
+        "Nguyễn Thị Anh Thư",
+        "Lê Nguyễn Phương Trang",
+        "Trần Thị Phương Trang",
+        "Trần Minh Trí",
+        "Ngô Thị Lan Tường",
+        "Lê Dương Ngọc Uyển",
+        "Lê Tường Vy",
+        "Nguyễn Hồ Tường Vy",
+        "Nguyễn Thị Tường Vy",
+        "Nguyễn Minh Vỹ",
+        "Huỳnh Thị Như Ý"
+    ],
+    "10A3": [
+        "Đỗ Tuấn Anh",
+        "La Tuấn Anh",
+        "Nguyễn Thành Danh",
+        "Nguyễn Hải Đăng",
+        "Nguyễn Nhược Đồng",
+        "Trần Văn Toàn Em",
+        "Lê Hồng Hạnh",
+        "Nguyễn Trần Ngọc Hân",
+        "Huỳnh Vũ Kha",
+        "Nguyễn Văn Khang",
+        "Trần Quốc Khanh",
+        "Lê Ngọc Khánh",
+        "Trần Anh Khoa",
+        "Trần Đăng Khôi",
+        "Nguyễn Ngọc Diễm Kiều",
+        "Huỳnh Nguyễn Thanh Lam",
+        "Huỳnh Thị Mỹ Linh",
+        "La Ngọc Mai",
+        "Nguyễn Thị Bạch Mai",
+        "Trần Văn Mạnh",
+        "Phạm Thị Ngọc Mến",
+        "Kiều Thiên Ngân",
+        "Lê Thị Kim Ngân",
+        "Trần Thị Bích Ngọc",
+        "Lê Trí Nguyễn",
+        "Phan Thị Cẩm Nhi",
+        "Vũ Ngọc Như",
+        "Phạm Nguyễn Tấn Phát",
+        "Nguyễn Thị Hồng Phấn",
+        "Dương Văn Phúc",
+        "Võ Hoàng Thái",
+        "Đinh Ngọc Thiên",
+        "Hồ Gia Thịnh",
+        "Phan Thị Kim Thoa",
+        "Nguyễn Ngọc Anh Thư",
+        "Đinh Thị Thủy Tiên",
+        "Nguyễn Thị Hạnh Trang",
+        "Phạm Thị Huyền Trân",
+        "Nguyễn Đức Trọng",
+        "Nguyễn Đức Trọng",
+        "Huỳnh Thị Kiều Vy",
+        "Đỗ Kim Xuân",
+        "Lê Thị Mỹ Xuân",
+        "Trần Hồng Y",
+        "Nguyễn Đoàn Kim Yến",
+        "Lê Khánh",
+        "Nguyễn Văn Tỷ"
+    ],
+    "10A4": [
+        "Lê Thị Mỹ Duyên",
+        "Dương Thị Thùy Dương",
+        "Nguyễn Hải Đăng",
+        "Nguyễn Thị Ngọc Giàu",
+        "Phạm Văn Hậu",
+        "Trần Ngọc Hiển",
+        "Lê Văn Hiếu",
+        "Phạm Liên Hoa",
+        "Nguyễn Thanh Huy",
+        "Tống Thị Mỹ Hương",
+        "Quách Minh Khang",
+        "Phan Hữu Lượng",
+        "Nguyễn Thị Bích Mai",
+        "Lê Thị Hà My",
+        "Phạm Thị Hà My",
+        "Lê Kim Ngân",
+        "Nguyễn Lê Trọng Nghĩa",
+        "Trương Như Ngọc",
+        "Bùi Thị Tuyết Nhi",
+        "Võ Thị Hồng Nhung",
+        "Nguyễn Quỳnh Như",
+        "Võ Ngọc Huỳnh Như",
+        "Đào Lê Tấn Phát",
+        "Võ Trọng Phúc",
+        "Trương Ngọc Phụng",
+        "Lê Phú Quí",
+        "Phan Văn Quí",
+        "Trần Thị Mỹ Quỳnh",
+        "Lê Huỳnh Tấn Tài",
+        "Lê Thị Mỹ Tâm",
+        "Nguyễn Ngọc Trân",
+        "Trần Gia Tuệ",
+        "Thái Thị Cát Tuyền",
+        "Nguyễn Minh Vi",
+        "Đinh Văn Quốc Vinh",
+        "Hà Thị Như Ý",
+        "Nguyễn Như Ý",
+        "Nguyễn Thị Như Ý",
+        "Nguyễn Ngọc Hải Yến",
+        "Hồ Trần Bảo Vy"
+    ],
+    "10A5": [
+        "Phạm Nguyễn Anh Đào",
+        "Trần Tấn Đạt",
+        "Lê Thanh Hà",
+        "Huỳnh Phúc Hậu",
+        "Lê Thị Thảo Hiền",
+        "Nguyễn Thái Huyền",
+        "Võ Lê Lam Huyền",
+        "Nguyễn Thị Quỳnh Hương",
+        "Châu Hoàng Duy Khánh",
+        "Hồ Huy Khánh",
+        "Đặng Nguyễn Đăng Khoa",
+        "Nguyễn Duy Khoa",
+        "Nguyễn Đăng Khôi",
+        "Phan Dương Tường Lam",
+        "Trần Bảo Lộc",
+        "Tô Quốc Minh",
+        "Nguyễn Thị Diễm My",
+        "Nguyễn Mỹ Ngân",
+        "Dương Thị Bảo Ngọc",
+        "Dương Triệu Bảo Ngọc",
+        "Lê Thị Kim Nguyên",
+        "Nguyễn Khánh Nguyên",
+        "Nguyễn Khôi Nguyên",
+        "Trương Thị Tuyết Nhi",
+        "Hoàng Thị Cẩm Nhung",
+        "Võ Huỳnh Tâm Như",
+        "Phạm Quốc Phong",
+        "Bùi Thị Trúc Quyên",
+        "Lê Hồ Kiều Quyên",
+        "Bùi Ngọc Như Quỳnh",
+        "Phạm Trọng Tài",
+        "Lê Thị Thanh Thảo",
+        "Trần Thụy Thụy",
+        "Lê Thị Anh Thư",
+        "Nguyễn Ngọc Anh Thư",
+        "Nguyễn Thị Kim Thư",
+        "Trịnh Minh Thư",
+        "Phan Minh Tiến",
+        "Nguyễn Minh Tới",
+        "Võ Thị Phương Trang",
+        "Nguyễn Bé Trinh",
+        "Phan Dương Nhựt Tường",
+        "Dương Hà Nhã Vân",
+        "Lý Thị Tường Vi",
+        "Đỗ Phạm Tường Vy",
+        "Huỳnh Nguyễn Hằng Vy",
+        "Võ Huỳnh Gia Vỹ",
+        "Nguyễn Thị Thùy Linh"
+    ],
+    "10A6": [
+        "Võ Thị Mỹ Ái",
+        "Võ Đặng Thanh An",
+        "Lê Tuấn Anh",
+        "Đinh Hồ Thanh Ân",
+        "Nguyễn Thị Kim Chanh",
+        "Nguyễn Thị Kim Chi",
+        "Võ Thị Ánh Dương",
+        "Dương Thị Hồng Đào",
+        "Lê Phạm Như Huỳnh",
+        "Võ Tấn Hưng",
+        "Nguyễn Kha",
+        "Phạm Tuấn Khang",
+        "Tạ Nguyễn Chí Khang",
+        "Nguyễn Đăng Khoa",
+        "Võ Lâm Khoa",
+        "Nguyễn Lê Thanh Lam",
+        "Nguyễn Vũ Luân",
+        "Mai Thị Ngọc Lý",
+        "Võ Thị Thanh Ngân",
+        "Huỳnh Kim Ngọc",
+        "Nguyễn Thị Thảo Nguyên",
+        "Nguyễn Hạo Nhiên",
+        "Nguyễn Thị Cẩm Nhung",
+        "Thái Huỳnh Như",
+        "Phạm Nguyễn Hưng Phát",
+        "Nguyễn Văn Phú",
+        "Trần Thị Kim Quyên",
+        "Lê Trọng Tải",
+        "Nguyễn Lê Thanh Thanh",
+        "Bùi Ngọc Ngân Thương",
+        "Huỳnh Thị Hồng Tiền",
+        "Nguyễn Minh Toàn",
+        "Nguyễn Bảo Trang",
+        "Nguyễn Phan Thị Bích Trâm",
+        "Nguyễn Thị Bích Trâm",
+        "Trần Thị Ngọc Trâm",
+        "Nguyễn Hữu Trí",
+        "Dương Thị Cẩm Trúc",
+        "Lê Thanh Trường",
+        "Trần Thị Bích Tuyền",
+        "Đoàn Kim Như Ý",
+        "Nguyễn Thị Kim Ý",
+        "Đặng Thị Thu Yến",
+        "Nguyễn Thị Ngọc Yến"
+    ],
+    "10A7": [
+        "Đặng Huỳnh Hồng Anh",
+        "Nguyễn Lê Huỳnh Anh",
+        "Trần Ngọc Châu",
+        "Nguyễn Thái Danh",
+        "Hà Duy Đông",
+        "Nguyễn Kiều Gia Hân",
+        "Võ Minh Hiếu",
+        "Huỳnh Gia Huy",
+        "Lê Mạnh Huỳnh",
+        "Lý Dương Huỳnh",
+        "Huỳnh Nguyễn Hữu Khang",
+        "Trần Võ Vũ Khang",
+        "Cao Thị Ngọc Khánh",
+        "Võ Ngọc Khánh",
+        "Lê Võ Thanh Khôi",
+        "Trần Nguyễn Minh Khôi",
+        "Lê Vũ Luân",
+        "Lại Nguyễn Ngọc Mai",
+        "Lê Duy Minh",
+        "Lê Nguyễn Ánh Ngọc",
+        "Lê Thị Nguyên",
+        "Phan Ngọc Thảo Nguyên",
+        "Lê Trí Nguyễn",
+        "Nguyễn Thị Yến Nhi",
+        "Nguyễn Thị Huỳnh Như",
+        "Lý Gia Ninh",
+        "Đỗ Huỳnh Ngọc Phụng",
+        "Nguyễn Thị Sa Ry",
+        "Nguyễn Quốc Sĩ",
+        "Trần Thị Phương Thảo",
+        "Nguyễn Chí Thiện",
+        "Võ Trần Bảo Trân",
+        "Âu Trần Bình Trọng",
+        "Võ Ngọc Thanh Trúc",
+        "Nguyễn Quang Vinh",
+        "Đinh Nguyễn Trúc Vy",
+        "Nguyễn Ngọc Tường Vy",
+        "Lê Phan Ngọc Yến",
+        "Nguyễn Cao Hải Yến",
+        "Huỳnh Ngọc Trâm",
+        "Huỳnh Phước Cần"
+    ],
+    "10A8": [
+        "Lê Đoàn Tuyết Anh",
+        "Nguyễn Tuấn Anh",
+        "Trần Ngọc Ánh",
+        "Ngô Phương Cảnh",
+        "Dương Ngọc Bảo Châu",
+        "Trần Lê Ngọc Châu",
+        "Đặng Anh Duy",
+        "Nguyễn Ngọc Thùy Dương",
+        "Nguyễn Thị Trúc Đào",
+        "Lê Minh Đạt",
+        "Phạm Minh Đạt",
+        "Hà Văn Gần",
+        "Nguyễn Trương Quốc Huy",
+        "Huỳnh Lê Gia Hưng",
+        "Phạm Lê Anh Khôi",
+        "Nguyễn Văn Kiệt",
+        "Võ Trương Phước Lộc",
+        "Nguyễn Đoàn Kim Lý",
+        "Nguyễn Hồ Tuyết Ngân",
+        "Huỳnh Thủ Mỹ Ngọc",
+        "Phạm Thị Như Ngọc",
+        "Nguyễn Hoàng Khôi Nguyên",
+        "Nguyễn Lê Sỹ Nguyên",
+        "Dương Trọng Nhân",
+        "Trần Minh Nhựt",
+        "Võ Hoàng Phi",
+        "Châu Nhật Quang",
+        "Dương Thụy Trúc Quân",
+        "Dương Phú Quí",
+        "Nguyễn Ngọc Khánh Quỳnh",
+        "Nguyễn Tú Quỳnh",
+        "Lê Hoàng Sa",
+        "Lê Vũ Sơn",
+        "Lê Thị Ngọc Thảo",
+        "Lương Diệu Phương Thảo",
+        "Đặng Thị Mỹ Thiện",
+        "Đồng Thị Kim Trân",
+        "Nguyễn Thị Cẩm Trúc",
+        "Nguyễn Thị Cẩm Tú",
+        "Võ Ngọc Kiều Vy",
+        "Trần Ngọc Yến"
+    ],
+    "10A9": [
+        "Châu Nhựt Anh",
+        "Đào Hoa Hoàng Anh",
+        "Nguyễn Mai Vân Anh",
+        "Trương Minh Anh",
+        "Trương Thị Kim Anh",
+        "Lê Phan Khánh Băng",
+        "Trần Nguyễn Quốc Cường",
+        "Nguyễn Minh Huy",
+        "Nguyễn Thanh Khang",
+        "Nguyễn Văn Khang",
+        "Châu Nguyên Khoa",
+        "Trương Thị Thùy Linh",
+        "Nguyễn Phước Lộc",
+        "Lê Hồ Hải Nam",
+        "Trần Hạo Nam",
+        "Đỗ Thị Kim Ngân",
+        "Lê Thị Kim Ngân",
+        "Nguyễn Huỳnh Kim Ngân",
+        "Lý Bảo Ngọc",
+        "Từ Như Ngọc",
+        "Huỳnh Trọng Nhân",
+        "Lê Thị Bảo Nhi",
+        "Huỳnh Võ Kim Nhung",
+        "Trần Thị Trúc Phương",
+        "Cao Thảo Quyên",
+        "Nguyễn Ngọc Thảo Quyên",
+        "Nguyễn Thị Thanh Quyên",
+        "Lý Diễm Quỳnh",
+        "Phan Thị Như Quỳnh",
+        "Nul Ni Sa",
+        "Trần Quang Sáng",
+        "Châu Nguyễn Phương Thảo",
+        "Nguyễn Trí Tín",
+        "Phạm Thùy Trang",
+        "Nguyễn Thị Kim Trâm",
+        "Phan Minh Triết",
+        "Dương Huỳnh Mỹ Tú",
+        "Cao Anh Tuấn",
+        "Nguyễn Đoàn Nhã Uyên",
+        "Phan Đỗ Diệu Vàng",
+        "Trần Thúy Vi",
+        "Nguyễn Quốc Vinh",
+        "Đỗ Nguyễn Kiều Vy",
+        "Lê Nguyễn Minh Xuân"
+    ],
+    "10A10": [
+        "Nguyễn Quốc An",
+        "Nguyễn Huỳnh Tuấn Anh",
+        "Phạm Quỳnh Anh",
+        "Trần Quỳnh Anh",
+        "Phan Văn Dững",
+        "Lê Hữu Đạt",
+        "Đoàn Thanh Trọng Đức",
+        "Huỳnh Lê Diễm Hằng",
+        "Huỳnh Ngọc Gia Hân",
+        "Nguyễn Thị Ngọc Hân",
+        "Nguyễn Thị Ngọc Hân",
+        "Phan Ngọc Hân",
+        "Lê Trung Hiền",
+        "Lưu Nguyễn Hoàng",
+        "Phạm Thị Ngọc Hơn",
+        "Nguyễn Quốc Huy",
+        "Dương Thúy Huyền",
+        "Lê Nguyễn Ngân Khánh",
+        "Lê Hoàng Khiết",
+        "Nguyễn Đăng Khoa",
+        "Nguyễn Đăng Khoa",
+        "Nguyễn Đức Anh Khôi",
+        "Nguyễn Quốc Kiệt",
+        "Nguyễn Ngọc Trúc Lam",
+        "Lê Minh Luân",
+        "Nguyễn Hoài Nam",
+        "Thi Khánh Ngọc",
+        "Võ Minh Nhật",
+        "Trần Phan Hà Phương",
+        "Nguyễn Thi Xuân Phượng",
+        "Trần Gia Quân",
+        "Phạm Thị Xuân Quỳnh",
+        "Trương Thị Tuyết Sang",
+        "Trần Chí Thành",
+        "Dương Thị Minh Thư",
+        "Lê Anh Thư",
+        "Lê Thị Bảo Thy",
+        "Hồ Minh Tiến",
+        "Nguyễn Phúc Toàn",
+        "Dương Võ Quốc Toản",
+        "Phạm Thị Thùy Trang",
+        "Hồ Võ Phương Trinh",
+        "Bùi Đức Trọng",
+        "Trần Lê Quốc Trung",
+        "Lê Ngọc Phương Uyên",
+        "Trần Ngọc Phương Uyên",
+        "Trần Thị Kim Vẹn",
+        "Võ Chí Vỹ"
+    ],
+    "10A11": [
+        "Trần Đức Anh",
+        "Trần Thị Trúc Anh",
+        "Lê Xuân Bách",
+        "Trần Thái Bi",
+        "Kiều Hoài Biệt",
+        "Lê Đông Du",
+        "Nguyễn Thị Kiều Duy",
+        "Nguyễn Trọng Duy",
+        "Nguyễn Thị Ngọc Đẹp",
+        "Hồ Ngọc Hương Giang",
+        "Huỳnh Nguyễn Minh Giang",
+        "Võ Thị Cẩm Giang",
+        "Võ Thị Kim Hiếu",
+        "Nguyễn Thanh Hồ",
+        "Dương Nguyễn Như Huỳnh",
+        "Lê Huỳnh Gia Hưng",
+        "Võ Thanh Khang",
+        "Lê Đăng Khoa",
+        "Lê Huỳnh Đăng Khôi",
+        "Lê Anh Kiệt",
+        "Dương Thị Phương Lam",
+        "Nguyễn Trần Mai Linh",
+        "Nguyễn Thị Thảo Ngân",
+        "Phan Thị Kim Ngân",
+        "Phan Trương Minh Ngọc",
+        "Trần Thánh Nhân",
+        "Dương Thị Yến Nhi",
+        "Lê Thị Huỳnh Như",
+        "Nguyễn Minh Nhựt",
+        "Nguyễn Thị Ngọc Thảo",
+        "Trần Chí Thiện",
+        "Lâm Thị Kiều Thư",
+        "Hà Ngọc Trâm",
+        "Dương Minh Trí",
+        "Dương Thiện Trí",
+        "Thái Anh Tuấn",
+        "Phạm Thị Mộng Tường",
+        "Lê Tuấn Vi",
+        "Huỳnh Thị Yến Vy",
+        "Lê Ái Vy",
+        "Lý Ngô Ái Vy",
+        "Huỳnh Ngọc Như Ý"
+    ],
+    "10A12": [
+        "Nguyễn Thị Khả Ái",
+        "Kiều Thị Thuý An",
+        "Nguyễn Công Triều An",
+        "Nguyễn Quốc Bảo",
+        "Trần Thị Khánh Băng",
+        "Nguyễn Văn Cảnh",
+        "Châu Nguyên Chương",
+        "Nguyễn Huy Chương",
+        "Nguyễn Thế Danh",
+        "Nguyễn Thị Ngọc Diệp",
+        "Nguyễn Nhật Duy",
+        "Nguyễn Trường Giang",
+        "Chiêu Gia Hân",
+        "Phạm Ngô Minh Hiếu",
+        "Phạm Huỳnh Thanh Huy",
+        "Lê Văn Khang",
+        "Trần Minh Khang",
+        "Lê Quốc Khánh",
+        "Nguyễn Ngọc Xuân Khánh",
+        "Nguyễn Đăng Khôi",
+        "Lâm Gia Kiệt",
+        "Nguyễn Hồ Thiên Kim",
+        "Trần Thị Tường Lam",
+        "Nguyễn Trần Nhật Linh",
+        "Trần Lưu Phương Linh",
+        "Nguyễn Hữu Luân",
+        "Hà Thành Nhân",
+        "Trương Trần Kim Nhẫn",
+        "Dương Thị Yến Nhi",
+        "Nguyễn Thị Yến Nhi",
+        "Huỳnh Minh Nhựt",
+        "Nguyễn Thanh Nhựt",
+        "Lê Thị Kiều Oanh",
+        "Huỳnh Hiền Phúc",
+        "Võ Chí Thạnh",
+        "Huỳnh Hoàng Thiện",
+        "Huỳnh Lê Kỳ Thư",
+        "Nguyễn Dương Anh Thư",
+        "Nguyễn Ngọc Minh Thư",
+        "Nguyễn Anh Trọng",
+        "Nguyễn Lê Phước Tường",
+        "Phạm Thảo Vy",
+        "Bùi Thị Như Ý",
+        "Nguyễn Thị Như Ý"
+    ],
+    "10A13": [
+        "Nguyễn Ngọc Khả Ái",
+        "Võ Thị Thuý An",
+        "Lê Diệp Anh",
+        "Lê Quỳnh Anh",
+        "Ngô Diệp Anh",
+        "Trương Tuấn Bửu",
+        "Phan Thị Mỹ Duyên",
+        "Nguyễn Tấn Đạt",
+        "Phan Tấn Đạt",
+        "Ngô Lê Ngọc Hân",
+        "Nguyễn Lê Quỳnh Hương",
+        "Bùi Thanh Khang",
+        "Ngô Võ Gia Khang",
+        "Nguyễn Dương Kim Khéo",
+        "Huỳnh Đăng Khoa",
+        "Nguyễn Đình Khoa",
+        "Lê Võ Đăng Khôi",
+        "Nguyễn Đăng Khôi",
+        "Nguyễn Đăng Khôi",
+        "Bùi Trung Kiên",
+        "Nguyễn Hoàng Đăng Minh",
+        "Huỳnh Diễm My",
+        "Nguyễn Phạm Phương Nghi",
+        "Phan Trần Thảo Nguyên",
+        "Trần Ngọc Thảo Nguyên",
+        "Huỳnh Minh Nhựt",
+        "Phạm Tấn Phát",
+        "Nguyễn Thị Thu Quyên",
+        "Nguyễn Trương Gia Quyển",
+        "Mã Minh Sơn",
+        "Nguyễn Thọ Tâm",
+        "Mai Trần Văn Thịnh",
+        "Nguyễn Văn Thuận",
+        "Huỳnh Anh Thư",
+        "Nguyễn Nhật Tiến",
+        "Nguyễn Minh Tố Tố",
+        "Phạm Phương Trâm",
+        "Phan Thành Trọng",
+        "Huỳnh Đinh Trí Văn",
+        "Lê Tuấn Vĩ",
+        "Nguyễn Quốc Vỹ",
+        "Trần Thị Ngọc Xuyến",
+        "Trần Kim Yến"
+    ],
+    "10A14": [
+        "Lâm Huỳnh Tuấn Anh",
+        "Nguyễn Diệp Minh Anh",
+        "Nguyễn Nhật Anh",
+        "Huỳnh Gia Bảo",
+        "Trần Ngọc Bích",
+        "Lê Hoàng Chiến",
+        "Nguyễn Thành Đạt",
+        "Nguyễn Tuấn Đạt",
+        "Đặng Gia Huy",
+        "Lê Quốc Huy",
+        "Nguyễn Trần Gia Hưng",
+        "Trần Đỗ Trung Kiên",
+        "Nguyễn Bảo Lâm",
+        "Huỳnh Ngọc Luyến",
+        "Lê Thảo Minh",
+        "Đào Hoài Mỹ",
+        "Nguyễn Thị Bích Ngân",
+        "Nguyễn Kiều Mẫn Nghi",
+        "Võ Minh Ngọc",
+        "Phạm Thành Nhân",
+        "Nguyễn Thị Ngọc Nhi",
+        "Nguyễn Thị Như Quỳnh",
+        "Kiều Thị Kim Sang",
+        "Lê Chí Tâm",
+        "Võ Châu Thành",
+        "Lương Đức Thịnh",
+        "Phạm Thị Minh Thư",
+        "Trần Trung Tiến",
+        "Trương Chí Tiến",
+        "Ngô Đào Công Toại",
+        "Trần Thị Huỳnh Trang",
+        "Nguyễn Thị Ngọc Trâm",
+        "Nguyễn Hồng Ngọc Trân",
+        "Đỗ Thị Tố Trinh",
+        "Trần Nguyễn Kiều Trinh",
+        "Nguyễn Văn Tuấn",
+        "Trương Minh Tuệ",
+        "Lâm Trọng Tường",
+        "Nguyễn Văn Duy Tường",
+        "Huỳnh Văn Tỷ",
+        "Hồ Ngọc Tú Uyên",
+        "Huỳnh Phạm Thùy Vân",
+        "Lê Thảo Vy"
+    ],
+    "10A15": [
+        "Lê Nhật Anh",
+        "Huỳnh Thanh Biển",
+        "Nguyễn Bảo Châu",
+        "Trương Thành Danh",
+        "Nguyễn Võ Hồng Diệp",
+        "Lê Khánh Duy",
+        "Bùi Nguyễn Thắm Duyên",
+        "Nguyễn Giang Trí Đức",
+        "Lê Thành Được",
+        "Cao Thị Ngọc Hân",
+        "Nguyễn Ngọc Gia Hân",
+        "Nguyễn Thị Ngọc Hân",
+        "Phan Thị Mỹ Hiền",
+        "Hồ Trọng Khang",
+        "Trần Đăng Khôi",
+        "Lê Ánh Linh",
+        "Nguyễn Phương Linh",
+        "Kiều Hữu Lộc",
+        "Dương Tấn Lượng",
+        "Nguyễn Thị Mỹ Ly",
+        "Lê Thị Diễm My",
+        "Võ Hữu Nghĩa",
+        "Nguyễn Hồng Ngọc",
+        "Lê Phạm Khôi Nguyên",
+        "Huỳnh Thị Ngọc Nhiều",
+        "Tô Thị Tuyết Nhung",
+        "Nguyễn Thị Huỳnh Như",
+        "Cừu Dương Minh Phi",
+        "Nguyễn Đỗ Gia Phúc",
+        "Dương Thị Như Quỳnh",
+        "Dương Tử Quỳnh",
+        "Cao Trí Tâm",
+        "Nguyễn Thị Thanh Thảo",
+        "Nguyễn Trần Ngọc Thảo",
+        "Vương Thị Thu Thảo",
+        "Phan Đức Thịnh",
+        "Trương Hoàng Thịnh",
+        "Vũ Tuấn Tú",
+        "Nguyễn Thanh Tuấn",
+        "Trần Phước Tứ",
+        "Phạm Gia Tường",
+        "Trần Lê Chí Vĩnh",
+        "Lê Nguyễn Hải Yến",
+        "Phan Nguyễn Quỳnh Anh",
+        "Nguyễn Trần Nhật Phương"
+    ],
+    "11A1": [
+        "Ngô Hồng Triều An",
+        "Trần Kiều Anh",
+        "Võ Thị Hoài Anh",
+        "Huỳnh Khánh Băng",
+        "Trần Kim Châu",
+        "Nguyễn Thị Thuỳ Dương",
+        "Trần Tuấn Đạt",
+        "Diệp Minh Đăng",
+        "Lê Thị Trúc Giang",
+        "Phan Thị Hạnh",
+        "Dương Ngọc Hân",
+        "Văn Thị Thúy Hiền",
+        "Phạm Lê Ngọc Hoài",
+        "Nguyễn Thị Diễm Hương",
+        "Nguyễn Thị Thu Hường",
+        "Huỳnh Thị Thuý Kiều",
+        "Trần Thị Bích Kiều",
+        "Lâm Thị Yến Linh",
+        "Trần Thị Khả Linh",
+        "Võ Dương Linh",
+        "Huỳnh Tấn Lộc",
+        "Huỳnh Minh Luân",
+        "Lê Châu Hồng Ngọc",
+        "Nguyễn Huỳnh Kim Ngọc",
+        "Phạm Trung Nhân",
+        "Hồ Yến Nhi",
+        "Nguyễn Ngọc Nhi",
+        "Tô Yến Nhi",
+        "Phạm Thị Hồng Nhung",
+        "Lâm Tâm Như",
+        "Phan Thị Quỳnh Như",
+        "Nguyễn Thành Phát",
+        "Lê Thị Ngọc Quyền",
+        "Nguyễn Như Quỳnh",
+        "Nguyễn Phát Tài",
+        "Nguyễn Thanh Tâm",
+        "Huỳnh Thị Kim Thảo",
+        "Lê Đỗ Kỳ Thư",
+        "Võ Thái Trạng",
+        "Khưu Thị Quyền Trâm",
+        "Trần Thanh Tuấn",
+        "Lương Thị Ngọc Tường",
+        "Lê Bảo Uyên",
+        "Võ Minh Vương",
+        "Phan Thị Trúc Vy",
+        "Trịnh Thị Như Ý"
+    ],
+    "11A2": [
+        "Phạm Thị Kim An",
+        "Lê Nhật Anh",
+        "Trần Văn Tân Anh",
+        "Nur Safira Arofat",
+        "Lê Hoàng Bữu",
+        "Phan Thị Mỹ Duyên",
+        "Đoàn Thanh Dư",
+        "Huỳnh Hải Đăng",
+        "Phạm Vũ Đăng",
+        "Dương Văn Đỉnh",
+        "Phan Lý Hải",
+        "Lê Thị Hậu",
+        "Lê Hữu Hây",
+        "Trần Thanh Hoài",
+        "Trịnh Phạm Minh Kiệt",
+        "Lê Thị Tuyết Lam",
+        "Phạm Nguyễn Phú Lộc",
+        "Trần Hoàng Luật",
+        "Nguyễn Đỗ Hữu Minh",
+        "Nguyễn Thị Xuân Mới",
+        "Lâm Mỹ Mỹ",
+        "Trần Hạo Nam",
+        "Lê Vĩnh Nghi",
+        "Lê Hồng Ngọc",
+        "Lê Thị Yến Nhi",
+        "Nguyễn Thị Khánh Nhi",
+        "Lê Thị Mỹ Như",
+        "Trương Thị Ngọc Như",
+        "Nguyễn Như Quỳnh",
+        "Nguyễn Chí Tài",
+        "Trần Thanh Tâm",
+        "Phan Chí Thanh",
+        "Trần Thị Ngọc Thảo",
+        "Phan Văn Thủ",
+        "Phan Thị Mỹ Tiền",
+        "Dương Quốc Toàn",
+        "Huỳnh Bảo Toàn",
+        "Lê Thị Ngọc Huyền Trâm",
+        "Phạm Phương Trâm",
+        "Lê Văn Trọng",
+        "Võ Thị Ánh Tuyết",
+        "Trương Thị Vẹn",
+        "Nguyễn Ý Vy",
+        "Trần Thảo Vy",
+        "Nguyễn Hồng Yến",
+        "Phạm Thái Mỹ Yến"
+    ],
+    "11A3": [
+        "Lê Nguyễn Trâm Anh",
+        "Lê Nhật Anh",
+        "Nguyễn Thị Kim Anh",
+        "Văn Bảo Bảo",
+        "Hà Thị Ngọc Chăm",
+        "Nguyễn Thị Tuyền Dung",
+        "Võ Thị Kim Đào",
+        "Đinh Tiến Đạt",
+        "Trần Quốc Đạt",
+        "Trịnh Minh Hải",
+        "Trần Nhật Hào",
+        "Cao Thị Mỹ Hằng",
+        "Lê Quốc Khánh",
+        "Phạm Trần Đăng Khoa",
+        "Lê Thành Khỏe",
+        "Nguyễn Đăng Khôi",
+        "Võ Ngọc Luyến",
+        "Nguyễn Thị Bé Mẩn",
+        "Võ Quốc Minh",
+        "Phạm Hữu Nam",
+        "Trần Thị Ngạt",
+        "Cao Thị Kim Ngân",
+        "Lê Thị Kim Ngân",
+        "Nguyễn Thị Ngân",
+        "Nguyễn Thị Kim Ngân",
+        "Tống Thu Ngân",
+        "Trịnh Hoàng Thanh Nguyên",
+        "Võ Thị Huỳnh Nhi",
+        "Trần Minh Phát",
+        "Lê Nhựt Phú",
+        "Võ Phương Thảo",
+        "Nguyễn Tấn Thịnh",
+        "Đào Phạm Kim Thuý",
+        "Nguyễn Thị Minh Thư",
+        "Trần Thị Ngọc Trâm",
+        "Nguyễn Văn Trí",
+        "Trương Thị Thanh Trúc",
+        "Nguyễn Thanh Tuấn",
+        "Lê Quốc Vinh",
+        "Lý Minh Vĩnh",
+        "Lê Thị Tường Vy",
+        "Trần Trí Vỹ",
+        "Phan Thị Nguyệt Hằng",
+        "Tống Hồng Đào",
+        "Nguyễn Trà My"
+    ],
+    "11A4": [
+        "Ngô Hải Âu",
+        "Nguyễn Hoàng Anh Duy",
+        "Nguyễn Đoàn Dự",
+        "Phạm Văn Dự",
+        "Nguyễn Thành Đạt",
+        "Phạm Thành Đạt",
+        "Phan Trung Hậu",
+        "Châu Gia Hưng",
+        "Lê Gia Hưng",
+        "Nguyễn Minh Khang",
+        "Lê Dương Gia Khánh",
+        "Lê Đăng Khoa",
+        "Lê Thị Linh",
+        "Võ Minh Luân",
+        "Huỳnh Thị Thu Ngân",
+        "Dương Thị Bảo Nhi",
+        "Nguyễn Thị Huế Nhi",
+        "Nguyễn Thị Yến Nhi",
+        "Trần Trọng Quí",
+        "Hồ Tô Hoàng Kim Quyên",
+        "Trần Thị Kim Quyên",
+        "Nguyễn Ngọc Như Quỳnh",
+        "Trần Thị Thúy Quýnh",
+        "Trần Văn Thanh",
+        "Dương Thị Kim Thảo",
+        "Võ Thị Huyền Thoại",
+        "Nguyễn Văn Thuận",
+        "Đơn Thị Kim Thùy",
+        "Hồ Thị Anh Thư",
+        "Nguyễn Thị Anh Thư",
+        "Nguyễn Trọng Thư",
+        "Huỳnh Thị Bảo Trân",
+        "Trần Thị Bảo Trân",
+        "Nguyễn Huỳnh Phú Trọng",
+        "Nguyễn Thanh Trúc",
+        "Nguyễn Thị Ngọc Trúc",
+        "Võ Minh Vương",
+        "Nguyễn Hồ Nhã Vy"
+    ],
+    "11A5": [
+        "Lê Thị Mỹ An",
+        "Trần Thị Thúy An",
+        "Lâm Thái Bảo",
+        "Phan Thị Bảo Châu",
+        "Dương Đặng Bảo Chi",
+        "Nguyễn Ngọc Chiếm",
+        "Huỳnh Hoàng Chiến",
+        "Nguyễn Thành Đạt",
+        "Lương Trần Bảo Giang",
+        "Lưu Nhật Huy",
+        "Trần Thái Huy",
+        "Hồ Thị Mộng Huỳnh",
+        "Lê Minh Hưng",
+        "Võ Trần Xuân Khánh",
+        "Nguyễn Thị Hồng Lụa",
+        "Đặng Quốc Minh",
+        "Nguyễn Thị Ngân",
+        "Tô Hiếu Nhân",
+        "Nguyễn Lê Quyễn Nhi",
+        "Lê Thanh Phong",
+        "Nguyễn Nhất Phong",
+        "Nguyễn Thị Lam Phương",
+        "Phạm Thị Mỹ Quyên",
+        "Trần Hữu Tài",
+        "Đặng Thanh Thảo",
+        "Hồ Thị Mai Thảo",
+        "Nguyễn Thị Thảo",
+        "Nguyễn Thị Phương Thảo",
+        "Nguyễn Thị Ngọc Thùy",
+        "Huỳnh Châu Tịnh",
+        "Đỗ Thị Thùy Trang",
+        "Cao Thị Quế Trân",
+        "Lê Thị Quế Trân",
+        "Trần Thị Kim Tuyến",
+        "Nguyễn Lê Thiên Tường",
+        "Nguyễn Thị Diệu Tường",
+        "Phạm Thị Cát Tường",
+        "Lê Vỹ Văn",
+        "Võ Thị Kiều Vi",
+        "Bùi Thảo Vy",
+        "Hứa Thị Tường Vy",
+        "Nguyễn Thị Như Ý",
+        "Trần Thị Mỹ Thu"
+    ],
+    "11A6": [
+        "Hồ Thị Kim Anh",
+        "Nguyễn Thị Ngọc Ánh",
+        "Hồ Thị Kim Chi",
+        "Nguyễn Thị Ngọc Diễm",
+        "Lê Thị Ngọc Diễu",
+        "Nguyễn Hoàng Ngọc Giang",
+        "Tống Nhật Hào",
+        "Mai Thiên Hạo",
+        "Nguyễn Thị Ngọc Hân",
+        "Dương Văn Học",
+        "Trần Gia Huy",
+        "Trần Anh Khoa",
+        "Huỳnh Hoàng Luân",
+        "Nguyễn Thị Tuyết Mai",
+        "Dương Phú Minh",
+        "Lê Thị Mỹ Ngân",
+        "Nguyễn Thị Thanh Ngân",
+        "Lê Khánh Ngọc",
+        "Trần Thị Bích Ngọc",
+        "Nguyễn Hồng Nhung",
+        "Lê Thị Thu Ninh",
+        "Phan Thị Mỹ Phiên",
+        "Lê Thanh Phụng",
+        "Nguyễn Phú Quý",
+        "Trương Ngọc Quỳnh",
+        "Nguyễn Thị Hồng Thắm",
+        "Nguyễn Chí Thiện",
+        "Thái Nguyễn Bảo Thông",
+        "Lê Thị Thu",
+        "Tô Thị Bích Thuỷ",
+        "Đỗ Bảo Thư",
+        "Hồ Thị Anh Thư",
+        "Nguyễn Trí Thức",
+        "Trình Thị Mỹ Tiên",
+        "Trần Văn Thái Toàn",
+        "Đặng Thị Ngọc Trân",
+        "Nguyễn Vương Tỷ",
+        "Phạm Văn Vũ",
+        "Phạm Thị Hảo Vy",
+        "Lê Thị Yến Xuân",
+        "Trần Thị Mỹ Xuyên",
+        "Nguyễn Thị Kim Xuyến",
+        "Võ Thị Kim Xuyến",
+        "Dương Thị Diễm My"
+    ],
+    "11A7": [
+        "Trương Phạm Khả Ái",
+        "Võ Thị Thúy An",
+        "Huỳnh Thị Lan Anh",
+        "Nguyễn Thị Huỳnh Anh",
+        "Phạm Thị Quế Anh",
+        "Trần Phương Dung",
+        "Thái Nguyễn Ngọc Duyên",
+        "Huỳnh Trần Minh Đăng",
+        "Phạm Thế Hiển",
+        "Nguyễn Bảo Xuân Hoa",
+        "Nguyễn Thị Cẩm Hường",
+        "Trần Thị Mỹ Kim",
+        "Nguyễn La Cát Lượng",
+        "Đoàn Võ Quan Minh",
+        "Nguyễn Huỳnh Bảo My",
+        "Trần Thị Ngọc Mỹ",
+        "Trần Nguyễn Hồng Ngọc",
+        "Nguyễn Minh Khôi Nguyên",
+        "Trương Trần Khả Nguyên",
+        "Lê Thị Huỳnh Như",
+        "Phạm Lê Ngọc Như",
+        "Nguyễn Hoàng Phúc",
+        "Phan Lê Phương Quân",
+        "Trương Văn Sang",
+        "Hồ Phan Duy Tân",
+        "Trần Ngọc Thi",
+        "Phạm Trường Thịnh",
+        "Bùi Nguyễn Thanh Thư",
+        "Lê Trung Tín",
+        "Võ Văn Tình",
+        "Ngô Thanh Toàn",
+        "Nguyễn Quốc Toản",
+        "Võ Thanh Trúc",
+        "Đinh Thị Ngọc Tú",
+        "Nguyễn Thị Cẩm Tú",
+        "Lê Trần Gia Tuệ",
+        "Trần Cát Tường",
+        "Phạm Thị Tường Vi",
+        "Lê Thị Thảo Vy",
+        "Nguyễn Phương Xuân Vy",
+        "Nguyễn Thị Tường Vy",
+        "Phạm Trần Thảo Vy",
+        "Phan Thị Tường Vy",
+        "Trần Thị Tường Vy",
+        "Trần Nguyễn Thanh Xuân",
+        "Dương Thị Kim Yến"
+    ],
+    "11A8": [
+        "Nguyễn Thị Kim Chi",
+        "Nguyễn Thị Xuân Diệu",
+        "Lý Thị Thuỳ Dương",
+        "Trần Thị Thùy Dương",
+        "Thi Tất Đạt",
+        "Bùi Ngọc Gia Hân",
+        "Lương Thị Ngọc Hân",
+        "Trương Thị Mỹ Hoa",
+        "Đinh Nhật Hoàng",
+        "Nguyễn Phi Hùng",
+        "Tăng Phương Huy",
+        "Võ Thanh Huy",
+        "Phạm Nguyễn Tuấn Hưng",
+        "Nguyễn Chí Khang",
+        "Lê Huy Kiệt",
+        "Lê Phúc Lâm",
+        "Trần Kiều Bách Linh",
+        "Đinh Nguyễn Trúc Mai",
+        "Nguyễn Thị Ngọc Mai",
+        "Võ Hồ Ngọc My",
+        "Nguyễn Bảo Nam",
+        "Lê Thị Kim Ngân",
+        "Nguyễn Thị Tuyết Nghi",
+        "Phan Thị Như Ý Ngọc",
+        "Trần Nhật Nguyễn",
+        "Nguyễn Ngọc Nhi",
+        "Lâm Hạo Nhiên",
+        "Nguyễn Quỳnh Như",
+        "Nguyễn Thị Phương Oanh",
+        "Hồ Thị Mỹ Phương",
+        "Dương Minh Quân",
+        "Cao Nguyễn Hà San",
+        "Trương Hoàng Sang",
+        "Đặng Kim Tha",
+        "Trần Thị Bé Thảo",
+        "Lê Thị Ngọc Thắm",
+        "Hồ Phan Tịnh Thiện",
+        "Lê Thái Huỳnh Thiện",
+        "Lê Xuân Thủy",
+        "Huỳnh Trinh Thư",
+        "Huỳnh Đức Tiến",
+        "Lê Hữu Tình",
+        "Nguyễn Ngọc Thanh Trúc",
+        "Trần Thị Tường Vy"
+    ],
+    "11A9": [
+        "Nguyễn Trịnh Phương Anh",
+        "Lê Cao Gia Bảo",
+        "Nguyễn Hữu Dư",
+        "Trần Thị Sơn Đào",
+        "Lê Phương Minh Đăng",
+        "Huỳnh Thị Mỹ Hạnh",
+        "La Nhựt Hào",
+        "Phan Văn Quốc Hào",
+        "Tô Quốc Huy",
+        "Đỗ Nguyễn Gia Hưng",
+        "Phạm Thị Ngọc Hương",
+        "Nguyễn Thanh Làng",
+        "Võ Thị Thùy Linh",
+        "Hồ Phước Lộc",
+        "Lê Phước Lộc",
+        "Nguyễn Phúc Lộc",
+        "Nguyễn Thị Cẩm Ly",
+        "Trịnh Huỳnh Bảo Nam",
+        "Trần Thị Kim Ngân",
+        "Huỳnh Hửu Nghị",
+        "Nguyễn Kim Ngọc",
+        "Nguyễn Thị Bích Ngọc",
+        "Võ Trọng Nhân",
+        "Huỳnh Thị Trúc Như",
+        "Lâm Thị Huỳnh Như",
+        "Nguyễn Hữu Phát",
+        "Nguyễn Văn Thiện Phúc",
+        "Nguyễn Thị Kim Phước",
+        "Võ Thị Phương Quyên",
+        "Hồ Phương Quỳnh",
+        "Phạm Phước Tài",
+        "Đặng Thanh Thảo",
+        "Nguyễn Trí Thiện",
+        "Đinh Khang Thịnh",
+        "Đỗ Minh Tiến",
+        "Trần Trung Tín",
+        "Văn Hoàng Tố",
+        "Lê Bùi Yến Trang",
+        "Huỳnh Thị Ngọc Trân",
+        "Lê Thị Quỳnh Trân",
+        "Trần Thanh Trúc",
+        "Phan Phước Tường",
+        "Lê Trường Vĩ",
+        "Lê Hoàng Tường Vy",
+        "Tạ Thị Tường Vy",
+        "Dương Ngọc Như Ý",
+        "Nguyễn Thị Ngọc Yến"
+    ],
+    "11A10": [
+        "Lê Tuấn Anh",
+        "Trần Văn Nhật Anh",
+        "Trương Quốc Anh",
+        "Trương Ngọc Ánh",
+        "Dương Xuân Bách",
+        "Nguyễn Lâm Huy Bách",
+        "Nguyễn Chí Bảo",
+        "Trần Yên Bình",
+        "Hồ Anh Duy",
+        "Huỳnh Hải Đăng",
+        "Nguyễn Thị Kim Đồng",
+        "Nguyễn Lâm Hậu",
+        "Nguyễn Thị Diệu Hiền",
+        "Đinh Gia Huy",
+        "Dương Chí Khang",
+        "Đoàn Vân Khánh",
+        "Trần Xuân Kiên",
+        "Trần Thị Thiên Kim",
+        "Trương Thị Thùy Lâm",
+        "Trình Thị Tuyết Linh",
+        "Ngô Thị Diễm My",
+        "Phạm Thị Kim Ngân",
+        "Phạm Chính Nghĩa",
+        "Phạm Thị Kim Ngọc",
+        "Hồ Thị Thảo Nguyên",
+        "Nguyễn Thiện Nhân",
+        "Lê Thành Nhật",
+        "Bùi Hoàng Ái Nhi",
+        "Hoàng Thị Khánh Nhi",
+        "Ngô Thị Yến Nhi",
+        "Võ Thành Nin",
+        "Nguyễn Thị Oanh",
+        "Lê Hoàng Phát",
+        "Nguyễn Trọng Phúc",
+        "Phạm Thị Kim Sang",
+        "Lê Hồng Thái",
+        "Dương Mai Thảo",
+        "Nguyễn Văn Thiệt",
+        "Phan Thị Thanh Thúy",
+        "Hồ Thị Kim Vàng",
+        "Nguyễn Thanh Vân",
+        "Võ Hạ Vy",
+        "Nguyễn Ngọc Yến",
+        "Bùi Hữu Duy"
+    ],
+    "11A11": [
+        "Lê Vũ An",
+        "Huỳnh Duy Anh",
+        "Thái Dương Khánh Băng",
+        "Đỗ Thị Ngọc Chi",
+        "Kiều Văn Dồ",
+        "Kiều Chí Đạt",
+        "Dương Rô Anh Đô",
+        "Nguyễn Thị Tuyết Hảo",
+        "Nguyễn Thị Thúy Hằng",
+        "Trần Dương Bảo Hân",
+        "Nguyễn Trọng Hiếu",
+        "Thái Trung Hiếu",
+        "Nguyễn Đình Khang",
+        "Quách Nguyễn Anh Khoa",
+        "Trịnh Nguyễn Khánh Ly",
+        "Dương Thị Xuân Mai",
+        "Trần Gia Mẫn",
+        "Trương Ngọc Minh",
+        "Lê Thị Thanh Ngân",
+        "Võ Văn Nghĩa",
+        "Trịnh Lâm Phương Nguyên",
+        "Nguyễn Thanh Nhã",
+        "Diệp Thị Đông Nhi",
+        "Nguyễn Thị Tuyết Như",
+        "Trần Thị Ngọc Như",
+        "Nguyễn Hoàng Phúc",
+        "Nguyễn Thị Kim Quyên",
+        "Dương Ngọc Thái",
+        "Ngô Quốc Thái",
+        "Lâm Phương Thảo",
+        "Trịnh Văn Hoài Thông",
+        "Trần Thị Cẩm Thu",
+        "Huỳnh Nhã Anh Thư",
+        "Nguyễn Thị Kim Thư",
+        "Nguyễn Thị Mỹ Tiên",
+        "Nguyễn Thị Ngọc Trâm",
+        "Văn Thị Bích Trâm",
+        "Nguyễn Huỳnh Trân",
+        "Tô Thị Tố Trinh",
+        "Bùi Thị Ngọc Tuyền",
+        "Bùi Lâm Nhã Uyên",
+        "Trần Kiều Thúy Vy",
+        "Lê Thành Như Ý",
+        "Nguyễn Thị Ngọc Yến",
+        "Phan Thị Kim Yến"
+    ],
+    "11A12": [
+        "Nguyễn Văn Thiện An",
+        "Trình Thị Thúy An",
+        "Ngô Kỳ Anh",
+        "Nguyễn Đức Anh",
+        "Nguyễn Kỳ Anh",
+        "Võ Lê Tuấn Anh",
+        "Hồ Hồng Ánh",
+        "Võ Văn Bảo Bảo",
+        "Lục Khánh Băng",
+        "Lê Thái Ngọc Châu",
+        "Mai Nguyễn Kim Chi",
+        "Dương Kim Cương",
+        "Phan Thị Trúc Duy",
+        "Võ Dương Kiều Duyên",
+        "Đinh Thị Thùy Dương",
+        "Dương Tiến Đạt",
+        "Phạm Tiến Đạt",
+        "Võ Thị Hồng Gấm",
+        "Lê Minh Hải",
+        "Dương Gia Hân",
+        "Nguyễn Ngọc Hân",
+        "Nguyễn Huy",
+        "Lê Tuấn Huỳnh",
+        "Huỳnh Ngọc Gia Khang",
+        "Nguyễn Văn Thiện Khang",
+        "Thái Đăng Khánh",
+        "Trần Nguyễn Hoàng Lam",
+        "Trịnh Hứa Song Lâm",
+        "Nguyễn Thanh Lộc",
+        "Võ Thị Quỳnh Mai",
+        "Đào Bảo Minh",
+        "Nguyễn Văn Mỹ",
+        "Huỳnh Lê Bảo Ngọc",
+        "Nguyễn Yến Ngọc",
+        "Phạm Thị Ngọc Nhã",
+        "Võ Huỳnh Thiên Nhi",
+        "Phan Thị Ngọc Như",
+        "Châu Đức Phát",
+        "Nguyễn Thành Phi",
+        "Trần Bảo Thi",
+        "Lê Phạm Trường Thịnh",
+        "Lâm Thị Hồng Thúy",
+        "Phạm Thị Bảo Trâm",
+        "Nguyễn Lê Huyền Trân",
+        "Trương Thị Quế Trân",
+        "Nguyễn Tường Vy",
+        "Võ Thị Bảo Xuyến"
+    ],
+    "11A13": [
+        "Dương Thị Quế Anh",
+        "Trần Thị Lan Anh",
+        "Phạm Khánh Băng",
+        "Nguyễn Quốc Cường",
+        "Hồ Duy Đăng",
+        "Huỳnh Hải Đăng",
+        "Lê Phú Đông",
+        "Nguyễn Đặng Tuyết Giang",
+        "Nguyễn Văn Hây",
+        "Trần Trọng Hiếu",
+        "Trần Trung Hiếu",
+        "Dương Đình Hoan",
+        "Nguyễn Duy Khánh",
+        "Trần Ngọc Khoa",
+        "Lâm Huỳnh Bảo Lộc",
+        "Nguyễn Thành Lộc",
+        "Trần Bảo Nam",
+        "Trần Văn Nam",
+        "Châu Trọng Nghĩa",
+        "Nguyễn Ngọc Nghĩa",
+        "Võ Thị Bé Ngoan",
+        "Đỗ Thị Huệ Ngọc",
+        "Trần Hoàng Kim Nguyên",
+        "Nguyễn Thị Hồng Nhung",
+        "Dương Lê Huỳnh Như",
+        "Nguyễn Thị Mỹ Nương",
+        "Cao Thị Kiều Oanh",
+        "Nguyễn Lê Thành Phát",
+        "Trần Tấn Phát",
+        "Nguyễn Thanh Phong",
+        "Nguyễn Minh Quân",
+        "Đỗ Thị Quyên",
+        "Lâm Hồng Sáng",
+        "Trần Thị Kim Thoa",
+        "Ôn Thị Anh Thư",
+        "Nguyễn Văn Toàn",
+        "Kiều Huyền Trân",
+        "Trần Thị Tố Trinh",
+        "Nguyễn Văn Trọng",
+        "Nguyễn Mai Kim Tuyền",
+        "Nguyễn Lê Như Ý",
+        "Nguyễn Thị Hồng Yến",
+        "Phạm Thị Nhã Yến"
+    ],
+    "11A14": [
+        "Dương Thị Trâm Anh",
+        "Lê Hoàng Anh",
+        "Nguyễn Gia Bảo",
+        "Nguyễn Thị Ngọc Dung",
+        "Trần Tiến Đạt",
+        "Trần Thanh Hóa",
+        "Trần Văn Khánh",
+        "Phạm Đăng Khoa",
+        "Dương Tuấn Kiệt",
+        "Nguyễn Tuấn Kiệt",
+        "Trần Thị Thúy Kiều",
+        "Võ Thị Ngọc Lam",
+        "Nguyễn Thị Kim Mỹ",
+        "Huỳnh Duy Nam",
+        "Phạm Thị Ngọc Ngà",
+        "Võ Ngọc Ngoan",
+        "Nguyễn Thị Tiểu Bích Ngọc",
+        "Phạm Thị Kim Ngọc",
+        "Võ Dương Ngọc Nguyên",
+        "Lê Nguyễn",
+        "Lê Thế Nguyễn",
+        "Phan Thành Nhân",
+        "Trần Thị Yến Nhi",
+        "Nguyễn Thị Huỳnh Như",
+        "Trương Thị Huỳnh Như",
+        "Nguyễn Thị Tú Quyên",
+        "Hồ Phú Tân",
+        "Nguyễn Chí Thanh",
+        "Huỳnh Hữu Thành",
+        "Trần Hoàng Thạnh",
+        "Nguyễn Thị Thắm",
+        "Nguyễn Phước Thịnh",
+        "Nguyễn Gia Thuyết",
+        "Đỗ Thị Minh Thư",
+        "Nguyễn Bảo Tín",
+        "Phạm Văn Nhựt Tín",
+        "Cừu Lưu Trí Toàn",
+        "Phan Trần Minh Triết",
+        "Nguyễn Thị Kiều Trinh",
+        "Trần Hữu Trọng",
+        "Đặng Hoàng Cẩm Tú",
+        "Nguyễn Thị Tường Vi",
+        "Lưu Thiên Vĩnh",
+        "Nguyễn Võ Như Ý",
+        "Phạm Thị Như Ý",
+        "Nguyễn Ngọc Gia Huy",
+        "Nguyễn Thái Tài"
+    ],
+    "11A15": [
+        "Ro Phi Ah",
+        "Nguyễn Hoàng Anh",
+        "Nguyễn Trần Lan Anh",
+        "Trần Tú Anh",
+        "Phạm Công Danh",
+        "Trần Khả Doanh",
+        "Trần Hoàng Dự",
+        "Trần Thị Trang Đài",
+        "Trần Tấn Đạt",
+        "Trần Vũ Trọng Hiếu",
+        "Trương Thị Minh Hồng",
+        "Đặng Thị Diễm Huỳnh",
+        "Phan Thị Mỹ Huỳnh",
+        "Nguyễn Văn Kha",
+        "Võ Duy Khang",
+        "Phạm Văn Khánh",
+        "Trần Trung Kiên",
+        "Phạm Tuấn Kiệt",
+        "Nguyễn Thị Thiên Kim",
+        "Trịnh Minh Kỳ",
+        "Nguyễn Thị Trúc Loan",
+        "Dương Thị Thanh Mai",
+        "Nguyễn Quốc Minh",
+        "Châu Thị Diễm My",
+        "Nguyễn Phúc Nể",
+        "Phạm Nguyễn Bích Ngân",
+        "Lê Quang Nghĩa",
+        "Võ Thị Hoàng Ngọc",
+        "Nguyễn Thị Kim Nguyên",
+        "Nguyễn Thị Nhanh",
+        "Trần Huỳnh Như",
+        "Võ Thị Bảo Như",
+        "Lê Thiên Phú",
+        "Trần Minh Quang",
+        "Đinh Nguyễn Đan Thanh",
+        "Phan Văn Bảo Thiên",
+        "Nguyễn Minh Tiến",
+        "Mai Chí Tình",
+        "Nguyễn Thị Diễm Trinh",
+        "Nguyễn Thanh Tú",
+        "Ngô Nguyễn Tường Vi",
+        "Trần Nguyễn Yến Vi",
+        "Thái Hoàng Vinh",
+        "Trần Thị Tường Vy",
+        "Nguyễn Ngọc Phi Yến",
+        "Nguyễn Thị Ngọc Yến"
+    ],
+    "12A1": [
+        "Dương Văn Bảo",
+        "Lý Văn Có",
+        "Thái Hữu Dược",
+        "Phạm Huỳnh Thuỳ Dương",
+        "Hồ Thị Cẩm Đào",
+        "Hồ Tấn Đạt",
+        "Lê Thị Ngọc Điệp",
+        "Trần Văn Hải",
+        "Nguyễn Quốc Hào",
+        "Trần Thị Diễm Hằng",
+        "Phạm Minh Hùng",
+        "Đỗ Phạm Chấn Hưng",
+        "Châu Hồng Khang",
+        "Nguyễn Minh Khang",
+        "Nguyễn Đức Kiên",
+        "Đỗ Huy Long",
+        "Dương Văn Luân",
+        "Nguyễn Trúc Ly",
+        "Trịnh Thị Cẩm Ly",
+        "Lê Bảo Thiên Lý",
+        "Nguyễn Thị Trà My",
+        "Nguyễn Ngọc Ngoan",
+        "Võ Thị Ngọc Nguyên",
+        "Dương Thị Yến Nhi",
+        "Nguyễn Vạn Phát",
+        "Lê Ngô Như Quỳnh",
+        "Nguyễn Thị Như Quỳnh",
+        "Trần Văn Chí Tân",
+        "Nguyễn Đình Tây",
+        "Nguyễn Minh Thành",
+        "Nguyễn Thị Thanh Thảo",
+        "Lê Thanh Thiện",
+        "Dương Gia Thịnh",
+        "Lý Thiện Thông",
+        "Võ Thị Quỳnh Thư",
+        "Đặng Thị Bích Tiên",
+        "Lê Thị Thảo Tiên",
+        "Huỳnh Thị Thanh Trúc",
+        "Nguyễn Thị Cẩm Tú",
+        "Đặng Nguyễn Thảo Vy",
+        "Võ Kiều Quyển Vy",
+        "Võ Phạm Tường Vy"
+    ],
+    "12A2": [
+        "Lê Thừa Ân",
+        "Nguyễn Ngô Khánh Băng",
+        "Nguyễn Thị Hồng Dung",
+        "Tống Thanh Duy",
+        "Trần Thị Mỹ Duyên",
+        "Nguyễn Thị Bé Hằng",
+        "Nguyễn Thị Ngọc Hân",
+        "Huỳnh Lê Thái Hùng",
+        "Nguyễn Văn Huy",
+        "Võ Hoàng Trung Kiên",
+        "Trần Quang Lê",
+        "Huỳnh Thanh Lịch",
+        "Châu Thị Yến Linh",
+        "Kiều Khánh Linh",
+        "Dương Tấn Lực",
+        "Lâm Thị Chúc Ly",
+        "Hồ Thị Tuyết Mai",
+        "Nguyễn Thị Mạnh",
+        "Lê Quốc Minh",
+        "Lầu Bảo Nam",
+        "Bùi Thị Kim Ngân",
+        "Dương Hồ Thị Tuyết Ngân",
+        "Nguyễn Thị Phương Ngân",
+        "Nguyễn Châu Bảo Ngọc",
+        "La Thành Nhân",
+        "Nguyễn Phạm Thành Nhật",
+        "Lê Trọng Phúc",
+        "Hồ Thị Mai Phương",
+        "Nguyễn Hoàng Phương",
+        "Nguyễn Thành Quy",
+        "Tăng Võ Diễm Quỳnh",
+        "Nguyễn Dương Thanh Tâm",
+        "Nguyễn Công Trường Thành",
+        "Nguyễn Đức Thắng",
+        "Huỳnh Quốc Thịnh",
+        "Huỳnh Thông",
+        "Mai Thị Minh Thư",
+        "Nguyễn Thị Bích Trâm",
+        "Nguyễn Thị Huế Trân",
+        "Nguyễn Thị Trúc",
+        "Phạm Chí Tường",
+        "Phan Thị Uyên",
+        "Võ Thị Ánh Xuân",
+        "Huỳnh Gia Bảo"
+    ],
+    "12A3": [
+        "Đỗ Lê Như Ái",
+        "Trần Thị Thiện An",
+        "Dương Huỳnh Thùy Anh",
+        "Hà Thị Mỹ Anh",
+        "Trung Lan Anh",
+        "Nguyễn Thị Thảo Chăm",
+        "Đào Khánh Duy",
+        "Nguyễn Văn Khánh Duy",
+        "Phan Thị Huỳnh Hoa",
+        "Hồ Thị Như Huỳnh",
+        "Kiều Trọng Hữu",
+        "Huỳnh Trung Kiên",
+        "Nguyễn Thị Thanh Lan",
+        "Dương Thành Lương",
+        "Bùi Thị Mai",
+        "Hồ Hải Minh",
+        "Lê Thị Trà My",
+        "Trương Thị Trà My",
+        "Dương Thị Hoàng Mỹ",
+        "Lê Hiếu Nhân",
+        "Dương Thị Quỳnh Như",
+        "Lâm Minh Nhựt",
+        "Kiều Ngọc Nương",
+        "Phạm Diễm Pha",
+        "Tô Thanh Phong",
+        "Đinh Văn Phúc",
+        "Nguyễn Thị Cẩm Phương",
+        "Lý Thị Mỹ Quyên",
+        "Dương Thị Ngân Quỳnh",
+        "Võ Văn Song",
+        "Nguyễn Thị Kim Thạnh",
+        "Nguyễn Hoàng Hữu Thắng",
+        "Lê Thị Kim Thoa",
+        "Nguyễn Thị Mỹ Thường",
+        "Võ Thị Mỹ Tiên",
+        "Trần Hữu Tĩnh",
+        "Phạm Thị Bích Trâm",
+        "Võ Thị Huyền Trân",
+        "Nguyễn Trần Cát Tường",
+        "Cừu Thị Tường Vi",
+        "Châu Thị Ái Vy",
+        "Hồ Yến Vy",
+        "Lê Thị Kim Xuyến",
+        "Hồ Ngọc Như Ý",
+        "Nguyễn Thị Như Ý",
+        "Lê Kim Yến"
+    ],
+    "12A4": [
+        "Lê Thái Anh",
+        "Đào Quốc Bảo",
+        "Tống Trần Chí Bảo",
+        "Nguyễn Kim Khánh Băng",
+        "Lê Thị Kim Chi",
+        "Pha Rin Đa",
+        "Nguyễn Phạm Thành Đạt",
+        "Nguyễn Tấn Đức",
+        "Cao Thị Huỳnh Giao",
+        "Nguyễn Thị Ngọc Giàu",
+        "Nguyễn Thị Kim Huệ",
+        "Trương Duy Khang",
+        "Văn Duy Khang",
+        "Trần Hoàng Nhã Khanh",
+        "Trần Trung Kiên",
+        "Lê Tuấn Kiệt",
+        "Phạm Thị Thúy Kiều",
+        "Nguyễn Thị Tuyết Như",
+        "Phạm Thị Huỳnh Như",
+        "Trần Thị Huỳnh Như",
+        "Phạm Thị Hoàng Oanh",
+        "Nguyễn Anh Pháp",
+        "Nguyễn Văn Minh Pháp",
+        "Phạm Nguyễn Nhật Phát",
+        "Phan Hoàng Phúc",
+        "Lê Nguyên Phương",
+        "Phan Thị Bích Phượng",
+        "Dương Thị Mỹ Quyên",
+        "Trần Diễm Quỳnh",
+        "Nguyễn Hoài Thanh",
+        "Trần Chí Thiện",
+        "Dương Thị Kim Thoa",
+        "Huỳnh Thị Ngọc Tiên",
+        "Lương Thị Ngọc Trâm",
+        "Nguyễn Ngọc Bảo Trân",
+        "Trịnh Bảo Trân",
+        "Lâm Thị Tú Trinh",
+        "Nguyễn Thị Cẩm Tú",
+        "Trần Dương Thị Cẩm Tú",
+        "Lê Nguyễn Phương Tường",
+        "Ngô Uyên Uyên",
+        "Nguyễn Phước Vinh",
+        "Nguyễn Huỳnh Trúc Vy",
+        "Dương Thị Kim Xuân",
+        "Hồ Thị Kim Yến",
+        "Phan Thị Kim Yến"
+    ],
+    "12A5": [
+        "Huỳnh Thị Phương Anh",
+        "Nguyễn Thị Tuyết Anh",
+        "Nguyễn Lê Thái Bảo",
+        "Nguyễn Y Bình",
+        "Trần Thị Bích Châu",
+        "Nguyễn Đỗ Tiến Đạt",
+        "Nguyễn Tấn Đạt",
+        "Võ Tuấn Đạt",
+        "Dương Hoàng Khánh Đăng",
+        "Võ Minh Đăng",
+        "Ngô Gia Hân",
+        "Nguyễn Ngọc Hân",
+        "Huỳnh Quốc Huy",
+        "Nguyễn Thị Ngọc Huỳnh",
+        "Trần Thị Thúy Huỳnh",
+        "Trần Văn Kha",
+        "Văn Bảo Khang",
+        "Nguyễn Quốc Khánh",
+        "Phạm Duy Khánh",
+        "Nguyễn Đăng Khoa",
+        "Nguyễn Thị Khỏe",
+        "Phạm Minh Khôi",
+        "Trương Thị Yến Ly",
+        "Nguyễn Văn Mến",
+        "Đặng Thị Kiều My",
+        "Trần Thị Ngà",
+        "Trương Thị Kim Ngân",
+        "Nguyễn Đại Nghĩa",
+        "Nguyễn Tuấn Nghĩa",
+        "Phan Kim Ngoan",
+        "Trần Ánh Ngọc",
+        "Trần Thị Bảo Ngọc",
+        "Trần Thị Kim Nguyên",
+        "Trần Thị Thảo Nguyên",
+        "Trần Thị Thảo Nguyên",
+        "Nguyễn Huỳnh Hoàng Nhân",
+        "Trương Thị Cẩm Nhi",
+        "Cao Thị Nhiên",
+        "Nguyễn Thị Trúc Phương",
+        "Nhan Kim Trang",
+        "Nguyễn Thị Như Trúc",
+        "Hồ Huỳnh Lan Tường",
+        "Lê Thị Các Tường",
+        "Phạm Thị Thanh Xuân"
+    ],
+    "12A6": [
+        "Nguyễn Hải An",
+        "Nguyễn Thị Kim Anh",
+        "Trần Thị Tuyết Anh",
+        "Kiều Thị Mỹ Châu",
+        "Trần Thị Hoàng Dung",
+        "Dương Thanh Duy",
+        "Huỳnh Ngọc Dư",
+        "Trần Chí Hải",
+        "Nguyễn Thị Huỳnh Hương",
+        "Võ Sông Hương",
+        "Võ Hoàng Kha",
+        "Dương Đỗ Thiên Kim",
+        "Huỳnh Trương Tường Lam",
+        "Nguyễn Thu Lam",
+        "Hồ Nguyễn Ái Linh",
+        "Bu Sa Mách",
+        "Lê Quốc Minh",
+        "Trần Nhựt Minh",
+        "Huỳnh Thị Uyển Ngọc",
+        "Nguyễn Như Ngọc",
+        "Nguyễn Thiện Nhân",
+        "Phan Thị Ngọc Nhi",
+        "Cao Thị Huỳnh Như",
+        "Nguyễn Thị Quỳnh Như",
+        "Nguyễn Lương Diễm Phương",
+        "Nguyễn Thị Bảo Quyên",
+        "Trần Quốc Thắng",
+        "Ngô Anh Thư",
+        "Võ Anh Thư",
+        "Võ Thị Mỹ Tiên",
+        "Võ Kiều Bích Trâm",
+        "Phan Thị Ngọc Trân",
+        "Trần Lê Huyền Trân",
+        "Trần Thị Huyền Trân",
+        "Phạm Thị Phương Trinh",
+        "Lâm Thanh Tú",
+        "Mai Khả Vy",
+        "Ngô Kiều Vy",
+        "Nguyễn Huỳnh Tường Vy",
+        "Nguyễn Lưu Chí Vỹ",
+        "Nguyễn Thị Kim Xuyến",
+        "Nguyễn Thị Như Ý",
+        "Trương Thị Ngọc Ý",
+        "Ngô Phước Yên",
+        "Trương Thị Kim Yến"
+    ],
+    "12A7": [
+        "Nguyễn Thị Thúy An",
+        "Nguyễn Kiều Huỳnh Anh",
+        "Nguyễn Phạm Thế Anh",
+        "Huỳnh Gia Bảo",
+        "Lê Khánh Duy",
+        "Phan Hữu Duy",
+        "Nguyễn Phương Đài",
+        "Nguyễn Triều An Đông",
+        "Huỳnh Lâm Phú Đức",
+        "Nguyễn Trọng Đức",
+        "Dương Hoàng Huy",
+        "Trần Thị Mỹ Huyền",
+        "Võ Nguyễn Kim Hương",
+        "Lê Huỳnh Khang",
+        "Dương Lê Duy Khánh",
+        "Nguyễn Ngọc Phúc Khánh",
+        "Thái Dương Đăng Khoa",
+        "Trần Đăng Khoa",
+        "Nguyễn Huỳnh Đăng Khôi",
+        "Võ Thị Mỹ Kim",
+        "Dương Thành Long",
+        "Ngô Trà My",
+        "Huỳnh Phương Nam",
+        "Đỗ Thị Thanh Ngân",
+        "Đinh Đoàn Bảo Ngọc",
+        "Lê Thái Trọng Nguyên",
+        "Lê Thị Yến Nhi",
+        "Lương Kiều Nhi",
+        "Nguyễn Phan Cẩm Nhung",
+        "Nguyễn Thành Phố",
+        "Nguyễn Ngọc Tố Phương",
+        "Trần Thị Trúc Phương",
+        "Lê Trần Thảo Quyên",
+        "Huỳnh Thị Như Quỳnh",
+        "Dương Duy Tân",
+        "Huỳnh Dương Mai Thảo",
+        "Huỳnh Thị Thu Thảo",
+        "Võ Trần Gia Thế",
+        "Nguyễn Đức Thiện",
+        "Lê Văn Toàn",
+        "Cao Thị Huyền Trân",
+        "Võ Thị Huyền Trân",
+        "Phan Thị Thúy Vi",
+        "Đỗ Nguyễn Tường Vy",
+        "Nguyễn Thị Yến Vy",
+        "Đàm Thị Kim Xuyến",
+        "Nguyễn Ngọc Như Ý",
+        "Dương Hồng Hải Yến"
+    ],
+    "12A8": [
+        "Lương Gia Bảo",
+        "Trương Thiên Bảo",
+        "Lê Trần Khánh Băng",
+        "Võ Công Danh",
+        "Trần Thị Mỹ Duyên",
+        "Võ Nguyễn Khánh Đan",
+        "Lý Văn Đạt",
+        "Nguyễn Minh Đạt",
+        "Nguyễn Duy Đông",
+        "Ngô Tấn Đức",
+        "Nguyễn Thị Kim Hà",
+        "Trần Thanh Hùng",
+        "Nguyễn Văn Huỳnh",
+        "Nguyễn Minh Khánh",
+        "Trần Đăng Khoa",
+        "Lê Gia Lễ",
+        "Kiều Thị Tuyết Mai",
+        "Dương Nguyễn Diễm Mi",
+        "Ngô Công Minh",
+        "Nguyễn Thị Tuyết Minh",
+        "Đỗ Nhật Nam",
+        "Hồ Thị Nguyễn Ngân",
+        "Ngô Thị Tuyết Ngân",
+        "Trần Thúy Ngân",
+        "Hồ Minh Nghĩa",
+        "Nguyễn Ánh Ngọc",
+        "Lê Khoa Nguyên",
+        "Hà Huỳnh Ngọc Nhi",
+        "Thiệu Thiện Phúc",
+        "Lê Nguyễn Kiều Phương",
+        "Lê Công Tạo",
+        "Phạm Nguyễn Việt Thắng",
+        "Dương Nguyễn Quốc Thịnh",
+        "Dương Linh Thoại",
+        "Hồ Nguyễn Anh Thư",
+        "Phạm Hoàng Minh Thư",
+        "Phạm Minh Thư",
+        "Võ Hồng Anh Thư",
+        "Nguyễn Anh Thy",
+        "Dương Thị Yến Trang",
+        "Nguyễn Ngọc Thảo Trang",
+        "Tạ Tuyết Trinh",
+        "Dương Thị Hồng Tuyến",
+        "Lương Nguyễn Tường Vi",
+        "Đặng Ngọc Phương Vy",
+        "Nguyễn Hồ Như Ý"
+    ],
+    "12A9": [
+        "Lê Khả Ái",
+        "Lâm Quốc Bảo",
+        "Lê Thị Ngọc Châu",
+        "Huỳnh Công Danh",
+        "Châu Hoàng Khánh Duy",
+        "Trịnh Đức Duy",
+        "Trịnh Linh Đa",
+        "Bùi Lê Tấn Đạt",
+        "Cao Thành Đạt",
+        "Phạm Minh Đăng",
+        "Lê Thị Mai Đình",
+        "Phạm Văn Huy",
+        "Nguyễn Như Huỳnh",
+        "Phạm Chí Khả",
+        "Hà Thanh Khang",
+        "Trần Vĩ Khang",
+        "Võ Nhật Khánh",
+        "Nguyễn Thị Yến Khoa",
+        "Nguyễn Thị Yến Liên",
+        "Trần Thị Mỹ Liên",
+        "Phan Ngọc Ánh Minh",
+        "Võ Thị Khánh Ngọc",
+        "Cao Thị Thanh Nhàn",
+        "Bùi Huỳnh Bảo Như",
+        "Phạm Nguyễn Hồng Quân",
+        "Nguyễn Thị Như Quỳnh",
+        "Phan Nguyễn Sang Sang",
+        "Trần Lý Khánh Tâm",
+        "Dương Chí Thành",
+        "Phạm Nguyễn Hồng Thắm",
+        "Nguyễn Trần Phú Thịnh",
+        "Lâm Thị Minh Thư",
+        "Ngô Anh Thư",
+        "Đinh Phước Toàn",
+        "Huỳnh Trần Bảo Trân",
+        "Trần Thị Mỹ Trinh",
+        "Nguyễn Phú Trọng",
+        "Trần Minh Viên",
+        "Phạm Công Vinh",
+        "Phạm Quốc Vĩnh"
+    ],
+    "12A10": [
+        "Trần Hoàng Anh",
+        "Trần Văn Bô Bi",
+        "Bùi Hồng Chương",
+        "Nguyễn Võ Thành Danh",
+        "Dương Tiến Đạt",
+        "Nguyễn Minh Đăng",
+        "Trần Thanh Hà",
+        "Lý Gia Hân",
+        "Nguyễn Hoàng",
+        "Lý Quốc Khánh",
+        "Phù Tuấn Kiệt",
+        "Nguyễn Thị Ngọc Lan",
+        "Nguyễn Thị Thùy Lâm",
+        "Nguyễn Thị Kim Linh",
+        "Dương Bách Lộc",
+        "Nguyễn Nhật Minh",
+        "Phan Thị Bích Ngân",
+        "Trần Ngọc Thanh Nhã",
+        "Lê Chí Nhân",
+        "Cao Thị Ý Nhi",
+        "Trịnh Thị Đông Nhi",
+        "Thái Minh Phát",
+        "Nguyễn Phú Quí",
+        "Nguyễn Phương Quyên",
+        "Lê Thành Tài",
+        "Lê Hoàng Tân",
+        "Ngụy Phan Minh Thái",
+        "Trần Quốc Thắng",
+        "Lê Thị Bảo Thi",
+        "Trần Kim Thuận",
+        "Dương Huỳnh Anh Thư",
+        "Nguyễn Tô Ngọc Bảo Trâm",
+        "Phạm Thị Phương Trâm",
+        "Nguyễn Thị Huyền Trân",
+        "Lê Thị Ngọc Trinh",
+        "Nguyễn Minh Tỷ",
+        "Kiều Vi",
+        "Nguyễn Thị Triều Vi",
+        "Lê Thị Tường Vy",
+        "Võ Lê Khánh Vy",
+        "Trần Thị Bảo Yến"
+    ],
+    "12A11": [
+        "Nguyễn Ngọc Hiếu An",
+        "Huỳnh Thái Bảo",
+        "Phạm Hoàng Bửu",
+        "Dương Ngọc Châu",
+        "Trần Huy Chương",
+        "Nguyễn Thị Thu Cúc",
+        "Trần Tấn Dư",
+        "Lê Thị Thùy Dương",
+        "Đặng Văn Huy Em",
+        "Hồ Thị Ngọc Gấm",
+        "Nguyễn Sơn Hào",
+        "Nguyễn Phương Hoàng",
+        "Võ Tấn Khá",
+        "Ngô Quốc Kiệt",
+        "Trần Nguyễn Anh Kiệt",
+        "Nguyễn Tri Phương Lâm",
+        "Võ Văn Hoài Linh",
+        "Trần Đỗ Minh Luân",
+        "Trần Thái Gia Luân",
+        "Trần Nguyễn Minh Mẩn",
+        "Đặng Thị Huỳnh Ngân",
+        "Võ Thị Thúy Ngân",
+        "Nguyễn Ngọc Phương Nghi",
+        "Trương Hoàng Phúc Nguyên",
+        "Phạm Thị Ý Nhi",
+        "Nguyễn Thị Ngọc Nhiên",
+        "Nguyễn Thị Huỳnh Như",
+        "Nguyễn Thị Trúc Phương",
+        "Nguyễn Minh Quân",
+        "Phan Hồng Quân",
+        "Võ Ngọc Thanh Thư",
+        "Nguyễn Lê Ngọc Tiên",
+        "Trần Hữu Tiến",
+        "Phan Hồ Bảo Trâm",
+        "Lê Thị Huỳnh Trân",
+        "Nguyễn Thị Bảo Trân",
+        "Nguyễn Thị Kim Trúc",
+        "Dương Gia Tuệ",
+        "Nguyễn Thị Thanh Tuyền",
+        "Trần Hoàng Vũ",
+        "Nguyễn Ái Vy",
+        "Nguyễn Ngọc Thảo Vy",
+        "Lê Phạm Ngọc Xuân"
+    ],
+    "12A12": [
+        "Phạm Kỳ Anh",
+        "Võ Phan Tường Ân",
+        "Nguyễn Chí Bằng",
+        "Lê Bảo Duy",
+        "Võ Nhứt Duy",
+        "Võ Minh Đức",
+        "Nguyễn Đắc Thiên Huy",
+        "Trần Thị Như Huỳnh",
+        "Trương Phúc Khang",
+        "Trương Văn Khang",
+        "Nguyễn Trung Kiên",
+        "Đặng Thanh Lam",
+        "Khổng Gia Linh",
+        "Bùi Thị Thu Ngân",
+        "Nguyễn Thị Bé Ngoan",
+        "Huỳnh Uyển Như",
+        "Võ Văn Phấy",
+        "Trần Thị Bảo Quí",
+        "Thái Trương Thúy Quyên",
+        "Ngô Nguyễn Như Quỳnh",
+        "Ngô Hoàng Minh Tâm",
+        "Phan Quốc Thái",
+        "Hà Trần Thanh Thảo",
+        "Lê Anh Thảo",
+        "Trần Thị Thu Thảo",
+        "Lê Hoàng Minh Thư",
+        "Dương Thị Thùy Trang",
+        "Nguyễn Quốc Trung",
+        "Trịnh Quốc Trung",
+        "Nguyễn Nhật Tú",
+        "Trần Thị Cẫm Tuyên",
+        "Võ Thị Phương Tường",
+        "Văn Thị Phương Uyên",
+        "Bùi Quốc Việt",
+        "Trương Quang Vinh",
+        "Đoàn Thị Tường Vy",
+        "Nguyễn Thị Phương Vy",
+        "Võ Ngọc Phương Vy",
+        "Đoàn Triều Vỹ",
+        "Nguyễn Chí Vỹ",
+        "Nguyễn Thị Như Ý",
+        "Phạm Thị Ngọc Yến"
+    ],
+    "12A13": [
+        "Dương Võ Tòng Anh",
+        "Lê Dương Đức Anh",
+        "Nguyễn Xuân Bách",
+        "Phạm Nguyễn Hải Băng",
+        "Nguyễn Quốc Đại",
+        "Nguyễn Huỳnh Hải Đăng",
+        "Nguyễn Tiến Đông",
+        "Hà Vũ Trí Đức",
+        "Lê Dương Đức Em",
+        "Trần Phúc Hậu",
+        "Trần Thị Như Huỳnh",
+        "Võ Nguyên Hưng",
+        "Dương Trí Khang",
+        "Nguyễn Chí Khang",
+        "Ngô Phan Trung Kiên",
+        "Nguyễn Huỳnh Lê",
+        "Lê Thùy Linh",
+        "Nguyễn Thị Yến Linh",
+        "Trương Đinh Bảo Minh",
+        "Lê Đại Nghĩa",
+        "Bùi Thị Bích Ngọc",
+        "Nguyễn Thị Như Ngọc",
+        "Trần Cao Minh Ngọc",
+        "Phạm Thị Ngọc Như",
+        "Mã Tấn Phát",
+        "Nguyễn Vĩnh Phú",
+        "Lý Minh Quân",
+        "Nguyễn Ngọc Tài",
+        "Phan Trần Lâm Thái",
+        "Lê Tấn Thành",
+        "Ngô Bùi Thanh Thảo",
+        "Phạm Thị Thu Thảo",
+        "Trần Văn Thảo",
+        "Trần Quốc Thắng",
+        "Nguyễn Thị Kim Thoa",
+        "Huỳnh Thị Anh Thư",
+        "Nguyễn Ngọc Thư",
+        "Nguyễn Thị Cẩm Tiên",
+        "Lê Quốc Tiến",
+        "Huỳnh Nguyễn Bảo Trân",
+        "Nguyễn Phan Bảo Trân",
+        "Phạm Hoàng Cát Tường",
+        "Võ Thanh Vân",
+        "Lê Huỳnh Anh Vũ"
+    ],
+    "12A14": [
+        "Lý Lan Anh",
+        "Lê Khắc Bình",
+        "Hồ Minh Duy",
+        "Dương Văn Đức",
+        "Lê Quốc Hào",
+        "Dương Khả Hân",
+        "Trần Nguyễn Minh Hiếu",
+        "Kiều Thị Kim Huyền",
+        "Châu Thuận Hưng",
+        "Nguyễn Nhựt Khánh",
+        "Lê Đinh Đăng Khoa",
+        "Phạm Tuấn Khôi",
+        "Nguyễn Trung Kiên",
+        "Trần Ngọc Thanh Lam",
+        "Văn Thị Kim Linh",
+        "Lê Trần Tuyết Ngân",
+        "Phan Thị Huỳnh Như",
+        "Võ Tấn Phong",
+        "Phan Hoàng Quân",
+        "Bùi Qúi Sửu",
+        "Nguyễn Chí Thanh",
+        "Phạm Dương Thanh",
+        "Phạm Võ Mai Thảo",
+        "Lê Thị Mai Thi",
+        "Lê Văn Thi",
+        "Nguyễn Thị Đoan Thi",
+        "Lê Bảo Thy",
+        "Trần Bảo Thy",
+        "Trần Thị Mỹ Tiên",
+        "Trần Thị Mỹ Tiên",
+        "Dương Minh Tiến",
+        "Nguyễn Quốc Tiến",
+        "Trần Trọng Tình",
+        "Đỗ Thị Kiều Trang",
+        "Phạm Hữu Trạng",
+        "Trần Ngọc Bảo Trâm",
+        "Trịnh Ngọc Trâm",
+        "Dương Thạnh Trị",
+        "Nguyễn Hoàng Ưng",
+        "Trần Đình Văn",
+        "Dương Thị Thúy Vi",
+        "Lê Huỳnh Quốc Vinh",
+        "Nguyễn Thị Kim Yến"
+    ],
+    "12A15": [
+        "Nguyễn Bảo Anh",
+        "Nguyễn Phạm Tuấn Anh",
+        "Nguyễn Lê Ngọc Ánh",
+        "Nguyễn Minh Băng Băng",
+        "Nguyễn Sâm Béch",
+        "Nguyễn Văn Chương",
+        "Trần Đình Chương",
+        "Nguyễn Hà Thúy Duy",
+        "Trần Hữu Duy",
+        "Trương Thành Đạt",
+        "Huỳnh Minh Đăng",
+        "Nguyễn Quang Đặng",
+        "Đổ Văn Hữu Đức",
+        "Lê Hoàng Hảo",
+        "Phan Văn Hiếu",
+        "Lê Thị Hồng",
+        "Nguyễn Minh Huy",
+        "Trần Thanh Huy",
+        "Phạm Thị Ngọc Khâu",
+        "Huỳnh Phạm Đăng Khoa",
+        "Phan Trung Kiên",
+        "Phạm Quốc Kiệt",
+        "Nguyễn Hồ Gia Lạc",
+        "Hà Hoàng Lê",
+        "Phạm Thị Bích Liên",
+        "Lê Hoàng Lĩnh",
+        "Trần Hoàng Long",
+        "Nguyễn Đặng Tấn Lộc",
+        "Trương Thành Lợi",
+        "Đặng Mỹ Hồng Ngọc",
+        "Võ Hoàng Mỹ Ngọc",
+        "Nguyễn Thành Nhân",
+        "Nguyễn Thị Mẩn Nhi",
+        "Trần Văn Nhiều",
+        "Đỗ Hưng Phát",
+        "Nguyễn Tấn Phát",
+        "Phạm Thị Kim Phượng",
+        "Bùi Vinh Quang",
+        "Trương Lê Minh Quân",
+        "Trương Nguyễn Hồ Minh Quân",
+        "Đinh Thị Ngọc Quyền",
+        "Từ Thị Sáng",
+        "Phan Văn Tâm",
+        "Nguyễn Quốc Thái"
+    ]
+};
+
+    // =========================================================================
+    // 2. CÂY THƯ MỤC CHƯƠNG TRÌNH TOÁN 10, 11, 12 (PPCT 2026–2027 - CL1 19/9/2026)
+    // =========================================================================
+    const CURRICULUM_TREE = {
+    "10": {
+        "name": "TOÁN 10 (PPCT 2026–2027)",
+        "chapters": [
+            {
+                "id": "T10_C1",
+                "title": "Chương 1. Mệnh đề và Tập hợp (7 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C1_B1",
+                        "title": "Bài 1. Mệnh đề (Tiết 1–3)"
+                    },
+                    {
+                        "id": "T10_C1_B2",
+                        "title": "Bài 2. Tập hợp và các phép toán trên tập hợp (Tiết 4–6)"
+                    },
+                    {
+                        "id": "T10_C1_BT",
+                        "title": "Bài tập cuối chương I (Tiết 7)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_C2",
+                "title": "Chương 2. Bất phương trình và hệ BPT bậc nhất 2 ẩn (8 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C2_B3",
+                        "title": "Bài 3. Bất phương trình bậc nhất hai ẩn (Tiết 8–11)"
+                    },
+                    {
+                        "id": "T10_C2_B4",
+                        "title": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn (Tiết 12–14)"
+                    },
+                    {
+                        "id": "T10_C2_BT",
+                        "title": "Bài tập cuối chương II (Tiết 15)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_C3",
+                "title": "Chương 3. Hệ thức lượng trong tam giác (7 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C3_B5",
+                        "title": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180° (Tiết 16–18)"
+                    },
+                    {
+                        "id": "T10_C3_B6",
+                        "title": "Bài 6. Hệ thức lượng trong tam giác (Tiết 19–22)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_C4",
+                "title": "Chương 4. Vectơ (12 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C4_B7",
+                        "title": "Bài 7. Các khái niệm mở đầu (Tiết 27–28)"
+                    },
+                    {
+                        "id": "T10_C4_B8",
+                        "title": "Bài 8. Tổng và hiệu của hai vectơ (Tiết 29–30)"
+                    },
+                    {
+                        "id": "T10_C4_B9",
+                        "title": "Bài 9. Tích của một vectơ với một số (Tiết 31–32)"
+                    },
+                    {
+                        "id": "T10_C4_B10",
+                        "title": "Bài 10. Vectơ trong mặt phẳng tọa độ (Tiết 33–34)"
+                    },
+                    {
+                        "id": "T10_C4_B11",
+                        "title": "Bài 11. Tích vô hướng của hai vectơ (Tiết 35–37)"
+                    },
+                    {
+                        "id": "T10_C4_BT",
+                        "title": "Bài tập cuối chương IV (Tiết 38)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_C5",
+                "title": "Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm (7 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C5_B12",
+                        "title": "Bài 12. Số gần đúng và sai số (Tiết 39–41)"
+                    },
+                    {
+                        "id": "T10_C5_B13",
+                        "title": "Bài 13. Các số đặc trưng đo xu thế trung tâm (Tiết 42–45)"
+                    },
+                    {
+                        "id": "T10_C5_B14",
+                        "title": "Bài 14. Các số đặc trưng đo độ phân tán (Tiết 46–47)"
+                    },
+                    {
+                        "id": "T10_C5_BT",
+                        "title": "Bài tập cuối chương V (Tiết 48)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_C6",
+                "title": "Chương 6. Hàm số, đồ thị và ứng dụng (12 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C6_B15",
+                        "title": "Bài 15. Hàm số (Tiết 55–57)"
+                    },
+                    {
+                        "id": "T10_C6_B16",
+                        "title": "Bài 16. Hàm số bậc hai (Tiết 58–61)"
+                    },
+                    {
+                        "id": "T10_C6_B17",
+                        "title": "Bài 17. Dấu của tam thức bậc hai (Tiết 62–63)"
+                    },
+                    {
+                        "id": "T10_C6_B18",
+                        "title": "Bài 18. Phương trình quy về phương trình bậc hai (Tiết 64–66)"
+                    },
+                    {
+                        "id": "T10_C6_BT",
+                        "title": "Bài tập cuối chương VI (Tiết 67)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_C7",
+                "title": "Chương 7. Phương pháp tọa độ trong mặt phẳng (10 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C7_B19",
+                        "title": "Bài 19. Phương trình đường thẳng (Tiết 68–70)"
+                    },
+                    {
+                        "id": "T10_C7_B20",
+                        "title": "Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách (Tiết 71–72)"
+                    },
+                    {
+                        "id": "T10_C7_B21",
+                        "title": "Bài 21. Đường tròn trong mặt phẳng tọa độ (Tiết 73–74)"
+                    },
+                    {
+                        "id": "T10_C7_B22",
+                        "title": "Bài 22. Ba đường conic (Tiết 75–76)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_C8",
+                "title": "Chương 8. Đại số tổ hợp (10 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C8_B23",
+                        "title": "Bài 23. Quy tắc đếm (Tiết 81–84)"
+                    },
+                    {
+                        "id": "T10_C8_B24",
+                        "title": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp (Tiết 85–87)"
+                    },
+                    {
+                        "id": "T10_C8_B25",
+                        "title": "Bài 25. Nhị thức Newton (Tiết 88–90)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_C9",
+                "title": "Chương 9. Tính xác suất theo định nghĩa cổ điển (6 tiết)",
+                "lessons": [
+                    {
+                        "id": "T10_C9_B26",
+                        "title": "Bài 26. Biến cố và định nghĩa cổ điển của xác suất (Tiết 91–93)"
+                    },
+                    {
+                        "id": "T10_C9_B27",
+                        "title": "Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển (Tiết 94–95)"
+                    },
+                    {
+                        "id": "T10_C9_BT",
+                        "title": "Bài tập cuối chương IX (Tiết 96)"
+                    }
+                ]
+            },
+            {
+                "id": "T10_CD",
+                "title": "Chuyên đề học tập Toán 10 (35 tiết: CĐ1, CĐ2, CĐ3)",
+                "lessons": [
+                    {
+                        "id": "T10_CD1_B1",
+                        "title": "CĐ 1 – Bài 1. Hệ phương trình bậc nhất ba ẩn"
+                    },
+                    {
+                        "id": "T10_CD1_B2",
+                        "title": "CĐ 1 – Bài 2. Ứng dụng của hệ phương trình bậc nhất ba ẩn"
+                    },
+                    {
+                        "id": "T10_CD2_B3",
+                        "title": "CĐ 2 – Bài 3. Phương pháp quy nạp toán học"
+                    },
+                    {
+                        "id": "T10_CD2_B4",
+                        "title": "CĐ 2 – Bài 4. Nhị thức Newton"
+                    },
+                    {
+                        "id": "T10_CD3_B5",
+                        "title": "CĐ 3 – Bài 5–8. Elip, Hypebol, Parabol & Sự thống nhất ba đường conic"
+                    }
+                ]
+            }
+        ]
+    },
+    "11": {
+        "name": "TOÁN 11 (PPCT 2026–2027)",
+        "chapters": [
+            {
+                "id": "T11_C1",
+                "title": "Chương 1. Hàm số lượng giác và phương trình lượng giác (9 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C1_B1",
+                        "title": "Bài 1. Giá trị lượng giác của góc lượng giác (Tiết 1–2)"
+                    },
+                    {
+                        "id": "T11_C1_B2",
+                        "title": "Bài 2. Công thức lượng giác (Tiết 3–4)"
+                    },
+                    {
+                        "id": "T11_C1_B3",
+                        "title": "Bài 3. Hàm số lượng giác (Tiết 5–6)"
+                    },
+                    {
+                        "id": "T11_C1_B4",
+                        "title": "Bài 4. Phương trình lượng giác cơ bản (Tiết 7–8)"
+                    },
+                    {
+                        "id": "T11_C1_BT",
+                        "title": "Bài tập cuối chương I (Tiết 9)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_C2",
+                "title": "Chương 2. Dãy số. Cấp số cộng. Cấp số nhân (7 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C2_B5",
+                        "title": "Bài 5. Dãy số (Tiết 10–12)"
+                    },
+                    {
+                        "id": "T11_C2_B6",
+                        "title": "Bài 6. Cấp số cộng (Tiết 13–14)"
+                    },
+                    {
+                        "id": "T11_C2_B7",
+                        "title": "Bài 7. Cấp số nhân (Tiết 15)"
+                    },
+                    {
+                        "id": "T11_C2_BT",
+                        "title": "Bài tập cuối chương II (Tiết 16)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_C3",
+                "title": "Chương 3. Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu ghép nhóm (4 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C3_B8",
+                        "title": "Bài 8. Mẫu số liệu ghép nhóm (Tiết 17–18)"
+                    },
+                    {
+                        "id": "T11_C3_B9",
+                        "title": "Bài 9. Các số đặc trưng đo xu thế trung tâm (Tiết 19)"
+                    },
+                    {
+                        "id": "T11_C3_BT",
+                        "title": "Bài tập cuối chương III (Tiết 20)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_C4",
+                "title": "Chương 4. Quan hệ song song trong không gian (13 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C4_B10",
+                        "title": "Bài 10. Đường thẳng và mặt phẳng trong không gian (Tiết 25–27)"
+                    },
+                    {
+                        "id": "T11_C4_B11",
+                        "title": "Bài 11. Hai đường thẳng song song (Tiết 28–29)"
+                    },
+                    {
+                        "id": "T11_C4_B12",
+                        "title": "Bài 12. Đường thẳng và mặt phẳng song song (Tiết 30–31)"
+                    },
+                    {
+                        "id": "T11_C4_B13",
+                        "title": "Bài 13. Hai mặt phẳng song song (Tiết 32–34)"
+                    },
+                    {
+                        "id": "T11_C4_B14",
+                        "title": "Bài 14. Phép chiếu song song (Tiết 35–36)"
+                    },
+                    {
+                        "id": "T11_C4_BT",
+                        "title": "Bài tập cuối chương IV (Tiết 37)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_C5",
+                "title": "Chương 5. Giới hạn. Hàm số liên tục (8 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C5_B15",
+                        "title": "Bài 15. Giới hạn của dãy số (Tiết 38–39)"
+                    },
+                    {
+                        "id": "T11_C5_B16",
+                        "title": "Bài 16. Giới hạn của hàm số (Tiết 40–41)"
+                    },
+                    {
+                        "id": "T11_C5_B17",
+                        "title": "Bài 17. Hàm số liên tục (Tiết 42–43)"
+                    },
+                    {
+                        "id": "T11_C5_BT",
+                        "title": "Bài tập cuối chương V (Tiết 44–45)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_C6",
+                "title": "Chương 6. Hàm số mũ và hàm số lôgarit (9 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C6_B18",
+                        "title": "Bài 18. Lũy thừa với số mũ thực (Tiết 55–56)"
+                    },
+                    {
+                        "id": "T11_C6_B19",
+                        "title": "Bài 19. Lôgarit (Tiết 57–58)"
+                    },
+                    {
+                        "id": "T11_C6_B20",
+                        "title": "Bài 20. Hàm số mũ và hàm số lôgarit (Tiết 59–60)"
+                    },
+                    {
+                        "id": "T11_C6_B21",
+                        "title": "Bài 21. Phương trình, bất phương trình mũ và lôgarit (Tiết 61–62)"
+                    },
+                    {
+                        "id": "T11_C6_BT",
+                        "title": "Bài tập cuối chương VI (Tiết 63–64)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_C7",
+                "title": "Chương 7. Quan hệ vuông góc trong không gian (14 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C7_B22",
+                        "title": "Bài 22. Hai đường thẳng vuông góc (Tiết 65)"
+                    },
+                    {
+                        "id": "T11_C7_B23",
+                        "title": "Bài 23. Đường thẳng vuông góc với mặt phẳng (Tiết 66–67)"
+                    },
+                    {
+                        "id": "T11_C7_B24",
+                        "title": "Bài 24. Phép chiếu vuông góc. Góc giữa đường và mặt (Tiết 68–69)"
+                    },
+                    {
+                        "id": "T11_C7_B25",
+                        "title": "Bài 25. Hai mặt phẳng vuông góc (Tiết 70–71)"
+                    },
+                    {
+                        "id": "T11_C7_B26",
+                        "title": "Bài 26. Khoảng cách (Tiết 72–74)"
+                    },
+                    {
+                        "id": "T11_C7_B27",
+                        "title": "Bài 27. Thể tích (Tiết 75–76)"
+                    },
+                    {
+                        "id": "T11_C7_BT",
+                        "title": "Bài tập cuối chương VII (Tiết 77)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_C8",
+                "title": "Chương 8. Các quy tắc tính xác suất (8 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C8_B28",
+                        "title": "Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập (Tiết 82–84)"
+                    },
+                    {
+                        "id": "T11_C8_B29",
+                        "title": "Bài 29. Công thức cộng (Tiết 85–86)"
+                    },
+                    {
+                        "id": "T11_C8_B30",
+                        "title": "Bài 30. Công thức nhân cho hai biến cố độc lập (Tiết 87–88)"
+                    },
+                    {
+                        "id": "T11_C8_BT",
+                        "title": "Bài tập cuối chương VIII (Tiết 89)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_C9",
+                "title": "Chương 9. Đạo hàm (7 tiết)",
+                "lessons": [
+                    {
+                        "id": "T11_C9_B31",
+                        "title": "Bài 31. Định nghĩa và ý nghĩa của đạo hàm (Tiết 90–91)"
+                    },
+                    {
+                        "id": "T11_C9_B32",
+                        "title": "Bài 32. Các quy tắc tính đạo hàm (Tiết 92–93)"
+                    },
+                    {
+                        "id": "T11_C9_B33",
+                        "title": "Bài 33. Đạo hàm cấp hai (Tiết 94–95)"
+                    },
+                    {
+                        "id": "T11_C9_BT",
+                        "title": "Bài tập cuối chương IX (Tiết 96)"
+                    }
+                ]
+            },
+            {
+                "id": "T11_CD",
+                "title": "Chuyên đề học tập Toán 11 (35 tiết: CĐ1, CĐ2, CĐ3)",
+                "lessons": [
+                    {
+                        "id": "T11_CD1_B1_7",
+                        "title": "CĐ 1 – Bài 1–7. Phép biến hình, tịnh tiến, đối xứng, quay, dời hình, vị tự, đồng dạng"
+                    },
+                    {
+                        "id": "T11_CD2_B8_10",
+                        "title": "CĐ 2 – Bài 8–10. Khái niệm lý thuyết đồ thị, Euler, Hamilton, đường đi tối ưu"
+                    },
+                    {
+                        "id": "T11_CD3_B11_12",
+                        "title": "CĐ 3 – Bài 11–12. Hình chiếu vuông góc, trục đo & Bản vẽ kĩ thuật"
+                    }
+                ]
+            }
+        ]
+    },
+    "12": {
+        "name": "TOÁN 12 (PPCT 2026–2027 – Tăng tiết)",
+        "chapters": [
+            {
+                "id": "T12_C1",
+                "title": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số (20 tiết)",
+                "lessons": [
+                    {
+                        "id": "T12_C1_B1",
+                        "title": "Bài 1. Tính đơn điệu và cực trị của hàm số (Tiết 1–7)"
+                    },
+                    {
+                        "id": "T12_C1_B2",
+                        "title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số (Tiết 8–9)"
+                    },
+                    {
+                        "id": "T12_C1_B3",
+                        "title": "Bài 3. Đường tiệm cận của đồ thị hàm số (Tiết 10–12)"
+                    },
+                    {
+                        "id": "T12_C1_B4",
+                        "title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số (Tiết 13–16)"
+                    },
+                    {
+                        "id": "T12_C1_B5",
+                        "title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn (Tiết 17–18)"
+                    },
+                    {
+                        "id": "T12_C1_BT",
+                        "title": "Bài tập cuối chương I (Tiết 19)"
+                    }
+                ]
+            },
+            {
+                "id": "T12_C2",
+                "title": "Chương 2. Vectơ và hệ tọa độ trong không gian (14 tiết)",
+                "lessons": [
+                    {
+                        "id": "T12_C2_B6",
+                        "title": "Bài 6. Vectơ trong không gian (Tiết 23–26)"
+                    },
+                    {
+                        "id": "T12_C2_B7",
+                        "title": "Bài 7. Hệ trục tọa độ trong không gian (Tiết 27–31)"
+                    },
+                    {
+                        "id": "T12_C2_B8",
+                        "title": "Bài 8. Biểu thức tọa độ các phép toán vectơ (Tiết 32–36)"
+                    },
+                    {
+                        "id": "T12_C2_BT",
+                        "title": "Bài tập cuối chương II (Tiết 37)"
+                    }
+                ]
+            },
+            {
+                "id": "T12_C3",
+                "title": "Chương 3. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm (7 tiết)",
+                "lessons": [
+                    {
+                        "id": "T12_C3_B9",
+                        "title": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị (Tiết 38–42)"
+                    },
+                    {
+                        "id": "T12_C3_B10",
+                        "title": "Bài 10. Phương sai và độ lệch chuẩn (Tiết 43–44)"
+                    },
+                    {
+                        "id": "T12_C3_BT",
+                        "title": "Bài tập cuối chương III (Tiết 45)"
+                    }
+                ]
+            },
+            {
+                "id": "T12_C4",
+                "title": "Chương 4. Nguyên hàm và tích phân (17 tiết)",
+                "lessons": [
+                    {
+                        "id": "T12_C4_B11",
+                        "title": "Bài 11. Nguyên hàm (Tiết 51–54)"
+                    },
+                    {
+                        "id": "T12_C4_B12",
+                        "title": "Bài 12. Tích phân (Tiết 55–61)"
+                    },
+                    {
+                        "id": "T12_C4_B13",
+                        "title": "Bài 13. Ứng dụng hình học của tích phân (Tiết 67–70)"
+                    },
+                    {
+                        "id": "T12_C4_BT",
+                        "title": "Bài tập cuối chương IV (Tiết 71)"
+                    }
+                ]
+            },
+            {
+                "id": "T12_C5",
+                "title": "Chương 5. Phương trình mặt phẳng, đường thẳng, mặt cầu (16 tiết)",
+                "lessons": [
+                    {
+                        "id": "T12_C5_B14",
+                        "title": "Bài 14. Phương trình mặt phẳng (Tiết 73–76)"
+                    },
+                    {
+                        "id": "T12_C5_B15",
+                        "title": "Bài 15. Phương trình đường thẳng trong không gian (Tiết 77–79)"
+                    },
+                    {
+                        "id": "T12_C5_B16",
+                        "title": "Bài 16. Công thức góc trong không gian (Tiết 80–81)"
+                    },
+                    {
+                        "id": "T12_C5_B17",
+                        "title": "Bài 17. Phương trình mặt cầu (Tiết 82–83)"
+                    },
+                    {
+                        "id": "T12_C5_BT",
+                        "title": "Bài tập cuối chương V (Tiết 84–85)"
+                    }
+                ]
+            },
+            {
+                "id": "T12_C6",
+                "title": "Chương 6. Xác suất có điều kiện (7 tiết)",
+                "lessons": [
+                    {
+                        "id": "T12_C6_B18",
+                        "title": "Bài 18. Xác suất có điều kiện (Tiết 90–91)"
+                    },
+                    {
+                        "id": "T12_C6_B19",
+                        "title": "Bài 19. Công thức xác suất toàn phần và công thức Bayes (Tiết 92–95)"
+                    },
+                    {
+                        "id": "T12_C6_BT",
+                        "title": "Bài tập cuối chương VI (Tiết 96)"
+                    }
+                ]
+            },
+            {
+                "id": "T12_CD",
+                "title": "Chuyên đề học tập Toán 12 (35 tiết: CĐ1, CĐ2, CĐ3)",
+                "lessons": [
+                    {
+                        "id": "T12_CD1_B1_2",
+                        "title": "CĐ 1 – Bài 1–2. Biến ngẫu nhiên rời rạc, Bernoulli & Phân bố nhị thức"
+                    },
+                    {
+                        "id": "T12_CD2_B3_4",
+                        "title": "CĐ 2 – Bài 3–4. Quy hoạch tuyến tính & Vận dụng đạo hàm giải bài toán tối ưu"
+                    },
+                    {
+                        "id": "T12_CD3_B1_3",
+                        "title": "CĐ 3 – Bài 1–3. Tiền tệ lãi suất, Tín dụng vay nợ & Đầu tư tài chính"
+                    }
+                ]
+            }
+        ]
+    }
+};
+
+    const QUESTION_BANK_FILES = [
+        "ngan-hang-de/khoi-10/T10_C4_Vecto.js",
+        "ngan-hang-de/khoi-11/T11_C1_C2_Mau.js",
+        "ngan-hang-de/khoi-12/T12_C1_HamSo.js"
+    ];
+
+    const MATRIX_EXAMS = [
+        {
+            "id": "TX4_TOAN10_MATRAN",
+            "grade": "10",
+            "chapterId": "T10_C4",
+            "title": "Đề ôn TX4 Toán 10 – Chương 4: Vectơ (Sinh tự động theo Ma trận - 15 phút)",
+            "durationMinutes": 15,
+            "strictMode": false,
+            "password": "",
+            "maxTabSwitches": 2,
+            "matrix": [
+                { "lessonId": "T10_C4_B7", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 1.0 },
+                { "lessonId": "T10_C4_B7", "type": "mcq", "level": "TH", "count": 1, "pointsEach": 1.0 },
+                { "lessonId": "T10_C4_B8", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 1.0 },
+                { "lessonId": "T10_C4_B8", "type": "mcq", "level": "TH", "count": 1, "pointsEach": 1.0 },
+                { "lessonId": "T10_C4_B9", "type": "mcq", "level": "VD", "count": 1, "pointsEach": 1.0 },
+                { "lessonId": "T10_C4_B10", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 1.0 },
+                { "lessonId": "T10_C4_B10", "type": "mcq", "level": "TH", "count": 1, "pointsEach": 1.0 },
+                { "lessonId": "T10_C4_B11", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 1.0 },
+                { "lessonId": "T10_C4_B11", "type": "mcq", "level": "VD", "count": 1, "pointsEach": 1.0 }
+            ]
+        },
+        {
+            "id": "CBM_TOAN10_MATRAN",
+            "grade": "10",
+            "chapterId": "T10_C4",
+            "title": "Kiểm tra Cấu trúc mới 2025+ Toán 10 – Chương 4 (3 phần: TN + Đ/S + TLN - Thi nghiêm túc)",
+            "durationMinutes": 15,
+            "strictMode": true,
+            "password": "AP2026",
+            "maxTabSwitches": 2,
+            "matrix": [
+                { "lessonId": "T10_C4_B10", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 1.5 },
+                { "lessonId": "T10_C4_B10", "type": "mcq", "level": "TH", "count": 1, "pointsEach": 1.5 },
+                { "lessonId": "T10_C4_B10", "type": "tf", "level": "TH", "count": 1, "pointsEach": 4.0 },
+                { "lessonId": "T10_C4_B11", "type": "short", "level": "VD", "count": 1, "pointsEach": 3.0 }
+            ]
+        },
+        {
+            "id": "ON_TOAN11_MATRAN",
+            "grade": "11",
+            "chapterId": "T11_C2",
+            "title": "Đề ôn tập Toán 11 – Lượng giác & Dãy số (Sinh theo Ma trận 3 phần)",
+            "durationMinutes": 15,
+            "strictMode": false,
+            "password": "",
+            "maxTabSwitches": 2,
+            "matrix": [
+                { "lessonId": "T11_C1_B1", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 2.0 },
+                { "lessonId": "T11_C2_B6", "type": "tf", "level": "TH", "count": 1, "pointsEach": 4.0 },
+                { "lessonId": "T11_C2_B7", "type": "short", "level": "VD", "count": 1, "pointsEach": 4.0 }
+            ]
+        },
+        {
+            "id": "ON_TOAN12_MATRAN",
+            "grade": "12",
+            "chapterId": "T12_C1",
+            "title": "Đề ôn tập Toán 12 – Ứng dụng Đạo hàm (Sinh theo Ma trận 3 phần)",
+            "durationMinutes": 15,
+            "strictMode": false,
+            "password": "",
+            "maxTabSwitches": 2,
+            "matrix": [
+                { "lessonId": "T12_C1_B1", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 2.0 },
+                { "lessonId": "T12_C1_B3", "type": "tf", "level": "TH", "count": 1, "pointsEach": 4.0 },
+                { "lessonId": "T12_C1_B2", "type": "short", "level": "VD", "count": 1, "pointsEach": 4.0 }
+            ]
+        }
+    ];
+
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcfIJe4hJbIu9DbWye9duvuMCAc9WaNZReL54GM1NORxjQqmr0NVUsERgI38S7rCUT/exec";
+
+    const DEFAULT_LECTURES = [
+        {
+            "id": "BG_T10_C4", "grade": "10", "chapterId": "T10_C4",
+            "title": "Bài giảng trọng tâm Chương 4: Vectơ (Bài 7 – Bài 11)",
+            "summary": "Quy tắc 3 điểm, quy tắc hình bình hành, tọa độ vectơ và tích vô hướng.",
+            "contentHTML": "<h4>1. Tổng, hiệu & trọng tâm</h4><ul><li>Quy tắc ba điểm: $\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$ và $\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CB}$.</li><li>Quy tắc hình bình hành: $\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}$.</li></ul><h4>2. Tọa độ & tích vô hướng</h4><ul><li>$\overrightarrow{u} = (x_1; y_1)$, $\overrightarrow{v} = (x_2; y_2) \Rightarrow \overrightarrow{u}\cdot\overrightarrow{v} = x_1x_2 + y_1y_2$.</li></ul>"
+        },
+        {
+            "id": "BG_T11_C2", "grade": "11", "chapterId": "T11_C2",
+            "title": "Bài giảng trọng tâm Chương 2: Dãy số, Cấp số cộng & Cấp số nhân",
+            "summary": "Số hạng tổng quát và tổng n số hạng đầu của CSC, CSN.",
+            "contentHTML": "<ul><li>Cấp số cộng: $u_n = u_1 + (n-1)d$; $S_n = \frac{n(u_1+u_n)}{2}$.</li><li>Cấp số nhân: $u_n = u_1\cdot q^{n-1}$; $S_n = \frac{u_1(1-q^n)}{1-q}$ ($q \ne 1$).</li></ul>"
+        },
+        {
+            "id": "BG_T12_C1", "grade": "12", "chapterId": "T12_C1",
+            "title": "Bài giảng trọng tâm Chương 1: Ứng dụng đạo hàm khảo sát hàm số",
+            "summary": "Tính đơn điệu, cực trị, GTLN-GTNN và tiệm cận của đồ thị hàm số.",
+            "contentHTML": "<ul><li>Tiệm cận đồ thị $y = \frac{ax+b}{cx+d}$ ($c \ne 0$): TCĐ $x = -\frac{d}{c}$, TCN $y = \frac{a}{c}$.</li></ul>"
+        }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+        {
+            "id": "Q10_C4_B7_01", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B7",
+            "type": "mcq", "level": "NB",
+            "q": "Cho hai điểm phân biệt $A$ và $B$. Số vectơ khác vectơ-không có điểm đầu và điểm cuối là $A$ hoặc $B$ bằng bao nhiêu?",
+            "options": ["$2$", "$1$", "$4$", "$0$"], "answer": 0,
+            "solution": "Có đúng $2$ vectơ khác vectơ-không là $\overrightarrow{AB}$ và $\overrightarrow{BA}$."
+        },
+        {
+            "id": "Q10_C4_B7_02", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B7",
+            "type": "mcq", "level": "TH",
+            "q": "Cho hình bình hành $ABCD$. Vectơ nào sau đây bằng vectơ $\overrightarrow{AB}$?",
+            "options": ["$\overrightarrow{CD}$", "$\overrightarrow{BA}$", "$\overrightarrow{DC}$", "$\overrightarrow{AD}$"], "answer": 2,
+            "solution": "Vì $ABCD$ là hình bình hành nên $\overrightarrow{AB} = \overrightarrow{DC}$."
+        },
+        {
+            "id": "Q10_C4_B8_01", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B8",
+            "type": "mcq", "level": "NB",
+            "q": "Cho ba điểm $M, N, P$ bất kì. Đẳng thức nào sau đây đúng theo quy tắc ba điểm?",
+            "options": ["$\overrightarrow{MN} + \overrightarrow{MP} = \overrightarrow{NP}$", "$\overrightarrow{MN} - \overrightarrow{NP} = \overrightarrow{MP}$", "$\overrightarrow{MN} + \overrightarrow{NP} = \overrightarrow{MP}$", "$\overrightarrow{PM} + \overrightarrow{MN} = \overrightarrow{NP}$"], "answer": 2,
+            "solution": "Theo quy tắc ba điểm: $\overrightarrow{MN} + \overrightarrow{NP} = \overrightarrow{MP}$."
+        },
+        {
+            "id": "Q10_C4_B8_02", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B8",
+            "type": "mcq", "level": "TH",
+            "q": "Cho hình vuông $ABCD$ có cạnh bằng $a$. Độ dài của vectơ $\overrightarrow{AB} + \overrightarrow{AD}$ bằng bao nhiêu?",
+            "options": ["$2a$", "$a\sqrt{2}$", "$a$", "$\frac{a\sqrt{2}}{2}$"], "answer": 1,
+            "solution": "$|\overrightarrow{AB} + \overrightarrow{AD}| = |\overrightarrow{AC}| = a\sqrt{2}$."
+        },
+        {
+            "id": "Q10_C4_B9_01", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B9",
+            "type": "mcq", "level": "VD",
+            "q": "Cho tam giác $ABC$ có trọng tâm $G$. Biểu thị vectơ $\overrightarrow{AG}$ theo hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$ ta được:",
+            "options": ["$\frac{1}{2}\overrightarrow{AB} + \frac{1}{2}\overrightarrow{AC}$", "$\frac{2}{3}\overrightarrow{AB} + \frac{2}{3}\overrightarrow{AC}$", "$\frac{1}{3}\overrightarrow{AB} - \frac{1}{3}\overrightarrow{AC}$", "$\frac{1}{3}\overrightarrow{AB} + \frac{1}{3}\overrightarrow{AC}$"], "answer": 3,
+            "solution": "$\overrightarrow{AG} = \frac{1}{3}\overrightarrow{AB} + \frac{1}{3}\overrightarrow{AC}$."
+        },
+        {
+            "id": "Q10_C4_B10_01", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B10",
+            "type": "mcq", "level": "NB",
+            "q": "Trong mặt phẳng tọa độ $Oxy$, cho $\overrightarrow{u} = 3\overrightarrow{i} - 5\overrightarrow{j}$. Tọa độ vectơ $\overrightarrow{u}$ là:",
+            "options": ["$(3; -5)$", "$(-5; 3)$", "$(3; 5)$", "$(-3; 5)$"], "answer": 0,
+            "solution": "$\overrightarrow{u} = (3; -5)$."
+        },
+        {
+            "id": "Q10_C4_B10_02", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B10",
+            "type": "mcq", "level": "TH",
+            "q": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; -2)$, $B(4; 3)$ và $C(-2; 5)$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là:",
+            "options": ["$G(3; 6)$", "$G(1; 2)$", "$G(2; 1)$", "$G(1; -2)$"], "answer": 1,
+            "solution": "$G(1; 2)$."
+        },
+        {
+            "id": "Q10_C4_B10_03", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B10",
+            "type": "tf", "level": "TH",
+            "q": "Cho tam giác $ABC$ có $A(1; 1)$, $B(4; 1)$ và $C(1; 5)$. Xét tính đúng sai của các khẳng định sau:",
+            "statements": [
+                { "text": "$\overrightarrow{AB} = (3; 0)$.", "correct": true },
+                { "text": "Tam giác $ABC$ vuông tại $A$.", "correct": true },
+                { "text": "Chu vi tam giác $ABC$ bằng $10$.", "correct": false },
+                { "text": "Trọng tâm $G\left(2; \frac{7}{3}\right)$.", "correct": true }
+            ],
+            "solution": "a) Đúng; b) Đúng; c) Sai (chu vi bằng $12$); d) Đúng."
+        },
+        {
+            "id": "Q10_C4_B11_01", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B11",
+            "type": "mcq", "level": "NB",
+            "q": "Cho hình chữ nhật $ABCD$ có $AB = 3$ và $AD = 4$. Tích vô hướng $\overrightarrow{AB} \cdot \overrightarrow{AD}$ bằng bao nhiêu?",
+            "options": ["$12$", "$7$", "$5$", "$0$"], "answer": 3,
+            "solution": "Vì $AB \perp AD$ nên $\overrightarrow{AB} \cdot \overrightarrow{AD} = 0$."
+        },
+        {
+            "id": "Q10_C4_B11_02", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B11",
+            "type": "mcq", "level": "VD",
+            "q": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 3, AC = 4$, $M$ là trung điểm $BC$. Giá trị $\overrightarrow{AM} \cdot \overrightarrow{BC}$ bằng:",
+            "options": ["$\frac{7}{2}$", "$7$", "$-\frac{7}{2}$", "$25$"], "answer": 0,
+            "solution": "$\overrightarrow{AM} \cdot \overrightarrow{BC} = \frac{1}{2}(4^2 - 3^2) = \frac{7}{2}$."
+        },
+        {
+            "id": "Q10_C4_B11_03", "grade": "10", "chapterId": "T10_C4", "lessonId": "T10_C4_B11",
+            "type": "short", "level": "VD",
+            "q": "Cho $\overrightarrow{u} = (2; -1)$ và $\overrightarrow{v} = (m; 6)$. Tìm $m$ để $\overrightarrow{u} \perp \overrightarrow{v}$.",
+            "answer": "3",
+            "solution": "$2m - 6 = 0 \Leftrightarrow m = 3$."
+        },
+        {
+            "id": "Q11_C1_B1_01", "grade": "11", "chapterId": "T11_C1", "lessonId": "T11_C1_B1",
+            "type": "mcq", "level": "NB",
+            "q": "Giá trị của $\sin\frac{\pi}{6}$ bằng bao nhiêu?",
+            "options": ["$\frac{1}{2}$", "$\frac{\sqrt{3}}{2}$", "$\frac{\sqrt{2}}{2}$", "$1$"], "answer": 0,
+            "solution": "$\sin\frac{\pi}{6} = \frac{1}{2}$."
+        },
+        {
+            "id": "Q11_C2_B6_01", "grade": "11", "chapterId": "T11_C2", "lessonId": "T11_C2_B6",
+            "type": "tf", "level": "TH",
+            "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 3$, $d = 2$. Xét tính đúng sai của các mệnh đề sau:",
+            "statements": [
+                { "text": "$u_2 = 5$.", "correct": true },
+                { "text": "$u_n = 2n + 1$.", "correct": true },
+                { "text": "$20$ là số hạng của dãy.", "correct": false },
+                { "text": "$S_{10} = 120$.", "correct": true }
+            ],
+            "solution": "a) Đúng; b) Đúng; c) Sai; d) Đúng."
+        },
+        {
+            "id": "Q11_C2_B7_01", "grade": "11", "chapterId": "T11_C2", "lessonId": "T11_C2_B7",
+            "type": "short", "level": "VD",
+            "q": "Cho cấp số nhân $(u_n)$ có $u_1 = 2$, $q = 3$. Tính $u_4$.",
+            "answer": "54",
+            "solution": "$u_4 = 2 \cdot 27 = 54$."
+        },
+        {
+            "id": "Q12_C1_B1_01", "grade": "12", "chapterId": "T12_C1", "lessonId": "T12_C1_B1",
+            "type": "mcq", "level": "NB",
+            "q": "Cho hàm số $y = x^3 - 3x + 2$. Tọa độ điểm cực đại của đồ thị hàm số là:",
+            "options": ["$(-1; 4)$", "$(1; 0)$", "$(0; 2)$", "$(-1; 0)$"], "answer": 0,
+            "solution": "Cực đại tại $x = -1, y(-1) = 4$."
+        },
+        {
+            "id": "Q12_C1_B3_01", "grade": "12", "chapterId": "T12_C1", "lessonId": "T12_C1_B3",
+            "type": "tf", "level": "TH",
+            "q": "Cho hàm số $y = \frac{2x - 1}{x - 1}$. Xét tính đúng sai của các khẳng định sau:",
+            "statements": [
+                { "text": "Tập xác định $D = \mathbb{R} \setminus \{1\}$.", "correct": true },
+                { "text": "Tiệm cận đứng là $x = 2$.", "correct": false },
+                { "text": "Tiệm cận ngang là $y = 2$.", "correct": true },
+                { "text": "Hàm số nghịch biến trên từng khoảng xác định.", "correct": true }
+            ],
+            "solution": "a) Đúng; b) Sai (TCĐ: $x=1$); c) Đúng; d) Đúng."
+        },
+        {
+            "id": "Q12_C1_B2_01", "grade": "12", "chapterId": "T12_C1", "lessonId": "T12_C1_B2",
+            "type": "short", "level": "VD",
+            "q": "Tìm giá trị lớn nhất của $f(x) = -x^2 + 4x + 5$ trên $[0; 3]$.",
+            "answer": "9",
+            "solution": "$\max_{[0;3]} f(x) = f(2) = 9$."
+        }
+    ];
+
+    window.LECTURE_LIBRARY = [...DEFAULT_LECTURES];
+    window.ALL_QUESTIONS = [...DEFAULT_QUESTIONS];
+
+    window.REGISTER_QUESTIONS = function(qArray) {
+        if (!Array.isArray(qArray)) return;
+        const existingIds = new Set(window.ALL_QUESTIONS.map(item => item.id));
+        qArray.forEach(item => {
+            if (item && item.id && !existingIds.has(item.id)) {
+                window.ALL_QUESTIONS.push(item);
+                existingIds.add(item.id);
+            }
+        });
+    };
+
+    let currentUser = { name: "", cls: "", grade: "" };
+    let selectedFolderGrade = "10";
+    let pendingPasswordExam = null;
+    let activeExamMeta = null;
+    let preparedQuestions = [];
+    let timeLeft = 15 * 60;
+    let timerInterval;
+    let tabSwitchCount = 0;
+    let isSubmitted = false;
+
+    let examRecords = [];
+    let currentStatTab = "students";
+
+    function loadExamRecordsFromStorage() {
+        try {
+            examRecords = JSON.parse(localStorage.getItem('AN_PHU_EXAM_RECORDS') || '[]');
+        } catch (e) {
+            examRecords = [];
+        }
+    }
+    function saveExamRecordsToStorage() {
+        localStorage.setItem('AN_PHU_EXAM_RECORDS', JSON.stringify(examRecords));
+    }
+    loadExamRecordsFromStorage();
+
+    function getAllExamsList() {
+        let localCreated = [];
+        try {
+            localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]');
+        } catch (e) {}
+        return [...MATRIX_EXAMS, ...localCreated];
+    }
+
+    function loadOptionalExternalScript(path) {
+        const s = document.createElement('script');
+        s.src = path + '?v=' + Date.now();
+        s.onerror = function() {};
+        document.body.appendChild(s);
+    }
+
+    function loadAllExternalBanks() {
+        loadOptionalExternalScript('bai-giang/danh_sach_bai_giang.js');
+        QUESTION_BANK_FILES.forEach(path => loadOptionalExternalScript(path));
+    }
+    loadAllExternalBanks();
+
+    function renderMath() {
+        if (window.renderMathInElement) {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        }
+    }
+
+    function onClassChange() {
+        const cls = document.getElementById('student-class').value;
+        const selectName = document.getElementById('student-name-select');
+        const students = STUDENT_ROSTER[cls] || [];
+        if (cls && students.length > 0) {
+            selectName.innerHTML = '<option value="">-- Chọn đúng họ và tên của em --</option>' +
+                students.map((st, i) => `<option value="${st}" data-real-name="${st}" translate="no">${i + 1}. ${st}</option>`).join('');
+        } else {
+            selectName.innerHTML = '<option value="">-- Vui lòng chọn Lớp ở bước 1 trước --</option>';
+        }
+    }
+
+    function getSelectedStudentRealName() {
+        const selectName = document.getElementById('student-name-select');
+        const opt = selectName.options[selectName.selectedIndex];
+        return (opt && opt.dataset && opt.dataset.realName) ? opt.dataset.realName : selectName.value;
+    }
+
+    function enterPortal() {
+        const cls = document.getElementById('student-class').value;
+        const name = getSelectedStudentRealName();
+        if (!cls || !name) {
+            alert("Em vui lòng chọn đầy đủ Lớp và Họ tên trước khi vào cổng học tập nhé!");
+            return;
+        }
+        currentUser = { name, cls, grade: cls.substring(0, 2) };
+        document.getElementById('portal-user-label').innerText = `${name} – Lớp ${cls}`;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('portal-screen').classList.remove('hidden');
+        showRootFolders();
+    }
+
+    function logoutPortal() {
+        document.getElementById('portal-screen').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function hideAllPortalViews() {
+        ['view-root-folders', 'view-grade-detail', 'view-matrix-builder', 'view-stats-dashboard'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+    }
+
+    function showRootFolders() {
+        hideAllPortalViews();
+        document.getElementById('view-root-folders').classList.remove('hidden');
+
+        const container = document.getElementById('grade-folders-container');
+        container.innerHTML = ["10", "11", "12"].map(g => {
+            const isRec = g === currentUser.grade;
+            const chCount = CURRICULUM_TREE[g].chapters.length;
+            const lsCount = CURRICULUM_TREE[g].chapters.reduce((s, c) => s + c.lessons.length, 0);
+            const qCount = window.ALL_QUESTIONS.filter(q => q.grade === g).length;
+            return `
+                <div class="folder-card ${isRec ? 'recommended' : ''}" onclick="openGradeFolder('${g}')">
+                    ${isRec ? '<span class="tag-rec">Khối của em</span>' : ''}
+                    <div class="folder-icon">📁</div>
+                    <h3 class="folder-title">${CURRICULUM_TREE[g].name}</h3>
+                    <p class="folder-desc">
+                        • Cây thư mục: <b>${chCount} chương</b> – <b>${lsCount} bài/chuyên đề</b><br>
+                        • Gồm: <b>Bài giảng</b>, <b>Ngân hàng đề & Tự luyện</b>, <b>Đề kiểm tra</b><br>
+                        • Ngân hàng hiện có: <b>${qCount} câu hỏi</b>
+                    </p>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function openGradeFolder(grade) {
+        selectedFolderGrade = grade;
+        hideAllPortalViews();
+        document.getElementById('view-grade-detail').classList.remove('hidden');
+        document.getElementById('bc-grade-name').innerText = "📁 " + CURRICULUM_TREE[grade].name;
+        switchSubTab('lectures');
+    }
+
+    function switchSubTab(tabName) {
+        ['lectures', 'bank', 'exams'].forEach(t => {
+            document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+            document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
+        });
+        if (tabName === 'lectures') renderLecturesTreePanel();
+        if (tabName === 'bank') renderQuestionBankTreePanel();
+        if (tabName === 'exams') renderExamsPanel();
+    }
+
+    // Cây thư mục Bài giảng theo Chương -> Bài (PPCT 2026-2027)
+    function renderLecturesTreePanel() {
+        const panel = document.getElementById('panel-lectures');
+        const lectures = (window.LECTURE_LIBRARY || []).filter(l => l.grade === selectedFolderGrade);
+        const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters;
+
+        let html = `<div class="card"><h3 style="margin-top:0; color:var(--primary);">📖 CÂY THƯ MỤC BÀI GIẢNG – ${CURRICULUM_TREE[selectedFolderGrade].name}</h3>`;
+        chapters.forEach(ch => {
+            const chLectures = lectures.filter(l => l.chapterId === ch.id);
+            html += `
+                <div class="chapter-box">
+                    <div class="chapter-head">
+                        <span>📂 ${ch.title}</span>
+                        <span class="q-badge">${ch.lessons.length} mục bài • ${chLectures.length} bài giảng</span>
+                    </div>
+                    <div class="lesson-list">
+                        ${chLectures.map(lec => `
+                            <div class="lecture-card">
+                                <strong>📄 ${lec.title}</strong>
+                                <p style="margin:4px 0 8px; font-size:0.9rem; color:var(--muted);">${lec.summary}</p>
+                                <button class="btn btn-outline btn-sm" onclick="toggleLectureBody('${lec.id}')">Xem nội dung bài giảng</button>
+                                <div id="lec-body-${lec.id}" class="lecture-body hidden">${lec.contentHTML}</div>
+                            </div>
+                        `).join('')}
+                        ${ch.lessons.map(ls => `
+                            <div class="lesson-item">
+                                <span>📄 ${ls.title}</span>
+                                <span style="font-size:0.82rem; color:var(--muted);">Mã mục: <code class="inline">${ls.id}</code></span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        panel.innerHTML = html;
+        renderMath();
+    }
+
+    function toggleLectureBody(lecId) {
+        document.getElementById('lec-body-' + lecId).classList.toggle('hidden');
+        renderMath();
+    }
+
+    // Cây thư mục Ngân hàng đề & Tự luyện theo Chương -> Bài (PPCT 2026-2027)
+    function renderQuestionBankTreePanel() {
+        const panel = document.getElementById('panel-bank');
+        const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters;
+        const gradeQs = window.ALL_QUESTIONS.filter(q => q.grade === selectedFolderGrade);
+
+        let html = `<div class="card"><h3 style="margin-top:0; color:var(--primary);">🗂️ CÂY THƯ MỤC NGÂN HÀNG CÂU HỎI & BÀI TẬP TỰ LUYỆN</h3>
+                    <p style="font-size:0.9rem; color:var(--muted);">Cấu trúc cây thư mục bám sát PPCT Toán ${selectedFolderGrade} (2026–2027). Chọn mục có câu hỏi để luyện tập ngay, hoặc dùng mã mục (<code class="inline">lessonId</code>) để upload câu hỏi mới:</p>`;
+
+        chapters.forEach(ch => {
+            const chQs = gradeQs.filter(q => q.chapterId === ch.id);
+            html += `
+                <div class="chapter-box">
+                    <div class="chapter-head">
+                        <span>📂 ${ch.title}</span>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span class="q-badge">${chQs.length} câu</span>
+                            ${chQs.length > 0 ? `<button class="btn btn-sm" onclick="startPracticeByScope('chapter', '${ch.id}', 'Tự luyện: ${ch.title}')">Luyện cả chương</button>` : ''}
+                        </div>
+                    </div>
+                    <div class="lesson-list">
+                        ${ch.lessons.map(ls => {
+                            const lsQs = gradeQs.filter(q => q.lessonId === ls.id);
+                            return `
+                                <div class="lesson-item">
+                                    <div>
+                                        <span>📄 ${ls.title}</span>
+                                        <small style="color:var(--muted); margin-left:6px;">[<code class="inline">${ls.id}</code>]</small>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <span class="q-badge">${lsQs.length} câu</span>
+                                        ${lsQs.length > 0 
+                                            ? `<button class="btn btn-outline btn-sm" onclick="startPracticeByScope('lesson', '${ls.id}', 'Tự luyện: ${ls.title}')">Tự luyện ➔</button>`
+                                            : `<span style="font-size:0.82rem; color:#94a3b8;">(Chờ nạp câu hỏi)</span>`}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        panel.innerHTML = html;
+    }
+
+    function renderExamsPanel() {
+        const panel = document.getElementById('panel-exams');
+        const exams = getAllExamsList().filter(e => e.grade === selectedFolderGrade);
+
+        let html = `<div class="card"><h3 style="margin-top:0; color:var(--primary);">📝 ĐỀ KIỂM TRA ĐỊNH KỲ & ĐỀ SINH THEO MA TRẬN</h3>`;
+        if (exams.length === 0) {
+            html += `<p style="color:var(--muted);">Hiện chưa có đề kiểm tra nào cho khối ${selectedFolderGrade}.</p>`;
+        } else {
+            html += exams.map(ex => {
+                const hasPw = ex.password && ex.password.trim() !== "";
+                return `
+                    <div class="lecture-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <strong style="font-size:1.05rem; color:#0f172a;">${ex.title}</strong>
+                            <div style="font-size:0.88rem; color:var(--muted); margin-top:4px; display:flex; gap:12px; flex-wrap:wrap;">
+                                <span>⏱ Thời gian: <b>${ex.durationMinutes} phút</b></span>
+                                ${hasPw ? '<span style="color:#b45309; font-weight:700;">🔑 Có mật khẩu mở đề</span>' : '<span style="color:#0284c7;">🔓 Mở tự do</span>'}
+                                ${ex.strictMode ? '<span style="color:var(--danger); font-weight:700;">🔒 Thi nghiêm túc (Khóa 1 lần + Chống chuyển tab)</span>' : '<span style="color:var(--success); font-weight:600;">📝 Ôn tập nhiều lần</span>'}
+                            </div>
+                        </div>
+                        <button class="btn" onclick="launchMatrixExamById('${ex.id}')">${hasPw ? '🔑 NHẬP MẬT KHẨU & THI' : 'BẮT ĐẦU THI ➔'}</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        html += `</div>`;
+        panel.innerHTML = html;
+    }
+
+    function openStatsDashboard() {
+        hideAllPortalViews();
+        document.getElementById('view-stats-dashboard').classList.remove('hidden');
+
+        const examSel = document.getElementById('stat-exam-filter');
+        const allExams = getAllExamsList();
+        const extraIds = [...new Set(examRecords.map(r => r.exam))].filter(id => !allExams.some(e => e.id === id));
+
+        let opts = `<option value="ALL">-- Tất cả đề kiểm tra & bài tự luyện --</option>`;
+        allExams.forEach(ex => {
+            opts += `<option value="${ex.id}">[Khối ${ex.grade}] ${ex.title}</option>`;
+        });
+        extraIds.forEach(id => {
+            opts += `<option value="${id}">[Bài luyện tập] ${id}</option>`;
+        });
+        examSel.innerHTML = opts;
+
+        const clsSel = document.getElementById('stat-class-filter');
+        const allClasses = Object.keys(STUDENT_ROSTER);
+        clsSel.innerHTML = `<option value="ALL">-- Tất cả 45 lớp --</option>` +
+            allClasses.map(c => `<option value="${c}" ${c === currentUser.cls ? 'selected' : ''}>Lớp ${c} (${STUDENT_ROSTER[c].length} HS)</option>`).join('');
+
+        refreshStatsDashboard();
+    }
+
+    async function syncFromGoogleSheets() {
+        if (!GOOGLE_SCRIPT_URL) return;
+        const btn = document.getElementById('btn-sync-sheets');
+        const msg = document.getElementById('sheets-sync-msg');
+        btn.disabled = true;
+        btn.innerText = "⏳ Đang đồng bộ...";
+        msg.innerText = "Đang kết nối tới Google Sheets thu điểm...";
+
+        try {
+            const resp = await fetch(GOOGLE_SCRIPT_URL + "?action=getScores&t=" + Date.now());
+            const data = await resp.json();
+            if (Array.isArray(data) && data.length > 0) {
+                const existingKeys = new Set(examRecords.map(r => `${r.time}_${r.cls}_${r.name}_${r.exam}`));
+                let added = 0;
+                data.forEach(row => {
+                    const key = `${row.time}_${row.cls}_${row.name}_${row.exam}`;
+                    if (!existingKeys.has(key)) {
+                        examRecords.push({
+                            time: row.time || "",
+                            name: row.name || "",
+                            cls: row.cls || "",
+                            exam: row.exam || "",
+                            score: parseFloat(row.score) || 0,
+                            detail: row.detail || "",
+                            tabSwitches: parseInt((String(row.detail).match(/Tab:(\d+)/) || [0,0])[1]) || 0,
+                            status: "DONE"
+                        });
+                        added++;
+                    }
+                });
+                saveExamRecordsToStorage();
+                msg.innerText = `✔ Đồng bộ thành công! Đã tải thêm ${added} lượt nộp bài mới (Tổng: ${examRecords.length} bản ghi).`;
+            } else {
+                msg.innerText = "ℹ️ Đã kiểm tra Google Sheets (đang hiển thị dữ liệu đã lưu trên trình duyệt).";
+            }
+        } catch (err) {
+            msg.innerText = "ℹ️ Đang hiển thị dữ liệu điểm lưu trên máy hiện tại (" + examRecords.length + " lượt nộp).";
+        }
+        btn.disabled = false;
+        btn.innerText = "🔄 Tải từ Google Sheets";
+        refreshStatsDashboard();
+    }
+
+    function getFilteredRecords() {
+        const examId = document.getElementById('stat-exam-filter').value;
+        const clsFilter = document.getElementById('stat-class-filter').value;
+        return examRecords.filter(r => {
+            const matchExam = examId === "ALL" || r.exam === examId;
+            const matchCls = clsFilter === "ALL" || r.cls === clsFilter;
+            return matchExam && matchCls;
+        });
+    }
+
+    function refreshStatsDashboard() {
+        const recs = getFilteredRecords();
+        const doneRecs = recs.filter(r => r.status === "DONE");
+        const uniqueStudents = new Set(doneRecs.map(r => `${r.cls}_${r.name}`));
+        const uniqueExams = new Set(doneRecs.map(r => r.exam));
+
+        const totalSub = doneRecs.length;
+        const avgScore = totalSub > 0 ? (doneRecs.reduce((s, r) => s + Number(r.score), 0) / totalSub) : 0;
+        const avgPct = (avgScore * 10).toFixed(2);
+
+        document.getElementById('kpi-sessions').innerText = uniqueExams.size || (doneRecs.length > 0 ? 1 : 0);
+        document.getElementById('kpi-students').innerText = uniqueStudents.size;
+        document.getElementById('kpi-submissions').innerText = totalSub;
+        document.getElementById('kpi-accuracy').innerText = avgPct + "%";
+        document.getElementById('kpi-avg-score').innerText = avgScore.toFixed(2);
+
+        renderStatTabContent();
+    }
+
+    function switchStatTab(tab) {
+        currentStatTab = tab;
+        ['students', 'doing', 'violations', 'scores', 'distribution', 'ranking'].forEach(t => {
+            document.getElementById('snav-' + t).classList.toggle('active', t === tab);
+        });
+        document.getElementById('stat-filter-bar').classList.toggle('hidden', ['distribution', 'ranking'].includes(tab));
+        renderStatTabContent();
+    }
+
+    function buildStudentRosterStatusRows() {
+        const examId = document.getElementById('stat-exam-filter').value;
+        const clsFilter = document.getElementById('stat-class-filter').value;
+        const statusFilter = document.getElementById('stat-status-filter').value;
+        const searchName = document.getElementById('stat-search-name').value.trim().toLowerCase();
+
+        let targetClasses = [];
+        if (clsFilter !== "ALL") {
+            targetClasses = [clsFilter];
+        } else if (examId !== "ALL") {
+            const exObj = getAllExamsList().find(e => e.id === examId);
+            const g = exObj ? exObj.grade : (examId.includes("11") ? "11" : (examId.includes("12") ? "12" : "10"));
+            targetClasses = Object.keys(STUDENT_ROSTER).filter(c => c.startsWith(g));
+        } else {
+            targetClasses = Object.keys(STUDENT_ROSTER);
+        }
+
+        const relevantRecs = examRecords.filter(r => examId === "ALL" || r.exam === examId);
+        let rows = [];
+        let stt = 1;
+
+        targetClasses.forEach(cls => {
+            const list = STUDENT_ROSTER[cls] || [];
+            list.forEach(name => {
+                if (searchName && !name.toLowerCase().includes(searchName)) return;
+                const stuRecs = relevantRecs.filter(r => r.cls === cls && r.name === name);
+                const doneList = stuRecs.filter(r => r.status === "DONE");
+                const doingList = stuRecs.filter(r => r.status === "DOING");
+
+                let statusCode = "NONE";
+                let statusText = "Chưa làm";
+                let bestScore = "-";
+                let lastTime = "-";
+
+                if (doneList.length > 0) {
+                    statusCode = "DONE";
+                    statusText = "Đã làm";
+                    bestScore = Math.max(...doneList.map(r => Number(r.score))).toFixed(2);
+                    lastTime = doneList[doneList.length - 1].time;
+                } else if (doingList.length > 0) {
+                    statusCode = "DOING";
+                    statusText = "Đang làm";
+                    lastTime = doingList[doingList.length - 1].time;
+                }
+
+                if (statusFilter !== "ALL" && statusCode !== statusFilter) return;
+
+                rows.push({
+                    stt: stt++,
+                    name,
+                    cls,
+                    statusCode,
+                    statusText,
+                    attempts: `${doneList.length}/1`,
+                    bestScore,
+                    lastTime
+                });
+            });
+        });
+        return rows;
+    }
+
+    function renderStatTabContent() {
+        const body = document.getElementById('stat-tab-body');
+        const recs = getFilteredRecords();
+        const doneRecs = recs.filter(r => r.status === "DONE");
+
+        if (currentStatTab === "students") {
+            const rows = buildStudentRosterStatusRows();
+            const displayRows = rows.slice(0, 200);
+            body.innerHTML = `
+                <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">
+                    Hiển thị <b>${displayRows.length}</b> / <b>${rows.length}</b> học sinh phù hợp bộ lọc (Bấm <b>Xuất Excel</b> để tải toàn bộ danh sách).
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Họ và tên</th>
+                            <th>Lớp</th>
+                            <th>Trạng thái</th>
+                            <th>Số lượt làm</th>
+                            <th>Điểm cao nhất</th>
+                            <th>Thời gian nộp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${displayRows.map(r => `
+                            <tr>
+                                <td>${r.stt}</td>
+                                <td><b class="notranslate" translate="no">${r.name}</b></td>
+                                <td class="notranslate" translate="no">${r.cls}</td>
+                                <td class="${r.statusCode === 'DONE' ? 'status-done' : (r.statusCode === 'DOING' ? 'status-doing' : 'status-none')}">${r.statusText}</td>
+                                <td>${r.attempts}</td>
+                                <td><b>${r.bestScore}</b></td>
+                                <td>${r.lastTime}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        } else if (currentStatTab === "doing") {
+            const doingRecs = recs.filter(r => r.status === "DOING");
+            body.innerHTML = doingRecs.length === 0
+                ? `<p style="color:var(--muted); padding:12px;">Hiện không có học sinh nào đang làm bài dở dang.</p>`
+                : `<table class="data-table">
+                    <thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Mã đề</th><th>Thời điểm bắt đầu</th><th>Trạng thái</th></tr></thead>
+                    <tbody>
+                        ${doingRecs.map((r, i) => `
+                            <tr>
+                                <td>${i + 1}</td><td><b class="notranslate" translate="no">${r.name}</b></td><td class="notranslate" translate="no">${r.cls}</td><td>${r.exam}</td><td>${r.time}</td>
+                                <td class="status-doing">Đang làm bài...</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>`;
+        } else if (currentStatTab === "violations") {
+            const vioRecs = doneRecs.filter(r => (r.tabSwitches || 0) > 0);
+            body.innerHTML = vioRecs.length === 0
+                ? `<p style="color:var(--success); padding:12px; font-weight:600;">✔ Chưa ghi nhận trường hợp học sinh nào vi phạm chuyển tab trong phạm vi lọc!</p>`
+                : `<table class="data-table">
+                    <thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Mã đề</th><th>Số lần chuyển tab</th><th>Điểm số</th><th>Thời gian nộp</th></tr></thead>
+                    <tbody>
+                        ${vioRecs.map((r, i) => `
+                            <tr>
+                                <td>${i + 1}</td><td><b class="notranslate" translate="no">${r.name}</b></td><td class="notranslate" translate="no">${r.cls}</td><td>${r.exam}</td>
+                                <td class="status-none">⚠️ ${r.tabSwitches} lần</td><td><b>${Number(r.score).toFixed(2)}</b></td><td>${r.time}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>`;
+        } else if (currentStatTab === "scores") {
+            body.innerHTML = doneRecs.length === 0
+                ? `<p style="color:var(--muted); padding:12px;">Chưa có dữ liệu điểm nộp bài cho lựa chọn này.</p>`
+                : `<table class="data-table">
+                    <thead><tr><th>STT</th><th>Thời gian nộp</th><th>Họ và tên</th><th>Lớp</th><th>Mã đề</th><th>Điểm số</th><th>Chi tiết</th></tr></thead>
+                    <tbody>
+                        ${doneRecs.map((r, i) => `
+                            <tr>
+                                <td>${i + 1}</td><td>${r.time}</td><td><b class="notranslate" translate="no">${r.name}</b></td><td class="notranslate" translate="no">${r.cls}</td>
+                                <td>${r.exam}</td><td><b style="color:var(--primary)">${Number(r.score).toFixed(2)}</b></td><td>${r.detail}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>`;
+        } else if (currentStatTab === "distribution") {
+            const buckets = [
+                { label: "Dưới 5.0 (Chưa đạt)", min: 0, max: 4.999, color: "#dc2626" },
+                { label: "5.0 – 6.49 (Trung bình)", min: 5.0, max: 6.499, color: "#d97706" },
+                { label: "6.5 – 7.99 (Khá)", min: 6.5, max: 7.999, color: "#2563eb" },
+                { label: "8.0 – 10.0 (Giỏi)", min: 8.0, max: 10.01, color: "#059669" }
+            ];
+            const total = doneRecs.length || 1;
+            body.innerHTML = `
+                <h4 style="margin-top:0;">Phổ điểm theo mức đạt (${doneRecs.length} bài đã nộp)</h4>
+                ${buckets.map(b => {
+                    const cnt = doneRecs.filter(r => Number(r.score) >= b.min && Number(r.score) <= b.max).length;
+                    const pct = doneRecs.length > 0 ? ((cnt / total) * 100).toFixed(1) : 0;
+                    return `
+                        <div class="bar-row">
+                            <div class="bar-lbl">${b.label}</div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:${Math.max(pct, 4)}%; background:${b.color};">${cnt} bài (${pct}%)</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            `;
+        } else if (currentStatTab === "ranking") {
+            const total = doneRecs.length;
+            const gioi = doneRecs.filter(r => Number(r.score) >= 8.0).length;
+            const kha = doneRecs.filter(r => Number(r.score) >= 6.5 && Number(r.score) < 8.0).length;
+            const tb = doneRecs.filter(r => Number(r.score) >= 5.0 && Number(r.score) < 6.5).length;
+            const yeu = doneRecs.filter(r => Number(r.score) < 5.0).length;
+            const pct = (n) => total > 0 ? ((n / total) * 100).toFixed(2) + "%" : "0.00%";
+
+            body.innerHTML = `
+                <table class="data-table">
+                    <thead><tr><th>Mức xếp loại học lực</th><th>Thang điểm</th><th>Số lượng bài</th><th>Tỷ lệ (%)</th></tr></thead>
+                    <tbody>
+                        <tr><td class="status-done">Giỏi</td><td>8.00 – 10.0</td><td><b>${gioi}</b></td><td><b>${pct(gioi)}</b></td></tr>
+                        <tr><td style="color:var(--primary); font-weight:700;">Khá</td><td>6.50 – 7.99</td><td><b>${kha}</b></td><td><b>${pct(kha)}</b></td></tr>
+                        <tr><td class="status-doing">Trung bình</td><td>5.00 – 6.49</td><td><b>${tb}</b></td><td><b>${pct(tb)}</b></td></tr>
+                        <tr><td class="status-none">Chưa đạt (Yếu/Kém)</td><td>Dưới 5.00</td><td><b>${yeu}</b></td><td><b>${pct(yeu)}</b></td></tr>
+                        <tr style="background:#f1f5f9;"><td><b>TỔNG CỘNG</b></td><td>0.00 – 10.0</td><td><b>${total}</b></td><td><b>100%</b></td></tr>
+                    </tbody>
+                </table>
+            `;
+        }
+    }
+
+    function exportCurrentViewToExcel() {
+        if (typeof XLSX === 'undefined') {
+            alert("Đang tải thư viện xuất Excel, Thầy vui lòng thử lại sau 2 giây nhé!");
+            return;
+        }
+        const examId = document.getElementById('stat-exam-filter').value;
+        const clsFilter = document.getElementById('stat-class-filter').value;
+        const wb = XLSX.utils.book_new();
+
+        const studentRows = buildStudentRosterStatusRows().map(r => ({
+            "STT": r.stt,
+            "Họ và tên": r.name,
+            "Lớp": r.cls,
+            "Trạng thái": r.statusText,
+            "Số lượt làm": r.attempts,
+            "Điểm cao nhất": r.bestScore === "-" ? "" : Number(r.bestScore),
+            "Thời gian nộp": r.lastTime
+        }));
+        const ws1 = XLSX.utils.json_to_sheet(studentRows);
+        XLSX.utils.book_append_sheet(wb, ws1, "Danh_Sach_Hoc_Sinh");
+
+        const doneRecs = getFilteredRecords().filter(r => r.status === "DONE");
+        const scoreRows = doneRecs.map((r, idx) => ({
+            "STT": idx + 1,
+            "Thời gian nộp": r.time,
+            "Họ và tên": r.name,
+            "Lớp": r.cls,
+            "Mã đề": r.exam,
+            "Điểm số": Number(r.score),
+            "Chi tiết đúng": r.detail,
+            "Số lần chuyển tab": r.tabSwitches || 0
+        }));
+        const ws2 = XLSX.utils.json_to_sheet(scoreRows.length > 0 ? scoreRows : [{ "Ghi chú": "Chưa có bài nộp nào" }]);
+        XLSX.utils.book_append_sheet(wb, ws2, "Bang_Diem_Chi_Tiet");
+
+        const total = doneRecs.length;
+        const gioi = doneRecs.filter(r => Number(r.score) >= 8.0).length;
+        const kha = doneRecs.filter(r => Number(r.score) >= 6.5 && Number(r.score) < 8.0).length;
+        const tb = doneRecs.filter(r => Number(r.score) >= 5.0 && Number(r.score) < 6.5).length;
+        const yeu = doneRecs.filter(r => Number(r.score) < 5.0).length;
+        const rankRows = [
+            { "Xếp loại": "Giỏi (8.0 - 10)", "Số lượng": gioi, "Tỷ lệ (%)": total ? +(gioi*100/total).toFixed(2) : 0 },
+            { "Xếp loại": "Khá (6.5 - 7.99)", "Số lượng": kha, "Tỷ lệ (%)": total ? +(kha*100/total).toFixed(2) : 0 },
+            { "Xếp loại": "Trung bình (5.0 - 6.49)", "Số lượng": tb, "Tỷ lệ (%)": total ? +(tb*100/total).toFixed(2) : 0 },
+            { "Xếp loại": "Chưa đạt (< 5.0)", "Số lượng": yeu, "Tỷ lệ (%)": total ? +(yeu*100/total).toFixed(2) : 0 },
+            { "Xếp loại": "TỔNG CỘNG", "Số lượng": total, "Tỷ lệ (%)": total ? 100 : 0 }
+        ];
+        const ws3 = XLSX.utils.json_to_sheet(rankRows);
+        XLSX.utils.book_append_sheet(wb, ws3, "Thong_Ke_Xep_Loai");
+
+        const fileName = `Bang_Diem_Toan_THPT_An_Phu_${clsFilter}_${examId}_${new Date().toISOString().slice(0,10)}.xlsx`;
+        XLSX.writeFile(wb, fileName);
+    }
+
+    function clearOldExamDataModal() {
+        if (confirm("Thầy muốn xóa bộ nhớ tạm các lượt làm bài đã lưu trên trình duyệt này (sau khi đã xuất file Excel lưu trữ) không?")) {
+            examRecords = [];
+            saveExamRecordsToStorage();
+            refreshStatsDashboard();
+            alert("✔ Đã làm sạch bộ nhớ thống kê trên trình duyệt!");
+        }
+    }
+
+    function launchMatrixExamById(examId) {
+        const ex = getAllExamsList().find(e => e.id === examId);
+        if (!ex) return;
+
+        if (ex.strictMode) {
+            const lockKey = `submitted_${ex.id}_${currentUser.cls}_${currentUser.name}`;
+            if (localStorage.getItem(lockKey)) {
+                alert(`Em (${currentUser.name} - Lớp ${currentUser.cls}) đã nộp bài kiểm tra này với điểm ${localStorage.getItem(lockKey)}/10. Chế độ thi nghiêm túc chỉ cho phép làm 1 lần!`);
+                return;
+            }
+        }
+
+        if (ex.password && ex.password.trim() !== "") {
+            pendingPasswordExam = ex;
+            document.getElementById('pw-exam-title').innerText = ex.title;
+            document.getElementById('pw-input').value = "";
+            document.getElementById('pw-error').classList.add('hidden');
+            document.getElementById('password-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('pw-input').focus(), 100);
+        } else {
+            runExamFromMatrixObject(ex);
+        }
+    }
+
+    function confirmExamPassword() {
+        if (!pendingPasswordExam) return;
+        const entered = document.getElementById('pw-input').value.trim();
+        if (entered === pendingPasswordExam.password.trim()) {
+            const exToRun = pendingPasswordExam;
+            closePasswordModal();
+            runExamFromMatrixObject(exToRun);
+        } else {
+            document.getElementById('pw-error').classList.remove('hidden');
+            document.getElementById('pw-input').select();
+        }
+    }
+
+    function closePasswordModal() {
+        pendingPasswordExam = null;
+        document.getElementById('password-modal').classList.add('hidden');
+    }
+
+    function toggleMatrixPwInput() {
+        const enabled = document.getElementById('mb-pw-enable').checked;
+        const field = document.getElementById('mb-pw-field');
+        field.classList.toggle('hidden', !enabled);
+        if (enabled && !document.getElementById('mb-password').value) {
+            generateRandomPw();
+        }
+    }
+
+    function generateRandomPw() {
+        const code = "AP" + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('mb-password').value = code;
+    }
+
+    function openTeacherMatrixModal() {
+        hideAllPortalViews();
+        document.getElementById('view-matrix-builder').classList.remove('hidden');
+        document.getElementById('mb-export-box').classList.add('hidden');
+        renderMatrixBuilderTable();
+    }
+
+    function renderMatrixBuilderTable() {
+        const grade = document.getElementById('mb-grade').value;
+        const chapters = CURRICULUM_TREE[grade].chapters;
+        const gradeQs = window.ALL_QUESTIONS.filter(q => q.grade === grade);
+
+        let rows = "";
+        chapters.forEach(ch => {
+            rows += `<tr style="background:#e2e8f0;"><td colspan="8" class="left">📂 ${ch.title}</td></tr>`;
+            ch.lessons.forEach(ls => {
+                const lQs = gradeQs.filter(q => q.lessonId === ls.id);
+                const cMcqNB = lQs.filter(q => q.type === 'mcq' && q.level === 'NB').length;
+                const cMcqTH = lQs.filter(q => q.type === 'mcq' && q.level === 'TH').length;
+                const cMcqVD = lQs.filter(q => q.type === 'mcq' && q.level === 'VD').length;
+                const cTf = lQs.filter(q => q.type === 'tf').length;
+                const cShort = lQs.filter(q => q.type === 'short').length;
+
+                rows += `
+                    <tr>
+                        <td class="left">${ls.title} <span class="q-badge">Kho: ${lQs.length}</span></td>
+                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="mcq" data-level="NB" min="0" max="${cMcqNB}" value="0"><br><small>(/${cMcqNB})</small></td>
+                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="mcq" data-level="TH" min="0" max="${cMcqTH}" value="0"><br><small>(/${cMcqTH})</small></td>
+                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="mcq" data-level="VD" min="0" max="${cMcqVD}" value="0"><br><small>(/${cMcqVD})</small></td>
+                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="tf" data-level="ANY" min="0" max="${cTf}" value="0"><br><small>(/${cTf})</small></td>
+                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="short" data-level="ANY" min="0" max="${cShort}" value="0"><br><small>(/${cShort})</small></td>
+                    </tr>
+                `;
+            });
+        });
+
+        document.getElementById('mb-table-container').innerHTML = `
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Chương / Bài học (Cây chương trình PPCT)</th>
+                        <th colspan="3">Trắc nghiệm 4 phương án</th>
+                        <th rowspan="2">Đúng / Sai<br>(4 ý)</th>
+                        <th rowspan="2">Trả lời<br>ngắn</th>
+                    </tr>
+                    <tr>
+                        <th>NB</th>
+                        <th>TH</th>
+                        <th>VD</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    function buildMatrixExamFromUI(customId) {
+        const inputs = document.querySelectorAll('.mb-cell');
+        const matrix = [];
+        inputs.forEach(inp => {
+            const cnt = parseInt(inp.value) || 0;
+            if (cnt > 0) {
+                matrix.push({
+                    lessonId: inp.dataset.lesson,
+                    type: inp.dataset.type,
+                    level: inp.dataset.level,
+                    count: cnt,
+                    pointsEach: inp.dataset.type === 'tf' ? 4.0 : (inp.dataset.type === 'short' ? 2.0 : 1.0)
+                });
+            }
+        });
+        if (matrix.length === 0) return null;
+
+        const grade = document.getElementById('mb-grade').value;
+        const title = document.getElementById('mb-title').value.trim() || "Đề kiểm tra theo Ma trận";
+        const durationMinutes = parseInt(document.getElementById('mb-duration').value) || 15;
+        const strictMode = document.getElementById('mb-strict').value === 'true';
+        const pwEnabled = document.getElementById('mb-pw-enable').checked;
+        const password = pwEnabled ? document.getElementById('mb-password').value.trim() : "";
+
+        return {
+            id: customId || ("DE_MT_" + grade + "_" + Math.floor(1000 + Math.random() * 9000)),
+            grade, title, durationMinutes, strictMode, password, maxTabSwitches: 2, matrix
+        };
+    }
+
+    function saveAndPublishMatrixExam() {
+        const obj = buildMatrixExamFromUI();
+        if (!obj) {
+            alert("Thầy vui lòng nhập số câu ít nhất vào 1 ô trong bảng ma trận nhé!");
+            return;
+        }
+        if (document.getElementById('mb-pw-enable').checked && !obj.password) {
+            alert("Thầy đã tích chọn khóa mật khẩu nhưng chưa nhập mật khẩu mở đề!");
+            document.getElementById('mb-password').focus();
+            return;
+        }
+
+        let localCreated = [];
+        try { localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+        localCreated.push(obj);
+        localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated));
+
+        exportMatrixConfigCode(obj);
+        alert(`✔ Đã lưu đề "${obj.title}"${obj.password ? ` (Mật khẩu: ${obj.password})` : ''} vào mục Đề kiểm tra Khối ${obj.grade}!`);
+    }
+
+    function exportMatrixConfigCode(existingObj) {
+        const obj = existingObj || buildMatrixExamFromUI();
+        if (!obj) {
+            alert("Thầy vui lòng nhập số câu ít nhất vào 1 ô trong bảng ma trận nhé!");
+            return;
+        }
+        document.getElementById('mb-export-box').classList.remove('hidden');
+        document.getElementById('mb-export-text').value = JSON.stringify(obj, null, 4) + ",";
+    }
+
+    function generateAndRunMatrixExam() {
+        const tempExam = buildMatrixExamFromUI("PREVIEW_MT_" + Date.now());
+        if (!tempExam) {
+            alert("Thầy vui lòng nhập số câu ít nhất vào 1 ô trong bảng ma trận nhé!");
+            return;
+        }
+        if (tempExam.password) {
+            pendingPasswordExam = tempExam;
+            document.getElementById('pw-exam-title').innerText = tempExam.title + " (Kiểm tra thử mật khẩu)";
+            document.getElementById('pw-input').value = "";
+            document.getElementById('pw-error').classList.add('hidden');
+            document.getElementById('password-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('pw-input').focus(), 100);
+        } else {
+            runExamFromMatrixObject(tempExam);
+        }
+    }
+
+    function shuffleArray(arr) {
+        let a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function startPracticeByScope(scopeType, scopeId, title) {
+        const pool = window.ALL_QUESTIONS.filter(q => 
+            scopeType === 'chapter' ? q.chapterId === scopeId : q.lessonId === scopeId
+        );
+        if (pool.length === 0) {
+            alert("Thư mục này chưa có câu hỏi!");
+            return;
+        }
+        const selected = shuffleArray(pool).slice(0, 15).map(q => ({ ...q, points: 1.0 }));
+        beginExamSession({
+            id: "PRAC_" + scopeId,
+            title: title,
+            durationMinutes: Math.max(10, selected.length * 2),
+            strictMode: false,
+            maxTabSwitches: 2
+        }, selected);
+    }
+
+    function runExamFromMatrixObject(exObj) {
+        let drawn = [];
+        for (const rule of exObj.matrix) {
+            const candidates = window.ALL_QUESTIONS.filter(q => 
+                q.lessonId === rule.lessonId &&
+                q.type === rule.type &&
+                (rule.level === "ANY" || q.level === rule.level)
+            );
+            const picked = shuffleArray(candidates).slice(0, rule.count).map(q => ({
+                ...q,
+                points: rule.pointsEach || 1.0
+            }));
+            drawn.push(...picked);
+        }
+
+        if (drawn.length === 0) {
+            alert("Ngân hàng câu hỏi chưa đủ câu khớp với ma trận này!");
+            return;
+        }
+        beginExamSession(exObj, drawn);
+    }
+
+    function beginExamSession(meta, rawQuestions) {
+        activeExamMeta = meta;
+        timeLeft = meta.durationMinutes * 60;
+        tabSwitchCount = 0;
+        isSubmitted = false;
+
+        const nowStr = new Date().toLocaleString('vi-VN');
+        examRecords.push({
+            time: nowStr,
+            name: currentUser.name,
+            cls: currentUser.cls,
+            exam: meta.id,
+            score: 0,
+            detail: "Đang làm bài...",
+            tabSwitches: 0,
+            status: "DOING"
+        });
+        saveExamRecordsToStorage();
+
+        const mcqList = shuffleArray(rawQuestions.filter(q => q.type === "mcq")).map(item => {
+            const correctText = item.options[item.answer];
+            const mixedOpts = shuffleArray(item.options);
+            return { ...item, mixedOptions: mixedOpts, correctIndex: mixedOpts.indexOf(correctText) };
+        });
+        const tfList = shuffleArray(rawQuestions.filter(q => q.type === "tf"));
+        const shortList = shuffleArray(rawQuestions.filter(q => q.type === "short"));
+        preparedQuestions = [...mcqList, ...tfList, ...shortList];
+
+        document.getElementById('display-student').innerText = "Thí sinh: " + currentUser.name;
+        document.getElementById('display-class').innerText = "Lớp: " + currentUser.cls;
+        document.getElementById('violation-display').innerText = `Chuyển tab: 0/${meta.maxTabSwitches}`;
+        document.getElementById('violation-display').classList.toggle('hidden', !meta.strictMode);
+
+        document.getElementById('portal-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('exam-screen').classList.remove('hidden');
+
+        renderQuestions();
+        startTimer();
+        setupAntiCheat();
+        window.scrollTo(0, 0);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        const letters = ["A", "B", "C", "D"];
+        const subLetters = ["a)", "b)", "c)", "d)"];
+        let html = "";
+        let currentSection = "";
+
+        preparedQuestions.forEach((q, idx) => {
+            if (q.type === "mcq" && currentSection !== "mcq") {
+                currentSection = "mcq";
+                html += `<div class="section-header">PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</div>`;
+            } else if (q.type === "tf" && currentSection !== "tf") {
+                currentSection = "tf";
+                html += `<div class="section-header">PHẦN II. TRẮC NGHIỆM ĐÚNG SAI (Chọn Đúng hoặc Sai cho mỗi ý a, b, c, d)</div>`;
+            } else if (q.type === "short" && currentSection !== "short") {
+                currentSection = "short";
+                html += `<div class="section-header">PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN (Nhập đáp số chính xác)</div>`;
+            }
+
+            if (q.type === "mcq") {
+                html += `
+                    <div class="question-card">
+                        <div class="q-title"><span class="badge">${q.level} (${q.points}đ)</span> Câu ${idx + 1}: ${q.q}</div>
+                        ${q.mixedOptions.map((opt, optIdx) => `
+                            <label class="option-label">
+                                <input type="radio" name="q_${idx}" value="${optIdx}">
+                                <span><strong>${letters[optIdx]}.</strong> ${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (q.type === "tf") {
+                html += `
+                    <div class="question-card">
+                        <div class="q-title"><span class="badge">${q.level} (${q.points}đ)</span> Câu ${idx + 1}: ${q.q}</div>
+                        <table class="tf-table">
+                            <thead><tr><th>Mệnh đề</th><th class="center">Đúng</th><th class="center">Sai</th></tr></thead>
+                            <tbody>
+                                ${q.statements.map((st, sIdx) => `
+                                    <tr>
+                                        <td><strong>${subLetters[sIdx]}</strong> ${st.text}</td>
+                                        <td class="center"><input type="radio" name="q_${idx}_${sIdx}" value="true"></td>
+                                        <td class="center"><input type="radio" name="q_${idx}_${sIdx}" value="false"></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (q.type === "short") {
+                html += `
+                    <div class="question-card">
+                        <div class="q-title"><span class="badge">${q.level} (${q.points}đ)</span> Câu ${idx + 1}: ${q.q}</div>
+                        <div class="short-input-wrap">
+                            <input type="text" id="q_short_${idx}" placeholder="Nhập đáp số (VD: 3 hoặc -2,5)">
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        container.innerHTML = html;
+        renderMath();
+    }
+
+    function setupAntiCheat() {
+        if (window._antiCheatAttached) return;
+        window._antiCheatAttached = true;
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && !isSubmitted && activeExamMeta && activeExamMeta.strictMode) {
+                tabSwitchCount++;
+                document.getElementById('violation-display').innerText = `Chuyển tab: ${tabSwitchCount}/${activeExamMeta.maxTabSwitches}`;
+                if (tabSwitchCount > activeExamMeta.maxTabSwitches) {
+                    alert("⚠️ CẢNH BÁO VI PHẠM: Em đã chuyển tab quá số lần quy định! Hệ thống tự động thu bài ngay lập tức.");
+                    clearInterval(timerInterval);
+                    submitExam();
+                } else {
+                    alert(`⚠️ CẢNH BÁO (${tabSwitchCount}/${activeExamMeta.maxTabSwitches}): Không được rời khỏi màn hình thi! Nếu tái phạm hệ thống sẽ tự thu bài.`);
+                }
+            }
+        });
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            document.getElementById('timer-display').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Hết giờ làm bài! Hệ thống tự động thu bài.");
+                submitExam();
+            }
+        }, 1000);
+    }
+
+    function confirmSubmit() {
+        if (confirm("Em có chắc chắn muốn nộp bài không?")) {
+            clearInterval(timerInterval);
+            submitExam();
+        }
+    }
+
+    function normalizeNumberStr(str) {
+        return str.trim().replace(/,/g, '.').replace(/\s+/g, '');
+    }
+
+    function submitExam() {
+        if (isSubmitted) return;
+        isSubmitted = true;
+
+        let totalEarned = 0;
+        let totalMax = 0;
+        let fullCorrectCount = 0;
+        const letters = ["A", "B", "C", "D"];
+        const subLetters = ["a)", "b)", "c)", "d)"];
+
+        const reviewHTML = preparedQuestions.map((q, idx) => {
+            totalMax += q.points;
+            let earned = 0;
+            let bodyHTML = "";
+
+            if (q.type === "mcq") {
+                const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+                const userAns = selected ? parseInt(selected.value) : -1;
+                const isRight = userAns === q.correctIndex;
+                if (isRight) { earned = q.points; fullCorrectCount++; }
+                bodyHTML = q.mixedOptions.map((opt, optIdx) => {
+                    let cls = "option-label";
+                    if (optIdx === q.correctIndex) cls += " correct-opt";
+                    else if (optIdx === userAns && !isRight) cls += " wrong-opt";
+                    return `<div class="${cls}"><strong>${letters[optIdx]}.&nbsp;</strong> ${opt}</div>`;
+                }).join('');
+            } else if (q.type === "tf") {
+                let rightSub = 0;
+                const rowsHTML = q.statements.map((st, sIdx) => {
+                    const sel = document.querySelector(`input[name="q_${idx}_${sIdx}"]:checked`);
+                    const userVal = sel ? (sel.value === "true") : null;
+                    const isSubRight = userVal === st.correct;
+                    if (isSubRight) rightSub++;
+                    return `
+                        <tr style="background:${isSubRight ? '#ecfdf5' : '#fef2f2'}">
+                            <td><strong>${subLetters[sIdx]}</strong> ${st.text}</td>
+                            <td class="center"><b>${userVal === null ? "Bỏ trống" : (userVal ? "Đúng" : "Sai")}</b></td>
+                            <td class="center" style="color:var(--success)"><b>${st.correct ? "Đúng" : "Sai"}</b></td>
+                        </tr>
+                    `;
+                }).join('');
+                const ratios = [0, 0.1, 0.25, 0.5, 1.0];
+                earned = +(q.points * ratios[rightSub]).toFixed(2);
+                if (rightSub === 4) fullCorrectCount++;
+                bodyHTML = `<table class="tf-table"><thead><tr><th>Mệnh đề</th><th class="center">Em chọn</th><th class="center">Đáp án</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;
+            } else if (q.type === "short") {
+                const rawInput = document.getElementById(`q_short_${idx}`).value;
+                const normUser = normalizeNumberStr(rawInput);
+                const normAns = normalizeNumberStr(String(q.answer));
+                const isRight = normUser !== "" && (normUser === normAns || parseFloat(normUser) === parseFloat(normAns));
+                if (isRight) { earned = q.points; fullCorrectCount++; }
+                bodyHTML = `<div class="option-label ${(isRight ? 'correct-opt' : 'wrong-opt')}">Đáp án của em: <strong>&nbsp;${rawInput || "(Bỏ trống)"}</strong> &nbsp;|&nbsp; Đáp án đúng: <strong>&nbsp;${q.answer}</strong></div>`;
+            }
+
+            totalEarned += earned;
+            const isFull = earned === q.points;
+            return `
+                <div class="question-card" style="border-left-color: ${isFull ? 'var(--success)' : (earned > 0 ? 'var(--warning)' : 'var(--danger)')}">
+                    <div class="q-title">
+                        <span class="badge">${q.level}</span> Câu ${idx + 1}: ${q.q}
+                        <span style="float:right; color:${isFull ? 'var(--success)' : 'var(--danger)'}">+${earned} / ${q.points}đ</span>
+                    </div>
+                    ${bodyHTML}
+                    <div class="solution-box"><strong>Lời giải chi tiết:</strong> ${q.solution}</div>
+                </div>
+            `;
+        }).join('');
+
+        const finalScore10 = totalMax > 0 ? ((totalEarned / totalMax) * 10).toFixed(2) : "0.00";
+        const nowStr = new Date().toLocaleString('vi-VN');
+
+        const doingIdx = examRecords.findIndex(r => r.cls === currentUser.cls && r.name === currentUser.name && r.exam === activeExamMeta.id && r.status === "DOING");
+        const recordObj = {
+            time: nowStr,
+            name: currentUser.name,
+            cls: currentUser.cls,
+            exam: activeExamMeta.id,
+            score: Number(finalScore10),
+            detail: `${fullCorrectCount}/${preparedQuestions.length} (Tab:${tabSwitchCount})`,
+            tabSwitches: tabSwitchCount,
+            status: "DONE"
+        };
+        if (doingIdx !== -1) examRecords[doingIdx] = recordObj;
+        else examRecords.push(recordObj);
+        saveExamRecordsToStorage();
+
+        if (activeExamMeta.strictMode) {
+            const lockKey = `submitted_${activeExamMeta.id}_${currentUser.cls}_${currentUser.name}`;
+            localStorage.setItem(lockKey, finalScore10);
+        }
+
+        document.getElementById('exam-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('result-info').innerText = `Học sinh: ${currentUser.name} – Lớp: ${currentUser.cls} | Bài: ${activeExamMeta.title}`;
+        document.getElementById('score-text').innerText = `${finalScore10} / 10 điểm`;
+        document.getElementById('correct-count').innerText = `Đạt trọn vẹn: ${fullCorrectCount} / ${preparedQuestions.length} câu` + (activeExamMeta.strictMode ? ` (Số lần chuyển tab: ${tabSwitchCount})` : "");
+        document.getElementById('review-container').innerHTML = reviewHTML;
+        renderMath();
+        window.scrollTo(0, 0);
+
+        if (GOOGLE_SCRIPT_URL) {
+            document.getElementById('sync-status').innerText = "Đang lưu điểm vào sổ điểm của Thầy Tinh...";
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    name: currentUser.name,
+                    cls: currentUser.cls,
+                    exam: activeExamMeta.id,
+                    score: finalScore10,
+                    detail: `${fullCorrectCount}/${preparedQuestions.length} (Tab:${tabSwitchCount})`
+                })
+            }).then(() => {
+                document.getElementById('sync-status').innerText = "✔ Đã lưu điểm tự động vào bảng điểm của Thầy Tinh!";
+            }).catch(err => {
+                document.getElementById('sync-status').innerText = "Lỗi kết nối: " + err;
+            });
+        }
+    }
+
+    function backToPortalAfterExam() {
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('portal-screen').classList.remove('hidden');
+        window.scrollTo(0, 0);
+    }
+</script>
+</body>
+</html>
