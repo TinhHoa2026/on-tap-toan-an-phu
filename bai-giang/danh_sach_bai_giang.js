@@ -4,139 +4,271 @@ window.LECTURE_LIBRARY = [
         "grade": "12",
         "chapterId": "T12_C1",
         "title": "Sơ đồ tư duy & Bảng trực quan Chương 1: Ứng dụng đạo hàm",
-        "summary": "Nhánh sơ đồ tư duy toàn chương, bảng công thức - bẫy hay gặp và sơ đồ quy trình giải toán thực tế.",
+        "summary": "Sơ đồ tư duy phân nhánh trực quan, bảng chuẩn SGK (GDPT 2018), bảng biến thiên và đồ thị minh họa.",
         "contentHTML": `
-            <h4>1. Sơ đồ tư duy tổng quan Chương 1 (Dạng nhánh)</h4>
-            <pre style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:12px;overflow-x:auto;font-size:0.86rem;line-height:1.45;margin:8px 0;">CHƯƠNG 1: ỨNG DỤNG ĐẠO HÀM KHẢO SÁT HÀM SỐ
-├── Bài 1: Tính đơn điệu &amp; Cực trị
-│   ├── Đơn điệu: y' ≥ 0 (đồng biến), y' ≤ 0 (nghịch biến) trên K (bằng 0 tại hữu hạn điểm)
-│   └── Cực trị: y' đổi dấu qua x₀ (+ → - là CĐ; - → + là CT) | Lưu ý giá trị cực trị f(x₀) ≠ điểm cực trị x₀
-├── Bài 2: GTLN – GTNN (Max – Min)
-│   ├── Trên đoạn [a; b]: So sánh f(a), f(b) và f(xᵢ) với xᵢ ∈ (a; b) làm y' = 0 hoặc không xác định
-│   └── Trên khoảng / thực tế: Lập BBT hoặc đánh giá hàm hợp / đạo hàm hàm số thực tế
-├── Bài 3: Đường tiệm cận
-│   ├── Tiệm cận đứng (TCĐ): lim_{x→x₀⁺} y = ±∞ hoặc lim_{x→x₀⁻} y = ±∞  ⇒  x = x₀
-│   ├── Tiệm cận ngang (TCN): lim_{x→+∞} y = y₀ hoặc lim_{x→-∞} y = y₀  ⇒  y = y₀
-│   └── Tiệm cận xiên (TCX): lim_{x→±∞} [y - (ax + b)] = 0  ⇒  y = ax + b (a ≠ 0)
-├── Bài 4: Khảo sát &amp; Vẽ đồ thị hàm số
-│   ├── Bậc ba: y = ax³ + bx² + cx + d (a ≠ 0) — tâm đối xứng tại x = -b/(3a)
-│   ├── Nhất biến: y = (ax + b)/(cx + d) (c ≠ 0, ad - bc ≠ 0) — giao 2 tiệm cận là tâm đối xứng
-│   └── Bậc hai / bậc nhất: y = (ax² + bx + c)/(mx + n) — có tiệm cận xiên khi bậc tử &gt; bậc mẫu 1 bậc
-└── Bài 5: Ứng dụng thực tế
-    └── Đặt ẩn điều kiện → Lập hàm mục tiêu f(x) → Tìm max / min theo yêu cầu bài toán</pre>
+<div style="font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:#0f172a;">
+  <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:12px 16px;border-radius:10px;margin-bottom:14px;">
+    <div style="font-weight:800;font-size:1rem;">🧠 SƠ ĐỒ TƯ DUY CHƯƠNG 1: ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT HÀM SỐ</div>
+    <div style="font-size:0.84rem;opacity:0.92;margin-top:2px;">Chuẩn SGK Toán 12 (CT GDPT 2018 – Kết nối tri thức với cuộc sống)</div>
+  </div>
 
-            <h4>2. Bảng hệ thống trực quan kiến thức &amp; bẫy hay gặp</h4>
-            <div style="overflow-x:auto;margin:8px 0;">
-                <table style="width:100%;border-collapse:collapse;background:#ffffff;font-size:0.9rem;">
-                    <thead>
-                        <tr style="background:#eff6ff;color:#1e3a8a;">
-                            <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">Bài / Chủ đề</th>
-                            <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">Kiến thức &amp; công thức cốt lõi</th>
-                            <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">Lưu ý / Bẫy hay gặp</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;"><b>Bài 1.</b> Đơn điệu &amp; Cực trị</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">$y' &gt; 0$ đồng biến; $y' &lt; 0$ nghịch biến. Đổi dấu $y'$ từ $+$ sang $-$ qua $x_0$ là cực đại; từ $-$ sang $+$ là cực tiểu.</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">$y'(x_0) = 0$ chưa đủ kết luận cực trị; phân biệt điểm cực trị $x_0$ và giá trị cực trị $y_0$.</td>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;"><b>Bài 2.</b> GTLN – GTNN</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">Trên $[a;b]$: so sánh $f(a)$, $f(b)$ và $f(x_i)$ với $x_i \in (a;b)$ làm $f'(x_i) = 0$ hoặc không xác định.</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">Chỉ lấy $x_i$ nằm trong khoảng mở $(a;b)$; khoảng không đóng cần lập bảng biến thiên.</td>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;"><b>Bài 3.</b> Đường tiệm cận</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">TCĐ: $x = x_0$ ($\lim_{x \to x_0^\pm} y = \pm\infty$); TCN: $y = y_0$ ($\lim_{x \to \pm\infty} y = y_0$); TCX: $y = ax+b$ ($a \neq 0$).</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">Kiểm tra nghiệm mẫu có bị triệt tiêu bởi tử trước khi kết luận TCĐ.</td>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;"><b>Bài 4.</b> Khảo sát &amp; Đồ thị</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">Nhận diện dạng bậc 3, phân thức hữu tỉ và đọc khoảng biến thiên, cực trị, tiệm cận từ đồ thị / BBT.</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">Đọc kỹ trục tung/trục hoành và dấu hiệu mũi tên trên đồ thị.</td>
-                        </tr>
-                        <tr>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;"><b>Bài 5.</b> Ứng dụng thực tế</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">Đặt ẩn + điều kiện thực tế $\rightarrow$ lập hàm $f(x)$ $\rightarrow$ tìm max / min.</td>
-                            <td style="border:1px solid #cbd5e1;padding:8px 10px;">Luôn kiểm tra điều kiện thực tế của biến $x$ và đơn vị kết quả.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:16px;">
+    <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:11px 13px;">
+      <div style="font-weight:800;color:#1e3a8a;font-size:0.92rem;margin-bottom:6px;">1. Tính đơn điệu &amp; Cực trị</div>
+      <div style="font-size:0.86rem;line-height:1.55;">
+        • $y' \\ge 0$ trên $K$ (bằng $0$ tại hữu hạn điểm) $\\Rightarrow$ <b>đồng biến</b>.<br>
+        • $y' \\le 0$ trên $K$ (bằng $0$ tại hữu hạn điểm) $\\Rightarrow$ <b>nghịch biến</b>.<br>
+        • Đổi dấu $y'$ từ $+$ sang $-$ qua $x_0$ $\\Rightarrow$ <b>điểm cực đại</b> $x_0$.<br>
+        • Đổi dấu $y'$ từ $-$ sang $+$ qua $x_0$ $\\Rightarrow$ <b>điểm cực tiểu</b> $x_0$.
+      </div>
+    </div>
 
-            <h4>3. Sơ đồ luồng giải toán thực tế (Bài 5)</h4>
-            <pre style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:12px;overflow-x:auto;font-size:0.86rem;line-height:1.45;margin:8px 0;">Đề bài thực tế
-  ──► 1. Đặt ẩn x &amp; điều kiện thực tế (x &gt; 0, miền giá trị...)
-        ──► 2. Lập hàm số f(x) biểu diễn đại lượng cần tìm
-              ──► 3. Tính f'(x), lập BBT trên miền hợp lệ
-                    ──► 4. Kết luận giá trị max/min &amp; đơn vị</pre>
-        `
+    <div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:10px;padding:11px 13px;">
+      <div style="font-weight:800;color:#065f46;font-size:0.92rem;margin-bottom:6px;">2. GTLN – GTNN của hàm số</div>
+      <div style="font-size:0.86rem;line-height:1.55;">
+        • Hàm liên tục trên đoạn $[a; b]$ luôn có GTLN và GTNN.<br>
+        • Tìm $x_i \\in (a; b)$ để $f'(x_i) = 0$ hoặc $f'$ không xác định.<br>
+        • So sánh $f(a)$, $f(b)$ và các $f(x_i)$ để kết luận $\\max_{[a;b]} f$, $\\min_{[a;b]} f$.
+      </div>
+    </div>
+
+    <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:11px 13px;">
+      <div style="font-weight:800;color:#92400e;font-size:0.92rem;margin-bottom:6px;">3. Các đường tiệm cận</div>
+      <div style="font-size:0.86rem;line-height:1.55;">
+        • <b>TCĐ:</b> $x = x_0$ khi $\\lim_{x \\to x_0^+} y = \\pm\\infty$ hoặc $\\lim_{x \\to x_0^-} y = \\pm\\infty$.<br>
+        • <b>TCN:</b> $y = y_0$ khi $\\lim_{x \\to +\\infty} y = y_0$ hoặc $\\lim_{x \\to -\\infty} y = y_0$.<br>
+        • <b>TCX:</b> $y = ax + b$ ($a \\neq 0$) khi $\\lim_{x \\to \\pm\\infty} [y - (ax + b)] = 0$.
+      </div>
+    </div>
+
+    <div style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:10px;padding:11px 13px;">
+      <div style="font-weight:800;color:#5b21b6;font-size:0.92rem;margin-bottom:6px;">4. Khảo sát đồ thị &amp; Thực tế</div>
+      <div style="font-size:0.86rem;line-height:1.55;">
+        • <b>4 bước khảo sát:</b> TXĐ $\\to$ Sự biến thiên (đạo hàm, tiệm cận, BBT) $\\to$ Đồ thị $\\to$ Nhận xét.<br>
+        • <b>Bài toán thực tế:</b> Đặt ẩn &amp; điều kiện $\\to$ Lập hàm $f(x)$ $\\to$ Tìm max/min.
+      </div>
+    </div>
+  </div>
+
+  <div style="font-weight:800;color:#1e3a8a;margin-bottom:6px;">📊 Bảng đối chiếu khái niệm chuẩn SGK &amp; lỗi thường gặp</div>
+  <div style="overflow-x:auto;margin-bottom:14px;">
+    <table style="width:100%;border-collapse:collapse;background:#ffffff;font-size:0.88rem;">
+      <thead>
+        <tr style="background:#eff6ff;color:#1e3a8a;">
+          <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">Khái niệm / Nội dung</th>
+          <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">Kí hiệu &amp; quy tắc chuẩn SGK</th>
+          <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">Lỗi thường gặp cần tránh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;"><b>Điểm cực trị &amp; Giá trị cực trị</b></td>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;">Điểm cực trị của hàm số là $x_0$; giá trị cực trị (cực đại/cực tiểu) là $f(x_0)$. Điểm cực trị của đồ thị là $M(x_0; f(x_0))$.</td>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;">Nhầm $x_0$ với $f(x_0)$ khi đề hỏi "giá trị cực tiểu", hoặc cho rằng $f'(x_0) = 0$ luôn có cực trị.</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;"><b>GTLN và GTNN</b></td>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;">$M = \\max_{x \\in D} f(x)$ nếu $f(x) \\le M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Tương tự cho $\\min_{x \\in D} f(x)$.</td>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;">Quên kiểm tra điều kiện tồn tại $x_0 \\in D$ hoặc lấy giá trị $x_i$ nằm ngoài đoạn $[a; b]$.</td>
+        </tr>
+        <tr>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;"><b>Đường tiệm cận</b></td>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;">Với $y = \\frac{ax+b}{cx+d}$ ($c \\neq 0, ad - bc \\neq 0$): TCĐ là $x = -\\frac{d}{c}$, TCN là $y = \\frac{a}{c}$.</td>
+          <td style="border:1px solid #cbd5e1;padding:8px 10px;">Kết luận nhầm nghiệm của mẫu là TCĐ khi tử cũng triệt tiêu cùng bậc hoặc giới hạn tiến tới hằng số hữu hạn.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-weight:800;color:#1e3a8a;margin-bottom:6px;">📈 Đồ thị minh họa trực quan hàm bậc ba $y = x^3 - 3x + 1$</div>
+  <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px;text-align:center;">
+    <svg viewBox="0 0 360 220" style="max-width:420px;width:100%;height:auto;display:inline-block;">
+      <line x1="30" y1="115" x2="335" y2="115" stroke="#334155" stroke-width="1.5"/>
+      <polygon points="335,115 327,111 327,119" fill="#334155"/>
+      <line x1="180" y1="205" x2="180" y2="15" stroke="#334155" stroke-width="1.5"/>
+      <polygon points="180,15 176,23 184,23" fill="#334155"/>
+      <text x="326" y="132" font-size="13" font-style="italic" fill="#0f172a">x</text>
+      <text x="190" y="24" font-size="13" font-style="italic" fill="#0f172a">y</text>
+      <text x="166" y="130" font-size="13" font-style="italic" fill="#0f172a">O</text>
+      <line x1="120" y1="55" x2="120" y2="115" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+      <line x1="120" y1="55" x2="180" y2="55" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+      <line x1="240" y1="175" x2="240" y2="115" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+      <line x1="240" y1="175" x2="180" y2="175" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+      <path d="M 75,195 C 102,115 112,55 120,55 C 145,55 162,115 180,115 C 198,115 215,175 240,175 C 248,175 258,115 285,35" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+      <circle cx="120" cy="55" r="4" fill="#dc2626"/>
+      <text x="98" y="48" font-size="12" font-weight="bold" fill="#dc2626">CĐ(-1;3)</text>
+      <circle cx="240" cy="175" r="4" fill="#059669"/>
+      <text x="246" y="191" font-size="12" font-weight="bold" fill="#059669">CT(1;-1)</text>
+      <text x="106" y="129" font-size="12" fill="#334155">-1</text>
+      <text x="236" y="129" font-size="12" fill="#334155">1</text>
+      <text x="158" y="59" font-size="12" fill="#334155">3</text>
+      <text x="154" y="179" font-size="12" fill="#334155">-1</text>
+    </svg>
+    <div style="font-size:0.83rem;color:#475569;margin-top:4px;">Hàm số đồng biến trên $(-\\infty; -1)$ và $(1; +\\infty)$, nghịch biến trên $(-1; 1)$.</div>
+  </div>
+</div>
+`
     },
     {
         "id": "BG_T12_C1_B1",
         "grade": "12",
         "chapterId": "T12_C1",
         "title": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-        "summary": "Sơ đồ nhánh nhận biết đơn điệu, cực trị và ví dụ minh họa nhanh.",
+        "summary": "Sơ đồ nhánh, bảng biến thiên và ví dụ chuẩn SGK.",
         "contentHTML": `
-            <pre style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:10px;overflow-x:auto;font-size:0.85rem;line-height:1.4;margin:0 0 10px;">Bài 1: Đơn điệu &amp; Cực trị
-├── Đơn điệu trên K: y' ≥ 0 (đồng biến) | y' ≤ 0 (nghịch biến)
-└── Cực trị tại x₀: đổi dấu y' (+ → - là CĐ; - → + là CT)</pre>
-            <ul>
-                <li><b>Quy tắc xét tính đơn điệu:</b> Tìm TXĐ $\rightarrow$ tính $y'$ và các điểm làm $y'=0$ hoặc $y'$ không xác định $\rightarrow$ lập bảng biến thiên và kết luận.</li>
-                <li><b>Cực trị:</b> Nếu $y'$ đổi dấu khi qua $x_0$ thì hàm số đạt cực trị tại $x_0$; giá trị cực trị là $y_{\\text{cực trị}} = f(x_0)$.</li>
-                <li><b>Ví dụ nhanh:</b> $y = x^3 - 3x + 1 \Rightarrow y' = 3(x^2 - 1) = 0 \Leftrightarrow x = \\pm 1$. Hàm số đồng biến trên $(-\\infty; -1)$ và $(1; +\\infty)$, nghịch biến trên $(-1; 1)$; đạt cực đại tại $x = -1$ ($y_{\\text{CĐ}} = 3$) và cực tiểu tại $x = 1$ ($y_{\\text{CT}} = -1$).</li>
-            </ul>
-        `
+<div style="font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:#0f172a;">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.86rem;">
+    <span style="background:#1d4ed8;color:#fff;padding:3px 9px;border-radius:6px;font-weight:700;">Bài 1</span>
+    <span>Tính $y'$</span>
+    <span>$\\to$</span>
+    <span>Lập bảng biến thiên</span>
+    <span>$\\to$</span>
+    <span>Kết luận đơn điệu &amp; cực trị</span>
+  </div>
+
+  <ul>
+    <li><b>Tính đơn điệu:</b> Cho hàm số $y = f(x)$ có đạo hàm trên tập $K$. Nếu $f'(x) &gt; 0$ với mọi $x \\in K$ thì hàm số <b>đồng biến</b> trên $K$; nếu $f'(x) &lt; 0$ với mọi $x \\in K$ thì hàm số <b>nghịch biến</b> trên $K$.</li>
+    <li><b>Cực trị:</b> Nếu $f'(x)$ đổi dấu từ dương sang âm khi $x$ đi qua $x_0$ (từ trái sang phải) thì $x_0$ là <b>điểm cực đại</b>; nếu đổi dấu từ âm sang dương qua $x_0$ thì $x_0$ là <b>điểm cực tiểu</b>.</li>
+  </ul>
+
+  <div style="font-weight:700;color:#1e3a8a;margin:10px 0 6px;">Ví dụ: Xét sự biến thiên và cực trị của hàm số $y = x^3 - 3x + 1$</div>
+  <p style="margin:0 0 8px;font-size:0.9rem;">Tập xác định: $\\mathbb{R}$. Ta có $y' = 3x^2 - 3$; $y' = 0 \\Leftrightarrow x = -1$ hoặc $x = 1$.</p>
+
+  <div style="overflow-x:auto;margin-bottom:10px;">
+    <table style="width:100%;border-collapse:collapse;background:#ffffff;text-align:center;font-size:0.88rem;">
+      <thead>
+        <tr style="background:#f1f5f9;">
+          <th style="border:1px solid #cbd5e1;padding:7px;width:16%;">$x$</th>
+          <th style="border:1px solid #cbd5e1;padding:7px;">$-\\infty$</th>
+          <th style="border:1px solid #cbd5e1;padding:7px;"></th>
+          <th style="border:1px solid #cbd5e1;padding:7px;">$-1$</th>
+          <th style="border:1px solid #cbd5e1;padding:7px;"></th>
+          <th style="border:1px solid #cbd5e1;padding:7px;">$1$</th>
+          <th style="border:1px solid #cbd5e1;padding:7px;"></th>
+          <th style="border:1px solid #cbd5e1;padding:7px;">$+\\infty$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border:1px solid #cbd5e1;padding:7px;font-weight:700;">$y'$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;"></td>
+          <td style="border:1px solid #cbd5e1;padding:7px;color:#059669;font-weight:700;">$+$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;font-weight:700;">$0$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;color:#dc2626;font-weight:700;">$-$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;font-weight:700;">$0$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;color:#059669;font-weight:700;">$+$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;"></td>
+        </tr>
+        <tr>
+          <td style="border:1px solid #cbd5e1;padding:7px;font-weight:700;">$y$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;vertical-align:bottom;">$-\\infty$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;color:#1d4ed8;font-weight:700;">$\\nearrow$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;vertical-align:top;font-weight:700;">$3$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;color:#dc2626;font-weight:700;">$\\searrow$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;vertical-align:bottom;font-weight:700;">$-1$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;color:#1d4ed8;font-weight:700;">$\\nearrow$</td>
+          <td style="border:1px solid #cbd5e1;padding:7px;vertical-align:top;">$+\\infty$</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin:0;font-size:0.9rem;"><b>Kết luận:</b> Hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(1; +\\infty)$; nghịch biến trên khoảng $(-1; 1)$. Hàm số đạt cực đại tại $x = -1$ với $y_{\\text{CĐ}} = 3$ và đạt cực tiểu tại $x = 1$ với $y_{\\text{CT}} = -1$.</p>
+</div>
+`
     },
     {
         "id": "BG_T12_C1_B2",
         "grade": "12",
         "chapterId": "T12_C1",
         "title": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
-        "summary": "Sơ đồ nhánh tìm GTLN - GTNN trên đoạn [a; b] và ví dụ nhanh.",
+        "summary": "Sơ đồ nhánh, quy tắc tìm GTLN – GTNN trên đoạn và ví dụ minh họa.",
         "contentHTML": `
-            <pre style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:10px;overflow-x:auto;font-size:0.85rem;line-height:1.4;margin:0 0 10px;">Bài 2: GTLN – GTNN trên [a; b]
-├── Tìm xᵢ ∈ (a; b) sao cho f'(xᵢ) = 0 hoặc không xác định
-└── Tính f(a), f(b), f(xᵢ)  ⇒  Chọn số lớn nhất / nhỏ nhất</pre>
-            <ul>
-                <li><b>Định lí:</b> Mọi hàm số liên tục trên đoạn $[a; b]$ đều có giá trị lớn nhất và giá trị nhỏ nhất trên đoạn đó.</li>
-                <li><b>Ví dụ nhanh:</b> Tìm $\\max_{[-1; 2]} (x^2 - 2x + 3)$: $y' = 2x - 2 = 0 \\Leftrightarrow x = 1 \\in [-1; 2]$. Tính $f(-1) = 6$, $f(1) = 2$, $f(2) = 3 \Rightarrow \\max = 6$, $\\min = 2$.</li>
-            </ul>
-        `
+<div style="font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:#0f172a;">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.86rem;">
+    <span style="background:#059669;color:#fff;padding:3px 9px;border-radius:6px;font-weight:700;">Bài 2</span>
+    <span>Tìm $x_i \\in (a; b)$ làm $f'(x_i) = 0$ hoặc không xác định</span>
+    <span>$\\to$</span>
+    <span>Tính $f(a), f(b), f(x_i)$</span>
+    <span>$\\to$</span>
+    <span>Chọn $\\max$ / $\\min$</span>
+  </div>
+
+  <ul>
+    <li><b>Định lí:</b> Mọi hàm số liên tục trên đoạn $[a; b]$ đều có giá trị lớn nhất và giá trị nhỏ nhất trên đoạn đó.</li>
+    <li><b>Ví dụ:</b> Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $f(x) = x^2 - 2x + 3$ trên đoạn $[-1; 2]$.<br>
+    Ta có $f'(x) = 2x - 2$; $f'(x) = 0 \\Leftrightarrow x = 1 \\in (-1; 2)$.<br>
+    Tính các giá trị: $f(-1) = 6$, $f(1) = 2$, $f(2) = 3$.<br>
+    Vậy $\\max_{[-1; 2]} f(x) = 6$ (tại $x = -1$) và $\\min_{[-1; 2]} f(x) = 2$ (tại $x = 1$).</li>
+  </ul>
+</div>
+`
     },
     {
         "id": "BG_T12_C1_B3",
         "grade": "12",
         "chapterId": "T12_C1",
         "title": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-        "summary": "Sơ đồ nhánh 3 loại tiệm cận (đứng, ngang, xiên) và ví dụ nhanh.",
+        "summary": "Sơ đồ nhánh 3 đường tiệm cận và đồ thị tiệm cận minh họa.",
         "contentHTML": `
-            <pre style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:10px;overflow-x:auto;font-size:0.85rem;line-height:1.4;margin:0 0 10px;">Bài 3: Đường tiệm cận
-├── TCĐ: x = x₀ khi lim_{x→x₀⁺} y = ±∞ hoặc lim_{x→x₀⁻} y = ±∞
-├── TCN: y = y₀ khi lim_{x→+∞} y = y₀ hoặc lim_{x→-∞} y = y₀
-└── TCX: y = ax + b (a ≠ 0) khi lim_{x→±∞} [y - (ax + b)] = 0</pre>
-            <ul>
-                <li><b>Hàm phân thức nhất biến $y = \\frac{ax+b}{cx+d}$ ($c \\neq 0, ad-bc \\neq 0$):</b> Tiệm cận đứng $x = -\\frac{d}{c}$, tiệm cận ngang $y = \\frac{a}{c}$.</li>
-                <li><b>Ví dụ nhanh:</b> Đồ thị $y = \\frac{2x+1}{x-3}$ có tiệm cận đứng $x = 3$ và tiệm cận ngang $y = 2$.</li>
-            </ul>
-        `
+<div style="font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:#0f172a;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:12px;font-size:0.86rem;">
+    <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:9px 11px;">
+      <b>Tiệm cận đứng:</b> $x = x_0$ khi $\\lim_{x \\to x_0^+} y = \\pm\\infty$ hoặc $\\lim_{x \\to x_0^-} y = \\pm\\infty$.
+    </div>
+    <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:9px 11px;">
+      <b>Tiệm cận ngang:</b> $y = y_0$ khi $\\lim_{x \\to +\\infty} y = y_0$ hoặc $\\lim_{x \\to -\\infty} y = y_0$.
+    </div>
+    <div style="background:#f5f3ff;border:1px solid #c4b5fd;border-radius:8px;padding:9px 11px;">
+      <b>Tiệm cận xiên:</b> $y = ax + b$ ($a \\neq 0$) khi $\\lim_{x \\to \\pm\\infty} [y - (ax + b)] = 0$.
+    </div>
+  </div>
+
+  <p style="margin:0 0 10px;font-size:0.9rem;"><b>Ví dụ minh họa:</b> Xét hàm số $y = \\frac{2x + 1}{x - 3}$ có tập xác định $\\mathbb{R} \\setminus \\{3\\}$. Vì $\\lim_{x \\to 3^+} y = +\\infty$, $\\lim_{x \\to 3^-} y = -\\infty$ nên đồ thị có tiệm cận đứng $x = 3$; vì $\\lim_{x \\to \\pm\\infty} y = 2$ nên đồ thị có tiệm cận ngang $y = 2$.</p>
+
+  <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;text-align:center;">
+    <svg viewBox="0 0 340 200" style="max-width:380px;width:100%;height:auto;display:inline-block;">
+      <line x1="25" y1="130" x2="315" y2="130" stroke="#334155" stroke-width="1.4"/>
+      <polygon points="315,130 307,126 307,134" fill="#334155"/>
+      <line x1="95" y1="185" x2="95" y2="15" stroke="#334155" stroke-width="1.4"/>
+      <polygon points="95,15 91,23 99,23" fill="#334155"/>
+      <line x1="205" y1="20" x2="205" y2="185" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="25" y1="78" x2="310" y2="78" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <path d="M 110,16 Q 155,70 196,74" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+      <path d="M 214,82 Q 255,86 302,168" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+      <text x="210" y="30" font-size="12" font-weight="bold" fill="#dc2626">x = 3 (TCĐ)</text>
+      <text x="236" y="72" font-size="12" font-weight="bold" fill="#059669">y = 2 (TCN)</text>
+      <text x="80" y="144" font-size="12" font-style="italic" fill="#0f172a">O</text>
+      <text x="306" y="145" font-size="12" font-style="italic" fill="#0f172a">x</text>
+      <text x="104" y="23" font-size="12" font-style="italic" fill="#0f172a">y</text>
+    </svg>
+  </div>
+</div>
+`
     },
     {
         "id": "BG_T12_C1_B4_B5",
         "grade": "12",
         "chapterId": "T12_C1",
         "title": "Bài 4 & Bài 5. Khảo sát đồ thị và Ứng dụng thực tế",
-        "summary": "Sơ đồ nhánh các bước khảo sát đồ thị và quy trình giải bài toán tối ưu thực tế.",
+        "summary": "Sơ đồ quy trình khảo sát sự biến thiên, vẽ đồ thị và giải toán tối ưu thực tiễn.",
         "contentHTML": `
-            <pre style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:10px;overflow-x:auto;font-size:0.85rem;line-height:1.4;margin:0 0 10px;">Bài 4 &amp; Bài 5
-├── Khảo sát đồ thị: TXĐ → Đạo hàm/Cực trị/Tiệm cận/BBT → Đồ thị
-└── Ứng dụng thực tế: Đặt ẩn &amp; điều kiện → Lập f(x) → Tìm max/min</pre>
-            <ul>
-                <li><b>Khảo sát &amp; vẽ đồ thị:</b> Nắm vững hình dáng đồ thị hàm bậc ba, phân thức hữu tỉ và liên hệ giữa bảng biến thiên với số nghiệm / cực trị.</li>
-                <li><b>Ứng dụng thực tế:</b> Biểu diễn đại lượng cần tối ưu theo một biến số trên miền xác định hợp lệ, dùng đạo hàm tìm cực trị hoặc giá trị lớn nhất/nhỏ nhất.</li>
-            </ul>
-        `
+<div style="font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:#0f172a;">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f5f3ff;border:1px solid #c4b5fd;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.86rem;">
+    <span style="background:#6d28d9;color:#fff;padding:3px 9px;border-radius:6px;font-weight:700;">Quy trình</span>
+    <span>1. Tập xác định</span>
+    <span>$\\to$</span>
+    <span>2. Đạo hàm, tiệm cận &amp; bảng biến thiên</span>
+    <span>$\\to$</span>
+    <span>3. Vẽ đồ thị</span>
+    <span>$\\to$</span>
+    <span>4. Ứng dụng thực tế</span>
+  </div>
+
+  <ul>
+    <li><b>Khảo sát &amp; vẽ đồ thị:</b> Xác định tập xác định, xét chiều biến thiên và cực trị qua đạo hàm, tìm các đường tiệm cận (nếu có), lập bảng biến thiên rồi vẽ đồ thị đi qua các điểm đặc biệt.</li>
+    <li><b>Ứng dụng thực tế (Bài 5):</b> Chọn biến số phù hợp kèm điều kiện thực tế $\\to$ lập hàm số biểu diễn đại lượng cần tìm (diện tích, thể tích, chi phí, lợi nhuận...) $\\to$ khảo sát / tìm GTLN, GTNN trên miền hợp lệ.</li>
+  </ul>
+</div>
+`
     }
 ];
