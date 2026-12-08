@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:39:36.151Z",
+  "updatedAt": "2026-12-08T14:39:31.899Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -62,130 +62,6 @@
       "examCategory": "test"
     },
     {
-      "id": "AI_DE_12_20519_M101",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "title": "Đề kiểm tra thường xuyên – Toán 12 – Tính đơn điệu và cực trị của hàm số (10 câu) – Mã đề 101",
-      "durationMinutes": 15,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 6,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "TH",
-          "count": 4,
-          "pointsEach": 0.25
-        }
-      ],
-      "examCategory": "test"
-    },
-    {
-      "id": "AI_DE_12_20519_M102",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "title": "Đề kiểm tra thường xuyên – Toán 12 – Tính đơn điệu và cực trị của hàm số (10 câu) – Mã đề 102",
-      "durationMinutes": 15,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 6,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "TH",
-          "count": 4,
-          "pointsEach": 0.25
-        }
-      ],
-      "examCategory": "test"
-    },
-    {
-      "id": "AI_DE_12_20519_M103",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "title": "Đề kiểm tra thường xuyên – Toán 12 – Tính đơn điệu và cực trị của hàm số (10 câu) – Mã đề 103",
-      "durationMinutes": 15,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 6,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "TH",
-          "count": 4,
-          "pointsEach": 0.25
-        }
-      ],
-      "examCategory": "test"
-    },
-    {
-      "id": "AI_DE_12_20519_M104",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "title": "Đề kiểm tra thường xuyên – Toán 12 – Tính đơn điệu và cực trị của hàm số (10 câu) – Mã đề 104",
-      "durationMinutes": 15,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 6,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "TH",
-          "count": 4,
-          "pointsEach": 0.25
-        }
-      ],
-      "examCategory": "test"
-    },
-    {
       "id": "AI_DE_10_31119",
       "grade": "10",
       "chapterId": "T10_C4",
@@ -224,85 +100,6 @@
         }
       ],
       "examCategory": "test"
-    },
-    {
-      "id": "AI_DE_12_91023",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
-      "durationMinutes": 15,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 5,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "TH",
-          "count": 4,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        }
-      ]
-    },
-    {
-      "id": "AI_DE_12_35381",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
-      "durationMinutes": 15,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 5,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "TH",
-          "count": 4,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        }
-      ],
-      "examCategory": "practice"
     },
     {
       "id": "AI_DE_12_04349",
@@ -415,6 +212,86 @@
           "chapterId": "T12_C1",
           "lessonId": "T12_C1_B3",
           "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        }
+      ],
+      "examCategory": "practice"
+    },
+    {
+      "id": "AI_DE_12_64914",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "durationMinutes": 15,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 5,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "type": "mcq",
+          "level": "TH",
+          "count": 4,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        }
+      ],
+      "examCategory": "practice"
+    },
+    {
+      "id": "AI_DE_12_14181",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "durationMinutes": 15,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 5,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "type": "mcq",
+          "level": "TH",
+          "count": 4,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
           "type": "mcq",
           "level": "VD",
           "count": 1,
@@ -2590,6 +2467,13 @@
     "AI_DE_12_03086_MA_102_161",
     "AI_DE_12_03086_MA_103_382",
     "AI_DE_12_03086_MA_104_566",
-    "AI_DE_12_28569"
+    "AI_DE_12_28569",
+    "AI_DE_12_20519_M101",
+    "AI_DE_12_20519_M102",
+    "AI_DE_12_20519_M103",
+    "AI_DE_12_20519_M104",
+    "AI_DE_12_91023",
+    "AI_DE_12_35381",
+    "AI_DE_12_38568"
   ]
 }
