@@ -153,6 +153,9 @@
         .lecture-card {
             border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; background: #fff;
         }
+        .lecture-card, .lecture-card * {
+            font-family: 'Times New Roman', Times, serif;
+        }
         .lecture-body {
             margin-top: 12px; padding: 14px; background: #f8fafc; border-radius: 8px; border-left: 4px solid var(--primary); line-height: 1.6;
         }
@@ -9615,10 +9618,61 @@ ${blueprintJson}`;
     // =========================================================================
     // BÀI GIẢNG & ĐỀ ÔN LUYỆN
     // =========================================================================
+    function toggleLessonDetailBox(lessonId) {
+        const box = document.getElementById('ls-detail-' + lessonId);
+        if (!box) return;
+        box.classList.toggle('hidden');
+        if (typeof renderMath === 'function') renderMath();
+    }
+
+    function formatLectureMathType(rawText) {
+        let s = String(rawText || '');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*+/g, '');
+        if (typeof convertLatexToMathTypeFormat === 'function') {
+            s = convertLatexToMathTypeFormat(s, true);
+        }
+        return s;
+    }
+
+    function buildLessonDetailInnerHtml(lsDetail) {
+        if (!lsDetail) return '';
+        let h = `<div style="font-family:'Times New Roman',Times,serif; font-size:12pt; color:#0f172a; line-height:1.62;">`;
+        if (Array.isArray(lsDetail.theory) && lsDetail.theory.length > 0) {
+            h += `<div style="font-weight:700; color:#1e3a8a; margin-bottom:4px;">I. Lý thuyết trọng tâm:</div><ul style="margin:0 0 10px; padding-left:20px;">`;
+            lsDetail.theory.forEach(t => {
+                h += `<li style="margin-bottom:5px;">${formatLectureMathType(t)}</li>`;
+            });
+            h += `</ul>`;
+        }
+        if (Array.isArray(lsDetail.formulas) && lsDetail.formulas.length > 0) {
+            h += `<div style="font-weight:700; color:#1e3a8a; margin-bottom:4px;">II. Công thức & Phương pháp giải:</div>`;
+            h += `<div style="background:#eff6ff; border-left:3.5px solid #2563eb; padding:9px 13px; border-radius:6px; margin-bottom:10px;">`;
+            lsDetail.formulas.forEach(fm => {
+                h += `<div style="margin-bottom:4px;">• ${formatLectureMathType(fm)}</div>`;
+            });
+            h += `</div>`;
+        }
+        if (lsDetail.svg_code) {
+            h += `<div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
+                <div style="font-size:11pt; font-weight:700; color:#334155; margin-bottom:6px; text-align:center;">${formatLectureMathType(lsDetail.svg_title || '')}</div>
+                <div>${lsDetail.svg_code}</div>
+            </div>`;
+        }
+        h += `</div>`;
+        return h;
+    }
+
     function renderLecturesTreePanel() {
         const panel = document.getElementById('panel-lectures');
         const lectures = (window.LECTURE_LIBRARY || []).filter(l => l.grade === selectedFolderGrade);
         const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters;
+        const ch1Data = window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA;
+        const lessonDetailMap = {};
+        if (ch1Data && Array.isArray(ch1Data.lesson_details)) {
+            ch1Data.lesson_details.forEach(item => {
+                if (item && item.lesson_id) lessonDetailMap[item.lesson_id] = item;
+            });
+        }
 
         const isStopped = isDailyLectureAutoUpdateStopped();
         const isStaff = currentUser.role === "admin" || currentUser.role === "teacher";
@@ -9639,6 +9693,7 @@ ${blueprintJson}`;
         }
         chapters.forEach(ch => {
             const chLectures = lectures.filter(l => l.chapterId === ch.id);
+            const isT12C1 = (ch.id === 'T12_C1');
             html += `
                 <div class="chapter-box">
                     <div class="chapter-head">
@@ -9647,25 +9702,44 @@ ${blueprintJson}`;
                     </div>
                     <div class="lesson-list">
                         ${chLectures.map(lec => `
-                            <div class="lecture-card">
-                                <strong>📄 ${lec.title}</strong>
-                                <p style="margin:4px 0 8px; font-size:0.9rem; color:var(--muted);">${lec.summary}</p>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="toggleLectureBody('${lec.id}')">Xem bài giảng</button>
-                                <div id="lec-body-${lec.id}" class="lecture-body hidden">${lec.contentHTML}</div>
+                            <div class="lecture-card" style="font-family:'Times New Roman',Times,serif;">
+                                <strong style="font-size:12.5pt;">📄 ${lec.title}</strong>
+                                <p style="margin:4px 0 8px; font-size:11pt; color:var(--muted);">${lec.summary}</p>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="toggleLectureBody('${lec.id}')">Xem tóm tắt & mô hình thực tế chương</button>
+                                <div id="lec-body-${lec.id}" class="lecture-body hidden" style="font-family:'Times New Roman',Times,serif; font-size:12pt;">
+                                    ${formatLectureMathType(lec.contentHTML)}
+                                    ${isT12C1 ? `<div id="ch1-overview-slot"></div>` : ``}
+                                </div>
                             </div>
                         `).join('')}
-                        ${ch.lessons.map(ls => `
-                            <div class="lesson-item">
-                                <span>📄 ${ls.title}</span>
-                            </div>
-                        `).join('')}
+                        ${ch.lessons.map(ls => {
+                            const detail = lessonDetailMap[ls.id];
+                            if (detail) {
+                                return `
+                                    <div class="lesson-item" style="flex-direction:column; align-items:stretch;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:10px; flex-wrap:wrap;">
+                                            <span style="font-weight:700; color:#0f172a;">📄 ${ls.title}</span>
+                                            <button type="button" class="btn btn-outline btn-sm" onclick="toggleLessonDetailBox('${ls.id}')">📖 Xem bài giảng & hình vẽ</button>
+                                        </div>
+                                        <div id="ls-detail-${ls.id}" class="lecture-body" style="width:100%; margin-top:8px;">
+                                            ${buildLessonDetailInnerHtml(detail)}
+                                        </div>
+                                    </div>
+                                `;
+                            }
+                            return `
+                                <div class="lesson-item">
+                                    <span>📄 ${ls.title}</span>
+                                </div>
+                            `;
+                        }).join('')}
                     </div>
                 </div>
             `;
         });
         html += `</div>`;
-        panel.innerHTML = html + `<div id="lecture-container" style="margin-top:16px;"></div>`;
-        renderMath();
+        panel.innerHTML = html;
+        if (typeof renderMath === 'function') renderMath();
         if (typeof loadChapter1 === "function") {
             loadChapter1();
         }
@@ -12734,266 +12808,69 @@ function doPost(e) {
         window.scrollTo(0, 0);
     }
 
-    // Hàm tải và hiển thị bài giảng Chương 1 tự động (ưu tiên data/lectures/chuong-1.json, có dữ liệu dự phòng tích hợp sẵn)
-    function formatMathSubOpsAndCleanStars(rawText) {
-      let s = String(rawText || '');
-      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*+/g, '');
-      s = s.replace(/\\lim_\{([^}]+)\}/g, function(_, sub) {
-        return `<span class="math-sub-op"><span class="op-top">lim</span><span class="op-bot">${sub}</span></span>`;
-      });
-      s = s.replace(/\\max_\[([^\]]+)\]/g, function(_, sub) {
-        return `<span class="math-sub-op"><span class="op-top">max</span><span class="op-bot">[${sub}]</span></span>`;
-      });
-      s = s.replace(/\\min_\[([^\]]+)\]/g, function(_, sub) {
-        return `<span class="math-sub-op"><span class="op-top">min</span><span class="op-bot">[${sub}]</span></span>`;
-      });
-      s = s.replace(/\\max_\{([^}]+)\}/g, function(_, sub) {
-        return `<span class="math-sub-op"><span class="op-top">max</span><span class="op-bot">${sub}</span></span>`;
-      });
-      s = s.replace(/\\min_\{([^}]+)\}/g, function(_, sub) {
-        return `<span class="math-sub-op"><span class="op-top">min</span><span class="op-bot">${sub}</span></span>`;
-      });
-      return s;
-    }
+    // Hàm tải và hiển thị bài giảng Chương 1 trực tiếp vào từng đề mục bài học bên trên (chuẩn MathType & SVG)
+    const FALLBACK_CHUONG_1_DATA = {"chapter_id": "chuong-1", "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số", "summary_theory": [{"topic": "1. Tính đơn điệu của hàm số", "content": "Cho hàm số $y = f(x)$ có đạo hàm trên khoảng/đoạn $K$.\n- Nếu $f'(x) \\ge 0, \\forall x \\in K$ (và $f'(x) = 0$ tại hữu hạn điểm) thì hàm số **đồng biến** trên $K$.\n- Nếu $f'(x) \\le 0, \\forall x \\in K$ (và $f'(x) = 0$ tại hữu hạn điểm) thì hàm số **nghịch biến** trên $K$."}, {"topic": "2. Cực trị của hàm số", "content": "Giả sử hàm số $f(x)$ liên tục trên khoảng $(a; b)$ chứa điểm $x_0$.\n- Nếu $f'(x)$ đổi dấu từ **dương sang âm** khi qua $x_0$ thì $x_0$ là **điểm cực đại**, giá trị cực đại là $y_{\\text{CĐ}} = f(x_0)$.\n- Nếu $f'(x)$ đổi dấu từ **âm sang dương** khi qua $x_0$ thì $x_0$ là **điểm cực tiểu**, giá trị cực tiểu là $y_{\\text{CT}} = f(x_0)$."}, {"topic": "3. Giá trị lớn nhất & Giá trị nhỏ nhất (GTLN & GTNN)", "content": "Tìm GTLN và GTNN của hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$:\n1. Tính $f'(x)$, giải phương trình $f'(x) = 0$ tìm các nghiệm $x_1, x_2, \\dots, x_n \\in (a; b)$.\n2. Tính các giá trị $f(a), f(b), f(x_1), \\dots, f(x_n)$.\n3. So sánh: Giá trị lớn nhất là $\\max_{[a;b]} f(x)$, giá trị nhỏ nhất là $\\min_{[a;b]} f(x)$."}, {"topic": "4. Đường tiệm cận của đồ thị hàm số", "content": "- **Tiệm cận ngang (TCN):** Đường thẳng $y = y_0$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.\n- **Tiệm cận đứng (TCĐ):** Đường thẳng $x = x_0$ nếu $\\lim_{x \\to x_0^+} f(x) = \\pm\\infty$ hoặc $\\lim_{x \\to x_0^-} f(x) = \\pm\\infty$.\n- **Tiệm cận xiên (TCX):** Đường thẳng $y = ax + b$ ($a \\ne 0$) nếu $\\lim_{x \\to \\pm\\infty} [f(x) - (ax + b)] = 0$."}], "practical_models": [{"model_name": "Chủ đề 1: Toán thực tế liên quan đến doanh thu, lợi nhuận", "formulas": ["Hàm chi phí: $C(x)$ | Chi phí biên: $C'(x)$ (xấp xỉ chi phí sản xuất thêm đơn vị hàng hóa thứ $x + 1$).", "Hàm doanh thu: $R(x) = x \\cdot p(x)$ (với $p(x)$ là hàm cầu / giá bán mỗi đơn vị sản phẩm) | Doanh thu biên: $R'(x)$.", "Hàm lợi nhuận: $P(x) = R(x) - C(x)$ | Lợi nhuận biên: $P'(x)$.", "Bài toán tối đa hóa lợi nhuận: Khảo sát $P(x)$ trên miền xác định thực tế để tìm $\\max P(x)$."]}, {"model_name": "Chủ đề 2: Toán thực tế liên quan đến tốc độ thay đổi một đại lượng", "formulas": ["Nếu $s = s(t)$ là hàm vị trí thì vận tốc tức thời $v(t) = s'(t)$ và gia tốc tức thời $a(t) = v'(t) = s''(t)$.", "Nếu $P = P(t)$ là số lượng cá thể / dân số tại thời điểm $t$ thì $P'(t)$ là tốc độ tăng trưởng tức thời.", "Nếu $C = C(t)$ là nồng độ chất tại thời điểm $t$ thì $C'(t)$ là tốc độ phản ứng tức thời."]}, {"model_name": "Chủ đề 3 & 4: Toán thực tế hình học & Ứng dụng khảo sát hàm số", "formulas": ["Hình nón: $S_{\\text{xq}} = \\pi r \\ell$, $S_{\\text{tp}} = \\pi r \\ell + \\pi r^2$, $V = \\frac{1}{3}\\pi r^2 h$.", "Hình trụ: $S_{\\text{xq}} = 2\\pi r h$, $S_{\\text{tp}} = 2\\pi r h + 2\\pi r^2$, $V = \\pi r^2 h$.", "Hình cầu: $S = 4\\pi R^2$, $V = \\frac{4}{3}\\pi R^3$ | Hình hộp chữ nhật: $S_{\\text{xq}} = 2(x+y)h$, $V = x y h$."]}], "lesson_details": [{"lesson_id": "T12_C1_B1", "lesson_title": "Bài 1. Tính đơn điệu và cực trị của hàm số", "theory": ["Cho hàm số $y = f(x)$ có đạo hàm trên $K$: nếu $f'(x) \\ge 0, \\forall x \\in K$ (bằng $0$ tại hữu hạn điểm) thì hàm số đồng biến trên $K$; nếu $f'(x) \\le 0, \\forall x \\in K$ (bằng $0$ tại hữu hạn điểm) thì hàm số nghịch biến trên $K$.", "Nếu $f'(x)$ đổi dấu từ dương sang âm khi qua $x_0$ thì $x_0$ là điểm cực đại; nếu $f'(x)$ đổi dấu từ âm sang dương khi qua $x_0$ thì $x_0$ là điểm cực tiểu."], "formulas": ["Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$): $y' = 3ax^2 + 2bx + c$, có hai điểm cực trị khi $\\Delta' = b^2 - 3ac > 0$.", "Hệ thức Vi-ét cho hai hoành độ cực trị: $x_1 + x_2 = -\\frac{2b}{3a}$ và $x_1 x_2 = \\frac{c}{3a}$."], "svg_title": "Hình minh họa Bài 1: Chiều biến thiên và điểm cực đại, cực tiểu của đồ thị hàm số", "svg_code": "<svg viewBox='0 0 460 220' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArr1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='135' x2='425' y2='135' stroke='#0f172a' stroke-width='1.5' marker-end='url(#mtArr1)'/><line x1='230' y1='205' x2='230' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#mtArr1)'/><text x='418' y='154' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='240' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='214' y='153' font-size='15' font-style='italic' fill='#0f172a'>O</text><path d='M 92 192 C 132 45, 182 45, 230 112 C 278 179, 328 179, 368 34' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='156' y1='64' x2='156' y2='135' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='156' y1='64' x2='230' y2='64' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='304' y1='160' x2='304' y2='135' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='304' y1='160' x2='230' y2='160' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><circle cx='156' cy='64' r='3.8' fill='#0f172a'/><circle cx='304' cy='160' r='3.8' fill='#0f172a'/><text x='156' y='153' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>1</tspan></text><text x='304' y='127' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>2</tspan></text><text x='248' y='69' font-size='15' font-style='italic' fill='#0f172a'>y<tspan dy='3' font-size='11'>CĐ</tspan></text><text x='204' y='165' font-size='15' font-style='italic' text-anchor='end' fill='#0f172a'>y<tspan dy='3' font-size='11'>CT</tspan></text><text x='145' y='50' font-size='14' font-weight='bold' text-anchor='middle' fill='#059669'>Điểm cực đại</text><text x='314' y='182' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>Điểm cực tiểu</text></svg>"}, {"lesson_id": "T12_C1_B2", "lesson_title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số", "theory": ["Mọi hàm số $y = f(x)$ liên tục trên một đoạn $[a; b]$ đều có giá trị lớn nhất $M = \\max_{[a;b]} f(x)$ và giá trị nhỏ nhất $m = \\min_{[a;b]} f(x)$ trên đoạn đó.", "Quy tắc tìm GTLN – GTNN trên $[a; b]$: Tính $f'(x)$, tìm các điểm $x_i \\in (a; b)$ mà $f'(x_i) = 0$ hoặc không tồn tại $f'(x_i)$, sau đó so sánh $f(a), f(b)$ và các giá trị $f(x_i)$."], "formulas": ["Ký hiệu giá trị lớn nhất trên đoạn $[a; b]$: $\\max_{[a;b]} f(x) = M$.", "Ký hiệu giá trị nhỏ nhất trên đoạn $[a; b]$: $\\min_{[a;b]} f(x) = m$."], "svg_title": "Hình minh họa Bài 2: Giá trị lớn nhất M và giá trị nhỏ nhất m của hàm số trên đoạn [a; b]", "svg_code": "<svg viewBox='0 0 460 220' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArr2' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='175' x2='425' y2='175' stroke='#0f172a' stroke-width='1.5' marker-end='url(#mtArr2)'/><line x1='85' y1='200' x2='85' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#mtArr2)'/><text x='418' y='193' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='96' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='70' y='193' font-size='15' font-style='italic' fill='#0f172a'>O</text><path d='M 125 130 C 165 40, 215 40, 255 112 C 295 172, 335 148, 365 82' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='125' y1='130' x2='125' y2='175' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='365' y1='82' x2='365' y2='175' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='190' y1='62' x2='85' y2='62' stroke='#059669' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='305' y1='154' x2='85' y2='154' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='4,4'/><circle cx='125' cy='130' r='3.5' fill='#0f172a'/><circle cx='365' cy='82' r='3.5' fill='#0f172a'/><circle cx='190' cy='62' r='4' fill='#059669'/><circle cx='305' cy='154' r='4' fill='#dc2626'/><text x='125' y='193' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><text x='365' y='193' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>b</text><text x='78' y='67' font-size='15' font-style='italic' text-anchor='end' fill='#059669'>M</text><text x='78' y='159' font-size='15' font-style='italic' text-anchor='end' fill='#dc2626'>m</text><text x='205' y='48' font-size='14' font-weight='bold' fill='#059669'>GTLN = M</text><text x='305' y='171' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>GTNN = m</text></svg>"}, {"lesson_id": "T12_C1_B3", "lesson_title": "Bài 3. Đường tiệm cận của đồ thị hàm số", "theory": ["Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.", "Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^+} f(x)$, $\\lim_{x \\to x_0^-} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.", "Đường thẳng $y = ax + b$ ($a \\ne 0$) là tiệm cận xiên nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."], "formulas": ["Hàm phân thức bậc nhất $y = \\frac{ax+b}{cx+d}$ ($c \\ne 0, ad - bc \\ne 0$): TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$.", "Hệ số tiệm cận xiên: $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$."], "svg_title": "Hình minh họa Bài 3: Tiệm cận đứng x = x₀, tiệm cận ngang y = y₀ và tâm đối xứng I", "svg_code": "<svg viewBox='0 0 460 220' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArr3' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='155' x2='425' y2='155' stroke='#0f172a' stroke-width='1.5' marker-end='url(#mtArr3)'/><line x1='115' y1='205' x2='115' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#mtArr3)'/><line x1='240' y1='200' x2='240' y2='22' stroke='#b45309' stroke-width='1.6' stroke-dasharray='5,4'/><line x1='45' y1='86' x2='410' y2='86' stroke='#059669' stroke-width='1.6' stroke-dasharray='5,4'/><path d='M 132 34 Q 178 78 228 81' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><path d='M 252 91 Q 305 95 375 148' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><circle cx='240' cy='86' r='3.6' fill='#0f172a'/><text x='247' y='103' font-size='15' font-style='italic' fill='#0f172a'>I</text><text x='240' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#b45309'>x<tspan dy='3' font-size='11'>0</tspan></text><text x='106' y='90' font-size='15' font-style='italic' text-anchor='end' fill='#059669'>y<tspan dy='3' font-size='11'>0</tspan></text><text x='248' y='36' font-size='14' font-weight='bold' fill='#b45309'>TCĐ: <tspan font-style='italic' font-weight='normal'>x</tspan> = <tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>0</tspan></text><text x='320' y='76' font-size='14' font-weight='bold' fill='#059669'>TCN: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>y</tspan><tspan dy='3' font-size='10'>0</tspan></text><text x='418' y='173' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='126' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='102' y='173' font-size='15' font-style='italic' fill='#0f172a'>O</text></svg>"}, {"lesson_id": "T12_C1_B4", "lesson_title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số", "theory": ["Sơ đồ khảo sát hàm số: (1) Tìm tập xác định; (2) Xét sự biến thiên (tính $y'$, tìm cực trị, chiều biến thiên, giới hạn tại vô cực và đường tiệm cận, lập bảng biến thiên); (3) Vẽ đồ thị và nhận xét tâm đối xứng.", "Đồ thị hàm bậc ba nhận điểm uốn $I\\left(-\\frac{b}{3a}; f\\left(-\\frac{b}{3a}\\right)\\right)$ làm tâm đối xứng; đồ thị hàm phân thức $y = \\frac{ax^2+bx+c}{mx+n}$ nhận giao điểm của TCĐ và TCX làm tâm đối xứng."], "formulas": ["Hàm bậc hai trên bậc nhất $y = \\frac{ax^2+bx+c}{mx+n}$ ($a \\ne 0, m \\ne 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Tâm đối xứng $I$ là giao điểm của tiệm cận đứng $x = -\\frac{n}{m}$ và tiệm cận xiên $y = \\frac{a}{m}x + \\frac{bm - an}{m^2}$."], "svg_title": "Hình minh họa Bài 4: Đồ thị hàm bậc hai trên bậc nhất có tiệm cận đứng và tiệm cận xiên", "svg_code": "<svg viewBox='0 0 460 220' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArr4' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='145' x2='425' y2='145' stroke='#0f172a' stroke-width='1.5' marker-end='url(#mtArr4)'/><line x1='150' y1='205' x2='150' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#mtArr4)'/><line x1='235' y1='202' x2='235' y2='20' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='95' y1='198' x2='375' y2='24' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 105 182 Q 185 126 225 42' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><path d='M 245 182 Q 285 98 365 42' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><circle cx='235' cy='111' r='3.6' fill='#0f172a'/><text x='244' y='118' font-size='15' font-style='italic' fill='#0f172a'>I</text><text x='325' y='44' font-size='14' font-weight='bold' fill='#059669'>TCX: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>ax</tspan> + <tspan font-style='italic' font-weight='normal'>b</tspan></text><text x='418' y='163' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='161' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='136' y='163' font-size='15' font-style='italic' fill='#0f172a'>O</text></svg>"}, {"lesson_id": "T12_C1_B5", "lesson_title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn", "theory": ["Bước 1: Xác định đại lượng $Q$ cần tối ưu (lợi nhuận, doanh thu, diện tích, thể tích, chi phí, quãng đường, thời gian) và biểu diễn qua các đại lượng liên quan.", "Bước 2: Chọn ẩn $x$ thích hợp, tìm điều kiện thực tế của $x$ và thiết lập hàm mục tiêu $Q = f(x)$.", "Bước 3: Khảo sát $f(x)$ bằng đạo hàm và bảng biến thiên trên miền xác định để tìm $\\max f(x)$ hoặc $\\min f(x)$ và kết luận."], "formulas": ["Tối ưu lợi nhuận: $P(x) = R(x) - C(x) = x \\cdot p(x) - C(x)$.", "Tối ưu hình học (cắt góc hình vuông cạnh $a$ gấp hộp không nắp): $V(x) = x(a - 2x)^2$ với $0 < x < \\frac{a}{2}$."], "svg_title": "Hình minh họa Bài 5: Bài toán tối ưu hình học cắt góc tấm bìa gấp hộp không nắp", "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArr5' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='36' y='34' width='146' height='146' fill='#f8fafc' stroke='#0f172a' stroke-width='1.7'/><rect x='36' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='36' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='68' y='66' width='82' height='82' fill='none' stroke='#1d4ed8' stroke-width='1.3' stroke-dasharray='4,3'/><text x='52' y='26' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='24' y='54' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='109' y='198' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><path d='M 205 107 L 252 107' stroke='#1d4ed8' stroke-width='2' marker-end='url(#mtArr5)'/><polygon points='280,122 380,122 425,92 325,92' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><polygon points='280,122 380,122 380,164 280,164' fill='#eff6ff' stroke='#0f172a' stroke-width='1.5'/><polygon points='380,122 425,92 425,134 380,164' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><line x1='325' y1='92' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='280' y1='164' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='425' y1='134' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><text x='330' y='182' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>a − <tspan font-style='normal'>2</tspan>x</text><text x='436' y='118' font-size='15' font-style='italic' fill='#dc2626'>x</text></svg>"}, {"lesson_id": "T12_C1_BT", "lesson_title": "Bài tập cuối chương I", "theory": ["Hệ thống hóa toàn bộ kiến thức Chương I: Đọc bảng biến thiên, nhận dạng đồ thị hàm bậc ba, phân thức bậc nhất/bậc nhất, bậc hai/bậc nhất, bài toán tiệm cận và các mô hình tối ưu thực tế.", "Kết hợp linh hoạt giữa điều kiện tiếp xúc, khoảng cách ngắn nhất từ điểm đến đồ thị và lập hàm số mô hình hóa bài toán thực tiễn."], "formulas": ["Hệ số góc tiếp tuyến của đồ thị $(C): y = f(x)$ tại điểm $M(x_0; y_0)$ là $k = f'(x_0)$.", "Khoảng cách từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: Ax + By + C = 0$ là $d(M, \\Delta) = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$."], "svg_title": "Hình minh họa Tổng hợp Chương I: Mô hình hóa parabol vòm cầu trong hệ trục tọa độ Oxy", "svg_code": "<svg viewBox='0 0 460 215' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArr6' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='30' y='155' width='400' height='36' fill='#e0f2fe'/><line x1='30' y1='155' x2='430' y2='155' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArr6)'/><line x1='230' y1='195' x2='230' y2='20' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArr6)'/><path d='M 85 155 Q 230 22 375 155' fill='none' stroke='#1d4ed8' stroke-width='2.8'/><circle cx='230' cy='88' r='3.8' fill='#dc2626'/><text x='422' y='173' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='241' y='30' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='215' y='173' font-size='15' font-style='italic' fill='#0f172a'>O</text><text x='85' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>A</text><text x='375' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>B</text><text x='242' y='85' font-size='15' font-style='italic' fill='#dc2626'>h<tspan dy='3' font-size='11'>max</tspan></text></svg>"}]};
+    window.CURRENT_CHAPTER1_DATA = FALLBACK_CHUONG_1_DATA;
 
-    const FALLBACK_CHUONG_1_DATA = {
-      chapter_id: "chuong-1",
-      title: "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
-      summary_theory: [
-        {
-          topic: "1. Tính đơn điệu của hàm số",
-          content: "Cho hàm số y = f(x) có đạo hàm trên khoảng/đoạn K.<br>- Nếu f'(x) ≥ 0 với mọi x ∈ K (và f'(x) = 0 chỉ tại một số hữu hạn điểm) thì hàm số <strong>đồng biến</strong> trên K.<br>- Nếu f'(x) ≤ 0 với mọi x ∈ K (và f'(x) = 0 chỉ tại một số hữu hạn điểm) thì hàm số <strong>nghịch biến</strong> trên K."
-        },
-        {
-          topic: "2. Cực trị của hàm số",
-          content: "Giả sử hàm số f(x) liên tục trên khoảng (a; b) chứa điểm x₀.<br>- Nếu f'(x) đổi dấu từ <strong>dương sang âm</strong> khi qua x₀ thì x₀ là <strong>điểm cực đại</strong>, giá trị cực đại là f(x₀).<br>- Nếu f'(x) đổi dấu từ <strong>âm sang dương</strong> khi qua x₀ thì x₀ là <strong>điểm cực tiểu</strong>, giá trị cực tiểu là f(x₀)."
-        },
-        {
-          topic: "3. Giá trị lớn nhất & Giá trị nhỏ nhất (GTLN & GTNN)",
-          content: "Cho hàm số y = f(x) liên tục trên đoạn [a; b]:<br>1. Tính f'(x), giải phương trình f'(x) = 0 để tìm các nghiệm x₁, x₂, ..., xₙ ∈ (a; b) (hoặc điểm làm f'(x) không xác định).<br>2. Tính f(a), f(b), f(x₁), ..., f(xₙ).<br>3. So sánh các giá trị trên để xác định GTLN và GTNN của f(x) trên [a; b]."
-        },
-        {
-          topic: "4. Đường tiệm cận của đồ thị hàm số",
-          content: "- <strong>Tiệm cận ngang:</strong> Đường thẳng y = y₀ là tiệm cận ngang nếu giới hạn tại vô cực bằng y₀.<br>- <strong>Tiệm cận đứng:</strong> Đường thẳng x = x₀ là tiệm cận đứng nếu giới hạn một phía tiến ra ±∞.<br>- <strong>Tiệm cận xiên:</strong> Đường thẳng y = ax + b (a ≠ 0) là tiệm cận xiên nếu hiệu [f(x) − (ax + b)] tiến tới 0 khi x → +∞ hoặc x → −∞."
-        }
-      ],
-      practical_models: [
-        {
-          model_name: "Mô hình 1: Doanh thu & Lợi nhuận",
-          formulas: [
-            "Hàm chi phí: C(x) | Chi phí biên: C'(x)",
-            "Hàm doanh thu: R(x) = x · p(x) (với p(x) là đơn giá / hàm cầu theo sản lượng x)",
-            "Hàm lợi nhuận: P(x) = R(x) − C(x) | Lợi nhuận biên: P'(x)",
-            "Điều kiện tối đa lợi nhuận: Giải P'(x) = 0 trên miền xác định và kiểm tra bảng biến thiên / đạo hàm cấp hai."
-          ]
-        },
-        {
-          model_name: "Mô hình 2: Tốc độ thay đổi đại lượng & Quỹ đạo",
-          formulas: [
-            "Vận tốc tức thời: v(t) = S'(t) | Gia tốc tức thời: a(t) = v'(t)",
-            "Mô hình độ cao cabin / Cây cầu dạng cung: y = A sin(ωt + φ) + B hoặc mô hình parabol / phân thức."
-          ]
-        },
-        {
-          model_name: "Mô hình 3: Cực trị hình học & Tối ưu chi phí",
-          formulas: [
-            "Đặt ẩn phụ phù hợp (x > 0), lập biểu thức diện tích S(x), thể tích V(x) hoặc chi phí T(x).",
-            "Khảo sát biến thiên để tìm giá trị lớn nhất hoặc nhỏ nhất trên tập xác định."
-          ]
-        }
-      ],
-      lesson_details: [
-        {
-          lesson_id: "T12_C1_B1",
-          lesson_title: "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          theory: [
-            "Hàm số đồng biến trên K khi f'(x) ≥ 0 trên K (bằng 0 tại hữu hạn điểm); nghịch biến trên K khi f'(x) ≤ 0 trên K (bằng 0 tại hữu hạn điểm).",
-            "Điểm cực trị là điểm mà qua đó đạo hàm f'(x) đổi dấu: (+) → (−) là điểm cực đại; (−) → (+) là điểm cực tiểu."
-          ],
-          formulas: [
-            "Hàm bậc ba y = ax³ + bx² + cx + d (a ≠ 0): y' = 3ax² + 2bx + c.",
-            "Dấu của y' quyết định khoảng đồng biến, nghịch biến và số điểm cực trị."
-          ],
-          svg_title: "Hình minh họa Bài 1: Chiều biến thiên & Điểm cực đại, cực tiểu",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr2' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><line x1='25' y1='100' x2='395' y2='100' stroke='#334155' stroke-width='1.7' marker-end='url(#arr2)'/><line x1='210' y1='172' x2='210' y2='16' stroke='#334155' stroke-width='1.7' marker-end='url(#arr2)'/><text x='388' y='118' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='222' y='26' font-size='13' font-style='italic' fill='#0f172a'>y</text><text x='194' y='118' font-size='13' fill='#0f172a'>O</text><path d='M 85 152 C 120 42, 165 42, 210 100 C 255 158, 300 158, 335 48' fill='none' stroke='#2563eb' stroke-width='3'/><circle cx='142' cy='57' r='4.5' fill='#059669'/><text x='142' y='44' font-size='12' font-weight='bold' text-anchor='middle' fill='#059669'>CĐ (-1; 4)</text><circle cx='278' cy='143' r='4.5' fill='#dc2626'/><text x='278' y='162' font-size='12' font-weight='bold' text-anchor='middle' fill='#dc2626'>CT (1; 0)</text></svg>"
-        },
-        {
-          lesson_id: "T12_C1_B2",
-          lesson_title: "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
-          theory: [
-            "Trên đoạn [a; b], hàm số liên tục luôn đạt giá trị lớn nhất và giá trị nhỏ nhất.",
-            "So sánh f(a), f(b) và f(xᵢ) tại các điểm xᵢ ∈ (a; b) có f'(xᵢ) = 0 hoặc không có đạo hàm."
-          ],
-          formulas: [
-            "Giá trị lớn nhất trên tập D: ký hiệu ứng với max trên miền D.",
-            "Giá trị nhỏ nhất trên tập D: ký hiệu ứng với min trên miền D."
-          ],
-          svg_title: "Hình minh họa Bài 2: Xác định giá trị lớn nhất – nhỏ nhất trên miền",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr2' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><line x1='25' y1='100' x2='395' y2='100' stroke='#334155' stroke-width='1.7' marker-end='url(#arr2)'/><line x1='210' y1='172' x2='210' y2='16' stroke='#334155' stroke-width='1.7' marker-end='url(#arr2)'/><text x='388' y='118' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='222' y='26' font-size='13' font-style='italic' fill='#0f172a'>y</text><text x='194' y='118' font-size='13' fill='#0f172a'>O</text><path d='M 85 152 C 120 42, 165 42, 210 100 C 255 158, 300 158, 335 48' fill='none' stroke='#2563eb' stroke-width='3'/><circle cx='142' cy='57' r='4.5' fill='#059669'/><text x='142' y='44' font-size='12' font-weight='bold' text-anchor='middle' fill='#059669'>CĐ (-1; 4)</text><circle cx='278' cy='143' r='4.5' fill='#dc2626'/><text x='278' y='162' font-size='12' font-weight='bold' text-anchor='middle' fill='#dc2626'>CT (1; 0)</text></svg>"
-        },
-        {
-          lesson_id: "T12_C1_B3",
-          lesson_title: "Bài 3. Đường tiệm cận của đồ thị hàm số",
-          theory: [
-            "Tiệm cận ngang y = y₀ xuất hiện khi giới hạn của f(x) tại +∞ hoặc −∞ bằng y₀.",
-            "Tiệm cận đứng x = x₀ xuất hiện khi giới hạn của f(x) khi x → x₀⁺ hoặc x → x₀⁻ bằng ±∞.",
-            "Tiệm cận xiên y = ax + b (a ≠ 0) xuất hiện khi hiệu f(x) − (ax + b) tiến về 0 khi x → ±∞."
-          ],
-          formulas: [
-            "Hàm nhất biến y = (ax + b)/(cx + d) (c ≠ 0, ad − bc ≠ 0): TCĐ x = −d/c, TCN y = a/c.",
-            "Hệ số tiệm cận xiên: a = lim_{x→∞} [f(x)/x], b = lim_{x→∞} [f(x) − ax]."
-          ],
-          svg_title: "Hình minh họa Bài 3: Tiệm cận đứng, tiệm cận ngang & tiệm cận xiên",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr3' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><line x1='25' y1='145' x2='395' y2='145' stroke='#334155' stroke-width='1.7' marker-end='url(#arr3)'/><line x1='85' y1='172' x2='85' y2='16' stroke='#334155' stroke-width='1.7' marker-end='url(#arr3)'/><line x1='225' y1='168' x2='225' y2='20' stroke='#d97706' stroke-width='1.8' stroke-dasharray='5,4'/><line x1='30' y1='72' x2='385' y2='72' stroke='#059669' stroke-width='1.8' stroke-dasharray='5,4'/><path d='M 110 30 Q 155 66 212 68' fill='none' stroke='#2563eb' stroke-width='2.8'/><path d='M 238 76 Q 295 80 355 135' fill='none' stroke='#2563eb' stroke-width='2.8'/><text x='232' y='34' font-size='12' font-weight='bold' fill='#b45309'>TCĐ: x = x_0</text><text x='295' y='64' font-size='12' font-weight='bold' fill='#059669'>TCN: y = y_0</text><text x='388' y='162' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='96' y='26' font-size='13' font-style='italic' fill='#0f172a'>y</text></svg>"
-        },
-        {
-          lesson_id: "T12_C1_B4",
-          lesson_title: "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          theory: [
-            "Quy trình khảo sát: (1) Tập xác định; (2) Sự biến thiên (đạo hàm, chiều biến thiên, cực trị, giới hạn & tiệm cận, bảng biến thiên); (3) Vẽ đồ thị và nhận xét tính đối xứng."
-          ],
-          formulas: [
-            "Đồ thị hàm bậc ba nhận tâm đối xứng là điểm uốn I(x_I; y_I) với y''(x_I) = 0.",
-            "Đồ thị hàm phân thức hữu tỉ nhận giao điểm hai đường tiệm cận làm tâm đối xứng."
-          ],
-          svg_title: "Hình minh họa Bài 4: Dáng đồ thị hàm số & các đường tiệm cận",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr3' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><line x1='25' y1='145' x2='395' y2='145' stroke='#334155' stroke-width='1.7' marker-end='url(#arr3)'/><line x1='85' y1='172' x2='85' y2='16' stroke='#334155' stroke-width='1.7' marker-end='url(#arr3)'/><line x1='225' y1='168' x2='225' y2='20' stroke='#d97706' stroke-width='1.8' stroke-dasharray='5,4'/><line x1='30' y1='72' x2='385' y2='72' stroke='#059669' stroke-width='1.8' stroke-dasharray='5,4'/><path d='M 110 30 Q 155 66 212 68' fill='none' stroke='#2563eb' stroke-width='2.8'/><path d='M 238 76 Q 295 80 355 135' fill='none' stroke='#2563eb' stroke-width='2.8'/><text x='232' y='34' font-size='12' font-weight='bold' fill='#b45309'>TCĐ: x = x_0</text><text x='295' y='64' font-size='12' font-weight='bold' fill='#059669'>TCN: y = y_0</text><text x='388' y='162' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='96' y='26' font-size='13' font-style='italic' fill='#0f172a'>y</text></svg>"
-        },
-        {
-          lesson_id: "T12_C1_B5",
-          lesson_title: "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
-          theory: [
-            "Chuyển hóa bài toán thực tế về hàm mục tiêu f(x) trên miền xác định thực tế (như x > 0 hoặc khoảng thời gian t).",
-            "Lập bảng biến thiên / đạo hàm để tìm giá trị tối ưu (chi phí thấp nhất, lợi nhuận cao nhất, kích thước lớn nhất)."
-          ],
-          formulas: [
-            "Lợi nhuận: P(x) = R(x) − C(x); Chi phí biên: C'(x); Vận tốc: v(t) = S'(t).",
-            "Tìm điểm cực trị của hàm mục tiêu để kết luận giá trị tối ưu thực tế."
-          ],
-          svg_title: "Hình minh họa Bài 5: Mô hình vòm cầu / quỹ đạo thực tế",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr1' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><rect x='0' y='140' width='420' height='45' fill='#e0f2fe'/><line x1='20' y1='140' x2='400' y2='140' stroke='#0284c7' stroke-width='2' marker-end='url(#arr1)'/><line x1='55' y1='165' x2='55' y2='18' stroke='#1e293b' stroke-width='1.8' marker-end='url(#arr1)'/><text x='392' y='158' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='38' y='28' font-size='13' font-style='italic' fill='#0f172a'>y</text><text x='38' y='158' font-size='13' fill='#0f172a'>O</text><path d='M 55 140 Q 200 18 345 140' fill='none' stroke='#1d4ed8' stroke-width='3.2'/><line x1='200' y1='140' x2='200' y2='79' stroke='#dc2626' stroke-width='1.8' stroke-dasharray='5,4'/><circle cx='200' cy='79' r='4' fill='#dc2626'/><text x='208' y='112' font-size='12' font-weight='bold' fill='#dc2626'>h_max = 4,8 m</text><line x1='55' y1='147' x2='345' y2='147' stroke='#059669' stroke-width='2.2'/><text x='150' y='164' font-size='12' font-weight='bold' fill='#059669'>Nhịp cầu / Khoảng cách</text></svg>"
-        },
-        {
-          lesson_id: "T12_C1_BT",
-          lesson_title: "Bài tập cuối chương I",
-          theory: [
-            "Tổng hợp kỹ năng đọc bảng biến thiên, đồ thị, tìm tiệm cận, GTLN – GTNN và giải bài toán thực tế gắn với đạo hàm."
-          ],
-          formulas: [
-            "Liên hệ giữa dấu của y', bảng biến thiên và các điểm cực trị / tiệm cận / cực trị thực tế."
-          ],
-          svg_title: "Hình minh họa Tổng hợp Chương I: Mô hình thực tế",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr1' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><rect x='0' y='140' width='420' height='45' fill='#e0f2fe'/><line x1='20' y1='140' x2='400' y2='140' stroke='#0284c7' stroke-width='2' marker-end='url(#arr1)'/><line x1='55' y1='165' x2='55' y2='18' stroke='#1e293b' stroke-width='1.8' marker-end='url(#arr1)'/><text x='392' y='158' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='38' y='28' font-size='13' font-style='italic' fill='#0f172a'>y</text><text x='38' y='158' font-size='13' fill='#0f172a'>O</text><path d='M 55 140 Q 200 18 345 140' fill='none' stroke='#1d4ed8' stroke-width='3.2'/><line x1='200' y1='140' x2='200' y2='79' stroke='#dc2626' stroke-width='1.8' stroke-dasharray='5,4'/><circle cx='200' cy='79' r='4' fill='#dc2626'/><text x='208' y='112' font-size='12' font-weight='bold' fill='#dc2626'>h_max = 4,8 m</text><line x1='55' y1='147' x2='345' y2='147' stroke='#059669' stroke-width='2.2'/><text x='150' y='164' font-size='12' font-weight='bold' fill='#059669'>Nhịp cầu / Khoảng cách</text></svg>"
-        }
-      ],
-      svg_diagrams: [
-        {
-          title: "Hình 1: Mô hình Cây cầu dạng cung / quỹ đạo tối ưu",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr1' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><rect x='0' y='140' width='420' height='45' fill='#e0f2fe'/><line x1='20' y1='140' x2='400' y2='140' stroke='#0284c7' stroke-width='2' marker-end='url(#arr1)'/><line x1='55' y1='165' x2='55' y2='18' stroke='#1e293b' stroke-width='1.8' marker-end='url(#arr1)'/><text x='392' y='158' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='38' y='28' font-size='13' font-style='italic' fill='#0f172a'>y</text><text x='38' y='158' font-size='13' fill='#0f172a'>O</text><path d='M 55 140 Q 200 18 345 140' fill='none' stroke='#1d4ed8' stroke-width='3.2'/><line x1='200' y1='140' x2='200' y2='79' stroke='#dc2626' stroke-width='1.8' stroke-dasharray='5,4'/><circle cx='200' cy='79' r='4' fill='#dc2626'/><text x='208' y='112' font-size='12' font-weight='bold' fill='#dc2626'>h_max = 4,8 m</text><line x1='55' y1='147' x2='345' y2='147' stroke='#059669' stroke-width='2.2'/><text x='150' y='164' font-size='12' font-weight='bold' fill='#059669'>Nhịp cầu / Khoảng cách</text></svg>"
-        },
-        {
-          title: "Hình 2: Tính đơn điệu & Cực trị của hàm số",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr2' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><line x1='25' y1='100' x2='395' y2='100' stroke='#334155' stroke-width='1.7' marker-end='url(#arr2)'/><line x1='210' y1='172' x2='210' y2='16' stroke='#334155' stroke-width='1.7' marker-end='url(#arr2)'/><text x='388' y='118' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='222' y='26' font-size='13' font-style='italic' fill='#0f172a'>y</text><text x='194' y='118' font-size='13' fill='#0f172a'>O</text><path d='M 85 152 C 120 42, 165 42, 210 100 C 255 158, 300 158, 335 48' fill='none' stroke='#2563eb' stroke-width='3'/><circle cx='142' cy='57' r='4.5' fill='#059669'/><text x='142' y='44' font-size='12' font-weight='bold' text-anchor='middle' fill='#059669'>CĐ (-1; 4)</text><circle cx='278' cy='143' r='4.5' fill='#dc2626'/><text x='278' y='162' font-size='12' font-weight='bold' text-anchor='middle' fill='#dc2626'>CT (1; 0)</text></svg>"
-        },
-        {
-          title: "Hình 3: Các đường tiệm cận của đồ thị hàm số",
-          svg_code: "<svg viewBox='0 0 420 185' width='100%' height='185' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arr3' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 0 L 10 5 L 0 10 z' fill='#1e293b'/></marker></defs><line x1='25' y1='145' x2='395' y2='145' stroke='#334155' stroke-width='1.7' marker-end='url(#arr3)'/><line x1='85' y1='172' x2='85' y2='16' stroke='#334155' stroke-width='1.7' marker-end='url(#arr3)'/><line x1='225' y1='168' x2='225' y2='20' stroke='#d97706' stroke-width='1.8' stroke-dasharray='5,4'/><line x1='30' y1='72' x2='385' y2='72' stroke='#059669' stroke-width='1.8' stroke-dasharray='5,4'/><path d='M 110 30 Q 155 66 212 68' fill='none' stroke='#2563eb' stroke-width='2.8'/><path d='M 238 76 Q 295 80 355 135' fill='none' stroke='#2563eb' stroke-width='2.8'/><text x='232' y='34' font-size='12' font-weight='bold' fill='#b45309'>TCĐ: x = x_0</text><text x='295' y='64' font-size='12' font-weight='bold' fill='#059669'>TCN: y = y_0</text><text x='388' y='162' font-size='13' font-style='italic' fill='#0f172a'>x</text><text x='96' y='26' font-size='13' font-style='italic' fill='#0f172a'>y</text></svg>"
-        }
-      ]
-    };
-
-    function renderChapter1LectureObject(data) {
-      if (!data) return;
-      let html = `<div class="card" style="padding:18px 20px;">`;
-      html += `<h2 style="margin-top:0; color:#1e3a8a;">${formatMathSubOpsAndCleanStars(data.title || 'Chương 1')}</h2>`;
-
+    function buildChapter1OverviewHtml(data) {
+      if (!data) return '';
+      let html = `<div style="font-family:'Times New Roman',Times,serif; font-size:12pt; color:#0f172a; line-height:1.62; margin-top:10px;">`;
       if (Array.isArray(data.summary_theory)) {
-        html += `<h3>I. Lý thuyết trọng tâm</h3><ul>`;
+        html += `<h4 style="color:#1e3a8a; margin:8px 0;">I. Lý thuyết trọng tâm toàn chương</h4><ul style="padding-left:20px;">`;
         data.summary_theory.forEach(item => {
-          const topicClean = formatMathSubOpsAndCleanStars(item.topic || '');
-          const contentClean = formatMathSubOpsAndCleanStars(item.content || '').replace(/\n/g, '<br>');
-          html += `<li style="margin-bottom:10px;"><strong>${topicClean}:</strong><div style="margin-top:4px;">${contentClean}</div></li>`;
+          const topicClean = formatLectureMathType(item.topic || '');
+          const contentClean = formatLectureMathType(item.content || '').replace(/\n/g, '<br>');
+          html += `<li style="margin-bottom:8px;"><strong>${topicClean}:</strong><div style="margin-top:3px;">${contentClean}</div></li>`;
         });
         html += `</ul>`;
       }
-
       if (Array.isArray(data.practical_models)) {
-        html += `<h3>II. Mô hình Toán thực tế & Công thức tối ưu</h3>`;
+        html += `<h4 style="color:#1e3a8a; margin:10px 0 6px;">II. Mô hình Toán thực tế & Công thức tối ưu</h4>`;
         data.practical_models.forEach(model => {
-          html += `<div class="model-box" style="border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; margin-bottom:12px; background:#fff;">
-            <h4 style="margin:0 0 6px; color:#0f172a;">${formatMathSubOpsAndCleanStars(model.model_name || '')}</h4>
+          html += `<div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:10px; background:#fff;">
+            <div style="font-weight:700; color:#0f172a; margin-bottom:5px;">${formatLectureMathType(model.model_name || '')}</div>
             <ul style="margin:0; padding-left:18px;">`;
           (model.formulas || []).forEach(f => {
-            html += `<li style="margin-bottom:4px;">${formatMathSubOpsAndCleanStars(f)}</li>`;
+            html += `<li style="margin-bottom:4px;">${formatLectureMathType(f)}</li>`;
           });
           html += `</ul></div>`;
         });
       }
-
-      if (Array.isArray(data.lesson_details) && data.lesson_details.length > 0) {
-        html += `<h3>III. Chi tiết theo từng bài của chương & Hình vẽ minh họa</h3>`;
-        data.lesson_details.forEach(ls => {
-          html += `<div class="lesson-lecture-card">
-            <h4 class="lesson-lecture-title">${formatMathSubOpsAndCleanStars(ls.lesson_title || '')}</h4>`;
-          if (Array.isArray(ls.theory) && ls.theory.length > 0) {
-            html += `<ul style="margin:0 0 8px; padding-left:18px;">`;
-            ls.theory.forEach(t => {
-              html += `<li style="margin-bottom:4px;">${formatMathSubOpsAndCleanStars(t)}</li>`;
-            });
-            html += `</ul>`;
-          }
-          if (Array.isArray(ls.formulas) && ls.formulas.length > 0) {
-            html += `<div style="background:#eff6ff; border-left:3px solid #2563eb; padding:8px 12px; border-radius:6px; margin-bottom:10px;">`;
-            ls.formulas.forEach(fm => {
-              html += `<div style="margin-bottom:3px;">• ${formatMathSubOpsAndCleanStars(fm)}</div>`;
-            });
-            html += `</div>`;
-          }
-          if (ls.svg_code) {
-            html += `<div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:10px;">
-              <div style="font-size:0.86rem; font-weight:700; color:#334155; margin-bottom:6px;">${formatMathSubOpsAndCleanStars(ls.svg_title || '')}</div>
-              <div>${ls.svg_code}</div>
-            </div>`;
-          }
-          html += `</div>`;
-        });
-      }
-
-      if (Array.isArray(data.svg_diagrams) && data.svg_diagrams.length > 0) {
-        html += `<h3>IV. Tổng hợp hình vẽ minh họa mô hình thực tế</h3>`;
-        data.svg_diagrams.forEach(diag => {
-          html += `<div class="diagram-card" style="border: 1px solid #e0e0e0; padding: 15px; border-radius: 8px; margin-bottom: 15px; background: #fff;">
-            <h5 style="margin-top:0; color: #2c3e50;">${formatMathSubOpsAndCleanStars(diag.title || '')}</h5>
-            <div>${diag.svg_code}</div>
-          </div>`;
-        });
-      }
-
       html += `</div>`;
+      return html;
+    }
 
-      let container = document.getElementById('lecture-container');
-      const panelLec = document.getElementById('panel-lectures');
-      if (!container && panelLec) {
-        container = document.createElement('div');
-        container.id = 'lecture-container';
-        container.style.marginTop = '16px';
-        panelLec.appendChild(container);
+    function renderChapter1LectureObject(data) {
+      if (!data) return;
+      window.CURRENT_CHAPTER1_DATA = data;
+
+      // 1. Cập nhật trực tiếp vào khung tóm tắt Chương 1 bên trên
+      const overviewSlot = document.getElementById('ch1-overview-slot');
+      if (overviewSlot) {
+        overviewSlot.innerHTML = buildChapter1OverviewHtml(data);
       }
-      if (container) {
-        container.innerHTML = html;
+
+      // 2. Cập nhật trực tiếp vào từng đề mục Bài 1, Bài 2, Bài 3, Bài 4, Bài 5, Bài tập cuối chương I
+      if (Array.isArray(data.lesson_details)) {
+        data.lesson_details.forEach(ls => {
+          const slot = document.getElementById('ls-detail-' + ls.lesson_id);
+          if (slot) {
+            slot.innerHTML = buildLessonDetailInnerHtml(ls);
+          }
+        });
       }
+
+      // Xóa khung cũ nằm dưới cùng nếu còn tồn tại
+      const oldBottom = document.getElementById('lecture-container');
+      if (oldBottom) oldBottom.remove();
 
       if (typeof renderMath === 'function') {
         renderMath();
       }
-      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-        window.MathJax.typesetPromise().catch(() => {});
-      }
     }
 
     async function loadChapter1() {
-      // Luôn vẽ ngay dữ liệu chuẩn để giao diện có đủ nội dung ngay lập tức, sau đó thử đồng bộ từ JSON mới nhất
-      renderChapter1LectureObject(FALLBACK_CHUONG_1_DATA);
+      renderChapter1LectureObject(window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA);
       try {
         const response = await fetch('./data/lectures/chuong-1.json?v=' + Date.now(), { cache: 'no-store' });
         if (!response.ok) return;
