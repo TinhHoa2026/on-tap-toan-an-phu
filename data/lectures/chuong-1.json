@@ -1,1 +1,49 @@
+{
+  "chapter_id": "chuong-1",
+  "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+  "summary_theory": [
+    {
+      "topic": "1. Tính đơn điệu của hàm số",
+      "content": "Cho hàm số $y = f(x)$ có đạo hàm trên K.\n- Nếu $f'(x) \\ge 0, \\forall x \\in K$ (bằng 0 tại hữu hạn điểm) thì hàm số **đồng biến** trên K.\n- Nếu $f'(x) \\le 0, \\forall x \\in K$ (bằng 0 tại hữu hạn điểm) thì hàm số **nghịch biến** trên K."
+    },
+    {
+      "topic": "2. Cực trị của hàm số",
+      "content": "Giả sử $f(x)$ liên tục trên $(a;b)$ chứa $x_0$.\n- Nếu $f'(x)$ đổi dấu từ **dương sang âm** qua $x_0$ thì $x_0$ là **điểm cực đại**.\n- Nếu $f'(x)$ đổi dấu từ **âm sang dương** qua $x_0$ thì $x_0$ là **điểm cực tiểu**."
+    },
+    {
+      "topic": "3. Giá trị lớn nhất & Giá trị nhỏ nhất (GTLN & GTNN)",
+      "content": "Để tìm GTLN, GTNN của hàm số liên tục trên đoạn $[a;b]$:\n1. Tính $f'(x)$, tìm các nghiệm $x_1, x_2, ..., x_n \\in (a;b)$.\n2. Tính các giá trị $f(a), f(b), f(x_1), ..., f(x_n)$.\n3. So sánh: Giá trị lớn nhất là $\\max_{[a;b]} f(x)$, giá trị nhỏ nhất là $\\min_{[a;b]} f(x)$."
+    },
+    {
+      "topic": "4. Đường tiệm cận của đồ thị hàm số",
+      "content": "- **Tiệm cận ngang**: Đường thẳng $y = y_0$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.\n- **Tiệm cận đứng**: Đường thẳng $x = x_0$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^+} f(x) = \\pm\\infty$ hoặc $\\lim_{x \\to x_0^-} f(x) = \\pm\\infty$.\n- **Tiệm cận xiên**: Đường thẳng $y = ax + b$ ($a \\ne 0$) nếu $\\lim_{x \\to \\pm\\infty} [f(x) - (ax + b)] = 0$."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Mô hình 1: Doanh thu & Lợi nhuận",
+      "formulas": [
+        "Hàm chi phí: $C(x)$ | Chi phí biên: $C'(x)$",
+        "Hàm doanh thu: $R(x) = x \\cdot p(x)$ (với $p(x)$ là hàm giá/cầu)",
+        "Hàm lợi nhuận: $P(x) = R(x) - C(x)$ | Lợi nhuận biên: $P'(x)$",
+        "Điều kiện tối đa lợi nhuận: Tìm $x$ để $P'(x) = 0$ và $P''(x) < 0$."
+      ]
+    },
+    {
+      "model_name": "Mô hình 2: Tốc độ thay đổi đại lượng",
+      "formulas": [
+        "Vận tốc tức thời: $v(t) = S'(t)$",
+        "Gia tốc tức thời: $a(t) = v'(t) = S''(t)$",
+        "Tốc độ tăng trưởng (dân số, dịch bệnh, doanh số): $N'(t)$."
+      ]
+    },
+    {
+      "model_name": "Mô hình 3: Cực trị hình học & Tối ưu chi phí",
+      "formulas": [
+        "Thiết lập hàm diện tích $S(x)$ hoặc thể tích $V(x)$ theo 1 biến.",
+        "Tìm $x$ trên tập xác định để $S(x)$ đạt GTLN hoặc GTNN."
+      ]
+    }
+  ]
+}
 
