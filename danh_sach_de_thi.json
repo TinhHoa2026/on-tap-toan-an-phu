@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:49:31.772Z",
+  "updatedAt": "2026-12-08T12:39:36.151Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -336,6 +336,85 @@
           "chapterId": "T12_C1",
           "lessonId": "T12_C1_B2",
           "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        }
+      ],
+      "examCategory": "practice"
+    },
+    {
+      "id": "AI_DE_12_22720",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "durationMinutes": 15,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 5,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "TH",
+          "count": 4,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        }
+      ]
+    },
+    {
+      "id": "AI_DE_12_27694",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "durationMinutes": 15,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 5,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "TH",
+          "count": 4,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
           "type": "mcq",
           "level": "VD",
           "count": 1,
