@@ -464,9 +464,11 @@
             display: inline-block;
         }
         .mt-over {
-            border-top: 1.15px solid #0f172a;
+            border-top: 1.25px solid #0f172a;
             display: inline-block;
-            padding-top: 1px;
+            line-height: 1.02;
+            padding-top: 0;
+            margin-top: 1px;
             font-family: 'Times New Roman', Times, serif !important;
             font-size: 12pt !important;
             font-style: italic !important;
@@ -6647,12 +6649,178 @@ function downloadEmbeddedWordTemplate() {
         }
     }
 
-    function renderDiagramTagInText(rawStr, isSolutionMode) {
+    function replaceDiagramTagsBalanced(rawStr, replacerFn) {
         if (!rawStr || typeof rawStr !== "string") return rawStr;
-        return rawStr.replace(/\[DIAGRAM:(\{[\s\S]*?\})\]/g, function(_, jsonStr) {
+        let out = "";
+        let i = 0;
+        const prefix = "[DIAGRAM:";
+        while (i < rawStr.length) {
+            const startIdx = rawStr.indexOf(prefix, i);
+            if (startIdx === -1) {
+                out += rawStr.slice(i);
+                break;
+            }
+            out += rawStr.slice(i, startIdx);
+            const braceStart = startIdx + prefix.length;
+            if (rawStr[braceStart] !== "{") {
+                out += prefix;
+                i = braceStart;
+                continue;
+            }
+            let depth = 0;
+            let inStr = false;
+            let esc = false;
+            let j = braceStart;
+            let endTagIdx = -1;
+            while (j < rawStr.length) {
+                const ch = rawStr[j];
+                if (inStr) {
+                    if (esc) esc = false;
+                    else if (ch === "\\") esc = true;
+                    else if (ch === '"') inStr = false;
+                } else {
+                    if (ch === '"') inStr = true;
+                    else if (ch === "{") depth++;
+                    else if (ch === "}") {
+                        depth--;
+                        if (depth === 0) {
+                            if (rawStr[j + 1] === "]") {
+                                endTagIdx = j + 1;
+                            }
+                            break;
+                        }
+                    }
+                }
+                j++;
+            }
+            if (endTagIdx !== -1) {
+                const jsonStr = rawStr.slice(braceStart, endTagIdx);
+                const fullTag = rawStr.slice(startIdx, endTagIdx + 1);
+                out += replacerFn(fullTag, jsonStr);
+                i = endTagIdx + 1;
+            } else {
+                out += rawStr.slice(startIdx, braceStart);
+                i = braceStart;
+            }
+        }
+        return out;
+    }
+
+    function parseCoeffToken(raw, defaultIfEmpty) {
+        const t = String(raw || "").replace(/\s+/g, "").replace(",", ".");
+        if (t === "" || t === "+") return defaultIfEmpty;
+        if (t === "-") return -defaultIfEmpty;
+        const fracM = t.match(/^([+-]?\d+)\/(\d+)$/);
+        if (fracM) return Number(fracM[1]) / Number(fracM[2]);
+        const v = Number(t);
+        return isNaN(v) ? defaultIfEmpty : v;
+    }
+
+    function inferFunctionGraphSpecFromCorrectOption(qObj) {
+        try {
+            if (!qObj || !Array.isArray(qObj.options) || typeof qObj.answer !== "number") return null;
+            const rawOpt = String(qObj.options[qObj.answer] || "");
+            if (!rawOpt) return null;
+            let expr = rawOpt
+                .replace(/<span class="mt-frac"><span>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/span>/gi, "($1)/($2)")
+                .replace(/<[^>]+>/g, "")
+                .replace(/\$/g, "")
+                .replace(/−/g, "-")
+                .replace(/²/g, "^2")
+                .replace(/³/g, "^3")
+                .replace(/\s+/g, "");
+            // Extract RHS after y= or f(x)=
+            const eqIdx = expr.indexOf("=");
+            if (eqIdx !== -1) expr = expr.slice(eqIdx + 1);
+
+            // 1. Rational function (ax+b)/(cx+d) or rac{ax+b}{cx+d}
+            let numStr = "", denStr = "";
+            const latexFrac = expr.match(/^\\?[dt]?frac\{([^{}]+)\}\{([^{}]+)\}$/i);
+            const parenFrac = expr.match(/^\(([^()]+)\)\/\(([^()]+)\)$/);
+            if (latexFrac) { numStr = latexFrac[1]; denStr = latexFrac[2]; }
+            else if (parenFrac) { numStr = parenFrac[1]; denStr = parenFrac[2]; }
+
+            if (numStr && denStr && !/x\^3/i.test(numStr) && /x/i.test(denStr)) {
+                const denM = denStr.match(/^([+-]?\d*)x([+-]\d+)?$/i);
+                if (denM) {
+                    const c1 = parseCoeffToken(denM[1], 1);
+                    const d1 = denM[2] ? parseCoeffToken(denM[2], 0) : 0;
+                    if (c1 !== 0) {
+                        const va = +(-d1 / c1).toFixed(3);
+                        if (/x\^2/i.test(numStr)) {
+                            const n2 = numStr.match(/^([+-]?\d*)x\^2(?:([+-]?\d*)x)?([+-]\d+)?$/i);
+                            if (n2) {
+                                const A = parseCoeffToken(n2[1], 1);
+                                const B = n2[2] !== undefined ? parseCoeffToken(n2[2], 1) : 0;
+                                const C = n2[3] !== undefined ? parseCoeffToken(n2[3], 0) : 0;
+                                const mSlope = +(A / c1).toFixed(3);
+                                const nInt = +((B * c1 - A * d1) / (c1 * c1)).toFixed(3);
+                                const rem = +((A * va * va + B * va + C) / c1).toFixed(3);
+                                if (rem !== 0) return { diagramType: "graph", kind: "oblique_rational", va, m: mSlope, n: nInt, k: rem };
+                            }
+                        } else {
+                            const n1 = numStr.match(/^([+-]?\d*)x([+-]\d+)?$/i);
+                            if (n1) {
+                                const a1 = parseCoeffToken(n1[1], 1);
+                                const b1 = n1[2] ? parseCoeffToken(n1[2], 0) : 0;
+                                const ha = +(a1 / c1).toFixed(3);
+                                const k = +((b1 * c1 - a1 * d1) / (c1 * c1)).toFixed(3);
+                                if (k !== 0) return { diagramType: "graph", kind: "rational", va, ha, k };
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 2. Cubic polynomial ax^3 + bx^2 + cx + d
+            if (/x\^3/i.test(expr)) {
+                let sPoly = expr.replace(/^\+/, "");
+                const terms = sPoly.match(/[+-]?[^+-]+/g) || [];
+                let a = 0, b = 0, c = 0, d = 0;
+                terms.forEach(t => {
+                    if (/x\^3$/i.test(t)) a += parseCoeffToken(t.replace(/x\^3$/i, ""), 1);
+                    else if (/x\^2$/i.test(t)) b += parseCoeffToken(t.replace(/x\^2$/i, ""), 1);
+                    else if (/x$/i.test(t)) c += parseCoeffToken(t.replace(/x$/i, ""), 1);
+                    else d += parseCoeffToken(t, 0);
+                });
+                if (a !== 0) {
+                    return { diagramType: "graph", kind: a > 0 ? "cubic_pos" : "cubic_neg", a, b, c, d };
+                }
+            }
+
+            // 3. Quadratic parabola ax^2 + bx + c
+            if (/x\^2/i.test(expr) && !/\//.test(expr)) {
+                let sPoly = expr.replace(/^\+/, "");
+                const terms = sPoly.match(/[+-]?[^+-]+/g) || [];
+                let a = 0, b = 0, c = 0;
+                terms.forEach(t => {
+                    if (/x\^2$/i.test(t)) a += parseCoeffToken(t.replace(/x\^2$/i, ""), 1);
+                    else if (/x$/i.test(t)) b += parseCoeffToken(t.replace(/x$/i, ""), 1);
+                    else c += parseCoeffToken(t, 0);
+                });
+                if (a !== 0) {
+                    return { diagramType: "graph", kind: "parabola", a, b, c };
+                }
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function renderDiagramTagInText(rawStr, isSolutionMode, qObj) {
+        if (!rawStr || typeof rawStr !== "string") return rawStr;
+        const isGraphRecognitionQ = !isSolutionMode && /đồ thị của hàm số nào|đường cong trong hình|đồ thị như hình/i.test(rawStr);
+        const inferredFromAnswer = isGraphRecognitionQ ? inferFunctionGraphSpecFromCorrectOption(qObj) : null;
+
+        return replaceDiagramTagsBalanced(rawStr, function(_, jsonStr) {
             try {
                 const spec = JSON.parse(jsonStr);
-                if (spec.diagramType === "graph") return drawFunctionGraphPng(spec);
+                if (spec.diagramType === "graph") {
+                    // Nếu là câu hỏi nhận diện đồ thị hàm số và suy được chính xác công thức từ đáp án đúng -> ép vẽ đúng 100% đáp án!
+                    if (inferredFromAnswer) {
+                        return drawFunctionGraphPng(inferredFromAnswer);
+                    }
+                    return drawFunctionGraphPng(spec);
+                }
                 if (spec.diagramType === "variation") return drawVariationTablePng(spec);
                 if (spec.diagramType === "freq_table") return drawGroupedFrequencyTablePng(spec, rawStr);
                 if (spec.diagramType === "geometry") return drawGeometryDiagramPng(spec, isSolutionMode);
@@ -6849,14 +7017,16 @@ function downloadEmbeddedWordTemplate() {
 
     function ensureVisualConsistency(qHtml, isSolutionMode, qObj) {
         if (!qHtml || typeof qHtml !== "string") return qHtml;
-        // Tránh dấu chấm mồ côi nằm lẻ ở dòng dưới hình ảnh & tránh thẻ [DIAGRAM:...] cắt ngang giữa câu văn tiếng Việt
-        let cleanedInput = qHtml.replace(/(\[DIAGRAM:\{[\s\S]*?\}\])\s*\./g, ".$1");
-        const midSentMatch = cleanedInput.match(/(\[DIAGRAM:\{[\s\S]*?\}\])(\s+[a-zàáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ][\s\S]*)$/);
-        if (midSentMatch) {
-            const diagTag = midSentMatch[1];
-            cleanedInput = cleanedInput.replace(diagTag, "").replace(/\s{2,}/g, " ").trim() + diagTag;
+        // Dọn sạch dấu ngoặc rác '}]' nếu đề cũ bị cắt thẻ DIAGRAM, và đưa thẻ [DIAGRAM:...] đầy đủ về cuối câu
+        let extractedDiagTags = [];
+        let cleanedInput = replaceDiagramTagsBalanced(qHtml, function(fullTag) {
+            extractedDiagTags.push(fullTag);
+            return " ";
+        }).replace(/\s*\}\]\s*/g, " ").replace(/\s{2,}/g, " ").trim();
+        if (extractedDiagTags.length > 0) {
+            cleanedInput = cleanedInput + " " + extractedDiagTags.join("");
         }
-        let out = renderDiagramTagInText(cleanedInput, isSolutionMode);
+        let out = renderDiagramTagInText(cleanedInput, isSolutionMode, qObj);
         out = autoParsePlainVariationBlock(out);
         out = autoParsePlainFreqTableBlock(out);
 
@@ -6883,10 +7053,15 @@ function downloadEmbeddedWordTemplate() {
                 const ha = c1 !== 0 ? +(a1 / c1).toFixed(2) : 2;
                 const k = c1 !== 0 ? +((b1 * c1 - a1 * d1) / (c1 * c1)).toFixed(2) : -1;
                 out += drawFunctionGraphPng({ kind: "rational", va, ha, k });
-            } else if (/tiệm cận|phân thức|\\frac/i.test(out)) {
-                out += drawFunctionGraphPng({ kind: "rational", va: -1, ha: 2, k: -3 });
             } else {
-                out += drawFunctionGraphPng({ kind: "cubic_pos", a: -1, b: 0, c: 3, d: 1 });
+                const inferredSpec = inferFunctionGraphSpecFromCorrectOption(qObj);
+                if (inferredSpec) {
+                    out += drawFunctionGraphPng(inferredSpec);
+                } else if (/tiệm cận|phân thức|\\frac/i.test(out)) {
+                    out += drawFunctionGraphPng({ kind: "rational", va: -1, ha: 2, k: -3 });
+                } else {
+                    out += drawFunctionGraphPng({ kind: "cubic_pos", a: 1, b: 0, c: -3, d: 1 });
+                }
             }
         }
 
@@ -6959,6 +7134,9 @@ function downloadEmbeddedWordTemplate() {
         s = ensureVisualConsistency(s, Boolean(isSolutionMode), qObj);
 
         s = s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
+        // Chuẩn hóa ngay số thập phân dạng LaTeX tiếng Việt (1{,}6 hoặc dữ liệu cũ bị lỗi 1{}6) thành 1,6 TRƯỚC MỌI BƯỚC TÁCH TOKEN!
+        s = s.replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2");
+        s = s.replace(/(\d)\s*\{\s*\}\s*(\d)/g, "$1,$2");
 
         // Tự động sửa các chuỗi bị lỗi placeholder từ phiên bản cũ lưu trong bộ nhớ (nếu có)
         s = s.replace(/_*(?:<sub[^>]*>)?M(?:<\/sub>)?T_*(?:<sub[^>]*>)?L(?:<\/sub>)?BRACE_*/g, "\uE001");
@@ -6988,7 +7166,7 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/\\{1,2}vec\s+([A-Za-z0-9]+)/g, '<span class="mt-vec">$1</span>');
 
         s = s.replace(/\\{1,2}overline\{([^{}]+)\}/g, '<span class="mt-over">$1</span>');
-        s = s.replace(/\\{1,2}widehat\{([^{}]+)\}/g, '<span class="mt-var">$1̂</span>');
+        s = s.replace(/\\{1,2}widehat\{([^{}]+)\}/g, '<span class="mt-sym">∠</span><span class="mt-var">$1</span>');
         s = s.replace(/\\{1,2}hat\{([^{}]+)\}/g, '<span class="mt-var">$1̂</span>');
 
         const supMap = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","n":"ⁿ","i":"ⁱ","-":"⁻","+":"⁺" };
@@ -7086,7 +7264,7 @@ function downloadEmbeddedWordTemplate() {
             return `<span class="mt-op-under"><span class="mt-op-main">∑</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subV.trim())} → ${formatMathTypeInlineTokens(supV.trim())}</span></span>`;
         });
         s = s.replace(/\\{1,2}widehat\s*\{([^{}]+)\}/g, function(_, inner) {
-            return `<span class="mt-var">${inner.trim()}</span><span class="mt-sym">̂</span>`;
+            return `<span class="mt-sym">∠</span><span class="mt-var">${inner.trim()}</span>`;
         });
 
         s = s.replace(/\\{1,2}underset\s*\{([^{}]+)\}\s*\{\s*(?:\\{1,2}mathop\s*\{?\s*\\{1,2}?(max|min|lim)\s*\}?|\\{1,2}?(max|min|lim))\s*\}/g, function(_, subVal, op1, op2) {
@@ -7193,7 +7371,8 @@ function downloadEmbeddedWordTemplate() {
 
         s = s.replace(/(?:<span[^>]*>)?\s*≤\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≤");
         s = s.replace(/(?:<span[^>]*>)?\s*≥\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≥");
-        s = s.replace(/(\d+)\{\}(\d+)/g, "$1,$2");
+        s = s.replace(/(<span class="mt-num">\d+<\/span>)\s*\{\s*,?\s*\}\s*(<span class="mt-num">\d+<\/span>)/g, "$1,$2");
+        s = s.replace(/(\d+)\s*\{\s*,?\s*\}\s*(\d+)/g, "$1,$2");
         s = s.replace(/\{\}/g, "");
         s = s.replace(/\{([^{}]+)\}/g, "$1");
 
@@ -7209,7 +7388,7 @@ function downloadEmbeddedWordTemplate() {
     function convertTextOnlyMathType(rawStr) {
         if (!rawStr || typeof rawStr !== "string") return rawStr;
         // Strip any accidental [DIAGRAM:...] tag inside options or tf statements so tables/images NEVER appear inside sub-statements
-        const stripped = rawStr.replace(/\[DIAGRAM:\{[\s\S]*?\}\]/g, "").trim();
+        const stripped = replaceDiagramTagsBalanced(rawStr, () => "").replace(/\s*\}\]\s*/g, " ").trim();
         return convertLatexToMathTypeFormat(stripped, true);
     }
 
@@ -7228,7 +7407,12 @@ function downloadEmbeddedWordTemplate() {
         }
         if (typeof qObj.answer === "string") {
             qObj.answer = qObj.type === "short"
-                ? qObj.answer.replace(/<[^>]+>/g, "").replace(/\$/g, "").trim()
+                ? qObj.answer
+                    .replace(/<[^>]+>/g, "")
+                    .replace(/\$/g, "")
+                    .replace(/(\d)\s*\{\s*,?\s*\}\s*(\d)/g, "$1,$2")
+                    .replace(/\{\}/g, "")
+                    .trim()
                 : convertTextOnlyMathType(qObj.answer);
         }
         if (qObj.solution) {
@@ -7316,7 +7500,8 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 5. PHẢN BIỆN KHẮT KHE 3 VÒNG TRƯỚC KHI XUẤT:
    - Vòng 1: Kiểm tra khớp số câu từng dạng theo ma trận, phủ đủ các nhánh kiến thức của từng bài/chương/chủ đề, không hàm trùng phương, không câu hỏi ngớ ngẩn/trùng dạng, đúng mức độ NB/TH/VD.
    - Vòng 2: Đối chiếu từng hình vẽ/bảng với giả thuyết câu hỏi (đúng tiệm cận, đúng tọa độ cực trị, không dư bảng, 2 câu khác nhau dùng 2 hình khác nhau).
-   - Vòng 3: Giải lại toàn bộ câu hỏi và từng ý a, b, c, d đảm bảo đáp án chuẩn xác 100%.`;
+   - Vòng 3: Giải lại toàn bộ câu hỏi và từng ý a, b, c, d đảm bảo đáp án chuẩn xác 100%.
+   - QUY TẮC SỐ THẬP PHÂN & ĐỒ THỊ: Số thập phân viết trực tiếp bằng dấu phẩy (ví dụ 1,6 hoặc 18,2), TUYỆT ĐỐI KHÔNG dùng 1{,}6 hay 18{,}2. Câu nhận diện đồ thị phải khớp 100% dấu hệ số a, tọa độ cực trị và đường tiệm cận với đáp án đúng.`;
 
     const CURRICULUM_YCCD = {
         // TOÁN 10
@@ -7782,8 +7967,36 @@ ${yccdSection}`;
         const firstBracket = cleaned.indexOf("[");
         if (firstBracket !== -1) cleaned = cleaned.slice(firstBracket);
 
-        const repaired = repairLatexInJsonString(cleaned)
-            .replace(/,\s*([\]}])/g, "$1");
+        function stripTrailingCommasOutsideStrings(jsonText) {
+            let out = "";
+            let inStr = false;
+            let esc = false;
+            for (let i = 0; i < jsonText.length; i++) {
+                const ch = jsonText[i];
+                if (inStr) {
+                    out += ch;
+                    if (esc) esc = false;
+                    else if (ch === "\\") esc = true;
+                    else if (ch === '"') inStr = false;
+                } else {
+                    if (ch === '"') {
+                        inStr = true;
+                        out += ch;
+                    } else if (ch === ",") {
+                        let k = i + 1;
+                        while (k < jsonText.length && /\s/.test(jsonText[k])) k++;
+                        if (jsonText[k] === "]" || jsonText[k] === "}") {
+                            continue; // skip trailing comma OUTSIDE strings only!
+                        }
+                        out += ch;
+                    } else {
+                        out += ch;
+                    }
+                }
+            }
+            return out;
+        }
+        const repaired = stripTrailingCommasOutsideStrings(repairLatexInJsonString(cleaned));
 
         try {
             const lastBracket = repaired.lastIndexOf("]");
@@ -8509,7 +8722,10 @@ function renderAiGeneratedReviewBox(batch) {
                         : (Array.isArray(q.options) && q.options.length > 0 ? `Đáp án: ${["A","B","C","D"][q.answer] || "A"}` : `Đáp số: ${q.answer ?? ""}`);
                     return `
                     <div class="preview-q-item" style="margin-top:8px; padding:10px 12px;">
-                        <div style="font-size:0.84rem; font-weight:700; color:#1e3a8a; margin-bottom:4px;">Câu ${idx + 1} [${(q.type || 'mcq').toUpperCase()}${q.level ? ' – ' + q.level : ''}]</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                            <div style="font-size:0.84rem; font-weight:700; color:#1e3a8a;">Câu ${idx + 1} [${(q.type || 'mcq').toUpperCase()}${q.level ? ' – ' + q.level : ''}]</div>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx})">🔄 Đổi câu khác</button>
+                        </div>
                         <div>${q.q || ""}</div>
                         ${Array.isArray(q.options) && q.options.length > 0 ? `<div style="font-size:0.88rem; color:#334155; margin-top:6px;">${q.options.map((o, oi) => `<div><b>${["A","B","C","D"][oi] || oi}.</b> ${o}</div>`).join("")}</div>` : ""}
                         ${stList}
@@ -8526,6 +8742,88 @@ function renderAiGeneratedReviewBox(batch) {
         if (typeof renderMath === "function") renderMath();
     }
     
+    
+    async function replaceSingleAiQuestion(qIndex) {
+        const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
+            ? window._lastAiGeneratedBatch
+            : (window._lastAiGeneratedExam && Array.isArray(window._lastAiGeneratedExam.questions)
+                ? [{ codeLabel: "101", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }]
+                : null);
+        if (!batch || !batch[0] || !Array.isArray(batch[0].questions) || !batch[0].questions[qIndex]) {
+            alert("Không tìm thấy câu hỏi cần đổi.");
+            return;
+        }
+        const apiKey = (document.getElementById('ai-gemini-key')?.value || localStorage.getItem('GEMINI_API_KEY_CFG') || "").trim();
+        if (!apiKey) {
+            alert("Thầy vui lòng nhập Gemini API Key trước khi dùng nút Đổi câu khác.");
+            return;
+        }
+        const btn = document.getElementById('btn-swap-ai-q-' + qIndex);
+        const origBtnText = btn ? btn.innerText : "";
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = "⏳ Đang sinh câu mới...";
+        }
+        try {
+            const first = batch[0];
+            const oldQ = first.questions[qIndex];
+            const grade = first.examObj?.grade || document.getElementById('ai-grade')?.value || "12";
+            const qType = oldQ.type || "mcq";
+            const qLevel = oldQ.level || (qType === "tf" ? "" : "NB");
+            const existingStems = first.questions.map((item, i) => `- Câu ${i + 1}: ${String(item.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 110)}`).join("\n");
+            const typeDesc = qType === "mcq"
+                ? 'Trắc nghiệm 4 phương án ("type":"mcq", đủ 4 "options", "answer" là số 0..3)'
+                : (qType === "tf"
+                    ? 'Đúng / Sai 4 mệnh đề ("type":"tf", "level":"", đủ 4 "statements" gồm {"text":"...","correct":true/false})'
+                    : (qType === "short"
+                        ? 'Trả lời ngắn ("type":"short", "answer" là 1 số nguyên hoặc số thập phân viết bằng dấu phẩy như "18,2", KHÔNG dùng 18{,}2)'
+                        : 'Tự luận ("type":"essay")'));
+
+            const swapPrompt = `${AI_STRICT_PROMPT_RULES}
+
+=== NHIỆM VỤ: ĐỔI DUY NHẤT 1 CÂU HỎI THAY THẾ CHO CÂU ${qIndex + 1} ===
+- Khối: Toán ${grade} | Dạng bắt buộc: ${typeDesc} | Mức độ: ${qLevel || "Phân hóa NB-TH-VD"} | Điểm: ${oldQ.points || 0.25}
+- Bài học / Chủ đề cũ cần bám sát: ${oldQ.lessonId || first.examObj?.chapterId || ("Toán " + grade)}
+- Nội dung câu cũ (BẮT BUỘC đổi sang bài toán/hàm số/số liệu KHÁC HOÀN TOÀN):
+  "${String(oldQ.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 260)}"
+- Danh sách các câu khác trong đề (TUYỆT ĐỐI KHÔNG TRÙNG):
+${existingStems}
+- QUAN TRỌNG: Trả về mảng JSON gồm ĐÚNG 1 PHẦN TỬ duy nhất [ { ... } ], đã tự giải lại và kiểm định chính xác 100% số học, lời giải chi tiết từng bước, số thập phân dùng dấu phẩy trực tiếp (vd 1,6), đồ thị khớp 100% đáp án đúng.`;
+
+            const rawArr = await callGeminiToGenerateQuestions(swapPrompt, apiKey);
+            if (!Array.isArray(rawArr) || rawArr.length === 0 || !rawArr[0]?.q) {
+                throw new Error("AI chưa trả về câu hỏi hợp lệ.");
+            }
+            const cand = {
+                ...rawArr[0],
+                id: `${first.examObj.id}_Q${qIndex + 1}_SWAP_${Date.now().toString().slice(-4)}`,
+                grade,
+                chapterId: oldQ.chapterId || first.examObj?.chapterId || "",
+                lessonId: oldQ.lessonId || first.examObj?.matrix?.[0]?.lessonId || "",
+                type: qType,
+                level: qType === "tf" ? "" : (rawArr[0].level || qLevel || "NB"),
+                points: oldQ.points || (qType === "tf" ? 1.0 : (qType === "short" ? 0.5 : 0.25))
+            };
+            const checked = runTwoRoundExpertCritic([cand]);
+            const finalNewQ = (checked.verified && checked.verified[0]) ? checked.verified[0] : applyMathTypeConversionToQuestion(cand);
+
+            first.questions[qIndex] = finalNewQ;
+            window._lastAiGeneratedExam = { examObj: first.examObj, questions: first.questions };
+            try {
+                const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                pools[first.examObj.id] = first.questions;
+                localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+            } catch (e) {}
+            renderAiGeneratedReviewBox(batch);
+        } catch (err) {
+            alert("❌ Không thể đổi câu hỏi: " + err.message);
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = origBtnText || "🔄 Đổi câu khác";
+            }
+        }
+    }
+
     function resolveLessonAndChapterForQuestion(q, fallbackExamObj) {
         const grade = String((q && q.grade) || (fallbackExamObj && fallbackExamObj.grade) || (document.getElementById('ai-grade')?.value) || selectedFolderGrade || "12");
         const chapters = (CURRICULUM_TREE[grade] && CURRICULUM_TREE[grade].chapters) || [];
@@ -13046,6 +13344,8 @@ function doPost(e) {
         return String(str || "")
             .replace(/<[^>]+>/g, "")
             .replace(/\$/g, "")
+            .replace(/(\d)\s*\{\s*,?\s*\}\s*(\d)/g, "$1.$2")
+            .replace(/[{}]/g, "")
             .trim()
             .replace(/,/g, '.')
             .replace(/\s+/g, '');
