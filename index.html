@@ -1150,7 +1150,7 @@
                         <label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" id="ai-opt-nano-banana" value="Dự phòng Nano Banana 2 khi bài toán thực tế chưa có hình SVG phù hợp" onchange="syncAiPresetChipStyle(this)"> 🍌 Dự phòng Nano Banana 2 (chỉ khi thiếu SVG)</label>
                         <label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Không dùng tham số phức tạp (m, a, b)" onchange="syncAiPresetChipStyle(this)"> Không dùng tham số phức tạp</label>
                         <label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Bám sát cấu trúc đề minh họa TN THPT 2025–2026" onchange="syncAiPresetChipStyle(this)"> Bám sát đề minh họa TN THPT</label>
-                        <label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Lời giải chi tiết từng bước dễ hiểu cho học sinh tự ôn tập" onchange="syncAiPresetChipStyle(this)"> Lời giải chi tiết từng bước</label>
+                        <label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Lời giải chi tiết từng bước dễ hiểu cho học sinh tự ôn tập" checked onchange="syncAiPresetChipStyle(this)"> ✔ Lời giải chi tiết từng bước</label>
                     </div>
                     <input type="text" id="ai-extra-note" placeholder="Hoặc giáo viên tự viết thêm yêu cầu riêng (ví dụ: Tập trung bài toán kinh tế, không lặp dạng câu vận dụng...)">
                 </div>
@@ -6219,8 +6219,37 @@ function downloadEmbeddedWordTemplate() {
                     drawRoundText(ctx, `${rangeMatch[1]} ≤ x ≤ ${rangeMatch[2]}`, 290, 336, 18, { italic: true, color: "#475569", align: "center" });
                 }
             } else if (scene === "chandelier_force") {
-                // Đèn chùm treo bằng 4 dây xích SA, SB, SC, SD (S.ABCD hình chóp tứ giác đều)
-                // Bổ sung 4 chấm tròn A, B, C, D rõ nét + 4 vectơ lực căng dây T1, T2, T3, T4 hướng lên S + trọng lực P hướng xuống!
+                const isOxyzChandelier = /Oxyz|tọa độ|\(\s*-?\d+/i.test(cleanCtx);
+                const hasForces = /lực căng|trọng lực|hợp lực|vectơ lực/i.test(cleanCtx);
+                const parsed = parse3DPointsFromText(cleanCtx);
+                const cableCount = (/3\s*sợi|ba\s*sợi/i.test(cleanCtx) || (parsed.A && parsed.B && parsed.C && !parsed.D)) ? 3 : 4;
+
+                if (isOxyzChandelier && !hasForces) {
+                    const O = [320, 292];
+                    drawCanvasArrow(ctx, O[0], O[1], 128, 368, 11, "#334155", 1.9);
+                    drawCanvasArrow(ctx, O[0], O[1], 566, 292, 11, "#334155", 1.9);
+                    drawCanvasArrow(ctx, O[0], O[1], 320, 38, 11, "#334155", 1.9);
+                    drawRoundText(ctx, "x", 112, 380, 20, { italic: true });
+                    drawRoundText(ctx, "y", 572, 298, 20, { italic: true });
+                    drawRoundText(ctx, "z", 332, 46, 20, { italic: true });
+                    drawRoundText(ctx, "O", O[0] - 18, O[1] - 8, 18, { italic: true });
+
+                    const S = [320, 96];
+                    const anchors = cableCount === 3
+                        ? [[222, 328, parsed.A ? parsed.A.label : "A"], [428, 328, parsed.B ? parsed.B.label : "B"], [348, 256, parsed.C ? parsed.C.label : "C"]]
+                        : [[218, 268, parsed.A ? parsed.A.label : "A"], [274, 328, parsed.B ? parsed.B.label : "B"], [438, 328, parsed.C ? parsed.C.label : "C"], [382, 268, parsed.D ? parsed.D.label : "D"]];
+                    drawChandelierIcon(ctx, 320, 206);
+                    ctx.strokeStyle = "#1e3a8a";
+                    ctx.lineWidth = 2.2;
+                    anchors.forEach(([ax, ay, lbl]) => {
+                        ctx.beginPath(); ctx.moveTo(...S); ctx.lineTo(ax, ay); ctx.stroke();
+                        drawPointDot(ctx, ax, ay, "#1d4ed8", 5.2);
+                        drawRoundText(ctx, lbl, ax, ay + 22, 16, { align: "center" });
+                    });
+                    drawPointDot(ctx, S[0], S[1], "#dc2626", 5.6);
+                    drawRoundText(ctx, parsed.S ? parsed.S.label : "S", S[0] + 14, S[1] - 6, 17);
+                } else {
+                // Đèn chùm treo bằng dây xích (khi đề bài hỏi lực căng / trọng lực)
                 const S = [320, 56];
                 const Omid = [320, 266];
                 const A = [232, 248], B = [282, 286], C = [408, 284], D = [358, 246];
@@ -6249,18 +6278,19 @@ function downloadEmbeddedWordTemplate() {
                 ctx.beginPath(); ctx.moveTo(...S); ctx.lineTo(...Omid); ctx.stroke();
                 ctx.restore();
 
-                // 4 sợi dây xích SA, SB, SC, SD
+                // Dây xích SA, SB, SC(, SD)
+                const activePts = cableCount === 3 ? [A, B, C] : [A, B, C, D];
                 ctx.strokeStyle = "#64748b";
                 ctx.lineWidth = 2.2;
-                [A, B, C, D].forEach(pt => { ctx.beginPath(); ctx.moveTo(...S); ctx.lineTo(...pt); ctx.stroke(); });
+                activePts.forEach(pt => { ctx.beginPath(); ctx.moveTo(...S); ctx.lineTo(...pt); ctx.stroke(); });
 
-                // 4 VECTƠ LỰC CĂNG SỢI DÂY T1, T2, T3, T4 (mũi tên đỏ hướng từ A, B, C, D dọc theo dây lên S!)
+                // Vectơ lực căng sợi dây hướng lên S + trọng lực P hướng xuống
                 const vecSpecs = [
                     { pt: A, sub: "1", lblDx: -26, lblDy: -8 },
                     { pt: B, sub: "2", lblDx: -22, lblDy: 10 },
                     { pt: C, sub: "3", lblDx: 26, lblDy: 8 },
                     { pt: D, sub: "4", lblDx: 24, lblDy: -12 }
-                ];
+                ].slice(0, cableCount);
                 vecSpecs.forEach(({ pt, sub, lblDx, lblDy }) => {
                     const tFrac = 0.44;
                     const ex = pt[0] + (S[0] - pt[0]) * tFrac;
@@ -6269,25 +6299,18 @@ function downloadEmbeddedWordTemplate() {
                     drawVectorLabel(ctx, "T", sub, (pt[0] + ex) / 2 + lblDx, (pt[1] + ey) / 2 + lblDy, "#dc2626");
                 });
 
-                // Vectơ trọng lực P hướng thẳng đứng xuống dưới từ tâm đèn chùm
                 drawCanvasArrow(ctx, Omid[0], Omid[1] + 10, Omid[0], Omid[1] + 102, 12, "#059669", 3.2);
                 drawVectorLabel(ctx, "P", "", Omid[0] + 22, Omid[1] + 84, "#059669");
 
-                // Chấm tròn biểu diễn điểm S và 4 điểm mắc dây A, B, C, D
                 drawPointDot(ctx, S[0], S[1], "#1e293b", 5.5);
-                drawPointDot(ctx, A[0], A[1], "#1d4ed8", 5.0);
-                drawPointDot(ctx, B[0], B[1], "#1d4ed8", 5.0);
-                drawPointDot(ctx, C[0], C[1], "#1d4ed8", 5.0);
-                drawPointDot(ctx, D[0], D[1], "#1d4ed8", 5.0);
+                activePts.forEach(pt => drawPointDot(ctx, pt[0], pt[1], "#1d4ed8", 5.0));
 
-                // Nhãn các đỉnh & góc giả thuyết
                 drawRoundText(ctx, "S", S[0], S[1] - 16, 21, { italic: true, align: "center" });
                 drawRoundText(ctx, "A", A[0] - 20, A[1] + 6, 18, { italic: true, align: "center" });
                 drawRoundText(ctx, "B", B[0] - 12, B[1] + 24, 18, { italic: true, align: "center" });
                 drawRoundText(ctx, "C", C[0] + 18, C[1] + 14, 18, { italic: true, align: "center" });
-                drawRoundText(ctx, "D", D[0] + 22, D[1] + 4, 18, { italic: true, align: "center" });
+                if (cableCount === 4) drawRoundText(ctx, "D", D[0] + 22, D[1] + 4, 18, { italic: true, align: "center" });
 
-                // Cung góc tại S giữa SC và phương thẳng đứng
                 const angC = Math.atan2(C[1] - S[1], C[0] - S[0]);
                 ctx.save();
                 ctx.strokeStyle = "#2563eb";
@@ -6301,7 +6324,8 @@ function downloadEmbeddedWordTemplate() {
                 if (angMatch) {
                     drawRoundText(ctx, `${angMatch[1]}°`, S[0] + 22, S[1] + 76, 19, { color: "#1d4ed8" });
                 }
-                const massMatch = cleanCtx.match(/m\s*=\s*(\d+(?:[.,]\d+)?)\s*kg/i);
+                }
+                                const massMatch = cleanCtx.match(/m\s*=\s*(\d+(?:[.,]\d+)?)\s*kg/i);
                 if (massMatch) {
                     drawRoundText(ctx, `m = ${massMatch[1]} kg`, Omid[0], Omid[1] + 132, 19, { align: "center" });
                 }
@@ -6673,21 +6697,21 @@ function downloadEmbeddedWordTemplate() {
         if (/<img|<table|<svg/i.test(s)) return s;
 
         // Dạng 1: Kể lể liên tiếp trong đoạn văn "nhóm [30; 40) có 5 học sinh, nhóm [40; 50) có 12 học sinh..." -> tự động dựng bảng trực quan!
-        const inlinePairs = [...s.matchAll(/(?:nhóm\s*)?(\[\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*[\)\]])\s*(?:có|:)\s*(\d+)/gi)];
-        if (inlinePairs.length >= 3) {
+        const inlinePairs = [...s.matchAll(/(?:nhóm\s*)?(\[\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*[\)\]])\s*(?:\(\s*tần\s*số\s*:?\s*(\d+)\s*\)|(?:có|:)\s*(\d+))/gi)];
+        if (inlinePairs.length >= 2) {
             const groups = inlinePairs.map(m => m[1].replace(/\s+/g, " "));
-            const freqs = inlinePairs.map(m => m[2]);
+            const freqs = inlinePairs.map(m => m[2] || m[3]);
             const firstStart = inlinePairs[0].index;
             const lastMatch = inlinePairs[inlinePairs.length - 1];
             let cutEnd = lastMatch.index + lastMatch[0].length;
             const afterSlice = s.slice(cutEnd);
-            const trailingUnit = afterSlice.match(/^\s*(?:học sinh|người|cây|sản phẩm|em|thí sinh|bạn|ngày|lần)?\s*[\.,;]?/i);
+            const trailingUnit = afterSlice.match(/^\s*(?:học sinh|người|cây|sản phẩm|em|thí sinh|bạn|ngày|lần|vận động viên)?\s*[\.,;]?/i);
             if (trailingUnit) cutEnd += trailingUnit[0].length;
 
-            const isTime = /thời gian|phút/i.test(s);
+            const isTime = /thời gian|phút|giây/i.test(s);
             const isScore = /điểm/i.test(s);
-            const row1Label = isTime ? "Thời gian (phút)" : (isScore ? "Nhóm điểm" : "Nhóm số liệu");
-            const row2Label = /học sinh/i.test(s) ? "Số học sinh" : "Tần số (n)";
+            const row1Label = isTime ? "Thời gian" : (isScore ? "Nhóm điểm" : "Nhóm số liệu");
+            const row2Label = /học sinh/i.test(s) ? "Số học sinh" : (/vận động viên/i.test(s) ? "Số VĐV" : "Tần số (n)");
             const prefix = s.slice(0, firstStart).replace(/:\s*$/, "").trim();
             const tail = s.slice(cutEnd).trim();
             const imgHtml = drawGroupedFrequencyTablePng({ row1Label, row2Label, groups, freqs }, s);
@@ -6879,6 +6903,16 @@ function downloadEmbeddedWordTemplate() {
                 out += drawRealWorldIllustrationPng({ scene: "tarp_triangle" }, false, out);
             } else if (/dệt vải|vải lụa|hộ sản xuất.*chi phí.*lợi nhuận|linh kiện/i.test(out)) {
                 out += drawRealWorldIllustrationPng({ scene: "textile_factory" }, false, out);
+            } else if (/hình lập phương|hình hộp chữ nhật|hình hộp\b/i.test(out)) {
+                out += drawGeometryDiagramPng({ shape: "cube" }, false);
+            } else if (/hình lăng trụ tam giác|lăng trụ đứng.*tam giác/i.test(out)) {
+                out += drawGeometryDiagramPng({ shape: "prism_tri" }, false);
+            } else if (/hình chóp\s*S\.ABC\b|tứ diện\s*(?:đều\s*)?(?:S\.ABC|ABCD)/i.test(out)) {
+                out += drawGeometryDiagramPng({ shape: "tetrahedron" }, false);
+            } else if (/hình chóp tứ giác đều|hình chóp đều\s*S\.ABCD/i.test(out)) {
+                out += drawGeometryDiagramPng({ shape: "regular_pyramid" }, false);
+            } else if (/hình chóp\s*S\.ABCD/i.test(out)) {
+                out += drawGeometryDiagramPng({ shape: "pyramid_SA_perp" }, false);
             }
         }
         return out;
@@ -8418,20 +8452,28 @@ function renderAiGeneratedReviewBox(batch) {
                         <div style="font-size:0.83rem; color:#475569;">Tổng cộng ${batch.length} đề × ${qs.length} câu (Khối ${first.examObj.grade}). Kiểm tra xong thầy bấm <b>💾 LƯU VÀO MỤC ĐÃ CHỌN</b>.</div>
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="document.querySelectorAll('.ai-rev-key-box').forEach(el=>el.classList.toggle('hidden'))">👁️ Ẩn/Hiện đáp án & lời giải</button>
                         <button type="button" class="btn btn-success btn-sm" onclick="saveAiExamToList()">💾 Lưu ngay (${batch.length} đề)</button>
                         <button type="button" class="btn btn-outline btn-sm" onclick="beginExamSession(window._lastAiGeneratedBatch[0].examObj, window._lastAiGeneratedBatch[0].questions)">▶ Thi thử đề 1</button>
                     </div>
                 </div>
                 ${qs.map((q, idx) => {
                     const stList = Array.isArray(q.statements) && q.statements.length > 0
-                        ? `<div style="font-size:0.88rem; color:#334155; margin-top:6px;">${q.statements.map((st, si) => `<div style="margin-top:3px;"><b>${["a)","b)","c)","d)"][si] || (si+1+")")}</b> ${st.text || ""} <span style="color:${st.correct ? '#059669' : '#dc2626'}; font-weight:700;">(${st.correct ? 'Đúng' : 'Sai'})</span></div>`).join("")}</div>`
+                        ? `<div style="font-size:0.88rem; color:#334155; margin-top:6px;">${q.statements.map((st, si) => `<div style="margin-top:3px;"><b>${["a)","b)","c)","d)"][si] || (si+1+")")}</b> ${st.text || ""}</div>`).join("")}</div>`
                         : (q.type === 'tf' ? `<div style="font-size:0.84rem; color:#b45309; margin-top:6px;">⚠️ Câu Đúng/Sai chưa có đủ 4 mệnh đề a, b, c, d.</div>` : "");
+                    const keySummary = q.type === 'tf' && Array.isArray(q.statements)
+                        ? q.statements.map((st, si) => `${"abcd"[si]}: ${st.correct ? "Đúng" : "Sai"}`).join(" | ")
+                        : (Array.isArray(q.options) && q.options.length > 0 ? `Đáp án: ${["A","B","C","D"][q.answer] || "A"}` : `Đáp số: ${q.answer ?? ""}`);
                     return `
                     <div class="preview-q-item" style="margin-top:8px; padding:10px 12px;">
                         <div style="font-size:0.84rem; font-weight:700; color:#1e3a8a; margin-bottom:4px;">Câu ${idx + 1} [${(q.type || 'mcq').toUpperCase()}${q.level ? ' – ' + q.level : ''}]</div>
                         <div>${q.q || ""}</div>
                         ${Array.isArray(q.options) && q.options.length > 0 ? `<div style="font-size:0.88rem; color:#334155; margin-top:6px;">${q.options.map((o, oi) => `<div><b>${["A","B","C","D"][oi] || oi}.</b> ${o}</div>`).join("")}</div>` : ""}
                         ${stList}
+                        <div class="ai-rev-key-box" style="margin-top:8px; padding:8px 10px; background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px; font-size:0.85rem;">
+                            <div style="font-weight:700; color:#059669;">✔ ${keySummary}</div>
+                            ${q.solution ? `<div style="margin-top:4px; color:#1e293b;"><b>Lời giải:</b> ${q.solution}</div>` : ""}
+                        </div>
                     </div>
                 `;
                 }).join("")}
