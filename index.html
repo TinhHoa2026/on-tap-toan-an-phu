@@ -1568,89 +1568,9 @@
         "ngan-hang-de/khoi-12/T12_C1_HamSo.js"
     ];
 
-    const MATRIX_EXAMS = [
-        {
-            "id": "TX4_TOAN10_MATRAN",
-            "grade": "10",
-            "chapterId": "T10_C4",
-            "title": "Đề kiểm tra thường xuyên",
-            "durationMinutes": 15,
-            "strictMode": false,
-            "password": "",
-            "maxTabSwitches": 2,
-            "matrix": [
-                { "lessonId": "T10_C4_B7", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 1.0 },
-                { "lessonId": "T10_C4_B8", "type": "mcq", "level": "TH", "count": 1, "pointsEach": 1.0 },
-                { "lessonId": "T10_C4_B9", "type": "mcq", "level": "VD", "count": 1, "pointsEach": 1.0 }
-            ]
-        },
-        {
-            "id": "CBM_TOAN10_MATRAN",
-            "grade": "10",
-            "chapterId": "T10_C4",
-            "title": "Đề kiểm tra giữa kì",
-            "durationMinutes": 15,
-            "strictMode": true,
-            "password": "AP2026",
-            "maxTabSwitches": 2,
-            "matrix": [
-                { "lessonId": "T10_C4_B10", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 2.0 },
-                { "lessonId": "T10_C4_B10", "type": "tf", "level": "", "count": 1, "pointsEach": 4.0 },
-                { "lessonId": "T10_C4_B11", "type": "short", "level": "VD", "count": 1, "pointsEach": 4.0 }
-            ]
-        },
-        {
-            "id": "ON_TOAN11_MATRAN",
-            "grade": "11",
-            "chapterId": "T11_C2",
-            "title": "Đề kiểm tra thường xuyên",
-            "durationMinutes": 15,
-            "strictMode": false,
-            "password": "",
-            "maxTabSwitches": 2,
-            "matrix": [
-                { "lessonId": "T11_C1_B1", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 2.0 },
-                { "lessonId": "T11_C2_B6", "type": "tf", "level": "", "count": 1, "pointsEach": 4.0 },
-                { "lessonId": "T11_C2_B7", "type": "short", "level": "VD", "count": 1, "pointsEach": 4.0 }
-            ]
-        },
-        {
-            "id": "ON_TOAN12_MATRAN",
-            "grade": "12",
-            "chapterId": "T12_C1",
-            "title": "Đề kiểm tra cuối kì 1",
-            "durationMinutes": 90,
-            "strictMode": false,
-            "password": "",
-            "maxTabSwitches": 2,
-            "matrix": [
-                { "lessonId": "T12_C1_B1", "type": "mcq", "level": "NB", "count": 1, "pointsEach": 2.0 },
-                { "lessonId": "T12_C1_B3", "type": "tf", "level": "", "count": 1, "pointsEach": 4.0 },
-                { "lessonId": "T12_C1_B2", "type": "short", "level": "VD", "count": 1, "pointsEach": 4.0 }
-            ]
-        }
-    ];
+    const MATRIX_EXAMS = [];
 
-    const DEFAULT_LECTURES = [
-        {
-            "id": "BG_T10_C4", "grade": "10", "chapterId": "T10_C4",
-            "title": "Chương 4. Vectơ",
-            "summary": "Quy tắc 3 điểm, quy tắc hình bình hành, tọa độ vectơ và tích vô hướng.",
-            "contentHTML": "<h4>1. Tổng, hiệu và trọng tâm</h4><ul><li>Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ và $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$.</li><li>Quy tắc hình bình hành: $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.</li></ul><h4>2. Tọa độ và tích vô hướng</h4><ul><li>$\\overrightarrow{u} = (x_1; y_1)$, $\\overrightarrow{v} = (x_2; y_2) \\Rightarrow \\overrightarrow{u}\\cdot\\overrightarrow{v} = x_1x_2 + y_1y_2$.</li></ul>"
-        },
-        {
-            "id": "BG_T11_C2", "grade": "11", "chapterId": "T11_C2",
-            "title": "Chương 2. Dãy số. Cấp số cộng. Cấp số nhân",
-            "summary": "Số hạng tổng quát và tổng n số hạng đầu của cấp số cộng, cấp số nhân.",
-            "contentHTML": "<ul><li>Cấp số cộng: $u_n = u_1 + (n-1)d$; $S_n = \\frac{n(u_1+u_n)}{2}$.</li><li>Cấp số nhân: $u_n = u_1\\cdot q^{n-1}$; $S_n = \\frac{u_1(1-q^n)}{1-q}$ ($q \\ne 1$).</li></ul>"
-        },
-        {
-            "id": "BG_T12_C1", "grade": "12", "chapterId": "T12_C1",
-            "title": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
-            "summary": "Tính đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất và đường tiệm cận.",
-            "contentHTML": "<ul><li>Tiệm cận đồ thị $y = \\frac{ax+b}{cx+d}$ ($c \\ne 0$): Tiệm cận đứng $x = -\\frac{d}{c}$, Tiệm cận ngang $y = \\frac{a}{c}$.</li></ul>"
-        }
-    ];
+    const DEFAULT_LECTURES = [];
 
     const DEFAULT_QUESTIONS = [];
 
@@ -1746,6 +1666,7 @@ function downloadEmbeddedWordTemplate() {
     }
 
     function loadSavedCustomQuestions() {
+        window.ALL_QUESTIONS = [];
         try {
             const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
             if (Array.isArray(saved) && saved.length > 0) {
@@ -1759,6 +1680,28 @@ function downloadEmbeddedWordTemplate() {
     try { loadExamRecordsFromStorage(); } catch (e) {}
     try { loadSavedCustomQuestions(); } catch (e) {}
     try { normalizeAllQuestionsToMathType(); } catch (e) {}
+    function purgeLegacySampleDataInBrowser() {
+        try {
+            const sampleIds = new Set([
+                "Q10_C4_B7_01","Q10_C4_B8_01","Q10_C4_B9_01","Q10_C4_B10_01","Q10_C4_B10_02","Q10_C4_B11_01",
+                "Q11_C1_B1_01","Q11_C2_B6_01","Q11_C2_B7_01",
+                "Q12_C1_B1_01","Q12_C1_B3_01","Q12_C1_B2_01",
+                "TX4_TOAN10_MATRAN","CBM_TOAN10_MATRAN","ON_TOAN11_MATRAN","ON_TOAN12_MATRAN",
+                "BG_T10_C4","BG_T11_C2","BG_T12_C1"
+            ]);
+            window.ALL_QUESTIONS = (window.ALL_QUESTIONS || []).filter(q => q && q.id && !sampleIds.has(q.id));
+            window.LECTURE_LIBRARY = (window.LECTURE_LIBRARY || []).filter(l => l && l.id && !sampleIds.has(l.id));
+            const savedQ = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
+            if (Array.isArray(savedQ)) {
+                localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(savedQ.filter(q => q && q.id && !sampleIds.has(q.id))));
+            }
+            const savedEx = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]');
+            if (Array.isArray(savedEx)) {
+                localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(savedEx.filter(e => e && e.id && !sampleIds.has(e.id))));
+            }
+        } catch (e) {}
+    }
+    try { purgeLegacySampleDataInBrowser(); } catch (e) {}
     // Daily dummy lecture injection disabled in favor of direct File/Link source updates
     setTimeout(() => { try { if (typeof pullExamsFromGoogleSheets === "function") pullExamsFromGoogleSheets(true); } catch (e) {} }, 250);
     function initMobileFriendlyLoginBindings() {
@@ -4604,9 +4547,9 @@ ${blueprintJson}`;
     function clearAllCustomQuestionsAdmin() {
         if (!confirm("Xóa toàn bộ câu hỏi đã nạp thêm khỏi ngân hàng?")) return;
         localStorage.removeItem('CUSTOM_WORD_QUESTIONS');
-        window.ALL_QUESTIONS = [...DEFAULT_QUESTIONS];
+        window.ALL_QUESTIONS = [];
         renderAdminQuestionManager();
-        alert("Đã đặt lại ngân hàng câu hỏi về mặc định.");
+        alert("Đã làm sạch toàn bộ câu hỏi mẫu/tạm trong ngân hàng.");
     }
 
     function renderAdminQuestionManager() {
