@@ -1,0 +1,107 @@
+{
+  "chapter_id": "chuong-2",
+  "title": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+  "summary_theory": [
+    {
+      "topic": "1. Vectơ và các phép toán vectơ trong không gian",
+      "content": "Trong không gian, vectơ là một đoạn thẳng có hướng. Các khái niệm cùng phương, cùng hướng, bằng nhau, vectơ-không $\\overrightarrow{0}$ và độ dài $|\\overrightarrow{AB}| = AB$ được định nghĩa hoàn toàn tương tự trong mặt phẳng.\n- **Quy tắc ba điểm:** Với ba điểm bất kì $A, B, C$, ta có $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ và $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$.\n- **Quy tắc hình bình hành:** Với hình bình hành $ABCD$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.\n- **Quy tắc hình hộp:** Với hình hộp $ABCD.A'B'C'D'$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$.\n- **Tích vô hướng của hai vectơ:** Với hai vectơ $\\overrightarrow{u}, \\overrightarrow{v}$ khác $\\overrightarrow{0}$, tích vô hướng là $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$."
+    },
+    {
+      "topic": "2. Hệ trục tọa độ trong không gian Oxyz",
+      "content": "Hệ trục tọa độ $Oxyz$ gồm ba trục $Ox, Oy, Oz$ đôi một vuông góc với nhau tại gốc $O$, tương ứng với ba vectơ đơn vị $\\overrightarrow{i}, \\overrightarrow{j}, \\overrightarrow{k}$ ($|\\overrightarrow{i}| = |\\overrightarrow{j}| = |\\overrightarrow{k}| = 1$ và $\\overrightarrow{i} \\cdot \\overrightarrow{j} = \\overrightarrow{j} \\cdot \\overrightarrow{k} = \\overrightarrow{k} \\cdot \\overrightarrow{i} = 0$).\n- **Tọa độ điểm:** $M(x; y; z) \\Leftrightarrow \\overrightarrow{OM} = x\\overrightarrow{i} + y\\overrightarrow{j} + z\\overrightarrow{k}$.\n- **Tọa độ vectơ:** $\\overrightarrow{u} = (a; b; c) \\Leftrightarrow \\overrightarrow{u} = a\\overrightarrow{i} + b\\overrightarrow{j} + c\\overrightarrow{k}$.\n- **Tọa độ vectơ nối hai điểm:** Cho $A(x_A; y_A; z_A)$ và $B(x_B; y_B; z_B)$, ta có $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$."
+    },
+    {
+      "topic": "3. Biểu thức tọa độ của các phép toán vectơ",
+      "content": "Trong không gian $Oxyz$, cho $\\overrightarrow{u} = (x_1; y_1; z_1)$ và $\\overrightarrow{v} = (x_2; y_2; z_2)$:\n- **Tổng, hiệu và tích với số thực $k \\in \\mathbb{R}$:** $\\overrightarrow{u} \\pm \\overrightarrow{v} = (x_1 \\pm x_2; y_1 \\pm y_2; z_1 \\pm z_2)$; $k\\overrightarrow{u} = (kx_1; ky_1; kz_1)$.\n- **Tích vô hướng:** $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2 + z_1z_2$. Đặc biệt $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 + z_1z_2 = 0$.\n- **Độ dài và góc:** $|\\overrightarrow{u}| = \\sqrt{x_1^2 + y_1^2 + z_1^2}$ và $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{x_1x_2 + y_1y_2 + z_1z_2}{\\sqrt{x_1^2 + y_1^2 + z_1^2} \\cdot \\sqrt{x_2^2 + y_2^2 + z_2^2}}$ (với $\\overrightarrow{u}, \\overrightarrow{v} \\ne \\overrightarrow{0}$)."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Chủ đề 1: Cân bằng lực và tổng hợp lực trong không gian 3D",
+      "formulas": [
+        "Điều kiện cân bằng tĩnh của vật chịu tác dụng của hệ lực $\\overrightarrow{F_1}, \\overrightarrow{F_2}, \\dots, \\overrightarrow{F_n}$: $\\overrightarrow{F_1} + \\overrightarrow{F_2} + \\dots + \\overrightarrow{F_n} = \\overrightarrow{0}$.",
+        "Đèn chùm / vật nặng trọng lượng $\\overrightarrow{P}$ ($P = mg$) treo đối xứng bởi $n$ dây cáp đồng quy tại $S$, mỗi dây tạo với phương thẳng đứng góc $\\alpha$: $n \\cdot T \\cos\\alpha = P \\Rightarrow T = \\frac{P}{n\\cos\\alpha}$.",
+        "Hợp lực của ba lực $\\overrightarrow{F_1}, \\overrightarrow{F_2}, \\overrightarrow{F_3}$ đặt tại cùng một điểm theo ba cạnh hình hộp: $\\overrightarrow{F} = \\overrightarrow{F_1} + \\overrightarrow{F_2} + \\overrightarrow{F_3}$."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 2: Định vị tọa độ thiết bị bay (Flycam, Drone), radar và công trình trong Oxyz",
+      "formulas": [
+        "Gắn hệ trục $Oxyz$ với gốc $O$ tại trạm điều khiển / góc sân, mặt phẳng $(Oxy)$ trùng mặt đất, trục $Oz$ thẳng đứng hướng lên trên ($z \\ge 0$).",
+        "Khoảng cách giữa hai vị trí $A(x_A; y_A; z_A)$ và $B(x_B; y_B; z_B)$: $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$.",
+        "Chuyển động thẳng đều từ $A$ đến $B$ trong thời gian $\\Delta t$: vectơ vận tốc $\\overrightarrow{v} = \\frac{1}{\\Delta t}\\overrightarrow{AB}$, tốc độ $v = \\frac{AB}{\\Delta t}$, vị trí sau thời gian $t$ là $M(t) = A + t\\overrightarrow{v}$."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 3: Tính góc dốc mái nhà, đường cáp treo, tấm pin mặt trời và cánh tay robot",
+      "formulas": [
+        "Góc giữa hai thanh dầm / hai đoạn cáp $AB$ và $AC$: $\\cos\\widehat{BAC} = \\frac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{AB \\cdot AC}$.",
+        "Tọa độ điểm chia đoạn thẳng $AB$ theo tỉ số $\\overrightarrow{AM} = k\\overrightarrow{AB}$: $x_M = x_A + k(x_B - x_A)$, $y_M = y_A + k(y_B - y_A)$, $z_M = z_A + k(z_B - z_A)$."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T12_C2_B6",
+      "lesson_title": "Bài 6. Vectơ trong không gian",
+      "theory": [
+        "Vectơ trong không gian là một đoạn thẳng có hướng. Hai vectơ được gọi là cùng phương nếu giá của chúng song song hoặc trùng nhau; hai vectơ bằng nhau nếu chúng cùng hướng và có cùng độ dài.",
+        "Các quy tắc phép cộng, phép trừ vectơ, phép nhân một số với một vectơ và tích vô hướng trong không gian tuân theo đầy đủ tính chất như trong mặt phẳng, mở rộng thêm quy tắc hình hộp cho ba vectơ không đồng phẳng."
+      ],
+      "formulas": [
+        "Quy tắc hình hộp: Cho hình hộp $ABCD.A'B'C'D'$, ta luôn có $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$.",
+        "Hệ thức trung điểm $I$ của $AB$: $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ (với mọi điểm $M$).",
+        "Hệ thức trọng tâm $G$ của tam giác $ABC$: $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$ (với mọi điểm $M$).",
+        "Hệ thức trọng tâm $G$ của tứ diện $ABCD$: $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}$ và $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} + \\overrightarrow{MD} = 4\\overrightarrow{MG}$."
+      ],
+      "svg_title": "Hình minh họa Bài 6: Quy tắc hình hộp AB + AD + AA' = AC'",
+      "svg_code": "<svg viewBox='0 0 460 230' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrB6Blue' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker><marker id='mtArrB6Red' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><line x1='145' y1='175' x2='145' y2='75' stroke='#1d4ed8' stroke-width='2.1' stroke-dasharray='5,4' marker-end='url(#mtArrB6Blue)'/><line x1='145' y1='175' x2='95' y2='205' stroke='#1d4ed8' stroke-width='2.1' stroke-dasharray='5,4' marker-end='url(#mtArrB6Blue)'/><line x1='145' y1='175' x2='315' y2='175' stroke='#1d4ed8' stroke-width='2.1' stroke-dasharray='5,4' marker-end='url(#mtArrB6Blue)'/><line x1='95' y1='205' x2='265' y2='205' stroke='#0f172a' stroke-width='1.6'/><line x1='315' y1='175' x2='265' y2='205' stroke='#0f172a' stroke-width='1.6'/><line x1='95' y1='105' x2='265' y2='105' stroke='#0f172a' stroke-width='1.6'/><line x1='265' y1='105' x2='315' y2='75' stroke='#0f172a' stroke-width='1.6'/><line x1='315' y1='75' x2='145' y2='75' stroke='#0f172a' stroke-width='1.6'/><line x1='145' y1='75' x2='95' y2='105' stroke='#0f172a' stroke-width='1.6'/><line x1='95' y1='205' x2='95' y2='105' stroke='#0f172a' stroke-width='1.6'/><line x1='265' y1='205' x2='265' y2='105' stroke='#0f172a' stroke-width='1.6'/><line x1='315' y1='175' x2='315' y2='75' stroke='#0f172a' stroke-width='1.6'/><line x1='145' y1='175' x2='265' y2='105' stroke='#dc2626' stroke-width='2.6' marker-end='url(#mtArrB6Red)'/><text x='134' y='172' font-size='15' font-style='italic' text-anchor='end' fill='#0f172a'>A</text><text x='83' y='212' font-size='15' font-style='italic' text-anchor='end' fill='#0f172a'>B</text><text x='273' y='214' font-size='15' font-style='italic' fill='#0f172a'>C</text><text x='324' y='180' font-size='15' font-style='italic' fill='#0f172a'>D</text><text x='134' y='73' font-size='15' font-style='italic' text-anchor='end' fill='#0f172a'>A'</text><text x='82' y='105' font-size='15' font-style='italic' text-anchor='end' fill='#0f172a'>B'</text><text x='273' y='108' font-size='15' font-style='italic' fill='#dc2626' font-weight='bold'>C'</text><text x='324' y='74' font-size='15' font-style='italic' fill='#0f172a'>D'</text><text x='352' y='44' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>AC' = AB + AD + AA'</text></svg>"
+    },
+    {
+      "lesson_id": "T12_C2_B7",
+      "lesson_title": "Bài 7. Hệ trục tọa độ trong không gian",
+      "theory": [
+        "Hệ trục tọa độ $Oxyz$ gồm ba trục $Ox, Oy, Oz$ vuông góc với nhau từng đôi một tại gốc $O(0; 0; 0)$, với các vectơ đơn vị tương ứng $\\overrightarrow{i} = (1; 0; 0)$, $\\overrightarrow{j} = (0; 1; 0)$, $\\overrightarrow{k} = (0; 0; 1)$.",
+        "Với mỗi điểm $M$ trong không gian, tồn tại duy nhất bộ ba số $(x; y; z)$ sao cho $\\overrightarrow{OM} = x\\overrightarrow{i} + y\\overrightarrow{j} + z\\overrightarrow{k}$, gọi là tọa độ của điểm $M$."
+      ],
+      "formulas": [
+        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên các trục tọa độ: lên $Ox$ là $(x_0; 0; 0)$, lên $Oy$ là $(0; y_0; 0)$, lên $Oz$ là $(0; 0; z_0)$.",
+        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên các mặt phẳng tọa độ: lên $(Oxy)$ là $(x_0; y_0; 0)$, lên $(Oyz)$ là $(0; y_0; z_0)$, lên $(Oxz)$ là $(x_0; 0; z_0)$.",
+        "Điểm đối xứng của $M(x_0; y_0; z_0)$ qua gốc $O$ là $(-x_0; -y_0; -z_0)$; qua $(Oxy)$ là $(x_0; y_0; -z_0)$; qua trục $Ox$ là $(x_0; -y_0; -z_0)$."
+      ],
+      "svg_title": "Hình minh họa Bài 7: Biểu diễn tọa độ điểm M(x₀; y₀; z₀) trong hệ trục Oxyz",
+      "svg_code": "<svg viewBox='0 0 460 235' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrB7' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='175' y1='150' x2='85' y2='212' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrB7)'/><line x1='175' y1='150' x2='395' y2='150' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrB7)'/><line x1='175' y1='150' x2='175' y2='20' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrB7)'/><line x1='128' y1='182' x2='288' y2='182' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='335' y1='150' x2='288' y2='182' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='288' y1='182' x2='288' y2='82' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='175' y1='50' x2='288' y2='82' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='175' y1='150' x2='288' y2='82' stroke='#1d4ed8' stroke-width='2.1'/><circle cx='288' cy='82' r='4' fill='#dc2626'/><circle cx='128' cy='182' r='2.8' fill='#0f172a'/><circle cx='335' cy='150' r='2.8' fill='#0f172a'/><circle cx='175' cy='50' r='2.8' fill='#0f172a'/><text x='74' y='220' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='403' y='155' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='184' y='28' font-size='16' font-style='italic' fill='#0f172a'>z</text><text x='158' y='146' font-size='15' font-style='italic' fill='#0f172a'>O</text><text x='115' y='175' font-size='14' font-style='italic' fill='#0f172a'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='335' y='140' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>y<tspan dy='3' font-size='10'>0</tspan></text><text x='164' y='54' font-size='14' font-style='italic' text-anchor='end' fill='#0f172a'>z<tspan dy='3' font-size='10'>0</tspan></text><text x='297' y='78' font-size='15' font-style='italic' font-weight='bold' fill='#dc2626'>M(x<tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>; y</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>; z</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>)</tspan></text></svg>"
+    },
+    {
+      "lesson_id": "T12_C2_B8",
+      "lesson_title": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
+      "theory": [
+        "Cho hai vectơ $\\overrightarrow{u} = (x_1; y_1; z_1)$ và $\\overrightarrow{v} = (x_2; y_2; z_2)$. Khi thực hiện phép cộng, trừ vectơ hay nhân một số thực với một vectơ, ta thực hiện tương ứng trên từng hoành độ, tung độ và cao độ.",
+        "Hai vectơ $\\overrightarrow{u}$ và $\\overrightarrow{v}$ ($\\overrightarrow{v} \\ne \\overrightarrow{0}$) cùng phương khi và chỉ khi tồn tại số thực $k$ sao cho $x_1 = kx_2, y_1 = ky_2, z_1 = kz_2$."
+      ],
+      "formulas": [
+        "Độ dài đoạn thẳng $AB$: $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$.",
+        "Tọa độ trung điểm $I$ của đoạn $AB$: $I\\left(\\frac{x_A + x_B}{2}; \\frac{y_A + y_B}{2}; \\frac{z_A + z_B}{2}\\right)$.",
+        "Tọa độ trọng tâm $G$ của tam giác $ABC$: $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}; \\frac{z_A + z_B + z_C}{3}\\right)$.",
+        "Tọa độ trọng tâm $G$ của tứ diện $ABCD$: $G\\left(\\frac{x_A + x_B + x_C + x_D}{4}; \\frac{y_A + y_B + y_C + y_D}{4}; \\frac{z_A + z_B + z_C + z_D}{4}\\right)$.",
+        "Tích có hướng của hai vectơ: $[\\overrightarrow{u}, \\overrightarrow{v}] = \\left(y_1z_2 - z_1y_2; z_1x_2 - x_1z_2; x_1y_2 - y_1x_2\\right)$ (vuông góc với cả $\\overrightarrow{u}$ và $\\overrightarrow{v}$)."
+      ],
+      "svg_title": "Hình minh họa Bài 8: Tọa độ trung điểm I và góc giữa hai vectơ trong Oxyz",
+      "svg_code": "<svg viewBox='0 0 460 215' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrB8' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><line x1='85' y1='165' x2='215' y2='45' stroke='#1d4ed8' stroke-width='2.4' marker-end='url(#mtArrB8)'/><line x1='85' y1='165' x2='365' y2='145' stroke='#1d4ed8' stroke-width='2.4' marker-end='url(#mtArrB8)'/><line x1='215' y1='45' x2='365' y2='145' stroke='#475569' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 122 131 A 50 50 0 0 1 135 161' fill='none' stroke='#dc2626' stroke-width='1.8'/><circle cx='85' cy='165' r='3.8' fill='#0f172a'/><circle cx='215' cy='45' r='3.8' fill='#0f172a'/><circle cx='365' cy='145' r='3.8' fill='#0f172a'/><circle cx='290' cy='95' r='4' fill='#059669'/><text x='70' y='175' font-size='15' font-style='italic' fill='#0f172a'>A</text><text x='215' y='34' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>B</text><text x='376' y='150' font-size='15' font-style='italic' fill='#0f172a'>C</text><text x='300' y='88' font-size='15' font-style='italic' font-weight='bold' fill='#059669'>I (trung điểm BC)</text><text x='144' y='143' font-size='15' font-style='italic' fill='#dc2626'>φ</text></svg>"
+    },
+    {
+      "lesson_id": "T12_C2_BT",
+      "lesson_title": "Bài tập cuối chương II",
+      "theory": [
+        "Tổng hợp phương pháp tọa độ hóa trong không gian: Gắn hệ trục $Oxyz$ vào các hình khối chuẩn (hình lập phương, hình hộp chữ nhật, hình chóp có cạnh bên vuông góc đáy, lăng trụ đứng) hoặc bài toán thực tế (tòa nhà, sân bay, radar, quỹ đạo flycam).",
+        "Kết hợp linh hoạt giữa tính chất hình học thuần túy (trung điểm, trọng tâm, hình bình hành, điều kiện vuông góc/thẳng hàng) và công thức tọa độ để giải quyết nhanh các bài toán tính khoảng cách, góc và cực trị hình học."
+      ],
+      "formulas": [
+        "Điều kiện 4 điểm $A, B, C, D$ tạo thành hình bình hành $ABCD$: $\\overrightarrow{AB} = \\overrightarrow{DC} \\Leftrightarrow x_B - x_A = x_C - x_D$ (tương tự cho $y, z$).",
+        "Điều kiện 3 điểm $A, B, C$ thẳng hàng: $\\overrightarrow{AB} = k\\overrightarrow{AC}$ ($k \\in \\mathbb{R}$) hoặc $[\\overrightarrow{AB}, \\overrightarrow{AC}] = \\overrightarrow{0}$."
+      ],
+      "svg_title": "Hình minh họa Tổng hợp Chương II: Tọa độ hóa chuyển động Flycam trong không gian Oxyz",
+      "svg_code": "<svg viewBox='0 0 460 225' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC2BT' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker><marker id='mtArrFly' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><line x1='140' y1='165' x2='65' y2='212' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC2BT)'/><line x1='140' y1='165' x2='405' y2='165' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC2BT)'/><line x1='140' y1='165' x2='140' y2='20' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC2BT)'/><line x1='190' y1='125' x2='190' y2='182' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='335' y1='58' x2='335' y2='190' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='190' y1='182' x2='335' y2='190' stroke='#94a3b8' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='190' y1='125' x2='335' y2='58' stroke='#dc2626' stroke-width='2.5' marker-end='url(#mtArrFly)'/><circle cx='190' cy='125' r='4.2' fill='#1d4ed8'/><circle cx='335' cy='58' r='4.2' fill='#dc2626'/><circle cx='190' cy='182' r='2.5' fill='#64748b'/><circle cx='335' cy='190' r='2.5' fill='#64748b'/><text x='54' y='218' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='412' y='170' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='150' y='28' font-size='16' font-style='italic' fill='#0f172a'>z</text><text x='124' y='162' font-size='15' font-style='italic' fill='#0f172a'>O</text><text x='198' y='138' font-size='15' font-style='italic' fill='#1d4ed8'>A(x<tspan dy='3' font-size='10'>A</tspan><tspan dy='-3'>; y</tspan><tspan dy='3' font-size='10'>A</tspan><tspan dy='-3'>; z</tspan><tspan dy='3' font-size='10'>A</tspan><tspan dy='-3'>)</tspan></text><text x='344' y='54' font-size='15' font-style='italic' fill='#dc2626'>B(x<tspan dy='3' font-size='10'>B</tspan><tspan dy='-3'>; y</tspan><tspan dy='3' font-size='10'>B</tspan><tspan dy='-3'>; z</tspan><tspan dy='3' font-size='10'>B</tspan><tspan dy='-3'>)</tspan></text></svg>"
+    }
+  ]
+}
