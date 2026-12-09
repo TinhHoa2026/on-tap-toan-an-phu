@@ -5131,7 +5131,7 @@ function downloadEmbeddedWordTemplate() {
             if (typeof document === "undefined" || !document.createElement) return "";
             const canvas = document.createElement("canvas");
             canvas.width = 820;
-            canvas.height = 280;
+            canvas.height = 290;
             const ctx = canvas.getContext("2d");
             if (!ctx) return "";
 
@@ -5143,101 +5143,116 @@ function downloadEmbeddedWordTemplate() {
             ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
 
             ctx.fillStyle = "#f8fafc";
-            ctx.fillRect(13, 13, 94, 254);
+            ctx.fillRect(13, 13, 94, 264);
 
             ctx.strokeStyle = "#334155";
             ctx.lineWidth = 1.5;
             [78, 144].forEach(y => {
                 ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(canvas.width - 12, y); ctx.stroke();
             });
-            ctx.beginPath(); ctx.moveTo(107, 12); ctx.lineTo(107, 268); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(107, 12); ctx.lineTo(107, 278); ctx.stroke();
 
             const hdrLabelY = (spec && spec.yLabel) || "f(x)";
             const hdrLabelYp = (spec && spec.ypLabel) || "f'(x)";
             drawRoundText(ctx, "x", 60, 46, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
             drawRoundText(ctx, hdrLabelYp, 60, 111, 20, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
-            drawRoundText(ctx, hdrLabelY, 60, 206, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
+            drawRoundText(ctx, hdrLabelY, 60, 210, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
 
-            const xList = (spec && Array.isArray(spec.x) && spec.x.length >= 3) ? spec.x : ["-∞", "-1", "1", "+∞"];
-            const ypList = (spec && Array.isArray(spec.yp) && spec.yp.length >= 3) ? spec.yp : ["+", "0", "-", "0", "+"];
-            const yList = (spec && Array.isArray(spec.y) && spec.y.length >= 3) ? spec.y : ["-∞", "2", "-2", "+∞"];
-            const yPos = (spec && Array.isArray(spec.yPos) && spec.yPos.length === yList.length)
-                ? spec.yPos
-                : (yList.length === 4 ? ["low", "high", "low", "high"] : ["high", "low", "high"]);
-
+            const xList = (spec && Array.isArray(spec.x) && spec.x.length >= 2) ? spec.x : ["-∞", "-1", "1", "+∞"];
+            const rawYp = (spec && Array.isArray(spec.yp)) ? spec.yp : [];
             const n = xList.length;
+
+            // Normalize interval signs (length n-1) and critical point markers (length n)
+            const segSigns = [];
+            const ptMarkers = [];
+            for (let i = 0; i < n; i++) {
+                const mTok = String(rawYp[2 * i + 1] ?? (i === 0 || i === n - 1 ? "" : "0")).trim();
+                ptMarkers.push(mTok);
+                if (i < n - 1) {
+                    const sRaw = String(rawYp[2 * i] ?? "+").trim();
+                    const sNorm = sRaw.includes("+") ? "+" : (sRaw.includes("-") || sRaw === "−" ? "-" : "+");
+                    segSigns.push(sNorm);
+                }
+            }
+
             const leftPad = 158, rightPad = 762;
-            const stepX = (rightPad - leftPad) / (n - 1);
+            const stepX = n > 1 ? (rightPad - leftPad) / (n - 1) : 200;
             const xs = xList.map((_, i) => leftPad + i * stepX);
 
             xList.forEach((val, i) => {
                 drawRoundText(ctx, String(val), xs[i], 46, 20, { weight: "700", align: "center", baseline: "middle", halo: false });
             });
 
-            ypList.forEach((tok, idx) => {
-                if (idx % 2 === 0) {
-                    const segIdx = idx / 2;
-                    if (segIdx < n - 1) {
-                        const midX = (xs[segIdx] + xs[segIdx + 1]) / 2;
-                        const c = String(tok).trim() === "+" ? "#059669" : "#dc2626";
-                        drawRoundText(ctx, String(tok), midX, 111, 22, { color: c, align: "center", baseline: "middle", halo: false });
-                    }
+            // Draw f'(x) row: interval signs in midpoints, point markers ('0' or '||') at x_i
+            for (let s = 0; s < segSigns.length; s++) {
+                const midX = (xs[s] + xs[s + 1]) / 2;
+                const sg = segSigns[s];
+                drawRoundText(ctx, sg, midX, 111, 22, { color: sg === "+" ? "#059669" : "#dc2626", align: "center", baseline: "middle", halo: false });
+            }
+            for (let i = 0; i < n; i++) {
+                const mk = ptMarkers[i];
+                if (!mk) continue;
+                if (mk === "||") {
+                    ctx.strokeStyle = "#1e3a8a";
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath(); ctx.moveTo(xs[i] - 3.5, 80); ctx.lineTo(xs[i] - 3.5, 276); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(xs[i] + 3.5, 80); ctx.lineTo(xs[i] + 3.5, 276); ctx.stroke();
                 } else {
-                    const ptIdx = (idx + 1) / 2;
-                    if (ptIdx < n) {
-                        if (String(tok).trim() === "||") {
-                            ctx.strokeStyle = "#1e3a8a";
-                            ctx.lineWidth = 1.8;
-                            ctx.beginPath(); ctx.moveTo(xs[ptIdx] - 3.5, 80); ctx.lineTo(xs[ptIdx] - 3.5, 266); ctx.stroke();
-                            ctx.beginPath(); ctx.moveTo(xs[ptIdx] + 3.5, 80); ctx.lineTo(xs[ptIdx] + 3.5, 266); ctx.stroke();
-                        } else {
-                            drawRoundText(ctx, String(tok), xs[ptIdx], 111, 20, { align: "center", baseline: "middle", halo: false });
-                        }
-                    }
+                    drawRoundText(ctx, mk, xs[i], 111, 20, { align: "center", baseline: "middle", halo: false });
                 }
-            });
-
-            const highY = 170, lowY = 242;
-            const asymCols = new Set();
-            ypList.forEach((tok, idx) => {
-                if (idx % 2 === 1 && String(tok).trim() === "||") {
-                    asymCols.add((idx + 1) / 2);
-                }
-            });
-
-            function inferYLevelBySign(valStr, idx, ypArr, fallbackPos) {
-                const t = String(valStr || "").trim();
-                if (t === "+∞" || t === "∞") return highY;
-                if (t === "-∞") return lowY;
-                const prevSign = idx > 0 ? String((ypArr && ypArr[2 * idx - 2]) || "").trim() : "";
-                const nextSign = String((ypArr && ypArr[2 * idx]) || "").trim();
-                if (prevSign === "+" || nextSign === "-") return highY;
-                if (prevSign === "-" || nextSign === "+") return lowY;
-                return fallbackPos === "high" ? highY : lowY;
             }
 
-            const colNodes = yList.map((rawVal, i) => {
-                const sVal = String(rawVal || "").trim();
-                const isSplit = asymCols.has(i) || sVal.includes("|");
-                if (isSplit) {
-                    const parts = sVal.includes("|") ? sVal.split("|").map(v => v.trim()) : ["+∞", "-∞"];
-                    const leftTxt = parts[0] || "+∞";
-                    const rightTxt = parts[1] || "-∞";
-                    const leftSign = ypList[2 * i - 2];
-                    const rightSign = ypList[2 * i];
-                    const leftY = leftTxt.includes("∞") ? inferYLevelBySign(leftTxt, i, ypList, "high") : (leftSign === "+" ? highY : lowY);
-                    const rightY = rightTxt.includes("∞") ? inferYLevelBySign(rightTxt, i, ypList, "low") : (rightSign === "+" ? lowY : highY);
+            const highY = 172, midY = 212, lowY = 252;
+            const yList = (spec && Array.isArray(spec.y) && spec.y.length >= 2) ? spec.y : [];
+
+            function getColHeights(colIdx) {
+                const leftS = colIdx > 0 ? segSigns[colIdx - 1] : null;
+                const rightS = colIdx < segSigns.length ? segSigns[colIdx] : null;
+                const isAsym = ptMarkers[colIdx] === "||";
+
+                if (isAsym) {
+                    const lY = leftS === "+" ? highY : (leftS === "-" ? lowY : highY);
+                    const rY = rightS === "-" ? highY : (rightS === "+" ? lowY : lowY);
+                    return { leftY: lY, rightY: rY };
+                }
+
+                // Determine vertical level strictly consistent with monotonicity (+ goes up, - goes down)
+                let hVal = midY;
+                if (leftS === "+" && rightS === "-") {
+                    hVal = highY; // Local maximum
+                } else if (leftS === "-" && rightS === "+") {
+                    hVal = lowY;  // Local minimum
+                } else if (leftS === "+" && rightS === "+") {
+                    hVal = midY;
+                } else if (leftS === "-" && rightS === "-") {
+                    hVal = midY;
+                } else if (leftS === "+") {
+                    hVal = highY;
+                } else if (leftS === "-") {
+                    hVal = lowY;
+                } else if (rightS === "+") {
+                    hVal = lowY;
+                } else if (rightS === "-") {
+                    hVal = highY;
+                }
+                return { leftY: hVal, rightY: hVal };
+            }
+
+            const colNodes = xList.map((_, i) => {
+                const { leftY, rightY } = getColHeights(i);
+                const rawVal = yList[i] !== undefined ? String(yList[i]).trim() : "";
+                if (ptMarkers[i] === "||" && rawVal.includes("|")) {
+                    const parts = rawVal.split("|").map(p => p.trim());
                     return {
                         split: true,
-                        left: { val: leftTxt, x: xs[i] - 30, y: leftY },
-                        right: { val: rightTxt, x: xs[i] + 30, y: rightY }
+                        left: { val: parts[0] || "+∞", x: xs[i] - 28, y: leftY },
+                        right: { val: parts[1] || "-∞", x: xs[i] + 28, y: rightY }
                     };
                 }
-                const nodeY = inferYLevelBySign(sVal, i, ypList, yPos[i]);
                 return {
                     split: false,
-                    left: { val: sVal, x: xs[i], y: nodeY },
-                    right: { val: sVal, x: xs[i], y: nodeY }
+                    left: { val: rawVal, x: xs[i], y: leftY },
+                    right: { val: rawVal, x: xs[i], y: rightY }
                 };
             });
 
@@ -5245,21 +5260,27 @@ function downloadEmbeddedWordTemplate() {
                 if (node.split) {
                     drawRoundText(ctx, node.left.val, node.left.x, node.left.y, 19, { weight: "700", align: "center", baseline: "middle", halo: false });
                     drawRoundText(ctx, node.right.val, node.right.x, node.right.y, 19, { weight: "700", align: "center", baseline: "middle", halo: false });
-                } else {
+                } else if (node.left.val) {
                     drawRoundText(ctx, node.left.val, node.left.x, node.left.y, 20, { weight: "700", align: "center", baseline: "middle", halo: false });
                 }
             });
 
-            for (let i = 0; i < colNodes.length - 1; i++) {
-                const p1 = colNodes[i].right;
-                const p2 = colNodes[i + 1].left;
-                const dx = p2.x - p1.x, dy = p2.y - p1.y;
+            for (let s = 0; s < segSigns.length; s++) {
+                const p1 = colNodes[s].right;
+                const p2 = colNodes[s + 1].left;
+                const sg = segSigns[s];
+                const yStart = sg === "+" ? Math.max(p1.y, lowY - 6) : Math.min(p1.y, highY + 6);
+                const yEnd = sg === "+" ? Math.min(p2.y, highY + 6) : Math.max(p2.y, lowY - 6);
+                const dx = p2.x - p1.x;
+                const dy = yEnd - yStart;
                 const len = Math.hypot(dx, dy);
-                if (len < 36) continue;
+                if (len < 24) continue;
                 const ux = dx / len, uy = dy / len;
-                const pad = Math.min(30, len * 0.27);
-                const sx = p1.x + ux * pad, sy = p1.y + uy * (pad * 0.55);
-                const ex = p2.x - ux * pad, ey = p2.y - uy * (pad * 0.55);
+                const pad = Math.min(28, len * 0.24);
+                const sx = p1.x + ux * pad;
+                const sy = yStart + uy * pad;
+                const ex = p2.x - ux * pad;
+                const ey = yEnd - uy * pad;
                 drawCanvasArrow(ctx, sx, sy, ex, ey, 11, "#1d4ed8", 2.4);
             }
 
@@ -6918,6 +6939,18 @@ function downloadEmbeddedWordTemplate() {
         return out;
     }
 
+    
+    function formatSolutionHtml(rawSol, qObj) {
+        if (!rawSol) return "";
+        let txt = String(rawSol).replace(/^(?:<[^>]+>\s*)*(?:lời\s*giải(?:\s*chi\s*tiết)?\s*[:\.]\s*(?:<\/[^>]+>\s*)*)+/i, "").trim();
+        // Break before sub-items a), b), c), d), sentences starting with 'Vì ', 'Do đó ', 'Suy ra ', 'Ta có ', 'Khoảng ', 'Tập ', 'Đạo hàm ', 'Hàm số ', 'Đồ thị ', 'Tiệm cận ', or ' - '
+        txt = txt
+            .replace(/\s+([a-d]\))/g, "<br><b>$1</b> ")
+            .replace(/\.\s+(Vì\s+|Do\s+đó|Suy\s+ra|Ta\s+có|Khoảng\s+|Tập\s+xác\s+định|Đạo\s+hàm|Hàm\s+số|Đồ\s+thị|Tiệm\s+cận|Vậy\s+|Bước\s+\d+)/g, ".<br>$1")
+            .replace(/\s+-\s+(?=\$|[A-Za-z0-9(])/g, "<br>• ");
+        return convertLatexToMathTypeFormat(txt, true, qObj);
+    }
+
     function convertLatexToMathTypeFormat(inputStr, isSolutionMode, qObj) {
         if (!inputStr || typeof inputStr !== "string") return inputStr;
         let s = cleanDuplicateLabelsAndHighlights(inputStr);
@@ -7046,6 +7079,16 @@ function downloadEmbeddedWordTemplate() {
             s = s.replace(rgx, rep);
         });
 
+        s = s.replace(/∑\s*_\s*\{([^{}]+)\}\s*\^\s*\{([^{}]+)\}/g, function(_, subV, supV) {
+            return `<span class="mt-op-under"><span class="mt-op-main">∑</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subV.trim())} → ${formatMathTypeInlineTokens(supV.trim())}</span></span>`;
+        });
+        s = s.replace(/∑\s*_\s*\{([^{}]+)\}\s*\^\s*([A-Za-z0-9]+)/g, function(_, subV, supV) {
+            return `<span class="mt-op-under"><span class="mt-op-main">∑</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subV.trim())} → ${formatMathTypeInlineTokens(supV.trim())}</span></span>`;
+        });
+        s = s.replace(/\\{1,2}widehat\s*\{([^{}]+)\}/g, function(_, inner) {
+            return `<span class="mt-var">${inner.trim()}</span><span class="mt-sym">̂</span>`;
+        });
+
         s = s.replace(/\\{1,2}underset\s*\{([^{}]+)\}\s*\{\s*(?:\\{1,2}mathop\s*\{?\s*\\{1,2}?(max|min|lim)\s*\}?|\\{1,2}?(max|min|lim))\s*\}/g, function(_, subVal, op1, op2) {
             const opName = op1 || op2 || "max";
             return `<span class="mt-op-under"><span class="mt-op-main">${opName}</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subVal.trim())}</span></span>`;
@@ -7098,8 +7141,8 @@ function downloadEmbeddedWordTemplate() {
             s = s.replace(/\\{1,2}sqrt\{([^{}]+)\}/g, function(_, body) {
                 return `<span class="mt-sqrt">√<span class="mt-sqrt-body">${formatMathTypeInlineTokens(body.trim())}</span></span>`;
             });
-            s = s.replace(/\\{1,2}sqrt\s*([0-9a-zA-Z])/g, function(_, ch) {
-                return `<span class="mt-sqrt">√<span class="mt-sqrt-body">${formatMathTypeInlineTokens(ch)}</span></span>`;
+            s = s.replace(/\\{1,2}sqrt\s*(\d+(?:[.,]\d+)?|[A-Za-z])/g, function(_, tok) {
+                return `<span class="mt-sqrt">√<span class="mt-sqrt-body">${formatMathTypeInlineTokens(tok)}</span></span>`;
             });
         }
 
@@ -8472,7 +8515,7 @@ function renderAiGeneratedReviewBox(batch) {
                         ${stList}
                         <div class="ai-rev-key-box" style="margin-top:8px; padding:8px 10px; background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px; font-size:0.85rem;">
                             <div style="font-weight:700; color:#059669;">✔ ${keySummary}</div>
-                            ${q.solution ? `<div style="margin-top:4px; color:#1e293b;"><b>Lời giải:</b> ${q.solution}</div>` : ""}
+                            ${q.solution ? `<div style="margin-top:4px; color:#1e293b;"><b>Lời giải:</b> ${formatSolutionHtml(q.solution, q)}</div>` : ""}
                         </div>
                     </div>
                 `;
