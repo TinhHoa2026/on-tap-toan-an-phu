@@ -10012,12 +10012,15 @@ ${blueprintJson}`;
         const lectures = (window.LECTURE_LIBRARY || []).filter(l => l.grade === selectedFolderGrade);
         const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters;
         const ch1Data = window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA;
+        const ch2Data = window.CURRENT_CHAPTER2_DATA || null;
         const lessonDetailMap = {};
-        if (ch1Data && Array.isArray(ch1Data.lesson_details)) {
-            ch1Data.lesson_details.forEach(item => {
-                if (item && item.lesson_id) lessonDetailMap[item.lesson_id] = item;
-            });
-        }
+        [ch1Data, ch2Data].forEach(d => {
+            if (d && Array.isArray(d.lesson_details)) {
+                d.lesson_details.forEach(item => {
+                    if (item && item.lesson_id) lessonDetailMap[item.lesson_id] = item;
+                });
+            }
+        });
 
         const isStopped = isDailyLectureAutoUpdateStopped();
         const isStaff = currentUser.role === "admin" || currentUser.role === "teacher";
@@ -10064,6 +10067,7 @@ ${blueprintJson}`;
         chapters.forEach(ch => {
             const chLectures = lectures.filter(l => l.chapterId === ch.id);
             const isT12C1 = (ch.id === 'T12_C1');
+            const isT12C2 = (ch.id === 'T12_C2');
             html += `
                 <div class="chapter-box">
                     <div class="chapter-head">
@@ -10078,7 +10082,7 @@ ${blueprintJson}`;
                                 <button type="button" class="btn btn-outline btn-sm" onclick="toggleLectureBody('${lec.id}')">Xem tóm tắt & mô hình thực tế chương</button>
                                 <div id="lec-body-${lec.id}" class="lecture-body hidden" style="font-family:'Times New Roman',Times,serif; font-size:12pt;">
                                     ${formatLectureMathType(lec.contentHTML)}
-                                    ${isT12C1 ? `<div id="ch1-overview-slot"></div>` : ``}
+                                    ${isT12C1 ? `<div id="ch1-overview-slot"></div>` : ``}${isT12C2 ? `<div id="ch2-overview-slot"></div>` : ``}
                                 </div>
                             </div>
                         `).join('')}
@@ -13350,17 +13354,50 @@ function doPost(e) {
       }
     }
 
+    function renderChapter2LectureObject(data) {
+      if (!data) return;
+      window.CURRENT_CHAPTER2_DATA = data;
+      const ov2 = document.getElementById('ch2-overview-slot');
+      if (ov2) ov2.innerHTML = buildChapter1OverviewHtml(data);
+      if (Array.isArray(data.lesson_details)) {
+        data.lesson_details.forEach(ls => {
+          const slot = document.getElementById('ls-detail-' + ls.lesson_id);
+          if (slot) slot.innerHTML = buildLessonDetailInnerHtml(ls);
+        });
+      }
+      if (typeof renderMath === 'function') renderMath();
+    }
+
     async function loadChapter1() {
       renderChapter1LectureObject(window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA);
+      if (window.CURRENT_CHAPTER2_DATA) renderChapter2LectureObject(window.CURRENT_CHAPTER2_DATA);
       try {
         const response = await fetch('./data/lectures/chuong-1.json?v=' + Date.now(), { cache: 'no-store' });
-        if (!response.ok) return;
-        const data = await response.json();
-        if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details))) {
-          renderChapter1LectureObject(data);
+        if (response.ok) {
+          const data = await response.json();
+          if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details))) {
+            renderChapter1LectureObject(data);
+          }
         }
       } catch (error) {
-        console.error("Lỗi khi tải bài giảng:", error);
+        console.error("Lỗi khi tải bài giảng Chương 1:", error);
+      }
+      const ch2Candidates = [
+        './data/lectures/chuong-2.json',
+        './data/lectures/data_lectures_chuong-2.json',
+        './chuong-2.json'
+      ];
+      for (const path of ch2Candidates) {
+        try {
+          const resp2 = await fetch(path + '?v=' + Date.now(), { cache: 'no-store' });
+          if (resp2.ok) {
+            const data2 = await resp2.json();
+            if (data2 && (Array.isArray(data2.summary_theory) || Array.isArray(data2.lesson_details))) {
+              renderChapter2LectureObject(data2);
+              break;
+            }
+          }
+        } catch (_) {}
       }
     }
 
