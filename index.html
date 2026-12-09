@@ -1675,6 +1675,196 @@ function downloadEmbeddedWordTemplate() {
         } catch (e) {}
     }
 
+    // =========================================================================
+    // HỆ THỐNG CHỐNG TRÙNG CÂU / TRÙNG HÌNH & KHÓA ĐỦ SỐ CÂU THEO MA TRẬN
+    // =========================================================================
+    function extractDiagramKeyFromHtml(rawHtml) {
+        if (!rawHtml || typeof rawHtml !== "string") return "";
+        const mTag = rawHtml.match(/\[DIAGRAM:(\{[\s\S]*?\})\]/i);
+        if (mTag) {
+            try {
+                const sp = JSON.parse(mTag[1]);
+                const kindOrScene = sp.scene || sp.kind || sp.shape || sp.diagramType || "";
+                const nums = JSON.stringify(sp).match(/-?\d+(?:[.,]\d+)?/g) || [];
+                return `${sp.diagramType || ""}:${kindOrScene}:${nums.slice(0, 6).join(",")}`;
+            } catch (e) {}
+        }
+        const mAlt = rawHtml.match(/<img[^>]*alt=["']([^"']+)["'][^>]*>/i);
+        if (mAlt) {
+            const srcLenBucket = Math.floor((rawHtml.match(/data:image\/[^;]+;base64,([^"']+)/i)?.[1]?.length || 0) / 4000);
+            return `IMG:${mAlt[1]}:${srcLenBucket}`;
+        }
+        const mSvg = rawHtml.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
+        if (mSvg) {
+            const innerNorm = mSvg[1].replace(/\s+/g, "").slice(0, 90);
+            return `SVG:${innerNorm}`;
+        }
+        return "";
+    }
+
+    function buildQuestionFingerprint(qObj) {
+        if (!qObj || typeof qObj !== "object") return "";
+        const src = (qObj._rawSource && typeof qObj._rawSource === "object") ? { ...qObj, ...qObj._rawSource } : qObj;
+        const cleanStem = String(src.q || "")
+            .replace(/\[DIAGRAM:[\s\S]*?\]/gi, " ")
+            .replace(/<svg[\s\S]*?<\/svg>/gi, " ")
+            .replace(/<img[^>]*>/gi, " ")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/\$+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+        const optsPart = Array.isArray(src.options)
+            ? src.options.map(o => String(o || "").replace(/<[^>]+>/g, "").replace(/\s+/g, "").toLowerCase()).sort().join("|")
+            : "";
+        return `${src.type || ""}|${cleanStem.slice(0, 140)}|${optsPart.slice(0, 120)}`;
+    }
+
+    function collectHistoricalFingerprints(extraQuestionsList) {
+        const fpSet = new Set();
+        const sources = [
+            ...(Array.isArray(window.ALL_QUESTIONS) ? window.ALL_QUESTIONS : []),
+            ...(Array.isArray(extraQuestionsList) ? extraQuestionsList : [])
+        ];
+        try {
+            const savedQ = JSON.parse(localStorage.getItem("CUSTOM_WORD_QUESTIONS") || "[]");
+            if (Array.isArray(savedQ)) sources.push(...savedQ);
+        } catch (e) {}
+        try {
+            const pools = JSON.parse(localStorage.getItem("AI_CLONED_EXAM_POOLS") || "{}");
+            Object.values(pools).forEach(arr => {
+                if (Array.isArray(arr)) sources.push(...arr);
+            });
+        } catch (e) {}
+        if (window.PUBLISHED_EXAM_POOLS && typeof window.PUBLISHED_EXAM_POOLS === "object") {
+            Object.values(window.PUBLISHED_EXAM_POOLS).forEach(arr => {
+                if (Array.isArray(arr)) sources.push(...arr);
+            });
+        }
+        sources.forEach(q => {
+            const fp = buildQuestionFingerprint(q);
+            if (fp) fpSet.add(fp);
+        });
+        return fpSet;
+    }
+
+    function deduplicateQuestionsAndDiagramsWithinExam(questionsList, globalUsedFpSet) {
+        const localFpSet = new Set();
+        const localDiagramKeys = new Set();
+        const result = [];
+
+        (questionsList || []).forEach(q => {
+            if (!q || !q.q) return;
+            const fp = buildQuestionFingerprint(q);
+            if (fp && (localFpSet.has(fp) || (globalUsedFpSet && globalUsedFpSet.has(fp)))) {
+                return;
+            }
+            const itemCopy = { ...q };
+            const dKey = extractDiagramKeyFromHtml(itemCopy.q);
+            if (dKey) {
+                if (localDiagramKeys.has(dKey)) {
+                    // Nếu cùng một loại hình bị lặp y nguyên trong cùng đề -> gỡ hình trùng để thay hình/bối cảnh khác
+                    itemCopy.q = itemCopy.q
+                        .replace(/\[DIAGRAM:[\s\S]*?\]/gi, "")
+                        .replace(/<svg[\s\S]*?<\/svg>/gi, "")
+                        .replace(/<img[^>]*>/gi, "")
+                        .trim();
+                } else {
+                    localDiagramKeys.add(dKey);
+                }
+            }
+            if (fp) {
+                localFpSet.add(fp);
+                if (globalUsedFpSet) globalUsedFpSet.add(fp);
+            }
+            result.push(itemCopy);
+        });
+
+        return result;
+    }
+
+    function enforceExactMatrixQuotas(questionsList, targets, grade, chapterId, lessonId, globalUsedFpSet, batchSeedOffset) {
+        const cleanItems = deduplicateQuestionsAndDiagramsWithinExam(questionsList, globalUsedFpSet);
+        const usedInThisExam = new Set(cleanItems.map(q => buildQuestionFingerprint(q)).filter(Boolean));
+        const usedDiagramsInThisExam = new Set(cleanItems.map(q => extractDiagramKeyFromHtml(q.q)).filter(Boolean));
+
+        const pickByType = (qType, needCnt) => {
+            const matched = cleanItems.filter(item => item.type === qType).slice(0, needCnt);
+            let safetyCounter = 0;
+            while (matched.length < needCnt && safetyCounter < 25) {
+                safetyCounter++;
+                const idxSeed = matched.length + (batchSeedOffset || 0) * 7 + safetyCounter;
+                const candidate = typeof buildKnttCompliantBackupQuestion === "function"
+                    ? buildKnttCompliantBackupQuestion(qType, grade, chapterId, lessonId, idxSeed)
+                    : null;
+                if (!candidate || !candidate.q) break;
+                const fp = buildQuestionFingerprint(candidate);
+                const dKey = extractDiagramKeyFromHtml(candidate.q);
+                if (fp && usedInThisExam.has(fp)) {
+                    continue;
+                }
+                if (dKey && usedDiagramsInThisExam.has(dKey)) {
+                    candidate.q = candidate.q
+                        .replace(/\[DIAGRAM:[\s\S]*?\]/gi, "")
+                        .replace(/<svg[\s\S]*?<\/svg>/gi, "")
+                        .replace(/<img[^>]*>/gi, "")
+                        .trim();
+                } else if (dKey) {
+                    usedDiagramsInThisExam.add(dKey);
+                }
+                if (fp) usedInThisExam.add(fp);
+                matched.push({
+                    ...candidate,
+                    grade: grade || candidate.grade || "12",
+                    chapterId: chapterId || candidate.chapterId || "",
+                    lessonId: lessonId || candidate.lessonId || ""
+                });
+            }
+            return matched;
+        };
+
+        const mcqs = pickByType("mcq", targets.targetMcq || 0);
+        const tfs = pickByType("tf", targets.targetTf || 0);
+        const shorts = pickByType("short", targets.targetShort || 0);
+        const essays = (targets.targetEssay || 0) > 0 ? pickByType("essay", targets.targetEssay) : [];
+
+        return [...mcqs, ...tfs, ...shorts, ...essays];
+    }
+
+    function buildAntiRepeatBlockFromHistory(globalUsedFpSet, batchAlreadyCreated) {
+        const recentStems = [];
+        const addPreview = (qObj, label) => {
+            if (!qObj || !qObj.q) return;
+            const plain = String(qObj.q)
+                .replace(/\[DIAGRAM:[\s\S]*?\]/gi, "")
+                .replace(/<svg[\s\S]*?<\/svg>/gi, "")
+                .replace(/<img[^>]*>/gi, "")
+                .replace(/<[^>]+>/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+            if (plain) recentStems.push(`- [${label}] ${plain.slice(0, 105)}`);
+        };
+
+        if (Array.isArray(batchAlreadyCreated)) {
+            batchAlreadyCreated.forEach(b => {
+                (b.questions || []).forEach((q, idx) => addPreview(q, `Đề ${b.codeLabel} C${idx + 1}`));
+            });
+        }
+        (window.ALL_QUESTIONS || []).slice(-24).forEach((q, idx) => {
+            addPreview(q, `Kho/Đề trước #${idx + 1}`);
+        });
+
+        const stemListStr = recentStems.slice(-45).join("\n");
+        return `
+--- RÀNG BUỘC CHỐNG TRÙNG CÂU HỎI & CHỐNG TRÙNG HÌNH VẼ (BẮT BUỘC TUYỆT ĐỐI) ---
+1. KHÔNG TRÙNG CÂU HỎI VỚI ĐỀ TRƯỚC & KHO ĐÃ CÓ: Tuyệt đối không sinh lại câu hỏi trùng nội dung, trùng hàm số/bộ số liệu hoặc trùng cách hỏi với các đề đã tạo trước đó.
+2. KHÔNG TRÙNG CÂU HỎI TRONG CÙNG ĐỀ: Mọi câu hỏi trong cùng một đề phải khác nhau về bài toán, số liệu và cách khai thác.
+3. KHÔNG DÙNG TRÙNG 1 HÌNH VẼ CHO NHIỀU CÂU TRONG CÙNG ĐỀ: Mỗi hình vẽ / đồ thị / bảng biến thiên / bảng tần số / mô hình thực tế chỉ được gắn cho ĐÚNG MỘT câu hỏi duy nhất trong đề. Hai câu hỏi khác nhau trong cùng một đề TUYỆT ĐỐI KHÔNG dùng chung một hình vẽ hoặc trùng cùng một hàm số đồ thị.
+${stemListStr ? "Danh sách câu hỏi đã xuất hiện gần đây cần tránh trùng:
+" + stemListStr : ""}`;
+    }
+
+
     try { loadAdminConfigsFromStorage(); } catch (e) {}
     try { loadSavedPasswordsOnInit(); } catch (e) {}
     try { loadExamRecordsFromStorage(); } catch (e) {}
@@ -2568,6 +2758,8 @@ function downloadEmbeddedWordTemplate() {
             yccdSection = `--- YÊU CẦU CẦN ĐẠT (GDPT 2018 – KNTT) ÁP DỤNG ---\n${yccdLines}`;
         }
 
+        const antiDupBlock = buildAntiRepeatBlockFromHistory(collectHistoricalFingerprints(), window._lastAiGeneratedBatch);
+
         return `${AI_STRICT_PROMPT_RULES}
 
 --- THÔNG TIN ĐỀ KIỂM TRA ---
@@ -2577,6 +2769,7 @@ ${extraNote ? `- Ghi chú riêng của giáo viên: ${extraNote}` : ""}
 --- MA TRẬN SỐ CÂU CẦN SINH ---
 ${matrixLines}
 ${quotaLockBlock}
+${antiDupBlock}
 ${modelLockSection}
 
 ${yccdSection}`;
@@ -3048,7 +3241,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
         _aiProgressStartTs = Date.now();
         if (runBtn) runBtn.disabled = true;
 
-        const seenQuestionFingerprints = new Set();
+        const seenQuestionFingerprints = collectHistoricalFingerprints();
         const generatedBatch = [];
         const useNanoBanana = Boolean(document.getElementById('ai-opt-nano-banana')?.checked);
         let imgModelsCache = null;
@@ -3127,21 +3320,17 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 
                 const totalTarget = targets.targetMcq + targets.targetTf + targets.targetShort + targets.targetEssay;
                 if (totalTarget > 0) {
-                    const mcqs = normalized.filter(x => x.type === "mcq").slice(0, targets.targetMcq);
-                    const tfs = normalized.filter(x => x.type === "tf").slice(0, targets.targetTf);
-                    const shorts = normalized.filter(x => x.type === "short").slice(0, targets.targetShort);
-                    const essays = targets.targetEssay > 0 ? normalized.filter(x => x.type === "essay").slice(0, targets.targetEssay) : [];
-
-                    while (mcqs.length < targets.targetMcq) {
-                        mcqs.push(buildKnttCompliantBackupQuestion("mcq", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, mcqs.length + 1 + exIdx * 10));
-                    }
-                    while (tfs.length < targets.targetTf) {
-                        tfs.push(buildKnttCompliantBackupQuestion("tf", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, tfs.length + 1 + exIdx * 10));
-                    }
-                    while (shorts.length < targets.targetShort) {
-                        shorts.push(buildKnttCompliantBackupQuestion("short", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, shorts.length + 1 + exIdx * 10));
-                    }
-                    normalized = [...mcqs, ...tfs, ...shorts, ...essays];
+                    normalized = enforceExactMatrixQuotas(
+                        normalized,
+                        targets,
+                        aiObj.grade,
+                        aiObj.chapterId,
+                        aiObj.matrix?.[0]?.lessonId || "",
+                        seenQuestionFingerprints,
+                        exIdx + 1
+                    );
+                } else {
+                    normalized = deduplicateQuestionsAndDiagramsWithinExam(normalized, seenQuestionFingerprints);
                 }
 
                 const convertedQuestions = normalized.map(item => applyMathTypeConversionToQuestion(item));
@@ -5789,44 +5978,73 @@ ${blueprintJson}`;
             ? exObj.matrix
             : [{ lessonId: "", type: "mcq", level: "ANY", count: 4, pointsEach: 1.0 }];
 
+        const usedFingerprintsInExam = new Set();
+        const usedDiagramKeysInExam = new Set();
+
         for (const rule of matrixRules) {
             const needCnt = Math.max(1, parseInt(rule.count, 10) || 1);
-            let candidates = window.ALL_QUESTIONS.filter(q =>
+            const sameGradePool = (window.ALL_QUESTIONS || []).filter(q => q && String(q.grade) === String(exObj.grade));
+            let candidates = sameGradePool.filter(q =>
                 !usedIds.has(q.id) &&
-                q.lessonId === rule.lessonId &&
+                (!rule.lessonId || q.lessonId === rule.lessonId) &&
                 q.type === rule.type &&
                 (!rule.level || rule.level === "ANY" || q.level === rule.level)
             );
             if (candidates.length < needCnt) {
-                const sameGradeSameType = window.ALL_QUESTIONS.filter(q =>
+                const sameGradeSameType = sameGradePool.filter(q =>
                     !usedIds.has(q.id) &&
-                    q.grade === exObj.grade &&
                     q.type === rule.type &&
                     !candidates.some(c => c.id === q.id)
                 );
                 candidates = [...candidates, ...sameGradeSameType];
             }
-            while (candidates.length < needCnt) {
+            const picked = [];
+            const shuffledCands = shuffleArray(candidates);
+            for (const cand of shuffledCands) {
+                if (picked.length >= needCnt) break;
+                const fp = buildQuestionFingerprint(cand);
+                if (fp && usedFingerprintsInExam.has(fp)) continue;
+                const itemCopy = { ...cand, points: rule.pointsEach || 1.0 };
+                const dKey = extractDiagramKeyFromHtml(itemCopy.q);
+                if (dKey && usedDiagramKeysInExam.has(dKey)) {
+                    itemCopy.q = itemCopy.q
+                        .replace(/\[DIAGRAM:[\s\S]*?\]/gi, "")
+                        .replace(/<svg[\s\S]*?<\/svg>/gi, "")
+                        .replace(/<img[^>]*>/gi, "")
+                        .trim();
+                } else if (dKey) {
+                    usedDiagramKeysInExam.add(dKey);
+                }
+                usedIds.add(cand.id);
+                if (fp) usedFingerprintsInExam.add(fp);
+                picked.push(itemCopy);
+            }
+            let backupGuard = 0;
+            while (picked.length < needCnt && backupGuard < 20) {
+                backupGuard++;
                 const backupQ = buildKnttCompliantBackupQuestion(
                     rule.type,
                     exObj.grade,
                     rule.chapterId || exObj.chapterId,
                     rule.lessonId,
-                    candidates.length + 1
+                    picked.length + backupGuard
                 );
-                if (!candidates.some(c => c.id === backupQ.id)) {
-                    candidates.push(backupQ);
-                } else {
-                    break;
+                if (!backupQ || !backupQ.q) break;
+                const fp = buildQuestionFingerprint(backupQ);
+                if (fp && usedFingerprintsInExam.has(fp)) continue;
+                const dKey = extractDiagramKeyFromHtml(backupQ.q);
+                if (dKey && usedDiagramKeysInExam.has(dKey)) {
+                    backupQ.q = backupQ.q
+                        .replace(/\[DIAGRAM:[\s\S]*?\]/gi, "")
+                        .replace(/<svg[\s\S]*?<\/svg>/gi, "")
+                        .replace(/<img[^>]*>/gi, "")
+                        .trim();
+                } else if (dKey) {
+                    usedDiagramKeysInExam.add(dKey);
                 }
+                if (fp) usedFingerprintsInExam.add(fp);
+                picked.push({ ...backupQ, points: rule.pointsEach || 1.0 });
             }
-            const picked = shuffleArray(candidates).slice(0, needCnt).map(q => {
-                usedIds.add(q.id);
-                return {
-                    ...q,
-                    points: rule.pointsEach || 1.0
-                };
-            });
             drawn.push(...picked);
         }
 
