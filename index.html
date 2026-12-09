@@ -1398,6 +1398,44 @@
 </div>
 
 
+
+<!-- MODAL SỬA ĐỀ & TỪNG CÂU HỎI TRONG ĐỀ -->
+<div id="edit-exam-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:760px; max-height:92vh; overflow-y:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <h3 style="margin:0; color:var(--primary);">✏️ CHỈNH SỬA ĐỀ & TỪNG CÂU HỎI</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeExamEditorModal()">✖ Đóng</button>
+        </div>
+        <input type="hidden" id="eem-exam-id">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px;">
+            <div style="grid-column: 1 / -1;">
+                <label>Tên đề kiểm tra:</label>
+                <input type="text" id="eem-title">
+            </div>
+            <div>
+                <label>Thời gian (phút):</label>
+                <input type="number" id="eem-duration" min="5" max="180">
+            </div>
+            <div>
+                <label>Chế độ:</label>
+                <select id="eem-strict">
+                    <option value="false">Ôn luyện tự do</option>
+                    <option value="true">Thi nghiêm túc</option>
+                </select>
+            </div>
+            <div>
+                <label>Mật khẩu đề (trống = tự do):</label>
+                <input type="text" id="eem-password" placeholder="Không đặt mật khẩu">
+            </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <b style="color:#1e3a8a;" id="eem-q-count-label">Danh sách câu hỏi trong đề:</b>
+            <button type="button" class="btn btn-success btn-sm" onclick="saveExamMetadataAndRefresh()">💾 Lưu thông tin đề</button>
+        </div>
+        <div id="eem-questions-list" style="max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
+    </div>
+</div>
+
 <!-- MODAL XEM THỬ CÂU HỎI XUẤT TRONG ĐỀ (ĐÃ CHUYỂN VỀ MATHTYPE) -->
 <div id="preview-question-modal" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width:680px; max-height:90vh; overflow-y:auto;">
@@ -8724,7 +8762,10 @@ function renderAiGeneratedReviewBox(batch) {
                     <div class="preview-q-item" style="margin-top:8px; padding:10px 12px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
                             <div style="font-size:0.84rem; font-weight:700; color:#1e3a8a;">Câu ${idx + 1} [${(q.type || 'mcq').toUpperCase()}${q.level ? ' – ' + q.level : ''}]</div>
-                            <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx})">🔄 Đổi câu khác</button>
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openAiPreviewQuestionEditor(${idx})">✏️ Sửa câu</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx})">🔄 Đổi câu khác</button>
+                            </div>
                         </div>
                         <div>${q.q || ""}</div>
                         ${Array.isArray(q.options) && q.options.length > 0 ? `<div style="font-size:0.88rem; color:#334155; margin-top:6px;">${q.options.map((o, oi) => `<div><b>${["A","B","C","D"][oi] || oi}.</b> ${o}</div>`).join("")}</div>` : ""}
@@ -10694,8 +10735,30 @@ ${blueprintJson}`;
         document.getElementById('eq-tf-group').classList.toggle('hidden', t !== 'tf');
     }
 
-    function openEditQuestionModal(qId) {
-        const qObj = window.ALL_QUESTIONS.find(item => item.id === qId);
+    window._editingQuestionContext = null;
+
+    function resolveQuestionObjectForEdit(qIdOrSpec) {
+        if (qIdOrSpec && typeof qIdOrSpec === "object") {
+            return qIdOrSpec;
+        }
+        const foundMain = (window.ALL_QUESTIONS || []).find(item => item.id === qIdOrSpec);
+        if (foundMain) return foundMain;
+        try {
+            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            for (const exId of Object.keys(pools || {})) {
+                const arr = pools[exId];
+                if (Array.isArray(arr)) {
+                    const hit = arr.find(q => q && q.id === qIdOrSpec);
+                    if (hit) return hit;
+                }
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function openEditQuestionModal(qId, editCtx) {
+        window._editingQuestionContext = editCtx || null;
+        const qObj = resolveQuestionObjectForEdit(qId);
         if (!qObj) return;
         document.getElementById('eq-id').value = qObj.id;
         document.getElementById('eq-type').value = qObj.type || 'mcq';
@@ -10714,14 +10777,140 @@ ${blueprintJson}`;
         document.getElementById('edit-question-modal').classList.remove('hidden');
     }
 
+    
+    function openAiPreviewQuestionEditor(qIndex) {
+        const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
+            ? window._lastAiGeneratedBatch
+            : (window._lastAiGeneratedExam ? [{ codeLabel: "101", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
+        const qObj = batch && batch[0] && Array.isArray(batch[0].questions) ? batch[0].questions[qIndex] : null;
+        if (!qObj) return;
+        openEditQuestionModal(qObj, { source: "ai_preview", qIndex });
+    }
+
+    function getQuestionsForExamEditor(exObj) {
+        if (!exObj) return [];
+        try {
+            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            if (Array.isArray(pools[exObj.id]) && pools[exObj.id].length > 0) return pools[exObj.id];
+        } catch (e) {}
+        if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[exObj.id]) && window.PUBLISHED_EXAM_POOLS[exObj.id].length > 0) {
+            return window.PUBLISHED_EXAM_POOLS[exObj.id];
+        }
+        if (typeof buildQuestionsFromMatrix === "function") {
+            const built = buildQuestionsFromMatrix(exObj);
+            if (Array.isArray(built) && built.length > 0) return built;
+        }
+        return [];
+    }
+
+    function openExamEditorModal(examId) {
+        const ex = getAllExamsList().find(item => item.id === examId);
+        if (!ex) return;
+        document.getElementById('eem-exam-id').value = ex.id;
+        document.getElementById('eem-title').value = ex.title || "";
+        document.getElementById('eem-duration').value = ex.durationMinutes || 15;
+        document.getElementById('eem-strict').value = ex.strictMode ? "true" : "false";
+        document.getElementById('eem-password').value = ex.password || "";
+
+        const qs = getQuestionsForExamEditor(ex);
+        document.getElementById('eem-q-count-label').innerText = `Danh sách câu hỏi trong đề (${qs.length} câu):`;
+        const listEl = document.getElementById('eem-questions-list');
+        if (!qs || qs.length === 0) {
+            listEl.innerHTML = `<div style="padding:12px; color:var(--muted); font-size:0.9rem;">Đề này sinh động theo cấu hình ma trận hoặc chưa có danh sách câu hỏi cố định. Thầy có thể chỉnh sửa tên, thời gian, mật khẩu ở phía trên.</div>`;
+        } else {
+            listEl.innerHTML = qs.map((qItem, qIdx) => {
+                const plainQ = String(qItem.q || "").replace(/<img[^>]*>/gi, "[Hình vẽ/Bảng]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+                const typeBadge = (qItem.type || "mcq").toUpperCase();
+                const lvlBadge = qItem.level ? ` – ${qItem.level}` : "";
+                return `
+                    <div class="q-item-row" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                        <div style="flex:1; min-width:0;">
+                            <div style="font-size:0.82rem; font-weight:700; color:#1e3a8a;">Câu ${qIdx + 1} [${typeBadge}${lvlBadge}]</div>
+                            <div style="font-size:0.88rem; color:#0f172a; margin-top:3px;">${plainQ.slice(0, 180)}${plainQ.length > 180 ? "..." : ""}</div>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;" onclick="openExamQuestionByIndex('${ex.id}', ${qIdx})">✏️ Sửa câu</button>
+                    </div>
+                `;
+            }).join("");
+        }
+        document.getElementById('edit-exam-modal').classList.remove('hidden');
+        if (typeof renderMath === "function") renderMath();
+    }
+
+    function openExamQuestionByIndex(examId, qIndex) {
+        const ex = getAllExamsList().find(item => item.id === examId);
+        if (!ex) return;
+        const qs = getQuestionsForExamEditor(ex);
+        const qObj = qs[qIndex];
+        if (!qObj) return;
+        try {
+            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            if (!Array.isArray(pools[ex.id]) || pools[ex.id].length === 0) {
+                pools[ex.id] = qs;
+                localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+            }
+        } catch (e) {}
+        openEditQuestionModal(qObj, { source: "exam_editor", examId: ex.id, qIndex });
+    }
+
+    function closeExamEditorModal() {
+        document.getElementById('edit-exam-modal').classList.add('hidden');
+    }
+
+    function saveExamMetadataAndRefresh() {
+        const examId = document.getElementById('eem-exam-id').value;
+        const newTitle = (document.getElementById('eem-title').value || "").trim();
+        const newDuration = Math.max(5, parseInt(document.getElementById('eem-duration').value, 10) || 15);
+        const newStrict = document.getElementById('eem-strict').value === "true";
+        const newPw = (document.getElementById('eem-password').value || "").trim();
+        if (!newTitle) {
+            alert("Tên đề kiểm tra không được để trống.");
+            return;
+        }
+        const baseEx = getAllExamsList().find(item => item.id === examId);
+        if (!baseEx) return;
+        const updatedEx = {
+            ...baseEx,
+            title: newTitle,
+            durationMinutes: newDuration,
+            strictMode: newStrict,
+            password: newPw
+        };
+
+        let localCreated = [];
+        try { localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+        const lIdx = localCreated.findIndex(item => item.id === examId);
+        if (lIdx >= 0) localCreated[lIdx] = updatedEx;
+        else localCreated.push(updatedEx);
+        try { localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated)); } catch (e) {}
+
+        if (Array.isArray(window.PUBLISHED_EXAMS)) {
+            const pIdx = window.PUBLISHED_EXAMS.findIndex(item => item.id === examId);
+            if (pIdx >= 0) window.PUBLISHED_EXAMS[pIdx] = updatedEx;
+        }
+
+        closeExamEditorModal();
+        if (typeof renderExamsPanel === "function") {
+            const ep = document.getElementById('panel-exams');
+            if (ep && !ep.classList.contains('hidden')) renderExamsPanel();
+        }
+        if (typeof renderPracticePanel === "function") {
+            const pp = document.getElementById('panel-practice');
+            if (pp && !pp.classList.contains('hidden')) renderPracticePanel();
+        }
+        alert("Đã cập nhật thông tin đề kiểm tra!");
+    }
+
     function closeEditQuestionModal() {
         document.getElementById('edit-question-modal').classList.add('hidden');
     }
 
     function saveEditedQuestionInBank() {
         const qId = document.getElementById('eq-id').value;
-        const idx = window.ALL_QUESTIONS.findIndex(item => item.id === qId);
-        if (idx === -1) return;
+        const ctx = window._editingQuestionContext;
+        let idx = window.ALL_QUESTIONS.findIndex(item => item.id === qId);
+        let baseObj = idx !== -1 ? window.ALL_QUESTIONS[idx] : resolveQuestionObjectForEdit(qId);
+        if (!baseObj) return;
 
         const qType = document.getElementById('eq-type').value;
         const qLevel = document.getElementById('eq-level').value;
@@ -10730,7 +10919,7 @@ ${blueprintJson}`;
         const rawAns = document.getElementById('eq-answer').value.trim();
 
         const updated = {
-            ...window.ALL_QUESTIONS[idx],
+            ...baseObj,
             type: qType,
             level: qLevel,
             q: rawQ,
@@ -10744,7 +10933,7 @@ ${blueprintJson}`;
             const ansNum = parseInt(rawAns, 10);
             updated.answer = isNaN(ansNum) ? 0 : Math.max(0, Math.min(opts.length - 1, ansNum));
         } else if (qType === 'tf') {
-            const prevSt = Array.isArray(window.ALL_QUESTIONS[idx].statements) ? window.ALL_QUESTIONS[idx].statements : [];
+            const prevSt = Array.isArray(baseObj.statements) ? baseObj.statements : [];
             updated.statements = ['a', 'b', 'c', 'd'].map((ltr, iPos) => ({
                 text: document.getElementById('eq-tf-' + ltr).value.trim(),
                 correct: document.getElementById('eq-tf-' + ltr + '-ans').value === "true",
@@ -10756,19 +10945,56 @@ ${blueprintJson}`;
         }
 
         applyMathTypeConversionToQuestion(updated);
-        window.ALL_QUESTIONS[idx] = updated;
+        if (idx !== -1) {
+            window.ALL_QUESTIONS[idx] = updated;
+        }
 
         try {
             const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
             const sIdx = saved.findIndex(item => item.id === qId);
-            if (sIdx >= 0) saved[sIdx] = updated;
-            else saved.push(updated);
-            localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved));
+            if (sIdx >= 0) {
+                saved[sIdx] = updated;
+                localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved));
+            }
         } catch (e) {}
 
+        if (ctx && ctx.source === "ai_preview" && typeof ctx.qIndex === "number") {
+            const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
+                ? window._lastAiGeneratedBatch
+                : (window._lastAiGeneratedExam ? [{ codeLabel: "101", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
+            if (batch && batch[0] && Array.isArray(batch[0].questions) && batch[0].questions[ctx.qIndex]) {
+                batch[0].questions[ctx.qIndex] = updated;
+                window._lastAiGeneratedExam = { examObj: batch[0].examObj, questions: batch[0].questions };
+                try {
+                    const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                    pools[batch[0].examObj.id] = batch[0].questions;
+                    localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+                } catch (e) {}
+                renderAiGeneratedReviewBox(batch);
+            }
+        }
+
+        if (ctx && ctx.source === "exam_editor" && ctx.examId && typeof ctx.qIndex === "number") {
+            try {
+                const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                if (Array.isArray(pools[ctx.examId]) && pools[ctx.examId][ctx.qIndex]) {
+                    pools[ctx.examId][ctx.qIndex] = updated;
+                    localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+                }
+                if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[ctx.examId]) && window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex]) {
+                    window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex] = updated;
+                }
+            } catch (e) {}
+            openExamEditorModal(ctx.examId);
+        }
+
+        window._editingQuestionContext = null;
         closeEditQuestionModal();
-        renderQuestionBankTreePanel();
-        if (!document.getElementById('view-admin-panel').classList.contains('hidden')) {
+        if (typeof renderQuestionBankTreePanel === "function") {
+            const bp = document.getElementById('panel-bank');
+            if (bp && !bp.classList.contains('hidden')) renderQuestionBankTreePanel();
+        }
+        if (typeof renderAdminQuestionManager === "function" && !document.getElementById('view-admin-panel').classList.contains('hidden')) {
             renderAdminQuestionManager();
         }
         alert("Đã cập nhật câu hỏi chuẩn MathType thành công.");
@@ -12074,6 +12300,7 @@ function doPost(e) {
                     </div>
                     <div class="exam-tile-actions">
                         <button type="button" class="btn btn-sm" style="background:${sec.border}; flex:1;" onclick="launchMatrixExamById('${ex.id}')">${hasPw ? '🔑 NHẬP MÃ & THI' : 'LÀM BÀI ➔'}</button>
+                        ${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${ex.id}')">✏️ Sửa đề</button>` : ''}
                         ${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${ex.id}')">🗑️ Xóa</button>` : ''}
                     </div>
                 </div>
