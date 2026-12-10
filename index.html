@@ -13259,5 +13259,201 @@ function doPost(e) {
     })();
 
 </script>
+
+<script>
+(function emergencyThreeRoleLoginFix() {
+  const FALLBACK_CLASSES = [
+    "10A1","10A2","10A3","10A4","10A5","10A6","10A7","10A8","10A9","10A10","10A11","10A12","10A13","10A14","10A15",
+    "11A1","11A2","11A3","11A4","11A5","11A6","11A7","11A8","11A9","11A10","11A11","11A12","11A13","11A14","11A15",
+    "12A1","12A2","12A3","12A4","12A5","12A6","12A7","12A8","12A9","12A10","12A11","12A12","12A13","12A14","12A15"
+  ];
+  const GV_PASS = ["GVTOAN2026", "THAYTINH"];
+  const ADM_PASS = ["ADMIN2026", "ADMINANPHU"];
+  let gmailRole = "student";
+
+  function getRoster() {
+    if (typeof STUDENT_ROSTER !== "undefined" && STUDENT_ROSTER) return STUDENT_ROSTER;
+    if (window.STUDENT_ROSTER) return window.STUDENT_ROSTER;
+    return {};
+  }
+
+  function populateClassSelectIfEmpty(selId) {
+    const sel = document.getElementById(selId);
+    if (!sel || sel.options.length > 2) return;
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">-- Chọn lớp --</option>' +
+      FALLBACK_CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
+    if (prev) sel.value = prev;
+  }
+
+  window.selectLoginRole = function(role) {
+    const r = String(role || "student").trim().toLowerCase();
+    ["student", "teacher", "admin"].forEach(k => {
+      const b = document.getElementById("role-btn-" + k);
+      if (b) b.classList.toggle("active", k === r);
+    });
+    document.getElementById("student-login-fields")?.classList.toggle("hidden", r !== "student");
+    document.getElementById("teacher-login-fields")?.classList.toggle("hidden", r !== "teacher");
+    document.getElementById("admin-login-fields")?.classList.toggle("hidden", r !== "admin");
+  };
+
+  window.onClassChange = function() {
+    populateClassSelectIfEmpty("student-class");
+    const cls = String(document.getElementById("student-class")?.value || "").trim().toUpperCase();
+    const nameSel = document.getElementById("student-name-select");
+    if (!nameSel) return;
+    const list = getRoster()[cls] || [];
+    if (cls && list.length > 0) {
+      nameSel.innerHTML = '<option value="">-- Chọn đúng họ và tên của em --</option>' +
+        list.map((st, i) => `<option value="${st}" data-real-name="${st}" translate="no">${i + 1}. ${st}</option>`).join("");
+    } else if (cls) {
+      nameSel.innerHTML = '<option value="">-- Nhập hoặc chọn họ tên --</option>';
+    } else {
+      nameSel.innerHTML = '<option value="">-- Vui lòng chọn Lớp ở bước 1 trước --</option>';
+    }
+  };
+
+  window.ensureStudentListLoaded = function() {
+    const nameSel = document.getElementById("student-name-select");
+    const cls = String(document.getElementById("student-class")?.value || "").trim().toUpperCase();
+    if (cls && nameSel && nameSel.options.length <= 1) {
+      window.onClassChange();
+    }
+  };
+
+  function openMainPortal(userObj, labelText, badgeText) {
+    window.currentUser = userObj;
+    try { currentUser = userObj; } catch (_) {}
+    const lbl = document.getElementById("portal-user-label");
+    if (lbl) lbl.innerText = labelText;
+    const badge = document.getElementById("portal-role-badge");
+    if (badge) badge.innerText = badgeText;
+
+    const isStaff = userObj.role === "teacher" || userObj.role === "admin";
+    document.getElementById("staff-topbar-actions")?.classList.toggle("hidden", !isStaff);
+    document.getElementById("student-topbar-actions")?.classList.toggle("hidden", isStaff);
+    document.getElementById("btn-top-admin")?.classList.toggle("hidden", userObj.role !== "admin");
+    ["btn-top-stats", "btn-top-matrix", "btn-top-ai-exam"].forEach(id => {
+      document.getElementById(id)?.classList.toggle("hidden", !isStaff);
+    });
+
+    document.getElementById("login-screen")?.classList.add("hidden");
+    document.getElementById("portal-screen")?.classList.remove("hidden");
+    try { if (typeof applyRolePermissions === "function") applyRolePermissions(); } catch (_) {}
+    try { if (typeof showRootFolders === "function") showRootFolders(); } catch (_) {}
+    window.scrollTo(0, 0);
+  }
+
+  window.enterPortal = function() {
+    window.ensureStudentListLoaded();
+    const cls = String(document.getElementById("student-class")?.value || "").trim().toUpperCase();
+    const nameSel = document.getElementById("student-name-select");
+    const opt = nameSel && nameSel.selectedIndex >= 0 ? nameSel.options[nameSel.selectedIndex] : null;
+    const name = String((opt && opt.dataset && opt.dataset.realName) || nameSel?.value || "").trim();
+    if (!cls || !name) {
+      alert("Em vui lòng chọn đầy đủ Lớp và Họ tên trước khi vào học nhé!");
+      return;
+    }
+    openMainPortal(
+      { name, cls, grade: cls.replace(/\D/g, "").slice(0, 2) || "10", role: "student", email: "" },
+      `${name} – Lớp ${cls}`,
+      "Học sinh"
+    );
+  };
+
+  window.enterStaffPortal = function(role) {
+    const cleanRole = role === "admin" ? "admin" : "teacher";
+    const nameEl = document.getElementById(cleanRole === "admin" ? "admin-name-input" : "teacher-name-input");
+    const passEl = document.getElementById(cleanRole === "admin" ? "admin-pass-input" : "teacher-pass-input");
+    const userName = String(nameEl?.value || "").trim() || (cleanRole === "admin" ? "Admin THPT An Phú" : "Giáo viên Tổ Toán");
+    const rawPass = String(passEl?.value || "").trim().toUpperCase();
+    const ok = cleanRole === "admin"
+      ? ADM_PASS.includes(rawPass)
+      : (GV_PASS.includes(rawPass) || ADM_PASS.includes(rawPass));
+    if (!ok) {
+      alert(cleanRole === "admin"
+        ? "Mật khẩu Admin không đúng (Mặc định: ADMIN2026)."
+        : "Mật khẩu Giáo viên không đúng (Mặc định: GVTOAN2026).");
+      return;
+    }
+    openMainPortal(
+      { name: userName, cls: cleanRole === "admin" ? "Quản trị" : "Tổ Toán", grade: "10", role: cleanRole, email: "" },
+      userName,
+      cleanRole === "admin" ? "Admin" : "Giáo viên"
+    );
+  };
+
+  window.onGmailClassChange = function() {
+    populateClassSelectIfEmpty("gmail-class-select");
+    const cls = String(document.getElementById("gmail-class-select")?.value || "10A1").trim().toUpperCase();
+    const sel = document.getElementById("gmail-student-select");
+    if (!sel) return;
+    const list = getRoster()[cls] || [];
+    sel.innerHTML = '<option value="">-- Chọn họ và tên từ danh sách lớp --</option>' +
+      list.map((st, i) => `<option value="${st}" translate="no">${i + 1}. ${st}</option>`).join("");
+  };
+
+  window.onGmailStudentSelectChange = function() {
+    const picked = String(document.getElementById("gmail-student-select")?.value || "").trim();
+    const inp = document.getElementById("gmail-fullname-input");
+    if (picked && inp) inp.value = picked;
+  };
+
+  window.openGmailRegisterModal = function(role) {
+    gmailRole = role || "student";
+    const isStu = gmailRole === "student";
+    document.getElementById("gmail-class-group")?.classList.toggle("hidden", !isStu);
+    document.getElementById("gmail-student-roster-group")?.classList.toggle("hidden", !isStu);
+    document.getElementById("gmail-staff-pass-group")?.classList.toggle("hidden", isStu);
+    if (isStu) window.onGmailClassChange();
+    document.getElementById("gmail-modal")?.classList.remove("hidden");
+  };
+
+  window.closeGmailRegisterModal = function() {
+    document.getElementById("gmail-modal")?.classList.add("hidden");
+  };
+
+  window.submitGmailRegistration = function() {
+    const email = String(document.getElementById("gmail-input")?.value || "").trim();
+    const fullName = String(document.getElementById("gmail-fullname-input")?.value || document.getElementById("gmail-student-select")?.value || "").trim();
+    if (!email || !email.includes("@")) {
+      alert("Vui lòng nhập địa chỉ Gmail hợp lệ.");
+      return;
+    }
+    if (!fullName) {
+      alert("Vui lòng chọn hoặc nhập họ và tên.");
+      return;
+    }
+    if (gmailRole === "student") {
+      const cls = String(document.getElementById("gmail-class-select")?.value || "10A1").trim().toUpperCase();
+      const list = getRoster()[cls] || [];
+      const matched = list.find(st => String(st).toLowerCase() === fullName.toLowerCase()) || fullName;
+      window.closeGmailRegisterModal();
+      openMainPortal(
+        { name: matched, cls, grade: cls.replace(/\D/g, "").slice(0, 2) || "10", role: "student", email },
+        `${matched} – Lớp ${cls}`,
+        "Học sinh"
+      );
+      return;
+    }
+    const rawPass = String(document.getElementById("gmail-staff-pass")?.value || "").trim().toUpperCase();
+    const ok = gmailRole === "admin" ? ADM_PASS.includes(rawPass) : (GV_PASS.includes(rawPass) || ADM_PASS.includes(rawPass));
+    if (!ok) {
+      alert("Mật khẩu xác nhận không đúng.");
+      return;
+    }
+    window.closeGmailRegisterModal();
+    openMainPortal(
+      { name: fullName, cls: gmailRole === "admin" ? "Quản trị" : "Tổ Toán", grade: "10", role: gmailRole, email },
+      `${fullName} (${email})`,
+      gmailRole === "admin" ? "Admin" : "Giáo viên"
+    );
+  };
+
+  populateClassSelectIfEmpty("student-class");
+  populateClassSelectIfEmpty("gmail-class-select");
+})();
+</script>
+
 </body>
 </html>
