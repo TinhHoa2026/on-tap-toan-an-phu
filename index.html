@@ -8710,12 +8710,18 @@ ${blueprintJson}`;
                     currentQ.solution = String(currentQ.solution).replace(/^(?:<[^>]+>\s*)*(?:lời\s*giải\s*:\s*(?:<\/[^>]+>\s*)*)+/i, "").trim();
                 }
                 if (currentQ.type === "mcq") {
-                    if (!currentQ.options || currentQ.options.length < 2) {
-                        currentQ.type = "short";
-                        currentQ.answer = currentQ.shortAnswer || "";
+                    if (!Array.isArray(currentQ.options) || currentQ.options.length < 2) {
+                        if (currentQ.shortAnswer) {
+                            currentQ.type = "short";
+                            currentQ.answer = currentQ.shortAnswer;
+                        } else {
+                            currentQ.type = "essay";
+                        }
+                    } else if (typeof currentQ.answer !== "number" || currentQ.answer < 0 || currentQ.answer >= currentQ.options.length) {
+                        currentQ.answer = 0;
                     }
                 } else if (currentQ.type === "tf") {
-                    if (!currentQ.statements || currentQ.statements.length === 0) {
+                    if (!Array.isArray(currentQ.statements) || currentQ.statements.length === 0) {
                         currentQ.type = "short";
                         currentQ.answer = currentQ.shortAnswer || "";
                     }
@@ -10672,7 +10678,7 @@ function doPost(e) {
             if (candidates.length < needCnt) {
                 const sameGradeSameType = window.ALL_QUESTIONS.filter(q =>
                     !usedIds.has(q.id) &&
-                    q.grade === exObj.grade &&
+                    String(q.grade) === String(exObj.grade) &&
                     q.type === rule.type &&
                     !candidates.some(c => c.id === q.id)
                 );
