@@ -4551,6 +4551,8 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}Omega/g, "Ω"],
             [/\\{1,2}Sigma/g, "Σ"],
             [/\\{1,2}infty/g, "∞"],
+            [/\\{1,2}mid(?![a-zA-Z])/g, "|"],
+            [/\\{1,2}\\|/g, "|"],
             [/\\{1,2}nearrow/g, "↗"],
             [/\\{1,2}searrow/g, "↘"],
             [/\^\s*\{\s*\\{1,2}circ\s*\}/g, "°"],
@@ -4709,6 +4711,23 @@ function downloadEmbeddedWordTemplate() {
         });
         s = s.replace(/\^([0-9])/g, function(_, d) {
             return supMap[d] || `<sup>${d}</sup>`;
+        });
+
+        // Format \begin{cases}...\end{cases} or \begin{aligned}...\end{aligned} cleanly
+        s = s.replace(/\\{1,2}begin\{(?:cases|aligned|align\*?)\}([\s\S]*?)\\{1,2}end\{(?:cases|aligned|align\*?)\}/g, function(_, body) {
+            const parts = String(body || "")
+                .split(/\\\\|<br>/i)
+                .map(p => p.replace(/&/g, " ").trim())
+                .filter(Boolean);
+            if (parts.length === 0) return "";
+            const innerLines = parts.map(p => `<span class="mt-eq">${formatMathTypeInlineTokens(p)}</span>`).join("<br>");
+            return `<span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin:0 4px;"><span style="font-size:1.55em;font-weight:300;line-height:1;">{</span><span style="display:inline-block;text-align:left;">${innerLines}</span></span>`;
+        });
+        s = s.replace(/\\{1,2}(?:begin|end)\{(?:cases|aligned|align\*?)\}/g, "");
+
+        // Restore set-builder braces around expressions like A = x ∈ ℤ | -1 ≤ x < 4
+        s = s.replace(/(=\s*)(x\s*[∈∉]\s*[ℝℕℤℚ]\s*\|\s*[^<\n.?!]+)/g, function(_, eqSign, setExpr) {
+            return `${eqSign}\uE001${setExpr.trim()}\uE002`;
         });
 
         s = s.replace(/\$\$([^$]+)\$\$/g, function(_, eq) {
@@ -8071,6 +8090,28 @@ ${blueprintJson}`;
         return null;
     }
 
+    
+    function htmlMathTypeToEditableText(rawHtml) {
+        if (!rawHtml || typeof rawHtml !== "string") return "";
+        let t = String(rawHtml);
+        const diags = [];
+        t = replaceDiagramTagsBalanced(t, (fullTag) => {
+            diags.push(fullTag);
+            return " ";
+        });
+        t = t
+            .replace(/<span class="mt-vec">([\s\S]*?)<\/span>/gi, "\\overrightarrow{$1}")
+            .replace(/<span class="mt-over">([\s\S]*?)<\/span>/gi, "\\overline{$1}")
+            .replace(/<span class="mt-frac"><span>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/span>/gi, "\\frac{$1}{$2}")
+            .replace(/<span class="mt-sqrt">√<span class="mt-sqrt-body">([\s\S]*?)<\/span><\/span>/gi, "\\sqrt{$1}")
+            .replace(/<br\s*\/?>/gi, "\n")
+            .replace(/<[^>]+>/g, "")
+            .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
+        t = t.replace(/\s{2,}/g, " ").trim();
+        if (diags.length > 0) t = (t + " " + diags.join(" ")).trim();
+        return t;
+    }
+
     function openEditQuestionModal(qId, editCtx) {
         window._editingQuestionContext = editCtx || null;
         const qObj = resolveQuestionObjectForEdit(qId);
@@ -8078,10 +8119,10 @@ ${blueprintJson}`;
         document.getElementById('eq-id').value = qObj.id;
         document.getElementById('eq-type').value = qObj.type || 'mcq';
         document.getElementById('eq-level').value = qObj.level || 'NB';
-        document.getElementById('eq-q').value = qObj.q || '';
-        document.getElementById('eq-options').value = Array.isArray(qObj.options) ? qObj.options.join('\n') : '';
+        document.getElementById('eq-q').value = htmlMathTypeToEditableText(qObj.q || '');
+        document.getElementById('eq-options').value = Array.isArray(qObj.options) ? qObj.options.map(o => htmlMathTypeToEditableText(o)).join('\n') : '';
         document.getElementById('eq-answer').value = qObj.answer !== undefined ? String(qObj.answer) : '0';
-        document.getElementById('eq-solution').value = qObj.solution || '';
+        document.getElementById('eq-solution').value = htmlMathTypeToEditableText(qObj.solution || '');
         const stList = Array.isArray(qObj.statements) ? qObj.statements : [];
         ['a', 'b', 'c', 'd'].forEach((ltr, idx) => {
             const st = stList[idx] || { text: "", correct: true };
