@@ -336,31 +336,31 @@
             padding: 0 2.5px;
         }
         @media (max-width: 600px) {
-            .mt-eq, .mt-var, .mt-num, .mt-func, .mt-txt, .mt-lcgreek, .mt-sym, .mt-ucgreek, .mt-vec, .mt-frac, .mt-sqrt, .mt-over {
+            .mt-eq, .mt-vec, .mt-frac, .mt-sqrt, .mt-over {
                 font-size: 11.5pt !important;
             }
         }
         .mt-var {
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 12pt !important;
+            font-size: inherit;
             font-style: italic !important;
             font-weight: normal !important;
         }
         .mt-num, .mt-func, .mt-txt {
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 12pt !important;
+            font-size: inherit;
             font-style: normal !important;
             font-weight: normal !important;
         }
         .mt-lcgreek {
             font-family: 'Times New Roman', 'Be Vietnam Pro', Times, serif !important;
-            font-size: 12pt !important;
+            font-size: inherit;
             font-style: italic !important;
             font-weight: normal !important;
         }
         .mt-sym, .mt-ucgreek {
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 12pt !important;
+            font-size: inherit;
             font-style: normal !important;
             font-weight: normal !important;
             padding: 0 2px;
@@ -378,7 +378,7 @@
         .mt-sub {
             font-family: 'Times New Roman', Times, serif !important;
             font-size: 8.5pt !important;
-            font-style: italic !important;
+            font-style: normal !important;
             font-weight: normal !important;
             vertical-align: -0.22em;
             line-height: 0;
@@ -667,20 +667,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Thư viện hiển thị công thức toán MathJax -->
-    <script>
-      window.MathJax = {
-        tex: {
-          inlineMath: [['$', '$'], ['\\(', '\\)']],
-          displayMath: [['$$', '$$'], ['\\[', '\\]']]
-        },
-        chtml: {
-          scale: 1.05,
-          mtextInheritFont: true
-        }
-      };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
       .math-sub-op {
         display: inline-flex;
@@ -2145,16 +2131,22 @@ function downloadEmbeddedWordTemplate() {
     }
 
     function formatMathTypeInlineTokens(exprHtml) {
-        // Chia theo thẻ HTML có sẵn để chỉ định dạng phần văn bản toán học bên ngoài thẻ
+        // Chia theo thẻ HTML có sẵn; bỏ qua nội dung bên trong các thẻ MathType đã định dạng xong (.mt-vec, .mt-sub, .mt-op-sub, ...)
+        let skipDepth = 0;
+        const skipTagRe = /^<(span|sub|sup)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-func|mt-var|mt-num|mt-sym|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub)\b[^"]*"[^>]*>/i;
         return exprHtml.split(/(<[^>]+>)/g).map(part => {
-            if (!part || part.startsWith("<")) return part;
-            // 1. Giữ nguyên tên hàm toán học chuẩn (sin, cos, tan, cot, log, ln, lim, max, min) -> Regular Times New Roman
-            // 2. Chữ cái Hy Lạp thường -> Italic (.mt-lcgreek)
-            // 3. Ký hiệu toán học -> Regular (.mt-sym)
-            // 4. Biến số chữ Latinh đơn lẻ (không thuộc tên hàm) -> Italic (.mt-var)
-            // 5. Số -> Regular (.mt-num)
+            if (!part) return part;
+            if (part.startsWith("<")) {
+                if (/^<\/(span|sub|sup)>/i.test(part)) {
+                    if (skipDepth > 0) skipDepth--;
+                } else if (skipTagRe.test(part)) {
+                    skipDepth++;
+                }
+                return part;
+            }
+            if (skipDepth > 0) return part;
             return part.replace(
-                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([=≠≤≥≈≡⇒⇔→∈∉⊂⊃∪∩∅∀∃±×⊥∥∞])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
+                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([=≠≤≥≈≡⇒⇔→∈∉⊂⊃∪∩∅∀∃±×⊥∥∞‖])|([A-Za-zℓ])|(\d+(?:[\.,]\d+)?)/g,
                 function(match, fnName, lcGreek, ucGreek, dotOp, sym, latinVar, numLit) {
                     if (fnName) return `<span class="mt-func">${fnName}</span>`;
                     if (lcGreek) return `<span class="mt-lcgreek">${lcGreek}</span>`;
@@ -4489,6 +4481,14 @@ function downloadEmbeddedWordTemplate() {
         // Render diagrams / variation tables / frequency tables cleanly BEFORE text math formatting
         s = ensureVisualConsistency(s, Boolean(isSolutionMode), qObj);
 
+        // Bảo vệ toàn bộ khối <svg>...</svg> và thẻ <img ...> bằng ký tự riêng (không chứa _, ^, $, |) để regex toán học không làm hỏng mã ảnh/SVG
+        const mediaBlocks = [];
+        s = s.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi, function(tag) {
+            const idx = mediaBlocks.length;
+            mediaBlocks.push(tag);
+            return `\uE104${idx}\uE105`;
+        });
+
         s = s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
         // Chuẩn hóa ngay số thập phân dạng LaTeX tiếng Việt (1{,}6 hoặc dữ liệu cũ bị lỗi 1{}6) thành 1,6 TRƯỚC MỌI BƯỚC TÁCH TOKEN!
         s = s.replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2");
@@ -4552,7 +4552,9 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}Sigma/g, "Σ"],
             [/\\{1,2}infty/g, "∞"],
             [/\\{1,2}mid(?![a-zA-Z])/g, "|"],
-            [/\\{1,2}\\|/g, "|"],
+            [/\\{1,2}\|/g, "‖"],
+            [/\\{1,2}(?:dots|ldots|cdots)(?![a-zA-Z])/g, "…"],
+            [/\\{1,2}ell(?![a-zA-Z])/g, "ℓ"],
             [/\\{1,2}nearrow/g, "↗"],
             [/\\{1,2}searrow/g, "↘"],
             [/\^\s*\{\s*\\{1,2}circ\s*\}/g, "°"],
@@ -4755,8 +4757,13 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/\^\s*°/g, "°");
         s = s.replace(/(?<=<\/span>)\s*[·•●∙]\s*(?=<span)/g, '<span class="mt-dot">.</span>');
 
-        // Khôi phục dấu ngoặc nhọn tập hợp { } sau khi đã dọn sạch ngoặc nhóm thừa!
+        // Khôi phục dấu ngoặc nhọn tập hợp { } và các khối hình ảnh / SVG đã bảo vệ
         s = s.replace(/\uE001/g, "{").replace(/\uE002/g, "}");
+        if (mediaBlocks.length > 0) {
+            s = s.replace(/\uE104(\d+)\uE105/g, function(_, iStr) {
+                return mediaBlocks[Number(iStr)] || "";
+            });
+        }
         return s.replace(/\s{2,}/g, " ").trim();
     }
 
@@ -7646,54 +7653,30 @@ ${blueprintJson}`;
     
     function collapsePipeSeparatedCharacters(str) {
         if (!str || typeof str !== "string") return str;
+        // Chỉ xử lý khi phát hiện đúng dấu hiệu chuỗi bị chèn '|' vào giữa từng ký tự đơn (ít nhất 4 ký tự đơn liên tiếp dạng |a|b|c|d|)
+        if (!/(?:\|[^|\n]{1,2}){4,}\|/.test(str)) return str;
+
         const protectedBlocks = [];
         let work = replaceDiagramTagsBalanced(str, function(fullTag) {
             const idx = protectedBlocks.length;
             protectedBlocks.push(fullTag);
-            return `__DIAG_PROT_${idx}__`;
+            return `\uE102${idx}\uE103`;
         });
         work = work.replace(/<svg\b[\s\S]*?<\/svg>/gi, function(svgTag) {
             const idx = protectedBlocks.length;
             protectedBlocks.push(svgTag);
-            return `__DIAG_PROT_${idx}__`;
+            return `\uE102${idx}\uE103`;
         });
 
-        // Vòng 1: Gộp các chuỗi ký tự đơn / cụm ngắn bị tách bởi dấu '|'
-        for (let pass = 0; pass < 3; pass++) {
-            const prev = work;
-            work = work.replace(/(?:\|[^|\n]{0,8}){2,}\|?/g, function(seq) {
-                const tokens = seq.split("|");
-                const nonEmpty = tokens.filter(t => t.trim().length > 0);
-                if (nonEmpty.length < 2) return seq;
-                const shortOrCmdCount = nonEmpty.filter(t => {
-                    const tr = t.trim();
-                    return tr.length <= 3 || /^\\[a-zA-Z]+$/.test(tr);
-                }).length;
-                if (shortOrCmdCount / nonEmpty.length >= 0.55) {
-                    return tokens.join("");
-                }
-                return seq;
-            });
-            if (work === prev) break;
-        }
+        work = work.replace(/(?:\|[^|\n]{0,2}){4,}\|?/g, function(seq) {
+            const parts = seq.split("|");
+            const nonEmpty = parts.filter(p => p.length > 0);
+            if (nonEmpty.length < 4) return seq;
+            const singleCharRatio = nonEmpty.filter(p => p.length <= 2).length / nonEmpty.length;
+            return singleCharRatio >= 0.75 ? parts.join("") : seq;
+        });
 
-        // Vòng 2: Gỡ các cặp |...| bọc cụm ký tự / biểu thức trên cùng một dòng
-        for (let uPass = 0; uPass < 3; uPass++) {
-            const prevU = work;
-            work = work.replace(/\|([^|\n]{1,140})\|/g, function(full, inner) {
-                if (/^\s*$/.test(inner)) return "";
-                return inner;
-            });
-            if (work === prevU) break;
-        }
-
-        // Vòng 3: Xử lý dấu '|' lẻ đầu/cuối hoặc đi kèm '|- ...' (ví dụ '|- -\frac{2b}{3a}' -> '= -\frac{2b}{3a}')
-        work = work.replace(/\|-\s*(?=-|\\)/g, "= ");
-        work = work.replace(/\|\s*(?=[A-Za-zÀ-ỹ0-9\\(\[])/g, "");
-        work = work.replace(/(?<=[A-Za-zÀ-ỹ0-9\\)\].,;])\s*\|/g, "");
-        work = work.replace(/\|\|+/g, "");
-
-        work = work.replace(/__DIAG_PROT_(\d+)__/g, function(_, iStr) {
+        work = work.replace(/\uE102(\d+)\uE103/g, function(_, iStr) {
             return protectedBlocks[Number(iStr)] || "";
         });
         return work;
@@ -7701,13 +7684,11 @@ ${blueprintJson}`;
 
     function formatLectureMathType(rawText) {
         let s = collapsePipeSeparatedCharacters(String(rawText || ''));
-        s = collapsePipeSeparatedCharacters(s);
         s = s.replace(/\bf\^\(x\)/g, "f'(x)");
         s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*+/g, '');
         if (typeof convertLatexToMathTypeFormat === 'function') {
             s = convertLatexToMathTypeFormat(s, true);
         }
-        s = collapsePipeSeparatedCharacters(s);
         return s;
     }
 
@@ -11312,20 +11293,28 @@ function doPost(e) {
     async function loadChapter1() {
       renderChapter1LectureObject(window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA);
       if (window.CURRENT_CHAPTER2_DATA) renderChapter2LectureObject(window.CURRENT_CHAPTER2_DATA);
-      try {
-        const response = await fetch('./data/lectures/chuong-1.json?v=' + Date.now(), { cache: 'no-store' });
-        if (response.ok) {
-          const data = await response.json();
-          if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details))) {
-            renderChapter1LectureObject(data);
+      const ch1Candidates = [
+        './data/lectures/chuong-1.json',
+        './data/lectures/data_lectures_chuong-1.json',
+        './data_lectures_chuong-1.json',
+        './chuong-1.json'
+      ];
+      for (const path1 of ch1Candidates) {
+        try {
+          const response = await fetch(path1 + '?v=' + Date.now(), { cache: 'no-store' });
+          if (response.ok) {
+            const data = await response.json();
+            if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details))) {
+              renderChapter1LectureObject(data);
+              break;
+            }
           }
-        }
-      } catch (error) {
-        console.error("Lỗi khi tải bài giảng Chương 1:", error);
+        } catch (_) {}
       }
       const ch2Candidates = [
         './data/lectures/chuong-2.json',
         './data/lectures/data_lectures_chuong-2.json',
+        './data_lectures_chuong-2.json',
         './chuong-2.json'
       ];
       for (const path of ch2Candidates) {
