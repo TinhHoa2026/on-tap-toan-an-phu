@@ -7671,6 +7671,9 @@ ${blueprintJson}`;
             return seq;
         });
 
+        // Unwrap single isolated pipe-wrapped symbols/variables like |K|
+        work = work.replace(/\|([A-Za-zÀ-ỹ0-9'])\|/g, "$1");
+
         work = work.replace(/__DIAG_PROT_(\d+)__/g, function(_, iStr) {
             return protectedBlocks[Number(iStr)] || "";
         });
@@ -7679,6 +7682,7 @@ ${blueprintJson}`;
 
     function formatLectureMathType(rawText) {
         let s = collapsePipeSeparatedCharacters(String(rawText || ''));
+        s = s.replace(/\bf\^\(x\)/g, "f'(x)");
         s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*+/g, '');
         if (typeof convertLatexToMathTypeFormat === 'function') {
             s = convertLatexToMathTypeFormat(s, true);
