@@ -1398,6 +1398,44 @@
 </div>
 
 
+
+<!-- MODAL SỬA ĐỀ & TỪNG CÂU HỎI TRONG ĐỀ -->
+<div id="edit-exam-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:760px; max-height:92vh; overflow-y:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <h3 style="margin:0; color:var(--primary);">✏️ CHỈNH SỬA ĐỀ & TỪNG CÂU HỎI</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeExamEditorModal()">✖ Đóng</button>
+        </div>
+        <input type="hidden" id="eem-exam-id">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px;">
+            <div style="grid-column: 1 / -1;">
+                <label>Tên đề kiểm tra:</label>
+                <input type="text" id="eem-title">
+            </div>
+            <div>
+                <label>Thời gian (phút):</label>
+                <input type="number" id="eem-duration" min="5" max="180">
+            </div>
+            <div>
+                <label>Chế độ:</label>
+                <select id="eem-strict">
+                    <option value="false">Ôn luyện tự do</option>
+                    <option value="true">Thi nghiêm túc</option>
+                </select>
+            </div>
+            <div>
+                <label>Mật khẩu đề (trống = tự do):</label>
+                <input type="text" id="eem-password" placeholder="Không đặt mật khẩu">
+            </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <b style="color:#1e3a8a;" id="eem-q-count-label">Danh sách câu hỏi trong đề:</b>
+            <button type="button" class="btn btn-success btn-sm" onclick="saveExamMetadataAndRefresh()">💾 Lưu thông tin đề</button>
+        </div>
+        <div id="eem-questions-list" style="max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
+    </div>
+</div>
+
 <!-- MODAL XEM THỬ CÂU HỎI XUẤT TRONG ĐỀ (ĐÃ CHUYỂN VỀ MATHTYPE) -->
 <div id="preview-question-modal" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width:680px; max-height:90vh; overflow-y:auto;">
@@ -4337,15 +4375,13 @@
             "id": "BG_T11_C2", "grade": "11", "chapterId": "T11_C2",
             "title": "Chương 2. Dãy số. Cấp số cộng. Cấp số nhân",
             "summary": "Số hạng tổng quát và tổng n số hạng đầu của cấp số cộng, cấp số nhân.",
-            "contentHTML": "<ul><li>Cấp số cộng: $u_n = u_1 + (n-1)d$; $S_n = \\frac{n(u_1+u_n)}{2}$.</li><li>Cấp số nhân: $u_n = u_1\\cdot q^{n-1}$; $S_n = \\frac{u_1(1-q^n)}{1-q}$ ($q \
-e 1$).</li></ul>"
+            "contentHTML": "<ul><li>Cấp số cộng: $u_n = u_1 + (n-1)d$; $S_n = \\frac{n(u_1+u_n)}{2}$.</li><li>Cấp số nhân: $u_n = u_1\\cdot q^{n-1}$; $S_n = \\frac{u_1(1-q^n)}{1-q}$ ($q \\ne 1$).</li></ul>"
         },
         {
             "id": "BG_T12_C1", "grade": "12", "chapterId": "T12_C1",
             "title": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
             "summary": "Tính đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất và đường tiệm cận.",
-            "contentHTML": "<ul><li>Tiệm cận đồ thị $y = \\frac{ax+b}{cx+d}$ ($c \
-e 0$): Tiệm cận đứng $x = -\\frac{d}{c}$, Tiệm cận ngang $y = \\frac{a}{c}$.</li></ul>"
+            "contentHTML": "<ul><li>Tiệm cận đồ thị $y = \\frac{ax+b}{cx+d}$ ($c \\ne 0$): Tiệm cận đứng $x = -\\frac{d}{c}$, Tiệm cận ngang $y = \\frac{a}{c}$.</li></ul>"
         }
     ];
 
@@ -6735,8 +6771,7 @@ function downloadEmbeddedWordTemplate() {
             const eqIdx = expr.indexOf("=");
             if (eqIdx !== -1) expr = expr.slice(eqIdx + 1);
 
-            // 1. Rational function (ax+b)/(cx+d) or 
-rac{ax+b}{cx+d}
+            // 1. Rational function (ax+b)/(cx+d) or rac{ax+b}{cx+d}
             let numStr = "", denStr = "";
             const latexFrac = expr.match(/^\\?[dt]?frac\{([^{}]+)\}\{([^{}]+)\}$/i);
             const parenFrac = expr.match(/^\(([^()]+)\)\/\(([^()]+)\)$/);
@@ -6835,32 +6870,23 @@ rac{ax+b}{cx+d}
 
     function autoParsePlainVariationBlock(s) {
         if (!/bảng biến thiên/i.test(s) || /<img|<table|<svg/i.test(s)) return s;
-        const xIdx = s.search(/(?:\
-|<br>|
-|\s)x\s*[:\s]\s*(?:-∞|-\\infty)/i);
+        const xIdx = s.search(/(?:\\n|<br>|\n|\s)x\s*[:\s]\s*(?:-∞|-\\infty)/i);
         if (xIdx === -1) return s;
 
         const prefix = s.slice(0, xIdx);
         const rest = s.slice(xIdx);
-        const tailMatch = rest.match(/(?:\
-|<br>|
-)\s*([A-ZĐÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ][^?
-<]*\?)/);
+        const tailMatch = rest.match(/(?:\\n|<br>|\n)\s*([A-ZĐÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ][^?\n<]*\?)/);
         const block = tailMatch ? rest.slice(0, tailMatch.index) : rest;
         const tail = tailMatch ? rest.slice(tailMatch.index) : "";
 
         const norm = block
             .replace(/<[^>]+>/g, " ")
             .replace(/\\infty/g, "∞")
-            .replace(/\
-earrow/g, "↗")
+            .replace(/\\nearrow/g, "↗")
             .replace(/\\searrow/g, "↘")
-            .replace(/\
-|<br>/g, "
-");
+            .replace(/\\n|<br>/g, "\n");
 
-        const lines = norm.split("
-").map(l => l.trim()).filter(Boolean);
+        const lines = norm.split("\n").map(l => l.trim()).filter(Boolean);
         let xVals = ["-∞", "1", "3", "+∞"];
         let ypVals = ["+", "0", "-", "0", "+"];
         let yVals = ["-∞", "5", "1", "+∞"];
@@ -6920,23 +6946,17 @@ earrow/g, "↗")
         }
 
         // Dạng 2: Bảng text nhiều dòng bắt đầu bằng "Nhóm"
-        const grpIdx = s.search(/(?:\
-|<br>|
-)\s*Nhóm\b/i);
+        const grpIdx = s.search(/(?:\\n|<br>|\n)\s*Nhóm\b/i);
         if (grpIdx === -1) return s;
 
         const prefix = s.slice(0, grpIdx);
         const rest = s.slice(grpIdx);
-        const tailMatch = rest.match(/(?:\
-|<br>|
-)\s*(Xét tính đúng sai|Khoảng|Phương sai|Độ lệch chuẩn|Cỡ mẫu|Tính|Tìm)[^<
-]*/i);
+        const tailMatch = rest.match(/(?:\\n|<br>|\n)\s*(Xét tính đúng sai|Khoảng|Phương sai|Độ lệch chuẩn|Cỡ mẫu|Tính|Tìm)[^<\n]*/i);
         const block = tailMatch ? rest.slice(0, tailMatch.index) : rest;
         const tail = tailMatch ? rest.slice(tailMatch.index) : "";
 
         const groupMatches = block.match(/\[\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*[\)\]]/g);
-        const freqLineMatch = block.match(/Tần số(?:\s*\([^)]+\))?\s*:?\s*([^
-<]+)/i);
+        const freqLineMatch = block.match(/Tần số(?:\s*\([^)]+\))?\s*:?\s*([^\n<]+)/i);
         if (groupMatches && groupMatches.length >= 2 && freqLineMatch) {
             const freqs = freqLineMatch[1].match(/\d+/g) || [];
             if (freqs.length === groupMatches.length) {
@@ -7385,8 +7405,7 @@ earrow/g, "↗")
 
         s = s.replace(/\\{1,2}textm\b/g, " m");
         s = s.replace(/"(<span class="mt-eq">[\s\S]*?<\/span>)"/g, "$1");
-        s = s.replace(/\
-/g, "<br>");
+        s = s.replace(/\\n/g, "<br>");
 
         s = s.replace(/(?:<span[^>]*>)?\s*≤\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≤");
         s = s.replace(/(?:<span[^>]*>)?\s*≥\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≥");
@@ -7835,8 +7854,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
             const typeLabel = r.type === "mcq" ? "Trắc nghiệm 4 PA (type='mcq')" : (r.type === "tf" ? "Đúng/Sai 4 ý a,b,c,d (type='tf')" : "Trả lời ngắn (type='short')");
             const lvlLabel = r.level ? `[${r.level}]` : "[Phân hóa NB-TH-VD]";
             return `  ${idx + 1}. ${r.lessonTitle} | Dạng: ${typeLabel} | Mức độ: ${lvlLabel} | Số câu bắt buộc: ${c}`;
-        }).join("
-");
+        }).join("\n");
         const sumTotalAll = sumMcq + sumTf + sumShort;
         const quotaLockBlock = `
 --- QUY TẮC KHÓA CỨNG SỐ LƯỢNG CÂU HỎI (BẮT BUỘC TUYỆT ĐỐI – KHÔNG ĐƯỢC THIẾU HOẶC DƯ) ---
@@ -7879,24 +7897,17 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
         }).filter(Boolean);
 
         const modelLockSection = lockedModelLines.length > 0
-            ? `
---- RÀNG BUỘC MÔ HÌNH ĐÚNG CHƯƠNG / BÀI ĐÃ CHỌN ---
-${[...new Set(lockedModelLines)].join("
-")}
-TUYỆT ĐỐI KHÔNG lấy mô hình thực tế của bài khác/chương khác gắn sang bài này.`
+            ? `\n--- RÀNG BUỘC MÔ HÌNH ĐÚNG CHƯƠNG / BÀI ĐÃ CHỌN ---\n${[...new Set(lockedModelLines)].join("\n")}\nTUYỆT ĐỐI KHÔNG lấy mô hình thực tế của bài khác/chương khác gắn sang bài này.`
             : "";
 
         let yccdSection = "";
         if (uploadedAiSpecText) {
-            yccdSection = `--- BẢN ĐẶC TẢ GIÁO VIÊN ĐÃ TẢI LÊN (${uploadedAiSpecFileName}) ---
-${uploadedAiSpecText.slice(0, 4000)}`;
+            yccdSection = `--- BẢN ĐẶC TẢ GIÁO VIÊN ĐÃ TẢI LÊN (${uploadedAiSpecFileName}) ---\n${uploadedAiSpecText.slice(0, 4000)}`;
         } else {
             const yccdLines = Array.from(usedChapters).map(chId => {
                 return `- ${chId}: ${CURRICULUM_YCCD[chId] || "Bám sát SGK Toán GDPT 2018 – Kết nối tri thức."}`;
-            }).join("
-");
-            yccdSection = `--- YÊU CẦU CẦN ĐẠT (GDPT 2018 – KNTT) ÁP DỤNG ---
-${yccdLines}`;
+            }).join("\n");
+            yccdSection = `--- YÊU CẦU CẦN ĐẠT (GDPT 2018 – KNTT) ÁP DỤNG ---\n${yccdLines}`;
         }
 
         return `${AI_STRICT_PROMPT_RULES}
@@ -8068,8 +8079,7 @@ ${yccdSection}`;
 --- QUY ĐỊNH ĐỊNH DẠNG ĐẦU RA (BẮT BUỘC TRẢ VỀ DUY NHẤT MẢNG JSON HỢP LỆ) ---
 Không viết thêm lời chào hay giải thích bên ngoài JSON. Trả về đúng một mảng JSON [...] chứa ĐỦ 100% SỐ CÂU của tất cả các phần theo Ma trận/Bản đặc tả ở trên.
 QUY TẮC BẮT BUỘC:
-- Mọi dấu gạch chéo ngược LaTeX trong JSON phải viết 2 dấu (ví dụ: \\\\frac{1}{2}, \\\\sqrt{2}, \\\\mathbb{R}, \\\\in, \\\\le, \\\\ge, \\\
-eq, \\\\overline{x}, \\\\overrightarrow{AB}, \\\\cdot).
+- Mọi dấu gạch chéo ngược LaTeX trong JSON phải viết 2 dấu (ví dụ: \\\\frac{1}{2}, \\\\sqrt{2}, \\\\mathbb{R}, \\\\in, \\\\le, \\\\ge, \\\\neq, \\\\overline{x}, \\\\overrightarrow{AB}, \\\\cdot).
 - Đồ thị / Bảng biến thiên / Bảng tần số / Hình vẽ thực tế: dùng thẻ [DIAGRAM:{...}] HOẶC nhúng trực tiếp mã <svg viewBox='0 0 420 250' ...>...</svg> (dùng dấu nháy đơn ' bên trong thuộc tính SVG để không làm hỏng chuỗi JSON) ngay cuối "q" và "solution". Tuyệt đối KHÔNG đặt hình vẽ/bảng trong "options" hay "statements". ngay trong "q" (và hình màu chi tiết trong "solution" nếu là hình học). Tuyệt đối KHÔNG đặt [DIAGRAM:...] trong "options" hay "statements".
 - Phần Trả lời ngắn ("short"): các câu phải đa dạng, KHÔNG trùng lặp nhau, ưu tiên các bài toán thực tế vận dụng đạo hàm, tọa độ vectơ trong không gian Oxyz, và số đặc trưng mẫu ghép nhóm.
 Cấu trúc phần tử:
@@ -8230,8 +8240,7 @@ Cấu trúc phần tử:
                         { text: "Hàm số đồng biến trên từng khoảng xác định.", correct: false },
                         { text: "Tâm đối xứng của đồ thị hàm số là điểm $I(1; 2)$.", correct: true }
                     ],
-                    solution: "Ta có $y' = \\frac{-1}{(x - 1)^2} < 0$ với mọi $x \
-eq 1$ nên hàm số nghịch biến trên từng khoảng xác định."
+                    solution: "Ta có $y' = \\frac{-1}{(x - 1)^2} < 0$ với mọi $x \\neq 1$ nên hàm số nghịch biến trên từng khoảng xác định."
                 },
                 {
                     chapterId: "T12_C2", lessonId: "T12_C2_B7",
@@ -8242,8 +8251,7 @@ eq 1$ nên hàm số nghịch biến trên từng khoảng xác định."
                         { text: "Tọa độ vectơ $\\overrightarrow{a} + \\overrightarrow{b}$ là $(3; -1; 0)$.", correct: true },
                         { text: "Hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ vuông góc với nhau.", correct: false }
                     ],
-                    solution: "$|\\overrightarrow{a}| = \\sqrt{1 + 4 + 4} = 3$; $\\overrightarrow{a}\\cdot\\overrightarrow{b} = 2 - 2 - 4 = -4 \
-eq 0$."
+                    solution: "$|\\overrightarrow{a}| = \\sqrt{1 + 4 + 4} = 3$; $\\overrightarrow{a}\\cdot\\overrightarrow{b} = 2 - 2 - 4 = -4 \\neq 0$."
                 },
                 {
                     chapterId: "T12_C3", lessonId: "T12_C3_B9",
@@ -8513,12 +8521,8 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
                 };
 
                 const previousTopicsSummary = generatedBatch.length > 0
-                    ? `
-
---- CÁC DẠNG CÂU ĐÃ XUẤT HIỆN Ở CÁC ĐỀ TRƯỚC (TUYỆT ĐỐI KHÔNG LẶP LẠI, PHẢI KHAI THÁC CÁC DẠNG TOÁN & KHÍA CẠNH KIẾN THỨC KHÁC ĐỂ PHỦ HẾT BÀI/CHƯƠNG/CHỦ ĐỀ) ---
-` +
-                      generatedBatch.flatMap(b => b.questions.map((q, qi) => `- Đề ${b.codeLabel} Câu ${qi + 1}: ${String(q.q || "").replace(/<[^>]+>|\[DIAGRAM:[\s\S]*?\]|\s+/g, " ").trim().slice(0, 110)}`)).slice(-36).join("
-")
+                    ? `\n\n--- CÁC DẠNG CÂU ĐÃ XUẤT HIỆN Ở CÁC ĐỀ TRƯỚC (TUYỆT ĐỐI KHÔNG LẶP LẠI, PHẢI KHAI THÁC CÁC DẠNG TOÁN & KHÍA CẠNH KIẾN THỨC KHÁC ĐỂ PHỦ HẾT BÀI/CHƯƠNG/CHỦ ĐỀ) ---\n` +
+                      generatedBatch.flatMap(b => b.questions.map((q, qi) => `- Đề ${b.codeLabel} Câu ${qi + 1}: ${String(q.q || "").replace(/<[^>]+>|\[DIAGRAM:[\s\S]*?\]|\s+/g, " ").trim().slice(0, 110)}`)).slice(-36).join("\n")
                     : "";
 
                 const diversePrompt = `${basePrompt}
@@ -8758,7 +8762,10 @@ function renderAiGeneratedReviewBox(batch) {
                     <div class="preview-q-item" style="margin-top:8px; padding:10px 12px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
                             <div style="font-size:0.84rem; font-weight:700; color:#1e3a8a;">Câu ${idx + 1} [${(q.type || 'mcq').toUpperCase()}${q.level ? ' – ' + q.level : ''}]</div>
-                            <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx})">🔄 Đổi câu khác</button>
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openAiPreviewQuestionEditor(${idx})">✏️ Sửa câu</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx})">🔄 Đổi câu khác</button>
+                            </div>
                         </div>
                         <div>${q.q || ""}</div>
                         ${Array.isArray(q.options) && q.options.length > 0 ? `<div style="font-size:0.88rem; color:#334155; margin-top:6px;">${q.options.map((o, oi) => `<div><b>${["A","B","C","D"][oi] || oi}.</b> ${o}</div>`).join("")}</div>` : ""}
@@ -8804,8 +8811,7 @@ function renderAiGeneratedReviewBox(batch) {
             const grade = first.examObj?.grade || document.getElementById('ai-grade')?.value || "12";
             const qType = oldQ.type || "mcq";
             const qLevel = oldQ.level || (qType === "tf" ? "" : "NB");
-            const existingStems = first.questions.map((item, i) => `- Câu ${i + 1}: ${String(item.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 110)}`).join("
-");
+            const existingStems = first.questions.map((item, i) => `- Câu ${i + 1}: ${String(item.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 110)}`).join("\n");
             const typeDesc = qType === "mcq"
                 ? 'Trắc nghiệm 4 phương án ("type":"mcq", đủ 4 "options", "answer" là số 0..3)'
                 : (qType === "tf"
@@ -9053,10 +9059,8 @@ ${existingStems}
             return;
         }
         alert(
-            `✅ Đã cập nhật ${res.addedCount} câu hỏi từ đề AI vào Ngân hàng câu hỏi đúng theo bài, dạng và mức độ:
-` +
-            res.breakdown.join("
-")
+            `✅ Đã cập nhật ${res.addedCount} câu hỏi từ đề AI vào Ngân hàng câu hỏi đúng theo bài, dạng và mức độ:\n` +
+            res.breakdown.join("\n")
         );
     }
 
@@ -9116,8 +9120,7 @@ ${existingStems}
             if (examPanel && !examPanel.classList.contains('hidden')) renderExamsPanel();
         }
         const bankSyncRes = syncAiQuestionsToQuestionBank(batch);
-        const bankNote = bankSyncRes.addedCount > 0 ? `
-• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
+        const bankNote = bankSyncRes.addedCount > 0 ? `\n• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
         alert(`Đã lưu ${batch.length > 1 ? batch.length + ' đề' : 'đề'} với tên "${chosenTitle}" vào danh sách Đề kiểm tra & đồng bộ cho Học sinh!${bankNote}`);
     }
 
@@ -9153,8 +9156,7 @@ ${existingStems}
             document.getElementById('ai-exam-preview-box').classList.remove('hidden');
             document.getElementById('ai-exam-preview-text').value = buildFullAiPromptFromMatrix(batch[0].examObj);
             const bankSyncRes = syncAiQuestionsToQuestionBank(batch);
-            const bankNote = bankSyncRes.addedCount > 0 ? `
-• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
+            const bankNote = bankSyncRes.addedCount > 0 ? `\n• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
             alert(`Đã lưu trọn bộ ${batch.length} đề AI khác dạng (mỗi đề ${batch[0].questions.length} câu hỏi) vào danh sách Đề kiểm tra & đồng bộ cho Học sinh!${bankNote}`);
         } else {
             if (!localCreated.some(e => e.id === fallbackObj.id)) {
@@ -9202,8 +9204,7 @@ ${existingStems}
         const hasGivenFormula = /(?:y|f\(x\)|C\(x\)|L\(x\)|S\(x\)|V\(x\)|v\(t\)|h\(t\))\s*=/.test(plainQ);
 
         const stepSignals = (plainSol.match(/(?:⇒|⇔|Bước\s*\d+|Ta có|Đặt|Gọi|Khi đó|Suy ra|Vậy|Do đó|Đạo hàm|y'\s*=|f'\(x\)\s*=|S'\(x\)\s*=|V'\(x\)\s*=|L'\(x\)\s*=)/gi) || []).length;
-        const sentenceCount = plainSol.split(/[\.
-]+/).map(s => s.trim()).filter(s => s.length > 8).length;
+        const sentenceCount = plainSol.split(/[\.\n]+/).map(s => s.trim()).filter(s => s.length > 8).length;
         const estimatedSteps = Math.max(stepSignals, sentenceCount);
 
         if (isRealWorldModel && !hasGivenFormula) {
@@ -9515,8 +9516,7 @@ ${existingStems}
             const tName = t === "mcq" ? "Phần I (Trắc nghiệm)" : (t === "tf" ? "Phần II (Đúng/Sai)" : (t === "short" ? "Phần III (Trả lời ngắn)" : "Phần IV (Tự luận)"));
             const detail = Object.entries(counts).map(([k, v]) => `${v} câu ${k}`).join(", ");
             return `  - ${tName}: ĐÚNG ${sub.length} câu (${detail})`;
-        }).filter(Boolean).join("
-");
+        }).filter(Boolean).join("\n");
 
         const blueprintJson = JSON.stringify(sourceBlueprint.map(item => ({
             stt: item.stt,
@@ -10735,15 +10735,36 @@ ${blueprintJson}`;
         document.getElementById('eq-tf-group').classList.toggle('hidden', t !== 'tf');
     }
 
-    function openEditQuestionModal(qId) {
-        const qObj = window.ALL_QUESTIONS.find(item => item.id === qId);
+    window._editingQuestionContext = null;
+
+    function resolveQuestionObjectForEdit(qIdOrSpec) {
+        if (qIdOrSpec && typeof qIdOrSpec === "object") {
+            return qIdOrSpec;
+        }
+        const foundMain = (window.ALL_QUESTIONS || []).find(item => item.id === qIdOrSpec);
+        if (foundMain) return foundMain;
+        try {
+            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            for (const exId of Object.keys(pools || {})) {
+                const arr = pools[exId];
+                if (Array.isArray(arr)) {
+                    const hit = arr.find(q => q && q.id === qIdOrSpec);
+                    if (hit) return hit;
+                }
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function openEditQuestionModal(qId, editCtx) {
+        window._editingQuestionContext = editCtx || null;
+        const qObj = resolveQuestionObjectForEdit(qId);
         if (!qObj) return;
         document.getElementById('eq-id').value = qObj.id;
         document.getElementById('eq-type').value = qObj.type || 'mcq';
         document.getElementById('eq-level').value = qObj.level || 'NB';
         document.getElementById('eq-q').value = qObj.q || '';
-        document.getElementById('eq-options').value = Array.isArray(qObj.options) ? qObj.options.join('
-') : '';
+        document.getElementById('eq-options').value = Array.isArray(qObj.options) ? qObj.options.join('\n') : '';
         document.getElementById('eq-answer').value = qObj.answer !== undefined ? String(qObj.answer) : '0';
         document.getElementById('eq-solution').value = qObj.solution || '';
         const stList = Array.isArray(qObj.statements) ? qObj.statements : [];
@@ -10756,14 +10777,140 @@ ${blueprintJson}`;
         document.getElementById('edit-question-modal').classList.remove('hidden');
     }
 
+    
+    function openAiPreviewQuestionEditor(qIndex) {
+        const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
+            ? window._lastAiGeneratedBatch
+            : (window._lastAiGeneratedExam ? [{ codeLabel: "101", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
+        const qObj = batch && batch[0] && Array.isArray(batch[0].questions) ? batch[0].questions[qIndex] : null;
+        if (!qObj) return;
+        openEditQuestionModal(qObj, { source: "ai_preview", qIndex });
+    }
+
+    function getQuestionsForExamEditor(exObj) {
+        if (!exObj) return [];
+        try {
+            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            if (Array.isArray(pools[exObj.id]) && pools[exObj.id].length > 0) return pools[exObj.id];
+        } catch (e) {}
+        if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[exObj.id]) && window.PUBLISHED_EXAM_POOLS[exObj.id].length > 0) {
+            return window.PUBLISHED_EXAM_POOLS[exObj.id];
+        }
+        if (typeof buildQuestionsFromMatrix === "function") {
+            const built = buildQuestionsFromMatrix(exObj);
+            if (Array.isArray(built) && built.length > 0) return built;
+        }
+        return [];
+    }
+
+    function openExamEditorModal(examId) {
+        const ex = getAllExamsList().find(item => item.id === examId);
+        if (!ex) return;
+        document.getElementById('eem-exam-id').value = ex.id;
+        document.getElementById('eem-title').value = ex.title || "";
+        document.getElementById('eem-duration').value = ex.durationMinutes || 15;
+        document.getElementById('eem-strict').value = ex.strictMode ? "true" : "false";
+        document.getElementById('eem-password').value = ex.password || "";
+
+        const qs = getQuestionsForExamEditor(ex);
+        document.getElementById('eem-q-count-label').innerText = `Danh sách câu hỏi trong đề (${qs.length} câu):`;
+        const listEl = document.getElementById('eem-questions-list');
+        if (!qs || qs.length === 0) {
+            listEl.innerHTML = `<div style="padding:12px; color:var(--muted); font-size:0.9rem;">Đề này sinh động theo cấu hình ma trận hoặc chưa có danh sách câu hỏi cố định. Thầy có thể chỉnh sửa tên, thời gian, mật khẩu ở phía trên.</div>`;
+        } else {
+            listEl.innerHTML = qs.map((qItem, qIdx) => {
+                const plainQ = String(qItem.q || "").replace(/<img[^>]*>/gi, "[Hình vẽ/Bảng]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+                const typeBadge = (qItem.type || "mcq").toUpperCase();
+                const lvlBadge = qItem.level ? ` – ${qItem.level}` : "";
+                return `
+                    <div class="q-item-row" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                        <div style="flex:1; min-width:0;">
+                            <div style="font-size:0.82rem; font-weight:700; color:#1e3a8a;">Câu ${qIdx + 1} [${typeBadge}${lvlBadge}]</div>
+                            <div style="font-size:0.88rem; color:#0f172a; margin-top:3px;">${plainQ.slice(0, 180)}${plainQ.length > 180 ? "..." : ""}</div>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;" onclick="openExamQuestionByIndex('${ex.id}', ${qIdx})">✏️ Sửa câu</button>
+                    </div>
+                `;
+            }).join("");
+        }
+        document.getElementById('edit-exam-modal').classList.remove('hidden');
+        if (typeof renderMath === "function") renderMath();
+    }
+
+    function openExamQuestionByIndex(examId, qIndex) {
+        const ex = getAllExamsList().find(item => item.id === examId);
+        if (!ex) return;
+        const qs = getQuestionsForExamEditor(ex);
+        const qObj = qs[qIndex];
+        if (!qObj) return;
+        try {
+            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            if (!Array.isArray(pools[ex.id]) || pools[ex.id].length === 0) {
+                pools[ex.id] = qs;
+                localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+            }
+        } catch (e) {}
+        openEditQuestionModal(qObj, { source: "exam_editor", examId: ex.id, qIndex });
+    }
+
+    function closeExamEditorModal() {
+        document.getElementById('edit-exam-modal').classList.add('hidden');
+    }
+
+    function saveExamMetadataAndRefresh() {
+        const examId = document.getElementById('eem-exam-id').value;
+        const newTitle = (document.getElementById('eem-title').value || "").trim();
+        const newDuration = Math.max(5, parseInt(document.getElementById('eem-duration').value, 10) || 15);
+        const newStrict = document.getElementById('eem-strict').value === "true";
+        const newPw = (document.getElementById('eem-password').value || "").trim();
+        if (!newTitle) {
+            alert("Tên đề kiểm tra không được để trống.");
+            return;
+        }
+        const baseEx = getAllExamsList().find(item => item.id === examId);
+        if (!baseEx) return;
+        const updatedEx = {
+            ...baseEx,
+            title: newTitle,
+            durationMinutes: newDuration,
+            strictMode: newStrict,
+            password: newPw
+        };
+
+        let localCreated = [];
+        try { localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+        const lIdx = localCreated.findIndex(item => item.id === examId);
+        if (lIdx >= 0) localCreated[lIdx] = updatedEx;
+        else localCreated.push(updatedEx);
+        try { localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated)); } catch (e) {}
+
+        if (Array.isArray(window.PUBLISHED_EXAMS)) {
+            const pIdx = window.PUBLISHED_EXAMS.findIndex(item => item.id === examId);
+            if (pIdx >= 0) window.PUBLISHED_EXAMS[pIdx] = updatedEx;
+        }
+
+        closeExamEditorModal();
+        if (typeof renderExamsPanel === "function") {
+            const ep = document.getElementById('panel-exams');
+            if (ep && !ep.classList.contains('hidden')) renderExamsPanel();
+        }
+        if (typeof renderPracticePanel === "function") {
+            const pp = document.getElementById('panel-practice');
+            if (pp && !pp.classList.contains('hidden')) renderPracticePanel();
+        }
+        alert("Đã cập nhật thông tin đề kiểm tra!");
+    }
+
     function closeEditQuestionModal() {
         document.getElementById('edit-question-modal').classList.add('hidden');
     }
 
     function saveEditedQuestionInBank() {
         const qId = document.getElementById('eq-id').value;
-        const idx = window.ALL_QUESTIONS.findIndex(item => item.id === qId);
-        if (idx === -1) return;
+        const ctx = window._editingQuestionContext;
+        let idx = window.ALL_QUESTIONS.findIndex(item => item.id === qId);
+        let baseObj = idx !== -1 ? window.ALL_QUESTIONS[idx] : resolveQuestionObjectForEdit(qId);
+        if (!baseObj) return;
 
         const qType = document.getElementById('eq-type').value;
         const qLevel = document.getElementById('eq-level').value;
@@ -10772,7 +10919,7 @@ ${blueprintJson}`;
         const rawAns = document.getElementById('eq-answer').value.trim();
 
         const updated = {
-            ...window.ALL_QUESTIONS[idx],
+            ...baseObj,
             type: qType,
             level: qLevel,
             q: rawQ,
@@ -10781,13 +10928,12 @@ ${blueprintJson}`;
 
         if (qType === 'mcq') {
             const opts = document.getElementById('eq-options').value
-                .split('
-').map(s => s.trim()).filter(Boolean);
+                .split('\n').map(s => s.trim()).filter(Boolean);
             updated.options = opts;
             const ansNum = parseInt(rawAns, 10);
             updated.answer = isNaN(ansNum) ? 0 : Math.max(0, Math.min(opts.length - 1, ansNum));
         } else if (qType === 'tf') {
-            const prevSt = Array.isArray(window.ALL_QUESTIONS[idx].statements) ? window.ALL_QUESTIONS[idx].statements : [];
+            const prevSt = Array.isArray(baseObj.statements) ? baseObj.statements : [];
             updated.statements = ['a', 'b', 'c', 'd'].map((ltr, iPos) => ({
                 text: document.getElementById('eq-tf-' + ltr).value.trim(),
                 correct: document.getElementById('eq-tf-' + ltr + '-ans').value === "true",
@@ -10799,19 +10945,56 @@ ${blueprintJson}`;
         }
 
         applyMathTypeConversionToQuestion(updated);
-        window.ALL_QUESTIONS[idx] = updated;
+        if (idx !== -1) {
+            window.ALL_QUESTIONS[idx] = updated;
+        }
 
         try {
             const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
             const sIdx = saved.findIndex(item => item.id === qId);
-            if (sIdx >= 0) saved[sIdx] = updated;
-            else saved.push(updated);
-            localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved));
+            if (sIdx >= 0) {
+                saved[sIdx] = updated;
+                localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved));
+            }
         } catch (e) {}
 
+        if (ctx && ctx.source === "ai_preview" && typeof ctx.qIndex === "number") {
+            const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
+                ? window._lastAiGeneratedBatch
+                : (window._lastAiGeneratedExam ? [{ codeLabel: "101", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
+            if (batch && batch[0] && Array.isArray(batch[0].questions) && batch[0].questions[ctx.qIndex]) {
+                batch[0].questions[ctx.qIndex] = updated;
+                window._lastAiGeneratedExam = { examObj: batch[0].examObj, questions: batch[0].questions };
+                try {
+                    const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                    pools[batch[0].examObj.id] = batch[0].questions;
+                    localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+                } catch (e) {}
+                renderAiGeneratedReviewBox(batch);
+            }
+        }
+
+        if (ctx && ctx.source === "exam_editor" && ctx.examId && typeof ctx.qIndex === "number") {
+            try {
+                const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                if (Array.isArray(pools[ctx.examId]) && pools[ctx.examId][ctx.qIndex]) {
+                    pools[ctx.examId][ctx.qIndex] = updated;
+                    localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+                }
+                if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[ctx.examId]) && window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex]) {
+                    window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex] = updated;
+                }
+            } catch (e) {}
+            openExamEditorModal(ctx.examId);
+        }
+
+        window._editingQuestionContext = null;
         closeEditQuestionModal();
-        renderQuestionBankTreePanel();
-        if (!document.getElementById('view-admin-panel').classList.contains('hidden')) {
+        if (typeof renderQuestionBankTreePanel === "function") {
+            const bp = document.getElementById('panel-bank');
+            if (bp && !bp.classList.contains('hidden')) renderQuestionBankTreePanel();
+        }
+        if (typeof renderAdminQuestionManager === "function" && !document.getElementById('view-admin-panel').classList.contains('hidden')) {
             renderAdminQuestionManager();
         }
         alert("Đã cập nhật câu hỏi chuẩn MathType thành công.");
@@ -11286,8 +11469,7 @@ ${blueprintJson}`;
                     const ansContent = plain.replace(/^đáp\s*án\s*:\s*/i, "").trim();
                     if (/[a-d][\.\)]\s*(đúng|sai)/i.test(ansContent)) {
                         currentQ.type = "tf";
-                        const parts = ansContent.split(/[;
-]+/);
+                        const parts = ansContent.split(/[;\n]+/);
                         parts.forEach(pt => {
                             const mSub = pt.match(/([a-d])[\.\)]\s*(đúng|sai)/i);
                             if (mSub) {
@@ -11597,20 +11779,13 @@ function doPost(e) {
         try {
             const bundle = buildPublishedExamsBundleObject();
             const jsContent =
-                "// File đồng bộ toàn bộ Đề kiểm tra & Đề ôn luyện cho mọi điện thoại và máy tính
-" +
-                "// Tạo lúc: " + new Date().toLocaleString('vi-VN') + "
-" +
-                "window.REGISTER_PUBLISHED_EXAMS(
-" +
-                JSON.stringify(bundle.exams, null, 2) + ",
-" +
-                JSON.stringify(bundle.pools, null, 2) + ",
-" +
-                JSON.stringify(bundle.deletedIds, null, 2) + "
-" +
-                ");
-";
+                "// File đồng bộ toàn bộ Đề kiểm tra & Đề ôn luyện cho mọi điện thoại và máy tính\n" +
+                "// Tạo lúc: " + new Date().toLocaleString('vi-VN') + "\n" +
+                "window.REGISTER_PUBLISHED_EXAMS(\n" +
+                JSON.stringify(bundle.exams, null, 2) + ",\n" +
+                JSON.stringify(bundle.pools, null, 2) + ",\n" +
+                JSON.stringify(bundle.deletedIds, null, 2) + "\n" +
+                ");\n";
             const blob = new Blob([jsContent], { type: "application/javascript;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
@@ -11620,9 +11795,7 @@ function doPost(e) {
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1200);
-            alert(`✔ Đã tải file "danh_sach_de_thi.js" gồm ${bundle.exams.length} đề thi!
-
-Thầy tải file này lên kho GitHub (cạnh file index.html) rồi bấm Commit changes. Sau 30 giây mọi điện thoại học sinh sẽ thấy đủ 100% đề!`);
+            alert(`✔ Đã tải file "danh_sach_de_thi.js" gồm ${bundle.exams.length} đề thi!\n\nThầy tải file này lên kho GitHub (cạnh file index.html) rồi bấm Commit changes. Sau 30 giây mọi điện thoại học sinh sẽ thấy đủ 100% đề!`);
         } catch (err) {
             alert("❌ Không thể xuất file danh_sach_de_thi.js: " + err.message);
         }
@@ -11717,14 +11890,10 @@ Thầy tải file này lên kho GitHub (cạnh file index.html) rồi bấm Comm
             };
             if (stEl) stEl.innerText = `✔ Phát hành thành công ${bundle.exams.length} đề lên GitHub!`;
             if (typeof renderExamsPanel === "function") renderExamsPanel();
-            alert(`✔ Đã đẩy thẳng ${bundle.exams.length} đề thi lên GitHub (${repo}) thành công!
-
-Sau khoảng 30 giây, học sinh mở trên điện thoại bấm "Tải đề mới nhất" sẽ thấy đầy đủ 100%.`);
+            alert(`✔ Đã đẩy thẳng ${bundle.exams.length} đề thi lên GitHub (${repo}) thành công!\n\nSau khoảng 30 giây, học sinh mở trên điện thoại bấm "Tải đề mới nhất" sẽ thấy đầy đủ 100%.`);
         } catch (err) {
             if (stEl) stEl.innerText = "❌ Lỗi: " + err.message;
-            alert("❌ Không đẩy trực tiếp được lên GitHub: " + err.message + "
-
-Thầy có thể dùng Cách 2 (Tải file danh_sach_de_thi.js rồi upload thủ công lên GitHub).");
+            alert("❌ Không đẩy trực tiếp được lên GitHub: " + err.message + "\n\nThầy có thể dùng Cách 2 (Tải file danh_sach_de_thi.js rồi upload thủ công lên GitHub).");
         } finally {
             if (btn) btn.disabled = false;
         }
@@ -12131,6 +12300,7 @@ Thầy có thể dùng Cách 2 (Tải file danh_sach_de_thi.js rồi upload th�
                     </div>
                     <div class="exam-tile-actions">
                         <button type="button" class="btn btn-sm" style="background:${sec.border}; flex:1;" onclick="launchMatrixExamById('${ex.id}')">${hasPw ? '🔑 NHẬP MÃ & THI' : 'LÀM BÀI ➔'}</button>
+                        ${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${ex.id}')">✏️ Sửa đề</button>` : ''}
                         ${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${ex.id}')">🗑️ Xóa</button>` : ''}
                     </div>
                 </div>
@@ -12811,10 +12981,7 @@ Thầy có thể dùng Cách 2 (Tải file danh_sach_de_thi.js rồi upload th�
             }
         }
         if (missingDetails.length > 0) {
-            alert("⚠️ Không thể xuất đề vì ngân hàng câu hỏi chưa đủ câu hoặc thiếu đáp án chuẩn:
-
-" + missingDetails.join("
-"));
+            alert("⚠️ Không thể xuất đề vì ngân hàng câu hỏi chưa đủ câu hoặc thiếu đáp án chuẩn:\n\n" + missingDetails.join("\n"));
             return;
         }
 
@@ -13230,8 +13397,7 @@ Thầy có thể dùng Cách 2 (Tải file danh_sach_de_thi.js rồi upload th�
         const criticResult = runTwoRoundExpertCritic(drawn);
         if (showCriticLog && document.getElementById('ai-exam-preview-box')) {
             document.getElementById('ai-exam-preview-box').classList.remove('hidden');
-            document.getElementById('ai-exam-preview-text').value = criticResult.auditLogs.join("
-");
+            document.getElementById('ai-exam-preview-text').value = criticResult.auditLogs.join("\n");
         }
 
         const readyQuestions = criticResult.verified.length > 0 ? criticResult.verified : drawn.map(applyMathTypeConversionToQuestion);
@@ -13544,24 +13710,7 @@ Thầy có thể dùng Cách 2 (Tải file danh_sach_de_thi.js rồi upload th�
     }
 
     // Hàm tải và hiển thị bài giảng Chương 1 trực tiếp vào từng đề mục bài học bên trên (chuẩn MathType & SVG)
-    const FALLBACK_CHUONG_1_DATA = {"chapter_id": "chuong-1", "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số", "summary_theory": [{"topic": "1. Tính đơn điệu của hàm số", "content": "Cho hàm số $y = f(x)$ có đạo hàm trên tập $K \\subset \\mathbb{R}$, trong đó $K$ là một khoảng, đoạn hoặc nửa khoảng.
-- Nếu $f'(x) \\ge 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **đồng biến** trên $K$ (đồ thị đi lên từ trái sang phải).
-- Nếu $f'(x) \\le 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **nghịch biến** trên $K$ (đồ thị đi xuống từ trái sang phải)."}, {"topic": "2. Điểm cực trị và giá trị cực trị của hàm số", "content": "Giả sử hàm số $y = f(x)$ liên tục trên khoảng $(a; b)$ chứa điểm $x_0$ và có đạo hàm trên các khoảng $(a; x_0)$ và $(x_0; b)$.
-- Nếu $f'(x) > 0$ trên $(a; x_0)$ và $f'(x) < 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **dương sang âm** khi qua $x_0$) thì $x_0$ là **điểm cực đại** của hàm số; $y_{\\text{CĐ}} = f(x_0)$ là **giá trị cực đại**; $M(x_0; f(x_0))$ là **điểm cực đại của đồ thị hàm số**.
-- Nếu $f'(x) < 0$ trên $(a; x_0)$ và $f'(x) > 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **âm sang dương** khi qua $x_0$) thì $x_0$ là **điểm cực tiểu** của hàm số; $y_{\\text{CT}} = f(x_0)$ là **giá trị cực tiểu**; $N(x_0; f(x_0))$ là **điểm cực tiểu của đồ thị hàm số**."}, {"topic": "3. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số (GTLN & GTNN)", "content": "Cho hàm số $y = f(x)$ xác định trên tập $D$. Số $M$ gọi là GTLN của $f(x)$ trên $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là GTNN của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.
-Quy tắc tìm GTLN và GTNN của hàm số $f(x)$ liên tục trên đoạn $[a; b]$:
-1. Tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ mà tại đó $f'(x) = 0$ hoặc không tồn tại đạo hàm.
-2. Tính $f(x_1), f(x_2), \\dots, f(x_n), f(a)$ và $f(b)$.
-3. So sánh các giá trị tìm được: số lớn nhất là $\\max_{[a;b]} f(x)$, số nhỏ nhất là $\\min_{[a;b]} f(x)$."}, {"topic": "4. Đường tiệm cận của đồ thị hàm số", "content": "- **Đường tiệm cận ngang (TCN):** Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.
-- **Đường tiệm cận đứng (TCĐ):** Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.
-- **Đường tiệm cận xiên (TCX):** Đường thẳng $y = ax + b$ ($a \
-e 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."}], "practical_models": [{"model_name": "Chủ đề 1: Toán thực tế liên quan đến doanh thu, lợi nhuận", "formulas": ["Hàm chi phí: $C(x)$ | Chi phí biên: $C'(x)$ (xấp xỉ chi phí sản xuất thêm đơn vị hàng hóa thứ $x + 1$).", "Hàm doanh thu: $R(x) = x \\cdot p(x)$ (với $p(x)$ là hàm cầu / giá bán mỗi đơn vị sản phẩm) | Doanh thu biên: $R'(x)$.", "Hàm lợi nhuận: $P(x) = R(x) - C(x)$ | Lợi nhuận biên: $P'(x)$.", "Bài toán tối đa hóa lợi nhuận: Khảo sát $P(x)$ trên miền xác định thực tế để tìm $\\max P(x)$."]}, {"model_name": "Chủ đề 2: Toán thực tế liên quan đến tốc độ thay đổi một đại lượng", "formulas": ["Nếu $s = s(t)$ là hàm vị trí thì vận tốc tức thời $v(t) = s'(t)$ và gia tốc tức thời $a(t) = v'(t) = s''(t)$.", "Nếu $P = P(t)$ là số lượng cá thể / dân số tại thời điểm $t$ thì $P'(t)$ là tốc độ tăng trưởng tức thời.", "Nếu $C = C(t)$ là nồng độ chất tại thời điểm $t$ thì $C'(t)$ là tốc độ phản ứng tức thời."]}, {"model_name": "Chủ đề 3 & 4: Toán thực tế hình học & Ứng dụng khảo sát hàm số", "formulas": ["Hình nón: $S_{\\text{xq}} = \\pi r \\ell$, $S_{\\text{tp}} = \\pi r \\ell + \\pi r^2$, $V = \\frac{1}{3}\\pi r^2 h$.", "Hình trụ: $S_{\\text{xq}} = 2\\pi r h$, $S_{\\text{tp}} = 2\\pi r h + 2\\pi r^2$, $V = \\pi r^2 h$.", "Hình cầu: $S = 4\\pi R^2$, $V = \\frac{4}{3}\\pi R^3$ | Hình hộp chữ nhật: $S_{\\text{xq}} = 2(x+y)h$, $V = x y h$."]}], "lesson_details": [{"lesson_id": "T12_C1_B1", "lesson_title": "Bài 1. Tính đơn điệu và cực trị của hàm số", "theory": ["Tính đơn điệu: Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$. Nếu $f'(x) \\ge 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số đồng biến trên $K$; nếu $f'(x) \\le 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số nghịch biến trên $K$.", "Cực trị: Nếu $f'(x)$ đổi dấu từ dương sang âm khi qua $x_0$ thì $x_0$ là điểm cực đại ($y_{\\text{CĐ}} = f(x_0)$); nếu $f'(x)$ đổi dấu từ âm sang dương khi qua $x_0$ thì $x_0$ là điểm cực tiểu ($y_{\\text{CT}} = f(x_0)$)."], "formulas": ["Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \
-e 0$): $y' = 3ax^2 + 2bx + c$; có hai điểm cực trị khi $\\Delta' = b^2 - 3ac > 0$, không có cực trị khi $b^2 - 3ac \\le 0$.", "Hệ thức Vi-ét cho hai hoành độ cực trị: $x_1 + x_2 = -\\frac{2b}{3a}$ và $x_1 x_2 = \\frac{c}{3a}$."], "svg_title": "Hình minh họa Bài 1: Tính đơn điệu (đồng biến, nghịch biến) và Điểm cực đại, cực tiểu của hàm số", "svg_code": "<svg viewBox='0 0 720 270' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker><marker id='arrUp1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#059669'/></marker><marker id='arrDn1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><rect x='8' y='8' width='344' height='254' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tính đơn điệu của hàm số trên khoảng K</text><line x1='22' y1='175' x2='172' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='45' y1='205' x2='45' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='167' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='53' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='33' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 55 162 Q 100 130 150 62' fill='none' stroke='#059669' stroke-width='2.4'/><line x1='74' y1='132' x2='130' y2='74' stroke='#059669' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrUp1)'/><text x='102' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Hàm số đồng biến trên K</text><text x='102' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≥ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi lên)</text><line x1='188' y1='175' x2='338' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='211' y1='205' x2='211' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='333' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='219' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='199' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 222 64 Q 268 128 320 162' fill='none' stroke='#dc2626' stroke-width='2.4'/><line x1='244' y1='76' x2='302' y2='134' stroke='#dc2626' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrDn1)'/><text x='268' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Hàm số nghịch biến trên K</text><text x='268' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≤ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi xuống)</text><rect x='364' y='8' width='348' height='254' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Điểm cực đại và Điểm cực tiểu</text><line x1='382' y1='145' x2='696' y2='145' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><line x1='538' y1='245' x2='538' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><text x='690' y='162' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='547' y='51' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='524' y='162' font-size='14' font-style='italic' fill='#0f172a'>O</text><path d='M 412 232 C 435 130, 453 82, 472 82 C 491 82, 515 114, 538 145 C 561 176, 585 208, 604 208 C 623 208, 641 160, 664 58' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><line x1='472' y1='82' x2='472' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='472' y1='82' x2='538' y2='82' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='604' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='538' y2='208' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><circle cx='472' cy='82' r='4' fill='#059669'/><circle cx='604' cy='208' r='4' fill='#dc2626'/><text x='472' y='162' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='604' y='136' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>2</tspan></text><text x='546' y='86' font-size='14' font-style='italic' fill='#059669'>y<tspan dy='3' font-size='10'>CĐ</tspan></text><text x='531' y='212' font-size='14' font-style='italic' text-anchor='end' fill='#dc2626'>y<tspan dy='3' font-size='10'>CT</tspan></text><text x='462' y='66' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Điểm cực đại</text><text x='614' y='228' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Điểm cực tiểu</text></svg>"}, {"lesson_id": "T12_C1_B2", "lesson_title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số", "theory": ["Định nghĩa (SGK): Số $M$ gọi là giá trị lớn nhất của hàm số $y = f(x)$ trên tập $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là giá trị nhỏ nhất của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.", "Quy tắc tìm GTLN – GTNN trên đoạn $[a; b]$: Tìm các điểm $x_1, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$; tính $f(a), f(b), f(x_1), \\dots, f(x_n)$ rồi so sánh để kết luận."], "formulas": ["Kí hiệu giá trị lớn nhất trên đoạn $[a; b]$: $M = \\max_{[a;b]} f(x)$.", "Kí hiệu giá trị nhỏ nhất trên đoạn $[a; b]$: $m = \\min_{[a;b]} f(x)$."], "svg_title": "Hình minh họa Bài 2: Giá trị lớn nhất M và giá trị nhỏ nhất m của hàm số trên đoạn [a; b]", "svg_code": "<svg viewBox='0 0 480 235' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB2' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='190' x2='440' y2='190' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><line x1='85' y1='215' x2='85' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><text x='433' y='208' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='96' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='70' y='208' font-size='15' font-style='italic' fill='#0f172a'>O</text><path d='M 130 140 C 155 82, 180 56, 205 56 C 235 56, 280 164, 310 164 C 335 164, 360 120, 380 88' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='130' y1='140' x2='130' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='380' y1='88' x2='380' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='85' y2='56' stroke='#059669' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='205' y2='190' stroke='#059669' stroke-width='1.1' stroke-dasharray='3,3'/><line x1='310' y1='164' x2='85' y2='164' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='310' y1='164' x2='310' y2='190' stroke='#dc2626' stroke-width='1.1' stroke-dasharray='3,3'/><circle cx='130' cy='140' r='3.6' fill='#0f172a'/><circle cx='380' cy='88' r='3.6' fill='#0f172a'/><circle cx='205' cy='56' r='4.3' fill='#059669'/><circle cx='310' cy='164' r='4.3' fill='#dc2626'/><text x='130' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><text x='205' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#059669'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='310' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='380' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>b</text><text x='77' y='61' font-size='15' font-style='italic' text-anchor='end' fill='#059669'>M</text><text x='77' y='169' font-size='15' font-style='italic' text-anchor='end' fill='#dc2626'>m</text><text x='220' y='44' font-size='14' font-weight='bold' fill='#059669'>GTLN: <tspan font-style='italic' font-weight='normal'>M</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>)</tspan></text><text x='310' y='182' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>GTNN: <tspan font-style='italic' font-weight='normal'>m</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>1</tspan><tspan dy='-3'>)</tspan></text></svg>"}, {"lesson_id": "T12_C1_B3", "lesson_title": "Bài 3. Đường tiệm cận của đồ thị hàm số", "theory": ["Tiệm cận ngang: Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.", "Tiệm cận đứng: Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.", "Tiệm cận xiên: Đường thẳng $y = ax + b$ ($a \
-e 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."], "formulas": ["Hàm phân thức $y = \\frac{ax+b}{cx+d}$ ($c \
-e 0, ad - bc \
-e 0$): TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$, tâm đối xứng $I\\left(-\\frac{d}{c}; \\frac{a}{c}\\right)$.", "Hệ số tiệm cận xiên: $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$."], "svg_title": "Hình minh họa Bài 3: Tiệm cận đứng, tiệm cận ngang và tiệm cận xiên của đồ thị hàm số", "svg_code": "<svg viewBox='0 0 720 250' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB3' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='8' y='8' width='344' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tiệm cận đứng (TCĐ) &amp; Tiệm cận ngang (TCN)</text><line x1='24' y1='168' x2='338' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='96' y1='228' x2='96' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='190' y1='224' x2='190' y2='46' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='30' y1='112' x2='330' y2='112' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 40 106 C 110 103, 152 96, 178 48' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 200 218 C 216 144, 252 123, 325 118' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='190' cy='112' r='3.5' fill='#0f172a'/><text x='198' y='128' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='190' y='184' font-size='14' font-style='italic' text-anchor='middle' fill='#b45309'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='89' y='116' font-size='14' font-style='italic' text-anchor='end' fill='#059669'>y<tspan dy='3' font-size='10'>0</tspan></text><text x='198' y='58' font-size='13' font-weight='bold' fill='#b45309'>TCĐ: <tspan font-style='italic' font-weight='normal'>x</tspan> = <tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='255' y='103' font-size='13' font-weight='bold' fill='#059669'>TCN: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>y</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='332' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='105' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='83' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text><rect x='364' y='8' width='348' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Tiệm cận đứng (TCĐ) &amp; Tiệm cận xiên (TCX)</text><line x1='380' y1='168' x2='696' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='455' y1='228' x2='455' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='540' y1='224' x2='540' y2='44' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='415' y1='213' x2='665' y2='47' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 422 194 C 484 152, 524 118, 533 46' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 547 220 C 556 148, 596 114, 660 62' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='540' cy='130' r='3.5' fill='#0f172a'/><text x='550' y='136' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='595' y='62' font-size='13' font-weight='bold' fill='#059669'>TCX: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>ax</tspan> + <tspan font-style='italic' font-weight='normal'>b</tspan></text><text x='690' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='464' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='442' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text></svg>"}, {"lesson_id": "T12_C1_B4", "lesson_title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số", "theory": ["Bước 1: Tìm tập xác định của hàm số. Bước 2: Xét sự biến thiên (tính đạo hàm $y'$, tìm cực trị, giới hạn tại vô cực, giới hạn vô cực và đường tiệm cận, lập bảng biến thiên). Bước 3: Vẽ đồ thị hàm số và nêu tính đối xứng.", "Tâm đối xứng: Đồ thị hàm bậc ba nhận điểm uốn $I\\left(-\\frac{b}{3a}; f\\left(-\\frac{b}{3a}\\right)\\right)$ làm tâm đối xứng; đồ thị hàm phân thức $y = \\frac{ax^2+bx+c}{mx+n}$ nhận giao điểm của TCĐ và TCX làm tâm đối xứng."], "formulas": ["Hàm bậc hai trên bậc nhất $y = \\frac{ax^2+bx+c}{mx+n}$ ($a \
-e 0, m \
-e 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Đường thẳng đi qua hai điểm cực trị của hàm bậc ba hoặc phân thức bậc hai trên bậc nhất: lấy phần dư khi chia $y$ cho $y'$ (hoặc $y = \\frac{u'(x)}{v'(x)}$ tại điểm cực trị)."], "svg_title": "Hình minh họa Bài 4: Bảng biến thiên và Sơ đồ khảo sát hàm số chuẩn SGK", "svg_code": "<svg viewBox='0 0 720 230' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB4' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='14' y='16' width='430' height='196' fill='#ffffff' stroke='#0f172a' stroke-width='1.5'/><line x1='84' y1='16' x2='84' y2='212' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='56' x2='444' y2='56' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='96' x2='444' y2='96' stroke='#0f172a' stroke-width='1.4'/><text x='49' y='41' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>x</text><text x='49' y='81' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y'</text><text x='49' y='158' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y</text><text x='114' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>1</tspan></text><text x='316' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>2</tspan></text><text x='414' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><text x='161' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='208' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='262' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#dc2626'>−</text><text x='316' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='365' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='114' y='196' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='118' font-size='15' font-style='italic' text-anchor='middle' fill='#059669'>y<tspan dy='3' font-size='11'>CĐ</tspan></text><text x='316' y='196' font-size='15' font-style='italic' text-anchor='middle' fill='#dc2626'>y<tspan dy='3' font-size='11'>CT</tspan></text><text x='414' y='118' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><line x1='132' y1='184' x2='188' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='228' y1='126' x2='296' y2='184' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='336' y1='184' x2='396' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><rect x='460' y='16' width='246' height='196' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='583' y='40' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Sơ đồ khảo sát hàm số (SGK)</text><text x='474' y='68' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 1:</tspan> Tìm tập xác định <tspan font-style='italic'>D</tspan>.</text><text x='474' y='96' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 2:</tspan> Xét sự biến thiên:</text><text x='484' y='118' font-size='13' fill='#334155'>• Tính <tspan font-style='italic'>y'</tspan>, tìm điểm cực trị.</text><text x='484' y='138' font-size='13' fill='#334155'>• Tìm giới hạn &amp; đường tiệm cận.</text><text x='484' y='158' font-size='13' fill='#334155'>• Lập bảng biến thiên (BBT).</text><text x='474' y='186' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 3:</tspan> Vẽ đồ thị &amp; nêu tâm đối xứng.</text></svg>"}, {"lesson_id": "T12_C1_B5", "lesson_title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn", "theory": ["Bước 1: Xác định đại lượng $Q$ cần làm cho giá trị của đại lượng ấy lớn nhất hoặc nhỏ nhất và biểu diễn nó qua các đại lượng khác trong bài toán.", "Bước 2: Chọn một đại lượng thích hợp kí hiệu là $x$, biểu diễn các đại lượng khác theo $x$ để được hàm số $Q = f(x)$ và tìm tập xác định thực tế của $x$.", "Bước 3: Tìm GTLN hoặc GTNN của hàm số $Q = f(x)$ bằng đạo hàm và bảng biến thiên, từ đó kết luận."], "formulas": ["Bài toán kinh tế: Doanh thu $R(x) = x \\cdot p(x)$, Lợi nhuận $P(x) = R(x) - C(x)$.", "Bài toán tối ưu hình học (cắt 4 góc hình vuông cạnh $x$ từ tấm bìa vuông cạnh $a$ để gấp hộp không nắp): $V(x) = x(a - 2x)^2$ với $0 < x < \\frac{a}{2}$."], "svg_title": "Hình minh họa Bài 5: Bài toán tối ưu hình học cắt góc tấm bìa gấp hộp không nắp", "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB5' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='36' y='34' width='146' height='146' fill='#f8fafc' stroke='#0f172a' stroke-width='1.7'/><rect x='36' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='36' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='68' y='66' width='82' height='82' fill='none' stroke='#1d4ed8' stroke-width='1.3' stroke-dasharray='4,3'/><text x='52' y='26' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='24' y='54' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='109' y='198' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><path d='M 205 107 L 252 107' stroke='#1d4ed8' stroke-width='2' marker-end='url(#arrB5)'/><polygon points='280,122 380,122 425,92 325,92' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><polygon points='280,122 380,122 380,164 280,164' fill='#eff6ff' stroke='#0f172a' stroke-width='1.5'/><polygon points='380,122 425,92 425,134 380,164' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><line x1='325' y1='92' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='280' y1='164' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='425' y1='134' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><text x='330' y='182' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>a − <tspan font-style='normal'>2</tspan>x</text><text x='436' y='118' font-size='15' font-style='italic' fill='#dc2626'>x</text></svg>"}, {"lesson_id": "T12_C1_BT", "lesson_title": "Bài tập cuối chương I", "theory": ["Hệ thống hóa toàn bộ kiến thức Chương I: Đọc bảng biến thiên, nhận dạng đồ thị hàm bậc ba, hàm phân thức bậc nhất trên bậc nhất, bậc hai trên bậc nhất, tiệm cận và các bài toán tối ưu thực tiễn.", "Vận dụng linh hoạt điều kiện tiếp xúc của hai đồ thị, phương trình tiếp tuyến và khoảng cách ngắn nhất trong hệ trục tọa độ $Oxy$."], "formulas": ["Phương trình tiếp tuyến của đồ thị $(C): y = f(x)$ tại điểm $M(x_0; y_0)$ là $y = f'(x_0)(x - x_0) + y_0$.", "Khoảng cách từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: Ax + By + C = 0$ là $d(M, \\Delta) = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$."], "svg_title": "Hình minh họa Tổng hợp Chương I: Mô hình hóa vòm cầu parabol trong hệ trục tọa độ Oxy", "svg_code": "<svg viewBox='0 0 460 215' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB6' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='30' y='155' width='400' height='36' fill='#e0f2fe'/><line x1='30' y1='155' x2='430' y2='155' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><line x1='230' y1='195' x2='230' y2='20' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><path d='M 85 155 Q 230 -19 375 155' fill='none' stroke='#1d4ed8' stroke-width='2.8'/><circle cx='230' cy='68' r='4' fill='#dc2626'/><text x='422' y='173' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='241' y='30' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='215' y='173' font-size='15' font-style='italic' fill='#0f172a'>O</text><text x='85' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>A</text><text x='375' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>B</text><text x='242' y='66' font-size='15' font-style='italic' fill='#dc2626'>h<tspan dy='3' font-size='11'>max</tspan></text></svg>"}]};
+    const FALLBACK_CHUONG_1_DATA = {"chapter_id": "chuong-1", "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số", "summary_theory": [{"topic": "1. Tính đơn điệu của hàm số", "content": "Cho hàm số $y = f(x)$ có đạo hàm trên tập $K \\subset \\mathbb{R}$, trong đó $K$ là một khoảng, đoạn hoặc nửa khoảng.\n- Nếu $f'(x) \\ge 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **đồng biến** trên $K$ (đồ thị đi lên từ trái sang phải).\n- Nếu $f'(x) \\le 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **nghịch biến** trên $K$ (đồ thị đi xuống từ trái sang phải)."}, {"topic": "2. Điểm cực trị và giá trị cực trị của hàm số", "content": "Giả sử hàm số $y = f(x)$ liên tục trên khoảng $(a; b)$ chứa điểm $x_0$ và có đạo hàm trên các khoảng $(a; x_0)$ và $(x_0; b)$.\n- Nếu $f'(x) > 0$ trên $(a; x_0)$ và $f'(x) < 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **dương sang âm** khi qua $x_0$) thì $x_0$ là **điểm cực đại** của hàm số; $y_{\\text{CĐ}} = f(x_0)$ là **giá trị cực đại**; $M(x_0; f(x_0))$ là **điểm cực đại của đồ thị hàm số**.\n- Nếu $f'(x) < 0$ trên $(a; x_0)$ và $f'(x) > 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **âm sang dương** khi qua $x_0$) thì $x_0$ là **điểm cực tiểu** của hàm số; $y_{\\text{CT}} = f(x_0)$ là **giá trị cực tiểu**; $N(x_0; f(x_0))$ là **điểm cực tiểu của đồ thị hàm số**."}, {"topic": "3. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số (GTLN & GTNN)", "content": "Cho hàm số $y = f(x)$ xác định trên tập $D$. Số $M$ gọi là GTLN của $f(x)$ trên $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là GTNN của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.\nQuy tắc tìm GTLN và GTNN của hàm số $f(x)$ liên tục trên đoạn $[a; b]$:\n1. Tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ mà tại đó $f'(x) = 0$ hoặc không tồn tại đạo hàm.\n2. Tính $f(x_1), f(x_2), \\dots, f(x_n), f(a)$ và $f(b)$.\n3. So sánh các giá trị tìm được: số lớn nhất là $\\max_{[a;b]} f(x)$, số nhỏ nhất là $\\min_{[a;b]} f(x)$."}, {"topic": "4. Đường tiệm cận của đồ thị hàm số", "content": "- **Đường tiệm cận ngang (TCN):** Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.\n- **Đường tiệm cận đứng (TCĐ):** Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.\n- **Đường tiệm cận xiên (TCX):** Đường thẳng $y = ax + b$ ($a \\ne 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."}], "practical_models": [{"model_name": "Chủ đề 1: Toán thực tế liên quan đến doanh thu, lợi nhuận", "formulas": ["Hàm chi phí: $C(x)$ | Chi phí biên: $C'(x)$ (xấp xỉ chi phí sản xuất thêm đơn vị hàng hóa thứ $x + 1$).", "Hàm doanh thu: $R(x) = x \\cdot p(x)$ (với $p(x)$ là hàm cầu / giá bán mỗi đơn vị sản phẩm) | Doanh thu biên: $R'(x)$.", "Hàm lợi nhuận: $P(x) = R(x) - C(x)$ | Lợi nhuận biên: $P'(x)$.", "Bài toán tối đa hóa lợi nhuận: Khảo sát $P(x)$ trên miền xác định thực tế để tìm $\\max P(x)$."]}, {"model_name": "Chủ đề 2: Toán thực tế liên quan đến tốc độ thay đổi một đại lượng", "formulas": ["Nếu $s = s(t)$ là hàm vị trí thì vận tốc tức thời $v(t) = s'(t)$ và gia tốc tức thời $a(t) = v'(t) = s''(t)$.", "Nếu $P = P(t)$ là số lượng cá thể / dân số tại thời điểm $t$ thì $P'(t)$ là tốc độ tăng trưởng tức thời.", "Nếu $C = C(t)$ là nồng độ chất tại thời điểm $t$ thì $C'(t)$ là tốc độ phản ứng tức thời."]}, {"model_name": "Chủ đề 3 & 4: Toán thực tế hình học & Ứng dụng khảo sát hàm số", "formulas": ["Hình nón: $S_{\\text{xq}} = \\pi r \\ell$, $S_{\\text{tp}} = \\pi r \\ell + \\pi r^2$, $V = \\frac{1}{3}\\pi r^2 h$.", "Hình trụ: $S_{\\text{xq}} = 2\\pi r h$, $S_{\\text{tp}} = 2\\pi r h + 2\\pi r^2$, $V = \\pi r^2 h$.", "Hình cầu: $S = 4\\pi R^2$, $V = \\frac{4}{3}\\pi R^3$ | Hình hộp chữ nhật: $S_{\\text{xq}} = 2(x+y)h$, $V = x y h$."]}], "lesson_details": [{"lesson_id": "T12_C1_B1", "lesson_title": "Bài 1. Tính đơn điệu và cực trị của hàm số", "theory": ["Tính đơn điệu: Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$. Nếu $f'(x) \\ge 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số đồng biến trên $K$; nếu $f'(x) \\le 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số nghịch biến trên $K$.", "Cực trị: Nếu $f'(x)$ đổi dấu từ dương sang âm khi qua $x_0$ thì $x_0$ là điểm cực đại ($y_{\\text{CĐ}} = f(x_0)$); nếu $f'(x)$ đổi dấu từ âm sang dương khi qua $x_0$ thì $x_0$ là điểm cực tiểu ($y_{\\text{CT}} = f(x_0)$)."], "formulas": ["Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$): $y' = 3ax^2 + 2bx + c$; có hai điểm cực trị khi $\\Delta' = b^2 - 3ac > 0$, không có cực trị khi $b^2 - 3ac \\le 0$.", "Hệ thức Vi-ét cho hai hoành độ cực trị: $x_1 + x_2 = -\\frac{2b}{3a}$ và $x_1 x_2 = \\frac{c}{3a}$."], "svg_title": "Hình minh họa Bài 1: Tính đơn điệu (đồng biến, nghịch biến) và Điểm cực đại, cực tiểu của hàm số", "svg_code": "<svg viewBox='0 0 720 270' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker><marker id='arrUp1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#059669'/></marker><marker id='arrDn1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><rect x='8' y='8' width='344' height='254' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tính đơn điệu của hàm số trên khoảng K</text><line x1='22' y1='175' x2='172' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='45' y1='205' x2='45' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='167' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='53' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='33' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 55 162 Q 100 130 150 62' fill='none' stroke='#059669' stroke-width='2.4'/><line x1='74' y1='132' x2='130' y2='74' stroke='#059669' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrUp1)'/><text x='102' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Hàm số đồng biến trên K</text><text x='102' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≥ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi lên)</text><line x1='188' y1='175' x2='338' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='211' y1='205' x2='211' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='333' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='219' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='199' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 222 64 Q 268 128 320 162' fill='none' stroke='#dc2626' stroke-width='2.4'/><line x1='244' y1='76' x2='302' y2='134' stroke='#dc2626' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrDn1)'/><text x='268' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Hàm số nghịch biến trên K</text><text x='268' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≤ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi xuống)</text><rect x='364' y='8' width='348' height='254' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Điểm cực đại và Điểm cực tiểu</text><line x1='382' y1='145' x2='696' y2='145' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><line x1='538' y1='245' x2='538' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><text x='690' y='162' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='547' y='51' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='524' y='162' font-size='14' font-style='italic' fill='#0f172a'>O</text><path d='M 412 232 C 435 130, 453 82, 472 82 C 491 82, 515 114, 538 145 C 561 176, 585 208, 604 208 C 623 208, 641 160, 664 58' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><line x1='472' y1='82' x2='472' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='472' y1='82' x2='538' y2='82' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='604' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='538' y2='208' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><circle cx='472' cy='82' r='4' fill='#059669'/><circle cx='604' cy='208' r='4' fill='#dc2626'/><text x='472' y='162' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='604' y='136' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>2</tspan></text><text x='546' y='86' font-size='14' font-style='italic' fill='#059669'>y<tspan dy='3' font-size='10'>CĐ</tspan></text><text x='531' y='212' font-size='14' font-style='italic' text-anchor='end' fill='#dc2626'>y<tspan dy='3' font-size='10'>CT</tspan></text><text x='462' y='66' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Điểm cực đại</text><text x='614' y='228' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Điểm cực tiểu</text></svg>"}, {"lesson_id": "T12_C1_B2", "lesson_title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số", "theory": ["Định nghĩa (SGK): Số $M$ gọi là giá trị lớn nhất của hàm số $y = f(x)$ trên tập $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là giá trị nhỏ nhất của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.", "Quy tắc tìm GTLN – GTNN trên đoạn $[a; b]$: Tìm các điểm $x_1, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$; tính $f(a), f(b), f(x_1), \\dots, f(x_n)$ rồi so sánh để kết luận."], "formulas": ["Kí hiệu giá trị lớn nhất trên đoạn $[a; b]$: $M = \\max_{[a;b]} f(x)$.", "Kí hiệu giá trị nhỏ nhất trên đoạn $[a; b]$: $m = \\min_{[a;b]} f(x)$."], "svg_title": "Hình minh họa Bài 2: Giá trị lớn nhất M và giá trị nhỏ nhất m của hàm số trên đoạn [a; b]", "svg_code": "<svg viewBox='0 0 480 235' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB2' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='190' x2='440' y2='190' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><line x1='85' y1='215' x2='85' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><text x='433' y='208' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='96' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='70' y='208' font-size='15' font-style='italic' fill='#0f172a'>O</text><path d='M 130 140 C 155 82, 180 56, 205 56 C 235 56, 280 164, 310 164 C 335 164, 360 120, 380 88' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='130' y1='140' x2='130' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='380' y1='88' x2='380' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='85' y2='56' stroke='#059669' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='205' y2='190' stroke='#059669' stroke-width='1.1' stroke-dasharray='3,3'/><line x1='310' y1='164' x2='85' y2='164' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='310' y1='164' x2='310' y2='190' stroke='#dc2626' stroke-width='1.1' stroke-dasharray='3,3'/><circle cx='130' cy='140' r='3.6' fill='#0f172a'/><circle cx='380' cy='88' r='3.6' fill='#0f172a'/><circle cx='205' cy='56' r='4.3' fill='#059669'/><circle cx='310' cy='164' r='4.3' fill='#dc2626'/><text x='130' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><text x='205' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#059669'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='310' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='380' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>b</text><text x='77' y='61' font-size='15' font-style='italic' text-anchor='end' fill='#059669'>M</text><text x='77' y='169' font-size='15' font-style='italic' text-anchor='end' fill='#dc2626'>m</text><text x='220' y='44' font-size='14' font-weight='bold' fill='#059669'>GTLN: <tspan font-style='italic' font-weight='normal'>M</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>)</tspan></text><text x='310' y='182' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>GTNN: <tspan font-style='italic' font-weight='normal'>m</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>1</tspan><tspan dy='-3'>)</tspan></text></svg>"}, {"lesson_id": "T12_C1_B3", "lesson_title": "Bài 3. Đường tiệm cận của đồ thị hàm số", "theory": ["Tiệm cận ngang: Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.", "Tiệm cận đứng: Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.", "Tiệm cận xiên: Đường thẳng $y = ax + b$ ($a \\ne 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."], "formulas": ["Hàm phân thức $y = \\frac{ax+b}{cx+d}$ ($c \\ne 0, ad - bc \\ne 0$): TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$, tâm đối xứng $I\\left(-\\frac{d}{c}; \\frac{a}{c}\\right)$.", "Hệ số tiệm cận xiên: $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$."], "svg_title": "Hình minh họa Bài 3: Tiệm cận đứng, tiệm cận ngang và tiệm cận xiên của đồ thị hàm số", "svg_code": "<svg viewBox='0 0 720 250' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB3' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='8' y='8' width='344' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tiệm cận đứng (TCĐ) &amp; Tiệm cận ngang (TCN)</text><line x1='24' y1='168' x2='338' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='96' y1='228' x2='96' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='190' y1='224' x2='190' y2='46' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='30' y1='112' x2='330' y2='112' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 40 106 C 110 103, 152 96, 178 48' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 200 218 C 216 144, 252 123, 325 118' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='190' cy='112' r='3.5' fill='#0f172a'/><text x='198' y='128' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='190' y='184' font-size='14' font-style='italic' text-anchor='middle' fill='#b45309'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='89' y='116' font-size='14' font-style='italic' text-anchor='end' fill='#059669'>y<tspan dy='3' font-size='10'>0</tspan></text><text x='198' y='58' font-size='13' font-weight='bold' fill='#b45309'>TCĐ: <tspan font-style='italic' font-weight='normal'>x</tspan> = <tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='255' y='103' font-size='13' font-weight='bold' fill='#059669'>TCN: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>y</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='332' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='105' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='83' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text><rect x='364' y='8' width='348' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Tiệm cận đứng (TCĐ) &amp; Tiệm cận xiên (TCX)</text><line x1='380' y1='168' x2='696' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='455' y1='228' x2='455' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='540' y1='224' x2='540' y2='44' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='415' y1='213' x2='665' y2='47' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 422 194 C 484 152, 524 118, 533 46' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 547 220 C 556 148, 596 114, 660 62' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='540' cy='130' r='3.5' fill='#0f172a'/><text x='550' y='136' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='595' y='62' font-size='13' font-weight='bold' fill='#059669'>TCX: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>ax</tspan> + <tspan font-style='italic' font-weight='normal'>b</tspan></text><text x='690' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='464' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='442' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text></svg>"}, {"lesson_id": "T12_C1_B4", "lesson_title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số", "theory": ["Bước 1: Tìm tập xác định của hàm số. Bước 2: Xét sự biến thiên (tính đạo hàm $y'$, tìm cực trị, giới hạn tại vô cực, giới hạn vô cực và đường tiệm cận, lập bảng biến thiên). Bước 3: Vẽ đồ thị hàm số và nêu tính đối xứng.", "Tâm đối xứng: Đồ thị hàm bậc ba nhận điểm uốn $I\\left(-\\frac{b}{3a}; f\\left(-\\frac{b}{3a}\\right)\\right)$ làm tâm đối xứng; đồ thị hàm phân thức $y = \\frac{ax^2+bx+c}{mx+n}$ nhận giao điểm của TCĐ và TCX làm tâm đối xứng."], "formulas": ["Hàm bậc hai trên bậc nhất $y = \\frac{ax^2+bx+c}{mx+n}$ ($a \\ne 0, m \\ne 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Đường thẳng đi qua hai điểm cực trị của hàm bậc ba hoặc phân thức bậc hai trên bậc nhất: lấy phần dư khi chia $y$ cho $y'$ (hoặc $y = \\frac{u'(x)}{v'(x)}$ tại điểm cực trị)."], "svg_title": "Hình minh họa Bài 4: Bảng biến thiên và Sơ đồ khảo sát hàm số chuẩn SGK", "svg_code": "<svg viewBox='0 0 720 230' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB4' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='14' y='16' width='430' height='196' fill='#ffffff' stroke='#0f172a' stroke-width='1.5'/><line x1='84' y1='16' x2='84' y2='212' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='56' x2='444' y2='56' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='96' x2='444' y2='96' stroke='#0f172a' stroke-width='1.4'/><text x='49' y='41' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>x</text><text x='49' y='81' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y'</text><text x='49' y='158' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y</text><text x='114' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>1</tspan></text><text x='316' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>2</tspan></text><text x='414' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><text x='161' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='208' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='262' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#dc2626'>−</text><text x='316' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='365' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='114' y='196' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='118' font-size='15' font-style='italic' text-anchor='middle' fill='#059669'>y<tspan dy='3' font-size='11'>CĐ</tspan></text><text x='316' y='196' font-size='15' font-style='italic' text-anchor='middle' fill='#dc2626'>y<tspan dy='3' font-size='11'>CT</tspan></text><text x='414' y='118' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><line x1='132' y1='184' x2='188' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='228' y1='126' x2='296' y2='184' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='336' y1='184' x2='396' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><rect x='460' y='16' width='246' height='196' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='583' y='40' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Sơ đồ khảo sát hàm số (SGK)</text><text x='474' y='68' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 1:</tspan> Tìm tập xác định <tspan font-style='italic'>D</tspan>.</text><text x='474' y='96' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 2:</tspan> Xét sự biến thiên:</text><text x='484' y='118' font-size='13' fill='#334155'>• Tính <tspan font-style='italic'>y'</tspan>, tìm điểm cực trị.</text><text x='484' y='138' font-size='13' fill='#334155'>• Tìm giới hạn &amp; đường tiệm cận.</text><text x='484' y='158' font-size='13' fill='#334155'>• Lập bảng biến thiên (BBT).</text><text x='474' y='186' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 3:</tspan> Vẽ đồ thị &amp; nêu tâm đối xứng.</text></svg>"}, {"lesson_id": "T12_C1_B5", "lesson_title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn", "theory": ["Bước 1: Xác định đại lượng $Q$ cần làm cho giá trị của đại lượng ấy lớn nhất hoặc nhỏ nhất và biểu diễn nó qua các đại lượng khác trong bài toán.", "Bước 2: Chọn một đại lượng thích hợp kí hiệu là $x$, biểu diễn các đại lượng khác theo $x$ để được hàm số $Q = f(x)$ và tìm tập xác định thực tế của $x$.", "Bước 3: Tìm GTLN hoặc GTNN của hàm số $Q = f(x)$ bằng đạo hàm và bảng biến thiên, từ đó kết luận."], "formulas": ["Bài toán kinh tế: Doanh thu $R(x) = x \\cdot p(x)$, Lợi nhuận $P(x) = R(x) - C(x)$.", "Bài toán tối ưu hình học (cắt 4 góc hình vuông cạnh $x$ từ tấm bìa vuông cạnh $a$ để gấp hộp không nắp): $V(x) = x(a - 2x)^2$ với $0 < x < \\frac{a}{2}$."], "svg_title": "Hình minh họa Bài 5: Bài toán tối ưu hình học cắt góc tấm bìa gấp hộp không nắp", "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB5' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='36' y='34' width='146' height='146' fill='#f8fafc' stroke='#0f172a' stroke-width='1.7'/><rect x='36' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='36' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='68' y='66' width='82' height='82' fill='none' stroke='#1d4ed8' stroke-width='1.3' stroke-dasharray='4,3'/><text x='52' y='26' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='24' y='54' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='109' y='198' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><path d='M 205 107 L 252 107' stroke='#1d4ed8' stroke-width='2' marker-end='url(#arrB5)'/><polygon points='280,122 380,122 425,92 325,92' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><polygon points='280,122 380,122 380,164 280,164' fill='#eff6ff' stroke='#0f172a' stroke-width='1.5'/><polygon points='380,122 425,92 425,134 380,164' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><line x1='325' y1='92' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='280' y1='164' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='425' y1='134' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><text x='330' y='182' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>a − <tspan font-style='normal'>2</tspan>x</text><text x='436' y='118' font-size='15' font-style='italic' fill='#dc2626'>x</text></svg>"}, {"lesson_id": "T12_C1_BT", "lesson_title": "Bài tập cuối chương I", "theory": ["Hệ thống hóa toàn bộ kiến thức Chương I: Đọc bảng biến thiên, nhận dạng đồ thị hàm bậc ba, hàm phân thức bậc nhất trên bậc nhất, bậc hai trên bậc nhất, tiệm cận và các bài toán tối ưu thực tiễn.", "Vận dụng linh hoạt điều kiện tiếp xúc của hai đồ thị, phương trình tiếp tuyến và khoảng cách ngắn nhất trong hệ trục tọa độ $Oxy$."], "formulas": ["Phương trình tiếp tuyến của đồ thị $(C): y = f(x)$ tại điểm $M(x_0; y_0)$ là $y = f'(x_0)(x - x_0) + y_0$.", "Khoảng cách từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: Ax + By + C = 0$ là $d(M, \\Delta) = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$."], "svg_title": "Hình minh họa Tổng hợp Chương I: Mô hình hóa vòm cầu parabol trong hệ trục tọa độ Oxy", "svg_code": "<svg viewBox='0 0 460 215' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB6' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='30' y='155' width='400' height='36' fill='#e0f2fe'/><line x1='30' y1='155' x2='430' y2='155' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><line x1='230' y1='195' x2='230' y2='20' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><path d='M 85 155 Q 230 -19 375 155' fill='none' stroke='#1d4ed8' stroke-width='2.8'/><circle cx='230' cy='68' r='4' fill='#dc2626'/><text x='422' y='173' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='241' y='30' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='215' y='173' font-size='15' font-style='italic' fill='#0f172a'>O</text><text x='85' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>A</text><text x='375' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>B</text><text x='242' y='66' font-size='15' font-style='italic' fill='#dc2626'>h<tspan dy='3' font-size='11'>max</tspan></text></svg>"}]};
     window.CURRENT_CHAPTER1_DATA = (() => {
         try {
             const cached = JSON.parse(localStorage.getItem('CUSTOM_CHUONG_1_DATA') || 'null');
@@ -13593,8 +13742,7 @@ e 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Đường thẳng đi
                 dataObj = JSON.parse(trimmed);
             } else {
                 // Chuyển văn bản chuyên đề thành mục bổ sung cho Chương 1
-                const lines = trimmed.split(/\r?
-/).map(x => x.trim()).filter(Boolean).slice(0, 12);
+                const lines = trimmed.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 12);
                 const base = JSON.parse(JSON.stringify(window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA));
                 base.practical_models = base.practical_models || [];
                 base.practical_models.unshift({
@@ -13686,8 +13834,7 @@ e 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Đường thẳng đi
         html += `<h4 style="color:#1e3a8a; margin:8px 0;">I. Lý thuyết trọng tâm toàn chương</h4><ul style="padding-left:20px;">`;
         data.summary_theory.forEach(item => {
           const topicClean = formatLectureMathType(item.topic || '');
-          const contentClean = formatLectureMathType(item.content || '').replace(/
-/g, '<br>');
+          const contentClean = formatLectureMathType(item.content || '').replace(/\n/g, '<br>');
           html += `<li style="margin-bottom:8px;"><strong>${topicClean}:</strong><div style="margin-top:3px;">${contentClean}</div></li>`;
         });
         html += `</ul>`;
@@ -13783,479 +13930,6 @@ e 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Đường thẳng đi
 
     // Tự động gọi hàm tải bài giảng khi trang web sẵn sàng
     document.addEventListener('DOMContentLoaded', loadChapter1);
-
-    // =========================================================================
-    // LỚP CÔ LẬP ĐĂNG NHẬP 3 VAI TRÒ (HỌC SINH / GIÁO VIÊN / ADMIN / GMAIL)
-    // Đảm bảo đăng nhập luôn hoạt động kể cả khi module phụ gặp lỗi
-    // =========================================================================
-    (function installIsolatedAuthSystem() {
-        const FALLBACK_TEACHER_PASSWORDS = ["GVTOAN2026", "THAYTINH"];
-        const FALLBACK_ADMIN_PASSWORDS = ["ADMIN2026", "ADMINANPHU"];
-
-        function _tPassList() {
-            return Array.isArray(window.TEACHER_PASSWORDS) && window.TEACHER_PASSWORDS.length
-                ? window.TEACHER_PASSWORDS
-                : FALLBACK_TEACHER_PASSWORDS;
-        }
-
-        function _aPassList() {
-            return Array.isArray(window.ADMIN_PASSWORDS) && window.ADMIN_PASSWORDS.length
-                ? window.ADMIN_PASSWORDS
-                : FALLBACK_ADMIN_PASSWORDS;
-        }
-
-        window.isValidAdminPassword = function(rawPw) {
-            const clean = String(rawPw || "").trim().toUpperCase();
-            return Boolean(clean) && _aPassList().some(p => String(p).toUpperCase() === clean);
-        };
-
-        window.isValidTeacherPassword = function(rawPw) {
-            const clean = String(rawPw || "").trim().toUpperCase();
-            return Boolean(clean) && (
-                _tPassList().some(p => String(p).toUpperCase() === clean) ||
-                window.isValidAdminPassword(clean)
-            );
-        };
-
-        window.selectLoginRole = function(role) {
-            const cleanRole = String(role || "student").toLowerCase().trim();
-            ["student", "teacher", "admin"].forEach(r => {
-                const btn = document.getElementById("role-btn-" + r);
-                if (btn) btn.classList.toggle("active", r === cleanRole);
-            });
-            const stuBox = document.getElementById("student-login-fields");
-            const teaBox = document.getElementById("teacher-login-fields");
-            const admBox = document.getElementById("admin-login-fields");
-            if (stuBox) stuBox.classList.toggle("hidden", cleanRole !== "student");
-            if (teaBox) teaBox.classList.toggle("hidden", cleanRole !== "teacher");
-            if (admBox) admBox.classList.toggle("hidden", cleanRole !== "admin");
-        };
-
-        let _isolatedLastClass = "";
-        window.onClassChange = function() {
-            const clsEl = document.getElementById("student-class");
-            const nameSel = document.getElementById("student-name-select");
-            if (!clsEl || !nameSel) return;
-            const cls = String(clsEl.value || "").trim().toUpperCase();
-            const roster = (typeof STUDENT_ROSTER !== "undefined" && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
-            const list = roster[cls] || [];
-            if (cls && list.length > 0) {
-                if (_isolatedLastClass === cls && nameSel.options.length > 1) return;
-                _isolatedLastClass = cls;
-                nameSel.innerHTML = '<option value="">-- Chọn đúng họ và tên của em --</option>' +
-                    list.map((st, idx) => `<option value="${st}" data-real-name="${st}" translate="no">${idx + 1}. ${st}</option>`).join("");
-            } else {
-                _isolatedLastClass = "";
-                nameSel.innerHTML = '<option value="">-- Vui lòng chọn Lớp ở bước 1 trước --</option>';
-            }
-        };
-
-        window.ensureStudentListLoaded = function() {
-            const clsEl = document.getElementById("student-class");
-            const nameSel = document.getElementById("student-name-select");
-            if (!clsEl || !nameSel) return;
-            const cls = String(clsEl.value || "").trim().toUpperCase();
-            const roster = (typeof STUDENT_ROSTER !== "undefined" && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
-            if (cls && roster[cls] && nameSel.options.length <= 1) {
-                _isolatedLastClass = "";
-                window.onClassChange();
-            }
-        };
-
-        function _getStudentNameSafe() {
-            window.ensureStudentListLoaded();
-            const nameSel = document.getElementById("student-name-select");
-            if (!nameSel || nameSel.selectedIndex < 0) return "";
-            const opt = nameSel.options[nameSel.selectedIndex];
-            return String((opt && opt.dataset && opt.dataset.realName) || nameSel.value || "").trim();
-        }
-
-        function _openPortalSafe() {
-            const loginEl = document.getElementById("login-screen");
-            const portalEl = document.getElementById("portal-screen");
-            if (loginEl) loginEl.classList.add("hidden");
-            if (portalEl) portalEl.classList.remove("hidden");
-            try { if (typeof applyRolePermissions === "function") applyRolePermissions(); } catch (e) {}
-            try { if (typeof showRootFolders === "function") showRootFolders(); } catch (e) {}
-            window.scrollTo(0, 0);
-        }
-
-        window.enterPortal = function() {
-            try {
-                window.ensureStudentListLoaded();
-                const cls = String(document.getElementById("student-class")?.value || "").trim().toUpperCase();
-                const name = _getStudentNameSafe();
-                if (!cls || !name) {
-                    alert("Em vui lòng chọn đầy đủ Lớp và Họ tên trước khi vào học nhé!");
-                    return;
-                }
-                const userObj = { name, cls, grade: cls.substring(0, 2), role: "student", email: "" };
-                try { currentUser = userObj; } catch (e) {}
-                window.currentUser = userObj;
-                const lbl = document.getElementById("portal-user-label");
-                if (lbl) lbl.innerText = `${name} – Lớp ${cls}`;
-                _openPortalSafe();
-            } catch (err) {
-                alert("Lỗi đăng nhập học sinh: " + err.message);
-            }
-        };
-
-        window.enterStaffPortal = function(role) {
-            try {
-                if (role === "admin") {
-                    const aName = String(document.getElementById("admin-name-input")?.value || "").trim() || "Admin";
-                    const aPass = String(document.getElementById("admin-pass-input")?.value || "").trim();
-                    if (!window.isValidAdminPassword(aPass)) {
-                        alert("Mật khẩu Admin không đúng (Mật khẩu mặc định: ADMIN2026).");
-                        return;
-                    }
-                    const userObj = { name: aName, cls: "Quản trị", grade: "10", role: "admin", email: "" };
-                    try { currentUser = userObj; } catch (e) {}
-                    window.currentUser = userObj;
-                    const lbl = document.getElementById("portal-user-label");
-                    if (lbl) lbl.innerText = aName;
-                    try { if (typeof persistSavedPassword === "function") persistSavedPassword("admin", aPass); } catch (e) {}
-                } else {
-                    const tName = String(document.getElementById("teacher-name-input")?.value || "").trim() || "Giáo viên";
-                    const tPass = String(document.getElementById("teacher-pass-input")?.value || "").trim();
-                    if (!window.isValidTeacherPassword(tPass)) {
-                        alert("Mật khẩu giáo viên không đúng (Mật khẩu mặc định: GVTOAN2026).");
-                        return;
-                    }
-                    const userObj = { name: tName, cls: "Tổ Toán", grade: "10", role: "teacher", email: "" };
-                    try { currentUser = userObj; } catch (e) {}
-                    window.currentUser = userObj;
-                    const lbl = document.getElementById("portal-user-label");
-                    if (lbl) lbl.innerText = tName;
-                    try { if (typeof persistSavedPassword === "function") persistSavedPassword("teacher", tPass); } catch (e) {}
-                }
-                _openPortalSafe();
-            } catch (err) {
-                alert("Lỗi đăng nhập: " + err.message);
-            }
-        };
-
-        window.onGmailClassChange = function() {
-            const cls = String(document.getElementById("gmail-class-select")?.value || "10A1").trim().toUpperCase();
-            const sel = document.getElementById("gmail-student-select");
-            if (!sel) return;
-            const roster = (typeof STUDENT_ROSTER !== "undefined" && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
-            const list = roster[cls] || [];
-            sel.innerHTML = '<option value="">-- Chọn họ và tên từ danh sách lớp --</option>' +
-                list.map((st, idx) => `<option value="${st}" translate="no">${idx + 1}. ${st}</option>`).join("");
-        };
-
-        window.onGmailStudentSelectChange = function() {
-            const picked = String(document.getElementById("gmail-student-select")?.value || "").trim();
-            const inp = document.getElementById("gmail-fullname-input");
-            if (picked && inp) inp.value = picked;
-        };
-
-        window.openGmailRegisterModal = function(role) {
-            const cleanRole = role || "student";
-            try { gmailModalRole = cleanRole; } catch (e) {}
-            window.gmailModalRole = cleanRole;
-            const labelMap = {
-                student: "✉️ ĐĂNG KÝ / ĐĂNG NHẬP GMAIL (HỌC SINH)",
-                teacher: "✉️ ĐĂNG KÝ / ĐĂNG NHẬP GMAIL (GIÁO VIÊN)",
-                admin: "✉️ ĐĂNG KÝ / ĐĂNG NHẬP GMAIL (ADMIN)"
-            };
-            const titleEl = document.getElementById("gmail-modal-title");
-            if (titleEl) titleEl.innerText = labelMap[cleanRole] || labelMap.student;
-            const isStu = cleanRole === "student";
-            document.getElementById("gmail-class-group")?.classList.toggle("hidden", !isStu);
-            document.getElementById("gmail-student-roster-group")?.classList.toggle("hidden", !isStu);
-            document.getElementById("gmail-staff-pass-group")?.classList.toggle("hidden", isStu);
-            if (isStu) {
-                const mainCls = document.getElementById("student-class")?.value;
-                const gCls = document.getElementById("gmail-class-select");
-                if (mainCls && gCls) gCls.value = mainCls;
-                window.onGmailClassChange();
-            }
-            document.getElementById("gmail-modal")?.classList.remove("hidden");
-        };
-
-        window.closeGmailRegisterModal = function() {
-            document.getElementById("gmail-modal")?.classList.add("hidden");
-        };
-
-        window.submitGmailRegistration = function() {
-            const email = String(document.getElementById("gmail-input")?.value || "").trim();
-            const typedName = String(document.getElementById("gmail-fullname-input")?.value || "").trim();
-            const dropName = String(document.getElementById("gmail-student-select")?.value || "").trim();
-            const fullName = typedName || dropName;
-            if (!email || !email.includes("@")) {
-                alert("Vui lòng nhập địa chỉ Gmail hợp lệ.");
-                return;
-            }
-            if (!fullName) {
-                alert("Vui lòng chọn hoặc nhập họ và tên.");
-                return;
-            }
-            const role = (typeof gmailModalRole !== "undefined" ? gmailModalRole : window.gmailModalRole) || "student";
-            if (role === "admin") {
-                const pass = String(document.getElementById("gmail-staff-pass")?.value || "").trim();
-                if (!window.isValidAdminPassword(pass)) {
-                    alert("Mật khẩu xác nhận Admin không đúng.");
-                    return;
-                }
-                window.closeGmailRegisterModal();
-                const userObj = { name: fullName, cls: "Quản trị", grade: "10", role: "admin", email };
-                try { currentUser = userObj; } catch (e) {}
-                window.currentUser = userObj;
-                const lbl = document.getElementById("portal-user-label");
-                if (lbl) lbl.innerText = `${fullName} (${email})`;
-                _openPortalSafe();
-            } else if (role === "teacher") {
-                const pass = String(document.getElementById("gmail-staff-pass")?.value || "").trim();
-                if (!window.isValidTeacherPassword(pass)) {
-                    alert("Mật khẩu xác nhận Giáo viên không đúng.");
-                    return;
-                }
-                window.closeGmailRegisterModal();
-                const userObj = { name: fullName, cls: "Tổ Toán", grade: "10", role: "teacher", email };
-                try { currentUser = userObj; } catch (e) {}
-                window.currentUser = userObj;
-                const lbl = document.getElementById("portal-user-label");
-                if (lbl) lbl.innerText = `${fullName} (${email})`;
-                _openPortalSafe();
-            } else {
-                const cls = String(document.getElementById("gmail-class-select")?.value || "10A1").trim().toUpperCase();
-                const roster = (typeof STUDENT_ROSTER !== "undefined" && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
-                const list = roster[cls] || [];
-                const matched = list.find(st => String(st).toLowerCase() === fullName.toLowerCase());
-                if (!matched) {
-                    alert(`Họ tên "${fullName}" không có trong danh sách lớp ${cls}.`);
-                    return;
-                }
-                window.closeGmailRegisterModal();
-                const userObj = { name: matched, cls, grade: cls.substring(0, 2), role: "student", email };
-                try { currentUser = userObj; } catch (e) {}
-                window.currentUser = userObj;
-                const lbl = document.getElementById("portal-user-label");
-                if (lbl) lbl.innerText = `${matched} – Lớp ${cls}`;
-                _openPortalSafe();
-            }
-        };
-
-        function bindIsolatedEvents() {
-            const clsSel = document.getElementById("student-class");
-            const nameSel = document.getElementById("student-name-select");
-            if (clsSel) {
-                clsSel.addEventListener("change", window.onClassChange);
-                clsSel.addEventListener("input", window.onClassChange);
-            }
-            if (nameSel) {
-                nameSel.addEventListener("focus", window.ensureStudentListLoaded);
-                nameSel.addEventListener("click", window.ensureStudentListLoaded);
-                nameSel.addEventListener("touchstart", window.ensureStudentListLoaded, { passive: true });
-            }
-            window.onClassChange();
-            window.onGmailClassChange();
-        }
-
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", bindIsolatedEvents);
-        } else {
-            bindIsolatedEvents();
-        }
-    })();
 </script>
-
-<script>
-(function emergencyThreeRoleLoginFix() {
-  const FALLBACK_CLASSES = [
-    "10A1","10A2","10A3","10A4","10A5","10A6","10A7","10A8","10A9","10A10","10A11","10A12","10A13","10A14","10A15",
-    "11A1","11A2","11A3","11A4","11A5","11A6","11A7","11A8","11A9","11A10","11A11","11A12","11A13","11A14","11A15",
-    "12A1","12A2","12A3","12A4","12A5","12A6","12A7","12A8","12A9","12A10","12A11","12A12","12A13","12A14","12A15"
-  ];
-  const GV_PASS = ["GVTOAN2026", "THAYTINH"];
-  const ADM_PASS = ["ADMIN2026", "ADMINANPHU"];
-  let gmailRole = "student";
-
-  function getRoster() {
-    if (typeof STUDENT_ROSTER !== "undefined" && STUDENT_ROSTER) return STUDENT_ROSTER;
-    if (window.STUDENT_ROSTER) return window.STUDENT_ROSTER;
-    return {};
-  }
-
-  function populateClassSelectIfEmpty(selId) {
-    const sel = document.getElementById(selId);
-    if (!sel || sel.options.length > 2) return;
-    const prev = sel.value;
-    sel.innerHTML = '<option value="">-- Chọn lớp --</option>' +
-      FALLBACK_CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
-    if (prev) sel.value = prev;
-  }
-
-  window.selectLoginRole = function(role) {
-    const r = String(role || "student").trim().toLowerCase();
-    ["student", "teacher", "admin"].forEach(k => {
-      const b = document.getElementById("role-btn-" + k);
-      if (b) b.classList.toggle("active", k === r);
-    });
-    document.getElementById("student-login-fields")?.classList.toggle("hidden", r !== "student");
-    document.getElementById("teacher-login-fields")?.classList.toggle("hidden", r !== "teacher");
-    document.getElementById("admin-login-fields")?.classList.toggle("hidden", r !== "admin");
-  };
-
-  window.onClassChange = function() {
-    populateClassSelectIfEmpty("student-class");
-    const cls = String(document.getElementById("student-class")?.value || "").trim().toUpperCase();
-    const nameSel = document.getElementById("student-name-select");
-    if (!nameSel) return;
-    const list = getRoster()[cls] || [];
-    if (cls && list.length > 0) {
-      nameSel.innerHTML = '<option value="">-- Chọn đúng họ và tên của em --</option>' +
-        list.map((st, i) => `<option value="${st}" data-real-name="${st}" translate="no">${i + 1}. ${st}</option>`).join("");
-    } else if (cls) {
-      nameSel.innerHTML = '<option value="">-- Nhập hoặc chọn họ tên --</option>';
-    } else {
-      nameSel.innerHTML = '<option value="">-- Vui lòng chọn Lớp ở bước 1 trước --</option>';
-    }
-  };
-
-  window.ensureStudentListLoaded = function() {
-    const nameSel = document.getElementById("student-name-select");
-    const cls = String(document.getElementById("student-class")?.value || "").trim().toUpperCase();
-    if (cls && nameSel && nameSel.options.length <= 1) {
-      window.onClassChange();
-    }
-  };
-
-  function openMainPortal(userObj, labelText, badgeText) {
-    window.currentUser = userObj;
-    try { currentUser = userObj; } catch (_) {}
-    const lbl = document.getElementById("portal-user-label");
-    if (lbl) lbl.innerText = labelText;
-    const badge = document.getElementById("portal-role-badge");
-    if (badge) badge.innerText = badgeText;
-
-    const isStaff = userObj.role === "teacher" || userObj.role === "admin";
-    document.getElementById("staff-topbar-actions")?.classList.toggle("hidden", !isStaff);
-    document.getElementById("student-topbar-actions")?.classList.toggle("hidden", isStaff);
-    document.getElementById("btn-top-admin")?.classList.toggle("hidden", userObj.role !== "admin");
-    ["btn-top-stats", "btn-top-matrix", "btn-top-ai-exam"].forEach(id => {
-      document.getElementById(id)?.classList.toggle("hidden", !isStaff);
-    });
-
-    document.getElementById("login-screen")?.classList.add("hidden");
-    document.getElementById("portal-screen")?.classList.remove("hidden");
-    try { if (typeof applyRolePermissions === "function") applyRolePermissions(); } catch (_) {}
-    try { if (typeof showRootFolders === "function") showRootFolders(); } catch (_) {}
-    window.scrollTo(0, 0);
-  }
-
-  window.enterPortal = function() {
-    window.ensureStudentListLoaded();
-    const cls = String(document.getElementById("student-class")?.value || "").trim().toUpperCase();
-    const nameSel = document.getElementById("student-name-select");
-    const opt = nameSel && nameSel.selectedIndex >= 0 ? nameSel.options[nameSel.selectedIndex] : null;
-    const name = String((opt && opt.dataset && opt.dataset.realName) || nameSel?.value || "").trim();
-    if (!cls || !name) {
-      alert("Em vui lòng chọn đầy đủ Lớp và Họ tên trước khi vào học nhé!");
-      return;
-    }
-    openMainPortal(
-      { name, cls, grade: cls.replace(/\D/g, "").slice(0, 2) || "10", role: "student", email: "" },
-      `${name} – Lớp ${cls}`,
-      "Học sinh"
-    );
-  };
-
-  window.enterStaffPortal = function(role) {
-    const cleanRole = role === "admin" ? "admin" : "teacher";
-    const nameEl = document.getElementById(cleanRole === "admin" ? "admin-name-input" : "teacher-name-input");
-    const passEl = document.getElementById(cleanRole === "admin" ? "admin-pass-input" : "teacher-pass-input");
-    const userName = String(nameEl?.value || "").trim() || (cleanRole === "admin" ? "Admin THPT An Phú" : "Giáo viên Tổ Toán");
-    const rawPass = String(passEl?.value || "").trim().toUpperCase();
-    const ok = cleanRole === "admin"
-      ? ADM_PASS.includes(rawPass)
-      : (GV_PASS.includes(rawPass) || ADM_PASS.includes(rawPass));
-    if (!ok) {
-      alert(cleanRole === "admin"
-        ? "Mật khẩu Admin không đúng (Mặc định: ADMIN2026)."
-        : "Mật khẩu Giáo viên không đúng (Mặc định: GVTOAN2026).");
-      return;
-    }
-    openMainPortal(
-      { name: userName, cls: cleanRole === "admin" ? "Quản trị" : "Tổ Toán", grade: "10", role: cleanRole, email: "" },
-      userName,
-      cleanRole === "admin" ? "Admin" : "Giáo viên"
-    );
-  };
-
-  window.onGmailClassChange = function() {
-    populateClassSelectIfEmpty("gmail-class-select");
-    const cls = String(document.getElementById("gmail-class-select")?.value || "10A1").trim().toUpperCase();
-    const sel = document.getElementById("gmail-student-select");
-    if (!sel) return;
-    const list = getRoster()[cls] || [];
-    sel.innerHTML = '<option value="">-- Chọn họ và tên từ danh sách lớp --</option>' +
-      list.map((st, i) => `<option value="${st}" translate="no">${i + 1}. ${st}</option>`).join("");
-  };
-
-  window.onGmailStudentSelectChange = function() {
-    const picked = String(document.getElementById("gmail-student-select")?.value || "").trim();
-    const inp = document.getElementById("gmail-fullname-input");
-    if (picked && inp) inp.value = picked;
-  };
-
-  window.openGmailRegisterModal = function(role) {
-    gmailRole = role || "student";
-    const isStu = gmailRole === "student";
-    document.getElementById("gmail-class-group")?.classList.toggle("hidden", !isStu);
-    document.getElementById("gmail-student-roster-group")?.classList.toggle("hidden", !isStu);
-    document.getElementById("gmail-staff-pass-group")?.classList.toggle("hidden", isStu);
-    if (isStu) window.onGmailClassChange();
-    document.getElementById("gmail-modal")?.classList.remove("hidden");
-  };
-
-  window.closeGmailRegisterModal = function() {
-    document.getElementById("gmail-modal")?.classList.add("hidden");
-  };
-
-  window.submitGmailRegistration = function() {
-    const email = String(document.getElementById("gmail-input")?.value || "").trim();
-    const fullName = String(document.getElementById("gmail-fullname-input")?.value || document.getElementById("gmail-student-select")?.value || "").trim();
-    if (!email || !email.includes("@")) {
-      alert("Vui lòng nhập địa chỉ Gmail hợp lệ.");
-      return;
-    }
-    if (!fullName) {
-      alert("Vui lòng chọn hoặc nhập họ và tên.");
-      return;
-    }
-    if (gmailRole === "student") {
-      const cls = String(document.getElementById("gmail-class-select")?.value || "10A1").trim().toUpperCase();
-      const list = getRoster()[cls] || [];
-      const matched = list.find(st => String(st).toLowerCase() === fullName.toLowerCase()) || fullName;
-      window.closeGmailRegisterModal();
-      openMainPortal(
-        { name: matched, cls, grade: cls.replace(/\D/g, "").slice(0, 2) || "10", role: "student", email },
-        `${matched} – Lớp ${cls}`,
-        "Học sinh"
-      );
-      return;
-    }
-    const rawPass = String(document.getElementById("gmail-staff-pass")?.value || "").trim().toUpperCase();
-    const ok = gmailRole === "admin" ? ADM_PASS.includes(rawPass) : (GV_PASS.includes(rawPass) || ADM_PASS.includes(rawPass));
-    if (!ok) {
-      alert("Mật khẩu xác nhận không đúng.");
-      return;
-    }
-    window.closeGmailRegisterModal();
-    openMainPortal(
-      { name: fullName, cls: gmailRole === "admin" ? "Quản trị" : "Tổ Toán", grade: "10", role: gmailRole, email },
-      `${fullName} (${email})`,
-      gmailRole === "admin" ? "Admin" : "Giáo viên"
-    );
-  };
-
-  populateClassSelectIfEmpty("student-class");
-  populateClassSelectIfEmpty("gmail-class-select");
-})();
-</script>
-
 </body>
 </html>
