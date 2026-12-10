@@ -7660,13 +7660,12 @@ ${blueprintJson}`;
         });
 
         // Collapse sequences of pipe-delimited single characters like |T|í|n|h| or |y| |=| |f|(|x|)|
-        work = work.replace(/(?:\|(?:[^|\n]|\s)){3,}/g, function(seq) {
+        work = work.replace(/(?:\|[^|\n]{1,4}){2,}\|?/g, function(seq) {
             const tokens = seq.split("|");
-            // Check if most non-empty tokens are single characters or spaces/punctuation
             const nonEmpty = tokens.filter(t => t.trim().length > 0);
             if (nonEmpty.length < 2) return seq;
-            const singleCharCount = nonEmpty.filter(t => t.trim().length === 1).length;
-            if (singleCharCount / nonEmpty.length >= 0.65) {
+            const singleCharCount = nonEmpty.filter(t => t.trim().length <= 2).length;
+            if (singleCharCount / nonEmpty.length >= 0.6) {
                 return tokens.join("");
             }
             return seq;
