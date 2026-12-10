@@ -4365,12 +4365,12 @@ function downloadEmbeddedWordTemplate() {
 
     function ensureVisualConsistency(qHtml, isSolutionMode, qObj) {
         if (!qHtml || typeof qHtml !== "string") return qHtml;
-        // Dọn sạch dấu ngoặc rác '}]' nếu đề cũ bị cắt thẻ DIAGRAM, và đưa thẻ [DIAGRAM:...] đầy đủ về cuối câu
+        // Chỉ tách các thẻ [DIAGRAM:...] hợp lệ đưa về cuối câu; TUYỆT ĐỐI không xóa dấu '}]' của công thức toán học (như [\overrightarrow{u}, \overrightarrow{v}])
         let extractedDiagTags = [];
         let cleanedInput = replaceDiagramTagsBalanced(qHtml, function(fullTag) {
             extractedDiagTags.push(fullTag);
             return " ";
-        }).replace(/\s*\}\]\s*/g, " ").replace(/\s{2,}/g, " ").trim();
+        }).replace(/\[DIAGRAM:\{[^\]]*$/g, " ").replace(/\s{2,}/g, " ").trim();
         if (extractedDiagTags.length > 0) {
             cleanedInput = cleanedInput + " " + extractedDiagTags.join("");
         }
@@ -4504,6 +4504,10 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/\\{1,2}right\\{1,2}\}/g, "\uE002");
         s = s.replace(/\\{1,2}\{/g, "\uE001");
         s = s.replace(/\\{1,2}\}/g, "\uE002");
+        // Bảo vệ ngoặc nhọn tập hợp khi viết \setminus {1}, ℝ \ {1} hoặc khi hàm chuẩn hóa chạy lại vòng 2 trên HTML đã có {<span ...>}
+        s = s.replace(/(\\{1,2}setminus\s*)\{([^{}]+)\}/g, "$1\uE001$2\uE002");
+        s = s.replace(/([ℝℕℤℚ]\s*\\\s*)\{([^{}]+)\}/g, "$1\uE001$2\uE002");
+        s = s.replace(/((?:=|∈|∉|⊂|⊆|∪|∩|\\)\s*)\{((?:<span\b[^>]*>[\s\S]*?<\/span>|[^<>{}])+)\}/g, "$1\uE001$2\uE002");
 
         s = s.replace(/(?:<span[^>]*>)?\s*≤\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≤");
         s = s.replace(/(?:<span[^>]*>)?\s*≥\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≥");
@@ -4757,6 +4761,14 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/\^\s*°/g, "°");
         s = s.replace(/(?<=<\/span>)\s*[·•●∙]\s*(?=<span)/g, '<span class="mt-dot">.</span>');
 
+        // Tự động phục hồi ngoặc nhọn { } cho tập hiệu bị mất ngoặc ở dữ liệu cũ (ví dụ: ℝ \ 1 -> ℝ \ {1})
+        s = s.replace(/([ℝℕℤℚ]\s*\\\s*)(?!\uE001|\{)((?:(?:<span class="mt-(?:num|var|sym|frac|sqrt|eq)">[\s\S]*?<\/span>|[+-]?\d+(?:[.,]\d+)?|[a-zA-Z])(?:\s*[;,]\s*)?)+)/g, function(full, prefix, body) {
+            const trimmed = body.trim().replace(/[.,;]+$/, "");
+            const trailing = body.slice(body.lastIndexOf(trimmed) + trimmed.length);
+            if (!trimmed) return full;
+            return `${prefix}\uE001${trimmed}\uE002${trailing}`;
+        });
+
         // Khôi phục dấu ngoặc nhọn tập hợp { } và các khối hình ảnh / SVG đã bảo vệ
         s = s.replace(/\uE001/g, "{").replace(/\uE002/g, "}");
         if (mediaBlocks.length > 0) {
@@ -4770,7 +4782,7 @@ function downloadEmbeddedWordTemplate() {
     function convertTextOnlyMathType(rawStr) {
         if (!rawStr || typeof rawStr !== "string") return rawStr;
         // Strip any accidental [DIAGRAM:...] tag inside options or tf statements so tables/images NEVER appear inside sub-statements
-        const stripped = replaceDiagramTagsBalanced(rawStr, () => "").replace(/\s*\}\]\s*/g, " ").trim();
+        const stripped = replaceDiagramTagsBalanced(rawStr, () => "").replace(/\[DIAGRAM:\{[^\]]*$/g, "").trim();
         return convertLatexToMathTypeFormat(stripped, true);
     }
 
@@ -4831,6 +4843,10 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
      + [NB] Nhận biết (CHỈ 1 BƯỚC): Nhìn trực tiếp đồ thị, bảng biến thiên, bảng số liệu hoặc áp dụng thẳng 1 công thức cơ bản là ra ngay kết quả (ví dụ: đọc tọa độ điểm cực đại/cực tiểu, đọc đường tiệm cận đứng/ngang, xác định khoảng đồng biến/nghịch biến trên đồ thị/BBT, nhận dạng dáng đồ thị). TUYỆT ĐỐI CẤM đưa bài toán thực tế nhiều bước (lập hàm tối ưu diện tích, thể tích, doanh thu, lợi nhuận, cắt bìa gấp hộp, rào vườn...) vào mức [NB]!
      + [TH] Thông hiểu (ĐÚNG 2 BƯỚC): Thực hiện 2 bước biến đổi và suy luận cơ bản để ra kết quả (ví dụ: tính đạo hàm y' rồi tìm điểm cực trị / xét chiều biến thiên; tính giới hạn hoặc đối chiếu hệ số tìm tiệm cận; tìm GTLN/GTNN hàm số đơn giản trên đoạn cho trước).
      + [VD] Vận dụng (TỪ 3 BƯỚC TRỞ LÊN): Bài toán tổng hợp hoặc bài toán thực tế phải trải qua ít nhất 3 bước (Bước 1: Đặt ẩn và điều kiện thực tế; Bước 2: Thiết lập hàm số/mô hình toán học; Bước 3: Tính đạo hàm, lập bảng biến thiên/tìm cực trị và đối chiếu kết luận). Mọi bài toán tối ưu thực tế (rào vườn, cắt bìa, bể nước, doanh thu, lợi nhuận, vận tốc...) BẮT BUỘC xếp vào mức [VD] (hoặc tối thiểu [TH] nếu đã cho sẵn hàm số).
+   - RÀNG BUỘC CỨNG ĐÚNG MỨC ĐỘ & THỨ TỰ TỪ DỄ ĐẾN KHÓ:
+     + TUYỆT ĐỐI KHÔNG tự ý sinh câu [VD] (như bài toán thực tế phải đặt ẩn/lập hàm, bài tham số m, bài ≥ 3 bước) cho ô giáo viên đặt là [NB] hoặc [TH]; và TUYỆT ĐỐI KHÔNG sinh câu [NB] 1 bước cho ô giáo viên đặt là [VD].
+     + Nếu giáo viên chọn ô [NB] ở bài có yếu tố thực tế (như Bài 5), CHỈ ra câu nhận biết 1 bước (ví dụ: đọc GTLN/GTNN trên đồ thị hoặc nhận diện hàm mục tiêu/miền xác định), KHÔNG được ra bài toán tối ưu 3–4 bước.
+     + TRONG TỪNG DẠNG CÂU HỎI (Trắc nghiệm 4 PA, Đúng/Sai, Trả lời ngắn, Tự luận), BẮT BUỘC sắp xếp câu hỏi theo thứ tự TỪ DỄ ĐẾN KHÓ: tất cả các câu [NB] đứng đầu, tiếp theo là các câu [TH], cuối cùng là các câu [VD]/[VDC].
    - Các câu hỏi trong cùng đề KHÔNG được dùng trùng một hình vẽ hoặc trùng một hàm số.
 2. TUÂN THỦ CHƯƠNG TRÌNH GDPT 2018 – SÁCH KẾT NỐI TRI THỨC (TOÁN 12):
    - KHÔNG có hàm trùng phương (y = ax^4 + bx^2 + c). Khảo sát hàm số chỉ dùng hàm bậc ba, hàm phân thức bậc nhất/bậc nhất hoặc bậc hai/bậc nhất (tiệm cận xiên).
@@ -5189,25 +5205,42 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
         const extraNote = collectCombinedTeacherNotes();
         const usedChapters = new Set();
         let sumMcq = 0, sumTf = 0, sumShort = 0;
-        const matrixLines = aiObj.matrix.map((r, idx) => {
+        const mcqByLvl = { NB: 0, TH: 0, VD: 0 };
+        const shortByLvl = { NB: 0, TH: 0, VD: 0 };
+        const typeOrderMap = { mcq: 1, tf: 2, short: 3, essay: 4 };
+        const lvlOrderMap = { NB: 1, TH: 2, VD: 3, VDC: 4 };
+        const orderedMatrix = [...(aiObj.matrix || [])].sort((a, b) => {
+            const dt = (typeOrderMap[a.type] || 9) - (typeOrderMap[b.type] || 9);
+            if (dt !== 0) return dt;
+            return (lvlOrderMap[String(a.level || "").toUpperCase()] || 2) - (lvlOrderMap[String(b.level || "").toUpperCase()] || 2);
+        });
+        const matrixLines = orderedMatrix.map((r, idx) => {
             if (r.chapterId) usedChapters.add(r.chapterId);
             const c = Math.max(0, parseInt(r.count, 10) || 0);
-            if (r.type === "mcq") sumMcq += c;
-            else if (r.type === "tf") sumTf += c;
-            else if (r.type === "short") sumShort += c;
+            const lvlKey = String(r.level || "").toUpperCase();
+            if (r.type === "mcq") {
+                sumMcq += c;
+                if (mcqByLvl[lvlKey] !== undefined) mcqByLvl[lvlKey] += c;
+            } else if (r.type === "tf") {
+                sumTf += c;
+            } else if (r.type === "short") {
+                sumShort += c;
+                if (shortByLvl[lvlKey] !== undefined) shortByLvl[lvlKey] += c;
+            }
             const typeLabel = r.type === "mcq" ? "Trắc nghiệm 4 PA (type='mcq')" : (r.type === "tf" ? "Đúng/Sai 4 ý a,b,c,d (type='tf')" : "Trả lời ngắn (type='short')");
-            const lvlLabel = r.level ? `[${r.level}]` : "[Phân hóa NB-TH-VD]";
-            return `  ${idx + 1}. ${r.lessonTitle} | Dạng: ${typeLabel} | Mức độ: ${lvlLabel} | Số câu bắt buộc: ${c}`;
+            const lvlLabel = r.level ? `[${r.level}]` : "[Phân hóa a-NB, b-TH, c-TH/VD, d-VD]";
+            const stepHint = lvlKey === "NB" ? " (CHỈ 1 bước nhìn hình/công thức ra ngay)" : (lvlKey === "TH" ? " (ĐÚNG 2 bước biến đổi cơ bản)" : (lvlKey === "VD" ? " (Từ 3 bước trở lên / mô hình hóa thực tế)" : ""));
+            return `  ${idx + 1}. ${r.lessonTitle} | Dạng: ${typeLabel} | Mức độ BẮT BUỘC: ${lvlLabel}${stepHint} | Số câu bắt buộc: ${c}`;
         }).join("\n");
         const sumTotalAll = sumMcq + sumTf + sumShort;
         const quotaLockBlock = `
---- QUY TẮC KHÓA CỨNG SỐ LƯỢNG CÂU HỎI (BẮT BUỘC TUYỆT ĐỐI – KHÔNG ĐƯỢC THIẾU HOẶC DƯ) ---
-- Tổng số câu hỏi BẮT BUỘC phải xuất ra trong mảng JSON đúng bằng: ${sumTotalAll} câu, gồm CHÍNH XÁC:
-  + ${sumMcq} câu Trắc nghiệm 4 phương án ("type": "mcq")
-  + ${sumTf} câu Đúng/Sai 4 mệnh đề a,b,c,d ("type": "tf")
-  + ${sumShort} câu Trả lời ngắn ("type": "short")
-- TUYỆT ĐỐI KHÔNG được tự ý giảm bớt số câu ở bất kỳ phần nào (ví dụ: nếu yêu cầu ${sumShort} câu trả lời ngắn thì phải sinh đủ đúng ${sumShort} câu trả lời ngắn, KHÔNG được sinh thiếu).
-- Trước khi trả kết quả, hãy tự đếm lại tổng số phần tử theo từng "type" để bảo đảm khớp 100% ma trận.`;
+--- QUY TẮC KHÓA CỨNG SỐ LƯỢNG, MỨC ĐỘ (NB – TH – VD) & THỨ TỰ TỪ DỄ ĐẾN KHÓ (VI PHẠM SẼ BỊ LOẠI) ---
+- Tổng số câu hỏi BẮT BUỘC xuất ra trong mảng JSON đúng bằng: ${sumTotalAll} câu, sắp xếp TỪ DỄ ĐẾN KHÓ trong từng phần:
+  + Phần I – Trắc nghiệm 4 PA ("type": "mcq"): ĐÚNG ${sumMcq} câu, gồm CHÍNH XÁC ${mcqByLvl.NB} câu [NB] đứng đầu -> ${mcqByLvl.TH} câu [TH] ở giữa -> ${mcqByLvl.VD} câu [VD] ở cuối.
+  + Phần II – Đúng/Sai ("type": "tf"): ĐÚNG ${sumTf} câu, sắp xếp từ dễ đến khó (trong từng câu, 4 ý a, b, c, d cũng tăng dần độ khó).
+  + Phần III – Trả lời ngắn ("type": "short"): ĐÚNG ${sumShort} câu, gồm CHÍNH XÁC ${shortByLvl.NB} câu [NB] đứng đầu -> ${shortByLvl.TH} câu [TH] ở giữa -> ${shortByLvl.VD} câu [VD] ở cuối.
+- TUYỆT ĐỐI CẤM tự ý sinh câu hỏi sai mức độ giáo viên đã đặt (ví dụ: không sinh bài thực tế nhiều bước cho ô [NB]; không sinh câu nhận diện 1 bước cho ô [VD]).
+- Trước khi trả JSON, phải tự kiểm đếm lại từng nhóm (type, level) khớp 100% bảng trên và đúng thứ tự NB -> TH -> VD.`;
 
         const LESSON_REALWORLD_MODEL_MAP = {
             // Chương 1: Ứng dụng đạo hàm
@@ -5556,7 +5589,8 @@ Cấu trúc phần tử:
         return { targetMcq, targetTf, targetShort, targetEssay };
     }
 
-    function buildKnttCompliantBackupQuestion(qType, grade, chapterId, lessonId, indexNum) {
+    function buildKnttCompliantBackupQuestion(qType, grade, chapterId, lessonId, indexNum, requiredLevel) {
+        const reqLvl = String(requiredLevel || "").toUpperCase();
         const g = grade || "12";
         const ch = chapterId || "T12_C1";
         const ls = lessonId || "T12_C1_B1";
@@ -5656,10 +5690,54 @@ Cấu trúc phần tử:
                     solution: "Cỡ mẫu $n = 40$. $Q_1 = 6 + \\frac{10 - 4}{8}\\cdot 1 = 6,75$; $Q_3 = 8 + \\frac{30 - 26}{10}\\cdot 1 = 8,4$. Khoảng tứ phân vị $\\Delta_Q = 8,4 - 6,75 = 1,65$."
                 }
             ];
-            const picked = shortRealWorldBank[(indexNum - 1) % shortRealWorldBank.length];
+            const shortNbBank = [
+                {
+                    chapterId: "T12_C1", lessonId: "T12_C1_B3", level: "NB",
+                    q: "Đồ thị hàm số $y = \frac{3x - 2}{x - 1}$ có đường tiệm cận ngang là đường thẳng $y = a$. Giá trị của $a$ bằng bao nhiêu?",
+                    answer: "3",
+                    solution: "Tiệm cận ngang của đồ thị hàm số $y = \frac{3x - 2}{x - 1}$ là $y = 3$, suy ra $a = 3$."
+                },
+                {
+                    chapterId: "T12_C2", lessonId: "T12_C2_B7", level: "NB",
+                    q: "Trong không gian $Oxyz$, cho vectơ $\overrightarrow{u} = 2\overrightarrow{i} - 3\overrightarrow{j} + 5\overrightarrow{k}$ có tọa độ $(a; b; c)$. Tổng $a + b + c$ bằng bao nhiêu?",
+                    answer: "4",
+                    solution: "Ta có $\overrightarrow{u} = (2; -3; 5)$ nên $a + b + c = 2 - 3 + 5 = 4$."
+                },
+                {
+                    chapterId: "T12_C3", lessonId: "T12_C3_B9", level: "NB",
+                    q: "Cho mẫu số liệu ghép nhóm có nhóm đầu tiên là $[10; 20)$ và nhóm cuối cùng là $[50; 60]$ (tần số đều dương). Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm trên bằng bao nhiêu?",
+                    answer: "50",
+                    solution: "Khoảng biến thiên là $R = 60 - 10 = 50$."
+                }
+            ];
+            const shortThBank = [
+                {
+                    chapterId: "T12_C1", lessonId: "T12_C1_B2", level: "TH",
+                    q: "Tìm giá trị lớn nhất của hàm số $y = -x^2 + 6x - 4$ trên đoạn $[0; 4]$.",
+                    answer: "5",
+                    solution: "Đạo hàm $y' = -2x + 6 = 0 \Leftrightarrow x = 3 \in [0; 4]$. So sánh $y(0) = -4, y(3) = 5, y(4) = 4$ suy ra GTLN bằng $5$."
+                },
+                {
+                    chapterId: "T12_C2", lessonId: "T12_C2_B8", level: "TH",
+                    q: "Trong không gian $Oxyz$, cho hai điểm $A(1; 2; 3)$ và $B(3; 0; 1)$. Độ dài đoạn thẳng $AB$ bằng $\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?",
+                    answer: "12",
+                    solution: "$\overrightarrow{AB} = (2; -2; -2) \Rightarrow AB = \sqrt{2^2 + (-2)^2 + (-2)^2} = \sqrt{12}$. Vậy $a = 12$."
+                },
+                {
+                    chapterId: "T12_C1", lessonId: "T12_C1_B1", level: "TH",
+                    q: "Tìm giá trị cực đại của hàm số $y = x^3 - 3x + 5$.",
+                    answer: "7",
+                    solution: "Đạo hàm $y' = 3x^2 - 3 = 0 \Leftrightarrow x = \pm 1$. Hàm số đạt cực đại tại $x = -1$ với $y_{\text{CĐ}} = y(-1) = 7$."
+                }
+            ];
+            let pool = shortRealWorldBank;
+            let finalLvl = "VD";
+            if (reqLvl === "NB") { pool = shortNbBank; finalLvl = "NB"; }
+            else if (reqLvl === "TH") { pool = shortThBank; finalLvl = "TH"; }
+            const picked = pool[(indexNum - 1) % pool.length];
             return applyMathTypeConversionToQuestion({
                 id, grade: g, chapterId: picked.chapterId, lessonId: picked.lessonId,
-                type: "short", level: "VD", points: 0.5,
+                type: "short", level: picked.level || finalLvl, points: 0.5,
                 q: picked.q, answer: picked.answer, solution: picked.solution
             });
         }
@@ -5708,9 +5786,30 @@ Cấu trúc phần tử:
                 solution: "Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 90 - 30 = 60$."
             }
         ];
-        const picked = mcqTemplates[(indexNum - 1) % mcqTemplates.length];
+        const mcqVdTemplates = [
+            {
+                level: "VD",
+                q: "Có bao nhiêu giá trị nguyên của tham số $m \in [-5; 5]$ để hàm số $y = \frac{1}{3}x^3 - mx^2 + (m + 2)x + 1$ đồng biến trên $\mathbb{R}$?",
+                options: ["$4$", "$3$", "$5$", "$2$"],
+                answer: 0,
+                solution: "Ta có $y' = x^2 - 2mx + m + 2 \ge 0, \forall x \in \mathbb{R} \Leftrightarrow \Delta' = m^2 - m - 2 \le 0 \Leftrightarrow -1 \le m \le 2$. Có $4$ giá trị nguyên $m \in \{-1; 0; 1; 2\}$."
+            },
+            {
+                level: "VD",
+                q: "Người ta dùng $40\text{ m}$ lưới thép để rào ba cạnh của một mảnh vườn hình chữ nhật sát một bức tường thẳng có sẵn (bức tường làm cạnh thứ tư). Diện tích lớn nhất của mảnh vườn rào được là:[DIAGRAM:{"diagramType":"realworld","scene":"fence_wall"}]",
+                options: ["$200\text{ m}^2$", "$100\text{ m}^2$", "$400\text{ m}^2$", "$150\text{ m}^2$"],
+                answer: 0,
+                solution: "Gọi chiều rộng là $x$ ($0 < x < 20$), chiều dài song song tường là $40 - 2x$. Diện tích $S(x) = x(40 - 2x) = -2x^2 + 40x$. Đạo hàm $S'(x) = -4x + 40 = 0 \Leftrightarrow x = 10$. Vậy $S_{\max} = S(10) = 200\text{ m}^2$."
+            }
+        ];
+        let mcqPool = mcqTemplates;
+        if (reqLvl === "NB") mcqPool = mcqTemplates.filter(t => t.level === "NB");
+        else if (reqLvl === "TH") mcqPool = mcqTemplates.filter(t => t.level === "TH");
+        else if (reqLvl === "VD") mcqPool = mcqVdTemplates;
+        if (mcqPool.length === 0) mcqPool = mcqTemplates;
+        const picked = mcqPool[(indexNum - 1) % mcqPool.length];
         return applyMathTypeConversionToQuestion({
-            id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: picked.level || "NB", points: 0.25,
+            id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: reqLvl || picked.level || "NB", points: 0.25,
             q: picked.q, options: picked.options, answer: picked.answer, solution: picked.solution
         });
     }
@@ -5943,23 +6042,126 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
                 const criticOut = runTwoRoundExpertCritic(convertedQuestions);
                 let finalQuestions = criticOut.verified.length > 0 ? criticOut.verified : convertedQuestions;
 
-                // Khóa cứng hậu kiểm: đảm bảo số lượng từng dạng TN / ĐS / TLN sau phản biện luôn khớp 100% ma trận thầy chọn
+                // Khóa cứng hậu kiểm: đảm bảo ĐÚNG 100% số lượng TỪNG DẠNG & TỪNG MỨC ĐỘ (NB – TH – VD) theo ma trận giáo viên đặt
                 if (totalTarget > 0) {
-                    const fMcq = finalQuestions.filter(x => x.type === "mcq").slice(0, targets.targetMcq);
-                    const fTf = finalQuestions.filter(x => x.type === "tf").slice(0, targets.targetTf);
-                    const fShort = finalQuestions.filter(x => x.type === "short").slice(0, targets.targetShort);
-                    const fEssay = targets.targetEssay > 0 ? finalQuestions.filter(x => x.type === "essay").slice(0, targets.targetEssay) : [];
+                    const levelQuotas = extractMatrixLevelQuotas(aiObj);
+                    const hasExplicitMatrixSlots = levelQuotas.slots.length > 0;
 
-                    while (fMcq.length < targets.targetMcq) {
-                        fMcq.push(applyMathTypeConversionToQuestion(buildKnttCompliantBackupQuestion("mcq", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, fMcq.length + 21 + exIdx * 10)));
+                    if (hasExplicitMatrixSlots) {
+                        const usedIndices = new Set();
+                        const matchedBySlot = [];
+                        const missingSlots = [];
+
+                        levelQuotas.slots.forEach(slot => {
+                            const foundIdx = finalQuestions.findIndex((cand, ci) =>
+                                !usedIndices.has(ci) &&
+                                cand.type === slot.type &&
+                                (slot.type === "tf" || String(cand.level || "").toUpperCase() === slot.level)
+                            );
+                            if (foundIdx !== -1) {
+                                usedIndices.add(foundIdx);
+                                matchedBySlot.push({ ...finalQuestions[foundIdx], lessonId: finalQuestions[foundIdx].lessonId || slot.lessonId });
+                            } else {
+                                missingSlots.push(slot);
+                            }
+                        });
+
+                        // Nếu có ô bị AI sinh lệch mức độ (VD thay vì NB, hoặc thiếu câu đúng mức độ) -> gọi AI sửa đúng các ô thiếu đó 1 lượt!
+                        if (missingSlots.length > 0 && missingSlots.length <= 12) {
+                            try {
+                                updateAiProgressUI(Math.min(92, endPct - 4), `🛡️ Đang hiệu chỉnh ${missingSlots.length} câu chưa khớp mức độ NB–TH–VD (Đề ${exIdx + 1}/${examCount})...`, "Hội đồng phản biện phát hiện câu lệch mức độ giáo viên đặt và đang yêu cầu AI sinh lại chính xác.");
+                                const repairLines = missingSlots.map((sl, si) => {
+                                    const stepRule = sl.level === "NB"
+                                        ? "BẮT BUỘC mức [NB] Nhận biết (CHỈ 1 bước nhìn đồ thị/BBT/công thức ra ngay, CẤM bài toán thực tế nhiều bước)"
+                                        : (sl.level === "TH"
+                                            ? "BẮT BUỘC mức [TH] Thông hiểu (ĐÚNG 2 bước biến đổi cơ bản)"
+                                            : (sl.level === "VD" ? "BẮT BUỘC mức [VD] Vận dụng (từ 3 bước trở lên / mô hình hóa thực tế hoặc tham số)" : "Đúng/Sai 4 ý a,b,c,d tăng dần độ khó"));
+                                    return `  ${si + 1}. Bài: ${sl.lessonTitle || "Toán " + aiObj.grade} | type="${sl.type}" | level="${sl.level}" | ${stepRule}`;
+                                }).join("\n");
+                                const repairPrompt = `${AI_STRICT_PROMPT_RULES}
+
+--- LỆNH BỔ SUNG / THAY THẾ CÁC CÂU BỊ LỆCH MỨC ĐỘ (KHỚP 100% MA TRẬN GIÁO VIÊN) ---
+Hãy sinh CHÍNH XÁC ${missingSlots.length} câu hỏi Toán ${aiObj.grade} tương ứng đúng từng vị trí sau (KHÔNG được sai mức độ NB/TH/VD, KHÔNG trùng câu đã có):
+${repairLines}`;
+                                const repairedRaw = await callGeminiToGenerateQuestions(repairPrompt, apiKey);
+                                const repairedNorm = (Array.isArray(repairedRaw) ? repairedRaw : [])
+                                    .filter(q => q && q.q)
+                                    .map((q, rIdx) => applyMathTypeConversionToQuestion({
+                                        id: `${aiObj.id}_REP_${rIdx + 1}`,
+                                        grade: aiObj.grade,
+                                        chapterId: aiObj.chapterId,
+                                        lessonId: missingSlots[rIdx]?.lessonId || aiObj.matrix?.[0]?.lessonId || "",
+                                        type: q.type || missingSlots[rIdx]?.type || "mcq",
+                                        level: q.level || missingSlots[rIdx]?.level || "",
+                                        points: Number(q.points) > 0 ? Number(q.points) : (q.type === "tf" ? 1.0 : (q.type === "short" ? 0.5 : 0.25)),
+                                        q: cleanRedundantTextAroundDiagrams(q.q || ""),
+                                        options: Array.isArray(q.options) ? [...q.options] : undefined,
+                                        answer: q.answer !== undefined ? q.answer : (q.type === "mcq" ? 0 : ""),
+                                        statements: Array.isArray(q.statements) ? q.statements.map(st => ({ ...st })) : undefined,
+                                        solution: q.solution || ""
+                                    }));
+                                const repairedChecked = runTwoRoundExpertCritic(repairedNorm).verified;
+                                const repUsed = new Set();
+                                const stillMissing = [];
+                                missingSlots.forEach(sl => {
+                                    const rMatchIdx = repairedChecked.findIndex((rc, ri) =>
+                                        !repUsed.has(ri) &&
+                                        rc.type === sl.type &&
+                                        (sl.type === "tf" || String(rc.level || "").toUpperCase() === sl.level)
+                                    );
+                                    if (rMatchIdx !== -1) {
+                                        repUsed.add(rMatchIdx);
+                                        matchedBySlot.push({ ...repairedChecked[rMatchIdx], lessonId: sl.lessonId || repairedChecked[rMatchIdx].lessonId });
+                                    } else {
+                                        stillMissing.push(sl);
+                                    }
+                                });
+                                stillMissing.forEach((sl, smIdx) => {
+                                    matchedBySlot.push(applyMathTypeConversionToQuestion(
+                                        buildKnttCompliantBackupQuestion(sl.type, aiObj.grade, sl.chapterId || aiObj.chapterId, sl.lessonId, smIdx + 31 + exIdx * 10, sl.level)
+                                    ));
+                                });
+                            } catch (repErr) {
+                                missingSlots.forEach((sl, smIdx) => {
+                                    matchedBySlot.push(applyMathTypeConversionToQuestion(
+                                        buildKnttCompliantBackupQuestion(sl.type, aiObj.grade, sl.chapterId || aiObj.chapterId, sl.lessonId, smIdx + 31 + exIdx * 10, sl.level)
+                                    ));
+                                });
+                            }
+                        } else if (missingSlots.length > 0) {
+                            missingSlots.forEach((sl, smIdx) => {
+                                matchedBySlot.push(applyMathTypeConversionToQuestion(
+                                    buildKnttCompliantBackupQuestion(sl.type, aiObj.grade, sl.chapterId || aiObj.chapterId, sl.lessonId, smIdx + 31 + exIdx * 10, sl.level)
+                                ));
+                            });
+                        }
+
+                        finalQuestions = sortQuestionsEasyToHardBySection(matchedBySlot, false).map((item, qIdx) => ({
+                            ...item,
+                            id: `${aiObj.id}_Q${qIdx + 1}`
+                        }));
+                    } else {
+                        const fMcq = finalQuestions.filter(x => x.type === "mcq").slice(0, targets.targetMcq);
+                        const fTf = finalQuestions.filter(x => x.type === "tf").slice(0, targets.targetTf);
+                        const fShort = finalQuestions.filter(x => x.type === "short").slice(0, targets.targetShort);
+                        const fEssay = targets.targetEssay > 0 ? finalQuestions.filter(x => x.type === "essay").slice(0, targets.targetEssay) : [];
+
+                        while (fMcq.length < targets.targetMcq) {
+                            fMcq.push(applyMathTypeConversionToQuestion(buildKnttCompliantBackupQuestion("mcq", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, fMcq.length + 21 + exIdx * 10, "NB")));
+                        }
+                        while (fTf.length < targets.targetTf) {
+                            fTf.push(applyMathTypeConversionToQuestion(buildKnttCompliantBackupQuestion("tf", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, fTf.length + 21 + exIdx * 10, "")));
+                        }
+                        while (fShort.length < targets.targetShort) {
+                            fShort.push(applyMathTypeConversionToQuestion(buildKnttCompliantBackupQuestion("short", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, fShort.length + 21 + exIdx * 10, "VD")));
+                        }
+                        finalQuestions = sortQuestionsEasyToHardBySection([...fMcq, ...fTf, ...fShort, ...fEssay], false).map((item, qIdx) => ({
+                            ...item,
+                            id: `${aiObj.id}_Q${qIdx + 1}`
+                        }));
                     }
-                    while (fTf.length < targets.targetTf) {
-                        fTf.push(applyMathTypeConversionToQuestion(buildKnttCompliantBackupQuestion("tf", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, fTf.length + 21 + exIdx * 10)));
-                    }
-                    while (fShort.length < targets.targetShort) {
-                        fShort.push(applyMathTypeConversionToQuestion(buildKnttCompliantBackupQuestion("short", aiObj.grade, aiObj.chapterId, aiObj.matrix?.[0]?.lessonId, fShort.length + 21 + exIdx * 10)));
-                    }
-                    finalQuestions = [...fMcq, ...fTf, ...fShort, ...fEssay].map((item, qIdx) => ({
+                } else {
+                    finalQuestions = sortQuestionsEasyToHardBySection(finalQuestions, false).map((item, qIdx) => ({
                         ...item,
                         id: `${aiObj.id}_Q${qIdx + 1}`
                     }));
@@ -5967,7 +6169,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 
                 // Tầng 1: Đảm bảo 100% câu hỏi có hình minh họa/đồ thị/bảng SVG hoặc đồ họa chuẩn trước khi xét dự phòng Nano Banana 2
                 finalQuestions = finalQuestions.map(item => {
-                    if (item && typeof item.q === "string" && !/<svg|<img|<table/i.test(item.q)) {
+                    if (item && typeof item.q === "string" && !/<svg\b|<img\b|<table\b/i.test(item.q)) {
                         const hasVisualCue = /(hình vẽ|đồ thị|bảng biến thiên|bảng tần số|hình chóp|lăng trụ|hình nón|hình trụ|hình cầu|tứ diện|tam giác|hình chữ nhật|hình vuông|đường tròn|parabol|tiệm cận|bể|hộp|rào|cầu|quỹ đạo|flycam|drone|đèn chùm)/i.test(item.q);
                         if (hasVisualCue) {
                             return { ...item, q: ensureVisualConsistency(item.q, false, item) };
@@ -5980,7 +6182,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
                 if (useNanoBanana) {
                     const nanoTargets = finalQuestions.filter(item => {
                         if (!item || typeof item.q !== "string") return false;
-                        if (/<svg|<img/i.test(item.q)) return false;
+                        if (/<svg\b|<img\b/i.test(item.q)) return false;
                         const plain = item.q.replace(/<[^>]+>/g, " ");
                         const isRealWorldOpt = /bể chứa|bể nước|dệt vải|vải lụa|tấm bìa|hộp không nắp|hộp quà|đèn chùm|hàng rào|rào|khu đất|tường|xe máy điện|ô tô|du lịch|tour|doanh thu|sản xuất|linh kiện|chi phí|lợi nhuận|thùng|bể bơi|thực tế/i.test(plain);
                         return isRealWorldOpt;
@@ -5992,7 +6194,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
                             const targetQ = nanoTargets[i];
                             const plainQ = String(targetQ.q || "").replace(/<[^>]+>/g, " ").trim();
                             const dataUrl = await generateNanoBananaIllustrationDataUrl(plainQ, apiKey, imgModelsCache);
-                            if (dataUrl && !/<svg|<img/i.test(targetQ.q)) {
+                            if (dataUrl && !/<svg\b|<img\b/i.test(targetQ.q)) {
                                 const nbImgHtml = `<img src="${dataUrl}" alt="Hình minh họa thực tế dự phòng (Nano Banana 2)" style="display:block;max-width:100%;width:440px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,0.08);">`;
                                 targetQ.q += nbImgHtml;
                             }
@@ -6538,31 +6740,124 @@ ${existingStems}
 
         return { approved, rejected };
     }
-// Tự động đếm số bước suy luận từ lời giải & cấu trúc bài toán để gán đúng nhãn NB (1 bước) / TH (2 bước) / VD (>= 3 bước)
+    // Chuẩn hóa xếp hạng độ khó nhận thức từ Dễ -> Khó: NB (1) -> TH (2) -> VD (3) -> VDC (4)
+    function getCognitiveLevelRank(qObj) {
+        if (!qObj) return 2;
+        const lvl = String(qObj.level || "").toUpperCase().trim();
+        if (lvl === "NB") return 1;
+        if (lvl === "TH") return 2;
+        if (lvl === "VD") return 3;
+        if (lvl === "VDC") return 4;
+        if (qObj.type === "tf") {
+            const plainQ = String(qObj.q || "").replace(/<[^>]+>/g, " ");
+            const isRealWorld = /(thực tế|flycam|drone|bể nước|doanh thu|lợi nhuận|vận tốc|tối ưu|rào|tấm bìa|đèn chùm|mặt cầu)/i.test(plainQ);
+            const hasParam = /tham số|\bm\b/i.test(plainQ);
+            if (isRealWorld || hasParam) return 3;
+            if (/<img|<table|<svg/i.test(String(qObj.q || ""))) return 1.5;
+            return 2;
+        }
+        return 2;
+    }
+
+    // Sắp xếp BẮT BUỘC từ Dễ đến Khó (NB -> TH -> VD -> VDC) bên trong từng dạng câu hỏi (Phần I -> II -> III -> IV)
+    function sortQuestionsEasyToHardBySection(qList, shuffleWithinLevel) {
+        if (!Array.isArray(qList) || qList.length === 0) return [];
+        const sectionOrder = ["mcq", "tf", "short", "essay"];
+        const result = [];
+        sectionOrder.forEach(secType => {
+            const secItems = qList.filter(q => q && q.type === secType);
+            if (secItems.length === 0) return;
+            if (shuffleWithinLevel) {
+                const buckets = new Map();
+                secItems.forEach(item => {
+                    const r = getCognitiveLevelRank(item);
+                    if (!buckets.has(r)) buckets.set(r, []);
+                    buckets.get(r).push(item);
+                });
+                const sortedRanks = Array.from(buckets.keys()).sort((a, b) => a - b);
+                sortedRanks.forEach(r => {
+                    const grp = buckets.get(r);
+                    result.push(...(secType === "essay" ? grp : shuffleArray(grp)));
+                });
+            } else {
+                const indexed = secItems.map((item, idx) => ({ item, idx, rank: getCognitiveLevelRank(item) }));
+                indexed.sort((a, b) => (a.rank - b.rank) || (a.idx - b.idx));
+                result.push(...indexed.map(x => x.item));
+            }
+        });
+        return result;
+    }
+
+    // Trích xuất chính xác định mức số câu theo từng cặp (type, level) từ ma trận giáo viên đặt
+    function extractMatrixLevelQuotas(aiObj) {
+        const quotas = {
+            mcq: { NB: 0, TH: 0, VD: 0 },
+            short: { NB: 0, TH: 0, VD: 0 },
+            essay: { NB: 0, TH: 0, VD: 0 },
+            tf: 0,
+            slots: []
+        };
+        (aiObj?.matrix || []).forEach(r => {
+            const c = Math.max(0, parseInt(r.count, 10) || 0);
+            if (c <= 0) return;
+            const t = r.type || "mcq";
+            const lvl = String(r.level || (t === "tf" ? "" : "NB")).toUpperCase();
+            if (t === "tf") {
+                quotas.tf += c;
+                for (let k = 0; k < c; k++) quotas.slots.push({ type: "tf", level: "", lessonId: r.lessonId || "", lessonTitle: r.lessonTitle || "", chapterId: r.chapterId || "" });
+            } else if (quotas[t]) {
+                const normLvl = (lvl === "NB" || lvl === "TH" || lvl === "VD") ? lvl : "TH";
+                quotas[t][normLvl] += c;
+                for (let k = 0; k < c; k++) quotas.slots.push({ type: t, level: normLvl, lessonId: r.lessonId || "", lessonTitle: r.lessonTitle || "", chapterId: r.chapterId || "" });
+            }
+        });
+        return quotas;
+    }
+
+    // Tự động đếm số bước biến đổi toán học thực sự từ giả thuyết & lời giải để kiểm định mức độ NB (1 bước) / TH (2 bước) / VD (>= 3 bước)
     function inferCognitiveLevelFromSolution(qObj) {
         if (!qObj || qObj.type === "tf") return qObj?.level || "";
-        const plainQ = String(qObj.q || "").replace(/<[^>]+>/g, " ").trim();
-        const plainSol = String(qObj.solution || "").replace(/<[^>]+>/g, " ").trim();
+        const origLvl = String(qObj.level || "").toUpperCase().trim();
+        const plainQ = String(qObj.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        const plainSol = String(qObj.solution || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
-        const isRealWorldModel = /(bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|flycam|drone|đèn chùm|lực căng|xe máy điện|tăng tốc|vận tốc)/i.test(plainQ);
-        const hasGivenFormula = /(?:y|f\(x\)|C\(x\)|L\(x\)|S\(x\)|V\(x\)|v\(t\)|h\(t\))\s*=/.test(plainQ);
+        const isRealWorldModel = /(bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|flycam|drone|đèn chùm|lực căng|xe máy điện|tăng tốc|vận tốc|quỹ đạo|cầu vòm|bồn chứa|thùng)/i.test(plainQ);
+        const hasGivenFormula = /(?:y|f\(x\)|C\(x\)|L\(x\)|R\(x\)|P\(x\)|S\(x\)|V\(x\)|v\(t\)|h\(t\))\s*=/.test(plainQ);
+        const hasParameter = /(?:tham số|tìm\s*(?:tất cả\s*)?(?:các\s*)?(?:giá trị\s*(?:nguyên\s*)?(?:của\s*)?)?m\b|chứa tham số)/i.test(plainQ);
+        const isVisualDirectRead = /(?:như hình vẽ|hình vẽ bên|đường cong trong hình|bảng biến thiên như sau|có bảng biến thiên|như bảng sau|tọa độ vectơ|hình chiếu vuông góc|điểm đối xứng|tâm đối xứng|đường tiệm cận đứng|đường tiệm cận ngang|khoảng biến thiên|cỡ mẫu)/i.test(plainQ);
+        const hasDerivativeInSol = /(?:y'|f'\(x\)|S'\(x\)|V'\(x\)|L'\(x\)|C'\(x\)|R'\(x\)|h'\(t\)|đạo hàm)/i.test(plainSol);
+        const hasOptOrSolveInSol = /(?:=\s*0|⇔|⇒|phương trình|bất phương trình|bảng biến thiên|Δ|tích phân|nguyên hàm)/i.test(plainSol);
 
-        const stepSignals = (plainSol.match(/(?:⇒|⇔|Bước\s*\d+|Ta có|Đặt|Gọi|Khi đó|Suy ra|Vậy|Do đó|Đạo hàm|y'\s*=|f'\(x\)\s*=|S'\(x\)\s*=|V'\(x\)\s*=|L'\(x\)\s*=)/gi) || []).length;
-        const sentenceCount = plainSol.split(/[\.\n]+/).map(s => s.trim()).filter(s => s.length > 8).length;
-        const estimatedSteps = Math.max(stepSignals, sentenceCount);
+        // Đếm số bước biến đổi toán học thực sự (không đếm nhầm câu giải thích dài ở bài nhận biết!)
+        const mathStepSignals = (plainSol.match(/(?:Bước\s*\d+|Gọi\s+[a-zA-Z]|Đặt\s+[a-zA-Z]|(?:y'|f'\(x\)|S'\(x\)|V'\(x\)|L'\(x\)|C'\(x\))\s*=|⇔|⇒|Lập bảng biến thiên|So sánh)/gi) || []).length;
 
+        // 1. Bài toán thực tế chưa cho sẵn công thức (phải tự đặt ẩn + lập hàm + khảo sát) -> BẮT BUỘC VD
         if (isRealWorldModel && !hasGivenFormula) {
             return "VD";
         }
+        // 2. Bài toán thực tế đã cho sẵn công thức -> tối thiểu TH; nếu có tối ưu + đạo hàm/khảo sát hoặc >= 3 bước => VD
         if (isRealWorldModel && hasGivenFormula) {
-            return estimatedSteps >= 3 ? "VD" : "TH";
+            if (/(lớn nhất|nhỏ nhất|tối đa|tối thiểu|ngắn nhất|cao nhất|thấp nhất)/i.test(plainQ) && (hasDerivativeInSol || mathStepSignals >= 3)) {
+                return "VD";
+            }
+            return mathStepSignals >= 3 ? "VD" : "TH";
         }
-        if (estimatedSteps <= 1 && /hình vẽ|đồ thị|bảng biến thiên|bảng sau|tiệm cận|cực đại|cực tiểu|đồng biến|nghịch biến/i.test(plainQ)) {
+        // 3. Bài toán chứa tham số m -> ít nhất TH, nếu >= 2 bước biến đổi => VD
+        if (hasParameter) {
+            return mathStepSignals >= 2 ? "VD" : "TH";
+        }
+        // 4. Câu nhận biết trực quan 1 bước (đọc đồ thị / BBT / tiệm cận / hình chiếu / tọa độ vectơ đơn giản) không cần lập phương trình/đạo hàm phức tạp
+        if (isVisualDirectRead && !hasDerivativeInSol && mathStepSignals <= 1) {
             return "NB";
         }
-        if (estimatedSteps >= 3) return "VD";
-        if (estimatedSteps === 2) return "TH";
-        return qObj.level || "NB";
+        // 5. Bài thuần túy có đạo hàm + giải phương trình + đối chiếu (>= 3 tín hiệu bước toán) => VD; 1-2 tín hiệu => TH
+        if (mathStepSignals >= 4 || (hasDerivativeInSol && hasOptOrSolveInSol && mathStepSignals >= 3 && origLvl === "VD")) {
+            return "VD";
+        }
+        if (hasDerivativeInSol || mathStepSignals >= 2) {
+            return (origLvl === "VD" && mathStepSignals >= 3) ? "VD" : "TH";
+        }
+        return (origLvl === "NB" || origLvl === "TH" || origLvl === "VD") ? origLvl : "NB";
     }
     // Chuyên gia phản biện độc lập 2 vòng (Vòng 1: giả thuyết; Vòng 2: phương án & đáp án)
     function runTwoRoundExpertCritic(questionList) {
@@ -7067,9 +7362,12 @@ ${blueprintJson}`;
                 }
 
                 const criticCheck = runTwoRoundExpertCritic(finalCodeQuestions);
-                const verifiedList = (criticCheck.verified && criticCheck.verified.length === finalCodeQuestions.length)
-                    ? criticCheck.verified
-                    : finalCodeQuestions.map(q => applyMathTypeConversionToQuestion({ ...q }));
+                const verifiedList = sortQuestionsEasyToHardBySection(
+                    (criticCheck.verified && criticCheck.verified.length === finalCodeQuestions.length)
+                        ? criticCheck.verified
+                        : finalCodeQuestions.map(q => applyMathTypeConversionToQuestion({ ...q })),
+                    false
+                ).map((item, qIdx) => ({ ...item, id: `${examId}_Q${qIdx + 1}` }));
 
                 customExamPools[examId] = verifiedList;
 
@@ -10771,7 +11069,8 @@ function doPost(e) {
                     exObj.grade,
                     rule.chapterId || exObj.chapterId,
                     rule.lessonId,
-                    candidates.length + 1
+                    candidates.length + 1,
+                    rule.level === "ANY" ? "" : rule.level
                 );
                 if (!candidates.some(c => c.id === backupQ.id)) {
                     candidates.push(backupQ);
@@ -10795,7 +11094,10 @@ function doPost(e) {
             document.getElementById('ai-exam-preview-text').value = criticResult.auditLogs.join("\n");
         }
 
-        const readyQuestions = criticResult.verified.length > 0 ? criticResult.verified : drawn.map(applyMathTypeConversionToQuestion);
+        const readyQuestions = sortQuestionsEasyToHardBySection(
+            criticResult.verified.length > 0 ? criticResult.verified : drawn.map(applyMathTypeConversionToQuestion),
+            false
+        );
         if (readyQuestions.length === 0) {
             alert("Ngân hàng câu hỏi chưa có câu hỏi nào để mở đề.");
             return;
@@ -10822,15 +11124,16 @@ function doPost(e) {
         });
         saveExamRecordsToStorage();
 
-        const mcqList = shuffleArray(rawQuestions.filter(q => q.type === "mcq")).map(item => {
-            const correctText = item.options[item.answer];
-            const mixedOpts = shuffleArray(item.options);
-            return { ...item, mixedOptions: mixedOpts, correctIndex: mixedOpts.indexOf(correctText) };
+        // BẮT BUỘC sắp xếp từ Dễ đến Khó (NB -> TH -> VD -> VDC) trong từng dạng; chỉ đảo thứ tự ngẫu nhiên giữa các câu CÙNG MỨC ĐỘ
+        const orderedQuestions = sortQuestionsEasyToHardBySection(rawQuestions, true);
+        preparedQuestions = orderedQuestions.map(item => {
+            if (item.type === "mcq" && Array.isArray(item.options) && item.options.length > 0) {
+                const correctText = item.options[item.answer];
+                const mixedOpts = shuffleArray(item.options);
+                return { ...item, mixedOptions: mixedOpts, correctIndex: mixedOpts.indexOf(correctText) };
+            }
+            return item;
         });
-        const tfList = shuffleArray(rawQuestions.filter(q => q.type === "tf"));
-        const shortList = shuffleArray(rawQuestions.filter(q => q.type === "short"));
-        const essayList = rawQuestions.filter(q => q.type === "essay");
-        preparedQuestions = [...mcqList, ...tfList, ...shortList, ...essayList];
 
         document.getElementById('display-student').innerText = "Thí sinh: " + currentUser.name;
         document.getElementById('display-class').innerText = "Lớp: " + currentUser.cls;
