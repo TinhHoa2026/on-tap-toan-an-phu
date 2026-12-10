@@ -4337,13 +4337,15 @@
             "id": "BG_T11_C2", "grade": "11", "chapterId": "T11_C2",
             "title": "Chương 2. Dãy số. Cấp số cộng. Cấp số nhân",
             "summary": "Số hạng tổng quát và tổng n số hạng đầu của cấp số cộng, cấp số nhân.",
-            "contentHTML": "<ul><li>Cấp số cộng: $u_n = u_1 + (n-1)d$; $S_n = \\frac{n(u_1+u_n)}{2}$.</li><li>Cấp số nhân: $u_n = u_1\\cdot q^{n-1}$; $S_n = \\frac{u_1(1-q^n)}{1-q}$ ($q \\ne 1$).</li></ul>"
+            "contentHTML": "<ul><li>Cấp số cộng: $u_n = u_1 + (n-1)d$; $S_n = \\frac{n(u_1+u_n)}{2}$.</li><li>Cấp số nhân: $u_n = u_1\\cdot q^{n-1}$; $S_n = \\frac{u_1(1-q^n)}{1-q}$ ($q \
+e 1$).</li></ul>"
         },
         {
             "id": "BG_T12_C1", "grade": "12", "chapterId": "T12_C1",
             "title": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
             "summary": "Tính đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất và đường tiệm cận.",
-            "contentHTML": "<ul><li>Tiệm cận đồ thị $y = \\frac{ax+b}{cx+d}$ ($c \\ne 0$): Tiệm cận đứng $x = -\\frac{d}{c}$, Tiệm cận ngang $y = \\frac{a}{c}$.</li></ul>"
+            "contentHTML": "<ul><li>Tiệm cận đồ thị $y = \\frac{ax+b}{cx+d}$ ($c \
+e 0$): Tiệm cận đứng $x = -\\frac{d}{c}$, Tiệm cận ngang $y = \\frac{a}{c}$.</li></ul>"
         }
     ];
 
@@ -4774,7 +4776,418 @@ function downloadEmbeddedWordTemplate() {
         // Xóa thẻ tô vàng <mark> và background-color vàng
         out = out.replace(/<mark[^>]*>([\s\S]*?)<\/mark>/gi, "$1");
         out = out.replace(/style\s*=\s*["'][^"']*background(-color)?\s*:\s*(yellow|#ff0|#ffff00|rgb\(255,\s*255,\s*0\))[^"']*["']/gi, "");
-        // Xóa nhãn mức độ & số câu bị lặp lồng nhau (ví dụ: "Câu 9: Cho mệnh đề...")\n        out = out.replace(/^\s*(?:<[^>]+>\s*)*(?:NB|TH|VD|VDC)\s*\(\d+(?:\.\d+)?đ\)\s*:\s*/gi, "");\n        out = out.replace(/^\s*(?:<[^>]+>\s*)*(?:Câu\s*\d+\s*[:\.]\s*)+/gi, "");\n        return out.trim();\n    }\n\n    function cleanOptionDuplicatePrefix(optStr) {\n        if (!optStr || typeof optStr !== "string") return optStr;\n        let out = cleanDuplicateLabelsAndHighlights(optStr);\n        // Xóa ký hiệu phương án lặp lại như "A. ", "B. ", "D. " nằm đầu nội dung phương án\n        out = out.replace(/^\s*(?:<[^>]+>\s*)*[A-Da-d][\.\)]\s*(?:<\/[^>]+>\s*)*/g, "");\n        return out.trim();\n    }\n\n    function formatMathTypeInlineTokens(exprHtml) {\n        // Chia theo thẻ HTML có sẵn để chỉ định dạng phần văn bản toán học bên ngoài thẻ\n        return exprHtml.split(/(<[^>]+>)/g).map(part => {\n            if (!part || part.startsWith("<")) return part;\n            // 1. Giữ nguyên tên hàm toán học chuẩn (sin, cos, tan, cot, log, ln, lim, max, min) -> Regular Times New Roman\n            // 2. Chữ cái Hy Lạp thường -> Italic (.mt-lcgreek)\n            // 3. Ký hiệu toán học -> Regular (.mt-sym)\n            // 4. Biến số chữ Latinh đơn lẻ (không thuộc tên hàm) -> Italic (.mt-var)\n            // 5. Số -> Regular (.mt-num)\n            return part.replace(\n                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([=≠≤≥≈≡⇒⇔→∈∉⊂⊃∪∩∅∀∃±×⊥∥∞])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,\n                function(match, fnName, lcGreek, ucGreek, dotOp, sym, latinVar, numLit) {\n                    if (fnName) return `<span class="mt-func">${fnName}</span>`;\n                    if (lcGreek) return `<span class="mt-lcgreek">${lcGreek}</span>`;\n                    if (ucGreek) return `<span class="mt-ucgreek">${ucGreek}</span>`;\n                    if (dotOp) return `<span class="mt-dot">.</span>`;\n                    if (sym) return `<span class="mt-sym">${sym}</span>`;\n                    if (latinVar) return `<span class="mt-var">${latinVar}</span>`;\n                    if (numLit) return `<span class="mt-num">${numLit}</span>`;\n                    return match;\n                }\n            );\n        }).join("");\n    }\n\n    function unwrapDollarBraceExpressions(str) {\n        // Bóc tách triệt để các biểu thức dạng $${...}$$ hoặc ${...}$ kể cả khi bên trong có nhiều cặp ngoặc nhọn lồng nhau như \mathbb{R}, \frac{a}{b}, \overline{M}\n        let result = "";\n        let i = 0;\n        while (i < str.length) {\n            const isDouble = (str[i] === "$" && str[i + 1] === "$" && str[i + 2] === "{");\n            const isSingle = (!isDouble && str[i] === "$" && str[i + 1] === "{");\n            if (isDouble || isSingle) {\n                const delim = isDouble ? "$$" : "$";\n                const openBraceIdx = i + delim.length;\n                let depth = 0;\n                let j = openBraceIdx;\n                let foundClose = -1;\n                while (j < str.length) {\n                    if (str[j] === "{") depth++;\n                    else if (str[j] === "}") {\n                        depth--;\n                        if (depth === 0) {\n                            if (isDouble && str[j + 1] === "$" && str[j + 2] === "$") {\n                                foundClose = j;\n                                break;\n                            } else if (!isDouble && str[j + 1] === "$") {\n                                foundClose = j;\n                                break;\n                            }\n                        }\n                    }\n                    j++;\n                }\n                if (foundClose !== -1) {\n                    const inner = str.slice(openBraceIdx + 1, foundClose);\n                    result += delim + inner + delim;\n                    i = foundClose + 1 + delim.length;\n                    continue;\n                }\n            }\n            result += str[i];\n            i++;\n        }\n        return result;\n    }\n\n    // =========================================================================\n    // HỆ THỐNG DỰNG HÌNH TRỰC QUAN CHUẨN TOÁN HỌC (FONT TRÒN ĐẸP CỠ LỚN + ICON THỰC TẾ)\n    // =========================================================================\n    const CANVAS_ROUND_FONT = "'Times New Roman', 'Nunito', 'Be Vietnam Pro', serif";\n\n    function drawRoundText(ctx, text, x, y, sizePx, opts) {\n        const o = opts || {};\n        const weight = o.weight || "700";\n        const style = o.italic ? "italic " : "";\n        const family = o.fontFamily || CANVAS_ROUND_FONT;\n        ctx.save();\n        ctx.font = `${style}${weight} ${sizePx}px ${family}`;\n        ctx.textAlign = o.align || "left";\n        ctx.textBaseline = o.baseline || "alphabetic";\n        if (o.halo !== false) {\n            ctx.lineWidth = o.haloWidth || 4.2;\n            ctx.lineJoin = "round";\n            ctx.strokeStyle = o.haloColor || "rgba(255, 255, 255, 0.94)";\n            ctx.strokeText(String(text), x, y);\n        }\n        ctx.fillStyle = o.color || "#0f172a";\n        ctx.fillText(String(text), x, y);\n        ctx.restore();\n    }\n\n    function drawFunctionGraphPng(spec) {\n        try {\n            if (typeof document === "undefined" || !document.createElement) return "";\n            const canvas = document.createElement("canvas");\n            canvas.width = 500;\n            canvas.height = 390;\n            const ctx = canvas.getContext("2d");\n            if (!ctx) return "";\n\n            ctx.fillStyle = "#ffffff";\n            ctx.fillRect(0, 0, canvas.width, canvas.height);\n\n            const kind = (spec && spec.kind) || "cubic_pos";\n            let cx = 250, cy = 200, scale = 38;\n            const padL = 26, padR = 474, padT = 24, padB = 366;\n\n            function drawAxes2D() {\n                ctx.strokeStyle = "#f1f5f9";\n                ctx.lineWidth = 1;\n                for (let gx = -9; gx <= 9; gx++) {\n                    const px = cx + gx * scale;\n                    if (px >= padL && px <= padR) { ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, padB); ctx.stroke(); }\n                }\n                for (let gy = -7; gy <= 7; gy++) {\n                    const py = cy - gy * scale;\n                    if (py >= padT && py <= padB) { ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(padR, py); ctx.stroke(); }\n                }\n\n                drawCanvasArrow(ctx, padL, cy, padR, cy, 11, "#1e293b", 1.9);\n                drawCanvasArrow(ctx, cx, padB, cx, padT, 11, "#1e293b", 1.9);\n\n                drawRoundText(ctx, "x", padR - 8, cy + 23, 20, { italic: true, align: "center" });\n                drawRoundText(ctx, "y", cx + 16, padT + 10, 20, { italic: true });\n                drawRoundText(ctx, "O", cx - 18, cy + 20, 19, { italic: true, align: "center" });\n            }\n\n            if (kind === "rational") {\n                const va = Number(spec.va ?? 1);\n                const ha = Number(spec.ha ?? 2);\n                const k = Number(spec.k ?? -1);\n                scale = 38;\n                cx = Math.max(105, Math.min(395, 250 - va * scale * 0.65));\n                cy = Math.max(98, Math.min(295, 200 + ha * scale * 0.65));\n                drawAxes2D();\n\n                const vx = cx + va * scale;\n                const hy = cy - ha * scale;\n                ctx.save();\n                ctx.setLineDash([7, 5]);\n                ctx.strokeStyle = "#2563eb";\n                ctx.lineWidth = 1.8;\n                if (vx >= padL && vx <= padR) { ctx.beginPath(); ctx.moveTo(vx, padT + 2); ctx.lineTo(vx, padB - 2); ctx.stroke(); }\n                if (hy >= padT && hy <= padB) { ctx.beginPath(); ctx.moveTo(padL + 2, hy); ctx.lineTo(padR - 2, hy); ctx.stroke(); }\n                ctx.restore();\n\n                const span = 6.5;\n                [[va - span, va - 0.06], [va + 0.06, va + span]].forEach(([xStart, xEnd]) => {\n                    ctx.strokeStyle = "#dc2626";\n                    ctx.lineWidth = 2.8;\n                    ctx.beginPath();\n                    let started = false;\n                    for (let x = xStart; x <= xEnd; x += 0.02) {\n                        const y = ha + k / (x - va);\n                        const px = cx + x * scale;\n                        const py = cy - y * scale;\n                        if (px < padL || px > padR || py < padT || py > padB) { started = false; continue; }\n                        if (!started) { ctx.moveTo(px, py); started = true; }\n                        else ctx.lineTo(px, py);\n                    }\n                    ctx.stroke();\n                });\n\n                if (va !== 0 && vx >= padL && vx <= padR) {\n                    drawRoundText(ctx, String(va), vx + (va > 0 ? 12 : -14), cy + 21, 18, { color: "#1e3a8a", align: "center" });\n                }\n                if (ha !== 0 && hy >= padT && hy <= padB) {\n                    drawRoundText(ctx, String(ha), cx + (va > 0 ? -18 : 16), hy - 8, 18, { color: "#1e3a8a", align: "center" });\n                }\n            } else if (kind === "oblique_rational") {\n                const va = Number(spec.va ?? 1);\n                const m = Number(spec.m ?? 1);\n                const nVal = Number(spec.n ?? 1);\n                const k = Number(spec.k ?? 1);\n                scale = 34;\n                const yCenter = m * va + nVal;\n                cx = Math.max(105, Math.min(395, 250 - va * scale * 0.55));\n                cy = Math.max(105, Math.min(295, 200 + yCenter * scale * 0.55));\n                drawAxes2D();\n\n                const vx = cx + va * scale;\n                ctx.save();\n                ctx.setLineDash([7, 5]);\n                ctx.strokeStyle = "#2563eb";\n                ctx.lineWidth = 1.8;\n                if (vx >= padL && vx <= padR) { ctx.beginPath(); ctx.moveTo(vx, padT + 2); ctx.lineTo(vx, padB - 2); ctx.stroke(); }\n                ctx.beginPath();\n                let oaStarted = false;\n                for (let x = -8; x <= 8; x += 0.05) {\n                    const px = cx + x * scale;\n                    const py = cy - (m * x + nVal) * scale;\n                    if (px < padL || px > padR || py < padT || py > padB) { oaStarted = false; continue; }\n                    if (!oaStarted) { ctx.moveTo(px, py); oaStarted = true; }\n                    else ctx.lineTo(px, py);\n                }\n                ctx.stroke();\n                ctx.restore();\n\n                const span = 7.0;\n                [[va - span, va - 0.06], [va + 0.06, va + span]].forEach(([xStart, xEnd]) => {\n                    ctx.strokeStyle = "#dc2626";\n                    ctx.lineWidth = 2.8;\n                    ctx.beginPath();\n                    let started = false;\n                    for (let x = xStart; x <= xEnd; x += 0.02) {\n                        const y = m * x + nVal + k / (x - va);\n                        const px = cx + x * scale;\n                        const py = cy - y * scale;\n                        if (px < padL || px > padR || py < padT || py > padB) { started = false; continue; }\n                        if (!started) { ctx.moveTo(px, py); started = true; }\n                        else ctx.lineTo(px, py);\n                    }\n                    ctx.stroke();\n                });\n\n                if (va !== 0 && vx >= padL && vx <= padR) drawRoundText(ctx, String(va), vx + (va > 0 ? 12 : -14), cy + 21, 18, { color: "#1e3a8a", align: "center" });\n                const yIntPx = cy - nVal * scale;\n                if (nVal !== 0 && yIntPx >= padT + 8 && yIntPx <= padB - 8) drawRoundText(ctx, String(nVal), cx - 18, yIntPx + 6, 18, { color: "#1e3a8a", align: "center" });\n            } else if (kind === "parabola") {\n                const a = Number(spec.a ?? 1) || 1;\n                const b = Number(spec.b ?? -2);\n                const c = Number(spec.c ?? -3);\n                const xv = -b / (2 * a);\n                const yv = a * xv * xv + b * xv + c;\n                scale = 36;\n                cx = Math.max(105, Math.min(395, 250 - xv * scale * 0.5));\n                cy = Math.max(96, Math.min(295, 200 + yv * scale * 0.35));\n                drawAxes2D();\n\n                const vPx = cx + xv * scale;\n                const vPy = cy - yv * scale;\n                ctx.save();\n                ctx.setLineDash([5, 4]);\n                ctx.strokeStyle = "#2563eb";\n                ctx.lineWidth = 1.5;\n                if (vPx >= padL && vPx <= padR) { ctx.beginPath(); ctx.moveTo(vPx, padT + 4); ctx.lineTo(vPx, padB - 4); ctx.stroke(); }\n                if (vPy >= padT && vPy <= padB && xv !== 0 && yv !== 0) {\n                    ctx.strokeStyle = "#64748b";\n                    ctx.beginPath(); ctx.moveTo(vPx, vPy); ctx.lineTo(cx, vPy); ctx.stroke();\n                }\n                ctx.restore();\n\n                ctx.strokeStyle = "#dc2626";\n                ctx.lineWidth = 2.8;\n                ctx.beginPath();\n                let started = false;\n                for (let x = xv - 5.5; x <= xv + 5.5; x += 0.025) {\n                    const y = a * x * x + b * x + c;\n                    const px = cx + x * scale;\n                    const py = cy - y * scale;\n                    if (px < padL || px > padR || py < padT || py > padB) { started = false; continue; }\n                    if (!started) { ctx.moveTo(px, py); started = true; }\n                    else ctx.lineTo(px, py);\n                }\n                ctx.stroke();\n\n                if (vPx >= padL && vPx <= padR && vPy >= padT && vPy <= padB) {\n                    ctx.fillStyle = "#1d4ed8";\n                    ctx.beginPath(); ctx.arc(vPx, vPy, 4.5, 0, Math.PI * 2); ctx.fill();\n                    if (xv !== 0) drawRoundText(ctx, Number.isInteger(xv) ? String(xv) : xv.toFixed(1).replace(".", ","), vPx, cy + (yv > 0 ? 21 : -10), 17, { align: "center" });\n                    if (yv !== 0) drawRoundText(ctx, Number.isInteger(yv) ? String(yv) : yv.toFixed(1).replace(".", ","), cx + (xv > 0 ? -20 : 18), vPy + 6, 17, { align: "center" });\n                }\n            } else {\n                const a = Number(spec.a ?? 1);\n                const b = Number(spec.b ?? 0);\n                const c = Number(spec.c ?? -3);\n                const d = Number(spec.d ?? 1);\n                scale = 38;\n                drawAxes2D();\n\n                ctx.strokeStyle = "#dc2626";\n                ctx.lineWidth = 2.8;\n                ctx.beginPath();\n                let started = false;\n                for (let x = -3.8; x <= 3.8; x += 0.025) {\n                    const y = a * x * x * x + b * x * x + c * x + d;\n                    const px = cx + x * scale;\n                    const py = cy - y * scale;\n                    if (py < padT || py > padB) { started = false; continue; }\n                    if (!started) { ctx.moveTo(px, py); started = true; }\n                    else ctx.lineTo(px, py);\n                }\n                ctx.stroke();\n\n                const ptsToShow = Array.isArray(spec.points) && spec.points.length > 0 ? spec.points : [];\n                if (ptsToShow.length === 0) {\n                    const disc = 4 * b * b - 12 * a * c;\n                    if (disc > 0 && a !== 0) {\n                        const x1 = (-2 * b - Math.sqrt(disc)) / (6 * a);\n                        const x2 = (-2 * b + Math.sqrt(disc)) / (6 * a);\n                        [x1, x2].forEach(xv => {\n                            const yv = a * xv * xv * xv + b * xv * xv + c * xv + d;\n                            if (Math.abs(xv) <= 4.2 && Math.abs(yv) <= 4.2) {\n                                ptsToShow.push({ x: +xv.toFixed(2), y: +yv.toFixed(2) });\n                            }\n                        });\n                    }\n                    if (d !== 0 && Math.abs(d) <= 4.2) {\n                        ptsToShow.push({ x: 0, y: d });\n                    }\n                }\n\n                ptsToShow.forEach(pt => {\n                    const xv = Number(pt.x);\n                    const yv = Number(pt.y);\n                    const px = cx + xv * scale;\n                    const py = cy - yv * scale;\n\n                    ctx.save();\n                    ctx.setLineDash([5, 4]);\n                    ctx.strokeStyle = "#64748b";\n                    ctx.lineWidth = 1.4;\n                    if (xv !== 0 && yv !== 0) {\n                        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, cy); ctx.stroke();\n                        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx, py); ctx.stroke();\n                    }\n                    ctx.restore();\n\n                    ctx.fillStyle = "#1d4ed8";\n                    ctx.beginPath(); ctx.arc(px, py, 4.4, 0, Math.PI * 2); ctx.fill();\n\n                    if (xv !== 0) {\n                        const xStr = Number.isInteger(xv) ? String(xv) : xv.toFixed(1).replace(".", ",");\n                        drawRoundText(ctx, xStr, px, cy + (yv > 0 ? 21 : -10), 17, { align: "center" });\n                    }\n                    if (yv !== 0) {\n                        const yStr = Number.isInteger(yv) ? String(yv) : yv.toFixed(1).replace(".", ",");\n                        drawRoundText(ctx, yStr, cx + (xv > 0 ? -20 : 18), py + 6, 17, { align: "center" });\n                    }\n                });\n            }\n\n            const dataUrl = canvas.toDataURL("image/png");\n            return `<img src="${dataUrl}" alt="Đồ thị hàm số" style="display:block;max-width:100%;width:440px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.06);">`;\n        } catch (e) {\n            return "";\n        }\n    }\n\n    function drawVariationTablePng(spec) {\n        try {\n            if (typeof document === "undefined" || !document.createElement) return "";\n            const canvas = document.createElement("canvas");\n            canvas.width = 820;\n            canvas.height = 290;\n            const ctx = canvas.getContext("2d");\n            if (!ctx) return "";\n\n            ctx.fillStyle = "#ffffff";\n            ctx.fillRect(0, 0, canvas.width, canvas.height);\n\n            ctx.strokeStyle = "#1e293b";\n            ctx.lineWidth = 2.0;\n            ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);\n\n            ctx.fillStyle = "#f8fafc";\n            ctx.fillRect(13, 13, 94, 264);\n\n            ctx.strokeStyle = "#334155";\n            ctx.lineWidth = 1.5;\n            [78, 144].forEach(y => {\n                ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(canvas.width - 12, y); ctx.stroke();\n            });\n            ctx.beginPath(); ctx.moveTo(107, 12); ctx.lineTo(107, 278); ctx.stroke();\n\n            const hdrLabelY = (spec && spec.yLabel) || "f(x)";\n            const hdrLabelYp = (spec && spec.ypLabel) || "f'(x)";\n            drawRoundText(ctx, "x", 60, 46, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });\n            drawRoundText(ctx, hdrLabelYp, 60, 111, 20, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });\n            drawRoundText(ctx, hdrLabelY, 60, 210, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });\n\n            const xList = (spec && Array.isArray(spec.x) && spec.x.length >= 2) ? spec.x : ["-∞", "-1", "1", "+∞"];\n            const rawYp = (spec && Array.isArray(spec.yp)) ? spec.yp : [];\n            const n = xList.length;\n\n            // Normalize interval signs (length n-1) and critical point markers (length n)\n            const segSigns = [];\n            const ptMarkers = [];\n            for (let i = 0; i < n; i++) {\n                const mTok = String(rawYp[2 * i + 1] ?? (i === 0 || i === n - 1 ? "" : "0")).trim();\n                ptMarkers.push(mTok);\n                if (i < n - 1) {\n                    const sRaw = String(rawYp[2 * i] ?? "+").trim();\n                    const sNorm = sRaw.includes("+") ? "+" : (sRaw.includes("-") || sRaw === "−" ? "-" : "+");\n                    segSigns.push(sNorm);\n                }\n            }\n\n            const leftPad = 158, rightPad = 762;\n            const stepX = n > 1 ? (rightPad - leftPad) / (n - 1) : 200;\n            const xs = xList.map((_, i) => leftPad + i * stepX);\n\n            xList.forEach((val, i) => {\n                drawRoundText(ctx, String(val), xs[i], 46, 20, { weight: "700", align: "center", baseline: "middle", halo: false });\n            });\n\n            // Draw f'(x) row: interval signs in midpoints, point markers ('0' or '||') at x_i
+        // Xóa nhãn mức độ & số câu bị lặp lồng nhau (ví dụ: "Câu 9: Cho mệnh đề...")
+        out = out.replace(/^\s*(?:<[^>]+>\s*)*(?:NB|TH|VD|VDC)\s*\(\d+(?:\.\d+)?đ\)\s*:\s*/gi, "");
+        out = out.replace(/^\s*(?:<[^>]+>\s*)*(?:Câu\s*\d+\s*[:\.]\s*)+/gi, "");
+        return out.trim();
+    }
+
+    function cleanOptionDuplicatePrefix(optStr) {
+        if (!optStr || typeof optStr !== "string") return optStr;
+        let out = cleanDuplicateLabelsAndHighlights(optStr);
+        // Xóa ký hiệu phương án lặp lại như "A. ", "B. ", "D. " nằm đầu nội dung phương án
+        out = out.replace(/^\s*(?:<[^>]+>\s*)*[A-Da-d][\.\)]\s*(?:<\/[^>]+>\s*)*/g, "");
+        return out.trim();
+    }
+
+    function formatMathTypeInlineTokens(exprHtml) {
+        // Chia theo thẻ HTML có sẵn để chỉ định dạng phần văn bản toán học bên ngoài thẻ
+        return exprHtml.split(/(<[^>]+>)/g).map(part => {
+            if (!part || part.startsWith("<")) return part;
+            // 1. Giữ nguyên tên hàm toán học chuẩn (sin, cos, tan, cot, log, ln, lim, max, min) -> Regular Times New Roman
+            // 2. Chữ cái Hy Lạp thường -> Italic (.mt-lcgreek)
+            // 3. Ký hiệu toán học -> Regular (.mt-sym)
+            // 4. Biến số chữ Latinh đơn lẻ (không thuộc tên hàm) -> Italic (.mt-var)
+            // 5. Số -> Regular (.mt-num)
+            return part.replace(
+                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([=≠≤≥≈≡⇒⇔→∈∉⊂⊃∪∩∅∀∃±×⊥∥∞])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
+                function(match, fnName, lcGreek, ucGreek, dotOp, sym, latinVar, numLit) {
+                    if (fnName) return `<span class="mt-func">${fnName}</span>`;
+                    if (lcGreek) return `<span class="mt-lcgreek">${lcGreek}</span>`;
+                    if (ucGreek) return `<span class="mt-ucgreek">${ucGreek}</span>`;
+                    if (dotOp) return `<span class="mt-dot">.</span>`;
+                    if (sym) return `<span class="mt-sym">${sym}</span>`;
+                    if (latinVar) return `<span class="mt-var">${latinVar}</span>`;
+                    if (numLit) return `<span class="mt-num">${numLit}</span>`;
+                    return match;
+                }
+            );
+        }).join("");
+    }
+
+    function unwrapDollarBraceExpressions(str) {
+        // Bóc tách triệt để các biểu thức dạng $${...}$$ hoặc ${...}$ kể cả khi bên trong có nhiều cặp ngoặc nhọn lồng nhau như \mathbb{R}, \frac{a}{b}, \overline{M}
+        let result = "";
+        let i = 0;
+        while (i < str.length) {
+            const isDouble = (str[i] === "$" && str[i + 1] === "$" && str[i + 2] === "{");
+            const isSingle = (!isDouble && str[i] === "$" && str[i + 1] === "{");
+            if (isDouble || isSingle) {
+                const delim = isDouble ? "$$" : "$";
+                const openBraceIdx = i + delim.length;
+                let depth = 0;
+                let j = openBraceIdx;
+                let foundClose = -1;
+                while (j < str.length) {
+                    if (str[j] === "{") depth++;
+                    else if (str[j] === "}") {
+                        depth--;
+                        if (depth === 0) {
+                            if (isDouble && str[j + 1] === "$" && str[j + 2] === "$") {
+                                foundClose = j;
+                                break;
+                            } else if (!isDouble && str[j + 1] === "$") {
+                                foundClose = j;
+                                break;
+                            }
+                        }
+                    }
+                    j++;
+                }
+                if (foundClose !== -1) {
+                    const inner = str.slice(openBraceIdx + 1, foundClose);
+                    result += delim + inner + delim;
+                    i = foundClose + 1 + delim.length;
+                    continue;
+                }
+            }
+            result += str[i];
+            i++;
+        }
+        return result;
+    }
+
+    // =========================================================================
+    // HỆ THỐNG DỰNG HÌNH TRỰC QUAN CHUẨN TOÁN HỌC (FONT TRÒN ĐẸP CỠ LỚN + ICON THỰC TẾ)
+    // =========================================================================
+    const CANVAS_ROUND_FONT = "'Times New Roman', 'Nunito', 'Be Vietnam Pro', serif";
+
+    function drawRoundText(ctx, text, x, y, sizePx, opts) {
+        const o = opts || {};
+        const weight = o.weight || "700";
+        const style = o.italic ? "italic " : "";
+        const family = o.fontFamily || CANVAS_ROUND_FONT;
+        ctx.save();
+        ctx.font = `${style}${weight} ${sizePx}px ${family}`;
+        ctx.textAlign = o.align || "left";
+        ctx.textBaseline = o.baseline || "alphabetic";
+        if (o.halo !== false) {
+            ctx.lineWidth = o.haloWidth || 4.2;
+            ctx.lineJoin = "round";
+            ctx.strokeStyle = o.haloColor || "rgba(255, 255, 255, 0.94)";
+            ctx.strokeText(String(text), x, y);
+        }
+        ctx.fillStyle = o.color || "#0f172a";
+        ctx.fillText(String(text), x, y);
+        ctx.restore();
+    }
+
+    function drawFunctionGraphPng(spec) {
+        try {
+            if (typeof document === "undefined" || !document.createElement) return "";
+            const canvas = document.createElement("canvas");
+            canvas.width = 500;
+            canvas.height = 390;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return "";
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const kind = (spec && spec.kind) || "cubic_pos";
+            let cx = 250, cy = 200, scale = 38;
+            const padL = 26, padR = 474, padT = 24, padB = 366;
+
+            function drawAxes2D() {
+                ctx.strokeStyle = "#f1f5f9";
+                ctx.lineWidth = 1;
+                for (let gx = -9; gx <= 9; gx++) {
+                    const px = cx + gx * scale;
+                    if (px >= padL && px <= padR) { ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, padB); ctx.stroke(); }
+                }
+                for (let gy = -7; gy <= 7; gy++) {
+                    const py = cy - gy * scale;
+                    if (py >= padT && py <= padB) { ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(padR, py); ctx.stroke(); }
+                }
+
+                drawCanvasArrow(ctx, padL, cy, padR, cy, 11, "#1e293b", 1.9);
+                drawCanvasArrow(ctx, cx, padB, cx, padT, 11, "#1e293b", 1.9);
+
+                drawRoundText(ctx, "x", padR - 8, cy + 23, 20, { italic: true, align: "center" });
+                drawRoundText(ctx, "y", cx + 16, padT + 10, 20, { italic: true });
+                drawRoundText(ctx, "O", cx - 18, cy + 20, 19, { italic: true, align: "center" });
+            }
+
+            if (kind === "rational") {
+                const va = Number(spec.va ?? 1);
+                const ha = Number(spec.ha ?? 2);
+                const k = Number(spec.k ?? -1);
+                scale = 38;
+                cx = Math.max(105, Math.min(395, 250 - va * scale * 0.65));
+                cy = Math.max(98, Math.min(295, 200 + ha * scale * 0.65));
+                drawAxes2D();
+
+                const vx = cx + va * scale;
+                const hy = cy - ha * scale;
+                ctx.save();
+                ctx.setLineDash([7, 5]);
+                ctx.strokeStyle = "#2563eb";
+                ctx.lineWidth = 1.8;
+                if (vx >= padL && vx <= padR) { ctx.beginPath(); ctx.moveTo(vx, padT + 2); ctx.lineTo(vx, padB - 2); ctx.stroke(); }
+                if (hy >= padT && hy <= padB) { ctx.beginPath(); ctx.moveTo(padL + 2, hy); ctx.lineTo(padR - 2, hy); ctx.stroke(); }
+                ctx.restore();
+
+                const span = 6.5;
+                [[va - span, va - 0.06], [va + 0.06, va + span]].forEach(([xStart, xEnd]) => {
+                    ctx.strokeStyle = "#dc2626";
+                    ctx.lineWidth = 2.8;
+                    ctx.beginPath();
+                    let started = false;
+                    for (let x = xStart; x <= xEnd; x += 0.02) {
+                        const y = ha + k / (x - va);
+                        const px = cx + x * scale;
+                        const py = cy - y * scale;
+                        if (px < padL || px > padR || py < padT || py > padB) { started = false; continue; }
+                        if (!started) { ctx.moveTo(px, py); started = true; }
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+                });
+
+                if (va !== 0 && vx >= padL && vx <= padR) {
+                    drawRoundText(ctx, String(va), vx + (va > 0 ? 12 : -14), cy + 21, 18, { color: "#1e3a8a", align: "center" });
+                }
+                if (ha !== 0 && hy >= padT && hy <= padB) {
+                    drawRoundText(ctx, String(ha), cx + (va > 0 ? -18 : 16), hy - 8, 18, { color: "#1e3a8a", align: "center" });
+                }
+            } else if (kind === "oblique_rational") {
+                const va = Number(spec.va ?? 1);
+                const m = Number(spec.m ?? 1);
+                const nVal = Number(spec.n ?? 1);
+                const k = Number(spec.k ?? 1);
+                scale = 34;
+                const yCenter = m * va + nVal;
+                cx = Math.max(105, Math.min(395, 250 - va * scale * 0.55));
+                cy = Math.max(105, Math.min(295, 200 + yCenter * scale * 0.55));
+                drawAxes2D();
+
+                const vx = cx + va * scale;
+                ctx.save();
+                ctx.setLineDash([7, 5]);
+                ctx.strokeStyle = "#2563eb";
+                ctx.lineWidth = 1.8;
+                if (vx >= padL && vx <= padR) { ctx.beginPath(); ctx.moveTo(vx, padT + 2); ctx.lineTo(vx, padB - 2); ctx.stroke(); }
+                ctx.beginPath();
+                let oaStarted = false;
+                for (let x = -8; x <= 8; x += 0.05) {
+                    const px = cx + x * scale;
+                    const py = cy - (m * x + nVal) * scale;
+                    if (px < padL || px > padR || py < padT || py > padB) { oaStarted = false; continue; }
+                    if (!oaStarted) { ctx.moveTo(px, py); oaStarted = true; }
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+                ctx.restore();
+
+                const span = 7.0;
+                [[va - span, va - 0.06], [va + 0.06, va + span]].forEach(([xStart, xEnd]) => {
+                    ctx.strokeStyle = "#dc2626";
+                    ctx.lineWidth = 2.8;
+                    ctx.beginPath();
+                    let started = false;
+                    for (let x = xStart; x <= xEnd; x += 0.02) {
+                        const y = m * x + nVal + k / (x - va);
+                        const px = cx + x * scale;
+                        const py = cy - y * scale;
+                        if (px < padL || px > padR || py < padT || py > padB) { started = false; continue; }
+                        if (!started) { ctx.moveTo(px, py); started = true; }
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+                });
+
+                if (va !== 0 && vx >= padL && vx <= padR) drawRoundText(ctx, String(va), vx + (va > 0 ? 12 : -14), cy + 21, 18, { color: "#1e3a8a", align: "center" });
+                const yIntPx = cy - nVal * scale;
+                if (nVal !== 0 && yIntPx >= padT + 8 && yIntPx <= padB - 8) drawRoundText(ctx, String(nVal), cx - 18, yIntPx + 6, 18, { color: "#1e3a8a", align: "center" });
+            } else if (kind === "parabola") {
+                const a = Number(spec.a ?? 1) || 1;
+                const b = Number(spec.b ?? -2);
+                const c = Number(spec.c ?? -3);
+                const xv = -b / (2 * a);
+                const yv = a * xv * xv + b * xv + c;
+                scale = 36;
+                cx = Math.max(105, Math.min(395, 250 - xv * scale * 0.5));
+                cy = Math.max(96, Math.min(295, 200 + yv * scale * 0.35));
+                drawAxes2D();
+
+                const vPx = cx + xv * scale;
+                const vPy = cy - yv * scale;
+                ctx.save();
+                ctx.setLineDash([5, 4]);
+                ctx.strokeStyle = "#2563eb";
+                ctx.lineWidth = 1.5;
+                if (vPx >= padL && vPx <= padR) { ctx.beginPath(); ctx.moveTo(vPx, padT + 4); ctx.lineTo(vPx, padB - 4); ctx.stroke(); }
+                if (vPy >= padT && vPy <= padB && xv !== 0 && yv !== 0) {
+                    ctx.strokeStyle = "#64748b";
+                    ctx.beginPath(); ctx.moveTo(vPx, vPy); ctx.lineTo(cx, vPy); ctx.stroke();
+                }
+                ctx.restore();
+
+                ctx.strokeStyle = "#dc2626";
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                let started = false;
+                for (let x = xv - 5.5; x <= xv + 5.5; x += 0.025) {
+                    const y = a * x * x + b * x + c;
+                    const px = cx + x * scale;
+                    const py = cy - y * scale;
+                    if (px < padL || px > padR || py < padT || py > padB) { started = false; continue; }
+                    if (!started) { ctx.moveTo(px, py); started = true; }
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+                if (vPx >= padL && vPx <= padR && vPy >= padT && vPy <= padB) {
+                    ctx.fillStyle = "#1d4ed8";
+                    ctx.beginPath(); ctx.arc(vPx, vPy, 4.5, 0, Math.PI * 2); ctx.fill();
+                    if (xv !== 0) drawRoundText(ctx, Number.isInteger(xv) ? String(xv) : xv.toFixed(1).replace(".", ","), vPx, cy + (yv > 0 ? 21 : -10), 17, { align: "center" });
+                    if (yv !== 0) drawRoundText(ctx, Number.isInteger(yv) ? String(yv) : yv.toFixed(1).replace(".", ","), cx + (xv > 0 ? -20 : 18), vPy + 6, 17, { align: "center" });
+                }
+            } else {
+                const a = Number(spec.a ?? 1);
+                const b = Number(spec.b ?? 0);
+                const c = Number(spec.c ?? -3);
+                const d = Number(spec.d ?? 1);
+                scale = 38;
+                drawAxes2D();
+
+                ctx.strokeStyle = "#dc2626";
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                let started = false;
+                for (let x = -3.8; x <= 3.8; x += 0.025) {
+                    const y = a * x * x * x + b * x * x + c * x + d;
+                    const px = cx + x * scale;
+                    const py = cy - y * scale;
+                    if (py < padT || py > padB) { started = false; continue; }
+                    if (!started) { ctx.moveTo(px, py); started = true; }
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+                const ptsToShow = Array.isArray(spec.points) && spec.points.length > 0 ? spec.points : [];
+                if (ptsToShow.length === 0) {
+                    const disc = 4 * b * b - 12 * a * c;
+                    if (disc > 0 && a !== 0) {
+                        const x1 = (-2 * b - Math.sqrt(disc)) / (6 * a);
+                        const x2 = (-2 * b + Math.sqrt(disc)) / (6 * a);
+                        [x1, x2].forEach(xv => {
+                            const yv = a * xv * xv * xv + b * xv * xv + c * xv + d;
+                            if (Math.abs(xv) <= 4.2 && Math.abs(yv) <= 4.2) {
+                                ptsToShow.push({ x: +xv.toFixed(2), y: +yv.toFixed(2) });
+                            }
+                        });
+                    }
+                    if (d !== 0 && Math.abs(d) <= 4.2) {
+                        ptsToShow.push({ x: 0, y: d });
+                    }
+                }
+
+                ptsToShow.forEach(pt => {
+                    const xv = Number(pt.x);
+                    const yv = Number(pt.y);
+                    const px = cx + xv * scale;
+                    const py = cy - yv * scale;
+
+                    ctx.save();
+                    ctx.setLineDash([5, 4]);
+                    ctx.strokeStyle = "#64748b";
+                    ctx.lineWidth = 1.4;
+                    if (xv !== 0 && yv !== 0) {
+                        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, cy); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx, py); ctx.stroke();
+                    }
+                    ctx.restore();
+
+                    ctx.fillStyle = "#1d4ed8";
+                    ctx.beginPath(); ctx.arc(px, py, 4.4, 0, Math.PI * 2); ctx.fill();
+
+                    if (xv !== 0) {
+                        const xStr = Number.isInteger(xv) ? String(xv) : xv.toFixed(1).replace(".", ",");
+                        drawRoundText(ctx, xStr, px, cy + (yv > 0 ? 21 : -10), 17, { align: "center" });
+                    }
+                    if (yv !== 0) {
+                        const yStr = Number.isInteger(yv) ? String(yv) : yv.toFixed(1).replace(".", ",");
+                        drawRoundText(ctx, yStr, cx + (xv > 0 ? -20 : 18), py + 6, 17, { align: "center" });
+                    }
+                });
+            }
+
+            const dataUrl = canvas.toDataURL("image/png");
+            return `<img src="${dataUrl}" alt="Đồ thị hàm số" style="display:block;max-width:100%;width:440px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.06);">`;
+        } catch (e) {
+            return "";
+        }
+    }
+
+    function drawVariationTablePng(spec) {
+        try {
+            if (typeof document === "undefined" || !document.createElement) return "";
+            const canvas = document.createElement("canvas");
+            canvas.width = 820;
+            canvas.height = 290;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return "";
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = "#1e293b";
+            ctx.lineWidth = 2.0;
+            ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(13, 13, 94, 264);
+
+            ctx.strokeStyle = "#334155";
+            ctx.lineWidth = 1.5;
+            [78, 144].forEach(y => {
+                ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(canvas.width - 12, y); ctx.stroke();
+            });
+            ctx.beginPath(); ctx.moveTo(107, 12); ctx.lineTo(107, 278); ctx.stroke();
+
+            const hdrLabelY = (spec && spec.yLabel) || "f(x)";
+            const hdrLabelYp = (spec && spec.ypLabel) || "f'(x)";
+            drawRoundText(ctx, "x", 60, 46, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
+            drawRoundText(ctx, hdrLabelYp, 60, 111, 20, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
+            drawRoundText(ctx, hdrLabelY, 60, 210, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
+
+            const xList = (spec && Array.isArray(spec.x) && spec.x.length >= 2) ? spec.x : ["-∞", "-1", "1", "+∞"];
+            const rawYp = (spec && Array.isArray(spec.yp)) ? spec.yp : [];
+            const n = xList.length;
+
+            // Normalize interval signs (length n-1) and critical point markers (length n)
+            const segSigns = [];
+            const ptMarkers = [];
+            for (let i = 0; i < n; i++) {
+                const mTok = String(rawYp[2 * i + 1] ?? (i === 0 || i === n - 1 ? "" : "0")).trim();
+                ptMarkers.push(mTok);
+                if (i < n - 1) {
+                    const sRaw = String(rawYp[2 * i] ?? "+").trim();
+                    const sNorm = sRaw.includes("+") ? "+" : (sRaw.includes("-") || sRaw === "−" ? "-" : "+");
+                    segSigns.push(sNorm);
+                }
+            }
+
+            const leftPad = 158, rightPad = 762;
+            const stepX = n > 1 ? (rightPad - leftPad) / (n - 1) : 200;
+            const xs = xList.map((_, i) => leftPad + i * stepX);
+
+            xList.forEach((val, i) => {
+                drawRoundText(ctx, String(val), xs[i], 46, 20, { weight: "700", align: "center", baseline: "middle", halo: false });
+            });
+
+            // Draw f'(x) row: interval signs in midpoints, point markers ('0' or '||') at x_i
             for (let s = 0; s < segSigns.length; s++) {
                 const midX = (xs[s] + xs[s + 1]) / 2;
                 const sg = segSigns[s];
@@ -6322,7 +6735,8 @@ function downloadEmbeddedWordTemplate() {
             const eqIdx = expr.indexOf("=");
             if (eqIdx !== -1) expr = expr.slice(eqIdx + 1);
 
-            // 1. Rational function (ax+b)/(cx+d) or rac{ax+b}{cx+d}
+            // 1. Rational function (ax+b)/(cx+d) or 
+rac{ax+b}{cx+d}
             let numStr = "", denStr = "";
             const latexFrac = expr.match(/^\\?[dt]?frac\{([^{}]+)\}\{([^{}]+)\}$/i);
             const parenFrac = expr.match(/^\(([^()]+)\)\/\(([^()]+)\)$/);
@@ -6421,23 +6835,32 @@ function downloadEmbeddedWordTemplate() {
 
     function autoParsePlainVariationBlock(s) {
         if (!/bảng biến thiên/i.test(s) || /<img|<table|<svg/i.test(s)) return s;
-        const xIdx = s.search(/(?:\\n|<br>|\n|\s)x\s*[:\s]\s*(?:-∞|-\\infty)/i);
+        const xIdx = s.search(/(?:\
+|<br>|
+|\s)x\s*[:\s]\s*(?:-∞|-\\infty)/i);
         if (xIdx === -1) return s;
 
         const prefix = s.slice(0, xIdx);
         const rest = s.slice(xIdx);
-        const tailMatch = rest.match(/(?:\\n|<br>|\n)\s*([A-ZĐÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ][^?\n<]*\?)/);
+        const tailMatch = rest.match(/(?:\
+|<br>|
+)\s*([A-ZĐÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ][^?
+<]*\?)/);
         const block = tailMatch ? rest.slice(0, tailMatch.index) : rest;
         const tail = tailMatch ? rest.slice(tailMatch.index) : "";
 
         const norm = block
             .replace(/<[^>]+>/g, " ")
             .replace(/\\infty/g, "∞")
-            .replace(/\\nearrow/g, "↗")
+            .replace(/\
+earrow/g, "↗")
             .replace(/\\searrow/g, "↘")
-            .replace(/\\n|<br>/g, "\n");
+            .replace(/\
+|<br>/g, "
+");
 
-        const lines = norm.split("\n").map(l => l.trim()).filter(Boolean);
+        const lines = norm.split("
+").map(l => l.trim()).filter(Boolean);
         let xVals = ["-∞", "1", "3", "+∞"];
         let ypVals = ["+", "0", "-", "0", "+"];
         let yVals = ["-∞", "5", "1", "+∞"];
@@ -6497,17 +6920,23 @@ function downloadEmbeddedWordTemplate() {
         }
 
         // Dạng 2: Bảng text nhiều dòng bắt đầu bằng "Nhóm"
-        const grpIdx = s.search(/(?:\\n|<br>|\n)\s*Nhóm\b/i);
+        const grpIdx = s.search(/(?:\
+|<br>|
+)\s*Nhóm\b/i);
         if (grpIdx === -1) return s;
 
         const prefix = s.slice(0, grpIdx);
         const rest = s.slice(grpIdx);
-        const tailMatch = rest.match(/(?:\\n|<br>|\n)\s*(Xét tính đúng sai|Khoảng|Phương sai|Độ lệch chuẩn|Cỡ mẫu|Tính|Tìm)[^<\n]*/i);
+        const tailMatch = rest.match(/(?:\
+|<br>|
+)\s*(Xét tính đúng sai|Khoảng|Phương sai|Độ lệch chuẩn|Cỡ mẫu|Tính|Tìm)[^<
+]*/i);
         const block = tailMatch ? rest.slice(0, tailMatch.index) : rest;
         const tail = tailMatch ? rest.slice(tailMatch.index) : "";
 
         const groupMatches = block.match(/\[\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*[\)\]]/g);
-        const freqLineMatch = block.match(/Tần số(?:\s*\([^)]+\))?\s*:?\s*([^\n<]+)/i);
+        const freqLineMatch = block.match(/Tần số(?:\s*\([^)]+\))?\s*:?\s*([^
+<]+)/i);
         if (groupMatches && groupMatches.length >= 2 && freqLineMatch) {
             const freqs = freqLineMatch[1].match(/\d+/g) || [];
             if (freqs.length === groupMatches.length) {
@@ -6956,7 +7385,8 @@ function downloadEmbeddedWordTemplate() {
 
         s = s.replace(/\\{1,2}textm\b/g, " m");
         s = s.replace(/"(<span class="mt-eq">[\s\S]*?<\/span>)"/g, "$1");
-        s = s.replace(/\\n/g, "<br>");
+        s = s.replace(/\
+/g, "<br>");
 
         s = s.replace(/(?:<span[^>]*>)?\s*≤\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≤");
         s = s.replace(/(?:<span[^>]*>)?\s*≥\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≥");
@@ -7405,7 +7835,8 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
             const typeLabel = r.type === "mcq" ? "Trắc nghiệm 4 PA (type='mcq')" : (r.type === "tf" ? "Đúng/Sai 4 ý a,b,c,d (type='tf')" : "Trả lời ngắn (type='short')");
             const lvlLabel = r.level ? `[${r.level}]` : "[Phân hóa NB-TH-VD]";
             return `  ${idx + 1}. ${r.lessonTitle} | Dạng: ${typeLabel} | Mức độ: ${lvlLabel} | Số câu bắt buộc: ${c}`;
-        }).join("\n");
+        }).join("
+");
         const sumTotalAll = sumMcq + sumTf + sumShort;
         const quotaLockBlock = `
 --- QUY TẮC KHÓA CỨNG SỐ LƯỢNG CÂU HỎI (BẮT BUỘC TUYỆT ĐỐI – KHÔNG ĐƯỢC THIẾU HOẶC DƯ) ---
@@ -7448,17 +7879,24 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
         }).filter(Boolean);
 
         const modelLockSection = lockedModelLines.length > 0
-            ? `\n--- RÀNG BUỘC MÔ HÌNH ĐÚNG CHƯƠNG / BÀI ĐÃ CHỌN ---\n${[...new Set(lockedModelLines)].join("\n")}\nTUYỆT ĐỐI KHÔNG lấy mô hình thực tế của bài khác/chương khác gắn sang bài này.`
+            ? `
+--- RÀNG BUỘC MÔ HÌNH ĐÚNG CHƯƠNG / BÀI ĐÃ CHỌN ---
+${[...new Set(lockedModelLines)].join("
+")}
+TUYỆT ĐỐI KHÔNG lấy mô hình thực tế của bài khác/chương khác gắn sang bài này.`
             : "";
 
         let yccdSection = "";
         if (uploadedAiSpecText) {
-            yccdSection = `--- BẢN ĐẶC TẢ GIÁO VIÊN ĐÃ TẢI LÊN (${uploadedAiSpecFileName}) ---\n${uploadedAiSpecText.slice(0, 4000)}`;
+            yccdSection = `--- BẢN ĐẶC TẢ GIÁO VIÊN ĐÃ TẢI LÊN (${uploadedAiSpecFileName}) ---
+${uploadedAiSpecText.slice(0, 4000)}`;
         } else {
             const yccdLines = Array.from(usedChapters).map(chId => {
                 return `- ${chId}: ${CURRICULUM_YCCD[chId] || "Bám sát SGK Toán GDPT 2018 – Kết nối tri thức."}`;
-            }).join("\n");
-            yccdSection = `--- YÊU CẦU CẦN ĐẠT (GDPT 2018 – KNTT) ÁP DỤNG ---\n${yccdLines}`;
+            }).join("
+");
+            yccdSection = `--- YÊU CẦU CẦN ĐẠT (GDPT 2018 – KNTT) ÁP DỤNG ---
+${yccdLines}`;
         }
 
         return `${AI_STRICT_PROMPT_RULES}
@@ -7575,7 +8013,80 @@ ${yccdSection}`;
                         let k = i + 1;
                         while (k < jsonText.length && /\s/.test(jsonText[k])) k++;
                         if (jsonText[k] === "]" || jsonText[k] === "}") {
-                            continue; // skip trailing comma OUTSIDE strings only!\n                        }\n                        out += ch;\n                    } else {\n                        out += ch;\n                    }\n                }\n            }\n            return out;\n        }\n        const repaired = stripTrailingCommasOutsideStrings(repairLatexInJsonString(cleaned));\n\n        try {\n            const lastBracket = repaired.lastIndexOf("]");\n            const slice = lastBracket !== -1 ? repaired.slice(0, lastBracket + 1) : repaired;\n            return JSON.parse(slice);\n        } catch (e1) {\n            // Dự phòng nếu đề dài bị cắt ngang ở cuối: thu hồi toàn bộ các câu {...} hoàn chỉnh\n            const recovered = [];\n            let depth = 0, start = -1, inStr = false, esc = false;\n            for (let i = 0; i < repaired.length; i++) {\n                const ch = repaired[i];\n                if (inStr) {\n                    if (esc) { esc = false; }\n                    else if (ch === "\\") { esc = true; }\n                    else if (ch === '"') { inStr = false; }\n                    continue;\n                }\n                if (ch === '"') { inStr = true; continue; }\n                if (ch === "{") {\n                    if (depth === 0) start = i;\n                    depth++;\n                } else if (ch === "}") {\n                    depth--;\n                    if (depth === 0 && start !== -1) {\n                        try {\n                            const obj = JSON.parse(repaired.slice(start, i + 1));\n                            if (obj && obj.q) recovered.push(obj);\n                        } catch (_) {}\n                        start = -1;\n                    }\n                }\n            }\n            if (recovered.length > 0) return recovered;\n            throw new Error("Không đọc được JSON câu hỏi từ AI: " + e1.message);\n        }\n    }\n\n    async function callGeminiToGenerateQuestions(promptText, apiKey) {\n        const cleanKey = String(apiKey || "").replace(/\s+/g, "");\n        const schemaGuide = `\n\n--- QUY ĐỊNH ĐỊNH DẠNG ĐẦU RA (BẮT BUỘC TRẢ VỀ DUY NHẤT MẢNG JSON HỢP LỆ) ---\nKhông viết thêm lời chào hay giải thích bên ngoài JSON. Trả về đúng một mảng JSON [...] chứa ĐỦ 100% SỐ CÂU của tất cả các phần theo Ma trận/Bản đặc tả ở trên.\nQUY TẮC BẮT BUỘC:\n- Mọi dấu gạch chéo ngược LaTeX trong JSON phải viết 2 dấu (ví dụ: \\\\frac{1}{2}, \\\\sqrt{2}, \\\\mathbb{R}, \\\\in, \\\\le, \\\\ge, \\\\neq, \\\\overline{x}, \\\\overrightarrow{AB}, \\\\cdot).\n- Đồ thị / Bảng biến thiên / Bảng tần số / Hình vẽ thực tế: dùng thẻ [DIAGRAM:{...}] HOẶC nhúng trực tiếp mã <svg viewBox='0 0 420 250' ...>...</svg> (dùng dấu nháy đơn ' bên trong thuộc tính SVG để không làm hỏng chuỗi JSON) ngay cuối "q" và "solution". Tuyệt đối KHÔNG đặt hình vẽ/bảng trong "options" hay "statements". ngay trong "q" (và hình màu chi tiết trong "solution" nếu là hình học). Tuyệt đối KHÔNG đặt [DIAGRAM:...] trong "options" hay "statements".\n- Phần Trả lời ngắn ("short"): các câu phải đa dạng, KHÔNG trùng lặp nhau, ưu tiên các bài toán thực tế vận dụng đạo hàm, tọa độ vectơ trong không gian Oxyz, và số đặc trưng mẫu ghép nhóm.\nCấu trúc phần tử:\n1) Trắc nghiệm 4 PA: {"type":"mcq","level":"NB","points":0.25,"q":"Đề bài","options":["PA A","PA B","PA C","PA D"],"answer":0,"solution":"Lời giải chi tiết"}\n2) Đúng / Sai (đủ 4 ý, không có bảng trong ý): {"type":"tf","level":"","points":1.0,"q":"Giả thuyết (kèm [DIAGRAM:...] nếu là câu thống kê ghép nhóm hoặc hàm số có đồ thị)","statements":[{"text":"Ý a","correct":true},{"text":"Ý b","correct":false},{"text":"Ý c","correct":true},{"text":"Ý d","correct":false}],"solution":"Giải thích chi tiết"}\n3) Trả lời ngắn: {"type":"short","level":"VD","points":0.5,"q":"Đề bài thực tế / vận dụng","answer":"Đáp số","solution":"Lời giải chi tiết"}\n4) Tự luận (CHỈ sinh khi ma trận có > 0 câu tự luận): {"type":"essay","level":"VD","points":1.0,"q":"Đề bài","answer":"Đáp số","solution":"Lời giải chi tiết"}`;\n\n        let models = [\n            "gemini-2.5-flash",\n            "gemini-2.5-flash-lite",\n            "gemini-2.5-pro",\n            "gemini-flash-latest",\n            "gemini-flash-lite-latest"\n        ];\n        try {\n            const listResp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(cleanKey));
+                            continue; // skip trailing comma OUTSIDE strings only!
+                        }
+                        out += ch;
+                    } else {
+                        out += ch;
+                    }
+                }
+            }
+            return out;
+        }
+        const repaired = stripTrailingCommasOutsideStrings(repairLatexInJsonString(cleaned));
+
+        try {
+            const lastBracket = repaired.lastIndexOf("]");
+            const slice = lastBracket !== -1 ? repaired.slice(0, lastBracket + 1) : repaired;
+            return JSON.parse(slice);
+        } catch (e1) {
+            // Dự phòng nếu đề dài bị cắt ngang ở cuối: thu hồi toàn bộ các câu {...} hoàn chỉnh
+            const recovered = [];
+            let depth = 0, start = -1, inStr = false, esc = false;
+            for (let i = 0; i < repaired.length; i++) {
+                const ch = repaired[i];
+                if (inStr) {
+                    if (esc) { esc = false; }
+                    else if (ch === "\\") { esc = true; }
+                    else if (ch === '"') { inStr = false; }
+                    continue;
+                }
+                if (ch === '"') { inStr = true; continue; }
+                if (ch === "{") {
+                    if (depth === 0) start = i;
+                    depth++;
+                } else if (ch === "}") {
+                    depth--;
+                    if (depth === 0 && start !== -1) {
+                        try {
+                            const obj = JSON.parse(repaired.slice(start, i + 1));
+                            if (obj && obj.q) recovered.push(obj);
+                        } catch (_) {}
+                        start = -1;
+                    }
+                }
+            }
+            if (recovered.length > 0) return recovered;
+            throw new Error("Không đọc được JSON câu hỏi từ AI: " + e1.message);
+        }
+    }
+
+    async function callGeminiToGenerateQuestions(promptText, apiKey) {
+        const cleanKey = String(apiKey || "").replace(/\s+/g, "");
+        const schemaGuide = `
+
+--- QUY ĐỊNH ĐỊNH DẠNG ĐẦU RA (BẮT BUỘC TRẢ VỀ DUY NHẤT MẢNG JSON HỢP LỆ) ---
+Không viết thêm lời chào hay giải thích bên ngoài JSON. Trả về đúng một mảng JSON [...] chứa ĐỦ 100% SỐ CÂU của tất cả các phần theo Ma trận/Bản đặc tả ở trên.
+QUY TẮC BẮT BUỘC:
+- Mọi dấu gạch chéo ngược LaTeX trong JSON phải viết 2 dấu (ví dụ: \\\\frac{1}{2}, \\\\sqrt{2}, \\\\mathbb{R}, \\\\in, \\\\le, \\\\ge, \\\
+eq, \\\\overline{x}, \\\\overrightarrow{AB}, \\\\cdot).
+- Đồ thị / Bảng biến thiên / Bảng tần số / Hình vẽ thực tế: dùng thẻ [DIAGRAM:{...}] HOẶC nhúng trực tiếp mã <svg viewBox='0 0 420 250' ...>...</svg> (dùng dấu nháy đơn ' bên trong thuộc tính SVG để không làm hỏng chuỗi JSON) ngay cuối "q" và "solution". Tuyệt đối KHÔNG đặt hình vẽ/bảng trong "options" hay "statements". ngay trong "q" (và hình màu chi tiết trong "solution" nếu là hình học). Tuyệt đối KHÔNG đặt [DIAGRAM:...] trong "options" hay "statements".
+- Phần Trả lời ngắn ("short"): các câu phải đa dạng, KHÔNG trùng lặp nhau, ưu tiên các bài toán thực tế vận dụng đạo hàm, tọa độ vectơ trong không gian Oxyz, và số đặc trưng mẫu ghép nhóm.
+Cấu trúc phần tử:
+1) Trắc nghiệm 4 PA: {"type":"mcq","level":"NB","points":0.25,"q":"Đề bài","options":["PA A","PA B","PA C","PA D"],"answer":0,"solution":"Lời giải chi tiết"}
+2) Đúng / Sai (đủ 4 ý, không có bảng trong ý): {"type":"tf","level":"","points":1.0,"q":"Giả thuyết (kèm [DIAGRAM:...] nếu là câu thống kê ghép nhóm hoặc hàm số có đồ thị)","statements":[{"text":"Ý a","correct":true},{"text":"Ý b","correct":false},{"text":"Ý c","correct":true},{"text":"Ý d","correct":false}],"solution":"Giải thích chi tiết"}
+3) Trả lời ngắn: {"type":"short","level":"VD","points":0.5,"q":"Đề bài thực tế / vận dụng","answer":"Đáp số","solution":"Lời giải chi tiết"}
+4) Tự luận (CHỈ sinh khi ma trận có > 0 câu tự luận): {"type":"essay","level":"VD","points":1.0,"q":"Đề bài","answer":"Đáp số","solution":"Lời giải chi tiết"}`;
+
+        let models = [
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-2.5-pro",
+            "gemini-flash-latest",
+            "gemini-flash-lite-latest"
+        ];
+        try {
+            const listResp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(cleanKey));
             if (listResp.ok) {
                 const listData = await listResp.json();
                 const discovered = (listData.models || [])
@@ -7719,7 +8230,8 @@ ${yccdSection}`;
                         { text: "Hàm số đồng biến trên từng khoảng xác định.", correct: false },
                         { text: "Tâm đối xứng của đồ thị hàm số là điểm $I(1; 2)$.", correct: true }
                     ],
-                    solution: "Ta có $y' = \\frac{-1}{(x - 1)^2} < 0$ với mọi $x \\neq 1$ nên hàm số nghịch biến trên từng khoảng xác định."
+                    solution: "Ta có $y' = \\frac{-1}{(x - 1)^2} < 0$ với mọi $x \
+eq 1$ nên hàm số nghịch biến trên từng khoảng xác định."
                 },
                 {
                     chapterId: "T12_C2", lessonId: "T12_C2_B7",
@@ -7730,7 +8242,8 @@ ${yccdSection}`;
                         { text: "Tọa độ vectơ $\\overrightarrow{a} + \\overrightarrow{b}$ là $(3; -1; 0)$.", correct: true },
                         { text: "Hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ vuông góc với nhau.", correct: false }
                     ],
-                    solution: "$|\\overrightarrow{a}| = \\sqrt{1 + 4 + 4} = 3$; $\\overrightarrow{a}\\cdot\\overrightarrow{b} = 2 - 2 - 4 = -4 \\neq 0$."
+                    solution: "$|\\overrightarrow{a}| = \\sqrt{1 + 4 + 4} = 3$; $\\overrightarrow{a}\\cdot\\overrightarrow{b} = 2 - 2 - 4 = -4 \
+eq 0$."
                 },
                 {
                     chapterId: "T12_C3", lessonId: "T12_C3_B9",
@@ -8000,8 +8513,12 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
                 };
 
                 const previousTopicsSummary = generatedBatch.length > 0
-                    ? `\n\n--- CÁC DẠNG CÂU ĐÃ XUẤT HIỆN Ở CÁC ĐỀ TRƯỚC (TUYỆT ĐỐI KHÔNG LẶP LẠI, PHẢI KHAI THÁC CÁC DẠNG TOÁN & KHÍA CẠNH KIẾN THỨC KHÁC ĐỂ PHỦ HẾT BÀI/CHƯƠNG/CHỦ ĐỀ) ---\n` +
-                      generatedBatch.flatMap(b => b.questions.map((q, qi) => `- Đề ${b.codeLabel} Câu ${qi + 1}: ${String(q.q || "").replace(/<[^>]+>|\[DIAGRAM:[\s\S]*?\]|\s+/g, " ").trim().slice(0, 110)}`)).slice(-36).join("\n")
+                    ? `
+
+--- CÁC DẠNG CÂU ĐÃ XUẤT HIỆN Ở CÁC ĐỀ TRƯỚC (TUYỆT ĐỐI KHÔNG LẶP LẠI, PHẢI KHAI THÁC CÁC DẠNG TOÁN & KHÍA CẠNH KIẾN THỨC KHÁC ĐỂ PHỦ HẾT BÀI/CHƯƠNG/CHỦ ĐỀ) ---
+` +
+                      generatedBatch.flatMap(b => b.questions.map((q, qi) => `- Đề ${b.codeLabel} Câu ${qi + 1}: ${String(q.q || "").replace(/<[^>]+>|\[DIAGRAM:[\s\S]*?\]|\s+/g, " ").trim().slice(0, 110)}`)).slice(-36).join("
+")
                     : "";
 
                 const diversePrompt = `${basePrompt}
@@ -8287,7 +8804,8 @@ function renderAiGeneratedReviewBox(batch) {
             const grade = first.examObj?.grade || document.getElementById('ai-grade')?.value || "12";
             const qType = oldQ.type || "mcq";
             const qLevel = oldQ.level || (qType === "tf" ? "" : "NB");
-            const existingStems = first.questions.map((item, i) => `- Câu ${i + 1}: ${String(item.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 110)}`).join("\n");
+            const existingStems = first.questions.map((item, i) => `- Câu ${i + 1}: ${String(item.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 110)}`).join("
+");
             const typeDesc = qType === "mcq"
                 ? 'Trắc nghiệm 4 phương án ("type":"mcq", đủ 4 "options", "answer" là số 0..3)'
                 : (qType === "tf"
@@ -8535,8 +9053,10 @@ ${existingStems}
             return;
         }
         alert(
-            `✅ Đã cập nhật ${res.addedCount} câu hỏi từ đề AI vào Ngân hàng câu hỏi đúng theo bài, dạng và mức độ:\n` +
-            res.breakdown.join("\n")
+            `✅ Đã cập nhật ${res.addedCount} câu hỏi từ đề AI vào Ngân hàng câu hỏi đúng theo bài, dạng và mức độ:
+` +
+            res.breakdown.join("
+")
         );
     }
 
@@ -8596,7 +9116,8 @@ ${existingStems}
             if (examPanel && !examPanel.classList.contains('hidden')) renderExamsPanel();
         }
         const bankSyncRes = syncAiQuestionsToQuestionBank(batch);
-        const bankNote = bankSyncRes.addedCount > 0 ? `\n• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
+        const bankNote = bankSyncRes.addedCount > 0 ? `
+• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
         alert(`Đã lưu ${batch.length > 1 ? batch.length + ' đề' : 'đề'} với tên "${chosenTitle}" vào danh sách Đề kiểm tra & đồng bộ cho Học sinh!${bankNote}`);
     }
 
@@ -8632,7 +9153,8 @@ ${existingStems}
             document.getElementById('ai-exam-preview-box').classList.remove('hidden');
             document.getElementById('ai-exam-preview-text').value = buildFullAiPromptFromMatrix(batch[0].examObj);
             const bankSyncRes = syncAiQuestionsToQuestionBank(batch);
-            const bankNote = bankSyncRes.addedCount > 0 ? `\n• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
+            const bankNote = bankSyncRes.addedCount > 0 ? `
+• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
             alert(`Đã lưu trọn bộ ${batch.length} đề AI khác dạng (mỗi đề ${batch[0].questions.length} câu hỏi) vào danh sách Đề kiểm tra & đồng bộ cho Học sinh!${bankNote}`);
         } else {
             if (!localCreated.some(e => e.id === fallbackObj.id)) {
@@ -8680,7 +9202,8 @@ ${existingStems}
         const hasGivenFormula = /(?:y|f\(x\)|C\(x\)|L\(x\)|S\(x\)|V\(x\)|v\(t\)|h\(t\))\s*=/.test(plainQ);
 
         const stepSignals = (plainSol.match(/(?:⇒|⇔|Bước\s*\d+|Ta có|Đặt|Gọi|Khi đó|Suy ra|Vậy|Do đó|Đạo hàm|y'\s*=|f'\(x\)\s*=|S'\(x\)\s*=|V'\(x\)\s*=|L'\(x\)\s*=)/gi) || []).length;
-        const sentenceCount = plainSol.split(/[\.\n]+/).map(s => s.trim()).filter(s => s.length > 8).length;
+        const sentenceCount = plainSol.split(/[\.
+]+/).map(s => s.trim()).filter(s => s.length > 8).length;
         const estimatedSteps = Math.max(stepSignals, sentenceCount);
 
         if (isRealWorldModel && !hasGivenFormula) {
@@ -8696,7 +9219,247 @@ ${existingStems}
         if (estimatedSteps === 2) return "TH";
         return qObj.level || "NB";
     }
-    // Chuyên gia phản biện độc lập 2 vòng (Vòng 1: giả thuyết; Vòng 2: phương án & đáp án)\n    function runTwoRoundExpertCritic(questionList) {\n        const auditLogs = [];\n        const verified = [];\n\n        questionList.forEach((rawQ, idx) => {\n            const q = applyMathTypeConversionToQuestion({ ...rawQ });\n		const computedLevel = inferCognitiveLevelFromSolution(q);\n            if (q.type !== "tf" && computedLevel) {\n                q.level = computedLevel;\n            }\n            let round1Pass = true;\n            let round2Pass = true;\n\n            const plainText = q.q.replace(/<[^>]+>/g, "").trim();\n            if (!plainText || plainText.length < 6 || /\bundefined\b|\bNaN\b/.test(plainText)) {\n                round1Pass = false;\n            }\n	if (/<svg\b/i.test(q.q)) {\n                q.q = q.q.replace(/<script[\s\S]*?<\/script>/gi, "");\n            }\n            if (q.solution && /<svg\b/i.test(q.solution)) {\n                q.solution = q.solution.replace(/<script[\s\S]*?<\/script>/gi, "");\n            }\n            // Kiểm định hình vẽ Vòng 2: Câu có nhắc "bảng biến thiên" bắt buộc phải có hình ảnh <img> đi kèm\n            if (/bảng biến thiên/i.test(plainText) && !/<img|<table|<svg/i.test(q.q)) {\n                q.q = ensureVisualConsistency(q.q, false, q);\n            }\n\n            if (q.type === "mcq") {\n                if (!Array.isArray(q.options) || q.options.length < 4) {\n                    round2Pass = false;\n                } else {\n                    const cleanedOpts = q.options.map(o => cleanOptionDuplicatePrefix(String(o || "")).replace(/<[^>]+>/g, "").trim());\n                    const hasEmptyOpt = cleanedOpts.some(txt => !txt || /^[A-D][\.\)]?$/i.test(txt));\n                    const uniqueOpts = new Set(cleanedOpts.filter(Boolean));\n                    if (hasEmptyOpt || uniqueOpts.size < 4 || typeof q.answer !== "number" || q.answer < 0 || q.answer >= q.options.length) {\n                        round2Pass = false;\n                    }\n                }\n            } else if (q.type === "tf") {\n                if (!Array.isArray(q.statements) || q.statements.length !== 4) {\n                    round2Pass = false;\n                }\n            } else if (q.type === "short") {\n                if (q.answer === undefined || q.answer === null || String(q.answer).trim() === "") {\n                    round2Pass = false;\n                }\n            }\n\n            if (round1Pass && round2Pass) {\n                verified.push(q);\n                if (q.solution && !/<img|<svg/i.test(q.solution) && /(tam giác|tứ giác|ngũ giác|lục giác|đường tròn|hình chóp|tứ diện|hình lăng trụ|hình trụ|hình cầu|thiết diện|khoảng cách|góc)/i.test(plainText)) {\n                    const solDiag = ensureVisualConsistency(q.q, true, q);\n                    const solImgMatch = solDiag.match(/<img[^>]+>/i);\n                    if (solImgMatch) {\n                        q.solution = `${solImgMatch[0]}<br>${q.solution}`;\n                    }\n                }\n                auditLogs.push(`Câu ${idx + 1} [${q.level}]: Vòng 1 (Giả thuyết & Hình thô) ĐẠT ✓ | Vòng 2 (Phương án, Lời giải & Hình tô màu) ĐẠT ✓`);\n            } else {\n                auditLogs.push(`Câu ${idx + 1}: Bị loại do chưa đạt kiểm định phản biện (${!round1Pass ? "Lỗi giả thuyết" : "Lỗi phương án/đáp án"}).`);\n            }\n        });\n\n        const mtGate = verifyStrictMathTypeGate(verified);\n        if (mtGate.rejected.length > 0) {\n            auditLogs.push(...mtGate.rejected);\n        }\n        return { verified: mtGate.approved, auditLogs };\n    }\n\n    // Bộ biến đổi số liệu thông minh ưu tiên "số đẹp" & đảm bảo các mã đề khác nhau hoàn toàn về số liệu\n    function pickNiceNumber(baseVal, variantIdx, stepOffset) {\n        const niceInts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 18, 20, 24, 25, 27, 30, 36];\n        const parsed = parseFloat(String(baseVal).replace(/,/g, '.'));\n        if (!isNaN(parsed) && Number.isInteger(parsed) && parsed > 0) {\n            const idx = (niceInts.indexOf(parsed) >= 0 ? niceInts.indexOf(parsed) : (Math.abs(parsed) % niceInts.length)) + variantIdx * 2 + stepOffset;\n            return String(niceInts[((idx % niceInts.length) + niceInts.length) % niceInts.length]);\n        }\n        return String(baseVal);\n    }\n\n    // =========================================================================\n    // HỘI ĐỒNG PHẢN BIỆN KHẮT KHE: NHÂN BẢN ĐỀ ĐẲNG CẤU 1-1 BẰNG AI & BIẾN ĐỔI TOÁN HỌC CHÍNH XÁC\n    // - Giữ 100% đúng số câu & đúng phân bổ CHỦ ĐỀ / NỘI DUNG từng câu đề gốc ở cả 3 phần\n    // - BẮT BUỘC thay đổi câu hỏi & thông số đẹp ở CẢ 3 DẠNG (TN, Đúng/Sai, Trả lời ngắn)\n    // =========================================================================\n    function classifyQuestionTopic(qObj) {\n        const txt = [\n            qObj?.q || "",\n            ...(Array.isArray(qObj?.options) ? qObj.options : []),\n            ...(Array.isArray(qObj?.statements) ? qObj.statements.map(s => s.text || "") : []),\n            qObj?.solution || ""\n        ].join(" ").replace(/<[^>]+>/g, " ");\n\n        if (/mẫu số liệu ghép nhóm|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|tần số|mốt của mẫu/i.test(txt)) {\n            return "thong_ke_ghep_nhom";\n        }\n        if (/Oxyz|tọa độ trong không gian|vectơ|vec|overrightarrow|tích vô hướng|trọng tâm|flycam|drone|tấm bạt|đèn chùm|lực căng|mặt cầu|mặt phẳng|đường thẳng trong không gian/i.test(txt)) {\n            return "toa_do_vecto_khong_gian";\n        }\n        if (/nguyên hàm|tích phân|diện tích hình phẳng|thể tích khối tròn xoay/i.test(txt)) {\n            return "nguyen_ham_tich_phan";\n        }\n        if (/xác suất|biến cố|Bayes|toàn phần/i.test(txt)) {\n            return "xac_suat";\n        }\n        if (/cấp số cộng|cấp số nhân|dãy số/i.test(txt)) {\n            return "day_so";\n        }\n        if (/lượng giác|sin|cos|tan|cot/i.test(txt)) {\n            return "luong_giac";\n        }\n        if (/lôgarit|log|mũ|ln\b/i.test(txt)) {\n            return "mu_logarit";\n        }\n        if (/hàm số|đạo hàm|đồng biến|nghịch biến|cực trị|cực đại|cực tiểu|tiệm cận|bảng biến thiên|đồ thị|giá trị lớn nhất|giá trị nhỏ nhất|bể chứa|bể nước|chi phí|lợi nhuận|doanh thu|tấm bìa|hàng rào|vận tốc/i.test(txt)) {\n            return "ham_so_dao_ham";\n        }\n        return "tong_hop";\n    }\n\n    function getTopicDisplayName(topicKey) {\n        const map = {\n            ham_so_dao_ham: "Hàm số & Ứng dụng đạo hàm",\n            toa_do_vecto_khong_gian: "Vectơ & Tọa độ không gian Oxyz",\n            thong_ke_ghep_nhom: "Thống kê mẫu số liệu ghép nhóm",\n            nguyen_ham_tich_phan: "Nguyên hàm & Tích phân",\n            xac_suat: "Xác suất",\n            day_so: "Dãy số – CSC – CSN",\n            luong_giac: "Lượng giác",\n            mu_logarit: "Mũ & Lôgarit",\n            tong_hop: "Toán học tổng hợp"\n        };\n        return map[topicKey] || "Toán học tổng hợp";\n    }\n\n    function sanitizeQuestionForAiClonePrompt(qObj, idx) {\n        const src = (qObj && qObj._rawSource) ? qObj._rawSource : qObj;\n        const stripImg = str => String(str || "").replace(/<img[^>]*>/gi, "[HÌNH VẼ/BẢNG GỐC]").replace(/<[^>]+>/g, " ").replace(/\s{2,}/g, " ").trim();\n        const topic = classifyQuestionTopic(qObj);\n        return {\n            stt: idx + 1,\n            type: qObj.type,\n            topic: getTopicDisplayName(topic),\n            topicCode: topic,\n            level: qObj.level || "",\n            points: qObj.points || (qObj.type === "tf" ? 1.0 : (qObj.type === "short" ? 0.5 : 0.25)),\n            q: stripImg(src.q),\n            options: Array.isArray(src.options) ? src.options.map(stripImg) : undefined,\n            statements: Array.isArray(src.statements) ? src.statements.map(st => ({ text: stripImg(st.text), correct: Boolean(st.correct) })) : undefined,\n            answer: src.answer\n        };\n    }\n\n    // Biến đổi đẳng cấu TOÁN HỌC CHÍNH XÁC 100% (dự phòng khi không có API Key hoặc câu AI trả về bị trùng nguyên văn)\n    // Đảm bảo: (1) Thay đổi thực sự đề bài & thông số/biểu thức hỏi, (2) Tính lại đáp án & lời giải đúng 100%, (3) Dựng lại hình vẽ khớp số liệu mới!\n    function createMathIsomorphicVariantOffline(baseQ, variantIdx, qPosIdx) {\n        const src = (baseQ && baseQ._rawSource) ? { ...baseQ, ...baseQ._rawSource } : { ...baseQ };\n        const qCopy = {\n            ...src,\n            id: `${baseQ.id}_V${variantIdx}_Q${qPosIdx}`,\n            options: Array.isArray(src.options) ? [...src.options] : undefined,\n            statements: Array.isArray(src.statements) ? src.statements.map(s => ({ ...s })) : undefined\n        };\n\n        const rawPlain = String(qCopy.q || "").replace(/<[^>]+>/g, " ");\n\n        // --- MẪU 1: Bài toán trọng tâm tam giác Oxyz (Câu 20) -> Đổi tọa độ đẹp A, B, C VÀ đổi biểu thức hỏi (a-b+c, 2a+b-c, a+2b-c...) ---\n        if (qCopy.type === "short" && /trọng tâm/i.test(rawPlain) && /Oxyz/i.test(rawPlain)) {\n            const tarpPresets = [\n                { A: [2, 1, 4], B: [4, 2, 1], C: [3, 6, 4], expr: "a - b + c", val: (a, b, c) => a - b + c },\n                { A: [1, 3, 2], B: [5, 0, 4], C: [3, 3, 6], expr: "2a + b - c", val: (a, b, c) => 2 * a + b - c },\n                { A: [0, 2, 1], B: [4, 1, 5], C: [2, 6, 3], expr: "a + 2b - c", val: (a, b, c) => a + 2 * b - c },\n                { A: [2, 0, 3], B: [1, 5, 2], C: [6, 4, 4], expr: "a + b - 2c", val: (a, b, c) => a + b - 2 * c },\n                { A: [1, 1, 2], B: [5, 4, 1], C: [3, 4, 6], expr: "3a - b + c", val: (a, b, c) => 3 * a - b + c }\n            ];\n            const p = tarpPresets[(variantIdx + qPosIdx) % tarpPresets.length];\n            const gx = (p.A[0] + p.B[0] + p.C[0]) / 3;\n            const gy = (p.A[1] + p.B[1] + p.C[1]) / 3;\n            const gz = (p.A[2] + p.B[2] + p.C[2]) / 3;\n            const ansVal = p.val(gx, gy, gz);\n            const diagTag = `[DIAGRAM:{"diagramType":"realworld","scene":"tarp_triangle","A":[${p.A.join(",")}],"B":[${p.B.join(",")}],"C":[${p.C.join(",")}]}]`;\n            qCopy.q = `Trong không gian $Oxyz$, một tấm bạt hình tam giác được căng cố định tại ba điểm $A(${p.A.join("; ")})$, $B(${p.B.join("; ")})$ và $C(${p.C.join("; ")})$. Trọng tâm $G(a; b; c)$ của tấm bạt có giá trị biểu thức $T = ${p.expr}$ bằng bao nhiêu?${diagTag}`;\n            qCopy.answer = String(ansVal);\n            qCopy.solution = `Tọa độ trọng tâm $G\\left(\\frac{${p.A[0]}+${p.B[0]}+${p.C[0]}}{3}; \\frac{${p.A[1]}+${p.B[1]}+${p.C[1]}}{3}; \\frac{${p.A[2]}+${p.B[2]}+${p.C[2]}}{3}\\right) = (${gx}; ${gy}; ${gz})$. Khi đó $T = ${p.expr} = ${ansVal}$.${diagTag}`;\n            qCopy._rawSource = { type: qCopy.type, level: qCopy.level, points: qCopy.points, q: qCopy.q, answer: qCopy.answer, solution: qCopy.solution };\n            return applyMathTypeConversionToQuestion(qCopy);\n        }\n\n        // --- MẪU 2: Bài toán Flycam / Drone trong Oxyz (Câu 18) -> Đổi tọa độ Pythagore 3D đẹp & thời gian mới, tính đúng tốc độ ---\n        if (qCopy.type === "short" && /flycam|drone|máy bay không người lái/i.test(rawPlain) && /Oxyz/i.test(rawPlain)) {\n            const dronePresets = [\n                { A: [5, 10, 8], B: [35, 50, 128], t: 10, dist: 130, v: "13" },\n                { A: [10, 15, 6], B: [30, 45, 66], t: 14, dist: 70, v: "5" },\n                { A: [8, 12, 10], B: [18, 52, 90], t: 15, dist: 90, v: "6" },\n                { A: [12, 8, 5], B: [42, 48, 5], t: 8, dist: 50, v: "6,25" },\n                { A: [6, 10, 12], B: [42, 58, 92], t: 10, dist: 100, v: "10" }\n            ];\n            const p = dronePresets[(variantIdx + qPosIdx) % dronePresets.length];\n            const diagTag = `[DIAGRAM:{"diagramType":"realworld","scene":"drone_xyz","A":[${p.A.join(",")}],"B":[${p.B.join(",")}],"timeText":"t = ${p.t} giây"}]`;\n            qCopy.q = `Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), một thiết bị flycam xuất phát từ vị trí $A(${p.A.join("; ")})$ và bay thẳng đều đến vị trí $B(${p.B.join("; ")})$ trong thời gian $${p.t}$ giây. Tốc độ bay của flycam bằng bao nhiêu mét/giây (m/s)?${diagTag}`;\n            qCopy.answer = p.v;\n            qCopy.solution = `Quãng đường bay $AB = \\sqrt{(${p.B[0]}-${p.A[0]})^2 + (${p.B[1]}-${p.A[1]})^2 + (${p.B[2]}-${p.A[2]})^2} = ${p.dist}\\text{ m}$. Tốc độ bay $v = \\frac{${p.dist}}{${p.t}} = ${p.v}\\text{ m/s}$.${diagTag}`;\n            qCopy._rawSource = { type: qCopy.type, level: qCopy.level, points: qCopy.points, q: qCopy.q, answer: qCopy.answer, solution: qCopy.solution };\n            return applyMathTypeConversionToQuestion(qCopy);\n        }\n\n        // --- MẪU 3: Bài toán Đèn chùm lực căng dây xích (Câu 20/22) -> Đổi khối lượng & góc đẹp, tính lại lực căng chính xác ---\n        if (qCopy.type === "short" && /đèn chùm|dây xích/i.test(rawPlain)) {\n            const chanPresets = [\n                { m: 6, deg: 30, ans: "17,3", cosStr: "\\frac{\\sqrt{3}}{2}" },\n                { m: 8, deg: 45, ans: "28,3", cosStr: "\\frac{\\sqrt{2}}{2}" },\n                { m: 6, deg: 60, ans: "30", cosStr: "\\frac{1}{2}" },\n                { m: 4, deg: 30, ans: "11,5", cosStr: "\\frac{\\sqrt{3}}{2}" },\n                { m: 10, deg: 60, ans: "50", cosStr: "\\frac{1}{2}" }\n            ];\n            const p = chanPresets[(variantIdx + qPosIdx) % chanPresets.length];\n            const diagTag = `[DIAGRAM:{"diagramType":"realworld","scene":"chandelier_force"}]`;\n            qCopy.q = `Một chiếc đèn chùm treo có khối lượng $m = ${p.m}\\text{ kg}$ được thiết kế với bốn đoạn dây xích $SA, SB, SC, SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều có các cạnh bên hợp với phương thẳng đứng một góc $${p.deg}^\\circ$. Lấy $g = 10\\text{ m/s}^2$. Độ lớn lực căng của mỗi sợi dây xích bằng bao nhiêu Niutơn (làm tròn kết quả đến hàng phần chục)?${diagTag}`;\n            qCopy.answer = p.ans;\n            qCopy.solution = `Trọng lực $P = mg = ${p.m * 10}\\text{ N}$. Cân bằng theo phương thẳng đứng: $4T\\cos ${p.deg}^\\circ = ${p.m * 10} \\Rightarrow T = \\frac{${p.m * 10}}{4 \\cdot ${p.cosStr}} \\approx ${p.ans}\\text{ N}$.`;\n            qCopy._rawSource = { type: qCopy.type, level: qCopy.level, points: qCopy.points, q: qCopy.q, answer: qCopy.answer, solution: qCopy.solution };\n            return applyMathTypeConversionToQuestion(qCopy);\n        }\n\n        // --- MẪU 4: Bài toán Bể chứa nước không nắp tối ưu chi phí -> Đổi V sang số đẹp (x = cbrt(2V) nguyên) ---\n        if (qCopy.type === "short" && /bể chứa nước|bể nước|hình hộp chữ nhật không nắp/i.test(rawPlain)) {\n            const tankPresets = [\n                { V: 108, priceK: 400, xOpt: 6, sMin: 108, ans: "43,2" },\n                { V: 256, priceK: 250, xOpt: 8, sMin: 192, ans: "48" },\n                { V: 4, priceK: 600, xOpt: 2, sMin: 12, ans: "7,2" },\n                { V: 32, priceK: 600, xOpt: 4, sMin: 48, ans: "28,8" },\n                { V: 108, priceK: 500, xOpt: 6, sMin: 108, ans: "54" }\n            ];\n            const p = tankPresets[(variantIdx + qPosIdx) % tankPresets.length];\n            const diagTag = `[DIAGRAM:{"diagramType":"realworld","scene":"open_tank","volume":"V = ${p.V} m³","sideLabel":"x"}]`;\n            qCopy.q = `Người ta muốn xây một bể chứa nước dạng hình hộp chữ nhật không nắp có thể tích bằng $${p.V}\\text{ m}^3$, đáy bể là hình vuông cạnh $x$ (m). Chi phí thuê nhân công xây dựng bể là $${p.priceK}$ nghìn đồng/$\\text{m}^2$ (tính theo diện tích các mặt xung quanh và mặt đáy). Chi phí thuê nhân công thấp nhất để xây bể là bao nhiêu triệu đồng?${diagTag}`;\n            qCopy.answer = p.ans;\n            qCopy.solution = `Chiều cao bể $h = \\frac{${p.V}}{x^2}$. Tổng diện tích cần xây $S(x) = x^2 + 4xh = x^2 + \\frac{${4 * p.V}}{x}$. Đạo hàm $S'(x) = 2x - \\frac{${4 * p.V}}{x^2} = 0 \\Leftrightarrow x = ${p.xOpt}\\text{ m}$, khi đó $S_{\\min} = ${p.sMin}\\text{ m}^2$. Chi phí thấp nhất là $${p.sMin} \\cdot ${p.priceK / 1000} = ${p.ans}$ triệu đồng.`;
+    // Chuyên gia phản biện độc lập 2 vòng (Vòng 1: giả thuyết; Vòng 2: phương án & đáp án)
+    function runTwoRoundExpertCritic(questionList) {
+        const auditLogs = [];
+        const verified = [];
+
+        questionList.forEach((rawQ, idx) => {
+            const q = applyMathTypeConversionToQuestion({ ...rawQ });
+		const computedLevel = inferCognitiveLevelFromSolution(q);
+            if (q.type !== "tf" && computedLevel) {
+                q.level = computedLevel;
+            }
+            let round1Pass = true;
+            let round2Pass = true;
+
+            const plainText = q.q.replace(/<[^>]+>/g, "").trim();
+            if (!plainText || plainText.length < 6 || /\bundefined\b|\bNaN\b/.test(plainText)) {
+                round1Pass = false;
+            }
+	if (/<svg\b/i.test(q.q)) {
+                q.q = q.q.replace(/<script[\s\S]*?<\/script>/gi, "");
+            }
+            if (q.solution && /<svg\b/i.test(q.solution)) {
+                q.solution = q.solution.replace(/<script[\s\S]*?<\/script>/gi, "");
+            }
+            // Kiểm định hình vẽ Vòng 2: Câu có nhắc "bảng biến thiên" bắt buộc phải có hình ảnh <img> đi kèm
+            if (/bảng biến thiên/i.test(plainText) && !/<img|<table|<svg/i.test(q.q)) {
+                q.q = ensureVisualConsistency(q.q, false, q);
+            }
+
+            if (q.type === "mcq") {
+                if (!Array.isArray(q.options) || q.options.length < 4) {
+                    round2Pass = false;
+                } else {
+                    const cleanedOpts = q.options.map(o => cleanOptionDuplicatePrefix(String(o || "")).replace(/<[^>]+>/g, "").trim());
+                    const hasEmptyOpt = cleanedOpts.some(txt => !txt || /^[A-D][\.\)]?$/i.test(txt));
+                    const uniqueOpts = new Set(cleanedOpts.filter(Boolean));
+                    if (hasEmptyOpt || uniqueOpts.size < 4 || typeof q.answer !== "number" || q.answer < 0 || q.answer >= q.options.length) {
+                        round2Pass = false;
+                    }
+                }
+            } else if (q.type === "tf") {
+                if (!Array.isArray(q.statements) || q.statements.length !== 4) {
+                    round2Pass = false;
+                }
+            } else if (q.type === "short") {
+                if (q.answer === undefined || q.answer === null || String(q.answer).trim() === "") {
+                    round2Pass = false;
+                }
+            }
+
+            if (round1Pass && round2Pass) {
+                verified.push(q);
+                if (q.solution && !/<img|<svg/i.test(q.solution) && /(tam giác|tứ giác|ngũ giác|lục giác|đường tròn|hình chóp|tứ diện|hình lăng trụ|hình trụ|hình cầu|thiết diện|khoảng cách|góc)/i.test(plainText)) {
+                    const solDiag = ensureVisualConsistency(q.q, true, q);
+                    const solImgMatch = solDiag.match(/<img[^>]+>/i);
+                    if (solImgMatch) {
+                        q.solution = `${solImgMatch[0]}<br>${q.solution}`;
+                    }
+                }
+                auditLogs.push(`Câu ${idx + 1} [${q.level}]: Vòng 1 (Giả thuyết & Hình thô) ĐẠT ✓ | Vòng 2 (Phương án, Lời giải & Hình tô màu) ĐẠT ✓`);
+            } else {
+                auditLogs.push(`Câu ${idx + 1}: Bị loại do chưa đạt kiểm định phản biện (${!round1Pass ? "Lỗi giả thuyết" : "Lỗi phương án/đáp án"}).`);
+            }
+        });
+
+        const mtGate = verifyStrictMathTypeGate(verified);
+        if (mtGate.rejected.length > 0) {
+            auditLogs.push(...mtGate.rejected);
+        }
+        return { verified: mtGate.approved, auditLogs };
+    }
+
+    // Bộ biến đổi số liệu thông minh ưu tiên "số đẹp" & đảm bảo các mã đề khác nhau hoàn toàn về số liệu
+    function pickNiceNumber(baseVal, variantIdx, stepOffset) {
+        const niceInts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 18, 20, 24, 25, 27, 30, 36];
+        const parsed = parseFloat(String(baseVal).replace(/,/g, '.'));
+        if (!isNaN(parsed) && Number.isInteger(parsed) && parsed > 0) {
+            const idx = (niceInts.indexOf(parsed) >= 0 ? niceInts.indexOf(parsed) : (Math.abs(parsed) % niceInts.length)) + variantIdx * 2 + stepOffset;
+            return String(niceInts[((idx % niceInts.length) + niceInts.length) % niceInts.length]);
+        }
+        return String(baseVal);
+    }
+
+    // =========================================================================
+    // HỘI ĐỒNG PHẢN BIỆN KHẮT KHE: NHÂN BẢN ĐỀ ĐẲNG CẤU 1-1 BẰNG AI & BIẾN ĐỔI TOÁN HỌC CHÍNH XÁC
+    // - Giữ 100% đúng số câu & đúng phân bổ CHỦ ĐỀ / NỘI DUNG từng câu đề gốc ở cả 3 phần
+    // - BẮT BUỘC thay đổi câu hỏi & thông số đẹp ở CẢ 3 DẠNG (TN, Đúng/Sai, Trả lời ngắn)
+    // =========================================================================
+    function classifyQuestionTopic(qObj) {
+        const txt = [
+            qObj?.q || "",
+            ...(Array.isArray(qObj?.options) ? qObj.options : []),
+            ...(Array.isArray(qObj?.statements) ? qObj.statements.map(s => s.text || "") : []),
+            qObj?.solution || ""
+        ].join(" ").replace(/<[^>]+>/g, " ");
+
+        if (/mẫu số liệu ghép nhóm|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|tần số|mốt của mẫu/i.test(txt)) {
+            return "thong_ke_ghep_nhom";
+        }
+        if (/Oxyz|tọa độ trong không gian|vectơ|vec|overrightarrow|tích vô hướng|trọng tâm|flycam|drone|tấm bạt|đèn chùm|lực căng|mặt cầu|mặt phẳng|đường thẳng trong không gian/i.test(txt)) {
+            return "toa_do_vecto_khong_gian";
+        }
+        if (/nguyên hàm|tích phân|diện tích hình phẳng|thể tích khối tròn xoay/i.test(txt)) {
+            return "nguyen_ham_tich_phan";
+        }
+        if (/xác suất|biến cố|Bayes|toàn phần/i.test(txt)) {
+            return "xac_suat";
+        }
+        if (/cấp số cộng|cấp số nhân|dãy số/i.test(txt)) {
+            return "day_so";
+        }
+        if (/lượng giác|sin|cos|tan|cot/i.test(txt)) {
+            return "luong_giac";
+        }
+        if (/lôgarit|log|mũ|ln\b/i.test(txt)) {
+            return "mu_logarit";
+        }
+        if (/hàm số|đạo hàm|đồng biến|nghịch biến|cực trị|cực đại|cực tiểu|tiệm cận|bảng biến thiên|đồ thị|giá trị lớn nhất|giá trị nhỏ nhất|bể chứa|bể nước|chi phí|lợi nhuận|doanh thu|tấm bìa|hàng rào|vận tốc/i.test(txt)) {
+            return "ham_so_dao_ham";
+        }
+        return "tong_hop";
+    }
+
+    function getTopicDisplayName(topicKey) {
+        const map = {
+            ham_so_dao_ham: "Hàm số & Ứng dụng đạo hàm",
+            toa_do_vecto_khong_gian: "Vectơ & Tọa độ không gian Oxyz",
+            thong_ke_ghep_nhom: "Thống kê mẫu số liệu ghép nhóm",
+            nguyen_ham_tich_phan: "Nguyên hàm & Tích phân",
+            xac_suat: "Xác suất",
+            day_so: "Dãy số – CSC – CSN",
+            luong_giac: "Lượng giác",
+            mu_logarit: "Mũ & Lôgarit",
+            tong_hop: "Toán học tổng hợp"
+        };
+        return map[topicKey] || "Toán học tổng hợp";
+    }
+
+    function sanitizeQuestionForAiClonePrompt(qObj, idx) {
+        const src = (qObj && qObj._rawSource) ? qObj._rawSource : qObj;
+        const stripImg = str => String(str || "").replace(/<img[^>]*>/gi, "[HÌNH VẼ/BẢNG GỐC]").replace(/<[^>]+>/g, " ").replace(/\s{2,}/g, " ").trim();
+        const topic = classifyQuestionTopic(qObj);
+        return {
+            stt: idx + 1,
+            type: qObj.type,
+            topic: getTopicDisplayName(topic),
+            topicCode: topic,
+            level: qObj.level || "",
+            points: qObj.points || (qObj.type === "tf" ? 1.0 : (qObj.type === "short" ? 0.5 : 0.25)),
+            q: stripImg(src.q),
+            options: Array.isArray(src.options) ? src.options.map(stripImg) : undefined,
+            statements: Array.isArray(src.statements) ? src.statements.map(st => ({ text: stripImg(st.text), correct: Boolean(st.correct) })) : undefined,
+            answer: src.answer
+        };
+    }
+
+    // Biến đổi đẳng cấu TOÁN HỌC CHÍNH XÁC 100% (dự phòng khi không có API Key hoặc câu AI trả về bị trùng nguyên văn)
+    // Đảm bảo: (1) Thay đổi thực sự đề bài & thông số/biểu thức hỏi, (2) Tính lại đáp án & lời giải đúng 100%, (3) Dựng lại hình vẽ khớp số liệu mới!
+    function createMathIsomorphicVariantOffline(baseQ, variantIdx, qPosIdx) {
+        const src = (baseQ && baseQ._rawSource) ? { ...baseQ, ...baseQ._rawSource } : { ...baseQ };
+        const qCopy = {
+            ...src,
+            id: `${baseQ.id}_V${variantIdx}_Q${qPosIdx}`,
+            options: Array.isArray(src.options) ? [...src.options] : undefined,
+            statements: Array.isArray(src.statements) ? src.statements.map(s => ({ ...s })) : undefined
+        };
+
+        const rawPlain = String(qCopy.q || "").replace(/<[^>]+>/g, " ");
+
+        // --- MẪU 1: Bài toán trọng tâm tam giác Oxyz (Câu 20) -> Đổi tọa độ đẹp A, B, C VÀ đổi biểu thức hỏi (a-b+c, 2a+b-c, a+2b-c...) ---
+        if (qCopy.type === "short" && /trọng tâm/i.test(rawPlain) && /Oxyz/i.test(rawPlain)) {
+            const tarpPresets = [
+                { A: [2, 1, 4], B: [4, 2, 1], C: [3, 6, 4], expr: "a - b + c", val: (a, b, c) => a - b + c },
+                { A: [1, 3, 2], B: [5, 0, 4], C: [3, 3, 6], expr: "2a + b - c", val: (a, b, c) => 2 * a + b - c },
+                { A: [0, 2, 1], B: [4, 1, 5], C: [2, 6, 3], expr: "a + 2b - c", val: (a, b, c) => a + 2 * b - c },
+                { A: [2, 0, 3], B: [1, 5, 2], C: [6, 4, 4], expr: "a + b - 2c", val: (a, b, c) => a + b - 2 * c },
+                { A: [1, 1, 2], B: [5, 4, 1], C: [3, 4, 6], expr: "3a - b + c", val: (a, b, c) => 3 * a - b + c }
+            ];
+            const p = tarpPresets[(variantIdx + qPosIdx) % tarpPresets.length];
+            const gx = (p.A[0] + p.B[0] + p.C[0]) / 3;
+            const gy = (p.A[1] + p.B[1] + p.C[1]) / 3;
+            const gz = (p.A[2] + p.B[2] + p.C[2]) / 3;
+            const ansVal = p.val(gx, gy, gz);
+            const diagTag = `[DIAGRAM:{"diagramType":"realworld","scene":"tarp_triangle","A":[${p.A.join(",")}],"B":[${p.B.join(",")}],"C":[${p.C.join(",")}]}]`;
+            qCopy.q = `Trong không gian $Oxyz$, một tấm bạt hình tam giác được căng cố định tại ba điểm $A(${p.A.join("; ")})$, $B(${p.B.join("; ")})$ và $C(${p.C.join("; ")})$. Trọng tâm $G(a; b; c)$ của tấm bạt có giá trị biểu thức $T = ${p.expr}$ bằng bao nhiêu?${diagTag}`;
+            qCopy.answer = String(ansVal);
+            qCopy.solution = `Tọa độ trọng tâm $G\\left(\\frac{${p.A[0]}+${p.B[0]}+${p.C[0]}}{3}; \\frac{${p.A[1]}+${p.B[1]}+${p.C[1]}}{3}; \\frac{${p.A[2]}+${p.B[2]}+${p.C[2]}}{3}\\right) = (${gx}; ${gy}; ${gz})$. Khi đó $T = ${p.expr} = ${ansVal}$.${diagTag}`;
+            qCopy._rawSource = { type: qCopy.type, level: qCopy.level, points: qCopy.points, q: qCopy.q, answer: qCopy.answer, solution: qCopy.solution };
+            return applyMathTypeConversionToQuestion(qCopy);
+        }
+
+        // --- MẪU 2: Bài toán Flycam / Drone trong Oxyz (Câu 18) -> Đổi tọa độ Pythagore 3D đẹp & thời gian mới, tính đúng tốc độ ---
+        if (qCopy.type === "short" && /flycam|drone|máy bay không người lái/i.test(rawPlain) && /Oxyz/i.test(rawPlain)) {
+            const dronePresets = [
+                { A: [5, 10, 8], B: [35, 50, 128], t: 10, dist: 130, v: "13" },
+                { A: [10, 15, 6], B: [30, 45, 66], t: 14, dist: 70, v: "5" },
+                { A: [8, 12, 10], B: [18, 52, 90], t: 15, dist: 90, v: "6" },
+                { A: [12, 8, 5], B: [42, 48, 5], t: 8, dist: 50, v: "6,25" },
+                { A: [6, 10, 12], B: [42, 58, 92], t: 10, dist: 100, v: "10" }
+            ];
+            const p = dronePresets[(variantIdx + qPosIdx) % dronePresets.length];
+            const diagTag = `[DIAGRAM:{"diagramType":"realworld","scene":"drone_xyz","A":[${p.A.join(",")}],"B":[${p.B.join(",")}],"timeText":"t = ${p.t} giây"}]`;
+            qCopy.q = `Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), một thiết bị flycam xuất phát từ vị trí $A(${p.A.join("; ")})$ và bay thẳng đều đến vị trí $B(${p.B.join("; ")})$ trong thời gian $${p.t}$ giây. Tốc độ bay của flycam bằng bao nhiêu mét/giây (m/s)?${diagTag}`;
+            qCopy.answer = p.v;
+            qCopy.solution = `Quãng đường bay $AB = \\sqrt{(${p.B[0]}-${p.A[0]})^2 + (${p.B[1]}-${p.A[1]})^2 + (${p.B[2]}-${p.A[2]})^2} = ${p.dist}\\text{ m}$. Tốc độ bay $v = \\frac{${p.dist}}{${p.t}} = ${p.v}\\text{ m/s}$.${diagTag}`;
+            qCopy._rawSource = { type: qCopy.type, level: qCopy.level, points: qCopy.points, q: qCopy.q, answer: qCopy.answer, solution: qCopy.solution };
+            return applyMathTypeConversionToQuestion(qCopy);
+        }
+
+        // --- MẪU 3: Bài toán Đèn chùm lực căng dây xích (Câu 20/22) -> Đổi khối lượng & góc đẹp, tính lại lực căng chính xác ---
+        if (qCopy.type === "short" && /đèn chùm|dây xích/i.test(rawPlain)) {
+            const chanPresets = [
+                { m: 6, deg: 30, ans: "17,3", cosStr: "\\frac{\\sqrt{3}}{2}" },
+                { m: 8, deg: 45, ans: "28,3", cosStr: "\\frac{\\sqrt{2}}{2}" },
+                { m: 6, deg: 60, ans: "30", cosStr: "\\frac{1}{2}" },
+                { m: 4, deg: 30, ans: "11,5", cosStr: "\\frac{\\sqrt{3}}{2}" },
+                { m: 10, deg: 60, ans: "50", cosStr: "\\frac{1}{2}" }
+            ];
+            const p = chanPresets[(variantIdx + qPosIdx) % chanPresets.length];
+            const diagTag = `[DIAGRAM:{"diagramType":"realworld","scene":"chandelier_force"}]`;
+            qCopy.q = `Một chiếc đèn chùm treo có khối lượng $m = ${p.m}\\text{ kg}$ được thiết kế với bốn đoạn dây xích $SA, SB, SC, SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều có các cạnh bên hợp với phương thẳng đứng một góc $${p.deg}^\\circ$. Lấy $g = 10\\text{ m/s}^2$. Độ lớn lực căng của mỗi sợi dây xích bằng bao nhiêu Niutơn (làm tròn kết quả đến hàng phần chục)?${diagTag}`;
+            qCopy.answer = p.ans;
+            qCopy.solution = `Trọng lực $P = mg = ${p.m * 10}\\text{ N}$. Cân bằng theo phương thẳng đứng: $4T\\cos ${p.deg}^\\circ = ${p.m * 10} \\Rightarrow T = \\frac{${p.m * 10}}{4 \\cdot ${p.cosStr}} \\approx ${p.ans}\\text{ N}$.`;
+            qCopy._rawSource = { type: qCopy.type, level: qCopy.level, points: qCopy.points, q: qCopy.q, answer: qCopy.answer, solution: qCopy.solution };
+            return applyMathTypeConversionToQuestion(qCopy);
+        }
+
+        // --- MẪU 4: Bài toán Bể chứa nước không nắp tối ưu chi phí -> Đổi V sang số đẹp (x = cbrt(2V) nguyên) ---
+        if (qCopy.type === "short" && /bể chứa nước|bể nước|hình hộp chữ nhật không nắp/i.test(rawPlain)) {
+            const tankPresets = [
+                { V: 108, priceK: 400, xOpt: 6, sMin: 108, ans: "43,2" },
+                { V: 256, priceK: 250, xOpt: 8, sMin: 192, ans: "48" },
+                { V: 4, priceK: 600, xOpt: 2, sMin: 12, ans: "7,2" },
+                { V: 32, priceK: 600, xOpt: 4, sMin: 48, ans: "28,8" },
+                { V: 108, priceK: 500, xOpt: 6, sMin: 108, ans: "54" }
+            ];
+            const p = tankPresets[(variantIdx + qPosIdx) % tankPresets.length];
+            const diagTag = `[DIAGRAM:{"diagramType":"realworld","scene":"open_tank","volume":"V = ${p.V} m³","sideLabel":"x"}]`;
+            qCopy.q = `Người ta muốn xây một bể chứa nước dạng hình hộp chữ nhật không nắp có thể tích bằng $${p.V}\\text{ m}^3$, đáy bể là hình vuông cạnh $x$ (m). Chi phí thuê nhân công xây dựng bể là $${p.priceK}$ nghìn đồng/$\\text{m}^2$ (tính theo diện tích các mặt xung quanh và mặt đáy). Chi phí thuê nhân công thấp nhất để xây bể là bao nhiêu triệu đồng?${diagTag}`;
+            qCopy.answer = p.ans;
+            qCopy.solution = `Chiều cao bể $h = \\frac{${p.V}}{x^2}$. Tổng diện tích cần xây $S(x) = x^2 + 4xh = x^2 + \\frac{${4 * p.V}}{x}$. Đạo hàm $S'(x) = 2x - \\frac{${4 * p.V}}{x^2} = 0 \\Leftrightarrow x = ${p.xOpt}\\text{ m}$, khi đó $S_{\\min} = ${p.sMin}\\text{ m}^2$. Chi phí thấp nhất là $${p.sMin} \\cdot ${p.priceK / 1000} = ${p.ans}$ triệu đồng.`;
             qCopy._rawSource = { type: qCopy.type, level: qCopy.level, points: qCopy.points, q: qCopy.q, answer: qCopy.answer, solution: qCopy.solution };
             return applyMathTypeConversionToQuestion(qCopy);
         }
@@ -8752,7 +9515,8 @@ ${existingStems}
             const tName = t === "mcq" ? "Phần I (Trắc nghiệm)" : (t === "tf" ? "Phần II (Đúng/Sai)" : (t === "short" ? "Phần III (Trả lời ngắn)" : "Phần IV (Tự luận)"));
             const detail = Object.entries(counts).map(([k, v]) => `${v} câu ${k}`).join(", ");
             return `  - ${tName}: ĐÚNG ${sub.length} câu (${detail})`;
-        }).filter(Boolean).join("\n");
+        }).filter(Boolean).join("
+");
 
         const blueprintJson = JSON.stringify(sourceBlueprint.map(item => ({
             stt: item.stt,
@@ -9978,7 +10742,8 @@ ${blueprintJson}`;
         document.getElementById('eq-type').value = qObj.type || 'mcq';
         document.getElementById('eq-level').value = qObj.level || 'NB';
         document.getElementById('eq-q').value = qObj.q || '';
-        document.getElementById('eq-options').value = Array.isArray(qObj.options) ? qObj.options.join('\n') : '';
+        document.getElementById('eq-options').value = Array.isArray(qObj.options) ? qObj.options.join('
+') : '';
         document.getElementById('eq-answer').value = qObj.answer !== undefined ? String(qObj.answer) : '0';
         document.getElementById('eq-solution').value = qObj.solution || '';
         const stList = Array.isArray(qObj.statements) ? qObj.statements : [];
@@ -10016,7 +10781,8 @@ ${blueprintJson}`;
 
         if (qType === 'mcq') {
             const opts = document.getElementById('eq-options').value
-                .split('\n').map(s => s.trim()).filter(Boolean);
+                .split('
+').map(s => s.trim()).filter(Boolean);
             updated.options = opts;
             const ansNum = parseInt(rawAns, 10);
             updated.answer = isNaN(ansNum) ? 0 : Math.max(0, Math.min(opts.length - 1, ansNum));
@@ -10520,7 +11286,8 @@ ${blueprintJson}`;
                     const ansContent = plain.replace(/^đáp\s*án\s*:\s*/i, "").trim();
                     if (/[a-d][\.\)]\s*(đúng|sai)/i.test(ansContent)) {
                         currentQ.type = "tf";
-                        const parts = ansContent.split(/[;\n]+/);
+                        const parts = ansContent.split(/[;
+]+/);
                         parts.forEach(pt => {
                             const mSub = pt.match(/([a-d])[\.\)]\s*(đúng|sai)/i);
                             if (mSub) {
@@ -10830,13 +11597,20 @@ function doPost(e) {
         try {
             const bundle = buildPublishedExamsBundleObject();
             const jsContent =
-                "// File đồng bộ toàn bộ Đề kiểm tra & Đề ôn luyện cho mọi điện thoại và máy tính\n" +
-                "// Tạo lúc: " + new Date().toLocaleString('vi-VN') + "\n" +
-                "window.REGISTER_PUBLISHED_EXAMS(\n" +
-                JSON.stringify(bundle.exams, null, 2) + ",\n" +
-                JSON.stringify(bundle.pools, null, 2) + ",\n" +
-                JSON.stringify(bundle.deletedIds, null, 2) + "\n" +
-                ");\n";
+                "// File đồng bộ toàn bộ Đề kiểm tra & Đề ôn luyện cho mọi điện thoại và máy tính
+" +
+                "// Tạo lúc: " + new Date().toLocaleString('vi-VN') + "
+" +
+                "window.REGISTER_PUBLISHED_EXAMS(
+" +
+                JSON.stringify(bundle.exams, null, 2) + ",
+" +
+                JSON.stringify(bundle.pools, null, 2) + ",
+" +
+                JSON.stringify(bundle.deletedIds, null, 2) + "
+" +
+                ");
+";
             const blob = new Blob([jsContent], { type: "application/javascript;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
@@ -10846,7 +11620,9 @@ function doPost(e) {
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1200);
-            alert(`✔ Đã tải file "danh_sach_de_thi.js" gồm ${bundle.exams.length} đề thi!\n\nThầy tải file này lên kho GitHub (cạnh file index.html) rồi bấm Commit changes. Sau 30 giây mọi điện thoại học sinh sẽ thấy đủ 100% đề!`);
+            alert(`✔ Đã tải file "danh_sach_de_thi.js" gồm ${bundle.exams.length} đề thi!
+
+Thầy tải file này lên kho GitHub (cạnh file index.html) rồi bấm Commit changes. Sau 30 giây mọi điện thoại học sinh sẽ thấy đủ 100% đề!`);
         } catch (err) {
             alert("❌ Không thể xuất file danh_sach_de_thi.js: " + err.message);
         }
@@ -10941,10 +11717,14 @@ function doPost(e) {
             };
             if (stEl) stEl.innerText = `✔ Phát hành thành công ${bundle.exams.length} đề lên GitHub!`;
             if (typeof renderExamsPanel === "function") renderExamsPanel();
-            alert(`✔ Đã đẩy thẳng ${bundle.exams.length} đề thi lên GitHub (${repo}) thành công!\n\nSau khoảng 30 giây, học sinh mở trên điện thoại bấm "Tải đề mới nhất" sẽ thấy đầy đủ 100%.`);
+            alert(`✔ Đã đẩy thẳng ${bundle.exams.length} đề thi lên GitHub (${repo}) thành công!
+
+Sau khoảng 30 giây, học sinh mở trên điện thoại bấm "Tải đề mới nhất" sẽ thấy đầy đủ 100%.`);
         } catch (err) {
             if (stEl) stEl.innerText = "❌ Lỗi: " + err.message;
-            alert("❌ Không đẩy trực tiếp được lên GitHub: " + err.message + "\n\nThầy có thể dùng Cách 2 (Tải file danh_sach_de_thi.js rồi upload thủ công lên GitHub).");
+            alert("❌ Không đẩy trực tiếp được lên GitHub: " + err.message + "
+
+Thầy có thể dùng Cách 2 (Tải file danh_sach_de_thi.js rồi upload thủ công lên GitHub).");
         } finally {
             if (btn) btn.disabled = false;
         }
@@ -12031,7 +12811,10 @@ function doPost(e) {
             }
         }
         if (missingDetails.length > 0) {
-            alert("⚠️ Không thể xuất đề vì ngân hàng câu hỏi chưa đủ câu hoặc thiếu đáp án chuẩn:\n\n" + missingDetails.join("\n"));
+            alert("⚠️ Không thể xuất đề vì ngân hàng câu hỏi chưa đủ câu hoặc thiếu đáp án chuẩn:
+
+" + missingDetails.join("
+"));
             return;
         }
 
@@ -12447,7 +13230,8 @@ function doPost(e) {
         const criticResult = runTwoRoundExpertCritic(drawn);
         if (showCriticLog && document.getElementById('ai-exam-preview-box')) {
             document.getElementById('ai-exam-preview-box').classList.remove('hidden');
-            document.getElementById('ai-exam-preview-text').value = criticResult.auditLogs.join("\n");
+            document.getElementById('ai-exam-preview-text').value = criticResult.auditLogs.join("
+");
         }
 
         const readyQuestions = criticResult.verified.length > 0 ? criticResult.verified : drawn.map(applyMathTypeConversionToQuestion);
@@ -12760,7 +13544,24 @@ function doPost(e) {
     }
 
     // Hàm tải và hiển thị bài giảng Chương 1 trực tiếp vào từng đề mục bài học bên trên (chuẩn MathType & SVG)
-    const FALLBACK_CHUONG_1_DATA = {"chapter_id": "chuong-1", "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số", "summary_theory": [{"topic": "1. Tính đơn điệu của hàm số", "content": "Cho hàm số $y = f(x)$ có đạo hàm trên tập $K \\subset \\mathbb{R}$, trong đó $K$ là một khoảng, đoạn hoặc nửa khoảng.\n- Nếu $f'(x) \\ge 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **đồng biến** trên $K$ (đồ thị đi lên từ trái sang phải).\n- Nếu $f'(x) \\le 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **nghịch biến** trên $K$ (đồ thị đi xuống từ trái sang phải)."}, {"topic": "2. Điểm cực trị và giá trị cực trị của hàm số", "content": "Giả sử hàm số $y = f(x)$ liên tục trên khoảng $(a; b)$ chứa điểm $x_0$ và có đạo hàm trên các khoảng $(a; x_0)$ và $(x_0; b)$.\n- Nếu $f'(x) > 0$ trên $(a; x_0)$ và $f'(x) < 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **dương sang âm** khi qua $x_0$) thì $x_0$ là **điểm cực đại** của hàm số; $y_{\\text{CĐ}} = f(x_0)$ là **giá trị cực đại**; $M(x_0; f(x_0))$ là **điểm cực đại của đồ thị hàm số**.\n- Nếu $f'(x) < 0$ trên $(a; x_0)$ và $f'(x) > 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **âm sang dương** khi qua $x_0$) thì $x_0$ là **điểm cực tiểu** của hàm số; $y_{\\text{CT}} = f(x_0)$ là **giá trị cực tiểu**; $N(x_0; f(x_0))$ là **điểm cực tiểu của đồ thị hàm số**."}, {"topic": "3. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số (GTLN & GTNN)", "content": "Cho hàm số $y = f(x)$ xác định trên tập $D$. Số $M$ gọi là GTLN của $f(x)$ trên $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là GTNN của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.\nQuy tắc tìm GTLN và GTNN của hàm số $f(x)$ liên tục trên đoạn $[a; b]$:\n1. Tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ mà tại đó $f'(x) = 0$ hoặc không tồn tại đạo hàm.\n2. Tính $f(x_1), f(x_2), \\dots, f(x_n), f(a)$ và $f(b)$.\n3. So sánh các giá trị tìm được: số lớn nhất là $\\max_{[a;b]} f(x)$, số nhỏ nhất là $\\min_{[a;b]} f(x)$."}, {"topic": "4. Đường tiệm cận của đồ thị hàm số", "content": "- **Đường tiệm cận ngang (TCN):** Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.\n- **Đường tiệm cận đứng (TCĐ):** Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.\n- **Đường tiệm cận xiên (TCX):** Đường thẳng $y = ax + b$ ($a \\ne 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."}], "practical_models": [{"model_name": "Chủ đề 1: Toán thực tế liên quan đến doanh thu, lợi nhuận", "formulas": ["Hàm chi phí: $C(x)$ | Chi phí biên: $C'(x)$ (xấp xỉ chi phí sản xuất thêm đơn vị hàng hóa thứ $x + 1$).", "Hàm doanh thu: $R(x) = x \\cdot p(x)$ (với $p(x)$ là hàm cầu / giá bán mỗi đơn vị sản phẩm) | Doanh thu biên: $R'(x)$.", "Hàm lợi nhuận: $P(x) = R(x) - C(x)$ | Lợi nhuận biên: $P'(x)$.", "Bài toán tối đa hóa lợi nhuận: Khảo sát $P(x)$ trên miền xác định thực tế để tìm $\\max P(x)$."]}, {"model_name": "Chủ đề 2: Toán thực tế liên quan đến tốc độ thay đổi một đại lượng", "formulas": ["Nếu $s = s(t)$ là hàm vị trí thì vận tốc tức thời $v(t) = s'(t)$ và gia tốc tức thời $a(t) = v'(t) = s''(t)$.", "Nếu $P = P(t)$ là số lượng cá thể / dân số tại thời điểm $t$ thì $P'(t)$ là tốc độ tăng trưởng tức thời.", "Nếu $C = C(t)$ là nồng độ chất tại thời điểm $t$ thì $C'(t)$ là tốc độ phản ứng tức thời."]}, {"model_name": "Chủ đề 3 & 4: Toán thực tế hình học & Ứng dụng khảo sát hàm số", "formulas": ["Hình nón: $S_{\\text{xq}} = \\pi r \\ell$, $S_{\\text{tp}} = \\pi r \\ell + \\pi r^2$, $V = \\frac{1}{3}\\pi r^2 h$.", "Hình trụ: $S_{\\text{xq}} = 2\\pi r h$, $S_{\\text{tp}} = 2\\pi r h + 2\\pi r^2$, $V = \\pi r^2 h$.", "Hình cầu: $S = 4\\pi R^2$, $V = \\frac{4}{3}\\pi R^3$ | Hình hộp chữ nhật: $S_{\\text{xq}} = 2(x+y)h$, $V = x y h$."]}], "lesson_details": [{"lesson_id": "T12_C1_B1", "lesson_title": "Bài 1. Tính đơn điệu và cực trị của hàm số", "theory": ["Tính đơn điệu: Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$. Nếu $f'(x) \\ge 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số đồng biến trên $K$; nếu $f'(x) \\le 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số nghịch biến trên $K$.", "Cực trị: Nếu $f'(x)$ đổi dấu từ dương sang âm khi qua $x_0$ thì $x_0$ là điểm cực đại ($y_{\\text{CĐ}} = f(x_0)$); nếu $f'(x)$ đổi dấu từ âm sang dương khi qua $x_0$ thì $x_0$ là điểm cực tiểu ($y_{\\text{CT}} = f(x_0)$)."], "formulas": ["Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$): $y' = 3ax^2 + 2bx + c$; có hai điểm cực trị khi $\\Delta' = b^2 - 3ac > 0$, không có cực trị khi $b^2 - 3ac \\le 0$.", "Hệ thức Vi-ét cho hai hoành độ cực trị: $x_1 + x_2 = -\\frac{2b}{3a}$ và $x_1 x_2 = \\frac{c}{3a}$."], "svg_title": "Hình minh họa Bài 1: Tính đơn điệu (đồng biến, nghịch biến) và Điểm cực đại, cực tiểu của hàm số", "svg_code": "<svg viewBox='0 0 720 270' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker><marker id='arrUp1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#059669'/></marker><marker id='arrDn1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><rect x='8' y='8' width='344' height='254' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tính đơn điệu của hàm số trên khoảng K</text><line x1='22' y1='175' x2='172' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='45' y1='205' x2='45' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='167' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='53' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='33' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 55 162 Q 100 130 150 62' fill='none' stroke='#059669' stroke-width='2.4'/><line x1='74' y1='132' x2='130' y2='74' stroke='#059669' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrUp1)'/><text x='102' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Hàm số đồng biến trên K</text><text x='102' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≥ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi lên)</text><line x1='188' y1='175' x2='338' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='211' y1='205' x2='211' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='333' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='219' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='199' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 222 64 Q 268 128 320 162' fill='none' stroke='#dc2626' stroke-width='2.4'/><line x1='244' y1='76' x2='302' y2='134' stroke='#dc2626' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrDn1)'/><text x='268' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Hàm số nghịch biến trên K</text><text x='268' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≤ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi xuống)</text><rect x='364' y='8' width='348' height='254' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Điểm cực đại và Điểm cực tiểu</text><line x1='382' y1='145' x2='696' y2='145' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><line x1='538' y1='245' x2='538' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><text x='690' y='162' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='547' y='51' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='524' y='162' font-size='14' font-style='italic' fill='#0f172a'>O</text><path d='M 412 232 C 435 130, 453 82, 472 82 C 491 82, 515 114, 538 145 C 561 176, 585 208, 604 208 C 623 208, 641 160, 664 58' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><line x1='472' y1='82' x2='472' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='472' y1='82' x2='538' y2='82' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='604' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='538' y2='208' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><circle cx='472' cy='82' r='4' fill='#059669'/><circle cx='604' cy='208' r='4' fill='#dc2626'/><text x='472' y='162' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='604' y='136' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>2</tspan></text><text x='546' y='86' font-size='14' font-style='italic' fill='#059669'>y<tspan dy='3' font-size='10'>CĐ</tspan></text><text x='531' y='212' font-size='14' font-style='italic' text-anchor='end' fill='#dc2626'>y<tspan dy='3' font-size='10'>CT</tspan></text><text x='462' y='66' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Điểm cực đại</text><text x='614' y='228' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Điểm cực tiểu</text></svg>"}, {"lesson_id": "T12_C1_B2", "lesson_title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số", "theory": ["Định nghĩa (SGK): Số $M$ gọi là giá trị lớn nhất của hàm số $y = f(x)$ trên tập $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là giá trị nhỏ nhất của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.", "Quy tắc tìm GTLN – GTNN trên đoạn $[a; b]$: Tìm các điểm $x_1, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$; tính $f(a), f(b), f(x_1), \\dots, f(x_n)$ rồi so sánh để kết luận."], "formulas": ["Kí hiệu giá trị lớn nhất trên đoạn $[a; b]$: $M = \\max_{[a;b]} f(x)$.", "Kí hiệu giá trị nhỏ nhất trên đoạn $[a; b]$: $m = \\min_{[a;b]} f(x)$."], "svg_title": "Hình minh họa Bài 2: Giá trị lớn nhất M và giá trị nhỏ nhất m của hàm số trên đoạn [a; b]", "svg_code": "<svg viewBox='0 0 480 235' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB2' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='190' x2='440' y2='190' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><line x1='85' y1='215' x2='85' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><text x='433' y='208' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='96' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='70' y='208' font-size='15' font-style='italic' fill='#0f172a'>O</text><path d='M 130 140 C 155 82, 180 56, 205 56 C 235 56, 280 164, 310 164 C 335 164, 360 120, 380 88' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='130' y1='140' x2='130' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='380' y1='88' x2='380' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='85' y2='56' stroke='#059669' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='205' y2='190' stroke='#059669' stroke-width='1.1' stroke-dasharray='3,3'/><line x1='310' y1='164' x2='85' y2='164' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='310' y1='164' x2='310' y2='190' stroke='#dc2626' stroke-width='1.1' stroke-dasharray='3,3'/><circle cx='130' cy='140' r='3.6' fill='#0f172a'/><circle cx='380' cy='88' r='3.6' fill='#0f172a'/><circle cx='205' cy='56' r='4.3' fill='#059669'/><circle cx='310' cy='164' r='4.3' fill='#dc2626'/><text x='130' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><text x='205' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#059669'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='310' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='380' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>b</text><text x='77' y='61' font-size='15' font-style='italic' text-anchor='end' fill='#059669'>M</text><text x='77' y='169' font-size='15' font-style='italic' text-anchor='end' fill='#dc2626'>m</text><text x='220' y='44' font-size='14' font-weight='bold' fill='#059669'>GTLN: <tspan font-style='italic' font-weight='normal'>M</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>)</tspan></text><text x='310' y='182' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>GTNN: <tspan font-style='italic' font-weight='normal'>m</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>1</tspan><tspan dy='-3'>)</tspan></text></svg>"}, {"lesson_id": "T12_C1_B3", "lesson_title": "Bài 3. Đường tiệm cận của đồ thị hàm số", "theory": ["Tiệm cận ngang: Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.", "Tiệm cận đứng: Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.", "Tiệm cận xiên: Đường thẳng $y = ax + b$ ($a \\ne 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."], "formulas": ["Hàm phân thức $y = \\frac{ax+b}{cx+d}$ ($c \\ne 0, ad - bc \\ne 0$): TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$, tâm đối xứng $I\\left(-\\frac{d}{c}; \\frac{a}{c}\\right)$.", "Hệ số tiệm cận xiên: $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$."], "svg_title": "Hình minh họa Bài 3: Tiệm cận đứng, tiệm cận ngang và tiệm cận xiên của đồ thị hàm số", "svg_code": "<svg viewBox='0 0 720 250' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB3' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='8' y='8' width='344' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tiệm cận đứng (TCĐ) &amp; Tiệm cận ngang (TCN)</text><line x1='24' y1='168' x2='338' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='96' y1='228' x2='96' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='190' y1='224' x2='190' y2='46' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='30' y1='112' x2='330' y2='112' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 40 106 C 110 103, 152 96, 178 48' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 200 218 C 216 144, 252 123, 325 118' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='190' cy='112' r='3.5' fill='#0f172a'/><text x='198' y='128' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='190' y='184' font-size='14' font-style='italic' text-anchor='middle' fill='#b45309'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='89' y='116' font-size='14' font-style='italic' text-anchor='end' fill='#059669'>y<tspan dy='3' font-size='10'>0</tspan></text><text x='198' y='58' font-size='13' font-weight='bold' fill='#b45309'>TCĐ: <tspan font-style='italic' font-weight='normal'>x</tspan> = <tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='255' y='103' font-size='13' font-weight='bold' fill='#059669'>TCN: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>y</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='332' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='105' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='83' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text><rect x='364' y='8' width='348' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Tiệm cận đứng (TCĐ) &amp; Tiệm cận xiên (TCX)</text><line x1='380' y1='168' x2='696' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='455' y1='228' x2='455' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='540' y1='224' x2='540' y2='44' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='415' y1='213' x2='665' y2='47' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 422 194 C 484 152, 524 118, 533 46' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 547 220 C 556 148, 596 114, 660 62' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='540' cy='130' r='3.5' fill='#0f172a'/><text x='550' y='136' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='595' y='62' font-size='13' font-weight='bold' fill='#059669'>TCX: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>ax</tspan> + <tspan font-style='italic' font-weight='normal'>b</tspan></text><text x='690' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='464' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='442' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text></svg>"}, {"lesson_id": "T12_C1_B4", "lesson_title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số", "theory": ["Bước 1: Tìm tập xác định của hàm số. Bước 2: Xét sự biến thiên (tính đạo hàm $y'$, tìm cực trị, giới hạn tại vô cực, giới hạn vô cực và đường tiệm cận, lập bảng biến thiên). Bước 3: Vẽ đồ thị hàm số và nêu tính đối xứng.", "Tâm đối xứng: Đồ thị hàm bậc ba nhận điểm uốn $I\\left(-\\frac{b}{3a}; f\\left(-\\frac{b}{3a}\\right)\\right)$ làm tâm đối xứng; đồ thị hàm phân thức $y = \\frac{ax^2+bx+c}{mx+n}$ nhận giao điểm của TCĐ và TCX làm tâm đối xứng."], "formulas": ["Hàm bậc hai trên bậc nhất $y = \\frac{ax^2+bx+c}{mx+n}$ ($a \\ne 0, m \\ne 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Đường thẳng đi qua hai điểm cực trị của hàm bậc ba hoặc phân thức bậc hai trên bậc nhất: lấy phần dư khi chia $y$ cho $y'$ (hoặc $y = \\frac{u'(x)}{v'(x)}$ tại điểm cực trị)."], "svg_title": "Hình minh họa Bài 4: Bảng biến thiên và Sơ đồ khảo sát hàm số chuẩn SGK", "svg_code": "<svg viewBox='0 0 720 230' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB4' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='14' y='16' width='430' height='196' fill='#ffffff' stroke='#0f172a' stroke-width='1.5'/><line x1='84' y1='16' x2='84' y2='212' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='56' x2='444' y2='56' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='96' x2='444' y2='96' stroke='#0f172a' stroke-width='1.4'/><text x='49' y='41' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>x</text><text x='49' y='81' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y'</text><text x='49' y='158' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y</text><text x='114' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>1</tspan></text><text x='316' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>2</tspan></text><text x='414' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><text x='161' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='208' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='262' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#dc2626'>−</text><text x='316' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='365' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='114' y='196' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='118' font-size='15' font-style='italic' text-anchor='middle' fill='#059669'>y<tspan dy='3' font-size='11'>CĐ</tspan></text><text x='316' y='196' font-size='15' font-style='italic' text-anchor='middle' fill='#dc2626'>y<tspan dy='3' font-size='11'>CT</tspan></text><text x='414' y='118' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><line x1='132' y1='184' x2='188' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='228' y1='126' x2='296' y2='184' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='336' y1='184' x2='396' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><rect x='460' y='16' width='246' height='196' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='583' y='40' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Sơ đồ khảo sát hàm số (SGK)</text><text x='474' y='68' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 1:</tspan> Tìm tập xác định <tspan font-style='italic'>D</tspan>.</text><text x='474' y='96' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 2:</tspan> Xét sự biến thiên:</text><text x='484' y='118' font-size='13' fill='#334155'>• Tính <tspan font-style='italic'>y'</tspan>, tìm điểm cực trị.</text><text x='484' y='138' font-size='13' fill='#334155'>• Tìm giới hạn &amp; đường tiệm cận.</text><text x='484' y='158' font-size='13' fill='#334155'>• Lập bảng biến thiên (BBT).</text><text x='474' y='186' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 3:</tspan> Vẽ đồ thị &amp; nêu tâm đối xứng.</text></svg>"}, {"lesson_id": "T12_C1_B5", "lesson_title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn", "theory": ["Bước 1: Xác định đại lượng $Q$ cần làm cho giá trị của đại lượng ấy lớn nhất hoặc nhỏ nhất và biểu diễn nó qua các đại lượng khác trong bài toán.", "Bước 2: Chọn một đại lượng thích hợp kí hiệu là $x$, biểu diễn các đại lượng khác theo $x$ để được hàm số $Q = f(x)$ và tìm tập xác định thực tế của $x$.", "Bước 3: Tìm GTLN hoặc GTNN của hàm số $Q = f(x)$ bằng đạo hàm và bảng biến thiên, từ đó kết luận."], "formulas": ["Bài toán kinh tế: Doanh thu $R(x) = x \\cdot p(x)$, Lợi nhuận $P(x) = R(x) - C(x)$.", "Bài toán tối ưu hình học (cắt 4 góc hình vuông cạnh $x$ từ tấm bìa vuông cạnh $a$ để gấp hộp không nắp): $V(x) = x(a - 2x)^2$ với $0 < x < \\frac{a}{2}$."], "svg_title": "Hình minh họa Bài 5: Bài toán tối ưu hình học cắt góc tấm bìa gấp hộp không nắp", "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB5' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='36' y='34' width='146' height='146' fill='#f8fafc' stroke='#0f172a' stroke-width='1.7'/><rect x='36' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='36' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='68' y='66' width='82' height='82' fill='none' stroke='#1d4ed8' stroke-width='1.3' stroke-dasharray='4,3'/><text x='52' y='26' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='24' y='54' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='109' y='198' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><path d='M 205 107 L 252 107' stroke='#1d4ed8' stroke-width='2' marker-end='url(#arrB5)'/><polygon points='280,122 380,122 425,92 325,92' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><polygon points='280,122 380,122 380,164 280,164' fill='#eff6ff' stroke='#0f172a' stroke-width='1.5'/><polygon points='380,122 425,92 425,134 380,164' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><line x1='325' y1='92' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='280' y1='164' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='425' y1='134' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><text x='330' y='182' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>a − <tspan font-style='normal'>2</tspan>x</text><text x='436' y='118' font-size='15' font-style='italic' fill='#dc2626'>x</text></svg>"}, {"lesson_id": "T12_C1_BT", "lesson_title": "Bài tập cuối chương I", "theory": ["Hệ thống hóa toàn bộ kiến thức Chương I: Đọc bảng biến thiên, nhận dạng đồ thị hàm bậc ba, hàm phân thức bậc nhất trên bậc nhất, bậc hai trên bậc nhất, tiệm cận và các bài toán tối ưu thực tiễn.", "Vận dụng linh hoạt điều kiện tiếp xúc của hai đồ thị, phương trình tiếp tuyến và khoảng cách ngắn nhất trong hệ trục tọa độ $Oxy$."], "formulas": ["Phương trình tiếp tuyến của đồ thị $(C): y = f(x)$ tại điểm $M(x_0; y_0)$ là $y = f'(x_0)(x - x_0) + y_0$.", "Khoảng cách từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: Ax + By + C = 0$ là $d(M, \\Delta) = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$."], "svg_title": "Hình minh họa Tổng hợp Chương I: Mô hình hóa vòm cầu parabol trong hệ trục tọa độ Oxy", "svg_code": "<svg viewBox='0 0 460 215' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB6' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='30' y='155' width='400' height='36' fill='#e0f2fe'/><line x1='30' y1='155' x2='430' y2='155' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><line x1='230' y1='195' x2='230' y2='20' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><path d='M 85 155 Q 230 -19 375 155' fill='none' stroke='#1d4ed8' stroke-width='2.8'/><circle cx='230' cy='68' r='4' fill='#dc2626'/><text x='422' y='173' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='241' y='30' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='215' y='173' font-size='15' font-style='italic' fill='#0f172a'>O</text><text x='85' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>A</text><text x='375' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>B</text><text x='242' y='66' font-size='15' font-style='italic' fill='#dc2626'>h<tspan dy='3' font-size='11'>max</tspan></text></svg>"}]};
+    const FALLBACK_CHUONG_1_DATA = {"chapter_id": "chuong-1", "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số", "summary_theory": [{"topic": "1. Tính đơn điệu của hàm số", "content": "Cho hàm số $y = f(x)$ có đạo hàm trên tập $K \\subset \\mathbb{R}$, trong đó $K$ là một khoảng, đoạn hoặc nửa khoảng.
+- Nếu $f'(x) \\ge 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **đồng biến** trên $K$ (đồ thị đi lên từ trái sang phải).
+- Nếu $f'(x) \\le 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **nghịch biến** trên $K$ (đồ thị đi xuống từ trái sang phải)."}, {"topic": "2. Điểm cực trị và giá trị cực trị của hàm số", "content": "Giả sử hàm số $y = f(x)$ liên tục trên khoảng $(a; b)$ chứa điểm $x_0$ và có đạo hàm trên các khoảng $(a; x_0)$ và $(x_0; b)$.
+- Nếu $f'(x) > 0$ trên $(a; x_0)$ và $f'(x) < 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **dương sang âm** khi qua $x_0$) thì $x_0$ là **điểm cực đại** của hàm số; $y_{\\text{CĐ}} = f(x_0)$ là **giá trị cực đại**; $M(x_0; f(x_0))$ là **điểm cực đại của đồ thị hàm số**.
+- Nếu $f'(x) < 0$ trên $(a; x_0)$ và $f'(x) > 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **âm sang dương** khi qua $x_0$) thì $x_0$ là **điểm cực tiểu** của hàm số; $y_{\\text{CT}} = f(x_0)$ là **giá trị cực tiểu**; $N(x_0; f(x_0))$ là **điểm cực tiểu của đồ thị hàm số**."}, {"topic": "3. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số (GTLN & GTNN)", "content": "Cho hàm số $y = f(x)$ xác định trên tập $D$. Số $M$ gọi là GTLN của $f(x)$ trên $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là GTNN của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.
+Quy tắc tìm GTLN và GTNN của hàm số $f(x)$ liên tục trên đoạn $[a; b]$:
+1. Tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ mà tại đó $f'(x) = 0$ hoặc không tồn tại đạo hàm.
+2. Tính $f(x_1), f(x_2), \\dots, f(x_n), f(a)$ và $f(b)$.
+3. So sánh các giá trị tìm được: số lớn nhất là $\\max_{[a;b]} f(x)$, số nhỏ nhất là $\\min_{[a;b]} f(x)$."}, {"topic": "4. Đường tiệm cận của đồ thị hàm số", "content": "- **Đường tiệm cận ngang (TCN):** Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.
+- **Đường tiệm cận đứng (TCĐ):** Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.
+- **Đường tiệm cận xiên (TCX):** Đường thẳng $y = ax + b$ ($a \
+e 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."}], "practical_models": [{"model_name": "Chủ đề 1: Toán thực tế liên quan đến doanh thu, lợi nhuận", "formulas": ["Hàm chi phí: $C(x)$ | Chi phí biên: $C'(x)$ (xấp xỉ chi phí sản xuất thêm đơn vị hàng hóa thứ $x + 1$).", "Hàm doanh thu: $R(x) = x \\cdot p(x)$ (với $p(x)$ là hàm cầu / giá bán mỗi đơn vị sản phẩm) | Doanh thu biên: $R'(x)$.", "Hàm lợi nhuận: $P(x) = R(x) - C(x)$ | Lợi nhuận biên: $P'(x)$.", "Bài toán tối đa hóa lợi nhuận: Khảo sát $P(x)$ trên miền xác định thực tế để tìm $\\max P(x)$."]}, {"model_name": "Chủ đề 2: Toán thực tế liên quan đến tốc độ thay đổi một đại lượng", "formulas": ["Nếu $s = s(t)$ là hàm vị trí thì vận tốc tức thời $v(t) = s'(t)$ và gia tốc tức thời $a(t) = v'(t) = s''(t)$.", "Nếu $P = P(t)$ là số lượng cá thể / dân số tại thời điểm $t$ thì $P'(t)$ là tốc độ tăng trưởng tức thời.", "Nếu $C = C(t)$ là nồng độ chất tại thời điểm $t$ thì $C'(t)$ là tốc độ phản ứng tức thời."]}, {"model_name": "Chủ đề 3 & 4: Toán thực tế hình học & Ứng dụng khảo sát hàm số", "formulas": ["Hình nón: $S_{\\text{xq}} = \\pi r \\ell$, $S_{\\text{tp}} = \\pi r \\ell + \\pi r^2$, $V = \\frac{1}{3}\\pi r^2 h$.", "Hình trụ: $S_{\\text{xq}} = 2\\pi r h$, $S_{\\text{tp}} = 2\\pi r h + 2\\pi r^2$, $V = \\pi r^2 h$.", "Hình cầu: $S = 4\\pi R^2$, $V = \\frac{4}{3}\\pi R^3$ | Hình hộp chữ nhật: $S_{\\text{xq}} = 2(x+y)h$, $V = x y h$."]}], "lesson_details": [{"lesson_id": "T12_C1_B1", "lesson_title": "Bài 1. Tính đơn điệu và cực trị của hàm số", "theory": ["Tính đơn điệu: Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$. Nếu $f'(x) \\ge 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số đồng biến trên $K$; nếu $f'(x) \\le 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số nghịch biến trên $K$.", "Cực trị: Nếu $f'(x)$ đổi dấu từ dương sang âm khi qua $x_0$ thì $x_0$ là điểm cực đại ($y_{\\text{CĐ}} = f(x_0)$); nếu $f'(x)$ đổi dấu từ âm sang dương khi qua $x_0$ thì $x_0$ là điểm cực tiểu ($y_{\\text{CT}} = f(x_0)$)."], "formulas": ["Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \
+e 0$): $y' = 3ax^2 + 2bx + c$; có hai điểm cực trị khi $\\Delta' = b^2 - 3ac > 0$, không có cực trị khi $b^2 - 3ac \\le 0$.", "Hệ thức Vi-ét cho hai hoành độ cực trị: $x_1 + x_2 = -\\frac{2b}{3a}$ và $x_1 x_2 = \\frac{c}{3a}$."], "svg_title": "Hình minh họa Bài 1: Tính đơn điệu (đồng biến, nghịch biến) và Điểm cực đại, cực tiểu của hàm số", "svg_code": "<svg viewBox='0 0 720 270' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker><marker id='arrUp1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#059669'/></marker><marker id='arrDn1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><rect x='8' y='8' width='344' height='254' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tính đơn điệu của hàm số trên khoảng K</text><line x1='22' y1='175' x2='172' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='45' y1='205' x2='45' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='167' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='53' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='33' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 55 162 Q 100 130 150 62' fill='none' stroke='#059669' stroke-width='2.4'/><line x1='74' y1='132' x2='130' y2='74' stroke='#059669' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrUp1)'/><text x='102' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Hàm số đồng biến trên K</text><text x='102' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≥ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi lên)</text><line x1='188' y1='175' x2='338' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='211' y1='205' x2='211' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='333' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='219' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='199' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 222 64 Q 268 128 320 162' fill='none' stroke='#dc2626' stroke-width='2.4'/><line x1='244' y1='76' x2='302' y2='134' stroke='#dc2626' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrDn1)'/><text x='268' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Hàm số nghịch biến trên K</text><text x='268' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≤ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi xuống)</text><rect x='364' y='8' width='348' height='254' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Điểm cực đại và Điểm cực tiểu</text><line x1='382' y1='145' x2='696' y2='145' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><line x1='538' y1='245' x2='538' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><text x='690' y='162' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='547' y='51' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='524' y='162' font-size='14' font-style='italic' fill='#0f172a'>O</text><path d='M 412 232 C 435 130, 453 82, 472 82 C 491 82, 515 114, 538 145 C 561 176, 585 208, 604 208 C 623 208, 641 160, 664 58' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><line x1='472' y1='82' x2='472' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='472' y1='82' x2='538' y2='82' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='604' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='538' y2='208' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><circle cx='472' cy='82' r='4' fill='#059669'/><circle cx='604' cy='208' r='4' fill='#dc2626'/><text x='472' y='162' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='604' y='136' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>2</tspan></text><text x='546' y='86' font-size='14' font-style='italic' fill='#059669'>y<tspan dy='3' font-size='10'>CĐ</tspan></text><text x='531' y='212' font-size='14' font-style='italic' text-anchor='end' fill='#dc2626'>y<tspan dy='3' font-size='10'>CT</tspan></text><text x='462' y='66' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Điểm cực đại</text><text x='614' y='228' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Điểm cực tiểu</text></svg>"}, {"lesson_id": "T12_C1_B2", "lesson_title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số", "theory": ["Định nghĩa (SGK): Số $M$ gọi là giá trị lớn nhất của hàm số $y = f(x)$ trên tập $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là giá trị nhỏ nhất của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.", "Quy tắc tìm GTLN – GTNN trên đoạn $[a; b]$: Tìm các điểm $x_1, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$; tính $f(a), f(b), f(x_1), \\dots, f(x_n)$ rồi so sánh để kết luận."], "formulas": ["Kí hiệu giá trị lớn nhất trên đoạn $[a; b]$: $M = \\max_{[a;b]} f(x)$.", "Kí hiệu giá trị nhỏ nhất trên đoạn $[a; b]$: $m = \\min_{[a;b]} f(x)$."], "svg_title": "Hình minh họa Bài 2: Giá trị lớn nhất M và giá trị nhỏ nhất m của hàm số trên đoạn [a; b]", "svg_code": "<svg viewBox='0 0 480 235' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB2' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='190' x2='440' y2='190' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><line x1='85' y1='215' x2='85' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><text x='433' y='208' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='96' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='70' y='208' font-size='15' font-style='italic' fill='#0f172a'>O</text><path d='M 130 140 C 155 82, 180 56, 205 56 C 235 56, 280 164, 310 164 C 335 164, 360 120, 380 88' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='130' y1='140' x2='130' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='380' y1='88' x2='380' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='85' y2='56' stroke='#059669' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='205' y2='190' stroke='#059669' stroke-width='1.1' stroke-dasharray='3,3'/><line x1='310' y1='164' x2='85' y2='164' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='310' y1='164' x2='310' y2='190' stroke='#dc2626' stroke-width='1.1' stroke-dasharray='3,3'/><circle cx='130' cy='140' r='3.6' fill='#0f172a'/><circle cx='380' cy='88' r='3.6' fill='#0f172a'/><circle cx='205' cy='56' r='4.3' fill='#059669'/><circle cx='310' cy='164' r='4.3' fill='#dc2626'/><text x='130' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><text x='205' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#059669'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='310' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='380' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>b</text><text x='77' y='61' font-size='15' font-style='italic' text-anchor='end' fill='#059669'>M</text><text x='77' y='169' font-size='15' font-style='italic' text-anchor='end' fill='#dc2626'>m</text><text x='220' y='44' font-size='14' font-weight='bold' fill='#059669'>GTLN: <tspan font-style='italic' font-weight='normal'>M</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>)</tspan></text><text x='310' y='182' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>GTNN: <tspan font-style='italic' font-weight='normal'>m</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>1</tspan><tspan dy='-3'>)</tspan></text></svg>"}, {"lesson_id": "T12_C1_B3", "lesson_title": "Bài 3. Đường tiệm cận của đồ thị hàm số", "theory": ["Tiệm cận ngang: Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.", "Tiệm cận đứng: Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.", "Tiệm cận xiên: Đường thẳng $y = ax + b$ ($a \
+e 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."], "formulas": ["Hàm phân thức $y = \\frac{ax+b}{cx+d}$ ($c \
+e 0, ad - bc \
+e 0$): TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$, tâm đối xứng $I\\left(-\\frac{d}{c}; \\frac{a}{c}\\right)$.", "Hệ số tiệm cận xiên: $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$."], "svg_title": "Hình minh họa Bài 3: Tiệm cận đứng, tiệm cận ngang và tiệm cận xiên của đồ thị hàm số", "svg_code": "<svg viewBox='0 0 720 250' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB3' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='8' y='8' width='344' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tiệm cận đứng (TCĐ) &amp; Tiệm cận ngang (TCN)</text><line x1='24' y1='168' x2='338' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='96' y1='228' x2='96' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='190' y1='224' x2='190' y2='46' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='30' y1='112' x2='330' y2='112' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 40 106 C 110 103, 152 96, 178 48' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 200 218 C 216 144, 252 123, 325 118' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='190' cy='112' r='3.5' fill='#0f172a'/><text x='198' y='128' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='190' y='184' font-size='14' font-style='italic' text-anchor='middle' fill='#b45309'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='89' y='116' font-size='14' font-style='italic' text-anchor='end' fill='#059669'>y<tspan dy='3' font-size='10'>0</tspan></text><text x='198' y='58' font-size='13' font-weight='bold' fill='#b45309'>TCĐ: <tspan font-style='italic' font-weight='normal'>x</tspan> = <tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='255' y='103' font-size='13' font-weight='bold' fill='#059669'>TCN: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>y</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='332' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='105' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='83' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text><rect x='364' y='8' width='348' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Tiệm cận đứng (TCĐ) &amp; Tiệm cận xiên (TCX)</text><line x1='380' y1='168' x2='696' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='455' y1='228' x2='455' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='540' y1='224' x2='540' y2='44' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='415' y1='213' x2='665' y2='47' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 422 194 C 484 152, 524 118, 533 46' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 547 220 C 556 148, 596 114, 660 62' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='540' cy='130' r='3.5' fill='#0f172a'/><text x='550' y='136' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='595' y='62' font-size='13' font-weight='bold' fill='#059669'>TCX: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>ax</tspan> + <tspan font-style='italic' font-weight='normal'>b</tspan></text><text x='690' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='464' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='442' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text></svg>"}, {"lesson_id": "T12_C1_B4", "lesson_title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số", "theory": ["Bước 1: Tìm tập xác định của hàm số. Bước 2: Xét sự biến thiên (tính đạo hàm $y'$, tìm cực trị, giới hạn tại vô cực, giới hạn vô cực và đường tiệm cận, lập bảng biến thiên). Bước 3: Vẽ đồ thị hàm số và nêu tính đối xứng.", "Tâm đối xứng: Đồ thị hàm bậc ba nhận điểm uốn $I\\left(-\\frac{b}{3a}; f\\left(-\\frac{b}{3a}\\right)\\right)$ làm tâm đối xứng; đồ thị hàm phân thức $y = \\frac{ax^2+bx+c}{mx+n}$ nhận giao điểm của TCĐ và TCX làm tâm đối xứng."], "formulas": ["Hàm bậc hai trên bậc nhất $y = \\frac{ax^2+bx+c}{mx+n}$ ($a \
+e 0, m \
+e 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Đường thẳng đi qua hai điểm cực trị của hàm bậc ba hoặc phân thức bậc hai trên bậc nhất: lấy phần dư khi chia $y$ cho $y'$ (hoặc $y = \\frac{u'(x)}{v'(x)}$ tại điểm cực trị)."], "svg_title": "Hình minh họa Bài 4: Bảng biến thiên và Sơ đồ khảo sát hàm số chuẩn SGK", "svg_code": "<svg viewBox='0 0 720 230' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB4' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='14' y='16' width='430' height='196' fill='#ffffff' stroke='#0f172a' stroke-width='1.5'/><line x1='84' y1='16' x2='84' y2='212' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='56' x2='444' y2='56' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='96' x2='444' y2='96' stroke='#0f172a' stroke-width='1.4'/><text x='49' y='41' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>x</text><text x='49' y='81' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y'</text><text x='49' y='158' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y</text><text x='114' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>1</tspan></text><text x='316' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>2</tspan></text><text x='414' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><text x='161' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='208' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='262' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#dc2626'>−</text><text x='316' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='365' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='114' y='196' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='118' font-size='15' font-style='italic' text-anchor='middle' fill='#059669'>y<tspan dy='3' font-size='11'>CĐ</tspan></text><text x='316' y='196' font-size='15' font-style='italic' text-anchor='middle' fill='#dc2626'>y<tspan dy='3' font-size='11'>CT</tspan></text><text x='414' y='118' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><line x1='132' y1='184' x2='188' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='228' y1='126' x2='296' y2='184' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='336' y1='184' x2='396' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><rect x='460' y='16' width='246' height='196' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='583' y='40' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Sơ đồ khảo sát hàm số (SGK)</text><text x='474' y='68' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 1:</tspan> Tìm tập xác định <tspan font-style='italic'>D</tspan>.</text><text x='474' y='96' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 2:</tspan> Xét sự biến thiên:</text><text x='484' y='118' font-size='13' fill='#334155'>• Tính <tspan font-style='italic'>y'</tspan>, tìm điểm cực trị.</text><text x='484' y='138' font-size='13' fill='#334155'>• Tìm giới hạn &amp; đường tiệm cận.</text><text x='484' y='158' font-size='13' fill='#334155'>• Lập bảng biến thiên (BBT).</text><text x='474' y='186' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 3:</tspan> Vẽ đồ thị &amp; nêu tâm đối xứng.</text></svg>"}, {"lesson_id": "T12_C1_B5", "lesson_title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn", "theory": ["Bước 1: Xác định đại lượng $Q$ cần làm cho giá trị của đại lượng ấy lớn nhất hoặc nhỏ nhất và biểu diễn nó qua các đại lượng khác trong bài toán.", "Bước 2: Chọn một đại lượng thích hợp kí hiệu là $x$, biểu diễn các đại lượng khác theo $x$ để được hàm số $Q = f(x)$ và tìm tập xác định thực tế của $x$.", "Bước 3: Tìm GTLN hoặc GTNN của hàm số $Q = f(x)$ bằng đạo hàm và bảng biến thiên, từ đó kết luận."], "formulas": ["Bài toán kinh tế: Doanh thu $R(x) = x \\cdot p(x)$, Lợi nhuận $P(x) = R(x) - C(x)$.", "Bài toán tối ưu hình học (cắt 4 góc hình vuông cạnh $x$ từ tấm bìa vuông cạnh $a$ để gấp hộp không nắp): $V(x) = x(a - 2x)^2$ với $0 < x < \\frac{a}{2}$."], "svg_title": "Hình minh họa Bài 5: Bài toán tối ưu hình học cắt góc tấm bìa gấp hộp không nắp", "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB5' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='36' y='34' width='146' height='146' fill='#f8fafc' stroke='#0f172a' stroke-width='1.7'/><rect x='36' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='36' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='68' y='66' width='82' height='82' fill='none' stroke='#1d4ed8' stroke-width='1.3' stroke-dasharray='4,3'/><text x='52' y='26' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='24' y='54' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='109' y='198' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><path d='M 205 107 L 252 107' stroke='#1d4ed8' stroke-width='2' marker-end='url(#arrB5)'/><polygon points='280,122 380,122 425,92 325,92' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><polygon points='280,122 380,122 380,164 280,164' fill='#eff6ff' stroke='#0f172a' stroke-width='1.5'/><polygon points='380,122 425,92 425,134 380,164' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><line x1='325' y1='92' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='280' y1='164' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='425' y1='134' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><text x='330' y='182' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>a − <tspan font-style='normal'>2</tspan>x</text><text x='436' y='118' font-size='15' font-style='italic' fill='#dc2626'>x</text></svg>"}, {"lesson_id": "T12_C1_BT", "lesson_title": "Bài tập cuối chương I", "theory": ["Hệ thống hóa toàn bộ kiến thức Chương I: Đọc bảng biến thiên, nhận dạng đồ thị hàm bậc ba, hàm phân thức bậc nhất trên bậc nhất, bậc hai trên bậc nhất, tiệm cận và các bài toán tối ưu thực tiễn.", "Vận dụng linh hoạt điều kiện tiếp xúc của hai đồ thị, phương trình tiếp tuyến và khoảng cách ngắn nhất trong hệ trục tọa độ $Oxy$."], "formulas": ["Phương trình tiếp tuyến của đồ thị $(C): y = f(x)$ tại điểm $M(x_0; y_0)$ là $y = f'(x_0)(x - x_0) + y_0$.", "Khoảng cách từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: Ax + By + C = 0$ là $d(M, \\Delta) = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$."], "svg_title": "Hình minh họa Tổng hợp Chương I: Mô hình hóa vòm cầu parabol trong hệ trục tọa độ Oxy", "svg_code": "<svg viewBox='0 0 460 215' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB6' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='30' y='155' width='400' height='36' fill='#e0f2fe'/><line x1='30' y1='155' x2='430' y2='155' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><line x1='230' y1='195' x2='230' y2='20' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><path d='M 85 155 Q 230 -19 375 155' fill='none' stroke='#1d4ed8' stroke-width='2.8'/><circle cx='230' cy='68' r='4' fill='#dc2626'/><text x='422' y='173' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='241' y='30' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='215' y='173' font-size='15' font-style='italic' fill='#0f172a'>O</text><text x='85' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>A</text><text x='375' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>B</text><text x='242' y='66' font-size='15' font-style='italic' fill='#dc2626'>h<tspan dy='3' font-size='11'>max</tspan></text></svg>"}]};
     window.CURRENT_CHAPTER1_DATA = (() => {
         try {
             const cached = JSON.parse(localStorage.getItem('CUSTOM_CHUONG_1_DATA') || 'null');
@@ -12792,7 +13593,8 @@ function doPost(e) {
                 dataObj = JSON.parse(trimmed);
             } else {
                 // Chuyển văn bản chuyên đề thành mục bổ sung cho Chương 1
-                const lines = trimmed.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 12);
+                const lines = trimmed.split(/\r?
+/).map(x => x.trim()).filter(Boolean).slice(0, 12);
                 const base = JSON.parse(JSON.stringify(window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA));
                 base.practical_models = base.practical_models || [];
                 base.practical_models.unshift({
@@ -12884,7 +13686,8 @@ function doPost(e) {
         html += `<h4 style="color:#1e3a8a; margin:8px 0;">I. Lý thuyết trọng tâm toàn chương</h4><ul style="padding-left:20px;">`;
         data.summary_theory.forEach(item => {
           const topicClean = formatLectureMathType(item.topic || '');
-          const contentClean = formatLectureMathType(item.content || '').replace(/\n/g, '<br>');
+          const contentClean = formatLectureMathType(item.content || '').replace(/
+/g, '<br>');
           html += `<li style="margin-bottom:8px;"><strong>${topicClean}:</strong><div style="margin-top:3px;">${contentClean}</div></li>`;
         });
         html += `</ul>`;
@@ -13257,7 +14060,6 @@ function doPost(e) {
             bindIsolatedEvents();
         }
     })();
-
 </script>
 
 <script>
