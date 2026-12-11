@@ -1697,7 +1697,19 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261211"></script>
+<script>
+if (!window.MATH_SVG_ENGINE) {
+    (function(){
+        var s = document.createElement('script');
+        s.src = 've-hinh-chuan.js?v=' + Date.now();
+        s.onload = function(){
+            try { if (typeof renderLecturesTreePanel === 'function') renderLecturesTreePanel(true); } catch (e) {}
+        };
+        document.head.appendChild(s);
+    })();
+}
+</script>
 <script>
     // [Giai đoạn 1] STUDENT_ROSTER đã tách sang file du-lieu/danh-sach-hoc-sinh.js
     // [Giai đoạn 1] CURRICULUM_TREE đã tách sang file du-lieu/chuong-trinh-toan.js
@@ -4765,8 +4777,19 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/([A-Za-z0-9]{1,4})\u20d7/g, '<span class="mt-vec">$1</span>');
         s = s.replace(/<span class="mathtype-expr">([A-Za-z0-9]{1,4})\u20d7<\/span>/g, '<span class="mt-vec">$1</span>');
 
-        s = s.replace(/\\{1,2}overrightarrow\{([^{}]+)\}/g, '<span class="mt-vec">$1</span>');
-        s = s.replace(/\\{1,2}vec\{([^{}]+)\}/g, '<span class="mt-vec">$1</span>');
+        const renderVecExpr = (inner) => {
+            const cleaned = String(inner || "").trim();
+            // Hỗ trợ vectơ có chỉ số dưới như \overrightarrow{u_\Delta}, \overrightarrow{n_P}, \overrightarrow{T_1}
+            const mSub = cleaned.match(/^([A-Za-z]+)\s*_\s*(?:\{([^{}]+)\}|(\\{1,2}[A-Za-z]+|[0-9A-Za-zΔαβγπφ]+))$/);
+            if (mSub) {
+                const subRaw = (mSub[2] || mSub[3] || "").trim()
+                    .replace(/\\{1,2}Delta/g, "Δ").replace(/\\{1,2}alpha/g, "α").replace(/\\{1,2}beta/g, "β");
+                return `<span class="mt-vec">${mSub[1]}</span><sub class="mt-sub">${subRaw}</sub>`;
+            }
+            return `<span class="mt-vec">${cleaned}</span>`;
+        };
+        s = s.replace(/\\{1,2}overrightarrow\{([^{}]+)\}/g, (_, g1) => renderVecExpr(g1));
+        s = s.replace(/\\{1,2}vec\{([^{}]+)\}/g, (_, g1) => renderVecExpr(g1));
         s = s.replace(/\\{1,2}vec\s+([A-Za-z0-9]+)/g, '<span class="mt-vec">$1</span>');
 
         s = s.replace(/\\{1,2}overline\{([^{}]+)\}/g, '<span class="mt-over">$1</span>');
@@ -4979,6 +5002,9 @@ function downloadEmbeddedWordTemplate() {
                 .replace(/_2\b/g, "₂");
             return `<span class="mt-op-under"><span class="mt-op-main">${opName}</span><span class="mt-op-sub">${formatMathTypeInlineTokens(cleanSub)}</span></span>`;
         });
+        s = s.replace(/\\{1,2}(max|min|lim)_([A-Za-z])/g, function(_, opName, subChar) {
+            return `<span class="mt-op-under"><span class="mt-op-main">${opName}</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subChar)}</span></span>`;
+        });
 
         // Chuyển toàn bộ số mũ (kể cả e^x, a^x, x^{\alpha+1}) và chỉ số dưới TRƯỚC \sqrt và \frac
         s = s.replace(/\^\{([^{}]+)\}/g, function(_, p1) {
@@ -5006,7 +5032,7 @@ function downloadEmbeddedWordTemplate() {
             const supSign = sgn === "+" ? "⁺" : "⁻";
             return baseSub + supSign;
         });
-        s = s.replace(/\s*_\s*([0-9A-Za-z])/g, function(_, d) {
+        s = s.replace(/\s*_\s*([0-9A-Za-zΔαβγπφ])/g, function(_, d) {
             return subMap[d] ? subMap[d] : `<sub class="mt-sub">${d}</sub>`;
         });
 
@@ -13187,6 +13213,21 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                     html += `<li style="margin-bottom:5px;">${formatLectureMathType(f, true)}</li>`;
                 });
                 html += `</ul></div>`;
+            });
+        }
+        const chapterMapSvg = (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderChapterMap === 'function')
+            ? window.MATH_SVG_ENGINE.renderChapterMap(data)
+            : '';
+        if (chapterMapSvg) {
+            html += `<h4 style="color:#1e3a8a; margin:12px 0 6px;">III. Sơ đồ tư duy & Hệ thống trực quan toàn chương</h4>`;
+            html += `<div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; margin-bottom:8px;">${chapterMapSvg}</div>`;
+        } else if (Array.isArray(data.svg_diagrams) && data.svg_diagrams.length > 0) {
+            html += `<h4 style="color:#1e3a8a; margin:12px 0 6px;">III. Hình vẽ minh họa toàn chương</h4>`;
+            data.svg_diagrams.forEach(diag => {
+                html += `<div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; margin-bottom:8px;">
+                    <div style="font-size:11pt; font-weight:700; color:#334155; margin-bottom:6px; text-align:center;">${formatLectureMathType(diag.title || '', false)}</div>
+                    <div>${diag.svg_code || ''}</div>
+                </div>`;
             });
         }
         html += `</div>`;
