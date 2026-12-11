@@ -68,9 +68,10 @@
         "**2. Tọa độ của điểm và vectơ:**\n(1) Điểm $M(x; y; z) \\Leftrightarrow \\overrightarrow{OM} = x\\overrightarrow{i} + y\\overrightarrow{j} + z\\overrightarrow{k}$ ($x$: hoành độ, $y$: tung độ, $z$: cao độ).\n(2) Vectơ $\\overrightarrow{a} = (a_1; a_2; a_3) \\Leftrightarrow \\overrightarrow{a} = a_1\\overrightarrow{i} + a_2\\overrightarrow{j} + a_3\\overrightarrow{k}$.\n(3) Với hai điểm $A(x_A; y_A; z_A)$ và $B(x_B; y_B; z_B)$: $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$."
       ],
       "formulas": [
-        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên các trục tọa độ: lên $Ox$ là $(x_0; 0; 0)$; lên $Oy$ là $(0; y_0; 0)$; lên $Oz$ là $(0; 0; z_0)$.",
-        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên các mặt phẳng tọa độ: lên $(Oxy)$ là $(x_0; y_0; 0)$; lên $(Oyz)$ là $(0; y_0; z_0)$; lên $(Oxz)$ là $(x_0; 0; z_0)$.",
-        "Điểm đối xứng của $M(x_0; y_0; z_0)$ qua mặt phẳng $(Oxy)$ là $(x_0; y_0; -z_0)$; qua trục $Ox$ là $(x_0; -y_0; -z_0)$; qua gốc $O$ là $(-x_0; -y_0; -z_0)$."
+        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên **3 trục tọa độ**: lên $Ox$ là $(x_0; 0; 0)$; lên $Oy$ là $(0; y_0; 0)$; lên $Oz$ là $(0; 0; z_0)$.",
+        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên **3 mặt phẳng tọa độ**: lên $(Oxy)$ là $(x_0; y_0; 0)$; lên $(Oyz)$ là $(0; y_0; z_0)$; lên $(Oxz)$ là $(x_0; 0; z_0)$.",
+        "Điểm đối xứng của $M(x_0; y_0; z_0)$ qua **3 mặt phẳng tọa độ**: qua $(Oxy)$ là $(x_0; y_0; -z_0)$; qua $(Oyz)$ là $(-x_0; y_0; z_0)$; qua $(Oxz)$ là $(x_0; -y_0; z_0)$.",
+        "Điểm đối xứng của $M(x_0; y_0; z_0)$ qua **3 trục tọa độ & gốc $O$**: qua $Ox$ là $(x_0; -y_0; -z_0)$; qua $Oy$ là $(-x_0; y_0; -z_0)$; qua $Oz$ là $(-x_0; -y_0; z_0)$; qua gốc $O$ là $(-x_0; -y_0; -z_0)$."
       ],
       "svg_title": "Hình minh họa Bài 7: Hệ trục tọa độ Oxyz, ba vectơ đơn vị i, j, k và tọa độ điểm M(x₀; y₀; z₀)",
       "svg_preset": "T12_C2_B7"
