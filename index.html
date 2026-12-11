@@ -449,6 +449,16 @@
             height: 1.55em;
             margin-right: 2px;
         }
+        .ms-key-fm, .ms-key-fm .mt-eq, .ms-key-fm .mt-var, .ms-key-fm .mt-num, .ms-key-fm .mt-func, .ms-key-fm .mt-sym, .ms-key-fm .mt-lcgreek, .ms-key-fm .mt-ucgreek, .ms-key-fm .mt-vec, .ms-key-fm .mt-frac {
+            color: inherit !important;
+            font-weight: 700 !important;
+        }
+        .ms-key-fm .mt-frac > span:first-child {
+            border-bottom-color: currentColor !important;
+        }
+        .ms-key-fm .mt-sqrt-body {
+            border-top-color: currentColor !important;
+        }
         .mt-step-line {
             display: block;
             margin: 4px 0 4px 10px;
@@ -1697,7 +1707,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261211"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261211c"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
     (function(){
@@ -4777,9 +4787,43 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/([A-Za-z0-9]{1,4})\u20d7/g, '<span class="mt-vec">$1</span>');
         s = s.replace(/<span class="mathtype-expr">([A-Za-z0-9]{1,4})\u20d7<\/span>/g, '<span class="mt-vec">$1</span>');
 
+        // Bóc trước \text{...} và \mathrm{...} (trừ \mathrm{d}) để không làm vỡ ngoặc lồng bên trong \overrightarrow{u_{\text{ngang}}} hay \frac{...}{...}
+        for (let ti = 0; ti < 4; ti++) {
+            const prevT = s;
+            s = s.replace(/\\{1,2}text\{([^{}]*)\}/g, "$1");
+            s = s.replace(/\\{1,2}mathrm\{(?!d\})([^{}]*)\}/g, "$1");
+            if (s === prevT) break;
+        }
+
+        // Bộ quét ngoặc nhọn cân bằng cho lệnh LaTeX 1 tham số (\overrightarrow, \vec, \overline)
+        function replaceUnaryLatexCmd(str, cmdName, renderFn) {
+            const rx = new RegExp("\\\\{1,2}" + cmdName + "\\s*\\{", "g");
+            let out = "", last = 0, m;
+            while ((m = rx.exec(str)) !== null) {
+                const braceOpen = rx.lastIndex - 1;
+                let depth = 0, j = braceOpen;
+                while (j < str.length) {
+                    if (str[j] === "{") depth++;
+                    else if (str[j] === "}") {
+                        depth--;
+                        if (depth === 0) break;
+                    }
+                    j++;
+                }
+                if (depth === 0 && j < str.length) {
+                    out += str.slice(last, m.index) + renderFn(str.slice(braceOpen + 1, j));
+                    last = j + 1;
+                    rx.lastIndex = last;
+                } else {
+                    break;
+                }
+            }
+            return out + str.slice(last);
+        }
+
         const renderVecExpr = (inner) => {
             const cleaned = String(inner || "").trim();
-            // Hỗ trợ vectơ có chỉ số dưới như \overrightarrow{u_\Delta}, \overrightarrow{n_P}, \overrightarrow{T_1}
+            // Hỗ trợ vectơ có chỉ số dưới đơn hoặc nhiều ký tự như \overrightarrow{u_\Delta}, \overrightarrow{u_{\text{ngang}}}, \overrightarrow{n_P}, \overrightarrow{T_1}
             const mSub = cleaned.match(/^([A-Za-z]+)\s*_\s*(?:\{([^{}]+)\}|(\\{1,2}[A-Za-z]+|[0-9A-Za-zΔαβγπφ]+))$/);
             if (mSub) {
                 const subRaw = (mSub[2] || mSub[3] || "").trim()
@@ -4788,11 +4832,10 @@ function downloadEmbeddedWordTemplate() {
             }
             return `<span class="mt-vec">${cleaned}</span>`;
         };
-        s = s.replace(/\\{1,2}overrightarrow\{([^{}]+)\}/g, (_, g1) => renderVecExpr(g1));
-        s = s.replace(/\\{1,2}vec\{([^{}]+)\}/g, (_, g1) => renderVecExpr(g1));
+        s = replaceUnaryLatexCmd(s, "overrightarrow", renderVecExpr);
+        s = replaceUnaryLatexCmd(s, "vec", renderVecExpr);
         s = s.replace(/\\{1,2}vec\s+([A-Za-z0-9]+)/g, '<span class="mt-vec">$1</span>');
-
-        s = s.replace(/\\{1,2}overline\{([^{}]+)\}/g, '<span class="mt-over">$1</span>');
+        s = replaceUnaryLatexCmd(s, "overline", (g1) => `<span class="mt-over">${g1.trim()}</span>`);
         s = s.replace(/\\{1,2}widehat\{([^{}]+)\}/g, '<span class="mt-sym">∠</span><span class="mt-var">$1</span>');
         s = s.replace(/\\{1,2}hat\{([^{}]+)\}/g, '<span class="mt-var">$1̂</span>');
 
@@ -13205,14 +13248,22 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
         }
         if (Array.isArray(data.practical_models) && data.practical_models.length > 0) {
             html += `<h4 style="color:#1e3a8a; margin:12px 0 6px;">II. Mô hình Toán thực tế & Công thức giải nhanh</h4>`;
-            data.practical_models.forEach(model => {
-                html += `<div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:10px; background:#fff;">
-                    <div style="font-weight:700; color:#0f172a; margin-bottom:6px;">${formatLectureMathType(model.model_name || '', false)}</div>
-                    <ul style="margin:0; padding-left:18px;">`;
+            data.practical_models.forEach((model, mIdx) => {
+                const pmSvg = (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderPracticalModel === 'function')
+                    ? window.MATH_SVG_ENGINE.renderPracticalModel(data, mIdx)
+                    : '';
+                html += `<div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:10px; background:#fff; display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+                    <div style="flex:1 1 320px; min-width:240px;">
+                        <div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">${formatLectureMathType(model.model_name || '', false)}</div>
+                        <ul style="margin:0; padding-left:18px;">`;
                 (model.formulas || []).forEach(f => {
                     html += `<li style="margin-bottom:5px;">${formatLectureMathType(f, true)}</li>`;
                 });
                 html += `</ul></div>`;
+                if (pmSvg) {
+                    html += `<div style="flex:0 0 232px; max-width:100%; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:4px; margin:0 auto;">${pmSvg}</div>`;
+                }
+                html += `</div>`;
             });
         }
         const chapterMapSvg = (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderChapterMap === 'function')
