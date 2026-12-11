@@ -8898,6 +8898,12 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
         html += `</div>`;
         panel.innerHTML = html;
         if (typeof renderMath === 'function') renderMath();
+        if (!skipFetch && String(selectedFolderGrade) === "10" && typeof loadLecturesForGrade === "function") {
+            const hasAnyT10Store = (CURRICULUM_TREE["10"]?.chapters || []).some(c => Boolean(window.LECTURE_CHAPTER_STORE && window.LECTURE_CHAPTER_STORE[c.id]));
+            if (!hasAnyT10Store) {
+                loadLecturesForGrade("10", false);
+            }
+        }
         if (!skipFetch && typeof loadLecturesForGrade === "function") {
             loadLecturesForGrade(selectedFolderGrade, false);
         }
@@ -12358,12 +12364,18 @@ function doPost(e) {
         const mNum = String(chId || "").match(/_C(\d+)$/i);
         const num = mNum ? mNum[1] : "";
         const paths = [];
-        // Nếu có manifest.json liệt kê sẵn đường dẫn chính xác thì ưu tiên số 1
         if (window._lectureManifestCache && typeof window._lectureManifestCache === "object") {
             const mapped = window._lectureManifestCache[chId] || window._lectureManifestCache[`toan${g}_chuong-${num}`] || (g === "12" ? window._lectureManifestCache[`chuong-${num}`] : "");
             if (mapped) {
                 paths.push(mapped.startsWith('./') || mapped.startsWith('http') ? mapped : `./data/lectures/${mapped}`);
             }
+        }
+        if (g === "10") {
+            paths.push(
+                "./data/lectures/t10_bai_giang.json",
+                "./data/lectures/khoi-10/t10_bai_giang.json",
+                "./t10_bai_giang.json"
+            );
         }
         if (num) {
             if (g === "12") {
@@ -12407,10 +12419,44 @@ function doPost(e) {
             const r = await fetch('./data/lectures/manifest.json?v=' + Date.now(), { cache: 'no-store' });
             if (r.ok) {
                 const m = await r.json();
-                if (m && typeof m === "object") window._lectureManifestCache = m;
+                if (m && typeof m === 'object') window._lectureManifestCache = m;
             }
         } catch (_) {}
         return window._lectureManifestCache;
+    }
+
+    function assignGrade10BundleToChapters(bundleObj) {
+        if (!bundleObj || typeof bundleObj !== "object") return false;
+        window.CURRENT_TOAN10_DATA = bundleObj;
+        const chList = CURRICULUM_TREE["10"]?.chapters || [];
+        const allDetails = Array.isArray(bundleObj.lesson_details) ? bundleObj.lesson_details : [];
+        let assignedAny = false;
+        chList.forEach(ch => {
+            const chNumMatch = String(ch.id || "").match(/_C(\d+)$/i);
+            const chNum = chNumMatch ? chNumMatch[1] : "";
+            const isCd = /_CD$/i.test(String(ch.id || ""));
+            const matchedLessons = allDetails.filter(ld => {
+                const lid = String(ld?.lesson_id || "");
+                if (!lid) return false;
+                if (isCd) return /^T10_CD/i.test(lid);
+                return chNum ? new RegExp(`^T10_C${chNum}_`, "i").test(lid) : false;
+            });
+            const chSummaryTheory = Array.isArray(bundleObj.summary_theory)
+                ? bundleObj.summary_theory.filter((_, idx) => chNum ? ((Number(chNum) <= 2 || Number(chNum) === 6 || Number(chNum) >= 8) ? idx === 0 : idx === 1) : true)
+                : [];
+            const chPayload = {
+                grade: "10",
+                chapter_id: ch.id,
+                title: ch.title,
+                summary: bundleObj.summary || ch.title,
+                summary_theory: chSummaryTheory.length > 0 ? chSummaryTheory : (bundleObj.summary_theory || []),
+                practical_models: bundleObj.practical_models || [],
+                lesson_details: matchedLessons.length > 0 ? matchedLessons : allDetails
+            };
+            window.LECTURE_CHAPTER_STORE[ch.id] = chPayload;
+            assignedAny = true;
+        });
+        return assignedAny;
     }
 
     async function loadSingleChapterLecture(grade, ch) {
@@ -12421,7 +12467,11 @@ function doPost(e) {
                 if (resp.ok) {
                     const data = await resp.json();
                     if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details))) {
-                        window.LECTURE_CHAPTER_STORE[ch.id] = data;
+                        if (String(grade) === "10" && /t10_bai_giang\.json/i.test(p)) {
+                            assignGrade10BundleToChapters(data);
+                        } else {
+                            window.LECTURE_CHAPTER_STORE[ch.id] = data;
+                        }
                         return true;
                     }
                 }
