@@ -662,6 +662,40 @@
             .exam-tile { padding: 10px; }
         }
 
+        .collapsible-head {
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.15s ease;
+        }
+        .collapsible-head:hover {
+            filter: brightness(0.97);
+        }
+        .collapse-chevron {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--primary);
+            flex-shrink: 0;
+            transition: transform 0.15s ease;
+        }
+        .matrix-ch-row {
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.15s ease;
+        }
+        .matrix-ch-row:hover {
+            background: #e0ecff !important;
+        }
+        .collapse-toolbar {
+            display: inline-flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
         .hidden { display: none !important; }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -905,7 +939,13 @@
 
         <!-- Công cụ Quản lý chuyên sâu trang web, Ngân hàng câu hỏi & Phân quyền Giáo viên (Chỉ Admin) -->
         <div id="view-admin-panel" class="hidden">
-            <button type="button" class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button>
+                <div class="collapse-toolbar">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('view-admin-panel', '.adm-sec-body', true)">📂 Mở tất cả mục</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('view-admin-panel', '.adm-sec-body', false)">🔼 Thu gọn tất cả</button>
+                </div>
+            </div>
             <div class="breadcrumb">
                 <span class="link" onclick="showRootFolders()">🏠 Quay lại Trang chủ</span>
                 <span>/</span>
@@ -913,65 +953,87 @@
             </div>
 
             <!-- 1. Phân quyền một phần không chuyên sâu cho vai trò Giáo viên -->
-            <div class="card">
-                <h3 style="margin-top:0; color:var(--primary);">🔐 PHÂN QUYỀN CHO VAI TRÒ GIÁO VIÊN (CHẾ ĐỘ KHÔNG CHUYÊN SÂU)</h3>
-                <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">Admin tích chọn các quyền được phép sử dụng cho tài khoản Giáo viên. Các chức năng cấu hình hệ thống, xóa toàn bộ ngân hàng hoặc quản trị tài khoản/mật khẩu sẽ giữ riêng cho Admin.</p>
-                <div class="perm-box">
-                    <label class="perm-check">
-                        <input type="checkbox" id="perm-upload-word">
-                        <span>Nạp câu hỏi từ file Word (.docx) theo mức độ NB, TH, VD ở từng bài</span>
-                    </label>
-                    <label class="perm-check">
-                        <input type="checkbox" id="perm-view-bank">
-                        <span>Xem danh sách câu hỏi và lời giải trong ngân hàng</span>
-                    </label>
-                    <label class="perm-check">
-                        <input type="checkbox" id="perm-create-matrix">
-                        <span>Soạn đề kiểm tra theo ma trận (3 chế độ: Thường xuyên, Giữa kì, Cuối kì)</span>
-                    </label>
-                    <label class="perm-check">
-                        <input type="checkbox" id="perm-view-stats">
-                        <span>Xem thống kê điểm và xuất file Excel (.xlsx)</span>
-                    </label>
-                    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-                        <button type="button" class="btn btn-success btn-sm" onclick="saveTeacherPermissionsFromAdmin()">💾 Lưu cấu hình phân quyền GV</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="resetDefaultTeacherPermissions()">↩ Khôi phục quyền mặc định của GV</button>
+            <div class="card" style="padding:0; overflow:hidden;">
+                <div class="chapter-head collapsible-head" style="padding:14px 18px;" onclick="toggleCollapsibleSection('adm-sec-perm-body', 'adm-sec-perm-chev')">
+                    <span style="display:inline-flex; align-items:center; gap:8px; color:var(--primary); font-size:1rem;">
+                        <span class="collapse-chevron" id="adm-sec-perm-chev">▸</span>
+                        <span>🔐 1. PHÂN QUYỀN CHO VAI TRÒ GIÁO VIÊN (CHẾ ĐỘ KHÔNG CHUYÊN SÂU)</span>
+                    </span>
+                    <span class="q-badge">Bấm để mở / thu gọn</span>
+                </div>
+                <div id="adm-sec-perm-body" class="adm-sec-body hidden" style="padding:16px 20px;">
+                    <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">Admin tích chọn các quyền được phép sử dụng cho tài khoản Giáo viên. Các chức năng cấu hình hệ thống, xóa toàn bộ ngân hàng hoặc quản trị tài khoản/mật khẩu sẽ giữ riêng cho Admin.</p>
+                    <div class="perm-box" style="margin-bottom:0;">
+                        <label class="perm-check">
+                            <input type="checkbox" id="perm-upload-word">
+                            <span>Nạp câu hỏi từ file Word (.docx) theo mức độ NB, TH, VD ở từng bài</span>
+                        </label>
+                        <label class="perm-check">
+                            <input type="checkbox" id="perm-view-bank">
+                            <span>Xem danh sách câu hỏi và lời giải trong ngân hàng</span>
+                        </label>
+                        <label class="perm-check">
+                            <input type="checkbox" id="perm-create-matrix">
+                            <span>Soạn đề kiểm tra theo ma trận (3 chế độ: Thường xuyên, Giữa kì, Cuối kì)</span>
+                        </label>
+                        <label class="perm-check">
+                            <input type="checkbox" id="perm-view-stats">
+                            <span>Xem thống kê điểm và xuất file Excel (.xlsx)</span>
+                        </label>
+                        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-success btn-sm" onclick="saveTeacherPermissionsFromAdmin()">💾 Lưu cấu hình phân quyền GV</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="resetDefaultTeacherPermissions()">↩ Khôi phục quyền mặc định của GV</button>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- 2. Quản lý chuyên sâu trang web (Tiêu đề, Link Google Sheets, Khóa/mở đề kiểm tra) -->
-            <div class="card">
-                <h3 style="margin-top:0; color:var(--primary);">🌐 QUẢN LÝ CHUYÊN SÂU TRANG WEB</h3>
-                <div class="admin-grid">
-                    <div>
-                        <label>Tiêu đề chính trang web:</label>
-                        <input type="text" id="adm-site-title">
-                    </div>
-                    <div>
-                        <label>Dòng phụ trang web:</label>
-                        <input type="text" id="adm-site-subtitle">
-                    </div>
-                    <div>
-                        <label>Link Google Sheets thu điểm (Apps Script):</label>
-                        <input type="text" id="adm-sheets-url">
-                    </div>
+            <div class="card" style="padding:0; overflow:hidden;">
+                <div class="chapter-head collapsible-head" style="padding:14px 18px;" onclick="toggleCollapsibleSection('adm-sec-site-body', 'adm-sec-site-chev')">
+                    <span style="display:inline-flex; align-items:center; gap:8px; color:var(--primary); font-size:1rem;">
+                        <span class="collapse-chevron" id="adm-sec-site-chev">▸</span>
+                        <span>🌐 2. QUẢN LÝ CHUYÊN SÂU TRANG WEB</span>
+                    </span>
+                    <span class="q-badge">Tiêu đề • Google Sheets • Sao lưu</span>
                 </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-sm" onclick="saveSiteSettingsFromAdmin()">💾 Lưu cài đặt trang web</button>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="exportFullBackupJson()">📤 Xuất bản sao lưu cấu hình & câu hỏi (.json)</button>
-                </div>
-                <div id="adm-backup-box" class="hidden" style="margin-top:12px;">
-                    <label>Dữ liệu sao lưu hệ thống (Ngân hàng câu hỏi + Phân quyền GV + Cài đặt):</label>
-                    <textarea id="adm-backup-text" rows="5"></textarea>
+                <div id="adm-sec-site-body" class="adm-sec-body hidden" style="padding:16px 20px;">
+                    <div class="admin-grid">
+                        <div>
+                            <label>Tiêu đề chính trang web:</label>
+                            <input type="text" id="adm-site-title">
+                        </div>
+                        <div>
+                            <label>Dòng phụ trang web:</label>
+                            <input type="text" id="adm-site-subtitle">
+                        </div>
+                        <div>
+                            <label>Link Google Sheets thu điểm (Apps Script):</label>
+                            <input type="text" id="adm-sheets-url">
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-sm" onclick="saveSiteSettingsFromAdmin()">💾 Lưu cài đặt trang web</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="exportFullBackupJson()">📤 Xuất bản sao lưu cấu hình & câu hỏi (.json)</button>
+                    </div>
+                    <div id="adm-backup-box" class="hidden" style="margin-top:12px;">
+                        <label>Dữ liệu sao lưu hệ thống (Ngân hàng câu hỏi + Phân quyền GV + Cài đặt):</label>
+                        <textarea id="adm-backup-text" rows="5"></textarea>
+                    </div>
                 </div>
             </div>
 
             <!-- 3. Quản lý chuyên sâu Ngân hàng câu hỏi toàn hệ thống (Admin) -->
-            <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                    <h3 style="margin:0; color:var(--primary);">🗄️ QUẢN LÝ CHUYÊN SÂU NGÂN HÀNG CÂU HỎI (ADMIN)</h3>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div class="card" style="padding:0; overflow:hidden;">
+                <div class="chapter-head collapsible-head" style="padding:14px 18px;" onclick="toggleCollapsibleSection('adm-sec-bank-body', 'adm-sec-bank-chev')">
+                    <span style="display:inline-flex; align-items:center; gap:8px; color:var(--primary); font-size:1rem;">
+                        <span class="collapse-chevron" id="adm-sec-bank-chev">▸</span>
+                        <span>🗄️ 3. QUẢN LÝ CHUYÊN SÂU NGÂN HÀNG CÂU HỎI (ADMIN)</span>
+                    </span>
+                    <span class="q-badge">Lọc • Xuất .js • Dọn kho</span>
+                </div>
+                <div id="adm-sec-bank-body" class="adm-sec-body hidden" style="padding:16px 20px;">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
                         <select id="adm-q-grade" style="max-width:140px; padding:7px 10px;" onchange="renderAdminQuestionManager()">
                             <option value="ALL">Tất cả khối</option>
                             <option value="10">Toán 10</option>
@@ -987,12 +1049,12 @@
                         <button type="button" class="btn btn-outline btn-sm" onclick="exportQuestionBankJsCode()">📋 Xuất mã .js cho GitHub</button>
                         <button type="button" class="btn btn-danger btn-sm" onclick="clearAllCustomQuestionsAdmin()">🗑️ Xóa toàn bộ câu hỏi đã nạp</button>
                     </div>
+                    <div id="adm-q-js-box" class="hidden" style="margin-bottom:12px;">
+                        <label>Dán đoạn mã này vào file ngân hàng câu hỏi (.js) trên GitHub:</label>
+                        <textarea id="adm-q-js-text" rows="5"></textarea>
+                    </div>
+                    <div id="adm-question-list"></div>
                 </div>
-                <div id="adm-q-js-box" class="hidden" style="margin-bottom:12px;">
-                    <label>Dán đoạn mã này vào file ngân hàng câu hỏi (.js) trên GitHub:</label>
-                    <textarea id="adm-q-js-text" rows="5"></textarea>
-                </div>
-                <div id="adm-question-list"></div>
             </div>
         </div>
 
@@ -1202,8 +1264,15 @@
                 </div>
 
                 <!-- Công cụ nhân bản nhiều đề thi tương tự bằng AI từ đề gốc ma trận -->
-                <div class="word-upload-box" style="margin-top:18px; border-color:#6ee7b7; background:#f0fdf4;">
-                    <h4 style="margin:0 0 8px; color:#065f46;">📑 CÔNG CỤ NHÂN BẢN NHIỀU ĐỀ THI TƯƠNG TỰ BẰNG AI (CHỐNG COPY)</h4>
+                <div class="word-upload-box" style="margin-top:18px; padding:0; border-color:#6ee7b7; background:#f0fdf4; overflow:hidden;">
+                    <div class="chapter-head collapsible-head" style="background:#dcfce7; border-bottom-color:#6ee7b7; padding:12px 16px;" onclick="toggleCollapsibleSection('ai-clone-tool-body', 'ai-clone-tool-chev')">
+                        <span style="display:inline-flex; align-items:center; gap:8px; color:#065f46; font-weight:800;">
+                            <span class="collapse-chevron" id="ai-clone-tool-chev" style="color:#065f46;">▸</span>
+                            <span>📑 CÔNG CỤ NHÂN BẢN NHIỀU ĐỀ THI TƯƠNG TỰ BẰNG AI (CHỐNG COPY)</span>
+                        </span>
+                        <span class="q-badge" style="background:#fff; color:#065f46; border:1px solid #6ee7b7;">Bấm để mở / thu gọn</span>
+                    </div>
+                    <div id="ai-clone-tool-body" class="hidden" style="padding:14px 16px;">
                     <p style="font-size:0.88rem; color:#047857; margin:0 0 12px;">Chọn đề gốc đã tạo từ ma trận và số lượng mã đề cần nhân bản. AI sẽ bám sát đề gốc để sinh các biến thể đẳng cấu (thay đổi tham số/bối cảnh tương đương, xáo trộn phương án) và phản biện độc lập 2 vòng trước khi xuất đồng loạt.</p>
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:end;">
                         <div>
@@ -1229,6 +1298,7 @@
                         <div id="ai-clone-progress-subnote" style="font-size:0.82rem; color:#475569; margin-top:6px;">Giữ đúng 100% số câu & phân bổ nội dung từng phần của đề gốc, thay đổi câu hỏi & số liệu đẹp chống copy.</div>
                     </div>
                     <div id="ai-clone-result-box" class="hidden" style="margin-top:12px;"></div>
+                    </div>
                 </div>
 
                 <div id="ai-exam-preview-box" class="hidden" style="margin-top:14px;">
@@ -5051,6 +5121,22 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
         if (elShortVd) elShortVd.innerText = String(shortVd);
         if (elGrand) elGrand.innerText = String(grandTotal);
 
+        const perChCnt = {};
+        document.querySelectorAll('.ai-mat-inp').forEach(inp => {
+            const chId = inp.dataset.ch || "";
+            if (!chId) return;
+            perChCnt[chId] = (perChCnt[chId] || 0) + Math.max(0, parseInt(inp.value, 10) || 0);
+        });
+        Object.keys(perChCnt).forEach(chId => {
+            const b = document.getElementById('ai-ch-cnt-' + chId);
+            if (b) {
+                const v = perChCnt[chId];
+                b.innerText = `Đã chọn: ${v}`;
+                b.style.background = v > 0 ? '#dcfce7' : '#fff';
+                b.style.color = v > 0 ? '#065f46' : '#1e3a8a';
+                b.style.borderColor = v > 0 ? '#10b981' : '#93c5fd';
+            }
+        });
         if (summaryEl) {
             const lessonBreakdown = [...perLessonMap.values()].map(item => {
                 const parts = [];
@@ -5080,6 +5166,13 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
         const chapters = CURRICULUM_TREE[grade]?.chapters || [];
 
         let html = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <span style="font-size:0.86rem; color:#334155; font-weight:600;">💡 Bấm vào từng <b>Chương</b> bên dưới để xổ các bài học cần nhập số câu:</span>
+                <div class="collapse-toolbar">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMatrixChapters('ai', true)">📂 Mở tất cả chương</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMatrixChapters('ai', false)">🔼 Thu gọn tất cả</button>
+                </div>
+            </div>
             <table class="matrix-table">
                 <thead>
                     <tr>
@@ -5097,18 +5190,34 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
         `;
 
         chapters.forEach(ch => {
-            html += `<tr style="background:#f1f5f9;"><td colspan="8" class="left" style="color:#1e3a8a;">📂 ${ch.title}</td></tr>`;
+            const lessonCnt = (ch.lessons || []).length;
+            html += `
+                <tr class="matrix-ch-row" style="background:#eff6ff;" onclick="toggleMatrixChapterRows('ai', '${ch.id}')">
+                    <td colspan="8" class="left" style="color:#1e3a8a; padding:9px 10px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <span style="display:inline-flex; align-items:center; gap:6px;">
+                                <span class="collapse-chevron" id="mat-chev-ai-${ch.id}">▸</span>
+                                <span>📂 ${ch.title}</span>
+                            </span>
+                            <span style="display:inline-flex; align-items:center; gap:6px;">
+                                <span class="q-badge">${lessonCnt} bài</span>
+                                <span class="q-badge" id="ai-ch-cnt-${ch.id}" style="background:#fff; color:#1e3a8a; border:1px solid #93c5fd;">Đã chọn: 0</span>
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+            `;
             (ch.lessons || []).forEach(ls => {
                 html += `
-                    <tr>
-                        <td class="left" style="padding-left:18px;">${ls.title}</td>
-                        <td><input type="number" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="mcq" data-lvl="NB" min="0" max="20" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
-                        <td><input type="number" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="mcq" data-lvl="TH" min="0" max="20" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
-                        <td><input type="number" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="mcq" data-lvl="VD" min="0" max="20" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
-                        <td><input type="number" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="tf" data-lvl="" min="0" max="10" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
-                        <td><input type="number" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="short" data-lvl="NB" min="0" max="15" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
-                        <td><input type="number" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="short" data-lvl="TH" min="0" max="15" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
-                        <td><input type="number" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="short" data-lvl="VD" min="0" max="15" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
+                    <tr class="mat-ls-row hidden" data-mat-ch="ai_${ch.id}">
+                        <td class="left" style="padding-left:24px;">📄 ${ls.title}</td>
+                        <td><input type="number" id="aim_${ls.id}_mcq_NB" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="mcq" data-lvl="NB" min="0" max="20" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
+                        <td><input type="number" id="aim_${ls.id}_mcq_TH" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="mcq" data-lvl="TH" min="0" max="20" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
+                        <td><input type="number" id="aim_${ls.id}_mcq_VD" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="mcq" data-lvl="VD" min="0" max="20" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
+                        <td><input type="number" id="aim_${ls.id}_tf" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="tf" data-lvl="" min="0" max="10" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
+                        <td><input type="number" id="aim_${ls.id}_short_NB" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="short" data-lvl="NB" min="0" max="15" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
+                        <td><input type="number" id="aim_${ls.id}_short_TH" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="short" data-lvl="TH" min="0" max="15" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
+                        <td><input type="number" id="aim_${ls.id}_short_VD" class="ai-mat-inp" data-ch="${ch.id}" data-ls="${ls.id}" data-title="${ls.title}" data-type="short" data-lvl="VD" min="0" max="15" value="0" oninput="updateAiMatrixTotalsSummary()" onchange="updateAiMatrixTotalsSummary()"></td>
                     </tr>
                 `;
             });
@@ -7933,22 +8042,94 @@ ${blueprintJson}`;
     // =========================================================================
     // BÀI GIẢNG & ĐỀ ÔN LUYỆN
     // =========================================================================
-    function toggleLessonDetailBox(lessonId) {
-        const box = document.getElementById('ls-detail-' + lessonId);
-        if (!box) return;
-        box.classList.toggle('hidden');
-        if (typeof renderMath === 'function') renderMath();
+    // =========================================================================
+    // HỆ THỐNG THU GỌN – MỞ RỘNG ĐỒNG BỘ CHO TOÀN BỘ CÁC MỤC TRÊN TRANG WEB
+    // =========================================================================
+    function toggleCollapsibleSection(bodyId, chevronId, forceOpen) {
+        const body = document.getElementById(bodyId);
+        if (!body) return;
+        const willOpen = (typeof forceOpen === 'boolean') ? forceOpen : body.classList.contains('hidden');
+        body.classList.toggle('hidden', !willOpen);
+        if (chevronId) {
+            const chev = document.getElementById(chevronId);
+            if (chev) chev.innerText = willOpen ? '▾' : '▸';
+        }
+        if (willOpen && typeof renderMath === 'function') renderMath();
     }
 
-    function toggleAllLessonDetailBoxes(expandAll) {
-        document.querySelectorAll('[id^="ls-detail-"]').forEach(el => {
-            if (expandAll) el.classList.remove('hidden');
-            else el.classList.add('hidden');
+    function toggleAllCollapsibleInContainer(containerId, bodySelector, expandAll) {
+        const root = containerId ? document.getElementById(containerId) : document;
+        if (!root) return;
+        root.querySelectorAll(bodySelector).forEach(el => {
+            el.classList.toggle('hidden', !expandAll);
+        });
+        root.querySelectorAll('.collapse-chevron').forEach(ch => {
+            ch.innerText = expandAll ? '▾' : '▸';
         });
         if (expandAll && typeof renderMath === 'function') renderMath();
     }
 
-    
+    function toggleMatrixChapterRows(prefix, chId, forceOpen) {
+        const rows = document.querySelectorAll(`tr[data-mat-ch="${prefix}_${chId}"]`);
+        if (!rows || rows.length === 0) return;
+        const currentlyHidden = rows[0].classList.contains('hidden');
+        const willOpen = (typeof forceOpen === 'boolean') ? forceOpen : currentlyHidden;
+        rows.forEach(r => r.classList.toggle('hidden', !willOpen));
+        const chev = document.getElementById(`mat-chev-${prefix}-${chId}`);
+        if (chev) chev.innerText = willOpen ? '▾' : '▸';
+    }
+
+    function toggleAllMatrixChapters(prefix, expandAll) {
+        document.querySelectorAll(`tr[data-mat-ch^="${prefix}_"]`).forEach(r => {
+            r.classList.toggle('hidden', !expandAll);
+        });
+        document.querySelectorAll(`[id^="mat-chev-${prefix}-"]`).forEach(chev => {
+            chev.innerText = expandAll ? '▾' : '▸';
+        });
+    }
+
+    function toggleLessonDetailBox(lessonId) {
+        const box = document.getElementById('ls-detail-' + lessonId);
+        if (!box) return;
+        const willOpen = box.classList.contains('hidden');
+        box.classList.toggle('hidden', !willOpen);
+        const btn = document.getElementById('btn-ls-detail-' + lessonId);
+        if (btn) btn.innerText = willOpen ? '🔼 Thu gọn bài giảng' : '📖 Xem bài giảng & hình vẽ';
+        if (willOpen && typeof renderMath === 'function') renderMath();
+    }
+
+    function toggleAllLectureChapters(expandAll) {
+        const root = document.getElementById('panel-lectures');
+        if (!root) return;
+        root.querySelectorAll('.lec-ch-body').forEach(el => {
+            el.classList.toggle('hidden', !expandAll);
+        });
+        root.querySelectorAll('[id^="lec-ch-chev-"]').forEach(ch => {
+            ch.innerText = expandAll ? '▾' : '▸';
+        });
+        if (!expandAll) {
+            toggleAllLessonDetailBoxes(false);
+        }
+    }
+
+    function toggleAllLessonDetailBoxes(expandAll) {
+        const root = document.getElementById('panel-lectures');
+        if (expandAll && root) {
+            root.querySelectorAll('.lec-ch-body').forEach(el => el.classList.remove('hidden'));
+            root.querySelectorAll('[id^="lec-ch-chev-"]').forEach(ch => { ch.innerText = '▾'; });
+        }
+        document.querySelectorAll('[id^="ls-detail-"]').forEach(el => {
+            el.classList.toggle('hidden', !expandAll);
+            const lsId = el.id.replace(/^ls-detail-/, '');
+            const btn = document.getElementById('btn-ls-detail-' + lsId);
+            if (btn) btn.innerText = expandAll ? '🔼 Thu gọn bài giảng' : '📖 Xem bài giảng & hình vẽ';
+        });
+        if (!expandAll && root) {
+            root.querySelectorAll('[id^="lec-body-"]').forEach(el => el.classList.add('hidden'));
+        }
+        if (expandAll && typeof renderMath === 'function') renderMath();
+    }
+
     function collapsePipeSeparatedCharacters(str) {
         if (!str || typeof str !== "string") return str;
         // Chỉ xử lý khi phát hiện đúng dấu hiệu chuỗi bị chèn '|' vào giữa từng ký tự đơn (ít nhất 4 ký tự đơn liên tiếp dạng |a|b|c|d|)
@@ -8018,7 +8199,7 @@ ${blueprintJson}`;
         return collapsePipeSeparatedCharacters(h);
     }
 
-    function renderLecturesTreePanel() {
+    function renderLecturesTreePanel(skipFetch) {
         const panel = document.getElementById('panel-lectures');
         const lectures = (window.LECTURE_LIBRARY || []).filter(l => l.grade === selectedFolderGrade);
         const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters;
@@ -8033,10 +8214,28 @@ ${blueprintJson}`;
             }
         });
 
-        const isStopped = isDailyLectureAutoUpdateStopped();
+        // Bảo lưu trạng thái các chương / bài đang mở nếu hàm được gọi lại sau khi tải dữ liệu JSON
+        const prevOpenChs = new Set();
+        const prevOpenLessons = new Set();
+        if (skipFetch && panel) {
+            panel.querySelectorAll('.lec-ch-body:not(.hidden)').forEach(el => prevOpenChs.add(el.id));
+            panel.querySelectorAll('[id^="ls-detail-"]:not(.hidden)').forEach(el => prevOpenLessons.add(el.id));
+        }
+
         const isStaff = currentUser.role === "admin" || currentUser.role === "teacher";
-        const lastDay = localStorage.getItem('DAILY_LECTURE_LAST_RUN_DAY') || "Hôm nay";
-        let html = `<div class="card"><h3 style="margin-top:0; color:var(--primary);">📖 BÀI GIẢNG – ${CURRICULUM_TREE[selectedFolderGrade].name}</h3>`;
+        let html = `
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                    <div>
+                        <h3 style="margin:0; color:var(--primary);">📖 BÀI GIẢNG – ${CURRICULUM_TREE[selectedFolderGrade].name}</h3>
+                        <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> hoặc nút <b>📖 Xem bài giảng & hình vẽ</b> ở từng bài để mở kiến thức cần xem.</div>
+                    </div>
+                    <div class="collapse-toolbar">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLectureChapters(true)">📂 Mở tất cả chương</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLectureChapters(false)">🔼 Thu gọn tất cả</button>
+                    </div>
+                </div>
+        `;
         if (isStaff) {
             html += `
                 <div class="auto-status-banner" style="background:#eff6ff; border-color:#93c5fd; color:#1e3a8a;">
@@ -8046,8 +8245,7 @@ ${blueprintJson}`;
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <button type="button" class="btn btn-sm" onclick="toggleLectureSourceUpdater()">📥 Cập nhật nguồn (File / Link)</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLessonDetailBoxes(true)">📖 Mở tất cả bài</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLessonDetailBoxes(false)">🔼 Thu gọn tất cả</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLessonDetailBoxes(true)">📖 Mở hết chi tiết</button>
                         <button type="button" class="btn btn-outline btn-sm" onclick="exportCurrentChapter1JsonFile()">⬇️ Xuất file JSON</button>
                     </div>
                 </div>
@@ -8079,18 +8277,28 @@ ${blueprintJson}`;
             const chLectures = lectures.filter(l => l.chapterId === ch.id);
             const isT12C1 = (ch.id === 'T12_C1');
             const isT12C2 = (ch.id === 'T12_C2');
+            const detailCount = ch.lessons.filter(ls => Boolean(lessonDetailMap[ls.id])).length;
+            const chBodyId = `lec-ch-body-${ch.id}`;
+            const chChevId = `lec-ch-chev-${ch.id}`;
+            const isChOpen = prevOpenChs.has(chBodyId);
             html += `
                 <div class="chapter-box">
-                    <div class="chapter-head">
-                        <span>📂 ${ch.title}</span>
-                        <span class="q-badge">${ch.lessons.length} bài</span>
+                    <div class="chapter-head collapsible-head" onclick="toggleCollapsibleSection('${chBodyId}', '${chChevId}')">
+                        <span style="display:inline-flex; align-items:center; gap:6px;">
+                            <span class="collapse-chevron" id="${chChevId}">${isChOpen ? '▾' : '▸'}</span>
+                            <span>📂 ${ch.title}</span>
+                        </span>
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            ${detailCount > 0 ? `<span class="q-badge" style="background:#dcfce7; color:#166534;">${detailCount} bài có hình & công thức</span>` : ''}
+                            <span class="q-badge">${ch.lessons.length} bài</span>
+                        </div>
                     </div>
-                    <div class="lesson-list">
+                    <div id="${chBodyId}" class="lesson-list lec-ch-body ${isChOpen ? '' : 'hidden'}">
                         ${chLectures.map(lec => `
                             <div class="lecture-card" style="font-family:'Times New Roman',Times,serif;">
                                 <strong style="font-size:12.5pt;">📄 ${lec.title}</strong>
                                 <p style="margin:4px 0 8px; font-size:11pt; color:var(--muted);">${lec.summary}</p>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="toggleLectureBody('${lec.id}')">Xem tóm tắt & mô hình thực tế chương</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-lec-body-${lec.id}" onclick="toggleLectureBody('${lec.id}')">Xem tóm tắt & mô hình thực tế chương</button>
                                 <div id="lec-body-${lec.id}" class="lecture-body hidden" style="font-family:'Times New Roman',Times,serif; font-size:12pt;">
                                     ${formatLectureMathType(lec.contentHTML)}
                                     ${isT12C1 ? `<div id="ch1-overview-slot"></div>` : ``}${isT12C2 ? `<div id="ch2-overview-slot"></div>` : ``}
@@ -8100,13 +8308,14 @@ ${blueprintJson}`;
                         ${ch.lessons.map(ls => {
                             const detail = lessonDetailMap[ls.id];
                             if (detail) {
+                                const lsOpen = prevOpenLessons.has('ls-detail-' + ls.id);
                                 return `
                                     <div class="lesson-item" style="flex-direction:column; align-items:stretch;">
-                                        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:10px; flex-wrap:wrap;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:10px; flex-wrap:wrap; cursor:pointer;" onclick="toggleLessonDetailBox('${ls.id}')">
                                             <span style="font-weight:700; color:#0f172a;">📄 ${ls.title}</span>
-                                            <button type="button" class="btn btn-outline btn-sm" onclick="toggleLessonDetailBox('${ls.id}')">📖 Xem bài giảng & hình vẽ</button>
+                                            <button type="button" class="btn btn-outline btn-sm" id="btn-ls-detail-${ls.id}" onclick="event.stopPropagation(); toggleLessonDetailBox('${ls.id}')">${lsOpen ? '🔼 Thu gọn bài giảng' : '📖 Xem bài giảng & hình vẽ'}</button>
                                         </div>
-                                        <div id="ls-detail-${ls.id}" class="lecture-body" style="width:100%; margin-top:8px;">
+                                        <div id="ls-detail-${ls.id}" class="lecture-body ${lsOpen ? '' : 'hidden'}" style="width:100%; margin-top:8px;">
                                             ${buildLessonDetailInnerHtml(detail)}
                                         </div>
                                     </div>
@@ -8125,14 +8334,25 @@ ${blueprintJson}`;
         html += `</div>`;
         panel.innerHTML = html;
         if (typeof renderMath === 'function') renderMath();
-        if (typeof loadChapter1 === "function") {
+        if (!skipFetch && typeof loadChapter1 === "function") {
             loadChapter1();
+        } else {
+            // Đổ ngay nội dung tóm tắt chương từ dữ liệu đang có trong bộ nhớ
+            const ov1 = document.getElementById('ch1-overview-slot');
+            if (ov1 && ch1Data) ov1.innerHTML = buildChapter1OverviewHtml(ch1Data);
+            const ov2 = document.getElementById('ch2-overview-slot');
+            if (ov2 && ch2Data) ov2.innerHTML = buildChapter1OverviewHtml(ch2Data);
         }
     }
 
     function toggleLectureBody(lecId) {
-        document.getElementById('lec-body-' + lecId).classList.toggle('hidden');
-        renderMath();
+        const el = document.getElementById('lec-body-' + lecId);
+        if (!el) return;
+        const willOpen = el.classList.contains('hidden');
+        el.classList.toggle('hidden', !willOpen);
+        const btn = document.getElementById('btn-lec-body-' + lecId);
+        if (btn) btn.innerText = willOpen ? '🔼 Thu gọn tóm tắt chương' : 'Xem tóm tắt & mô hình thực tế chương';
+        if (willOpen && typeof renderMath === 'function') renderMath();
     }
 
 
@@ -8144,6 +8364,9 @@ ${blueprintJson}`;
             gSel.value = grade || "12";
             renderAiMatrixBuilderTable();
         }
+        if (chapterId) {
+            toggleMatrixChapterRows('ai', chapterId, true);
+        }
         // Tự động điền sẵn 1 câu MCQ, 1 câu Đúng/Sai, 1 câu Trả lời ngắn cho bài được chọn để GV bấm tạo đề AI hoặc nhân bản ngay
         if (lessonId) {
             const setVal = (suffix, v) => {
@@ -8154,6 +8377,7 @@ ${blueprintJson}`;
             setVal("mcq_TH", 1);
             setVal("tf", 1);
             setVal("short_VD", 1);
+            updateAiMatrixTotalsSummary();
         }
         const noteInp = document.getElementById('ai-extra-note');
         if (noteInp && !noteInp.value.trim()) {
@@ -8188,23 +8412,34 @@ ${blueprintJson}`;
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                     <div>
                         <h3 style="margin:0; color:var(--primary);">✍️ ĐỀ ÔN LUYỆN THEO CHƯƠNG – BÀI (${CURRICULUM_TREE[selectedFolderGrade].name})</h3>
-                        <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm trực tiếp vào từng <b>Đề 1, Đề 2...</b> hoặc <b>Làm bài</b> để luyện tập ngay. Các đề thi Giữa kì / Cuối kì / Ôn tốt nghiệp nằm ở tab <b>📝 Đề kiểm tra</b>.</div>
+                        <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem danh sách bài và mở nhanh các <b>Đề 1, Đề 2...</b>. Các đề thi Giữa kì / Cuối kì / Ôn tốt nghiệp nằm ở tab <b>📝 Đề kiểm tra</b>.</div>
                     </div>
-
+                    <div class="collapse-toolbar">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-practice', '.prac-ch-body', true)">📂 Mở tất cả chương</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-practice', '.prac-ch-body', false)">🔼 Thu gọn tất cả</button>
+                    </div>
                 </div>
         `;
         chapters.forEach(ch => {
             const chQs = gradeQs.filter(q => q.chapterId === ch.id);
+            const chExamTotal = ch.lessons.reduce((acc, ls) => acc + getLessonAssociatedExams(selectedFolderGrade, ch.id, ls.id).length, 0);
+            const chBodyId = `prac-ch-body-${ch.id}`;
+            const chChevId = `prac-ch-chev-${ch.id}`;
             html += `
                 <div class="chapter-box">
-                    <div class="chapter-head">
-                        <span>📂 ${ch.title}</span>
-                        <div style="display:flex; align-items:center; gap:8px;">
+                    <div class="chapter-head collapsible-head" onclick="toggleCollapsibleSection('${chBodyId}', '${chChevId}')">
+                        <span style="display:inline-flex; align-items:center; gap:6px;">
+                            <span class="collapse-chevron" id="${chChevId}">▸</span>
+                            <span>📂 ${ch.title}</span>
+                        </span>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span class="q-badge">${ch.lessons.length} bài</span>
+                            ${chExamTotal > 0 ? `<span class="q-badge" style="background:#dcfce7; color:#166534;">${chExamTotal} đề</span>` : ''}
                             <span class="q-badge">${chQs.length} câu</span>
-                            ${chQs.length > 0 ? `<button type="button" class="btn btn-sm" onclick="startPracticeByScope('chapter', '${ch.id}', '${ch.title.replace(/'/g, "\\'")}')">Ôn luyện chương</button>` : ''}
+                            ${chQs.length > 0 ? `<button type="button" class="btn btn-sm" onclick="event.stopPropagation(); startPracticeByScope('chapter', '${ch.id}', '${ch.title.replace(/'/g, "\\'")}')">Ôn luyện chương</button>` : ''}
                         </div>
                     </div>
-                    <div class="lesson-list" style="padding:4px 12px;">
+                    <div id="${chBodyId}" class="lesson-list prac-ch-body hidden" style="padding:4px 12px;">
                         ${ch.lessons.map(ls => {
                             const lsQs = gradeQs.filter(q => q.lessonId === ls.id);
                             const lsExams = getLessonAssociatedExams(selectedFolderGrade, ch.id, ls.id);
@@ -8267,38 +8502,46 @@ ${blueprintJson}`;
         let html = "";
         if (canUploadWord) {
             html += `
-                <div class="card">
-                    <h3 style="margin-top:0; color:var(--primary);">🗂️ NẠP CÂU HỎI FILE WORD VÀO NGÂN HÀNG – ${CURRICULUM_TREE[selectedFolderGrade].name}</h3>
-                    <div class="word-upload-box">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                            <span style="font-weight:700; color:var(--primary-dark);">Hỗ trợ 4 dạng câu hỏi (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận), ký hiệu MathType/LaTeX và hình vẽ đề & lời giải:</span>
-                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="downloadEmbeddedTfSpecTemplate()">📘 Tải file Word quy định Đúng/Sai & TLN</button>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="downloadEmbeddedWordTemplate()">⬇️ Tải file Word mẫu 4 dạng (.docx)</button>
+                <div class="card" style="padding:0; overflow:hidden;">
+                    <div class="chapter-head collapsible-head" style="padding:14px 18px; background:#eff6ff;" onclick="toggleCollapsibleSection('bank-word-upload-body', 'bank-word-upload-chev')">
+                        <span style="display:inline-flex; align-items:center; gap:8px; color:var(--primary); font-size:1rem;">
+                            <span class="collapse-chevron" id="bank-word-upload-chev">▸</span>
+                            <span>🗂️ NẠP CÂU HỎI FILE WORD VÀO NGÂN HÀNG – ${CURRICULUM_TREE[selectedFolderGrade].name}</span>
+                        </span>
+                        <span class="q-badge" style="background:#fff; color:var(--primary); border:1px solid #93c5fd;">Bấm để mở khung nạp Word</span>
+                    </div>
+                    <div id="bank-word-upload-body" class="hidden" style="padding:16px 20px;">
+                        <div class="word-upload-box" style="margin-top:0;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                                <span style="font-weight:700; color:var(--primary-dark);">Hỗ trợ 4 dạng câu hỏi (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận), ký hiệu MathType/LaTeX và hình vẽ đề & lời giải:</span>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                    <button type="button" class="btn btn-outline btn-sm" onclick="downloadEmbeddedTfSpecTemplate()">📘 Tải file Word quy định Đúng/Sai & TLN</button>
+                                    <button type="button" class="btn btn-outline btn-sm" onclick="downloadEmbeddedWordTemplate()">⬇️ Tải file Word mẫu 4 dạng (.docx)</button>
+                                </div>
                             </div>
-                        </div>
-                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-                            <div>
-                                <label>1. Chọn bài học:</label>
-                                <select id="wu-lesson">${lessonOptions}</select>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                                <div>
+                                    <label>1. Chọn bài học:</label>
+                                    <select id="wu-lesson">${lessonOptions}</select>
+                                </div>
+                                <div>
+                                    <label>2. Mức độ mặc định (nếu câu chưa ghi [NB]/[TH]/[VD]):</label>
+                                    <select id="wu-level">
+                                        <option value="NB">NB – Nhận biết</option>
+                                        <option value="TH">TH – Thông hiểu</option>
+                                        <option value="VD">VD – Vận dụng</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label>3. Chọn file Word (.docx):</label>
+                                    <input type="file" id="wu-file" accept=".docx" onchange="handleWordFileUpload(event)">
+                                </div>
                             </div>
-                            <div>
-                                <label>2. Mức độ mặc định (nếu câu chưa ghi [NB]/[TH]/[VD]):</label>
-                                <select id="wu-level">
-                                    <option value="NB">NB – Nhận biết</option>
-                                    <option value="TH">TH – Thông hiểu</option>
-                                    <option value="VD">VD – Vận dụng</option>
-                                </select>
+                            <div id="wu-status" style="font-size:0.88rem; color:var(--primary-dark); font-weight:600; margin-top:10px;"></div>
+                            <div id="wu-preview-list"></div>
+                            <div id="wu-save-actions" class="hidden" style="margin-top:12px;">
+                                <button type="button" class="btn btn-success" onclick="confirmAddWordQuestionsToBank()">📥 ĐƯA CÂU HỎI VÀO NGÂN HÀNG</button>
                             </div>
-                            <div>
-                                <label>3. Chọn file Word (.docx):</label>
-                                <input type="file" id="wu-file" accept=".docx" onchange="handleWordFileUpload(event)">
-                            </div>
-                        </div>
-                        <div id="wu-status" style="font-size:0.88rem; color:var(--primary-dark); font-weight:600; margin-top:10px;"></div>
-                        <div id="wu-preview-list"></div>
-                        <div id="wu-save-actions" class="hidden" style="margin-top:12px;">
-                            <button type="button" class="btn btn-success" onclick="confirmAddWordQuestionsToBank()">📥 ĐƯA CÂU HỎI VÀO NGÂN HÀNG</button>
                         </div>
                     </div>
                 </div>
@@ -8308,23 +8551,39 @@ ${blueprintJson}`;
         if (canViewBank) {
             html += `
                 <div class="card">
-                    <h3 style="margin-top:0; color:var(--primary);">CÂY THƯ MỤC NGÂN HÀNG CÂU HỎI THEO MỨC ĐỘ</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <h3 style="margin:0; color:var(--primary);">CÂY THƯ MỤC NGÂN HÀNG CÂU HỎI THEO MỨC ĐỘ</h3>
+                            <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem các bài học, số câu từng mức độ và thao tác nạp/xem câu hỏi.</div>
+                        </div>
+                        <div class="collapse-toolbar">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', true)">📂 Mở tất cả chương</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', false)">🔼 Thu gọn tất cả</button>
+                        </div>
+                    </div>
             `;
 
             chapters.forEach(ch => {
                 const chQs = gradeQs.filter(q => q.chapterId === ch.id);
+                const chHasOpenDrawer = ch.lessons.some(ls => expandedLessonDrawerKey === `${selectedFolderGrade}_${ls.id}`);
+                const chBodyId = `bank-ch-body-${ch.id}`;
+                const chChevId = `bank-ch-chev-${ch.id}`;
                 html += `
                     <div class="chapter-box">
-                        <div class="chapter-head">
-                            <span>📂 ${ch.title}</span>
+                        <div class="chapter-head collapsible-head" onclick="toggleCollapsibleSection('${chBodyId}', '${chChevId}')">
+                            <span style="display:inline-flex; align-items:center; gap:6px;">
+                                <span class="collapse-chevron" id="${chChevId}">${chHasOpenDrawer ? '▾' : '▸'}</span>
+                                <span>📂 ${ch.title}</span>
+                            </span>
                             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                <span class="q-badge">${ch.lessons.length} bài</span>
                                 <span class="q-badge">${chQs.length} câu</span>
                                 ${(currentUser.role === "admin" || currentUser.role === "teacher")
-                                    ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteEntireChapterQuestions('${selectedFolderGrade}', '${ch.id}', '${ch.title.replace(/'/g, "\'")}')">🗑️ Xóa chuyên đề</button>`
+                                    ? `<button type="button" class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteEntireChapterQuestions('${selectedFolderGrade}', '${ch.id}', '${ch.title.replace(/'/g, "\\'")}')">🗑️ Xóa chuyên đề</button>`
                                     : ""}
                             </div>
                         </div>
-                        <div class="lesson-list">
+                        <div id="${chBodyId}" class="lesson-list bank-ch-body ${chHasOpenDrawer ? '' : 'hidden'}">
                             ${ch.lessons.map(ls => {
                                 const lsQs = gradeQs.filter(q => q.lessonId === ls.id);
                                 const nbCnt = lsQs.filter(q => q.type !== 'tf' && q.level === 'NB').length;
@@ -8725,6 +8984,7 @@ ${blueprintJson}`;
     window._tfOnlyImportMode = false;
 
     function quickSelectWordTarget(lessonId, level) {
+        toggleCollapsibleSection('bank-word-upload-body', 'bank-word-upload-chev', true);
         window._batchImportAllMode = false;
         window._tfOnlyImportMode = false;
         const wuLesson = document.getElementById('wu-lesson');
@@ -8739,6 +8999,7 @@ ${blueprintJson}`;
     }
 
     function quickSelectWordTargetTf(lessonId) {
+        toggleCollapsibleSection('bank-word-upload-body', 'bank-word-upload-chev', true);
         window._batchImportAllMode = false;
         window._tfOnlyImportMode = true;
         const wuLesson = document.getElementById('wu-lesson');
@@ -8751,6 +9012,7 @@ ${blueprintJson}`;
     }
 
     function quickSelectWordTargetAll(lessonId) {
+        toggleCollapsibleSection('bank-word-upload-body', 'bank-word-upload-chev', true);
         window._batchImportAllMode = true;
         window._tfOnlyImportMode = false;
         const wuLesson = document.getElementById('wu-lesson');
@@ -9966,6 +10228,7 @@ function doPost(e) {
 
         const activeFilter = window._activeExamCategoryFilter || "ALL";
         const visibleSections = activeFilter === "ALL" ? sections : sections.filter(s => s.key === activeFilter);
+        const autoExpandSection = (activeFilter !== "ALL");
 
         const isExamCloudPublished = (ex) => {
             if (!ex || !ex.id) return false;
@@ -10045,9 +10308,11 @@ function doPost(e) {
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
                     <div>
                         <h3 style="margin:0; color:var(--primary); font-size:1.08rem;">📝 ĐỀ KIỂM TRA & THI – ${CURRICULUM_TREE[gradeStr].name}</h3>
-                        <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">Đề thường xuyên gắn theo từng bài học; đề giữa kì, cuối kì & ôn TN THPT phân mục riêng.</div>
+                        <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Mục đề</b> (hoặc từng bài ở mục Thường xuyên) để xổ danh sách đề cần làm.</div>
                     </div>
-                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-exams', '.exam-sec-body, .exam-ls-body', true)">📂 Mở tất cả</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-exams', '.exam-sec-body, .exam-ls-body', false)">🔼 Thu gọn tất cả</button>
                         ${canStaffEdit ? `<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="openSyncCenterModal()">🚀 Phát hành cho ĐT</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Tải đề mới nhất</button>`}
                         ${canStaffEdit && testExams.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteAllExamsInGradeByAdmin()">🗑️ Xóa tất cả</button>` : ''}
                     </div>
@@ -10061,47 +10326,59 @@ function doPost(e) {
 
         visibleSections.forEach(sec => {
             const secExams = testExams.filter(e => getTestExamSubCategory(e) === sec.key);
+            const secBodyId = `exam-sec-body-${sec.key}`;
+            const secChevId = `exam-sec-chev-${sec.key}`;
             let bodyHtml = "";
             if (secExams.length === 0) {
                 bodyHtml = `<div style="padding:12px 16px; font-size:0.85rem; color:#64748b;">Chưa có đề trong mục này.${canStaffEdit ? ' Dùng thanh công cụ phía trên để soạn đề mới.' : ''}</div>`;
             } else if (sec.key === "thuong_xuyen") {
-                // Gom nhóm Đề kiểm tra thường xuyên theo đúng Bài học tương ứng cho gọn và dễ nhìn
                 const groupsMap = new Map();
                 secExams.forEach(ex => {
                     const meta = resolveExamLessonMeta(ex);
                     if (!groupsMap.has(meta.groupKey)) {
-                        groupsMap.set(meta.groupKey, { title: meta.groupTitle, exams: [] });
+                        groupsMap.set(meta.groupKey, { key: meta.groupKey, title: meta.groupTitle, exams: [] });
                     }
                     groupsMap.get(meta.groupKey).exams.push(ex);
                 });
-                bodyHtml = [...groupsMap.values()].map(grp => `
-                    <div class="exam-lesson-group">
-                        <div class="exam-lesson-subhead">
-                            <span>📄 ${grp.title}</span>
-                            <span class="q-badge" style="white-space:nowrap;">${grp.exams.length} đề</span>
+                const grpArr = [...groupsMap.values()];
+                const autoOpenGrp = grpArr.length === 1;
+                bodyHtml = grpArr.map((grp, gIdx) => {
+                    const gBodyId = `exam-ls-body-${sec.key}-${gIdx}`;
+                    const gChevId = `exam-ls-chev-${sec.key}-${gIdx}`;
+                    return `
+                        <div class="exam-lesson-group">
+                            <div class="exam-lesson-subhead collapsible-head" onclick="toggleCollapsibleSection('${gBodyId}', '${gChevId}')">
+                                <span style="display:inline-flex; align-items:center; gap:6px;">
+                                    <span class="collapse-chevron" id="${gChevId}">${autoOpenGrp ? '▾' : '▸'}</span>
+                                    <span>📄 ${grp.title}</span>
+                                </span>
+                                <span class="q-badge" style="white-space:nowrap;">${grp.exams.length} đề</span>
+                            </div>
+                            <div id="${gBodyId}" class="exam-cards-grid exam-ls-body ${autoOpenGrp ? '' : 'hidden'}" style="padding:0 0 10px;">
+                                ${grp.exams.map((ex, idx) => renderExamTile(ex, idx, sec)).join('')}
+                            </div>
                         </div>
-                        <div class="exam-cards-grid" style="padding:0 0 10px;">
-                            ${grp.exams.map((ex, idx) => renderExamTile(ex, idx, sec)).join('')}
-                        </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             } else {
                 bodyHtml = `<div class="exam-cards-grid">${secExams.map((ex, idx) => renderExamTile(ex, idx, sec)).join('')}</div>`;
             }
 
             html += `
                 <div class="exam-section-card" style="border-color:${sec.border};">
-                    <div class="exam-section-head" style="background:${sec.bg}; color:${sec.text}; border-bottom:1px solid ${sec.border};">
+                    <div class="exam-section-head collapsible-head" style="background:${sec.bg}; color:${sec.text}; border-bottom:1px solid ${sec.border};" onclick="toggleCollapsibleSection('${secBodyId}', '${secChevId}')">
                         <div style="min-width:180px;">
                             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span class="collapse-chevron" id="${secChevId}" style="color:${sec.text};">${autoExpandSection ? '▾' : '▸'}</span>
                                 <span>${sec.icon} ${sec.label}</span>
                                 <span class="q-badge" style="background:#fff; color:${sec.text}; border:1px solid ${sec.border}; white-space:nowrap;">${secExams.length} đề</span>
                             </div>
-                            <div style="font-size:0.78rem; font-weight:500; color:#475569; margin-top:2px;">${sec.desc}</div>
+                            <div style="font-size:0.78rem; font-weight:500; color:#475569; margin-top:2px; padding-left:26px;">${sec.desc}</div>
                         </div>
-
                     </div>
-                    ${bodyHtml}
+                    <div id="${secBodyId}" class="exam-sec-body ${autoExpandSection ? '' : 'hidden'}">
+                        ${bodyHtml}
+                    </div>
                 </div>
             `;
         });
@@ -10533,6 +10810,20 @@ function doPost(e) {
         renderMatrixBuilderTable();
     }
 
+    function updateManualMatrixChapterBadge(chId) {
+        let sum = 0;
+        document.querySelectorAll(`.mb-cell[data-ch="${chId}"]`).forEach(inp => {
+            sum += Math.max(0, parseInt(inp.value, 10) || 0);
+        });
+        const b = document.getElementById('mb-ch-cnt-' + chId);
+        if (b) {
+            b.innerText = `Đã chọn: ${sum}`;
+            b.style.background = sum > 0 ? '#dcfce7' : '#fff';
+            b.style.color = sum > 0 ? '#065f46' : '#1e3a8a';
+            b.style.borderColor = sum > 0 ? '#10b981' : '#93c5fd';
+        }
+    }
+
     function renderMatrixBuilderTable() {
         const grade = document.getElementById('mb-grade').value;
         const chapters = CURRICULUM_TREE[grade].chapters;
@@ -10540,7 +10831,24 @@ function doPost(e) {
 
         let rows = "";
         chapters.forEach(ch => {
-            rows += `<tr style="background:#e2e8f0;"><td colspan="8" class="left">📂 ${ch.title}</td></tr>`;
+            const chQs = gradeQs.filter(q => q.chapterId === ch.id);
+            rows += `
+                <tr class="matrix-ch-row" style="background:#eff6ff;" onclick="toggleMatrixChapterRows('mb', '${ch.id}')">
+                    <td colspan="6" class="left" style="color:#1e3a8a; padding:9px 10px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                            <span style="display:inline-flex; align-items:center; gap:6px;">
+                                <span class="collapse-chevron" id="mat-chev-mb-${ch.id}">▸</span>
+                                <span>📂 ${ch.title}</span>
+                            </span>
+                            <span style="display:inline-flex; align-items:center; gap:6px;">
+                                <span class="q-badge">${ch.lessons.length} bài</span>
+                                <span class="q-badge">Kho: ${chQs.length} câu</span>
+                                <span class="q-badge" id="mb-ch-cnt-${ch.id}" style="background:#fff; color:#1e3a8a; border:1px solid #93c5fd;">Đã chọn: 0</span>
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+            `;
             ch.lessons.forEach(ls => {
                 const lQs = gradeQs.filter(q => q.lessonId === ls.id);
                 const cMcqNB = lQs.filter(q => q.type === 'mcq' && q.level === 'NB').length;
@@ -10550,19 +10858,26 @@ function doPost(e) {
                 const cShort = lQs.filter(q => q.type === 'short').length;
 
                 rows += `
-                    <tr>
-                        <td class="left">${ls.title} <span class="q-badge">Kho: ${lQs.length}</span></td>
-                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="mcq" data-level="NB" min="0" max="${cMcqNB}" value="0"><br><small>(/${cMcqNB})</small></td>
-                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="mcq" data-level="TH" min="0" max="${cMcqTH}" value="0"><br><small>(/${cMcqTH})</small></td>
-                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="mcq" data-level="VD" min="0" max="${cMcqVD}" value="0"><br><small>(/${cMcqVD})</small></td>
-                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="tf" data-level="ANY" min="0" max="${cTf}" value="0"><br><small>(/${cTf})</small></td>
-                        <td><input type="number" class="mb-cell" data-lesson="${ls.id}" data-type="short" data-level="ANY" min="0" max="${cShort}" value="0"><br><small>(/${cShort})</small></td>
+                    <tr class="mat-ls-row hidden" data-mat-ch="mb_${ch.id}">
+                        <td class="left" style="padding-left:24px;">📄 ${ls.title} <span class="q-badge">Kho: ${lQs.length}</span></td>
+                        <td><input type="number" class="mb-cell" data-ch="${ch.id}" data-lesson="${ls.id}" data-type="mcq" data-level="NB" min="0" max="${cMcqNB}" value="0" oninput="updateManualMatrixChapterBadge('${ch.id}')" onchange="updateManualMatrixChapterBadge('${ch.id}')"><br><small>(/${cMcqNB})</small></td>
+                        <td><input type="number" class="mb-cell" data-ch="${ch.id}" data-lesson="${ls.id}" data-type="mcq" data-level="TH" min="0" max="${cMcqTH}" value="0" oninput="updateManualMatrixChapterBadge('${ch.id}')" onchange="updateManualMatrixChapterBadge('${ch.id}')"><br><small>(/${cMcqTH})</small></td>
+                        <td><input type="number" class="mb-cell" data-ch="${ch.id}" data-lesson="${ls.id}" data-type="mcq" data-level="VD" min="0" max="${cMcqVD}" value="0" oninput="updateManualMatrixChapterBadge('${ch.id}')" onchange="updateManualMatrixChapterBadge('${ch.id}')"><br><small>(/${cMcqVD})</small></td>
+                        <td><input type="number" class="mb-cell" data-ch="${ch.id}" data-lesson="${ls.id}" data-type="tf" data-level="ANY" min="0" max="${cTf}" value="0" oninput="updateManualMatrixChapterBadge('${ch.id}')" onchange="updateManualMatrixChapterBadge('${ch.id}')"><br><small>(/${cTf})</small></td>
+                        <td><input type="number" class="mb-cell" data-ch="${ch.id}" data-lesson="${ls.id}" data-type="short" data-level="ANY" min="0" max="${cShort}" value="0" oninput="updateManualMatrixChapterBadge('${ch.id}')" onchange="updateManualMatrixChapterBadge('${ch.id}')"><br><small>(/${cShort})</small></td>
                     </tr>
                 `;
             });
         });
 
         document.getElementById('mb-table-container').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <span style="font-size:0.86rem; color:#334155; font-weight:600;">💡 Bấm vào từng <b>Chương</b> để xổ các bài học cần rút câu từ ngân hàng:</span>
+                <div class="collapse-toolbar">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMatrixChapters('mb', true)">📂 Mở tất cả chương</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMatrixChapters('mb', false)">🔼 Thu gọn tất cả</button>
+                </div>
+            </div>
             <table class="matrix-table">
                 <thead>
                     <tr>
@@ -11582,6 +11897,14 @@ function doPost(e) {
     function renderChapter2LectureObject(data) {
       if (!data) return;
       window.CURRENT_CHAPTER2_DATA = data;
+      const panelLec = document.getElementById('panel-lectures');
+      const hasFirstSlot = Array.isArray(data.lesson_details) && data.lesson_details[0]
+        ? Boolean(document.getElementById('ls-detail-' + data.lesson_details[0].lesson_id))
+        : true;
+      if (panelLec && !panelLec.classList.contains('hidden') && String(selectedFolderGrade) === "12" && !hasFirstSlot) {
+        renderLecturesTreePanel(true);
+        return;
+      }
       const ov2 = document.getElementById('ch2-overview-slot');
       if (ov2) ov2.innerHTML = buildChapter1OverviewHtml(data);
       if (Array.isArray(data.lesson_details)) {
