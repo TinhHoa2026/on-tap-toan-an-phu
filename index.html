@@ -449,9 +449,11 @@
             height: 1.55em;
             margin-right: 2px;
         }
-        .ms-key-fm, .ms-key-fm .mt-eq, .ms-key-fm .mt-var, .ms-key-fm .mt-num, .ms-key-fm .mt-func, .ms-key-fm .mt-sym, .ms-key-fm .mt-lcgreek, .ms-key-fm .mt-ucgreek, .ms-key-fm .mt-vec, .ms-key-fm .mt-frac {
+        .ms-key-fm, .ms-key-fm .mt-eq, .ms-key-fm .mt-var, .ms-key-fm .mt-num, .ms-key-fm .mt-func, .ms-key-fm .mt-sym, .ms-key-fm .mt-lcgreek, .ms-key-fm .mt-ucgreek, .ms-key-fm .mt-vec, .ms-key-fm .mt-frac, .ms-key-fm .mt-sqrt {
             color: inherit !important;
             font-weight: 700 !important;
+            height: auto;
+            overflow-wrap: break-word;
         }
         .ms-key-fm .mt-frac > span:first-child {
             border-bottom-color: currentColor !important;
@@ -490,12 +492,12 @@
         .mt-frac {
             display: inline-flex;
             flex-direction: column;
-            align-items: center;
+            align-items: stretch;
             vertical-align: middle;
             margin: 0 3px;
             font-family: 'Times New Roman', Times, serif !important;
             font-size: 12pt !important;
-            line-height: 1.05;
+            line-height: 1.08;
         }
         .mt-frac > span:first-child {
             border-bottom: 1.15px solid #0f172a;
@@ -539,11 +541,13 @@
             font-size: 12pt !important;
             display: inline-flex;
             align-items: baseline;
+            white-space: nowrap;
         }
         .mt-sqrt-body {
-            border-top: 1.15px solid #0f172a;
-            padding: 0 2px;
+            border-top: 1.25px solid currentColor;
+            padding: 1px 3px 0;
             display: inline-block;
+            line-height: 1.08;
         }
         .mt-over {
             border-top: 1.25px solid #0f172a;
