@@ -1,0 +1,95 @@
+{
+  "chapter_id": "chuong-3",
+  "title": "Chương 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+  "summary_theory": [
+    {
+      "topic": "1. Khoảng biến thiên của mẫu số liệu ghép nhóm ($R$)",
+      "content": "Cho mẫu số liệu ghép nhóm gồm $k$ nhóm $[u_1; u_2), [u_2; u_3), \\dots, [u_k; u_{k+1})$ với tần số tương ứng $n_1, n_2, \\dots, n_k$ (trong đó nhóm đầu tiên và nhóm cuối cùng chứa dữ liệu có tần số $n_1 > 0, n_k > 0$; cỡ mẫu $n = n_1 + n_2 + \\dots + n_k$).\n- **Công thức:** Khoảng biến thiên là $R = u_{k+1} - u_1$ (hiệu giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên có chứa dữ liệu).\n- **Ý nghĩa:** Đo độ rộng toàn miền biến thiên của mẫu số liệu; tính nhanh nhưng **dễ bị ảnh hưởng bởi giá trị ngoại lệ** (giá trị quá lớn hoặc quá nhỏ bất thường)."
+    },
+    {
+      "topic": "2. Tứ phân vị và Khoảng tứ phân vị ($\\Delta_Q$)",
+      "content": "Ba tứ phân vị $Q_1, Q_2, Q_3$ chia mẫu số liệu đã sắp xếp không giảm thành bốn phần, mỗi phần chứa khoảng $25\\%$ tổng số liệu ($Q_2 = M_e$ là trung vị).\n- **Công thức xác định tứ phân vị thứ $p$ ($p \\in \\{1; 2; 3\\}$):** Gọi $[u_m; u_{m+1})$ là nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng $\\frac{p \\cdot n}{4}$, tần số nhóm đó là $n_m$ và tần số tích lũy của nhóm liền trước là $C = n_1 + \\dots + n_{m-1}$ (nếu $m = 1$ thì $C = 0$). Khi đó:\n  $Q_p = u_m + \\frac{\\frac{p \\cdot n}{4} - C}{n_m} \\cdot (u_{m+1} - u_m)$.\n- **Khoảng tứ phân vị:** $\\Delta_Q = Q_3 - Q_1$.\n- **Ý nghĩa:** Đo mức độ phân tán của $50\\%$ số liệu ở chính giữa mẫu, **không bị ảnh hưởng bởi giá trị ngoại lệ**."
+    },
+    {
+      "topic": "3. Phương sai ($s^2$) và Độ lệch chuẩn ($s$)",
+      "content": "Với mỗi nhóm $[u_i; u_{i+1})$, giá trị đại diện là trung điểm $c_i = \\frac{u_i + u_{i+1}}{2}$.\n- **Số trung bình cộng:** $\\overline{x} = \\frac{1}{n} \\sum_{i=1}^{k} n_i c_i$.\n- **Phương sai:** $s^2 = \\frac{1}{n} \\sum_{i=1}^{k} n_i (c_i - \\overline{x})^2 = \\frac{1}{n} \\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$.\n- **Độ lệch chuẩn:** $s = \\sqrt{s^2}$ (có cùng đơn vị đo với mẫu số liệu gốc).\n- **Ý nghĩa:** Phương sai và độ lệch chuẩn dùng để đánh giá mức độ phân tán quanh số trung bình cộng; $s^2$ và $s$ càng nhỏ thì số liệu càng **đồng đều, ổn định**."
+    },
+    {
+      "topic": "4. Phát hiện giá trị ngoại lệ và So sánh hai mẫu số liệu",
+      "content": "- **Quy tắc nhận biết giá trị ngoại lệ:** Một giá trị $x$ được xem là giá trị ngoại lệ nếu $x < Q_1 - 1,5\\Delta_Q$ hoặc $x > Q_3 + 1,5\\Delta_Q$.\n- **Quy tắc so sánh độ đồng đều:** Khi hai mẫu số liệu có cùng đơn vị đo, mẫu nào có độ lệch chuẩn $s$ (hoặc phương sai $s^2$, khoảng tứ phân vị $\\Delta_Q$) **nhỏ hơn** thì mẫu đó có mức độ phân tán thấp hơn (ổn định, đồng đều hơn)."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Chủ đề 1: So sánh tính đồng đều và độ ổn định trong thực tiễn (Điểm thi, Năng suất, Thể thao)",
+      "formulas": [
+        "Để so sánh chất lượng đồng đều giữa hai lớp học, hai dây chuyền sản xuất hay hai vận động viên: tính số trung bình $\\overline{x}$ và độ lệch chuẩn $s$ (hoặc $\\Delta_Q$) của từng mẫu.",
+        "Nếu $s_A < s_B$ (tương đương $s_A^2 < s_B^2$) thì kết quả của đối tượng $A$ **ổn định và đồng đều hơn** đối tượng $B$.",
+        "Lưu ý: Nếu bảng số liệu có nhóm chứa giá trị bất thường ở hai đầu mút, nên dùng **khoảng tứ phân vị $\\Delta_Q$** thay cho khoảng biến thiên $R$ để tránh sai lệch đánh giá."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 2: Đo lường rủi ro trong tài chính – kinh doanh & Thời gian phục vụ",
+      "formulas": [
+        "Trong đầu tư tài chính, tỉ suất sinh lời có độ lệch chuẩn $s$ càng lớn thì **mức độ rủi ro càng cao**; cổ phiếu hoặc quỹ đầu tư có $s$ nhỏ hơn sẽ an toàn, ít biến động hơn.",
+        "Trong quản trị dịch vụ (thời gian chờ khám bệnh, giao hàng, tuổi thọ linh kiện): độ lệch chuẩn $s$ càng nhỏ chứng tỏ quy trình phục vụ càng chuẩn xác, ít trễ hẹn."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 3: Kiểm tra giá trị bất thường (Ngoại lệ) & Biến đổi thang đo số liệu",
+      "formulas": [
+        "Miền giá trị bình thường theo quy tắc tứ phân vị: $[Q_1 - 1,5\\Delta_Q; Q_3 + 1,5\\Delta_Q]$. Mọi số liệu nằm ngoài đoạn này đều là giá trị ngoại lệ.",
+        "Tính chất khi đổi đơn vị / tịnh tiến dữ liệu ($y_i = k \\cdot x_i + b$ với $k > 0$): Khoảng biến thiên $R_y = k R_x$, khoảng tứ phân vị $\\Delta_{Q,y} = k \\Delta_{Q,x}$, độ lệch chuẩn $s_y = k s_x$ và phương sai $s_y^2 = k^2 s_x^2$ (cộng thêm hằng số $b$ không làm thay đổi các số đặc trưng đo độ phân tán)."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T12_C3_B9",
+      "lesson_title": "Bài 9. Khoảng biến thiên và khoảng tứ phân vị",
+      "theory": [
+        "**Khoảng biến thiên ($R$):** Cho mẫu số liệu ghép nhóm có nhóm đầu tiên chứa dữ liệu là $[u_1; u_2)$ ($n_1 > 0$) và nhóm cuối cùng chứa dữ liệu là $[u_k; u_{k+1})$ ($n_k > 0$). Khoảng biến thiên là $R = u_{k+1} - u_1$. Lưu ý: nếu nhóm đầu hoặc nhóm cuối có tần số bằng $0$ thì phải loại bỏ trước khi lấy $u_1, u_{k+1}$.",
+        "**Khoảng tứ phân vị ($\\Delta_Q$):** Là hiệu giữa tứ phân vị thứ ba $Q_3$ và tứ phân vị thứ nhất $Q_1$, phản ánh độ trải rộng của nửa giữa ($50\\%$) mẫu số liệu và không bị ảnh hưởng bởi các giá trị ngoại lệ."
+      ],
+      "formulas": [
+        "Khoảng biến thiên: $R = u_{k+1} - u_1$ (với $n_1 > 0, n_k > 0$).",
+        "Tứ phân vị thứ nhất $Q_1$ (nhóm chứa $Q_1$ là nhóm đầu tiên có tần số tích lũy $\\ge \\frac{n}{4}$): $Q_1 = u_m + \\frac{\\frac{n}{4} - C_1}{n_m} \\cdot (u_{m+1} - u_m)$.",
+        "Tứ phân vị thứ ba $Q_3$ (nhóm chứa $Q_3$ là nhóm đầu tiên có tần số tích lũy $\\ge \\frac{3n}{4}$): $Q_3 = u_j + \\frac{\\frac{3n}{4} - C_3}{n_j} \\cdot (u_{j+1} - u_j)$.",
+        "Khoảng tứ phân vị: $\\Delta_Q = Q_3 - Q_1$. Ngưỡng phát hiện giá trị ngoại lệ: $x < Q_1 - 1,5\\Delta_Q$ hoặc $x > Q_3 + 1,5\\Delta_Q$."
+      ],
+      "svg_title": "Hình minh họa Bài 9: Sơ đồ phân chia tứ phân vị ($Q_1, Q_2, Q_3$), khoảng biến thiên $R$ và khoảng tứ phân vị $\\Delta_Q$",
+      "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC3B9' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker><marker id='mtArrC3B9Blue' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker><marker id='mtArrC3B9Red' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><line x1='26' y1='132' x2='456' y2='132' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3B9)'/><line x1='58' y1='116' x2='58' y2='148' stroke='#0f172a' stroke-width='2'/><line x1='418' y1='116' x2='418' y2='148' stroke='#0f172a' stroke-width='2'/><line x1='58' y1='132' x2='148' y2='132' stroke='#1d4ed8' stroke-width='2.4'/><line x1='328' y1='132' x2='418' y2='132' stroke='#1d4ed8' stroke-width='2.4'/><rect x='148' y='108' width='180' height='48' rx='4' fill='#dbeafe' stroke='#1d4ed8' stroke-width='2.2'/><line x1='238' y1='108' x2='238' y2='156' stroke='#dc2626' stroke-width='2.4'/><text x='103' y='125' font-size='13' text-anchor='middle' fill='#475569'>25%</text><text x='193' y='137' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>25%</text><text x='283' y='137' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>25%</text><text x='373' y='125' font-size='13' text-anchor='middle' fill='#475569'>25%</text><text x='58' y='172' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>u<tspan dy='3' font-size='11'>1</tspan></text><text x='148' y='174' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>Q<tspan dy='3' font-size='11'>1</tspan></text><text x='238' y='174' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#dc2626'>Q<tspan dy='3' font-size='11'>2</tspan></text><text x='328' y='174' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>Q<tspan dy='3' font-size='11'>3</tspan></text><text x='418' y='172' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>u<tspan dy='3' font-size='11'>k+1</tspan></text><line x1='148' y1='80' x2='328' y2='80' stroke='#dc2626' stroke-width='1.8' marker-start='url(#mtArrC3B9Red)' marker-end='url(#mtArrC3B9Red)'/><line x1='148' y1='80' x2='148' y2='106' stroke='#dc2626' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='328' y1='80' x2='328' y2='106' stroke='#dc2626' stroke-width='1.2' stroke-dasharray='3,3'/><text x='238' y='72' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>Khoảng tứ phân vị: Δ<tspan dy='3' font-size='10' font-style='italic'>Q</tspan><tspan dy='-3'> = </tspan><tspan font-style='italic'>Q</tspan><tspan dy='3' font-size='10'>3</tspan><tspan dy='-3'> − </tspan><tspan font-style='italic'>Q</tspan><tspan dy='3' font-size='10'>1</tspan><tspan dy='-3'> (50% ở giữa)</tspan></text><line x1='58' y1='34' x2='418' y2='34' stroke='#1d4ed8' stroke-width='1.8' marker-start='url(#mtArrC3B9Blue)' marker-end='url(#mtArrC3B9Blue)'/><line x1='58' y1='34' x2='58' y2='114' stroke='#1d4ed8' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='418' y1='34' x2='418' y2='114' stroke='#1d4ed8' stroke-width='1.2' stroke-dasharray='3,3'/><text x='238' y='24' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Khoảng biến thiên: <tspan font-style='italic'>R</tspan> = <tspan font-style='italic'>u</tspan><tspan dy='3' font-size='10' font-style='italic'>k+1</tspan><tspan dy='-3'> − </tspan><tspan font-style='italic'>u</tspan><tspan dy='3' font-size='10'>1</tspan></text><text x='238' y='200' font-size='12.5' text-anchor='middle' fill='#475569'>Giá trị ngoại lệ khi <tspan font-style='italic'>x</tspan> &lt; <tspan font-style='italic'>Q</tspan><tspan dy='2' font-size='9'>1</tspan><tspan dy='-2'> − 1,5Δ</tspan><tspan dy='2' font-size='9' font-style='italic'>Q</tspan><tspan dy='-2'> hoặc </tspan><tspan font-style='italic'>x</tspan> &gt; <tspan font-style='italic'>Q</tspan><tspan dy='2' font-size='9'>3</tspan><tspan dy='-2'> + 1,5Δ</tspan><tspan dy='2' font-size='9' font-style='italic'>Q</tspan></text></svg>"
+    },
+    {
+      "lesson_id": "T12_C3_B10",
+      "lesson_title": "Bài 10. Phương sai và độ lệch chuẩn",
+      "theory": [
+        "**Giá trị đại diện và số trung bình:** Mỗi nhóm $[u_i; u_{i+1})$ được đại diện bởi trung điểm $c_i = \\frac{u_i + u_{i+1}}{2}$. Số trung bình cộng của mẫu số liệu ghép nhóm là $\\overline{x} = \\frac{n_1 c_1 + n_2 c_2 + \\dots + n_k c_k}{n}$.",
+        "**Phương sai ($s^2$) và Độ lệch chuẩn ($s$):** Phương sai là trung bình cộng của các bình phương độ lệch từ giá trị đại diện đến số trung bình; độ lệch chuẩn là căn bậc hai số học của phương sai ($s = \\sqrt{s^2} \\ge 0$). Trong thực tế, $s$ ưu việt hơn $s^2$ khi diễn giải vì có **cùng đơn vị đo** với dữ liệu gốc."
+      ],
+      "formulas": [
+        "Giá trị đại diện nhóm thứ $i$: $c_i = \\frac{u_i + u_{i+1}}{2}$; Cỡ mẫu: $n = \\sum_{i=1}^{k} n_i$.",
+        "Số trung bình cộng: $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i$.",
+        "Phương sai (2 công thức tương đương): $s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i (c_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$.",
+        "Độ lệch chuẩn: $s = \\sqrt{s^2}$. Độ lệch chuẩn càng nhỏ thì số liệu càng tập trung gần $\\overline{x}$ (càng đồng đều, ít biến động)."
+      ],
+      "svg_title": "Hình minh họa Bài 10: So sánh hai mẫu số liệu cùng trung bình $\\overline{x}$ nhưng khác độ lệch chuẩn $s$",
+      "svg_code": "<svg viewBox='0 0 480 220' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC3B10' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='30' y1='176' x2='452' y2='176' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3B10)'/><line x1='52' y1='194' x2='52' y2='22' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3B10)'/><rect x='172' y='118' width='34' height='58' fill='rgba(37,99,235,0.16)' stroke='#93c5fd' stroke-width='1'/><rect x='206' y='52' width='34' height='124' fill='rgba(37,99,235,0.22)' stroke='#93c5fd' stroke-width='1'/><rect x='240' y='52' width='34' height='124' fill='rgba(37,99,235,0.22)' stroke='#93c5fd' stroke-width='1'/><rect x='274' y='118' width='34' height='58' fill='rgba(37,99,235,0.16)' stroke='#93c5fd' stroke-width='1'/><path d='M 85 174 C 145 172, 178 148, 204 82 C 220 42, 260 42, 276 82 C 302 148, 335 172, 395 174' fill='none' stroke='#1d4ed8' stroke-width='2.8'/><path d='M 64 174 C 110 166, 152 130, 198 112 C 224 102, 256 102, 282 112 C 328 130, 370 166, 416 174' fill='none' stroke='#dc2626' stroke-width='2.5' stroke-dasharray='6,4'/><line x1='240' y1='32' x2='240' y2='176' stroke='#059669' stroke-width='1.7' stroke-dasharray='4,4'/><circle cx='240' cy='176' r='3.5' fill='#059669'/><text x='240' y='196' font-size='16' font-style='italic' font-weight='bold' text-anchor='middle' fill='#059669'>x̄</text><text x='446' y='194' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='62' y='32' font-size='14' fill='#0f172a'>Tần số</text><line x1='292' y1='42' x2='320' y2='42' stroke='#1d4ed8' stroke-width='2.8'/><text x='326' y='46' font-size='13' font-weight='bold' fill='#1e3a8a'>Mẫu A: <tspan font-style='italic'>s</tspan><tspan dy='2' font-size='10'>A</tspan><tspan dy='-2'> nhỏ (đồng đều)</tspan></text><line x1='292' y1='64' x2='320' y2='64' stroke='#dc2626' stroke-width='2.5' stroke-dasharray='6,4'/><text x='326' y='68' font-size='13' font-weight='bold' fill='#dc2626'>Mẫu B: <tspan font-style='italic'>s</tspan><tspan dy='2' font-size='10'>B</tspan><tspan dy='-2'> lớn (phân tán rộng)</tspan></text></svg>"
+    },
+    {
+      "lesson_id": "T12_C3_BT",
+      "lesson_title": "Bài tập cuối chương III",
+      "theory": [
+        "**Chiến lược 4 bước giải nhanh mọi bài toán Chương III:** (1) Kiểm tra đầu mút trái $u_1$ và phải $u_{k+1}$ của hai nhóm có tần số dương để tính ngay $R = u_{k+1} - u_1$; (2) Lập cột tần số tích lũy để định vị chính xác nhóm chứa $Q_1$ ($\\ge \\frac{n}{4}$) và $Q_3$ ($\\ge \\frac{3n}{4}$), từ đó tính $\\Delta_Q = Q_3 - Q_1$; (3) Tính giá trị đại diện $c_i$ rồi bấm máy tính chế độ Thống kê 1 biến (bật cột Tần số / Frequency ON) để đọc thẳng $\\overline{x}$, phương sai $\\sigma^2_x$ và độ lệch chuẩn $\\sigma_x$; (4) Kết luận độ ổn định hoặc kiểm tra giá trị ngoại lệ theo yêu cầu đề bài.",
+        "**Lưu ý tránh mất điểm trắc nghiệm & đúng/sai:** Trên máy tính cầm tay Casio fx-580VN X / 880BTG, phương sai mẫu số liệu ghép nhóm theo SGK GDPT 2018 (chia cho $n$) tương ứng với ký hiệu **$\\sigma^2_x$** và độ lệch chuẩn là **$\\sigma_x$** (KHÔNG lấy nhầm $s^2_x$ chia cho $n - 1$)."
+      ],
+      "formulas": [
+        "Tóm tắt 4 đại lượng cốt lõi: $R = u_{k+1} - u_1$; $\\Delta_Q = Q_3 - Q_1$; $s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$; $s = \\sqrt{s^2}$.",
+        "Tính chất phép biến đổi tuyến tính $y_i = k x_i + b$ ($k > 0$): $\\overline{y} = k\\overline{x} + b$; $R_y = k R_x$; $\\Delta_{Q,y} = k \\Delta_{Q,x}$; $s_y = k s_x$; $s_y^2 = k^2 s_x^2$.",
+        "Tính chất ghép thêm số liệu: Khi bổ sung thêm $n_0$ giá trị đều bằng đúng $\\overline{x}$ vào mẫu, số trung bình $\\overline{x}$ không đổi còn phương sai $s^2$ và độ lệch chuẩn $s$ **giảm đi**."
+      ],
+      "svg_title": "Hình minh họa Tổng hợp Chương III: Biểu đồ tần số tích lũy xác định nhanh nhóm chứa $Q_1, Q_3$",
+      "svg_code": "<svg viewBox='0 0 480 225' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC3BT' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='58' y1='182' x2='448' y2='182' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3BT)'/><line x1='58' y1='194' x2='58' y2='22' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3BT)'/><rect x='90' y='158' width='62' height='24' fill='#eff6ff' stroke='#93c5fd' stroke-width='1.2'/><rect x='152' y='118' width='62' height='64' fill='#dbeafe' stroke='#60a5fa' stroke-width='1.2'/><rect x='214' y='74' width='62' height='108' fill='#bfdbfe' stroke='#3b82f6' stroke-width='1.2'/><rect x='276' y='48' width='62' height='134' fill='#dbeafe' stroke='#60a5fa' stroke-width='1.2'/><rect x='338' y='38' width='62' height='144' fill='#eff6ff' stroke='#93c5fd' stroke-width='1.2'/><polyline points='90,182 152,158 214,118 276,74 338,48 400,38' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='58' y1='146' x2='171' y2='146' stroke='#059669' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='171' y1='146' x2='171' y2='182' stroke='#059669' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='58' y1='74' x2='276' y2='74' stroke='#dc2626' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='276' y1='74' x2='276' y2='182' stroke='#dc2626' stroke-width='1.4' stroke-dasharray='4,3'/><circle cx='171' cy='146' r='3.8' fill='#059669'/><circle cx='276' cy='74' r='3.8' fill='#dc2626'/><text x='50' y='150' font-size='13' font-style='italic' text-anchor='end' fill='#059669'>n/4</text><text x='50' y='78' font-size='13' font-style='italic' text-anchor='end' fill='#dc2626'>3n/4</text><text x='50' y='42' font-size='13' font-style='italic' text-anchor='end' fill='#0f172a'>n</text><text x='171' y='200' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#059669'>Q<tspan dy='3' font-size='10'>1</tspan></text><text x='276' y='200' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#dc2626'>Q<tspan dy='3' font-size='10'>3</tspan></text><text x='90' y='200' font-size='13' font-style='italic' text-anchor='middle' fill='#475569'>u<tspan dy='2' font-size='9'>1</tspan></text><text x='400' y='200' font-size='13' font-style='italic' text-anchor='middle' fill='#475569'>u<tspan dy='2' font-size='9'>k+1</tspan></text><text x='442' y='198' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='66' y='30' font-size='13' font-weight='bold' fill='#1e3a8a'>Tần số tích lũy</text></svg>"
+    }
+  ]
+}
