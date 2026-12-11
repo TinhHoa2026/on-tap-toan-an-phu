@@ -383,6 +383,59 @@
             vertical-align: -0.22em;
             line-height: 0;
         }
+        .mt-sup {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-size: 8.5pt !important;
+            font-weight: normal !important;
+            vertical-align: 0.36em;
+            line-height: 0;
+        }
+        .mt-frac .mt-frac {
+            font-size: 9.8pt !important;
+            margin: 1px 2px;
+        }
+        .mt-int-wrap {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 2px;
+            line-height: 1;
+        }
+        .mt-int-sym {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-size: 1.5em;
+            font-style: normal !important;
+            font-weight: normal !important;
+            line-height: 1;
+        }
+        .mt-int-lim {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'Times New Roman', Times, serif !important;
+            font-size: 8.2pt !important;
+            line-height: 1.08;
+            margin-left: 1px;
+            text-align: left;
+        }
+        .mt-eval-wrap {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+        .mt-eval-bar {
+            border-left: 1.35px solid #0f172a;
+            display: inline-block;
+            height: 1.55em;
+            margin-right: 2px;
+        }
+        .mt-step-line {
+            display: block;
+            margin: 4px 0 4px 10px;
+            padding-left: 9px;
+            border-left: 2.5px solid #93c5fd;
+        }
         .mt-vec {
             position: relative;
             display: inline-block;
@@ -2215,7 +2268,7 @@ function downloadEmbeddedWordTemplate() {
     function formatMathTypeInlineTokens(exprHtml) {
         // Chia theo thẻ HTML có sẵn; bỏ qua nội dung bên trong các thẻ MathType đã định dạng xong (.mt-vec, .mt-sub, .mt-op-sub, ...)
         let skipDepth = 0;
-        const skipTagRe = /^<(span|sub|sup)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-func|mt-var|mt-num|mt-sym|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub)\b[^"]*"[^>]*>/i;
+        const skipTagRe = /^<(span|sub|sup)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-sup|mt-func|mt-var|mt-num|mt-sym|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub|mt-int-sym|mt-eval-bar)\b[^"]*"[^>]*>/i;
         return exprHtml.split(/(<[^>]+>)/g).map(part => {
             if (!part) return part;
             if (part.startsWith("<")) {
@@ -4545,14 +4598,58 @@ function downloadEmbeddedWordTemplate() {
     }
 
     
+    function formatStructuredStepsHtml(rawHtml, isSolutionMode) {
+        if (!rawHtml || typeof rawHtml !== "string") return rawHtml;
+        // Bảo vệ tuyệt đối khối SVG và thẻ ảnh trước khi tách dòng từng bước
+        const mediaProt = [];
+        let t = rawHtml.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi, function(tag) {
+            const idx = mediaProt.length;
+            mediaProt.push(tag);
+            return `\uE201${idx}\uE202`;
+        });
+
+        // Chuyển xuống dòng thực (\n) thành <br>
+        t = t.replace(/\r\n?/g, "\n").replace(/\n\s*/g, "<br>");
+
+        // Tách riêng từng ý đánh số (1), (2), (3), (4), (5) trên mỗi dòng để học sinh dễ quan sát
+        t = t.replace(/([:;\.]|<br>|\s)\s*(\([1-9]\))(?=\s+[A-ZÀ-Ỹa-zà-ỹ<])/g, function(full, prev, numTok) {
+            const keepPrev = prev === "<br>" ? "" : prev.trim();
+            return `${keepPrev}<br><span style="display:inline-block; margin-left:10px;"><strong>${numTok}</strong></span> `;
+        });
+
+        // Tách riêng từng bước "Bước 1:", "Bước 2:", "Bước 3:", "Bước 4:"
+        t = t.replace(/(^|<br>|[:;\.\s])\s*(?:<strong>|<b>)?(Bước\s*\d+\s*[:\.]?)(?:<\/strong>|<\/b>)?\s*/gi, function(full, prev, stepTok) {
+            const p = prev === "<br>" ? "" : prev.trim();
+            const br = (prev === "" && full.indexOf(stepTok) === 0) ? "" : "<br>";
+            return `${p}${br}<span style="display:inline-block; margin-left:10px;"><strong>${stepTok}</strong></span> `;
+        });
+
+        // Tách gạch đầu dòng sau <br> thành dòng gọn gàng
+        t = t.replace(/<br>\s*[-–•]\s+/g, '<br><span style="display:inline-block; margin-left:10px;">•</span> ');
+
+        if (isSolutionMode) {
+            // Tách ý Đúng/Sai a), b), c), d) và các bước suy luận chính trong lời giải
+            t = t
+                .replace(/(?:^|<br>|\s)([a-d]\))\s+/g, "<br><b>$1</b> ")
+                .replace(/\.\s+(Vì\s+|Do\s+đó|Suy\s+ra|Ta\s+có|Khoảng\s+|Tập\s+xác\s+định|Đạo\s+hàm|Hàm\s+số|Đồ\s+thị|Tiệm\s+cận|Vậy\s+|Kết\s+luận|Gọi\s+|Đặt\s+|Xét\s+)/g, ".<br>$1")
+                .replace(/\s+-\s+(?=\$|<span|[A-Za-zÀ-ỹ0-9(])/g, '<br><span style="display:inline-block; margin-left:10px;">•</span> ');
+        }
+
+        // Dọn dẹp <br> thừa đầu chuỗi hoặc lặp liên tiếp
+        t = t.replace(/^(?:\s*<br>\s*)+/i, "").replace(/(?:<br>\s*){3,}/gi, "<br><br>");
+
+        if (mediaProt.length > 0) {
+            t = t.replace(/\uE201(\d+)\uE202/g, function(_, iStr) {
+                return mediaProt[Number(iStr)] || "";
+            });
+        }
+        return t;
+    }
+
     function formatSolutionHtml(rawSol, qObj) {
         if (!rawSol) return "";
         let txt = String(rawSol).replace(/^(?:<[^>]+>\s*)*(?:lời\s*giải(?:\s*chi\s*tiết)?\s*[:\.]\s*(?:<\/[^>]+>\s*)*)+/i, "").trim();
-        // Break before sub-items a), b), c), d), sentences starting with 'Vì ', 'Do đó ', 'Suy ra ', 'Ta có ', 'Khoảng ', 'Tập ', 'Đạo hàm ', 'Hàm số ', 'Đồ thị ', 'Tiệm cận ', or ' - '
-        txt = txt
-            .replace(/\s+([a-d]\))/g, "<br><b>$1</b> ")
-            .replace(/\.\s+(Vì\s+|Do\s+đó|Suy\s+ra|Ta\s+có|Khoảng\s+|Tập\s+xác\s+định|Đạo\s+hàm|Hàm\s+số|Đồ\s+thị|Tiệm\s+cận|Vậy\s+|Bước\s+\d+)/g, ".<br>$1")
-            .replace(/\s+-\s+(?=\$|[A-Za-z0-9(])/g, "<br>• ");
+        txt = formatStructuredStepsHtml(txt, true);
         return convertLatexToMathTypeFormat(txt, true, qObj);
     }
 
@@ -4581,7 +4678,6 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/_*(?:<sub[^>]*>)?M(?:<\/sub>)?T_*(?:<sub[^>]*>)?R(?:<\/sub>)?BRACE_*/g, "\uE002");
 
         // Bảo vệ dấu ngoặc nhọn tập hợp \{ và \} bằng ký tự Unicode riêng (\uE001, \uE002) KHÔNG chứa dấu "_" hay chữ cái
-        // nên tuyệt đối không bị regex chỉ số dưới "_X" làm hỏng!
         s = s.replace(/\\{1,2}left\\{1,2}\{/g, "\uE001");
         s = s.replace(/\\{1,2}right\\{1,2}\}/g, "\uE002");
         s = s.replace(/\\{1,2}\{/g, "\uE001");
@@ -4614,9 +4710,9 @@ function downloadEmbeddedWordTemplate() {
         const supMap = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","n":"ⁿ","i":"ⁱ","-":"⁻","+":"⁺" };
         const subMap = { "0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","n":"ₙ","i":"ᵢ","j":"ⱼ","k":"ₖ","m":"ₘ" };
 
-        // Chuyển các ký hiệu, số mũ (^2, ^{...}) và chỉ số dưới (_1, _{...}) TRƯỚC KHI chuyển \sqrt và \frac
-        // để x^2 bên trong \frac{x^2 - x + 1}{x - 1} luôn thành x² (không bao giờ sót x^2)!
         const symbolMap = [
+            [/\\{1,2}displaystyle(?![a-zA-Z])/g, ""],
+            [/\\{1,2}limits(?![a-zA-Z])/g, ""],
             [/\\{1,2}mathbb\{R\}/g, "ℝ"],
             [/\\{1,2}mathbb\{N\}/g, "ℕ"],
             [/\\{1,2}mathbb\{Z\}/g, "ℤ"],
@@ -4682,11 +4778,11 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}cot(?![a-zA-Z])/g, "cot"],
             [/\\{1,2}log(?![a-zA-Z])/g, "log"],
             [/\\{1,2}ln(?![a-zA-Z])/g, "ln"],
-            
             [/\\{1,2}sum(?![a-zA-Z])/g, "∑"],
             [/\\{1,2}int(?![a-zA-Z])/g, "∫"],
             [/\\{1,2}text\{([^{}]*)\}/g, "$1"],
             [/\\{1,2}mathrm\{([^{}]*)\}/g, "$1"],
+            [/\\{1,2}(?:Big|big|bigg|Bigg)\|/g, "|"],
             [/\\{1,2}left\(/g, "("],
             [/\\{1,2}right\)/g, ")"],
             [/\\{1,2}left\[/g, "["],
@@ -4705,12 +4801,26 @@ function downloadEmbeddedWordTemplate() {
             s = s.replace(rgx, rep);
         });
 
+        // Tổng xích ma có cận trên/dưới
         s = s.replace(/∑\s*_\s*\{([^{}]+)\}\s*\^\s*\{([^{}]+)\}/g, function(_, subV, supV) {
             return `<span class="mt-op-under"><span class="mt-op-main">∑</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subV.trim())} → ${formatMathTypeInlineTokens(supV.trim())}</span></span>`;
         });
         s = s.replace(/∑\s*_\s*\{([^{}]+)\}\s*\^\s*([A-Za-z0-9]+)/g, function(_, subV, supV) {
             return `<span class="mt-op-under"><span class="mt-op-main">∑</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subV.trim())} → ${formatMathTypeInlineTokens(supV.trim())}</span></span>`;
         });
+
+        // Tích phân xác định ∫ có cận trên/dưới (hỗ trợ đủ cả ∫_a^b, ∫_{a}^{b}, ∫_a^{b}, ∫_{a}^b)
+        const renderIntWithLim = (aVal, bVal) => `<span class="mt-int-wrap"><span class="mt-int-sym">∫</span><span class="mt-int-lim"><span>${formatMathTypeInlineTokens(String(bVal).trim())}</span><span>${formatMathTypeInlineTokens(String(aVal).trim())}</span></span></span>`;
+        s = s.replace(/∫\s*_\s*\{([^{}]+)\}\s*\^\s*\{([^{}]+)\}/g, (_, aV, bV) => renderIntWithLim(aV, bV));
+        s = s.replace(/∫\s*_\s*\{([^{}]+)\}\s*\^\s*([A-Za-z0-9π∞+-]+)/g, (_, aV, bV) => renderIntWithLim(aV, bV));
+        s = s.replace(/∫\s*_\s*([A-Za-z0-9π∞+-])\s*\^\s*\{([^{}]+)\}/g, (_, aV, bV) => renderIntWithLim(aV, bV));
+        s = s.replace(/∫\s*_\s*([A-Za-z0-9π∞+-])\s*\^\s*([A-Za-z0-9π∞+-])/g, (_, aV, bV) => renderIntWithLim(aV, bV));
+
+        // Gạch đứng thế cận Newton-Leibniz F(x)|_a^b hoặc |_{a}^{b}
+        const renderEvalBar = (aVal, bVal) => `<span class="mt-eval-wrap"><span class="mt-eval-bar"></span><span class="mt-int-lim"><span>${formatMathTypeInlineTokens(String(bVal).trim())}</span><span>${formatMathTypeInlineTokens(String(aVal).trim())}</span></span></span>`;
+        s = s.replace(/\|\s*_\s*\{([^{}]+)\}\s*\^\s*\{([^{}]+)\}/g, (_, aV, bV) => renderEvalBar(aV, bV));
+        s = s.replace(/\|\s*_\s*([A-Za-z0-9π∞+-])\s*\^\s*([A-Za-z0-9π∞+-])/g, (_, aV, bV) => renderEvalBar(aV, bV));
+
         s = s.replace(/\\{1,2}widehat\s*\{([^{}]+)\}/g, function(_, inner) {
             return `<span class="mt-sym">∠</span><span class="mt-var">${inner.trim()}</span>`;
         });
@@ -4732,16 +4842,20 @@ function downloadEmbeddedWordTemplate() {
                 .replace(/_2\b/g, "₂");
             return `<span class="mt-op-under"><span class="mt-op-main">${opName}</span><span class="mt-op-sub">${formatMathTypeInlineTokens(cleanSub)}</span></span>`;
         });
-        s = s.replace(/\\{1,2}int_\{([^{}]+)\}\^\{([^{}]+)\}/g, function(_, aVal, bVal) {
-            return `<span class="mt-sym">∫</span><sub>${formatMathTypeInlineTokens(aVal.trim())}</sub><sup>${formatMathTypeInlineTokens(bVal.trim())}</sup>`;
-        });
 
-        // Chuyển toàn bộ số mũ và chỉ số dưới TRƯỚC \sqrt và \frac
+        // Chuyển toàn bộ số mũ (kể cả e^x, a^x, x^{\alpha+1}) và chỉ số dưới TRƯỚC \sqrt và \frac
         s = s.replace(/\^\{([^{}]+)\}/g, function(_, p1) {
-            return p1.trim().split("").map(ch => supMap[ch] || `<sup>${ch}</sup>`).join("");
+            const cleaned = p1.trim();
+            if (/^[0-9ni+-]+$/.test(cleaned)) {
+                return cleaned.split("").map(ch => supMap[ch] || ch).join("");
+            }
+            return `<sup class="mt-sup">${formatMathTypeInlineTokens(cleaned)}</sup>`;
         });
         s = s.replace(/\^([0-9ni])/g, function(_, d) {
-            return supMap[d] || `<sup>${d}</sup>`;
+            return supMap[d] || `<sup class="mt-sup">${d}</sup>`;
+        });
+        s = s.replace(/\^([A-Za-zαβγθλ])/g, function(_, ch) {
+            return `<sup class="mt-sup"><span class="mt-var">${ch}</span></sup>`;
         });
         s = s.replace(/\s*_\s*\{([^{}]+)\}/g, function(_, p1) {
             const cleaned = p1.trim();
@@ -4759,7 +4873,9 @@ function downloadEmbeddedWordTemplate() {
             return subMap[d] ? subMap[d] : `<sub class="mt-sub">${d}</sub>`;
         });
 
-        for (let i = 0; i < 4; i++) {
+        // Chuyển căn bậc n / căn bậc hai theo thứ tự TỪ TRONG RA NGOÀI
+        for (let i = 0; i < 6; i++) {
+            const prevSqrt = s;
             s = s.replace(/\\{1,2}sqrt\[([^{}]+)\]\{([^{}]+)\}/g, function(_, deg, body) {
                 const degSup = deg.trim().split("").map(ch => supMap[ch] || ch).join("");
                 return `<span class="mt-sqrt"><sup>${degSup}</sup>√<span class="mt-sqrt-body">${formatMathTypeInlineTokens(body.trim())}</span></span>`;
@@ -4770,12 +4886,16 @@ function downloadEmbeddedWordTemplate() {
             s = s.replace(/\\{1,2}sqrt\s*(\d+(?:[.,]\d+)?|[A-Za-z])/g, function(_, tok) {
                 return `<span class="mt-sqrt">√<span class="mt-sqrt-body">${formatMathTypeInlineTokens(tok)}</span></span>`;
             });
+            if (s === prevSqrt) break;
         }
 
-        for (let i = 0; i < 5; i++) {
-            s = s.replace(/\\{1,2}[dt]?frac\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g, function(_, num, den) {
+        // Chuyển phân số theo thứ tự TỪ TRONG RA NGOÀI (xử lý chuẩn 100% phân số lồng nhau như \frac{\frac{n}{4}-C}{n_m}!)
+        for (let i = 0; i < 8; i++) {
+            const prevFrac = s;
+            s = s.replace(/\\{1,2}[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, function(_, num, den) {
                 return `<span class="mt-frac"><span>${formatMathTypeInlineTokens(num.trim())}</span><span>${formatMathTypeInlineTokens(den.trim())}</span></span>`;
             });
+            if (s === prevFrac) break;
         }
         s = s.replace(/\\{1,2}[dt]?frac\s*([a-zA-Z0-9]+(?:<span[^>]*>.*?<\/span>|√\([^)]+\))?)\s*([0-9a-zA-Z]+)/g, function(_, num, den) {
             return `<span class="mt-frac"><span>${formatMathTypeInlineTokens(num.trim())}</span><span>${formatMathTypeInlineTokens(den.trim())}</span></span>`;
@@ -4795,12 +4915,12 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/\s*[•●∙]\s*/g, " · ");
         s = s.replace(/\^\s*°/g, "°");
 
-        // Quét lại lần cuối trường hợp sót ^ hoặc _ sau thẻ span
+        // Quét lại lần cuối trường hợp sót ^ sau thẻ span
         s = s.replace(/\^<span class="mt-num">([0-9]+)<\/span>/g, function(_, d) {
-            return d.split("").map(ch => supMap[ch] || `<sup>${ch}</sup>`).join("");
+            return d.split("").map(ch => supMap[ch] || `<sup class="mt-sup">${ch}</sup>`).join("");
         });
         s = s.replace(/\^([0-9])/g, function(_, d) {
-            return supMap[d] || `<sup>${d}</sup>`;
+            return supMap[d] || `<sup class="mt-sup">${d}</sup>`;
         });
 
         // Format \begin{cases}...\end{cases} or \begin{aligned}...\end{aligned} cleanly
@@ -4827,7 +4947,7 @@ function downloadEmbeddedWordTemplate() {
             return `<span class="mt-eq">${formatMathTypeInlineTokens(eq)}</span>`;
         });
 
-        // Thêm khoảng trắng tự nhiên nếu chữ tiếng Việt đứng sát ngay trước <span class="mt-eq"> (tránh "sốf(x)", "điểmx=2")
+        // Thêm khoảng trắng tự nhiên nếu chữ tiếng Việt đứng sát ngay trước <span class="mt-eq">
         s = s.replace(/([A-Za-zÀ-ỹ0-9])(<span class="mt-eq">)/g, "$1 $2");
 
         s = s.replace(/\\{1,2}textm\b/g, " m");
@@ -8175,37 +8295,60 @@ ${blueprintJson}`;
         return work;
     }
 
-    function formatLectureMathType(rawText) {
+    function formatLectureMathType(rawText, preserveSteps) {
         let s = collapsePipeSeparatedCharacters(String(rawText || ''));
         s = s.replace(/\bf\^\(x\)/g, "f'(x)");
         s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*+/g, '');
         if (typeof convertLatexToMathTypeFormat === 'function') {
             s = convertLatexToMathTypeFormat(s, true);
         }
+        if (preserveSteps !== false && typeof formatStructuredStepsHtml === 'function') {
+            s = formatStructuredStepsHtml(s, false);
+        }
         return s;
+    }
+
+    function findLessonDetailInChapterData(ls, chData) {
+        if (!ls || !chData || !Array.isArray(chData.lesson_details)) return null;
+        // 1. Khớp chính xác theo lesson_id
+        let hit = chData.lesson_details.find(item => item && item.lesson_id === ls.id);
+        if (hit) return hit;
+        // 2. Khớp dự phòng theo số Bài (ví dụ "Bài 14", "Bài 18")
+        const mNum = String(ls.title || "").match(/bài\s*(\d+)/i);
+        if (mNum) {
+            const numRx = new RegExp(`bài\\s*${mNum[1]}\\b`, 'i');
+            hit = chData.lesson_details.find(item => item && numRx.test(String(item.lesson_title || "")));
+            if (hit) return hit;
+        }
+        // 3. Khớp dự phòng cho "Bài tập cuối chương" / "Ôn tập chương"
+        if (/cuối\s*chương|ôn\s*tập\s*chương/i.test(String(ls.title || ""))) {
+            hit = chData.lesson_details.find(item => item && /cuối\s*chương|ôn\s*tập\s*chương/i.test(String(item.lesson_title || "")));
+            if (hit) return hit;
+        }
+        return null;
     }
 
     function buildLessonDetailInnerHtml(lsDetail) {
         if (!lsDetail) return '';
-        let h = `<div style="font-family:'Times New Roman',Times,serif; font-size:12pt; color:#0f172a; line-height:1.62;">`;
+        let h = `<div style="font-family:'Times New Roman',Times,serif; font-size:12pt; color:#0f172a; line-height:1.68;">`;
         if (Array.isArray(lsDetail.theory) && lsDetail.theory.length > 0) {
-            h += `<div style="font-weight:700; color:#1e3a8a; margin-bottom:4px;">I. Lý thuyết trọng tâm:</div><ul style="margin:0 0 10px; padding-left:20px;">`;
+            h += `<div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">I. Lý thuyết trọng tâm:</div><ul style="margin:0 0 12px; padding-left:20px;">`;
             lsDetail.theory.forEach(t => {
-                h += `<li style="margin-bottom:5px;">${formatLectureMathType(t)}</li>`;
+                h += `<li style="margin-bottom:7px;">${formatLectureMathType(t, true)}</li>`;
             });
             h += `</ul>`;
         }
         if (Array.isArray(lsDetail.formulas) && lsDetail.formulas.length > 0) {
-            h += `<div style="font-weight:700; color:#1e3a8a; margin-bottom:4px;">II. Công thức & Phương pháp giải:</div>`;
-            h += `<div style="background:#eff6ff; border-left:3.5px solid #2563eb; padding:9px 13px; border-radius:6px; margin-bottom:10px;">`;
+            h += `<div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">II. Công thức & Phương pháp giải:</div>`;
+            h += `<div style="background:#eff6ff; border-left:3.5px solid #2563eb; padding:10px 14px; border-radius:6px; margin-bottom:12px;">`;
             lsDetail.formulas.forEach(fm => {
-                h += `<div style="margin-bottom:4px;">• ${formatLectureMathType(fm)}</div>`;
+                h += `<div style="margin-bottom:6px;">• ${formatLectureMathType(fm, true)}</div>`;
             });
             h += `</div>`;
         }
         if (lsDetail.svg_code) {
             h += `<div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
-                <div style="font-size:11pt; font-weight:700; color:#334155; margin-bottom:6px; text-align:center;">${formatLectureMathType(lsDetail.svg_title || '')}</div>
+                <div style="font-size:11pt; font-weight:700; color:#334155; margin-bottom:6px; text-align:center;">${formatLectureMathType(lsDetail.svg_title || '', false)}</div>
                 <div>${lsDetail.svg_code}</div>
             </div>`;
         }
@@ -8215,26 +8358,19 @@ ${blueprintJson}`;
 
     function renderLecturesTreePanel(skipFetch) {
         const panel = document.getElementById('panel-lectures');
+        if (!panel || !CURRICULUM_TREE[selectedFolderGrade]) return;
         const lectures = (window.LECTURE_LIBRARY || []).filter(l => l.grade === selectedFolderGrade);
-        const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters;
-        const ch1Data = window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA;
-        const ch2Data = window.CURRENT_CHAPTER2_DATA || null;
-        const ch3Data = window.CURRENT_CHAPTER3_DATA || FALLBACK_CHUONG_3_DATA;
-        const lessonDetailMap = {};
-        [ch1Data, ch2Data, ch3Data].forEach(d => {
-            if (d && Array.isArray(d.lesson_details)) {
-                d.lesson_details.forEach(item => {
-                    if (item && item.lesson_id) lessonDetailMap[item.lesson_id] = item;
-                });
-            }
-        });
+        const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters || [];
+        const chapterStore = window.LECTURE_CHAPTER_STORE || {};
 
-        // Bảo lưu trạng thái các chương / bài đang mở nếu hàm được gọi lại sau khi tải dữ liệu JSON
+        // Bảo lưu trạng thái các chương / bài / tóm tắt đang mở khi nạp xong JSON từ máy chủ
         const prevOpenChs = new Set();
         const prevOpenLessons = new Set();
-        if (skipFetch && panel) {
+        const prevOpenOverviews = new Set();
+        if (skipFetch) {
             panel.querySelectorAll('.lec-ch-body:not(.hidden)').forEach(el => prevOpenChs.add(el.id));
             panel.querySelectorAll('[id^="ls-detail-"]:not(.hidden)').forEach(el => prevOpenLessons.add(el.id));
+            panel.querySelectorAll('[id^="lec-body-"]:not(.hidden)').forEach(el => prevOpenOverviews.add(el.id));
         }
 
         const isStaff = currentUser.role === "admin" || currentUser.role === "teacher";
@@ -8243,7 +8379,7 @@ ${blueprintJson}`;
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                     <div>
                         <h3 style="margin:0; color:var(--primary);">📖 BÀI GIẢNG – ${CURRICULUM_TREE[selectedFolderGrade].name}</h3>
-                        <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> hoặc nút <b>📖 Xem bài giảng & hình vẽ</b> ở từng bài để mở kiến thức cần xem.</div>
+                        <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem danh sách bài; bấm từng bài để mở lý thuyết, công thức và hình vẽ.</div>
                     </div>
                     <div class="collapse-toolbar">
                         <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLectureChapters(true)">📂 Mở tất cả chương</button>
@@ -8255,19 +8391,19 @@ ${blueprintJson}`;
             html += `
                 <div class="auto-status-banner" style="background:#eff6ff; border-color:#93c5fd; color:#1e3a8a;">
                     <div>
-                        <b>🛠️ Quản lý học liệu bài giảng Khối ${selectedFolderGrade}:</b>
-                        <span style="color:#334155; font-weight:500;">Cập nhật trực tiếp nội dung từ File hoặc Link nguồn chuẩn MathType & SVG</span>
+                        <b>🛠️ Nạp động bài giảng Khối ${selectedFolderGrade}:</b>
+                        <span style="color:#334155; font-weight:500;">Chỉ cần tải file <code>.json</code> vào thư mục <code>data/lectures/</code> trên GitHub — không cần sửa lại <code>index.html</code>!</span>
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <button type="button" class="btn btn-sm" onclick="toggleLectureSourceUpdater()">📥 Cập nhật nguồn (File / Link)</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="loadLecturesForGrade('${selectedFolderGrade}', true)">🔄 Tải lại từ GitHub</button>
                         <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLessonDetailBoxes(true)">📖 Mở hết chi tiết</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="exportCurrentChapter1JsonFile()">⬇️ Xuất file JSON</button>
                     </div>
                 </div>
                 <div id="lecture-source-updater-box" class="word-upload-box hidden" style="margin-bottom:14px; background:#f8fafc; border-color:#93c5fd;">
-                    <div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">📥 CẬP NHẬT NỘI DUNG BÀI GIẢNG TỪ FILE HOẶC LINK NGUỒN (CHUẨN MATHTYPE & SVG)</div>
+                    <div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">📥 CẬP NHẬT BÀI GIẢNG TỨC THÌ TỪ FILE HOẶC LINK NGUỒN (CHUẨN MATHTYPE & SVG)</div>
                     <div style="font-size:0.86rem; color:#334155; margin-bottom:10px;">
-                        Thầy có thể nạp trực tiếp file <code>.json</code> / <code>.txt</code> / <code>.docx</code> từ máy tính hoặc dán link nguồn (JSON raw / Google Drive) để cập nhật tức thì vào các đề mục bài giảng của khối đang xem.
+                        Tự động nhận diện đúng Chương của Toán 10, 11, 12 theo <code>chapter_id</code> (ví dụ: <code>chuong-4</code>, <code>T12_C4</code>, <code>T10_C1</code>...) mà không cần chỉnh file <code>index.html</code>.
                     </div>
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
                         <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
@@ -8280,7 +8416,6 @@ ${blueprintJson}`;
                             <input type="text" id="lec-source-link-input" placeholder="Dán link file .json hoặc link Google Drive..." style="font-size:0.85rem; padding:7px 10px; margin-bottom:8px;">
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <button type="button" class="btn btn-sm" onclick="applyLectureUpdateFromLink()">🔗 Tải từ Link & Cập nhật</button>
-                                <button type="button" class="btn btn-outline btn-sm" onclick="exportCurrentChapter1JsonFile()">⬇️ Tải chuong-1.json</button>
                             </div>
                         </div>
                     </div>
@@ -8288,15 +8423,50 @@ ${blueprintJson}`;
                 </div>
             `;
         }
+
         chapters.forEach(ch => {
-            const chLectures = lectures.filter(l => l.chapterId === ch.id);
-            const isT12C1 = (ch.id === 'T12_C1');
-            const isT12C2 = (ch.id === 'T12_C2');
-            const isT12C3 = (ch.id === 'T12_C3');
-            const detailCount = ch.lessons.filter(ls => Boolean(lessonDetailMap[ls.id])).length;
+            const chData = chapterStore[ch.id] || null;
+            const chLegacyLectures = lectures.filter(l => l.chapterId === ch.id);
+            const hasOverviewJson = Boolean(chData && ((Array.isArray(chData.summary_theory) && chData.summary_theory.length > 0) || (Array.isArray(chData.practical_models) && chData.practical_models.length > 0)));
+            const detailCount = ch.lessons.filter(ls => Boolean(findLessonDetailInChapterData(ls, chData))).length;
+
             const chBodyId = `lec-ch-body-${ch.id}`;
             const chChevId = `lec-ch-chev-${ch.id}`;
             const isChOpen = prevOpenChs.has(chBodyId);
+            const ovLecId = `OV_${ch.id}`;
+            const isOvOpen = prevOpenOverviews.has('lec-body-' + ovLecId);
+
+            let overviewCardHtml = "";
+            if (hasOverviewJson) {
+                const summaryDesc = (chData.summary || (chLegacyLectures[0] && chLegacyLectures[0].summary) || "Hệ thống lý thuyết trọng tâm và mô hình toán thực tế toàn chương.");
+                const legacyTopHtml = chLegacyLectures[0] ? formatLectureMathType(chLegacyLectures[0].contentHTML, true) : "";
+                overviewCardHtml = `
+                    <div class="lecture-card" style="font-family:'Times New Roman',Times,serif;">
+                        <strong style="font-size:12.5pt;">📄 ${chData.title || ch.title}</strong>
+                        <p style="margin:4px 0 8px; font-size:11pt; color:var(--muted);">${summaryDesc}</p>
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-lec-body-${ovLecId}" onclick="toggleLectureBody('${ovLecId}')">${isOvOpen ? '🔼 Thu gọn tóm tắt chương' : 'Xem tóm tắt & mô hình thực tế chương'}</button>
+                        <div id="lec-body-${ovLecId}" class="lecture-body ${isOvOpen ? '' : 'hidden'}" style="font-family:'Times New Roman',Times,serif; font-size:12pt;">
+                            ${legacyTopHtml}
+                            ${buildChapterOverviewHtml(chData)}
+                        </div>
+                    </div>
+                `;
+            } else if (chLegacyLectures.length > 0) {
+                overviewCardHtml = chLegacyLectures.map(lec => {
+                    const openLeg = prevOpenOverviews.has('lec-body-' + lec.id);
+                    return `
+                        <div class="lecture-card" style="font-family:'Times New Roman',Times,serif;">
+                            <strong style="font-size:12.5pt;">📄 ${lec.title}</strong>
+                            <p style="margin:4px 0 8px; font-size:11pt; color:var(--muted);">${lec.summary}</p>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-lec-body-${lec.id}" onclick="toggleLectureBody('${lec.id}')">${openLeg ? '🔼 Thu gọn tóm tắt chương' : 'Xem tóm tắt & mô hình thực tế chương'}</button>
+                            <div id="lec-body-${lec.id}" class="lecture-body ${openLeg ? '' : 'hidden'}" style="font-family:'Times New Roman',Times,serif; font-size:12pt;">
+                                ${formatLectureMathType(lec.contentHTML, true)}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
             html += `
                 <div class="chapter-box">
                     <div class="chapter-head collapsible-head" onclick="toggleCollapsibleSection('${chBodyId}', '${chChevId}')">
@@ -8305,24 +8475,14 @@ ${blueprintJson}`;
                             <span>📂 ${ch.title}</span>
                         </span>
                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                            ${detailCount > 0 ? `<span class="q-badge" style="background:#dcfce7; color:#166534;">${detailCount} bài có hình & công thức</span>` : ''}
+                            ${detailCount > 0 ? `<span class="q-badge" style="background:#dcfce7; color:#166534;">✓ Đã có ${detailCount}/${ch.lessons.length} bài</span>` : `<span class="q-badge" style="background:#f1f5f9; color:#64748b;">Chưa nạp bài giảng</span>`}
                             <span class="q-badge">${ch.lessons.length} bài</span>
                         </div>
                     </div>
                     <div id="${chBodyId}" class="lesson-list lec-ch-body ${isChOpen ? '' : 'hidden'}">
-                        ${chLectures.map(lec => `
-                            <div class="lecture-card" style="font-family:'Times New Roman',Times,serif;">
-                                <strong style="font-size:12.5pt;">📄 ${lec.title}</strong>
-                                <p style="margin:4px 0 8px; font-size:11pt; color:var(--muted);">${lec.summary}</p>
-                                <button type="button" class="btn btn-outline btn-sm" id="btn-lec-body-${lec.id}" onclick="toggleLectureBody('${lec.id}')">Xem tóm tắt & mô hình thực tế chương</button>
-                                <div id="lec-body-${lec.id}" class="lecture-body hidden" style="font-family:'Times New Roman',Times,serif; font-size:12pt;">
-                                    ${formatLectureMathType(lec.contentHTML)}
-                                    ${isT12C1 ? `<div id="ch1-overview-slot"></div>` : ``}${isT12C2 ? `<div id="ch2-overview-slot"></div>` : ``}${isT12C3 ? `<div id="ch3-overview-slot"></div>` : ``}
-                                </div>
-                            </div>
-                        `).join('')}
+                        ${overviewCardHtml}
                         ${ch.lessons.map(ls => {
-                            const detail = lessonDetailMap[ls.id];
+                            const detail = findLessonDetailInChapterData(ls, chData);
                             if (detail) {
                                 const lsOpen = prevOpenLessons.has('ls-detail-' + ls.id);
                                 return `
@@ -8340,6 +8500,7 @@ ${blueprintJson}`;
                             return `
                                 <div class="lesson-item">
                                     <span>📄 ${ls.title}</span>
+                                    <span style="font-size:0.8rem; color:#94a3b8;">Đang cập nhật</span>
                                 </div>
                             `;
                         }).join('')}
@@ -8350,16 +8511,8 @@ ${blueprintJson}`;
         html += `</div>`;
         panel.innerHTML = html;
         if (typeof renderMath === 'function') renderMath();
-        if (!skipFetch && typeof loadChapter1 === "function") {
-            loadChapter1();
-        } else {
-            // Đổ ngay nội dung tóm tắt chương từ dữ liệu đang có trong bộ nhớ
-            const ov1 = document.getElementById('ch1-overview-slot');
-            if (ov1 && ch1Data) ov1.innerHTML = buildChapter1OverviewHtml(ch1Data);
-            const ov2 = document.getElementById('ch2-overview-slot');
-            if (ov2 && ch2Data) ov2.innerHTML = buildChapter1OverviewHtml(ch2Data);
-            const ov3 = document.getElementById('ch3-overview-slot');
-            if (ov3 && ch3Data) ov3.innerHTML = buildChapter1OverviewHtml(ch3Data);
+        if (!skipFetch && typeof loadLecturesForGrade === "function") {
+            loadLecturesForGrade(selectedFolderGrade, false);
         }
     }
 
@@ -11740,24 +11893,138 @@ function doPost(e) {
         window.scrollTo(0, 0);
     }
 
-    // Hàm tải và hiển thị bài giảng Chương 1 trực tiếp vào từng đề mục bài học bên trên (chuẩn MathType & SVG)
-    const FALLBACK_CHUONG_1_DATA = {"chapter_id": "chuong-1", "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số", "summary_theory": [{"topic": "1. Tính đơn điệu của hàm số", "content": "Cho hàm số $y = f(x)$ có đạo hàm trên tập $K \\subset \\mathbb{R}$, trong đó $K$ là một khoảng, đoạn hoặc nửa khoảng.\n- Nếu $f'(x) \\ge 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **đồng biến** trên $K$ (đồ thị đi lên từ trái sang phải).\n- Nếu $f'(x) \\le 0$ với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ **nghịch biến** trên $K$ (đồ thị đi xuống từ trái sang phải)."}, {"topic": "2. Điểm cực trị và giá trị cực trị của hàm số", "content": "Giả sử hàm số $y = f(x)$ liên tục trên khoảng $(a; b)$ chứa điểm $x_0$ và có đạo hàm trên các khoảng $(a; x_0)$ và $(x_0; b)$.\n- Nếu $f'(x) > 0$ trên $(a; x_0)$ và $f'(x) < 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **dương sang âm** khi qua $x_0$) thì $x_0$ là **điểm cực đại** của hàm số; $y_{\\text{CĐ}} = f(x_0)$ là **giá trị cực đại**; $M(x_0; f(x_0))$ là **điểm cực đại của đồ thị hàm số**.\n- Nếu $f'(x) < 0$ trên $(a; x_0)$ và $f'(x) > 0$ trên $(x_0; b)$ ($f'(x)$ đổi dấu từ **âm sang dương** khi qua $x_0$) thì $x_0$ là **điểm cực tiểu** của hàm số; $y_{\\text{CT}} = f(x_0)$ là **giá trị cực tiểu**; $N(x_0; f(x_0))$ là **điểm cực tiểu của đồ thị hàm số**."}, {"topic": "3. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số (GTLN & GTNN)", "content": "Cho hàm số $y = f(x)$ xác định trên tập $D$. Số $M$ gọi là GTLN của $f(x)$ trên $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là GTNN của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.\nQuy tắc tìm GTLN và GTNN của hàm số $f(x)$ liên tục trên đoạn $[a; b]$:\n1. Tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ mà tại đó $f'(x) = 0$ hoặc không tồn tại đạo hàm.\n2. Tính $f(x_1), f(x_2), \\dots, f(x_n), f(a)$ và $f(b)$.\n3. So sánh các giá trị tìm được: số lớn nhất là $\\max_{[a;b]} f(x)$, số nhỏ nhất là $\\min_{[a;b]} f(x)$."}, {"topic": "4. Đường tiệm cận của đồ thị hàm số", "content": "- **Đường tiệm cận ngang (TCN):** Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.\n- **Đường tiệm cận đứng (TCĐ):** Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.\n- **Đường tiệm cận xiên (TCX):** Đường thẳng $y = ax + b$ ($a \\ne 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."}], "practical_models": [{"model_name": "Chủ đề 1: Toán thực tế liên quan đến doanh thu, lợi nhuận", "formulas": ["Hàm chi phí: $C(x)$ | Chi phí biên: $C'(x)$ (xấp xỉ chi phí sản xuất thêm đơn vị hàng hóa thứ $x + 1$).", "Hàm doanh thu: $R(x) = x \\cdot p(x)$ (với $p(x)$ là hàm cầu / giá bán mỗi đơn vị sản phẩm) | Doanh thu biên: $R'(x)$.", "Hàm lợi nhuận: $P(x) = R(x) - C(x)$ | Lợi nhuận biên: $P'(x)$.", "Bài toán tối đa hóa lợi nhuận: Khảo sát $P(x)$ trên miền xác định thực tế để tìm $\\max P(x)$."]}, {"model_name": "Chủ đề 2: Toán thực tế liên quan đến tốc độ thay đổi một đại lượng", "formulas": ["Nếu $s = s(t)$ là hàm vị trí thì vận tốc tức thời $v(t) = s'(t)$ và gia tốc tức thời $a(t) = v'(t) = s''(t)$.", "Nếu $P = P(t)$ là số lượng cá thể / dân số tại thời điểm $t$ thì $P'(t)$ là tốc độ tăng trưởng tức thời.", "Nếu $C = C(t)$ là nồng độ chất tại thời điểm $t$ thì $C'(t)$ là tốc độ phản ứng tức thời."]}, {"model_name": "Chủ đề 3 & 4: Toán thực tế hình học & Ứng dụng khảo sát hàm số", "formulas": ["Hình nón: $S_{\\text{xq}} = \\pi r \\ell$, $S_{\\text{tp}} = \\pi r \\ell + \\pi r^2$, $V = \\frac{1}{3}\\pi r^2 h$.", "Hình trụ: $S_{\\text{xq}} = 2\\pi r h$, $S_{\\text{tp}} = 2\\pi r h + 2\\pi r^2$, $V = \\pi r^2 h$.", "Hình cầu: $S = 4\\pi R^2$, $V = \\frac{4}{3}\\pi R^3$ | Hình hộp chữ nhật: $S_{\\text{xq}} = 2(x+y)h$, $V = x y h$."]}], "lesson_details": [{"lesson_id": "T12_C1_B1", "lesson_title": "Bài 1. Tính đơn điệu và cực trị của hàm số", "theory": ["Tính đơn điệu: Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$. Nếu $f'(x) \\ge 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số đồng biến trên $K$; nếu $f'(x) \\le 0, \\forall x \\in K$ ($f'(x) = 0$ tại hữu hạn điểm) thì hàm số nghịch biến trên $K$.", "Cực trị: Nếu $f'(x)$ đổi dấu từ dương sang âm khi qua $x_0$ thì $x_0$ là điểm cực đại ($y_{\\text{CĐ}} = f(x_0)$); nếu $f'(x)$ đổi dấu từ âm sang dương khi qua $x_0$ thì $x_0$ là điểm cực tiểu ($y_{\\text{CT}} = f(x_0)$)."], "formulas": ["Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$): $y' = 3ax^2 + 2bx + c$; có hai điểm cực trị khi $\\Delta' = b^2 - 3ac > 0$, không có cực trị khi $b^2 - 3ac \\le 0$.", "Hệ thức Vi-ét cho hai hoành độ cực trị: $x_1 + x_2 = -\\frac{2b}{3a}$ và $x_1 x_2 = \\frac{c}{3a}$."], "svg_title": "Hình minh họa Bài 1: Tính đơn điệu (đồng biến, nghịch biến) và Điểm cực đại, cực tiểu của hàm số", "svg_code": "<svg viewBox='0 0 720 270' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker><marker id='arrUp1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#059669'/></marker><marker id='arrDn1' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><rect x='8' y='8' width='344' height='254' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tính đơn điệu của hàm số trên khoảng K</text><line x1='22' y1='175' x2='172' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='45' y1='205' x2='45' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='167' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='53' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='33' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 55 162 Q 100 130 150 62' fill='none' stroke='#059669' stroke-width='2.4'/><line x1='74' y1='132' x2='130' y2='74' stroke='#059669' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrUp1)'/><text x='102' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Hàm số đồng biến trên K</text><text x='102' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≥ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi lên)</text><line x1='188' y1='175' x2='338' y2='175' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><line x1='211' y1='205' x2='211' y2='45' stroke='#0f172a' stroke-width='1.3' marker-end='url(#arrB1)'/><text x='333' y='190' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='219' y='53' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='199' y='190' font-size='13' font-style='italic' fill='#0f172a'>O</text><path d='M 222 64 Q 268 128 320 162' fill='none' stroke='#dc2626' stroke-width='2.4'/><line x1='244' y1='76' x2='302' y2='134' stroke='#dc2626' stroke-width='1.5' stroke-dasharray='3,2' marker-end='url(#arrDn1)'/><text x='268' y='224' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Hàm số nghịch biến trên K</text><text x='268' y='244' font-size='13' text-anchor='middle' fill='#0f172a'><tspan font-style='italic'>f'</tspan>(<tspan font-style='italic'>x</tspan>) ≤ 0, ∀<tspan font-style='italic'>x</tspan> ∈ <tspan font-style='italic'>K</tspan> (đi xuống)</text><rect x='364' y='8' width='348' height='254' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Điểm cực đại và Điểm cực tiểu</text><line x1='382' y1='145' x2='696' y2='145' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><line x1='538' y1='245' x2='538' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB1)'/><text x='690' y='162' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='547' y='51' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='524' y='162' font-size='14' font-style='italic' fill='#0f172a'>O</text><path d='M 412 232 C 435 130, 453 82, 472 82 C 491 82, 515 114, 538 145 C 561 176, 585 208, 604 208 C 623 208, 641 160, 664 58' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><line x1='472' y1='82' x2='472' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='472' y1='82' x2='538' y2='82' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='604' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='604' y1='208' x2='538' y2='208' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><circle cx='472' cy='82' r='4' fill='#059669'/><circle cx='604' cy='208' r='4' fill='#dc2626'/><text x='472' y='162' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='604' y='136' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='10'>2</tspan></text><text x='546' y='86' font-size='14' font-style='italic' fill='#059669'>y<tspan dy='3' font-size='10'>CĐ</tspan></text><text x='531' y='212' font-size='14' font-style='italic' text-anchor='end' fill='#dc2626'>y<tspan dy='3' font-size='10'>CT</tspan></text><text x='462' y='66' font-size='13' font-weight='bold' text-anchor='middle' fill='#059669'>Điểm cực đại</text><text x='614' y='228' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>Điểm cực tiểu</text></svg>"}, {"lesson_id": "T12_C1_B2", "lesson_title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số", "theory": ["Định nghĩa (SGK): Số $M$ gọi là giá trị lớn nhất của hàm số $y = f(x)$ trên tập $D$, kí hiệu $M = \\max_{D} f(x)$, nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$. Số $m$ gọi là giá trị nhỏ nhất của $f(x)$ trên $D$, kí hiệu $m = \\min_{D} f(x)$, nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$.", "Quy tắc tìm GTLN – GTNN trên đoạn $[a; b]$: Tìm các điểm $x_1, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$; tính $f(a), f(b), f(x_1), \\dots, f(x_n)$ rồi so sánh để kết luận."], "formulas": ["Kí hiệu giá trị lớn nhất trên đoạn $[a; b]$: $M = \\max_{[a;b]} f(x)$.", "Kí hiệu giá trị nhỏ nhất trên đoạn $[a; b]$: $m = \\min_{[a;b]} f(x)$."], "svg_title": "Hình minh họa Bài 2: Giá trị lớn nhất M và giá trị nhỏ nhất m của hàm số trên đoạn [a; b]", "svg_code": "<svg viewBox='0 0 480 235' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB2' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='35' y1='190' x2='440' y2='190' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><line x1='85' y1='215' x2='85' y2='18' stroke='#0f172a' stroke-width='1.5' marker-end='url(#arrB2)'/><text x='433' y='208' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='96' y='28' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='70' y='208' font-size='15' font-style='italic' fill='#0f172a'>O</text><path d='M 130 140 C 155 82, 180 56, 205 56 C 235 56, 280 164, 310 164 C 335 164, 360 120, 380 88' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='130' y1='140' x2='130' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='380' y1='88' x2='380' y2='190' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='85' y2='56' stroke='#059669' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='205' y1='56' x2='205' y2='190' stroke='#059669' stroke-width='1.1' stroke-dasharray='3,3'/><line x1='310' y1='164' x2='85' y2='164' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='4,4'/><line x1='310' y1='164' x2='310' y2='190' stroke='#dc2626' stroke-width='1.1' stroke-dasharray='3,3'/><circle cx='130' cy='140' r='3.6' fill='#0f172a'/><circle cx='380' cy='88' r='3.6' fill='#0f172a'/><circle cx='205' cy='56' r='4.3' fill='#059669'/><circle cx='310' cy='164' r='4.3' fill='#dc2626'/><text x='130' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><text x='205' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#059669'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='310' y='208' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x<tspan dy='3' font-size='10'>1</tspan></text><text x='380' y='208' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>b</text><text x='77' y='61' font-size='15' font-style='italic' text-anchor='end' fill='#059669'>M</text><text x='77' y='169' font-size='15' font-style='italic' text-anchor='end' fill='#dc2626'>m</text><text x='220' y='44' font-size='14' font-weight='bold' fill='#059669'>GTLN: <tspan font-style='italic' font-weight='normal'>M</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>)</tspan></text><text x='310' y='182' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>GTNN: <tspan font-style='italic' font-weight='normal'>m</tspan> = <tspan font-style='italic' font-weight='normal'>f</tspan>(<tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='10'>1</tspan><tspan dy='-3'>)</tspan></text></svg>"}, {"lesson_id": "T12_C1_B3", "lesson_title": "Bài 3. Đường tiệm cận của đồ thị hàm số", "theory": ["Tiệm cận ngang: Đường thẳng $y = y_0$ là tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.", "Tiệm cận đứng: Đường thẳng $x = x_0$ là tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.", "Tiệm cận xiên: Đường thẳng $y = ax + b$ ($a \\ne 0$) là tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."], "formulas": ["Hàm phân thức $y = \\frac{ax+b}{cx+d}$ ($c \\ne 0, ad - bc \\ne 0$): TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$, tâm đối xứng $I\\left(-\\frac{d}{c}; \\frac{a}{c}\\right)$.", "Hệ số tiệm cận xiên: $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$."], "svg_title": "Hình minh họa Bài 3: Tiệm cận đứng, tiệm cận ngang và tiệm cận xiên của đồ thị hàm số", "svg_code": "<svg viewBox='0 0 720 250' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB3' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='8' y='8' width='344' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='180' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1. Tiệm cận đứng (TCĐ) &amp; Tiệm cận ngang (TCN)</text><line x1='24' y1='168' x2='338' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='96' y1='228' x2='96' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='190' y1='224' x2='190' y2='46' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='30' y1='112' x2='330' y2='112' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 40 106 C 110 103, 152 96, 178 48' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 200 218 C 216 144, 252 123, 325 118' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='190' cy='112' r='3.5' fill='#0f172a'/><text x='198' y='128' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='190' y='184' font-size='14' font-style='italic' text-anchor='middle' fill='#b45309'>x<tspan dy='3' font-size='10'>0</tspan></text><text x='89' y='116' font-size='14' font-style='italic' text-anchor='end' fill='#059669'>y<tspan dy='3' font-size='10'>0</tspan></text><text x='198' y='58' font-size='13' font-weight='bold' fill='#b45309'>TCĐ: <tspan font-style='italic' font-weight='normal'>x</tspan> = <tspan font-style='italic' font-weight='normal'>x</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='255' y='103' font-size='13' font-weight='bold' fill='#059669'>TCN: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>y</tspan><tspan dy='3' font-size='9'>0</tspan></text><text x='332' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='105' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='83' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text><rect x='364' y='8' width='348' height='234' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='538' y='28' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>2. Tiệm cận đứng (TCĐ) &amp; Tiệm cận xiên (TCX)</text><line x1='380' y1='168' x2='696' y2='168' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='455' y1='228' x2='455' y2='42' stroke='#0f172a' stroke-width='1.4' marker-end='url(#arrB3)'/><line x1='540' y1='224' x2='540' y2='44' stroke='#b45309' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='415' y1='213' x2='665' y2='47' stroke='#059669' stroke-width='1.5' stroke-dasharray='5,4'/><path d='M 422 194 C 484 152, 524 118, 533 46' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><path d='M 547 220 C 556 148, 596 114, 660 62' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><circle cx='540' cy='130' r='3.5' fill='#0f172a'/><text x='550' y='136' font-size='14' font-style='italic' fill='#0f172a'>I</text><text x='595' y='62' font-size='13' font-weight='bold' fill='#059669'>TCX: <tspan font-style='italic' font-weight='normal'>y</tspan> = <tspan font-style='italic' font-weight='normal'>ax</tspan> + <tspan font-style='italic' font-weight='normal'>b</tspan></text><text x='690' y='184' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='464' y='50' font-size='15' font-style='italic' fill='#0f172a'>y</text><text x='442' y='184' font-size='14' font-style='italic' fill='#0f172a'>O</text></svg>"}, {"lesson_id": "T12_C1_B4", "lesson_title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số", "theory": ["Bước 1: Tìm tập xác định của hàm số. Bước 2: Xét sự biến thiên (tính đạo hàm $y'$, tìm cực trị, giới hạn tại vô cực, giới hạn vô cực và đường tiệm cận, lập bảng biến thiên). Bước 3: Vẽ đồ thị hàm số và nêu tính đối xứng.", "Tâm đối xứng: Đồ thị hàm bậc ba nhận điểm uốn $I\\left(-\\frac{b}{3a}; f\\left(-\\frac{b}{3a}\\right)\\right)$ làm tâm đối xứng; đồ thị hàm phân thức $y = \\frac{ax^2+bx+c}{mx+n}$ nhận giao điểm của TCĐ và TCX làm tâm đối xứng."], "formulas": ["Hàm bậc hai trên bậc nhất $y = \\frac{ax^2+bx+c}{mx+n}$ ($a \\ne 0, m \\ne 0$): $y' = \\frac{amx^2 + 2anx + bn - mc}{(mx+n)^2}$.", "Đường thẳng đi qua hai điểm cực trị của hàm bậc ba hoặc phân thức bậc hai trên bậc nhất: lấy phần dư khi chia $y$ cho $y'$ (hoặc $y = \\frac{u'(x)}{v'(x)}$ tại điểm cực trị)."], "svg_title": "Hình minh họa Bài 4: Bảng biến thiên và Sơ đồ khảo sát hàm số chuẩn SGK", "svg_code": "<svg viewBox='0 0 720 230' width='100%' style='max-width:720px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB4' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='14' y='16' width='430' height='196' fill='#ffffff' stroke='#0f172a' stroke-width='1.5'/><line x1='84' y1='16' x2='84' y2='212' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='56' x2='444' y2='56' stroke='#0f172a' stroke-width='1.4'/><line x1='14' y1='96' x2='444' y2='96' stroke='#0f172a' stroke-width='1.4'/><text x='49' y='41' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>x</text><text x='49' y='81' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y'</text><text x='49' y='158' font-size='16' font-style='italic' text-anchor='middle' fill='#0f172a'>y</text><text x='114' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>1</tspan></text><text x='316' y='41' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>x<tspan dy='3' font-size='11'>2</tspan></text><text x='414' y='41' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><text x='161' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='208' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='262' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#dc2626'>−</text><text x='316' y='81' font-size='15' text-anchor='middle' fill='#0f172a'>0</text><text x='365' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#059669'>+</text><text x='114' y='196' font-size='15' text-anchor='middle' fill='#0f172a'>−∞</text><text x='208' y='118' font-size='15' font-style='italic' text-anchor='middle' fill='#059669'>y<tspan dy='3' font-size='11'>CĐ</tspan></text><text x='316' y='196' font-size='15' font-style='italic' text-anchor='middle' fill='#dc2626'>y<tspan dy='3' font-size='11'>CT</tspan></text><text x='414' y='118' font-size='15' text-anchor='middle' fill='#0f172a'>+∞</text><line x1='132' y1='184' x2='188' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='228' y1='126' x2='296' y2='184' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><line x1='336' y1='184' x2='396' y2='126' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arrB4)'/><rect x='460' y='16' width='246' height='196' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.2'/><text x='583' y='40' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Sơ đồ khảo sát hàm số (SGK)</text><text x='474' y='68' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 1:</tspan> Tìm tập xác định <tspan font-style='italic'>D</tspan>.</text><text x='474' y='96' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 2:</tspan> Xét sự biến thiên:</text><text x='484' y='118' font-size='13' fill='#334155'>• Tính <tspan font-style='italic'>y'</tspan>, tìm điểm cực trị.</text><text x='484' y='138' font-size='13' fill='#334155'>• Tìm giới hạn &amp; đường tiệm cận.</text><text x='484' y='158' font-size='13' fill='#334155'>• Lập bảng biến thiên (BBT).</text><text x='474' y='186' font-size='13.5' fill='#0f172a'><tspan font-weight='bold'>Bước 3:</tspan> Vẽ đồ thị &amp; nêu tâm đối xứng.</text></svg>"}, {"lesson_id": "T12_C1_B5", "lesson_title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn", "theory": ["Bước 1: Xác định đại lượng $Q$ cần làm cho giá trị của đại lượng ấy lớn nhất hoặc nhỏ nhất và biểu diễn nó qua các đại lượng khác trong bài toán.", "Bước 2: Chọn một đại lượng thích hợp kí hiệu là $x$, biểu diễn các đại lượng khác theo $x$ để được hàm số $Q = f(x)$ và tìm tập xác định thực tế của $x$.", "Bước 3: Tìm GTLN hoặc GTNN của hàm số $Q = f(x)$ bằng đạo hàm và bảng biến thiên, từ đó kết luận."], "formulas": ["Bài toán kinh tế: Doanh thu $R(x) = x \\cdot p(x)$, Lợi nhuận $P(x) = R(x) - C(x)$.", "Bài toán tối ưu hình học (cắt 4 góc hình vuông cạnh $x$ từ tấm bìa vuông cạnh $a$ để gấp hộp không nắp): $V(x) = x(a - 2x)^2$ với $0 < x < \\frac{a}{2}$."], "svg_title": "Hình minh họa Bài 5: Bài toán tối ưu hình học cắt góc tấm bìa gấp hộp không nắp", "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB5' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><rect x='36' y='34' width='146' height='146' fill='#f8fafc' stroke='#0f172a' stroke-width='1.7'/><rect x='36' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='34' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='36' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='150' y='148' width='32' height='32' fill='#fee2e2' stroke='#dc2626' stroke-width='1.3' stroke-dasharray='3,2'/><rect x='68' y='66' width='82' height='82' fill='none' stroke='#1d4ed8' stroke-width='1.3' stroke-dasharray='4,3'/><text x='52' y='26' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='24' y='54' font-size='14' font-style='italic' text-anchor='middle' fill='#dc2626'>x</text><text x='109' y='198' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>a</text><path d='M 205 107 L 252 107' stroke='#1d4ed8' stroke-width='2' marker-end='url(#arrB5)'/><polygon points='280,122 380,122 425,92 325,92' fill='#dbeafe' stroke='#0f172a' stroke-width='1.5'/><polygon points='280,122 380,122 380,164 280,164' fill='#eff6ff' stroke='#0f172a' stroke-width='1.5'/><polygon points='380,122 425,92 425,134 380,164' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.5'/><line x1='325' y1='92' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='280' y1='164' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='425' y1='134' x2='325' y2='134' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><text x='330' y='182' font-size='14' font-style='italic' text-anchor='middle' fill='#0f172a'>a − <tspan font-style='normal'>2</tspan>x</text><text x='436' y='118' font-size='15' font-style='italic' fill='#dc2626'>x</text></svg>"}, {"lesson_id": "T12_C1_BT", "lesson_title": "Bài tập cuối chương I", "theory": ["Hệ thống hóa toàn bộ kiến thức Chương I: Đọc bảng biến thiên, nhận dạng đồ thị hàm bậc ba, hàm phân thức bậc nhất trên bậc nhất, bậc hai trên bậc nhất, tiệm cận và các bài toán tối ưu thực tiễn.", "Vận dụng linh hoạt điều kiện tiếp xúc của hai đồ thị, phương trình tiếp tuyến và khoảng cách ngắn nhất trong hệ trục tọa độ $Oxy$."], "formulas": ["Phương trình tiếp tuyến của đồ thị $(C): y = f(x)$ tại điểm $M(x_0; y_0)$ là $y = f'(x_0)(x - x_0) + y_0$.", "Khoảng cách từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: Ax + By + C = 0$ là $d(M, \\Delta) = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$."], "svg_title": "Hình minh họa Tổng hợp Chương I: Mô hình hóa vòm cầu parabol trong hệ trục tọa độ Oxy", "svg_code": "<svg viewBox='0 0 460 215' width='100%' style='max-width:480px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrB6' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><rect x='30' y='155' width='400' height='36' fill='#e0f2fe'/><line x1='30' y1='155' x2='430' y2='155' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><line x1='230' y1='195' x2='230' y2='20' stroke='#0f172a' stroke-width='1.6' marker-end='url(#arrB6)'/><path d='M 85 155 Q 230 -19 375 155' fill='none' stroke='#1d4ed8' stroke-width='2.8'/><circle cx='230' cy='68' r='4' fill='#dc2626'/><text x='422' y='173' font-size='16' font-style='italic' fill='#0f172a'>x</text><text x='241' y='30' font-size='16' font-style='italic' fill='#0f172a'>y</text><text x='215' y='173' font-size='15' font-style='italic' fill='#0f172a'>O</text><text x='85' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>A</text><text x='375' y='173' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>B</text><text x='242' y='66' font-size='15' font-style='italic' fill='#dc2626'>h<tspan dy='3' font-size='11'>max</tspan></text></svg>"}]};
-    window.CURRENT_CHAPTER1_DATA = (() => {
-        try {
-            const cached = JSON.parse(localStorage.getItem('CUSTOM_CHUONG_1_DATA') || 'null');
-            if (cached && Array.isArray(cached.lesson_details) && cached.lesson_details.length >= 6) return cached;
-        } catch (e) {}
-        return FALLBACK_CHUONG_1_DATA;
-    })();
+    // =========================================================================
+    // HỆ THỐNG NẠP BÀI GIẢNG ĐỘNG CHO TOÀN BỘ TOÁN 10 – 11 – 12 (KHÔNG CẦN SỬA index.html)
+    // Chỉ cần tải file JSON vào thư mục data/lectures/ trên GitHub:
+    //   - Toán 12: chuong-1.json .. chuong-6.json (hoặc data_lectures_chuong-X.json / toan12_chuong-X.json / T12_CX.json)
+    //   - Toán 11: toan11_chuong-1.json .. toan11_chuong-9.json (hoặc T11_CX.json)
+    //   - Toán 10: toan10_chuong-1.json .. toan10_chuong-9.json (hoặc T10_CX.json)
+    // =========================================================================
+    window.LECTURE_CHAPTER_STORE = window.LECTURE_CHAPTER_STORE || {};
+    window._loadedLectureGrades = window._loadedLectureGrades || {};
+    window._lectureManifestCache = null;
 
-    const FALLBACK_CHUONG_3_DATA = {"chapter_id": "chuong-3", "title": "Chương 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm", "summary_theory": [{"topic": "1. Khoảng biến thiên của mẫu số liệu ghép nhóm ($R$)", "content": "Cho mẫu số liệu ghép nhóm gồm $k$ nhóm $[u_1; u_2), [u_2; u_3), \\dots, [u_k; u_{k+1})$ với tần số tương ứng $n_1, n_2, \\dots, n_k$ (trong đó nhóm đầu tiên và nhóm cuối cùng chứa dữ liệu có tần số $n_1 > 0, n_k > 0$; cỡ mẫu $n = n_1 + n_2 + \\dots + n_k$).\n- **Công thức:** Khoảng biến thiên là $R = u_{k+1} - u_1$ (hiệu giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên có chứa dữ liệu).\n- **Ý nghĩa:** Đo độ rộng toàn miền biến thiên của mẫu số liệu; tính nhanh nhưng **dễ bị ảnh hưởng bởi giá trị ngoại lệ** (giá trị quá lớn hoặc quá nhỏ bất thường)."}, {"topic": "2. Tứ phân vị và Khoảng tứ phân vị ($\\Delta_Q$)", "content": "Ba tứ phân vị $Q_1, Q_2, Q_3$ chia mẫu số liệu đã sắp xếp không giảm thành bốn phần, mỗi phần chứa khoảng $25\\%$ tổng số liệu ($Q_2 = M_e$ là trung vị).\n- **Công thức xác định tứ phân vị thứ $p$ ($p \\in \\{1; 2; 3\\}$):** Gọi $[u_m; u_{m+1})$ là nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng $\\frac{p \\cdot n}{4}$, tần số nhóm đó là $n_m$ và tần số tích lũy của nhóm liền trước là $C = n_1 + \\dots + n_{m-1}$ (nếu $m = 1$ thì $C = 0$). Khi đó:\n  $Q_p = u_m + \\frac{\\frac{p \\cdot n}{4} - C}{n_m} \\cdot (u_{m+1} - u_m)$.\n- **Khoảng tứ phân vị:** $\\Delta_Q = Q_3 - Q_1$.\n- **Ý nghĩa:** Đo mức độ phân tán của $50\\%$ số liệu ở chính giữa mẫu, **không bị ảnh hưởng bởi giá trị ngoại lệ**."}, {"topic": "3. Phương sai ($s^2$) và Độ lệch chuẩn ($s$)", "content": "Với mỗi nhóm $[u_i; u_{i+1})$, giá trị đại diện là trung điểm $c_i = \\frac{u_i + u_{i+1}}{2}$.\n- **Số trung bình cộng:** $\\overline{x} = \\frac{1}{n} \\sum_{i=1}^{k} n_i c_i$.\n- **Phương sai:** $s^2 = \\frac{1}{n} \\sum_{i=1}^{k} n_i (c_i - \\overline{x})^2 = \\frac{1}{n} \\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$.\n- **Độ lệch chuẩn:** $s = \\sqrt{s^2}$ (có cùng đơn vị đo với mẫu số liệu gốc).\n- **Ý nghĩa:** Phương sai và độ lệch chuẩn dùng để đánh giá mức độ phân tán quanh số trung bình cộng; $s^2$ và $s$ càng nhỏ thì số liệu càng **đồng đều, ổn định**."}, {"topic": "4. Phát hiện giá trị ngoại lệ và So sánh hai mẫu số liệu", "content": "- **Quy tắc nhận biết giá trị ngoại lệ:** Một giá trị $x$ được xem là giá trị ngoại lệ nếu $x < Q_1 - 1,5\\Delta_Q$ hoặc $x > Q_3 + 1,5\\Delta_Q$.\n- **Quy tắc so sánh độ đồng đều:** Khi hai mẫu số liệu có cùng đơn vị đo, mẫu nào có độ lệch chuẩn $s$ (hoặc phương sai $s^2$, khoảng tứ phân vị $\\Delta_Q$) **nhỏ hơn** thì mẫu đó có mức độ phân tán thấp hơn (ổn định, đồng đều hơn)."}], "practical_models": [{"model_name": "Chủ đề 1: So sánh tính đồng đều và độ ổn định trong thực tiễn (Điểm thi, Năng suất, Thể thao)", "formulas": ["Để so sánh chất lượng đồng đều giữa hai lớp học, hai dây chuyền sản xuất hay hai vận động viên: tính số trung bình $\\overline{x}$ và độ lệch chuẩn $s$ (hoặc $\\Delta_Q$) của từng mẫu.", "Nếu $s_A < s_B$ (tương đương $s_A^2 < s_B^2$) thì kết quả của đối tượng $A$ **ổn định và đồng đều hơn** đối tượng $B$.", "Lưu ý: Nếu bảng số liệu có nhóm chứa giá trị bất thường ở hai đầu mút, nên dùng **khoảng tứ phân vị $\\Delta_Q$** thay cho khoảng biến thiên $R$ để tránh sai lệch đánh giá."]}, {"model_name": "Chủ đề 2: Đo lường rủi ro trong tài chính – kinh doanh & Thời gian phục vụ", "formulas": ["Trong đầu tư tài chính, tỉ suất sinh lời có độ lệch chuẩn $s$ càng lớn thì **mức độ rủi ro càng cao**; cổ phiếu hoặc quỹ đầu tư có $s$ nhỏ hơn sẽ an toàn, ít biến động hơn.", "Trong quản trị dịch vụ (thời gian chờ khám bệnh, giao hàng, tuổi thọ linh kiện): độ lệch chuẩn $s$ càng nhỏ chứng tỏ quy trình phục vụ càng chuẩn xác, ít trễ hẹn."]}, {"model_name": "Chủ đề 3: Kiểm tra giá trị bất thường (Ngoại lệ) & Biến đổi thang đo số liệu", "formulas": ["Miền giá trị bình thường theo quy tắc tứ phân vị: $[Q_1 - 1,5\\Delta_Q; Q_3 + 1,5\\Delta_Q]$. Mọi số liệu nằm ngoài đoạn này đều là giá trị ngoại lệ.", "Tính chất khi đổi đơn vị / tịnh tiến dữ liệu ($y_i = k \\cdot x_i + b$ với $k > 0$): Khoảng biến thiên $R_y = k R_x$, khoảng tứ phân vị $\\Delta_{Q,y} = k \\Delta_{Q,x}$, độ lệch chuẩn $s_y = k s_x$ và phương sai $s_y^2 = k^2 s_x^2$ (cộng thêm hằng số $b$ không làm thay đổi các số đặc trưng đo độ phân tán)."]}], "lesson_details": [{"lesson_id": "T12_C3_B9", "lesson_title": "Bài 9. Khoảng biến thiên và khoảng tứ phân vị", "theory": ["**Khoảng biến thiên ($R$):** Cho mẫu số liệu ghép nhóm có nhóm đầu tiên chứa dữ liệu là $[u_1; u_2)$ ($n_1 > 0$) và nhóm cuối cùng chứa dữ liệu là $[u_k; u_{k+1})$ ($n_k > 0$). Khoảng biến thiên là $R = u_{k+1} - u_1$. Lưu ý: nếu nhóm đầu hoặc nhóm cuối có tần số bằng $0$ thì phải loại bỏ trước khi lấy $u_1, u_{k+1}$.", "**Khoảng tứ phân vị ($\\Delta_Q$):** Là hiệu giữa tứ phân vị thứ ba $Q_3$ và tứ phân vị thứ nhất $Q_1$, phản ánh độ trải rộng của nửa giữa ($50\\%$) mẫu số liệu và không bị ảnh hưởng bởi các giá trị ngoại lệ."], "formulas": ["Khoảng biến thiên: $R = u_{k+1} - u_1$ (với $n_1 > 0, n_k > 0$).", "Tứ phân vị thứ nhất $Q_1$ (nhóm chứa $Q_1$ là nhóm đầu tiên có tần số tích lũy $\\ge \\frac{n}{4}$): $Q_1 = u_m + \\frac{\\frac{n}{4} - C_1}{n_m} \\cdot (u_{m+1} - u_m)$.", "Tứ phân vị thứ ba $Q_3$ (nhóm chứa $Q_3$ là nhóm đầu tiên có tần số tích lũy $\\ge \\frac{3n}{4}$): $Q_3 = u_j + \\frac{\\frac{3n}{4} - C_3}{n_j} \\cdot (u_{j+1} - u_j)$.", "Khoảng tứ phân vị: $\\Delta_Q = Q_3 - Q_1$. Ngưỡng phát hiện giá trị ngoại lệ: $x < Q_1 - 1,5\\Delta_Q$ hoặc $x > Q_3 + 1,5\\Delta_Q$."], "svg_title": "Hình minh họa Bài 9: Sơ đồ phân chia tứ phân vị ($Q_1, Q_2, Q_3$), khoảng biến thiên $R$ và khoảng tứ phân vị $\\Delta_Q$", "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC3B9' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker><marker id='mtArrC3B9Blue' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker><marker id='mtArrC3B9Red' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><line x1='26' y1='132' x2='456' y2='132' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3B9)'/><line x1='58' y1='116' x2='58' y2='148' stroke='#0f172a' stroke-width='2'/><line x1='418' y1='116' x2='418' y2='148' stroke='#0f172a' stroke-width='2'/><line x1='58' y1='132' x2='148' y2='132' stroke='#1d4ed8' stroke-width='2.4'/><line x1='328' y1='132' x2='418' y2='132' stroke='#1d4ed8' stroke-width='2.4'/><rect x='148' y='108' width='180' height='48' rx='4' fill='#dbeafe' stroke='#1d4ed8' stroke-width='2.2'/><line x1='238' y1='108' x2='238' y2='156' stroke='#dc2626' stroke-width='2.4'/><text x='103' y='125' font-size='13' text-anchor='middle' fill='#475569'>25%</text><text x='193' y='137' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>25%</text><text x='283' y='137' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>25%</text><text x='373' y='125' font-size='13' text-anchor='middle' fill='#475569'>25%</text><text x='58' y='172' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>u<tspan dy='3' font-size='11'>1</tspan></text><text x='148' y='174' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>Q<tspan dy='3' font-size='11'>1</tspan></text><text x='238' y='174' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#dc2626'>Q<tspan dy='3' font-size='11'>2</tspan></text><text x='328' y='174' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>Q<tspan dy='3' font-size='11'>3</tspan></text><text x='418' y='172' font-size='15' font-style='italic' text-anchor='middle' fill='#0f172a'>u<tspan dy='3' font-size='11'>k+1</tspan></text><line x1='148' y1='80' x2='328' y2='80' stroke='#dc2626' stroke-width='1.8' marker-start='url(#mtArrC3B9Red)' marker-end='url(#mtArrC3B9Red)'/><line x1='148' y1='80' x2='148' y2='106' stroke='#dc2626' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='328' y1='80' x2='328' y2='106' stroke='#dc2626' stroke-width='1.2' stroke-dasharray='3,3'/><text x='238' y='72' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>Khoảng tứ phân vị: Δ<tspan dy='3' font-size='10' font-style='italic'>Q</tspan><tspan dy='-3'> = </tspan><tspan font-style='italic'>Q</tspan><tspan dy='3' font-size='10'>3</tspan><tspan dy='-3'> − </tspan><tspan font-style='italic'>Q</tspan><tspan dy='3' font-size='10'>1</tspan><tspan dy='-3'> (50% ở giữa)</tspan></text><line x1='58' y1='34' x2='418' y2='34' stroke='#1d4ed8' stroke-width='1.8' marker-start='url(#mtArrC3B9Blue)' marker-end='url(#mtArrC3B9Blue)'/><line x1='58' y1='34' x2='58' y2='114' stroke='#1d4ed8' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='418' y1='34' x2='418' y2='114' stroke='#1d4ed8' stroke-width='1.2' stroke-dasharray='3,3'/><text x='238' y='24' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Khoảng biến thiên: <tspan font-style='italic'>R</tspan> = <tspan font-style='italic'>u</tspan><tspan dy='3' font-size='10' font-style='italic'>k+1</tspan><tspan dy='-3'> − </tspan><tspan font-style='italic'>u</tspan><tspan dy='3' font-size='10'>1</tspan></text><text x='238' y='200' font-size='12.5' text-anchor='middle' fill='#475569'>Giá trị ngoại lệ khi <tspan font-style='italic'>x</tspan> &lt; <tspan font-style='italic'>Q</tspan><tspan dy='2' font-size='9'>1</tspan><tspan dy='-2'> − 1,5Δ</tspan><tspan dy='2' font-size='9' font-style='italic'>Q</tspan><tspan dy='-2'> hoặc </tspan><tspan font-style='italic'>x</tspan> &gt; <tspan font-style='italic'>Q</tspan><tspan dy='2' font-size='9'>3</tspan><tspan dy='-2'> + 1,5Δ</tspan><tspan dy='2' font-size='9' font-style='italic'>Q</tspan></text></svg>"}, {"lesson_id": "T12_C3_B10", "lesson_title": "Bài 10. Phương sai và độ lệch chuẩn", "theory": ["**Giá trị đại diện và số trung bình:** Mỗi nhóm $[u_i; u_{i+1})$ được đại diện bởi trung điểm $c_i = \\frac{u_i + u_{i+1}}{2}$. Số trung bình cộng của mẫu số liệu ghép nhóm là $\\overline{x} = \\frac{n_1 c_1 + n_2 c_2 + \\dots + n_k c_k}{n}$.", "**Phương sai ($s^2$) và Độ lệch chuẩn ($s$):** Phương sai là trung bình cộng của các bình phương độ lệch từ giá trị đại diện đến số trung bình; độ lệch chuẩn là căn bậc hai số học của phương sai ($s = \\sqrt{s^2} \\ge 0$). Trong thực tế, $s$ ưu việt hơn $s^2$ khi diễn giải vì có **cùng đơn vị đo** với dữ liệu gốc."], "formulas": ["Giá trị đại diện nhóm thứ $i$: $c_i = \\frac{u_i + u_{i+1}}{2}$; Cỡ mẫu: $n = \\sum_{i=1}^{k} n_i$.", "Số trung bình cộng: $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i$.", "Phương sai (2 công thức tương đương): $s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i (c_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$.", "Độ lệch chuẩn: $s = \\sqrt{s^2}$. Độ lệch chuẩn càng nhỏ thì số liệu càng tập trung gần $\\overline{x}$ (càng đồng đều, ít biến động)."], "svg_title": "Hình minh họa Bài 10: So sánh hai mẫu số liệu cùng trung bình $\\overline{x}$ nhưng khác độ lệch chuẩn $s$", "svg_code": "<svg viewBox='0 0 480 220' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC3B10' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='30' y1='176' x2='452' y2='176' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3B10)'/><line x1='52' y1='194' x2='52' y2='22' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3B10)'/><rect x='172' y='118' width='34' height='58' fill='rgba(37,99,235,0.16)' stroke='#93c5fd' stroke-width='1'/><rect x='206' y='52' width='34' height='124' fill='rgba(37,99,235,0.22)' stroke='#93c5fd' stroke-width='1'/><rect x='240' y='52' width='34' height='124' fill='rgba(37,99,235,0.22)' stroke='#93c5fd' stroke-width='1'/><rect x='274' y='118' width='34' height='58' fill='rgba(37,99,235,0.16)' stroke='#93c5fd' stroke-width='1'/><path d='M 85 174 C 145 172, 178 148, 204 82 C 220 42, 260 42, 276 82 C 302 148, 335 172, 395 174' fill='none' stroke='#1d4ed8' stroke-width='2.8'/><path d='M 64 174 C 110 166, 152 130, 198 112 C 224 102, 256 102, 282 112 C 328 130, 370 166, 416 174' fill='none' stroke='#dc2626' stroke-width='2.5' stroke-dasharray='6,4'/><line x1='240' y1='32' x2='240' y2='176' stroke='#059669' stroke-width='1.7' stroke-dasharray='4,4'/><circle cx='240' cy='176' r='3.5' fill='#059669'/><text x='240' y='196' font-size='16' font-style='italic' font-weight='bold' text-anchor='middle' fill='#059669'>x̄</text><text x='446' y='194' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='62' y='32' font-size='14' fill='#0f172a'>Tần số</text><line x1='292' y1='42' x2='320' y2='42' stroke='#1d4ed8' stroke-width='2.8'/><text x='326' y='46' font-size='13' font-weight='bold' fill='#1e3a8a'>Mẫu A: <tspan font-style='italic'>s</tspan><tspan dy='2' font-size='10'>A</tspan><tspan dy='-2'> nhỏ (đồng đều)</tspan></text><line x1='292' y1='64' x2='320' y2='64' stroke='#dc2626' stroke-width='2.5' stroke-dasharray='6,4'/><text x='326' y='68' font-size='13' font-weight='bold' fill='#dc2626'>Mẫu B: <tspan font-style='italic'>s</tspan><tspan dy='2' font-size='10'>B</tspan><tspan dy='-2'> lớn (phân tán rộng)</tspan></text></svg>"}, {"lesson_id": "T12_C3_BT", "lesson_title": "Bài tập cuối chương III", "theory": ["**Chiến lược 4 bước giải nhanh mọi bài toán Chương III:** (1) Kiểm tra đầu mút trái $u_1$ và phải $u_{k+1}$ của hai nhóm có tần số dương để tính ngay $R = u_{k+1} - u_1$; (2) Lập cột tần số tích lũy để định vị chính xác nhóm chứa $Q_1$ ($\\ge \\frac{n}{4}$) và $Q_3$ ($\\ge \\frac{3n}{4}$), từ đó tính $\\Delta_Q = Q_3 - Q_1$; (3) Tính giá trị đại diện $c_i$ rồi bấm máy tính chế độ Thống kê 1 biến (bật cột Tần số / Frequency ON) để đọc thẳng $\\overline{x}$, phương sai $\\sigma^2_x$ và độ lệch chuẩn $\\sigma_x$; (4) Kết luận độ ổn định hoặc kiểm tra giá trị ngoại lệ theo yêu cầu đề bài.", "**Lưu ý tránh mất điểm trắc nghiệm & đúng/sai:** Trên máy tính cầm tay Casio fx-580VN X / 880BTG, phương sai mẫu số liệu ghép nhóm theo SGK GDPT 2018 (chia cho $n$) tương ứng với ký hiệu **$\\sigma^2_x$** và độ lệch chuẩn là **$\\sigma_x$** (KHÔNG lấy nhầm $s^2_x$ chia cho $n - 1$)."], "formulas": ["Tóm tắt 4 đại lượng cốt lõi: $R = u_{k+1} - u_1$; $\\Delta_Q = Q_3 - Q_1$; $s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$; $s = \\sqrt{s^2}$.", "Tính chất phép biến đổi tuyến tính $y_i = k x_i + b$ ($k > 0$): $\\overline{y} = k\\overline{x} + b$; $R_y = k R_x$; $\\Delta_{Q,y} = k \\Delta_{Q,x}$; $s_y = k s_x$; $s_y^2 = k^2 s_x^2$.", "Tính chất ghép thêm số liệu: Khi bổ sung thêm $n_0$ giá trị đều bằng đúng $\\overline{x}$ vào mẫu, số trung bình $\\overline{x}$ không đổi còn phương sai $s^2$ và độ lệch chuẩn $s$ **giảm đi**."], "svg_title": "Hình minh họa Tổng hợp Chương III: Biểu đồ tần số tích lũy xác định nhanh nhóm chứa $Q_1, Q_3$", "svg_code": "<svg viewBox='0 0 480 225' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC3BT' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#0f172a'/></marker></defs><line x1='58' y1='182' x2='448' y2='182' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3BT)'/><line x1='58' y1='194' x2='58' y2='22' stroke='#0f172a' stroke-width='1.6' marker-end='url(#mtArrC3BT)'/><rect x='90' y='158' width='62' height='24' fill='#eff6ff' stroke='#93c5fd' stroke-width='1.2'/><rect x='152' y='118' width='62' height='64' fill='#dbeafe' stroke='#60a5fa' stroke-width='1.2'/><rect x='214' y='74' width='62' height='108' fill='#bfdbfe' stroke='#3b82f6' stroke-width='1.2'/><rect x='276' y='48' width='62' height='134' fill='#dbeafe' stroke='#60a5fa' stroke-width='1.2'/><rect x='338' y='38' width='62' height='144' fill='#eff6ff' stroke='#93c5fd' stroke-width='1.2'/><polyline points='90,182 152,158 214,118 276,74 338,48 400,38' fill='none' stroke='#1d4ed8' stroke-width='2.6'/><line x1='58' y1='146' x2='171' y2='146' stroke='#059669' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='171' y1='146' x2='171' y2='182' stroke='#059669' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='58' y1='74' x2='276' y2='74' stroke='#dc2626' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='276' y1='74' x2='276' y2='182' stroke='#dc2626' stroke-width='1.4' stroke-dasharray='4,3'/><circle cx='171' cy='146' r='3.8' fill='#059669'/><circle cx='276' cy='74' r='3.8' fill='#dc2626'/><text x='50' y='150' font-size='13' font-style='italic' text-anchor='end' fill='#059669'>n/4</text><text x='50' y='78' font-size='13' font-style='italic' text-anchor='end' fill='#dc2626'>3n/4</text><text x='50' y='42' font-size='13' font-style='italic' text-anchor='end' fill='#0f172a'>n</text><text x='171' y='200' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#059669'>Q<tspan dy='3' font-size='10'>1</tspan></text><text x='276' y='200' font-size='15' font-style='italic' font-weight='bold' text-anchor='middle' fill='#dc2626'>Q<tspan dy='3' font-size='10'>3</tspan></text><text x='90' y='200' font-size='13' font-style='italic' text-anchor='middle' fill='#475569'>u<tspan dy='2' font-size='9'>1</tspan></text><text x='400' y='200' font-size='13' font-style='italic' text-anchor='middle' fill='#475569'>u<tspan dy='2' font-size='9'>k+1</tspan></text><text x='442' y='198' font-size='15' font-style='italic' fill='#0f172a'>x</text><text x='66' y='30' font-size='13' font-weight='bold' fill='#1e3a8a'>Tần số tích lũy</text></svg>"}]};
-    window.CURRENT_CHAPTER3_DATA = (() => {
+    function resolveChapterIdFromLecturePayload(dataObj, fallbackGrade) {
+        if (!dataObj || typeof dataObj !== "object") return "";
+        const rawCid = String(dataObj.chapter_id || "").trim();
+        // 1. Dạng chuẩn T10_C1 / T11_C2 / T12_C4
+        if (/^T(10|11|12)_C\d+$/i.test(rawCid)) {
+            return rawCid.toUpperCase();
+        }
+        // 2. Dạng toan10_chuong-1 / toan12_chuong-4
+        const mFull = rawCid.match(/toan(10|11|12)[_-]?chuong[_-]?(\d+)/i);
+        if (mFull) {
+            return `T${mFull[1]}_C${mFull[2]}`;
+        }
+        // 3. Dạng chuong-1 .. chuong-6 (mặc định gán vào khối 12 hoặc suy từ lesson_id)
+        if (Array.isArray(dataObj.lesson_details)) {
+            for (const item of dataObj.lesson_details) {
+                const lm = String(item?.lesson_id || "").match(/^(T(?:10|11|12)_C\d+)_/i);
+                if (lm) return lm[1].toUpperCase();
+            }
+        }
+        const mShort = rawCid.match(/chuong[_-]?(\d+)/i);
+        if (mShort) {
+            const g = (fallbackGrade && ["10", "11", "12"].includes(String(fallbackGrade))) ? String(fallbackGrade) : "12";
+            return `T${g}_C${mShort[1]}`;
+        }
+        return "";
+    }
+
+    function getCandidatePathsForChapter(grade, chId) {
+        const g = String(grade || "12");
+        const mNum = String(chId || "").match(/_C(\d+)$/i);
+        const num = mNum ? mNum[1] : "";
+        const paths = [];
+        // Nếu có manifest.json liệt kê sẵn đường dẫn chính xác thì ưu tiên số 1
+        if (window._lectureManifestCache && typeof window._lectureManifestCache === "object") {
+            const mapped = window._lectureManifestCache[chId] || window._lectureManifestCache[`toan${g}_chuong-${num}`] || (g === "12" ? window._lectureManifestCache[`chuong-${num}`] : "");
+            if (mapped) {
+                paths.push(mapped.startsWith('./') || mapped.startsWith('http') ? mapped : `./data/lectures/${mapped}`);
+            }
+        }
+        if (num) {
+            if (g === "12") {
+                paths.push(
+                    `./data/lectures/chuong-${num}.json`,
+                    `./data/lectures/data_lectures_chuong-${num}.json`,
+                    `./data/lectures/toan12_chuong-${num}.json`,
+                    `./data/lectures/${chId}.json`
+                );
+            } else {
+                paths.push(
+                    `./data/lectures/toan${g}_chuong-${num}.json`,
+                    `./data/lectures/${chId}.json`
+                );
+            }
+        }
+        return [...new Set(paths)];
+    }
+
+    function restoreLocalCachedLecturesForGrade(grade) {
         try {
-            const cached3 = JSON.parse(localStorage.getItem('CUSTOM_CHUONG_3_DATA') || 'null');
-            if (cached3 && Array.isArray(cached3.lesson_details) && cached3.lesson_details.length >= 3) return cached3;
+            const g = String(grade || "12");
+            const chapters = CURRICULUM_TREE[g]?.chapters || [];
+            chapters.forEach(ch => {
+                if (window.LECTURE_CHAPTER_STORE[ch.id]) return;
+                const raw = localStorage.getItem('CUSTOM_LECTURE_' + ch.id);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && (Array.isArray(parsed.summary_theory) || Array.isArray(parsed.lesson_details))) {
+                        window.LECTURE_CHAPTER_STORE[ch.id] = parsed;
+                    }
+                }
+            });
         } catch (e) {}
-        return FALLBACK_CHUONG_3_DATA;
-    })();
+    }
+
+    async function loadLectureManifestOnce() {
+        if (window._lectureManifestCache !== null) return window._lectureManifestCache;
+        window._lectureManifestCache = {};
+        try {
+            const r = await fetch('./data/lectures/manifest.json?v=' + Date.now(), { cache: 'no-store' });
+            if (r.ok) {
+                const m = await r.json();
+                if (m && typeof m === "object") window._lectureManifestCache = m;
+            }
+        } catch (_) {}
+        return window._lectureManifestCache;
+    }
+
+    async function loadSingleChapterLecture(grade, ch) {
+        const candidates = getCandidatePathsForChapter(grade, ch.id);
+        for (const p of candidates) {
+            try {
+                const resp = await fetch(p + '?v=' + Date.now(), { cache: 'no-store' });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details))) {
+                        window.LECTURE_CHAPTER_STORE[ch.id] = data;
+                        return true;
+                    }
+                }
+            } catch (_) {}
+        }
+        return false;
+    }
+
+    async function loadLecturesForGrade(grade, forceReload) {
+        const g = String(grade || selectedFolderGrade || "12");
+        if (!CURRICULUM_TREE[g]) return;
+        restoreLocalCachedLecturesForGrade(g);
+        if (!forceReload && window._loadedLectureGrades[g]) return;
+        window._loadedLectureGrades[g] = true;
+
+        await loadLectureManifestOnce();
+        const chapters = CURRICULUM_TREE[g].chapters || [];
+        const results = await Promise.all(chapters.map(ch => loadSingleChapterLecture(g, ch)));
+        if (results.some(Boolean) && String(selectedFolderGrade) === g) {
+            const panelLec = document.getElementById('panel-lectures');
+            if (panelLec && !panelLec.classList.contains('hidden')) {
+                renderLecturesTreePanel(true);
+            }
+        }
+    }
 
     function toggleLectureSourceUpdater() {
         const box = document.getElementById('lecture-source-updater-box');
@@ -11781,9 +12048,11 @@ function doPost(e) {
             if (trimmed.startsWith('{')) {
                 dataObj = JSON.parse(trimmed);
             } else {
-                // Chuyển văn bản chuyên đề thành mục bổ sung cho Chương 1
-                const lines = trimmed.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 12);
-                const base = JSON.parse(JSON.stringify(window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA));
+                const lines = trimmed.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, 14);
+                const firstCh = CURRICULUM_TREE[selectedFolderGrade]?.chapters?.[0];
+                const base = firstCh && window.LECTURE_CHAPTER_STORE[firstCh.id]
+                    ? JSON.parse(JSON.stringify(window.LECTURE_CHAPTER_STORE[firstCh.id]))
+                    : { chapter_id: firstCh ? firstCh.id : "T12_C1", title: firstCh ? firstCh.title : "Bài giảng bổ sung", summary_theory: [], practical_models: [], lesson_details: [] };
                 base.practical_models = base.practical_models || [];
                 base.practical_models.unshift({
                     model_name: `Nguồn chuyên đề cập nhật: ${sourceName || 'Tài liệu bổ sung'}`,
@@ -11793,17 +12062,10 @@ function doPost(e) {
             }
         }
         if (dataObj && (Array.isArray(dataObj.summary_theory) || Array.isArray(dataObj.lesson_details))) {
-            const cid = String(dataObj.chapter_id || "").toLowerCase();
-            if (cid === "chuong-3" || (Array.isArray(dataObj.lesson_details) && dataObj.lesson_details.some(l => String(l.lesson_id || "").startsWith("T12_C3_")))) {
-                window.CURRENT_CHAPTER3_DATA = dataObj;
-                try { localStorage.setItem('CUSTOM_CHUONG_3_DATA', JSON.stringify(dataObj)); } catch (e) {}
-            } else if (cid === "chuong-2" || (Array.isArray(dataObj.lesson_details) && dataObj.lesson_details.some(l => String(l.lesson_id || "").startsWith("T12_C2_")))) {
-                window.CURRENT_CHAPTER2_DATA = dataObj;
-                try { localStorage.setItem('CUSTOM_CHUONG_2_DATA', JSON.stringify(dataObj)); } catch (e) {}
-            } else {
-                window.CURRENT_CHAPTER1_DATA = dataObj;
-                try { localStorage.setItem('CUSTOM_CHUONG_1_DATA', JSON.stringify(dataObj)); } catch (e) {}
-            }
+            const targetChId = resolveChapterIdFromLecturePayload(dataObj, selectedFolderGrade)
+                || (CURRICULUM_TREE[selectedFolderGrade]?.chapters?.[0]?.id || "T12_C1");
+            window.LECTURE_CHAPTER_STORE[targetChId] = dataObj;
+            try { localStorage.setItem('CUSTOM_LECTURE_' + targetChId, JSON.stringify(dataObj)); } catch (e) {}
             renderLecturesTreePanel(true);
             return true;
         }
@@ -11863,179 +12125,38 @@ function doPost(e) {
         }
     }
 
-    function exportCurrentChapter1JsonFile() {
-        const data = window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA;
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "chuong-1.json";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    function buildChapterOverviewHtml(data) {
+        if (!data) return '';
+        let html = `<div style="font-family:'Times New Roman',Times,serif; font-size:12pt; color:#0f172a; line-height:1.68; margin-top:10px;">`;
+        if (Array.isArray(data.summary_theory) && data.summary_theory.length > 0) {
+            html += `<h4 style="color:#1e3a8a; margin:8px 0;">I. Lý thuyết trọng tâm toàn chương</h4><ul style="padding-left:20px;">`;
+            data.summary_theory.forEach(item => {
+                const topicClean = formatLectureMathType(item.topic || '', false);
+                const contentClean = formatLectureMathType(item.content || '', true);
+                html += `<li style="margin-bottom:10px;"><strong>${topicClean}:</strong><div style="margin-top:4px;">${contentClean}</div></li>`;
+            });
+            html += `</ul>`;
+        }
+        if (Array.isArray(data.practical_models) && data.practical_models.length > 0) {
+            html += `<h4 style="color:#1e3a8a; margin:12px 0 6px;">II. Mô hình Toán thực tế & Công thức giải nhanh</h4>`;
+            data.practical_models.forEach(model => {
+                html += `<div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:10px; background:#fff;">
+                    <div style="font-weight:700; color:#0f172a; margin-bottom:6px;">${formatLectureMathType(model.model_name || '', false)}</div>
+                    <ul style="margin:0; padding-left:18px;">`;
+                (model.formulas || []).forEach(f => {
+                    html += `<li style="margin-bottom:5px;">${formatLectureMathType(f, true)}</li>`;
+                });
+                html += `</ul></div>`;
+            });
+        }
+        html += `</div>`;
+        return html;
     }
 
-    function buildChapter1OverviewHtml(data) {
-      if (!data) return '';
-      let html = `<div style="font-family:'Times New Roman',Times,serif; font-size:12pt; color:#0f172a; line-height:1.62; margin-top:10px;">`;
-      if (Array.isArray(data.summary_theory)) {
-        html += `<h4 style="color:#1e3a8a; margin:8px 0;">I. Lý thuyết trọng tâm toàn chương</h4><ul style="padding-left:20px;">`;
-        data.summary_theory.forEach(item => {
-          const topicClean = formatLectureMathType(item.topic || '');
-          const contentClean = formatLectureMathType(item.content || '').replace(/\n/g, '<br>');
-          html += `<li style="margin-bottom:8px;"><strong>${topicClean}:</strong><div style="margin-top:3px;">${contentClean}</div></li>`;
-        });
-        html += `</ul>`;
-      }
-      if (Array.isArray(data.practical_models)) {
-        html += `<h4 style="color:#1e3a8a; margin:10px 0 6px;">II. Mô hình Toán thực tế & Công thức tối ưu</h4>`;
-        data.practical_models.forEach(model => {
-          html += `<div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:10px; background:#fff;">
-            <div style="font-weight:700; color:#0f172a; margin-bottom:5px;">${formatLectureMathType(model.model_name || '')}</div>
-            <ul style="margin:0; padding-left:18px;">`;
-          (model.formulas || []).forEach(f => {
-            html += `<li style="margin-bottom:4px;">${formatLectureMathType(f)}</li>`;
-          });
-          html += `</ul></div>`;
-        });
-      }
-      html += `</div>`;
-      return html;
-    }
-
-    function renderChapter1LectureObject(data) {
-      if (!data) return;
-      window.CURRENT_CHAPTER1_DATA = data;
-
-      const overviewSlot = document.getElementById('ch1-overview-slot');
-      if (overviewSlot) {
-        overviewSlot.innerHTML = buildChapter1OverviewHtml(data);
-      }
-
-      if (Array.isArray(data.lesson_details)) {
-        data.lesson_details.forEach(ls => {
-          const slot = document.getElementById('ls-detail-' + ls.lesson_id);
-          if (slot) {
-            slot.innerHTML = buildLessonDetailInnerHtml(ls);
-          }
-        });
-      }
-
-      const oldBottom = document.getElementById('lecture-container');
-      if (oldBottom) oldBottom.remove();
-
-      if (typeof renderMath === 'function') {
-        renderMath();
-      }
-    }
-
-    function renderChapter2LectureObject(data) {
-      if (!data) return;
-      window.CURRENT_CHAPTER2_DATA = data;
-      const panelLec = document.getElementById('panel-lectures');
-      const hasFirstSlot = Array.isArray(data.lesson_details) && data.lesson_details[0]
-        ? Boolean(document.getElementById('ls-detail-' + data.lesson_details[0].lesson_id))
-        : true;
-      if (panelLec && !panelLec.classList.contains('hidden') && String(selectedFolderGrade) === "12" && !hasFirstSlot) {
-        renderLecturesTreePanel(true);
-        return;
-      }
-      const ov2 = document.getElementById('ch2-overview-slot');
-      if (ov2) ov2.innerHTML = buildChapter1OverviewHtml(data);
-      if (Array.isArray(data.lesson_details)) {
-        data.lesson_details.forEach(ls => {
-          const slot = document.getElementById('ls-detail-' + ls.lesson_id);
-          if (slot) slot.innerHTML = buildLessonDetailInnerHtml(ls);
-        });
-      }
-      if (typeof renderMath === 'function') renderMath();
-    }
-
-    async function loadChapter1() {
-      renderChapter1LectureObject(window.CURRENT_CHAPTER1_DATA || FALLBACK_CHUONG_1_DATA);
-      if (window.CURRENT_CHAPTER2_DATA) renderChapter2LectureObject(window.CURRENT_CHAPTER2_DATA);
-      const ch1Candidates = [
-        './data/lectures/chuong-1.json',
-        './data/lectures/data_lectures_chuong-1.json',
-        './data_lectures_chuong-1.json',
-        './chuong-1.json'
-      ];
-      for (const path1 of ch1Candidates) {
-        try {
-          const response = await fetch(path1 + '?v=' + Date.now(), { cache: 'no-store' });
-          if (response.ok) {
-            const data = await response.json();
-            if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details))) {
-              renderChapter1LectureObject(data);
-              break;
-            }
-          }
-        } catch (_) {}
-      }
-      const ch2Candidates = [
-        './data/lectures/chuong-2.json',
-        './data/lectures/data_lectures_chuong-2.json',
-        './data_lectures_chuong-2.json',
-        './chuong-2.json'
-      ];
-      for (const path of ch2Candidates) {
-        try {
-          const resp2 = await fetch(path + '?v=' + Date.now(), { cache: 'no-store' });
-          if (resp2.ok) {
-            const data2 = await resp2.json();
-            if (data2 && (Array.isArray(data2.summary_theory) || Array.isArray(data2.lesson_details))) {
-              renderChapter2LectureObject(data2);
-              break;
-            }
-          }
-        } catch (_) {}
-      }
-      renderChapter3LectureObject(window.CURRENT_CHAPTER3_DATA || FALLBACK_CHUONG_3_DATA);
-      const ch3Candidates = [
-        './data/lectures/chuong-3.json',
-        './data/lectures/data_lectures_chuong-3.json',
-        './data_lectures_chuong-3.json',
-        './chuong-3.json'
-      ];
-      for (const path3 of ch3Candidates) {
-        try {
-          const resp3 = await fetch(path3 + '?v=' + Date.now(), { cache: 'no-store' });
-          if (resp3.ok) {
-            const data3 = await resp3.json();
-            if (data3 && (Array.isArray(data3.summary_theory) || Array.isArray(data3.lesson_details))) {
-              renderChapter3LectureObject(data3);
-              break;
-            }
-          }
-        } catch (_) {}
-      }
-    }
-
-    function renderChapter3LectureObject(data) {
-      if (!data) return;
-      window.CURRENT_CHAPTER3_DATA = data;
-      const panelLec = document.getElementById('panel-lectures');
-      const hasFirstSlot = Array.isArray(data.lesson_details) && data.lesson_details[0]
-        ? Boolean(document.getElementById('ls-detail-' + data.lesson_details[0].lesson_id))
-        : true;
-      if (panelLec && !panelLec.classList.contains('hidden') && String(selectedFolderGrade) === "12" && !hasFirstSlot) {
-        renderLecturesTreePanel(true);
-        return;
-      }
-      const ov3 = document.getElementById('ch3-overview-slot');
-      if (ov3) ov3.innerHTML = buildChapter1OverviewHtml(data);
-      if (Array.isArray(data.lesson_details)) {
-        data.lesson_details.forEach(ls => {
-          const slot = document.getElementById('ls-detail-' + ls.lesson_id);
-          if (slot) slot.innerHTML = buildLessonDetailInnerHtml(ls);
-        });
-      }
-      if (typeof renderMath === 'function') renderMath();
-    }
-
-    // Tự động gọi hàm tải bài giảng khi trang web sẵn sàng
-    document.addEventListener('DOMContentLoaded', loadChapter1);
+    // Tự động nạp trước bài giảng Toán 12 nhẹ nhàng ngay khi mở trang
+    document.addEventListener('DOMContentLoaded', function() {
+        loadLecturesForGrade("12", false);
+    });
 </script>
 </body>
 </html>
