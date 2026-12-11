@@ -396,17 +396,36 @@
         }
         .mt-int-wrap {
             display: inline-flex;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             vertical-align: middle;
-            margin: 0 2px;
-            line-height: 1;
+            margin: 0 3px 0 2px;
+            line-height: 0.92;
         }
         .mt-int-sym {
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 1.5em;
+            font-size: 1.48em;
             font-style: normal !important;
             font-weight: normal !important;
-            line-height: 1;
+            line-height: 0.88;
+            display: block;
+        }
+        .mt-int-top, .mt-int-bot {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-size: 7.8pt !important;
+            line-height: 1.04;
+            text-align: center;
+            display: block;
+            white-space: nowrap;
+        }
+        .mt-int-top {
+            margin-bottom: -1px;
+            padding-left: 3px;
+        }
+        .mt-int-bot {
+            margin-top: -1px;
+            padding-right: 2px;
         }
         .mt-int-lim {
             display: inline-flex;
@@ -1678,6 +1697,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
+<script src="du-lieu/ve-hinh-chuan.js"></script>
 <script>
     // [Giai đoạn 1] STUDENT_ROSTER đã tách sang file du-lieu/danh-sach-hoc-sinh.js
     // [Giai đoạn 1] CURRICULUM_TREE đã tách sang file du-lieu/chuong-trinh-toan.js
@@ -4851,25 +4871,92 @@ function downloadEmbeddedWordTemplate() {
             s = s.replace(rgx, rep);
         });
 
-        // Tổng xích ma có cận trên/dưới
-        s = s.replace(/∑\s*_\s*\{([^{}]+)\}\s*\^\s*\{([^{}]+)\}/g, function(_, subV, supV) {
-            return `<span class="mt-op-under"><span class="mt-op-main">∑</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subV.trim())} → ${formatMathTypeInlineTokens(supV.trim())}</span></span>`;
-        });
-        s = s.replace(/∑\s*_\s*\{([^{}]+)\}\s*\^\s*([A-Za-z0-9]+)/g, function(_, subV, supV) {
-            return `<span class="mt-op-under"><span class="mt-op-main">∑</span><span class="mt-op-sub">${formatMathTypeInlineTokens(subV.trim())} → ${formatMathTypeInlineTokens(supV.trim())}</span></span>`;
-        });
+        // Bộ phân tích cận trên/dưới đếm ngoặc nhọn cân bằng (xử lý 100% ngoặc lồng như ∫_{x_k}^{x_{k+1}}, ∫_0^{\frac{\pi}{2}}, ∑_{k=1}^{n})
+        function formatLimitExprInline(rawLim) {
+            let t = String(rawLim || "").trim();
+            t = t.replace(/\\{1,2}[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2");
+            t = t.replace(/\s*_\s*\{([^{}]+)\}/g, (_, g1) => `<sub class="mt-sub">${g1.trim()}</sub>`);
+            t = t.replace(/\s*_\s*([0-9A-Za-z])/g, (_, d) => subMap[d] ? subMap[d] : `<sub class="mt-sub">${d}</sub>`);
+            t = t.replace(/\s*\^\s*\{([^{}]+)\}/g, (_, g1) => `<sup class="mt-sup">${g1.trim()}</sup>`);
+            t = t.replace(/\s*\^\s*([0-9A-Za-z+-])/g, (_, d) => supMap[d] ? supMap[d] : `<sup class="mt-sup">${d}</sup>`);
+            return formatMathTypeInlineTokens(t);
+        }
 
-        // Tích phân xác định ∫ có cận trên/dưới (hỗ trợ đủ cả ∫_a^b, ∫_{a}^{b}, ∫_a^{b}, ∫_{a}^b)
-        const renderIntWithLim = (aVal, bVal) => `<span class="mt-int-wrap"><span class="mt-int-sym">∫</span><span class="mt-int-lim"><span>${formatMathTypeInlineTokens(String(bVal).trim())}</span><span>${formatMathTypeInlineTokens(String(aVal).trim())}</span></span></span>`;
-        s = s.replace(/∫\s*_\s*\{([^{}]+)\}\s*\^\s*\{([^{}]+)\}/g, (_, aV, bV) => renderIntWithLim(aV, bV));
-        s = s.replace(/∫\s*_\s*\{([^{}]+)\}\s*\^\s*([A-Za-z0-9π∞+-]+)/g, (_, aV, bV) => renderIntWithLim(aV, bV));
-        s = s.replace(/∫\s*_\s*([A-Za-z0-9π∞+-])\s*\^\s*\{([^{}]+)\}/g, (_, aV, bV) => renderIntWithLim(aV, bV));
-        s = s.replace(/∫\s*_\s*([A-Za-z0-9π∞+-])\s*\^\s*([A-Za-z0-9π∞+-])/g, (_, aV, bV) => renderIntWithLim(aV, bV));
+        function readBalancedMathArg(str, startPos) {
+            let p = startPos;
+            while (p < str.length && /\s/.test(str[p])) p++;
+            if (p >= str.length) return null;
+            if (str[p] === "{") {
+                let depth = 0, j = p;
+                while (j < str.length) {
+                    if (str[j] === "{") depth++;
+                    else if (str[j] === "}") {
+                        depth--;
+                        if (depth === 0) return { val: str.slice(p + 1, j), nextPos: j + 1 };
+                    }
+                    j++;
+                }
+                return null;
+            }
+            // Hỗ trợ cận không ngoặc dạng -∞, +∞, π, 0, a, b, x_k
+            const mTok = str.slice(p).match(/^([+-]?(?:\d+(?:[.,]\d+)?|[A-Za-zπ∞])(?:_(?:\{[^{}]+\}|[0-9A-Za-z]))?)/);
+            if (mTok) return { val: mTok[1], nextPos: p + mTok[1].length };
+            return null;
+        }
+
+        function replaceOperatorWithLimits(str, opChar, renderTwoFn, renderSubOnlyFn) {
+            let out = "";
+            let i = 0;
+            while (i < str.length) {
+                const idx = str.indexOf(opChar, i);
+                if (idx === -1) { out += str.slice(i); break; }
+                out += str.slice(i, idx);
+                let cur = idx + opChar.length;
+                let subVal = null, supVal = null;
+                for (let step = 0; step < 2; step++) {
+                    let ws = cur;
+                    while (ws < str.length && /\s/.test(str[ws])) ws++;
+                    if (str[ws] === "_" && subVal === null) {
+                        const arg = readBalancedMathArg(str, ws + 1);
+                        if (arg) { subVal = arg.val; cur = arg.nextPos; continue; }
+                    } else if (str[ws] === "^" && supVal === null) {
+                        const arg = readBalancedMathArg(str, ws + 1);
+                        if (arg) { supVal = arg.val; cur = arg.nextPos; continue; }
+                    }
+                    break;
+                }
+                if (subVal !== null && supVal !== null) {
+                    out += renderTwoFn(subVal, supVal);
+                    i = cur;
+                } else if (subVal !== null && typeof renderSubOnlyFn === "function") {
+                    out += renderSubOnlyFn(subVal);
+                    i = cur;
+                } else {
+                    out += opChar;
+                    i = idx + opChar.length;
+                }
+            }
+            return out;
+        }
+
+        // Tổng xích ma ∑ có cận trên/dưới hoặc chỉ cận dưới (như ∑_k)
+        s = replaceOperatorWithLimits(
+            s, "∑",
+            (subV, supV) => `<span class="mt-int-wrap"><span class="mt-int-top">${formatLimitExprInline(supV)}</span><span class="mt-int-sym" style="font-size:1.35em;">∑</span><span class="mt-int-bot">${formatLimitExprInline(subV)}</span></span>`,
+            (subV) => `<span class="mt-op-under"><span class="mt-op-main">∑</span><span class="mt-op-sub">${formatLimitExprInline(subV)}</span></span>`
+        );
+
+        // Tích phân xác định ∫ chuẩn SGK: cận trên ở đỉnh ∫, cận dưới ở đáy ∫
+        s = replaceOperatorWithLimits(
+            s, "∫",
+            (aV, bV) => `<span class="mt-int-wrap"><span class="mt-int-top">${formatLimitExprInline(bV)}</span><span class="mt-int-sym">∫</span><span class="mt-int-bot">${formatLimitExprInline(aV)}</span></span>`
+        );
 
         // Gạch đứng thế cận Newton-Leibniz F(x)|_a^b hoặc |_{a}^{b}
-        const renderEvalBar = (aVal, bVal) => `<span class="mt-eval-wrap"><span class="mt-eval-bar"></span><span class="mt-int-lim"><span>${formatMathTypeInlineTokens(String(bVal).trim())}</span><span>${formatMathTypeInlineTokens(String(aVal).trim())}</span></span></span>`;
-        s = s.replace(/\|\s*_\s*\{([^{}]+)\}\s*\^\s*\{([^{}]+)\}/g, (_, aV, bV) => renderEvalBar(aV, bV));
-        s = s.replace(/\|\s*_\s*([A-Za-z0-9π∞+-])\s*\^\s*([A-Za-z0-9π∞+-])/g, (_, aV, bV) => renderEvalBar(aV, bV));
+        s = replaceOperatorWithLimits(
+            s, "|",
+            (aV, bV) => `<span class="mt-eval-wrap"><span class="mt-eval-bar"></span><span class="mt-int-lim"><span>${formatLimitExprInline(bV)}</span><span>${formatLimitExprInline(aV)}</span></span></span>`
+        );
 
         s = s.replace(/\\{1,2}widehat\s*\{([^{}]+)\}/g, function(_, inner) {
             return `<span class="mt-sym">∠</span><span class="mt-var">${inner.trim()}</span>`;
@@ -8512,10 +8599,14 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
             });
             h += `</div>`;
         }
-        if (lsDetail.svg_code) {
+        const deterministicSvg = (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.render === "function")
+            ? window.MATH_SVG_ENGINE.render(lsDetail)
+            : "";
+        const finalSvgHtml = deterministicSvg || lsDetail.svg_code || "";
+        if (finalSvgHtml) {
             h += `<div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
                 <div style="font-size:11pt; font-weight:700; color:#334155; margin-bottom:6px; text-align:center;">${formatLectureMathType(lsDetail.svg_title || '', false)}</div>
-                <div>${lsDetail.svg_code}</div>
+                <div>${finalSvgHtml}</div>
             </div>`;
         }
         h += `</div>`;
@@ -12269,7 +12360,14 @@ function doPost(e) {
     async function loadLecturesForGrade(grade, forceReload) {
         const g = String(grade || selectedFolderGrade || "12");
         if (!CURRICULUM_TREE[g]) return;
-        restoreLocalCachedLecturesForGrade(g);
+        if (forceReload) {
+            (CURRICULUM_TREE[g].chapters || []).forEach(ch => {
+                try { localStorage.removeItem('CUSTOM_LECTURE_' + ch.id); } catch (_) {}
+                delete window.LECTURE_CHAPTER_STORE[ch.id];
+            });
+        } else {
+            restoreLocalCachedLecturesForGrade(g);
+        }
         if (!forceReload && window._loadedLectureGrades[g]) return;
         window._loadedLectureGrades[g] = true;
 
@@ -12436,18 +12534,19 @@ function doPost(e) {
             const lsIssues = [];
             const thArr = Array.isArray(detail.theory) ? detail.theory : [];
             const fmArr = Array.isArray(detail.formulas) ? detail.formulas : [];
-            const svgStr = String(detail.svg_code || "").trim();
+            const engineHasSvg = Boolean(window.MATH_SVG_ENGINE && window.MATH_SVG_ENGINE.hasPreset(detail));
+            const svgStr = engineHasSvg ? window.MATH_SVG_ENGINE.render(detail) : String(detail.svg_code || "").trim();
             const fullText = [thArr.join(" "), fmArr.join(" "), String(detail.svg_title || "")].join(" ");
 
             if (thArr.length === 0) lsIssues.push("thiếu Lý thuyết trọng tâm");
             if (fmArr.length < 2) lsIssues.push("thiếu Công thức & Phương pháp giải (< 2 mục)");
-            if (!svgStr || !svgStr.startsWith("<svg") || !svgStr.endsWith("</svg>")) {
+            if (!engineHasSvg && (!svgStr || !svgStr.startsWith("<svg") || !svgStr.endsWith("</svg>"))) {
                 lsIssues.push("thiếu hình minh họa Vector SVG");
             }
             if (String(grade) === "12" && /trùng phương|ax\^4\s*\+\s*bx\^2/i.test(fullText)) {
                 lsIssues.push("có nhắc hàm trùng phương (không thuộc SGK GDPT 2018)");
             }
-            if (/\\int[\s\S]{0,60},\s*(?:\\mathrm\{d\}|d)[a-z]/i.test(fullText)) {
+            if (/\\int[\s\S]{0,60}[^\\],\s*(?:\\mathrm\{d\}|d)[a-z]/i.test(fullText)) {
                 lsIssues.push("có dấu phẩy thừa trước dx");
             }
 
@@ -12549,7 +12648,7 @@ function doPost(e) {
         const stdChapterId = String(grade) === "12" ? `chuong-${num}` : ch.id;
 
         const cleanStr = (str) => String(str || "")
-            .replace(/\\int([^$]{0,60}),\s*(?:\\mathrm\{d\}|d)([a-zA-Z])/g, "\\int$1\\,\\mathrm{d}$2")
+            .replace(/\\int([^$]{0,60}[^\\]),\s*(?:\\mathrm\{d\}|d)([a-zA-Z])/g, "\\int$1\\,\\mathrm{d}$2")
             .replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2")
             .trim();
 
@@ -12587,17 +12686,26 @@ function doPost(e) {
                 found = findLessonDetailInChapterData(ls, existingData);
             }
             if (found) {
-                let svgRaw = String(found.svg_code || "").trim();
-                const svgMatch = svgRaw.match(/<svg[\s\S]*?<\/svg>/i);
-                svgRaw = svgMatch ? svgMatch[0] : "";
-                obj.lesson_details.push({
+                const hasDetPreset = Boolean(window.MATH_SVG_ENGINE && window.MATH_SVG_ENGINE.hasPreset(ls.id));
+                let svgRaw = "";
+                if (!hasDetPreset) {
+                    const tmp = String(found.svg_code || "").trim();
+                    const svgMatch = tmp.match(/<svg[\s\S]*?<\/svg>/i);
+                    svgRaw = svgMatch ? svgMatch[0] : "";
+                }
+                const entry = {
                     lesson_id: ls.id,
                     lesson_title: ls.title,
                     theory: Array.isArray(found.theory) ? found.theory.map(cleanStr).filter(Boolean) : [],
                     formulas: Array.isArray(found.formulas) ? found.formulas.map(cleanStr).filter(Boolean) : [],
-                    svg_title: cleanStr(found.svg_title || `Hình minh họa: ${ls.title}`),
-                    svg_code: svgRaw
-                });
+                    svg_title: cleanStr(found.svg_title || `Hình minh họa: ${ls.title}`)
+                };
+                if (hasDetPreset) {
+                    entry.svg_preset = ls.id;
+                } else {
+                    entry.svg_code = svgRaw;
+                }
+                obj.lesson_details.push(entry);
             }
         });
         return obj;
@@ -12725,14 +12833,15 @@ QUY ĐỊNH ĐẦU RA JSON (BẮT BUỘC TRẢ VỀ ĐÚNG 1 OBJECT JSON DUY NH�
       "theory": ["Đoạn lý thuyết 1 (tách bước (1), (2), (3) bằng \\n)", "Đoạn lý thuyết 2"],
       "formulas": ["Công thức / phương pháp 1", "Công thức / phương pháp 2"],
       "svg_title": "Hình minh họa ...",
-      "svg_code": "<svg viewBox='0 0 480 220' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'>...</svg>"
+      "svg_preset": "MÃ_BÀI_CHÍNH_XÁC"
     }
   ]
 }
-LƯU Ý CỰC KỲ QUAN TRỌNG:
-- Bên trong chuỗi svg_code CHỈ dùng dấu nháy đơn (') cho thuộc tính SVG (không dùng \" làm vỡ JSON).
-- Mọi dấu gạch chéo ngược LaTeX trong JSON viết 2 dấu (ví dụ \\\\frac{a}{b}, \\\\sqrt{x}, \\\\int_a^b f(x)\\\\,\\\\mathrm{d}x). TUYỆT ĐỐI KHÔNG viết dấu phẩy giữa f(x) và dx.
-- Mỗi bài PHẢI có đủ ít nhất 2 ý lý thuyết (hoặc quy trình nhiều bước rõ ràng), 2–4 công thức/phương pháp giải và 1 hình vẽ Vector SVG đúng toán học, đẹp, không bị cắt chữ.`;
+LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
+- ĐỐI VỚI TOÁN 12: Động cơ ve-hinh-chuan.js đã dựng sẵn 100% hình vẽ toán học chuẩn SGK cho mọi bài — chỉ cần xuất "svg_preset": "MÃ_BÀI_CHÍNH_XÁC", TUYỆT ĐỐI KHÔNG tự chế tọa độ <svg> làm sai quy tắc hình học!
+- Chỉ xuất "svg_code" (dùng nháy đơn ') cho các bài Toán 10/11 chưa có preset trong động cơ vẽ hình.
+- Mọi dấu gạch chéo ngược LaTeX trong JSON viết 2 dấu (ví dụ \\\\frac{a}{b}, \\\\sqrt{x}, \\\\int_{a}^{b} f(x)\\\\,\\\\mathrm{d}x). TUYỆT ĐỐI KHÔNG viết dấu phẩy giữa f(x) và dx.
+- Mỗi bài PHẢI đủ 100% kiến thức trọng tâm SGK (tuyệt đối không tự ý cắt gọt bất kỳ dạng bài/họ hàm nào), tách rõ các bước (1), (2), (3) và Bước 1, Bước 2, Bước 3 trên các dòng riêng.`;
 
         if (!silentMode) {
             updateLectureCouncilProgress(22, `⏳ Vòng 1/2: Hội đồng AI đang rà soát & bổ sung ${ch.title}...`, "Đang đối chiếu SGK GDPT 2018 – KNTT và dựng hình vẽ Vector SVG.");
