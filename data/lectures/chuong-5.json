@@ -1,46 +1,45 @@
 {
   "chapter_id": "chuong-5",
-  "title": "Chương 5: Phương pháp tọa độ trong không gian",
-  "summary": "Phương trình mặt phẳng, phương trình đường thẳng, công thức tính góc trong không gian và phương trình mặt cầu trong hệ trục Oxyz.",
+  "title": "Chương 5: Phương trình mặt phẳng, đường thẳng, mặt cầu",
+  "summary": "Đầy đủ kiến thức SGK GDPT 2018 – KNTT: phương trình mặt phẳng & khoảng cách, phương trình đường thẳng (tham số – chính tắc) & vị trí tương đối, 3 công thức tính góc và phương trình mặt cầu.",
   "summary_theory": [
     {
-      "topic": "1. Phương trình mặt phẳng trong không gian $Oxyz$",
-      "content": "- **Phương trình tổng quát:** $Ax + By + Cz + D = 0$ (với $A^2 + B^2 + C^2 > 0$) có một vectơ pháp tuyến $\\overrightarrow{n} = (A; B; C)$.\n- **Mặt phẳng đi qua $M_0(x_0; y_0; z_0)$ có VTPT $\\overrightarrow{n} = (A; B; C)$:** $A(x - x_0) + B(y - y_0) + C(z - z_0) = 0$.\n- **Khoảng cách từ điểm $M(x_0; y_0; z_0)$ đến mặt phẳng $(P)$:** $d(M, (P)) = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$."
+      "topic": "1. Phương trình mặt phẳng trong không gian Oxyz",
+      "content": "- Phương trình tổng quát: $Ax + By + Cz + D = 0$ ($A^2 + B^2 + C^2 > 0$) có vectơ pháp tuyến (VTPT) $\\overrightarrow{n} = (A; B; C)$.\n- Mặt phẳng đi qua $M_0(x_0; y_0; z_0)$ nhận $\\overrightarrow{n} = (A; B; C)$ làm VTPT: $A(x - x_0) + B(y - y_0) + C(z - z_0) = 0$.\n- Phương trình theo đoạn chắn đi qua $A(a;0;0), B(0;b;0), C(0;0;c)$ ($abc \\ne 0$): $\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1$."
     },
     {
-      "topic": "2. Phương trình đường thẳng trong không gian $Oxyz$",
-      "content": "Đường thẳng $\\Delta$ đi qua $M_0(x_0; y_0; z_0)$ và có vectơ chỉ phương $\\overrightarrow{u} = (a; b; c) \\ne \\overrightarrow{0}$:\n- **Phương trình tham số:** $\\begin{cases} x = x_0 + a t \\\\ y = y_0 + b t \\\\ z = z_0 + c t \\end{cases}$ ($t \\in \\mathbb{R}$).\n- **Phương trình chính tắc** (khi $abc \\ne 0$): $\\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$."
+      "topic": "2. Phương trình đường thẳng trong không gian Oxyz",
+      "content": "Đường thẳng $\\Delta$ đi qua $M_0(x_0; y_0; z_0)$ và có vectơ chỉ phương (VTCP) $\\overrightarrow{u} = (a; b; c) \\ne \\overrightarrow{0}$:\n- **Phương trình tham số:** $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$ ($t \\in \\mathbb{R}$).\n- **Phương trình chính tắc** (khi $abc \\ne 0$): $\\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$."
     },
     {
       "topic": "3. Công thức tính góc trong không gian",
-      "content": "- **Góc giữa hai đường thẳng $\\Delta_1, \\Delta_2$** (VTCP $\\overrightarrow{u_1}, \\overrightarrow{u_2}$): $\\cos(\\Delta_1, \\Delta_2) = \\frac{|\\overrightarrow{u_1} \\cdot \\overrightarrow{u_2}|}{|\\overrightarrow{u_1}| \\cdot |\\overrightarrow{u_2}|}$.\n- **Góc giữa đường thẳng $\\Delta$ và mặt phẳng $(P)$** (VTCP $\\overrightarrow{u}$, VTPT $\\overrightarrow{n}$): $\\sin(\\Delta, (P)) = \\frac{|\\overrightarrow{u} \\cdot \\overrightarrow{n}|}{|\\overrightarrow{u}| \\cdot |\\overrightarrow{n}|}$.\n- **Góc giữa hai mặt phẳng $(P), (Q)$** (VTPT $\\overrightarrow{n_1}, \\overrightarrow{n_2}$): $\\cos((P), (Q)) = \\frac{|\\overrightarrow{n_1} \\cdot \\overrightarrow{n_2}|}{|\\overrightarrow{n_1}| \\cdot |\\overrightarrow{n_2}|}$."
+      "content": "Mọi góc hình học đều thuộc $[0^\\circ; 90^\\circ]$ nên luôn lấy **giá trị tuyệt đối** ở tử số:\n(1) Hai đường thẳng: $\\cos(d_1, d_2) = \\frac{|\\overrightarrow{u_1} \\cdot \\overrightarrow{u_2}|}{|\\overrightarrow{u_1}|\\cdot|\\overrightarrow{u_2}|}$.\n(2) Đường thẳng và mặt phẳng (dùng **sin**): $\\sin(d, (P)) = \\frac{|\\overrightarrow{u} \\cdot \\overrightarrow{n}|}{|\\overrightarrow{u}|\\cdot|\\overrightarrow{n}|}$.\n(3) Hai mặt phẳng: $\\cos((P), (Q)) = \\frac{|\\overrightarrow{n_1} \\cdot \\overrightarrow{n_2}|}{|\\overrightarrow{n_1}|\\cdot|\\overrightarrow{n_2}|}$."
     },
     {
-      "topic": "4. Phương trình mặt cầu trong không gian $Oxyz$",
-      "content": "- **Dạng chính tắc:** Tâm $I(a; b; c)$, bán kính $R$: $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$.\n- **Dạng khai triển:** $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ (điều kiện là mặt cầu: $a^2 + b^2 + c^2 - d > 0$), khi đó bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$."
+      "topic": "4. Phương trình mặt cầu và vị trí tương đối",
+      "content": "- Mặt cầu $(S)$ tâm $I(a; b; c)$, bán kính $R$: $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$.\n- Dạng khai triển: $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ (điều kiện $a^2 + b^2 + c^2 - d > 0$, bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$).\n- Mặt phẳng $(P)$ cắt mặt cầu $(S)$ khi $h = d(I, (P)) < R$ theo đường tròn bán kính $r = \\sqrt{R^2 - h^2}$."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Chủ đề 1: Mái nhà, mặt nghiêng & khoảng cách an toàn trong xây dựng",
+      "model_name": "Chủ đề 1: Trạm phát sóng / Radar / Vùng phủ sóng mặt cầu trong Oxyz",
       "formulas": [
-        "Gắn hệ trục $Oxyz$ với mặt đất là mặt phẳng $(Oxy): z = 0$.",
-        "Xác định tọa độ 3 điểm không thẳng hàng $A, B, C$ thuộc mái nhà/mặt dốc, tính VTPT $\\overrightarrow{n} = [\\overrightarrow{AB}, \\overrightarrow{AC}]$ để viết phương trình mặt phẳng.",
-        "Độ dốc mái nhà là góc giữa mặt phẳng mái và mặt phẳng $(Oxy)$ có $\\overrightarrow{k} = (0; 0; 1)$."
+        "Vùng phủ sóng của trạm đặt tại $I(a; b; c)$ bán kính $R$ là hình cầu $(x - a)^2 + (y - b)^2 + (z - c)^2 \\le R^2$.",
+        "Thời gian thiết bị bay (flycam/máy bay) nằm trong vùng phủ sóng: tìm 2 giao điểm $A, B$ của đường thẳng quỹ đạo với mặt cầu, tính đoạn $AB = 2\\sqrt{R^2 - d^2}$ rồi chia cho vận tốc $v$."
       ]
     },
     {
-      "model_name": "Chủ đề 2: Quỹ đạo bay thẳng của Flycam / Máy bay & Tia sáng",
+      "model_name": "Chủ đề 2: Chiều cao công trình, độ dốc mái nhà, đường ống nước",
       "formulas": [
-        "Vật chuyển động thẳng đều từ $A$ đến $B$ trong thời gian $T$: vectơ vận tốc $\\overrightarrow{v} = \\frac{1}{T}\\overrightarrow{AB}$, vị trí tại thời điểm $t$ là $M(t) = A + t\\overrightarrow{v}$.",
-        "Tìm điểm hạ cánh hoặc điểm đâm xuyên mái/tường: giải hệ giao điểm giữa phương trình tham số đường bay $\\Delta$ và phương trình mặt phẳng $(P)$."
+        "Độ dốc mái nhà là góc giữa mặt phẳng mái $(P)$ và mặt phẳng ngang $(Oxy)$: $\\cos\\varphi = \\frac{|C|}{\\sqrt{A^2 + B^2 + C^2}}$.",
+        "Độ dài ngắn nhất nối điểm $M$ tới tường/mặt sàn $(P)$ là khoảng cách $d(M, (P))$; chân vuông góc $H$ là hình chiếu của $M$ lên $(P)$."
       ]
     },
     {
-      "model_name": "Chủ đề 3: Vùng phủ sóng Radar, Trạm phát 5G & Bồn cầu",
+      "model_name": "Chủ đề 3: Giao điểm đường bay, tầm nhìn và va chạm trong không gian",
       "formulas": [
-        "Trạm radar đặt tại $I(a; b; c)$ có tầm quét $R$: vùng phủ sóng là khối cầu $(x - a)^2 + (y - b)^2 + (z - c)^2 \\le R^2$.",
-        "Kiểm tra thiết bị bay $M(t)$ đi vào vùng phủ sóng: thay tọa độ tham số của $M(t)$ vào phương trình mặt cầu $(S)$ để tìm thời điểm vào $t_1$ và ra $t_2$."
+        "Hai vật chuyển động theo $d_1(t)$ và $d_2(t)$ gặp nhau khi hệ tọa độ $(x_1(t), y_1(t), z_1(t)) = (x_2(t), y_2(t), z_2(t))$ có nghiệm $t \\ge 0$.",
+        "Khoảng cách ngắn nhất giữa hai đường bay chéo nhau: $d(d_1, d_2) = \\frac{|[\\overrightarrow{u_1}, \\overrightarrow{u_2}] \\cdot \\overrightarrow{M_1M_2}|}{|[\\overrightarrow{u_1}, \\overrightarrow{u_2}]|}$."
       ]
     }
   ],
@@ -49,77 +48,77 @@
       "lesson_id": "T12_C5_B14",
       "lesson_title": "Bài 14. Phương trình mặt phẳng",
       "theory": [
-        "**Cách tìm vectơ pháp tuyến (VTPT) $\\overrightarrow{n}$ của mặt phẳng $(P)$:**\n(1) Nếu biết trực tiếp đường thẳng vuông góc với $(P)$ thì lấy VTCP của đường thẳng đó làm $\\overrightarrow{n}$.\n(2) Nếu biết cặp vectơ không cùng phương $\\overrightarrow{a}, \\overrightarrow{b}$ có giá song song hoặc nằm trong $(P)$ thì lấy tích có hướng $\\overrightarrow{n} = [\\overrightarrow{a}, \\overrightarrow{b}]$.",
-        "**Phương trình mặt phẳng theo đoạn chắn:** Mặt phẳng đi qua $A(a; 0; 0)$, $B(0; b; 0)$, $C(0; 0; c)$ ($abc \\ne 0$) có phương trình $\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1$."
+        "**1. Vectơ pháp tuyến và Phương trình tổng quát:**\n(1) Nếu $\\overrightarrow{a}, \\overrightarrow{b}$ là cặp vectơ chỉ phương (không cùng phương) của $(P)$ thì VTPT là $\\overrightarrow{n} = [\\overrightarrow{a}, \\overrightarrow{b}]$.\n(2) Phương trình $(P)$ qua $M_0(x_0; y_0; z_0)$ có VTPT $\\overrightarrow{n} = (A; B; C)$: $A(x - x_0) + B(y - y_0) + C(z - z_0) = 0$.",
+        "**2. Vị trí tương đối hai mặt phẳng $(P_1), (P_2)$ và Khoảng cách:**\n(1) $(P_1) \\parallel (P_2) \\Leftrightarrow \\overrightarrow{n_1} = k\\overrightarrow{n_2}$ và $D_1 \\ne k D_2$; trùng nhau nếu $D_1 = k D_2$.\n(2) $(P_1) \\perp (P_2) \\Leftrightarrow \\overrightarrow{n_1} \\cdot \\overrightarrow{n_2} = A_1A_2 + B_1B_2 + C_1C_2 = 0$."
       ],
       "formulas": [
-        "Tích có hướng của $\\overrightarrow{a} = (a_1; a_2; a_3)$ và $\\overrightarrow{b} = (b_1; b_2; b_3)$: $[\\overrightarrow{a}, \\overrightarrow{b}] = (a_2b_3 - a_3b_2;\\; a_3b_1 - a_1b_3;\\; a_1b_2 - a_2b_1)$.",
-        "Hai mặt phẳng $(P) \\parallel (Q) \\Leftrightarrow \\frac{A_1}{A_2} = \\frac{B_1}{B_2} = \\frac{C_1}{C_2} \\ne \\frac{D_1}{D_2}$; $(P) \\perp (Q) \\Leftrightarrow A_1A_2 + B_1B_2 + C_1C_2 = 0$.",
-        "Khoảng cách từ $M(x_0; y_0; z_0)$ đến $(P): Ax + By + Cz + D = 0$: $d(M, (P)) = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$.",
-        "Khoảng cách giữa hai mặt phẳng song song $Ax + By + Cz + D_1 = 0$ và $Ax + By + Cz + D_2 = 0$: $d = \\frac{|D_1 - D_2|}{\\sqrt{A^2 + B^2 + C^2}}$."
+        "Khoảng cách từ điểm $M(x_0; y_0; z_0)$ đến $(P): Ax + By + Cz + D = 0$: $d(M, (P)) = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$.",
+        "Khoảng cách giữa hai mặt phẳng song song $Ax + By + Cz + D_1 = 0$ và $Ax + By + Cz + D_2 = 0$: $d = \\frac{|D_1 - D_2|}{\\sqrt{A^2 + B^2 + C^2}}$.",
+        "Phương trình mặt phẳng theo đoạn chắn qua $A(a;0;0), B(0;b;0), C(0;0;c)$ ($abc \\ne 0$): $\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1$.",
+        "Các mặt phẳng tọa độ: $(Oxy): z = 0$; $(Oyz): x = 0$; $(Oxz): y = 0$."
       ],
-      "svg_title": "Hình minh họa Bài 14: Mặt phẳng $(P)$, vectơ pháp tuyến $\\overrightarrow{n}$ và khoảng cách $d(M, (P))$",
-      "svg_code": "<svg viewBox='0 0 480 220' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC5B14' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker><marker id='mtArrC5B14Red' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><polygon points='64,176 340,176 422,114 146,114' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2'/><text x='92' y='166' font-size='15' font-style='italic' font-weight='bold' fill='#1e3a8a'>(P)</text><circle cx='182' cy='144' r='3.8' fill='#0f172a'/><line x1='182' y1='144' x2='182' y2='52' stroke='#dc2626' stroke-width='2.6' marker-end='url(#mtArrC5B14Red)'/><polyline points='182,130 196,130 196,144' fill='none' stroke='#334155' stroke-width='1.3'/><text x='194' y='66' font-size='16' font-weight='bold' font-style='italic' fill='#dc2626'>n⃗ = (A; B; C)</text><text x='164' y='162' font-size='14' font-style='italic' fill='#0f172a'>M<tspan dy='3' font-size='10'>0</tspan></text><circle cx='316' cy='46' r='4.2' fill='#059669'/><circle cx='316' cy='144' r='3.5' fill='#059669'/><line x1='316' y1='46' x2='316' y2='144' stroke='#059669' stroke-width='2' stroke-dasharray='5,4'/><polyline points='316,131 329,131 329,144' fill='none' stroke='#059669' stroke-width='1.3'/><text x='326' y='48' font-size='15' font-style='italic' font-weight='bold' fill='#059669'>M(x<tspan dy='2' font-size='10'>0</tspan><tspan dy='-2'>; y</tspan><tspan dy='2' font-size='10'>0</tspan><tspan dy='-2'>; z</tspan><tspan dy='2' font-size='10'>0</tspan><tspan dy='-2'>)</tspan></text><text x='324' y='100' font-size='13.5' font-weight='bold' fill='#059669'><tspan font-style='italic'>d</tspan>(<tspan font-style='italic'>M</tspan>, (<tspan font-style='italic'>P</tspan>))</text><text x='324' y='160' font-size='14' font-style='italic' fill='#059669'>H</text></svg>"
+      "svg_title": "Hình minh họa Bài 14: Mặt phẳng (P), vectơ pháp tuyến n và khoảng cách d(M, (P))",
+      "svg_preset": "T12_C5_B14"
     },
     {
       "lesson_id": "T12_C5_B15",
       "lesson_title": "Bài 15. Phương trình đường thẳng trong không gian",
       "theory": [
-        "**Xác định đường thẳng $\\Delta$:** Cần 1 điểm đi qua $M_0(x_0; y_0; z_0)$ và 1 vectơ chỉ phương $\\overrightarrow{u} = (a; b; c) \\ne \\overrightarrow{0}$.\n- Nếu $\\Delta$ đi qua $A, B$: lấy $\\overrightarrow{u} = \\overrightarrow{AB}$.\n- Nếu $\\Delta \\perp (P)$: lấy $\\overrightarrow{u} = \\overrightarrow{n_P}$.\n- Nếu $\\Delta$ là giao tuyến của $(P)$ và $(Q)$: lấy $\\overrightarrow{u} = [\\overrightarrow{n_P}, \\overrightarrow{n_Q}]$.",
-        "**Xét vị trí tương đối hai đường thẳng $\\Delta_1(M_1, \\overrightarrow{u_1})$ và $\\Delta_2(M_2, \\overrightarrow{u_2})$:**\n(1) Nếu $\\overrightarrow{u_1}, \\overrightarrow{u_2}$ cùng phương: thay $M_1$ vào $\\Delta_2$ để phân biệt **trùng nhau** ($M_1 \\in \\Delta_2$) hay **song song** ($M_1 \\notin \\Delta_2$).\n(2) Nếu $\\overrightarrow{u_1}, \\overrightarrow{u_2}$ không cùng phương: giải hệ phương trình tham số $M_1 + t\\overrightarrow{u_1} = M_2 + s\\overrightarrow{u_2}$ — có nghiệm duy nhất thì **cắt nhau**, vô nghiệm thì **chéo nhau**."
+        "**1. Hai dạng phương trình đường thẳng $\\Delta$ qua $M_0(x_0; y_0; z_0)$, VTCP $\\overrightarrow{u} = (a; b; c)$:**\n(1) **Tham số:** $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$ ($t \\in \\mathbb{R}$).\n(2) **Chính tắc** (khi $abc \\ne 0$): $\\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$.",
+        "**2. Xét vị trí tương đối hai đường thẳng $d_1(M_1, \\overrightarrow{u_1})$ và $d_2(M_2, \\overrightarrow{u_2})$:**\nBước 1: Kiểm tra $\\overrightarrow{u_1}, \\overrightarrow{u_2}$ có cùng phương không (nếu cùng phương: $M_1 \\in d_2 \\Rightarrow$ trùng nhau; $M_1 \\notin d_2 \\Rightarrow$ song song).\nBước 2: Nếu không cùng phương, xét tích hỗn tạp $[\\overrightarrow{u_1}, \\overrightarrow{u_2}] \\cdot \\overrightarrow{M_1M_2}$: bằng $0 \\Rightarrow$ cắt nhau; khác $0 \\Rightarrow$ chéo nhau."
       ],
       "formulas": [
-        "Phương trình tham số: $\\begin{cases} x = x_0 + a t \\\\ y = y_0 + b t \\\\ z = z_0 + c t \\end{cases}$ ($t \\in \\mathbb{R}$).",
-        "Phương trình chính tắc ($abc \\ne 0$): $\\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$.",
-        "Điều kiện hai đường thẳng vuông góc: $\\Delta_1 \\perp \\Delta_2 \\Leftrightarrow \\overrightarrow{u_1} \\cdot \\overrightarrow{u_2} = 0$.",
-        "Tiêu chuẩn đồng phẳng (cắt hoặc song song): $[\\overrightarrow{u_1}, \\overrightarrow{u_2}] \\cdot \\overrightarrow{M_1M_2} = 0$; chéo nhau khi $[\\overrightarrow{u_1}, \\overrightarrow{u_2}] \\cdot \\overrightarrow{M_1M_2} \\ne 0$."
+        "Đường thẳng đi qua hai điểm $A, B$ nhận $\\overrightarrow{u} = \\overrightarrow{AB}$ làm VTCP.",
+        "Đường thẳng vuông góc với mặt phẳng $(P)$ nhận $\\overrightarrow{u} = \\overrightarrow{n_P}$ làm VTCP.",
+        "Đường thẳng là giao tuyến của hai mặt phẳng cắt nhau $(P)$ và $(Q)$ có VTCP $\\overrightarrow{u} = [\\overrightarrow{n_P}, \\overrightarrow{n_Q}]$.",
+        "Hai đường thẳng vuông góc: $d_1 \\perp d_2 \\Leftrightarrow \\overrightarrow{u_1} \\cdot \\overrightarrow{u_2} = 0$ (không cần cắt nhau)."
       ],
-      "svg_title": "Hình minh họa Bài 15: Đường thẳng $\\Delta$ đi qua $M_0$ với vectơ chỉ phương $\\overrightarrow{u}$ trong không gian $Oxyz$",
-      "svg_code": "<svg viewBox='0 0 480 220' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC5B15' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#334155'/></marker><marker id='mtArrC5B15Red' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker></defs><line x1='150' y1='154' x2='72' y2='200' stroke='#334155' stroke-width='1.5' marker-end='url(#mtArrC5B15)'/><line x1='150' y1='154' x2='436' y2='154' stroke='#334155' stroke-width='1.5' marker-end='url(#mtArrC5B15)'/><line x1='150' y1='154' x2='150' y2='22' stroke='#334155' stroke-width='1.5' marker-end='url(#mtArrC5B15)'/><text x='62' y='210' font-size='15' font-style='italic'>x</text><text x='442' y='160' font-size='15' font-style='italic'>y</text><text x='160' y='30' font-size='15' font-style='italic'>z</text><text x='136' y='152' font-size='14' font-style='italic'>O</text><line x1='112' y1='118' x2='412' y2='44' stroke='#1d4ed8' stroke-width='2.6'/><circle cx='212' cy='93' r='4.2' fill='#1d4ed8'/><circle cx='332' cy='64' r='4' fill='#059669'/><line x1='212' y1='124' x2='304' y2='101' stroke='#dc2626' stroke-width='2.6' marker-end='url(#mtArrC5B15Red)'/><text x='196' y='82' font-size='14.5' font-style='italic' font-weight='bold' fill='#1e3a8a'>M<tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>(x</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>; y</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>; z</tspan><tspan dy='3' font-size='10'>0</tspan><tspan dy='-3'>)</tspan></text><text x='336' y='52' font-size='14' font-style='italic' fill='#059669'>M(t)</text><text x='258' y='132' font-size='15' font-style='italic' font-weight='bold' fill='#dc2626'>u⃗ = (a; b; c)</text><text x='416' y='44' font-size='15' font-weight='bold' fill='#1d4ed8'>Δ</text></svg>"
+      "svg_title": "Hình minh họa Bài 15: Đường thẳng Δ qua M₀ với VTCP u và Hai đường thẳng chéo nhau trong không gian",
+      "svg_preset": "T12_C5_B15"
     },
     {
       "lesson_id": "T12_C5_B16",
       "lesson_title": "Bài 16. Công thức tính góc trong không gian",
       "theory": [
-        "**Mẹo ghi nhớ không bao giờ nhầm $\\sin$ và $\\cos$:**\n(1) **Cùng loại** (đường – đường hoặc mặt – mặt) $\\rightarrow$ dùng **$\\cos$**.\n(2) **Khác loại** (đường – mặt) $\\rightarrow$ dùng **$\\sin$**.\n(3) Mọi góc giữa đường/mặt đều thuộc $[0^\\circ; 90^\\circ]$ nên tử số BẮT BUỘC có **dấu giá trị tuyệt đối $|\\cdot|$**."
+        "**Nguyên tắc nhớ nhanh 3 công thức góc trong $Oxyz$:**\n(1) Cùng loại vectơ (VTCP – VTCP cho 2 đường thẳng, hoặc VTPT – VTPT cho 2 mặt phẳng) $\\Rightarrow$ dùng **$\\cos$**.\n(2) Khác loại vectơ (VTCP của đường thẳng và VTPT của mặt phẳng) $\\Rightarrow$ dùng **$\\sin$**.\n(3) Luôn đặt dấu trị tuyệt đối $|\\dots|$ ở tử số vì góc hình học luôn thuộc $[0^\\circ; 90^\\circ]$."
       ],
       "formulas": [
-        "Góc giữa hai đường thẳng: $\\cos(\\Delta_1, \\Delta_2) = \\frac{|\\overrightarrow{u_1} \\cdot \\overrightarrow{u_2}|}{|\\overrightarrow{u_1}| \\cdot |\\overrightarrow{u_2}|}$.",
-        "Góc giữa đường thẳng và mặt phẳng: $\\sin(\\Delta, (P)) = \\frac{|\\overrightarrow{u} \\cdot \\overrightarrow{n}|}{|\\overrightarrow{u}| \\cdot |\\overrightarrow{n}|}$.",
-        "Góc giữa hai mặt phẳng: $\\cos((P), (Q)) = \\frac{|\\overrightarrow{n_1} \\cdot \\overrightarrow{n_2}|}{|\\overrightarrow{n_1}| \\cdot |\\overrightarrow{n_2}|}$."
+        "Góc giữa hai đường thẳng $d_1, d_2$: $\\cos(d_1, d_2) = \\frac{|\\overrightarrow{u_1} \\cdot \\overrightarrow{u_2}|}{|\\overrightarrow{u_1}|\\cdot|\\overrightarrow{u_2}|} = \\frac{|a_1a_2 + b_1b_2 + c_1c_2|}{\\sqrt{a_1^2 + b_1^2 + c_1^2}\\cdot\\sqrt{a_2^2 + b_2^2 + c_2^2}}$.",
+        "Góc giữa đường thẳng $d$ và mặt phẳng $(P)$: $\\sin(d, (P)) = \\frac{|\\overrightarrow{u} \\cdot \\overrightarrow{n}|}{|\\overrightarrow{u}|\\cdot|\\overrightarrow{n}|} = \\frac{|Aa + Bb + Cc|}{\\sqrt{A^2 + B^2 + C^2}\\cdot\\sqrt{a^2 + b^2 + c^2}}$.",
+        "Góc giữa hai mặt phẳng $(P)$ và $(Q)$: $\\cos((P), (Q)) = \\frac{|\\overrightarrow{n_1} \\cdot \\overrightarrow{n_2}|}{|\\overrightarrow{n_1}|\\cdot|\\overrightarrow{n_2}|} = \\frac{|A_1A_2 + B_1B_2 + C_1C_2|}{\\sqrt{A_1^2 + B_1^2 + C_1^2}\\cdot\\sqrt{A_2^2 + B_2^2 + C_2^2}}$."
       ],
-      "svg_title": "Hình minh họa Bài 16: Góc $\\varphi$ giữa đường thẳng $\\Delta$ và mặt phẳng $(P)$ liên hệ với góc giữa $\\overrightarrow{u}$ và $\\overrightarrow{n}$",
-      "svg_code": "<svg viewBox='0 0 480 220' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mtArrC5B16Red' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#dc2626'/></marker><marker id='mtArrC5B16Blue' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 9 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><polygon points='54,182 356,182 436,120 134,120' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2'/><text x='80' y='172' font-size='15' font-style='italic' font-weight='bold' fill='#1e3a8a'>(P)</text><line x1='218' y1='154' x2='218' y2='36' stroke='#dc2626' stroke-width='2.4' marker-end='url(#mtArrC5B16Red)'/><line x1='152' y1='194' x2='376' y2='54' stroke='#1d4ed8' stroke-width='2.5'/><line x1='218' y1='154' x2='318' y2='91' stroke='#059669' stroke-width='2.6' marker-end='url(#mtArrC5B16Blue)'/><line x1='218' y1='154' x2='342' y2='154' stroke='#475569' stroke-width='1.5' stroke-dasharray='4,3'/><line x1='318' y1='91' x2='318' y2='154' stroke='#475569' stroke-width='1.3' stroke-dasharray='4,3'/><path d='M 262 154 A 44 44 0 0 0 255 131' fill='none' stroke='#059669' stroke-width='2'/><path d='M 218 112 A 42 42 0 0 1 253 132' fill='none' stroke='#dc2626' stroke-width='1.8'/><circle cx='218' cy='154' r='3.6' fill='#0f172a'/><text x='272' y='146' font-size='15' font-style='italic' font-weight='bold' fill='#059669'>φ</text><text x='228' y='104' font-size='13' fill='#dc2626'>90° − φ</text><text x='226' y='44' font-size='15' font-style='italic' font-weight='bold' fill='#dc2626'>n⃗</text><text x='290' y='84' font-size='15' font-style='italic' font-weight='bold' fill='#1d4ed8'>u⃗</text><text x='382' y='56' font-size='15' font-weight='bold' fill='#1d4ed8'>Δ</text></svg>"
+      "svg_title": "Hình minh họa Bài 16: Đủ 3 loại góc trong không gian Oxyz (Đường – Đường, Đường – Mặt, Mặt – Mặt)",
+      "svg_preset": "T12_C5_B16"
     },
     {
       "lesson_id": "T12_C5_B17",
       "lesson_title": "Bài 17. Phương trình mặt cầu",
       "theory": [
-        "**Xác định tâm và bán kính từ dạng khai triển $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$:**\n(1) Chia hệ số của $x, y, z$ cho **$-2$** để đọc ngay tọa độ tâm $I(a; b; c)$.\n(2) Kiểm tra điều kiện $a^2 + b^2 + c^2 - d > 0$ và tính $R = \\sqrt{a^2 + b^2 + c^2 - d}$.",
-        "**Vị trí tương đối giữa mặt phẳng $(P)$ và mặt cầu $(S)(I, R)$:** Đặt $h = d(I, (P))$.\n(1) Nếu $h < R$: $(P)$ cắt $(S)$ theo đường tròn giao tuyến có bán kính $r = \\sqrt{R^2 - h^2}$.\n(2) Nếu $h = R$: $(P)$ **tiếp xúc** với $(S)$.\n(3) Nếu $h > R$: $(P)$ và $(S)$ không có điểm chung."
+        "**1. Hai dạng phương trình mặt cầu $(S)$:**\n(1) **Dạng chính tắc:** $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$ có tâm $I(a; b; c)$, bán kính $R > 0$.\n(2) **Dạng khai triển:** $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ (điều kiện $a^2 + b^2 + c^2 - d > 0$), tâm $I(a; b; c)$ (lấy hệ số $x, y, z$ chia cho $-2$), bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$.",
+        "**2. Vị trí tương đối giữa mặt cầu $(S)(I; R)$ và mặt phẳng $(P)$ (đặt $h = d(I, (P))$):**\n(1) $h < R$: $(P)$ cắt $(S)$ theo đường tròn giao tuyến tâm $H$ (hình chiếu của $I$ lên $(P)$) và bán kính $r = \\sqrt{R^2 - h^2}$.\n(2) $h = R$: $(P)$ tiếp xúc với $(S)$ tại tiếp điểm $H$.\n(3) $h > R$: $(P)$ và $(S)$ không có điểm chung."
       ],
       "formulas": [
-        "Phương trình mặt cầu tâm $I(a; b; c)$, bán kính $R$: $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$.",
         "Mặt cầu đường kính $AB$: tâm $I$ là trung điểm $AB$, bán kính $R = \\frac{AB}{2}$.",
+        "Mặt cầu tâm $I$ đi qua điểm $A$: bán kính $R = IA$.",
         "Mặt cầu tâm $I$ tiếp xúc mặt phẳng $(P)$: bán kính $R = d(I, (P))$.",
         "Hệ thức Pythagore cho đường tròn giao tuyến: $R^2 = h^2 + r^2$ (với $h = d(I, (P))$)."
       ],
-      "svg_title": "Hình minh họa Bài 17: Mặt cầu $(S)$ tâm $I$, bán kính $R$ cắt mặt phẳng $(P)$ theo đường tròn bán kính $r$",
-      "svg_code": "<svg viewBox='0 0 480 230' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><circle cx='240' cy='116' r='88' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2.2'/><ellipse cx='240' cy='116' rx='88' ry='24' fill='none' stroke='#93c5fd' stroke-width='1.4' stroke-dasharray='5,4'/><ellipse cx='240' cy='158' rx='77' ry='20' fill='rgba(5,150,105,0.16)' stroke='#059669' stroke-width='2'/><line x1='240' y1='116' x2='240' y2='158' stroke='#dc2626' stroke-width='2' stroke-dasharray='4,3'/><line x1='240' y1='158' x2='317' y2='158' stroke='#059669' stroke-width='2'/><line x1='240' y1='116' x2='317' y2='158' stroke='#1d4ed8' stroke-width='2.2'/><polyline points='240,147 251,147 251,158' fill='none' stroke='#334155' stroke-width='1.2'/><circle cx='240' cy='116' r='3.8' fill='#1e3a8a'/><circle cx='240' cy='158' r='3.5' fill='#059669'/><circle cx='317' cy='158' r='3.5' fill='#1d4ed8'/><text x='228' y='112' font-size='15' font-style='italic' font-weight='bold' fill='#1e3a8a'>I</text><text x='228' y='172' font-size='14' font-style='italic' fill='#059669'>H</text><text x='228' y='142' font-size='14' font-style='italic' font-weight='bold' fill='#dc2626'>h</text><text x='278' y='174' font-size='14' font-style='italic' font-weight='bold' fill='#059669'>r</text><text x='284' y='132' font-size='15' font-style='italic' font-weight='bold' fill='#1d4ed8'>R</text><text x='362' y='66' font-size='14' font-weight='bold' fill='#1e3a8a'><tspan font-style='italic'>R</tspan><tspan dy='-4' font-size='10'>2</tspan><tspan dy='4'> = </tspan><tspan font-style='italic'>h</tspan><tspan dy='-4' font-size='10'>2</tspan><tspan dy='4'> + </tspan><tspan font-style='italic'>r</tspan><tspan dy='-4' font-size='10'>2</tspan></text></svg>"
+      "svg_title": "Hình minh họa Bài 17: Mặt cầu (S) tâm I bán kính R cắt mặt phẳng (P) theo đường tròn giao tuyến bán kính r",
+      "svg_preset": "T12_C5_B17"
     },
     {
       "lesson_id": "T12_C5_BT",
       "lesson_title": "Bài tập cuối chương V",
       "theory": [
-        "**Chiến lược 4 bước giải nhanh bài toán Hình học tọa độ $Oxyz$:**\n(1) Liệt kê các yếu tố giả thuyết (điểm đi qua, VTPT mặt phẳng $\\overrightarrow{n}$, VTCP đường thẳng $\\overrightarrow{u}$, tâm $I$ & bán kính $R$).\n(2) Quy đổi quan hệ vuông góc/song song sang điều kiện vectơ (tích vô hướng bằng $0$ hoặc tích có hướng tạo vectơ vuông góc chung).\n(3) Khi cần tìm hình chiếu $H$ của $M$ lên $(P)$ hoặc $\\Delta$: tham số hóa điểm $H$ theo ẩn $t$, rồi giải 1 phương trình bậc nhất duy nhất theo $t$.\n(4) Kiểm tra nhanh kết quả bằng cách thay ngược tọa độ điểm tìm được vào phương trình mặt phẳng/đường thẳng/mặt cầu."
+        "**Tổng hợp 3 bài toán hình chiếu – khoảng cách – tương giao cuối Chương V:**\n(1) **Tìm hình chiếu vuông góc $H$ và điểm đối xứng $M'$ của $M$ qua $(P)$:** viết đường thẳng $d$ qua $M$ có VTCP $\\overrightarrow{n_P}$, giải $H = d \\cap (P)$, rồi suy ra $M' = 2H - M$.\n(2) **Tìm hình chiếu vuông góc $H$ của $M$ lên đường thẳng $\\Delta$:** tham số hóa $H(t) \\in \\Delta$, giải $\\overrightarrow{MH} \\cdot \\overrightarrow{u_\\Delta} = 0$ tìm $t$.\n(3) **Tương giao mặt cầu $(S)$ và đường thẳng $\\Delta$:** tính $d = d(I, \\Delta)$; nếu $d < R$ thì cắt tại 2 điểm $A, B$ với độ dài dây cung $AB = 2\\sqrt{R^2 - d^2}$."
       ],
       "formulas": [
-        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên các mặt tọa độ: lên $(Oxy)$ là $(x_0; y_0; 0)$, lên $(Oyz)$ là $(0; y_0; z_0)$, lên $(Oxz)$ là $(x_0; 0; z_0)$.",
-        "Điểm đối xứng $M'$ của $M$ qua mặt phẳng $(P)$: tìm hình chiếu $H$ của $M$ lên $(P)$, suy ra $M' = 2H - M$.",
-        "Khoảng cách từ điểm $M$ đến đường thẳng $\\Delta(M_0, \\overrightarrow{u})$: $d(M, \\Delta) = \\frac{|[\\overrightarrow{M_0M}, \\overrightarrow{u}]|}{|\\overrightarrow{u}|}$."
+        "Khoảng cách từ điểm $M$ đến đường thẳng $\\Delta(M_0; \\overrightarrow{u})$: $d(M, \\Delta) = \\frac{|[\\overrightarrow{M_0M}, \\overrightarrow{u}]|}{|\\overrightarrow{u}|}$.",
+        "Khoảng cách giữa hai đường thẳng chéo nhau $d_1(M_1; \\overrightarrow{u_1})$ và $d_2(M_2; \\overrightarrow{u_2})$: $d(d_1, d_2) = \\frac{|[\\overrightarrow{u_1}, \\overrightarrow{u_2}] \\cdot \\overrightarrow{M_1M_2}|}{|[\\overrightarrow{u_1}, \\overrightarrow{u_2}]|}$.",
+        "Độ dài dây cung giao tuyến $AB$ của đường thẳng $\\Delta$ cắt mặt cầu $(S)(I; R)$: $AB = 2\\sqrt{R^2 - d^2(I, \\Delta)}$; điều kiện tiếp xúc: $d(I, \\Delta) = R$."
       ],
-      "svg_title": "Hình minh họa Tổng hợp Chương V: Hình chiếu vuông góc $H$ và điểm đối xứng $M'$ qua mặt phẳng $(P)$",
-      "svg_code": "<svg viewBox='0 0 480 220' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><polygon points='56,144 352,144 426,90 130,90' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2'/><line x1='240' y1='32' x2='240' y2='118' stroke='#059669' stroke-width='2.2'/><line x1='240' y1='118' x2='240' y2='204' stroke='#dc2626' stroke-width='2.2' stroke-dasharray='5,4'/><polyline points='240,106 252,106 252,118' fill='none' stroke='#334155' stroke-width='1.3'/><circle cx='240' cy='32' r='4.2' fill='#059669'/><circle cx='240' cy='118' r='3.8' fill='#1e3a8a'/><circle cx='240' cy='204' r='4.2' fill='#dc2626'/><text x='252' y='38' font-size='15' font-style='italic' font-weight='bold' fill='#059669'>M</text><text x='256' y='122' font-size='15' font-style='italic' font-weight='bold' fill='#1e3a8a'>H (hình chiếu)</text><text x='252' y='208' font-size='15' font-style='italic' font-weight='bold' fill='#dc2626'>M' = 2H − M</text><text x='86' y='134' font-size='15' font-style='italic' font-weight='bold' fill='#1e3a8a'>(P)</text></svg>"
+      "svg_title": "Hình minh họa Bài tập cuối chương V: Đủ 3 mô hình tổng hợp (Hình chiếu – Khoảng cách – Tương giao mặt cầu)",
+      "svg_preset": "T12_C5_BT"
     }
   ]
 }

@@ -1,0 +1,144 @@
+{
+  "chapter_id": "chuong-1",
+  "title": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+  "summary": "Đầy đủ kiến thức SGK GDPT 2018 – KNTT: tính đơn điệu, cực trị, GTLN – GTNN, ba loại tiệm cận, khảo sát đủ 3 họ hàm (bậc ba, bậc 1/bậc 1, bậc 2/bậc 1) và bài toán tối ưu thực tiễn.",
+  "summary_theory": [
+    {
+      "topic": "1. Tính đơn điệu của hàm số",
+      "content": "Cho hàm số $y = f(x)$ có đạo hàm trên tập $K \\subset \\mathbb{R}$ (khoảng, đoạn hoặc nửa khoảng).\n(1) Nếu $f'(x) \\ge 0, \\forall x \\in K$ và $f'(x) = 0$ chỉ tại hữu hạn điểm $\\Rightarrow$ hàm số **đồng biến** trên $K$ (đồ thị đi lên từ trái sang phải).\n(2) Nếu $f'(x) \\le 0, \\forall x \\in K$ và $f'(x) = 0$ chỉ tại hữu hạn điểm $\\Rightarrow$ hàm số **nghịch biến** trên $K$ (đồ thị đi xuống từ trái sang phải)."
+    },
+    {
+      "topic": "2. Cực đại và cực tiểu của hàm số",
+      "content": "Giả sử $y = f(x)$ liên tục trên $(a; b)$ chứa $x_0$ và có đạo hàm trên $(a; x_0)$ và $(x_0; b)$.\n(1) $f'(x)$ đổi dấu từ **dương sang âm** qua $x_0$ $\\Rightarrow$ $x_0$ là **điểm cực đại** của hàm số, $y_{\\text{CĐ}} = f(x_0)$ là **giá trị cực đại**, $M(x_0; y_{\\text{CĐ}})$ là **điểm cực đại của đồ thị**.\n(2) $f'(x)$ đổi dấu từ **âm sang dương** qua $x_0$ $\\Rightarrow$ $x_0$ là **điểm cực tiểu** của hàm số, $y_{\\text{CT}} = f(x_0)$ là **giá trị cực tiểu**, $N(x_0; y_{\\text{CT}})$ là **điểm cực tiểu của đồ thị**."
+    },
+    {
+      "topic": "3. Giá trị lớn nhất và giá trị nhỏ nhất (GTLN – GTNN)",
+      "content": "Quy tắc tìm GTLN – GTNN của hàm số $f(x)$ liên tục trên đoạn $[a; b]$:\nBước 1: Tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$.\nBước 2: Tính $f(a), f(b), f(x_1), \\dots, f(x_n)$.\nBước 3: Kết luận $M = \\max_{[a;b]} f(x)$ (số lớn nhất) và $m = \\min_{[a;b]} f(x)$ (số nhỏ nhất). Trên khoảng mở hoặc nửa khoảng, bắt buộc lập bảng biến thiên."
+    },
+    {
+      "topic": "4. Ba loại đường tiệm cận và 3 họ hàm số khảo sát chuẩn SGK",
+      "content": "- **Tiệm cận ngang (TCN):** $y = y_0$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.\n- **Tiệm cận đứng (TCĐ):** $x = x_0$ nếu ít nhất một giới hạn một bên tại $x_0$ bằng $+\\infty$ hoặc $-\\infty$.\n- **Tiệm cận xiên (TCX):** $y = ax + b$ ($a \\ne 0$) nếu $\\lim_{x \\to \\pm\\infty} [f(x) - (ax + b)] = 0$.\n- **Đủ 3 họ hàm khảo sát SGK:** Đa thức bậc ba $y = ax^3+bx^2+cx+d$; hữu tỉ bậc 1/bậc 1 $y = \\frac{ax+b}{cx+d}$; hữu tỉ bậc 2/bậc 1 $y = \\frac{ax^2+bx+c}{mx+n}$."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Chủ đề 1: Bài toán kinh tế (Chi phí – Doanh thu – Lợi nhuận)",
+      "formulas": [
+        "Hàm chi phí $C(x)$, chi phí trung bình $\\overline{C}(x) = \\frac{C(x)}{x}$, chi phí biên $C'(x)$.",
+        "Hàm doanh thu $R(x) = x \\cdot p(x)$ (với $p(x)$ là giá bán mỗi đơn vị) và doanh thu biên $R'(x)$.",
+        "Hàm lợi nhuận $P(x) = R(x) - C(x)$; đạt lợi nhuận tối đa khi khảo sát $P(x)$ trên miền $x > 0$ (thường thỏa $P'(x) = 0 \\Leftrightarrow R'(x) = C'(x)$)."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 2: Bài toán tốc độ biến thiên (Chuyển động, Dân số, Nồng độ)",
+      "formulas": [
+        "Chuyển động: vận tốc tức thời $v(t) = s'(t)$, gia tốc tức thời $a(t) = v'(t) = s''(t)$.",
+        "Tốc độ tăng trưởng quần thể $P'(t)$, tốc độ thay đổi nồng độ chất $C'(t)$ và giới hạn bão hòa $\\lim_{t \\to +\\infty} C(t)$."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 3: Bài toán tối ưu hình học thực tiễn",
+      "formulas": [
+        "Hình hộp chữ nhật không nắp đáy vuông cạnh $x$, thể tích $V$: chiều cao $h = \\frac{V}{x^2}$, diện tích toàn phần $S(x) = x^2 + \\frac{4V}{x}$.",
+        "Cắt 4 góc hình vuông cạnh $x$ từ tấm bìa vuông cạnh $a$ gấp hộp không nắp: $V(x) = x(a - 2x)^2$ ($0 < x < \\frac{a}{2}$), đạt cực đại tại $x = \\frac{a}{6}$.",
+        "Hình trụ: $S_{\\text{xq}} = 2\\pi r h$, $V = \\pi r^2 h$ | Hình nón: $S_{\\text{xq}} = \\pi r \\ell$, $V = \\frac{1}{3}\\pi r^2 h$ | Hình cầu: $S = 4\\pi R^2$, $V = \\frac{4}{3}\\pi R^3$."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T12_C1_B1",
+      "lesson_title": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+      "theory": [
+        "**1. Tính đơn điệu:** Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$.\n(1) Nếu $f'(x) > 0, \\forall x \\in K$ (hoặc $f'(x) \\ge 0$ và bằng $0$ tại hữu hạn điểm) thì hàm số **đồng biến** trên $K$.\n(2) Nếu $f'(x) < 0, \\forall x \\in K$ (hoặc $f'(x) \\le 0$ và bằng $0$ tại hữu hạn điểm) thì hàm số **nghịch biến** trên $K$.",
+        "**2. Quy trình xét đơn điệu và tìm cực trị:**\nBước 1: Tìm tập xác định $D$.\nBước 2: Tính đạo hàm $f'(x)$, tìm các điểm $x_i \\in D$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$.\nBước 3: Lập bảng biến thiên (xét dấu $f'(x)$ và chiều biến thiên của $f(x)$).\nBước 4: Kết luận các khoảng đồng biến, nghịch biến và điểm cực đại ($f'$ đổi từ $+$ sang $-$), điểm cực tiểu ($f'$ đổi từ $-$ sang $+$).",
+        "**3. Phân biệt thuật ngữ tránh nhầm lẫn:** $x_0$ là điểm cực trị của **hàm số**; $y_0 = f(x_0)$ là **giá trị cực trị**; $M(x_0; y_0)$ là điểm cực trị của **đồ thị hàm số**."
+      ],
+      "formulas": [
+        "Hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$): $y' = 3ax^2 + 2bx + c$; luôn đồng biến trên $\\mathbb{R} \\Leftrightarrow a > 0, \\Delta' = b^2 - 3ac \\le 0$; luôn nghịch biến trên $\\mathbb{R} \\Leftrightarrow a < 0, b^2 - 3ac \\le 0$.",
+        "Điều kiện có 2 cực trị của hàm bậc ba: $b^2 - 3ac > 0$; hệ thức Vi-ét cho 2 hoành độ cực trị: $x_1 + x_2 = -\\frac{2b}{3a}$ và $x_1 x_2 = \\frac{c}{3a}$.",
+        "Đạo hàm hàm hợp: $[f(u(x))]' = u'(x) \\cdot f'(u(x))$ (dùng xét đơn điệu và đếm số cực trị hàm hợp).",
+        "Số điểm cực trị của hàm $y = f(x)$ bằng số lần đổi dấu của $f'(x)$ qua các nghiệm bội lẻ hoặc điểm $f'(x)$ không xác định (nhưng $f(x)$ liên tục)."
+      ],
+      "svg_title": "Hình minh họa Bài 1: Tính đơn điệu (đồng biến, nghịch biến) và Điểm cực đại, cực tiểu của hàm số",
+      "svg_preset": "T12_C1_B1"
+    },
+    {
+      "lesson_id": "T12_C1_B2",
+      "lesson_title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+      "theory": [
+        "**1. Định nghĩa chuẩn SGK:** Cho hàm số $y = f(x)$ xác định trên tập $D$.\n(1) $M = \\max_{D} f(x) \\Leftrightarrow f(x) \\le M, \\forall x \\in D$ và $\\exists x_0 \\in D: f(x_0) = M$.\n(2) $m = \\min_{D} f(x) \\Leftrightarrow f(x) \\ge m, \\forall x \\in D$ và $\\exists x_1 \\in D: f(x_1) = m$.",
+        "**2. Quy tắc tìm GTLN – GTNN của hàm liên tục trên đoạn $[a; b]$:**\nBước 1: Tính $f'(x)$, tìm tất cả các điểm $x_1, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$.\nBước 2: Tính các giá trị $f(a), f(b), f(x_1), \\dots, f(x_n)$.\nBước 3: So sánh các giá trị trên để kết luận $M = \\max_{[a;b]} f(x)$ và $m = \\min_{[a;b]} f(x)$."
+      ],
+      "formulas": [
+        "Hàm đơn điệu trên đoạn $[a; b]$: GTLN và GTNN luôn đạt tại hai đầu mút $a, b$ (đặc biệt với hàm phân thức bậc 1/bậc 1 $y = \\frac{ax+b}{cx+d}$ liên tục trên $[\\alpha; \\beta]$: $\\{M; m\\} = \\{f(\\alpha); f(\\beta)\\}$).",
+        "Tìm GTLN – GTNN trên khoảng $(a; b)$ hoặc nửa khoảng: bắt buộc tính đạo hàm và lập bảng biến thiên, đối chiếu giới hạn tại các đầu mút (hàm có thể không tồn tại GTLN hoặc GTNN).",
+        "Kỹ thuật đặt ẩn phụ $t = u(x)$: tìm chính xác miền giá trị $D_t$ của $t$ trước khi khảo sát hàm theo biến $t$."
+      ],
+      "svg_title": "Hình minh họa Bài 2: Giá trị lớn nhất M và giá trị nhỏ nhất m của hàm số trên đoạn [a; b]",
+      "svg_preset": "T12_C1_B2"
+    },
+    {
+      "lesson_id": "T12_C1_B3",
+      "lesson_title": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+      "theory": [
+        "**1. Tiệm cận ngang (TCN):** Đường thẳng $y = y_0$ là TCN của đồ thị $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$ (đồ thị hàm số có tối đa $2$ TCN).",
+        "**2. Tiệm cận đứng (TCĐ):** Đường thẳng $x = x_0$ là TCĐ của đồ thị $y = f(x)$ nếu ít nhất một trong bốn giới hạn $\\lim_{x \\to x_0^-} f(x)$, $\\lim_{x \\to x_0^+} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.",
+        "**3. Tiệm cận xiên (TCX):** Đường thẳng $y = ax + b$ ($a \\ne 0$) là TCX của đồ thị $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."
+      ],
+      "formulas": [
+        "Hàm phân thức bậc 1/bậc 1 $y = \\frac{ax + b}{cx + d}$ ($c \\ne 0, ad - bc \\ne 0$): TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$, tâm đối xứng $I\\left(-\\frac{d}{c}; \\frac{a}{c}\\right)$.",
+        "Hàm phân thức bậc 2/bậc 1 $y = \\frac{ax^2 + bx + c}{mx + n}$ ($a \\ne 0, m \\ne 0$, tử không chia hết cho mẫu): chia đa thức được $y = \\frac{a}{m}x + \\frac{bm - an}{m^2} + \\frac{r}{mx + n}$ $\\Rightarrow$ TCĐ $x = -\\frac{n}{m}$ và TCX $y = \\frac{a}{m}x + \\frac{bm - an}{m^2}$.",
+        "Công thức tổng quát tìm hệ số TCX $y = ax + b$: $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ ($a \\ne 0$) và $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$.",
+        "Lưu ý bẫy TCĐ với phân thức $\\frac{P(x)}{Q(x)}$: nghiệm $x_0$ của mẫu $Q(x) = 0$ chỉ là TCĐ nếu không bị triệt tiêu hoàn toàn bởi nhân tử của tử số $P(x)$ và nằm trong miền lân cận TXĐ."
+      ],
+      "svg_title": "Hình minh họa Bài 3: Tiệm cận đứng, tiệm cận ngang và tiệm cận xiên của đồ thị hàm số",
+      "svg_preset": "T12_C1_B3"
+    },
+    {
+      "lesson_id": "T12_C1_B4",
+      "lesson_title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+      "theory": [
+        "**1. Sơ đồ chung 3 bước khảo sát hàm số (SGK KNTT):**\nBước 1: Tìm tập xác định $D$ của hàm số.\nBước 2: Khảo sát sự biến thiên (tính $y'$, tìm cực trị, xét chiều biến thiên, tìm giới hạn tại vô cực, giới hạn vô cực, đường tiệm cận và lập bảng biến thiên).\nBước 3: Vẽ đồ thị (tìm giao với $Ox, Oy$, lấy điểm đặc biệt, vẽ đường tiệm cận, vẽ đồ thị và nêu tính đối xứng).",
+        "**2. Dạng 1 – Hàm đa thức bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$):**\n(1) TXĐ $D = \\mathbb{R}$, không có tiệm cận; $y' = 3ax^2 + 2bx + c$.\n(2) Có 2 cực trị khi $\\Delta' = b^2 - 3ac > 0$; không có cực trị (luôn đơn điệu) khi $b^2 - 3ac \\le 0$.\n(3) Nhận điểm uốn $I\\left(-\\frac{b}{3a}; f\\left(-\\frac{b}{3a}\\right)\\right)$ (nghiệm của $y'' = 0$) làm **tâm đối xứng**.",
+        "**3. Dạng 2 – Hàm hữu tỉ bậc 1 trên bậc 1 $y = \\frac{ax + b}{cx + d}$ ($c \\ne 0, ad - bc \\ne 0$):**\n(1) TXĐ $D = \\mathbb{R} \\setminus \\left\\{-\\frac{d}{c}\\right\\}$; $y' = \\frac{ad - bc}{(cx + d)^2}$ luôn không đổi dấu nên **không có cực trị** (đồng biến trên từng khoảng xác định nếu $ad - bc > 0$; nghịch biến nếu $ad - bc < 0$).\n(2) TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$.\n(3) Nhận $I\\left(-\\frac{d}{c}; \\frac{a}{c}\\right)$ làm **tâm đối xứng** và nhận 2 đường phân giác góc tạo bởi TCĐ, TCN làm **trục đối xứng**.",
+        "**4. Dạng 3 – Hàm hữu tỉ bậc 2 trên bậc 1 $y = \\frac{ax^2 + bx + c}{mx + n}$ ($a \\ne 0, m \\ne 0$, tử không chia hết cho mẫu):**\n(1) TXĐ $D = \\mathbb{R} \\setminus \\left\\{-\\frac{n}{m}\\right\\}$; chia đa thức viết dạng $y = px + q + \\frac{r}{mx + n}$ ($r \\ne 0$).\n(2) TCĐ $x = -\\frac{n}{m}$, TCX $y = px + q$; nhận giao điểm $I = \\text{TCĐ} \\cap \\text{TCX}$ làm **tâm đối xứng**.\n(3) Có 2 điểm cực trị nếu $y' = 0$ có 2 nghiệm phân biệt (nằm về 2 phía của TCĐ); không có cực trị nếu $y' = 0$ vô nghiệm hoặc nghiệm kép."
+      ],
+      "formulas": [
+        "**Nhận dạng nhanh hàm bậc ba $y = ax^3 + bx^2 + cx + d$ từ đồ thị:**\n(1) Nhánh ngoài cùng bên phải đi lên $\\Rightarrow a > 0$, đi xuống $\\Rightarrow a < 0$.\n(2) Giao điểm với trục tung $Oy$ là $(0; d) \\Rightarrow$ xác định ngay dấu $d$.\n(3) Dựa vào tổng $x_1 + x_2 = -\\frac{2b}{3a}$ và tích $x_1 x_2 = \\frac{c}{3a}$ của 2 hoành độ cực trị để xác định dấu $b, c$.",
+        "**Phương pháp khảo sát & vẽ hàm hữu tỉ bậc 1/bậc 1 $y = \\frac{ax + b}{cx + d}$:**\n(1) Tính đạo hàm nhanh $y' = \\frac{ad - bc}{(cx + d)^2}$, lập BBT có gạch đôi $\\parallel$ tại $x = -\\frac{d}{c}$.\n(2) Vẽ TCĐ $x = -\\frac{d}{c}$, TCN $y = \\frac{a}{c}$, lấy 2 cặp điểm đối xứng qua $I$ (gồm giao $Ox, Oy$) rồi vẽ 2 nhánh cong tiến sát 2 tiệm cận.",
+        "**Phương pháp khảo sát & vẽ hàm hữu tỉ bậc 2/bậc 1 $y = \\frac{ax^2 + bx + c}{mx + n}$:**\n(1) Đạo hàm nhanh: $y' = \\frac{amx^2 + 2anx + (bn - mc)}{(mx + n)^2}$.\n(2) Đường thẳng đi qua 2 điểm cực trị (khi có 2 cực trị): $y = \\frac{u'(x)}{v'(x)} = \\frac{2ax + b}{m}$.\n(3) Vẽ TCĐ, TCX trước rồi vẽ 2 nhánh đồ thị đi qua 2 cực trị (nếu có), đối xứng qua tâm $I$ và không cắt tiệm cận."
+      ],
+      "svg_title": "Hình minh họa Bài 4: Đủ 3 họ đồ thị khảo sát chuẩn SGK (Bậc ba – Hữu tỉ bậc 1/bậc 1 – Hữu tỉ bậc 2/bậc 1)",
+      "svg_preset": "T12_C1_B4"
+    },
+    {
+      "lesson_id": "T12_C1_B5",
+      "lesson_title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+      "theory": [
+        "**Quy trình 3 bước giải bài toán tối ưu thực tiễn (SGK KNTT):**\nBước 1: Xác định đại lượng $Q$ cần tối đa hóa hoặc tối thiểu hóa và biểu diễn $Q$ qua các đại lượng liên quan.\nBước 2: Chọn ẩn $x$ thích hợp, tìm điều kiện thực tế (miền xác định $D$) của $x$ và thiết lập hàm số mục tiêu $Q = f(x)$.\nBước 3: Dùng đạo hàm và bảng biến thiên tìm GTLN hoặc GTNN của $f(x)$ trên $D$, đối chiếu điều kiện và kết luận kèm đơn vị."
+      ],
+      "formulas": [
+        "Bài toán kinh tế: Doanh thu $R(x) = x \\cdot p(x)$; Lợi nhuận $P(x) = R(x) - C(x)$; Chi phí trung bình $\\overline{C}(x) = \\frac{C(x)}{x}$.",
+        "Bài toán vật lí / chuyển động: $v(t) = s'(t)$, $a(t) = v'(t) = s''(t)$; vận tốc lớn nhất khi $v'(t) = a(t) = 0$ và đổi dấu từ $+$ sang $-$.",
+        "Bài toán tối ưu hình học: cắt 4 góc vuông cạnh $x$ từ bìa vuông cạnh $a$ gấp hộp không nắp $V(x) = x(a - 2x)^2$ đạt max tại $x = \\frac{a}{6}$; rào 3 cạnh sát tường tổng chiều dài $L$ có diện tích $S(x) = x(L - 2x)$ đạt max tại $x = \\frac{L}{4}$."
+      ],
+      "svg_title": "Hình minh họa Bài 5: Hai mô hình tối ưu thực tiễn điển hình (Hình học cắt hộp & Kinh tế tối đa lợi nhuận)",
+      "svg_preset": "T12_C1_B5"
+    },
+    {
+      "lesson_id": "T12_C1_BT",
+      "lesson_title": "Bài tập cuối chương I",
+      "theory": [
+        "**Hệ thống 4 dạng tổng ôn cuối Chương I:**\n(1) Nhận dạng đồ thị và bảng biến thiên của đủ 3 họ hàm: bậc ba, bậc 1/bậc 1 và bậc 2/bậc 1.\n(2) Biện luận số nghiệm phương trình $f(x) = m$ bằng tương giao giữa đồ thị $(C): y = f(x)$ và đường thẳng nằm ngang $d: y = m$.\n(3) Phương trình tiếp tuyến của đồ thị $(C)$ tại điểm $M(x_0; y_0)$ và bài toán tiếp tuyến có hệ số góc lớn nhất/nhỏ nhất tại điểm uốn $I$.\n(4) Tổng hợp bài toán tối ưu thực tế (kinh tế, chuyển động, hình học không gian)."
+      ],
+      "formulas": [
+        "Phương trình tiếp tuyến của $(C): y = f(x)$ tại $M(x_0; y_0) \\in (C)$: $y = f'(x_0)(x - x_0) + y_0$.",
+        "Tương giao hàm bậc ba với $d: y = m$: có $3$ nghiệm phân biệt $\\Leftrightarrow y_{\\text{CT}} < m < y_{\\text{CĐ}}$; có $2$ nghiệm phân biệt $\\Leftrightarrow m = y_{\\text{CĐ}}$ hoặc $m = y_{\\text{CT}}$; có $1$ nghiệm duy nhất $\\Leftrightarrow m > y_{\\text{CĐ}}$ hoặc $m < y_{\\text{CT}}$.",
+        "Điều kiện để phương trình $g(x; m) = 0$ cô lập được tham số $m = h(x)$ có nghiệm trên $K$: $\\min_K h(x) \\le m \\le \\max_K h(x)$ (khi $h$ liên tục và đạt min, max trên $K$)."
+      ],
+      "svg_title": "Hình minh họa Bài tập cuối chương I: Tương giao đồ thị f(x) = m và Tiếp tuyến tại điểm uốn I",
+      "svg_preset": "T12_C1_BT"
+    }
+  ]
+}

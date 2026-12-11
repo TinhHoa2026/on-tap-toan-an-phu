@@ -1,47 +1,46 @@
 {
   "chapter_id": "chuong-6",
   "title": "Chương 6: Xác suất có điều kiện",
-  "summary": "Xác suất có điều kiện, công thức nhân xác suất, sơ đồ hình cây, công thức xác suất toàn phần và công thức Bayes.",
+  "summary": "Đầy đủ kiến thức SGK GDPT 2018 – KNTT: xác suất có điều kiện P(A|B), công thức nhân xác suất, sơ đồ cây, công thức xác suất toàn phần và công thức Bayes.",
   "summary_theory": [
     {
-      "topic": "1. Xác suất có điều kiện $P(A|B)$",
-      "content": "Cho hai biến cố $A$ và $B$ với $P(B) > 0$. Xác suất của biến cố $A$ với điều kiện biến cố $B$ đã xảy ra, kí hiệu $P(A|B)$, được xác định bởi:\n- **Công thức:** $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$ (hoặc theo số phần tử đồng khả năng: $P(A|B) = \\frac{n(A \\cap B)}{n(B)}$).\n- **Ý nghĩa:** Thu hẹp không gian mẫu từ $\\Omega$ xuống còn biến cố điều kiện $B$."
+      "topic": "1. Xác suất có điều kiện P(A|B)",
+      "content": "- Cho hai biến cố $A$ và $B$ với $P(B) > 0$. Xác suất của biến cố $A$ với điều kiện biến cố $B$ đã xảy ra là: $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$.\n- Trong không gian mẫu đồng khả năng: $P(A|B) = \\frac{n(A \\cap B)}{n(B)}$.\n- Nếu $A$ và $B$ độc lập thì $P(A|B) = P(A)$ và $P(B|A) = P(B)$."
     },
     {
-      "topic": "2. Công thức nhân xác suất & Biến cố độc lập",
-      "content": "- **Công thức nhân tổng quát:** $P(A \\cap B) = P(B) \\cdot P(A|B) = P(A) \\cdot P(B|A)$.\n- **Hệ quả cho hai biến cố độc lập:** $A$ và $B$ độc lập khi và chỉ khi $P(A|B) = P(A)$ và $P(B|A) = P(B)$ (tương đương $P(A \\cap B) = P(A) \\cdot P(B)$)."
+      "topic": "2. Công thức nhân xác suất và Biến cố đối",
+      "content": "- Công thức nhân tổng quát: $P(A \\cap B) = P(B) \\cdot P(A|B) = P(A) \\cdot P(B|A)$.\n- Quy tắc biến cố đối theo cùng điều kiện: $P(\\overline{A}|B) = 1 - P(A|B)$."
     },
     {
       "topic": "3. Công thức xác suất toàn phần",
-      "content": "Cho hai biến cố $A, B$ với $0 < P(A) < 1$. Khi đó $A$ và $\\overline{A}$ tạo thành một hệ đầy đủ (xung khắc và có hợp là $\\Omega$):\n- **Công thức:** $P(B) = P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})$.\n- **Tổng quát (chia thành $n$ giả thiết xung khắc $A_1, A_2, \\dots, A_n$):** $P(B) = \\sum_{i=1}^{n} P(A_i) \\cdot P(B|A_i)$."
+      "content": "Cho hai biến cố $A, B$ với $0 < P(A) < 1$:\n$P(B) = P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})$.\n(Mở rộng cho hệ đầy đủ $A_1, A_2, \\dots, A_n$: $P(B) = \\sum_{i=1}^{n} P(A_i) \\cdot P(B|A_i)$)."
     },
     {
-      "topic": "4. Công thức Bayes (Xác suất hậu nghiệm)",
-      "content": "Cho hai biến cố $A, B$ với $P(A) > 0$ và $P(B) > 0$. Biết kết quả $B$ đã xảy ra, xác suất để nguyên nhân là $A$ được tính bằng công thức Bayes:\n- **Công thức:** $P(A|B) = \\frac{P(A) \\cdot P(B|A)}{P(B)} = \\frac{P(A) \\cdot P(B|A)}{P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})}$."
+      "topic": "4. Công thức Bayes",
+      "content": "Với $0 < P(A) < 1$ và $P(B) > 0$, xác suất xảy ra nguyên nhân $A$ khi biết kết quả $B$ đã xảy ra là:\n$P(A|B) = \\frac{P(A) \\cdot P(B|A)}{P(B)} = \\frac{P(A) \\cdot P(B|A)}{P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})}$."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Chủ đề 1: Xét nghiệm y khoa (Dương tính thật / Dương tính giả)",
+      "model_name": "Chủ đề 1: Xét nghiệm y khoa (Dương tính thật – Dương tính giả – Độ nhạy – Độ đặc hiệu)",
       "formulas": [
-        "Gọi $A$: \"Người được chọn mắc bệnh\" (tỉ lệ trong cộng đồng $P(A)$); $B$: \"Kết quả xét nghiệm dương tính\".",
-        "Độ nhạy của xét nghiệm là $P(B|A)$; tỉ lệ dương tính giả là $P(B|\\overline{A})$.",
-        "Xác suất người đó thực sự mắc bệnh khi có kết quả dương tính (dùng Bayes): $P(A|B) = \\frac{P(A)P(B|A)}{P(A)P(B|A) + P(\\overline{A})P(B|\\overline{A})}$."
+        "Gọi $A$: người mắc bệnh, $B$: xét nghiệm cho kết quả dương tính.",
+        "Độ nhạy $= P(B|A)$ (tỉ lệ phát hiện đúng người bệnh); độ đặc hiệu $= P(\\overline{B}|\\overline{A})$ (tỉ lệ âm tính đúng ở người khỏe); dương tính giả $= P(B|\\overline{A}) = 1 - P(\\overline{B}|\\overline{A})$.",
+        "Xác suất thực sự mắc bệnh khi có kết quả dương tính: $P(A|B) = \\frac{P(A)P(B|A)}{P(A)P(B|A) + P(\\overline{A})P(B|\\overline{A})}$."
       ]
     },
     {
-      "model_name": "Chủ đề 2: Kiểm định chất lượng sản phẩm từ nhiều phân xưởng / dây chuyền",
+      "model_name": "Chủ đề 2: Kiểm tra chất lượng sản phẩm từ nhiều phân xưởng / dây chuyền",
       "formulas": [
-        "Gọi $A_1, A_2$ là biến cố sản phẩm do phân xưởng 1, phân xưởng 2 sản xuất ($P(A_1) + P(A_2) = 1$); $B$: \"Sản phẩm đạt chuẩn (hoặc phế phẩm)\".",
-        "Tỉ lệ sản phẩm loại $B$ chung của toàn nhà máy: $P(B) = P(A_1)P(B|A_1) + P(A_2)P(B|A_2)$.",
-        "Lấy ngẫu nhiên 1 phế phẩm, xác suất nó do phân xưởng 1 sản xuất: $P(A_1|B) = \\frac{P(A_1)P(B|A_1)}{P(B)}$."
+        "Tỉ lệ sản phẩm lỗi chung toàn nhà máy (xác suất toàn phần): $P(B) = \\sum_{i=1}^{k} P(A_i) \\cdot P(B|A_i)$.",
+        "Biết sản phẩm lấy ra bị lỗi, xác suất sản phẩm đó do máy thứ $i$ sản xuất (Bayes): $P(A_i|B) = \\frac{P(A_i) \\cdot P(B|A_i)}{P(B)}$."
       ]
     },
     {
-      "model_name": "Chủ đề 3: Bộ lọc thư rác AI, Dự báo thời tiết & Trò chơi rút thăm không hoàn lại",
+      "model_name": "Chủ đề 3: Bài toán rút vật không hoàn lại nhiều bước & Sơ đồ cây",
       "formulas": [
-        "Bài toán rút liên tiếp 2 vật không hoàn lại: Vẽ sơ đồ hình cây 2 tầng — xác suất mỗi nhánh bằng tích xác suất trên các cạnh đi từ gốc tới lá.",
-        "Xác suất toàn phần là tổng xác suất của tất cả các nhánh cùng dẫn tới biến cố $B$; xác suất Bayes là tỉ số giữa nhánh thuận lợi cho $A$ trên tổng các nhánh dẫn tới $B$."
+        "Trên sơ đồ cây: xác suất dọc theo một nhánh bằng **tích** các xác suất thành phần trên nhánh đó.",
+        "Xác suất của một biến cố bằng **tổng** xác suất các nhánh kết thúc tại biến cố đó."
       ]
     }
   ],
@@ -50,43 +49,44 @@
       "lesson_id": "T12_C6_B18",
       "lesson_title": "Bài 18. Xác suất có điều kiện",
       "theory": [
-        "**Định nghĩa:** Với $P(B) > 0$, xác suất của $A$ với điều kiện $B$ là $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$.\n- **Lưu ý cực kỳ quan trọng:** Thông thường $P(A|B) \\ne P(B|A)$ — cần đọc kỹ câu văn để phân biệt đâu là **biến cố điều kiện (đã biết/đã xảy ra)** đặt sau dấu gạch đứng $|$.",
-        "**Tính chất cơ bản với điều kiện $B$ cố định ($P(B) > 0$):**\n(1) $0 \\le P(A|B) \\le 1$.\n(2) Biến cố đối: $P(\\overline{A}|B) = 1 - P(A|B)$."
+        "**1. Định nghĩa xác suất có điều kiện:**\nCho hai biến cố $A, B$ với $P(B) > 0$. Xác suất của $A$ với điều kiện $B$ là $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$.",
+        "**2. Hai cách tính thường dùng trong bài toán thực tế:**\n(1) Tính trực tiếp bằng thu hẹp không gian mẫu sang $B$: $P(A|B) = \\frac{n(A \\cap B)}{n(B)}$.\n(2) Tính bằng tỉ số xác suất: $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$ và sử dụng sơ đồ cây cho thí nghiệm nhiều giai đoạn."
       ],
       "formulas": [
-        "Định nghĩa: $P(A|B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{n(A \\cap B)}{n(B)}$.",
-        "Công thức nhân xác suất: $P(A \\cap B) = P(B) \\cdot P(A|B) = P(A) \\cdot P(B|A)$.",
-        "Mẹo đọc bảng thống kê $2 \\times 2$: Tính $P(A|B)$ chỉ cần khoanh đúng **hàng (hoặc cột) của $B$**, lấy ô giao $n(A \\cap B)$ chia cho tổng $n(B)$."
+        "Định nghĩa: $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$ ($P(B) > 0$) | Công thức nhân: $P(A \\cap B) = P(B) \\cdot P(A|B) = P(A) \\cdot P(B|A)$.",
+        "Biến cố đối theo điều kiện: $P(\\overline{A}|B) = 1 - P(A|B)$.",
+        "Biến cố độc lập: $A, B$ độc lập $\\Leftrightarrow P(A \\cap B) = P(A)\\cdot P(B) \\Leftrightarrow P(A|B) = P(A)$."
       ],
-      "svg_title": "Hình minh họa Bài 18: Sơ đồ Ven biểu diễn không gian mẫu thu hẹp $B$ trong xác suất có điều kiện $P(A|B)$",
-      "svg_code": "<svg viewBox='0 0 480 215' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><rect x='24' y='16' width='432' height='182' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='1.6'/><text x='42' y='40' font-size='16' font-weight='bold' fill='#334155'>Ω</text><circle cx='185' cy='108' r='64' fill='rgba(37,99,235,0.14)' stroke='#1d4ed8' stroke-width='2.2'/><circle cx='285' cy='108' r='64' fill='rgba(5,150,105,0.16)' stroke='#059669' stroke-width='2.2'/><path d='M 235 67 A 64 64 0 0 1 235 149 A 64 64 0 0 1 235 67 Z' fill='rgba(220,38,38,0.28)' stroke='#dc2626' stroke-width='2'/><text x='152' y='112' font-size='17' font-style='italic' font-weight='bold' fill='#1d4ed8'>A</text><text x='316' y='112' font-size='17' font-style='italic' font-weight='bold' fill='#059669'>B</text><text x='235' y='112' font-size='14' font-style='italic' font-weight='bold' text-anchor='middle' fill='#991b1b'>A ∩ B</text><text x='240' y='188' font-size='13.5' font-weight='bold' text-anchor='middle' fill='#1e3a8a'><tspan font-style='italic'>P</tspan>(<tspan font-style='italic'>A</tspan>|<tspan font-style='italic'>B</tspan>) = phần tô đỏ (<tspan font-style='italic'>A</tspan> ∩ <tspan font-style='italic'>B</tspan>) chia cho toàn bộ vòng tròn <tspan font-style='italic'>B</tspan></text></svg>"
+      "svg_title": "Hình minh họa Bài 18: Biểu đồ Venn giải thích xác suất có điều kiện P(A|B) = P(A ∩ B) / P(B)",
+      "svg_preset": "T12_C6_B18"
     },
     {
       "lesson_id": "T12_C6_B19",
       "lesson_title": "Bài 19. Công thức xác suất toàn phần và công thức Bayes",
       "theory": [
-        "**Phương pháp Sơ đồ hình cây 3 bước (giải mọi bài Toàn phần & Bayes không cần học vẹt):**\n(1) **Tầng 1 (Nguyên nhân):** Vẽ 2 nhánh $A$ và $\\overline{A}$ với xác suất $P(A)$ và $P(\\overline{A}) = 1 - P(A)$.\n(2) **Tầng 2 (Kết quả):** Từ mỗi nhánh vẽ tiếp nhánh $B$ và $\\overline{B}$ gắn các xác suất có điều kiện $P(B|A), P(B|\\overline{A})$.\n(3) **Tính toán:** Xác suất toàn phần $P(B)$ là **tổng 2 nhánh dẫn đến $B$**; xác suất Bayes $P(A|B)$ là **nhánh $A \\to B$ chia cho tổng $P(B)$**."
+        "**1. Quy trình 3 bước giải bài toán Xác suất toàn phần và Bayes:**\nBước 1: Gọi biến cố phân hoạch nguyên nhân $A, \\overline{A}$ (hoặc $A_1, A_2, \\dots, A_n$) và biến cố kết quả quan sát $B$.\nBước 2: Tóm tắt $P(A), P(\\overline{A}), P(B|A), P(B|\\overline{A})$ lên sơ đồ cây và tính $P(B)$ theo công thức xác suất toàn phần.\nBước 3: Áp dụng công thức Bayes tính xác suất nguyên nhân $P(A|B)$ khi đã biết kết quả $B$ xảy ra."
       ],
       "formulas": [
         "Công thức xác suất toàn phần: $P(B) = P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})$.",
-        "Công thức Bayes: $P(A|B) = \\frac{P(A) \\cdot P(B|A)}{P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})}$.",
-        "Tính chất đối chiếu nhanh: $P(A|B) + P(\\overline{A}|B) = 1$."
+        "Công thức Bayes: $P(A|B) = \\frac{P(A) \\cdot P(B|A)}{P(B)} = \\frac{P(A) \\cdot P(B|A)}{P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})}$.",
+        "Mở rộng cho $n$ phân xưởng / hộp xung khắc đôi một $A_1, \\dots, A_n$: $P(A_k|B) = \\frac{P(A_k) \\cdot P(B|A_k)}{\\sum_{i=1}^{n} P(A_i) \\cdot P(B|A_i)}$."
       ],
-      "svg_title": "Hình minh họa Bài 19: Sơ đồ hình cây cho Công thức xác suất toàn phần và Công thức Bayes",
-      "svg_code": "<svg viewBox='0 0 520 235' width='100%' style='max-width:520px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><circle cx='34' cy='118' r='5' fill='#0f172a'/><line x1='34' y1='118' x2='156' y2='62' stroke='#1d4ed8' stroke-width='2.2'/><line x1='34' y1='118' x2='156' y2='174' stroke='#64748b' stroke-width='2.2'/><line x1='156' y1='62' x2='306' y2='34' stroke='#059669' stroke-width='2.4'/><line x1='156' y1='62' x2='306' y2='92' stroke='#94a3b8' stroke-width='1.8' stroke-dasharray='4,3'/><line x1='156' y1='174' x2='306' y2='146' stroke='#dc2626' stroke-width='2.4'/><line x1='156' y1='174' x2='306' y2='204' stroke='#94a3b8' stroke-width='1.8' stroke-dasharray='4,3'/><circle cx='156' cy='62' r='4.2' fill='#1d4ed8'/><circle cx='156' cy='174' r='4.2' fill='#64748b'/><circle cx='306' cy='34' r='4.2' fill='#059669'/><circle cx='306' cy='92' r='3.5' fill='#94a3b8'/><circle cx='306' cy='146' r='4.2' fill='#dc2626'/><circle cx='306' cy='204' r='3.5' fill='#94a3b8'/><text x='86' y='78' font-size='13' font-style='italic' font-weight='bold' fill='#1d4ed8'>P(A)</text><text x='84' y='168' font-size='13' font-style='italic' font-weight='bold' fill='#475569'>P(Ā)</text><text x='156' y='50' font-size='14' font-style='italic' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>A</text><text x='156' y='196' font-size='14' font-style='italic' font-weight='bold' text-anchor='middle' fill='#475569'>Ā</text><text x='228' y='38' font-size='12.5' font-style='italic' fill='#059669'>P(B|A)</text><text x='228' y='96' font-size='12.5' font-style='italic' fill='#64748b'>P(B̄|A)</text><text x='228' y='148' font-size='12.5' font-style='italic' fill='#dc2626'>P(B|Ā)</text><text x='228' y='208' font-size='12.5' font-style='italic' fill='#64748b'>P(B̄|Ā)</text><text x='316' y='38' font-size='13.5' font-weight='bold' fill='#059669'><tspan font-style='italic'>B</tspan> : <tspan font-style='italic'>P</tspan>(<tspan font-style='italic'>A</tspan>)·<tspan font-style='italic'>P</tspan>(<tspan font-style='italic'>B</tspan>|<tspan font-style='italic'>A</tspan>)</text><text x='316' y='96' font-size='13' fill='#64748b'><tspan font-style='italic'>B̄</tspan></text><text x='316' y='150' font-size='13.5' font-weight='bold' fill='#dc2626'><tspan font-style='italic'>B</tspan> : <tspan font-style='italic'>P</tspan>(<tspan font-style='italic'>Ā</tspan>)·<tspan font-style='italic'>P</tspan>(<tspan font-style='italic'>B</tspan>|<tspan font-style='italic'>Ā</tspan>)</text><text x='316' y='208' font-size='13' fill='#64748b'><tspan font-style='italic'>B̄</tspan></text></svg>"
+      "svg_title": "Hình minh họa Bài 19: Sơ đồ cây cho Công thức xác suất toàn phần và Công thức Bayes",
+      "svg_preset": "T12_C6_B19"
     },
     {
       "lesson_id": "T12_C6_BT",
       "lesson_title": "Bài tập cuối chương VI",
       "theory": [
-        "**Chiến lược 4 bước giải nhanh mọi bài toán Xác suất Chương VI:**\n(1) Đặt rõ tên 2 biến cố: $A$ (nguyên nhân / trạng thái ban đầu) và $B$ (kết quả quan sát / xét nghiệm).\n(2) Đọc kỹ đề để điền đúng 3 số: $P(A)$, $P(B|A)$ và $P(B|\\overline{A})$ (tự suy ra $P(\\overline{A}) = 1 - P(A)$).\n(3) Nếu đề hỏi xác suất xảy ra kết quả $B$ $\\rightarrow$ dùng **Toàn phần** $P(B) = P(A)P(B|A) + P(\\overline{A})P(B|\\overline{A})$.\n(4) Nếu đề cho biết \"biết rằng $B$ đã xảy ra, tính xác suất để... $A$\" $\\rightarrow$ dùng **Bayes** $P(A|B) = \\frac{P(A)P(B|A)}{P(B)}$."
+        "**1. Phân biệt nhanh khi nào dùng Xác suất toàn phần – khi nào dùng Bayes:**\n(1) Hỏi xác suất của **kết quả cuối cùng** (ví dụ: xác suất lấy được phế phẩm, xác suất xét nghiệm dương tính) $\\Rightarrow$ dùng **Xác suất toàn phần** $P(B)$.\n(2) Đã biết **kết quả xảy ra** và hỏi ngược xác suất của **nguyên nhân** (ví dụ: biết dương tính, tính xác suất thật sự bị bệnh) $\\Rightarrow$ dùng **Công thức Bayes** $P(A|B)$.",
+        "**2. Công cụ bảng chéo $2 \\times 2$:** Chuyển các tỉ lệ phần trăm sang bảng 4 ô $P(A \\cap B), P(A \\cap \\overline{B}), P(\\overline{A} \\cap B), P(\\overline{A} \\cap \\overline{B})$ giúp kiểm tra tổng $= 1$ và tránh nhầm $P(A|B)$ với $P(B|A)$."
       ],
       "formulas": [
-        "Phân biệt câu hỏi xuôi (Toàn phần) và câu hỏi ngược (Bayes): Xuôi hỏi $P(B)$; Ngược (đã biết $B$, hỏi lại nguyên nhân $A$) hỏi $P(A|B)$.",
-        "Kiểm tra tính hợp lý của kết quả: mọi xác suất tính ra phải nằm trong đoạn $[0; 1]$; tổng xác suất các nhánh lá của sơ đồ cây luôn đúng bằng $1$."
+        "Liên hệ hai chiều: $P(A|B) \\cdot P(B) = P(B|A) \\cdot P(A) = P(A \\cap B)$ (nhớ rõ $P(A|B) \\ne P(B|A)$).",
+        "Kiểm tra nhanh tổng nhánh trên sơ đồ cây: $P(A) + P(\\overline{A}) = 1$; $P(B|A) + P(\\overline{B}|A) = 1$; $P(B|\\overline{A}) + P(\\overline{B}|\\overline{A}) = 1$."
       ],
-      "svg_title": "Hình minh họa Tổng hợp Chương VI: Bảng $2 \\times 2$ tra nhanh xác suất đồng thời, toàn phần và Bayes",
-      "svg_code": "<svg viewBox='0 0 480 185' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'><rect x='20' y='18' width='440' height='148' rx='6' fill='#ffffff' stroke='#1e3a8a' stroke-width='1.8'/><rect x='21' y='19' width='438' height='36' fill='#eff6ff'/><rect x='21' y='19' width='104' height='146' fill='#eff6ff'/><line x1='20' y1='55' x2='460' y2='55' stroke='#64748b' stroke-width='1.3'/><line x1='20' y1='92' x2='460' y2='92' stroke='#64748b' stroke-width='1.3'/><line x1='20' y1='129' x2='460' y2='129' stroke='#1e3a8a' stroke-width='1.5'/><line x1='125' y1='18' x2='125' y2='166' stroke='#64748b' stroke-width='1.3'/><line x1='240' y1='18' x2='240' y2='166' stroke='#64748b' stroke-width='1.3'/><line x1='355' y1='18' x2='355' y2='166' stroke='#1e3a8a' stroke-width='1.5'/><text x='72' y='41' font-size='13.5' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Biến cố</text><text x='182' y='41' font-size='14' font-style='italic' font-weight='bold' text-anchor='middle' fill='#059669'>B</text><text x='297' y='41' font-size='14' font-style='italic' font-weight='bold' text-anchor='middle' fill='#64748b'>B̄</text><text x='407' y='41' font-size='13.5' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Tổng hàng</text><text x='72' y='78' font-size='14' font-style='italic' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>A</text><text x='182' y='78' font-size='13' font-style='italic' text-anchor='middle' fill='#059669'>P(A ∩ B)</text><text x='297' y='78' font-size='13' font-style='italic' text-anchor='middle' fill='#475569'>P(A ∩ B̄)</text><text x='407' y='78' font-size='13.5' font-style='italic' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>P(A)</text><text x='72' y='115' font-size='14' font-style='italic' font-weight='bold' text-anchor='middle' fill='#475569'>Ā</text><text x='182' y='115' font-size='13' font-style='italic' text-anchor='middle' fill='#dc2626'>P(Ā ∩ B)</text><text x='297' y='115' font-size='13' font-style='italic' text-anchor='middle' fill='#475569'>P(Ā ∩ B̄)</text><text x='407' y='115' font-size='13.5' font-style='italic' font-weight='bold' text-anchor='middle' fill='#475569'>P(Ā)</text><text x='72' y='152' font-size='13' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>Tổng cột</text><text x='182' y='152' font-size='13.5' font-style='italic' font-weight='bold' text-anchor='middle' fill='#059669'>P(B)</text><text x='297' y='152' font-size='13.5' font-style='italic' font-weight='bold' text-anchor='middle' fill='#64748b'>P(B̄)</text><text x='407' y='152' font-size='14' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>1</text></svg>"
+      "svg_title": "Hình minh họa Bài tập cuối chương VI: Quy trình suy luận Bayes và Bảng chéo 2 × 2",
+      "svg_preset": "T12_C6_BT"
     }
   ]
 }

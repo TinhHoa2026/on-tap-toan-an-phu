@@ -1,0 +1,109 @@
+{
+  "chapter_id": "chuong-2",
+  "title": "Chương 2: Vectơ và hệ trục tọa độ trong không gian",
+  "summary": "Đầy đủ kiến thức SGK GDPT 2018 – KNTT: phép toán vectơ trong không gian, quy tắc hình hộp, hệ trục tọa độ Oxyz và biểu thức tọa độ các phép toán vectơ.",
+  "summary_theory": [
+    {
+      "topic": "1. Vectơ và các phép toán vectơ trong không gian",
+      "content": "- Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ và quy tắc hiệu: $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$.\n- Quy tắc hình bình hành: $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$ ($ABCD$ là hình bình hành).\n- Quy tắc hình hộp: $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$ ($ABCD.A'B'C'D'$ là hình hộp)."
+    },
+    {
+      "topic": "2. Tích vô hướng của hai vectơ trong không gian",
+      "content": "- Định nghĩa: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$ với $0^\\circ \\le (\\overrightarrow{u}, \\overrightarrow{v}) \\le 180^\\circ$.\n- Điều kiện vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.\n- Ứng dụng vật lí: Công của lực không đổi $\\overrightarrow{F}$ làm vật dịch chuyển theo vectơ $\\overrightarrow{d}$ là $A = \\overrightarrow{F} \\cdot \\overrightarrow{d} = |\\overrightarrow{F}|\\cdot|\\overrightarrow{d}|\\cos\\alpha$."
+    },
+    {
+      "topic": "3. Hệ trục tọa độ Oxyz trong không gian",
+      "content": "- Hệ trục $Oxyz$ gồm 3 trục $Ox, Oy, Oz$ đôi một vuông góc với 3 vectơ đơn vị $\\overrightarrow{i}, \\overrightarrow{j}, \\overrightarrow{k}$ ($|\\overrightarrow{i}| = |\\overrightarrow{j}| = |\\overrightarrow{k}| = 1$, đôi một vuông góc).\n- Tọa độ điểm $M(x; y; z) \\Leftrightarrow \\overrightarrow{OM} = x\\overrightarrow{i} + y\\overrightarrow{j} + z\\overrightarrow{k}$.\n- Tọa độ vectơ $\\overrightarrow{u} = (a; b; c) \\Leftrightarrow \\overrightarrow{u} = a\\overrightarrow{i} + b\\overrightarrow{j} + c\\overrightarrow{k}$."
+    },
+    {
+      "topic": "4. Biểu thức tọa độ các phép toán vectơ",
+      "content": "Cho $\\overrightarrow{u} = (x_1; y_1; z_1)$, $\\overrightarrow{v} = (x_2; y_2; z_2)$, $A(x_A; y_A; z_A)$, $B(x_B; y_B; z_B)$:\n(1) $\\overrightarrow{u} \\pm \\overrightarrow{v} = (x_1 \\pm x_2; y_1 \\pm y_2; z_1 \\pm z_2)$; $k\\overrightarrow{u} = (kx_1; ky_1; kz_1)$.\n(2) $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2 + z_1z_2$; $|\\overrightarrow{u}| = \\sqrt{x_1^2 + y_1^2 + z_1^2}$.\n(3) $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$ và $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Chủ đề 1: Cân bằng lực căng dây / đèn chùm / vật treo trong không gian",
+      "formulas": [
+        "Điều kiện cân bằng của vật chịu tác dụng các lực căng dây $\\overrightarrow{T_1}, \\dots, \\overrightarrow{T_n}$ và trọng lực $\\overrightarrow{P}$: $\\overrightarrow{T_1} + \\dots + \\overrightarrow{T_n} + \\overrightarrow{P} = \\overrightarrow{0}$.",
+        "Nếu $n$ dây treo đối xứng đều hợp với phương thẳng đứng góc $\\alpha$ và có độ lớn lực căng bằng nhau $T$: $n \\cdot T \\cos\\alpha = P \\Rightarrow T = \\frac{P}{n\\cos\\alpha}$."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 2: Quỹ đạo chuyển động thẳng đều của Flycam / Máy bay / Radar trong Oxyz",
+      "formulas": [
+        "Đoạn đường di chuyển từ $A$ đến $B$: $s = AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$.",
+        "Vectơ vận tốc không đổi $\\overrightarrow{v} = \\frac{1}{t}\\overrightarrow{AB}$; vị trí sau thời gian $t'$ là $M$ thỏa $\\overrightarrow{AM} = t' \\cdot \\overrightarrow{v}$."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 3: Thiết lập hệ trục Oxyz cho mô hình nhà cửa, bể chứa, sân thể thao",
+      "formulas": [
+        "Chọn gốc $O$ tại góc vuông thuận tiện của sàn nhà, $Ox$ theo chiều rộng, $Oy$ theo chiều dài và $Oz$ hướng thẳng đứng lên trên.",
+        "Góc nâng / góc nhìn giữa tia quan sát $\\overrightarrow{AB}$ và phương ngang tính bằng $\\cos\\alpha = \\frac{|\\overrightarrow{AB} \\cdot \\overrightarrow{u_{\\text{ngang}}}|}{|\\overrightarrow{AB}|\\cdot|\\overrightarrow{u_{\\text{ngang}}}|}$."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T12_C2_B6",
+      "lesson_title": "Bài 6. Vectơ trong không gian",
+      "theory": [
+        "**1. Khái niệm & Phép cộng, trừ, nhân số với vectơ:**\n(1) Hai vectơ bằng nhau khi có cùng độ dài và cùng hướng; hai vectơ đối nhau khi có cùng độ dài và ngược hướng.\n(2) Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$; quy tắc hiệu: $\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{AB}$.\n(3) Quy tắc hình bình hành ($ABCD$): $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.\n(4) Quy tắc hình hộp ($ABCD.A'B'C'D'$): $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$.",
+        "**2. Hệ thức trung điểm, trọng tâm và tích vô hướng:**\n(1) $I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\overrightarrow{0} \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ ($\\forall M$).\n(2) $G$ là trọng tâm $\\Delta ABC \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\overrightarrow{0} \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$.\n(3) $G$ là trọng tâm tứ diện $ABCD \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}$."
+      ],
+      "formulas": [
+        "Tích vô hướng hai vectơ: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$ ($0^\\circ \\le (\\overrightarrow{u}, \\overrightarrow{v}) \\le 180^\\circ$).",
+        "Bình phương vô hướng: $\\overrightarrow{u}^2 = |\\overrightarrow{u}|^2$; góc giữa hai vectơ: $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{\\overrightarrow{u} \\cdot \\overrightarrow{v}}{|\\overrightarrow{u}| \\cdot |\\overrightarrow{v}|}$.",
+        "Điều kiện vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.",
+        "Công sinh bởi lực $\\overrightarrow{F}$ theo độ dịch chuyển $\\overrightarrow{d}$: $A = \\overrightarrow{F} \\cdot \\overrightarrow{d} = |\\overrightarrow{F}|\\cdot|\\overrightarrow{d}|\\cos\\alpha$."
+      ],
+      "svg_title": "Hình minh họa Bài 6: Quy tắc hình hộp ABCD.A'B'C'D' trong không gian",
+      "svg_preset": "T12_C2_B6"
+    },
+    {
+      "lesson_id": "T12_C2_B7",
+      "lesson_title": "Bài 7. Hệ trục tọa độ trong không gian",
+      "theory": [
+        "**1. Hệ trục tọa độ $Oxyz$:** Gồm ba trục $Ox, Oy, Oz$ đôi một vuông góc tại gốc $O(0; 0; 0)$ với ba vectơ đơn vị $\\overrightarrow{i} = (1; 0; 0)$, $\\overrightarrow{j} = (0; 1; 0)$, $\\overrightarrow{k} = (0; 0; 1)$.",
+        "**2. Tọa độ của điểm và vectơ:**\n(1) Điểm $M(x; y; z) \\Leftrightarrow \\overrightarrow{OM} = x\\overrightarrow{i} + y\\overrightarrow{j} + z\\overrightarrow{k}$ ($x$: hoành độ, $y$: tung độ, $z$: cao độ).\n(2) Vectơ $\\overrightarrow{a} = (a_1; a_2; a_3) \\Leftrightarrow \\overrightarrow{a} = a_1\\overrightarrow{i} + a_2\\overrightarrow{j} + a_3\\overrightarrow{k}$.\n(3) Với hai điểm $A(x_A; y_A; z_A)$ và $B(x_B; y_B; z_B)$: $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$."
+      ],
+      "formulas": [
+        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên các trục tọa độ: lên $Ox$ là $(x_0; 0; 0)$; lên $Oy$ là $(0; y_0; 0)$; lên $Oz$ là $(0; 0; z_0)$.",
+        "Hình chiếu vuông góc của $M(x_0; y_0; z_0)$ lên các mặt phẳng tọa độ: lên $(Oxy)$ là $(x_0; y_0; 0)$; lên $(Oyz)$ là $(0; y_0; z_0)$; lên $(Oxz)$ là $(x_0; 0; z_0)$.",
+        "Điểm đối xứng của $M(x_0; y_0; z_0)$ qua mặt phẳng $(Oxy)$ là $(x_0; y_0; -z_0)$; qua trục $Ox$ là $(x_0; -y_0; -z_0)$; qua gốc $O$ là $(-x_0; -y_0; -z_0)$."
+      ],
+      "svg_title": "Hình minh họa Bài 7: Hệ trục tọa độ Oxyz, ba vectơ đơn vị i, j, k và tọa độ điểm M(x₀; y₀; z₀)",
+      "svg_preset": "T12_C2_B7"
+    },
+    {
+      "lesson_id": "T12_C2_B8",
+      "lesson_title": "Bài 8. Biểu thức tọa độ của các phép toán vectơ",
+      "theory": [
+        "**1. Phép toán đại số trên tọa độ vectơ:** Cho $\\overrightarrow{u} = (x_1; y_1; z_1)$ và $\\overrightarrow{v} = (x_2; y_2; z_2)$.\n(1) $\\overrightarrow{u} + \\overrightarrow{v} = (x_1 + x_2; y_1 + y_2; z_1 + z_2)$; $\\overrightarrow{u} - \\overrightarrow{v} = (x_1 - x_2; y_1 - y_2; z_1 - z_2)$.\n(2) $k\\overrightarrow{u} = (kx_1; ky_1; kz_1)$ ($k \\in \\mathbb{R}$).\n(3) Hai vectơ cùng phương ($\\overrightarrow{v} \\ne \\overrightarrow{0}$) $\\Leftrightarrow \\exists k \\in \\mathbb{R}: \\overrightarrow{u} = k\\overrightarrow{v}$.",
+        "**2. Tích vô hướng, độ dài và góc trong $Oxyz$:**\n(1) Tích vô hướng: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2 + z_1z_2$.\n(2) Độ dài vectơ: $|\\overrightarrow{u}| = \\sqrt{x_1^2 + y_1^2 + z_1^2}$; khoảng cách $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$."
+      ],
+      "formulas": [
+        "Góc giữa hai vectơ khác $\\overrightarrow{0}$: $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{x_1x_2 + y_1y_2 + z_1z_2}{\\sqrt{x_1^2 + y_1^2 + z_1^2} \\cdot \\sqrt{x_2^2 + y_2^2 + z_2^2}}$.",
+        "Điều kiện vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 + z_1z_2 = 0$.",
+        "Tọa độ trung điểm $I$ của $AB$: $I\\left(\\frac{x_A + x_B}{2}; \\frac{y_A + y_B}{2}; \\frac{z_A + z_B}{2}\\right)$.",
+        "Tọa độ trọng tâm $G$ của $\\Delta ABC$: $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}; \\frac{z_A + z_B + z_C}{3}\\right)$."
+      ],
+      "svg_title": "Hình minh họa Bài 8: Góc giữa hai vectơ và Trung điểm, Trọng tâm tam giác trong Oxyz",
+      "svg_preset": "T12_C2_B8"
+    },
+    {
+      "lesson_id": "T12_C2_BT",
+      "lesson_title": "Bài tập cuối chương II",
+      "theory": [
+        "**Tổng hợp 3 nhóm bài tập trọng tâm cuối Chương II:**\n(1) Biểu diễn vectơ theo 3 vectơ không đồng phẳng (dùng quy tắc hình hộp, trung điểm, trọng tâm) và tính góc giữa hai đường thẳng bằng tích vô hướng.\n(2) Tọa độ hóa hình học không gian (hình lập phương, hình hộp chữ nhật, lăng trụ đứng, hình chóp có cạnh bên vuông góc đáy) để tính nhanh độ dài, góc.\n(3) Bài toán thực tiễn gắn hệ trục $Oxyz$: flycam/máy bay chuyển động thẳng đều, cân bằng hợp lực đèn chùm, tính công của lực."
+      ],
+      "formulas": [
+        "Tích có hướng (công cụ hỗ trợ tìm vectơ vuông góc với cả $\\overrightarrow{u}$ và $\\overrightarrow{v}$): $[\\overrightarrow{u}, \\overrightarrow{v}] = \\left(y_1z_2 - y_2z_1; z_1x_2 - z_2x_1; x_1y_2 - x_2y_1\\right)$.",
+        "Diện tích tam giác $ABC$: $S_{\\Delta ABC} = \\frac{1}{2}|[\\overrightarrow{AB}, \\overrightarrow{AC}]|$.",
+        "Ba điểm $A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB}, \\overrightarrow{AC}$ cùng phương $\\Leftrightarrow [\\overrightarrow{AB}, \\overrightarrow{AC}] = \\overrightarrow{0}$."
+      ],
+      "svg_title": "Hình minh họa Bài tập cuối chương II: Chuyển động Flycam trong Oxyz và Cân bằng hợp lực",
+      "svg_preset": "T12_C2_BT"
+    }
+  ]
+}
