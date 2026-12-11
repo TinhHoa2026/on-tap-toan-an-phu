@@ -18,6 +18,10 @@
     {
       "topic": "4. Biểu thức tọa độ các phép toán vectơ",
       "content": "Cho $\\overrightarrow{u} = (x_1; y_1; z_1)$, $\\overrightarrow{v} = (x_2; y_2; z_2)$, $A(x_A; y_A; z_A)$, $B(x_B; y_B; z_B)$:\n(1) $\\overrightarrow{u} \\pm \\overrightarrow{v} = (x_1 \\pm x_2; y_1 \\pm y_2; z_1 \\pm z_2)$; $k\\overrightarrow{u} = (kx_1; ky_1; kz_1)$.\n(2) $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2 + z_1z_2$; $|\\overrightarrow{u}| = \\sqrt{x_1^2 + y_1^2 + z_1^2}$.\n(3) $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$ và $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$."
+    },
+    {
+      "topic": "5. Vị trí tương đối của vectơ, điểm chiếu & đối xứng trong Oxyz",
+      "content": "- Hai vectơ $\\overrightarrow{u}, \\overrightarrow{v}$ ($\\overrightarrow{v} \\ne \\overrightarrow{0}$) cùng phương $\\Leftrightarrow \\overrightarrow{u} = k\\overrightarrow{v}$ ($k > 0$: cùng hướng, $k < 0$: ngược hướng).\n- Ba điểm $A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB}, \\overrightarrow{AC}$ cùng phương $\\Leftrightarrow [\\overrightarrow{AB}, \\overrightarrow{AC}] = \\overrightarrow{0}$.\n- Ba vectơ $\\overrightarrow{a}, \\overrightarrow{b}, \\overrightarrow{c}$ không đồng phẳng $\\Leftrightarrow [\\overrightarrow{a}, \\overrightarrow{b}] \\cdot \\overrightarrow{c} \\ne 0$."
     }
   ],
   "practical_models": [
@@ -49,7 +53,8 @@
       "lesson_title": "Bài 6. Vectơ trong không gian",
       "theory": [
         "**1. Khái niệm & Phép cộng, trừ, nhân số với vectơ:**\n(1) Hai vectơ bằng nhau khi có cùng độ dài và cùng hướng; hai vectơ đối nhau khi có cùng độ dài và ngược hướng.\n(2) Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$; quy tắc hiệu: $\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{AB}$.\n(3) Quy tắc hình bình hành ($ABCD$): $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.\n(4) Quy tắc hình hộp ($ABCD.A'B'C'D'$): $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$.",
-        "**2. Hệ thức trung điểm, trọng tâm và tích vô hướng:**\n(1) $I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\overrightarrow{0} \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ ($\\forall M$).\n(2) $G$ là trọng tâm $\\Delta ABC \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\overrightarrow{0} \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$.\n(3) $G$ là trọng tâm tứ diện $ABCD \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}$."
+        "**2. Hệ thức trung điểm, trọng tâm và tích vô hướng:**\n(1) $I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\overrightarrow{0} \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ ($\\forall M$).\n(2) $G$ là trọng tâm $\\Delta ABC \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\overrightarrow{0} \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$.\n(3) $G$ là trọng tâm tứ diện $ABCD \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}$.",
+        "**3. Vị trí tương đối của hai vectơ trong không gian:**\n(1) Cùng phương (giá song song hoặc trùng nhau): cùng hướng hoặc ngược hướng.\n(2) Hai vectơ bằng nhau (cùng hướng, cùng độ dài) và hai vectơ đối nhau (ngược hướng, cùng độ dài).\n(3) Hai vectơ vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$."
       ],
       "formulas": [
         "Tích vô hướng hai vectơ: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$ ($0^\\circ \\le (\\overrightarrow{u}, \\overrightarrow{v}) \\le 180^\\circ$).",
@@ -57,7 +62,7 @@
         "Điều kiện vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.",
         "Công sinh bởi lực $\\overrightarrow{F}$ theo độ dịch chuyển $\\overrightarrow{d}$: $A = \\overrightarrow{F} \\cdot \\overrightarrow{d} = |\\overrightarrow{F}|\\cdot|\\overrightarrow{d}|\\cos\\alpha$."
       ],
-      "svg_title": "Hình minh họa Bài 6: Quy tắc hình hộp ABCD.A'B'C'D' trong không gian",
+      "svg_title": "Hình minh họa Bài 6: Quy tắc hình hộp & Vị trí tương đối các vectơ",
       "svg_preset": "T12_C2_B6"
     },
     {
@@ -73,7 +78,7 @@
         "Điểm đối xứng của $M(x_0; y_0; z_0)$ qua **3 mặt phẳng tọa độ**: qua $(Oxy)$ là $(x_0; y_0; -z_0)$; qua $(Oyz)$ là $(-x_0; y_0; z_0)$; qua $(Oxz)$ là $(x_0; -y_0; z_0)$.",
         "Điểm đối xứng của $M(x_0; y_0; z_0)$ qua **3 trục tọa độ & gốc $O$**: qua $Ox$ là $(x_0; -y_0; -z_0)$; qua $Oy$ là $(-x_0; y_0; -z_0)$; qua $Oz$ là $(-x_0; -y_0; z_0)$; qua gốc $O$ là $(-x_0; -y_0; -z_0)$."
       ],
-      "svg_title": "Hình minh họa Bài 7: Hệ trục tọa độ Oxyz, ba vectơ đơn vị i, j, k và tọa độ điểm M(x₀; y₀; z₀)",
+      "svg_title": "Hình minh họa Bài 7: Hệ trục Oxyz, Hình chiếu & Điểm đối xứng của M(x₀; y₀; z₀)",
       "svg_preset": "T12_C2_B7"
     },
     {
@@ -87,9 +92,10 @@
         "Góc giữa hai vectơ khác $\\overrightarrow{0}$: $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{x_1x_2 + y_1y_2 + z_1z_2}{\\sqrt{x_1^2 + y_1^2 + z_1^2} \\cdot \\sqrt{x_2^2 + y_2^2 + z_2^2}}$.",
         "Điều kiện vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 + z_1z_2 = 0$.",
         "Tọa độ trung điểm $I$ của $AB$: $I\\left(\\frac{x_A + x_B}{2}; \\frac{y_A + y_B}{2}; \\frac{z_A + z_B}{2}\\right)$.",
-        "Tọa độ trọng tâm $G$ của $\\Delta ABC$: $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}; \\frac{z_A + z_B + z_C}{3}\\right)$."
+        "Tọa độ trọng tâm $G$ của $\\Delta ABC$: $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}; \\frac{z_A + z_B + z_C}{3}\\right)$.",
+        "Vị trí tương đối: $\\overrightarrow{u}, \\overrightarrow{v}$ cùng phương $\\Leftrightarrow \\overrightarrow{u} = k\\overrightarrow{v}$; thẳng hàng $\\Leftrightarrow \\overrightarrow{AB}, \\overrightarrow{AC}$ cùng phương; vuông góc $\\Leftrightarrow x_1x_2 + y_1y_2 + z_1z_2 = 0$."
       ],
-      "svg_title": "Hình minh họa Bài 8: Góc giữa hai vectơ và Trung điểm, Trọng tâm tam giác trong Oxyz",
+      "svg_title": "Hình minh họa Bài 8: Tích vô hướng, Trung điểm, Trọng tâm & Vị trí tương đối vectơ",
       "svg_preset": "T12_C2_B8"
     },
     {
@@ -103,7 +109,7 @@
         "Diện tích tam giác $ABC$: $S_{\\Delta ABC} = \\frac{1}{2}|[\\overrightarrow{AB}, \\overrightarrow{AC}]|$.",
         "Ba điểm $A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB}, \\overrightarrow{AC}$ cùng phương $\\Leftrightarrow [\\overrightarrow{AB}, \\overrightarrow{AC}] = \\overrightarrow{0}$."
       ],
-      "svg_title": "Hình minh họa Bài tập cuối chương II: Chuyển động Flycam trong Oxyz và Cân bằng hợp lực",
+      "svg_title": "Hình minh họa Cuối chương II: Mô hình Oxyz, 3 vectơ đồng phẳng/không đồng phẳng & Góc 2 đường thẳng",
       "svg_preset": "T12_C2_BT"
     }
   ]
