@@ -5693,15 +5693,15 @@ Cấu trúc phần tử:
             const shortNbBank = [
                 {
                     chapterId: "T12_C1", lessonId: "T12_C1_B3", level: "NB",
-                    q: "Đồ thị hàm số $y = \frac{3x - 2}{x - 1}$ có đường tiệm cận ngang là đường thẳng $y = a$. Giá trị của $a$ bằng bao nhiêu?",
+                    q: "Đồ thị hàm số $y = \\frac{3x - 2}{x - 1}$ có đường tiệm cận ngang là đường thẳng $y = a$. Giá trị của $a$ bằng bao nhiêu?",
                     answer: "3",
-                    solution: "Tiệm cận ngang của đồ thị hàm số $y = \frac{3x - 2}{x - 1}$ là $y = 3$, suy ra $a = 3$."
+                    solution: "Tiệm cận ngang của đồ thị hàm số $y = \\frac{3x - 2}{x - 1}$ là $y = 3$, suy ra $a = 3$."
                 },
                 {
                     chapterId: "T12_C2", lessonId: "T12_C2_B7", level: "NB",
-                    q: "Trong không gian $Oxyz$, cho vectơ $\overrightarrow{u} = 2\overrightarrow{i} - 3\overrightarrow{j} + 5\overrightarrow{k}$ có tọa độ $(a; b; c)$. Tổng $a + b + c$ bằng bao nhiêu?",
+                    q: "Trong không gian $Oxyz$, cho vectơ $\\overrightarrow{u} = 2\\overrightarrow{i} - 3\\overrightarrow{j} + 5\\overrightarrow{k}$ có tọa độ $(a; b; c)$. Tổng $a + b + c$ bằng bao nhiêu?",
                     answer: "4",
-                    solution: "Ta có $\overrightarrow{u} = (2; -3; 5)$ nên $a + b + c = 2 - 3 + 5 = 4$."
+                    solution: "Ta có $\\overrightarrow{u} = (2; -3; 5)$ nên $a + b + c = 2 - 3 + 5 = 4$."
                 },
                 {
                     chapterId: "T12_C3", lessonId: "T12_C3_B9", level: "NB",
@@ -5715,19 +5715,19 @@ Cấu trúc phần tử:
                     chapterId: "T12_C1", lessonId: "T12_C1_B2", level: "TH",
                     q: "Tìm giá trị lớn nhất của hàm số $y = -x^2 + 6x - 4$ trên đoạn $[0; 4]$.",
                     answer: "5",
-                    solution: "Đạo hàm $y' = -2x + 6 = 0 \Leftrightarrow x = 3 \in [0; 4]$. So sánh $y(0) = -4, y(3) = 5, y(4) = 4$ suy ra GTLN bằng $5$."
+                    solution: "Đạo hàm $y' = -2x + 6 = 0 \\Leftrightarrow x = 3 \\in [0; 4]$. So sánh $y(0) = -4, y(3) = 5, y(4) = 4$ suy ra GTLN bằng $5$."
                 },
                 {
                     chapterId: "T12_C2", lessonId: "T12_C2_B8", level: "TH",
-                    q: "Trong không gian $Oxyz$, cho hai điểm $A(1; 2; 3)$ và $B(3; 0; 1)$. Độ dài đoạn thẳng $AB$ bằng $\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?",
+                    q: "Trong không gian $Oxyz$, cho hai điểm $A(1; 2; 3)$ và $B(3; 0; 1)$. Độ dài đoạn thẳng $AB$ bằng $\\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?",
                     answer: "12",
-                    solution: "$\overrightarrow{AB} = (2; -2; -2) \Rightarrow AB = \sqrt{2^2 + (-2)^2 + (-2)^2} = \sqrt{12}$. Vậy $a = 12$."
+                    solution: "$\\overrightarrow{AB} = (2; -2; -2) \\Rightarrow AB = \\sqrt{2^2 + (-2)^2 + (-2)^2} = \\sqrt{12}$. Vậy $a = 12$."
                 },
                 {
                     chapterId: "T12_C1", lessonId: "T12_C1_B1", level: "TH",
                     q: "Tìm giá trị cực đại của hàm số $y = x^3 - 3x + 5$.",
                     answer: "7",
-                    solution: "Đạo hàm $y' = 3x^2 - 3 = 0 \Leftrightarrow x = \pm 1$. Hàm số đạt cực đại tại $x = -1$ với $y_{\text{CĐ}} = y(-1) = 7$."
+                    solution: "Đạo hàm $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Hàm số đạt cực đại tại $x = -1$ với $y_{\\text{CĐ}} = y(-1) = 7$."
                 }
             ];
             let pool = shortRealWorldBank;
@@ -5789,17 +5789,17 @@ Cấu trúc phần tử:
         const mcqVdTemplates = [
             {
                 level: "VD",
-                q: "Có bao nhiêu giá trị nguyên của tham số $m \in [-5; 5]$ để hàm số $y = \frac{1}{3}x^3 - mx^2 + (m + 2)x + 1$ đồng biến trên $\mathbb{R}$?",
+                q: "Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y = \\frac{1}{3}x^3 - mx^2 + (m + 2)x + 1$ đồng biến trên $\\mathbb{R}$?",
                 options: ["$4$", "$3$", "$5$", "$2$"],
                 answer: 0,
-                solution: "Ta có $y' = x^2 - 2mx + m + 2 \ge 0, \forall x \in \mathbb{R} \Leftrightarrow \Delta' = m^2 - m - 2 \le 0 \Leftrightarrow -1 \le m \le 2$. Có $4$ giá trị nguyên $m \in \{-1; 0; 1; 2\}$."
+                solution: "Ta có $y' = x^2 - 2mx + m + 2 \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = m^2 - m - 2 \\le 0 \\Leftrightarrow -1 \\le m \\le 2$. Có $4$ giá trị nguyên $m \\in \\{-1; 0; 1; 2\\}$."
             },
             {
                 level: "VD",
-                q: "Người ta dùng $40\text{ m}$ lưới thép để rào ba cạnh của một mảnh vườn hình chữ nhật sát một bức tường thẳng có sẵn (bức tường làm cạnh thứ tư). Diện tích lớn nhất của mảnh vườn rào được là:[DIAGRAM:{"diagramType":"realworld","scene":"fence_wall"}]",
-                options: ["$200\text{ m}^2$", "$100\text{ m}^2$", "$400\text{ m}^2$", "$150\text{ m}^2$"],
+                q: "Người ta dùng $40\\text{ m}$ lưới thép để rào ba cạnh của một mảnh vườn hình chữ nhật sát một bức tường thẳng có sẵn (bức tường làm cạnh thứ tư). Diện tích lớn nhất của mảnh vườn rào được là:[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\"}]",
+                options: ["$200\\text{ m}^2$", "$100\\text{ m}^2$", "$400\\text{ m}^2$", "$150\\text{ m}^2$"],
                 answer: 0,
-                solution: "Gọi chiều rộng là $x$ ($0 < x < 20$), chiều dài song song tường là $40 - 2x$. Diện tích $S(x) = x(40 - 2x) = -2x^2 + 40x$. Đạo hàm $S'(x) = -4x + 40 = 0 \Leftrightarrow x = 10$. Vậy $S_{\max} = S(10) = 200\text{ m}^2$."
+                solution: "Gọi chiều rộng là $x$ ($0 < x < 20$), chiều dài song song tường là $40 - 2x$. Diện tích $S(x) = x(40 - 2x) = -2x^2 + 40x$. Đạo hàm $S'(x) = -4x + 40 = 0 \\Leftrightarrow x = 10$. Vậy $S_{\\max} = S(10) = 200\\text{ m}^2$."
             }
         ];
         let mcqPool = mcqTemplates;
