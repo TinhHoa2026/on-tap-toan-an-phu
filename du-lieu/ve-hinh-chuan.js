@@ -477,41 +477,50 @@
         // ---------- CHƯƠNG 2: VECTƠ & HỆ TỌA ĐỘ OXYZ ----------
         // SỬA TRIỆT ĐỂ HÌNH 4 (Bài 6 – Quy tắc hình hộp): Đủ 4 mũi tên vectơ rõ nét (AB, AD, AA' đứt xanh; AC' liền đỏ) + ký hiệu mũi tên trên đầu chữ + công thức MathType nổi bật!
         T12_C2_B6: function () {
-            const A = [165, 165], B = [95, 212], C = [275, 212], D = [345, 165];
-            const h = 102;
+            const A = [145, 162], B = [82, 204], C = [242, 204], D = [305, 162];
+            const h = 92;
             const A1 = [A[0], A[1] - h], B1 = [B[0], B[1] - h], C1 = [C[0], C[1] - h], D1 = [D[0], D[1] - h];
 
-            const svg = svgWrap(480, 236,
-                panelBox(6, 6, 468, 224, "Quy tắc hình hộp trong không gian") +
-                // 3 vectơ cạnh chung đỉnh A (nét đứt có mũi tên thật!)
-                arrowLine(A[0], A[1], B[0], B[1], "#059669", 2.1, "5,4", false, 9) +
-                arrowLine(A[0], A[1], D[0], D[1], "#059669", 2.1, "5,4", false, 9) +
-                arrowLine(A[0], A[1], A1[0], A1[1], "#059669", 2.1, "5,4", false, 9) +
-                // Vectơ đường chéo AC' (mũi tên đỏ nổi bật!)
-                arrowLine(A[0], A[1], C1[0], C1[1], "#dc2626", 2.7, null, false, 10.5) +
-                // Các cạnh thấy nét liền
-                `<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="none" stroke="#0f172a" stroke-width="1.75"/>` +
-                `<polygon points="${A1[0]},${A1[1]} ${B1[0]},${B1[1]} ${C1[0]},${C1[1]} ${D1[0]},${D1[1]}" fill="#eff6ff" fill-opacity="0.42" stroke="#0f172a" stroke-width="1.75"/>` +
-                `<line x1="${B[0]}" y1="${B[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="#0f172a" stroke-width="1.75"/>` +
-                `<line x1="${C[0]}" y1="${C[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#0f172a" stroke-width="1.75"/>` +
-                `<line x1="${D[0]}" y1="${D[1]}" x2="${D1[0]}" y2="${D1[1]}" stroke="#0f172a" stroke-width="1.75"/>` +
-                dot(A[0], A[1], "#0f172a", 3.5) + dot(C1[0], C1[1], "#dc2626", 3.8) +
-                txt(A[0] - 13, A[1] - 4, "A", { size: 14, italic: true, bold: true }) +
-                txt(B[0] - 15, B[1] + 9, "B", { size: 14, italic: true }) +
-                txt(C[0] + 8, C[1] + 10, "C", { size: 14, italic: true }) +
-                txt(D[0] + 8, D[1] + 4, "D", { size: 14, italic: true }) +
-                txt(A1[0] - 14, A1[1] - 5, "A'", { size: 14, italic: true }) +
-                txt(B1[0] - 16, B1[1] - 2, "B'", { size: 14, italic: true }) +
-                txt(C1[0] + 10, C1[1] + 5, "C'", { size: 14, italic: true, bold: true, fill: "#dc2626" }) +
-                txt(D1[0] + 8, D1[1] - 4, "D'", { size: 14, italic: true }) +
-                svgVec(242, 140, "AC'", "", { size: 13.5, fill: "#dc2626" })
+            const svg = svgWrap(740, 236,
+                panelBox(6, 6, 356, 224, "1. Quy tắc hình hộp trong không gian") +
+                arrowLine(A[0], A[1], B[0], B[1], "#059669", 2.0, "5,4", false, 8.5) +
+                arrowLine(A[0], A[1], D[0], D[1], "#059669", 2.0, "5,4", false, 8.5) +
+                arrowLine(A[0], A[1], A1[0], A1[1], "#059669", 2.0, "5,4", false, 8.5) +
+                arrowLine(A[0], A[1], C1[0], C1[1], "#dc2626", 2.6, null, false, 10) +
+                `<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="none" stroke="#0f172a" stroke-width="1.65"/>` +
+                `<polygon points="${A1[0]},${A1[1]} ${B1[0]},${B1[1]} ${C1[0]},${C1[1]} ${D1[0]},${D1[1]}" fill="#eff6ff" fill-opacity="0.42" stroke="#0f172a" stroke-width="1.65"/>` +
+                `<line x1="${B[0]}" y1="${B[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="#0f172a" stroke-width="1.65"/>` +
+                `<line x1="${C[0]}" y1="${C[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#0f172a" stroke-width="1.65"/>` +
+                `<line x1="${D[0]}" y1="${D[1]}" x2="${D1[0]}" y2="${D1[1]}" stroke="#0f172a" stroke-width="1.65"/>` +
+                dot(A[0], A[1], "#0f172a", 3.4) + dot(C1[0], C1[1], "#dc2626", 3.8) +
+                txt(A[0] - 12, A[1] - 4, "A", { size: 13.5, italic: true, bold: true }) +
+                txt(B[0] - 14, B[1] + 8, "B", { size: 13.5, italic: true }) +
+                txt(C[0] + 7, C[1] + 9, "C", { size: 13.5, italic: true }) +
+                txt(D[0] + 7, D[1] + 4, "D", { size: 13.5, italic: true }) +
+                txt(A1[0] - 13, A1[1] - 4, "A'", { size: 13.5, italic: true }) +
+                txt(B1[0] - 15, B1[1] - 2, "B'", { size: 13.5, italic: true }) +
+                txt(C1[0] + 9, C1[1] + 4, "C'", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(D1[0] + 7, D1[1] - 4, "D'", { size: 13.5, italic: true }) +
+                svgVec(214, 136, "AC'", "", { size: 13, fill: "#dc2626" }) +
+
+                panelBox(374, 6, 360, 224, "2. Vị trí tương đối vectơ trong không gian") +
+                arrowLine(402, 58, 502, 58, "#1d4ed8", 2.2, null, false, 8.5) +
+                arrowLine(402, 74, 502, 74, "#1d4ed8", 2.2, null, false, 8.5) +
+                txt(512, 69, "Cùng hướng, bằng nhau", { size: 12, bold: true, fill: "#1e3a8a" }) +
+                arrowLine(402, 114, 496, 114, "#059669", 2.2, null, false, 8.5) +
+                arrowLine(496, 130, 402, 130, "#d97706", 2.2, null, false, 8.5) +
+                txt(512, 125, "Ngược hướng / Đối nhau", { size: 12, bold: true, fill: "#065f46" }) +
+                arrowLine(418, 202, 504, 202, "#7c3aed", 2.2, null, false, 8.5) +
+                arrowLine(418, 202, 418, 152, "#dc2626", 2.2, null, false, 8.5) +
+                rightAngleMark(418, 202, 1, 0, 0, -1, 9, "#0f172a") +
+                txt(512, 180, "Vuông góc (u · v = 0)", { size: 12, bold: true, fill: "#b91c1c" })
             );
             return figureWithFormulas(svg, [
-                { label: "Quy tắc hình hộp:", formula: "$\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$", tone: "red" }
-            ], 480);
+                { label: "Quy tắc hình hộp:", formula: "$\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$", tone: "red" },
+                { label: "Vị trí tương đối:", formula: "Cùng phương: giá $\\parallel$ hoặc trùng<br>Vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u}\\cdot\\overrightarrow{v} = 0$", tone: "blue" }
+            ], 740);
         },
 
-        // SỬA TRIỆT ĐỂ HÌNH 5 (Bài 7 – Hệ trục Oxyz): Đủ mũi tên 3 trục & 4 vectơ (i, j, k, OM), hết đè chữ x!
         T12_C2_B7: function () {
             const O = [180, 168];
             const proj = (x, y, z) => [O[0] - 27 * x + 46 * y, O[1] + 20 * x - 41 * z];
@@ -548,43 +557,50 @@
                 txt(Mz[0] - 16, Mz[1] + 4, `z<tspan dy="2.5" font-size="9">0</tspan>`, { size: 12.5, italic: true })
             );
             return figureWithFormulas(svg, [
-                { label: "Định nghĩa tọa độ:", formula: "$M(x_0; y_0; z_0) \\Leftrightarrow \\overrightarrow{OM} = x_0\\overrightarrow{i} + y_0\\overrightarrow{j} + z_0\\overrightarrow{k}$", tone: "blue" }
-            ], 480);
+                { label: "Tọa độ & Hình chiếu:", formula: "$M(x_0;y_0;z_0) \\Leftrightarrow \\overrightarrow{OM}=x_0\\overrightarrow{i}+y_0\\overrightarrow{j}+z_0\\overrightarrow{k}$<br>Chiếu $(Oxy)$: $(x_0;y_0;0)$ | Chiếu $Ox$: $(x_0;0;0)$", tone: "blue" },
+                { label: "Điểm đối xứng:", formula: "Qua $(Oxy)$: $(x_0;y_0;-z_0)$<br>Qua $Ox$: $(x_0;-y_0;-z_0)$ | Qua $O$: $(-x_0;-y_0;-z_0)$", tone: "green" }
+            ], 740);
         },
 
-        // SỬA TRIỆT ĐỂ HÌNH 6 (Bài 8): Đủ mũi tên vectơ u, v + ký hiệu vectơ trên hình + phân số chuẩn MathType tô đậm!
         T12_C2_B8: function () {
-            const svg = svgWrap(730, 224,
-                panelBox(6, 6, 350, 212, "1. Tích vô hướng & Góc giữa hai vectơ") +
-                arrowLine(74, 174, 294, 174, "#1d4ed8", 2.6, null, false, 10) +
-                arrowLine(74, 174, 218, 66, "#059669", 2.6, null, false, 10) +
-                `<path d="M 134 174 A 60 60 0 0 0 121 137" fill="none" stroke="#dc2626" stroke-width="1.9"/>` +
-                dot(74, 174, "#0f172a", 3.6) +
-                txt(152, 160, "φ", { size: 15, italic: true, bold: true, fill: "#dc2626" }) +
-                svgVec(190, 198, "u", "", { size: 13.5, fill: "#1d4ed8" }) +
-                txt(200, 198, " = (x₁; y₁; z₁)", { size: 12.5, italic: true, fill: "#1d4ed8" }) +
-                svgVec(226, 64, "v", "", { size: 13.5, fill: "#059669" }) +
-                txt(236, 64, " = (x₂; y₂; z₂)", { size: 12.5, italic: true, fill: "#059669" }) +
+            const svg = svgWrap(760, 224,
+                panelBox(6, 6, 240, 212, "1. Góc 2 vectơ & Vuông góc") +
+                arrowLine(46, 172, 212, 172, "#1d4ed8", 2.4, null, false, 9.5) +
+                arrowLine(46, 172, 166, 72, "#059669", 2.4, null, false, 9.5) +
+                `<path d="M 96 172 A 50 50 0 0 0 84 139" fill="none" stroke="#dc2626" stroke-width="1.8"/>` +
+                dot(46, 172, "#0f172a", 3.5) +
+                txt(106, 158, "φ", { size: 14, italic: true, bold: true, fill: "#dc2626" }) +
+                svgVec(168, 194, "u", "", { size: 13, fill: "#1d4ed8" }) +
+                svgVec(174, 68, "v", "", { size: 13, fill: "#059669" }) +
 
-                panelBox(368, 6, 356, 212, "2. Trung điểm M & Trọng tâm G của ΔABC") +
-                `<polygon points="415,184 678,184 528,54" fill="#eff6ff" fill-opacity="0.55" stroke="#0f172a" stroke-width="1.8"/>` +
-                `<line x1="528" y1="54" x2="546.5" y2="184" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>` +
-                `<line x1="415" y1="184" x2="603" y2="119" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>` +
-                dot(415, 184, "#0f172a", 3.5) + dot(678, 184, "#0f172a", 3.5) + dot(528, 54, "#0f172a", 3.5) +
-                dot(546.5, 184, "#059669", 4.0) + dot(540.3, 140.7, "#dc2626", 4.3) +
-                txt(402, 190, "B", { size: 14, italic: true }) +
-                txt(686, 190, "C", { size: 14, italic: true }) +
-                txt(528, 45, "A", { size: 14, italic: true, anchor: "middle" }) +
-                txt(546.5, 202, "M (trung điểm BC)", { size: 12, bold: true, fill: "#059669", anchor: "middle" }) +
-                txt(552, 140, "G", { size: 14, italic: true, bold: true, fill: "#dc2626" })
+                panelBox(256, 6, 244, 212, "2. Trung điểm M & Trọng tâm G") +
+                `<polygon points="282,184 474,184 378,56" fill="#eff6ff" fill-opacity="0.55" stroke="#0f172a" stroke-width="1.7"/>` +
+                `<line x1="378" y1="56" x2="378" y2="184" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+                dot(282, 184, "#0f172a", 3.4) + dot(474, 184, "#0f172a", 3.4) + dot(378, 56, "#0f172a", 3.4) +
+                dot(378, 184, "#059669", 3.8) + dot(378, 141.3, "#dc2626", 4.1) +
+                txt(272, 190, "B", { size: 13.5, italic: true }) +
+                txt(482, 190, "C", { size: 13.5, italic: true }) +
+                txt(378, 46, "A", { size: 13.5, italic: true, anchor: "middle" }) +
+                txt(378, 202, "M (trung điểm BC)", { size: 11.5, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(390, 142, "G", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+
+                panelBox(510, 6, 244, 212, "3. Cùng phương & Thẳng hàng") +
+                arrowLine(526, 64, 616, 64, "#1d4ed8", 2.2, null, false, 8.5) +
+                arrowLine(526, 84, 728, 84, "#059669", 2.2, null, false, 8.5) +
+                txt(632, 58, "u = kv", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+                `<line x1="526" y1="146" x2="736" y2="146" stroke="#0f172a" stroke-width="1.7"/>` +
+                dot(544, 146, "#1d4ed8", 3.8) + dot(628, 146, "#dc2626", 3.8) + dot(714, 146, "#059669", 3.8) +
+                txt(544, 134, "A", { size: 13, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+                txt(628, 134, "B", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(714, 134, "C", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(632, 174, "A, B, C thẳng hàng ⇔ AB = kAC", { size: 11.5, bold: true, fill: "#334155", anchor: "middle" })
             );
             return figureWithFormulas(svg, [
-                { label: "Góc 2 vectơ:", formula: "$\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{\\overrightarrow{u} \\cdot \\overrightarrow{v}}{|\\overrightarrow{u}|\\cdot|\\overrightarrow{v}|}$", note: "($\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u}\\cdot\\overrightarrow{v}=0$)", tone: "red" },
-                { label: "Trung điểm & Trọng tâm:", formula: "$M = \\frac{B+C}{2}$  |  $G = \\frac{A+B+C}{3}$", tone: "blue" }
-            ], 730);
+                { label: "Góc & Vuông góc:", formula: "$\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{\\overrightarrow{u} \\cdot \\overrightarrow{v}}{|\\overrightarrow{u}|\\cdot|\\overrightarrow{v}|}$<br>$\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2+y_1y_2+z_1z_2=0$", tone: "red" },
+                { label: "Vị trí tương đối:", formula: "Cùng phương: $\\overrightarrow{u} = k\\overrightarrow{v}$<br>Thẳng hàng: $[\\overrightarrow{AB}, \\overrightarrow{AC}] = \\overrightarrow{0}$", tone: "blue" }
+            ], 760);
         },
 
-        // SỬA TRIỆT ĐỂ HÌNH 7 (Bài tập cuối chương II): Mũi tên thật trên trục Oxyz, vectơ AB, 3 lực căng dây T1,T2,T3 & trọng lực P + MathType phân số!
         T12_C2_BT: function () {
             const O = [120, 174];
             const pr = (x, y, z) => [O[0] - 24 * x + 40 * y, O[1] + 18 * x - 36 * z];
@@ -625,13 +641,34 @@
                 svgVec(604, 120, "T", "3", { size: 13, fill: "#dc2626" }) +
                 svgVec(562, 208, "P", "", { size: 14, fill: "#059669" })
             );
-            return figureWithFormulas(svg, [
-                { label: "Chuyển động:", formula: "$s = |\\overrightarrow{AB}|$  |  $\\overrightarrow{v} = \\frac{1}{t}\\overrightarrow{AB}$", tone: "blue" },
-                { label: "Cân bằng lực:", formula: "$\\overrightarrow{T_1} + \\overrightarrow{T_2} + \\overrightarrow{T_3} + \\overrightarrow{P} = \\overrightarrow{0} \\Rightarrow T = \\frac{P}{3\\cos\\alpha}$", tone: "red" }
-            ], 730);
+            const relSvg = svgWrap(730, 176,
+                panelBox(6, 6, 354, 164, "3. Ba vectơ đồng phẳng & không đồng phẳng") +
+                `<polygon points="28,148 186,148 214,114 56,114" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>` +
+                arrowLine(68, 134, 152, 134, "#1d4ed8", 2.0, null, false, 8) +
+                arrowLine(68, 134, 124, 120, "#059669", 2.0, null, false, 8) +
+                arrowLine(268, 134, 336, 134, "#1d4ed8", 2.0, null, false, 8) +
+                arrowLine(268, 134, 312, 120, "#059669", 2.0, null, false, 8) +
+                arrowLine(268, 134, 268, 52, "#dc2626", 2.2, null, false, 8.5) +
+                txt(120, 158, "Đồng phẳng (cùng ∈ (P))", { size: 11, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(294, 158, "Không đồng phẳng ([a,b]·c ≠ 0)", { size: 11, bold: true, fill: "#b91c1c", anchor: "middle" }) +
+
+                panelBox(372, 6, 352, 164, "4. Góc giữa 2 đường thẳng trong không gian") +
+                `<polygon points="392,152 556,152 582,118 418,118" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>` +
+                `<line x1="414" y1="138" x2="544" y2="128" stroke="#059669" stroke-width="2.0"/>` +
+                arrowLine(444, 136, 498, 132, "#047857", 2.3, null, false, 8.5) +
+                `<line x1="422" y1="54" x2="554" y2="94" stroke="#dc2626" stroke-width="2.0"/>` +
+                arrowLine(452, 63, 506, 79, "#b91c1c", 2.3, null, false, 8.5) +
+                arrowLine(618, 136, 688, 84, "#1d4ed8", 2.1, null, false, 8.5) +
+                arrowLine(618, 136, 702, 136, "#dc2626", 2.1, null, false, 8.5) +
+                txt(488, 158, "Chéo nhau → dời về 1 điểm", { size: 11, bold: true, fill: "#065f46", anchor: "middle" }) +
+                txt(662, 158, "cos φ = |u₁·u₂| / (|u₁||u₂|)", { size: 11, bold: true, fill: "#1e3a8a", anchor: "middle" })
+            );
+            return figureWithFormulas(svg + relSvg, [
+                { label: "Chuyển động & Lực:", formula: "$s = |\\overrightarrow{AB}|$  |  $\\overrightarrow{T_1} + \\overrightarrow{T_2} + \\overrightarrow{T_3} + \\overrightarrow{P} = \\overrightarrow{0} \\Rightarrow T = \\frac{P}{3\\cos\\alpha}$", tone: "red" },
+                { label: "Vị trí tương đối & Góc:", formula: "Không đồng phẳng $\\Leftrightarrow [\\overrightarrow{a}, \\overrightarrow{b}]\\cdot\\overrightarrow{c} \\ne 0$<br>$\\cos(d_1, d_2) = \\frac{|\\overrightarrow{u_1}\\cdot\\overrightarrow{u_2}|}{|\\overrightarrow{u_1}|\\cdot|\\overrightarrow{u_2}|}$", tone: "blue" }
+            ], 740);
         },
 
-        // ---------- CHƯƠNG 3: MẪU SỐ LIỆU GHÉP NHÓM ----------
         T12_C3_B9: function () {
             const yAxis = 152;
             const svg = svgWrap(560, 204,
@@ -1011,7 +1048,7 @@
                 txt(449, 86, "Hệ thức Pythagore", { size: 13.5, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
                 txt(449, 114, `R<tspan dy="-4" font-size="10">2</tspan><tspan dy="4"> = h</tspan><tspan dy="-4" font-size="10">2</tspan><tspan dy="4"> + r</tspan><tspan dy="-4" font-size="10">2</tspan>`, { size: 16, italic: true, bold: true, fill: "#b91c1c", anchor: "middle", noHalo: true }) +
                 txt(449, 142, `h = d(I, (P)) &lt; R`, { size: 12.5, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
-                txt(449, 166, `r = √(R² − h²)`, { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true })
+                txt(449, 162, `r = `, { size: 13.5, italic: true, bold: true, fill: "#059669", anchor: "end", noHalo: true }) + `<line x1="452" y1="146" x2="508" y2="146" stroke="#059669" stroke-width="1.6"/>` + txt(480, 162, `R² − h²`, { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true })
             );
             return figureWithFormulas(svg, [
                 { label: "Công thức giao tuyến:", formula: "$R^2 = h^2 + r^2 \\Rightarrow r = \\sqrt{R^2 - h^2}$", note: "(IH, HM, IM nằm trong cầu nên vẽ nét đứt)", tone: "red" }
