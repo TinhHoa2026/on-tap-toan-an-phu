@@ -188,13 +188,20 @@
             const bg = tone === "blue" ? "#eff6ff" : (tone === "green" ? "#ecfdf5" : (tone === "purple" ? "#f5f3ff" : "#fef2f2"));
             const bd = tone === "blue" ? "#93c5fd" : (tone === "green" ? "#6ee7b7" : (tone === "purple" ? "#c4b5fd" : "#fca5a5"));
             const fg = tone === "blue" ? "#1e3a8a" : (tone === "green" ? "#065f46" : (tone === "purple" ? "#5b21b6" : "#b91c1c"));
-            const lbl = it.label ? `<span style="font-weight:700;color:#334155;margin-right:4px;">${it.label}</span>` : "";
-            const keyHtml = `<span class="ms-key-fm" style="color:${fg};font-weight:700;">${fmtMT(it.formula)}</span>`;
-            const note = it.note ? ` <span style="font-size:10.5pt;color:#475569;">${fmtMT(it.note)}</span>` : "";
-            return `<div style="background:${bg};border:1.2px solid ${bd};border-radius:7px;padding:6px 10px;text-align:center;line-height:1.55;">${lbl}${keyHtml}${note}</div>`;
+            const lbl = it.label ? `<div style="font-weight:700;color:#334155;margin-bottom:4px;font-size:10.8pt;">${it.label}</div>` : "";
+            const rawFm = String(it.formula || "");
+            const fmLines = rawFm.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
+            const renderedLines = fmLines.map((line, lIdx) => {
+                const lineHtml = fmtMT(line);
+                const topPad = lIdx > 0 ? "margin-top:5px;padding-top:5px;border-top:1px dashed rgba(148,163,184,0.38);" : "";
+                return `<div class="ms-fm-line" style="display:block;max-width:100%;overflow-wrap:normal;word-break:normal;${topPad}">${lineHtml}</div>`;
+            }).join("");
+            const keyHtml = `<div class="ms-key-fm" style="color:${fg};font-weight:700;height:auto;min-height:0;overflow:visible;width:100%;">${renderedLines}</div>`;
+            const note = it.note ? `<div style="font-size:10.5pt;color:#475569;margin-top:4px;height:auto;overflow:visible;">${fmtMT(it.note)}</div>` : "";
+            return `<div style="background:${bg};border:1.2px solid ${bd};border-radius:8px;padding:8px 12px;text-align:center;line-height:1.52;height:auto;min-height:0;overflow:visible;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;">${lbl}${keyHtml}${note}</div>`;
         }).join("");
-        const gridCols = cols === 1 ? "1fr" : (cols === 2 ? "repeat(auto-fit,minmax(250px,1fr))" : "repeat(auto-fit,minmax(210px,1fr))");
-        return `<div style="max-width:${maxW || 740}px;margin:6px auto 2px;display:grid;grid-template-columns:${gridCols};gap:8px;font-family:'Times New Roman',Times,serif;font-size:11.5pt;">${cells}</div>`;
+        const gridCols = cols === 1 ? "1fr" : (cols === 2 ? "repeat(auto-fit,minmax(290px,1fr))" : "repeat(auto-fit,minmax(235px,1fr))");
+        return `<div class="ms-fm-strip" style="max-width:${maxW || 760}px;margin:8px auto 2px;display:grid;grid-template-columns:${gridCols};gap:10px;align-items:stretch;font-family:'Times New Roman',Times,serif;font-size:11.5pt;">${cells}</div>`;
     }
 
     function figureWithFormulas(svgHtml, keyFormulas, maxW) {
@@ -557,8 +564,8 @@
                 txt(Mz[0] - 16, Mz[1] + 4, `z<tspan dy="2.5" font-size="9">0</tspan>`, { size: 12.5, italic: true })
             );
             return figureWithFormulas(svg, [
-                { label: "Tọa độ & Hình chiếu:", formula: "$M(x_0;y_0;z_0) \\Leftrightarrow \\overrightarrow{OM}=x_0\\overrightarrow{i}+y_0\\overrightarrow{j}+z_0\\overrightarrow{k}$<br>Chiếu $(Oxy)$: $(x_0;y_0;0)$ | Chiếu $Ox$: $(x_0;0;0)$", tone: "blue" },
-                { label: "Điểm đối xứng:", formula: "Qua $(Oxy)$: $(x_0;y_0;-z_0)$<br>Qua $Ox$: $(x_0;-y_0;-z_0)$ | Qua $O$: $(-x_0;-y_0;-z_0)$", tone: "green" }
+                { label: "Tọa độ & Hình chiếu:", formula: "$M(x_0;y_0;z_0) \\Leftrightarrow \\overrightarrow{OM}=x_0\\overrightarrow{i}+y_0\\overrightarrow{j}+z_0\\overrightarrow{k}$<br>Chiếu $(Oxy)$: $(x_0;y_0;0)$<br>Chiếu $Ox$: $(x_0;0;0)$", tone: "blue" },
+                { label: "Điểm đối xứng:", formula: "Qua $(Oxy)$: $(x_0;y_0;-z_0)$<br>Qua $Ox$: $(x_0;-y_0;-z_0)$<br>Qua $O$: $(-x_0;-y_0;-z_0)$", tone: "green" }
             ], 740);
         },
 
@@ -664,7 +671,7 @@
                 txt(662, 158, "cos φ = |u₁·u₂| / (|u₁||u₂|)", { size: 11, bold: true, fill: "#1e3a8a", anchor: "middle" })
             );
             return figureWithFormulas(svg + relSvg, [
-                { label: "Chuyển động & Lực:", formula: "$s = |\\overrightarrow{AB}|$  |  $\\overrightarrow{T_1} + \\overrightarrow{T_2} + \\overrightarrow{T_3} + \\overrightarrow{P} = \\overrightarrow{0} \\Rightarrow T = \\frac{P}{3\\cos\\alpha}$", tone: "red" },
+                { label: "Chuyển động & Lực:", formula: "$s = |\\overrightarrow{AB}|$<br>$\\overrightarrow{T_1}+\\overrightarrow{T_2}+\\overrightarrow{T_3}+\\overrightarrow{P}=\\overrightarrow{0}$<br>$T = \\frac{P}{3\\cos\\alpha}$", tone: "red" },
                 { label: "Vị trí tương đối & Góc:", formula: "Không đồng phẳng $\\Leftrightarrow [\\overrightarrow{a}, \\overrightarrow{b}]\\cdot\\overrightarrow{c} \\ne 0$<br>$\\cos(d_1, d_2) = \\frac{|\\overrightarrow{u_1}\\cdot\\overrightarrow{u_2}|}{|\\overrightarrow{u_1}|\\cdot|\\overrightarrow{u_2}|}$", tone: "blue" }
             ], 740);
         },
