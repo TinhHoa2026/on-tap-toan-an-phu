@@ -188,20 +188,27 @@
             const bg = tone === "blue" ? "#eff6ff" : (tone === "green" ? "#ecfdf5" : (tone === "purple" ? "#f5f3ff" : "#fef2f2"));
             const bd = tone === "blue" ? "#93c5fd" : (tone === "green" ? "#6ee7b7" : (tone === "purple" ? "#c4b5fd" : "#fca5a5"));
             const fg = tone === "blue" ? "#1e3a8a" : (tone === "green" ? "#065f46" : (tone === "purple" ? "#5b21b6" : "#b91c1c"));
-            const lbl = it.label ? `<div style="font-weight:700;color:#334155;margin-bottom:4px;font-size:10.8pt;">${it.label}</div>` : "";
+            const lbl = it.label ? `<div class="ms-fm-lbl" style="font-weight:700;color:#334155;margin-bottom:4px;font-size:10.5pt;">${it.label}</div>` : "";
             const rawFm = String(it.formula || "");
             const fmLines = rawFm.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
             const renderedLines = fmLines.map((line, lIdx) => {
                 const lineHtml = fmtMT(line);
                 const topPad = lIdx > 0 ? "margin-top:5px;padding-top:5px;border-top:1px dashed rgba(148,163,184,0.38);" : "";
-                return `<div class="ms-fm-line" style="display:block;max-width:100%;overflow-wrap:normal;word-break:normal;${topPad}">${lineHtml}</div>`;
+                return `<div class="ms-fm-line" style="display:block;max-width:100%;overflow-wrap:anywhere;word-break:break-word;${topPad}">${lineHtml}</div>`;
             }).join("");
-            const keyHtml = `<div class="ms-key-fm" style="color:${fg};font-weight:700;height:auto;min-height:0;overflow:visible;width:100%;">${renderedLines}</div>`;
-            const note = it.note ? `<div style="font-size:10.5pt;color:#475569;margin-top:4px;height:auto;overflow:visible;">${fmtMT(it.note)}</div>` : "";
-            return `<div style="background:${bg};border:1.2px solid ${bd};border-radius:8px;padding:8px 12px;text-align:center;line-height:1.52;height:auto;min-height:0;overflow:visible;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;">${lbl}${keyHtml}${note}</div>`;
+            const keyHtml = `<div class="ms-key-fm ms-fm-body" style="color:${fg};font-weight:700;height:auto;min-height:0;overflow:visible;width:100%;overflow-wrap:anywhere;word-break:break-word;">${renderedLines}</div>`;
+            const note = it.note ? `<div class="ms-fm-note" style="font-size:10.2pt;color:#475569;margin-top:4px;height:auto;overflow:visible;overflow-wrap:anywhere;word-break:break-word;">${fmtMT(it.note)}</div>` : "";
+            return `<div class="ms-fm-cell" style="background:${bg};border:1.2px solid ${bd};border-radius:8px;padding:7px 10px;text-align:center;line-height:1.5;height:auto;min-height:0;min-width:0;max-width:100%;overflow:visible;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;">${lbl}${keyHtml}${note}</div>`;
         }).join("");
-        const gridCols = cols === 1 ? "1fr" : (cols === 2 ? "repeat(auto-fit,minmax(290px,1fr))" : "repeat(auto-fit,minmax(235px,1fr))");
-        return `<div class="ms-fm-strip" style="max-width:${maxW || 760}px;margin:8px auto 2px;display:grid;grid-template-columns:${gridCols};gap:10px;align-items:stretch;font-family:'Times New Roman',Times,serif;font-size:11.5pt;">${cells}</div>`;
+        const gridCols = cols === 1 ? "minmax(0,1fr)" : (cols === 2 ? "repeat(auto-fit,minmax(240px,1fr))" : "repeat(auto-fit,minmax(210px,1fr))");
+        return `<style>
+            @media (max-width: 640px) {
+                .ms-fm-strip { grid-template-columns: minmax(0, 1fr) !important; gap: 7px !important; }
+                .ms-fm-cell { padding: 7px 9px !important; }
+                .ms-fm-body, .ms-fm-body .mt-eq, .ms-fm-body .mt-var, .ms-fm-body .mt-num, .ms-fm-body .mt-func, .ms-fm-body .mt-sym { font-size: 10.8pt !important; }
+                .ms-fm-note { font-size: 9.8pt !important; }
+            }
+        </style><div class="ms-fm-strip" style="max-width:${maxW || 760}px;width:100%;margin:8px auto 2px;display:grid;grid-template-columns:${gridCols};gap:9px;align-items:stretch;box-sizing:border-box;font-family:'Times New Roman',Times,serif;font-size:11.2pt;">${cells}</div>`;
     }
 
     function figureWithFormulas(svgHtml, keyFormulas, maxW) {
