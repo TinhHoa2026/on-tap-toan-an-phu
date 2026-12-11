@@ -2172,10 +2172,56 @@ function downloadEmbeddedWordTemplate() {
         return (window.PUBLISHED_EXAMS || []).length > 0;
     }
 
+    window._loadedBankGrades = window._loadedBankGrades || {};
+    window._bankManifestCache = null;
+
+    async function loadBankManifestOnce() {
+        if (window._bankManifestCache !== null) return window._bankManifestCache;
+        window._bankManifestCache = {};
+        try {
+            const r = await fetch('./ngan-hang-de/manifest.json?v=' + Date.now(), { cache: 'no-store' });
+            if (r.ok) {
+                const m = await r.json();
+                if (m && typeof m === 'object') window._bankManifestCache = m;
+            }
+        } catch (_) {}
+        return window._bankManifestCache;
+    }
+
+    async function loadQuestionBankForGrade(grade, forceReload) {
+        const g = String(grade || selectedFolderGrade || "12");
+        if (!forceReload && window._loadedBankGrades[g]) return;
+        window._loadedBankGrades[g] = true;
+
+        await loadBankManifestOnce();
+        const folderPrefix = `ngan-hang-de/khoi-${g}/`;
+        const defaultFiles = QUESTION_BANK_FILES.filter(p => p.includes(`/khoi-${g}/`));
+        const manifestFiles = Array.isArray(window._bankManifestCache[g])
+            ? window._bankManifestCache[g].map(f => f.startsWith('ngan-hang-de/') || f.startsWith('./') ? f : folderPrefix + f)
+            : [];
+        // Hỗ trợ thêm file gộp theo khối nếu thầy tải lên ngan-hang-de/khoi-X/ngan_hang_khoi_X.js
+        const autoGradeBundle = `${folderPrefix}ngan_hang_khoi_${g}.js`;
+        const allPaths = [...new Set([...defaultFiles, ...manifestFiles, autoGradeBundle])];
+
+        await Promise.all(allPaths.map(path => new Promise(resolve => {
+            loadOptionalExternalScript(path, () => resolve(true), () => resolve(false));
+        })));
+
+        // Chỉ chuẩn hóa các câu hỏi mới nạp chưa có cờ _mtNormalized
+        (window.ALL_QUESTIONS || []).forEach(q => {
+            if (q && !q._mtNormalized) applyMathTypeConversionToQuestion(q, false);
+        });
+
+        const bankPanel = document.getElementById('panel-bank');
+        if (bankPanel && !bankPanel.classList.contains('hidden') && String(selectedFolderGrade) === g) {
+            renderQuestionBankTreePanel();
+        }
+    }
+
     function loadAllExternalBanks() {
         loadOptionalExternalScript('bai-giang/danh_sach_bai_giang.js');
-        QUESTION_BANK_FILES.forEach(path => loadOptionalExternalScript(path));
         loadPublishedExamsFromRepo();
+        // Tối ưu tốc độ khởi động: KHÔNG tải dồn cả 3 khối cùng lúc — chỉ tải ngân hàng của khối khi người dùng mở khối đó!
     }
     loadAllExternalBanks();
 
@@ -4781,6 +4827,7 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}sum(?![a-zA-Z])/g, "∑"],
             [/\\{1,2}int(?![a-zA-Z])/g, "∫"],
             [/\\{1,2}text\{([^{}]*)\}/g, "$1"],
+            [/\\{1,2}mathrm\{d\}\s*([a-zA-Z])/g, '<span class="mt-func">d</span><span class="mt-var">$1</span>'],
             [/\\{1,2}mathrm\{([^{}]*)\}/g, "$1"],
             [/\\{1,2}(?:Big|big|bigg|Bigg)\|/g, "|"],
             [/\\{1,2}left\(/g, "("],
@@ -4791,8 +4838,11 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}right\|/g, "|"],
             [/\\{1,2}left\./g, ""],
             [/\\{1,2}right\./g, ""],
-            [/\\{1,2};/g, "; "],
-            [/\\{1,2},/g, ", "],
+            [/\\{1,2};/g, " "],
+            [/\\{1,2},/g, " "],
+            [/\\{1,2}:/g, " "],
+            [/\\{1,2}!/g, ""],
+            [/\\{1,2}qquad/g, " "],
             [/\\{1,2}quad/g, " "],
             [/\\{1,2}setminus/g, " \\ "]
         ];
@@ -4990,8 +5040,9 @@ function downloadEmbeddedWordTemplate() {
         return convertLatexToMathTypeFormat(stripped, true);
     }
 
-    function applyMathTypeConversionToQuestion(qObj) {
+    function applyMathTypeConversionToQuestion(qObj, forceReconvert) {
         if (!qObj) return qObj;
+        if (qObj._mtNormalized && !forceReconvert) return qObj;
         qObj.q = convertLatexToMathTypeFormat(qObj.q, false, qObj);
         if (Array.isArray(qObj.options)) {
             qObj.options = qObj.options.map(opt => convertTextOnlyMathType(cleanOptionDuplicatePrefix(opt)));
@@ -5019,18 +5070,27 @@ function downloadEmbeddedWordTemplate() {
                 true
             );
         }
+        qObj._mtNormalized = true;
         return qObj;
     }
 
     function normalizeAllQuestionsToMathType() {
         if (Array.isArray(window.ALL_QUESTIONS)) {
-            window.ALL_QUESTIONS.forEach(applyMathTypeConversionToQuestion);
+            window.ALL_QUESTIONS.forEach(q => applyMathTypeConversionToQuestion(q, false));
         }
         try {
             const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
             if (Array.isArray(saved) && saved.length > 0) {
-                saved.forEach(applyMathTypeConversionToQuestion);
-                localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved));
+                let changed = false;
+                saved.forEach(q => {
+                    if (!q._mtNormalized) {
+                        applyMathTypeConversionToQuestion(q, false);
+                        changed = true;
+                    }
+                });
+                if (changed) {
+                    localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved));
+                }
             }
         } catch (e) {}
     }
@@ -5103,7 +5163,16 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
    - Vòng 1: Kiểm tra khớp số câu từng dạng theo ma trận, phủ đủ các nhánh kiến thức của từng bài/chương/chủ đề, không hàm trùng phương, không câu hỏi ngớ ngẩn/trùng dạng, đúng mức độ NB/TH/VD.
    - Vòng 2: Đối chiếu từng hình vẽ/bảng với giả thuyết câu hỏi (đúng tiệm cận, đúng tọa độ cực trị, không dư bảng, 2 câu khác nhau dùng 2 hình khác nhau).
    - Vòng 3: Giải lại toàn bộ câu hỏi và từng ý a, b, c, d đảm bảo đáp án chuẩn xác 100%.
-   - QUY TẮC SỐ THẬP PHÂN & ĐỒ THỊ: Số thập phân viết trực tiếp bằng dấu phẩy (ví dụ 1,6 hoặc 18,2), TUYỆT ĐỐI KHÔNG dùng 1{,}6 hay 18{,}2. Câu nhận diện đồ thị phải khớp 100% dấu hệ số a, tọa độ cực trị và đường tiệm cận với đáp án đúng.`;
+   - QUY TẮC SỐ THẬP PHÂN & ĐỒ THỊ: Số thập phân viết trực tiếp bằng dấu phẩy (ví dụ 1,6 hoặc 18,2), TUYỆT ĐỐI KHÔNG dùng 1{,}6 hay 18{,}2. Câu nhận diện đồ thị phải khớp 100% dấu hệ số a, tọa độ cực trị và đường tiệm cận với đáp án đúng.
+6. RÀNG BUỘC ĐẦY ĐỦ KIẾN THỨC – ĐỦ DẠNG – ĐỦ HÌNH MINH HỌA (TINH GỌN NHƯNG TUYỆT ĐỐI KHÔNG CẮT GỌT CHƯƠNG TRÌNH):
+   - Bám sát 100% SGK GDPT 2018 – Kết nối tri thức với cuộc sống: trình bày cô đọng, tách từng bước (1), (2), (3) rõ dòng nhưng PHẢI ĐỦ mọi dạng toán, dạng hàm số, điều kiện xác định và hình vẽ minh họa tương ứng.
+   - Ví dụ bắt buộc: Bài Khảo sát hàm số (Toán 12) phải có đủ cả 3 họ hàm (bậc ba, phân thức bậc 1/bậc 1 và phân thức bậc 2/bậc 1) cùng phương pháp giải và hình vẽ minh họa đủ 3 dạng.
+   - Ký hiệu tích phân viết chuẩn SGK $\int f(x)\,\mathrm{d}x$ (tuyệt đối KHÔNG có dấu phẩy giữa $f(x)$ và $\mathrm{d}x$).`;
+
+    const AI_LECTURE_STRICT_RULES = `QUY TẮC BẮT BUỘC KHI BIÊN SOẠN BÀI GIẢNG (TOÁN 10–11–12 GDPT 2018 – KNTT):
+1. ĐỦ KIẾN THỨC – ĐỦ DẠNG – ĐỦ HÌNH: Không tự ý cắt gọt bất kỳ dạng bài/dạng hàm/định lí trọng tâm nào của SGK; viết tinh gọn, tách từng bước (1), (2), (3) và Bước 1, Bước 2, Bước 3 trên các dòng riêng biệt.
+2. CHUẨN KÝ HIỆU SGK & MATHTYPE: Tích phân viết $\int f(x)\,\mathrm{d}x$ (không có dấu phẩy trước dx), khoảng/tọa độ dùng dấu chấm phẩy (;), không dùng hàm trùng phương ở Toán 12.
+3. HÌNH MINH HỌA SVG ĐẦY ĐỦ: Mỗi bài có hình vẽ vector SVG sắc nét (font Times New Roman) minh họa ĐỦ các dạng chính trong bài (ví dụ: Bài 4 Toán 12 có đủ đồ thị hàm bậc 3, hàm bậc 1/bậc 1 và hàm bậc 2/bậc 1 không cắt đường tiệm cận).`;
 
     const CURRICULUM_YCCD = {
         // TOÁN 10
@@ -8038,6 +8107,7 @@ ${blueprintJson}`;
         document.getElementById('bc-grade-name').innerText = "📁 " + CURRICULUM_TREE[grade].name;
         applyRolePermissions();
         switchSubTab('lectures');
+        try { loadQuestionBankForGrade(grade, false); } catch (e) {}
         try { pullExamsFromGoogleSheets(false); } catch (e) {}
     }
 
@@ -8145,7 +8215,88 @@ ${blueprintJson}`;
         alert("Đã đặt lại ngân hàng câu hỏi về mặc định.");
     }
 
-    function renderAdminQuestionManager() {
+    window._adminQPage = 1;
+    window._bankDrawerPageMap = window._bankDrawerPageMap || {};
+    const QUESTIONS_PER_PAGE = 20;
+
+    function getLocalStorageUsageStats() {
+        let totalBytes = 0;
+        let bankBytes = 0;
+        let examBytes = 0;
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                const v = localStorage.getItem(k) || "";
+                const b = (k.length + v.length) * 2;
+                totalBytes += b;
+                if (k === 'CUSTOM_WORD_QUESTIONS') bankBytes += b;
+                if (k === 'AI_CLONED_EXAM_POOLS' || k === 'CUSTOM_MATRIX_EXAMS') examBytes += b;
+            }
+        } catch (e) {}
+        const maxBytes = 4.5 * 1024 * 1024;
+        const pct = Math.min(100, Math.round((totalBytes / maxBytes) * 100));
+        return {
+            totalKB: Math.round(totalBytes / 1024),
+            bankKB: Math.round(bankBytes / 1024),
+            examKB: Math.round(examBytes / 1024),
+            pct,
+            status: pct >= 80 ? 'danger' : (pct >= 55 ? 'warn' : 'ok')
+        };
+    }
+
+    function downloadGradeQuestionBankJsFile(grade) {
+        const g = String(grade || selectedFolderGrade || "12");
+        const list = (window.ALL_QUESTIONS || []).filter(q => String(q.grade) === g);
+        if (list.length === 0) {
+            alert(`Chưa có câu hỏi nào ở Khối ${g} để xuất file.`);
+            return;
+        }
+        const jsContent = `// Ngân hàng câu hỏi Toán ${g} – THPT An Phú (${list.length} câu)
+window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
+`;
+        const blob = new Blob([jsContent], { type: "application/javascript;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ngan_hang_khoi_${g}.js`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        alert(`Đã xuất file ngan_hang_khoi_${g}.js (${list.length} câu).\nThầy tải file này lên thư mục GitHub: ngan-hang-de/khoi-${g}/ để mọi máy học sinh đều đọc được và giảm tải bộ nhớ trình duyệt!`);
+    }
+
+    function clearLocalWordBankCacheOnly() {
+        let localCount = 0;
+        try {
+            const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
+            localCount = Array.isArray(saved) ? saved.length : 0;
+        } catch (e) {}
+        if (localCount === 0) {
+            alert("Bộ nhớ tạm câu hỏi Word trên trình duyệt hiện đang trống (0 KB) — web đang rất nhẹ!");
+            return;
+        }
+        if (!confirm(`Bạn có chắc muốn dọn ${localCount} câu hỏi đang lưu tạm trong trình duyệt không?\n(Hãy chắc chắn đã bấm "📦 Xuất file .js" và tải lên thư mục ngan-hang-de/ trên GitHub trước khi dọn!)`)) return;
+        localStorage.removeItem('CUSTOM_WORD_QUESTIONS');
+        alert("Đã giải phóng bộ nhớ trình duyệt! Hãy bấm F5 để nạp sạch lại từ GitHub.");
+        renderQuestionBankTreePanel();
+    }
+
+    function setAdminQPage(p) {
+        window._adminQPage = Math.max(1, Number(p) || 1);
+        renderAdminQuestionManager(true);
+    }
+
+    function setBankDrawerPage(drawerKey, p) {
+        window._bankDrawerPageMap[drawerKey] = Math.max(1, Number(p) || 1);
+        renderQuestionBankTreePanel();
+    }
+
+    function renderAdminQuestionManager(keepPage) {
+        if (!keepPage) window._adminQPage = 1;
+        // Bảo đảm nạp đủ ngân hàng 3 khối khi Admin vào quản trị toàn hệ thống
+        ["10", "11", "12"].forEach(g => { if (!window._loadedBankGrades[g]) loadQuestionBankForGrade(g, false); });
+
         const gSel = document.getElementById('adm-q-grade').value;
         const lSel = document.getElementById('adm-q-level').value;
         const listEl = document.getElementById('adm-question-list');
@@ -8153,23 +8304,38 @@ ${blueprintJson}`;
         const filtered = window.ALL_QUESTIONS.filter(q =>
             (gSel === "ALL" || q.grade === gSel) && (lSel === "ALL" || q.level === lSel)
         );
+        const totalPages = Math.max(1, Math.ceil(filtered.length / QUESTIONS_PER_PAGE));
+        const curPage = Math.min(window._adminQPage || 1, totalPages);
+        window._adminQPage = curPage;
+        const startIdx = (curPage - 1) * QUESTIONS_PER_PAGE;
+        const pageSlice = filtered.slice(startIdx, startIdx + QUESTIONS_PER_PAGE);
 
-        listEl.innerHTML = `<div style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">Tổng số câu hỏi đang hiển thị: <b>${filtered.length}</b></div>` +
-            filtered.slice(0, 50).map((q, idx) => `
+        const pagerHtml = totalPages > 1 ? `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin:8px 0; padding:6px 10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
+                <span style="font-size:0.84rem; color:#334155;">Đang xem câu <b>${startIdx + 1}–${Math.min(startIdx + pageSlice.length, filtered.length)}</b> / <b>${filtered.length}</b> (Trang ${curPage}/${totalPages})</span>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn btn-outline btn-sm" ${curPage <= 1 ? 'disabled' : ''} onclick="setAdminQPage(${curPage - 1})">⬅ Trang trước</button>
+                    <button type="button" class="btn btn-outline btn-sm" ${curPage >= totalPages ? 'disabled' : ''} onclick="setAdminQPage(${curPage + 1})">Trang sau ➡</button>
+                </div>
+            </div>
+        ` : `<div style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">Tổng số câu hỏi đang hiển thị: <b>${filtered.length}</b></div>`;
+
+        listEl.innerHTML = pagerHtml +
+            pageSlice.map((q, idx) => `
                 <div class="q-item-row">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                         <div>
                             <span class="badge">Khối ${q.grade}</span>
-                            <span class="badge">${q.level}</span>
+                            <span class="badge">${q.level || 'ĐS'}</span>
                             <span class="badge">${q.type.toUpperCase()}</span>
-                            <b>#${idx + 1} (${q.lessonId})</b>
+                            <b>#${startIdx + idx + 1} (${q.lessonId})</b>
                         </div>
                         <button type="button" class="btn btn-danger btn-sm" onclick="deleteQuestionByIdAdmin('${q.id}')">Xóa</button>
                     </div>
                     <div style="margin-top:6px;">${q.q}</div>
                     <div style="font-size:0.85rem; color:var(--muted); margin-top:4px;"><b>Lời giải:</b> ${q.solution || ""}</div>
                 </div>
-            `).join('');
+            `).join('') + (totalPages > 1 ? pagerHtml : '');
         renderMath();
     }
 
@@ -8363,14 +8529,17 @@ ${blueprintJson}`;
         const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters || [];
         const chapterStore = window.LECTURE_CHAPTER_STORE || {};
 
-        // Bảo lưu trạng thái các chương / bài / tóm tắt đang mở khi nạp xong JSON từ máy chủ
+        // Bảo lưu trạng thái các chương / bài / tóm tắt / khung cập nhật đang mở khi vẽ lại
         const prevOpenChs = new Set();
         const prevOpenLessons = new Set();
         const prevOpenOverviews = new Set();
+        let prevUpdaterOpen = Boolean(window._lectureUpdaterOpen);
         if (skipFetch) {
             panel.querySelectorAll('.lec-ch-body:not(.hidden)').forEach(el => prevOpenChs.add(el.id));
             panel.querySelectorAll('[id^="ls-detail-"]:not(.hidden)').forEach(el => prevOpenLessons.add(el.id));
             panel.querySelectorAll('[id^="lec-body-"]:not(.hidden)').forEach(el => prevOpenOverviews.add(el.id));
+            const curUpd = document.getElementById('lecture-source-updater-box');
+            if (curUpd) prevUpdaterOpen = !curUpd.classList.contains('hidden');
         }
 
         const isStaff = currentUser.role === "admin" || currentUser.role === "teacher";
@@ -8388,31 +8557,85 @@ ${blueprintJson}`;
                 </div>
         `;
         if (isStaff) {
+            const dirtyCount = (window._dirtyLectureChapterIds ? [...window._dirtyLectureChapterIds].filter(id => id.startsWith(`T${selectedFolderGrade}_`)).length : 0);
+            const savedGemKey = (() => { try { return (localStorage.getItem('GEMINI_API_KEY_CFG') || '').trim(); } catch (e) { return ''; } })();
+            const savedGhCfg = (() => { try { return JSON.parse(localStorage.getItem('GH_SYNC_CFG') || '{}'); } catch (e) { return {}; } })();
+            const cachedReportHtml = (window._lectureCouncilReportHtml && window._lectureCouncilReportHtml[selectedFolderGrade]) || "";
             html += `
                 <div class="auto-status-banner" style="background:#eff6ff; border-color:#93c5fd; color:#1e3a8a;">
                     <div>
-                        <b>🛠️ Nạp động bài giảng Khối ${selectedFolderGrade}:</b>
-                        <span style="color:#334155; font-weight:500;">Chỉ cần tải file <code>.json</code> vào thư mục <code>data/lectures/</code> trên GitHub — không cần sửa lại <code>index.html</code>!</span>
+                        <b>🛠️ Trung tâm Bài giảng Khối ${selectedFolderGrade}:</b>
+                        <span style="color:#334155; font-weight:500;">Hội đồng phản biện AI tự dò thiếu, bổ sung đủ dạng – đủ hình SVG và đẩy thẳng lên GitHub 1 chạm (không cần sửa <code>index.html</code>).</span>
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn btn-sm" onclick="toggleLectureSourceUpdater()">📥 Cập nhật nguồn (File / Link)</button>
+                        <button type="button" class="btn btn-sm" onclick="toggleLectureSourceUpdater()">📥 Cập nhật nguồn & Hội đồng phản biện</button>
                         <button type="button" class="btn btn-outline btn-sm" onclick="loadLecturesForGrade('${selectedFolderGrade}', true)">🔄 Tải lại từ GitHub</button>
                         <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLessonDetailBoxes(true)">📖 Mở hết chi tiết</button>
                     </div>
                 </div>
-                <div id="lecture-source-updater-box" class="word-upload-box hidden" style="margin-bottom:14px; background:#f8fafc; border-color:#93c5fd;">
-                    <div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">📥 CẬP NHẬT BÀI GIẢNG TỨC THÌ TỪ FILE HOẶC LINK NGUỒN (CHUẨN MATHTYPE & SVG)</div>
-                    <div style="font-size:0.86rem; color:#334155; margin-bottom:10px;">
-                        Tự động nhận diện đúng Chương của Toán 10, 11, 12 theo <code>chapter_id</code> (ví dụ: <code>chuong-4</code>, <code>T12_C4</code>, <code>T10_C1</code>...) mà không cần chỉnh file <code>index.html</code>.
+                <div id="lecture-source-updater-box" class="word-upload-box ${prevUpdaterOpen ? '' : 'hidden'}" style="margin-bottom:14px; background:#f8fafc; border-color:#93c5fd;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                        <div style="font-weight:800; color:#1e3a8a; font-size:0.96rem;">🛡️ HỘI ĐỒNG PHẢN BIỆN CHUYÊN SÂU & CẬP NHẬT NGUỒN BÀI GIẢNG (KHỐI ${selectedFolderGrade})</div>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleLectureSourceUpdater()">✖ Thu gọn</button>
                     </div>
+
+                    <!-- Khối 1: Hội đồng phản biện chuyên sâu dò thiếu & tự bổ sung + đẩy GitHub 1 chạm -->
+                    <div style="background:#fff; border:1.5px solid #2563eb; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+                        <div style="font-weight:800; color:#1e3a8a; margin-bottom:4px;">1. Hội đồng phản biện 3 chuyên gia (GDPT 2018 – KNTT • MathType • Đồ họa SVG)</div>
+                        <div style="font-size:0.84rem; color:#334155; margin-bottom:10px;">
+                            Tự động rà soát toàn bộ các chương/bài của <b>Toán ${selectedFolderGrade}</b>: phát hiện chương chưa có bài giảng, bài thiếu lý thuyết/công thức/hình vẽ SVG hoặc bị cắt gọt dạng hàm (ví dụ thiếu hàm hữu tỉ), sau đó gọi AI bổ sung 2 vòng và đẩy đồng loạt lên GitHub không cần úp tay từng chương!
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+                            <button type="button" class="btn btn-sm" onclick="runLectureDeepCouncilAudit('${selectedFolderGrade}')">🔍 1. Dò quét nội dung thiếu (Khối ${selectedFolderGrade})</button>
+                            <button type="button" class="btn btn-success btn-sm" id="btn-lec-council-fix-all" onclick="aiCouncilSupplementAllMissingInGrade('${selectedFolderGrade}')">✨ 2. Hội đồng AI tự bổ sung TẤT CẢ mục thiếu</button>
+                            <button type="button" class="btn btn-sm" style="background:#0f766e;" id="btn-lec-gh-push-all" onclick="pushUpdatedLecturesToGitHub('${selectedFolderGrade}')">🚀 3. Đẩy thẳng lên GitHub (${dirtyCount > 0 ? dirtyCount + ' chương mới' : 'Đồng bộ 1 chạm'})</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="toggleCollapsibleSection('lec-council-keys-box', 'lec-council-keys-chev')"><span id="lec-council-keys-chev">▸</span> ⚙️ Key AI / GitHub (${savedGemKey ? 'AI✓' : 'AI?'} • ${savedGhCfg.token ? 'GH✓' : 'GH?'})</button>
+                        </div>
+
+                        <div id="lec-council-keys-box" class="hidden" style="background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:10px 12px; margin-bottom:10px;">
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:8px;">
+                                <div>
+                                    <label style="font-size:0.82rem; color:#92400e; margin-bottom:3px;">🔑 Gemini API Key (dùng chung với mục Tạo đề AI):</label>
+                                    <input type="password" id="lec-council-gemini-key" value="${savedGemKey.replace(/"/g, '&quot;')}" placeholder="Dán mã AIza..." style="font-size:0.84rem; padding:6px 8px;">
+                                </div>
+                                <div>
+                                    <label style="font-size:0.82rem; color:#92400e; margin-bottom:3px;">☁️ GitHub Token (để đẩy bài giảng 1 chạm lên data/lectures/):</label>
+                                    <input type="password" id="lec-council-gh-token" value="${String(savedGhCfg.token || '').replace(/"/g, '&quot;')}" placeholder="Dán ghp_... hoặc github_pat_..." style="font-size:0.84rem; padding:6px 8px;">
+                                </div>
+                                <div>
+                                    <label style="font-size:0.82rem; color:#92400e; margin-bottom:3px;">📦 Kho GitHub (owner/repo):</label>
+                                    <input type="text" id="lec-council-gh-repo" value="${String(savedGhCfg.repo || 'TinhHoa2026/on-tap-toan-an-phu').replace(/"/g, '&quot;')}" style="font-size:0.84rem; padding:6px 8px;">
+                                </div>
+                            </div>
+                            <div style="margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-success btn-sm" onclick="saveLectureCouncilCredentials()">💾 Lưu cấu hình AI & GitHub</button>
+                                <span id="lec-council-key-msg" style="font-size:0.82rem; font-weight:700; color:#047857;"></span>
+                            </div>
+                        </div>
+
+                        <div id="lec-council-progress" class="ai-progress-panel hidden" style="margin-top:0; margin-bottom:10px; padding:10px 12px;">
+                            <div class="ai-progress-header">
+                                <span class="ai-progress-stage" id="lec-council-stage">⏳ Hội đồng phản biện đang làm việc...</span>
+                                <span class="ai-progress-pct" id="lec-council-pct">0%</span>
+                            </div>
+                            <div class="ai-progress-track">
+                                <div class="ai-progress-fill" id="lec-council-fill"></div>
+                            </div>
+                            <div id="lec-council-subnote" style="font-size:0.81rem; color:#475569; margin-top:4px;"></div>
+                        </div>
+
+                        <div id="lec-council-report-slot">${cachedReportHtml}</div>
+                    </div>
+
+                    <!-- Khối 2: Nạp thủ công nhiều File (.json/.docx/.txt) hoặc Link nguồn -->
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
                         <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
-                            <label style="font-size:0.88rem; color:#0f172a;">1. Cập nhật từ File (.json, .docx, .txt):</label>
-                            <input type="file" id="lec-source-file-input" accept=".json,.docx,.txt" style="font-size:0.85rem; padding:6px 8px; margin-bottom:8px;">
-                            <button type="button" class="btn btn-success btn-sm" onclick="applyLectureUpdateFromFile()">📂 Nạp file & Cập nhật ngay</button>
+                            <label style="font-size:0.88rem; color:#0f172a;">2. Nạp nhiều File cùng lúc (.json, .docx, .txt):</label>
+                            <input type="file" id="lec-source-file-input" accept=".json,.docx,.txt" multiple style="font-size:0.85rem; padding:6px 8px; margin-bottom:8px;">
+                            <button type="button" class="btn btn-success btn-sm" onclick="applyLectureUpdateFromFile()">📂 Nạp đồng loạt & Kiểm định ngay</button>
                         </div>
                         <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
-                            <label style="font-size:0.88rem; color:#0f172a;">2. Cập nhật từ Link nguồn (URL / Google Drive):</label>
+                            <label style="font-size:0.88rem; color:#0f172a;">3. Nạp từ Link nguồn (URL / Google Drive):</label>
                             <input type="text" id="lec-source-link-input" placeholder="Dán link file .json hoặc link Google Drive..." style="font-size:0.85rem; padding:7px 10px; margin-bottom:8px;">
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <button type="button" class="btn btn-sm" onclick="applyLectureUpdateFromLink()">🔗 Tải từ Link & Cập nhật</button>
@@ -8720,12 +8943,26 @@ ${blueprintJson}`;
         }
 
         if (canViewBank) {
+            const stStats = getLocalStorageUsageStats();
+            const stCls = stStats.status === 'danger' ? 'danger' : (stStats.status === 'warn' ? 'warn' : 'ok');
+            const stLabel = stStats.status === 'danger'
+                ? '⚠️ Bộ nhớ tạm gần đầy — nên xuất file .js lên GitHub rồi dọn bộ nhớ tạm!'
+                : (stStats.status === 'warn' ? '⚡ Khuyến nghị xuất file .js lên GitHub định kỳ để giữ web siêu mượt.' : '✅ Web đang chạy rất nhẹ và mượt.');
             html += `
+                <div class="exam-sync-strip ${stCls}" style="margin-bottom:14px;">
+                    <div>
+                        💾 <b>Bộ nhớ trình duyệt:</b> ${stStats.totalKB} KB / 4.600 KB (${stStats.pct}% — Ngân hàng tạm: ${stStats.bankKB} KB) • <span>${stLabel}</span>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-success btn-sm" onclick="downloadGradeQuestionBankJsFile('${selectedFolderGrade}')">📦 Xuất file .js Khối ${selectedFolderGrade} lên GitHub</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="clearLocalWordBankCacheOnly()">🧹 Dọn bộ nhớ tạm</button>
+                    </div>
+                </div>
                 <div class="card">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                         <div>
                             <h3 style="margin:0; color:var(--primary);">CÂY THƯ MỤC NGÂN HÀNG CÂU HỎI THEO MỨC ĐỘ</h3>
-                            <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem các bài học, số câu từng mức độ và thao tác nạp/xem câu hỏi.</div>
+                            <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem các bài học, số câu từng mức độ và thao tác nạp/xem câu hỏi (tự động phân trang 20 câu/trang chống lag).</div>
                         </div>
                         <div class="collapse-toolbar">
                             <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', true)">📂 Mở tất cả chương</button>
@@ -8766,18 +9003,33 @@ ${blueprintJson}`;
 
                                 let drawerHtml = "";
                                 if (isOpen) {
+                                    const dTotalPages = Math.max(1, Math.ceil(lsQs.length / QUESTIONS_PER_PAGE));
+                                    const dCurPage = Math.min(window._bankDrawerPageMap[drawerKey] || 1, dTotalPages);
+                                    window._bankDrawerPageMap[drawerKey] = dCurPage;
+                                    const dStart = (dCurPage - 1) * QUESTIONS_PER_PAGE;
+                                    const dSlice = lsQs.slice(dStart, dStart + QUESTIONS_PER_PAGE);
+                                    const dPagerHtml = dTotalPages > 1 ? `
+                                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0 8px; padding:5px 10px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; font-size:0.83rem;">
+                                            <span>Hiển thị câu <b>${dStart + 1}–${dStart + dSlice.length}</b> / ${lsQs.length} (Trang ${dCurPage}/${dTotalPages})</span>
+                                            <div style="display:flex; gap:6px;">
+                                                <button type="button" class="btn btn-outline btn-sm" ${dCurPage <= 1 ? 'disabled' : ''} onclick="setBankDrawerPage('${drawerKey}', ${dCurPage - 1})">⬅ Trước</button>
+                                                <button type="button" class="btn btn-outline btn-sm" ${dCurPage >= dTotalPages ? 'disabled' : ''} onclick="setBankDrawerPage('${drawerKey}', ${dCurPage + 1})">Sau ➡</button>
+                                            </div>
+                                        </div>
+                                    ` : "";
                                     drawerHtml = `
                                         <div class="lesson-questions-drawer">
                                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                                                 <b>Danh sách câu hỏi đã có trong: ${ls.title} (${lsQs.length} câu)</b>
                                                 <button type="button" class="btn btn-outline btn-sm" onclick="toggleLessonQuestionsDrawer('${drawerKey}')">Thu gọn</button>
                                             </div>
+                                            ${dPagerHtml}
                                             ${lsQs.length === 0
                                                 ? `<div style="color:var(--muted); font-size:0.88rem;">Chưa có câu hỏi nào trong bài này.</div>`
-                                                : lsQs.map((qItem, idx) => `
+                                                : dSlice.map((qItem, idx) => `
                                                     <div class="q-item-row">
                                                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                                                            <div>${qItem.type === 'tf' ? '<span class="badge" style="background:#dcfce7; color:#166534;">ĐÚNG / SAI</span>' : `<span class="badge">${qItem.type.toUpperCase()}</span>`} <b>Câu ${idx + 1}:</b> ${qItem.type !== 'tf' && qItem.level ? `<b>[${qItem.level}]</b>` : ''}</div>
+                                                            <div>${qItem.type === 'tf' ? '<span class="badge" style="background:#dcfce7; color:#166534;">ĐÚNG / SAI</span>' : `<span class="badge">${qItem.type.toUpperCase()}</span>`} <b>Câu ${dStart + idx + 1}:</b> ${qItem.type !== 'tf' && qItem.level ? `<b>[${qItem.level}]</b>` : ''}</div>
                                                             ${(currentUser.role === "admin" || currentUser.role === "teacher")
                                                                 ? `<div style="display:flex; gap:6px;">
                                                                     <button type="button" class="btn btn-outline btn-sm" onclick="openEditQuestionModal('${qItem.id}')">✏️ Chỉnh sửa</button>
@@ -9757,12 +10009,18 @@ ${blueprintJson}`;
         window.REGISTER_QUESTIONS(items);
         let existingSaved = [];
         try { existingSaved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]'); } catch (e) {}
-        existingSaved.push(...items);
-        localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(existingSaved));
+        const idSeen = new Set(existingSaved.map(x => x.id));
+        items.forEach(it => { if (!idSeen.has(it.id)) { existingSaved.push(it); idSeen.add(it.id); } });
+        let quotaWarn = "";
+        try {
+            localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(existingSaved));
+        } catch (lsErr) {
+            quotaWarn = "\n⚠️ Lưu ý: Bộ nhớ tạm trình duyệt (5 MB) đã đầy nên câu hỏi mới chỉ giữ trên phiên hiện tại. Thầy hãy bấm ngay nút '📦 Xuất file .js lên GitHub' ở trên để lưu vĩnh viễn không giới hạn dung lượng!";
+        }
 
         delete wordUploadDrafts[draftKey];
         expandedLessonDrawerKey = draftKey;
-        alert(`Đã đưa ${items.length} câu hỏi vào ngân hàng.`);
+        alert(`Đã đưa ${items.length} câu hỏi vào ngân hàng.${quotaWarn}`);
         renderQuestionBankTreePanel();
         renderMath();
     }
@@ -12026,9 +12284,666 @@ function doPost(e) {
         }
     }
 
+    window._lectureUpdaterOpen = false;
+    window._dirtyLectureChapterIds = window._dirtyLectureChapterIds || new Set();
+    window._lectureCouncilReportHtml = window._lectureCouncilReportHtml || {};
+    window._lectureCouncilAuditCache = window._lectureCouncilAuditCache || {};
+
+    // Bảng kiểm định kiến thức cốt lõi bắt buộc theo chương trình GDPT 2018 – KNTT
+    // (Ngăn tuyệt đối tình trạng tự ý cắt gọt dạng hàm / kiến thức trọng tâm)
+    const LECTURE_CORE_REQUIREMENTS = {
+        "T12_C1_B1": [
+            { label: "Tính đơn điệu (đồng biến, nghịch biến)", regex: /đồng biến|nghịch biến/i },
+            { label: "Cực đại & cực tiểu", regex: /cực đại|cực tiểu/i }
+        ],
+        "T12_C1_B2": [
+            { label: "Quy tắc tìm GTLN – GTNN trên đoạn [a; b]", regex: /max|min|giá trị lớn nhất|giá trị nhỏ nhất/i }
+        ],
+        "T12_C1_B3": [
+            { label: "Tiệm cận ngang, đứng và xiên", regex: /tiệm cận ngang[\s\S]*tiệm cận đứng|tiệm cận đứng[\s\S]*tiệm cận ngang/i },
+            { label: "Tiệm cận xiên", regex: /tiệm cận xiên/i }
+        ],
+        "T12_C1_B4": [
+            { label: "Hàm đa thức bậc ba", regex: /bậc ba|ax\^3|ax³/i },
+            { label: "Hàm hữu tỉ bậc 1 trên bậc 1 (không bị cắt gọt!)", regex: /bậc 1\s*(?:trên|\/)\s*bậc 1|ad\s*-\s*bc|cx\s*\+\s*d/i },
+            { label: "Hàm hữu tỉ bậc 2 trên bậc 1 (tiệm cận xiên)", regex: /bậc 2\s*(?:trên|\/)\s*bậc 1|mx\s*\+\s*n/i },
+            { label: "Hình minh họa đủ 2 dạng hàm hữu tỉ trong SVG", checkSvg: true, regex: /hữu tỉ|TCN|TCX|bậc 1/i }
+        ],
+        "T12_C1_B5": [
+            { label: "Quy trình tối ưu thực tiễn (kinh tế / hình học)", regex: /tối ưu|doanh thu|lợi nhuận|thực tiễn|hộp/i }
+        ],
+        "T12_C2_B6": [
+            { label: "Quy tắc hình hộp & phép toán vectơ không gian", regex: /hình hộp|tích vô hướng|trung điểm|trọng tâm/i }
+        ],
+        "T12_C2_B7": [
+            { label: "Hệ trục tọa độ Oxyz & tọa độ điểm/vectơ", regex: /Oxyz|tọa độ/i }
+        ],
+        "T12_C2_B8": [
+            { label: "Biểu thức tọa độ cộng/trừ, tích vô hướng, độ dài, góc", regex: /tích vô hướng|độ dài|cos/i }
+        ],
+        "T12_C3_B9": [
+            { label: "Khoảng biến thiên R", regex: /khoảng biến thiên/i },
+            { label: "Tứ phân vị Q1, Q3 & Khoảng tứ phân vị Δ_Q", regex: /tứ phân vị|Q_1|Q_3/i }
+        ],
+        "T12_C3_B10": [
+            { label: "Phương sai s² và Độ lệch chuẩn s", regex: /phương sai[\s\S]*độ lệch chuẩn|độ lệch chuẩn[\s\S]*phương sai/i }
+        ],
+        "T12_C4_B11": [
+            { label: "Bảng nguyên hàm cơ bản (lũy thừa, mũ, lượng giác)", regex: /\\int|nguyên hàm/i }
+        ],
+        "T12_C4_B12": [
+            { label: "Công thức Newton – Leibniz & tính chất tích phân", regex: /Newton|F\(b\)\s*-\s*F\(a\)|tích phân/i }
+        ],
+        "T12_C4_B13": [
+            { label: "Diện tích hình phẳng", regex: /diện tích/i },
+            { label: "Thể tích vật thể & khối tròn xoay", regex: /thể tích|tròn xoay/i }
+        ],
+        "T12_C5_B14": [
+            { label: "Phương trình mặt phẳng, VTPT & khoảng cách", regex: /pháp tuyến|khoảng cách/i }
+        ],
+        "T12_C5_B15": [
+            { label: "Phương trình tham số, chính tắc & vị trí tương đối đường thẳng", regex: /tham số|chính tắc|chỉ phương/i }
+        ],
+        "T12_C5_B16": [
+            { label: "Công thức tính góc đường-đường, đường-mặt, mặt-mặt", regex: /sin|cos|góc/i }
+        ],
+        "T12_C5_B17": [
+            { label: "Phương trình mặt cầu (chính tắc & khai triển)", regex: /mặt cầu|bán kính/i }
+        ],
+        "T12_C6_B18": [
+            { label: "Xác suất có điều kiện P(A|B) & công thức nhân", regex: /điều kiện|P\(A\|B\)|công thức nhân/i }
+        ],
+        "T12_C6_B19": [
+            { label: "Công thức xác suất toàn phần & công thức Bayes", regex: /toàn phần[\s\S]*Bayes|Bayes[\s\S]*toàn phần/i }
+        ]
+    };
+
+    function getLectureGithubTargetPath(grade, chId) {
+        const g = String(grade || "12");
+        const m = String(chId || "").match(/_C(\d+)$/i);
+        const num = m ? m[1] : "1";
+        return g === "12" ? `data/lectures/chuong-${num}.json` : `data/lectures/toan${g}_chuong-${num}.json`;
+    }
+
     function toggleLectureSourceUpdater() {
         const box = document.getElementById('lecture-source-updater-box');
-        if (box) box.classList.toggle('hidden');
+        if (!box) return;
+        const willOpen = box.classList.contains('hidden');
+        box.classList.toggle('hidden', !willOpen);
+        window._lectureUpdaterOpen = willOpen;
+        if (willOpen && !window._lectureCouncilReportHtml[selectedFolderGrade]) {
+            runLectureDeepCouncilAudit(selectedFolderGrade);
+        }
+    }
+
+    function saveLectureCouncilCredentials() {
+        const gKey = (document.getElementById('lec-council-gemini-key')?.value || "").trim();
+        const ghTok = (document.getElementById('lec-council-gh-token')?.value || "").trim();
+        const ghRepo = (document.getElementById('lec-council-gh-repo')?.value || "TinhHoa2026/on-tap-toan-an-phu").trim();
+        try {
+            if (gKey) localStorage.setItem('GEMINI_API_KEY_CFG', gKey);
+            localStorage.setItem('GH_SYNC_CFG', JSON.stringify({ repo: ghRepo, token: ghTok }));
+        } catch (e) {}
+        const msgEl = document.getElementById('lec-council-key-msg');
+        if (msgEl) msgEl.innerText = "✔ Đã lưu Key AI & GitHub Token trên máy này!";
+        if (typeof loadGeminiApiKeyToInput === "function") loadGeminiApiKeyToInput();
+    }
+
+    function updateLectureCouncilProgress(pct, stageText, subText) {
+        const panel = document.getElementById('lec-council-progress');
+        if (!panel) return;
+        panel.classList.remove('hidden');
+        const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+        const stEl = document.getElementById('lec-council-stage');
+        const pctEl = document.getElementById('lec-council-pct');
+        const fillEl = document.getElementById('lec-council-fill');
+        const subEl = document.getElementById('lec-council-subnote');
+        if (stEl && stageText) stEl.innerText = stageText;
+        if (pctEl) pctEl.innerText = p + "%";
+        if (fillEl) fillEl.style.width = p + "%";
+        if (subEl && subText !== undefined) subEl.innerText = subText;
+    }
+
+    function auditSingleLectureChapter(grade, ch) {
+        const chData = (window.LECTURE_CHAPTER_STORE || {})[ch.id] || null;
+        const issues = [];
+        const missingLessons = [];
+        const weakLessons = [];
+
+        if (!chData) {
+            issues.push(`Chưa có dữ liệu bài giảng (thiếu trọn bộ ${ch.lessons.length}/${ch.lessons.length} bài và phần Tóm tắt chương).`);
+            ch.lessons.forEach(ls => missingLessons.push(ls));
+            return { ch, chData: null, status: "missing", issues, missingLessons, weakLessons, scorePct: 0 };
+        }
+
+        // 1. Kiểm tra phần Tổng quan & Mô hình thực tế chương
+        if (!Array.isArray(chData.summary_theory) || chData.summary_theory.length < 2) {
+            issues.push("Phần Tóm tắt lý thuyết toàn chương còn thiếu hoặc quá ngắn (< 2 mục trọng tâm).");
+        }
+        if (!Array.isArray(chData.practical_models) || chData.practical_models.length < 2) {
+            issues.push("Phần Mô hình Toán thực tế & Công thức giải nhanh còn thiếu (< 2 chủ đề thực tế).");
+        }
+
+        // 2. Kiểm tra từng bài học trong chương trình chuẩn
+        let passedLessons = 0;
+        ch.lessons.forEach(ls => {
+            const detail = findLessonDetailInChapterData(ls, chData);
+            if (!detail) {
+                missingLessons.push(ls);
+                issues.push(`Thiếu hoàn toàn bài: "${ls.title}".`);
+                return;
+            }
+            const lsIssues = [];
+            const thArr = Array.isArray(detail.theory) ? detail.theory : [];
+            const fmArr = Array.isArray(detail.formulas) ? detail.formulas : [];
+            const svgStr = String(detail.svg_code || "").trim();
+            const fullText = [thArr.join(" "), fmArr.join(" "), String(detail.svg_title || "")].join(" ");
+
+            if (thArr.length === 0) lsIssues.push("thiếu Lý thuyết trọng tâm");
+            if (fmArr.length < 2) lsIssues.push("thiếu Công thức & Phương pháp giải (< 2 mục)");
+            if (!svgStr || !svgStr.startsWith("<svg") || !svgStr.endsWith("</svg>")) {
+                lsIssues.push("thiếu hình minh họa Vector SVG");
+            }
+            if (String(grade) === "12" && /trùng phương|ax\^4\s*\+\s*bx\^2/i.test(fullText)) {
+                lsIssues.push("có nhắc hàm trùng phương (không thuộc SGK GDPT 2018)");
+            }
+            if (/\\int[\s\S]{0,60},\s*(?:\\mathrm\{d\}|d)[a-z]/i.test(fullText)) {
+                lsIssues.push("có dấu phẩy thừa trước dx");
+            }
+
+            // Kiểm tra danh mục kiến thức bắt buộc (chống cắt gọt!)
+            const reqs = LECTURE_CORE_REQUIREMENTS[ls.id] || [];
+            reqs.forEach(req => {
+                const targetStr = req.checkSvg ? (svgStr + " " + String(detail.svg_title || "")) : fullText;
+                if (!req.regex.test(targetStr)) {
+                    lsIssues.push("thiếu nội dung bắt buộc: " + req.label);
+                }
+            });
+
+            if (lsIssues.length > 0) {
+                weakLessons.push({ lesson: ls, reasons: lsIssues });
+                issues.push(`${ls.title}: ${lsIssues.join("; ")}.`);
+            } else {
+                passedLessons++;
+            }
+        });
+
+        const totalChecks = ch.lessons.length + 2;
+        const passedChecks = passedLessons
+            + ((Array.isArray(chData.summary_theory) && chData.summary_theory.length >= 2) ? 1 : 0)
+            + ((Array.isArray(chData.practical_models) && chData.practical_models.length >= 2) ? 1 : 0);
+        const scorePct = Math.round((passedChecks / Math.max(1, totalChecks)) * 100);
+        const status = issues.length === 0 ? "ok" : "partial";
+        return { ch, chData, status, issues, missingLessons, weakLessons, scorePct };
+    }
+
+    async function runLectureDeepCouncilAudit(grade) {
+        const g = String(grade || selectedFolderGrade || "12");
+        if (!CURRICULUM_TREE[g]) return [];
+        const slot = document.getElementById('lec-council-report-slot');
+        if (slot) slot.innerHTML = `<div style="padding:10px; color:#1e3a8a; font-weight:700;">⏳ Hội đồng phản biện đang nạp dữ liệu mới nhất và dò quét toàn bộ Khối ${g}...</div>`;
+
+        await loadLecturesForGrade(g, false);
+        const chapters = CURRICULUM_TREE[g].chapters || [];
+        const audits = chapters.map(ch => auditSingleLectureChapter(g, ch));
+        window._lectureCouncilAuditCache[g] = audits;
+
+        const okCount = audits.filter(a => a.status === "ok").length;
+        const needFixCount = audits.length - okCount;
+
+        let html = `
+            <div style="padding:9px 12px; border-radius:8px; margin-bottom:10px; font-size:0.85rem; font-weight:700; ${needFixCount === 0 ? 'background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46;' : 'background:#fffbeb; border:1px solid #fcd34d; color:#92400e;'}">
+                📋 Kết quả rà soát Khối ${g}: <b>${okCount}/${audits.length} chương đạt chuẩn 100%</b>${needFixCount > 0 ? ` • Còn <b>${needFixCount} chương</b> thiếu nội dung/bài/hình vẽ cần Hội đồng AI bổ sung.` : ' — Toàn bộ chương trình đã đầy đủ lý thuyết, công thức, mô hình thực tế và hình vẽ SVG!'}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; max-height:340px; overflow-y:auto; padding-right:4px;">
+        `;
+
+        audits.forEach(a => {
+            const isDirty = window._dirtyLectureChapterIds && window._dirtyLectureChapterIds.has(a.ch.id);
+            const borderCol = a.status === "ok" ? "#6ee7b7" : (a.status === "partial" ? "#fcd34d" : "#fca5a5");
+            const bgCol = a.status === "ok" ? "#f0fdf4" : (a.status === "partial" ? "#fffbeb" : "#fef2f2");
+            const badgeHtml = a.status === "ok"
+                ? `<span class="q-badge" style="background:#dcfce7; color:#166534;">🟢 Đạt chuẩn (${a.scorePct}%)</span>`
+                : (a.status === "partial"
+                    ? `<span class="q-badge" style="background:#fef3c7; color:#92400e;">🟡 Cần bổ sung (${a.scorePct}%)</span>`
+                    : `<span class="q-badge" style="background:#fee2e2; color:#991b1b;">🔴 Chưa có dữ liệu (0%)</span>`);
+
+            html += `
+                <div style="border:1px solid ${borderCol}; background:${bgCol}; border-radius:8px; padding:9px 12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <div style="font-weight:700; color:#0f172a; font-size:0.88rem;">
+                            📂 ${a.ch.title} ${badgeHtml} ${isDirty ? `<span class="q-badge" style="background:#dbeafe; color:#1e40af;">⚡ Chờ đẩy GitHub</span>` : ''}
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="btn ${a.status === 'ok' ? 'btn-outline' : 'btn-success'} btn-sm" style="padding:4px 9px; font-size:0.8rem;" onclick="aiCouncilSupplementChapter('${g}', '${a.ch.id}')">${a.status === 'ok' ? '🔄 Phản biện nâng sâu' : '✨ AI bổ sung chương này'}</button>
+                            ${a.chData ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:0.8rem;" onclick="pushSingleLectureChapterToGitHub('${g}', '${a.ch.id}')">🚀 Đẩy GitHub</button>` : ''}
+                            ${a.chData ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:0.8rem;" onclick="downloadSingleLectureJson('${g}', '${a.ch.id}')">⬇️ Tải .json</button>` : ''}
+                        </div>
+                    </div>
+                    ${a.issues.length > 0 ? `
+                        <ul style="margin:6px 0 0; padding-left:18px; font-size:0.82rem; color:#7c2d12; line-height:1.45;">
+                            ${a.issues.slice(0, 6).map(iss => `<li>${iss}</li>`).join('')}
+                            ${a.issues.length > 6 ? `<li><i>... và ${a.issues.length - 6} điểm thiếu khác.</i></li>` : ''}
+                        </ul>
+                    ` : `<div style="font-size:0.81rem; color:#166534; margin-top:4px;">✓ Đủ ${a.ch.lessons.length}/${a.ch.lessons.length} bài học, đủ mô hình thực tế và hình vẽ Vector SVG.</div>`}
+                </div>
+            `;
+        });
+        html += `</div>`;
+
+        window._lectureCouncilReportHtml[g] = html;
+        if (slot) slot.innerHTML = html;
+        return audits;
+    }
+
+    function getActiveGeminiKeyForLectureCouncil() {
+        const inpVal = (document.getElementById('lec-council-gemini-key')?.value || "").trim();
+        const saved = (() => { try { return (localStorage.getItem('GEMINI_API_KEY_CFG') || "").trim(); } catch (e) { return ""; } })();
+        return inpVal || saved;
+    }
+
+    function sanitizeLectureObjectPostAi(rawObj, grade, ch) {
+        if (!rawObj || typeof rawObj !== "object") return null;
+        const mNum = String(ch.id || "").match(/_C(\d+)$/i);
+        const num = mNum ? mNum[1] : "1";
+        const stdChapterId = String(grade) === "12" ? `chuong-${num}` : ch.id;
+
+        const cleanStr = (str) => String(str || "")
+            .replace(/\\int([^$]{0,60}),\s*(?:\\mathrm\{d\}|d)([a-zA-Z])/g, "\\int$1\\,\\mathrm{d}$2")
+            .replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2")
+            .trim();
+
+        const obj = {
+            chapter_id: stdChapterId,
+            title: cleanStr(rawObj.title || ch.title),
+            summary: cleanStr(rawObj.summary || CURRICULUM_YCCD[ch.id] || `Trọng tâm kiến thức và phương pháp giải nhanh ${ch.title}.`),
+            summary_theory: Array.isArray(rawObj.summary_theory) ? rawObj.summary_theory.map(it => ({
+                topic: cleanStr(it?.topic || ""),
+                content: cleanStr(it?.content || "")
+            })).filter(it => it.topic && it.content) : [],
+            practical_models: Array.isArray(rawObj.practical_models) ? rawObj.practical_models.map(m => ({
+                model_name: cleanStr(m?.model_name || ""),
+                formulas: Array.isArray(m?.formulas) ? m.formulas.map(cleanStr).filter(Boolean) : []
+            })).filter(m => m.model_name && m.formulas.length > 0) : [],
+            lesson_details: []
+        };
+
+        const rawDetails = Array.isArray(rawObj.lesson_details) ? rawObj.lesson_details : [];
+        const existingData = (window.LECTURE_CHAPTER_STORE || {})[ch.id] || null;
+
+        ch.lessons.forEach(ls => {
+            let found = rawDetails.find(d => d && d.lesson_id === ls.id);
+            if (!found) {
+                const mB = String(ls.title || "").match(/bài\s*(\d+)/i);
+                if (mB) {
+                    const rx = new RegExp(`bài\\s*${mB[1]}\\b`, 'i');
+                    found = rawDetails.find(d => d && rx.test(String(d.lesson_title || "")));
+                } else if (/cuối\s*chương|ôn\s*tập/i.test(ls.title)) {
+                    found = rawDetails.find(d => d && /cuối\s*chương|ôn\s*tập/i.test(String(d.lesson_title || "")));
+                }
+            }
+            // Nếu AI vẫn bỏ sót bài nào thì bảo toàn lại dữ liệu cũ nếu có
+            if (!found && existingData) {
+                found = findLessonDetailInChapterData(ls, existingData);
+            }
+            if (found) {
+                let svgRaw = String(found.svg_code || "").trim();
+                const svgMatch = svgRaw.match(/<svg[\s\S]*?<\/svg>/i);
+                svgRaw = svgMatch ? svgMatch[0] : "";
+                obj.lesson_details.push({
+                    lesson_id: ls.id,
+                    lesson_title: ls.title,
+                    theory: Array.isArray(found.theory) ? found.theory.map(cleanStr).filter(Boolean) : [],
+                    formulas: Array.isArray(found.formulas) ? found.formulas.map(cleanStr).filter(Boolean) : [],
+                    svg_title: cleanStr(found.svg_title || `Hình minh họa: ${ls.title}`),
+                    svg_code: svgRaw
+                });
+            }
+        });
+        return obj;
+    }
+
+    async function callGeminiJsonObject(promptText, apiKey) {
+        const cleanKey = String(apiKey || "").replace(/\s+/g, "");
+        let models = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-flash-latest"];
+        try {
+            const listResp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(cleanKey));
+            if (listResp.ok) {
+                const listData = await listResp.json();
+                const discovered = (listData.models || [])
+                    .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+                    .map(m => String(m.name || "").replace(/^models\//, ""))
+                    .filter(name => /gemini/i.test(name) && !/embedding|imagen|veo|tts|audio|robotics|computer-use|deep-research/i.test(name));
+                if (discovered.length > 0) {
+                    const preferred = discovered.filter(n => /2\.5-flash|flash/i.test(n));
+                    const others = discovered.filter(n => !/2\.5-flash|flash/i.test(n));
+                    models = [...new Set([...preferred, ...others, ...models])];
+                }
+            }
+        } catch (_) {}
+
+        let lastErr = "";
+        for (const model of models) {
+            const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(cleanKey);
+            try {
+                const resp = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }],
+                        generationConfig: {
+                            temperature: 0.35,
+                            maxOutputTokens: 16384,
+                            responseMimeType: "application/json"
+                        }
+                    })
+                });
+                const rawTxt = await resp.text();
+                let data = null;
+                try { data = JSON.parse(rawTxt); } catch (_) { lastErr = `HTTP ${resp.status}`; continue; }
+                if (!resp.ok) {
+                    lastErr = data?.error?.message || `HTTP ${resp.status}`;
+                    continue;
+                }
+                const textOut = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "";
+                if (!textOut.trim()) { lastErr = "Phản hồi rỗng"; continue; }
+                let cleaned = textOut.trim().replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
+                const firstBrace = cleaned.indexOf("{");
+                const lastBrace = cleaned.lastIndexOf("}");
+                if (firstBrace !== -1 && lastBrace > firstBrace) {
+                    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+                }
+                return JSON.parse(cleaned);
+            } catch (err) {
+                lastErr = err.message;
+            }
+        }
+        throw new Error(lastErr || "Không gọi được Gemini API");
+    }
+
+    async function aiCouncilSupplementChapter(grade, chId, silentMode) {
+        const g = String(grade || selectedFolderGrade || "12");
+        const ch = (CURRICULUM_TREE[g]?.chapters || []).find(c => c.id === chId);
+        if (!ch) return false;
+
+        const apiKey = getActiveGeminiKeyForLectureCouncil();
+        if (!apiKey) {
+            toggleCollapsibleSection('lec-council-keys-box', 'lec-council-keys-chev', true);
+            alert("Thầy vui lòng dán Gemini API Key vào ô ⚙️ Key AI / GitHub ngay phía trên rồi bấm Lưu để Hội đồng phản biện AI hoạt động!");
+            return false;
+        }
+
+        const audit = auditSingleLectureChapter(g, ch);
+        const existingSlim = audit.chData ? {
+            title: audit.chData.title,
+            summary: audit.chData.summary,
+            summary_theory: audit.chData.summary_theory || [],
+            practical_models: audit.chData.practical_models || [],
+            lesson_details: (audit.chData.lesson_details || []).map(l => ({
+                lesson_id: l.lesson_id,
+                lesson_title: l.lesson_title,
+                theory: l.theory,
+                formulas: l.formulas,
+                svg_title: l.svg_title,
+                has_svg: Boolean(l.svg_code && l.svg_code.includes("<svg"))
+            }))
+        } : null;
+
+        const lessonsSpecText = ch.lessons.map(ls => `- lesson_id: "${ls.id}" | lesson_title: "${ls.title}"`).join("\n");
+        const issuesText = audit.issues.length > 0 ? audit.issues.map((x, i) => `${i + 1}. ${x}`).join("\n") : "Rà soát và nâng cấp thêm độ đầy đủ, độ sắc nét hình vẽ SVG và tính trực quan từng bước.";
+
+        const promptRound1 = `${AI_LECTURE_STRICT_RULES}
+
+VAI TRÒ: Hội đồng 3 chuyên gia phản biện Toán THPT (SGK GDPT 2018 – Kết nối tri thức với cuộc sống).
+NHIỆM VỤ: Biên soạn / Bổ sung ĐẦY ĐỦ và CHUẨN XÁC 100% nội dung bài giảng cho:
+- Khối: Toán ${g}
+- Chương: ${ch.title} (Mã chương: ${ch.id})
+- Yêu cầu cần đạt trọng tâm: ${CURRICULUM_YCCD[ch.id] || ch.title}
+- BẮT BUỘC có ĐỦ TẤT CẢ các bài sau trong mảng "lesson_details" (khớp chính xác từng "lesson_id"):
+${lessonsSpecText}
+
+CÁC LỖ HỔNG / NỘI DUNG THIẾU HỘI ĐỒNG VỪA DÒ THẤY CẦN KHẮC PHỤC TRIỆT ĐỂ:
+${issuesText}
+
+${existingSlim ? `DỮ LIỆU HIỆN CÓ CỦA CHƯƠNG (giữ lại các nội dung đúng chuẩn và BỔ SUNG ĐỦ mọi phần còn thiếu, tuyệt đối không cắt gọt):\n${JSON.stringify(existingSlim)}` : "Hiện chương này chưa có dữ liệu — hãy biên soạn trọn bộ từ đầu."}
+
+QUY ĐỊNH ĐẦU RA JSON (BẮT BUỘC TRẢ VỀ ĐÚNG 1 OBJECT JSON DUY NHẤT, KHÔNG VIẾT CHỮ NGOÀI JSON):
+{
+  "chapter_id": "${String(g) === '12' ? 'chuong-' + (ch.id.match(/_C(\d+)/)?.[1] || '1') : ch.id}",
+  "title": "${ch.title}",
+  "summary": "Tóm tắt ngắn gọn 1 câu toàn chương",
+  "summary_theory": [
+    { "topic": "1. ...", "content": "Nội dung cô đọng, tách từng bước (1), (2), (3) bằng \\n" }
+  ],
+  "practical_models": [
+    { "model_name": "Chủ đề 1: ...", "formulas": ["Công thức / bước mô hình hóa 1", "Công thức 2"] }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "MÃ_BÀI_CHÍNH_XÁC",
+      "lesson_title": "Tên bài",
+      "theory": ["Đoạn lý thuyết 1 (tách bước (1), (2), (3) bằng \\n)", "Đoạn lý thuyết 2"],
+      "formulas": ["Công thức / phương pháp 1", "Công thức / phương pháp 2"],
+      "svg_title": "Hình minh họa ...",
+      "svg_code": "<svg viewBox='0 0 480 220' width='100%' style='max-width:500px;display:block;margin:6px auto;font-family:\"Times New Roman\",Times,serif;' xmlns='http://www.w3.org/2000/svg'>...</svg>"
+    }
+  ]
+}
+LƯU Ý CỰC KỲ QUAN TRỌNG:
+- Bên trong chuỗi svg_code CHỈ dùng dấu nháy đơn (') cho thuộc tính SVG (không dùng \" làm vỡ JSON).
+- Mọi dấu gạch chéo ngược LaTeX trong JSON viết 2 dấu (ví dụ \\\\frac{a}{b}, \\\\sqrt{x}, \\\\int_a^b f(x)\\\\,\\\\mathrm{d}x). TUYỆT ĐỐI KHÔNG viết dấu phẩy giữa f(x) và dx.
+- Mỗi bài PHẢI có đủ ít nhất 2 ý lý thuyết (hoặc quy trình nhiều bước rõ ràng), 2–4 công thức/phương pháp giải và 1 hình vẽ Vector SVG đúng toán học, đẹp, không bị cắt chữ.`;
+
+        if (!silentMode) {
+            updateLectureCouncilProgress(22, `⏳ Vòng 1/2: Hội đồng AI đang rà soát & bổ sung ${ch.title}...`, "Đang đối chiếu SGK GDPT 2018 – KNTT và dựng hình vẽ Vector SVG.");
+        }
+
+        try {
+            const rawRes = await callGeminiJsonObject(promptRound1, apiKey);
+            let sanitized = sanitizeLectureObjectPostAi(rawRes, g, ch);
+            if (!sanitized || sanitized.lesson_details.length === 0) {
+                throw new Error("Dữ liệu AI trả về chưa đủ cấu trúc bài học.");
+            }
+
+            // Vòng 2: Tự phản biện & kiểm định lại ngay trên kết quả vừa sinh
+            if (!silentMode) {
+                updateLectureCouncilProgress(72, `🔍 Vòng 2/2: Hội đồng phản biện đang kiểm định chất lượng ${ch.title}...`, "Kiểm tra đủ bài, đủ dạng hàm, sạch lỗi MathType và SVG hợp lệ.");
+            }
+            window.LECTURE_CHAPTER_STORE[ch.id] = sanitized;
+            const postAudit = auditSingleLectureChapter(g, ch);
+
+            // Nếu Vòng 2 vẫn thấy còn sót bài thiếu SVG hoặc lỗi nghiêm trọng -> tự gọi vá nhanh 1 nhịp nữa
+            if (postAudit.missingLessons.length > 0 || postAudit.weakLessons.some(w => w.reasons.some(r => r.includes("SVG") || r.includes("bắt buộc")))) {
+                if (!silentMode) {
+                    updateLectureCouncilProgress(84, `🛠️ Hội đồng Vòng 2 đang tự vá ${postAudit.issues.length} điểm còn sót ở ${ch.title}...`, postAudit.issues[0] || "");
+                }
+                const fixPrompt = `${promptRound1}\n\nPHẢN BIỆN VÒNG 2 PHÁT HIỆN BẢN NHÁP VỪA RỒI VẪN CÒN THIẾU:\n${postAudit.issues.join("\n")}\nHãy khắc phục TRIỆT ĐỂ toàn bộ các lỗi trên và xuất lại JSON hoàn chỉnh 100%!`;
+                try {
+                    const rawRes2 = await callGeminiJsonObject(fixPrompt, apiKey);
+                    const sanitized2 = sanitizeLectureObjectPostAi(rawRes2, g, ch);
+                    if (sanitized2 && sanitized2.lesson_details.length >= sanitized.lesson_details.length) {
+                        sanitized = sanitized2;
+                    }
+                } catch (_) {}
+            }
+
+            window.LECTURE_CHAPTER_STORE[ch.id] = sanitized;
+            window._dirtyLectureChapterIds.add(ch.id);
+            try { localStorage.setItem('CUSTOM_LECTURE_' + ch.id, JSON.stringify(sanitized)); } catch (e) {}
+
+            if (!silentMode) {
+                updateLectureCouncilProgress(100, `✅ Đã hoàn tất phản biện & bổ sung ${ch.title}!`, "Thầy có thể xem trực tiếp ngay trên web hoặc bấm '🚀 3. Đẩy thẳng lên GitHub' để phát hành cho mọi học sinh.");
+                await runLectureDeepCouncilAudit(g);
+                renderLecturesTreePanel(true);
+            }
+            return true;
+        } catch (err) {
+            if (!silentMode) {
+                updateLectureCouncilProgress(100, `❌ Lỗi Hội đồng AI (${ch.title}): ${err.message}`, "Thầy kiểm tra lại Gemini API Key hoặc thử bấm lại sau vài giây.");
+            }
+            return false;
+        }
+    }
+
+    async function aiCouncilSupplementAllMissingInGrade(grade) {
+        const g = String(grade || selectedFolderGrade || "12");
+        const apiKey = getActiveGeminiKeyForLectureCouncil();
+        if (!apiKey) {
+            toggleCollapsibleSection('lec-council-keys-box', 'lec-council-keys-chev', true);
+            alert("Thầy vui lòng nhập Gemini API Key vào ô ⚙️ Key AI / GitHub trước khi chạy Hội đồng AI bổ sung đồng loạt!");
+            return;
+        }
+        const audits = await runLectureDeepCouncilAudit(g);
+        const targets = audits.filter(a => a.status !== "ok");
+        if (targets.length === 0) {
+            alert(`Toàn bộ các chương của Toán ${g} đều đã đạt chuẩn 100%, không còn nội dung thiếu!`);
+            return;
+        }
+
+        const btnAll = document.getElementById('btn-lec-council-fix-all');
+        if (btnAll) btnAll.disabled = true;
+        let successCnt = 0;
+
+        try {
+            for (let i = 0; i < targets.length; i++) {
+                const item = targets[i];
+                const basePct = Math.round((i / targets.length) * 100);
+                updateLectureCouncilProgress(
+                    Math.max(8, basePct),
+                    `🛡️ Hội đồng AI đang bổ sung (${i + 1}/${targets.length}): ${item.ch.title}...`,
+                    `Xử lý ${item.issues.length} điểm còn thiếu (2 vòng phản biện độc lập).`
+                );
+                const ok = await aiCouncilSupplementChapter(g, item.ch.id, true);
+                if (ok) successCnt++;
+                await runLectureDeepCouncilAudit(g);
+            }
+            updateLectureCouncilProgress(
+                100,
+                `✅ Hoàn tất bổ sung ${successCnt}/${targets.length} chương còn thiếu của Toán ${g}!`,
+                "Bấm ngay nút '🚀 3. Đẩy thẳng lên GitHub' để lưu vĩnh viễn đồng loạt lên web (không cần úp thủ công từng file)."
+            );
+            renderLecturesTreePanel(true);
+        } finally {
+            if (btnAll) btnAll.disabled = false;
+        }
+    }
+
+    async function pushSingleLectureChapterToGitHub(grade, chId, silentMode) {
+        const g = String(grade || selectedFolderGrade || "12");
+        const chData = (window.LECTURE_CHAPTER_STORE || {})[chId];
+        if (!chData) {
+            if (!silentMode) alert("Chương này chưa có dữ liệu để đẩy lên GitHub.");
+            return false;
+        }
+        const cfgSaved = (() => { try { return JSON.parse(localStorage.getItem('GH_SYNC_CFG') || '{}'); } catch (e) { return {}; } })();
+        const repo = (document.getElementById('lec-council-gh-repo')?.value || cfgSaved.repo || "TinhHoa2026/on-tap-toan-an-phu").trim();
+        const token = (document.getElementById('lec-council-gh-token')?.value || cfgSaved.token || "").trim();
+        if (!token) {
+            toggleCollapsibleSection('lec-council-keys-box', 'lec-council-keys-chev', true);
+            if (!silentMode) alert("Để đẩy thẳng bài giảng lên GitHub 1 chạm mà không cần úp thủ công từng chương, thầy dán GitHub Token vào ô ⚙️ Key AI / GitHub ngay phía trên (hoặc dùng nút ⬇️ Tải .json).");
+            return false;
+        }
+
+        const filePath = getLectureGithubTargetPath(g, chId);
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+        try {
+            let sha = undefined;
+            const getResp = await fetch(apiUrl, {
+                headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+            });
+            if (getResp.ok) {
+                const ex = await getResp.json();
+                sha = ex.sha;
+            }
+            const putResp = await fetch(apiUrl, {
+                method: "PUT",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: `Hoi dong phan bien cap nhat bai giang ${filePath} (${new Date().toLocaleString('vi-VN')})`,
+                    content: utf8ToBase64(JSON.stringify(chData, null, 2)),
+                    sha
+                })
+            });
+            if (!putResp.ok) {
+                const errTxt = await putResp.text();
+                throw new Error(`GitHub HTTP ${putResp.status}: ${errTxt.slice(0, 140)}`);
+            }
+            window._dirtyLectureChapterIds.delete(chId);
+            if (!silentMode) {
+                await runLectureDeepCouncilAudit(g);
+                renderLecturesTreePanel(true);
+                alert(`✅ Đã đẩy thẳng ${filePath} lên GitHub (${repo}) thành công!\nSau ~30–45 giây, mọi học sinh mở web sẽ thấy ngay bài giảng mới.`);
+            }
+            return true;
+        } catch (err) {
+            if (!silentMode) alert(`❌ Lỗi đẩy ${filePath} lên GitHub: ${err.message}`);
+            return false;
+        }
+    }
+
+    async function pushUpdatedLecturesToGitHub(grade) {
+        const g = String(grade || selectedFolderGrade || "12");
+        const cfgSaved = (() => { try { return JSON.parse(localStorage.getItem('GH_SYNC_CFG') || '{}'); } catch (e) { return {}; } })();
+        const token = (document.getElementById('lec-council-gh-token')?.value || cfgSaved.token || "").trim();
+        if (!token) {
+            toggleCollapsibleSection('lec-council-keys-box', 'lec-council-keys-chev', true);
+            alert("Thầy dán GitHub Token vào ô ⚙️ Key AI / GitHub rồi bấm Lưu để đẩy đồng loạt toàn bộ bài giảng lên GitHub chỉ bằng 1 chạm!");
+            return;
+        }
+        saveLectureCouncilCredentials();
+
+        const chapters = CURRICULUM_TREE[g]?.chapters || [];
+        const dirtyList = chapters.filter(ch => window._dirtyLectureChapterIds && window._dirtyLectureChapterIds.has(ch.id) && window.LECTURE_CHAPTER_STORE[ch.id]);
+        const targetList = dirtyList.length > 0 ? dirtyList : chapters.filter(ch => Boolean(window.LECTURE_CHAPTER_STORE[ch.id]));
+        if (targetList.length === 0) {
+            alert(`Chưa có dữ liệu bài giảng nào của Toán ${g} để đẩy lên GitHub.`);
+            return;
+        }
+
+        const btnPush = document.getElementById('btn-lec-gh-push-all');
+        if (btnPush) btnPush.disabled = true;
+        let okCnt = 0;
+        try {
+            for (let i = 0; i < targetList.length; i++) {
+                const ch = targetList[i];
+                updateLectureCouncilProgress(
+                    Math.round(((i + 0.3) / targetList.length) * 100),
+                    `🚀 Đang đẩy (${i + 1}/${targetList.length}): ${getLectureGithubTargetPath(g, ch.id)} lên GitHub...`,
+                    "Đang đồng bộ trực tiếp vào thư mục data/lectures/..."
+                );
+                const ok = await pushSingleLectureChapterToGitHub(g, ch.id, true);
+                if (ok) okCnt++;
+            }
+            updateLectureCouncilProgress(
+                100,
+                `✅ Đã đẩy thành công ${okCnt}/${targetList.length} chương Toán ${g} lên GitHub!`,
+                "Chờ ~45 giây để GitHub Pages cập nhật — mọi máy tính & điện thoại học sinh sẽ tự động hiển thị đủ 100%."
+            );
+            await runLectureDeepCouncilAudit(g);
+            renderLecturesTreePanel(true);
+        } finally {
+            if (btnPush) btnPush.disabled = false;
+        }
+    }
+
+    function downloadSingleLectureJson(grade, chId) {
+        const g = String(grade || selectedFolderGrade || "12");
+        const data = (window.LECTURE_CHAPTER_STORE || {})[chId];
+        if (!data) { alert("Chương này chưa có dữ liệu."); return; }
+        const fname = getLectureGithubTargetPath(g, chId).split("/").pop();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function normalizeGoogleDriveRawUrl(url) {
@@ -12040,7 +12955,7 @@ function doPost(e) {
         return u;
     }
 
-    function applyParsedLecturePayload(payload, sourceName) {
+    function applyParsedLecturePayload(payload, sourceName, skipRender) {
         if (!payload) return false;
         let dataObj = payload;
         if (typeof payload === 'string') {
@@ -12065,8 +12980,9 @@ function doPost(e) {
             const targetChId = resolveChapterIdFromLecturePayload(dataObj, selectedFolderGrade)
                 || (CURRICULUM_TREE[selectedFolderGrade]?.chapters?.[0]?.id || "T12_C1");
             window.LECTURE_CHAPTER_STORE[targetChId] = dataObj;
+            window._dirtyLectureChapterIds.add(targetChId);
             try { localStorage.setItem('CUSTOM_LECTURE_' + targetChId, JSON.stringify(dataObj)); } catch (e) {}
-            renderLecturesTreePanel(true);
+            if (!skipRender) renderLecturesTreePanel(true);
             return true;
         }
         return false;
@@ -12075,27 +12991,38 @@ function doPost(e) {
     async function applyLectureUpdateFromFile() {
         const inp = document.getElementById('lec-source-file-input');
         const st = document.getElementById('lec-updater-status');
-        const file = inp && inp.files && inp.files[0];
-        if (!file) {
-            alert("Thầy vui lòng chọn file (.json, .docx hoặc .txt) trước khi bấm nạp.");
+        const files = inp && inp.files ? Array.from(inp.files) : [];
+        if (files.length === 0) {
+            alert("Thầy vui lòng chọn 1 hoặc nhiều file (.json, .docx hoặc .txt) trước khi bấm nạp.");
             return;
         }
-        if (st) st.innerText = "⏳ Đang đọc và chuẩn hóa nội dung từ file " + file.name + "...";
-        try {
-            let rawText = "";
-            if (/\.docx$/i.test(file.name) && window.mammoth) {
-                const buf = await file.arrayBuffer();
-                const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
-                rawText = res.value || "";
-            } else {
-                rawText = await file.text();
+        if (st) st.innerText = `⏳ Đang đọc và chuẩn hóa đồng loạt ${files.length} file...`;
+        let okCount = 0;
+        const errNames = [];
+        for (const file of files) {
+            try {
+                let rawText = "";
+                if (/\.docx$/i.test(file.name) && window.mammoth) {
+                    const buf = await file.arrayBuffer();
+                    const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+                    rawText = res.value || "";
+                } else {
+                    rawText = await file.text();
+                }
+                if (applyParsedLecturePayload(rawText, file.name, true)) okCount++;
+                else errNames.push(file.name);
+            } catch (err) {
+                errNames.push(`${file.name} (${err.message})`);
             }
-            const ok = applyParsedLecturePayload(rawText, file.name);
-            if (ok && st) {
-                st.innerText = "✅ Đã cập nhật thành công nội dung bài giảng từ file: " + file.name;
-            }
-        } catch (err) {
-            if (st) st.innerText = "❌ Lỗi đọc file: " + err.message;
+        }
+        window._lectureUpdaterOpen = true;
+        await runLectureDeepCouncilAudit(selectedFolderGrade);
+        renderLecturesTreePanel(true);
+        const st2 = document.getElementById('lec-updater-status');
+        if (st2) {
+            st2.innerText = errNames.length === 0
+                ? `✅ Đã nạp thành công ${okCount}/${files.length} file bài giảng và cập nhật báo cáo phản biện!`
+                : `⚠️ Nạp thành công ${okCount}/${files.length} file. Lỗi: ${errNames.join(", ")}`;
         }
     }
 
@@ -12116,9 +13043,13 @@ function doPost(e) {
             if (/<!DOCTYPE html>/i.test(txt) && /accounts\.google\.com|ServiceLogin/i.test(txt)) {
                 throw new Error("Link Google Drive đang giới hạn quyền hoặc là file PDF lớn; thầy vui lòng tải file JSON/DOCX hoặc dùng nút Nạp file bên cạnh.");
             }
-            const ok = applyParsedLecturePayload(txt, rawUrl);
-            if (ok && st) {
-                st.innerText = "✅ Đã cập nhật thành công bài giảng từ link nguồn!";
+            const ok = applyParsedLecturePayload(txt, rawUrl, true);
+            if (ok) {
+                window._lectureUpdaterOpen = true;
+                await runLectureDeepCouncilAudit(selectedFolderGrade);
+                renderLecturesTreePanel(true);
+                const st2 = document.getElementById('lec-updater-status');
+                if (st2) st2.innerText = "✅ Đã cập nhật thành công bài giảng từ link nguồn và chạy kiểm định lại!";
             }
         } catch (err) {
             if (st) st.innerText = "⚠️ Không tải trực tiếp được qua trình duyệt (CORS/Drive): " + err.message;
