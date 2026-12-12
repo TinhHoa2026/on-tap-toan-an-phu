@@ -1,5 +1,5 @@
 // =============================================================================
-// ĐỘNG CƠ DỰNG HÌNH VECTOR SVG TOÁN HỌC XÁC ĐỊNH v3.0 (CHUẨN SGK GDPT 2018 – KNTT)
+// ĐỘNG CƠ DỰNG HÌNH VECTOR SVG TOÁN HỌC XÁC ĐỊNH v6.0 – TRỌN BỘ 3 KHỐI TOÁN 10, 11, 12 (SGK GDPT 2018 – KNTT)
 // Trường THPT An Phú – Tổ Toán | Không dùng <marker> gây lỗi ẩn trong Accordion,
 // mọi mũi tên & vectơ tính hình học trực tiếp + công thức trọng tâm MathType tô đậm!
 // =============================================================================
@@ -2390,6 +2390,1201 @@
                 { label: "Định nghĩa thống nhất Conic:", formula: "$\\frac{MF}{d(M, \\Delta)} = e$<br>$e < 1$: Elip; $e = 1$: Parabol; $e > 1$: Hypebol", tone: "blue" }
             ], 740);
         }
+
+        ,
+        // =========================================================================
+        // BỘ 43 HÌNH MINH HỌA TOÁN 11 v6.0 (CHƯƠNG 1 → CHƯƠNG 9 & CHUYÊN ĐỀ – KNTT)
+        // Đồng bộ 100% với t11_bai_giang.json | Chuẩn MathType & Hình học không gian
+        // =========================================================================
+        T11_C1_B1: function () {
+            const cx = 185, cy = 120, R = 74;
+            const ang = (50 * Math.PI) / 180;
+            const mx = cx + R * Math.cos(ang), my = cy - R * Math.sin(ang);
+            const svg = svgWrap(740, 224,
+                panelBox(6, 6, 354, 212, "1. Đường tròn lượng giác (R = 1) & Điểm M(cosα; sinα)") +
+                arrowLine(70, cy, 306, cy, "#0f172a", 1.4, null, false, 8) +
+                arrowLine(cx, 206, cx, 32, "#0f172a", 1.4, null, false, 8) +
+                `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#eff6ff" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2.1"/>` +
+                `<line x1="${cx}" y1="${cy}" x2="${r2(mx)}" y2="${r2(my)}" stroke="#dc2626" stroke-width="2.1"/>` +
+                `<line x1="${r2(mx)}" y1="${r2(my)}" x2="${r2(mx)}" y2="${cy}" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+                `<line x1="${r2(mx)}" y1="${r2(my)}" x2="${cx}" y2="${r2(my)}" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+                `<path d="M ${cx + 24} ${cy} A 24 24 0 0 0 ${r2(cx + 24 * Math.cos(ang))} ${r2(cy - 24 * Math.sin(ang))}" fill="none" stroke="#dc2626" stroke-width="1.7"/>` +
+                dot(cx + R, cy, "#1e3a8a", 3.6) + dot(mx, my, "#dc2626", 4.2) +
+                txt(cx - 10, cy + 14, "O", { size: 12.5, italic: true }) +
+                txt(cx + R + 10, cy + 14, "A(1;0)", { size: 11.5, italic: true, fill: "#1e3a8a" }) +
+                txt(mx + 8, my - 6, "M(cosα; sinα)", { size: 12, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(cx + 30, cy - 10, "α", { size: 13, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(r2(mx), cy + 15, "cosα", { size: 11.5, italic: true, fill: "#059669", anchor: "middle" }) +
+                txt(cx - 6, r2(my) + 4, "sinα", { size: 11.5, italic: true, fill: "#7c3aed", anchor: "end" }) +
+                txt(302, cy + 14, "x", { size: 13, italic: true }) +
+                txt(cx + 10, 38, "y", { size: 13, italic: true }) +
+
+                panelBox(372, 6, 362, 212, "2. Bảng dấu 4 góc phần tư & Góc đặc biệt") +
+                `<rect x="394" y="40" width="154" height="58" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>` +
+                txt(471, 61, "Phần tư II (90°..180°)", { size: 11.5, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(471, 82, "Chỉ sinα &gt; 0", { size: 12, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                `<rect x="556" y="40" width="158" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>` +
+                txt(635, 61, "Phần tư I (0°..90°)", { size: 11.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(635, 82, "Tất cả đều dương (+)", { size: 12, bold: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
+                `<rect x="394" y="106" width="154" height="58" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>` +
+                txt(471, 127, "Phần tư III (180°..270°)", { size: 11.5, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(471, 148, "Chỉ tanα, cotα &gt; 0", { size: 12, bold: true, fill: "#d97706", anchor: "middle", noHalo: true }) +
+                `<rect x="556" y="106" width="158" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>` +
+                txt(635, 127, "Phần tư IV (270°..360°)", { size: 11.5, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(635, 148, "Chỉ cosα &gt; 0", { size: 12, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                txt(553, 188, "Mẹo nhớ: Cos đối – Sin bù – Phụ chéo – Hơn kém π tan, cot", { size: 11.8, bold: true, fill: "#1e3a8a", anchor: "middle" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Đổi đơn vị & Độ dài cung:", formula: "$180^\\circ = \\pi\\text{ rad}$  |  $l = R\\alpha$", tone: "blue" },
+                { label: "Hệ thức cơ bản:", formula: "$\\sin^2\\alpha + \\cos^2\\alpha = 1$<br>$1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C1_B2: function () {
+            const svg = svgWrap(740, 206,
+                panelBox(6, 6, 728, 194, "Sơ đồ liên kết 4 nhóm Công thức Lượng giác cốt lõi") +
+                `<rect x="24" y="42" width="206" height="142" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                txt(127, 64, "1. Công thức CỘNG (Gốc)", { size: 12.2, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(127, 88, "cos(a±b) = cos a cos b ∓ sin a sin b", { size: 11.2, italic: true, anchor: "middle", noHalo: true }) +
+                txt(127, 112, "sin(a±b) = sin a cos b ± cos a sin b", { size: 11.2, italic: true, anchor: "middle", noHalo: true }) +
+                txt(127, 142, "tan(a±b) =", { size: 11.2, italic: true, anchor: "end", noHalo: true }) +
+                svgFrac(172, 142, "tan a ± tan b", "1 ∓ tan a tan b", { size: 10.6, bold: true, fill: "#1d4ed8", barWidth: 74, noHalo: true }) +
+
+                arrowLine(232, 82, 266, 82, "#059669", 2.0) +
+                `<rect x="268" y="42" width="206" height="68" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+                txt(371, 62, "2. Nhân đôi (cho a = b)", { size: 12, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(371, 82, "sin 2a = 2 sin a cos a", { size: 11.5, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                txt(371, 100, "cos 2a = 2cos²a − 1 = 1 − 2sin²a", { size: 11.2, italic: true, anchor: "middle", noHalo: true }) +
+
+                arrowLine(371, 112, 371, 126, "#d97706", 1.8) +
+                `<rect x="268" y="128" width="206" height="56" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>` +
+                txt(371, 147, "3. Công thức HẠ BẬC", { size: 11.8, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(312, 169, "cos²a =", { size: 11, italic: true, anchor: "end", noHalo: true }) +
+                svgFrac(344, 169, "1+cos 2a", "2", { size: 10.4, bold: true, fill: "#b45309", barWidth: 44, noHalo: true }) +
+                txt(406, 169, "sin²a =", { size: 11, italic: true, anchor: "end", noHalo: true }) +
+                svgFrac(438, 169, "1−cos 2a", "2", { size: 10.4, bold: true, fill: "#b45309", barWidth: 44, noHalo: true }) +
+
+                arrowLine(476, 112, 504, 112, "#dc2626", 2.0) +
+                `<rect x="506" y="42" width="210" height="142" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
+                txt(611, 64, "4. Biến đổi Tích ↔ Tổng", { size: 12.2, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(611, 90, "cos+cos = 2 cos cos", { size: 11.5, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                txt(611, 112, "cos−cos = −2 sin sin", { size: 11.5, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                txt(611, 134, "sin+sin = 2 sin cos", { size: 11.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(611, 156, "sin−sin = 2 cos sin", { size: 11.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(611, 175, "(góc nửa tổng & nửa hiệu)", { size: 10.5, italic: true, fill: "#475569", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Nhân đôi & Hạ bậc:", formula: "$\\sin 2a = 2\\sin a\\cos a$<br>$\\cos^2 a = \\frac{1+\\cos 2a}{2}$; $\\sin^2 a = \\frac{1-\\cos 2a}{2}$", tone: "green" },
+                { label: "Tổng thành tích:", formula: "$\\cos u + \\cos v = 2\\cos\\frac{u+v}{2}\\cos\\frac{u-v}{2}$<br>$\\sin u \\pm \\sin v = 2\\sin\\frac{u\\pm v}{2}\\cos\\frac{u\\mp v}{2}$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C1_B3: function () {
+            const b1 = makeCoordBox(26, 40, 314, 166, -3.5, 6.6, -1.45, 1.45);
+            const b2 = makeCoordBox(392, 40, 318, 166, -3.5, 3.5, -2.8, 2.8);
+            const pi = Math.PI;
+            const svg = svgWrap(734, 224,
+                panelBox(6, 6, 354, 212, "1. Đồ thị y = sin x (lẻ) & y = cos x (chẵn), T = 2π") +
+                b1.axesSvg +
+                `<line x1="${r2(b1.bx)}" y1="${r2(b1.toY(1))}" x2="${r2(b1.bx + b1.bw)}" y2="${r2(b1.toY(1))}" stroke="#94a3b8" stroke-dasharray="3,3"/>` +
+                `<line x1="${r2(b1.bx)}" y1="${r2(b1.toY(-1))}" x2="${r2(b1.bx + b1.bw)}" y2="${r2(b1.toY(-1))}" stroke="#94a3b8" stroke-dasharray="3,3"/>` +
+                plotFnPath((x) => Math.sin(x), -3.3, 6.4, 120, b1, "#1d4ed8", 2.4) +
+                plotFnPath((x) => Math.cos(x), -3.3, 6.4, 120, b1, "#dc2626", 2.0, "5,3") +
+                txt(b1.toX(pi), b1.oy + 15, "π", { size: 12, italic: true, anchor: "middle" }) +
+                txt(b1.toX(2 * pi), b1.oy + 15, "2π", { size: 12, italic: true, anchor: "middle" }) +
+                txt(b1.ox - 8, b1.toY(1) + 4, "1", { size: 11.5, anchor: "end" }) +
+                txt(b1.ox - 8, b1.toY(-1) + 4, "−1", { size: 11.5, anchor: "end" }) +
+                txt(b1.toX(1.7), b1.toY(1.22), "y = sin x", { size: 12, italic: true, bold: true, fill: "#1d4ed8" }) +
+                txt(b1.toX(4.4), b1.toY(-1.26), "y = cos x", { size: 12, italic: true, bold: true, fill: "#dc2626" }) +
+
+                panelBox(372, 6, 356, 212, "2. Đồ thị y = tan x (lẻ, T = π, TCĐ x = π/2 + kπ)") +
+                b2.axesSvg +
+                `<line x1="${r2(b2.toX(-pi / 2))}" y1="${r2(b2.by)}" x2="${r2(b2.toX(-pi / 2))}" y2="${r2(b2.by + b2.bh)}" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>` +
+                `<line x1="${r2(b2.toX(pi / 2))}" y1="${r2(b2.by)}" x2="${r2(b2.toX(pi / 2))}" y2="${r2(b2.by + b2.bh)}" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>` +
+                plotFnPath((x) => Math.tan(x), -pi / 2 + 0.22, pi / 2 - 0.22, 60, b2, "#059669", 2.4) +
+                plotFnPath((x) => Math.tan(x), -3.3, -pi / 2 - 0.22, 40, b2, "#059669", 2.2) +
+                plotFnPath((x) => Math.tan(x), pi / 2 + 0.22, 3.3, 40, b2, "#059669", 2.2) +
+                txt(b2.toX(pi / 2) + 6, b2.oy + 15, "π/2", { size: 11.5, italic: true, fill: "#dc2626" }) +
+                txt(b2.toX(-pi / 2) - 6, b2.oy + 15, "−π/2", { size: 11.5, italic: true, fill: "#dc2626", anchor: "end" }) +
+                txt(b2.toX(2.4), b2.toY(1.9), "y = tan x", { size: 12.5, italic: true, bold: true, fill: "#059669" }),
+                b1.clipDef + b2.clipDef
+            );
+            return figureWithFormulas(svg, [
+                { label: "Hàm sin x, cos x:", formula: "TXĐ $\\mathbb{R}$, TGT $[-1; 1]$, chu kì $T = 2\\pi$<br>$y = \\sin(ax+b)$ có $T = \\frac{2\\pi}{|a|}$", tone: "blue" },
+                { label: "Hàm tan x, cot x:", formula: "TGT $\\mathbb{R}$, hàm lẻ, chu kì $T = \\pi$<br>$\\tan x: x \\ne \\frac{\\pi}{2}+k\\pi$ | $\\cot x: x \\ne k\\pi$", tone: "green" }
+            ], 734);
+        },
+
+        T11_C1_B4: function () {
+            const c1x = 182, c1y = 118, R = 68;
+            const a1 = (38 * Math.PI) / 180;
+            const c2x = 552, c2y = 118;
+            const a2 = (48 * Math.PI) / 180;
+            const svg = svgWrap(740, 214,
+                panelBox(6, 6, 354, 202, "1. Nghiệm sin x = m (đối xứng qua trục Oy)") +
+                arrowLine(82, c1y, 286, c1y, "#0f172a", 1.3, null, false, 7.5) +
+                arrowLine(c1x, 198, c1x, 34, "#0f172a", 1.3, null, false, 7.5) +
+                `<circle cx="${c1x}" cy="${c1y}" r="${R}" fill="#eff6ff" fill-opacity="0.35" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<line x1="${c1x - R - 12}" y1="${r2(c1y - R * Math.sin(a1))}" x2="${c1x + R + 12}" y2="${r2(c1y - R * Math.sin(a1))}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>` +
+                `<line x1="${c1x}" y1="${c1y}" x2="${r2(c1x + R * Math.cos(a1))}" y2="${r2(c1y - R * Math.sin(a1))}" stroke="#059669" stroke-width="1.8"/>` +
+                `<line x1="${c1x}" y1="${c1y}" x2="${r2(c1x - R * Math.cos(a1))}" y2="${r2(c1y - R * Math.sin(a1))}" stroke="#059669" stroke-width="1.8"/>` +
+                dot(c1x + R * Math.cos(a1), c1y - R * Math.sin(a1), "#dc2626", 4.2) +
+                dot(c1x - R * Math.cos(a1), c1y - R * Math.sin(a1), "#dc2626", 4.2) +
+                txt(c1x + R * Math.cos(a1) + 10, c1y - R * Math.sin(a1) - 6, "α", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(c1x - R * Math.cos(a1) - 10, c1y - R * Math.sin(a1) - 6, "π − α", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "end" }) +
+                txt(c1x + 8, r2(c1y - R * Math.sin(a1)) - 5, "m", { size: 12.5, italic: true, bold: true, fill: "#1e3a8a" }) +
+
+                panelBox(372, 6, 362, 202, "2. Nghiệm cos x = m (đối xứng qua trục Ox)") +
+                arrowLine(452, c2y, 656, c2y, "#0f172a", 1.3, null, false, 7.5) +
+                arrowLine(c2x, 198, c2x, 34, "#0f172a", 1.3, null, false, 7.5) +
+                `<circle cx="${c2x}" cy="${c2y}" r="${R}" fill="#ecfdf5" fill-opacity="0.35" stroke="#059669" stroke-width="2"/>` +
+                `<line x1="${r2(c2x + R * Math.cos(a2))}" y1="${c2y - R - 10}" x2="${r2(c2x + R * Math.cos(a2))}" y2="${c2y + R + 10}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>` +
+                `<line x1="${c2x}" y1="${c2y}" x2="${r2(c2x + R * Math.cos(a2))}" y2="${r2(c2y - R * Math.sin(a2))}" stroke="#1d4ed8" stroke-width="1.8"/>` +
+                `<line x1="${c2x}" y1="${c2y}" x2="${r2(c2x + R * Math.cos(a2))}" y2="${r2(c2y + R * Math.sin(a2))}" stroke="#1d4ed8" stroke-width="1.8"/>` +
+                dot(c2x + R * Math.cos(a2), c2y - R * Math.sin(a2), "#dc2626", 4.2) +
+                dot(c2x + R * Math.cos(a2), c2y + R * Math.sin(a2), "#dc2626", 4.2) +
+                txt(c2x + R * Math.cos(a2) + 10, c2y - R * Math.sin(a2) - 4, "+α", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(c2x + R * Math.cos(a2) + 10, c2y + R * Math.sin(a2) + 14, "−α", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(r2(c2x + R * Math.cos(a2)) + 6, c2y + 14, "m", { size: 12.5, italic: true, bold: true, fill: "#1e3a8a" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Phương trình sin & cos:", formula: "$\\sin x = \\sin\\alpha \\Leftrightarrow x = \\alpha + k2\\pi$ hoặc $x = \\pi - \\alpha + k2\\pi$<br>$\\cos x = \\cos\\alpha \\Leftrightarrow x = \\pm\\alpha + k2\\pi$", tone: "red" },
+                { label: "Phương trình tan & cot:", formula: "$\\tan x = \\tan\\alpha \\Leftrightarrow x = \\alpha + k\\pi$<br>$\\cot x = \\cot\\alpha \\Leftrightarrow x = \\alpha + k\\pi$ ($k \\in \\mathbb{Z}$)", tone: "green" }
+            ], 740);
+        },
+
+        T11_C1_BT: function () {
+            const svg = svgWrap(740, 186,
+                panelBox(6, 6, 728, 174, "Chiến lược 4 bước giải nhanh Phương trình lượng giác & Tìm nghiệm trên [a; b]") +
+                `<rect x="24" y="48" width="154" height="86" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                txt(101, 72, "Bước 1: Đặt ĐKXĐ", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(101, 94, "Mẫu ≠ 0, tan/cot", { size: 11.4, anchor: "middle", noHalo: true }) +
+                txt(101, 114, "và đồng nhất đơn vị", { size: 11.2, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                arrowLine(178, 91, 206, 91, "#1d4ed8", 2.0) +
+                `<rect x="206" y="48" width="154" height="86" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+                txt(283, 72, "Bước 2: Đưa về cơ bản", { size: 12, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(283, 94, "Dùng cộng / nhân đôi", { size: 11.4, anchor: "middle", noHalo: true }) +
+                txt(283, 114, "hoặc đặt ẩn phụ t", { size: 11.4, anchor: "middle", noHalo: true }) +
+                arrowLine(360, 91, 388, 91, "#059669", 2.0) +
+                `<rect x="388" y="48" width="154" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>` +
+                txt(465, 72, "Bước 3: Viết họ nghiệm", { size: 12, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(465, 94, "Ghi rõ k ∈ ℤ", { size: 11.5, bold: true, anchor: "middle", noHalo: true }) +
+                txt(465, 114, "Không lẫn độ & rad", { size: 11.2, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                arrowLine(542, 91, 570, 91, "#d97706", 2.0) +
+                `<rect x="570" y="48" width="146" height="86" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
+                txt(643, 72, "Bước 4: Lọc nghiệm", { size: 12, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(643, 94, "Giải a ≤ x(k) ≤ b", { size: 11.5, italic: true, anchor: "middle", noHalo: true }) +
+                txt(643, 114, "đếm các giá trị k ∈ ℤ", { size: 11.4, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Các góc đặc biệt hay gặp:", formula: "$\\sin u = 0 \\Leftrightarrow u = k\\pi$; $\\cos u = 0 \\Leftrightarrow u = \\frac{\\pi}{2}+k\\pi$<br>$\\cos u = 1 \\Leftrightarrow u = k2\\pi$; $\\cos u = -1 \\Leftrightarrow u = \\pi + k2\\pi$", tone: "blue" }
+            ], 740);
+        },
+
+        T11_C2_B5: function () {
+            const b1 = makeCoordBox(28, 42, 308, 158, 0.3, 6.4, 0, 3.6, { xLabel: "n", yLabel: "uₙ", hideOrigin: true });
+            const b2 = makeCoordBox(394, 42, 314, 158, 0.3, 6.4, 0, 3.6, { xLabel: "n", yLabel: "uₙ", hideOrigin: true });
+            let pts1 = "", pts2 = "";
+            for (let n = 1; n <= 6; n++) {
+                const y1 = (3.0 * n) / (n + 1.2);
+                const y2 = 0.55 + 2.6 / n;
+                pts1 += dot(b1.toX(n), b1.toY(y1), "#059669", 4.2) + txt(b1.toX(n), b1.oy + 14, String(n), { size: 11, anchor: "middle" });
+                pts2 += dot(b2.toX(n), b2.toY(y2), "#dc2626", 4.2) + txt(b2.toX(n), b2.oy + 14, String(n), { size: 11, anchor: "middle" });
+            }
+            const svg = svgWrap(734, 218,
+                panelBox(6, 6, 354, 206, "1. Dãy tăng & bị chặn trên bởi M (uₙ₊₁ &gt; uₙ)") +
+                b1.axesSvg +
+                `<line x1="${r2(b1.bx)}" y1="${r2(b1.toY(3.0))}" x2="${r2(b1.bx + b1.bw)}" y2="${r2(b1.toY(3.0))}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>` +
+                pts1 +
+                txt(b1.bx + b1.bw - 6, b1.toY(3.0) - 6, "Chặn trên y = M", { size: 11.5, bold: true, fill: "#dc2626", anchor: "end" }) +
+
+                panelBox(372, 6, 356, 206, "2. Dãy giảm & bị chặn dưới bởi m (uₙ₊₁ &lt; uₙ)") +
+                b2.axesSvg +
+                `<line x1="${r2(b2.bx)}" y1="${r2(b2.toY(0.55))}" x2="${r2(b2.bx + b2.bw)}" y2="${r2(b2.toY(0.55))}" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,3"/>` +
+                pts2 +
+                txt(b2.bx + b2.bw - 6, b2.toY(0.55) - 6, "Chặn dưới y = m", { size: 11.5, bold: true, fill: "#1d4ed8", anchor: "end" }),
+                b1.clipDef + b2.clipDef
+            );
+            return figureWithFormulas(svg, [
+                { label: "Xét tính tăng, giảm:", formula: "Xét hiệu $H = u_{n+1} - u_n$ ($>0$ tăng, $<0$ giảm)<br>Hoặc thương $\\frac{u_{n+1}}{u_n}$ (khi $u_n > 0$)", tone: "green" },
+                { label: "Dãy bị chặn:", formula: "$m \\le u_n \\le M, \\; \\forall n \\in \\mathbb{N}^*$", tone: "blue" }
+            ], 734);
+        },
+
+        T11_C2_B6: function () {
+            const xs = [66, 178, 290, 402, 514];
+            let stepsSvg = "";
+            for (let i = 0; i < xs.length; i++) {
+                stepsSvg += `<circle cx="${xs[i]}" cy="126" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>`;
+                stepsSvg += txt(xs[i], 131, `u${i < 4 ? "₁₂₃₄"[i] : "ₙ"}`, { size: 13.5, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true });
+                if (i < 3) {
+                    stepsSvg += `<path d="M ${xs[i] + 10} 106 Q ${(xs[i] + xs[i + 1]) / 2} 66 ${xs[i + 1] - 10} 106" fill="none" stroke="#dc2626" stroke-width="2"/>`;
+                    stepsSvg += arrowHead(xs[i + 1] - 16, 98, xs[i + 1] - 9, 107, "#dc2626", 8);
+                    stepsSvg += txt((xs[i] + xs[i + 1]) / 2, 74, "+d", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" });
+                } else if (i === 3) {
+                    stepsSvg += txt((xs[3] + xs[4]) / 2, 130, "…", { size: 18, bold: true, fill: "#475569", anchor: "middle" });
+                }
+            }
+            const svg = svgWrap(580, 194,
+                panelBox(6, 6, 568, 182, "Cấp số cộng (uₙ): Bước nhảy đều nhau bằng công sai d") +
+                stepsSvg +
+                txt(290, 170, "Tính chất trung bình cộng: 2uₖ = uₖ₋₁ + uₖ₊₁  •  Tổng đầu cuối: u₁ + uₙ = u₂ + uₙ₋₁", { size: 11.8, bold: true, fill: "#059669", anchor: "middle" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Số hạng tổng quát:", formula: "$u_n = u_1 + (n - 1)d$<br>$u_n = u_m + (n - m)d$", tone: "blue" },
+                { label: "Tổng n số hạng đầu:", formula: "$S_n = \\frac{n(u_1 + u_n)}{2} = \\frac{n[2u_1 + (n - 1)d]}{2}$", tone: "red" }
+            ], 620);
+        },
+
+        T11_C2_B7: function () {
+            const b1 = makeCoordBox(28, 42, 308, 158, 0.4, 5.6, 0, 18, { xLabel: "n", yLabel: "uₙ", hideOrigin: true });
+            const b2 = makeCoordBox(394, 42, 314, 158, 0.4, 5.6, 0, 18, { xLabel: "n", yLabel: "uₙ", hideOrigin: true });
+            let p1 = "", p2 = "";
+            for (let n = 1; n <= 5; n++) {
+                const y1 = Math.pow(2, n - 1);
+                const y2 = 16 * Math.pow(0.5, n - 1);
+                p1 += dot(b1.toX(n), b1.toY(y1), "#059669", 4.3) + txt(b1.toX(n), b1.toY(y1) - 8, String(y1), { size: 11, bold: true, fill: "#065f46", anchor: "middle" });
+                p2 += dot(b2.toX(n), b2.toY(y2), "#dc2626", 4.3) + txt(b2.toX(n), b2.toY(y2) - 8, String(y2), { size: 11, bold: true, fill: "#b91c1c", anchor: "middle" });
+            }
+            const svg = svgWrap(734, 218,
+                panelBox(6, 6, 354, 206, "1. CSN tăng nhanh (u₁ = 1, q = 2 &gt; 1)") +
+                b1.axesSvg + plotFnPath((x) => Math.pow(2, x - 1), 1, 5, 50, b1, "#10b981", 1.8, "4,3") + p1 +
+
+                panelBox(372, 6, 356, 206, "2. CSN giảm dần về 0 (u₁ = 16, q = 1/2)") +
+                b2.axesSvg + plotFnPath((x) => 16 * Math.pow(0.5, x - 1), 1, 5, 50, b2, "#ef4444", 1.8, "4,3") + p2,
+                b1.clipDef + b2.clipDef
+            );
+            return figureWithFormulas(svg, [
+                { label: "Số hạng tổng quát & Tính chất:", formula: "$u_n = u_1 \\cdot q^{n-1}$<br>$u_k^2 = u_{k-1} \\cdot u_{k+1}$", tone: "green" },
+                { label: "Tổng n số hạng đầu (q ≠ 1):", formula: "$S_n = u_1 \\cdot \\frac{1 - q^n}{1 - q}$", tone: "red" }
+            ], 734);
+        },
+
+        T11_C2_BT: function () {
+            const svg = svgWrap(680, 198,
+                panelBox(6, 6, 668, 186, "Bảng đối chiếu nhanh Cấp số cộng (CSC) & Cấp số nhân (CSN)") +
+                `<rect x="24" y="38" width="632" height="140" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>` +
+                `<rect x="24" y="38" width="632" height="32" fill="#eff6ff"/>` +
+                `<line x1="24" y1="70" x2="656" y2="70" stroke="#94a3b8"/>` +
+                `<line x1="24" y1="106" x2="656" y2="106" stroke="#94a3b8"/>` +
+                `<line x1="24" y1="142" x2="656" y2="142" stroke="#94a3b8"/>` +
+                `<line x1="176" y1="38" x2="176" y2="178" stroke="#94a3b8"/>` +
+                `<line x1="416" y1="38" x2="416" y2="178" stroke="#94a3b8"/>` +
+                txt(100, 58, "Yếu tố", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(296, 58, "Cấp số cộng (công sai d)", { size: 12.5, bold: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
+                txt(536, 58, "Cấp số nhân (công bội q)", { size: 12.5, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                txt(100, 92, "Truy hồi", { size: 12, bold: true, anchor: "middle", noHalo: true }) +
+                txt(296, 92, "uₙ₊₁ = uₙ + d  (cộng đều)", { size: 12.2, italic: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
+                txt(536, 92, "uₙ₊₁ = uₙ · q  (nhân tỉ lệ)", { size: 12.2, italic: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                txt(100, 128, "Số hạng uₙ", { size: 12, bold: true, anchor: "middle", noHalo: true }) +
+                txt(296, 128, "uₙ = u₁ + (n − 1)d", { size: 12.5, italic: true, bold: true, anchor: "middle", noHalo: true }) +
+                txt(536, 128, "uₙ = u₁ · qⁿ⁻¹", { size: 12.5, italic: true, bold: true, anchor: "middle", noHalo: true }) +
+                txt(100, 164, "3 số a, b, c", { size: 12, bold: true, anchor: "middle", noHalo: true }) +
+                txt(296, 164, "a + c = 2b", { size: 12.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                txt(536, 164, "a · c = b²", { size: 12.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Nhận diện toán thực tế:", formula: "Tăng thêm lượng cố định $\\Rightarrow$ CSC ($+d$)<br>Tăng $r\\%$ mỗi kì $\\Rightarrow$ CSN ($q = 1 + r$)", tone: "red" }
+            ], 680);
+        },
+
+        T11_C3_B8: function () {
+            const bars = [
+                { lbl: "[150;155)", h: 42, n: 5 },
+                { lbl: "[155;160)", h: 92, n: 11 },
+                { lbl: "[160;165)", h: 126, n: 15 },
+                { lbl: "[165;170)", h: 76, n: 9 },
+                { lbl: "[170;175)", h: 34, n: 4 }
+            ];
+            let barsSvg = "";
+            bars.forEach((b, idx) => {
+                const bx = 56 + idx * 92, by = 186 - b.h;
+                barsSvg += `<rect x="${bx}" y="${by}" width="84" height="${b.h}" fill="${idx === 2 ? '#93c5fd' : '#dbeafe'}" stroke="#1d4ed8" stroke-width="1.5"/>`;
+                barsSvg += txt(bx + 42, by - 6, `n = ${b.n}`, { size: 11.5, bold: true, fill: "#1e3a8a", anchor: "middle" });
+                barsSvg += txt(bx + 42, 203, b.lbl, { size: 11, anchor: "middle" });
+            });
+            const svg = svgWrap(580, 222,
+                panelBox(6, 6, 568, 210, "Biểu đồ tần số ghép nhóm (Histogram) & Giá trị đại diện nhóm") +
+                arrowLine(42, 186, 540, 186, "#0f172a", 1.4, null, false, 8) +
+                arrowLine(42, 190, 42, 36, "#0f172a", 1.4, null, false, 8) +
+                barsSvg
+            );
+            return figureWithFormulas(svg, [
+                { label: "Giá trị đại diện & Cỡ mẫu:", formula: "$x_i = \\frac{a_i + a_{i+1}}{2}$  |  $n = n_1 + n_2 + \\dots + n_m$", tone: "blue" },
+                { label: "Hiệu chỉnh nhóm rời rạc:", formula: "$[k_1; k_2]$ rời nhau $\\to [k_1 - 0{,}5; k_2 + 0{,}5)$", tone: "green" }
+            ], 620);
+        },
+
+        T11_C3_B9: function () {
+            const svg = svgWrap(640, 204,
+                panelBox(6, 6, 628, 192, "Vị trí các số đặc trưng đo xu thế trung tâm: Q₁, Me (Q₂), Q₃ và Mốt Mo") +
+                arrowLine(36, 128, 604, 128, "#0f172a", 1.5, null, false, 8.5) +
+                `<rect x="76" y="88" width="114" height="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                `<rect x="190" y="88" width="114" height="32" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                `<rect x="304" y="88" width="114" height="32" fill="#a7f3d0" stroke="#059669" stroke-width="1.5"/>` +
+                `<rect x="418" y="88" width="114" height="32" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>` +
+                txt(133, 108, "25%", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(247, 108, "25%", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(361, 108, "25%", { size: 12, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(475, 108, "25%", { size: 12, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                dot(190, 128, "#1d4ed8", 4.2) + dot(304, 128, "#dc2626", 4.6) + dot(418, 128, "#059669", 4.2) +
+                txt(190, 152, "Q₁ (n/4)", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+                txt(304, 152, "Me = Q₂ (n/2)", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(418, 152, "Q₃ (3n/4)", { size: 12.5, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(320, 62, "Thứ tự kiểm tra luôn đúng: a₁ ≤ Q₁ ≤ Me ≤ Q₃ ≤ aₘ₊₁", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(320, 180, "Nhóm chứa Mốt (Mo) là nhóm có tần số nⱼ lớn nhất", { size: 12, bold: true, fill: "#b91c1c", anchor: "middle" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Trung vị (Me = Q₂):", formula: "$M_e = a_p + \\frac{\\frac{n}{2} - C_{p-1}}{n_p}(a_{p+1} - a_p)$", tone: "blue" },
+                { label: "Mốt (Mo):", formula: "$M_o = a_j + \\frac{n_j - n_{j-1}}{(n_j - n_{j-1}) + (n_j - n_{j+1})}(a_{j+1} - a_j)$", tone: "red" }
+            ], 680);
+        },
+
+        T11_C3_BT: function () {
+            return PRESETS.T11_C3_B9();
+        },
+
+        T11_C4_B10: function () {
+            const S = [165, 44], A = [96, 156], B = [64, 198], C = [228, 198], D = [278, 156];
+            const O = [162, 177];
+            const svg = svgWrap(740, 224,
+                panelBox(6, 6, 354, 212, "1. Hình chóp S.ABCD & Giao tuyến (SAC) ∩ (SBD)") +
+                `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>` +
+                `<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>` +
+                `<line x1="${S[0]}" y1="${S[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>` +
+                `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+                `<line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+                `<line x1="${S[0]}" y1="${S[1]}" x2="${O[0]}" y2="${O[1]}" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/>` +
+                `<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="none" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="${S[0]}" y1="${S[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="${S[0]}" y1="${S[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="${S[0]}" y1="${S[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#0f172a" stroke-width="1.8"/>` +
+                dot(S[0], S[1], "#dc2626", 3.8) + dot(O[0], O[1], "#dc2626", 4.0) +
+                txt(S[0], S[1] - 8, "S", { size: 13.5, italic: true, bold: true, anchor: "middle" }) +
+                txt(A[0] - 12, A[1] - 2, "A", { size: 13, italic: true }) +
+                txt(B[0] - 12, B[1] + 8, "B", { size: 13, italic: true }) +
+                txt(C[0] + 6, C[1] + 8, "C", { size: 13, italic: true }) +
+                txt(D[0] + 8, D[1] + 4, "D", { size: 13, italic: true }) +
+                txt(O[0] + 6, O[1] + 13, "O", { size: 13, italic: true, bold: true, fill: "#dc2626" }) +
+
+                panelBox(372, 6, 362, 212, "2. Tìm giao điểm I = d ∩ (P) qua mặt phẳng phụ (Q)") +
+                `<polygon points="396,192 676,192 714,136 434,136" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                `<polygon points="444,174 636,154 636,56 444,76" fill="#ecfdf5" fill-opacity="0.55" stroke="#059669" stroke-width="1.5"/>` +
+                `<line x1="444" y1="174" x2="636" y2="154" stroke="#059669" stroke-width="2.2"/>` +
+                `<line x1="468" y1="78" x2="594" y2="196" stroke="#dc2626" stroke-width="2.2"/>` +
+                dot(558, 162, "#dc2626", 4.4) +
+                txt(418, 184, "(P)", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8" }) +
+                txt(456, 70, "(Q) ⊃ d", { size: 12.5, italic: true, bold: true, fill: "#059669" }) +
+                txt(508, 102, "d", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(568, 154, "I = d ∩ Δ", { size: 12.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(644, 158, "Δ", { size: 13, italic: true, bold: true, fill: "#059669" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Giao tuyến (P) ∩ (Q):", formula: "Tìm 2 điểm chung $A, B \\Rightarrow (P) \\cap (Q) = AB$", tone: "blue" },
+                { label: "Giao điểm d ∩ (P):", formula: "Chọn $(Q) \\supset d$, tìm $\\Delta = (P) \\cap (Q) \\Rightarrow I = d \\cap \\Delta$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C4_B11: function () {
+            const svg = svgWrap(740, 206,
+                panelBox(6, 6, 354, 194, "1. Song song vs Chéo nhau trong không gian") +
+                `<polygon points="26,178 176,178 202,134 52,134" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>` +
+                `<line x1="44" y1="164" x2="164" y2="146" stroke="#1d4ed8" stroke-width="2.2"/>` +
+                `<line x1="62" y1="172" x2="182" y2="154" stroke="#059669" stroke-width="2.2"/>` +
+                txt(114, 124, "a ∥ b (đồng phẳng)", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+
+                `<polygon points="214,178 332,178 350,134 232,134" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>` +
+                `<line x1="230" y1="162" x2="328" y2="150" stroke="#059669" stroke-width="2.2"/>` +
+                `<line x1="242" y1="74" x2="334" y2="108" stroke="#dc2626" stroke-width="2.2"/>` +
+                txt(284, 62, "a, b chéo nhau", { size: 12, bold: true, fill: "#dc2626", anchor: "middle" }) +
+
+                panelBox(372, 6, 362, 194, "2. Định lí giao tuyến song song (3 mặt phẳng)") +
+                `<polygon points="402,176 588,176 620,132 434,132" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                `<polygon points="434,132 620,132 686,62 500,62" fill="#ecfdf5" fill-opacity="0.6" stroke="#059669" stroke-width="1.5"/>` +
+                `<line x1="434" y1="132" x2="620" y2="132" stroke="#dc2626" stroke-width="2.6"/>` +
+                `<line x1="414" y1="162" x2="600" y2="162" stroke="#1d4ed8" stroke-width="2.0"/>` +
+                `<line x1="484" y1="80" x2="670" y2="80" stroke="#059669" stroke-width="2.0"/>` +
+                txt(606, 166, "a ⊂ (P)", { size: 12, italic: true, fill: "#1d4ed8" }) +
+                txt(676, 84, "b ⊂ (Q)", { size: 12, italic: true, fill: "#059669" }) +
+                txt(628, 136, "d ∥ a ∥ b", { size: 12.5, italic: true, bold: true, fill: "#dc2626" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Giao tuyến song song:", formula: "$M \\in (P)\\cap(Q),\\; a \\subset (P),\\; b \\subset (Q),\\; a \\parallel b \\Rightarrow (P)\\cap(Q) = Mx \\parallel a \\parallel b$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C4_B12: function () {
+            const svg = svgWrap(580, 206,
+                panelBox(6, 6, 568, 194, "Đường thẳng d song song mặt phẳng (P) & Tính chất giao tuyến") +
+                `<polygon points="62,182 446,182 508,122 124,122" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>` +
+                `<polygon points="154,158 416,158 416,66 154,66" fill="#ecfdf5" fill-opacity="0.55" stroke="#059669" stroke-width="1.5"/>` +
+                `<line x1="154" y1="66" x2="416" y2="66" stroke="#dc2626" stroke-width="2.6"/>` +
+                `<line x1="154" y1="158" x2="416" y2="158" stroke="#059669" stroke-width="2.4"/>` +
+                txt(92, 172, "(P)", { size: 13.5, italic: true, bold: true, fill: "#1d4ed8" }) +
+                txt(166, 94, "(Q)", { size: 13, italic: true, bold: true, fill: "#059669" }) +
+                txt(426, 70, "d ∥ (P)", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(426, 162, "Δ = (P) ∩ (Q) ⇒ Δ ∥ d", { size: 12.5, italic: true, bold: true, fill: "#059669" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Dấu hiệu d ∥ (P):", formula: "$d \\not\\subset (P),\\; d \\parallel a,\\; a \\subset (P) \\Rightarrow d \\parallel (P)$", tone: "blue" },
+                { label: "Định lí giao tuyến:", formula: "$d \\parallel (P),\\; d \\subset (Q),\\; (P) \\cap (Q) = \\Delta \\Rightarrow \\Delta \\parallel d$", tone: "green" }
+            ], 640);
+        },
+
+        T11_C4_B13: function () {
+            const svg = svgWrap(740, 212,
+                panelBox(6, 6, 354, 200, "1. Điều kiện (P) ∥ (Q) & Giao tuyến song song") +
+                `<polygon points="34,186 286,186 332,140 80,140" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>` +
+                `<polygon points="34,108 286,108 332,62 80,62" fill="#ecfdf5" fill-opacity="0.72" stroke="#059669" stroke-width="1.7"/>` +
+                `<line x1="94" y1="98" x2="256" y2="74" stroke="#dc2626" stroke-width="2.0"/>` +
+                `<line x1="126" y1="70" x2="228" y2="102" stroke="#7c3aed" stroke-width="2.0"/>` +
+                dot(176, 86, "#0f172a", 3.6) +
+                txt(56, 100, "(P)", { size: 13, italic: true, bold: true, fill: "#059669" }) +
+                txt(56, 178, "(Q)", { size: 13, italic: true, bold: true, fill: "#1d4ed8" }) +
+                txt(264, 78, "a", { size: 12.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(234, 104, "b", { size: 12.5, italic: true, bold: true, fill: "#7c3aed" }) +
+
+                panelBox(372, 6, 362, 200, "2. Định lí Thales trong không gian: (P) ∥ (Q) ∥ (R)") +
+                `<polygon points="396,186 676,186 710,162 430,162" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>` +
+                `<polygon points="396,130 676,130 710,106 430,106" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>` +
+                `<polygon points="396,76 676,76 710,52 430,52" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>` +
+                `<line x1="472" y1="42" x2="450" y2="194" stroke="#dc2626" stroke-width="2.1"/>` +
+                `<line x1="604" y1="42" x2="646" y2="194" stroke="#1e3a8a" stroke-width="2.1"/>` +
+                dot(469, 64, "#dc2626", 3.5) + dot(461, 118, "#dc2626", 3.5) + dot(453, 174, "#dc2626", 3.5) +
+                dot(610, 64, "#1e3a8a", 3.5) + dot(625, 118, "#1e3a8a", 3.5) + dot(640, 174, "#1e3a8a", 3.5) +
+                txt(454, 64, "A", { size: 12.5, italic: true, fill: "#dc2626", anchor: "end" }) +
+                txt(446, 118, "B", { size: 12.5, italic: true, fill: "#dc2626", anchor: "end" }) +
+                txt(438, 174, "C", { size: 12.5, italic: true, fill: "#dc2626", anchor: "end" }) +
+                txt(622, 64, "A'", { size: 12.5, italic: true, fill: "#1e3a8a" }) +
+                txt(637, 118, "B'", { size: 12.5, italic: true, fill: "#1e3a8a" }) +
+                txt(652, 174, "C'", { size: 12.5, italic: true, fill: "#1e3a8a" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Chứng minh (P) ∥ (Q):", formula: "$a, b \\subset (P),\\; a \\cap b = I,\\; a \\parallel (Q),\\; b \\parallel (Q) \\Rightarrow (P) \\parallel (Q)$", tone: "green" },
+                { label: "Định lí Thales:", formula: "$(P) \\parallel (Q) \\parallel (R) \\Rightarrow \\frac{AB}{A'B'} = \\frac{BC}{B'C'} = \\frac{AC}{A'C'}$", tone: "blue" }
+            ], 740);
+        },
+
+        T11_C4_B14: function () {
+            const svg = svgWrap(580, 206,
+                panelBox(6, 6, 568, 194, "Phép chiếu song song lên mặt phẳng (P) theo phương l") +
+                `<polygon points="56,184 484,184 536,130 108,130" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>` +
+                arrowLine(82, 46, 54, 118, "#7c3aed", 2.1, null, false, 8.5) +
+                txt(60, 62, "l", { size: 14, italic: true, bold: true, fill: "#7c3aed" }) +
+                `<line x1="162" y1="62" x2="394" y2="54" stroke="#dc2626" stroke-width="2.4"/>` +
+                `<line x1="132" y1="158" x2="364" y2="152" stroke="#059669" stroke-width="2.4"/>` +
+                `<line x1="162" y1="62" x2="132" y2="158" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+                `<line x1="278" y1="58" x2="248" y2="155" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+                `<line x1="394" y1="54" x2="364" y2="152" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+                dot(162, 62, "#dc2626", 3.8) + dot(278, 58, "#dc2626", 3.8) + dot(394, 54, "#dc2626", 3.8) +
+                dot(132, 158, "#059669", 3.8) + dot(248, 155, "#059669", 3.8) + dot(364, 152, "#059669", 3.8) +
+                txt(162, 50, "A", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(278, 46, "M", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(394, 42, "B", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(132, 174, "A'", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(248, 172, "M'", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(364, 170, "B'", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(494, 176, "(P)", { size: 13, italic: true, bold: true, fill: "#1d4ed8" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Bất biến quan trọng:", formula: "Bảo toàn thẳng hàng, song song, trung điểm & tỉ số $\\frac{A'M'}{A'B'} = \\frac{AM}{AB}$", tone: "green" }
+            ], 640);
+        },
+
+        T11_C4_BT: function () {
+            const svg = svgWrap(740, 184,
+                panelBox(6, 6, 728, 172, "Chuỗi suy luận vàng trong Quan hệ Song song & Dựng thiết diện") +
+                `<rect x="26" y="54" width="146" height="68" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                txt(99, 82, "Đường ∥ Đường", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(99, 104, "(Đường TB, Thales)", { size: 11, fill: "#475569", anchor: "middle", noHalo: true }) +
+                arrowLine(172, 88, 206, 88, "#1d4ed8", 2.2) +
+                `<rect x="206" y="54" width="146" height="68" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+                txt(279, 82, "Đường ∥ Mặt", { size: 12.5, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(279, 104, "(d ∥ a ⊂ (P))", { size: 11, italic: true, fill: "#475569", anchor: "middle", noHalo: true }) +
+                arrowLine(352, 88, 386, 88, "#059669", 2.2) +
+                `<rect x="386" y="54" width="146" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>` +
+                txt(459, 82, "Mặt ∥ Mặt", { size: 12.5, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(459, 104, "(2 đường cắt nhau)", { size: 11, fill: "#475569", anchor: "middle", noHalo: true }) +
+                arrowLine(532, 88, 566, 88, "#d97706", 2.2) +
+                `<rect x="566" y="54" width="148" height="68" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
+                txt(640, 82, "Dựng Thiết diện", { size: 12.5, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(640, 104, "(Giao tuyến // từng cặp)", { size: 11, fill: "#dc2626", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Mẹo dựng nhanh thiết diện:", formula: "Từ 1 điểm chung $M$, kẻ các đoạn giao tuyến song song với đường thẳng / mặt phẳng song song cho sẵn", tone: "blue" }
+            ], 740);
+        },
+
+        T11_C5_B15: function () {
+            const box = makeCoordBox(54, 38, 314, 158, 0.3, 8.5, 0, 3.6, { xLabel: "n", yLabel: "uₙ", hideOrigin: true });
+            let pts = "";
+            for (let n = 1; n <= 8; n++) {
+                const yv = 2.4 + (n % 2 === 0 ? 1 : -1) * (1.2 / n);
+                pts += dot(box.toX(n), box.toY(yv), "#1d4ed8", 3.8);
+            }
+            const svg = svgWrap(740, 214,
+                panelBox(6, 6, 380, 202, "1. Dãy số (uₙ) hội tụ về giới hạn L (lim uₙ = L)") +
+                box.axesSvg +
+                `<line x1="${r2(box.bx)}" y1="${r2(box.toY(2.4))}" x2="${r2(box.bx + box.bw)}" y2="${r2(box.toY(2.4))}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>` +
+                pts +
+                txt(box.bx + box.bw - 6, box.toY(2.4) - 8, "Giới hạn y = L", { size: 12, bold: true, fill: "#dc2626", anchor: "end" }) +
+
+                panelBox(398, 6, 336, 202, "2. Cấp số nhân lùi vô hạn (|q| &lt; 1)") +
+                `<rect x="424" y="48" width="284" height="128" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                `<rect x="424" y="48" width="142" height="128" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.2"/>` +
+                `<rect x="566" y="48" width="142" height="64" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>` +
+                `<rect x="566" y="112" width="71" height="64" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>` +
+                `<rect x="637" y="112" width="71" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>` +
+                txt(495, 118, "1/2", { size: 14, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(637, 84, "1/4", { size: 13, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(601, 148, "1/8", { size: 12, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(672, 132, "1/16", { size: 10.5, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(566, 194, "1/2 + 1/4 + 1/8 + ... = 1", { size: 12.5, bold: true, fill: "#dc2626", anchor: "middle" }),
+                box.clipDef
+            );
+            return figureWithFormulas(svg, [
+                { label: "Giới hạn cơ bản:", formula: "$\\lim \\frac{c}{n^k} = 0$ ($k \\in \\mathbb{N}^*$)<br>$\\lim q^n = 0$ (nếu $|q| < 1$)", tone: "blue" },
+                { label: "Tổng CSN lùi vô hạn (|q| < 1):", formula: "$S = \\frac{u_1}{1 - q}$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C5_B16: function () {
+            const b1 = makeCoordBox(26, 42, 314, 160, -0.5, 4.5, -0.4, 3.6);
+            const b2 = makeCoordBox(392, 42, 318, 160, -0.5, 4.5, -0.4, 3.6);
+            const x0 = 2.2;
+            const svg = svgWrap(734, 220,
+                panelBox(6, 6, 354, 208, "1. Tồn tại lim f(x) = L (giới hạn trái = phải)") +
+                b1.axesSvg +
+                plotFnPath((x) => 0.4 * (x - 1.2) * (x - 1.2) + 1.4, 0.2, 4.2, 70, b1, "#059669", 2.4) +
+                `<line x1="${r2(b1.toX(x0))}" y1="${r2(b1.toY(1.8))}" x2="${r2(b1.toX(x0))}" y2="${r2(b1.oy)}" stroke="#64748b" stroke-dasharray="4,3"/>` +
+                `<line x1="${r2(b1.toX(x0))}" y1="${r2(b1.toY(1.8))}" x2="${r2(b1.ox)}" y2="${r2(b1.toY(1.8))}" stroke="#64748b" stroke-dasharray="4,3"/>` +
+                `<circle cx="${r2(b1.toX(x0))}" cy="${r2(b1.toY(1.8))}" r="4.5" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>` +
+                txt(b1.toX(x0), b1.oy + 15, "x₀", { size: 13, italic: true, anchor: "middle" }) +
+                txt(b1.ox - 8, b1.toY(1.8) + 4, "L", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "end" }) +
+
+                panelBox(372, 6, 356, 208, "2. Giới hạn 1 bên khác nhau (không có lim tại x₀)") +
+                b2.axesSvg +
+                plotFnPath((x) => 0.35 * x + 0.6, 0.2, x0, 40, b2, "#1d4ed8", 2.4) +
+                plotFnPath((x) => 0.3 * x + 2.0, x0, 4.2, 40, b2, "#dc2626", 2.4) +
+                `<line x1="${r2(b2.toX(x0))}" y1="${r2(b2.toY(2.66))}" x2="${r2(b2.toX(x0))}" y2="${r2(b2.oy)}" stroke="#64748b" stroke-dasharray="4,3"/>` +
+                dot(b2.toX(x0), b2.toY(1.37), "#1d4ed8", 4.0) +
+                `<circle cx="${r2(b2.toX(x0))}" cy="${r2(b2.toY(2.66))}" r="4.3" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>` +
+                txt(b2.toX(x0), b2.oy + 15, "x₀", { size: 13, italic: true, anchor: "middle" }) +
+                txt(b2.toX(x0) - 8, b2.toY(1.37) - 6, "L⁻", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "end" }) +
+                txt(b2.toX(x0) + 10, b2.toY(2.66) - 6, "L⁺ ≠ L⁻", { size: 12.5, italic: true, bold: true, fill: "#dc2626" }),
+                b1.clipDef + b2.clipDef
+            );
+            return figureWithFormulas(svg, [
+                { label: "Điều kiện tồn tại giới hạn:", formula: "$\\lim_{x \\to x_0} f(x) = L \\Leftrightarrow \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$", tone: "green" },
+                { label: "Bẫy dấu căn tại -∞:", formula: "$\\sqrt{x^2} = |x| = -x$ khi $x \\to -\\infty$", tone: "red" }
+            ], 734);
+        },
+
+        T11_C5_B17: function () {
+            const box = makeCoordBox(72, 36, 424, 166, -0.4, 5.2, -1.6, 2.2);
+            const f = (x) => 0.35 * Math.pow(x - 2.6, 3) + 0.55 * (x - 2.6);
+            const a = 0.9, b = 4.2, c = 2.6;
+            const svg = svgWrap(580, 222,
+                panelBox(6, 6, 568, 210, "Định lí giá trị trung gian: f(x) liên tục trên [a; b] và f(a)·f(b) &lt; 0") +
+                box.axesSvg +
+                plotFnPath(f, a, b, 90, box, "#1d4ed8", 2.6) +
+                `<line x1="${r2(box.toX(a))}" y1="${r2(box.toY(f(a)))}" x2="${r2(box.toX(a))}" y2="${r2(box.oy)}" stroke="#dc2626" stroke-dasharray="4,3"/>` +
+                `<line x1="${r2(box.toX(b))}" y1="${r2(box.toY(f(b)))}" x2="${r2(box.toX(b))}" y2="${r2(box.oy)}" stroke="#059669" stroke-dasharray="4,3"/>` +
+                dot(box.toX(a), box.toY(f(a)), "#dc2626", 4.2) +
+                dot(box.toX(b), box.toY(f(b)), "#059669", 4.2) +
+                dot(box.toX(c), box.oy, "#7c3aed", 4.8) +
+                txt(box.toX(a), box.oy - 8, "a", { size: 13, italic: true, anchor: "middle" }) +
+                txt(box.toX(b), box.oy + 16, "b", { size: 13, italic: true, anchor: "middle" }) +
+                txt(box.toX(c), box.oy + 17, "c ∈ (a; b): f(c) = 0", { size: 12.5, italic: true, bold: true, fill: "#7c3aed", anchor: "middle" }) +
+                txt(box.toX(a) + 8, box.toY(f(a)) + 4, "f(a) &lt; 0", { size: 12, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(box.toX(b) - 8, box.toY(f(b)) - 8, "f(b) &gt; 0", { size: 12, italic: true, bold: true, fill: "#059669", anchor: "end" }),
+                box.clipDef
+            );
+            return figureWithFormulas(svg, [
+                { label: "Liên tục tại x₀:", formula: "$\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$", tone: "blue" },
+                { label: "Chứng minh có nghiệm:", formula: "$f$ liên tục trên $[a; b]$ và $f(a)\\cdot f(b) < 0 \\Rightarrow \\exists c \\in (a; b): f(c) = 0$", tone: "red" }
+            ], 640);
+        },
+
+        T11_C5_BT: function () {
+            const svg = svgWrap(740, 186,
+                panelBox(6, 6, 728, 174, "Bảng nhận diện nhanh 4 dạng vô định & Phương pháp khử Chương 5") +
+                `<rect x="24" y="46" width="164" height="114" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>` +
+                txt(106, 68, "Dạng 0 / 0", { size: 13, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(106, 94, "Phân tích rút (x − x₀)", { size: 11.5, anchor: "middle", noHalo: true }) +
+                txt(106, 116, "Có căn → nhân liên hợp", { size: 11.5, bold: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
+
+                `<rect x="200" y="46" width="164" height="114" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>` +
+                txt(282, 68, "Dạng ∞ / ∞", { size: 13, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(282, 94, "Chia cho bậc cao nhất", { size: 11.5, anchor: "middle", noHalo: true }) +
+                txt(282, 116, "Chú ý √x² = −x (x→−∞)", { size: 11.2, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+
+                `<rect x="376" y="46" width="164" height="114" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>` +
+                txt(458, 68, "Dạng ∞ − ∞", { size: 13, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(458, 94, "Nhân lượng liên hợp", { size: 11.5, anchor: "middle", noHalo: true }) +
+                txt(458, 116, "hoặc đặt bậc cao nhất", { size: 11.5, fill: "#b45309", anchor: "middle", noHalo: true }) +
+
+                `<rect x="552" y="46" width="164" height="114" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>` +
+                txt(634, 68, "Dạng L / 0 (L ≠ 0)", { size: 13, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(634, 94, "Xét dấu tử L và mẫu", { size: 11.5, anchor: "middle", noHalo: true }) +
+                txt(634, 116, "Kết quả là +∞ hoặc −∞", { size: 11.5, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Kiểm tra nhanh Casio:", formula: "Dùng phím CALC tại $x_0 \\pm 10^{-7}$ hoặc $\\pm 10^7$ để kiểm tra kết quả giới hạn", tone: "green" }
+            ], 740);
+        },
+
+        T11_C6_B18: function () {
+            const svg = svgWrap(740, 192,
+                panelBox(6, 6, 354, 180, "1. Điều kiện cơ số a của lũy thừa aᵅ") +
+                `<rect x="24" y="42" width="318" height="38" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>` +
+                txt(183, 66, "α nguyên dương (1, 2, 3...) ⇒ ∀a ∈ ℝ", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                `<rect x="24" y="88" width="318" height="38" rx="6" fill="#fffbeb" stroke="#d97706"/>` +
+                txt(183, 112, "α nguyên âm hoặc bằng 0 ⇒ a ≠ 0", { size: 12, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                `<rect x="24" y="134" width="318" height="38" rx="6" fill="#fef2f2" stroke="#dc2626"/>` +
+                txt(183, 158, "α không nguyên (phân số, vô tỉ) ⇒ a &gt; 0", { size: 12, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+
+                panelBox(372, 6, 362, 180, "2. Quy tắc đổi chiều khi so sánh aᵅ và aᵝ") +
+                `<rect x="394" y="48" width="318" height="52" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+                txt(553, 68, "Cơ số a &gt; 1 (Cùng chiều):", { size: 12.2, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(553, 89, `a<tspan dy="-4" font-size="9.5">α</tspan><tspan dy="4"> &gt; a</tspan><tspan dy="-4" font-size="9.5">β</tspan><tspan dy="4">  ⇔  α &gt; β</tspan>`, { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                `<rect x="394" y="114" width="318" height="52" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
+                txt(553, 134, "Cơ số 0 &lt; a &lt; 1 (ĐỔI CHIỀU):", { size: 12.2, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(553, 155, `a<tspan dy="-4" font-size="9.5">α</tspan><tspan dy="4"> &gt; a</tspan><tspan dy="-4" font-size="9.5">β</tspan><tspan dy="4">  ⇔  α &lt; β</tspan>`, { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Phép toán lũy thừa (a, b > 0):", formula: "$a^\\alpha \\cdot a^\\beta = a^{\\alpha+\\beta}$; $\\frac{a^\\alpha}{a^\\beta} = a^{\\alpha-\\beta}$; $(a^\\alpha)^\\beta = a^{\\alpha\\beta}$", tone: "blue" },
+                { label: "Đổi căn sang số mũ:", formula: "$\\sqrt[n]{a^m} = a^{\\frac{m}{n}}$ ($a > 0$)", tone: "red" }
+            ], 740);
+        },
+
+        T11_C6_B19: function () {
+            const svg = svgWrap(740, 198,
+                panelBox(6, 6, 354, 186, "1. Mối liên hệ Đảo ngược Mũ ↔ Lôgarit") +
+                `<rect x="38" y="64" width="112" height="54" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                txt(94, 96, `a<tspan dy="-5" font-size="11">α</tspan><tspan dy="5"> = b</tspan>`, { size: 16, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
+                arrowLine(152, 91, 206, 91, "#dc2626", 2.2, null, true, 8.5) +
+                `<rect x="208" y="64" width="126" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>` +
+                txt(271, 96, "α = logₐ b", { size: 15.5, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                txt(183, 146, "Điều kiện bắt buộc: 0 &lt; a ≠ 1 và b &gt; 0", { size: 12, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(183, 168, "log b = log₁₀ b  •  ln b = logₑ b", { size: 12, italic: true, fill: "#334155", anchor: "middle" }) +
+
+                panelBox(372, 6, 362, 186, "2. Bốn quy tắc biến đổi & Đổi cơ số") +
+                txt(553, 58, "• Tích → Tổng: logₐ(MN) = logₐM + logₐN", { size: 12.2, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(553, 84, "• Thương → Hiệu: logₐ(M/N) = logₐM − logₐN", { size: 12.2, bold: true, fill: "#065f46", anchor: "middle" }) +
+                txt(553, 110, `• Lũy thừa: logₐ(M<tspan dy="-4" font-size="9">α</tspan><tspan dy="4">) = α·logₐM</tspan>`, { size: 12.2, bold: true, fill: "#b45309", anchor: "middle" }) +
+                txt(536, 152, "• Đổi cơ số:  logₐ b =", { size: 12.2, bold: true, fill: "#dc2626", anchor: "end" }) +
+                svgFrac(574, 152, "log_c b", "log_c a", { size: 11.8, bold: true, fill: "#dc2626", barWidth: 46 }) +
+                txt(606, 152, "=", { size: 12.2, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                svgFrac(642, 152, "1", "log_b a", { size: 11.8, bold: true, fill: "#dc2626", numItalic: false, barWidth: 44 })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Đưa mũ cơ số ra ngoài:", formula: "$\\log_{a^\\beta} M = \\frac{1}{\\beta}\\log_a M$ ($\\beta \\ne 0$)", tone: "blue" },
+                { label: "Quy tắc dây chuyền:", formula: "$\\log_a b \\cdot \\log_b c = \\log_a c$  |  $a^{\\log_a b} = b$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C6_B20: function () {
+            const b1 = makeCoordBox(26, 40, 314, 174, -2.2, 4.2, -2.2, 4.2);
+            const b2 = makeCoordBox(392, 40, 318, 174, -2.2, 4.2, -2.2, 4.2);
+            const svg = svgWrap(734, 232,
+                panelBox(6, 6, 354, 220, "1. Cơ số a &gt; 1: Cả hai hàm cùng ĐỒNG BIẾN") +
+                b1.axesSvg +
+                plotFnPath((x) => x, -2.0, 4.0, 40, b1, "#94a3b8", 1.3, "4,3") +
+                plotFnPath((x) => Math.pow(2, x), -2.1, 2.1, 80, b1, "#1d4ed8", 2.5) +
+                plotFnPath((x) => Math.log2(x), 0.16, 4.1, 80, b1, "#059669", 2.5) +
+                dot(b1.ox, b1.toY(1), "#1d4ed8", 3.8) + dot(b1.toX(1), b1.oy, "#059669", 3.8) +
+                txt(b1.toX(1.3), b1.toY(3.4), "y = aˣ", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8" }) +
+                txt(b1.toX(2.9), b1.toY(1.1), "y = logₐx", { size: 12.5, italic: true, bold: true, fill: "#059669" }) +
+                txt(b1.toX(3.3), b1.toY(3.5), "y = x", { size: 11.5, italic: true, fill: "#64748b" }) +
+
+                panelBox(372, 6, 356, 220, "2. Cơ số 0 &lt; a &lt; 1: Cả hai hàm cùng NGHỊCH BIẾN") +
+                b2.axesSvg +
+                plotFnPath((x) => x, -2.0, 4.0, 40, b2, "#94a3b8", 1.3, "4,3") +
+                plotFnPath((x) => Math.pow(0.5, x), -2.1, 4.0, 80, b2, "#dc2626", 2.5) +
+                plotFnPath((x) => -Math.log2(x), 0.16, 4.1, 80, b2, "#7c3aed", 2.5) +
+                dot(b2.ox, b2.toY(1), "#dc2626", 3.8) + dot(b2.toX(1), b2.oy, "#7c3aed", 3.8) +
+                txt(b2.toX(-1.4), b2.toY(3.4), "y = aˣ", { size: 12.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(b2.toX(2.8), b2.toY(-1.8), "y = logₐx", { size: 12.5, italic: true, bold: true, fill: "#7c3aed" }),
+                b1.clipDef + b2.clipDef
+            );
+            return figureWithFormulas(svg, [
+                { label: "Hàm mũ y = aˣ:", formula: "TXĐ $\\mathbb{R}$, TGT $(0; +\\infty)$, qua $(0; 1)$, TCN là $Ox$", tone: "blue" },
+                { label: "Hàm lôgarit y = logₐx:", formula: "TXĐ $(0; +\\infty)$, TGT $\\mathbb{R}$, qua $(1; 0)$, TCĐ là $Oy$", tone: "green" }
+            ], 734);
+        },
+
+        T11_C6_B21: function () {
+            const svg = svgWrap(740, 198,
+                panelBox(6, 6, 354, 186, "1. Bất phương trình MŨ: aᶠ⁽ˣ⁾ &gt; aᵍ⁽ˣ⁾") +
+                `<rect x="26" y="48" width="314" height="56" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+                txt(183, 69, "Khi a &gt; 1 (GIỮ NGUYÊN CHIỀU):", { size: 12, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(183, 91, "f(x) &gt; g(x)", { size: 13.5, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                `<rect x="26" y="116" width="314" height="56" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
+                txt(183, 137, "Khi 0 &lt; a &lt; 1 (ĐỔI CHIỀU):", { size: 12, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(183, 159, "f(x) &lt; g(x)", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+
+                panelBox(372, 6, 362, 186, "2. BPT LÔGARIT: logₐ f(x) &gt; logₐ g(x)") +
+                `<rect x="392" y="48" width="322" height="56" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                txt(553, 69, "Khi a &gt; 1 (GIỮ CHIỀU + ĐK dương):", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(553, 91, "f(x) &gt; g(x) &gt; 0", { size: 13.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
+                `<rect x="392" y="116" width="322" height="56" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
+                txt(553, 137, "Khi 0 &lt; a &lt; 1 (ĐỔI CHIỀU + ĐK dương):", { size: 12, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(553, 159, "0 &lt; f(x) &lt; g(x)", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "PT cơ bản:", formula: "$a^x = b \\;(b>0) \\Leftrightarrow x = \\log_a b$<br>$\\log_a x = b \\Leftrightarrow x = a^b$", tone: "blue" },
+                { label: "Cảnh báo hay sai:", formula: "Luôn kèm điều kiện $f(x) > 0$ khi giải PT/BPT lôgarit!", tone: "red" }
+            ], 740);
+        },
+
+        T11_C6_BT: function () {
+            const svg = svgWrap(740, 184,
+                panelBox(6, 6, 236, 172, "1. Lãi kép ngân hàng") +
+                txt(124, 72, "A = P(1 + r)ⁿ", { size: 16, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+                txt(124, 104, `Liên tục: A = P·e<tspan dy="-4" font-size="9.5">rt</tspan>`, { size: 13, italic: true, fill: "#0f172a", anchor: "middle" }) +
+                txt(124, 138, "P: gốc • r: lãi suất • n: kì", { size: 11.5, fill: "#475569", anchor: "middle" }) +
+
+                panelBox(252, 6, 236, 172, "2. Phân rã phóng xạ") +
+                txt(370, 72, `m(t) = m₀ · (1/2)<tspan dy="-4" font-size="9.5">t/T</tspan>`, { size: 14.5, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(370, 104, "T: chu kì bán rã", { size: 12.5, fill: "#065f46", anchor: "middle" }) +
+                txt(370, 138, "Sau 1 chu kì còn 50% khối lượng", { size: 11.2, fill: "#475569", anchor: "middle" }) +
+
+                panelBox(498, 6, 236, 172, "3. Độ pH, Richter & Âm (dB)") +
+                txt(616, 68, "pH = −log[H⁺]", { size: 13.5, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(616, 100, "Richter: M = log(A/A₀)", { size: 13, bold: true, fill: "#7c3aed", anchor: "middle" }) +
+                txt(616, 134, "Âm: L = 10 log(I/I₀) dB", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Công thức giải nhanh thời gian n:", formula: "$A = P(1 + r)^n \\Rightarrow n = \\log_{1+r}\\frac{A}{P}$", tone: "blue" }
+            ], 740);
+        },
+
+        T11_C7_B22: function () {
+            const svg = svgWrap(580, 206,
+                panelBox(6, 6, 568, 194, "Xác định góc giữa hai đường thẳng chéo nhau a và b") +
+                `<polygon points="48,180 342,180 388,124 94,124" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                `<line x1="94" y1="164" x2="324" y2="144" stroke="#059669" stroke-width="2.3"/>` +
+                `<line x1="112" y1="54" x2="322" y2="96" stroke="#dc2626" stroke-width="2.3"/>` +
+                `<line x1="406" y1="146" x2="544" y2="146" stroke="#059669" stroke-width="2.2"/>` +
+                `<line x1="428" y1="166" x2="528" y2="68" stroke="#dc2626" stroke-width="2.2"/>` +
+                `<path d="M 484 146 A 36 36 0 0 0 473 121" fill="none" stroke="#1d4ed8" stroke-width="1.9"/>` +
+                dot(448, 146, "#0f172a", 3.8) +
+                arrowLine(356, 114, 396, 114, "#1e3a8a", 2.0) +
+                txt(326, 140, "b", { size: 13.5, italic: true, bold: true, fill: "#059669" }) +
+                txt(326, 94, "a", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(442, 164, "O", { size: 13, italic: true }) +
+                txt(534, 68, "a' ∥ a", { size: 12.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(538, 164, "b' ∥ b", { size: 12.5, italic: true, bold: true, fill: "#059669", anchor: "end" }) +
+                txt(494, 134, "φ", { size: 14, italic: true, bold: true, fill: "#1d4ed8" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Góc 2 đường thẳng:", formula: "$0^\\circ \\le (a, b) \\le 90^\\circ$  |  $a \\perp b \\Leftrightarrow (a, b) = 90^\\circ$", tone: "blue" }
+            ], 620);
+        },
+
+        T11_C7_B23: function () {
+            const svg = svgWrap(740, 212,
+                panelBox(6, 6, 354, 200, "1. Điều kiện d ⊥ (P) (vuông góc 2 đường cắt nhau)") +
+                `<polygon points="36,184 294,184 342,126 84,126" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>` +
+                `<line x1="184" y1="42" x2="184" y2="156" stroke="#dc2626" stroke-width="2.5"/>` +
+                `<line x1="104" y1="168" x2="274" y2="144" stroke="#059669" stroke-width="2.0"/>` +
+                `<line x1="126" y1="138" x2="252" y2="174" stroke="#7c3aed" stroke-width="2.0"/>` +
+                rightAngleMark(184, 156, 0.98, -0.14, 0, -1, 10, "#dc2626") +
+                dot(184, 156, "#0f172a", 3.8) +
+                txt(194, 58, "d ⊥ (P)", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(280, 148, "a", { size: 13, italic: true, bold: true, fill: "#059669" }) +
+                txt(258, 178, "b", { size: 13, italic: true, bold: true, fill: "#7c3aed" }) +
+                txt(60, 176, "(P)", { size: 13, italic: true, fill: "#1d4ed8" }) +
+
+                panelBox(372, 6, 362, 200, "2. Định lí ba đường vuông góc: a ⊥ b ⇔ a ⊥ b'") +
+                `<polygon points="396,184 676,184 716,126 436,126" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/>` +
+                `<line x1="482" y1="52" x2="482" y2="156" stroke="#1d4ed8" stroke-width="2.0" stroke-dasharray="4,3"/>` +
+                `<line x1="482" y1="52" x2="606" y2="156" stroke="#dc2626" stroke-width="2.4"/>` +
+                `<line x1="482" y1="156" x2="606" y2="156" stroke="#7c3aed" stroke-width="2.2"/>` +
+                `<line x1="572" y1="180" x2="652" y2="132" stroke="#0f172a" stroke-width="2.2"/>` +
+                rightAngleMark(482, 156, 1, 0, 0, -1, 9, "#1d4ed8") +
+                dot(482, 52, "#dc2626", 3.8) + dot(482, 156, "#1d4ed8", 3.6) + dot(606, 156, "#0f172a", 3.8) +
+                txt(482, 42, "S", { size: 13.5, italic: true, bold: true, anchor: "middle" }) +
+                txt(472, 172, "H", { size: 13, italic: true }) +
+                txt(554, 96, "b", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(544, 172, "b'", { size: 13, italic: true, bold: true, fill: "#7c3aed", anchor: "middle" }) +
+                txt(658, 136, "a ⊂ (P)", { size: 12.5, italic: true, bold: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Đường vuông góc mặt:", formula: "$d \\perp a,\\; d \\perp b,\\; a \\cap b \\subset (P) \\Rightarrow d \\perp (P)$", tone: "red" },
+                { label: "Định lí 3 đường vuông góc:", formula: "$a \\subset (P),\\; b'$ là hình chiếu của $b$ lên $(P)$: $a \\perp b \\Leftrightarrow a \\perp b'$", tone: "green" }
+            ], 740);
+        },
+
+        T11_C7_B24: function () {
+            const svg = svgWrap(580, 206,
+                panelBox(6, 6, 568, 194, "Quy trình 3 bước xác định góc giữa đường thẳng SA và mặt phẳng (P)") +
+                `<polygon points="56,182 478,182 528,122 106,122" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>` +
+                `<line x1="210" y1="48" x2="210" y2="156" stroke="#059669" stroke-width="2.2" stroke-dasharray="4,3"/>` +
+                `<line x1="210" y1="48" x2="394" y2="156" stroke="#dc2626" stroke-width="2.6"/>` +
+                `<line x1="210" y1="156" x2="394" y2="156" stroke="#1d4ed8" stroke-width="2.2"/>` +
+                rightAngleMark(210, 156, 1, 0, 0, -1, 10, "#059669") +
+                `<path d="M 344 156 A 50 50 0 0 1 351 131" fill="none" stroke="#dc2626" stroke-width="2.0"/>` +
+                dot(210, 48, "#dc2626", 4.2) + dot(210, 156, "#059669", 4.0) + dot(394, 156, "#1e3a8a", 4.2) +
+                txt(210, 38, "S", { size: 14, italic: true, bold: true, anchor: "middle" }) +
+                txt(196, 170, "H (hình chiếu)", { size: 12.5, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(412, 170, "A (giao điểm)", { size: 12.5, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(330, 146, "φ", { size: 14.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(88, 174, "(P)", { size: 13.5, italic: true, bold: true, fill: "#1d4ed8" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Công thức tính nhanh:", formula: "$(SA, (P)) = \\widehat{SAH}$  |  $\\tan\\widehat{SAH} = \\frac{SH}{AH}$; $\\sin\\widehat{SAH} = \\frac{SH}{SA}$", tone: "red" }
+            ], 640);
+        },
+
+        T11_C7_B25: function () {
+            const svg = svgWrap(740, 212,
+                panelBox(6, 6, 354, 200, "1. Góc phẳng nhị diện [P, d, Q] = ∠xOy") +
+                `<polygon points="32,178 242,178 286,128 76,128" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                `<polygon points="76,128 286,128 328,54 118,54" fill="#fef3c7" fill-opacity="0.6" stroke="#d97706" stroke-width="1.6"/>` +
+                `<line x1="76" y1="128" x2="286" y2="128" stroke="#0f172a" stroke-width="2.4"/>` +
+                `<line x1="181" y1="128" x2="152" y2="168" stroke="#1d4ed8" stroke-width="2.2"/>` +
+                `<line x1="181" y1="128" x2="214" y2="72" stroke="#dc2626" stroke-width="2.2"/>` +
+                `<path d="M 164 152 A 30 30 0 0 0 198 102" fill="none" stroke="#059669" stroke-width="1.9"/>` +
+                dot(181, 128, "#0f172a", 3.8) +
+                txt(172, 120, "O", { size: 13, italic: true }) +
+                txt(294, 132, "d", { size: 13.5, italic: true, bold: true }) +
+                txt(206, 122, "φ", { size: 14, italic: true, bold: true, fill: "#059669" }) +
+                txt(144, 174, "Ox", { size: 12.5, italic: true, fill: "#1d4ed8" }) +
+                txt(222, 74, "Oy", { size: 12.5, italic: true, fill: "#dc2626" }) +
+
+                panelBox(372, 6, 362, 200, "2. Dựng góc nhị diện [S, AB, H] từ chân đường cao H") +
+                `<polygon points="402,182 678,182 714,126 438,126" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>` +
+                `<line x1="484" y1="48" x2="484" y2="158" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="4,3"/>` +
+                `<line x1="484" y1="158" x2="594" y2="158" stroke="#059669" stroke-width="2.2"/>` +
+                `<line x1="484" y1="48" x2="594" y2="158" stroke="#dc2626" stroke-width="2.4"/>` +
+                `<line x1="564" y1="182" x2="634" y2="128" stroke="#0f172a" stroke-width="2.3"/>` +
+                rightAngleMark(484, 158, 1, 0, 0, -1, 9, "#1d4ed8") +
+                `<path d="M 556 158 A 38 38 0 0 1 567 131" fill="none" stroke="#dc2626" stroke-width="1.9"/>` +
+                dot(484, 48, "#dc2626", 4.0) + dot(484, 158, "#1d4ed8", 3.8) + dot(594, 158, "#0f172a", 3.8) +
+                txt(484, 38, "S", { size: 13.5, italic: true, bold: true, anchor: "middle" }) +
+                txt(474, 172, "H", { size: 13, italic: true, bold: true, fill: "#1d4ed8" }) +
+                txt(606, 172, "K", { size: 13, italic: true, bold: true }) +
+                txt(638, 134, "AB", { size: 12.5, italic: true, bold: true }) +
+                txt(544, 146, "φ", { size: 14, italic: true, bold: true, fill: "#dc2626" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Dựng góc phẳng nhị diện:", formula: "Từ $H$ kẻ $HK \\perp AB \\Rightarrow [S, AB, H] = \\widehat{SKH}$ và $\\tan\\widehat{SKH} = \\frac{SH}{HK}$", tone: "red" },
+                { label: "Hai mặt phẳng vuông góc:", formula: "$(P) \\supset d,\\; d \\perp (Q) \\Rightarrow (P) \\perp (Q)$", tone: "blue" }
+            ], 740);
+        },
+
+        T11_C7_B26: function () {
+            const svg = svgWrap(740, 212,
+                panelBox(6, 6, 354, 200, "1. Kĩ thuật 3 nét kẻ tính d(H, (SAB))") +
+                `<polygon points="36,184 294,184 338,128 80,128" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                `<line x1="120" y1="46" x2="120" y2="160" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="4,3"/>` +
+                `<line x1="120" y1="160" x2="236" y2="160" stroke="#059669" stroke-width="2.2"/>` +
+                `<line x1="120" y1="46" x2="236" y2="160" stroke="#0f172a" stroke-width="2.1"/>` +
+                `<line x1="120" y1="160" x2="178" y2="103" stroke="#dc2626" stroke-width="2.6"/>` +
+                `<line x1="204" y1="184" x2="278" y2="128" stroke="#0f172a" stroke-width="2.0"/>` +
+                rightAngleMark(120, 160, 1, 0, 0, -1, 9, "#1d4ed8") +
+                dot(120, 46, "#0f172a", 3.8) + dot(120, 160, "#1d4ed8", 3.8) + dot(236, 160, "#059669", 3.8) + dot(178, 103, "#dc2626", 4.2) +
+                txt(120, 36, "S", { size: 13.5, italic: true, bold: true, anchor: "middle" }) +
+                txt(106, 172, "H", { size: 13, italic: true, bold: true, fill: "#1d4ed8" }) +
+                txt(246, 174, "K", { size: 13, italic: true, bold: true, fill: "#059669" }) +
+                txt(188, 98, "I", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(282, 136, "AB", { size: 12.5, italic: true }) +
+
+                panelBox(372, 6, 362, 200, "2. Đổi điểm về chân đường cao H: MH ∩ (P) = I") +
+                `<polygon points="396,184 686,184 718,136 428,136" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>` +
+                `<line x1="438" y1="164" x2="674" y2="62" stroke="#1e3a8a" stroke-width="2.2"/>` +
+                `<line x1="548" y1="116" x2="548" y2="164" stroke="#059669" stroke-width="2.1" stroke-dasharray="4,3"/>` +
+                `<line x1="654" y1="70" x2="654" y2="164" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>` +
+                `<line x1="438" y1="164" x2="654" y2="164" stroke="#64748b" stroke-width="1.4"/>` +
+                dot(438, 164, "#0f172a", 3.8) + dot(548, 116, "#059669", 4.0) + dot(654, 70, "#dc2626", 4.0) +
+                txt(428, 176, "I", { size: 13, italic: true, bold: true }) +
+                txt(544, 106, "H", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "end" }) +
+                txt(654, 58, "M", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(556, 146, "d(H)", { size: 11.5, italic: true, fill: "#059669" }) +
+                txt(662, 122, "d(M)", { size: 11.5, italic: true, fill: "#dc2626" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "3 nét kẻ (Kẻ HK ⊥ AB, HI ⊥ SK):", formula: "$\\frac{1}{HI^2} = \\frac{1}{SH^2} + \\frac{1}{HK^2}$", tone: "red" },
+                { label: "Công thức đổi điểm:", formula: "$\\frac{d(M,(P))}{d(H,(P))} = \\frac{MI}{HI}$", tone: "green" }
+            ], 740);
+        },
+
+        T11_C7_B27: function () {
+            const svg = svgWrap(760, 206,
+                panelBox(6, 6, 240, 194, "1. Khối chóp: V = (1/3)Sh") +
+                `<polygon points="48,162 192,162 218,134 74,134" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                `<line x1="130" y1="48" x2="130" y2="148" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="4,3"/>` +
+                `<line x1="130" y1="48" x2="74" y2="134" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>` +
+                `<line x1="130" y1="48" x2="48" y2="162" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="130" y1="48" x2="192" y2="162" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="130" y1="48" x2="218" y2="134" stroke="#0f172a" stroke-width="1.8"/>` +
+                txt(138, 108, "h", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(130, 182, "S (diện tích đáy)", { size: 11.5, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+
+                panelBox(256, 6, 248, 194, "2. Khối lăng trụ: V = Sh") +
+                `<polygon points="304,164 432,164 462,136 334,136" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+                `<polygon points="304,76 432,76 462,48 334,48" fill="#d1fae5" fill-opacity="0.7" stroke="#059669" stroke-width="1.6"/>` +
+                `<line x1="334" y1="48" x2="334" y2="136" stroke="#64748b" stroke-dasharray="4,3"/>` +
+                `<line x1="304" y1="76" x2="304" y2="164" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="432" y1="76" x2="432" y2="164" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="462" y1="48" x2="462" y2="136" stroke="#0f172a" stroke-width="1.8"/>` +
+                txt(474, 104, "h", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(380, 182, "Hai đáy song song, bằng nhau", { size: 11.2, bold: true, fill: "#065f46", anchor: "middle" }) +
+
+                panelBox(514, 6, 240, 194, "3. Khối chóp cụt đều") +
+                `<polygon points="546,164 698,164 722,138 570,138" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>` +
+                `<polygon points="582,84 662,84 678,66 598,66" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>` +
+                `<line x1="598" y1="66" x2="570" y2="138" stroke="#64748b" stroke-dasharray="4,3"/>` +
+                `<line x1="582" y1="84" x2="546" y2="164" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="662" y1="84" x2="698" y2="164" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="678" y1="66" x2="722" y2="138" stroke="#0f172a" stroke-width="1.8"/>` +
+                `<line x1="630" y1="75" x2="630" y2="150" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="4,3"/>` +
+                txt(638, 118, "h", { size: 13, italic: true, bold: true, fill: "#dc2626" }) +
+                txt(630, 58, "S'", { size: 12.5, italic: true, bold: true, fill: "#92400e", anchor: "middle" }) +
+                txt(630, 182, "Đáy lớn S, đáy nhỏ S'", { size: 11.2, bold: true, fill: "#92400e", anchor: "middle" })
+            );
+            return figureWithFormulas(svg, [
+                { formula: "Chóp: $V = \\frac{1}{3}Sh$", tone: "blue" },
+                { formula: "Lăng trụ: $V = Sh$", tone: "green" },
+                { formula: "Chóp cụt đều: $V = \\frac{1}{3}h(S + \\sqrt{SS'} + S')$", tone: "red" }
+            ], 760);
+        },
+
+        T11_C7_BT: function () {
+            const svg = svgWrap(740, 184,
+                panelBox(6, 6, 728, 172, "4 dấu hiệu nhận biết ngay Chân đường cao H của Hình chóp") +
+                `<rect x="24" y="46" width="164" height="114" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>` +
+                txt(106, 70, "1. SA ⊥ đáy", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(106, 98, "Chân đường cao", { size: 11.5, anchor: "middle", noHalo: true }) +
+                txt(106, 120, "H ≡ A", { size: 14, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+
+                `<rect x="200" y="46" width="164" height="114" rx="8" fill="#ecfdf5" stroke="#059669"/>` +
+                txt(282, 70, "2. (SAB) ⊥ đáy", { size: 12.5, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(282, 98, "Kẻ SH ⊥ AB", { size: 11.5, anchor: "middle", noHalo: true }) +
+                txt(282, 120, "⇒ SH ⊥ đáy", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+
+                `<rect x="376" y="46" width="164" height="114" rx="8" fill="#fffbeb" stroke="#d97706"/>` +
+                txt(458, 70, "3. 2 mặt bên ⊥ đáy", { size: 12, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(458, 98, "Giao tuyến d của", { size: 11.4, anchor: "middle", noHalo: true }) +
+                txt(458, 120, "2 mặt bên ⊥ đáy", { size: 12.2, bold: true, fill: "#b45309", anchor: "middle", noHalo: true }) +
+
+                `<rect x="552" y="46" width="164" height="114" rx="8" fill="#fef2f2" stroke="#dc2626"/>` +
+                txt(634, 70, "4. Cạnh bên bằng nhau", { size: 11.8, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(634, 98, "H là tâm đường tròn", { size: 11.4, anchor: "middle", noHalo: true }) +
+                txt(634, 120, "ngoại tiếp đáy", { size: 12.2, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Liên hệ Thể tích ↔ Khoảng cách:", formula: "$d(M, (ABC)) = \\frac{3V_{M.ABC}}{S_{\\Delta ABC}}$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C8_B28: function () {
+            const cId = nextId("t11_venn");
+            const svg = svgWrap(740, 200,
+                panelBox(6, 6, 236, 188, "1. Biến cố hợp: A ∪ B") +
+                `<circle cx="102" cy="102" r="44" fill="#3b82f6" fill-opacity="0.32" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<circle cx="146" cy="102" r="44" fill="#3b82f6" fill-opacity="0.32" stroke="#1d4ed8" stroke-width="2"/>` +
+                txt(76, 106, "A", { size: 14, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(172, 106, "B", { size: 14, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(124, 172, "Ít nhất 1 trong 2 xảy ra", { size: 11.5, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+
+                panelBox(252, 6, 236, 188, "2. Biến cố giao: AB (A ∩ B)") +
+                `<circle cx="348" cy="102" r="44" fill="#dbeafe" fill-opacity="0.4" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<circle cx="392" cy="102" r="44" fill="#d1fae5" fill-opacity="0.4" stroke="#059669" stroke-width="2"/>` +
+                `<g clip-path="url(#${cId})"><circle cx="392" cy="102" r="44" fill="#059669" fill-opacity="0.55"/></g>` +
+                txt(322, 106, "A", { size: 14, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(418, 106, "B", { size: 14, italic: true, bold: true, fill: "#065f46", anchor: "middle" }) +
+                txt(370, 172, "Cả A và B cùng xảy ra", { size: 11.5, bold: true, fill: "#059669", anchor: "middle" }) +
+
+                panelBox(498, 6, 236, 188, "3. Xung khắc: A ∩ B = ∅") +
+                `<circle cx="566" cy="102" r="38" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<circle cx="666" cy="102" r="38" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>` +
+                txt(566, 106, "A", { size: 14, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(666, 106, "B", { size: 14, italic: true, bold: true, fill: "#b91c1c", anchor: "middle" }) +
+                txt(616, 172, "Không thể đồng thời xảy ra", { size: 11.5, bold: true, fill: "#dc2626", anchor: "middle" }),
+                `<clipPath id="${cId}"><circle cx="348" cy="102" r="44"/></clipPath>`
+            );
+            return figureWithFormulas(svg, [
+                { label: "Phân biệt Xung khắc vs Độc lập:", formula: "Xung khắc: $A \\cap B = \\emptyset$ (loại trừ nhau)<br>Độc lập: xảy ra của $A$ không ảnh hưởng xác suất $B$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C8_B29: function () {
+            const svg = svgWrap(580, 192,
+                panelBox(6, 6, 568, 180, "Công thức cộng xác suất: Trừ phần giao AB bị đếm hai lần") +
+                `<circle cx="152" cy="104" r="50" fill="#3b82f6" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<circle cx="222" cy="104" r="50" fill="#10b981" fill-opacity="0.22" stroke="#059669" stroke-width="2"/>` +
+                txt(126, 108, "A", { size: 15, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+                txt(248, 108, "B", { size: 15, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+                txt(187, 108, "AB", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(426, 76, "Tổng quát:", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+                txt(426, 100, "P(A ∪ B) = P(A) + P(B) − P(AB)", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(426, 132, "Khi A, B xung khắc (AB = ∅):", { size: 12, bold: true, fill: "#065f46", anchor: "middle" }) +
+                txt(426, 154, "P(A ∪ B) = P(A) + P(B)", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Công thức cộng:", formula: "$P(A \\cup B) = P(A) + P(B) - P(AB)$<br>Xung khắc: $P(A \\cup B) = P(A) + P(B)$", tone: "blue" }
+            ], 620);
+        },
+
+        T11_C8_B30: function () {
+            const svg = svgWrap(620, 212,
+                panelBox(6, 6, 608, 200, "Sơ đồ nhánh hai biến cố ĐỘC LẬP A và B: Nhân dọc nhánh") +
+                `<line x1="56" y1="114" x2="178" y2="70" stroke="#1d4ed8" stroke-width="2.1"/>` +
+                `<line x1="56" y1="114" x2="178" y2="158" stroke="#d97706" stroke-width="2.1"/>` +
+                `<line x1="198" y1="70" x2="334" y2="48" stroke="#059669" stroke-width="2.0"/>` +
+                `<line x1="198" y1="70" x2="334" y2="92" stroke="#64748b" stroke-width="1.7"/>` +
+                `<line x1="198" y1="158" x2="334" y2="136" stroke="#059669" stroke-width="2.0"/>` +
+                `<line x1="198" y1="158" x2="334" y2="180" stroke="#dc2626" stroke-width="1.8"/>` +
+                dot(56, 114, "#0f172a", 4.2) +
+                `<circle cx="188" cy="70" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                txt(188, 75, "A", { size: 12.5, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                `<circle cx="188" cy="158" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>` +
+                txt(188, 163, "Ā", { size: 12.5, italic: true, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(112, 82, "P(A)", { size: 11.8, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+                txt(112, 152, "P(Ā)", { size: 11.8, italic: true, bold: true, fill: "#b45309", anchor: "middle" }) +
+                txt(264, 52, "P(B)", { size: 11.5, italic: true, fill: "#059669", anchor: "middle" }) +
+                txt(264, 94, "P(B̄)", { size: 11.5, italic: true, fill: "#475569", anchor: "middle" }) +
+                txt(264, 140, "P(B)", { size: 11.5, italic: true, fill: "#059669", anchor: "middle" }) +
+                txt(264, 182, "P(B̄)", { size: 11.5, italic: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(348, 52, "AB  ⇒  P(A)·P(B)", { size: 12.2, italic: true, bold: true, fill: "#059669" }) +
+                txt(348, 96, "AB̄  ⇒  P(A)·P(B̄)", { size: 12, italic: true, fill: "#334155" }) +
+                txt(348, 140, "ĀB  ⇒  P(Ā)·P(B)", { size: 12, italic: true, fill: "#334155" }) +
+                txt(348, 184, "ĀB̄  ⇒  P(Ā)·P(B̄)", { size: 12.2, italic: true, bold: true, fill: "#dc2626" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Độc lập (nhân):", formula: "$P(AB) = P(A)\\cdot P(B)$", tone: "green" },
+                { label: "Ít nhất 1 xảy ra:", formula: "$P(A \\cup B) = 1 - P(\\overline{A})\\cdot P(\\overline{B})$", tone: "red" }
+            ], 660);
+        },
+
+        T11_C8_BT: function () {
+            return PRESETS.T11_C8_B30();
+        },
+
+        T11_C9_B31: function () {
+            const box = makeCoordBox(68, 36, 424, 170, -0.4, 4.8, -0.4, 3.8);
+            const f = (x) => 0.22 * x * x + 0.35;
+            const x0 = 1.6, y0 = f(x0), k = 0.44 * x0;
+            const x1 = 3.6, y1 = f(x1);
+            const svg = svgWrap(580, 226,
+                panelBox(6, 6, 568, 214, "Ý nghĩa hình học của đạo hàm: Cát tuyến M₀M tiến về Tiếp tuyến tại M₀") +
+                box.axesSvg +
+                plotFnPath(f, 0.1, 4.4, 90, box, "#1d4ed8", 2.6) +
+                plotFnPath((x) => y0 + k * (x - x0), 0.1, 4.5, 40, box, "#dc2626", 2.2) +
+                `<line x1="${r2(box.toX(x0))}" y1="${r2(box.toY(y0))}" x2="${r2(box.toX(x1))}" y2="${r2(box.toY(y1))}" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,3"/>` +
+                `<line x1="${r2(box.toX(x0))}" y1="${r2(box.toY(y0))}" x2="${r2(box.toX(x0))}" y2="${r2(box.oy)}" stroke="#64748b" stroke-dasharray="3,3"/>` +
+                dot(box.toX(x0), box.toY(y0), "#dc2626", 4.5) +
+                dot(box.toX(x1), box.toY(y1), "#059669", 4.0) +
+                txt(box.toX(x0), box.oy + 16, "x₀", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+                txt(box.toX(x0) - 10, box.toY(y0) - 8, "M₀", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "end" }) +
+                txt(box.toX(x1) + 8, box.toY(y1) - 4, "M → M₀", { size: 12.5, italic: true, bold: true, fill: "#059669" }) +
+                txt(box.toX(3.8), box.toY(y0 + k * (3.8 - x0)) + 16, "Tiếp tuyến k = f'(x₀)", { size: 12.2, bold: true, fill: "#dc2626", anchor: "middle" }),
+                box.clipDef
+            );
+            return figureWithFormulas(svg, [
+                { label: "PT Tiếp tuyến tại M₀(x₀; y₀):", formula: "$y = f'(x_0)(x - x_0) + y_0$", tone: "red" },
+                { label: "Ý nghĩa vật lí:", formula: "Vận tốc tức thời $v(t) = s'(t)$", tone: "blue" }
+            ], 620);
+        },
+
+        T11_C9_B32: function () {
+            const svg = svgWrap(740, 206,
+                panelBox(6, 6, 728, 194, "Bảng tra nhanh Đạo hàm sơ cấp cơ bản & Hàm hợp u = u(x)") +
+                `<rect x="24" y="42" width="224" height="142" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>` +
+                txt(136, 64, "1. Lũy thừa & Căn thức", { size: 12.2, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(136, 88, "(xⁿ)' = n·xⁿ⁻¹  |  (uⁿ)' = n·uⁿ⁻¹·u'", { size: 11.4, italic: true, anchor: "middle", noHalo: true }) +
+                txt(106, 124, "(", { size: 11.4, anchor: "end", noHalo: true }) +
+                svgSqrt(108, 124, "x", { size: 11.4, fill: "#1e3a8a", bodyWidth: 10, noHalo: true }) +
+                txt(127, 124, ")' =", { size: 11.4, anchor: "start", noHalo: true }) +
+                svgFrac(166, 124, "1", "2√x", { size: 11.2, bold: true, fill: "#1d4ed8", numItalic: false, barWidth: 28, noHalo: true }) +
+                txt(136, 162, "(1/x)' = −1/x²", { size: 11.8, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+
+                `<rect x="258" y="42" width="224" height="142" rx="8" fill="#ecfdf5" stroke="#059669"/>` +
+                txt(370, 64, "2. Hàm Lượng giác", { size: 12.2, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(370, 88, "(sin x)' = cos x", { size: 12, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                txt(370, 110, "(cos x)' = −sin x", { size: 12, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                txt(370, 134, "(tan x)' = 1 / cos²x", { size: 11.8, italic: true, anchor: "middle", noHalo: true }) +
+                txt(370, 158, "(cot x)' = −1 / sin²x", { size: 11.8, italic: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+
+                `<rect x="492" y="42" width="224" height="142" rx="8" fill="#fef2f2" stroke="#dc2626"/>` +
+                txt(604, 64, "3. Mũ & Lôgarit", { size: 12.2, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(604, 88, "(eˣ)' = eˣ  |  (eᵘ)' = u'·eᵘ", { size: 11.8, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                txt(604, 112, "(aˣ)' = aˣ·ln a", { size: 11.8, italic: true, anchor: "middle", noHalo: true }) +
+                txt(604, 136, "(ln x)' = 1/x  |  (ln u)' = u'/u", { size: 11.6, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(604, 160, "(logₐ x)' = 1 / (x·ln a)", { size: 11.6, italic: true, anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Quy tắc tích – thương:", formula: "$(uv)' = u'v + uv'$  |  $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$", tone: "blue" },
+                { label: "Quy tắc hàm hợp:", formula: "$[f(u(x))]' = f'(u) \\cdot u'(x)$", tone: "red" }
+            ], 740);
+        },
+
+        T11_C9_B33: function () {
+            const svg = svgWrap(640, 178,
+                panelBox(6, 6, 628, 166, "Chuỗi Đạo hàm cấp một → Đạo hàm cấp hai trong Cơ học") +
+                `<rect x="28" y="54" width="154" height="74" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                txt(105, 82, "Quãng đường", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(105, 108, "s = s(t)  (m)", { size: 14, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
+                arrowLine(184, 91, 238, 91, "#059669", 2.3) +
+                txt(211, 80, "đạo hàm", { size: 10.8, bold: true, fill: "#059669", anchor: "middle" }) +
+
+                `<rect x="240" y="54" width="158" height="74" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>` +
+                txt(319, 82, "Vận tốc tức thời", { size: 12.5, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(319, 108, "v(t) = s'(t)  (m/s)", { size: 13.5, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true }) +
+                arrowLine(400, 91, 454, 91, "#dc2626", 2.3) +
+                txt(427, 80, "đạo hàm", { size: 10.8, bold: true, fill: "#dc2626", anchor: "middle" }) +
+
+                `<rect x="456" y="54" width="156" height="74" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>` +
+                txt(534, 82, "Gia tốc tức thời", { size: 12.5, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                txt(534, 108, "a(t) = v'(t) = s''(t)", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Đạo hàm cấp hai:", formula: "$y'' = (y')'$  |  $a(t) = v'(t) = s''(t)$", tone: "red" }
+            ], 660);
+        },
+
+        T11_C9_BT: function () {
+            return PRESETS.T11_C9_B32();
+        },
+
+        T11_CD: function () {
+            const svg = svgWrap(740, 198,
+                panelBox(6, 6, 236, 186, "1. Phép biến hình (Mặt phẳng)") +
+                `<polygon points="44,142 106,142 74,92" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                `<polygon points="148,124 210,124 178,74" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>` +
+                arrowLine(74, 92, 178, 74, "#dc2626", 2.0) +
+                svgVec(126, 74, "u", "", { size: 12.5, fill: "#dc2626" }) +
+                txt(124, 168, "Dời hình & Vị tự V(O, k)", { size: 11.8, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+
+                panelBox(252, 6, 236, 186, "2. Lí thuyết Đồ thị (Euler)") +
+                `<line x1="306" y1="78" x2="434" y2="78" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<line x1="306" y1="78" x2="306" y2="146" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<line x1="434" y1="78" x2="434" y2="146" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<line x1="306" y1="146" x2="434" y2="146" stroke="#1d4ed8" stroke-width="2"/>` +
+                `<line x1="306" y1="78" x2="370" y2="48" stroke="#059669" stroke-width="2"/>` +
+                `<line x1="434" y1="78" x2="370" y2="48" stroke="#059669" stroke-width="2"/>` +
+                dot(370, 48, "#dc2626", 4.2) + dot(306, 78, "#1e3a8a", 4.2) + dot(434, 78, "#1e3a8a", 4.2) +
+                dot(306, 146, "#1e3a8a", 4.2) + dot(434, 146, "#1e3a8a", 4.2) +
+                txt(370, 170, "Σ deg(v) = 2|E|", { size: 12.5, bold: true, fill: "#065f46", anchor: "middle" }) +
+
+                panelBox(498, 6, 236, 186, "3. Vẽ kĩ thuật (3 Hình chiếu)") +
+                `<rect x="536" y="54" width="68" height="46" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                `<rect x="624" y="54" width="56" height="46" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+                `<rect x="536" y="114" width="68" height="42" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>` +
+                txt(570, 81, "Đứng", { size: 11.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                txt(652, 81, "Cạnh", { size: 11.5, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+                txt(570, 139, "Bằng", { size: 11.5, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+                txt(652, 139, "Trục đo", { size: 11.5, bold: true, fill: "#7c3aed", anchor: "middle" })
+            );
+            return figureWithFormulas(svg, [
+                { label: "Phép dời hình & Vị tự:", formula: "Dời hình bảo toàn khoảng cách<br>$V_{(O,k)}: \\overrightarrow{OM'} = k\\overrightarrow{OM}$", tone: "blue" },
+                { label: "Đồ thị Euler:", formula: "Chu trình Euler $\\Leftrightarrow$ liên thông & mọi đỉnh bậc chẵn", tone: "green" }
+            ], 740);
+        }
+
     };
 
     // =========================================================================
@@ -2789,6 +3984,182 @@
                     txt(115, 94, "(a + b)ⁿ tổng quát", { size: 11.5, italic: true, fill: "#059669", anchor: "middle", noHalo: true }));
             }
         ]
+
+        ,
+        T11_C1: [
+            function () {
+                const cx = 115, cy = 66, R = 42;
+                return svgWrap(230, 136,
+                    `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>` +
+                    `<line x1="${cx}" y1="${cy}" x2="90" y2="122" stroke="#475569" stroke-width="2.2"/>` +
+                    `<line x1="${cx}" y1="${cy}" x2="140" y2="122" stroke="#475569" stroke-width="2.2"/>` +
+                    `<line x1="${cx}" y1="${cy}" x2="${r2(cx + R * 0.7)}" y2="${r2(cy - R * 0.7)}" stroke="#dc2626" stroke-width="1.8"/>` +
+                    dot(cx + R * 0.7, cy - R * 0.7, "#dc2626", 4.5) +
+                    txt(115, 132, "Đu quay: h(t) = h₀ + R sin(ωt+φ)", { size: 10.2, bold: true, fill: "#1e3a8a", anchor: "middle" }));
+            },
+            function () {
+                const box = makeCoordBox(28, 16, 178, 98, 0, 6.4, -1.3, 1.5, { xLabel: "t", yLabel: "h(t)" });
+                return svgWrap(230, 136, box.axesSvg +
+                    plotFnPath((t) => Math.cos(t), 0, 6.28, 70, box, "#0284c7", 2.3) +
+                    txt(115, 130, "Thủy triều tuần hoàn chu kì T", { size: 10.4, bold: true, fill: "#0369a1", anchor: "middle" }), box.clipDef);
+            }
+        ],
+        T11_C2: [
+            function () {
+                let bars = "";
+                [24, 38, 52, 66, 80].forEach((h, i) => {
+                    bars += `<rect x="${28 + i * 36}" y="${108 - h}" width="26" height="${h}" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.3"/>`;
+                });
+                return svgWrap(230, 136, bars +
+                    `<line x1="20" y1="108" x2="210" y2="108" stroke="#0f172a" stroke-width="1.4"/>` +
+                    txt(115, 128, "Tăng đều +d (Cấp số cộng)", { size: 10.8, bold: true, fill: "#1e3a8a", anchor: "middle" }));
+            },
+            function () {
+                return svgWrap(230, 136,
+                    `<line x1="18" y1="108" x2="212" y2="108" stroke="#0f172a" stroke-width="1.5"/>` +
+                    `<path d="M 30 24 Q 58 24 68 108 Q 88 46 112 108 Q 130 68 150 108 Q 166 84 184 108" fill="none" stroke="#dc2626" stroke-width="2.1"/>` +
+                    dot(30, 24, "#dc2626", 4.5) +
+                    txt(115, 128, "Bóng nảy theo tỉ lệ q (CSN)", { size: 10.6, bold: true, fill: "#b91c1c", anchor: "middle" }));
+            }
+        ],
+        T11_C3: [
+            function () {
+                let b = "";
+                [28, 62, 86, 54, 24].forEach((h, i) => {
+                    b += `<rect x="${26 + i * 36}" y="${104 - h}" width="32" height="${h}" fill="${i === 2 ? '#93c5fd' : '#dbeafe'}" stroke="#1d4ed8" stroke-width="1.3"/>`;
+                });
+                return svgWrap(230, 134, b +
+                    `<line x1="20" y1="104" x2="210" y2="104" stroke="#0f172a" stroke-width="1.4"/>` +
+                    txt(115, 124, "Phổ điểm & Trung bình, Trung vị", { size: 10.4, bold: true, fill: "#1e3a8a", anchor: "middle" }));
+            },
+            function () {
+                return svgWrap(230, 134,
+                    `<rect x="34" y="54" width="38" height="48" fill="#dbeafe" stroke="#1d4ed8"/>` +
+                    `<rect x="86" y="24" width="54" height="78" fill="#fca5a5" stroke="#dc2626" stroke-width="1.8"/>` +
+                    `<rect x="154" y="62" width="38" height="40" fill="#dbeafe" stroke="#1d4ed8"/>` +
+                    txt(113, 66, "Mo", { size: 13.5, italic: true, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
+                    txt(115, 124, "Mốt Mo: Nhóm phổ biến nhất", { size: 10.5, bold: true, fill: "#dc2626", anchor: "middle" }));
+            }
+        ],
+        T11_C4: [
+            function () {
+                return svgWrap(230, 138,
+                    `<polygon points="44,110 176,110 202,82 70,82" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>` +
+                    `<line x1="114" y1="22" x2="44" y2="110" stroke="#0f172a" stroke-width="1.6"/>` +
+                    `<line x1="114" y1="22" x2="176" y2="110" stroke="#0f172a" stroke-width="1.6"/>` +
+                    `<line x1="114" y1="22" x2="202" y2="82" stroke="#0f172a" stroke-width="1.6"/>` +
+                    `<polygon points="79,66 145,66 158,52 92,52" fill="#bbf7d0" fill-opacity="0.7" stroke="#059669" stroke-width="1.8"/>` +
+                    txt(115, 130, "Thiết diện song song đáy", { size: 10.6, bold: true, fill: "#065f46", anchor: "middle" }));
+            },
+            function () {
+                return svgWrap(230, 138,
+                    `<polygon points="34,114 188,114 212,84 58,84" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>` +
+                    `<line x1="68" y1="30" x2="162" y2="30" stroke="#1d4ed8" stroke-width="2.4"/>` +
+                    `<line x1="56" y1="100" x2="150" y2="100" stroke="#475569" stroke-width="2.6"/>` +
+                    arrowLine(68, 30, 56, 100, "#d97706", 1.4, "3,2", false, 6.5) +
+                    arrowLine(162, 30, 150, 100, "#d97706", 1.4, "3,2", false, 6.5) +
+                    txt(115, 130, "Bóng nắng chiếu song song", { size: 10.6, bold: true, fill: "#92400e", anchor: "middle" }));
+            }
+        ],
+        T11_C5: [
+            function () {
+                return svgWrap(230, 136,
+                    `<rect x="65" y="16" width="100" height="96" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>` +
+                    `<polygon points="115,16 165,64 115,112 65,64" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>` +
+                    `<rect x="90" y="40" width="50" height="48" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>` +
+                    txt(115, 130, "Hình lồng nhau: S = u₁/(1−q)", { size: 10.4, bold: true, fill: "#1e3a8a", anchor: "middle" }));
+            },
+            function () {
+                const box = makeCoordBox(28, 16, 178, 96, 0, 5, 0, 3.6, { xLabel: "t", yLabel: "T(t)" });
+                return svgWrap(230, 136, box.axesSvg +
+                    `<line x1="${r2(box.bx)}" y1="${r2(box.toY(1.0))}" x2="${r2(box.bx + box.bw)}" y2="${r2(box.toY(1.0))}" stroke="#dc2626" stroke-dasharray="4,3"/>` +
+                    plotFnPath((t) => 1.0 + 2.2 * Math.exp(-0.7 * t), 0, 4.9, 50, box, "#1d4ed8", 2.2) +
+                    txt(115, 130, "Ngưỡng ổn định khi t → +∞", { size: 10.4, bold: true, fill: "#dc2626", anchor: "middle" }), box.clipDef);
+            }
+        ],
+        T11_C6: [
+            function () {
+                const box = makeCoordBox(28, 16, 178, 96, 0, 4.5, 0, 4.2, { xLabel: "n", yLabel: "A" });
+                return svgWrap(230, 136, box.axesSvg +
+                    plotFnPath((x) => 0.7 * Math.pow(1.48, x), 0, 4.2, 50, box, "#059669", 2.4) +
+                    txt(115, 130, "Lãi kép: A = P(1 + r)ⁿ", { size: 10.6, bold: true, fill: "#065f46", anchor: "middle" }), box.clipDef);
+            },
+            function () {
+                return svgWrap(230, 136,
+                    `<rect x="26" y="24" width="178" height="82" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
+                    txt(115, 50, "pH = −log[H⁺]", { size: 12.5, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+                    txt(115, 74, "L = 10·log(I / I₀) dB", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+                    txt(115, 96, "M = log A − log A₀", { size: 11.8, fill: "#7c3aed", anchor: "middle", noHalo: true }) +
+                    txt(115, 128, "Thang đo Lôgarit thực tiễn", { size: 10.5, bold: true, fill: "#334155", anchor: "middle" }));
+            }
+        ],
+        T11_C7: [
+            function () {
+                return svgWrap(230, 138,
+                    `<polygon points="28,112 192,112 212,86 48,86" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>` +
+                    `<polygon points="48,86 212,86 180,30 16,30" fill="#fef3c7" fill-opacity="0.72" stroke="#d97706" stroke-width="1.5"/>` +
+                    `<line x1="116" y1="86" x2="116" y2="30" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="3,2"/>` +
+                    `<path d="M 116 66 A 20 20 0 0 1 132 75" fill="none" stroke="#dc2626" stroke-width="1.8"/>` +
+                    txt(115, 130, "Góc dốc mái nhà (Nhị diện)", { size: 10.6, bold: true, fill: "#92400e", anchor: "middle" }));
+            },
+            function () {
+                return svgWrap(230, 138,
+                    `<polygon points="48,110 182,110 202,88 68,88" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                    `<polygon points="78,44 152,44 166,30 92,30" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>` +
+                    `<line x1="78" y1="44" x2="48" y2="110" stroke="#0f172a" stroke-width="1.6"/>` +
+                    `<line x1="152" y1="44" x2="182" y2="110" stroke="#0f172a" stroke-width="1.6"/>` +
+                    `<line x1="166" y1="30" x2="202" y2="88" stroke="#0f172a" stroke-width="1.6"/>` +
+                    txt(115, 130, "Thể tích bồn chóp cụt đều", { size: 10.6, bold: true, fill: "#1e3a8a", anchor: "middle" }));
+            }
+        ],
+        T11_C8: [
+            function () {
+                return svgWrap(230, 136,
+                    `<line x1="20" y1="44" x2="54" y2="44" stroke="#0f172a" stroke-width="1.8"/>` +
+                    `<rect x="54" y="32" width="42" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>` +
+                    `<line x1="96" y1="44" x2="130" y2="44" stroke="#0f172a" stroke-width="1.8"/>` +
+                    `<rect x="130" y="32" width="42" height="24" rx="4" fill="#d1fae5" stroke="#059669"/>` +
+                    `<line x1="172" y1="44" x2="208" y2="44" stroke="#0f172a" stroke-width="1.8"/>` +
+                    txt(75, 48, "A", { size: 11.5, bold: true, anchor: "middle", noHalo: true }) +
+                    txt(151, 48, "B", { size: 11.5, bold: true, anchor: "middle", noHalo: true }) +
+                    txt(115, 76, "Nối tiếp: P(A)·P(B)", { size: 11, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+                    txt(115, 102, "Song song: 1 − P(Ā)P(B̄)", { size: 11, bold: true, fill: "#059669", anchor: "middle" }));
+            },
+            function () {
+                return svgWrap(230, 136,
+                    `<circle cx="115" cy="58" r="36" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>` +
+                    `<circle cx="115" cy="58" r="22" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>` +
+                    `<circle cx="115" cy="58" r="9" fill="#dc2626"/>` +
+                    txt(115, 122, "Hai xạ thủ bắn bia độc lập", { size: 10.6, bold: true, fill: "#b91c1c", anchor: "middle" }));
+            }
+        ],
+        T11_C9: [
+            function () {
+                const box = makeCoordBox(28, 16, 178, 96, 0, 5, 0, 4, { xLabel: "t", yLabel: "v(t)" });
+                return svgWrap(230, 136, box.axesSvg +
+                    plotFnPath((t) => -0.45 * (t - 2.5) * (t - 2.5) + 3.2, 0.2, 4.8, 60, box, "#dc2626", 2.3) +
+                    dot(box.toX(2.5), box.toY(3.2), "#1d4ed8", 3.8) +
+                    txt(115, 130, "v(t) = s'(t)  |  a(t) = s''(t)", { size: 10.6, bold: true, fill: "#1e3a8a", anchor: "middle" }), box.clipDef);
+            },
+            function () {
+                const box = makeCoordBox(28, 16, 178, 96, 0, 4.5, 0, 4, { xLabel: "x", yLabel: "y" });
+                return svgWrap(230, 136, box.axesSvg +
+                    plotFnPath((x) => 0.25 * x * x + 0.4, 0.1, 3.8, 50, box, "#1d4ed8", 2.2) +
+                    plotFnPath((x) => 1.0 * (x - 2) + 1.4, 0.6, 4.1, 30, box, "#dc2626", 2.0) +
+                    dot(box.toX(2), box.toY(1.4), "#dc2626", 3.8) +
+                    txt(115, 130, "Tiếp tuyến hệ số góc k = f'(x₀)", { size: 10.4, bold: true, fill: "#dc2626", anchor: "middle" }), box.clipDef);
+            }
+        ],
+        T11_CD: [
+            function () {
+                return svgWrap(230, 136,
+                    `<rect x="24" y="20" width="182" height="86" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>` +
+                    txt(115, 46, "Phép dời hình & Vị tự", { size: 11.5, bold: true, fill: "#5b21b6", anchor: "middle", noHalo: true }) +
+                    txt(115, 70, "Đồ thị Euler • Đường ngắn nhất", { size: 11.2, bold: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
+                    txt(115, 94, "Hình chiếu vuông góc & Trục đo", { size: 11, fill: "#059669", anchor: "middle", noHalo: true }));
+            }
+        ]
+
     };
 
     // =========================================================================
@@ -3285,6 +4656,244 @@
                 ]
             );
         }
+
+        ,
+        T11_C1_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 1: LƯỢNG GIÁC",
+                "Góc lượng giác – Công thức lượng giác – 4 Hàm số & Phương trình cơ bản",
+                [
+                    {
+                        title: "1. Góc & Giá trị lượng giác (Bài 1)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { text: "$180^\\circ = \\pi\\text{ rad}$; độ dài cung tròn $l = R\\alpha$" },
+                            { key: true, text: "$\\sin^2\\alpha + \\cos^2\\alpha = 1$; $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$; $1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$" },
+                            { text: "Cos đối – Sin bù – Phụ chéo – Hơn kém $\\pi$ tan, cot" }
+                        ]
+                    },
+                    {
+                        title: "2. Công thức lượng giác (Bài 2)", color: "#059669", bg: "#ecfdf5", keyCol: "#065f46", keyBg: "#ecfdf5",
+                        items: [
+                            { text: "Cộng: $\\cos(a\\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b$; $\\sin(a\\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b$" },
+                            { key: true, text: "Nhân đôi: $\\sin 2a = 2\\sin a\\cos a$; $\\cos 2a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$" },
+                            { text: "Hạ bậc: $\\cos^2 a = \\frac{1+\\cos 2a}{2}$; $\\sin^2 a = \\frac{1-\\cos 2a}{2}$" }
+                        ]
+                    },
+                    {
+                        title: "3. Hàm số & Phương trình cơ bản (Bài 3, 4)", color: "#dc2626", bg: "#fef2f2", keyCol: "#b91c1c", keyBg: "#fef2f2",
+                        items: [
+                            { text: "Hàm $\\cos x$ chẵn; $\\sin x, \\tan x, \\cot x$ lẻ; chu kì $\\sin/\\cos$ là $2\\pi$, $\\tan/\\cot$ là $\\pi$" },
+                            { key: true, text: "$\\sin u = \\sin v \\Leftrightarrow u = v + k2\\pi$ hoặc $u = \\pi - v + k2\\pi$" },
+                            { key: true, text: "$\\cos u = \\cos v \\Leftrightarrow u = \\pm v + k2\\pi$; $\\tan u = \\tan v \\Leftrightarrow u = v + k\\pi$" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_C2_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 2: DÃY SỐ – CSC – CSN",
+                "Tính đơn điệu, bị chặn của dãy số & Công thức Cấp số cộng, Cấp số nhân",
+                [
+                    {
+                        title: "1. Dãy số & Cấp số cộng (Bài 5, 6)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { text: "Tăng: $u_{n+1} > u_n$; Giảm: $u_{n+1} < u_n$; Bị chặn: $m \\le u_n \\le M$" },
+                            { key: true, text: "CSC: $u_n = u_1 + (n-1)d$; $S_n = \\frac{n(u_1+u_n)}{2} = \\frac{n[2u_1+(n-1)d]}{2}$" },
+                            { text: "Ba số liên tiếp lập thành CSC $\\Leftrightarrow a + c = 2b$" }
+                        ]
+                    },
+                    {
+                        title: "2. Cấp số nhân (Bài 7)", color: "#059669", bg: "#ecfdf5", keyCol: "#b91c1c", keyBg: "#fef2f2",
+                        items: [
+                            { key: true, text: "CSN: $u_n = u_1 \\cdot q^{n-1}$; $S_n = u_1 \\cdot \\frac{1 - q^n}{1 - q}$ ($q \\ne 1$)" },
+                            { text: "Ba số liên tiếp lập thành CSN $\\Leftrightarrow b^2 = ac$" },
+                            { text: "Ứng dụng tăng trưởng theo tỉ lệ $r\\%$ mỗi kì: $q = 1 + r$" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_C3_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 3: MẪU SỐ LIỆU GHÉP NHÓM",
+                "4 số đặc trưng đo xu thế trung tâm: Trung bình – Trung vị – Tứ phân vị – Mốt",
+                [
+                    {
+                        title: "1. Bảng ghép nhóm & Trung bình (Bài 8, 9)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { text: "Giá trị đại diện $x_i = \\frac{a_i+a_{i+1}}{2}$; cỡ mẫu $n = \\sum n_i$" },
+                            { key: true, text: "Số trung bình: $\\overline{x} = \\frac{n_1x_1 + n_2x_2 + \\dots + n_mx_m}{n}$" }
+                        ]
+                    },
+                    {
+                        title: "2. Trung vị, Tứ phân vị & Mốt (Bài 9)", color: "#059669", bg: "#ecfdf5", keyCol: "#b91c1c", keyBg: "#fef2f2",
+                        items: [
+                            { key: true, text: "Trung vị: $M_e = Q_2 = a_p + \\frac{\\frac{n}{2} - C_{p-1}}{n_p}(a_{p+1}-a_p)$ (tương tự $Q_1: \\frac{n}{4}$, $Q_3: \\frac{3n}{4}$)" },
+                            { key: true, text: "Mốt: $M_o = a_j + \\frac{n_j - n_{j-1}}{(n_j - n_{j-1}) + (n_j - n_{j+1})}(a_{j+1}-a_j)$" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_C4_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 4: QUAN HỆ SONG SONG",
+                "Giao tuyến – Giao điểm – Song song đường/mặt – Thales & Phép chiếu song song",
+                [
+                    {
+                        title: "1. Giao tuyến & Đường song song (Bài 10, 11, 12)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { text: "Giao tuyến: 2 điểm chung hoặc 1 điểm chung + phương song song" },
+                            { key: true, text: "Đường $\\parallel$ Mặt: $d \\not\\subset (P),\\; d \\parallel a \\subset (P) \\Rightarrow d \\parallel (P)$" },
+                            { text: "Mặt phẳng $(Q) \\supset d$ cắt $(P) \\parallel d$ theo giao tuyến $\\Delta \\parallel d$" }
+                        ]
+                    },
+                    {
+                        title: "2. Hai mặt phẳng song song & Phép chiếu (Bài 13, 14)", color: "#059669", bg: "#ecfdf5", keyCol: "#065f46", keyBg: "#ecfdf5",
+                        items: [
+                            { key: true, text: "$(P) \\parallel (Q)$ khi $(P)$ chứa 2 đường cắt nhau cùng song song $(Q)$" },
+                            { text: "Định lí Thales: $(P)\\parallel(Q)\\parallel(R) \\Rightarrow \\frac{AB}{A'B'} = \\frac{BC}{B'C'} = \\frac{AC}{A'C'}$" },
+                            { text: "Phép chiếu song song bảo toàn thẳng hàng, song song & tỉ số đoạn cùng phương" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_C5_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 5: GIỚI HẠN & HÀM SỐ LIÊN TỤC",
+                "Giới hạn dãy số – Cấp số nhân lùi vô hạn – Giới hạn hàm số & Liên tục",
+                [
+                    {
+                        title: "1. Giới hạn dãy số (Bài 15)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { text: "$\\lim \\frac{c}{n^k} = 0$; $\\lim q^n = 0$ ($|q| < 1$); chia bậc cao nhất của $n$" },
+                            { key: true, text: "Tổng CSN lùi vô hạn ($|q| < 1$): $S = \\frac{u_1}{1 - q}$" }
+                        ]
+                    },
+                    {
+                        title: "2. Giới hạn hàm số & Liên tục (Bài 16, 17)", color: "#059669", bg: "#ecfdf5", keyCol: "#b91c1c", keyBg: "#fef2f2",
+                        items: [
+                            { text: "Khử $\\frac{0}{0}$ (rút $x-x_0$, liên hợp); khử $\\frac{\\infty}{\\infty}$ (chú ý $\\sqrt{x^2}=-x$ khi $x\\to -\\infty$)" },
+                            { key: true, text: "Liên tục tại $x_0$: $\\lim_{x\\to x_0^+} f(x) = \\lim_{x\\to x_0^-} f(x) = f(x_0)$" },
+                            { key: true, text: "Có nghiệm trên $(a;b)$: $f$ liên tục trên $[a;b]$ và $f(a)\\cdot f(b) < 0$" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_C6_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 6: MŨ VÀ LÔGARIT",
+                "Lũy thừa số mũ thực – Quy tắc Lôgarit – Đồ thị – PT & BPT Mũ, Lôgarit",
+                [
+                    {
+                        title: "1. Lũy thừa & Lôgarit (Bài 18, 19)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { text: "$a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$ ($a > 0$); $\\log_a b = \\alpha \\Leftrightarrow a^\\alpha = b$ ($0 < a \\ne 1, b > 0$)" },
+                            { key: true, text: "$\\log_a(MN)=\\log_a M+\\log_a N$; $\\log_a M^\\alpha = \\alpha\\log_a M$; $\\log_a b = \\frac{\\log_c b}{\\log_c a}$" }
+                        ]
+                    },
+                    {
+                        title: "2. Hàm số, PT & BPT Mũ – Lôgarit (Bài 20, 21)", color: "#059669", bg: "#ecfdf5", keyCol: "#b91c1c", keyBg: "#fef2f2",
+                        items: [
+                            { text: "$y = a^x$ và $y = \\log_a x$ đối xứng qua $y = x$; đồng biến khi $a > 1$, nghịch biến khi $0 < a < 1$" },
+                            { key: true, text: "BPT: cơ số $a > 1$ giữ nguyên chiều; $0 < a < 1$ ĐỔI CHIỀU (kèm ĐK dương với lôgarit)" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_C7_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 7: QUAN HỆ VUÔNG GÓC",
+                "Vuông góc – Góc đường/mặt & Nhị diện – Khoảng cách 3 nét kẻ – Thể tích",
+                [
+                    {
+                        title: "1. Vuông góc & Góc (Bài 22, 23, 24, 25)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { text: "$d \\perp a, d \\perp b$ ($a \\cap b \\subset (P)$) $\\Rightarrow d \\perp (P)$; Định lí 3 đường vuông góc: $a \\perp b \\Leftrightarrow a \\perp b'$" },
+                            { key: true, text: "Góc đường–mặt: $(SA,(P)) = \\widehat{SAH}$; Nhị diện: $[S, AB, H] = \\widehat{SKH}$ ($HK \\perp AB$)" }
+                        ]
+                    },
+                    {
+                        title: "2. Khoảng cách & Thể tích (Bài 26, 27)", color: "#059669", bg: "#ecfdf5", keyCol: "#b91c1c", keyBg: "#fef2f2",
+                        items: [
+                            { key: true, text: "3 nét kẻ: $\\frac{1}{HI^2} = \\frac{1}{SH^2} + \\frac{1}{HK^2}$; Đổi điểm: $\\frac{d(M,(P))}{d(H,(P))} = \\frac{MI}{HI}$" },
+                            { key: true, text: "Chóp $V = \\frac{1}{3}Sh$; Lăng trụ $V = Sh$; Chóp cụt đều $V = \\frac{1}{3}h(S+\\sqrt{SS'}+S')$" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_C8_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 8: QUY TẮC TÍNH XÁC SUẤT",
+                "Biến cố hợp, giao, xung khắc, độc lập – Công thức cộng & Công thức nhân",
+                [
+                    {
+                        title: "1. Phép toán & Công thức cộng (Bài 28, 29)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { key: true, text: "Tổng quát: $P(A \\cup B) = P(A) + P(B) - P(AB)$" },
+                            { text: "Xung khắc ($AB = \\emptyset$): $P(A \\cup B) = P(A) + P(B)$" }
+                        ]
+                    },
+                    {
+                        title: "2. Độc lập & Công thức nhân (Bài 30)", color: "#059669", bg: "#ecfdf5", keyCol: "#b91c1c", keyBg: "#fef2f2",
+                        items: [
+                            { key: true, text: "$A, B$ độc lập $\\Leftrightarrow P(AB) = P(A)\\cdot P(B)$" },
+                            { text: "Ít nhất 1 xảy ra: $P(A \\cup B) = 1 - P(\\overline{A})P(\\overline{B})$" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_C9_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY TOÁN 11 – CHƯƠNG 9: ĐẠO HÀM",
+                "Tiếp tuyến – Bảng đạo hàm cơ bản – Hàm hợp & Đạo hàm cấp hai",
+                [
+                    {
+                        title: "1. Tiếp tuyến & Ý nghĩa (Bài 31, 33)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#b91c1c", keyBg: "#fef2f2",
+                        items: [
+                            { key: true, text: "Tiếp tuyến tại $M_0(x_0; y_0)$: $y = f'(x_0)(x - x_0) + y_0$" },
+                            { text: "Cơ học: $v(t) = s'(t)$; gia tốc tức thời $a(t) = v'(t) = s''(t)$" }
+                        ]
+                    },
+                    {
+                        title: "2. Quy tắc & Bảng đạo hàm (Bài 32)", color: "#059669", bg: "#ecfdf5", keyCol: "#065f46", keyBg: "#ecfdf5",
+                        items: [
+                            { text: "$(uv)'=u'v+uv'$; $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$; $[f(u)]'=f'(u)\\cdot u'$" },
+                            { key: true, text: "$(x^n)'=nx^{n-1}$; $(\\sin x)'=\\cos x$; $(e^x)'=e^x$; $(\\ln x)'=\\frac{1}{x}$" }
+                        ]
+                    }
+                ]
+            );
+        },
+        T11_CD_MAP: function () {
+            return renderHybridMindmap(
+                "SƠ ĐỒ TƯ DUY CHUYÊN ĐỀ HỌC TẬP TOÁN 11",
+                "Phép biến hình trong mặt phẳng – Lí thuyết đồ thị – Vẽ kĩ thuật",
+                [
+                    {
+                        title: "1. Phép biến hình", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#1e3a8a", keyBg: "#eff6ff",
+                        items: [
+                            { text: "Phép dời hình ($T_{\\overrightarrow{u}}, Đ_d, Đ_I, Q_{(O,\\varphi)}$): bảo toàn khoảng cách" },
+                            { key: true, text: "Phép vị tự $V_{(O,k)}$: $\\overrightarrow{OM'} = k\\overrightarrow{OM}$; tỉ số diện tích là $k^2$" }
+                        ]
+                    },
+                    {
+                        title: "2. Lí thuyết đồ thị & Vẽ kĩ thuật", color: "#059669", bg: "#ecfdf5", keyCol: "#065f46", keyBg: "#ecfdf5",
+                        items: [
+                            { key: true, text: "Định lí bắt tay: $\\sum \\deg(v) = 2|E|$; Chu trình Euler $\\Leftrightarrow$ mọi đỉnh bậc chẵn" },
+                            { text: "Vẽ kĩ thuật: 3 hình chiếu vuông góc (đứng, bằng, cạnh) & hình chiếu trục đo" }
+                        ]
+                    }
+                ]
+            );
+        }
+
     };
 
     function resolvePresetKey(input) {
@@ -3301,6 +4910,31 @@
             if (input.lesson_id) { const k2 = resolvePresetKey(input.lesson_id); if (k2) return k2; }
             const title = String(input.lesson_title || "");
             const gradeHint = String(input.grade || (input.lesson_id && String(input.lesson_id).match(/^T(\d{2})_/)?.[1]) || "");
+            if (gradeHint === "11") {
+                const mBai11 = title.match(/bài\s*(\d+)\b/i);
+                if (mBai11) {
+                    const num11 = Number(mBai11[1]);
+                    const mapByNum11 = {
+                        1:"T11_C1_B1",2:"T11_C1_B2",3:"T11_C1_B3",4:"T11_C1_B4",
+                        5:"T11_C2_B5",6:"T11_C2_B6",7:"T11_C2_B7",
+                        8:"T11_C3_B8",9:"T11_C3_B9",
+                        10:"T11_C4_B10",11:"T11_C4_B11",12:"T11_C4_B12",13:"T11_C4_B13",14:"T11_C4_B14",
+                        15:"T11_C5_B15",16:"T11_C5_B16",17:"T11_C5_B17",
+                        18:"T11_C6_B18",19:"T11_C6_B19",20:"T11_C6_B20",21:"T11_C6_B21",
+                        22:"T11_C7_B22",23:"T11_C7_B23",24:"T11_C7_B24",25:"T11_C7_B25",26:"T11_C7_B26",27:"T11_C7_B27",
+                        28:"T11_C8_B28",29:"T11_C8_B29",30:"T11_C8_B30",
+                        31:"T11_C9_B31",32:"T11_C9_B32",33:"T11_C9_B33"
+                    };
+                    if (mapByNum11[num11]) return mapByNum11[num11];
+                }
+                const mEnd11 = title.match(/cuối\s*chương\s*(IX|VIII|VII|VI|IV|V|III|II|I|[1-9])\b/i);
+                if (mEnd11) {
+                    const rm11 = { "I":1,"II":2,"III":3,"IV":4,"V":5,"VI":6,"VII":7,"VIII":8,"IX":9,"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9 };
+                    const c11 = rm11[mEnd11[1].toUpperCase()];
+                    if (c11 && PRESETS[`T11_C${c11}_BT`]) return `T11_C${c11}_BT`;
+                }
+                if (/chuyên\s*đề/i.test(title)) return "T11_CD";
+            }
             if (gradeHint !== "10" && gradeHint !== "11") {
                 const mBai = title.match(/bài\s*(\d+)\b/i);
                 if (mBai) {
@@ -3329,10 +4963,12 @@
         const s = typeof input === "string"
             ? input
             : String((input && (input.chapter_map_preset || input.chapter_id || input.id || input.title)) || "");
-        if (/T10_CD/i.test(s) || /chuyên\s*đề/i.test(s)) return "T10_CD";
+        const mCd = s.match(/T(10|11|12)_CD/i);
+        if (mCd) return `T${mCd[1]}_CD`;
+        const g = (input && typeof input === "object" && input.grade) ? String(input.grade) : (/toán\s*10/i.test(s) ? "10" : (/toán\s*11/i.test(s) ? "11" : "12"));
+        if (/chuyên\s*đề/i.test(s)) return `T${g}_CD`;
         const mFull = s.match(/T(10|11|12)_C(\d)/i);
         if (mFull) return `T${mFull[1]}_C${mFull[2]}`;
-        const g = (input && typeof input === "object" && input.grade) ? String(input.grade) : "12";
         const mCh = s.match(/(?:CHUONG[-_\s]*|CHƯƠNG\s*)(\d)/i);
         return mCh ? `T${g}_C${mCh[1]}` : null;
     }
@@ -3807,7 +5443,7 @@
     }
 
     global.MATH_SVG_ENGINE = {
-        version: "5.1-mathtype-align-nowrap-verified",
+        version: "6.0-full-3grades-t10-t11-t12-verified",
         listPresets: function () { return Object.keys(PRESETS); },
         listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
         hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
