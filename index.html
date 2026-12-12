@@ -332,7 +332,7 @@
             font-size: 12pt !important;
             color: #0f172a;
             display: inline;
-            line-height: 1.72;
+            line-height: 1.88;
             white-space: normal;
             text-indent: 0 !important;
         }
@@ -390,15 +390,71 @@
             font-size: 0.72em !important;
             font-style: normal !important;
             font-weight: normal !important;
-            vertical-align: -0.25em;
-            line-height: 1;
+            vertical-align: -0.24em;
+            line-height: 0;
         }
         .mt-sup {
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 0.72em !important;
+            font-size: 0.74em !important;
             font-weight: normal !important;
-            vertical-align: 0.38em;
-            line-height: 1;
+            vertical-align: 0.44em;
+            line-height: 0;
+        }
+        .mt-sup .mt-sym, .mt-sub .mt-sym, .mt-sup .mt-neg, .mt-sub .mt-neg {
+            margin: 0 0.5px !important;
+        }
+        .mt-sup-frac {
+            display: inline-block !important;
+            vertical-align: 0.42em !important;
+            font-size: 0.72em !important;
+            line-height: 1.04 !important;
+            margin-left: 1px;
+        }
+        .mt-sup-frac .mt-frac {
+            margin: 0 1px !important;
+            top: 0 !important;
+            font-size: 0.92em !important;
+            line-height: 1.12 !important;
+        }
+        .mt-sup-frac .mt-frac > span:first-child {
+            padding: 0 3px 1px !important;
+        }
+        .mt-sup-frac .mt-frac > span:last-child {
+            padding: 1px 3px 0 !important;
+        }
+        .mt-delim-wrap {
+            display: inline-flex !important;
+            align-items: center !important;
+            vertical-align: middle !important;
+            margin: 0 1px !important;
+            white-space: nowrap !important;
+        }
+        .mt-delim-tall {
+            display: inline-flex !important;
+            align-items: stretch !important;
+            vertical-align: middle !important;
+            margin: 1px 1px !important;
+            white-space: nowrap !important;
+        }
+        .mt-delim-svg {
+            display: block !important;
+            width: 0.42em !important;
+            height: auto !important;
+            align-self: stretch !important;
+            flex-shrink: 0 !important;
+            overflow: visible !important;
+        }
+        .mt-delim-body {
+            display: inline-flex !important;
+            align-items: center !important;
+            padding: 1px 1px !important;
+        }
+        .mt-delim-pow {
+            align-self: flex-start !important;
+            font-size: 0.74em !important;
+            line-height: 1 !important;
+            margin-top: -0.18em !important;
+            margin-left: 1px !important;
         }
         .mt-vec + sup, .mt-vec + .mt-sup, .mt-abs-vec + sup, .mt-abs-vec + .mt-sup {
             margin-left: 1px;
@@ -680,10 +736,24 @@
         }
         .mt-sqrt-body {
             border-top: 1.25px solid currentColor !important;
-            padding: 2px 5px 1px 3px !important;
+            padding: 3px 5px 1px 3px !important;
             display: inline-flex !important;
             align-items: center !important;
-            line-height: 1.22 !important;
+            line-height: 1.26 !important;
+        }
+        .mt-sqrt-inner {
+            display: inline !important;
+            line-height: 1.26 !important;
+        }
+        .mt-root-deg {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-size: 0.66em !important;
+            align-self: flex-start !important;
+            margin-top: 0.04em !important;
+            margin-right: -0.26em !important;
+            line-height: 1 !important;
+            position: relative !important;
+            z-index: 1 !important;
         }
         .mt-over {
             border-top: 1.25px solid currentColor !important;
@@ -1866,7 +1936,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261212j"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261212k"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
     (function(){
@@ -2515,7 +2585,7 @@ function downloadEmbeddedWordTemplate() {
     function formatMathTypeInlineTokens(exprHtml) {
         let skipDepth = 0;
         const htmlTagRe = /^(<\/?(?:span|sub|sup|svg|path|br|strong|em|b|i|div|table|tr|td|th|img)\b[^>]*>)$/i;
-        const skipTagRe = /^<(span|sub|sup|svg)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-sup|mt-func|mt-var|mt-num|mt-sym|mt-neg|mt-txt|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub|mt-int-sym|mt-eval-bar|mt-sqrt-svg|mt-hat-svg|mt-cases-brace)\b[^"]*"[^>]*>/i;
+        const skipTagRe = /^<(span|sub|sup|svg)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-sup|mt-sup-frac|mt-root-deg|mt-func|mt-var|mt-num|mt-sym|mt-neg|mt-txt|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub|mt-int-sym|mt-eval-bar|mt-sqrt-svg|mt-hat-svg|mt-cases-brace|mt-delim-svg)\b[^"]*"[^>]*>/i;
         let prevVisibleChar = "";
         return exprHtml.split(/(<\/?(?:span|sub|sup|svg|path|br|strong|em|b|i|div|table|tr|td|th|img)\b[^>]*>)/gi).map(part => {
             if (!part) return part;
@@ -2536,7 +2606,7 @@ function downloadEmbeddedWordTemplate() {
                 return part;
             }
             return part.replace(
-                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([+−-])|([=≠≤≥≈≡⇒⇔→↔∈∉⊂⊃⊆∪∩∅∀∃±∓×⊥∥∞‖<>])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
+                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min|sup|inf|deg)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([+−-])|([=≠≤≥≈≡⇒⇔→↔∈∉⊂⊃⊆⊇⊄⊅⊈⊉∪∩∅∀∃±∓×⊥∥∞‖<>])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
                 function(match, fnName, lcGreek, ucGreek, dotOp, addSub, sym, latinVar, numLit, offset, fullStr) {
                     const beforeSlice = fullStr.slice(0, offset).trim();
                     const lastCh = beforeSlice ? beforeSlice[beforeSlice.length - 1] : prevVisibleChar;
@@ -5072,10 +5142,19 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}mp/g, "∓"],
             [/\\{1,2}perp/g, "⊥"],
             [/\\{1,2}parallel/g, "∥"],
+            [/\\{1,2}not\s*\\{1,2}subseteq(?![a-zA-Z])/g, "⊈"],
+            [/\\{1,2}not\s*\\{1,2}subset(?![a-zA-Z])/g, "⊄"],
+            [/\\{1,2}not\s*\\{1,2}supseteq(?![a-zA-Z])/g, "⊉"],
+            [/\\{1,2}not\s*\\{1,2}supset(?![a-zA-Z])/g, "⊅"],
+            [/\\{1,2}not\s*\\{1,2}in(?![a-zA-Z])/g, "∉"],
+            [/\\{1,2}not\s*=/g, "≠"],
+            [/\\{1,2}nsubseteq(?![a-zA-Z])/g, "⊈"],
             [/\\{1,2}in(?![a-zA-Z])/g, "∈"],
-            [/\\{1,2}notin/g, "∉"],
-            [/\\{1,2}subseteq/g, "⊆"],
-            [/\\{1,2}subset/g, "⊂"],
+            [/\\{1,2}notin(?![a-zA-Z])/g, "∉"],
+            [/\\{1,2}subseteq(?![a-zA-Z])/g, "⊆"],
+            [/\\{1,2}subset(?![a-zA-Z])/g, "⊂"],
+            [/\\{1,2}supseteq(?![a-zA-Z])/g, "⊇"],
+            [/\\{1,2}supset(?![a-zA-Z])/g, "⊃"],
             [/\\{1,2}cup/g, "∪"],
             [/\\{1,2}cap/g, "∩"],
             [/\\{1,2}emptyset/g, "∅"],
@@ -5097,12 +5176,12 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}mathrm\{d\}\s*([a-zA-Z])/g, '<span class="mt-func">d</span><span class="mt-var">$1</span>'],
             [/\\{1,2}mathrm\{([^{}]*)\}/g, "$1"],
             [/\\{1,2}(?:Big|big|bigg|Bigg)\|/g, "|"],
-            [/\\{1,2}left\(/g, "("],
-            [/\\{1,2}right\)/g, ")"],
-            [/\\{1,2}left\[/g, "["],
-            [/\\{1,2}right\]/g, "]"],
-            [/\\{1,2}left\|/g, "|"],
-            [/\\{1,2}right\|/g, "|"],
+            [/\\{1,2}left\(/g, "\uE011"],
+            [/\\{1,2}right\)/g, "\uE012"],
+            [/\\{1,2}left\[/g, "\uE013"],
+            [/\\{1,2}right\]/g, "\uE014"],
+            [/\\{1,2}left\|/g, "\uE015"],
+            [/\\{1,2}right\|/g, "\uE016"],
             [/\\{1,2}left\./g, ""],
             [/\\{1,2}right\./g, ""],
             [/\\{1,2};/g, " "],
@@ -5258,12 +5337,12 @@ function downloadEmbeddedWordTemplate() {
             return subMap[d] ? subMap[d] : `<sub class="mt-sub">${d}</sub>`;
         });
 
-        // Chuyển căn bậc n / căn bậc hai theo thứ tự TỪ TRONG RA NGOÀI (hook + bar liền mạch, không chồng vạch)
+        // Chuyển căn bậc n / căn bậc hai theo thứ tự TỪ TRONG RA NGOÀI (bọc .mt-sqrt-inner để mũ/chỉ số như a^m trong căn hiển thị đúng chuẩn!)
         function makeSqrtHtml(bodyHtml, degHtml) {
             const rad = formatMathTypeInlineTokens(String(bodyHtml || "").trim());
-            const degPrefix = degHtml ? `<sup class="mt-sup" style="margin-right:1px;">${degHtml}</sup>` : "";
+            const degPrefix = degHtml ? `<sup class="mt-root-deg">${degHtml}</sup>` : "";
             const hookSvg = `<svg class="mt-sqrt-svg" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M 0.6 13.5 L 3.8 11.8 L 7.2 22.8 L 11.8 0.7" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-            return `<span class="mt-sqrt">${degPrefix}${hookSvg}<span class="mt-sqrt-body">${rad}</span></span>`;
+            return `<span class="mt-sqrt">${degPrefix}${hookSvg}<span class="mt-sqrt-body"><span class="mt-sqrt-inner">${rad}</span></span></span>`;
         }
         for (let i = 0; i < 6; i++) {
             const prevSqrt = s;
@@ -5292,6 +5371,102 @@ function downloadEmbeddedWordTemplate() {
             return `<span class="mt-frac"><span>${formatMathTypeInlineTokens(num.trim())}</span><span>${formatMathTypeInlineTokens(den.trim())}</span></span>`;
         });
 
+        // Quét hậu kỳ số mũ / chỉ số dưới có chứa phân số hoặc căn bậc hai (như a^{\frac{m}{n}}, 2^{-\frac{t}{T}}, a^{\frac{1}{nk}}, \log_{a^\beta})
+        function replaceBracedSuperSubBalanced(str) {
+            let out = str;
+            for (let pass = 0; pass < 4; pass++) {
+                let res = "", i = 0, changed = false;
+                while (i < out.length) {
+                    const ch = out[i];
+                    if ((ch === "^" || ch === "_") && out[i + 1] === "{") {
+                        let depth = 0, j = i + 1;
+                        while (j < out.length) {
+                            if (out[j] === "{") depth++;
+                            else if (out[j] === "}") {
+                                depth--;
+                                if (depth === 0) break;
+                            }
+                            j++;
+                        }
+                        if (depth === 0 && j < out.length) {
+                            const inner = out.slice(i + 2, j).trim();
+                            const formattedInner = formatMathTypeInlineTokens(inner);
+                            if (ch === "^") {
+                                const hasTall = /mt-frac|mt-sqrt/.test(formattedInner);
+                                res += hasTall
+                                    ? `<sup class="mt-sup-frac">${formattedInner}</sup>`
+                                    : `<sup class="mt-sup">${formattedInner}</sup>`;
+                            } else {
+                                res += `<sub class="mt-sub">${formattedInner}</sub>`;
+                            }
+                            i = j + 1;
+                            changed = true;
+                            continue;
+                        }
+                    }
+                    res += ch;
+                    i++;
+                }
+                out = res;
+                if (!changed) break;
+            }
+            return out;
+        }
+        s = replaceBracedSuperSubBalanced(s);
+
+        // Nâng cấp cặp ngoặc \left( ... \right), \left[ ... \right], \left| ... \right| thành ngoặc cao SVG ôm trọn phân số/căn!
+        function buildTallDelimPair(openChar, closeChar, innerHtml, trailingPowHtml) {
+            const leftSvg = openChar === "("
+                ? `<svg class="mt-delim-svg" viewBox="0 0 10 36" preserveAspectRatio="none" aria-hidden="true"><path d="M 8.5 1.5 C 2.5 8, 2.5 28, 8.5 34.5" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`
+                : (openChar === "["
+                    ? `<svg class="mt-delim-svg" viewBox="0 0 10 36" preserveAspectRatio="none" aria-hidden="true"><path d="M 8.5 1.5 L 3 1.5 L 3 34.5 L 8.5 34.5" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`
+                    : `<svg class="mt-delim-svg" style="width:0.26em;" viewBox="0 0 6 36" preserveAspectRatio="none" aria-hidden="true"><line x1="3" y1="1.5" x2="3" y2="34.5" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`);
+            const rightSvg = closeChar === ")"
+                ? `<svg class="mt-delim-svg" viewBox="0 0 10 36" preserveAspectRatio="none" aria-hidden="true"><path d="M 1.5 1.5 C 7.5 8, 7.5 28, 1.5 34.5" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`
+                : (closeChar === "]"
+                    ? `<svg class="mt-delim-svg" viewBox="0 0 10 36" preserveAspectRatio="none" aria-hidden="true"><path d="M 1.5 1.5 L 7 1.5 L 7 34.5 L 1.5 34.5" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`
+                    : `<svg class="mt-delim-svg" style="width:0.26em;" viewBox="0 0 6 36" preserveAspectRatio="none" aria-hidden="true"><line x1="3" y1="1.5" x2="3" y2="34.5" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`);
+            const core = `<span class="mt-delim-tall">${leftSvg}<span class="mt-delim-body">${innerHtml}</span>${rightSvg}</span>`;
+            return trailingPowHtml
+                ? `<span class="mt-delim-wrap">${core}<span class="mt-delim-pow">${trailingPowHtml}</span></span>`
+                : core;
+        }
+        function resolveStretchyDelims(str) {
+            let out = str;
+            const pairs = [
+                ["\uE011", "\uE012", "(", ")"],
+                ["\uE013", "\uE014", "[", "]"],
+                ["\uE015", "\uE016", "|", "|"]
+            ];
+            for (let pass = 0; pass < 4; pass++) {
+                let changed = false;
+                pairs.forEach(([oTok, cTok, oCh, cCh]) => {
+                    const rx = new RegExp(oTok + "([^" + oTok + cTok + "]*)" + cTok + "(?:(<sup class=\"mt-sup(?:-frac)?\">[\\s\\S]*?<\\/sup>)|([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿⁱ⁻⁺']+))?", "g");
+                    const next = out.replace(rx, function(_, inner, supTag, supChars) {
+                        const isTall = /mt-frac|mt-sqrt|mt-int-wrap|mt-cases|mt-op-under/.test(inner);
+                        if (!isTall) {
+                            return `${oCh}${inner}${cCh}${supTag || supChars || ""}`;
+                        }
+                        let powHtml = "";
+                        if (supTag) {
+                            const mIn = supTag.match(/^<sup[^>]*>([\s\S]*)<\/sup>$/i);
+                            powHtml = mIn ? mIn[1] : supTag;
+                        } else if (supChars) {
+                            powHtml = supChars;
+                        }
+                        return buildTallDelimPair(oCh, cCh, formatMathTypeInlineTokens(inner), powHtml);
+                    });
+                    if (next !== out) { out = next; changed = true; }
+                });
+                if (!changed) break;
+            }
+            return out
+                .replace(/\uE011/g, "(").replace(/\uE012/g, ")")
+                .replace(/\uE013/g, "[").replace(/\uE014/g, "]")
+                .replace(/\uE015/g, "|").replace(/\uE016/g, "|");
+        }
+        s = resolveStretchyDelims(s);
+
         s = s.replace(/\\{1,2}(?:,|;|!|:)/g, " ");
         s = s.replace(/\\{1,2}mathop\s*\{?([^{}]*)\}?/g, "$1");
 
@@ -5301,8 +5476,8 @@ function downloadEmbeddedWordTemplate() {
 
         s = s.replace(/\\{1,2}bar\{([^{}]+)\}/g, '<span class="mt-over">$1</span>');
         s = s.replace(/\\{1,2}bar([A-Za-z])/g, '<span class="mt-over">$1</span>');
-        s = s.replace(/([A-Za-z0-9])\\{1,2}(max|min|sup|inf)\b/g, '$1 <span class="mt-func">$2</span>');
-        s = s.replace(/\\{1,2}(max|min|sup|inf)\b/g, '<span class="mt-func">$1</span>');
+        s = s.replace(/([A-Za-z0-9])\\{1,2}(lim|max|min|sup|inf|deg)\b/g, '$1 <span class="mt-func">$2</span>');
+        s = s.replace(/\\{1,2}(lim|max|min|sup|inf|deg)\b/g, '<span class="mt-func">$1</span>');
         s = s.replace(/\s*[•●∙]\s*/g, " · ");
         s = s.replace(/\^\s*°/g, "°");
 
@@ -5312,6 +5487,9 @@ function downloadEmbeddedWordTemplate() {
         });
         s = s.replace(/\^([0-9])/g, function(_, d) {
             return supMap[d] || `<sup class="mt-sup">${d}</sup>`;
+        });
+        s = s.replace(/\^([A-Za-zαβγθλ])/g, function(_, ch) {
+            return `<sup class="mt-sup"><span class="mt-var">${ch}</span></sup>`;
         });
 
         function wrapVecAbsInEq(eqHtml) {
@@ -8950,7 +9128,10 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
     function formatLectureMathType(rawText, preserveSteps) {
         let s = collapsePipeSeparatedCharacters(String(rawText || ''));
         s = s.replace(/\bf\^\(x\)/g, "f'(x)");
-        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*+/g, '');
+        s = s.replace(/(\\{1,2}mathbb\{[NRZQ]\}|[ℕℝℤℚ])\s*\^\s*(?:\{\s*\*\s*\}|\*)/g, "$1^{∗}");
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        // Chỉ xóa dấu * thừa ngoài công thức $...$ (bảo toàn dấu * trong toán học)
+        s = s.split(/(\$[^$]+\$)/g).map((seg, idx) => idx % 2 === 1 ? seg : seg.replace(/\*+/g, '')).join('');
         if (typeof convertLatexToMathTypeFormat === 'function') {
             s = convertLatexToMathTypeFormat(s, true);
         }
@@ -8992,9 +9173,9 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
         }
         if (Array.isArray(lsDetail.formulas) && lsDetail.formulas.length > 0) {
             h += `<div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">II. Công thức & Phương pháp giải:</div>`;
-            h += `<div style="background:#eff6ff; border-left:3.5px solid #2563eb; padding:10px 14px; border-radius:6px; margin-bottom:12px;">`;
+            h += `<div style="background:#eff6ff; border-left:3.5px solid #2563eb; padding:12px 15px; border-radius:6px; margin-bottom:12px; line-height:1.86;">`;
             lsDetail.formulas.forEach(fm => {
-                h += `<div style="margin-bottom:6px;">• ${formatLectureMathType(fm, true)}</div>`;
+                h += `<div class="mt-fm-bullet-row" style="margin-bottom:8px;">• ${formatLectureMathType(fm, true)}</div>`;
             });
             h += `</div>`;
         }
