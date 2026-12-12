@@ -3483,19 +3483,19 @@
                     background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpolyline points='1,7 12,1.2 23,7' fill='none' stroke='%230f172a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
                 }
 
-                /* 5. Dấu ngoặc () và [] co giãn theo chiều cao bao trọn phân số, vectơ, căn thức */
+                /* 5. Dấu ngoặc () và [] co giãn theo chiều cao, giữ đúng đường cơ sở (baseline) cho a + (-b) và cos(u, v) */
                 .mt-delim-wrap {
                     display: inline-flex !important;
                     align-items: stretch !important;
-                    vertical-align: middle !important;
-                    margin: 0 0.06em !important;
+                    vertical-align: baseline !important;
+                    margin: 0 0.05em !important;
                     white-space: nowrap !important;
                 }
                 .mt-delim-mid {
                     display: inline-flex !important;
-                    align-items: center !important;
-                    padding: 0.06em 0.05em !important;
-                    line-height: 1.12 !important;
+                    align-items: baseline !important;
+                    padding: 0.02em 0.05em 0.04em !important;
+                    line-height: 1.0 !important;
                 }
                 .mt-delim-l, .mt-delim-r {
                     display: inline-block !important;
@@ -3526,11 +3526,26 @@
                     padding: 0.20em 0.22em 0.10em 0.22em !important;
                 }
 
-                /* Tách dòng dễ đọc trong bài giảng */
-                .mt-core-subline {
+                /* Phân cấp kí hiệu đầu dòng rõ ràng (cấp 1: • | cấp 2: ◦ | cấp 3: –) */
+                .mt-sub-item {
                     display: block;
-                    margin: 4px 0 2px 14px;
-                    line-height: 1.72;
+                    margin: 3px 0 2px 16px;
+                    padding-left: 14px;
+                    text-indent: -14px;
+                    line-height: 1.68;
+                }
+                .mt-sub-mark {
+                    display: inline-block;
+                    width: 14px;
+                    text-indent: 0;
+                    font-weight: 700;
+                    color: #1d4ed8;
+                }
+                .mt-sub-item-l3 {
+                    margin-left: 32px;
+                }
+                .mt-sub-item-l3 .mt-sub-mark {
+                    color: #475569;
                 }
 
                 /* 6. Quy tắc co giãn hình vẽ SVG & Sơ đồ tư duy tối ưu cho điện thoại (Responsive Mobile) */
@@ -3712,19 +3727,21 @@
         return res;
     }
 
-    // Tách các ý công thức cốt lõi viết nối tiếp bằng dấu ";" hoặc mệnh đề mới thành từng dòng rõ ràng trên toàn trang web
+    // Tách các ý công thức cốt lõi thành từng dòng cân đối (tách cả ý đầu tiên sau dấu ":" khi có chuỗi ý song song, dùng kí hiệu cấp 2 ◦ và cấp 3 –)
     function splitDenseLectureLines(htmlStr) {
-        if (!htmlStr || htmlStr.indexOf("mt-core-subline") !== -1) return htmlStr;
+        if (!htmlStr || htmlStr.indexOf("mt-sub-item") !== -1) return htmlStr;
         const protectedBlocks = [];
         let s = htmlStr.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<table\b[\s\S]*?<\/table>/gi, function (blk) {
             const id = protectedBlocks.length;
             protectedBlocks.push(blk);
             return `\uE301${id}\uE302`;
         });
-        // Tách dấu "; " nằm NGOÀI ngoặc () và [] khi ngay sau là công thức / mệnh đề mới
+
+        // Quét vị trí các dấu "; " ở mức ngoặc ngoài cùng (ngoài () và [])
         let pDepth = 0;
         let tagOpen = false;
-        let out = "";
+        const semiPositions = [];
+        let firstColonEnd = -1;
         for (let i = 0; i < s.length; i++) {
             const ch = s[i];
             if (ch === "<") tagOpen = true;
@@ -3732,30 +3749,51 @@
             else if (!tagOpen) {
                 if (ch === "(" || ch === "[") pDepth++;
                 else if ((ch === ")" || ch === "]") && pDepth > 0) pDepth--;
-                else if (ch === ";" && pDepth === 0 && s[i + 1] === " ") {
-                    const nextSlice = s.slice(i + 2, i + 42);
+                else if (ch === ":" && pDepth === 0 && firstColonEnd === -1 && i < 160 && s[i + 1] === " ") {
+                    firstColonEnd = i;
+                } else if (ch === ";" && pDepth === 0 && s[i + 1] === " ") {
+                    const nextSlice = s.slice(i + 2, i + 48);
                     if (/^(?:<span class="mt-eq|<strong|<b\b|\$)/.test(nextSlice)) {
-                        out += ';<span class="mt-core-subline">• </span>';
-                        i += 1;
-                        continue;
+                        semiPositions.push(i);
                     }
                 }
             }
-            out += ch;
         }
-        out = out.replace(/;\s*<span class="mt-core-subline">• <\/span>/g, ';<br><span style="display:inline-block;width:14px;"></span>• ');
-        out = out.replace(/\.\s+(Khi đó:|Với\s+<span class="mt-eq">[^<]{1,40}(?:90°|180°))/g, '.<br><span style="display:inline-block;width:14px;"></span>• $1');
+
+        if (semiPositions.length > 0) {
+            const breakFirstAfterColon = firstColonEnd !== -1 && semiPositions[0] > firstColonEnd;
+            const head = breakFirstAfterColon ? s.slice(0, firstColonEnd + 1) : "";
+            const bodyStart = breakFirstAfterColon ? firstColonEnd + 2 : 0;
+            const parts = [];
+            let cur = bodyStart;
+            semiPositions.forEach(pos => {
+                if (pos >= cur) {
+                    parts.push(s.slice(cur, pos + 1).trim());
+                    cur = pos + 2;
+                }
+            });
+            const tail = s.slice(cur).trim();
+            if (tail) parts.push(tail);
+
+            if (breakFirstAfterColon && parts.length >= 2) {
+                s = head + parts.map(p => `<span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p}</span>`).join("");
+            } else if (!breakFirstAfterColon && parts.length >= 2) {
+                s = parts[0] + parts.slice(1).map(p => `<span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p}</span>`).join("");
+            }
+        }
+
+        s = s.replace(/\.\s+(Khi đó:|Với\s+<span class="mt-eq">[^<]{1,40}(?:90°|180°))/g, '.<span class="mt-sub-item mt-sub-item-l3"><span class="mt-sub-mark">–</span>$1</span>');
         if (protectedBlocks.length > 0) {
-            out = out.replace(/\uE301(\d+)\uE302/g, (_, idx) => protectedBlocks[Number(idx)] || "");
+            s = s.replace(/\uE301(\d+)\uE302/g, (_, idx) => protectedBlocks[Number(idx)] || "");
         }
-        return out;
+        return s;
     }
 
     function installGrade10RuntimePatches() {
         try {
             injectStrictMathTypeCss();
 
-            if (typeof global.convertLatexToMathTypeFormat === "function" && !global.convertLatexToMathTypeFormat._mtV44Patched) {
+            if (typeof global.convertLatexToMathTypeFormat === "function" && !global.convertLatexToMathTypeFormat._mtV45Patched) {
                 const origMt = global.convertLatexToMathTypeFormat;
                 global.convertLatexToMathTypeFormat = function (inputStr, isSolutionMode, qObj) {
                     let s = String(inputStr || "");
@@ -3767,10 +3805,10 @@
                     const rendered = origMt(s, isSolutionMode, qObj);
                     return upgradeAngleSymbolsAndDelimsInHtml(rendered);
                 };
-                global.convertLatexToMathTypeFormat._mtV44Patched = true;
+                global.convertLatexToMathTypeFormat._mtV45Patched = true;
             }
 
-            if (typeof global.formatLectureMathType === "function" && !global.formatLectureMathType._mtV44Patched) {
+            if (typeof global.formatLectureMathType === "function" && !global.formatLectureMathType._mtV45Patched) {
                 const origFmt = global.formatLectureMathType;
                 global.formatLectureMathType = function (rawText, preserveSteps) {
                     let s = String(rawText || "");
@@ -3782,7 +3820,7 @@
                     const rendered = upgradeAngleSymbolsAndDelimsInHtml(origFmt(s, preserveSteps));
                     return preserveSteps !== false ? splitDenseLectureLines(rendered) : rendered;
                 };
-                global.formatLectureMathType._mtV44Patched = true;
+                global.formatLectureMathType._mtV45Patched = true;
             }
 
             if (typeof global.assignGrade10BundleToChapters === "function" && !global.assignGrade10BundleToChapters._chV41Patched) {
@@ -3841,7 +3879,7 @@
     }
 
     global.MATH_SVG_ENGINE = {
-        version: "4.4-k10-k12-ux-typography-delims",
+        version: "4.5-k10-k12-hierarchy-baseline-polish",
         listPresets: function () { return Object.keys(PRESETS); },
         listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
         hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
