@@ -1745,7 +1745,10 @@
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
             <b style="color:#1e3a8a;" id="eem-q-count-label">Danh sách câu hỏi trong đề:</b>
-            <button type="button" class="btn btn-success btn-sm" onclick="saveExamMetadataAndRefresh()">💾 Lưu thông tin đề</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="downloadExamToWordDocx(document.getElementById('eem-exam-id').value)">📥 Tải Word (.docx)</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="saveExamMetadataAndRefresh()">💾 Lưu thông tin đề</button>
+            </div>
         </div>
         <div id="eem-questions-list" style="max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
     </div>
@@ -1863,7 +1866,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261212i"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261212j"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
     (function(){
@@ -9331,7 +9334,7 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
                                 return `
                                     <span style="display:inline-flex; align-items:center; border:1.5px solid ${pal.border}; background:${pal.bg}; border-radius:7px; overflow:hidden;">
                                         <button type="button" style="border:none; background:transparent; color:${pal.text}; padding:4px 9px; font-size:0.78rem; font-weight:800; cursor:pointer;" title="${shortTitle.replace(/"/g, '&quot;')}" onclick="startSpecificExamById('${ex.id}')">Đề ${codeNo}</button>
-                                        ${canStaffEdit ? `<button type="button" title="Xóa Đề ${codeNo}" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#dc2626; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" onclick="deleteSingleExamByStaff('${ex.id}')">✕</button>` : ''}
+                                        ${canStaffEdit ? `<button type="button" title="Tải file Word (.docx) Đề ${codeNo} & Lời giải chi tiết (LaTeX)" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#047857; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" onclick="downloadExamToWordDocx('${ex.id}')">📥</button><button type="button" title="Xóa Đề ${codeNo}" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#dc2626; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" onclick="deleteSingleExamByStaff('${ex.id}')">✕</button>` : ''}
                                     </span>
                                 `;
                             }).join('');
@@ -9664,6 +9667,577 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
             if (Array.isArray(built) && built.length > 0) return built;
         }
         return [];
+    }
+
+    // =========================================================================
+    // XUẤT FILE WORD (.DOCX) ĐỀ THI & LỜI GIẢI CHI TIẾT (CÔNG THỨC LATEX $...$)
+    // =========================================================================
+    function getQuestionsForExamWordExport(exObj) {
+        if (!exObj) return [];
+        try {
+            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            if (Array.isArray(pools[exObj.id]) && pools[exObj.id].length > 0) return pools[exObj.id];
+        } catch (e) {}
+        if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[exObj.id]) && window.PUBLISHED_EXAM_POOLS[exObj.id].length > 0) {
+            return window.PUBLISHED_EXAM_POOLS[exObj.id];
+        }
+        if (Array.isArray(exObj.questions) && exObj.questions.length > 0) {
+            return exObj.questions;
+        }
+        const drawn = [];
+        const usedIds = new Set();
+        const matrixRules = Array.isArray(exObj.matrix) && exObj.matrix.length > 0 ? exObj.matrix : [];
+        for (const rule of matrixRules) {
+            const needCnt = Math.max(1, parseInt(rule.count, 10) || 1);
+            let candidates = (window.ALL_QUESTIONS || []).filter(q =>
+                !usedIds.has(q.id) &&
+                q.lessonId === rule.lessonId &&
+                q.type === rule.type &&
+                (!rule.level || rule.level === "ANY" || q.level === rule.level)
+            );
+            if (candidates.length < needCnt) {
+                const sameGradeSameType = (window.ALL_QUESTIONS || []).filter(q =>
+                    !usedIds.has(q.id) &&
+                    String(q.grade) === String(exObj.grade) &&
+                    q.type === rule.type &&
+                    !candidates.some(c => c.id === q.id)
+                );
+                candidates = [...candidates, ...sameGradeSameType];
+            }
+            while (candidates.length < needCnt && typeof buildKnttCompliantBackupQuestion === "function") {
+                const backupQ = buildKnttCompliantBackupQuestion(
+                    rule.type,
+                    exObj.grade,
+                    rule.chapterId || exObj.chapterId,
+                    rule.lessonId,
+                    candidates.length + 1,
+                    rule.level === "ANY" ? "" : rule.level
+                );
+                if (backupQ && !candidates.some(c => c.id === backupQ.id)) {
+                    candidates.push(backupQ);
+                } else {
+                    break;
+                }
+            }
+            candidates.slice(0, needCnt).forEach(q => {
+                usedIds.add(q.id);
+                drawn.push({ ...q, points: rule.pointsEach || 1.0 });
+            });
+        }
+        return drawn;
+    }
+
+    function normalizeUnicodeToLatexInsideMath(rawMath) {
+        if (!rawMath) return "";
+        let t = String(rawMath);
+        const supRev = { "⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","ⁿ":"n","ⁱ":"i","⁻":"-","⁺":"+","∗":"*" };
+        const subRev = { "₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","ₙ":"n","ᵢ":"i","ⱼ":"j","ₖ":"k","ₘ":"m" };
+        t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿⁱ⁻⁺∗]+/g, (seq) => {
+            const mapped = seq.split("").map(c => supRev[c] || c).join("");
+            return mapped.length === 1 ? `^${mapped}` : `^{${mapped}}`;
+        });
+        t = t.replace(/[₀₁₂₃₄₅₆₇₈₉ₙᵢⱼₖₘ]+/g, (seq) => {
+            const mapped = seq.split("").map(c => subRev[c] || c).join("");
+            return mapped.length === 1 ? `_${mapped}` : `_{${mapped}}`;
+        });
+        const symPairs = [
+            [/−/g, "-"],
+            [/≤/g, " \\le "],
+            [/≥/g, " \\ge "],
+            [/≠/g, " \\ne "],
+            [/≈/g, " \\approx "],
+            [/≡/g, " \\equiv "],
+            [/±/g, " \\pm "],
+            [/∓/g, " \\mp "],
+            [/×/g, " \\times "],
+            [/[·•●∙]/g, " \\cdot "],
+            [/⇒/g, " \\Rightarrow "],
+            [/⇔/g, " \\Leftrightarrow "],
+            [/→/g, " \\to "],
+            [/↔/g, " \\leftrightarrow "],
+            [/∈/g, " \\in "],
+            [/∉/g, " \\notin "],
+            [/⊆/g, " \\subseteq "],
+            [/⊂/g, " \\subset "],
+            [/∪/g, " \\cup "],
+            [/∩/g, " \\cap "],
+            [/∅/g, " \\emptyset "],
+            [/∀/g, " \\forall "],
+            [/∃/g, " \\exists "],
+            [/∞/g, " \\infty "],
+            [/⊥/g, " \\perp "],
+            [/∥/g, " \\parallel "],
+            [/△/g, " \\triangle "],
+            [/∖/g, " \\setminus "],
+            [/ℝ/g, " \\mathbb{R} "],
+            [/ℕ/g, " \\mathbb{N} "],
+            [/ℤ/g, " \\mathbb{Z} "],
+            [/ℚ/g, " \\mathbb{Q} "],
+            [/π/g, " \\pi "],
+            [/α/g, " \\alpha "],
+            [/β/g, " \\beta "],
+            [/γ/g, " \\gamma "],
+            [/δ/g, " \\delta "],
+            [/Δ/g, " \\Delta "],
+            [/θ/g, " \\theta "],
+            [/φ/g, " \\varphi "],
+            [/λ/g, " \\lambda "],
+            [/ω/g, " \\omega "],
+            [/Ω/g, " \\Omega "],
+            [/σ/g, " \\sigma "],
+            [/Σ/g, " \\Sigma "],
+            [/°/g, "^\\circ"],
+            [/…/g, " \\dots "],
+            [/‖/g, " \\| "]
+        ];
+        symPairs.forEach(([rx, rep]) => { t = t.replace(rx, rep); });
+        // Dấu "\" độc lập cho hiệu tập hợp (tránh đụng lệnh LaTeX \frac, \mathbb...)
+        t = t.replace(/(\\mathbb\{[RNZQ]\})\s*\\\s*(?![a-zA-Z{\\])/g, "$1 \\setminus ");
+        t = t.replace(/\s{2,}/g, " ").trim();
+        return t;
+    }
+
+    function htmlMathTypeToLatexForWord(rawHtml, mediaList, isSolutionMode, qObj) {
+        if (!rawHtml || typeof rawHtml !== "string") return "";
+        let src = String(rawHtml);
+        // Nếu còn thẻ [DIAGRAM:...] thì dựng thành ảnh PNG trước để nhúng vào Word
+        if (src.indexOf("[DIAGRAM:") !== -1 && typeof renderDiagramTagInText === "function") {
+            try { src = renderDiagramTagInText(src, Boolean(isSolutionMode), qObj); } catch (e) {}
+        }
+        src = cleanDuplicateLabelsAndHighlights(src);
+
+        // Trường hợp nội dung vẫn đang là LaTeX thuần (chưa chuyển sang span .mt-*) và không chứa thẻ HTML
+        if (!/<[a-z][\s\S]*>/i.test(src)) {
+            return src.replace(/\r\n?/g, "\n").trim();
+        }
+
+        const host = document.createElement("div");
+        host.innerHTML = src;
+
+        function walkNode(node, inMath) {
+            if (!node) return "";
+            if (node.nodeType === 3) {
+                let txt = node.nodeValue || "";
+                if (inMath) {
+                    txt = txt.replace(/\{/g, "\\{").replace(/\}/g, "\\}");
+                    return normalizeUnicodeToLatexInsideMath(txt);
+                }
+                return txt;
+            }
+            if (node.nodeType !== 1) return "";
+            const tag = node.tagName.toUpperCase();
+            const cls = String(node.className || "");
+
+            if (tag === "BR") return "\n";
+            if (tag === "IMG") {
+                const imgSrc = node.getAttribute("src") || "";
+                const mData = imgSrc.match(/^data:image\/(png|jpeg|jpg);base64,([A-Za-z0-9+/=\s]+)$/i);
+                if (mData && Array.isArray(mediaList)) {
+                    const ext = mData[1].toLowerCase() === "png" ? "png" : "jpeg";
+                    const b64 = mData[2].replace(/\s+/g, "");
+                    const idx = mediaList.length;
+                    mediaList.push({
+                        ext,
+                        b64,
+                        w: node.naturalWidth || parseInt(node.getAttribute("width"), 10) || 460,
+                        h: node.naturalHeight || parseInt(node.getAttribute("height"), 10) || 320
+                    });
+                    return `\n[[DOCX_IMG:${idx}]]\n`;
+                }
+                return "\n[Hình minh họa]\n";
+            }
+            if (tag === "SVG") {
+                if (/\b(?:mt-hat-svg|mt-sqrt-svg|mt-cases-brace)\b/.test(cls)) return "";
+                return "";
+            }
+            if (/\bmt-step-bullet\b/.test(cls)) {
+                const txt = (node.textContent || "").trim();
+                return txt ? `\n${txt} ` : "\n• ";
+            }
+            if (/\bmt-quad-sep\b/.test(cls)) {
+                return inMath ? " \\quad " : "   ";
+            }
+
+            if (/\bmt-eq\b/.test(cls) || /\b(?:mathtype-expr|mt-formula)\b/.test(cls)) {
+                const inner = Array.from(node.childNodes).map(ch => walkNode(ch, true)).join("").replace(/\s{2,}/g, " ").trim();
+                if (!inner) return "";
+                return inMath ? inner : `$${inner}$`;
+            }
+
+            const wrapIfOutsideMath = (latexExpr) => {
+                const cleaned = String(latexExpr || "").replace(/\s{2,}/g, " ").trim();
+                if (!cleaned) return "";
+                return inMath ? cleaned : `$${cleaned}$`;
+            };
+
+            if (/\bmt-frac\b/.test(cls)) {
+                const kids = Array.from(node.children);
+                const num = kids[0] ? Array.from(kids[0].childNodes).map(ch => walkNode(ch, true)).join("").trim() : "";
+                const den = kids[1] ? Array.from(kids[1].childNodes).map(ch => walkNode(ch, true)).join("").trim() : "";
+                return wrapIfOutsideMath(`\\frac{${num}}{${den}}`);
+            }
+            if (/\bmt-sqrt\b/.test(cls)) {
+                const bodyEl = node.querySelector(":scope > .mt-sqrt-body") || node.querySelector(".mt-sqrt-body");
+                const inner = bodyEl ? Array.from(bodyEl.childNodes).map(ch => walkNode(ch, true)).join("").trim() : "";
+                return wrapIfOutsideMath(`\\sqrt{${inner}}`);
+            }
+            if (/\bmt-vec\b/.test(cls)) {
+                const inner = Array.from(node.childNodes).map(ch => walkNode(ch, true)).join("").trim();
+                return wrapIfOutsideMath(`\\overrightarrow{${inner}}`);
+            }
+            if (/\bmt-abs-vec\b/.test(cls)) {
+                const inner = Array.from(node.childNodes).map(ch => walkNode(ch, true)).join("").trim();
+                return wrapIfOutsideMath(`|${inner}|`);
+            }
+            if (/\bmt-over\b/.test(cls)) {
+                const inner = Array.from(node.childNodes).map(ch => walkNode(ch, true)).join("").trim();
+                return wrapIfOutsideMath(`\\overline{${inner}}`);
+            }
+            if (/\bmt-angle-hat\b/.test(cls)) {
+                const txtEl = node.querySelector(".mt-angle-txt") || node;
+                const inner = Array.from(txtEl.childNodes).map(ch => walkNode(ch, true)).join("").trim();
+                return wrapIfOutsideMath(`\\widehat{${inner}}`);
+            }
+            if (/\bmt-cases\b/.test(cls)) {
+                const rows = Array.from(node.querySelectorAll(".mt-cases-row")).map(r =>
+                    Array.from(r.childNodes).map(ch => walkNode(ch, true)).join("").trim()
+                ).filter(Boolean);
+                return wrapIfOutsideMath(`\\begin{cases} ${rows.join(" \\\\ ")} \\end{cases}`);
+            }
+            if (/\bmt-int-wrap\b/.test(cls)) {
+                const symEl = node.querySelector(".mt-int-sym");
+                const topEl = node.querySelector(".mt-int-top");
+                const botEl = node.querySelector(".mt-int-bot");
+                const symTxt = (symEl ? symEl.textContent : "").trim();
+                const cmd = symTxt.indexOf("∑") !== -1 ? "\\sum" : "\\int";
+                const topL = topEl ? Array.from(topEl.childNodes).map(ch => walkNode(ch, true)).join("").trim() : "";
+                const botL = botEl ? Array.from(botEl.childNodes).map(ch => walkNode(ch, true)).join("").trim() : "";
+                return wrapIfOutsideMath(`${cmd}_{${botL}}^{${topL}}`);
+            }
+            if (/\bmt-op-under\b/.test(cls)) {
+                const mainEl = node.querySelector(".mt-op-main");
+                const subEl = node.querySelector(".mt-op-sub");
+                const mainTxt = (mainEl ? mainEl.textContent : "lim").trim();
+                const cmd = mainTxt === "∑" ? "\\sum" : `\\${mainTxt}`;
+                const subL = subEl ? Array.from(subEl.childNodes).map(ch => walkNode(ch, true)).join("").trim() : "";
+                return wrapIfOutsideMath(`${cmd}_{${subL}}`);
+            }
+            if (/\bmt-eval-wrap\b/.test(cls)) {
+                const limSpans = node.querySelectorAll(".mt-int-lim > span");
+                const topL = limSpans[0] ? Array.from(limSpans[0].childNodes).map(ch => walkNode(ch, true)).join("").trim() : "";
+                const botL = limSpans[1] ? Array.from(limSpans[1].childNodes).map(ch => walkNode(ch, true)).join("").trim() : "";
+                return wrapIfOutsideMath(`\\Big|_{${botL}}^{${topL}}`);
+            }
+            if (/\bmt-func\b/.test(cls)) {
+                const fn = (node.textContent || "").trim();
+                if (fn === "d") return inMath ? "\\mathrm{d}" : "d";
+                const knownFns = ["sin", "cos", "tan", "cot", "arcsin", "arccos", "arctan", "log", "ln", "lim", "max", "min"];
+                if (inMath && knownFns.includes(fn)) return `\\${fn} `;
+                return fn;
+            }
+            if (/\bmt-txt\b/.test(cls)) {
+                const t = (node.textContent || "").trim();
+                return inMath ? `\\text{${t}}` : t;
+            }
+            if (/\bmt-dot\b/.test(cls)) {
+                return inMath ? " \\cdot " : " · ";
+            }
+            if (/\bmt-sub\b/.test(cls) || tag === "SUB") {
+                const inner = Array.from(node.childNodes).map(ch => walkNode(ch, true)).join("").trim();
+                return inMath ? (inner.length === 1 ? `_${inner}` : `_{${inner}}`) : `$_{${inner}}$`;
+            }
+            if (/\bmt-sup\b/.test(cls) || tag === "SUP") {
+                const inner = Array.from(node.childNodes).map(ch => walkNode(ch, true)).join("").trim();
+                return inMath ? (inner.length === 1 ? `^${inner}` : `^{${inner}}`) : `$^{${inner}}$`;
+            }
+
+            const childrenOut = Array.from(node.childNodes).map(ch => walkNode(ch, inMath)).join("");
+            if (tag === "P" || tag === "DIV" || tag === "LI") {
+                return childrenOut + "\n";
+            }
+            return childrenOut;
+        }
+
+        let res = walkNode(host, false);
+        res = res.replace(/\$\$/g, " ").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+        return res;
+    }
+
+    function xmlEscapeDocx(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&apos;");
+    }
+
+    function buildDocxParagraphXml(text, opts) {
+        const o = opts || {};
+        const align = o.align ? `<w:jc w:val="${o.align}"/>` : "";
+        const spBefore = o.spaceBefore !== undefined ? o.spaceBefore : 40;
+        const spAfter = o.spaceAfter !== undefined ? o.spaceAfter : 80;
+        const indent = o.indentLeft ? `<w:ind w:left="${o.indentLeft}"/>` : "";
+        const sz = (o.sizePt || 13) * 2;
+        const boldTag = o.bold ? "<w:b/>" : "";
+        const italicTag = o.italic ? "<w:i/>" : "";
+        const colorTag = o.color ? `<w:color w:val="${o.color}"/>` : "";
+        const rPr = `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${boldTag}${italicTag}${colorTag}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+
+        let runsXml = "";
+        if (o.prefixBold) {
+            const pRPr = `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:b/>${colorTag}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+            runsXml += `<w:r>${pRPr}<w:t xml:space="preserve">${xmlEscapeDocx(o.prefixBold)}</w:t></w:r>`;
+        }
+        if (text !== undefined && text !== null && String(text) !== "") {
+            runsXml += `<w:r>${rPr}<w:t xml:space="preserve">${xmlEscapeDocx(text)}</w:t></w:r>`;
+        }
+        return `<w:p><w:pPr>${align}<w:spacing w:before="${spBefore}" w:after="${spAfter}" w:line="276" w:lineRule="auto"/>${indent}</w:pPr>${runsXml}</w:p>`;
+    }
+
+    function buildDocxImageParagraphXml(rId, imgIdx, widthPx, heightPx) {
+        const maxCmW = 13.5;
+        const emuPerCm = 360000;
+        const ratio = (widthPx > 0 && heightPx > 0) ? (heightPx / widthPx) : 0.68;
+        const targetCmW = Math.min(maxCmW, Math.max(6.0, (widthPx || 440) / 38));
+        const cx = Math.round(targetCmW * emuPerCm);
+        const cy = Math.round(targetCmW * ratio * emuPerCm);
+        const docPrId = 100 + imgIdx;
+        return `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="80" w:after="100"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${docPrId}" name="Hinh_${docPrId}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${docPrId}" name="image_${docPrId}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+    }
+
+    function appendRichLatexLinesToDocx(paragraphs, rawText, mediaList, firstLinePrefix, opts) {
+        const lines = String(rawText || "").split("\n");
+        let usedPrefix = false;
+        lines.forEach(line => {
+            const trimmed = line.trim();
+            if (!trimmed) return;
+            const imgM = trimmed.match(/^\[\[DOCX_IMG:(\d+)\]\]$/);
+            if (imgM) {
+                const idx = parseInt(imgM[1], 10);
+                const item = mediaList[idx];
+                if (item) {
+                    paragraphs.push(buildDocxImageParagraphXml(`rIdImg${idx + 1}`, idx, item.w, item.h));
+                }
+                return;
+            }
+            const o = { ...(opts || {}) };
+            if (firstLinePrefix && !usedPrefix) {
+                o.prefixBold = firstLinePrefix;
+                usedPrefix = true;
+            }
+            paragraphs.push(buildDocxParagraphXml(trimmed, o));
+        });
+        if (firstLinePrefix && !usedPrefix) {
+            paragraphs.push(buildDocxParagraphXml("", { ...(opts || {}), prefixBold: firstLinePrefix }));
+        }
+    }
+
+    async function downloadExamToWordDocx(examId) {
+        const ex = getAllExamsList().find(item => item.id === examId);
+        if (!ex) {
+            alert("Không tìm thấy dữ liệu đề này.");
+            return;
+        }
+        const qs = getQuestionsForExamWordExport(ex);
+        if (!qs || qs.length === 0) {
+            alert("Đề này chưa có câu hỏi để xuất file Word.");
+            return;
+        }
+
+        const mcqQs = qs.filter(q => q.type === "mcq");
+        const tfQs = qs.filter(q => q.type === "tf");
+        const shortQs = qs.filter(q => q.type === "short");
+        const essayQs = qs.filter(q => q.type === "essay");
+
+        const mediaList = [];
+        const pList = [];
+
+        pList.push(buildDocxParagraphXml("SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG — TRƯỜNG THPT AN PHÚ (TỔ TOÁN)", { align: "center", bold: true, sizePt: 12, color: "1E3A8A", spaceBefore: 0, spaceAfter: 40 }));
+        pList.push(buildDocxParagraphXml(String(ex.title || "ĐỀ KIỂM TRA MÔN TOÁN").toUpperCase(), { align: "center", bold: true, sizePt: 14, color: "0F172A", spaceBefore: 40, spaceAfter: 40 }));
+        pList.push(buildDocxParagraphXml(`Môn: Toán ${ex.grade || selectedFolderGrade || ""}  |  Thời gian làm bài: ${ex.durationMinutes || 15} phút  |  Tổng số câu: ${qs.length}`, { align: "center", italic: true, sizePt: 12, color: "334155", spaceBefore: 0, spaceAfter: 60 }));
+        pList.push(buildDocxParagraphXml("(Ghi chú dành cho GV: Toàn bộ công thức toán học được xuất ở định dạng LaTeX $...$, sẵn sàng chuyển sang MathType bằng phím Toggle TeX trong Word)", { align: "center", italic: true, sizePt: 10.5, color: "64748B", spaceBefore: 0, spaceAfter: 160 }));
+
+        const optLabels = ["A", "B", "C", "D"];
+        const tfLabels = ["a", "b", "c", "d"];
+        const answerSummary = [];
+        const orderedWithLabels = [];
+
+        if (mcqQs.length > 0) {
+            pList.push(buildDocxParagraphXml("PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 120, spaceAfter: 80 }));
+            mcqQs.forEach((q, idx) => {
+                const num = idx + 1;
+                const lvlTag = q.level ? ` [${q.level}]` : "";
+                const qLatex = htmlMathTypeToLatexForWord(q.q || "", mediaList, false, q);
+                appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}${lvlTag}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
+                const opts = Array.isArray(q.options) ? q.options : [];
+                opts.forEach((opt, oi) => {
+                    const optLatex = htmlMathTypeToLatexForWord(cleanOptionDuplicatePrefix(opt || ""), mediaList, false, q);
+                    appendRichLatexLinesToDocx(pList, optLatex, mediaList, `${optLabels[oi] || String(oi + 1)}. `, { sizePt: 13, indentLeft: 360, spaceBefore: 20, spaceAfter: 30 });
+                });
+                const ansChar = optLabels[Number(q.answer)] || "A";
+                answerSummary.push(`Phần I - Câu ${num}: ${ansChar}`);
+                orderedWithLabels.push({ section: "PHẦN I", label: `Câu ${num}${lvlTag}`, ansText: `Chọn ${ansChar}`, q });
+            });
+        }
+
+        if (tfQs.length > 0) {
+            pList.push(buildDocxParagraphXml("PHẦN II. Câu trắc nghiệm đúng sai", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 140, spaceAfter: 80 }));
+            tfQs.forEach((q, idx) => {
+                const num = idx + 1;
+                const qLatex = htmlMathTypeToLatexForWord(q.q || "", mediaList, false, q);
+                appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
+                const stmts = Array.isArray(q.statements) ? q.statements : [];
+                const ansParts = [];
+                stmts.forEach((st, si) => {
+                    const stLatex = htmlMathTypeToLatexForWord(st.text || "", mediaList, false, q);
+                    const ch = tfLabels[si] || String(si + 1);
+                    appendRichLatexLinesToDocx(pList, stLatex, mediaList, `${ch}) `, { sizePt: 13, indentLeft: 360, spaceBefore: 20, spaceAfter: 30 });
+                    ansParts.push(`${ch}) ${st.correct ? "Đúng" : "Sai"}`);
+                });
+                const ansStr = ansParts.join("; ");
+                answerSummary.push(`Phần II - Câu ${num}: ${ansStr}`);
+                orderedWithLabels.push({ section: "PHẦN II", label: `Câu ${num}`, ansText: ansStr, q });
+            });
+        }
+
+        if (shortQs.length > 0) {
+            pList.push(buildDocxParagraphXml("PHẦN III. Câu trắc nghiệm trả lời ngắn", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 140, spaceAfter: 80 }));
+            shortQs.forEach((q, idx) => {
+                const num = idx + 1;
+                const lvlTag = q.level ? ` [${q.level}]` : "";
+                const qLatex = htmlMathTypeToLatexForWord(q.q || "", mediaList, false, q);
+                appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}${lvlTag}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
+                const ansStr = htmlMathTypeToLatexForWord(String(q.answer ?? ""), mediaList, false, q);
+                answerSummary.push(`Phần III - Câu ${num}: ${ansStr}`);
+                orderedWithLabels.push({ section: "PHẦN III", label: `Câu ${num}${lvlTag}`, ansText: `Đáp số: ${ansStr}`, q });
+            });
+        }
+
+        if (essayQs.length > 0) {
+            pList.push(buildDocxParagraphXml("PHẦN IV. Tự luận", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 140, spaceAfter: 80 }));
+            essayQs.forEach((q, idx) => {
+                const num = idx + 1;
+                const lvlTag = q.level ? ` [${q.level}]` : "";
+                const qLatex = htmlMathTypeToLatexForWord(q.q || "", mediaList, false, q);
+                appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}${lvlTag}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
+                orderedWithLabels.push({ section: "PHẦN IV", label: `Câu ${num}${lvlTag}`, ansText: "Xem lời giải chi tiết", q });
+            });
+        }
+
+        pList.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
+        pList.push(buildDocxParagraphXml("ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI CHI TIẾT", { align: "center", bold: true, sizePt: 14, color: "065F46", spaceBefore: 40, spaceAfter: 100 }));
+
+        if (answerSummary.length > 0) {
+            pList.push(buildDocxParagraphXml("I. Bảng đáp án nhanh:", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 60, spaceAfter: 60 }));
+            answerSummary.forEach(line => {
+                pList.push(buildDocxParagraphXml(line, { sizePt: 12.5, indentLeft: 300, spaceBefore: 20, spaceAfter: 30 }));
+            });
+        }
+
+        pList.push(buildDocxParagraphXml("II. Lời giải chi tiết:", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 120, spaceAfter: 60 }));
+        let lastSec = "";
+        orderedWithLabels.forEach(item => {
+            if (item.section !== lastSec) {
+                pList.push(buildDocxParagraphXml(item.section, { bold: true, sizePt: 12.5, color: "065F46", spaceBefore: 100, spaceAfter: 40 }));
+                lastSec = item.section;
+            }
+            pList.push(buildDocxParagraphXml(item.ansText, { prefixBold: `${item.label}: `, bold: false, sizePt: 13, color: "B91C1C", spaceBefore: 60, spaceAfter: 30 }));
+            const solRaw = item.q.solution || "Đang cập nhật lời giải chi tiết.";
+            const solLatex = htmlMathTypeToLatexForWord(solRaw, mediaList, true, item.q);
+            appendRichLatexLinesToDocx(pList, solLatex, mediaList, "Lời giải: ", { sizePt: 13, indentLeft: 280, spaceBefore: 20, spaceAfter: 60 });
+        });
+
+        const safeFileName = ("De_LoiGiai_" + String(ex.title || ex.id || "Toan"))
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d").replace(/Đ/g, "D")
+            .replace(/[^a-zA-Z0-9_-]+/g, "_")
+            .replace(/^_+|_+$/g, "")
+            .slice(0, 72) + ".docx";
+
+        if (typeof JSZip === "undefined") {
+            alert("Thư viện JSZip chưa tải xong, vui lòng kiểm tra kết nối mạng và thử lại.");
+            return;
+        }
+
+        try {
+            const zip = new JSZip();
+
+            const hasPng = mediaList.some(m => m.ext === "png");
+            const hasJpg = mediaList.some(m => m.ext !== "png");
+            const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  ${hasPng ? '<Default Extension="png" ContentType="image/png"/>' : ''}
+  ${hasJpg ? '<Default Extension="jpeg" ContentType="image/jpeg"/>' : ''}
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+
+            const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+            let docRelsItems = `<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
+            mediaList.forEach((m, idx) => {
+                const fname = `media/image${idx + 1}.${m.ext}`;
+                docRelsItems += `\n  <Relationship Id="rIdImg${idx + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${fname}"/>`;
+                zip.file(`word/${fname}`, m.b64, { base64: true });
+            });
+            const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  ${docRelsItems}
+</Relationships>`;
+
+            const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults>
+    <w:rPrDefault>
+      <w:rPr>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+        <w:sz w:val="26"/>
+        <w:szCs w:val="26"/>
+      </w:rPr>
+    </w:rPrDefault>
+  </w:docDefaults>
+</w:styles>`;
+
+            const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+  <w:body>
+    ${pList.join("\n    ")}
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+            zip.file("[Content_Types].xml", contentTypesXml);
+            zip.file("_rels/.rels", rootRelsXml);
+            zip.file("word/_rels/document.xml.rels", docRelsXml);
+            zip.file("word/styles.xml", stylesXml);
+            zip.file("word/document.xml", documentXml);
+
+            const blob = await zip.generateAsync({
+                type: "blob",
+                mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = safeFileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        } catch (err) {
+            alert("Lỗi khi tạo file Word (.docx): " + err.message);
+        }
     }
 
     function openExamEditorModal(examId) {
@@ -11179,6 +11753,7 @@ function doPost(e) {
                     </div>
                     <div class="exam-tile-actions">
                         <button type="button" class="btn btn-sm" style="background:${sec.border}; flex:1;" onclick="launchMatrixExamById('${ex.id}')">${hasPw ? '🔑 NHẬP MÃ & THI' : 'LÀM BÀI ➔'}</button>
+                        ${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm" title="Tải file Word (.docx) Đề & Lời giải chi tiết (công thức LaTeX)" onclick="downloadExamToWordDocx('${ex.id}')">📥 Tải Word</button>` : ''}
                         ${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${ex.id}')">✏️ Sửa đề</button>` : ''}
                         ${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${ex.id}')">🗑️ Xóa</button>` : ''}
                     </div>
@@ -12652,8 +13227,8 @@ function doPost(e) {
     function resolveChapterIdFromLecturePayload(dataObj, fallbackGrade) {
         if (!dataObj || typeof dataObj !== "object") return "";
         const rawCid = String(dataObj.chapter_id || "").trim();
-        // 1. Dạng chuẩn T10_C1 / T11_C2 / T12_C4
-        if (/^T(10|11|12)_C\d+$/i.test(rawCid)) {
+        // 1. Dạng chuẩn T10_C1 / T11_C2 / T12_C4 / T10_CD / T11_CD
+        if (/^T(10|11|12)_(?:C\d+|CD)$/i.test(rawCid)) {
             return rawCid.toUpperCase();
         }
         // 2. Dạng toan10_chuong-1 / toan12_chuong-4
@@ -12692,6 +13267,12 @@ function doPost(e) {
                 "./data/lectures/t10_bai_giang.json",
                 "./data/lectures/khoi-10/t10_bai_giang.json",
                 "./t10_bai_giang.json"
+            );
+        } else if (g === "11") {
+            paths.push(
+                "./data/lectures/t11_bai_giang.json",
+                "./data/lectures/khoi-11/t11_bai_giang.json",
+                "./t11_bai_giang.json"
             );
         }
         if (num) {
@@ -12742,10 +13323,12 @@ function doPost(e) {
         return window._lectureManifestCache;
     }
 
-    function assignGrade10BundleToChapters(bundleObj) {
+    function assignGradeBundleToChapters(grade, bundleObj) {
+        const g = String(grade || (bundleObj && bundleObj.grade) || "10");
         if (!bundleObj || typeof bundleObj !== "object") return false;
-        window.CURRENT_TOAN10_DATA = bundleObj;
-        const chList = CURRICULUM_TREE["10"]?.chapters || [];
+        if (g === "10") window.CURRENT_TOAN10_DATA = bundleObj;
+        if (g === "11") window.CURRENT_TOAN11_DATA = bundleObj;
+        const chList = CURRICULUM_TREE[g]?.chapters || [];
         const allDetails = Array.isArray(bundleObj.lesson_details) ? bundleObj.lesson_details : [];
         let assignedAny = false;
         chList.forEach(ch => {
@@ -12755,12 +13338,12 @@ function doPost(e) {
             const matchedLessons = allDetails.filter(ld => {
                 const lid = String(ld?.lesson_id || "");
                 if (!lid) return false;
-                if (isCd) return /^T10_CD/i.test(lid);
-                return chNum ? new RegExp(`^T10_C${chNum}_`, "i").test(lid) : false;
+                if (isCd) return new RegExp(`^T${g}_CD`, "i").test(lid);
+                return chNum ? new RegExp(`^T${g}_C${chNum}_`, "i").test(lid) : false;
             });
             const ownCh = (bundleObj.chapters && typeof bundleObj.chapters === "object" && bundleObj.chapters[ch.id]) ? bundleObj.chapters[ch.id] : null;
             const chPayload = {
-                grade: "10",
+                grade: g,
                 chapter_id: ch.id,
                 title: (ownCh && ownCh.title) || ch.title,
                 summary: (ownCh && ownCh.summary) || ch.title,
@@ -12774,16 +13357,27 @@ function doPost(e) {
         return assignedAny;
     }
 
+    function assignGrade10BundleToChapters(bundleObj) {
+        return assignGradeBundleToChapters("10", bundleObj);
+    }
+
+    function assignGrade11BundleToChapters(bundleObj) {
+        return assignGradeBundleToChapters("11", bundleObj);
+    }
+
     async function loadSingleChapterLecture(grade, ch) {
-        const candidates = getCandidatePathsForChapter(grade, ch.id);
+        const g = String(grade || "12");
+        const candidates = getCandidatePathsForChapter(g, ch.id);
         for (const p of candidates) {
             try {
                 const resp = await fetch(p + '?v=' + Date.now(), { cache: 'no-store' });
                 if (resp.ok) {
                     const data = await resp.json();
-                    if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details))) {
-                        if (String(grade) === "10" && /t10_bai_giang\.json/i.test(p)) {
-                            assignGrade10BundleToChapters(data);
+                    if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details) || (data.chapters && typeof data.chapters === "object"))) {
+                        if (/t10_bai_giang\.json/i.test(p) || (g === "10" && data.chapters && typeof data.chapters === "object")) {
+                            assignGradeBundleToChapters("10", data);
+                        } else if (/t11_bai_giang\.json/i.test(p) || (g === "11" && data.chapters && typeof data.chapters === "object")) {
+                            assignGradeBundleToChapters("11", data);
                         } else {
                             window.LECTURE_CHAPTER_STORE[ch.id] = data;
                         }
@@ -12811,7 +13405,28 @@ function doPost(e) {
 
         await loadLectureManifestOnce();
         const chapters = CURRICULUM_TREE[g].chapters || [];
-        const results = await Promise.all(chapters.map(ch => loadSingleChapterLecture(g, ch)));
+        let bundleLoaded = false;
+        if (g === "10" || g === "11") {
+            const bPaths = [
+                `./data/lectures/t${g}_bai_giang.json`,
+                `./data/lectures/khoi-${g}/t${g}_bai_giang.json`,
+                `./t${g}_bai_giang.json`
+            ];
+            for (const bp of bPaths) {
+                try {
+                    const br = await fetch(bp + '?v=' + Date.now(), { cache: 'no-store' });
+                    if (br.ok) {
+                        const bData = await br.json();
+                        if (bData && (bData.chapters || Array.isArray(bData.lesson_details))) {
+                            assignGradeBundleToChapters(g, bData);
+                            bundleLoaded = true;
+                            break;
+                        }
+                    }
+                } catch (_) {}
+            }
+        }
+        const results = bundleLoaded ? [true] : await Promise.all(chapters.map(ch => loadSingleChapterLecture(g, ch)));
         if (results.some(Boolean) && String(selectedFolderGrade) === g) {
             const panelLec = document.getElementById('panel-lectures');
             if (panelLec && !panelLec.classList.contains('hidden')) {
@@ -13521,6 +14136,19 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                     formulas: lines
                 });
                 dataObj = base;
+            }
+        }
+        if (dataObj && dataObj.chapters && typeof dataObj.chapters === "object" && Array.isArray(dataObj.lesson_details)) {
+            const bundleGrade = String(dataObj.grade || (String(dataObj.chapter_id || "").match(/^T(10|11|12)/i)?.[1]) || selectedFolderGrade || "11");
+            if (assignGradeBundleToChapters(bundleGrade, dataObj)) {
+                (CURRICULUM_TREE[bundleGrade]?.chapters || []).forEach(ch => {
+                    if (window.LECTURE_CHAPTER_STORE[ch.id]) {
+                        window._dirtyLectureChapterIds.add(ch.id);
+                        try { localStorage.setItem('CUSTOM_LECTURE_' + ch.id, JSON.stringify(window.LECTURE_CHAPTER_STORE[ch.id])); } catch (e) {}
+                    }
+                });
+                if (!skipRender) renderLecturesTreePanel(true);
+                return true;
             }
         }
         if (dataObj && (Array.isArray(dataObj.summary_theory) || Array.isArray(dataObj.lesson_details))) {
