@@ -318,7 +318,7 @@
       "formulas": [
         "Độ dài cung tròn bán kính $R$ chắn góc ở tâm $\\alpha$ (rad): $l = R\\alpha$.",
         "Hệ thức lượng giác cơ bản: $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\quad \\tan\\alpha \\cdot \\cot\\alpha = 1$; $\\quad 1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$; $\\quad 1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$.",
-        "Tính tuần hoàn của giá trị lượng giác: $\\sin(\\alpha + k2\\pi) = \\sin\\alpha$; $\\quad \\cos(\\alpha + k2\\pi) = \\cos\\alpha$; $\\quad \\tan(\\alpha + k\\pi) = \\tan\\alpha$ ($k \\in \\mathbb{Z}$)."
+        "Tính tuần hoàn của giá trị lượng giác ($k \\in \\mathbb{Z}$): $\\sin(\\alpha + k2\\pi) = \\sin\\alpha$; $\\quad \\cos(\\alpha + k2\\pi) = \\cos\\alpha$; $\\quad \\tan(\\alpha + k\\pi) = \\tan\\alpha$; $\\quad \\cot(\\alpha + k\\pi) = \\cot\\alpha$."
       ]
     },
     {
@@ -364,9 +364,9 @@
         "**Phương trình $\\tan x = m$ và $\\cot x = m$:** Luôn có nghiệm với mọi $m \\in \\mathbb{R}$ (mỗi phương trình cho đúng 1 họ nghiệm chu kì $\\pi$, lưu ý đối chiếu điều kiện xác định khi giải phương trình chứa mẫu)."
       ],
       "formulas": [
-        "Công thức nghiệm ($k \\in \\mathbb{Z}$): $\\sin u = \\sin v \\Leftrightarrow \\begin{cases} u = v + k2\\pi \\\\ u = \\pi - v + k2\\pi \\end{cases}$; $\\quad \\cos u = \\cos v \\Leftrightarrow u = \\pm v + k2\\pi$.",
-        "Phương trình tan & cot ($k \\in \\mathbb{Z}$): $\\tan u = \\tan v \\Leftrightarrow u = v + k\\pi$; $\\quad \\cot u = \\cot v \\Leftrightarrow u = v + k\\pi$.",
-        "Các trường hợp đặc biệt cần nhớ ngay: $\\sin u = 0 \\Leftrightarrow u = k\\pi$; $\\quad \\sin u = \\pm 1 \\Leftrightarrow u = \\pm\\frac{\\pi}{2} + k2\\pi$; $\\quad \\cos u = 0 \\Leftrightarrow u = \\frac{\\pi}{2} + k\\pi$; $\\quad \\cos u = 1 \\Leftrightarrow u = k2\\pi$; $\\quad \\cos u = -1 \\Leftrightarrow u = \\pi + k2\\pi$."
+        "Phương trình $\\sin$ và $\\cos$ ($k \\in \\mathbb{Z}$): $\\sin u = \\sin v \\Leftrightarrow \\begin{cases} u = v + k2\\pi \\\\ u = \\pi - v + k2\\pi \\end{cases}$; $\\quad \\cos u = \\cos v \\Leftrightarrow u = \\pm v + k2\\pi$.",
+        "Phương trình $\\tan$ và $\\cot$ ($k \\in \\mathbb{Z}$): $\\tan u = \\tan v \\Leftrightarrow u = v + k\\pi$; $\\quad \\cot u = \\cot v \\Leftrightarrow u = v + k\\pi$.",
+        "Các trường hợp đặc biệt cần nhớ ngay ($k \\in \\mathbb{Z}$): $\\sin u = 0 \\Leftrightarrow u = k\\pi$; $\\quad \\sin u = \\pm 1 \\Leftrightarrow u = \\pm\\frac{\\pi}{2} + k2\\pi$; $\\quad \\cos u = 0 \\Leftrightarrow u = \\frac{\\pi}{2} + k\\pi$; $\\quad \\cos u = 1 \\Leftrightarrow u = k2\\pi$; $\\quad \\cos u = -1 \\Leftrightarrow u = \\pi + k2\\pi$."
       ]
     },
     {
@@ -393,7 +393,7 @@
         "**Dãy số bị chặn:** Bị chặn trên nếu $\\exists M: u_n \\le M, \\forall n$; bị chặn dưới nếu $\\exists m: u_n \\ge m, \\forall n$; bị chặn nếu vừa bị chặn trên vừa bị chặn dưới ($m \\le u_n \\le M$)."
       ],
       "formulas": [
-        "Phương pháp xét tính tăng giảm: Xét hiệu $H = u_{n+1} - u_n$ ($H > 0$: tăng; $H < 0$: giảm); $\\quad$ hoặc khi $u_n > 0$ xét thương $T = \\frac{u_{n+1}}{u_n}$ ($T > 1$: tăng; $T < 1$: giảm)."
+        "Phương pháp xét tính tăng, giảm của dãy số: Xét hiệu $H = u_{n+1} - u_n$ ($H > 0$: dãy tăng; $H < 0$: dãy giảm); $\\quad$ Khi $u_n > 0$: xét thương $T = \\frac{u_{n+1}}{u_n}$ ($T > 1$: dãy tăng; $T < 1$: dãy giảm)."
       ]
     },
     {
@@ -406,7 +406,7 @@
         "**Tính chất ba số hạng liên tiếp:** Ba số $a, b, c$ theo thứ tự lập thành cấp số cộng $\\Leftrightarrow a + c = 2b$ (mỗi số hạng kể từ số hạng thứ hai đều bằng trung bình cộng của hai số hạng đứng kề nó)."
       ],
       "formulas": [
-        "Số hạng tổng quát: $u_n = u_1 + (n - 1)d$ ($n \\ge 2$); $\\quad$ mở rộng: $u_n = u_m + (n - m)d$.",
+        "Số hạng tổng quát: Cơ bản: $u_n = u_1 + (n - 1)d$ ($n \\ge 2$); $\\quad$ Mở rộng: $u_n = u_m + (n - m)d$.",
         "Tổng $n$ số hạng đầu: $S_n = \\frac{n(u_1 + u_n)}{2} = \\frac{n[2u_1 + (n - 1)d]}{2}$.",
         "Phương pháp tìm $u_1, d$: Biểu diễn toàn bộ giả thiết về hai ẩn $(u_1, d)$ rồi giải hệ phương trình."
       ]
@@ -421,8 +421,8 @@
         "**Tính chất ba số hạng liên tiếp:** Ba số $a, b, c$ theo thứ tự lập thành cấp số nhân $\\Leftrightarrow b^2 = ac$ (bình phương số hạng ở giữa bằng tích hai số hạng đứng kề nó)."
       ],
       "formulas": [
-        "Số hạng tổng quát: $u_n = u_1 \\cdot q^{n-1}$ ($n \\ge 2$); $\\quad$ mở rộng: $u_n = u_m \\cdot q^{n-m}$.",
-        "Tổng $n$ số hạng đầu: Với $q \\ne 1$, $S_n = u_1 \\cdot \\frac{1 - q^n}{1 - q}$; $\\quad$ với $q = 1$, $S_n = n u_1$.",
+        "Số hạng tổng quát: Cơ bản: $u_n = u_1 \\cdot q^{n-1}$ ($n \\ge 2$); $\\quad$ Mở rộng: $u_n = u_m \\cdot q^{n-m}$.",
+        "Tổng $n$ số hạng đầu: Với $q \\ne 1$: $S_n = u_1 \\cdot \\frac{1 - q^n}{1 - q}$; $\\quad$ Với $q = 1$: $S_n = n u_1$.",
         "Phương pháp tìm $u_1, q$: Đưa các phương trình về ẩn $(u_1, q)$ rồi chia vế theo vế để triệt tiêu $u_1$."
       ]
     },
@@ -435,7 +435,7 @@
         "**Phân biệt nhanh CSC và CSN trong bài toán thực tế:** Nếu sau mỗi bước đại lượng *cộng thêm một lượng không đổi* ($+d$) thì là **Cấp số cộng**; nếu *nhân thêm một tỉ lệ không đổi* ($\\times q$, ví dụ tăng $r\\%$ mỗi kì $\\Rightarrow q = 1 + r$) thì là **Cấp số nhân**."
       ],
       "formulas": [
-        "Kiểm tra nhanh dãy $(u_n)$: Hiệu $u_{n+1} - u_n = \\text{hằng số} \\Rightarrow$ CSC; $\\quad$ thương $\\frac{u_{n+1}}{u_n} = \\text{hằng số} \\Rightarrow$ CSN."
+        "Kiểm tra nhanh dãy $(u_n)$: Hiệu $u_{n+1} - u_n = \\text{hằng số} \\Rightarrow$ Cấp số cộng; $\\quad$ Thương $\\frac{u_{n+1}}{u_n} = \\text{hằng số} \\Rightarrow$ Cấp số nhân."
       ]
     },
     {
@@ -484,7 +484,7 @@
       "lesson_id": "T11_C4_B10",
       "lesson_title": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
       "svg_preset": "T11_C4_B10",
-      "svg_title": "Hình chóp, Tứ diện và 3 bài toán cơ bản: Giao tuyến – Giao điểm – Thiết diện",
+      "svg_title": "4 cách xác định mặt phẳng & 3 bài toán cơ bản: Giao tuyến – Giao điểm – Thiết diện",
       "theory": [
         "**4 cách xác định một mặt phẳng:** (1) Qua 3 điểm không thẳng hàng; (2) Qua 1 đường thẳng và 1 điểm không thuộc đường thẳng đó; (3) Qua 2 đường thẳng cắt nhau; (4) Qua 2 đường thẳng song song.",
         "**Hình chóp & Hình tứ diện:** Hình tứ diện $ABCD$ là hình chóp tam giác có 4 đỉnh, 4 mặt tam giác, 6 cạnh (3 cặp cạnh đối diện chéo nhau).",
@@ -492,7 +492,7 @@
       ],
       "formulas": [
         "Tìm giao tuyến $(P) \\cap (Q)$: Tìm 2 điểm chung phân biệt $A, B \\Rightarrow (P) \\cap (Q) = AB$.",
-        "Tìm giao điểm $d \\cap (P)$: Chọn mặt phẳng phụ $(Q) \\supset d$; tìm giao tuyến $\\Delta = (P) \\cap (Q)$; suy ra $I = d \\cap \\Delta$.",
+        "Tìm giao điểm $I = d \\cap (P)$: Bước 1: Chọn mặt phẳng phụ $(Q) \\supset d$; $\\quad$ Bước 2: Tìm giao tuyến $\\Delta = (P) \\cap (Q)$; $\\quad$ Bước 3: Suy ra giao điểm $I = d \\cap \\Delta$.",
         "Chứng minh 3 điểm thẳng hàng: Chứng minh 3 điểm đó cùng thuộc giao tuyến của hai mặt phẳng phân biệt."
       ]
     },
@@ -552,8 +552,8 @@
         "**4 tính chất bất biến cơ bản:** (1) Biến 3 điểm thẳng hàng thành 3 điểm thẳng hàng và giữ nguyên thứ tự; (2) Biến đường thẳng thành đường thẳng (nếu không song song $l$), tia thành tia, đoạn thẳng thành đoạn thẳng; (3) Biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau; (4) Giữ nguyên tỉ số độ dài của hai đoạn thẳng nằm trên cùng một đường thẳng hoặc trên hai đường thẳng song song."
       ],
       "formulas": [
-        "Hình biểu diễn chuẩn: Tam giác bất kì biểu diễn cho mọi tam giác (đều, cân, vuông); hình bình hành biểu diễn cho hình bình hành, hình chữ nhật, hình thoi, hình vuông; hình elip biểu diễn cho hình tròn.",
-        "Bảo toàn trung điểm & trọng tâm: $I$ là trung điểm $AB \\Rightarrow I'$ là trung điểm $A'B'$; $\\quad \\frac{A'B'}{C'D'} = \\frac{AB}{CD}$ (khi $AB \\parallel CD$)."
+        "Hình biểu diễn chuẩn trong không gian: Tam giác bất kì biểu diễn cho mọi tam giác (đều, cân, vuông); $\\quad$ Hình bình hành biểu diễn cho hình bình hành, hình chữ nhật, hình thoi, hình vuông; $\\quad$ Hình elip biểu diễn cho hình tròn.",
+        "Bảo toàn trung điểm & tỉ số độ dài: $I$ là trung điểm $AB \\Rightarrow I'$ là trung điểm $A'B'$; $\\quad$ Khi $AB \\parallel CD$: $\\frac{A'B'}{C'D'} = \\frac{AB}{CD}$."
       ]
     },
     {
@@ -579,9 +579,9 @@
         "**Giới hạn vô cực:** $\\lim n^k = +\\infty$ ($k \\in \\mathbb{N}^*$); $\\lim q^n = +\\infty$ ($q > 1$). Quy tắc: nếu $\\lim u_n = a \\ne 0$ và $\\lim v_n = \\pm\\infty$ thì $\\lim \\frac{u_n}{v_n} = 0$."
       ],
       "formulas": [
-        "Phân thức bậc $P(n)/Q(n)$: Chia tử và mẫu cho $n^k$ (bậc cao nhất). Bậc tử $=$ bậc mẫu $\\Rightarrow$ tỉ số 2 hệ số cao nhất; bậc tử $<$ bậc mẫu $\\Rightarrow 0$; bậc tử $>$ bậc mẫu $\\Rightarrow \\pm\\infty$.",
+        "Phân thức bậc $P(n)/Q(n)$ (chia tử và mẫu cho $n^k$ bậc cao nhất): Bậc tử $=$ bậc mẫu $\\Rightarrow$ tỉ số 2 hệ số bậc cao nhất; $\\quad$ Bậc tử $<$ bậc mẫu $\\Rightarrow \\lim = 0$; $\\quad$ Bậc tử $>$ bậc mẫu $\\Rightarrow \\lim = \\pm\\infty$.",
         "Dạng chứa lũy thừa $a^n, b^n$: Chia cả tử và mẫu cho cơ số có trị tuyệt đối lớn nhất.",
-        "Dạng vô định $\\infty - \\infty$ chứa căn: Nhân và chia với biểu thức liên hợp $(\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}})$.",
+        "Dạng vô định $\\infty - \\infty$ chứa căn: Nhân và chia với biểu thức liên hợp $\\left(\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}}\\right)$.",
         "Tổng cấp số nhân lùi vô hạn ($|q| < 1$): $S = \\frac{u_1}{1 - q}$."
       ]
     },
@@ -640,7 +640,7 @@
       ],
       "formulas": [
         "Các phép toán lũy thừa ($a, b > 0$): $a^\\alpha \\cdot a^\\beta = a^{\\alpha + \\beta}$; $\\quad \\frac{a^\\alpha}{a^\\beta} = a^{\\alpha - \\beta}$; $\\quad (a^\\alpha)^\\beta = a^{\\alpha\\beta}$; $\\quad (ab)^\\alpha = a^\\alpha b^\\alpha$; $\\quad \\left(\\frac{a}{b}\\right)^\\alpha = \\frac{a^\\alpha}{b^\\alpha}$.",
-        "Đổi căn sang lũy thừa: $\\sqrt[n]{a^m} = a^{\\frac{m}{n}}$; $\\quad \\sqrt[n]{\\sqrt[k]{a}} = a^{\\frac{1}{nk}}$ ($a > 0$)."
+        "Đổi căn sang lũy thừa ($a > 0$): $\\sqrt[n]{a^m} = a^{\\frac{m}{n}}$ ($m \\in \\mathbb{Z}, n \\in \\mathbb{N}^*, n \\ge 2$); $\\quad \\sqrt[n]{\\sqrt[k]{a}} = a^{\\frac{1}{nk}}$."
       ]
     },
     {
@@ -671,7 +671,7 @@
       ],
       "formulas": [
         "Điều kiện xác định hàm lôgarit hợp: $y = \\log_a u(x)$ xác định $\\Leftrightarrow u(x) > 0$ (nếu cơ số chứa biến $a(x)$ thì thêm $0 < a(x) \\ne 1$).",
-        "Mẹo so sánh cơ số từ đồ thị: Với $y = a^x$ kẻ đường thẳng đứng $x = 1$ (tung độ giao điểm là $a$); với $y = \\log_a x$ kẻ đường thẳng ngang $y = 1$ (hoành độ giao điểm là $a$)."
+        "Mẹo so sánh cơ số từ đồ thị: Với hàm mũ $y = a^x$: kẻ đường thẳng đứng $x = 1$ (tung độ giao điểm chính là $a$); $\\quad$ Với hàm lôgarit $y = \\log_a x$: kẻ đường thẳng ngang $y = 1$ (hoành độ giao điểm chính là $a$)."
       ]
     },
     {
@@ -685,9 +685,9 @@
         "**Lưu ý điều kiện xác định:** Với bất phương trình lôgarit $\\log_a f(x) > \\log_a g(x)$ luôn phải đặt điều kiện biểu thức dưới dấu lôgarit dương ($f(x) > 0, g(x) > 0$)."
       ],
       "formulas": [
-        "Phương trình cùng cơ số: $a^{f(x)} = a^{g(x)} \\Leftrightarrow f(x) = g(x)$; $\\quad \\log_a f(x) = \\log_a g(x) \\Leftrightarrow \\begin{cases} f(x) = g(x) \\\\ f(x) > 0 \\text{ (hoặc } g(x) > 0) \\end{cases}$.",
-        "Bất phương trình mũ $a^{f(x)} > a^{g(x)}$: $\\Leftrightarrow f(x) > g(x)$ (khi $a > 1$); $\\quad \\Leftrightarrow f(x) < g(x)$ (khi $0 < a < 1$).",
-        "Bất phương trình lôgarit $\\log_a f(x) > b$: $\\Leftrightarrow f(x) > a^b$ (khi $a > 1$); $\\quad \\Leftrightarrow 0 < f(x) < a^b$ (khi $0 < a < 1$).",
+        "Phương trình cùng cơ số ($0 < a \\ne 1$): $a^{f(x)} = a^{g(x)} \\Leftrightarrow f(x) = g(x)$; $\\quad \\log_a f(x) = \\log_a g(x) \\Leftrightarrow \\begin{cases} f(x) = g(x) \\\\ f(x) > 0 \\text{ (hoặc } g(x) > 0) \\end{cases}$.",
+        "Bất phương trình mũ ($0 < a \\ne 1$): Với $a > 1$ (giữ chiều): $a^{f(x)} > a^{g(x)} \\Leftrightarrow f(x) > g(x)$; $\\quad$ Với $0 < a < 1$ (đổi chiều): $a^{f(x)} > a^{g(x)} \\Leftrightarrow f(x) < g(x)$.",
+        "Bất phương trình lôgarit ($0 < a \\ne 1$): Với $a > 1$ (giữ chiều): $\\log_a f(x) > b \\Leftrightarrow f(x) > a^b$; $\\quad$ Với $0 < a < 1$ (đổi chiều): $\\log_a f(x) > b \\Leftrightarrow 0 < f(x) < a^b$; $\\quad$ Cùng cơ số: $\\log_a f(x) > \\log_a g(x) \\Leftrightarrow f(x) > g(x) > 0$ (khi $a > 1$) hoặc $0 < f(x) < g(x)$ (khi $0 < a < 1$).",
         "Phương pháp nâng cao: Đưa về cùng cơ số, đặt ẩn phụ ($t = a^x > 0$ hoặc $t = \\log_a x$), hoặc lấy lôgarit hai vế."
       ]
     },
@@ -700,7 +700,7 @@
         "**3 lỗi dễ mất điểm Chương 6:** (1) Quên đặt điều kiện $u(x) > 0$ trước khi gộp $\\log_a u + \\log_a v = \\log_a(uv)$; (2) Quên đổi chiều bất phương trình khi cơ số $0 < a < 1$ (như $\\frac{1}{2}, 0{,}5, \\log_{0,2}$); (3) Với bài toán lãi kép quên quy đổi kì hạn lãi suất $r$ đồng bộ với số kì $n$."
       ],
       "formulas": [
-        "Lãi kép: $A = P(1 + r)^n \\Rightarrow n = \\log_{1+r}\\frac{A}{P}$; $\\quad$ Phóng xạ: $m(t) = m_0 \\cdot 2^{-\\frac{t}{T}}$; $\\quad$ Độ pH: $\\text{pH} = -\\log[\\text{H}^+]$."
+        "Các mô hình thực tế trọng tâm: Lãi kép: $A = P(1 + r)^n \\Rightarrow n = \\log_{1+r}\\frac{A}{P}$; $\\quad$ Phóng xạ: $m(t) = m_0 \\cdot 2^{-\\frac{t}{T}}$; $\\quad$ Độ pH: $\\text{pH} = -\\log[\\text{H}^+]$."
       ]
     },
     {
@@ -756,7 +756,7 @@
         "**Các khối đa diện đặc biệt:** Hình lăng trụ đứng (cạnh bên vuông góc đáy), hình hộp chữ nhật, hình lập phương, hình chóp đều (đáy là đa giác đều, chân đường cao trùng tâm đáy)."
       ],
       "formulas": [
-        "Góc phẳng nhị diện từ chân đường cao $H$ ($SH \\perp$ đáy) đến cạnh đáy $AB$: Kẻ $HK \\perp AB$ tại $K$ $\\Rightarrow AB \\perp (SHK) \\Rightarrow$ góc phẳng nhị diện $[S, AB, H] = \\widehat{SKH}$ và $\\tan\\widehat{SKH} = \\frac{SH}{HK}$.",
+        "Góc phẳng nhị diện từ chân đường cao $H$ ($SH \\perp$ đáy) đến cạnh đáy $AB$: Kẻ $HK \\perp AB$ tại $K \\Rightarrow AB \\perp (SHK) \\Rightarrow [S, AB, H] = \\widehat{SKH}$; $\\quad$ Công thức tính: $\\tan\\widehat{SKH} = \\frac{SH}{HK}$.",
         "Định lí giao tuyến vuông góc đáy: $\\begin{cases} (P) \\perp (R), \\; (Q) \\perp (R) \\\\ (P) \\cap (Q) = d \\end{cases} \\Rightarrow d \\perp (R)$."
       ]
     },
@@ -771,8 +771,8 @@
         "**Khoảng cách giữa hai đường thẳng chéo nhau $a$ và $b$:** Là độ dài đoạn vuông góc chung $MN$ của $a$ và $b$, cũng bằng khoảng cách từ $a$ đến mặt phẳng $(P)$ chứa $b$ và song song với $a$."
       ],
       "formulas": [
-        "Kĩ thuật 3 nét kẻ từ chân đường cao $H$ ($SH \\perp$ đáy) tới mặt bên $(SAB)$: Kẻ $HK \\perp AB$, nối $SK$, kẻ $HI \\perp SK \\Rightarrow d(H, (SAB)) = HI$ với $\\frac{1}{HI^2} = \\frac{1}{SH^2} + \\frac{1}{HK^2}$.",
-        "Công thức đổi điểm về chân đường cao $H$: Nếu $MH \\parallel (P) \\Rightarrow d(M,(P)) = d(H,(P))$; $\\quad$ nếu $MH \\cap (P) = I \\Rightarrow \\frac{d(M,(P))}{d(H,(P))} = \\frac{MI}{HI}$.",
+        "Kĩ thuật 3 nét kẻ từ chân đường cao $H$ ($SH \\perp$ đáy) tới mặt bên $(SAB)$: Kẻ $HK \\perp AB$, nối $SK$, kẻ $HI \\perp SK \\Rightarrow d(H, (SAB)) = HI$; $\\quad$ Hệ thức tính: $\\frac{1}{HI^2} = \\frac{1}{SH^2} + \\frac{1}{HK^2}$.",
+        "Công thức đổi điểm về chân đường cao $H$: Nếu $MH \\parallel (P) \\Rightarrow d(M,(P)) = d(H,(P))$; $\\quad$ Nếu $MH \\cap (P) = I \\Rightarrow \\frac{d(M,(P))}{d(H,(P))} = \\frac{MI}{HI}$.",
         "Khoảng cách hai đường chéo nhau: $d(a, b) = d(a, (P)) = d(A, (P))$ (với $b \\subset (P), a \\parallel (P), A \\in a$)."
       ]
     },
@@ -787,9 +787,9 @@
         "**Thể tích khối chóp cụt đều:** Có chiều cao $h$ và diện tích hai đáy là $S, S'$: dùng công thức trung bình cộng–nhân diện tích đáy."
       ],
       "formulas": [
-        "3 công thức thể tích cốt lõi: Khối chóp $V = \\frac{1}{3}Sh$; $\\quad$ Khối lăng trụ $V = Sh$; $\\quad$ Khối chóp cụt đều $V = \\frac{1}{3}h(S + \\sqrt{SS'} + S')$.",
+        "3 công thức thể tích cốt lõi: Khối chóp: $V = \\frac{1}{3}Sh$; $\\quad$ Khối lăng trụ: $V = Sh$; $\\quad$ Khối chóp cụt đều: $V = \\frac{1}{3}h(S + \\sqrt{SS'} + S')$.",
         "Tỉ số thể tích chóp tam giác (Simson): Với $A' \\in SA, B' \\in SB, C' \\in SC$, $\\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA} \\cdot \\frac{SB'}{SB} \\cdot \\frac{SC'}{SC}$.",
-        "Một số diện tích đáy hay gặp: Tam giác đều cạnh $a$: $S = \\frac{a^2\\sqrt{3}}{4}$, đường cao $h = \\frac{a\\sqrt{3}}{2}$; hình vuông cạnh $a$: đường chéo $a\\sqrt{2}$."
+        "Một số diện tích đáy hay gặp: Tam giác đều cạnh $a$: $S = \\frac{a^2\\sqrt{3}}{4}$, đường cao $h = \\frac{a\\sqrt{3}}{2}$; $\\quad$ Hình vuông cạnh $a$: $S = a^2$, đường chéo $d = a\\sqrt{2}$."
       ]
     },
     {
@@ -873,7 +873,7 @@
       ],
       "formulas": [
         "Phương trình tiếp tuyến của $(C)$ tại $M_0(x_0; y_0)$: $y = f'(x_0)(x - x_0) + y_0$.",
-        "Xác định tiếp điểm theo hệ số góc $k$: Song song $y = ax + b \\Rightarrow f'(x_0) = a$; $\\quad$ vuông góc $y = ax + b \\Rightarrow f'(x_0) = -\\frac{1}{a}$."
+        "Xác định tiếp điểm theo hệ số góc $k$: Song song đường thẳng $y = ax + b \\Rightarrow f'(x_0) = a$; $\\quad$ Vuông góc đường thẳng $y = ax + b \\Rightarrow f'(x_0) = -\\frac{1}{a}$."
       ]
     },
     {
