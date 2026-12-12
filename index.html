@@ -332,13 +332,12 @@
             font-size: 12pt !important;
             color: #0f172a;
             display: inline;
-            line-height: 1.7;
+            line-height: 1.72;
             white-space: normal;
+            text-indent: 0 !important;
         }
-        @media (max-width: 600px) {
-            .mt-eq, .mt-vec, .mt-frac, .mt-sqrt, .mt-over {
-                font-size: 11pt !important;
-            }
+        .mt-eq *, .mt-vec, .mt-frac, .mt-sqrt, .mt-abs-vec, .mt-over, .mt-int-wrap, .mt-op-under, .mt-eval-wrap, .mt-dot, .mt-cases, .mt-angle-hat {
+            text-indent: 0 !important;
         }
         .mt-var {
             font-family: 'Times New Roman', Times, serif !important;
@@ -365,12 +364,19 @@
             font-weight: normal !important;
             margin: 0 2px;
         }
+        .mt-neg {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-size: inherit;
+            font-style: normal !important;
+            font-weight: normal !important;
+            margin: 0 1px 0 0;
+        }
         .mt-dot {
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 11pt !important;
+            font-size: 1em !important;
             font-style: normal !important;
             font-weight: 700 !important;
-            vertical-align: -0.02em;
+            vertical-align: 0;
             margin: 0 2px;
             display: inline-block;
             line-height: 1;
@@ -390,26 +396,33 @@
             vertical-align: 0.38em;
             line-height: 1;
         }
+        .mt-vec + sup, .mt-vec + .mt-sup, .mt-abs-vec + sup, .mt-abs-vec + .mt-sup {
+            margin-left: 1px;
+        }
         .mt-frac {
             display: inline-flex !important;
             flex-direction: column !important;
-            align-items: center !important;
+            align-items: stretch !important;
             vertical-align: middle !important;
             margin: 2px 4px !important;
             font-family: 'Times New Roman', Times, serif !important;
             font-size: 0.92em !important;
-            line-height: 1.25 !important;
+            line-height: 1.28 !important;
         }
         .mt-frac > span:first-child {
-            border-bottom: 1.2px solid currentColor !important;
-            padding: 2px 6px 3px !important;
+            border-bottom: 1.25px solid currentColor !important;
+            padding: 1px 6px 3px !important;
             display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
             text-align: center !important;
             white-space: nowrap !important;
         }
         .mt-frac > span:last-child {
-            padding: 3px 6px 2px !important;
+            padding: 3px 6px 1px !important;
             display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
             text-align: center !important;
             white-space: nowrap !important;
         }
@@ -423,8 +436,8 @@
             align-items: center;
             justify-content: center;
             vertical-align: middle;
-            margin: 0 4px;
-            line-height: 1.1;
+            margin: 0 3px;
+            line-height: 1.08;
         }
         .mt-int-sym {
             font-family: 'Times New Roman', Times, serif !important;
@@ -436,8 +449,8 @@
         }
         .mt-int-top, .mt-int-bot {
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 0.74em !important;
-            line-height: 1.15;
+            font-size: 0.72em !important;
+            line-height: 1.12;
             text-align: center;
             display: block;
             white-space: nowrap;
@@ -447,8 +460,8 @@
             flex-direction: column;
             justify-content: space-between;
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 0.74em !important;
-            line-height: 1.15;
+            font-size: 0.72em !important;
+            line-height: 1.12;
             margin-left: 2px;
             text-align: left;
         }
@@ -464,7 +477,7 @@
             height: 1.5em;
             margin-right: 2px;
         }
-        .ms-key-fm, .ms-key-fm .mt-eq, .ms-key-fm .mt-var, .ms-key-fm .mt-num, .ms-key-fm .mt-func, .ms-key-fm .mt-sym, .ms-key-fm .mt-lcgreek, .ms-key-fm .mt-ucgreek, .ms-key-fm .mt-vec, .ms-key-fm .mt-frac, .ms-key-fm .mt-sqrt {
+        .ms-key-fm, .ms-key-fm .mt-eq, .ms-key-fm .mt-var, .ms-key-fm .mt-num, .ms-key-fm .mt-func, .ms-key-fm .mt-sym, .ms-key-fm .mt-neg, .ms-key-fm .mt-lcgreek, .ms-key-fm .mt-ucgreek, .ms-key-fm .mt-vec, .ms-key-fm .mt-frac, .ms-key-fm .mt-sqrt, .ms-key-fm .mt-angle-hat {
             color: inherit !important;
             font-weight: 700 !important;
             height: auto;
@@ -482,6 +495,17 @@
             padding-left: 9px;
             border-left: 2.5px solid #93c5fd;
         }
+        .mt-step-bullet {
+            display: inline-block;
+            margin-left: 10px;
+            margin-right: 4px;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        .mt-quad-sep {
+            display: inline-block;
+            width: 0.85em;
+        }
         .mt-vec {
             position: relative !important;
             display: inline-block !important;
@@ -489,8 +513,8 @@
             font-size: 1em !important;
             font-weight: 700 !important;
             font-style: normal !important;
-            padding: 0.42em 0.12em 0 0.06em !important;
-            margin: 0 1px !important;
+            padding: 0.44em 0.14em 0 0.08em !important;
+            margin: 0 2px !important;
             text-align: center !important;
             line-height: 1.1 !important;
             vertical-align: baseline !important;
@@ -500,7 +524,7 @@
             content: "" !important;
             position: absolute !important;
             top: 0.16em !important;
-            left: 0.04em !important;
+            left: 0.05em !important;
             right: 3px !important;
             height: 1.2px !important;
             background: currentColor !important;
@@ -523,7 +547,7 @@
             align-items: baseline !important;
             vertical-align: baseline !important;
             border: none !important;
-            padding: 0.18em 0.24em 0.08em 0.24em !important;
+            padding: 0.16em 0.28em 0.06em 0.28em !important;
             margin: 0 2px !important;
             line-height: 1.1 !important;
             white-space: nowrap !important;
@@ -537,13 +561,61 @@
             width: 1.3px !important;
             background: currentColor !important;
         }
-        .mt-abs-vec::before { left: 0.04em !important; }
-        .mt-abs-vec::after { right: 0.04em !important; }
+        .mt-abs-vec::before { left: 0.05em !important; }
+        .mt-abs-vec::after { right: 0.05em !important; }
         .mt-frac .mt-vec {
-            font-size: 0.92em !important;
+            font-size: 0.94em !important;
         }
         .mt-frac .mt-abs-vec {
-            padding: 0.16em 0.20em 0.08em 0.20em !important;
+            padding: 0.14em 0.22em 0.06em 0.22em !important;
+        }
+        .mt-angle-hat {
+            display: inline-flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            vertical-align: baseline !important;
+            line-height: 1.08 !important;
+            margin: 0 2px !important;
+            white-space: nowrap !important;
+        }
+        .mt-hat-svg {
+            display: block !important;
+            width: 100% !important;
+            height: 0.36em !important;
+            margin-bottom: -0.04em !important;
+            overflow: visible !important;
+        }
+        .mt-angle-txt {
+            display: block !important;
+            text-align: center !important;
+            padding: 0 1px !important;
+        }
+        .mt-cases {
+            display: inline-flex !important;
+            align-items: stretch !important;
+            vertical-align: middle !important;
+            margin: 2px 4px !important;
+            gap: 4px !important;
+            line-height: 1.45 !important;
+        }
+        .mt-cases-brace {
+            display: block !important;
+            width: 0.65em !important;
+            height: auto !important;
+            align-self: stretch !important;
+            flex-shrink: 0 !important;
+            overflow: visible !important;
+        }
+        .mt-cases-body {
+            display: inline-flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            text-align: left !important;
+            gap: 2px !important;
+        }
+        .mt-cases-row {
+            display: block !important;
+            white-space: nowrap !important;
         }
         .mt-op-under {
             display: inline-table !important;
@@ -580,17 +652,25 @@
             margin: 2px 3px !important;
             white-space: nowrap !important;
         }
+        .mt-sqrt-svg {
+            display: block !important;
+            width: 0.62em !important;
+            height: auto !important;
+            align-self: stretch !important;
+            flex-shrink: 0 !important;
+            overflow: visible !important;
+        }
         .mt-sqrt-body {
             border-top: 1.25px solid currentColor !important;
             padding: 2px 5px 1px 3px !important;
             display: inline-flex !important;
             align-items: center !important;
-            line-height: 1.2 !important;
+            line-height: 1.22 !important;
         }
         .mt-over {
             border-top: 1.25px solid currentColor !important;
             display: inline-block !important;
-            line-height: 1.15 !important;
+            line-height: 1.14 !important;
             padding-top: 1px !important;
             margin: 0 2px !important;
             font-family: 'Times New Roman', Times, serif !important;
@@ -605,6 +685,21 @@
         }
         .mathtype-var {
             font-style: italic;
+        }
+        .lecture-body {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-width: 100%;
+        }
+        @media (max-width: 640px) {
+            .container { padding: 0 8px; margin: 12px auto; }
+            .card { padding: 14px 12px; }
+            .lecture-body { padding: 10px 10px; font-size: 11.2pt !important; }
+            .mt-eq, .mathtype-expr, .mt-formula {
+                font-size: 11.2pt !important;
+                line-height: 1.68 !important;
+            }
+            .q-title { font-size: 11.4pt !important; }
         }
         .ai-builder-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px;
@@ -1749,7 +1844,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261212g"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261212h"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
     (function(){
@@ -2397,28 +2492,50 @@ function downloadEmbeddedWordTemplate() {
 
     function formatMathTypeInlineTokens(exprHtml) {
         let skipDepth = 0;
-        const skipTagRe = /^<(span|sub|sup)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-sup|mt-func|mt-var|mt-num|mt-sym|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub|mt-int-sym|mt-eval-bar)\b[^"]*"[^>]*>/i;
-        return exprHtml.split(/(<[^>]+>)/g).map(part => {
+        const htmlTagRe = /^(<\/?(?:span|sub|sup|svg|path|br|strong|em|b|i|div|table|tr|td|th|img)\b[^>]*>)$/i;
+        const skipTagRe = /^<(span|sub|sup|svg)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-sup|mt-func|mt-var|mt-num|mt-sym|mt-neg|mt-txt|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub|mt-int-sym|mt-eval-bar|mt-sqrt-svg|mt-hat-svg|mt-cases-brace)\b[^"]*"[^>]*>/i;
+        let prevVisibleChar = "";
+        return exprHtml.split(/(<\/?(?:span|sub|sup|svg|path|br|strong|em|b|i|div|table|tr|td|th|img)\b[^>]*>)/gi).map(part => {
             if (!part) return part;
-            if (part.startsWith("<")) {
-                if (/^<\/(span|sub|sup)>/i.test(part)) {
+            if (htmlTagRe.test(part)) {
+                if (/^<\/(span|sub|sup|svg)>/i.test(part)) {
                     if (skipDepth > 0) skipDepth--;
                 } else if (skipTagRe.test(part)) {
                     skipDepth++;
                 }
+                if (/class="[^"]*\b(mt-vec|mt-abs-vec|mt-frac|mt-sqrt|mt-over|mt-angle-hat|mt-num|mt-var|mt-sub|mt-sup|mt-txt)\b/i.test(part)) {
+                    prevVisibleChar = "X";
+                }
                 return part;
             }
-            if (skipDepth > 0) return part;
+            if (skipDepth > 0) {
+                const tr = part.trim();
+                if (tr) prevVisibleChar = tr[tr.length - 1];
+                return part;
+            }
             return part.replace(
-                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([=≠≤≥≈≡⇒⇔→∈∉⊂⊃∪∩∅∀∃±×⊥∥∞‖])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
-                function(match, fnName, lcGreek, ucGreek, dotOp, sym, latinVar, numLit) {
-                    if (fnName) return `<span class="mt-func">${fnName}</span>`;
-                    if (lcGreek) return `<span class="mt-lcgreek">${lcGreek}</span>`;
-                    if (ucGreek) return `<span class="mt-ucgreek">${ucGreek}</span>`;
-                    if (dotOp) return `<span class="mt-dot">.</span>`;
-                    if (sym) return `<span class="mt-sym">${sym}</span>`;
-                    if (latinVar) return `<span class="mt-var">${latinVar}</span>`;
-                    if (numLit) return `<span class="mt-num">${numLit}</span>`;
+                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([+−-])|([=≠≤≥≈≡⇒⇔→↔∈∉⊂⊃⊆∪∩∅∀∃±∓×⊥∥∞‖<>])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
+                function(match, fnName, lcGreek, ucGreek, dotOp, addSub, sym, latinVar, numLit, offset, fullStr) {
+                    const beforeSlice = fullStr.slice(0, offset).trim();
+                    const lastCh = beforeSlice ? beforeSlice[beforeSlice.length - 1] : prevVisibleChar;
+                    if (fnName) { prevVisibleChar = "X"; return `<span class="mt-func">${fnName}</span>`; }
+                    if (lcGreek) { prevVisibleChar = "X"; return `<span class="mt-lcgreek">${lcGreek}</span>`; }
+                    if (ucGreek) { prevVisibleChar = "X"; return `<span class="mt-ucgreek">${ucGreek}</span>`; }
+                    if (dotOp) { prevVisibleChar = "·"; return `<span class="mt-dot">·</span>`; }
+                    if (addSub) {
+                        const isMinus = (addSub === "-" || addSub === "−");
+                        const glyph = isMinus ? "−" : "+";
+                        const isUnary = !lastCh || /[(\[{;,:=≠≤≥≈≡⇒⇔→↔<>|±∓×·+−-]/.test(lastCh);
+                        prevVisibleChar = glyph;
+                        return isUnary ? `<span class="mt-neg">${glyph}</span>` : `<span class="mt-sym">${glyph}</span>`;
+                    }
+                    if (sym) {
+                        prevVisibleChar = sym;
+                        const safeSym = sym === "<" ? "&lt;" : (sym === ">" ? "&gt;" : sym);
+                        return `<span class="mt-sym">${safeSym}</span>`;
+                    }
+                    if (latinVar) { prevVisibleChar = latinVar; return `<span class="mt-var">${latinVar}</span>`; }
+                    if (numLit) { prevVisibleChar = "0"; return `<span class="mt-num">${numLit}</span>`; }
                     return match;
                 }
             );
@@ -4729,7 +4846,6 @@ function downloadEmbeddedWordTemplate() {
     
     function formatStructuredStepsHtml(rawHtml, isSolutionMode) {
         if (!rawHtml || typeof rawHtml !== "string") return rawHtml;
-        // Bảo vệ tuyệt đối khối SVG và thẻ ảnh trước khi tách dòng từng bước
         const mediaProt = [];
         let t = rawHtml.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi, function(tag) {
             const idx = mediaProt.length;
@@ -4737,34 +4853,28 @@ function downloadEmbeddedWordTemplate() {
             return `\uE201${idx}\uE202`;
         });
 
-        // Chuyển xuống dòng thực (\n) thành <br>
         t = t.replace(/\r\n?/g, "\n").replace(/\n\s*/g, "<br>");
 
-        // Tách riêng từng ý đánh số (1), (2), (3), (4), (5) trên mỗi dòng để học sinh dễ quan sát
         t = t.replace(/([:;\.]|<br>|\s)\s*(\([1-9]\))(?=\s+[A-ZÀ-Ỹa-zà-ỹ<])/g, function(full, prev, numTok) {
             const keepPrev = prev === "<br>" ? "" : prev.trim();
-            return `${keepPrev}<br><span style="display:inline-block; margin-left:10px;"><strong>${numTok}</strong></span> `;
+            return `${keepPrev}<br><span class="mt-step-bullet"><strong>${numTok}</strong></span>`;
         });
 
-        // Tách riêng từng bước "Bước 1:", "Bước 2:", "Bước 3:", "Bước 4:"
         t = t.replace(/(^|<br>|[:;\.\s])\s*(?:<strong>|<b>)?(Bước\s*\d+\s*[:\.]?)(?:<\/strong>|<\/b>)?\s*/gi, function(full, prev, stepTok) {
             const p = prev === "<br>" ? "" : prev.trim();
             const br = (prev === "" && full.indexOf(stepTok) === 0) ? "" : "<br>";
-            return `${p}${br}<span style="display:inline-block; margin-left:10px;"><strong>${stepTok}</strong></span> `;
+            return `${p}${br}<span class="mt-step-bullet"><strong>${stepTok}</strong></span>`;
         });
 
-        // Tách gạch đầu dòng sau <br> thành dòng gọn gàng
-        t = t.replace(/<br>\s*[-–•]\s+(?![^<]*>)/g, '<br><span style="display:inline-block; margin-left:10px;">•</span> ');
+        t = t.replace(/<br>\s*[-–•]\s+(?![^<]*>)/g, '<br><span class="mt-step-bullet">•</span>');
 
         if (isSolutionMode) {
-            // Tách ý Đúng/Sai a), b), c), d) và các bước suy luận chính trong lời giải
             t = t
                 .replace(/(?:^|<br>|\s)([a-d]\))\s+/g, "<br><b>$1</b> ")
                 .replace(/\.\s+(Vì\s+|Do\s+đó|Suy\s+ra|Ta\s+có|Khoảng\s+|Tập\s+xác\s+định|Đạo\s+hàm|Hàm\s+số|Đồ\s+thị|Tiệm\s+cận|Vậy\s+|Kết\s+luận|Gọi\s+|Đặt\s+|Xét\s+)/g, ".<br>$1")
-                .replace(/\s+-\s+(?=\$|<span|[A-Za-zÀ-ỹ0-9(])/g, '<br><span style="display:inline-block; margin-left:10px;">•</span> ');
+                .replace(/\s+-\s+(?=\$|<span|[A-Za-zÀ-ỹ0-9(])/g, '<br><span class="mt-step-bullet">•</span>');
         }
 
-        // Dọn dẹp <br> thừa đầu chuỗi hoặc lặp liên tiếp
         t = t.replace(/^(?:\s*<br>\s*)+/i, "").replace(/(?:<br>\s*){3,}/gi, "<br><br>");
 
         if (mediaProt.length > 0) {
@@ -4800,6 +4910,7 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
         // Chuẩn hóa ngay số thập phân dạng LaTeX tiếng Việt (1{,}6 hoặc dữ liệu cũ bị lỗi 1{}6) thành 1,6 TRƯỚC MỌI BƯỚC TÁCH TOKEN!
         s = s.replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2");
+        s = s.replace(/(\\{1,2}mathbb\{N\}|ℕ)\s*\^\s*(?:\{\s*[*∗]\s*\}|[*∗])/g, "$1^{∗}");
         s = s.replace(/(\d)\s*\{\s*\}\s*(\d)/g, "$1,$2");
 
         // Tự động sửa các chuỗi bị lỗi placeholder từ phiên bản cũ lưu trong bộ nhớ (nếu có)
@@ -4828,11 +4939,11 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/([A-Za-z0-9]{1,4})\u20d7/g, '<span class="mt-vec">$1</span>');
         s = s.replace(/<span class="mathtype-expr">([A-Za-z0-9]{1,4})\u20d7<\/span>/g, '<span class="mt-vec">$1</span>');
 
-        // Bóc trước \text{...} và \mathrm{...} (trừ \mathrm{d}) để không làm vỡ ngoặc lồng bên trong \overrightarrow{u_{\text{ngang}}} hay \frac{...}{...}
+        // Chuẩn hóa \text{...} và \mathrm{...} (giữ đứng thẳng chữ Việt/nhãn như "và", "hoặc", "CĐ", "CT", không bị in nghiêng lẫn lộn)
         for (let ti = 0; ti < 4; ti++) {
             const prevT = s;
-            s = s.replace(/\\{1,2}text\{([^{}]*)\}/g, "$1");
-            s = s.replace(/\\{1,2}mathrm\{(?!d\})([^{}]*)\}/g, "$1");
+            s = s.replace(/\\{1,2}text\{([^{}]*)\}/g, '<span class="mt-txt">$1</span>');
+            s = s.replace(/\\{1,2}mathrm\{(?!d\})([^{}]*)\}/g, '<span class="mt-txt">$1</span>');
             if (s === prevT) break;
         }
 
@@ -4867,7 +4978,7 @@ function downloadEmbeddedWordTemplate() {
             // Hỗ trợ vectơ có chỉ số dưới đơn hoặc nhiều ký tự như \overrightarrow{u_\Delta}, \overrightarrow{u_{\text{ngang}}}, \overrightarrow{n_P}, \overrightarrow{T_1}
             const mSub = cleaned.match(/^([A-Za-z]+)\s*_\s*(?:\{([^{}]+)\}|(\\{1,2}[A-Za-z]+|[0-9A-Za-zΔαβγπφ]+))$/);
             if (mSub) {
-                const subRaw = (mSub[2] || mSub[3] || "").trim()
+                const subRaw = (mSub[2] || mSub[3] || "").replace(/<\/?span\b[^>]*>/gi, "").trim()
                     .replace(/\\{1,2}Delta/g, "Δ").replace(/\\{1,2}alpha/g, "α").replace(/\\{1,2}beta/g, "β");
                 return `<span class="mt-vec">${mSub[1]}</span><sub class="mt-sub">${subRaw}</sub>`;
             }
@@ -4877,7 +4988,12 @@ function downloadEmbeddedWordTemplate() {
         s = replaceUnaryLatexCmd(s, "vec", renderVecExpr);
         s = s.replace(/\\{1,2}vec\s+([A-Za-z0-9]+)/g, '<span class="mt-vec">$1</span>');
         s = replaceUnaryLatexCmd(s, "overline", (g1) => `<span class="mt-over">${g1.trim()}</span>`);
-        s = s.replace(/\\{1,2}widehat\{([^{}]+)\}/g, '<span class="mt-angle-hat">$1</span>');
+        function makeAngleHatHtml(inner) {
+            const formatted = formatMathTypeInlineTokens(String(inner || "").trim());
+            const hatSvg = `<svg class="mt-hat-svg" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><path d="M 4 15 L 50 3 L 96 15" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+            return `<span class="mt-angle-hat">${hatSvg}<span class="mt-angle-txt">${formatted}</span></span>`;
+        }
+        s = replaceUnaryLatexCmd(s, "widehat", makeAngleHatHtml);
         s = s.replace(/\\{1,2}hat\{([^{}]+)\}/g, '<span class="mt-var">$1̂</span>');
 
         const supMap = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","n":"ⁿ","i":"ⁱ","-":"⁻","+":"⁺" };
@@ -4955,7 +5071,7 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}ln(?![a-zA-Z])/g, "ln"],
             [/\\{1,2}sum(?![a-zA-Z])/g, "∑"],
             [/\\{1,2}int(?![a-zA-Z])/g, "∫"],
-            [/\\{1,2}text\{([^{}]*)\}/g, "$1"],
+            [/\\{1,2}text\{([^{}]*)\}/g, '<span class="mt-txt">$1</span>'],
             [/\\{1,2}mathrm\{d\}\s*([a-zA-Z])/g, '<span class="mt-func">d</span><span class="mt-var">$1</span>'],
             [/\\{1,2}mathrm\{([^{}]*)\}/g, "$1"],
             [/\\{1,2}(?:Big|big|bigg|Bigg)\|/g, "|"],
@@ -4971,8 +5087,8 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2},/g, " "],
             [/\\{1,2}:/g, " "],
             [/\\{1,2}!/g, ""],
-            [/\\{1,2}qquad/g, " "],
-            [/\\{1,2}quad/g, " "],
+            [/\\{1,2}qquad/g, "\uE007"],
+            [/\\{1,2}quad/g, "\uE007"],
             [/\\{1,2}setminus/g, " \\ "]
         ];
 
@@ -5067,9 +5183,7 @@ function downloadEmbeddedWordTemplate() {
             (aV, bV) => `<span class="mt-eval-wrap"><span class="mt-eval-bar"></span><span class="mt-int-lim"><span>${formatLimitExprInline(bV)}</span><span>${formatLimitExprInline(aV)}</span></span></span>`
         );
 
-        s = s.replace(/\\{1,2}widehat\s*\{([^{}]+)\}/g, function(_, inner) {
-            return `<span class="mt-angle-hat">${inner.trim()}</span>`;
-        });
+
 
         s = s.replace(/\\{1,2}underset\s*\{([^{}]+)\}\s*\{\s*(?:\\{1,2}mathop\s*\{?\s*\\{1,2}?(max|min|lim)\s*\}?|\\{1,2}?(max|min|lim))\s*\}/g, function(_, subVal, op1, op2) {
             const opName = op1 || op2 || "max";
@@ -5111,7 +5225,7 @@ function downloadEmbeddedWordTemplate() {
             if (/^[0-9nijkm]+$/.test(cleaned)) {
                 return cleaned.split("").map(ch => subMap[ch] || ch).join("");
             }
-            return `<sub class="mt-sub">${cleaned}</sub>`;
+            return `<sub class="mt-sub">${cleaned.replace(/<\/?span\b[^>]*class="mt-txt"[^>]*>/gi, "")}</sub>`;
         });
         s = s.replace(/\s*_\s*([0-9A-Za-z])\s*\^\s*([+-])/g, function(_, d, sgn) {
             const baseSub = subMap[d] ? subMap[d] : `<sub class="mt-sub">${d}</sub>`;
@@ -5126,7 +5240,7 @@ function downloadEmbeddedWordTemplate() {
         function makeSqrtHtml(bodyHtml, degHtml) {
             const rad = formatMathTypeInlineTokens(String(bodyHtml || "").trim());
             const degPrefix = degHtml ? `<sup class="mt-sup" style="margin-right:1px;">${degHtml}</sup>` : "";
-            const hookSvg = `<svg viewBox="0 0 12 24" width="11" height="22" style="display:block;flex-shrink:0;overflow:visible;" aria-hidden="true"><path d="M 0.5 14 L 3.8 12.5 L 7.2 22.5 L 11.8 1.2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+            const hookSvg = `<svg class="mt-sqrt-svg" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M 0.6 13.5 L 3.8 11.8 L 7.2 22.8 L 11.8 0.7" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
             return `<span class="mt-sqrt">${degPrefix}${hookSvg}<span class="mt-sqrt-body">${rad}</span></span>`;
         }
         for (let i = 0; i < 6; i++) {
@@ -5156,7 +5270,7 @@ function downloadEmbeddedWordTemplate() {
             return `<span class="mt-frac"><span>${formatMathTypeInlineTokens(num.trim())}</span><span>${formatMathTypeInlineTokens(den.trim())}</span></span>`;
         });
 
-        s = s.replace(/\\{1,2}(?:,|;|!|:|quad|qquad)/g, " ");
+        s = s.replace(/\\{1,2}(?:,|;|!|:)/g, " ");
         s = s.replace(/\\{1,2}mathop\s*\{?([^{}]*)\}?/g, "$1");
 
         s = s.replace(/\\{1,2}binom\{([^{}]+)\}\{([^{}]+)\}/g, function(_, nVal, kVal) {
@@ -5202,15 +5316,16 @@ function downloadEmbeddedWordTemplate() {
             return out;
         }
 
-        // Format \begin{cases}...\end{cases} or \begin{aligned}...\end{aligned} cleanly
+        // Format \begin{cases}...\end{cases} or \begin{aligned}...\end{aligned} chuẩn SGK với dấu ngoặc nhọn SVG mượt
         s = s.replace(/\\{1,2}begin\{(?:cases|aligned|align\*?)\}([\s\S]*?)\\{1,2}end\{(?:cases|aligned|align\*?)\}/g, function(_, body) {
             const parts = String(body || "")
                 .split(/\\\\|<br>/i)
                 .map(p => p.replace(/&/g, " ").trim())
                 .filter(Boolean);
             if (parts.length === 0) return "";
-            const innerLines = parts.map(p => `<span class="mt-eq">${wrapVecAbsInEq(formatMathTypeInlineTokens(p))}</span>`).join("<br>");
-            return `<span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin:0 4px;"><span style="font-size:1.55em;font-weight:300;line-height:1;">{</span><span style="display:inline-block;text-align:left;">${innerLines}</span></span>`;
+            const rowsHtml = parts.map(p => `<span class="mt-cases-row">${wrapVecAbsInEq(formatMathTypeInlineTokens(p))}</span>`).join("");
+            const braceSvg = `<svg class="mt-cases-brace" viewBox="0 0 14 48" preserveAspectRatio="none" aria-hidden="true"><path d="M 12 2 C 7 2, 7 6, 7 12 L 7 19 C 7 22, 4 24, 1.5 24 C 4 24, 7 26, 7 29 L 7 36 C 7 42, 7 46, 12 46" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`;
+            return `<span class="mt-cases">${braceSvg}<span class="mt-cases-body">${rowsHtml}</span></span>`;
         });
         s = s.replace(/\\{1,2}(?:begin|end)\{(?:cases|aligned|align\*?)\}/g, "");
 
@@ -5218,12 +5333,27 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/(=\s*)(x\s*[∈∉]\s*[ℝℕℤℚ]\s*\|\s*[^<\n.?!]+)/g, function(_, eqSign, setExpr) {
             return `${eqSign}\uE001${setExpr.trim()}\uE002`;
         });
+        function renderMathSegment(eqRaw) {
+            let trimmed = String(eqRaw || "");
+            let leadQuad = false;
+            if (/^\s*\uE007/.test(trimmed)) {
+                leadQuad = true;
+                trimmed = trimmed.replace(/^\s*(?:\uE007\s*)+/, "");
+            }
+            trimmed = trimmed.replace(/\uE007/g, '<span class="mt-quad-sep"></span>').trim();
+            if (!trimmed) {
+                return leadQuad ? '<span class="mt-quad-sep"></span>' : "";
+            }
+            const prefix = leadQuad ? '<span class="mt-quad-sep"></span>' : "";
+            return `${prefix}<span class="mt-eq">${wrapVecAbsInEq(formatMathTypeInlineTokens(trimmed))}</span>`;
+        }
         s = s.replace(/\$\$([^$]+)\$\$/g, function(_, eq) {
-            return `<span class="mt-eq">${wrapVecAbsInEq(formatMathTypeInlineTokens(eq))}</span>`;
+            return renderMathSegment(eq);
         });
         s = s.replace(/\$([^$]+)\$/g, function(_, eq) {
-            return `<span class="mt-eq">${wrapVecAbsInEq(formatMathTypeInlineTokens(eq))}</span>`;
+            return renderMathSegment(eq);
         });
+        s = s.replace(/\uE007/g, '<span class="mt-quad-sep"></span>');
 
         // Thêm khoảng trắng tự nhiên nếu chữ tiếng Việt đứng sát ngay trước <span class="mt-eq">
         s = s.replace(/([A-Za-zÀ-ỹ0-9])(<span class="mt-eq">)/g, "$1 $2");
@@ -5241,7 +5371,7 @@ function downloadEmbeddedWordTemplate() {
 
         // Đảm bảo không còn ký hiệu chấm tròn to (•, ·) nằm ngoài thẻ .mt-dot
         s = s.replace(/\^\s*°/g, "°");
-        s = s.replace(/(?<=<\/span>)\s*[·•●∙]\s*(?=<span)/g, '<span class="mt-dot">.</span>');
+        s = s.replace(/(?<=<\/span>)\s*[·•●∙]\s*(?=<span)/g, '<span class="mt-dot">·</span>');
 
         // Tự động phục hồi ngoặc nhọn { } cho tập hiệu bị mất ngoặc ở dữ liệu cũ (ví dụ: ℝ \ 1 -> ℝ \ {1})
         s = s.replace(/([ℝℕℤℚ]\s*\\\s*)(?!\uE001|\{)((?:(?:<span class="mt-(?:num|var|sym|frac|sqrt|eq)">[\s\S]*?<\/span>|[+-]?\d+(?:[.,]\d+)?|[a-zA-Z])(?:\s*[;,]\s*)?)+)/g, function(full, prefix, body) {
@@ -8004,15 +8134,17 @@ ${blueprintJson}`;
         localStorage.setItem('DAILY_LECTURE_LAST_RUN_DAY', todayStr);
     }
 
-    function renderMath() {
-        if (window.renderMathInElement) {
-            renderMathInElement(document.body, {
-                delimiters: [
-                    {left: "$$", right: "$$", display: true},
-                    {left: "$", right: "$", display: false}
-                ]
-            });
-        }
+    function renderMath(targetEl) {
+        if (!window.renderMathInElement) return;
+        const root = targetEl || document.body;
+        if (!root || !root.textContent || root.textContent.indexOf("$") === -1) return;
+        renderMathInElement(root, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ],
+            throwOnError: false
+        });
     }
 
     function selectLoginRole(role) {
@@ -8967,12 +9099,6 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
         html += `</div>`;
         panel.innerHTML = html;
         if (typeof renderMath === 'function') renderMath();
-        if (!skipFetch && String(selectedFolderGrade) === "10" && typeof loadLecturesForGrade === "function") {
-            const hasAnyT10Store = (CURRICULUM_TREE["10"]?.chapters || []).some(c => Boolean(window.LECTURE_CHAPTER_STORE && window.LECTURE_CHAPTER_STORE[c.id]));
-            if (!hasAnyT10Store) {
-                loadLecturesForGrade("10", false);
-            }
-        }
         if (!skipFetch && typeof loadLecturesForGrade === "function") {
             loadLecturesForGrade(selectedFolderGrade, false);
         }
