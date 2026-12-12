@@ -3377,156 +3377,6 @@
             const st = document.createElement("style");
             st.id = "mt-vec-abs-strict-css";
             st.textContent = `
-                /* 1. Cỡ chữ MathType cân đối, dễ đọc ngang bằng chữ Text xung quanh */
-                .mt-eq {
-                    font-family: 'Times New Roman', Times, serif !important;
-                    font-size: 13.5pt !important;
-                    line-height: 1.5;
-                    white-space: nowrap;
-                }
-                .mt-eq.mt-eq-long {
-                    white-space: normal;
-                }
-                .mt-frac {
-                    font-size: 0.96em !important;
-                }
-                .mt-frac .mt-frac {
-                    font-size: 0.84em !important;
-                }
-                .mt-sqrt {
-                    font-size: 1em !important;
-                }
-                .mt-sub, .mt-sup {
-                    font-size: 0.72em !important;
-                }
-
-                /* 2. Dấu mũi tên vectơ co giãn tự động bao trùm trọn vẹn 1, 2 hay nhiều chữ cái */
-                .mt-vec {
-                    position: relative !important;
-                    display: inline-block !important;
-                    font-family: 'Times New Roman', Times, serif !important;
-                    font-size: 1em !important;
-                    font-weight: 700 !important;
-                    font-style: normal !important;
-                    padding: 0.44em 0.14em 0 0.08em !important;
-                    margin: 0 0.06em !important;
-                    min-width: 0.78em !important;
-                    text-align: center !important;
-                    line-height: 1.0 !important;
-                    vertical-align: baseline !important;
-                    white-space: nowrap !important;
-                }
-                .mt-vec::before {
-                    content: "" !important;
-                    position: absolute !important;
-                    top: 0.18em !important;
-                    left: 0.04em !important;
-                    right: 4px !important;
-                    height: 1.25px !important;
-                    background: currentColor !important;
-                    border: none !important;
-                }
-                .mt-vec::after {
-                    content: "" !important;
-                    position: absolute !important;
-                    top: calc(0.18em - 2.15px) !important;
-                    right: -0.5px !important;
-                    width: 0 !important;
-                    height: 0 !important;
-                    border-top: 2.75px solid transparent !important;
-                    border-bottom: 2.75px solid transparent !important;
-                    border-left: 5.2px solid currentColor !important;
-                }
-
-                /* 3. Dấu gạch đứng độ dài vectơ |AB|, |a| vượt hẳn lên trên mũi tên vectơ */
-                .mt-abs-vec {
-                    position: relative !important;
-                    display: inline-flex !important;
-                    align-items: baseline !important;
-                    vertical-align: baseline !important;
-                    border: none !important;
-                    padding: 0.24em 0.28em 0.12em 0.28em !important;
-                    margin: 0 0.10em !important;
-                    line-height: 1.0 !important;
-                    white-space: nowrap !important;
-                }
-                .mt-abs-vec::before,
-                .mt-abs-vec::after {
-                    content: "" !important;
-                    position: absolute !important;
-                    top: -0.04em !important;
-                    bottom: -0.06em !important;
-                    width: 1.35px !important;
-                    background: currentColor !important;
-                }
-                .mt-abs-vec::before { left: 0.06em !important; }
-                .mt-abs-vec::after { right: 0.06em !important; }
-
-                /* 4. Kí hiệu góc có mũ nón phủ trọn trên tên góc (xOM, BAC, ABC) chuẩn SGK Việt Nam */
-                .mt-angle-hat {
-                    position: relative !important;
-                    display: inline-block !important;
-                    font-family: 'Times New Roman', Times, serif !important;
-                    font-style: italic !important;
-                    font-weight: normal !important;
-                    padding: 0.44em 0.08em 0 0.08em !important;
-                    line-height: 1.0 !important;
-                    vertical-align: baseline !important;
-                    white-space: nowrap !important;
-                }
-                .mt-angle-hat::before {
-                    content: "" !important;
-                    position: absolute !important;
-                    top: 0.08em !important;
-                    left: 0.04em !important;
-                    right: 0.04em !important;
-                    height: 0.28em !important;
-                    background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpolyline points='1,7 12,1.2 23,7' fill='none' stroke='%230f172a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-                }
-
-                /* 5. Dấu ngoặc () và [] cân đối chuẩn đường cơ sở (baseline) cho a + (-b) và cos(u, v) */
-                .mt-delim-wrap {
-                    display: inline-flex !important;
-                    align-items: stretch !important;
-                    vertical-align: baseline !important;
-                    margin: 0 0.06em !important;
-                    white-space: nowrap !important;
-                }
-                .mt-delim-mid {
-                    display: inline-flex !important;
-                    align-items: center !important;
-                    padding: 0.04em 0.05em !important;
-                    line-height: 1.05 !important;
-                }
-                .mt-delim-l, .mt-delim-r {
-                    display: inline-block !important;
-                    width: 0.36em !important;
-                    min-height: 1.35em !important;
-                    flex-shrink: 0 !important;
-                    background-repeat: no-repeat !important;
-                    background-size: 100% 100% !important;
-                    background-position: center !important;
-                }
-                .mt-paren-l {
-                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 36' preserveAspectRatio='none'%3E%3Cpath d='M8.5,1 C2,8 2,28 8.5,35' fill='none' stroke='%230f172a' stroke-width='1.45' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-                }
-                .mt-paren-r {
-                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 36' preserveAspectRatio='none'%3E%3Cpath d='M1.5,1 C8,8 8,28 1.5,35' fill='none' stroke='%230f172a' stroke-width='1.45' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-                }
-                .mt-brack-l {
-                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 36' preserveAspectRatio='none'%3E%3Cpath d='M8.5,1.5 L2.5,1.5 L2.5,34.5 L8.5,34.5' fill='none' stroke='%230f172a' stroke-width='1.45' stroke-linecap='square'/%3E%3C/svg%3E") !important;
-                }
-                .mt-brack-r {
-                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 36' preserveAspectRatio='none'%3E%3Cpath d='M1.5,1.5 L7.5,1.5 L7.5,34.5 L1.5,34.5' fill='none' stroke='%230f172a' stroke-width='1.45' stroke-linecap='square'/%3E%3C/svg%3E") !important;
-                }
-
-                .mt-frac .mt-vec {
-                    font-size: 0.90em !important;
-                }
-                .mt-frac .mt-abs-vec {
-                    padding: 0.20em 0.22em 0.10em 0.22em !important;
-                }
-
                 /* Phân cấp kí hiệu đầu dòng rõ ràng (cấp 1: • | nhóm đồng cấp: ▸ | cấp con: ◦) */
                 .mt-sub-item {
                     display: block;
@@ -3742,119 +3592,63 @@
         return res;
     }
 
-    // Tách các ý công thức cốt lõi chuẩn sư phạm:
-    // - Giữ "Khi đó:" cùng dòng với "Định nghĩa trên nửa đường tròn đơn vị:" và bỏ dấu "-" đầu dòng
-    // - Tập con của R: Khoảng, Đoạn, Nửa khoảng cùng cấp ngang hàng (kí hiệu ▸), các tập cụ thể thụt gọn dưới nhóm (kí hiệu ◦)
-    // - Quy tắc ba điểm: tách rõ 2 loại Quy tắc tổng (nối đuôi) và Quy tắc hiệu (chung gốc), có khoảng cách sau dấu ":"
+    // Tách các ý công thức cốt lõi an toàn — KHÔNG bao giờ cắt ngang <span class="mt-eq">...</span> hoặc thẻ HTML
     function splitDenseLectureLines(htmlStr) {
-        if (!htmlStr) return htmlStr;
+        if (!htmlStr || typeof htmlStr !== "string") return htmlStr;
         const protectedBlocks = [];
-        let s = htmlStr.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<table\b[\s\S]*?<\/table>/gi, function (blk) {
+        let s = htmlStr.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<table\b[\s\S]*?<\/table>|<span\b[^>]*class="[^"]*mt-eq[^"]*"[^>]*>[\s\S]*?<\/span>/gi, function (blk) {
             const id = protectedBlocks.length;
             protectedBlocks.push(blk);
             return `\uE301${id}\uE302`;
         });
 
-        // 1. Giữ "Khi đó:" cùng dòng với "Định nghĩa trên nửa đường tròn đơn vị:" và bỏ dấu "-" thừa
-        s = s.replace(/(<br\s*\/?>|\n|\s)+[-–—•◦▸]\s*(Khi đó\s*:)/gi, " $2");
+        // Giữ "Khi đó:" cùng dòng với phần định nghĩa và bỏ dấu gạch ngang thừa ngay trước "Khi đó:"
+        s = s.replace(/(?:<br\s*\/?>|\n|\s)+[-–—•◦▸]\s*(Khi đó\s*:)/gi, " $1");
         s = s.replace(/\.\s*[-–—]\s*(Khi đó\s*:)/gi, ". $1");
 
-        // 2. Xử lý riêng "Quy tắc ba điểm": tách thành 2 loại rõ ràng (Quy tắc tổng & Quy tắc hiệu) với khoảng cách chuẩn sau ":"
+        // Nếu có các mục phân loại tập con R dạng Khoảng: ..., Đoạn: ..., Nửa khoảng: ... (không chứa thẻ HTML hỏng)
+        if (/Khoảng\s*:|Đoạn\s*:|Nửa khoảng\s*:/i.test(s) && s.indexOf("mt-cat-equal") === -1) {
+            const mCat = s.match(/^(.*?)(Khoảng\s*:[\s\S]*)$/i);
+            if (mCat) {
+                const head = mCat[1];
+                const body = mCat[2];
+                const parts = body.split(/(?=(?:Khoảng|Đoạn|Nửa khoảng)\s*:)/i).map(p => p.trim()).filter(Boolean);
+                if (parts.length >= 2) {
+                    const formattedParts = parts.map(sec => {
+                        const cIdx = sec.indexOf(":");
+                        if (cIdx === -1) return `<span class="mt-cat-equal"><span class="mt-sub-mark">▸</span>${sec}</span>`;
+                        const titlePart = sec.slice(0, cIdx + 1).trim();
+                        const restPart = sec.slice(cIdx + 1).trim().replace(/^[-–—•◦▸]\s*/, "");
+                        const subItems = restPart.split(/\s*;\s+/).map(x => x.trim().replace(/[.;]+$/, "")).filter(Boolean);
+                        let block = `<span class="mt-cat-equal"><span class="mt-sub-mark">▸</span>${titlePart}</span>`;
+                        subItems.forEach(item => {
+                            block += `<span class="mt-cat-leaf"><span class="mt-sub-mark">◦</span>${item}</span>`;
+                        });
+                        return block;
+                    }).join("");
+                    s = head + formattedParts;
+                }
+            }
+        }
+
+        // Tách Quy tắc ba điểm thành 2 dòng rõ ràng (Quy tắc tổng & Quy tắc hiệu) nếu chưa tách
         if (/Quy tắc ba điểm\s*:/i.test(s) && s.indexOf("mt-sub-item") === -1) {
             const idxQ = s.search(/Quy tắc ba điểm\s*:/i);
             const colonIdx = s.indexOf(":", idxQ);
             if (colonIdx !== -1) {
                 const head = s.slice(0, colonIdx + 1);
                 const rest = s.slice(colonIdx + 1).trim();
-                const semiSplit = rest.split(/;\s+/);
-                if (semiSplit.length >= 2) {
-                    const part1 = semiSplit[0].replace(/;$/, "").trim();
-                    const part2 = semiSplit.slice(1).join("; ").trim();
-                    const p1Tagged = part1.replace(/^(Quy tắc tổng[^:]*:)\s*/i, "$1 ");
-                    const p2Tagged = part2.replace(/^(Quy tắc hiệu[^:]*:)\s*/i, "$1 ");
-                    s = `${head}<span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p1Tagged}</span><span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p2Tagged}</span>`;
+                const semiParts = rest.split(/\s*;\s+/);
+                if (semiParts.length >= 2) {
+                    const p1 = semiParts[0].replace(/;$/, "").trim();
+                    const p2 = semiParts.slice(1).join("; ").trim();
+                    s = `${head}<span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p1}</span><span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p2}</span>`;
                 }
             }
         }
 
-        // 3. Xử lý riêng "Các tập con thường dùng của ℝ": Khoảng, Đoạn, Nửa khoảng cùng cấp ngang hàng (kí hiệu ▸)
-        if (/Các tập con thường dùng của\s*(?:<span[^>]*>)?ℝ(?:<\/span>)?/i.test(s) && s.indexOf("mt-cat-equal") === -1) {
-            const headMatch = s.match(/^([\s\S]*?Các tập con thường dùng của\s*(?:<span[^>]*>)?ℝ(?:<\/span>)?[^:]*:)\s*([\s\S]*)$/i);
-            if (headMatch) {
-                const head = headMatch[1];
-                const body = headMatch[2].trim();
-                const catSplit = body.split(/(?=(?:<strong>|<b>)?(?:Khoảng|Đoạn|Nửa khoảng)\s*[:\.])/i);
-                if (catSplit.length >= 2) {
-                    const blocks = catSplit.map(sec => {
-                        const tSec = sec.trim();
-                        if (!tSec) return "";
-                        const cPos = tSec.indexOf(":");
-                        if (cPos === -1) {
-                            return `<span class="mt-cat-equal"><span class="mt-sub-mark">▸</span>${tSec}</span>`;
-                        }
-                        const catTitle = tSec.slice(0, cPos + 1).trim();
-                        const itemsStr = tSec.slice(cPos + 1).trim();
-                        const subItems = itemsStr.split(/;\s+/).map(x => x.trim().replace(/;$/, "")).filter(Boolean);
-                        let out = `<span class="mt-cat-equal"><span class="mt-sub-mark">▸</span>${catTitle}</span>`;
-                        subItems.forEach(item => {
-                            out += `<span class="mt-cat-leaf"><span class="mt-sub-mark">◦</span>${item}</span>`;
-                        });
-                        return out;
-                    }).filter(Boolean).join("");
-                    s = head + blocks;
-                }
-            }
-        }
-
-        // 4. Với các công thức song song phân tách bởi "; " khác (tránh đụng "Khi đó:" và tránh chạy lặp)
-        if (s.indexOf("mt-sub-item") === -1 && s.indexOf("mt-cat-equal") === -1) {
-            let pDepth = 0;
-            let tagOpen = false;
-            const semiPositions = [];
-            let firstColonEnd = -1;
-            for (let i = 0; i < s.length; i++) {
-                const ch = s[i];
-                if (ch === "<") tagOpen = true;
-                else if (ch === ">") tagOpen = false;
-                else if (!tagOpen) {
-                    if (ch === "(" || ch === "[") pDepth++;
-                    else if ((ch === ")" || ch === "]") && pDepth > 0) pDepth--;
-                    else if (ch === ":" && pDepth === 0 && firstColonEnd === -1 && i < 160 && s[i + 1] === " ") {
-                        firstColonEnd = i;
-                    } else if (ch === ";" && pDepth === 0 && s[i + 1] === " ") {
-                        const nextSlice = s.slice(i + 2, i + 48);
-                        if (/^(?:<span class="mt-eq|<strong|<b\b|\$)/.test(nextSlice)) {
-                            semiPositions.push(i);
-                        }
-                    }
-                }
-            }
-
-            if (semiPositions.length > 0) {
-                const breakFirstAfterColon = firstColonEnd !== -1 && semiPositions[0] > firstColonEnd;
-                const head = breakFirstAfterColon ? s.slice(0, firstColonEnd + 1) : "";
-                const bodyStart = breakFirstAfterColon ? firstColonEnd + 2 : 0;
-                const parts = [];
-                let cur = bodyStart;
-                semiPositions.forEach(pos => {
-                    if (pos >= cur) {
-                        parts.push(s.slice(cur, pos + 1).trim());
-                        cur = pos + 2;
-                    }
-                });
-                const tail = s.slice(cur).trim();
-                if (tail) parts.push(tail);
-
-                if (breakFirstAfterColon && parts.length >= 2) {
-                    s = head + parts.map(p => `<span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p}</span>`).join("");
-                } else if (!breakFirstAfterColon && parts.length >= 2) {
-                    s = parts[0] + parts.slice(1).map(p => `<span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p}</span>`).join("");
-                }
-            }
-        }
-
-        // Đảm bảo luôn có khoảng cách thoáng sau dấu ":" khi theo sau là công thức MathType
-        s = s.replace(/:\s*(?=<span class="mt-eq")/g, ": ");
+        // Đảm bảo luôn có khoảng trắng thoáng sau dấu ":" trước biểu thức công thức
+        s = s.replace(/:\s*(?=\uE301|<span)/g, ": ");
 
         if (protectedBlocks.length > 0) {
             s = s.replace(/\uE301(\d+)\uE302/g, (_, idx) => protectedBlocks[Number(idx)] || "");
@@ -3952,7 +3746,7 @@
     }
 
     global.MATH_SVG_ENGINE = {
-        version: "4.6-council-2x5-2rounds-verified",
+        version: "4.7-clean-mt-layout-verified",
         listPresets: function () { return Object.keys(PRESETS); },
         listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
         hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
