@@ -336,7 +336,11 @@
             white-space: normal;
             text-indent: 0 !important;
         }
-        .mt-eq *, .mt-vec, .mt-frac, .mt-sqrt, .mt-abs-vec, .mt-over, .mt-int-wrap, .mt-op-under, .mt-eval-wrap, .mt-dot, .mt-cases, .mt-angle-hat {
+        .mt-eq-nowrap,
+        .mt-atom {
+            white-space: nowrap !important;
+        }
+        .mt-eq *, .mt-atom, .mt-vec, .mt-frac, .mt-sqrt, .mt-abs-vec, .mt-over, .mt-int-wrap, .mt-op-under, .mt-eval-wrap, .mt-dot, .mt-cases, .mt-angle-hat {
             text-indent: 0 !important;
         }
         .mt-var {
@@ -400,34 +404,43 @@
             margin-left: 1px;
         }
         .mt-frac {
-            display: inline-flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
+            display: inline-grid !important;
+            grid-template-rows: 1fr 1fr !important;
+            grid-template-columns: auto !important;
+            align-items: start !important;
+            justify-items: stretch !important;
             vertical-align: middle !important;
+            position: relative !important;
+            top: -0.05em !important;
             margin: 2px 4px !important;
             font-family: 'Times New Roman', Times, serif !important;
             font-size: 0.92em !important;
-            line-height: 1.28 !important;
+            line-height: 1.24 !important;
         }
         .mt-frac > span:first-child {
-            border-bottom: 1.25px solid currentColor !important;
-            padding: 1px 6px 3px !important;
             display: block !important;
+            align-self: end !important;
+            justify-self: stretch !important;
+            border-bottom: 1.25px solid currentColor !important;
+            padding: 0 6px 2px !important;
             width: 100% !important;
             box-sizing: border-box !important;
             text-align: center !important;
             white-space: nowrap !important;
         }
         .mt-frac > span:last-child {
-            padding: 3px 6px 1px !important;
             display: block !important;
+            align-self: start !important;
+            justify-self: stretch !important;
+            padding: 2px 6px 0 !important;
             width: 100% !important;
             box-sizing: border-box !important;
             text-align: center !important;
             white-space: nowrap !important;
         }
         .mt-frac .mt-frac {
-            font-size: 0.88em !important;
+            font-size: 0.86em !important;
+            top: -0.03em !important;
             margin: 1px 2px !important;
         }
         .mt-int-wrap {
@@ -477,11 +490,12 @@
             height: 1.5em;
             margin-right: 2px;
         }
-        .ms-key-fm, .ms-key-fm .mt-eq, .ms-key-fm .mt-var, .ms-key-fm .mt-num, .ms-key-fm .mt-func, .ms-key-fm .mt-sym, .ms-key-fm .mt-neg, .ms-key-fm .mt-lcgreek, .ms-key-fm .mt-ucgreek, .ms-key-fm .mt-vec, .ms-key-fm .mt-frac, .ms-key-fm .mt-sqrt, .ms-key-fm .mt-angle-hat {
+        .ms-key-fm, .ms-key-fm .mt-eq, .ms-key-fm .mt-atom, .ms-key-fm .mt-var, .ms-key-fm .mt-num, .ms-key-fm .mt-func, .ms-key-fm .mt-sym, .ms-key-fm .mt-neg, .ms-key-fm .mt-lcgreek, .ms-key-fm .mt-ucgreek, .ms-key-fm .mt-vec, .ms-key-fm .mt-frac, .ms-key-fm .mt-sqrt, .ms-key-fm .mt-angle-hat {
             color: inherit !important;
             font-weight: 700 !important;
             height: auto;
-            overflow-wrap: break-word;
+            overflow-wrap: normal;
+            word-break: keep-all;
         }
         .ms-key-fm .mt-frac > span:first-child {
             border-bottom-color: currentColor !important;
@@ -513,17 +527,17 @@
             font-size: 1em !important;
             font-weight: 700 !important;
             font-style: normal !important;
-            padding: 0.44em 0.14em 0 0.08em !important;
+            padding: 0.38em 0.14em 0 0.08em !important;
             margin: 0 2px !important;
             text-align: center !important;
-            line-height: 1.1 !important;
+            line-height: 1.08 !important;
             vertical-align: baseline !important;
             white-space: nowrap !important;
         }
         .mt-vec::before {
             content: "" !important;
             position: absolute !important;
-            top: 0.16em !important;
+            top: 0.14em !important;
             left: 0.05em !important;
             right: 3px !important;
             height: 1.2px !important;
@@ -533,7 +547,7 @@
         .mt-vec::after {
             content: "" !important;
             position: absolute !important;
-            top: calc(0.16em - 2px) !important;
+            top: calc(0.14em - 2px) !important;
             right: 0 !important;
             width: 0 !important;
             height: 0 !important;
@@ -570,25 +584,29 @@
             padding: 0.14em 0.22em 0.06em 0.22em !important;
         }
         .mt-angle-hat {
-            display: inline-flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
+            position: relative !important;
+            display: inline-block !important;
             vertical-align: baseline !important;
+            padding: 0.34em 0.08em 0 0.08em !important;
             line-height: 1.08 !important;
             margin: 0 2px !important;
             white-space: nowrap !important;
         }
         .mt-hat-svg {
+            position: absolute !important;
+            top: 0.02em !important;
+            left: 0.04em !important;
+            right: 0.04em !important;
+            width: calc(100% - 0.08em) !important;
+            height: 0.30em !important;
             display: block !important;
-            width: 100% !important;
-            height: 0.36em !important;
-            margin-bottom: -0.04em !important;
+            pointer-events: none !important;
             overflow: visible !important;
         }
         .mt-angle-txt {
-            display: block !important;
+            display: inline !important;
             text-align: center !important;
-            padding: 0 1px !important;
+            padding: 0 !important;
         }
         .mt-cases {
             display: inline-flex !important;
@@ -670,9 +688,10 @@
         .mt-over {
             border-top: 1.25px solid currentColor !important;
             display: inline-block !important;
-            line-height: 1.14 !important;
+            vertical-align: baseline !important;
+            line-height: 1.02 !important;
             padding-top: 1px !important;
-            margin: 0 2px !important;
+            margin: 0 1px !important;
             font-family: 'Times New Roman', Times, serif !important;
             font-size: 1em !important;
             font-style: italic !important;
@@ -1844,7 +1863,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261212h"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261212i"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
     (function(){
@@ -5333,6 +5352,93 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/(=\s*)(x\s*[∈∉]\s*[ℝℕℤℚ]\s*\|\s*[^<\n.?!]+)/g, function(_, eqSign, setExpr) {
             return `${eqSign}\uE001${setExpr.trim()}\uE002`;
         });
+        function glueUnaryMinusTokens(eqHtml) {
+            if (!eqHtml || eqHtml.indexOf('class="mt-neg"') === -1) return eqHtml;
+            const negRe = /<span class="mt-neg">[^<]*<\/span>/g;
+            let out = "";
+            let pos = 0;
+            let m;
+            while ((m = negRe.exec(eqHtml)) !== null) {
+                if (m.index < pos) continue;
+                const afterNeg = m.index + m[0].length;
+                let j = afterNeg;
+                while (j < eqHtml.length && eqHtml[j] === " ") j++;
+                if (eqHtml.slice(j, j + 5).toLowerCase() === "<span") {
+                    const spanTokRe = /<\/?span\b[^>]*>/gi;
+                    spanTokRe.lastIndex = j;
+                    let depth = 0;
+                    let endIdx = -1;
+                    let sm;
+                    while ((sm = spanTokRe.exec(eqHtml)) !== null) {
+                        if (/^<\/span>/i.test(sm[0])) {
+                            depth--;
+                            if (depth === 0) {
+                                endIdx = sm.index + sm[0].length;
+                                break;
+                            }
+                        } else {
+                            depth++;
+                        }
+                    }
+                    if (endIdx !== -1) {
+                        out += eqHtml.slice(pos, m.index) + `<span class="mt-atom">${m[0]}${eqHtml.slice(j, endIdx)}</span>`;
+                        pos = endIdx;
+                        negRe.lastIndex = pos;
+                        continue;
+                    }
+                }
+            }
+            out += eqHtml.slice(pos);
+            return out;
+        }
+        function splitTopLevelMathClauses(eqHtml) {
+            const tokens = eqHtml.split(/(<\/?(?:span|sub|sup|svg|path|br)\b[^>]*>)/gi);
+            let spanDepth = 0;
+            let parenDepth = 0;
+            const chunks = [];
+            let cur = "";
+            for (let i = 0; i < tokens.length; i++) {
+                const tok = tokens[i];
+                if (!tok) continue;
+                if (/^<\/?(?:span|sub|sup|svg|path|br)\b[^>]*>$/i.test(tok)) {
+                    if (/^<\/(?:span|svg)>$/i.test(tok)) {
+                        if (spanDepth > 0) spanDepth--;
+                    } else if (/^<(?:span|svg)\b/i.test(tok)) {
+                        spanDepth++;
+                    }
+                    cur += tok;
+                    continue;
+                }
+                if (spanDepth > 0) {
+                    cur += tok;
+                    continue;
+                }
+                for (let k = 0; k < tok.length; k++) {
+                    const ch = tok[k];
+                    if (ch === "(" || ch === "[" || ch === "{" || ch === "\uE001") {
+                        parenDepth++;
+                        cur += ch;
+                    } else if (ch === ")" || ch === "]" || ch === "}" || ch === "\uE002") {
+                        if (parenDepth > 0) parenDepth--;
+                        cur += ch;
+                    } else if ((ch === "," || ch === ";") && parenDepth === 0) {
+                        const prevCh = k > 0 ? tok[k - 1] : "";
+                        const nextCh = k + 1 < tok.length ? tok[k + 1] : "";
+                        const isDecimalComma = (ch === "," && /\d/.test(prevCh) && /\d/.test(nextCh));
+                        cur += ch;
+                        if (!isDecimalComma) {
+                            while (k + 1 < tok.length && tok[k + 1] === " ") k++;
+                            chunks.push(cur.trim());
+                            cur = "";
+                        }
+                    } else {
+                        cur += ch;
+                    }
+                }
+            }
+            if (cur.trim()) chunks.push(cur.trim());
+            return chunks.filter(Boolean);
+        }
         function renderMathSegment(eqRaw) {
             let trimmed = String(eqRaw || "");
             let leadQuad = false;
@@ -5345,7 +5451,23 @@ function downloadEmbeddedWordTemplate() {
                 return leadQuad ? '<span class="mt-quad-sep"></span>' : "";
             }
             const prefix = leadQuad ? '<span class="mt-quad-sep"></span>' : "";
-            return `${prefix}<span class="mt-eq">${wrapVecAbsInEq(formatMathTypeInlineTokens(trimmed))}</span>`;
+            const formatted = wrapVecAbsInEq(formatMathTypeInlineTokens(trimmed));
+            const plain = formatted.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+            const hasExplicitBreak = /<br\b|mt-quad-sep|mt-cases/i.test(formatted);
+            if (!hasExplicitBreak) {
+                const clauses = splitTopLevelMathClauses(formatted);
+                if (clauses.length >= 2) {
+                    const wrappedClauses = clauses.map(cl => {
+                        const clPlain = cl.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+                        return clPlain.length <= 36 ? `<span class="mt-atom">${cl}</span>` : glueUnaryMinusTokens(cl);
+                    }).join(" ");
+                    return `${prefix}<span class="mt-eq">${wrappedClauses}</span>`;
+                }
+                if (plain.length <= 36) {
+                    return `${prefix}<span class="mt-eq mt-eq-nowrap">${formatted}</span>`;
+                }
+            }
+            return `${prefix}<span class="mt-eq">${glueUnaryMinusTokens(formatted)}</span>`;
         }
         s = s.replace(/\$\$([^$]+)\$\$/g, function(_, eq) {
             return renderMathSegment(eq);
@@ -5356,10 +5478,10 @@ function downloadEmbeddedWordTemplate() {
         s = s.replace(/\uE007/g, '<span class="mt-quad-sep"></span>');
 
         // Thêm khoảng trắng tự nhiên nếu chữ tiếng Việt đứng sát ngay trước <span class="mt-eq">
-        s = s.replace(/([A-Za-zÀ-ỹ0-9])(<span class="mt-eq">)/g, "$1 $2");
+        s = s.replace(/([A-Za-zÀ-ỹ0-9])(<span class="mt-eq(?:\s+[^"]*)?">)/g, "$1 $2");
 
         s = s.replace(/\\{1,2}textm\b/g, " m");
-        s = s.replace(/"(<span class="mt-eq">[\s\S]*?<\/span>)"/g, "$1");
+        s = s.replace(/"(<span class="mt-eq(?:\s+[^"]*)?">[\s\S]*?<\/span>)"/g, "$1");
         s = s.replace(/\\n/g, "<br>");
 
         s = s.replace(/(?:<span[^>]*>)?\s*≤\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g, "≤");
