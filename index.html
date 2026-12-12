@@ -472,22 +472,46 @@
             display: inline-block;
             font-family: 'Times New Roman', Times, serif !important;
             font-size: 12pt !important;
-            font-weight: bold !important;
+            font-weight: 700 !important;
             font-style: normal !important;
-            padding-top: 0.36em;
+            padding: 0.44em 0.08em 0 0.04em;
+            min-width: 0.72em;
+            text-align: center;
             line-height: 1.0;
+            vertical-align: baseline;
         }
         .mt-vec::before {
-            content: "→";
+            content: "";
             position: absolute;
-            top: -0.26em;
-            left: 0;
+            top: 0.16em;
+            left: 0.02em;
+            right: 0.22em;
+            height: 0;
+            border-top: 1.15px solid currentColor;
+        }
+        .mt-vec::after {
+            content: "";
+            position: absolute;
+            top: calc(0.16em - 2.35px);
             right: 0;
-            text-align: center;
-            font-style: normal;
-            font-weight: normal;
-            font-size: 0.78em;
-            line-height: 1;
+            width: 0;
+            height: 0;
+            border-top: 2.9px solid transparent;
+            border-bottom: 2.9px solid transparent;
+            border-left: 5.2px solid currentColor;
+        }
+        .mt-abs-vec {
+            display: inline-flex;
+            align-items: baseline;
+            vertical-align: baseline;
+            border-left: 1.3px solid currentColor;
+            border-right: 1.3px solid currentColor;
+            padding: 0.05em 0.17em 0.06em 0.17em;
+            margin: 0 0.08em;
+            line-height: 1.0;
+        }
+        .mt-frac .mt-vec {
+            font-size: 10.6pt !important;
         }
         .mt-frac {
             display: inline-flex;
@@ -1711,7 +1735,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261211c"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261212a"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
     (function(){
@@ -4906,7 +4930,9 @@ function downloadEmbeddedWordTemplate() {
             [/\\{1,2}emptyset/g, "∅"],
             [/\\{1,2}varnothing/g, "∅"],
             [/\\{1,2}Rightarrow/g, "⇒"],
-            [/\\{1,2}Leftrightarrow/g, "⇔"],
+            [/\\{1,2}Leftrightarrow|\\{1,2}iff(?![a-zA-Z])/g, "⇔"],
+            [/\\{1,2}leftrightarrow(?![a-zA-Z])/g, "↔"],
+            [/\\{1,2}triangle(?![a-zA-Z])/g, "△"],
             [/\\{1,2}rightarrow|\\{1,2}to(?![a-zA-Z])/g, "→"],
             [/\\{1,2}sin(?![a-zA-Z])/g, "sin"],
             [/\\{1,2}cos(?![a-zA-Z])/g, "cos"],
@@ -5150,11 +5176,34 @@ function downloadEmbeddedWordTemplate() {
             return `${eqSign}\uE001${setExpr.trim()}\uE002`;
         });
 
+        function wrapVecAbsInEq(eqHtml) {
+            if (!eqHtml || eqHtml.indexOf("mt-vec") === -1 || eqHtml.indexOf("|") === -1) return eqHtml;
+            const parts = eqHtml.split("|");
+            if (parts.length < 3) return eqHtml;
+            let out = parts[0];
+            let i = 1;
+            while (i < parts.length) {
+                if (i + 1 < parts.length) {
+                    const seg = parts[i];
+                    const plain = seg.replace(/<[^>]+>/g, "");
+                    const openSp = (seg.match(/<span\b/gi) || []).length;
+                    const closeSp = (seg.match(/<\/span>/gi) || []).length;
+                    if (seg.indexOf('class="mt-vec"') !== -1 && !/[=;{}⇒⇔]/.test(plain) && !/<br\b/i.test(seg) && openSp === closeSp) {
+                        out += `<span class="mt-abs-vec">${seg.trim()}</span>` + parts[i + 1];
+                        i += 2;
+                        continue;
+                    }
+                }
+                out += "|" + parts[i];
+                i += 1;
+            }
+            return out;
+        }
         s = s.replace(/\$\$([^$]+)\$\$/g, function(_, eq) {
-            return `<span class="mt-eq">${formatMathTypeInlineTokens(eq)}</span>`;
+            return `<span class="mt-eq">${wrapVecAbsInEq(formatMathTypeInlineTokens(eq))}</span>`;
         });
         s = s.replace(/\$([^$]+)\$/g, function(_, eq) {
-            return `<span class="mt-eq">${formatMathTypeInlineTokens(eq)}</span>`;
+            return `<span class="mt-eq">${wrapVecAbsInEq(formatMathTypeInlineTokens(eq))}</span>`;
         });
 
         // Thêm khoảng trắng tự nhiên nếu chữ tiếng Việt đứng sát ngay trước <span class="mt-eq">
@@ -12441,17 +12490,15 @@ function doPost(e) {
                 if (isCd) return /^T10_CD/i.test(lid);
                 return chNum ? new RegExp(`^T10_C${chNum}_`, "i").test(lid) : false;
             });
-            const chSummaryTheory = Array.isArray(bundleObj.summary_theory)
-                ? bundleObj.summary_theory.filter((_, idx) => chNum ? ((Number(chNum) <= 2 || Number(chNum) === 6 || Number(chNum) >= 8) ? idx === 0 : idx === 1) : true)
-                : [];
+            const ownCh = (bundleObj.chapters && typeof bundleObj.chapters === "object" && bundleObj.chapters[ch.id]) ? bundleObj.chapters[ch.id] : null;
             const chPayload = {
                 grade: "10",
                 chapter_id: ch.id,
-                title: ch.title,
-                summary: bundleObj.summary || ch.title,
-                summary_theory: chSummaryTheory.length > 0 ? chSummaryTheory : (bundleObj.summary_theory || []),
-                practical_models: bundleObj.practical_models || [],
-                lesson_details: matchedLessons.length > 0 ? matchedLessons : allDetails
+                title: (ownCh && ownCh.title) || ch.title,
+                summary: (ownCh && ownCh.summary) || ch.title,
+                summary_theory: (ownCh && Array.isArray(ownCh.summary_theory)) ? ownCh.summary_theory : [],
+                practical_models: (ownCh && Array.isArray(ownCh.practical_models)) ? ownCh.practical_models : [],
+                lesson_details: matchedLessons
             };
             window.LECTURE_CHAPTER_STORE[ch.id] = chPayload;
             assignedAny = true;
