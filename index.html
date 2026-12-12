@@ -1753,7 +1753,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261212d"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261212e"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
     (function(){
@@ -2400,7 +2400,6 @@ function downloadEmbeddedWordTemplate() {
     }
 
     function formatMathTypeInlineTokens(exprHtml) {
-        // Chia theo thẻ HTML có sẵn; bỏ qua nội dung bên trong các thẻ MathType đã định dạng xong (.mt-vec, .mt-sub, .mt-op-sub, ...)
         let skipDepth = 0;
         const skipTagRe = /^<(span|sub|sup)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-sup|mt-func|mt-var|mt-num|mt-sym|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub|mt-int-sym|mt-eval-bar)\b[^"]*"[^>]*>/i;
         return exprHtml.split(/(<[^>]+>)/g).map(part => {
@@ -2415,7 +2414,7 @@ function downloadEmbeddedWordTemplate() {
             }
             if (skipDepth > 0) return part;
             return part.replace(
-                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([=≠≤≥≈≡⇒⇔→∈∉⊂⊃∪∩∅∀∃±×⊥∥∞‖])|([A-Za-zℓ])|(\d+(?:[\.,]\d+)?)/g,
+                /\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([=≠≤≥≈≡⇒⇔→∈∉⊂⊃∪∩∅∀∃±×⊥∥∞‖])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
                 function(match, fnName, lcGreek, ucGreek, dotOp, sym, latinVar, numLit) {
                     if (fnName) return `<span class="mt-func">${fnName}</span>`;
                     if (lcGreek) return `<span class="mt-lcgreek">${lcGreek}</span>`;
@@ -5257,6 +5256,7 @@ function downloadEmbeddedWordTemplate() {
                 return mediaBlocks[Number(iStr)] || "";
             });
         }
+        s = s.replace(/(<\/span>)\s*(<span class="mt-vec">)/g, "$1 $2");
         return s.replace(/\s{2,}/g, " ").trim();
     }
 
