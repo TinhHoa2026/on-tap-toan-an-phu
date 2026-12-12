@@ -341,8 +341,8 @@
                 const topPad = lIdx > 0 ? "margin-top:5px;padding-top:5px;border-top:1px dashed rgba(148,163,184,0.38);" : "";
                 return `<div class="ms-fm-line" style="display:block;max-width:100%;overflow-wrap:normal;word-break:keep-all;line-height:1.65;${topPad}">${lineHtml}</div>`;
             }).join("");
-            const keyHtml = `<div class="ms-key-fm ms-fm-body" style="color:${fg};font-weight:700;height:auto;min-height:0;overflow:visible;width:100%;overflow-wrap:anywhere;word-break:break-word;">${renderedLines}</div>`;
-            const note = it.note ? `<div class="ms-fm-note" style="font-size:10.2pt;color:#475569;margin-top:4px;height:auto;overflow:visible;overflow-wrap:anywhere;word-break:break-word;">${fmtMT(it.note)}</div>` : "";
+            const keyHtml = `<div class="ms-key-fm ms-fm-body" style="color:${fg};font-weight:700;height:auto;min-height:0;overflow:visible;width:100%;overflow-wrap:normal;word-break:keep-all;">${renderedLines}</div>`;
+            const note = it.note ? `<div class="ms-fm-note" style="font-size:10.2pt;color:#475569;margin-top:4px;height:auto;overflow:visible;overflow-wrap:break-word;word-break:normal;">${fmtMT(it.note)}</div>` : "";
             return `<div class="ms-fm-cell" style="background:${bg};border:1.2px solid ${bd};border-radius:8px;padding:7px 10px;text-align:center;line-height:1.5;height:auto;min-height:0;min-width:0;max-width:100%;overflow:visible;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;">${lbl}${keyHtml}${note}</div>`;
         }).join("");
         const gridCols = cols === 1 ? "minmax(0,1fr)" : (cols === 2 ? "repeat(2,minmax(0,1fr))" : (cols === 3 ? "repeat(3,minmax(0,1fr))" : "repeat(auto-fit,minmax(210px,1fr))"));
@@ -849,7 +849,7 @@
             return figureWithFormulas(svg, [
                 { label: "Công thức chính:", formula: "$R = u_{k+1} - u_1$  |  $\\Delta_Q = Q_3 - Q_1$", tone: "blue" },
                 { label: "Ngoại lệ:", formula: "$x < Q_1 - 1{,}5\\Delta_Q$  hoặc  $x > Q_3 + 1{,}5\\Delta_Q$", tone: "red" }
-            ], 560);
+            ], 620);
         },
 
         T12_C3_B10: function () {
@@ -1964,7 +1964,7 @@
                 { label: "Dạng phân thức:", formula: "$\\frac{P(x)}{Q(x)}$ xác định $\\Leftrightarrow Q(x) \\ne 0$", tone: "blue" },
                 { label: "Dạng chứa căn:", formula: "$\\sqrt{P(x)}$ xác định $\\Leftrightarrow P(x) \\ge 0$", tone: "green" },
                 { label: "Căn ở mẫu:", formula: "$\\frac{P(x)}{\\sqrt{Q(x)}}$ xác định $\\Leftrightarrow Q(x) > 0$", tone: "red" }
-            ], 740);
+            ], 760);
         },
 
         T10_C6_B16: function () {
@@ -3433,10 +3433,13 @@
                     display: block;
                     margin: 4px auto;
                 }
-                .ms-fm-line {
+                .ms-fm-body, .ms-fm-line {
                     white-space: normal;
                     word-break: keep-all;
                     overflow-wrap: normal;
+                }
+                .mt-eq-nowrap, .mt-atom {
+                    white-space: nowrap !important;
                 }
                 .ms-mobile-pan-hint {
                     display: none;
@@ -3741,6 +3744,7 @@
                     s = s.replace(/\\{1,2}triangle(?![a-zA-Z])/g, "△");
                     s = s.replace(/(\\mathbb\{N\}|ℕ)\s*\^\s*(?:\{\s*\*\s*\}|\*)/g, "$1^{∗}");
                     s = s.replace(/(\\mathbb\{[RNZQ]\}|[ℝℕℤℚ])\s*\\{1,2}setminus\s*([A-Z]\b)/g, "$1 ∖ $2");
+                    s = s.replace(/giả thuyết(\s+đỉnh\b)/gi, "giả thiết$1");
                     const rendered = upgradeAngleSymbolsAndDelimsInHtml(origFmt(s, preserveSteps));
                     return preserveSteps !== false ? splitDenseLectureLines(rendered) : rendered;
                 };
@@ -3803,7 +3807,7 @@
     }
 
     global.MATH_SVG_ENGINE = {
-        version: "5.0-council-3rounds-verified",
+        version: "5.1-mathtype-align-nowrap-verified",
         listPresets: function () { return Object.keys(PRESETS); },
         listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
         hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
