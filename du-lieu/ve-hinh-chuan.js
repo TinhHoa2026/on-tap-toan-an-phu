@@ -121,6 +121,37 @@ return `<line x1="${r2(leftX)}" y1="${r2(topY)}" x2="${r2(leftX)}" y2="${r2(botY
 svgVec(vecCx, y, base, sub, o) +
 `<line x1="${r2(rightX)}" y1="${r2(topY)}" x2="${r2(rightX)}" y2="${r2(botY)}" stroke="${col}" stroke-width="1.35" stroke-linecap="round"/>`;
 }
+function svgVecExpr(cx, y, tokens, opts) {
+const o = opts || {};
+const sz = o.size || 11.6;
+const col = o.fill || "#0f172a";
+const bold = o.bold !== false;
+const noHalo = o.noHalo !== false;
+const align = o.anchor || "middle";
+const items = (tokens || []).map(tk => {
+if (typeof tk === "string") {
+return { kind: "txt", text: tk, w: estSvgTextWidth(tk, sz) };
+}
+const base = String(tk.v || "");
+const sub = String(tk.sub || "");
+const baseW = Math.max(sz * 0.72, estSvgTextWidth(base, sz));
+const subW = sub ? estSvgTextWidth(sub, sz * 0.72) + 1.5 : 0;
+return { kind: "vec", base, sub, baseW, subW, w: baseW + subW + 3.6 };
+});
+const totalW = items.reduce((a, b) => a + b.w, 0);
+let curX = align === "start" ? cx : (align === "end" ? cx - totalW : cx - totalW / 2);
+let out = "";
+items.forEach(it => {
+if (it.kind === "txt") {
+out += txt(curX, y, it.text, { size: sz, fill: col, bold: bold, anchor: "start", noHalo: noHalo });
+} else {
+const vecCx = curX + 1.8 + it.baseW / 2;
+out += svgVec(vecCx, y, it.base, it.sub, { size: sz, fill: col, bold: bold, noHalo: noHalo });
+}
+curX += it.w;
+});
+return out;
+}
 function svgFrac(x, y, num, den, opts) {
 const o = opts || {};
 const sz = o.size || 12;
@@ -555,47 +586,47 @@ return figureWithFormulas(svg, [
 ], 734);
 },
 T12_C2_B6_THEORY: function () {
-const svg = svgWrap(760, 214,
-panelBox(6, 6, 240, 202, "1. Quy tắc ba điểm & Quy tắc hiệu") +
-arrowLine(32, 114, 126, 48, "#1d4ed8", 2.2, null, false, 8.5) +
-arrowLine(126, 48, 218, 114, "#059669", 2.2, null, false, 8.5) +
-arrowLine(32, 114, 218, 114, "#dc2626", 2.5, null, false, 9.5) +
-dot(32, 114, "#0f172a", 3.4) + dot(126, 48, "#0f172a", 3.4) + dot(218, 114, "#0f172a", 3.4) +
-txt(22, 122, "A", { size: 12.5, italic: true, bold: true }) +
-txt(126, 40, "B", { size: 12.5, italic: true, bold: true, anchor: "middle" }) +
-txt(224, 122, "C", { size: 12.5, italic: true, bold: true }) +
-svgVec(126, 134, "AC", "", { size: 12.5, fill: "#dc2626" }) +
-txt(126, 158, "Cộng nối đuôi: AB + BC = AC", { size: 11.4, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
-txt(126, 178, "Hiệu chung gốc: OB − OA = AB", { size: 11.4, bold: true, fill: "#dc2626", anchor: "middle" }) +
-panelBox(256, 6, 248, 202, "2. Hình bình hành & Trung điểm I") +
-arrowLine(282, 128, 406, 128, "#1d4ed8", 2.2, null, false, 8.5) +
-arrowLine(282, 128, 324, 54, "#059669", 2.2, null, false, 8.5) +
-arrowLine(282, 128, 448, 54, "#dc2626", 2.5, null, false, 9.5) +
-`<polyline points="324,54 448,54 406,128" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>` +
-dot(365, 91, "#7c3aed", 3.8) +
-txt(270, 136, "A", { size: 12.5, italic: true, bold: true }) +
-txt(412, 136, "B", { size: 12.5, italic: true, bold: true }) +
-txt(454, 54, "C", { size: 12.5, italic: true, bold: true }) +
-txt(312, 52, "D", { size: 12.5, italic: true, bold: true }) +
-txt(376, 102, "I", { size: 12.5, italic: true, bold: true, fill: "#7c3aed" }) +
-txt(380, 158, "Hình bình hành: AB + AD = AC", { size: 11.4, bold: true, fill: "#059669", anchor: "middle" }) +
-txt(380, 178, "Trung điểm I: MA + MB = 2MI", { size: 11.4, bold: true, fill: "#7c3aed", anchor: "middle" }) +
-panelBox(514, 6, 240, 202, "3. Trọng tâm G của Tứ diện ABCD") +
-`<line x1="544" y1="132" x2="722" y2="122" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>` +
-`<line x1="630" y1="42" x2="544" y2="132" stroke="#0f172a" stroke-width="1.7"/>` +
-`<line x1="630" y1="42" x2="616" y2="164" stroke="#0f172a" stroke-width="1.7"/>` +
-`<line x1="630" y1="42" x2="722" y2="122" stroke="#0f172a" stroke-width="1.7"/>` +
-`<polyline points="544,132 616,164 722,122" fill="none" stroke="#0f172a" stroke-width="1.7"/>` +
-`<line x1="630" y1="42" x2="627.3" y2="139.3" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>` +
-`<line x1="580" y1="148" x2="722" y2="122" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,2"/>` +
-dot(627.3, 139.3, "#1d4ed8", 3.3) +
-dot(628, 115, "#dc2626", 4.3) +
-txt(630, 35, "A", { size: 12.5, italic: true, bold: true, anchor: "middle" }) +
-txt(533, 138, "B", { size: 12.5, italic: true, bold: true }) +
-txt(616, 178, "C", { size: 12.5, italic: true, bold: true, anchor: "middle" }) +
-txt(728, 126, "D", { size: 12.5, italic: true, bold: true }) +
-txt(638, 118, "G", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
-txt(634, 195, "GA + GB + GC + GD = 0", { size: 11.4, bold: true, fill: "#dc2626", anchor: "middle" })
+const svg = svgWrap(760, 240,
+panelBox(6, 6, 240, 228, "1. Quy tắc ba điểm & Quy tắc hiệu") +
+arrowLine(32, 118, 126, 52, "#1d4ed8", 2.2, null, false, 8.5) +
+arrowLine(126, 52, 218, 118, "#059669", 2.2, null, false, 8.5) +
+arrowLine(32, 118, 218, 118, "#dc2626", 2.5, null, false, 9.5) +
+dot(32, 118, "#0f172a", 3.4) + dot(126, 52, "#0f172a", 3.4) + dot(218, 118, "#0f172a", 3.4) +
+txt(21, 126, "A", { size: 12.5, italic: true, bold: true }) +
+txt(126, 44, "B", { size: 12.5, italic: true, bold: true, anchor: "middle" }) +
+txt(224, 126, "C", { size: 12.5, italic: true, bold: true }) +
+svgVec(126, 140, "AC", "", { size: 12.5, fill: "#dc2626" }) +
+svgVecExpr(126, 174, ["Cộng: ", { v: "AB" }, " + ", { v: "BC" }, " = ", { v: "AC" }], { size: 11.6, fill: "#1e3a8a" }) +
+svgVecExpr(126, 206, ["Hiệu: ", { v: "OB" }, " − ", { v: "OA" }, " = ", { v: "AB" }], { size: 11.6, fill: "#dc2626" }) +
+panelBox(256, 6, 248, 228, "2. Hình bình hành & Trung điểm I") +
+arrowLine(282, 134, 406, 134, "#1d4ed8", 2.2, null, false, 8.5) +
+arrowLine(282, 134, 324, 58, "#059669", 2.2, null, false, 8.5) +
+arrowLine(282, 134, 448, 58, "#dc2626", 2.5, null, false, 9.5) +
+`<polyline points="324,58 448,58 406,134" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>` +
+dot(365, 96, "#7c3aed", 3.8) +
+txt(270, 142, "A", { size: 12.5, italic: true, bold: true }) +
+txt(412, 142, "B", { size: 12.5, italic: true, bold: true }) +
+txt(454, 58, "C", { size: 12.5, italic: true, bold: true }) +
+txt(312, 56, "D", { size: 12.5, italic: true, bold: true }) +
+txt(376, 108, "I", { size: 12.5, italic: true, bold: true, fill: "#7c3aed" }) +
+svgVecExpr(380, 174, ["HBH: ", { v: "AB" }, " + ", { v: "AD" }, " = ", { v: "AC" }], { size: 11.6, fill: "#059669" }) +
+svgVecExpr(380, 206, ["Trung điểm I: ", { v: "MA" }, " + ", { v: "MB" }, " = 2", { v: "MI" }], { size: 11.4, fill: "#7c3aed" }) +
+panelBox(514, 6, 240, 228, "3. Trọng tâm G của Tứ diện ABCD") +
+`<line x1="544" y1="136" x2="722" y2="126" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>` +
+`<line x1="630" y1="44" x2="544" y2="136" stroke="#0f172a" stroke-width="1.7"/>` +
+`<line x1="630" y1="44" x2="616" y2="168" stroke="#0f172a" stroke-width="1.7"/>` +
+`<line x1="630" y1="44" x2="722" y2="126" stroke="#0f172a" stroke-width="1.7"/>` +
+`<polyline points="544,136 616,168 722,126" fill="none" stroke="#0f172a" stroke-width="1.7"/>` +
+`<line x1="630" y1="44" x2="627.3" y2="143.3" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+`<line x1="580" y1="152" x2="722" y2="126" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,2"/>` +
+dot(627.3, 143.3, "#1d4ed8", 3.3) +
+dot(628, 118, "#dc2626", 4.3) +
+txt(630, 37, "A", { size: 12.5, italic: true, bold: true, anchor: "middle" }) +
+txt(533, 142, "B", { size: 12.5, italic: true, bold: true }) +
+txt(616, 182, "C", { size: 12.5, italic: true, bold: true, anchor: "middle" }) +
+txt(728, 130, "D", { size: 12.5, italic: true, bold: true }) +
+txt(638, 121, "G", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
+svgVecExpr(634, 214, [{ v: "GA" }, " + ", { v: "GB" }, " + ", { v: "GC" }, " + ", { v: "GD" }, " = ", { v: "0" }], { size: 11.4, fill: "#dc2626" })
 );
 return svg;
 },
@@ -634,7 +665,7 @@ txt(512, 125, "Ngược hướng / Đối nhau", { size: 12, bold: true, fill: "
 arrowLine(418, 202, 504, 202, "#7c3aed", 2.2, null, false, 8.5) +
 arrowLine(418, 202, 418, 152, "#dc2626", 2.2, null, false, 8.5) +
 rightAngleMark(418, 202, 1, 0, 0, -1, 9, "#0f172a") +
-txt(512, 180, "Vuông góc (u · v = 0)", { size: 12, bold: true, fill: "#b91c1c" })
+svgVecExpr(512, 182, ["Vuông góc (", { v: "u" }, " · ", { v: "v" }, " = 0)"], { size: 12, fill: "#b91c1c", anchor: "start" })
 );
 return figureWithFormulas(svg, [
 { label: "Quy tắc hình hộp:", formula: "$\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$", tone: "red" },
@@ -703,13 +734,13 @@ txt(390, 142, "G", { size: 13.5, italic: true, bold: true, fill: "#dc2626" }) +
 panelBox(510, 6, 244, 212, "3. Cùng phương & Thẳng hàng") +
 arrowLine(526, 64, 616, 64, "#1d4ed8", 2.2, null, false, 8.5) +
 arrowLine(526, 84, 728, 84, "#059669", 2.2, null, false, 8.5) +
-txt(632, 58, "u = kv", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+svgVecExpr(632, 58, [{ v: "u" }, " = k", { v: "v" }], { size: 12.2, fill: "#1d4ed8" }) +
 `<line x1="526" y1="146" x2="736" y2="146" stroke="#0f172a" stroke-width="1.7"/>` +
 dot(544, 146, "#1d4ed8", 3.8) + dot(628, 146, "#dc2626", 3.8) + dot(714, 146, "#059669", 3.8) +
 txt(544, 134, "A", { size: 13, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
 txt(628, 134, "B", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
 txt(714, 134, "C", { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
-txt(632, 174, "A, B, C thẳng hàng ⇔ AB = kAC", { size: 11.5, bold: true, fill: "#334155", anchor: "middle" })
+svgVecExpr(632, 178, ["A, B, C thẳng hàng ⇔ ", { v: "AB" }, " = k", { v: "AC" }], { size: 11.4, fill: "#334155" })
 );
 return figureWithFormulas(svg, [
 { label: "Góc & Vuông góc:", formula: "$\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{\\overrightarrow{u} \\cdot \\overrightarrow{v}}{|\\overrightarrow{u}|\\cdot|\\overrightarrow{v}|}$<br>$\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2+y_1y_2+z_1z_2=0$", tone: "red" },
@@ -763,7 +794,7 @@ arrowLine(268, 134, 336, 134, "#1d4ed8", 2.0, null, false, 8) +
 arrowLine(268, 134, 312, 120, "#059669", 2.0, null, false, 8) +
 arrowLine(268, 134, 268, 52, "#dc2626", 2.2, null, false, 8.5) +
 txt(120, 158, "Đồng phẳng (cùng ∈ (P))", { size: 11, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
-txt(294, 158, "Không đồng phẳng ([a,b]·c ≠ 0)", { size: 11, bold: true, fill: "#b91c1c", anchor: "middle" }) +
+svgVecExpr(272, 160, ["Không đồng phẳng ([", { v: "a" }, ", ", { v: "b" }, "]·", { v: "c" }, " ≠ 0)"], { size: 10.6, fill: "#b91c1c" }) +
 panelBox(372, 6, 352, 164, "4. Góc giữa 2 đường thẳng trong không gian") +
 `<polygon points="392,152 556,152 582,118 418,118" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>` +
 `<line x1="414" y1="138" x2="544" y2="128" stroke="#059669" stroke-width="2.0"/>` +
@@ -773,8 +804,9 @@ arrowLine(452, 63, 506, 79, "#b91c1c", 2.3, null, false, 8.5) +
 arrowLine(618, 136, 688, 84, "#1d4ed8", 2.1, null, false, 8.5) +
 arrowLine(618, 136, 702, 136, "#dc2626", 2.1, null, false, 8.5) +
 txt(488, 158, "Chéo nhau → dời về 1 điểm", { size: 11, bold: true, fill: "#065f46", anchor: "middle" }) +
-txt(636, 156, "cos φ =", { size: 11, italic: true, bold: true, fill: "#1e3a8a", anchor: "end" }) +
-svgFrac(674, 156, "|u₁·u₂|", "|u₁|·|u₂|", { size: 10.5, bold: true, fill: "#1e3a8a", barWidth: 48 })
+svgVec(664, 96, "u", "1", { size: 11.5, fill: "#1d4ed8" }) +
+svgVec(676, 154, "u", "2", { size: 11.5, fill: "#dc2626" }) +
+txt(658, 126, "φ", { size: 13, italic: true, bold: true, fill: "#059669" })
 );
 return figureWithFormulas(svg + relSvg, [
 { label: "Chuyển động & Lực:", formula: "$s = |\\overrightarrow{AB}|$<br>$\\overrightarrow{T_1}+\\overrightarrow{T_2}+\\overrightarrow{T_3}+\\overrightarrow{P}=\\overrightarrow{0}$<br>$T = \\frac{P}{3\\cos\\alpha}$", tone: "red" },
@@ -1033,7 +1065,7 @@ return figureWithFormulas(svg, [
 },
 T12_C5_B15: function () {
 const svg = svgWrap(730, 212,
-panelBox(6, 6, 344, 200, "1. Đường thẳng Δ qua M₀, VTCP u") +
+panelBox(6, 6, 344, 200, "1. Đường thẳng Δ qua M₀ với vectơ chỉ phương") +
 `<line x1="42" y1="170" x2="314" y2="74" stroke="#1d4ed8" stroke-width="2.2"/>` +
 arrowLine(128, 140, 224, 106, "#dc2626", 2.8, null, false, 10) +
 dot(128, 140, "#0f172a", 4.0) +
@@ -1602,7 +1634,7 @@ return figureWithFormulas(svg, [
 },
 T10_C4_B9: function () {
 const svg = svgWrap(740, 202,
-panelBox(6, 6, 354, 190, "1. Tích k·a (k > 0 cùng hướng, k < 0 ngược hướng)") +
+panelBox(6, 6, 354, 190, "1. Nhân vectơ với số thực k (k > 0 cùng, k < 0 ngược hướng)") +
 arrowLine(36, 62, 136, 62, "#0f172a", 2.4, null, false, 9) +
 svgVec(86, 52, "a", "", { size: 13.5, fill: "#0f172a" }) +
 arrowLine(36, 108, 236, 108, "#1d4ed8", 2.5, null, false, 9.5) +
@@ -1940,7 +1972,7 @@ return figureWithFormulas(svg, [
 },
 T10_C7_B19: function () {
 const svg = svgWrap(580, 210,
-panelBox(6, 6, 568, 198, "Đường thẳng Δ qua M₀(x₀; y₀): Vectơ pháp tuyến n & Vectơ chỉ phương u") +
+panelBox(6, 6, 568, 198, "Đường thẳng Δ qua M₀(x₀; y₀): Vectơ pháp tuyến & Vectơ chỉ phương") +
 `<line x1="64" y1="176" x2="364" y2="66" stroke="#1d4ed8" stroke-width="2.4"/>` +
 arrowLine(196, 128, 158, 44, "#dc2626", 2.5, null, false, 9.5) +
 arrowLine(196, 128, 286, 95, "#059669", 2.5, null, false, 9.5) +
@@ -2737,9 +2769,46 @@ txt(712, 68, "(P)", { size: 11.5, italic: true, bold: true, fill: "#b45309" }) +
 txt(712, 122, "(Q)", { size: 11.5, italic: true, bold: true, fill: "#059669" }) +
 txt(712, 178, "(R)", { size: 11.5, italic: true, bold: true, fill: "#1d4ed8" })
 );
-return figureWithFormulas(svg, [
+const svgPrisms = svgWrap(740, 224,
+panelBox(6, 6, 354, 212, "3. Hình lăng trụ ABC.A'B'C' (2 đáy ∥ & bằng nhau)") +
+`<polygon points="78,162 204,186 286,154" fill="#eff6ff" fill-opacity="0.72" stroke="none"/>` +
+`<line x1="78" y1="162" x2="286" y2="154" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,4"/>` +
+`<polyline points="78,162 204,186 286,154" fill="none" stroke="#1d4ed8" stroke-width="1.9"/>` +
+`<polygon points="104,70 230,94 312,62" fill="#dbeafe" fill-opacity="0.78" stroke="#1d4ed8" stroke-width="1.9"/>` +
+`<line x1="78" y1="162" x2="104" y2="70" stroke="#0f172a" stroke-width="1.9"/>` +
+`<line x1="204" y1="186" x2="230" y2="94" stroke="#0f172a" stroke-width="1.9"/>` +
+`<line x1="286" y1="154" x2="312" y2="62" stroke="#0f172a" stroke-width="1.9"/>` +
+txt(64, 168, "A", { size: 13, italic: true, bold: true }) +
+txt(204, 200, "B", { size: 13, italic: true, bold: true, anchor: "middle" }) +
+txt(294, 160, "C", { size: 13, italic: true, bold: true }) +
+txt(90, 68, "A'", { size: 13, italic: true, bold: true, fill: "#1d4ed8" }) +
+txt(230, 108, "B'", { size: 13, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+txt(318, 64, "C'", { size: 13, italic: true, bold: true, fill: "#1d4ed8" }) +
+txt(183, 212, "Cạnh bên AA' ∥ BB' ∥ CC' & bằng nhau • Mặt bên là HBH", { size: 11.2, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+panelBox(372, 6, 362, 212, "4. Hình hộp ABCD.A'B'C'D' (đáy là hình bình hành)") +
+`<polygon points="484,148 424,186 588,186 648,148" fill="#ecfdf5" fill-opacity="0.68" stroke="none"/>` +
+`<line x1="484" y1="148" x2="424" y2="186" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>` +
+`<line x1="484" y1="148" x2="648" y2="148" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>` +
+`<line x1="484" y1="148" x2="510" y2="62" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>` +
+`<polyline points="424,186 588,186 648,148" fill="none" stroke="#059669" stroke-width="1.9"/>` +
+`<polygon points="510,62 450,100 614,100 674,62" fill="#d1fae5" fill-opacity="0.74" stroke="#059669" stroke-width="1.9"/>` +
+`<line x1="424" y1="186" x2="450" y2="100" stroke="#0f172a" stroke-width="1.9"/>` +
+`<line x1="588" y1="186" x2="614" y2="100" stroke="#0f172a" stroke-width="1.9"/>` +
+`<line x1="648" y1="148" x2="674" y2="62" stroke="#0f172a" stroke-width="1.9"/>` +
+txt(474, 144, "A", { size: 13, italic: true, bold: true }) +
+txt(410, 194, "B", { size: 13, italic: true, bold: true }) +
+txt(594, 196, "C", { size: 13, italic: true, bold: true }) +
+txt(656, 152, "D", { size: 13, italic: true, bold: true }) +
+txt(496, 58, "A'", { size: 13, italic: true, bold: true, fill: "#059669" }) +
+txt(434, 102, "B'", { size: 13, italic: true, bold: true, fill: "#059669" }) +
+txt(620, 112, "C'", { size: 13, italic: true, bold: true, fill: "#059669" }) +
+txt(680, 64, "D'", { size: 13, italic: true, bold: true, fill: "#059669" }) +
+txt(553, 212, "6 mặt đều là hình bình hành • Các cặp mặt đối song song", { size: 11.2, bold: true, fill: "#065f46", anchor: "middle", noHalo: true })
+);
+return figureWithFormulas(svg + svgPrisms, [
 { label: "Chứng minh (P) ∥ (Q):", formula: "$a, b \\subset (P),\\; a \\cap b = I,\\; a \\parallel (Q),\\; b \\parallel (Q)$<br>$\\Rightarrow (P) \\parallel (Q)$", tone: "green" },
-{ label: "Định lí Thales:", formula: "$(P) \\parallel (Q) \\parallel (R)$<br>$\\Rightarrow \\frac{AB}{A'B'} = \\frac{BC}{B'C'} = \\frac{AC}{A'C'}$", tone: "blue" }
+{ label: "Định lí Thales:", formula: "$(P) \\parallel (Q) \\parallel (R)$<br>$\\Rightarrow \\frac{AB}{A'B'} = \\frac{BC}{B'C'} = \\frac{AC}{A'C'}$", tone: "blue" },
+{ label: "Hình lăng trụ & Hình hộp:", formula: "Hai đáy song song và bằng nhau<br>Các cạnh bên song song và bằng nhau", tone: "purple" }
 ], 740);
 },
 T11_C4_B14: function () {
@@ -3127,7 +3196,53 @@ txt(642, 136, "AB", { size: 12.5, italic: true, bold: true }) +
 txt(420, 176, "(P)", { size: 12.5, italic: true, bold: true, fill: "#059669" }) +
 txt(544, 146, "φ", { size: 14.5, italic: true, bold: true, fill: "#dc2626" })
 );
-return figureWithFormulas(svg, [
+const svgSolids = svgWrap(740, 204,
+panelBox(6, 6, 236, 192, "3. Hình lăng trụ đứng (AA' ⊥ đáy)") +
+`<polygon points="48,154 134,174 202,146" fill="#eff6ff" stroke="none"/>` +
+`<line x1="48" y1="154" x2="202" y2="146" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+`<polyline points="48,154 134,174 202,146" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>` +
+`<polygon points="48,66 134,86 202,58" fill="#dbeafe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="1.8"/>` +
+`<line x1="48" y1="66" x2="48" y2="154" stroke="#0f172a" stroke-width="1.9"/>` +
+`<line x1="134" y1="86" x2="134" y2="174" stroke="#0f172a" stroke-width="1.9"/>` +
+`<line x1="202" y1="58" x2="202" y2="146" stroke="#0f172a" stroke-width="1.9"/>` +
+rightAngleMark(48, 154, 0.96, 0.22, 0, -1, 9, "#dc2626") +
+txt(36, 160, "A", { size: 12, italic: true, bold: true }) +
+txt(134, 187, "B", { size: 12, italic: true, bold: true, anchor: "middle" }) +
+txt(210, 150, "C", { size: 12, italic: true, bold: true }) +
+txt(34, 66, "A'", { size: 12, italic: true, bold: true, fill: "#1d4ed8" }) +
+txt(134, 100, "B'", { size: 12, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+txt(210, 60, "C'", { size: 12, italic: true, bold: true, fill: "#1d4ed8" }) +
+panelBox(252, 6, 236, 192, "4. Hình hộp chữ nhật / Lập phương") +
+`<polygon points="324,136 284,168 416,168 456,136" fill="#ecfdf5" stroke="none"/>` +
+`<line x1="324" y1="136" x2="284" y2="168" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+`<line x1="324" y1="136" x2="456" y2="136" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+`<line x1="324" y1="136" x2="324" y2="62" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+`<polyline points="284,168 416,168 456,136" fill="none" stroke="#059669" stroke-width="1.8"/>` +
+`<polygon points="324,62 284,94 416,94 456,62" fill="#d1fae5" fill-opacity="0.72" stroke="#059669" stroke-width="1.8"/>` +
+`<line x1="284" y1="94" x2="284" y2="168" stroke="#0f172a" stroke-width="1.9"/>` +
+`<line x1="416" y1="94" x2="416" y2="168" stroke="#0f172a" stroke-width="1.9"/>` +
+`<line x1="456" y1="62" x2="456" y2="136" stroke="#0f172a" stroke-width="1.9"/>` +
+rightAngleMark(284, 168, 1, 0, 0, -1, 9, "#dc2626") +
+txt(370, 188, "6 mặt là hình chữ nhật (hoặc hình vuông)", { size: 11, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+panelBox(498, 6, 236, 192, "5. Hình chóp tứ giác đều S.ABCD") +
+`<polygon points="574,136 534,168 666,168 706,136" fill="#fef3c7" stroke="none"/>` +
+`<line x1="574" y1="136" x2="534" y2="168" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+`<line x1="574" y1="136" x2="706" y2="136" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+`<line x1="574" y1="136" x2="666" y2="168" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>` +
+`<line x1="534" y1="168" x2="706" y2="136" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>` +
+`<line x1="620" y1="48" x2="574" y2="136" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>` +
+`<line x1="620" y1="48" x2="620" y2="152" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="4,3"/>` +
+`<polyline points="534,168 666,168 706,136" fill="none" stroke="#d97706" stroke-width="1.8"/>` +
+`<line x1="620" y1="48" x2="534" y2="168" stroke="#0f172a" stroke-width="1.8"/>` +
+`<line x1="620" y1="48" x2="666" y2="168" stroke="#0f172a" stroke-width="1.8"/>` +
+`<line x1="620" y1="48" x2="706" y2="136" stroke="#0f172a" stroke-width="1.8"/>` +
+rightAngleMark(620, 152, 1, 0, 0, -1, 8, "#dc2626") +
+dot(620, 152, "#dc2626", 3.4) +
+txt(620, 41, "S", { size: 12.5, italic: true, bold: true, anchor: "middle" }) +
+txt(629, 158, "O", { size: 12, italic: true, bold: true, fill: "#dc2626" }) +
+txt(616, 188, "Đáy hình vuông • SO ⊥ (ABCD)", { size: 11, bold: true, fill: "#92400e", anchor: "middle", noHalo: true })
+);
+return figureWithFormulas(svg + svgSolids, [
 { label: "Dựng góc phẳng nhị diện:", formula: "Từ $H$ kẻ $HK \\perp AB \\Rightarrow [S, AB, H] = \\widehat{SKH}$<br>$\\tan\\widehat{SKH} = \\frac{SH}{HK}$", tone: "red" },
 { label: "Hai mặt phẳng vuông góc:", formula: "$(P) \\supset d,\\; d \\perp (Q)$<br>$\\Rightarrow (P) \\perp (Q)$", tone: "blue" }
 ], 740);
@@ -4925,21 +5040,24 @@ st.textContent = `
                     }
                     .ms-mindmap ul {
                         padding-left: 18px !important;
-                        font-size: 11pt !important;
-                        line-height: 1.62 !important;
+                        font-size: 14.5px !important;
+                        line-height: 1.68 !important;
                     }
                     .ms-fm-strip {
                         grid-template-columns: minmax(0, 1fr) !important;
                         gap: 7px !important;
                     }
                     .ms-fm-cell {
-                        padding: 7px 9px !important;
+                        padding: 8px 10px !important;
                     }
-                    .ms-fm-body, .ms-fm-body .mt-eq {
-                        font-size: 10.8pt !important;
+                    .ms-fm-body {
+                        font-size: 14.5px !important;
+                    }
+                    .ms-fm-body .mt-eq {
+                        font-size: 1.08em !important;
                     }
                     .ms-fm-note {
-                        font-size: 9.8pt !important;
+                        font-size: 13px !important;
                     }
                 }
             `;
@@ -5122,7 +5240,7 @@ installGrade10RuntimePatches();
 setTimeout(installGrade10RuntimePatches, 0);
 }
 global.MATH_SVG_ENGINE = {
-version: "7.1-3grades-3councils-verified20",
+version: "7.2-3grades-3councils-optical20",
 listPresets: function () { return Object.keys(PRESETS); },
 listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
 hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
