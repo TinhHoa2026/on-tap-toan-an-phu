@@ -346,14 +346,7 @@
             return `<div class="ms-fm-cell" style="background:${bg};border:1.2px solid ${bd};border-radius:8px;padding:7px 10px;text-align:center;line-height:1.5;height:auto;min-height:0;min-width:0;max-width:100%;overflow:visible;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;">${lbl}${keyHtml}${note}</div>`;
         }).join("");
         const gridCols = cols === 1 ? "minmax(0,1fr)" : (cols === 2 ? "repeat(2,minmax(0,1fr))" : (cols === 3 ? "repeat(3,minmax(0,1fr))" : "repeat(auto-fit,minmax(210px,1fr))"));
-        return `<style>
-            @media (max-width: 640px) {
-                .ms-fm-strip { grid-template-columns: minmax(0, 1fr) !important; gap: 7px !important; }
-                .ms-fm-cell { padding: 7px 9px !important; }
-                .ms-fm-body, .ms-fm-body .mt-eq, .ms-fm-body .mt-var, .ms-fm-body .mt-num, .ms-fm-body .mt-func, .ms-fm-body .mt-sym { font-size: 10.8pt !important; }
-                .ms-fm-note { font-size: 9.8pt !important; }
-            }
-        </style><div class="ms-fm-strip" style="max-width:${maxW || 760}px;width:100%;margin:8px auto 2px;display:grid;grid-template-columns:${gridCols};gap:9px;align-items:stretch;box-sizing:border-box;font-family:'Times New Roman',Times,serif;font-size:11.2pt;">${cells}</div>`;
+        return `<div class="ms-fm-strip" style="max-width:${maxW || 760}px;width:100%;margin:8px auto 2px;display:grid;grid-template-columns:${gridCols};gap:9px;align-items:stretch;box-sizing:border-box;font-family:'Times New Roman',Times,serif;font-size:11.2pt;">${cells}</div>`;
     }
 
     function figureWithFormulas(svgHtml, keyFormulas, maxW) {
@@ -1208,7 +1201,7 @@
                 txt(449, 86, "Hệ thức Pythagore", { size: 13.5, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
                 txt(449, 114, `R<tspan dy="-4" font-size="10">2</tspan><tspan dy="4"> = h</tspan><tspan dy="-4" font-size="10">2</tspan><tspan dy="4"> + r</tspan><tspan dy="-4" font-size="10">2</tspan>`, { size: 16, italic: true, bold: true, fill: "#b91c1c", anchor: "middle", noHalo: true }) +
                 txt(449, 142, `h = d(I, (P)) &lt; R`, { size: 12.5, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
-                txt(449, 162, `r = `, { size: 13.5, italic: true, bold: true, fill: "#059669", anchor: "end", noHalo: true }) + `<line x1="452" y1="146" x2="508" y2="146" stroke="#059669" stroke-width="1.6"/>` + txt(480, 162, `R² − h²`, { size: 13, italic: true, bold: true, fill: "#059669", anchor: "middle", noHalo: true })
+                txt(438, 162, `r = `, { size: 13.5, italic: true, bold: true, fill: "#059669", anchor: "end", noHalo: true }) + svgSqrt(440, 162, `R² − h²`, { size: 13, bold: true, fill: "#059669", bodyWidth: 50, noHalo: true })
             );
             return figureWithFormulas(svg, [
                 { label: "Công thức giao tuyến:", formula: "$R^2 = h^2 + r^2 \\Rightarrow r = \\sqrt{R^2 - h^2}$", note: "(IH, HM, IM nằm trong cầu nên vẽ nét đứt)", tone: "red" }
@@ -1907,11 +1900,11 @@
                 dot(56, 94, "#dc2626", 4.2) + dot(520, 94, "#dc2626", 4.2) +
                 txt(56, 78, "Ngoại lệ", { size: 11, bold: true, fill: "#dc2626", anchor: "middle" }) +
                 txt(520, 78, "Ngoại lệ", { size: 11, bold: true, fill: "#dc2626", anchor: "middle" }) +
-                txt(100, 148, "x_min", { size: 12.5, italic: true, anchor: "middle" }) +
+                txt(100, 148, `x<tspan dy="2.5" font-size="9.5" font-style="normal">min</tspan>`, { size: 12.5, italic: true, anchor: "middle" }) +
                 txt(184, 148, "Q₁", { size: 13, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
                 txt(286, 148, "Me", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
                 txt(388, 148, "Q₃", { size: 13, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
-                txt(472, 148, "x_max", { size: 12.5, italic: true, anchor: "middle" })
+                txt(472, 148, `x<tspan dy="2.5" font-size="9.5" font-style="normal">max</tspan>`, { size: 12.5, italic: true, anchor: "middle" })
             );
             return figureWithFormulas(svg, [
                 { label: "Khoảng biến thiên & Tứ phân vị:", formula: "$R = x_{\\max} - x_{\\min}$<br>$\\Delta_Q = Q_3 - Q_1$", tone: "blue" },
@@ -3377,43 +3370,52 @@
             const st = document.createElement("style");
             st.id = "mt-vec-abs-strict-css";
             st.textContent = `
-                /* Phân cấp kí hiệu đầu dòng rõ ràng (cấp 1: • | nhóm đồng cấp: ▸ | cấp con: ◦) */
+                /* Phân cấp kí hiệu đầu dòng bằng Flexbox (KHÔNG dùng text-indent âm nên tuyệt đối không làm lệch công thức inline-block) */
                 .mt-sub-item {
-                    display: block;
-                    margin: 4px 0 3px 16px;
-                    padding-left: 16px;
-                    text-indent: -16px;
+                    display: flex;
+                    align-items: baseline;
+                    gap: 6px;
+                    margin: 5px 0 4px 14px;
                     line-height: 1.72;
-                }
-                .mt-sub-mark {
-                    display: inline-block;
-                    width: 16px;
                     text-indent: 0;
-                    font-weight: 700;
-                    color: #1d4ed8;
                 }
                 .mt-cat-equal {
-                    display: block;
-                    margin: 6px 0 3px 14px;
-                    padding-left: 16px;
-                    text-indent: -16px;
+                    display: flex;
+                    align-items: baseline;
+                    gap: 6px;
+                    margin: 7px 0 3px 10px;
                     line-height: 1.72;
-                }
-                .mt-cat-equal .mt-sub-mark {
-                    color: #0f766e;
+                    text-indent: 0;
                 }
                 .mt-cat-leaf {
-                    display: block;
-                    margin: 2px 0 2px 30px;
-                    padding-left: 15px;
-                    text-indent: -15px;
-                    line-height: 1.66;
+                    display: flex;
+                    align-items: baseline;
+                    gap: 6px;
+                    margin: 3px 0 3px 28px;
+                    line-height: 1.68;
+                    text-indent: 0;
                 }
-                .mt-cat-leaf .mt-sub-mark {
+                .mt-sub-mark {
+                    flex: 0 0 14px;
+                    width: 14px;
+                    text-align: center;
+                    font-weight: 700;
+                    color: #1d4ed8;
+                    user-select: none;
+                }
+                .mt-cat-equal > .mt-sub-mark {
+                    color: #0f766e;
+                }
+                .mt-cat-leaf > .mt-sub-mark {
                     color: #475569;
                 }
+                .mt-sub-content {
+                    flex: 1 1 auto;
+                    min-width: 0;
+                    overflow-wrap: break-word;
+                }
 
-                /* 6. Quy tắc co giãn hình vẽ SVG & Sơ đồ tư duy tối ưu cho điện thoại (Responsive Mobile) */
+                /* Quy tắc co giãn hình vẽ SVG, hộp công thức & Sơ đồ tư duy tối ưu PC + Điện thoại */
                 .ms-fig-block {
                     width: 100%;
                     max-width: 100%;
@@ -3449,9 +3451,9 @@
                     width: fit-content;
                 }
                 @media (max-width: 640px) {
-                    .mt-eq, .ms-fm-body .mt-eq {
-                        font-size: 12.2pt !important;
-                    }
+                    .mt-sub-item { margin-left: 6px; }
+                    .mt-cat-equal { margin-left: 4px; }
+                    .mt-cat-leaf { margin-left: 16px; }
                     .ms-svg-wrap {
                         overflow-x: auto;
                         -webkit-overflow-scrolling: touch;
@@ -3481,12 +3483,21 @@
                     }
                     .ms-mindmap ul {
                         padding-left: 18px !important;
-                        font-size: 11.2pt !important;
-                        line-height: 1.6 !important;
+                        font-size: 11pt !important;
+                        line-height: 1.62 !important;
                     }
                     .ms-fm-strip {
                         grid-template-columns: minmax(0, 1fr) !important;
                         gap: 7px !important;
+                    }
+                    .ms-fm-cell {
+                        padding: 7px 9px !important;
+                    }
+                    .ms-fm-body, .ms-fm-body .mt-eq {
+                        font-size: 10.8pt !important;
+                    }
+                    .ms-fm-note {
+                        font-size: 9.8pt !important;
                     }
                 }
             `;
@@ -3531,68 +3542,175 @@
         return htmlStr;
     }
 
-    // Tách các ý công thức cốt lõi an toàn — KHÔNG bao giờ cắt ngang <span class="mt-eq">...</span> hoặc thẻ HTML
-    function splitDenseLectureLines(htmlStr) {
-        if (!htmlStr || typeof htmlStr !== "string") return htmlStr;
-        const protectedBlocks = [];
-        let s = htmlStr.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<table\b[\s\S]*?<\/table>|<span\b[^>]*class="[^"]*mt-eq[^"]*"[^>]*>[\s\S]*?<\/span>/gi, function (blk) {
+    // Bộ bảo vệ nguyên khối thẻ HTML lồng nhau (đếm đúng độ sâu mở/đóng <span>, <svg>, <table>)
+    function protectBalancedHtmlBlocks(str, protectedBlocks) {
+        if (!str) return "";
+        // Bước 0: Đánh dấu nguyên khối hai thẻ phân tách chủ đích (tránh thẻ đóng </span> bị tách rời)
+        let out = str
+            .replace(/<span\b[^>]*class="[^"]*\bmt-quad-sep\b[^"]*"[^>]*>\s*<\/span>/gi, "\uE305")
+            .replace(/<span\b[^>]*class="[^"]*\bmt-step-bullet\b[^"]*"[^>]*>\s*•\s*<\/span>/gi, "\uE306");
+        // Bước 1: Bảo vệ <svg>, <table>, <img>
+        out = out.replace(/<svg\b[\s\S]*?<\/svg>|<table\b[\s\S]*?<\/table>|<img\b[^>]*>/gi, function (blk) {
             const id = protectedBlocks.length;
             protectedBlocks.push(blk);
             return `\uE301${id}\uE302`;
         });
+        // Bước 2: Bảo vệ trọn vẹn mọi khối <span class="mt-eq">...</span> kể cả có nhiều <span> con bên trong
+        let res = "";
+        let pos = 0;
+        const openRe = /<span\b[^>]*class="[^"]*\b(?:mt-eq|mt-cases|mt-frac|mt-sqrt|mt-vec|mt-abs-vec|mt-angle-hat)\b[^"]*"[^>]*>/gi;
+        while (pos < out.length) {
+            openRe.lastIndex = pos;
+            const m = openRe.exec(out);
+            if (!m) {
+                res += out.slice(pos);
+                break;
+            }
+            res += out.slice(pos, m.index);
+            let depth = 0;
+            let endIdx = -1;
+            const spanTokenRe = /<\/?span\b[^>]*>/gi;
+            spanTokenRe.lastIndex = m.index;
+            let sm;
+            while ((sm = spanTokenRe.exec(out)) !== null) {
+                if (/^<\/span>/i.test(sm[0])) {
+                    depth--;
+                    if (depth === 0) {
+                        endIdx = sm.index + sm[0].length;
+                        break;
+                    }
+                } else {
+                    depth++;
+                }
+            }
+            if (endIdx !== -1) {
+                const fullBlock = out.slice(m.index, endIdx);
+                const id = protectedBlocks.length;
+                protectedBlocks.push(fullBlock);
+                res += `\uE301${id}\uE302`;
+                pos = endIdx;
+            } else {
+                res += m[0];
+                pos = m.index + m[0].length;
+            }
+        }
+        // Bước 3: Bảo vệ mọi thẻ HTML mở/đóng còn lại (giữ nguyên <br>) để không bao giờ bị tách giữa thẻ
+        res = res.replace(/<\/?(?:span|sub|sup|strong|em|b|i|div|p|a|ul|ol|li)\b[^>]*>/gi, function (tag) {
+            const id = protectedBlocks.length;
+            protectedBlocks.push(tag);
+            return `\uE301${id}\uE302`;
+        });
+        return res;
+    }
 
-        // Giữ "Khi đó:" cùng dòng với phần định nghĩa và bỏ dấu gạch ngang thừa ngay trước "Khi đó:"
-        s = s.replace(/(?:<br\s*\/?>|\n|\s)+[-–—•◦▸]\s*(Khi đó\s*:)/gi, " $1");
+    function restoreProtectedHtmlBlocks(str, protectedBlocks) {
+        if (!str) return str;
+        let out = str
+            .replace(/\uE305/g, '<span class="mt-quad-sep"></span>')
+            .replace(/\uE306/g, '<span class="mt-step-bullet">•</span>');
+        if (!protectedBlocks.length) return out;
+        for (let pass = 0; pass < 3; pass++) {
+            const next = out.replace(/\uE301(\d+)\uE302/g, (_, idx) => protectedBlocks[Number(idx)] || "");
+            if (next === out) break;
+            out = next;
+        }
+        return out;
+    }
+
+    function wrapHierarchyRow(cls, mark, contentHtml) {
+        return `<span class="${cls}"><span class="mt-sub-mark">${mark}</span><span class="mt-sub-content">${contentHtml}</span></span>`;
+    }
+
+    // Tách các ý công thức cốt lõi an toàn — KHÔNG BAO GIỜ cắt ngang <span class="mt-eq"> hoặc thuộc tính HTML
+    function splitDenseLectureLines(htmlStr) {
+        if (!htmlStr || typeof htmlStr !== "string") return htmlStr;
+        const protectedBlocks = [];
+        let s = protectBalancedHtmlBlocks(htmlStr, protectedBlocks);
+
+        // 1. Giữ "Khi đó:" cùng dòng với phần định nghĩa và bỏ dấu gạch ngang thừa ngay trước "Khi đó:"
+        s = s.replace(/(?:<br\s*\/?>|\n|\s)+(?:\uE306|[-–—•◦▸])\s*(Khi đó\s*:)/gi, " $1");
         s = s.replace(/\.\s*[-–—]\s*(Khi đó\s*:)/gi, ". $1");
 
-        // Nếu có các mục phân loại tập con R dạng Khoảng: ..., Đoạn: ..., Nửa khoảng: ... (không chứa thẻ HTML hỏng)
+        // 2. Xử lý chuẩn phân cấp cho mục "Các tập con thường dùng của ℝ": Khoảng / Đoạn / Nửa khoảng
         if (/Khoảng\s*:|Đoạn\s*:|Nửa khoảng\s*:/i.test(s) && s.indexOf("mt-cat-equal") === -1) {
-            const mCat = s.match(/^(.*?)(Khoảng\s*:[\s\S]*)$/i);
+            const mCat = s.match(/^([\s\S]*?)(?:<br\s*\/?>|\s)*(?:\uE306\s*)?((?:\uE301\d+\uE302\s*)*Khoảng\s*:[\s\S]*)$/i);
             if (mCat) {
-                const head = mCat[1];
+                const head = mCat[1].replace(/(?:<br\s*\/?>|\s|\uE306)+$/i, "");
                 const body = mCat[2];
-                const parts = body.split(/(?=(?:Khoảng|Đoạn|Nửa khoảng)\s*:)/i).map(p => p.trim()).filter(Boolean);
-                if (parts.length >= 2) {
-                    const formattedParts = parts.map(sec => {
-                        const cIdx = sec.indexOf(":");
-                        if (cIdx === -1) return `<span class="mt-cat-equal"><span class="mt-sub-mark">▸</span>${sec}</span>`;
-                        const titlePart = sec.slice(0, cIdx + 1).trim();
-                        const restPart = sec.slice(cIdx + 1).trim().replace(/^[-–—•◦▸]\s*/, "");
-                        const subItems = restPart.split(/\s*;\s+/).map(x => x.trim().replace(/[.;]+$/, "")).filter(Boolean);
-                        let block = `<span class="mt-cat-equal"><span class="mt-sub-mark">▸</span>${titlePart}</span>`;
+                const cleanBody = body.replace(/(?:<br\s*\/?>\s*)+(?:\uE306\s*)?/gi, "\n");
+                const rawGroups = cleanBody.split(/\n+/).map(g => g.replace(/^\uE306\s*/, "").trim()).filter(Boolean);
+                if (rawGroups.length >= 2) {
+                    const formattedGroups = rawGroups.map(grp => {
+                        const cIdx = grp.indexOf(":");
+                        if (cIdx === -1) return wrapHierarchyRow("mt-cat-equal", "▸", grp);
+                        let titleEnd = cIdx + 1;
+                        const afterColon = grp.slice(titleEnd);
+                        const closeStrongM = afterColon.match(/^(\s*\uE301(\d+)\uE302)/);
+                        if (closeStrongM && /^<\/(?:strong|b)>$/i.test(protectedBlocks[Number(closeStrongM[2])] || "")) {
+                            titleEnd += closeStrongM[1].length;
+                        }
+                        const titlePart = grp.slice(0, titleEnd).trim();
+                        const restPart = grp.slice(titleEnd).trim();
+                        const subItems = restPart
+                            .split(/\s*;\s+(?:\uE305\s*)?/)
+                            .map(x => x.trim().replace(/[.;]+$/, "").trim())
+                            .filter(Boolean);
+                        let block = wrapHierarchyRow("mt-cat-equal", "▸", titlePart);
                         subItems.forEach(item => {
-                            block += `<span class="mt-cat-leaf"><span class="mt-sub-mark">◦</span>${item}</span>`;
+                            block += wrapHierarchyRow("mt-cat-leaf", "◦", item);
                         });
                         return block;
                     }).join("");
-                    s = head + formattedParts;
+                    s = head + formattedGroups;
                 }
             }
         }
 
-        // Tách Quy tắc ba điểm thành 2 dòng rõ ràng (Quy tắc tổng & Quy tắc hiệu) nếu chưa tách
-        if (/Quy tắc ba điểm\s*:/i.test(s) && s.indexOf("mt-sub-item") === -1) {
-            const idxQ = s.search(/Quy tắc ba điểm\s*:/i);
-            const colonIdx = s.indexOf(":", idxQ);
-            if (colonIdx !== -1) {
-                const head = s.slice(0, colonIdx + 1);
-                const rest = s.slice(colonIdx + 1).trim();
-                const semiParts = rest.split(/\s*;\s+/);
-                if (semiParts.length >= 2) {
-                    const p1 = semiParts[0].replace(/;$/, "").trim();
-                    const p2 = semiParts.slice(1).join("; ").trim();
-                    s = `${head}<span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p1}</span><span class="mt-sub-item"><span class="mt-sub-mark">◦</span>${p2}</span>`;
+        // 3. Tách các dòng công thức có dấu ngăn cách tường minh `; \uE305` (từ `; \quad`)
+        if (s.indexOf("mt-cat-equal") === -1 && s.indexOf("mt-sub-item") === -1 && /;\s*\uE305/.test(s)) {
+            const parts = s.split(/\s*;\s*\uE305\s*/).map(p => p.trim()).filter(Boolean);
+            if (parts.length >= 2) {
+                const first = parts[0];
+                const colonIdx = first.indexOf(":");
+                const plainBeforeColon = colonIdx !== -1
+                    ? first.slice(0, colonIdx).replace(/\uE301(\d+)\uE302/g, (m, id) => /^<\/?(?:strong|b|em|i)>$/i.test(protectedBlocks[Number(id)] || "") ? "" : m)
+                    : "";
+                const hasCommonHeader = colonIdx !== -1 && colonIdx < 68 && !/\uE301/.test(plainBeforeColon);
+                if (hasCommonHeader) {
+                    let hdrEnd = colonIdx + 1;
+                    const afterC = first.slice(hdrEnd);
+                    const mClose = afterC.match(/^(\s*\uE301(\d+)\uE302)/);
+                    if (mClose && /^<\/(?:strong|b)>$/i.test(protectedBlocks[Number(mClose[2])] || "")) {
+                        hdrEnd += mClose[1].length;
+                    }
+                    const headTxt = first.slice(0, hdrEnd).trim();
+                    const firstBody = first.slice(hdrEnd).trim();
+                    const secondHasOwnLabel = /^[^:\uE301]{3,42}:/.test(parts[1]);
+                    if (secondHasOwnLabel && !/Quy tắc ba điểm/i.test(headTxt)) {
+                        s = wrapHierarchyRow("mt-sub-item", "◦", first) + parts.slice(1).map(p => wrapHierarchyRow("mt-sub-item", "◦", p)).join("");
+                    } else {
+                        s = headTxt + wrapHierarchyRow("mt-sub-item", "◦", firstBody) + parts.slice(1).map(p => wrapHierarchyRow("mt-sub-item", "◦", p)).join("");
+                    }
+                } else {
+                    s = parts.map(p => wrapHierarchyRow("mt-sub-item", "◦", p)).join("");
                 }
+            }
+        }
+
+        // 4. Xử lý riêng dòng "3 điều kiện xác định cơ bản: ...; ...; ..."
+        if (s.indexOf("mt-sub-item") === -1 && /3 điều kiện xác định cơ bản\s*:/i.test(s)) {
+            const cIdx = s.indexOf(":");
+            const headTxt = s.slice(0, cIdx + 1).trim();
+            const restItems = s.slice(cIdx + 1).split(/\s*;\s+/).map(x => x.trim()).filter(Boolean);
+            if (restItems.length >= 2) {
+                s = headTxt + restItems.map(it => wrapHierarchyRow("mt-sub-item", "◦", it)).join("");
             }
         }
 
         // Đảm bảo luôn có khoảng trắng thoáng sau dấu ":" trước biểu thức công thức
         s = s.replace(/:\s*(?=\uE301|<span)/g, ": ");
 
-        if (protectedBlocks.length > 0) {
-            s = s.replace(/\uE301(\d+)\uE302/g, (_, idx) => protectedBlocks[Number(idx)] || "");
-        }
-        return s;
+        return restoreProtectedHtmlBlocks(s, protectedBlocks);
     }
 
     function installGrade10RuntimePatches() {
@@ -3685,7 +3803,7 @@
     }
 
     global.MATH_SVG_ENGINE = {
-        version: "4.8-no-stretch-distortion-verified",
+        version: "5.0-council-3rounds-verified",
         listPresets: function () { return Object.keys(PRESETS); },
         listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
         hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
