@@ -329,11 +329,12 @@
         }
         .mt-eq {
             font-family: 'Times New Roman', Times, serif !important;
-            font-size: 12pt !important;
+            font-size: 13.5pt !important;
             color: #0f172a;
             display: inline;
             letter-spacing: 0.15px;
             padding: 0 2.5px;
+            white-space: nowrap;
         }
         @media (max-width: 600px) {
             .mt-eq, .mt-vec, .mt-frac, .mt-sqrt, .mt-over {
@@ -1752,7 +1753,7 @@
 
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261212b"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261212c"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
     (function(){
@@ -4881,7 +4882,7 @@ function downloadEmbeddedWordTemplate() {
         s = replaceUnaryLatexCmd(s, "vec", renderVecExpr);
         s = s.replace(/\\{1,2}vec\s+([A-Za-z0-9]+)/g, '<span class="mt-vec">$1</span>');
         s = replaceUnaryLatexCmd(s, "overline", (g1) => `<span class="mt-over">${g1.trim()}</span>`);
-        s = s.replace(/\\{1,2}widehat\{([^{}]+)\}/g, '<span class="mt-sym">∠</span><span class="mt-var">$1</span>');
+        s = s.replace(/\\{1,2}widehat\{([^{}]+)\}/g, '<span class="mt-angle-hat">$1</span>');
         s = s.replace(/\\{1,2}hat\{([^{}]+)\}/g, '<span class="mt-var">$1̂</span>');
 
         const supMap = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","n":"ⁿ","i":"ⁱ","-":"⁻","+":"⁺" };
@@ -5072,7 +5073,7 @@ function downloadEmbeddedWordTemplate() {
         );
 
         s = s.replace(/\\{1,2}widehat\s*\{([^{}]+)\}/g, function(_, inner) {
-            return `<span class="mt-sym">∠</span><span class="mt-var">${inner.trim()}</span>`;
+            return `<span class="mt-angle-hat">${inner.trim()}</span>`;
         });
 
         s = s.replace(/\\{1,2}underset\s*\{([^{}]+)\}\s*\{\s*(?:\\{1,2}mathop\s*\{?\s*\\{1,2}?(max|min|lim)\s*\}?|\\{1,2}?(max|min|lim))\s*\}/g, function(_, subVal, op1, op2) {
