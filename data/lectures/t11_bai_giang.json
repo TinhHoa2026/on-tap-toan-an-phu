@@ -1,0 +1,937 @@
+{
+  "grade": "11",
+  "chapter_id": "T11_ALL",
+  "title": "Toàn bộ Bài giảng Toán 11 (Kết nối tri thức với cuộc sống)",
+  "summary": "Hệ thống lý thuyết trọng tâm, công thức chuẩn MathType, mô hình thực tế và sơ đồ SVG đầy đủ cho 9 chương và Chuyên đề học tập Toán 11.",
+  "chapters": {
+    "T11_C1": {
+      "title": "Chương 1. Hàm số lượng giác và phương trình lượng giác",
+      "summary": "Góc lượng giác (độ – rađian), đường tròn lượng giác, hệ thức & công thức lượng giác, tính chất – đồ thị 4 hàm số lượng giác và phương trình lượng giác cơ bản.",
+      "summary_theory": [
+        {
+          "topic": "1. Góc lượng giác, Giá trị lượng giác & Công thức lượng giác (Bài 1, 2)",
+          "content": "- **Đổi đơn vị:** $180^\\circ = \\pi\\text{ rad} \\Rightarrow 1\\text{ rad} = \\left(\\frac{180}{\\pi}\\right)^\\circ$; độ dài cung tròn $l = R\\alpha$ ($\\alpha$ tính bằng rad).\n- **Đường tròn lượng giác:** Điểm $M(\\cos\\alpha; \\sin\\alpha)$ trên đường tròn đơn vị; $-1 \\le \\sin\\alpha \\le 1$, $-1 \\le \\cos\\alpha \\le 1$.\n- **Hệ thức cơ bản:** $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\tan\\alpha \\cdot \\cot\\alpha = 1$; $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$; $1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$.\n- **Công thức cộng, nhân đôi, hạ bậc, biến đổi tích ↔ tổng:** Ghi nhớ trục *Cos đối – Sin bù – Phụ chéo – Hơn kém $\\pi$ tan, cot*."
+        },
+        {
+          "topic": "2. Hàm số lượng giác & Phương trình lượng giác cơ bản (Bài 3, 4)",
+          "content": "- **Tính chẵn lẻ & Chu kì:** $y = \\cos x$ là hàm chẵn; $y = \\sin x, \\tan x, \\cot x$ là hàm lẻ. Hàm $\\sin x, \\cos x$ tuần hoàn chu kì $2\\pi$; $\\tan x, \\cot x$ tuần hoàn chu kì $\\pi$.\n- **Phương trình cơ bản ($k \\in \\mathbb{Z}$):** $\\sin x = \\sin\\alpha \\Leftrightarrow x = \\alpha + k2\\pi$ hoặc $x = \\pi - \\alpha + k2\\pi$; $\\cos x = \\cos\\alpha \\Leftrightarrow x = \\pm\\alpha + k2\\pi$; $\\tan x = \\tan\\alpha \\Leftrightarrow x = \\alpha + k\\pi$; $\\cot x = \\cot\\alpha \\Leftrightarrow x = \\alpha + k\\pi$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Chuyển động vòng quay cabin (Đu quay) & Dao động điều hòa",
+          "formulas": [
+            "Độ cao cabin theo thời gian $t$: $h(t) = h_0 + R\\sin(\\omega t + \\varphi)$.",
+            "Độ cao lớn nhất $h_{\\max} = h_0 + R$ khi $\\sin(\\omega t + \\varphi) = 1$; nhỏ nhất $h_{\\min} = h_0 - R$ khi $\\sin(\\omega t + \\varphi) = -1$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Mực nước thủy triều & Số giờ ánh sáng trong năm",
+          "formulas": [
+            "Mô hình tuần hoàn: $y(t) = A\\cos\\left(\\frac{2\\pi}{T}(t - t_0)\\right) + B$.",
+            "Tìm thời điểm mực nước đạt ngưỡng $h_1$: giải phương trình lượng giác cơ bản rồi chọn nghiệm $t$ thuộc khoảng thời gian thực tế."
+          ]
+        }
+      ]
+    },
+    "T11_C2": {
+      "title": "Chương 2. Dãy số. Cấp số cộng và cấp số nhân",
+      "summary": "Khái niệm dãy số tăng/giảm, bị chặn; số hạng tổng quát và tổng n số hạng đầu của cấp số cộng, cấp số nhân.",
+      "summary_theory": [
+        {
+          "topic": "1. Dãy số: Tăng, giảm và bị chặn (Bài 5)",
+          "content": "- **Dãy tăng / giảm:** $(u_n)$ tăng nếu $u_{n+1} > u_n$ ($\\forall n \\in \\mathbb{N}^*$); giảm nếu $u_{n+1} < u_n$ (xét hiệu $u_{n+1} - u_n$ hoặc tỉ số $\\frac{u_{n+1}}{u_n}$ khi $u_n > 0$).\n- **Dãy bị chặn:** Bị chặn trên nếu $u_n \\le M$; bị chặn dưới nếu $u_n \\ge m$; bị chặn nếu $m \\le u_n \\le M$ ($\\forall n \\in \\mathbb{N}^*$)."
+        },
+        {
+          "topic": "2. Cấp số cộng & Cấp số nhân (Bài 6, 7)",
+          "content": "- **Cấp số cộng (công sai $d$):** $u_{n+1} = u_n + d$; $u_n = u_1 + (n-1)d$; $u_k = \\frac{u_{k-1}+u_{k+1}}{2}$; $S_n = \\frac{n(u_1+u_n)}{2} = \\frac{n[2u_1+(n-1)d]}{2}$.\n- **Cấp số nhân (công bội $q$):** $u_{n+1} = u_n \\cdot q$; $u_n = u_1 \\cdot q^{n-1}$; $u_k^2 = u_{k-1} \\cdot u_{k+1}$; $S_n = u_1\\frac{1-q^n}{1-q}$ ($q \\ne 1$)."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Tăng lương / Trồng cây / Xếp ghế rạp hát theo cấp số cộng",
+          "formulas": [
+            "Mỗi bậc/hàng/năm tăng thêm một lượng cố định $d$: lập cấp số cộng $(u_n)$.",
+            "Tổng số sau $n$ kì: $S_n = \\frac{n[2u_1 + (n - 1)d]}{2}$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Tăng trưởng vi khuẩn, lãi kép & quả bóng nảy theo cấp số nhân",
+          "formulas": [
+            "Mỗi chu kì tăng/giảm theo tỉ lệ không đổi $q$: $u_n = u_1 \\cdot q^{n-1}$ (hoặc $A_n = A_0(1+r)^n$).",
+            "Tổng quãng đường bóng nảy hoặc tổng sản lượng sau $n$ kì: dùng $S_n = u_1\\frac{1-q^n}{1-q}$."
+          ]
+        }
+      ]
+    },
+    "T11_C3": {
+      "title": "Chương 3. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "summary": "Lập bảng tần số ghép nhóm, giá trị đại diện và 4 số đặc trưng đo xu thế trung tâm: số trung bình, trung vị, tứ phân vị và mốt.",
+      "summary_theory": [
+        {
+          "topic": "1. Mẫu số liệu ghép nhóm & Số trung bình (Bài 8, 9)",
+          "content": "- **Nhóm số liệu $[a_i; a_{i+1})$:** Độ dài nhóm $h_i = a_{i+1} - a_i$; giá trị đại diện $x_i = \\frac{a_i + a_{i+1}}{2}$; cỡ mẫu $n = n_1 + n_2 + \\dots + n_m$.\n- **Số trung bình:** $\\overline{x} = \\frac{n_1x_1 + n_2x_2 + \\dots + n_mx_m}{n}$."
+        },
+        {
+          "topic": "2. Trung vị, Tứ phân vị và Mốt của mẫu ghép nhóm (Bài 9)",
+          "content": "- **Trung vị ($M_e = Q_2$):** Xác định nhóm $[a_p; a_{p+1})$ đầu tiên có tần số tích lũy $\\ge \\frac{n}{2}$, áp dụng $M_e = a_p + \\frac{\\frac{n}{2} - (n_1+\\dots+n_{p-1})}{n_p}(a_{p+1}-a_p)$.\n- **Tứ phân vị $Q_1, Q_3$:** Tương tự $M_e$, thay $\\frac{n}{2}$ bằng $\\frac{n}{4}$ (cho $Q_1$) và $\\frac{3n}{4}$ (cho $Q_3$).\n- **Mốt ($M_o$):** Thuộc nhóm $[a_j; a_{j+1})$ có tần số lớn nhất $n_j$: $M_o = a_j + \\frac{n_j - n_{j-1}}{(n_j - n_{j-1}) + (n_j - n_{j+1})}(a_{j+1}-a_j)$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Phân tích phổ điểm kiểm tra & chiều cao học sinh theo nhóm",
+          "formulas": [
+            "Dùng số trung bình $\\overline{x}$ đánh giá mặt bằng chung; dùng trung vị $M_e$ khi mẫu có giá trị quá lớn/quá nhỏ làm lệch trung bình.",
+            "Tứ phân vị $Q_1, Q_2, Q_3$ giúp phân loại nhóm học sinh (25% thấp nhất, 50% trung bình, 25% cao nhất)."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Dự báo nhu cầu thị trường bằng Mốt (cỡ giày, thời gian chờ)",
+          "formulas": [
+            "Mốt $M_o$ ước lượng mức giá trị phổ biến nhất trong mẫu ghép nhóm (ví dụ: cỡ áo/giày bán chạy nhất, khung giờ đông khách nhất).",
+            "Quy ước $n_0 = 0$ nếu nhóm chứa mốt là nhóm đầu tiên, $n_{m+1} = 0$ nếu là nhóm cuối cùng."
+          ]
+        }
+      ]
+    },
+    "T11_C4": {
+      "title": "Chương 4. Quan hệ song song trong không gian",
+      "summary": "Đại cương đường thẳng và mặt phẳng, giao tuyến – giao điểm, hai đường thẳng song song, đường thẳng song song mặt phẳng, hai mặt phẳng song song, định lí Thales và phép chiếu song song.",
+      "summary_theory": [
+        {
+          "topic": "1. Đường thẳng, mặt phẳng & Quan hệ song song đường – đường, đường – mặt (Bài 10, 11, 12)",
+          "content": "- **Giao tuyến hai mặt phẳng:** Tìm 2 điểm chung phân biệt, hoặc 1 điểm chung + phương song song.\n- **Định lí giao tuyến 3 mặt phẳng:** Ba mặt phẳng đôi một cắt nhau theo 3 giao tuyến thì 3 giao tuyến đó hoặc đồng quy hoặc đôi một song song.\n- **Đường thẳng song song mặt phẳng:** $d \\not\\subset (P), d \\parallel a, a \\subset (P) \\Rightarrow d \\parallel (P)$."
+        },
+        {
+          "topic": "2. Hai mặt phẳng song song, Định lí Thales & Phép chiếu song song (Bài 13, 14)",
+          "content": "- **Hai mặt phẳng song song:** $(P)$ chứa hai đường thẳng cắt nhau $a, b$ cùng song song $(Q) \\Rightarrow (P) \\parallel (Q)$.\n- **Tính chất:** Mặt phẳng $(R)$ cắt hai mặt phẳng song song $(P), (Q)$ theo hai giao tuyến song song.\n- **Phép chiếu song song:** Bảo toàn tính thẳng hàng, thứ tự ba điểm, tính song song và tỉ số độ dài hai đoạn thẳng cùng phương (nằm trên hai đường thẳng song song hoặc trùng nhau)."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Xác định thiết diện cắt khối chóp / lăng trụ bằng quan hệ song song",
+          "formulas": [
+            "Nếu $(P) \\parallel d$ và $(P)$ cắt $(Q) \\supset d$ tại $M$ thì giao tuyến qua $M$ và song song với $d$.",
+            "Nếu $(P) \\parallel (Q)$ thì mặt phẳng cắt đi qua các mặt bên tạo nên các cạnh thiết diện song song từng cặp với giao tuyến trên $(Q)$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Biểu diễn hình không gian & Bóng nắng song song",
+          "formulas": [
+            "Ánh nắng mặt trời chiếu song song tạo bóng trên mặt sân: hình chiếu của hình bình hành là hình bình hành, trung điểm biến thành trung điểm.",
+            "Dùng định lí Thales trong không gian tính tỉ số chia đoạn thẳng trên các tầng kiến trúc song song."
+          ]
+        }
+      ]
+    },
+    "T11_C5": {
+      "title": "Chương 5. Giới hạn. Hàm số liên tục",
+      "summary": "Giới hạn hữu hạn/vô cực của dãy số, tổng cấp số nhân lùi vô hạn; giới hạn hàm số tại điểm – một bên – tại vô cực; tính liên tục của hàm số và định lí giá trị trung gian.",
+      "summary_theory": [
+        {
+          "topic": "1. Giới hạn của dãy số & Cấp số nhân lùi vô hạn (Bài 15)",
+          "content": "- **Giới hạn cơ bản:** $\\lim \\frac{c}{n^k} = 0$ ($k \\in \\mathbb{N}^*$); $\\lim q^n = 0$ (nếu $|q| < 1$).\n- **Tổng cấp số nhân lùi vô hạn ($|q| < 1$):** $S = u_1 + u_1q + u_1q^2 + \\dots = \\frac{u_1}{1 - q}$.\n- **Dạng phân thức / chứa căn:** Chia tử và mẫu cho lũy thừa bậc cao nhất của $n$ (hoặc nhân liên hợp khi gặp dạng $\\infty - \\infty$)."
+        },
+        {
+          "topic": "2. Giới hạn hàm số & Hàm số liên tục (Bài 16, 17)",
+          "content": "- **Giới hạn tại điểm & một bên:** $\\lim_{x \\to x_0} f(x) = L \\Leftrightarrow \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$.\n- **Liên tục tại $x_0$:** Hàm số liên tục tại $x_0 \\in D \\Leftrightarrow \\lim_{x \\to x_0} f(x) = f(x_0)$.\n- **Chứng minh có nghiệm:** Nếu $f(x)$ liên tục trên $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có ít nhất một nghiệm $c \\in (a; b)$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Tổng diện tích hình vuông/tam giác lồng nhau & Quả bóng nảy vô hạn",
+          "formulas": [
+            "Quả bóng rơi từ độ cao $h_0$ và nảy lại tỉ lệ $q < 1$: tổng quãng đường $S = h_0 + 2\\frac{h_0 q}{1-q} = h_0\\frac{1+q}{1-q}$.",
+            "Đổi số thập phân vô hạn tuần hoàn sang phân số bằng công thức $S = \\frac{u_1}{1-q}$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Ngưỡng ổn định lâu dài & Hàm giá cước bậc thang",
+          "formulas": [
+            "Xét trạng thái bão hòa khi $t \\to +\\infty$: tính $\\lim_{t \\to +\\infty} f(t)$ (ví dụ nồng độ thuốc, nhiệt độ vật nguội dần).",
+            "Kiểm tra tính liên tục tại các điểm chuyển bậc của hàm cước điện, nước, taxi."
+          ]
+        }
+      ]
+    },
+    "T11_C6": {
+      "title": "Chương 6. Hàm số mũ và hàm số lôgarit",
+      "summary": "Lũy thừa với số mũ thực, định nghĩa và quy tắc tính lôgarit, tính chất – đồ thị hàm số mũ và hàm số lôgarit, phương trình và bất phương trình mũ – lôgarit.",
+      "summary_theory": [
+        {
+          "topic": "1. Lũy thừa với số mũ thực & Lôgarit (Bài 18, 19)",
+          "content": "- **Lũy thừa ($a > 0$):** $a^\\alpha \\cdot a^\\beta = a^{\\alpha+\\beta}$; $\\frac{a^\\alpha}{a^\\beta} = a^{\\alpha-\\beta}$; $(a^\\alpha)^\\beta = a^{\\alpha\\beta}$; $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$.\n- **Lôgarit ($0 < a \\ne 1, b > 0$):** $\\log_a b = \\alpha \\Leftrightarrow a^\\alpha = b$; $\\log_a(MN) = \\log_a M + \\log_a N$; $\\log_a\\frac{M}{N} = \\log_a M - \\log_a N$; $\\log_a M^\\alpha = \\alpha\\log_a M$; đổi cơ số $\\log_a b = \\frac{\\log_c b}{\\log_c a}$."
+        },
+        {
+          "topic": "2. Hàm số, Phương trình & Bất phương trình mũ – lôgarit (Bài 20, 21)",
+          "content": "- **Tính đơn điệu:** $y = a^x$ (TXĐ $\\mathbb{R}$, TGT $(0; +\\infty)$) và $y = \\log_a x$ (TXĐ $(0; +\\infty)$, TGT $\\mathbb{R}$) đều **đồng biến khi $a > 1$**, **nghịch biến khi $0 < a < 1$**.\n- **Bất phương trình:** Khi bỏ cơ số $a$: giữ nguyên chiều nếu $a > 1$, **đổi chiều** nếu $0 < a < 1$ (nhớ kèm điều kiện xác định với lôgarit!)."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Lãi kép ngân hàng, Tăng trưởng dân số & Phân rã phóng xạ",
+          "formulas": [
+            "Lãi kép: $A = P(1 + r)^n$ (hoặc lãi kép liên tục $A = P e^{rt}$).",
+            "Phân rã phóng xạ (chu kì bán rã $T$): $m(t) = m_0 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{t}{T}}$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Độ pH dung dịch, Độ lớn động đất Richter & Mức cường độ âm",
+          "formulas": [
+            "Độ pH: $\\text{pH} = -\\log[\\text{H}^+]$; độ lớn động đất: $M = \\log A - \\log A_0$.",
+            "Mức cường độ âm (dB): $L = 10\\log\\frac{I}{I_0}$ (với $I_0 = 10^{-12}\\text{ W/m}^2$)."
+          ]
+        }
+      ]
+    },
+    "T11_C7": {
+      "title": "Chương 7. Quan hệ vuông góc trong không gian",
+      "summary": "Hai đường thẳng vuông góc, đường thẳng vuông góc mặt phẳng, định lí ba đường vuông góc, góc đường – mặt, góc nhị diện, hai mặt phẳng vuông góc, khoảng cách và thể tích khối chóp – lăng trụ – chóp cụt đều.",
+      "summary_theory": [
+        {
+          "topic": "1. Vuông góc trong không gian & Các loại góc (Bài 22, 23, 24, 25)",
+          "content": "- **Đường vuông góc mặt:** $d \\perp a, d \\perp b$ ($a, b \\subset (P)$ cắt nhau) $\\Rightarrow d \\perp (P)$.\n- **Góc đường thẳng & mặt phẳng:** $(d, (P)) = (d, d')$ với $d'$ là hình chiếu vuông góc của $d$ lên $(P)$.\n- **Góc nhị diện $[P, d, Q]$:** Là góc phẳng nhị diện $\\widehat{xOy}$ tạo bởi $Ox \\subset (P), Oy \\subset (Q)$ cùng vuông góc cạnh $d$ tại $O$ ($0^\\circ \\le \\varphi \\le 180^\\circ$).\n- **Hai mặt phẳng vuông góc:** $(P) \\perp (Q)$ khi $(P)$ chứa đường thẳng $d \\perp (Q)$."
+        },
+        {
+          "topic": "2. Khoảng cách & Thể tích khối đa diện (Bài 26, 27)",
+          "content": "- **Khoảng cách điểm đến mặt:** Kẻ đường vuông góc trực tiếp hoặc dùng tỉ số đổi điểm về chân đường cao $H$ ($\\frac{d(M,(P))}{d(H,(P))} = \\frac{MI}{HI}$).\n- **Khoảng cách 2 đường chéo nhau $a, b$:** $d(a, b) = d(a, (P))$ với $(P) \\supset b$ và $(P) \\parallel a$.\n- **Thể tích:** Khối chóp $V = \\frac{1}{3}Sh$; khối lăng trụ $V = Sh$; khối chóp cụt đều $V = \\frac{1}{3}h(S + \\sqrt{SS'} + S')$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Tính độ dốc mái nhà, cầu thang & góc nghiêng dây cáp",
+          "formulas": [
+            "Góc dốc mái nhà so với sàn ngang chính là góc phẳng nhị diện giữa mặt mái và mặt đáy.",
+            "Góc nâng của dây cáp căng từ đỉnh cột $S$ xuống điểm $A$ trên sân là $\\widehat{SAH}$ (với $SH \\perp$ mặt sân)."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Tính thể tích gầu xúc, bồn chứa hình chóp cụt & khối kiến trúc",
+          "formulas": [
+            "Thể tích hình chóp cụt đều: $V = \\frac{1}{3}h(S + \\sqrt{SS'} + S')$.",
+            "Thể tích hình hộp chữ nhật $V = abc$; lăng trụ đứng $V = S_{\\text{đáy}} \\cdot h$."
+          ]
+        }
+      ]
+    },
+    "T11_C8": {
+      "title": "Chương 8. Các quy tắc tính xác suất",
+      "summary": "Biến cố hợp, biến cố giao, biến cố xung khắc, biến cố độc lập; quy tắc cộng xác suất (tổng quát & xung khắc) và quy tắc nhân xác suất cho hai biến cố độc lập.",
+      "summary_theory": [
+        {
+          "topic": "1. Các phép toán trên biến cố & Tính độc lập (Bài 28)",
+          "content": "- **Biến cố hợp ($A \\cup B$):** Xảy ra khi có ít nhất một trong hai biến cố $A, B$ xảy ra.\n- **Biến cố giao ($A \\cap B$ hay $AB$):** Xảy ra khi cả $A$ và $B$ đồng thời xảy ra.\n- **Xung khắc vs Độc lập:** Xung khắc nghĩa là $A \\cap B = \\emptyset$ (không thể cùng xảy ra); Độc lập nghĩa là việc xảy ra hay không của $A$ không ảnh hưởng tới xác suất xảy ra của $B$."
+        },
+        {
+          "topic": "2. Công thức cộng & Công thức nhân xác suất (Bài 29, 30)",
+          "content": "- **Công thức cộng tổng quát:** $P(A \\cup B) = P(A) + P(B) - P(AB)$. Nếu $A, B$ xung khắc thì $P(A \\cup B) = P(A) + P(B)$.\n- **Công thức nhân (khi $A, B$ độc lập):** $P(AB) = P(A) \\cdot P(B)$; đồng thời các cặp $(A, \\overline{B})$, $(\\overline{A}, B)$, $(\\overline{A}, \\overline{B})$ cũng độc lập."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Xác suất hệ thống mạch điện / thiết bị hoạt động nối tiếp & song song",
+          "formulas": [
+            "Mắc nối tiếp (cả 2 cùng hoạt động): $P = P(A) \\cdot P(B)$.",
+            "Mắc song song (ít nhất 1 hoạt động): $P = P(A \\cup B) = 1 - P(\\overline{A})P(\\overline{B})$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Bài toán hai xạ thủ bắn bia & Chọn học sinh đạt ít nhất 1 môn giỏi",
+          "formulas": [
+            "Ít nhất một người bắn trúng: $P(A \\cup B) = 1 - P(\\overline{A})P(\\overline{B})$.",
+            "Đúng một người bắn trúng: $P = P(A)P(\\overline{B}) + P(\\overline{A})P(B)$."
+          ]
+        }
+      ]
+    },
+    "T11_C9": {
+      "title": "Chương 9. Đạo hàm",
+      "summary": "Định nghĩa, ý nghĩa hình học (tiếp tuyến) và ý nghĩa vật lí của đạo hàm; bảng đạo hàm cơ bản, quy tắc tính đạo hàm tổng – hiệu – tích – thương – hàm hợp và đạo hàm cấp hai.",
+      "summary_theory": [
+        {
+          "topic": "1. Định nghĩa, Ý nghĩa hình học – vật lí & Tiếp tuyến (Bài 31)",
+          "content": "- **Định nghĩa:** $f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = \\lim_{\\Delta x \\to 0} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x}$.\n- **Tiếp tuyến tại $M_0(x_0; y_0) \\in (C)$:** $y = f'(x_0)(x - x_0) + y_0$ (hệ số góc $k = f'(x_0)$).\n- **Ý nghĩa vật lí:** Vận tốc tức thời $v(t) = s'(t)$; cường độ dòng điện tức thời $I(t) = Q'(t)$."
+        },
+        {
+          "topic": "2. Quy tắc tính đạo hàm, Hàm hợp & Đạo hàm cấp hai (Bài 32, 33)",
+          "content": "- **Quy tắc:** $(u \\pm v)' = u' \\pm v'$; $(uv)' = u'v + uv'$; $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$; hàm hợp $[f(u(x))]' = f'(u) \\cdot u'(x)$.\n- **Đạo hàm cấp hai:** $y'' = (y')'$. Gia tốc tức thời của chuyển động: $a(t) = v'(t) = s''(t)$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Vận tốc tức thời & Gia tốc trong chuyển động cơ học",
+          "formulas": [
+            "Quãng đường $s(t) \\Rightarrow$ vận tốc tức thời $v(t) = s'(t) \\Rightarrow$ gia tốc tức thời $a(t) = v'(t) = s''(t)$.",
+            "Thời điểm vật dừng lại: giải $v(t) = 0$; vận tốc lớn nhất khi $a(t) = 0$ (tại điểm đổi dấu $+ \\to -$)."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Tiếp tuyến đồ thị & Tốc độ biến thiên đại lượng kinh tế – sinh học",
+          "formulas": [
+            "Tiếp tuyến song song đường thẳng $y = ax + b$: giải $f'(x_0) = a$; vuông góc: giải $f'(x_0) = -\\frac{1}{a}$.",
+            "Tốc độ tăng trưởng tức thời của quần thể / doanh thu tại thời điểm $t_0$ là $f'(t_0)$."
+          ]
+        }
+      ]
+    },
+    "T11_CD": {
+      "title": "Chuyên đề học tập Toán 11",
+      "summary": "Phép biến hình trong mặt phẳng (tịnh tiến, đối xứng trục, đối xứng tâm, quay, vị tự, dời hình, đồng dạng), Lí thuyết đồ thị (đường đi Euler, Hamilton, đường đi ngắn nhất) và Vẽ kĩ thuật.",
+      "summary_theory": [
+        {
+          "topic": "Chuyên đề 1: Phép biến hình trong mặt phẳng",
+          "content": "- **Phép dời hình:** Bảo toàn khoảng cách giữa hai điểm bất kì (gồm tịnh tiến $T_{\\overrightarrow{u}}$, đối xứng trục $Đ_d$, đối xứng tâm $Đ_I$, phép quay $Q_{(O, \\varphi)}$).\n- **Phép vị tự $V_{(O, k)}$ & Phép đồng dạng tỉ số $|k|$:** $\\overrightarrow{OM'} = k\\overrightarrow{OM}$; biến đoạn thẳng thành đoạn thẳng có độ dài nhân $|k|$, diện tích nhân $k^2$."
+        },
+        {
+          "topic": "Chuyên đề 2: Làm quen với Lí thuyết đồ thị",
+          "content": "- **Định lí bắt tay:** Tổng bậc tất cả các đỉnh của đồ thị bằng hai lần số cạnh: $\\sum \\deg(v) = 2|E|$.\n- **Chu trình Euler:** Đồ thị liên thông có chu trình Euler $\\Leftrightarrow$ mọi đỉnh đều có bậc chẵn; có đường đi Euler $\\Leftrightarrow$ có đúng $0$ hoặc $2$ đỉnh bậc lẻ."
+        },
+        {
+          "topic": "Chuyên đề 3: Một số yếu tố vẽ kĩ thuật",
+          "content": "- **Hình chiếu vuông góc:** Sử dụng 3 mặt phẳng hình chiếu (đứng, bằng, cạnh) để biểu diễn chính xác vật thể 3 chiều.\n- **Hình chiếu trục đo:** Thể hiện đồng thời ba chiều kích thước của vật thể trên một bản vẽ duy nhất."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Ứng dụng thiết kế hoa văn đối xứng & Tối ưu mạng lưới giao thông",
+          "formulas": [
+            "Dùng phép quay, đối xứng trục tạo họa tiết gạch bông; dùng thuật toán đường đi ngắn nhất tối ưu lộ trình giao hàng."
+          ]
+        }
+      ]
+    }
+  },
+  "summary_theory": [],
+  "practical_models": [],
+  "lesson_details": [
+    {
+      "lesson_id": "T11_C1_B1",
+      "lesson_title": "Bài 1. Giá trị lượng giác của góc lượng giác",
+      "svg_preset": "T11_C1_B1",
+      "svg_title": "Đường tròn lượng giác, dấu 4 góc phần tư & Quy tắc các góc liên quan đặc biệt",
+      "theory": [
+        "**Góc lượng giác & Đơn vị rađian:** Số đo góc lượng giác $(Ou, Ov)$ là $\\alpha + k360^\\circ$ (hoặc $\\alpha + k2\\pi$, $k \\in \\mathbb{Z}$). Quan hệ đổi đơn vị: $180^\\circ = \\pi\\text{ rad} \\Rightarrow \\alpha^\\circ = \\frac{\\pi\\alpha}{180}\\text{ rad}$ và $\\beta\\text{ rad} = \\left(\\frac{180\\beta}{\\pi}\\right)^\\circ$.",
+        "**Đường tròn lượng giác:** Đường tròn tâm $O(0; 0)$, bán kính $R = 1$, điểm gốc $A(1; 0)$, chiều dương ngược chiều kim đồng hồ. Điểm biểu diễn $M(x_0; y_0)$ của góc $\\alpha$ xác định $\\cos\\alpha = x_0$, $\\sin\\alpha = y_0$, $\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}$ ($\\cos\\alpha \\ne 0$), $\\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}$ ($\\sin\\alpha \\ne 0$).",
+        "**Dấu giá trị lượng giác theo 4 góc phần tư:** Phần tư I: tất cả dương; Phần tư II: chỉ $\\sin\\alpha > 0$; Phần tư III: chỉ $\\tan\\alpha, \\cot\\alpha > 0$; Phần tư IV: chỉ $\\cos\\alpha > 0$.",
+        "**Giá trị lượng giác các góc có liên quan đặc biệt (Mẹo: Cos đối – Sin bù – Phụ chéo – Hơn kém $\\pi$ tan, cot):** $\\cos(-\\alpha) = \\cos\\alpha$; $\\sin(\\pi - \\alpha) = \\sin\\alpha$; $\\sin\\left(\\frac{\\pi}{2} - \\alpha\\right) = \\cos\\alpha$; $\\tan(\\alpha + \\pi) = \\tan\\alpha$."
+      ],
+      "formulas": [
+        "Độ dài cung tròn bán kính $R$ chắn góc ở tâm $\\alpha$ (rad): $l = R\\alpha$.",
+        "Hệ thức lượng giác cơ bản: $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\quad \\tan\\alpha \\cdot \\cot\\alpha = 1$; $\\quad 1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$; $\\quad 1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$.",
+        "Tính tuần hoàn của giá trị lượng giác: $\\sin(\\alpha + k2\\pi) = \\sin\\alpha$; $\\quad \\cos(\\alpha + k2\\pi) = \\cos\\alpha$; $\\quad \\tan(\\alpha + k\\pi) = \\tan\\alpha$ ($k \\in \\mathbb{Z}$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C1_B2",
+      "lesson_title": "Bài 2. Công thức lượng giác",
+      "svg_preset": "T11_C1_B2",
+      "svg_title": "Bản đồ hệ thống Công thức cộng – Nhân đôi – Hạ bậc – Biến đổi Tích ↔ Tổng",
+      "theory": [
+        "**Công thức cộng (nền tảng suy ra mọi công thức khác):** $\\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b$; $\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b$; $\\tan(a \\pm b) = \\frac{\\tan a \\pm \\tan b}{1 \\mp \\tan a\\tan b}$.",
+        "**Công thức nhân đôi & Công thức hạ bậc:** Từ công thức cộng cho $a = b$ thu được công thức nhân đôi; rút $\\cos^2 a, \\sin^2 a$ theo $\\cos 2a$ thu được công thức hạ bậc giúp giảm bậc biểu thức lượng giác.",
+        "**Công thức biến đổi tích thành tổng và tổng thành tích:** Dùng để rút gọn biểu thức, tính giá trị đúng hoặc đưa phương trình lượng giác về dạng tích."
+      ],
+      "formulas": [
+        "Công thức nhân đôi: $\\sin 2a = 2\\sin a\\cos a$; $\\quad \\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$; $\\quad \\tan 2a = \\frac{2\\tan a}{1 - \\tan^2 a}$.",
+        "Công thức hạ bậc: $\\cos^2 a = \\frac{1 + \\cos 2a}{2}$; $\\quad \\sin^2 a = \\frac{1 - \\cos 2a}{2}$; $\\quad \\tan^2 a = \\frac{1 - \\cos 2a}{1 + \\cos 2a}$.",
+        "Tích thành tổng: $\\cos a\\cos b = \\frac{1}{2}[\\cos(a-b) + \\cos(a+b)]$; $\\quad \\sin a\\sin b = \\frac{1}{2}[\\cos(a-b) - \\cos(a+b)]$; $\\quad \\sin a\\cos b = \\frac{1}{2}[\\sin(a-b) + \\sin(a+b)]$.",
+        "Tổng thành tích: $\\cos u + \\cos v = 2\\cos\\frac{u+v}{2}\\cos\\frac{u-v}{2}$; $\\quad \\cos u - \\cos v = -2\\sin\\frac{u+v}{2}\\sin\\frac{u-v}{2}$; $\\quad \\sin u \\pm \\sin v = 2\\sin\\frac{u\\pm v}{2}\\cos\\frac{u\\mp v}{2}$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C1_B3",
+      "lesson_title": "Bài 3. Hàm số lượng giác",
+      "svg_preset": "T11_C1_B3",
+      "svg_title": "Đồ thị và tính chất đặc trưng của 4 hàm số lượng giác cơ bản",
+      "theory": [
+        "**Hàm số chẵn, hàm số lẻ & Hàm số tuần hoàn:** Hàm số $y = f(x)$ có TXĐ $D$ đối xứng là hàm chẵn nếu $f(-x) = f(x)$ (đồ thị đối xứng qua trục $Oy$); là hàm lẻ nếu $f(-x) = -f(x)$ (đồ thị đối xứng qua gốc $O$). Hàm số tuần hoàn chu kì $T > 0$ nếu $T$ là số dương nhỏ nhất thỏa mãn $f(x + T) = f(x), \\forall x \\in D$.",
+        "**Hàm số $y = \\sin x$ và $y = \\cos x$:** Cùng có TXĐ $D = \\mathbb{R}$, tập giá trị $[-1; 1]$, tuần hoàn chu kì $T = 2\\pi$. Hàm $y = \\sin x$ lẻ; hàm $y = \\cos x$ chẵn.",
+        "**Hàm số $y = \\tan x$ và $y = \\cot x$:** Đều là hàm lẻ, tập giá trị $\\mathbb{R}$, tuần hoàn chu kì $T = \\pi$. TXĐ của $\\tan x$ là $\\mathbb{R} \\setminus \\{\\frac{\\pi}{2} + k\\pi\\}$; TXĐ của $\\cot x$ là $\\mathbb{R} \\setminus \\{k\\pi\\}$ ($k \\in \\mathbb{Z}$)."
+      ],
+      "formulas": [
+        "Chu kì hàm hợp thường gặp: $y = \\sin(ax + b)$ và $y = \\cos(ax + b)$ có chu kì $T = \\frac{2\\pi}{|a|}$; $\\quad y = \\tan(ax + b)$ và $y = \\cot(ax + b)$ có chu kì $T = \\frac{\\pi}{|a|}$.",
+        "Đánh giá GTLN – GTNN: Sử dụng $-1 \\le \\sin u \\le 1$, $-1 \\le \\cos u \\le 1$, $0 \\le \\sin^2 u \\le 1$ để chặn giá trị biểu thức."
+      ]
+    },
+    {
+      "lesson_id": "T11_C1_B4",
+      "lesson_title": "Bài 4. Phương trình lượng giác cơ bản",
+      "svg_preset": "T11_C1_B4",
+      "svg_title": "Minh họa họ nghiệm phương trình lượng giác cơ bản trên đường tròn lượng giác",
+      "theory": [
+        "**Phương trình $\\sin x = m$:** Vô nghiệm nếu $|m| > 1$. Với $|m| \\le 1$, đặt $m = \\sin\\alpha$ ($\\alpha \\in [-\\frac{\\pi}{2}; \\frac{\\pi}{2}]$), có 2 họ nghiệm đối xứng nhau qua trục tung $Oy$.",
+        "**Phương trình $\\cos x = m$:** Vô nghiệm nếu $|m| > 1$. Với $|m| \\le 1$, đặt $m = \\cos\\alpha$ ($\\alpha \\in [0; \\pi]$), có 2 họ nghiệm đối xứng nhau qua trục hoành $Ox$.",
+        "**Phương trình $\\tan x = m$ và $\\cot x = m$:** Luôn có nghiệm với mọi $m \\in \\mathbb{R}$ (mỗi phương trình cho đúng 1 họ nghiệm chu kì $\\pi$, lưu ý đối chiếu điều kiện xác định khi giải phương trình chứa mẫu)."
+      ],
+      "formulas": [
+        "Công thức nghiệm ($k \\in \\mathbb{Z}$): $\\sin u = \\sin v \\Leftrightarrow \\begin{cases} u = v + k2\\pi \\\\ u = \\pi - v + k2\\pi \\end{cases}$; $\\quad \\cos u = \\cos v \\Leftrightarrow u = \\pm v + k2\\pi$.",
+        "Phương trình tan & cot ($k \\in \\mathbb{Z}$): $\\tan u = \\tan v \\Leftrightarrow u = v + k\\pi$; $\\quad \\cot u = \\cot v \\Leftrightarrow u = v + k\\pi$.",
+        "Các trường hợp đặc biệt cần nhớ ngay: $\\sin u = 0 \\Leftrightarrow u = k\\pi$; $\\quad \\sin u = \\pm 1 \\Leftrightarrow u = \\pm\\frac{\\pi}{2} + k2\\pi$; $\\quad \\cos u = 0 \\Leftrightarrow u = \\frac{\\pi}{2} + k\\pi$; $\\quad \\cos u = 1 \\Leftrightarrow u = k2\\pi$; $\\quad \\cos u = -1 \\Leftrightarrow u = \\pi + k2\\pi$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C1_BT",
+      "lesson_title": "Bài tập cuối chương I",
+      "svg_preset": "T11_C1_BT",
+      "svg_title": "Chiến lược giải nhanh các dạng toán trọng tâm Chương 1 Lượng giác",
+      "theory": [
+        "**Hệ thống 4 dạng bài cốt lõi Chương 1:** (1) Tính giá trị lượng giác & rút gọn biểu thức (dùng hệ thức cơ bản + dấu góc phần tư + công thức cộng/nhân đôi/hạ bậc); (2) Tìm tập xác định, chu kì, GTLN–GTNN hàm số lượng giác; (3) Giải phương trình lượng giác cơ bản & phương trình đưa về dạng cơ bản; (4) Bài toán thực tế tuần hoàn (vòng quay, thủy triều, con lắc)."
+      ],
+      "formulas": [
+        "Lưu ý đơn vị góc khi viết họ nghiệm: Tuyệt đối KHÔNG trộn lẫn độ và rađian trong cùng một công thức nghiệm (ví dụ dùng $30^\\circ + k360^\\circ$ hoặc $\\frac{\\pi}{6} + k2\\pi$).",
+        "Tìm số nghiệm trên đoạn $[a; b]$: Giải bất phương trình $a \\le x(k) \\le b$ để tìm các giá trị nguyên $k \\in \\mathbb{Z}$ (hoặc biểu diễn trực tiếp lên đường tròn lượng giác)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C2_B5",
+      "lesson_title": "Bài 5. Dãy số",
+      "svg_preset": "T11_C2_B5",
+      "svg_title": "Minh họa dãy số tăng, dãy số giảm và tính bị chặn trên – bị chặn dưới",
+      "theory": [
+        "**Định nghĩa & Cách cho dãy số:** Dãy số vô hạn $(u_n)$ là hàm số xác định trên $\\mathbb{N}^*$. Ba cách cho phổ biến: công thức số hạng tổng quát $u_n = f(n)$, hệ thức truy hồi, hoặc mô tả bằng lời.",
+        "**Dãy số tăng, dãy số giảm:** $(u_n)$ tăng $\\Leftrightarrow u_{n+1} > u_n, \\forall n \\in \\mathbb{N}^*$; $(u_n)$ giảm $\\Leftrightarrow u_{n+1} < u_n, \\forall n \\in \\mathbb{N}^*$.",
+        "**Dãy số bị chặn:** Bị chặn trên nếu $\\exists M: u_n \\le M, \\forall n$; bị chặn dưới nếu $\\exists m: u_n \\ge m, \\forall n$; bị chặn nếu vừa bị chặn trên vừa bị chặn dưới ($m \\le u_n \\le M$)."
+      ],
+      "formulas": [
+        "Phương pháp xét tính tăng giảm: Xét hiệu $H = u_{n+1} - u_n$ ($H > 0$: tăng; $H < 0$: giảm); $\\quad$ hoặc khi $u_n > 0$ xét thương $T = \\frac{u_{n+1}}{u_n}$ ($T > 1$: tăng; $T < 1$: giảm)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C2_B6",
+      "lesson_title": "Bài 6. Cấp số cộng",
+      "svg_preset": "T11_C2_B6",
+      "svg_title": "Biểu diễn trực quan bước nhảy công sai d của Cấp số cộng",
+      "theory": [
+        "**Định nghĩa:** Dãy số $(u_n)$ là cấp số cộng nếu $u_{n+1} = u_n + d$ với mọi $n \\in \\mathbb{N}^*$, trong đó hằng số $d$ gọi là *công sai* ($d > 0$: dãy tăng; $d < 0$: dãy giảm; $d = 0$: dãy không đổi).",
+        "**Tính chất ba số hạng liên tiếp:** Ba số $a, b, c$ theo thứ tự lập thành cấp số cộng $\\Leftrightarrow a + c = 2b$ (mỗi số hạng kể từ số hạng thứ hai đều bằng trung bình cộng của hai số hạng đứng kề nó)."
+      ],
+      "formulas": [
+        "Số hạng tổng quát: $u_n = u_1 + (n - 1)d$ ($n \\ge 2$); $\\quad$ mở rộng: $u_n = u_m + (n - m)d$.",
+        "Tổng $n$ số hạng đầu: $S_n = \\frac{n(u_1 + u_n)}{2} = \\frac{n[2u_1 + (n - 1)d]}{2}$.",
+        "Phương pháp tìm $u_1, d$: Biểu diễn toàn bộ giả thiết về hai ẩn $(u_1, d)$ rồi giải hệ phương trình."
+      ]
+    },
+    {
+      "lesson_id": "T11_C2_B7",
+      "lesson_title": "Bài 7. Cấp số nhân",
+      "svg_preset": "T11_C2_B7",
+      "svg_title": "Tăng trưởng theo cấp số nhân với công bội q > 1 và suy giảm khi 0 < q < 1",
+      "theory": [
+        "**Định nghĩa:** Dãy số $(u_n)$ là cấp số nhân nếu $u_{n+1} = u_n \\cdot q$ với mọi $n \\in \\mathbb{N}^*$, trong đó hằng số $q$ gọi là *công bội*.",
+        "**Tính chất ba số hạng liên tiếp:** Ba số $a, b, c$ theo thứ tự lập thành cấp số nhân $\\Leftrightarrow b^2 = ac$ (bình phương số hạng ở giữa bằng tích hai số hạng đứng kề nó)."
+      ],
+      "formulas": [
+        "Số hạng tổng quát: $u_n = u_1 \\cdot q^{n-1}$ ($n \\ge 2$); $\\quad$ mở rộng: $u_n = u_m \\cdot q^{n-m}$.",
+        "Tổng $n$ số hạng đầu: Với $q \\ne 1$, $S_n = u_1 \\cdot \\frac{1 - q^n}{1 - q}$; $\\quad$ với $q = 1$, $S_n = n u_1$.",
+        "Phương pháp tìm $u_1, q$: Đưa các phương trình về ẩn $(u_1, q)$ rồi chia vế theo vế để triệt tiêu $u_1$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C2_BT",
+      "lesson_title": "Bài tập cuối chương II",
+      "svg_preset": "T11_C2_BT",
+      "svg_title": "Bảng so sánh đối chiếu nhanh Cấp số cộng (CSC) và Cấp số nhân (CSN)",
+      "theory": [
+        "**Phân biệt nhanh CSC và CSN trong bài toán thực tế:** Nếu sau mỗi bước đại lượng *cộng thêm một lượng không đổi* ($+d$) thì là **Cấp số cộng**; nếu *nhân thêm một tỉ lệ không đổi* ($\\times q$, ví dụ tăng $r\\%$ mỗi kì $\\Rightarrow q = 1 + r$) thì là **Cấp số nhân**."
+      ],
+      "formulas": [
+        "Kiểm tra nhanh dãy $(u_n)$: Hiệu $u_{n+1} - u_n = \\text{hằng số} \\Rightarrow$ CSC; $\\quad$ thương $\\frac{u_{n+1}}{u_n} = \\text{hằng số} \\Rightarrow$ CSN."
+      ]
+    },
+    {
+      "lesson_id": "T11_C3_B8",
+      "lesson_title": "Bài 8. Mẫu số liệu ghép nhóm",
+      "svg_preset": "T11_C3_B8",
+      "svg_title": "Cấu trúc bảng tần số ghép nhóm & Biểu đồ cột (Histogram)",
+      "theory": [
+        "**Mẫu số liệu ghép nhóm:** Được cho dưới dạng bảng gồm $m$ nhóm nửa khoảng $[a_1; a_2), [a_2; a_3), \\dots, [a_m; a_{m+1})$ kèm các tần số tương ứng $n_1, n_2, \\dots, n_m$.",
+        "**Độ dài nhóm & Giá trị đại diện:** Nhóm $[a_i; a_{i+1})$ có độ dài $h_i = a_{i+1} - a_i$ và giá trị đại diện $x_i = \\frac{a_i + a_{i+1}}{2}$. Cỡ mẫu $n = n_1 + n_2 + \\dots + n_m$.",
+        "**Hiệu chỉnh nhóm số liệu rời rạc (ví dụ điểm nguyên, tuổi):** Nếu số liệu cho dạng $[k_1; k_2]$ rời nhau (như $[1; 5], [6; 10]$), ta hiệu chỉnh bằng cách mở rộng hai đầu thêm $0,5$ đơn vị thành $[0,5; 5,5), [5,5; 10,5)$ để các nhóm liên tiếp nhau trước khi tính trung vị, tứ phân vị và mốt."
+      ],
+      "formulas": [
+        "Giá trị đại diện & Tần số tích lũy: $x_i = \\frac{a_i + a_{i+1}}{2}$; $\\quad C_i = n_1 + n_2 + \\dots + n_i$ (với $C_0 = 0, C_m = n$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C3_B9",
+      "lesson_title": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+      "svg_preset": "T11_C3_B9",
+      "svg_title": "Minh họa Số trung bình, Trung vị (Me), Tứ phân vị (Q₁, Q₂, Q₃) và Mốt (Mo)",
+      "theory": [
+        "**Số trung bình ($\\overline{x}$):** Đại diện cho mức độ trung bình chung của toàn mẫu số liệu ghép nhóm, tính bằng trung bình cộng có trọng số của các giá trị đại diện.",
+        "**Trung vị ($M_e$) & Tứ phân vị ($Q_1, Q_2, Q_3$):** $M_e = Q_2$ chia mẫu thành 2 nửa bằng nhau; $Q_1, Q_2, Q_3$ chia mẫu thành 4 phần mỗi phần chiếm $25\\%$ số liệu. Nhóm chứa $Q_1, M_e, Q_3$ lần lượt là nhóm đầu tiên có tần số tích lũy $\\ge \\frac{n}{4}, \\frac{n}{2}, \\frac{3n}{4}$.",
+        "**Mốt ($M_o$):** Đặc trưng cho giá trị xuất hiện phổ biến nhất. Nhóm chứa mốt là nhóm $[a_j; a_{j+1})$ có tần số lớn nhất $n_j$."
+      ],
+      "formulas": [
+        "Số trung bình: $\\overline{x} = \\frac{n_1x_1 + n_2x_2 + \\dots + n_mx_m}{n}$.",
+        "Trung vị & Tứ phân vị: $M_e = Q_2 = a_p + \\frac{\\frac{n}{2} - C_{p-1}}{n_p}(a_{p+1} - a_p)$; $\\quad Q_1 = a_r + \\frac{\\frac{n}{4} - C_{r-1}}{n_r}(a_{r+1} - a_r)$; $\\quad Q_3 = a_q + \\frac{\\frac{3n}{4} - C_{q-1}}{n_q}(a_{q+1} - a_q)$.",
+        "Mốt của mẫu ghép nhóm: $M_o = a_j + \\frac{n_j - n_{j-1}}{(n_j - n_{j-1}) + (n_j - n_{j+1})}(a_{j+1} - a_j)$ (quy ước $n_0 = 0, n_{m+1} = 0$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C3_BT",
+      "lesson_title": "Bài tập cuối chương III",
+      "svg_preset": "T11_C3_BT",
+      "svg_title": "Quy trình 3 bước tính nhanh & kiểm tra chéo các số đặc trưng Chương 3",
+      "theory": [
+        "**Kiểm tra chéo tránh sai sót:** Sau khi tính xong luôn kiểm tra $a_p \\le M_e \\le a_{p+1}$, $a_j \\le M_o \\le a_{j+1}$ và thứ tự bắt buộc $Q_1 \\le Q_2 = M_e \\le Q_3$. Nếu các nhóm rời rạc (ví dụ $[10; 19], [20; 29]$), bắt buộc hiệu chỉnh thành $[9,5; 19,5), [19,5; 29,5)$ trước khi áp dụng công thức."
+      ],
+      "formulas": [
+        "Lập bảng phụ gồm 4 hàng: Nhóm $[a_i; a_{i+1})$ $\\to$ Giá trị đại diện $x_i$ $\\to$ Tần số $n_i$ $\\to$ Tần số tích lũy $C_i$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C4_B10",
+      "lesson_title": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+      "svg_preset": "T11_C4_B10",
+      "svg_title": "Hình chóp, Tứ diện và 3 bài toán cơ bản: Giao tuyến – Giao điểm – Thiết diện",
+      "theory": [
+        "**4 cách xác định một mặt phẳng:** (1) Qua 3 điểm không thẳng hàng; (2) Qua 1 đường thẳng và 1 điểm không thuộc đường thẳng đó; (3) Qua 2 đường thẳng cắt nhau; (4) Qua 2 đường thẳng song song.",
+        "**Hình chóp & Hình tứ diện:** Hình tứ diện $ABCD$ là hình chóp tam giác có 4 đỉnh, 4 mặt tam giác, 6 cạnh (3 cặp cạnh đối diện chéo nhau).",
+        "**Quy tắc vẽ hình không gian:** Cạnh nhìn thấy vẽ bằng nét liền; cạnh bị che khuất vẽ bằng nét đứt."
+      ],
+      "formulas": [
+        "Tìm giao tuyến $(P) \\cap (Q)$: Tìm 2 điểm chung phân biệt $A, B \\Rightarrow (P) \\cap (Q) = AB$.",
+        "Tìm giao điểm $d \\cap (P)$: Chọn mặt phẳng phụ $(Q) \\supset d$; tìm giao tuyến $\\Delta = (P) \\cap (Q)$; suy ra $I = d \\cap \\Delta$.",
+        "Chứng minh 3 điểm thẳng hàng: Chứng minh 3 điểm đó cùng thuộc giao tuyến của hai mặt phẳng phân biệt."
+      ]
+    },
+    {
+      "lesson_id": "T11_C4_B11",
+      "lesson_title": "Bài 11. Hai đường thẳng song song",
+      "svg_preset": "T11_C4_B11",
+      "svg_title": "4 vị trí tương đối của 2 đường thẳng & Định lí giao tuyến 3 mặt phẳng",
+      "theory": [
+        "**4 vị trí tương đối của hai đường thẳng $a, b$ trong không gian:** Đồng phẳng (trùng nhau, cắt nhau, song song) và không đồng phẳng (*chéo nhau*).",
+        "**Định lí giao tuyến của ba mặt phẳng:** Nếu ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến đó hoặc đồng quy tại một điểm, hoặc đôi một song song.",
+        "**Hệ quả tìm giao tuyến nhanh:** Nếu hai mặt phẳng $(P)$ và $(Q)$ lần lượt chứa hai đường thẳng song song $a$ và $b$ thì giao tuyến $d$ của chúng (nếu có) sẽ song song với $a$ và $b$ (hoặc trùng với một trong hai đường thẳng đó)."
+      ],
+      "formulas": [
+        "Tính chất bắc cầu: $a \\parallel c$ và $b \\parallel c \\Rightarrow a \\parallel b$.",
+        "Giao tuyến song song: $\\begin{cases} M \\in (P) \\cap (Q) \\\\ a \\subset (P), b \\subset (Q), a \\parallel b \\end{cases} \\Rightarrow (P) \\cap (Q) = Mx \\parallel a \\parallel b$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C4_B12",
+      "lesson_title": "Bài 12. Đường thẳng và mặt phẳng song song",
+      "svg_preset": "T11_C4_B12",
+      "svg_title": "Điều kiện và tính chất Đường thẳng song song với mặt phẳng",
+      "theory": [
+        "**3 vị trí tương đối của đường thẳng $d$ và mặt phẳng $(P)$:** $d \\subset (P)$ (vô số điểm chung); $d$ cắt $(P)$ (1 điểm chung duy nhất); $d \\parallel (P)$ (không có điểm chung).",
+        "**Điều kiện song song:** Nếu đường thẳng $d$ không nằm trong $(P)$ và song song với một đường thẳng $a$ nằm trong $(P)$ thì $d \\parallel (P)$.",
+        "**Định lí về giao tuyến:** Nếu $d \\parallel (P)$ thì mọi mặt phẳng $(Q)$ chứa $d$ và cắt $(P)$ đều cắt $(P)$ theo giao tuyến $\\Delta \\parallel d$."
+      ],
+      "formulas": [
+        "Chứng minh $d \\parallel (P)$: $\\begin{cases} d \\not\\subset (P) \\\\ d \\parallel a, \\; a \\subset (P) \\end{cases} \\Rightarrow d \\parallel (P)$.",
+        "Suy ra giao tuyến song song: $\\begin{cases} d \\parallel (P) \\\\ d \\subset (Q), \\; (P) \\cap (Q) = \\Delta \\end{cases} \\Rightarrow \\Delta \\parallel d$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C4_B13",
+      "lesson_title": "Bài 13. Hai mặt phẳng song song",
+      "svg_preset": "T11_C4_B13",
+      "svg_title": "Hai mặt phẳng song song, Định lí Thales trong không gian & Hình lăng trụ – Hình hộp",
+      "theory": [
+        "**Điều kiện song song:** Nếu mặt phẳng $(P)$ chứa hai đường thẳng cắt nhau $a, b$ và $a, b$ cùng song song với mặt phẳng $(Q)$ thì $(P) \\parallel (Q)$.",
+        "**Tính chất cắt bởi mặt phẳng thứ ba:** Nếu $(P) \\parallel (Q)$ và mặt phẳng $(R)$ cắt $(P), (Q)$ lần lượt theo giao tuyến $a, b$ thì $a \\parallel b$.",
+        "**Định lí Thales trong không gian:** Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì các đoạn thẳng tương ứng tỉ lệ.",
+        "**Hình lăng trụ & Hình hộp:** Hình lăng trụ có hai đáy là hai đa giác bằng nhau nằm trên hai mặt phẳng song song, các cạnh bên song song và bằng nhau, các mặt bên là hình bình hành. Hình hộp là hình lăng trụ có đáy là hình bình hành."
+      ],
+      "formulas": [
+        "Chứng minh $(P) \\parallel (Q)$: $\\begin{cases} a, b \\subset (P), \\; a \\cap b = I \\\\ a \\parallel (Q), \\; b \\parallel (Q) \\end{cases} \\Rightarrow (P) \\parallel (Q)$.",
+        "Định lí Thales: $(P) \\parallel (Q) \\parallel (R) \\Rightarrow \\frac{AB}{A'B'} = \\frac{BC}{B'C'} = \\frac{AC}{A'C'}$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C4_B14",
+      "lesson_title": "Bài 14. Phép chiếu song song",
+      "svg_preset": "T11_C4_B14",
+      "svg_title": "Minh họa Phép chiếu song song lên mặt phẳng (P) theo phương l",
+      "theory": [
+        "**Định nghĩa:** Cho mặt phẳng $(P)$ và đường thẳng $l$ cắt $(P)$. Với mỗi điểm $M$, đường thẳng qua $M$ song song (hoặc trùng) $l$ cắt $(P)$ tại $M'$ gọi là *hình chiếu song song* của $M$ trên $(P)$ theo phương $l$.",
+        "**4 tính chất bất biến cơ bản:** (1) Biến 3 điểm thẳng hàng thành 3 điểm thẳng hàng và giữ nguyên thứ tự; (2) Biến đường thẳng thành đường thẳng (nếu không song song $l$), tia thành tia, đoạn thẳng thành đoạn thẳng; (3) Biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau; (4) Giữ nguyên tỉ số độ dài của hai đoạn thẳng nằm trên cùng một đường thẳng hoặc trên hai đường thẳng song song."
+      ],
+      "formulas": [
+        "Hình biểu diễn chuẩn: Tam giác bất kì biểu diễn cho mọi tam giác (đều, cân, vuông); hình bình hành biểu diễn cho hình bình hành, hình chữ nhật, hình thoi, hình vuông; hình elip biểu diễn cho hình tròn.",
+        "Bảo toàn trung điểm & trọng tâm: $I$ là trung điểm $AB \\Rightarrow I'$ là trung điểm $A'B'$; $\\quad \\frac{A'B'}{C'D'} = \\frac{AB}{CD}$ (khi $AB \\parallel CD$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C4_BT",
+      "lesson_title": "Bài tập cuối chương IV",
+      "svg_preset": "T11_C4_BT",
+      "svg_title": "Sơ đồ liên kết các định lí song song & Phương pháp dựng thiết diện",
+      "theory": [
+        "**Mối liên hệ chuỗi song song:** Đường $\\parallel$ Đường $\\Rightarrow$ Đường $\\parallel$ Mặt $\\Rightarrow$ Mặt $\\parallel$ Mặt $\\Rightarrow$ Các cặp giao tuyến song song. Đây là chìa khóa vàng để dựng nhanh thiết diện của hình chóp, hình lăng trụ và hình hộp."
+      ],
+      "formulas": [
+        "Lưu ý nhận diện thiết diện: Đếm số mặt của khối đa diện mà mặt phẳng cắt đi qua để xác định thiết diện là tam giác, tứ giác, hình thang, hình bình hành hay ngũ giác."
+      ]
+    },
+    {
+      "lesson_id": "T11_C5_B15",
+      "lesson_title": "Bài 15. Giới hạn của dãy số",
+      "svg_preset": "T11_C5_B15",
+      "svg_title": "Giới hạn hữu hạn – Vô cực của dãy số & Tổng cấp số nhân lùi vô hạn",
+      "theory": [
+        "**Giới hạn hữu hạn cơ bản:** $\\lim \\frac{1}{n^k} = 0$ ($k \\in \\mathbb{N}^*$); $\\lim \\frac{c}{n^k} = 0$; $\\lim c = c$; $\\lim q^n = 0$ nếu $|q| < 1$. Nếu $\\lim u_n = a, \\lim v_n = b$ thì giới hạn bảo toàn tổng, hiệu, tích, thương ($b \\ne 0$) và căn bậc hai ($u_n \\ge 0$).",
+        "**Tổng cấp số nhân lùi vô hạn:** Cấp số nhân vô hạn $(u_n)$ có công bội $|q| < 1$ có tổng hội tụ $S = \\frac{u_1}{1 - q}$.",
+        "**Giới hạn vô cực:** $\\lim n^k = +\\infty$ ($k \\in \\mathbb{N}^*$); $\\lim q^n = +\\infty$ ($q > 1$). Quy tắc: nếu $\\lim u_n = a \\ne 0$ và $\\lim v_n = \\pm\\infty$ thì $\\lim \\frac{u_n}{v_n} = 0$."
+      ],
+      "formulas": [
+        "Phân thức bậc $P(n)/Q(n)$: Chia tử và mẫu cho $n^k$ (bậc cao nhất). Bậc tử $=$ bậc mẫu $\\Rightarrow$ tỉ số 2 hệ số cao nhất; bậc tử $<$ bậc mẫu $\\Rightarrow 0$; bậc tử $>$ bậc mẫu $\\Rightarrow \\pm\\infty$.",
+        "Dạng chứa lũy thừa $a^n, b^n$: Chia cả tử và mẫu cho cơ số có trị tuyệt đối lớn nhất.",
+        "Dạng vô định $\\infty - \\infty$ chứa căn: Nhân và chia với biểu thức liên hợp $(\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}})$.",
+        "Tổng cấp số nhân lùi vô hạn ($|q| < 1$): $S = \\frac{u_1}{1 - q}$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C5_B16",
+      "lesson_title": "Bài 16. Giới hạn của hàm số",
+      "svg_preset": "T11_C5_B16",
+      "svg_title": "Giới hạn tại điểm, Giới hạn một bên (x → x₀⁺, x → x₀⁻) và Khử dạng vô định",
+      "theory": [
+        "**Giới hạn hữu hạn tại một điểm:** Hàm số $f(x)$ có giới hạn $L$ khi $x \\to x_0$ nếu với mọi dãy $(x_n)$ thỏa mãn $x_n \\ne x_0, x_n \\to x_0$ ta đều có $f(x_n) \\to L$.",
+        "**Giới hạn một bên:** $\\lim_{x \\to x_0} f(x) = L \\Leftrightarrow \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$. Nếu hai giới hạn một bên khác nhau thì không tồn tại $\\lim_{x \\to x_0} f(x)$.",
+        "**Giới hạn tại vô cực & Chú ý dấu căn bậc chẵn:** Khi đưa $x$ ra khỏi $\\sqrt{x^2}$ luôn nhớ $\\sqrt{x^2} = |x| = x$ khi $x \\to +\\infty$, và $\\sqrt{x^2} = -x$ khi $x \\to -\\infty$."
+      ],
+      "formulas": [
+        "Dạng vô định $\\frac{0}{0}$ (đa thức / căn): Phân tích tử và mẫu để rút nhân tử chung $(x - x_0)$ (hoặc nhân lượng liên hợp nếu có căn).",
+        "Dạng vô định $\\frac{\\infty}{\\infty}$ khi $x \\to \\pm\\infty$: Chia tử và mẫu cho $x^k$ bậc cao nhất (cẩn thận dấu âm khi $x \\to -\\infty$ đưa vào/ra căn bậc hai).",
+        "Dạng $\\frac{L}{0}$ ($L \\ne 0$): Kết quả là $+\\infty$ hoặc $-\\infty$ tùy theo dấu của tử $L$ và dấu của mẫu khi $x \\to x_0^+$ hoặc $x \\to x_0^-$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C5_B17",
+      "lesson_title": "Bài 17. Hàm số liên tục",
+      "svg_preset": "T11_C5_B17",
+      "svg_title": "Đồ thị hàm số liên tục vs gián đoạn tại x₀ & Định lí giá trị trung gian",
+      "theory": [
+        "**Liên tục tại một điểm:** Hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ chứa $x_0$ gọi là liên tục tại $x_0$ nếu $\\lim_{x \\to x_0} f(x) = f(x_0)$ (tức là $\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$).",
+        "**Liên tục trên khoảng / đoạn:** Hàm đa thức liên tục trên $\\mathbb{R}$; hàm phân thức hữu tỉ, hàm lượng giác, hàm căn thức liên tục trên từng khoảng của tập xác định.",
+        "**Định lí giá trị trung gian (chứng minh phương trình có nghiệm):** Nếu $f(x)$ liên tục trên đoạn $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì tồn tại ít nhất một số $c \\in (a; b)$ sao cho $f(c) = 0$."
+      ],
+      "formulas": [
+        "Điều kiện liên tục tại điểm ghép nhánh $x_0$: $\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$.",
+        "Chứng minh $f(x) = 0$ có ít nhất $k$ nghiệm: Tìm $k$ khoảng rời nhau $(a_i; b_i)$ sao cho $f(a_i) \\cdot f(b_i) < 0$ trên mỗi khoảng."
+      ]
+    },
+    {
+      "lesson_id": "T11_C5_BT",
+      "lesson_title": "Bài tập cuối chương V",
+      "svg_preset": "T11_C5_BT",
+      "svg_title": "Bảng nhận diện nhanh 4 dạng vô định & Bẫy hay sai Chương 5",
+      "theory": [
+        "**4 bẫy kinh điển cần tránh:** (1) Nhầm $\\sqrt{x^2} = x$ khi $x \\to -\\infty$ (phải bằng $-x$); (2) Quên xét 2 giới hạn một bên với hàm số cho bởi nhiều công thức tại điểm chuyển nhánh $x_0$; (3) Áp dụng $S = \\frac{u_1}{1-q}$ khi $|q| \\ge 1$; (4) Quên kiểm tra hàm số có xác định tại $x_0$ hay không trước khi kết luận liên tục."
+      ],
+      "formulas": [
+        "Kiểm tra nhanh bằng Casio: Nhập biểu thức rồi bấm CALC với $x = x_0 + 10^{-7}$ (giới hạn phải), $x_0 - 10^{-7}$ (giới hạn trái), $10^7$ ($+\\infty$) hoặc $-10^7$ ($-\\infty$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C6_B18",
+      "lesson_title": "Bài 18. Lũy thừa với số mũ thực",
+      "svg_preset": "T11_C6_B18",
+      "svg_title": "Điều kiện cơ số theo loại số mũ & Hệ thống quy tắc tính Lũy thừa",
+      "theory": [
+        "**Điều kiện tồn tại của $a^\\alpha$:** Với $\\alpha \\in \\mathbb{N}^*$: mọi $a \\in \\mathbb{R}$; với $\\alpha \\in \\mathbb{Z}, \\alpha \\le 0$: $a \\ne 0$; với $\\alpha \\notin \\mathbb{Z}$ (hữu tỉ không nguyên hoặc vô tỉ): bắt buộc cơ số $a > 0$.",
+        "**Căn bậc $n$ và số mũ hữu tỉ:** Với $a > 0, m \\in \\mathbb{Z}, n \\in \\mathbb{N}^* (n \\ge 2)$, ta có $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$. Đặc biệt $a^{-n} = \\frac{1}{a^n}$ và $a^0 = 1$ ($a \\ne 0$).",
+        "**So sánh hai lũy thừa cùng cơ số ($a > 0$):** Nếu $a > 1$: $a^\\alpha > a^\\beta \\Leftrightarrow \\alpha > \\beta$ (cùng chiều); nếu $0 < a < 1$: $a^\\alpha > a^\\beta \\Leftrightarrow \\alpha < \\beta$ (ngược chiều)."
+      ],
+      "formulas": [
+        "Các phép toán lũy thừa ($a, b > 0$): $a^\\alpha \\cdot a^\\beta = a^{\\alpha + \\beta}$; $\\quad \\frac{a^\\alpha}{a^\\beta} = a^{\\alpha - \\beta}$; $\\quad (a^\\alpha)^\\beta = a^{\\alpha\\beta}$; $\\quad (ab)^\\alpha = a^\\alpha b^\\alpha$; $\\quad \\left(\\frac{a}{b}\\right)^\\alpha = \\frac{a^\\alpha}{b^\\alpha}$.",
+        "Đổi căn sang lũy thừa: $\\sqrt[n]{a^m} = a^{\\frac{m}{n}}$; $\\quad \\sqrt[n]{\\sqrt[k]{a}} = a^{\\frac{1}{nk}}$ ($a > 0$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C6_B19",
+      "lesson_title": "Bài 19. Lôgarit",
+      "svg_preset": "T11_C6_B19",
+      "svg_title": "Định nghĩa Lôgarit, 4 quy tắc biến đổi & Công thức đổi cơ số",
+      "theory": [
+        "**Định nghĩa:** Cho $a > 0, a \\ne 1$ và $b > 0$. Số thực $\\alpha$ thỏa mãn $a^\\alpha = b$ gọi là lôgarit cơ số $a$ của $b$, kí hiệu $\\log_a b$.",
+        "**Các giá trị đặc biệt:** $\\log_a 1 = 0$; $\\log_a a = 1$; $\\log_a a^\\alpha = \\alpha$; $a^{\\log_a b} = b$.",
+        "**Lôgarit thập phân & Lôgarit tự nhiên:** $\\log b = \\log_{10} b$ (cơ số $10$); $\\ln b = \\log_e b$ (cơ số $e \\approx 2,71828$)."
+      ],
+      "formulas": [
+        "Quy tắc tính ($0 < a \\ne 1, M, N > 0$): $\\log_a(MN) = \\log_a M + \\log_a N$; $\\quad \\log_a\\frac{M}{N} = \\log_a M - \\log_a N$; $\\quad \\log_a M^\\alpha = \\alpha\\log_a M$.",
+        "Đưa mũ ở cơ số ra ngoài: $\\log_{a^\\beta} M = \\frac{1}{\\beta}\\log_a M$ ($\\beta \\ne 0$).",
+        "Công thức đổi cơ số ($0 < c \\ne 1$): $\\log_a b = \\frac{\\log_c b}{\\log_c a}$; $\\quad \\log_a b = \\frac{1}{\\log_b a}$; $\\quad \\log_a b \\cdot \\log_b c = \\log_a c$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C6_B20",
+      "lesson_title": "Bài 20. Hàm số mũ và hàm số lôgarit",
+      "svg_preset": "T11_C6_B20",
+      "svg_title": "Đồ thị hàm số mũ y = aˣ và hàm số lôgarit y = logₐx đối xứng qua đường y = x",
+      "theory": [
+        "**Hàm số mũ $y = a^x$ ($0 < a \\ne 1$):** Tập xác định $D = \\mathbb{R}$, tập giá trị $T = (0; +\\infty)$. Đồ thị luôn nằm phía trên trục $Ox$, đi qua $(0; 1)$ và $(1; a)$, nhận trục $Ox$ làm tiệm cận ngang. Đồng biến trên $\\mathbb{R}$ khi $a > 1$; nghịch biến trên $\\mathbb{R}$ khi $0 < a < 1$.",
+        "**Hàm số lôgarit $y = \\log_a x$ ($0 < a \\ne 1$):** Tập xác định $D = (0; +\\infty)$, tập giá trị $T = \\mathbb{R}$. Đồ thị luôn nằm bên phải trục $Oy$, đi qua $(1; 0)$ và $(a; 1)$, nhận trục $Oy$ làm tiệm cận đứng. Đồng biến trên $(0; +\\infty)$ khi $a > 1$; nghịch biến khi $0 < a < 1$.",
+        "**Quan hệ đối xứng:** Đồ thị hai hàm số $y = a^x$ và $y = \\log_a x$ đối xứng nhau qua đường phân giác thứ nhất $y = x$."
+      ],
+      "formulas": [
+        "Điều kiện xác định hàm lôgarit hợp: $y = \\log_a u(x)$ xác định $\\Leftrightarrow u(x) > 0$ (nếu cơ số chứa biến $a(x)$ thì thêm $0 < a(x) \\ne 1$).",
+        "Mẹo so sánh cơ số từ đồ thị: Với $y = a^x$ kẻ đường thẳng đứng $x = 1$ (tung độ giao điểm là $a$); với $y = \\log_a x$ kẻ đường thẳng ngang $y = 1$ (hoành độ giao điểm là $a$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C6_B21",
+      "lesson_title": "Bài 21. Phương trình, bất phương trình mũ và lôgarit",
+      "svg_preset": "T11_C6_B21",
+      "svg_title": "Sơ đồ quy tắc giải Phương trình & Bất phương trình Mũ – Lôgarit (Chú ý cơ số a)",
+      "theory": [
+        "**Phương trình mũ & lôgarit cơ bản ($0 < a \\ne 1$):** $a^x = b$ có nghiệm duy nhất $x = \\log_a b$ khi $b > 0$ (vô nghiệm khi $b \\le 0$). $\\log_a x = b$ luôn có nghiệm duy nhất $x = a^b$ với mọi $b \\in \\mathbb{R}$.",
+        "**Bất phương trình mũ & lôgarit:** Tính đơn điệu của cơ số quyết định chiều bất đẳng thức: **cơ số $a > 1$ giữ nguyên chiều**, **cơ số $0 < a < 1$ đổi chiều bất đẳng thức**.",
+        "**Lưu ý điều kiện xác định:** Với bất phương trình lôgarit $\\log_a f(x) > \\log_a g(x)$ luôn phải đặt điều kiện biểu thức dưới dấu lôgarit dương ($f(x) > 0, g(x) > 0$)."
+      ],
+      "formulas": [
+        "Phương trình cùng cơ số: $a^{f(x)} = a^{g(x)} \\Leftrightarrow f(x) = g(x)$; $\\quad \\log_a f(x) = \\log_a g(x) \\Leftrightarrow \\begin{cases} f(x) = g(x) \\\\ f(x) > 0 \\text{ (hoặc } g(x) > 0) \\end{cases}$.",
+        "Bất phương trình mũ $a^{f(x)} > a^{g(x)}$: $\\Leftrightarrow f(x) > g(x)$ (khi $a > 1$); $\\quad \\Leftrightarrow f(x) < g(x)$ (khi $0 < a < 1$).",
+        "Bất phương trình lôgarit $\\log_a f(x) > b$: $\\Leftrightarrow f(x) > a^b$ (khi $a > 1$); $\\quad \\Leftrightarrow 0 < f(x) < a^b$ (khi $0 < a < 1$).",
+        "Phương pháp nâng cao: Đưa về cùng cơ số, đặt ẩn phụ ($t = a^x > 0$ hoặc $t = \\log_a x$), hoặc lấy lôgarit hai vế."
+      ]
+    },
+    {
+      "lesson_id": "T11_C6_BT",
+      "lesson_title": "Bài tập cuối chương VI",
+      "svg_preset": "T11_C6_BT",
+      "svg_title": "Tổng hợp 3 công thức ứng dụng thực tế Lãi kép – Phóng xạ – Thang Lôgarit",
+      "theory": [
+        "**3 lỗi dễ mất điểm Chương 6:** (1) Quên đặt điều kiện $u(x) > 0$ trước khi gộp $\\log_a u + \\log_a v = \\log_a(uv)$; (2) Quên đổi chiều bất phương trình khi cơ số $0 < a < 1$ (như $\\frac{1}{2}, 0{,}5, \\log_{0,2}$); (3) Với bài toán lãi kép quên quy đổi kì hạn lãi suất $r$ đồng bộ với số kì $n$."
+      ],
+      "formulas": [
+        "Lãi kép: $A = P(1 + r)^n \\Rightarrow n = \\log_{1+r}\\frac{A}{P}$; $\\quad$ Phóng xạ: $m(t) = m_0 \\cdot 2^{-\\frac{t}{T}}$; $\\quad$ Độ pH: $\\text{pH} = -\\log[\\text{H}^+]$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C7_B22",
+      "lesson_title": "Bài 22. Hai đường thẳng vuông góc",
+      "svg_preset": "T11_C7_B22",
+      "svg_title": "Cách xác định góc giữa hai đường thẳng chéo nhau trong không gian",
+      "theory": [
+        "**Góc giữa hai đường thẳng $a, b$ trong không gian:** Từ một điểm $O$ bất kì (thường chọn ngay trên $a$ hoặc $b$), dựng $a' \\parallel a$ và $b' \\parallel b$. Khi đó $(a, b) = (a', b')$ và luôn thỏa mãn $0^\\circ \\le (a, b) \\le 90^\\circ$.",
+        "**Hai đường thẳng vuông góc ($a \\perp b$):** Khi và chỉ khi góc giữa chúng bằng $90^\\circ$ (có thể cắt nhau hoặc chéo nhau). Nếu $a \\parallel b$ và $c \\perp a$ thì $c \\perp b$."
+      ],
+      "formulas": [
+        "Tính góc $(a, b)$ bằng hình học: Đưa về góc trong một tam giác rồi dùng định lí Côsin $\\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$ (nếu $\\cos < 0$ thì góc giữa 2 đường thẳng là góc bù $180^\\circ - A$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C7_B23",
+      "lesson_title": "Bài 23. Đường thẳng vuông góc với mặt phẳng",
+      "svg_preset": "T11_C7_B23",
+      "svg_title": "Điều kiện d ⊥ (P) & Định lí ba đường vuông góc chuẩn SGK",
+      "theory": [
+        "**Định nghĩa & Điều kiện chứng minh:** $d \\perp (P) \\Leftrightarrow d$ vuông góc với mọi đường thẳng nằm trong $(P)$. Để chứng minh $d \\perp (P)$, chỉ cần chứng minh $d$ vuông góc với **hai đường thẳng cắt nhau** nằm trong $(P)$.",
+        "**Liên hệ giữa song song và vuông góc:** Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau; hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau.",
+        "**Định lí ba đường vuông góc:** Cho đường thẳng $a \\subset (P)$ và đường thẳng $b$ không vuông góc với $(P)$ có hình chiếu vuông góc trên $(P)$ là $b'$. Khi đó $a \\perp b \\Leftrightarrow a \\perp b'$."
+      ],
+      "formulas": [
+        "Chứng minh $d \\perp (P)$: $\\begin{cases} d \\perp a, \\; d \\perp b \\\\ a, b \\subset (P), \\; a \\cap b = I \\end{cases} \\Rightarrow d \\perp (P)$.",
+        "Chứng minh $d \\perp c$ (trong không gian): Chứng minh $d \\perp (P)$ với $(P) \\supset c \\Rightarrow d \\perp c$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C7_B24",
+      "lesson_title": "Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+      "svg_preset": "T11_C7_B24",
+      "svg_title": "Quy trình 3 bước xác định góc giữa đường thẳng d và mặt phẳng (P)",
+      "theory": [
+        "**Phép chiếu vuông góc lên $(P)$:** Là phép chiếu song song theo phương đường thẳng $l \\perp (P)$. Hình chiếu vuông góc của điểm $S$ lên $(P)$ là chân đường cao $H$ ($SH \\perp (P)$).",
+        "**Góc giữa đường thẳng $d$ và mặt phẳng $(P)$:** Nếu $d \\perp (P)$ thì $(d, (P)) = 90^\\circ$. Nếu $d$ không vuông góc $(P)$ thì $(d, (P)) = (d, d')$ với $d'$ là hình chiếu vuông góc của $d$ lên $(P)$; luôn có $0^\\circ \\le (d, (P)) \\le 90^\\circ$."
+      ],
+      "formulas": [
+        "Quy trình 3 bước xác định góc $(SA, (P))$: Bước 1: Tìm giao điểm $A = SA \\cap (P)$; $\\quad$ Bước 2: Tìm hình chiếu $H$ của $S$ lên $(P)$ ($SH \\perp (P)$); $\\quad$ Bước 3: Góc cần tìm là $\\widehat{SAH}$ (tính qua $\\tan\\widehat{SAH} = \\frac{SH}{AH}$ hoặc $\\sin\\widehat{SAH} = \\frac{SH}{SA}$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C7_B25",
+      "lesson_title": "Bài 25. Hai mặt phẳng vuông góc",
+      "svg_preset": "T11_C7_B25",
+      "svg_title": "Góc phẳng nhị diện [P, d, Q] & Điều kiện Hai mặt phẳng vuông góc",
+      "theory": [
+        "**Góc nhị diện $[P, d, Q]$ & Góc phẳng nhị diện:** Là hình gồm hai nửa mặt phẳng $(P), (Q)$ chung bờ $d$. Từ $O \\in d$ kẻ $Ox \\subset (P)$ và $Oy \\subset (Q)$ cùng vuông góc $d$ thì $\\widehat{xOy}$ là góc phẳng nhị diện ($0^\\circ \\le \\widehat{xOy} \\le 180^\\circ$).",
+        "**Hai mặt phẳng vuông góc:** $(P) \\perp (Q)$ khi góc giữa chúng bằng $90^\\circ$. Điều kiện đủ: mặt phẳng này chứa một đường thẳng vuông góc với mặt phẳng kia.",
+        "**Tính chất đặc biệt tìm đường cao hình chóp:** Nếu $(P) \\perp (Q)$ theo giao tuyến $\\Delta$, thì mọi đường thẳng $d \\subset (P)$ vuông góc với $\\Delta$ đều vuông góc với $(Q)$. Nếu hai mặt phẳng cắt nhau cùng vuông góc với mặt đáy thì giao tuyến của chúng vuông góc với mặt đáy.",
+        "**Các khối đa diện đặc biệt:** Hình lăng trụ đứng (cạnh bên vuông góc đáy), hình hộp chữ nhật, hình lập phương, hình chóp đều (đáy là đa giác đều, chân đường cao trùng tâm đáy)."
+      ],
+      "formulas": [
+        "Góc phẳng nhị diện từ chân đường cao $H$ ($SH \\perp$ đáy) đến cạnh đáy $AB$: Kẻ $HK \\perp AB$ tại $K$ $\\Rightarrow AB \\perp (SHK) \\Rightarrow$ góc phẳng nhị diện $[S, AB, H] = \\widehat{SKH}$ và $\\tan\\widehat{SKH} = \\frac{SH}{HK}$.",
+        "Định lí giao tuyến vuông góc đáy: $\\begin{cases} (P) \\perp (R), \\; (Q) \\perp (R) \\\\ (P) \\cap (Q) = d \\end{cases} \\Rightarrow d \\perp (R)$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C7_B26",
+      "lesson_title": "Bài 26. Khoảng cách",
+      "svg_preset": "T11_C7_B26",
+      "svg_title": "Kĩ thuật 3 nét kẻ tính d(H, (SAB)) & Đổi điểm – Khoảng cách 2 đường chéo nhau",
+      "theory": [
+        "**Khoảng cách từ điểm $M$ đến đường thẳng $a$ / mặt phẳng $(P)$:** Là độ dài đoạn vuông góc $MH$ kẻ từ $M$ đến $a$ hoặc $(P)$ ($MH \\perp (P), H \\in (P)$).",
+        "**Khoảng cách giữa đường và mặt song song / hai mặt phẳng song song:** Bằng khoảng cách từ một điểm bất kì trên đối tượng này đến mặt phẳng kia.",
+        "**Khoảng cách giữa hai đường thẳng chéo nhau $a$ và $b$:** Là độ dài đoạn vuông góc chung $MN$ của $a$ và $b$, cũng bằng khoảng cách từ $a$ đến mặt phẳng $(P)$ chứa $b$ và song song với $a$."
+      ],
+      "formulas": [
+        "Kĩ thuật 3 nét kẻ từ chân đường cao $H$ ($SH \\perp$ đáy) tới mặt bên $(SAB)$: Kẻ $HK \\perp AB$, nối $SK$, kẻ $HI \\perp SK \\Rightarrow d(H, (SAB)) = HI$ với $\\frac{1}{HI^2} = \\frac{1}{SH^2} + \\frac{1}{HK^2}$.",
+        "Công thức đổi điểm về chân đường cao $H$: Nếu $MH \\parallel (P) \\Rightarrow d(M,(P)) = d(H,(P))$; $\\quad$ nếu $MH \\cap (P) = I \\Rightarrow \\frac{d(M,(P))}{d(H,(P))} = \\frac{MI}{HI}$.",
+        "Khoảng cách hai đường chéo nhau: $d(a, b) = d(a, (P)) = d(A, (P))$ (với $b \\subset (P), a \\parallel (P), A \\in a$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C7_B27",
+      "lesson_title": "Bài 27. Thể tích",
+      "svg_preset": "T11_C7_B27",
+      "svg_title": "3 công thức thể tích chuẩn SGK: Khối chóp – Khối lăng trụ – Khối chóp cụt đều",
+      "theory": [
+        "**Thể tích khối chóp:** Bằng một phần ba tích diện tích đáy $S$ và chiều cao $h$ (khoảng cách từ đỉnh đến mặt đáy).",
+        "**Thể tích khối lăng trụ & khối hộp:** Bằng tích diện tích đáy $S$ và chiều cao $h$ (khoảng cách giữa hai mặt đáy song song). Riêng hình hộp chữ nhật $V = abc$, hình lập phương cạnh $a$ có $V = a^3$.",
+        "**Thể tích khối chóp cụt đều:** Có chiều cao $h$ và diện tích hai đáy là $S, S'$: dùng công thức trung bình cộng–nhân diện tích đáy."
+      ],
+      "formulas": [
+        "3 công thức thể tích cốt lõi: Khối chóp $V = \\frac{1}{3}Sh$; $\\quad$ Khối lăng trụ $V = Sh$; $\\quad$ Khối chóp cụt đều $V = \\frac{1}{3}h(S + \\sqrt{SS'} + S')$.",
+        "Tỉ số thể tích chóp tam giác (Simson): Với $A' \\in SA, B' \\in SB, C' \\in SC$, $\\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA} \\cdot \\frac{SB'}{SB} \\cdot \\frac{SC'}{SC}$.",
+        "Một số diện tích đáy hay gặp: Tam giác đều cạnh $a$: $S = \\frac{a^2\\sqrt{3}}{4}$, đường cao $h = \\frac{a\\sqrt{3}}{2}$; hình vuông cạnh $a$: đường chéo $a\\sqrt{2}$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C7_BT",
+      "lesson_title": "Bài tập cuối chương VII",
+      "svg_preset": "T11_C7_BT",
+      "svg_title": "Sơ đồ chọn hệ trục vuông góc & Quy trình giải nhanh bài toán Hình không gian",
+      "theory": [
+        "**Chiến lược xác định chân đường cao $H$ trong hình chóp:** (1) $SA \\perp$ đáy $\\Rightarrow H \\equiv A$; (2) Mặt bên $(SAB) \\perp$ đáy và $\\Delta SAB$ cân/đều tại $S \\Rightarrow H$ là trung điểm $AB$; (3) Hai mặt bên cắt nhau cùng vuông góc đáy $\\Rightarrow$ giao tuyến là đường cao; (4) Các cạnh bên bằng nhau $\\Rightarrow H$ là tâm đường tròn ngoại tiếp đáy."
+      ],
+      "formulas": [
+        "Liên hệ nhanh giữa Thể tích và Khoảng cách: $d(M, (ABC)) = \\frac{3V_{M.ABC}}{S_{\\Delta ABC}}$ (rất hiệu quả khi khó kẻ trực tiếp chân đường vuông góc)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C8_B28",
+      "lesson_title": "Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập",
+      "svg_preset": "T11_C8_B28",
+      "svg_title": "Biểu đồ Venn minh họa Biến cố hợp (A ∪ B), Biến cố giao (AB) và Xung khắc",
+      "theory": [
+        "**Biến cố hợp ($A \\cup B$):** Xảy ra khi có ít nhất một trong hai biến cố $A$ hoặc $B$ xảy ra.",
+        "**Biến cố giao ($A \\cap B$ hay $AB$):** Xảy ra khi cả $A$ và $B$ đồng thời xảy ra. Hai biến cố $A, B$ gọi là *xung khắc* nếu $A \\cap B = \\emptyset$ (không thể đồng thời xảy ra).",
+        "**Hai biến cố độc lập:** $A$ và $B$ độc lập nếu việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng tới xác suất xảy ra của biến cố kia."
+      ],
+      "formulas": [
+        "Tính chất của cặp biến cố độc lập: Nếu $A, B$ độc lập thì các cặp $(A, \\overline{B})$, $(\\overline{A}, B)$ và $(\\overline{A}, \\overline{B})$ cũng độc lập với nhau.",
+        "Phân biệt nhanh: Hai biến cố xung khắc (có xác suất dương) thì KHÔNG độc lập vì biến cố này xảy ra buộc biến cố kia không xảy ra."
+      ]
+    },
+    {
+      "lesson_id": "T11_C8_B29",
+      "lesson_title": "Bài 29. Công thức cộng xác suất",
+      "svg_preset": "T11_C8_B29",
+      "svg_title": "Minh họa Công thức cộng xác suất cho hai biến cố bất kì và xung khắc",
+      "theory": [
+        "**Công thức cộng tổng quát:** Với hai biến cố $A, B$ bất kì, xác suất của biến cố hợp bằng tổng hai xác suất trừ đi phần giao đã bị tính hai lần.",
+        "**Trường hợp đặc biệt (Xung khắc):** Nếu $A$ và $B$ xung khắc ($AB = \\emptyset$) thì $P(AB) = 0$, nên xác suất của biến cố hợp đúng bằng tổng xác suất hai biến cố."
+      ],
+      "formulas": [
+        "Hai biến cố bất kì: $P(A \\cup B) = P(A) + P(B) - P(AB)$.",
+        "Hai biến cố xung khắc ($AB = \\emptyset$): $P(A \\cup B) = P(A) + P(B)$.",
+        "Suy ngược phần giao: $P(AB) = P(A) + P(B) - P(A \\cup B)$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C8_B30",
+      "lesson_title": "Bài 30. Công thức nhân xác suất cho hai biến cố độc lập",
+      "svg_preset": "T11_C8_B30",
+      "svg_title": "Sơ đồ nhánh minh họa Công thức nhân xác suất hai biến cố độc lập",
+      "theory": [
+        "**Công thức nhân xác suất:** Nếu hai biến cố $A$ và $B$ độc lập với nhau thì xác suất để cả hai cùng xảy ra bằng tích các xác suất của chúng.",
+        "**Dấu hiệu kiểm tra tính độc lập:** Nếu $P(AB) \\ne P(A) \\cdot P(B)$ thì khẳng định ngay $A$ và $B$ không độc lập."
+      ],
+      "formulas": [
+        "Khi $A, B$ độc lập: $P(AB) = P(A) \\cdot P(B)$.",
+        "Ít nhất một biến cố xảy ra: $P(A \\cup B) = 1 - P(\\overline{A}) \\cdot P(\\overline{B})$.",
+        "Đúng một trong hai biến cố xảy ra: $P(A\\overline{B} \\cup \\overline{A}B) = P(A) \\cdot P(\\overline{B}) + P(\\overline{A}) \\cdot P(B)$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C8_BT",
+      "lesson_title": "Bài tập cuối chương VIII",
+      "svg_preset": "T11_C8_BT",
+      "svg_title": "Sơ đồ quyết định chọn Quy tắc cộng – Quy tắc nhân – Biến cố đối",
+      "theory": [
+        "**Quy trình phân tích biến cố phức hợp:** (1) Gọi tên các biến cố thành phần sơ cấp $A, B, C$; (2) Biểu diễn biến cố cần tính qua các phép toán $\\cup, \\cap$, biến cố đối; (3) Kiểm tra xung khắc (dùng quy tắc cộng) và độc lập (dùng quy tắc nhân) trước khi thay số."
+      ],
+      "formulas": [
+        "Mẹo dịch ngôn ngữ xác suất: “và / đồng thời / cả hai” $\\to$ giao ($AB$); $\\quad$ “hoặc / ít nhất một” $\\to$ hợp ($A \\cup B$); $\\quad$ “không có... nào” $\\to$ biến cố đối ($\\overline{A}\\overline{B}$)."
+      ]
+    },
+    {
+      "lesson_id": "T11_C9_B31",
+      "lesson_title": "Bài 31. Định nghĩa và ý nghĩa của đạo hàm",
+      "svg_preset": "T11_C9_B31",
+      "svg_title": "Ý nghĩa hình học của Đạo hàm: Cát tuyến tiến về Tiếp tuyến tại M₀(x₀; f(x₀))",
+      "theory": [
+        "**Định nghĩa đạo hàm tại điểm $x_0$:** Là giới hạn hữu hạn (nếu có) $f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$. Đặt $\\Delta x = x - x_0$, $\\Delta y = f(x_0 + \\Delta x) - f(x_0)$ thì $f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{\\Delta y}{\\Delta x}$.",
+        "**Ý nghĩa hình học:** $f'(x_0)$ là *hệ số góc của tiếp tuyến* của đồ thị $(C): y = f(x)$ tại tiếp điểm $M_0(x_0; f(x_0))$.",
+        "**Ý nghĩa vật lí:** Vận tốc tức thời tại thời điểm $t_0$ của chuyển động $s = s(t)$ là $v(t_0) = s'(t_0)$; cường độ dòng điện tức thời là $I(t_0) = Q'(t_0)$."
+      ],
+      "formulas": [
+        "Phương trình tiếp tuyến của $(C)$ tại $M_0(x_0; y_0)$: $y = f'(x_0)(x - x_0) + y_0$.",
+        "Xác định tiếp điểm theo hệ số góc $k$: Song song $y = ax + b \\Rightarrow f'(x_0) = a$; $\\quad$ vuông góc $y = ax + b \\Rightarrow f'(x_0) = -\\frac{1}{a}$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C9_B32",
+      "lesson_title": "Bài 32. Các quy tắc tính đạo hàm",
+      "svg_preset": "T11_C9_B32",
+      "svg_title": "Bảng tổng hợp Đạo hàm các hàm số sơ cấp cơ bản & Quy tắc hàm hợp",
+      "theory": [
+        "**Quy tắc tính đạo hàm của tổng, hiệu, tích, thương:** Đạo hàm bảo toàn tổ hợp tuyến tính $(ku \\pm mv)' = ku' \\pm mv'$. Với tích $(uv)' = u'v + uv'$ và thương $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$ ($v \\ne 0$).",
+        "**Quy tắc đạo hàm hàm hợp:** Nếu $y = f(u)$ với $u = u(x)$ thì $y'_x = y'_u \\cdot u'_x$ (nhân thêm $u'$ khi biến bên trong là biểu thức $u(x)$)."
+      ],
+      "formulas": [
+        "Đạo hàm cơ bản: $(c)' = 0$; $\\quad (x^n)' = nx^{n-1}$; $\\quad (\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}$; $\\quad \\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}$.",
+        "Hàm lượng giác: $(\\sin x)' = \\cos x$; $\\quad (\\cos x)' = -\\sin x$; $\\quad (\\tan x)' = \\frac{1}{\\cos^2 x}$; $\\quad (\\cot x)' = -\\frac{1}{\\sin^2 x}$.",
+        "Hàm mũ & lôgarit: $(e^x)' = e^x$; $\\quad (a^x)' = a^x \\ln a$; $\\quad (\\ln x)' = \\frac{1}{x}$; $\\quad (\\log_a x)' = \\frac{1}{x\\ln a}$ ($x > 0$).",
+        "Công thức nhanh phân thức bậc 1/bậc 1: $\\left(\\frac{ax + b}{cx + d}\\right)' = \\frac{ad - bc}{(cx + d)^2}$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C9_B33",
+      "lesson_title": "Bài 33. Đạo hàm cấp hai",
+      "svg_preset": "T11_C9_B33",
+      "svg_title": "Liên hệ Quãng đường s(t) → Vận tốc v(t) = s'(t) → Gia tốc a(t) = s''(t)",
+      "theory": [
+        "**Định nghĩa đạo hàm cấp hai:** Nếu hàm số $y = f(x)$ có đạo hàm $y' = f'(x)$ và hàm số $f'(x)$ lại có đạo hàm thì đạo hàm của $f'(x)$ gọi là *đạo hàm cấp hai* của $f(x)$, kí hiệu $y''$ hoặc $f''(x) = (f'(x))'$.",
+        "**Ý nghĩa cơ học của đạo hàm cấp hai:** Đạo hàm cấp hai $s''(t)$ là *gia tốc tức thời* $a(t)$ của chuyển động có phương trình $s = s(t)$ tại thời điểm $t$."
+      ],
+      "formulas": [
+        "Chuỗi liên hệ cơ học: $v(t) = s'(t)$; $\\quad a(t) = v'(t) = s''(t)$.",
+        "Một số đạo hàm cấp hai hay dùng: $(\\sin x)'' = -\\sin x$; $\\quad (\\cos x)'' = -\\cos x$; $\\quad (e^{kx})'' = k^2 e^{kx}$."
+      ]
+    },
+    {
+      "lesson_id": "T11_C9_BT",
+      "lesson_title": "Bài tập cuối chương IX",
+      "svg_preset": "T11_C9_BT",
+      "svg_title": "Tổng ôn 3 dạng bài trọng tâm Chương 9: Đạo hàm – Tiếp tuyến – Chuyển động",
+      "theory": [
+        "**Trọng tâm ôn thi & bước đệm lên Toán 12:** Thành thạo quy tắc đạo hàm hàm hợp (đặc biệt $\\sqrt{u}$, $u^n$, $\\sin u$, $\\cos u$, $e^u$, $\\ln u$) là nền tảng trực tiếp cho Chương 1 (Khảo sát hàm số) và Chương 4 (Nguyên hàm – Tích phân) của Toán 12."
+      ],
+      "formulas": [
+        "Kiểm tra nhanh đạo hàm tại $x_0$ bằng máy tính Casio: Dùng phím $\\frac{d}{dx}(\\text{biểu thức})|_{x=x_0}$ rồi đối chiếu với giá trị kết quả đạo hàm vừa tính."
+      ]
+    },
+    {
+      "lesson_id": "T11_CD",
+      "lesson_title": "Chuyên đề học tập Toán 11",
+      "svg_preset": "T11_CD",
+      "svg_title": "Tổng quan 3 Chuyên đề Toán 11: Phép biến hình – Lí thuyết đồ thị – Vẽ kĩ thuật",
+      "theory": [
+        "**Chuyên đề 1 – Phép biến hình trong mặt phẳng:** Phép tịnh tiến $T_{\\overrightarrow{u}}$, đối xứng trục $Đ_d$, đối xứng tâm $Đ_I$, phép quay $Q_{(O, \\varphi)}$ là các phép dời hình (bảo toàn khoảng cách). Phép vị tự $V_{(O, k)}$ biến đoạn thẳng thành đoạn thẳng tỉ lệ $|k|$ và phép đồng dạng tỉ số $k > 0$ bảo toàn góc, nhân khoảng cách với $k$.",
+        "**Chuyên đề 2 – Lí thuyết đồ thị:** Đồ thị $G = (V, E)$ gồm tập đỉnh $V$ và tập cạnh $E$. Bậc $\\deg(v)$ là số cạnh liên thuộc đỉnh $v$. Đồ thị liên thông có chu trình Euler khi và chỉ khi mọi đỉnh đều có bậc chẵn; có đường đi Euler khi có $0$ hoặc $2$ đỉnh bậc lẻ.",
+        "**Chuyên đề 3 – Một số yếu tố vẽ kĩ thuật:** Biểu diễn vật thể 3D trên mặt phẳng bằng 3 hình chiếu vuông góc (đứng, bằng, cạnh) và hình chiếu trục đo (vuông góc đều, xiên góc cân)."
+      ],
+      "formulas": [
+        "Biểu thức tọa độ cơ bản: $T_{\\overrightarrow{u}(a;b)}: \\begin{cases} x' = x + a \\\\ y' = y + b \\end{cases}$; $\\quad Đ_O: \\begin{cases} x' = -x \\\\ y' = -y \\end{cases}$; $\\quad V_{(O, k)}: \\begin{cases} x' = kx \\\\ y' = ky \\end{cases}$.",
+        "Định lí bắt tay (Lí thuyết đồ thị): $\\sum_{v \\in V} \\deg(v) = 2|E|$ (số đỉnh bậc lẻ luôn là một số chẵn)."
+      ]
+    }
+  ]
+}
