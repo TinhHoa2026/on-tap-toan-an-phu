@@ -673,6 +673,10 @@ Nếu không tải file, AI sẽ tự động bám sát <b>Yêu cầu cần đ�
 <input type="text" id="eq-answer" placeholder="0,1,2,3 hoặc đáp số">
 </div>
 </div>
+<div class="form-group" style="margin-bottom:12px;">
+<label for="eq-lesson">Thuộc Chương – Bài học:</label>
+<select id="eq-lesson"></select>
+</div>
 <div class="form-group">
 <label>Nội dung câu hỏi (hỗ trợ LaTeX / MathType):</label>
             <textarea id="eq-q" rows="3"></textarea>
@@ -5331,6 +5335,7 @@ async function repairRejectedQuestionsWithGroup1(questions, rejectedIndices, rea
             type: q.type,
             level: q.level || (q.type === "tf" ? "" : "NB"),
             points: q.points || (q.type === "tf" ? 1.0 : (q.type === "short" ? 0.5 : 0.25)),
+            chapterId: q.chapterId || "",
             lessonId: q.lessonId || aiObj.matrix?.[0]?.lessonId || "",
             reasons: reasonsByIndex[idx] || ["Cần đổi dạng toán & hình vẽ hoàn toàn mới"]
         };
@@ -5766,7 +5771,7 @@ if (shortByLvl[lvlKey] !== undefined) shortByLvl[lvlKey] += c;
 const typeLabel = r.type === "mcq" ? "Trắc nghiệm 4 PA (type='mcq')" : (r.type === "tf" ? "Đúng/Sai 4 ý a,b,c,d (type='tf')" : "Trả lời ngắn (type='short')");
 const lvlLabel = r.level ? `[${r.level}]` : "[Phân hóa a-NB, b-TH, c-TH/VD, d-VD]";
 const stepHint = lvlKey === "NB" ? " (CHỈ 1 bước nhìn hình/công thức ra ngay)" : (lvlKey === "TH" ? " (ĐÚNG 2 bước biến đổi cơ bản)" : (lvlKey === "VD" ? " (Từ 3 bước trở lên / mô hình hóa thực tế)" : ""));
-return `  ${idx + 1}. ${r.lessonTitle} | Dạng: ${typeLabel} | Mức độ BẮT BUỘC: ${lvlLabel}${stepHint} | Số câu bắt buộc: ${c}`;
+return `  ${idx + 1}. [chapterId="${r.chapterId || ""}" | lessonId="${r.lessonId || ""}"] ${r.lessonTitle} | Dạng: ${typeLabel} | Mức độ BẮT BUỘC: ${lvlLabel}${stepHint} | Số câu bắt buộc: ${c}`;
 }).join("\n");
 const sumTotalAll = sumMcq + sumTf + sumShort;
 const quotaLockBlock = `
@@ -5776,7 +5781,8 @@ const quotaLockBlock = `
   + Phần II – Đúng/Sai ("type": "tf"): ĐÚNG ${sumTf} câu, sắp xếp từ dễ đến khó (trong từng câu, 4 ý a, b, c, d cũng tăng dần độ khó).
   + Phần III – Trả lời ngắn ("type": "short"): ĐÚNG ${sumShort} câu, gồm CHÍNH XÁC ${shortByLvl.NB} câu [NB] đứng đầu -> ${shortByLvl.TH} câu [TH] ở giữa -> ${shortByLvl.VD} câu [VD] ở cuối.
 - TUYỆT ĐỐI CẤM tự ý sinh câu hỏi sai mức độ giáo viên đã đặt (ví dụ: không sinh bài thực tế nhiều bước cho ô [NB]; không sinh câu nhận diện 1 bước cho ô [VD]).
-- Trước khi trả JSON, phải tự kiểm đếm lại từng nhóm (type, level) khớp 100% bảng trên và đúng thứ tự NB -> TH -> VD.`;
+- MỖI phần tử JSON BẮT BUỘC phải ghi đúng cặp khóa "chapterId" và "lessonId" khớp chính xác với dòng Ma trận ở trên (ví dụ: "chapterId":"T12_C2","lessonId":"T12_C2_B7") và đúng "level" ("NB", "TH", "VD" cho mcq/short; "" cho tf).
+- Trước khi trả JSON, phải tự kiểm đếm lại từng nhóm (chapterId, lessonId, type, level) khớp 100% bảng trên và đúng thứ tự NB -> TH -> VD.`;
 const LESSON_REALWORLD_MODEL_MAP = {
 "T12_C1_B1": "Mô hình tốc độ thay đổi (dân số, sinh vật, nồng độ, nhiệt độ, vận tốc/gia tốc) gắn với đạo hàm, dấu y' và bảng biến thiên.",
 "T12_C1_B2": "Mô hình tối ưu chi phí, lợi nhuận, doanh thu, giá bán/sản lượng hoặc GTLN - GTNN trên đoạn/khoảng thực tế.",
@@ -5974,10 +5980,10 @@ QUY TẮC BẮT BUỘC:
 - Đồ thị / Bảng biến thiên / Bảng tần số / Hình vẽ thực tế: dùng thẻ [DIAGRAM:{...}] HOẶC nhúng trực tiếp mã <svg viewBox='0 0 420 250' ...>...</svg> (dùng dấu nháy đơn ' bên trong thuộc tính SVG để không làm hỏng chuỗi JSON) ngay cuối "q" và "solution". Tuyệt đối KHÔNG đặt hình vẽ/bảng trong "options" hay "statements". ngay trong "q" (và hình màu chi tiết trong "solution" nếu là hình học). Tuyệt đối KHÔNG đặt [DIAGRAM:...] trong "options" hay "statements".
 - Phần Trả lời ngắn ("short"): các câu phải đa dạng, KHÔNG trùng lặp nhau, ưu tiên các bài toán thực tế vận dụng đạo hàm, tọa độ vectơ trong không gian Oxyz, và số đặc trưng mẫu ghép nhóm.
 Cấu trúc phần tử:
-1) Trắc nghiệm 4 PA: {"type":"mcq","level":"NB","points":0.25,"q":"Đề bài","options":["PA A","PA B","PA C","PA D"],"answer":0,"solution":"Lời giải chi tiết"}
-2) Đúng / Sai (đủ 4 ý, không có bảng trong ý): {"type":"tf","level":"","points":1.0,"q":"Giả thuyết (kèm [DIAGRAM:...] nếu là câu thống kê ghép nhóm hoặc hàm số có đồ thị)","statements":[{"text":"Ý a","correct":true},{"text":"Ý b","correct":false},{"text":"Ý c","correct":true},{"text":"Ý d","correct":false}],"solution":"Giải thích chi tiết"}
-3) Trả lời ngắn: {"type":"short","level":"VD","points":0.5,"q":"Đề bài thực tế / vận dụng","answer":"Đáp số","solution":"Lời giải chi tiết"}
-4) Tự luận (CHỈ sinh khi ma trận có > 0 câu tự luận): {"type":"essay","level":"VD","points":1.0,"q":"Đề bài","answer":"Đáp số","solution":"Lời giải chi tiết"}`;
+1) Trắc nghiệm 4 PA: {"chapterId":"T12_C1","lessonId":"T12_C1_B1","type":"mcq","level":"NB","points":0.25,"q":"Đề bài","options":["PA A","PA B","PA C","PA D"],"answer":0,"solution":"Lời giải chi tiết"}
+2) Đúng / Sai (đủ 4 ý, không có bảng trong ý): {"chapterId":"T12_C3","lessonId":"T12_C3_B9","type":"tf","level":"","points":1.0,"q":"Giả thuyết (kèm [DIAGRAM:...] nếu là câu thống kê ghép nhóm hoặc hàm số có đồ thị)","statements":[{"text":"Ý a","correct":true},{"text":"Ý b","correct":false},{"text":"Ý c","correct":true},{"text":"Ý d","correct":false}],"solution":"Giải thích chi tiết"}
+3) Trả lời ngắn: {"chapterId":"T12_C2","lessonId":"T12_C2_B8","type":"short","level":"VD","points":0.5,"q":"Đề bài thực tế / vận dụng","answer":"Đáp số","solution":"Lời giải chi tiết"}
+4) Tự luận (CHỈ sinh khi ma trận có > 0 câu tự luận): {"chapterId":"T12_C1","lessonId":"T12_C1_B5","type":"essay","level":"VD","points":1.0,"q":"Đề bài","answer":"Đáp số","solution":"Lời giải chi tiết"}`;
         let models = [
             "gemini-2.5-flash",
             "gemini-2.5-flash-lite",
@@ -6480,9 +6486,12 @@ ${liveCouncilDirective}
                         const allowedTypes = targets.targetEssay > 0 ? ["mcq", "tf", "short", "essay"] : ["mcq", "tf", "short"];
                         const qType = allowedTypes.includes(q.type) ? q.type : "mcq";
                         const defaultPts = qType === "tf" ? 1.0 : (qType === "essay" ? 1.0 : (qType === "short" ? 0.5 : 0.25));
+                        const rawLvl = String(q.level || "").toUpperCase().trim();
+                        const cleanLvl = qType === "tf" ? "" : (["NB", "TH", "VD"].includes(rawLvl) ? rawLvl : (rawLvl === "VDC" ? "VD" : ""));
+                        const inferredLoc = inferLessonAndChapterFromContent({ ...q, grade: aiObj.grade, type: qType }, aiObj.grade);
                         const rawSnap = {
                             type: qType,
-                            level: q.level || (qType === "tf" ? "" : "NB"),
+                            level: cleanLvl,
                             points: Number(q.points) > 0 ? Number(q.points) : defaultPts,
                             subtopic_tag: q.subtopic_tag || "",
                             realworld_scene: q.realworld_scene || "",
@@ -6495,8 +6504,8 @@ ${liveCouncilDirective}
                         const obj = applyMathTypeConversionToQuestion({
                             id: `${aiObj.id}_Q${idx + 1}`,
                             grade: aiObj.grade,
-                            chapterId: aiObj.chapterId,
-                            lessonId: aiObj.matrix?.[0]?.lessonId || "",
+                            chapterId: inferredLoc.chapterId || "",
+                            lessonId: inferredLoc.lessonId || "",
                             ...rawSnap,
                             _rawSource: rawSnap
                         });
@@ -6531,15 +6540,46 @@ ${liveCouncilDirective}
                         const usedIndices = new Set();
                         const matchedBySlot = [];
                         const missingSlots = [];
+                        const _chByLs = {};
+                        ((CURRICULUM_TREE[aiObj.grade] && CURRICULUM_TREE[aiObj.grade].chapters) || []).forEach(c => {
+                            (c.lessons || []).forEach(l => { _chByLs[l.id] = c.id; });
+                        });
+                        const _candMatchesSlotLevel = (cand, slot) => slot.type === "tf" || String(cand.level || "").toUpperCase() === slot.level;
                         levelQuotas.slots.forEach(slot => {
-                            const foundIdx = finalQuestions.findIndex((cand, ci) =>
-                                !usedIndices.has(ci) &&
-                                cand.type === slot.type &&
-                                (slot.type === "tf" || String(cand.level || "").toUpperCase() === slot.level)
+                            const slotCh = slot.chapterId || _chByLs[slot.lessonId] || "";
+                            // Ưu tiên 1: khớp chính xác type + level + lessonId
+                            let foundIdx = finalQuestions.findIndex((cand, ci) =>
+                                !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot) &&
+                                slot.lessonId && cand.lessonId === slot.lessonId
                             );
+                            // Ưu tiên 2: khớp type + level + cùng chapterId
+                            if (foundIdx === -1 && slotCh) {
+                                foundIdx = finalQuestions.findIndex((cand, ci) =>
+                                    !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot) &&
+                                    (cand.chapterId === slotCh || _chByLs[cand.lessonId] === slotCh)
+                                );
+                            }
+                            // Ưu tiên 3: khớp type + level bất kỳ
+                            if (foundIdx === -1) {
+                                foundIdx = finalQuestions.findIndex((cand, ci) =>
+                                    !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot)
+                                );
+                            }
                             if (foundIdx !== -1) {
                                 usedIndices.add(foundIdx);
-                                matchedBySlot.push({ ...finalQuestions[foundIdx], lessonId: finalQuestions[foundIdx].lessonId || slot.lessonId });
+                                const picked = finalQuestions[foundIdx];
+                                const contentLoc = inferLessonAndChapterFromContent(picked, aiObj.grade);
+                                const pickedValidInSlotCh = picked.lessonId && _chByLs[picked.lessonId] && (!slotCh || _chByLs[picked.lessonId] === slotCh);
+                                const finalLsId = (contentLoc.lessonId && (!slotCh || contentLoc.chapterId === slotCh))
+                                    ? contentLoc.lessonId
+                                    : (pickedValidInSlotCh ? picked.lessonId : (slot.lessonId || contentLoc.lessonId || picked.lessonId || ""));
+                                const finalChId = _chByLs[finalLsId] || slotCh || contentLoc.chapterId || picked.chapterId || aiObj.chapterId;
+                                matchedBySlot.push({
+                                    ...picked,
+                                    chapterId: finalChId,
+                                    lessonId: finalLsId,
+                                    level: slot.type === "tf" ? "" : (slot.level || picked.level || "TH")
+                                });
                             } else {
                                 missingSlots.push(slot);
                             }
@@ -6566,10 +6606,10 @@ ${repairLines}`;
                                     .map((q, rIdx) => applyMathTypeConversionToQuestion({
                                         id: `${aiObj.id}_REP_${rIdx + 1}`,
                                         grade: aiObj.grade,
-                                        chapterId: aiObj.chapterId,
-                                        lessonId: missingSlots[rIdx]?.lessonId || aiObj.matrix?.[0]?.lessonId || "",
+                                        chapterId: missingSlots[rIdx]?.chapterId || _chByLs[missingSlots[rIdx]?.lessonId] || aiObj.chapterId,
+                                        lessonId: missingSlots[rIdx]?.lessonId || "",
                                         type: q.type || missingSlots[rIdx]?.type || "mcq",
-                                        level: q.level || missingSlots[rIdx]?.level || "",
+                                        level: (missingSlots[rIdx]?.type === "tf" || q.type === "tf") ? "" : (missingSlots[rIdx]?.level || q.level || "TH"),
                                         points: Number(q.points) > 0 ? Number(q.points) : (q.type === "tf" ? 1.0 : (q.type === "short" ? 0.5 : 0.25)),
                                         q: cleanRedundantTextAroundDiagrams(q.q || ""),
                                         options: Array.isArray(q.options) ? [...q.options] : undefined,
@@ -6588,7 +6628,7 @@ ${repairLines}`;
                                     );
                                     if (rMatchIdx !== -1) {
                                         repUsed.add(rMatchIdx);
-                                        matchedBySlot.push({ ...repairedChecked[rMatchIdx], lessonId: sl.lessonId || repairedChecked[rMatchIdx].lessonId });
+                                        matchedBySlot.push({ ...repairedChecked[rMatchIdx], chapterId: sl.chapterId || _chByLs[sl.lessonId] || repairedChecked[rMatchIdx].chapterId, lessonId: sl.lessonId || repairedChecked[rMatchIdx].lessonId, level: sl.type === 'tf' ? '' : (sl.level || repairedChecked[rMatchIdx].level || 'TH') });
                                     } else {
                                         stillMissing.push(sl);
                                     }
@@ -6706,7 +6746,7 @@ ${repairLines}`;
                     approved: tier1.passed,
                     verdict: g2Ai.verdict
                 };
-                generatedBatch.push({ codeLabel: String(101 + exIdx), examObj: aiObj, questions: finalQuestions, councilReport });
+                generatedBatch.push({ codeLabel: seqCode, examObj: aiObj, questions: finalQuestions, councilReport });
             }
             let pools = {};
             pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
@@ -6767,7 +6807,73 @@ ${repairLines}`;
         }
         bar.classList.remove('hidden');
     }
-function renderAiGeneratedReviewBox(batch) {
+    window._aiPreviewActiveIdx = 0;
+    window._aiPreviewSavedIds = window._aiPreviewSavedIds || new Set();
+    function switchAiPreviewExamTab(examIdx) {
+        const batch = Array.isArray(window._lastAiGeneratedBatch) ? window._lastAiGeneratedBatch : [];
+        if (!batch.length) return;
+        const safeIdx = Math.max(0, Math.min(batch.length - 1, parseInt(examIdx, 10) || 0));
+        window._aiPreviewActiveIdx = safeIdx;
+        renderAiGeneratedReviewBox(batch, safeIdx);
+    }
+    function saveSinglePreviewedAiExam(examIdx, customTitleOverride) {
+        const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
+            ? window._lastAiGeneratedBatch
+            : (window._lastAiGeneratedExam && Array.isArray(window._lastAiGeneratedExam.questions)
+                ? [{ codeLabel: "01", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }]
+                : []);
+        const idx = Math.max(0, Math.min(batch.length - 1, parseInt(examIdx, 10) || 0));
+        const item = batch[idx];
+        if (!item || !item.examObj) {
+            alert("Không tìm thấy đề cần lưu.");
+            return;
+        }
+        if (typeof customTitleOverride === "string" && customTitleOverride.trim()) {
+            item.examObj.title = customTitleOverride.trim();
+            item.examObj.examCategory = /giữa kì|cuối kì|tốt nghiệp|thường xuyên/i.test(item.examObj.title) ? "test" : (item.examObj.examCategory || "practice");
+        }
+        let localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
+        let pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
+        const existIdx = localCreated.findIndex(e => e.id === item.examObj.id);
+        if (existIdx >= 0) localCreated[existIdx] = item.examObj;
+        else localCreated.push(item.examObj);
+        pools[item.examObj.id] = item.questions;
+        otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
+        otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
+        syncExamToGoogleSheets(item.examObj, item.questions);
+        window._aiPreviewSavedIds.add(item.examObj.id);
+        populateAiCloneSourceSelect();
+        const bankSyncRes = syncAiQuestionsToQuestionBank([item]);
+        const bankNote = bankSyncRes.addedCount > 0
+            ? `\n• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi đúng Chương, Bài & Mức độ:\n  - ${bankSyncRes.breakdown.slice(0, 6).join("\n  - ")}`
+            : "";
+        renderAiGeneratedReviewBox(batch, idx);
+        alert(`✅ Đã lưu riêng Đề ${idx + 1} ("${item.examObj.title}") gồm ${item.questions.length} câu hỏi & đồng bộ cho Học sinh!${bankNote}`);
+    }
+    function saveSinglePreviewedAiExamWithPrompt(examIdx) {
+        const batch = Array.isArray(window._lastAiGeneratedBatch) ? window._lastAiGeneratedBatch : [];
+        const idx = Math.max(0, Math.min(batch.length - 1, parseInt(examIdx, 10) || 0));
+        const item = batch[idx];
+        if (!item || !item.examObj) return;
+        const entered = window.prompt(`Nhập tên riêng cho Đề ${idx + 1}:`, item.examObj.title || suggestAiExamTitleFromContext([item]));
+        if (entered === null) return;
+        saveSinglePreviewedAiExam(idx, entered.trim() || item.examObj.title);
+    }
+    function getShortLessonLabelForBadge(grade, lessonId, chapterId) {
+        const g = String(grade || "12");
+        const chs = (CURRICULUM_TREE[g] && CURRICULUM_TREE[g].chapters) || [];
+        for (const ch of chs) {
+            const ls = (ch.lessons || []).find(l => l.id === lessonId);
+            if (ls) {
+                const chNum = (ch.title.match(/Chương\s*(\d+)/i) || [])[1];
+                const chShort = chNum ? `C${chNum}` : ch.id;
+                const lsShort = ls.title.length > 42 ? ls.title.slice(0, 40) + "…" : ls.title;
+                return `${chShort} • ${lsShort}`;
+            }
+        }
+        return lessonId || chapterId || "";
+    }
+function renderAiGeneratedReviewBox(batch, forcedIdx) {
         const box = document.getElementById('ai-exam-preview-box');
         const ta = document.getElementById('ai-exam-preview-text');
         if (!box) return;
@@ -6779,31 +6885,50 @@ function renderAiGeneratedReviewBox(batch) {
             revContainer.style.marginTop = '12px';
             box.parentNode.insertBefore(revContainer, box);
         }
-        const first = Array.isArray(batch) && batch[0] ? batch[0] : null;
-        if (!first) return;
-        const qs = first.questions || [];
+        if (!Array.isArray(batch) || batch.length === 0) return;
+        const activeIdx = Math.max(0, Math.min(batch.length - 1, typeof forcedIdx === "number" ? forcedIdx : (window._aiPreviewActiveIdx || 0)));
+        window._aiPreviewActiveIdx = activeIdx;
+        const cur = batch[activeIdx];
+        if (!cur) return;
+        const qs = cur.questions || [];
+        const savedExamIds = new Set([...(window._aiPreviewSavedIds || []), ...otapReadJson('CUSTOM_MATRIX_EXAMS', []).map(e => e && e.id).filter(Boolean)]);
+        const isCurSaved = savedExamIds.has(cur.examObj.id);
+        const tabsHtml = batch.length > 1 ? `
+<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:10px 12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:9px; margin-bottom:12px;">
+<span style="font-size:0.84rem; font-weight:800; color:#1e3a8a; margin-right:4px;">📑 Chọn đề để xem, sửa & lưu riêng (${batch.length} đề):</span>
+${batch.map((it, bi) => {
+const isAct = bi === activeIdx;
+const isSv = savedExamIds.has(it.examObj.id);
+const codeTxt = it.codeLabel ? `Đề ${it.codeLabel}` : `Đề ${formatExamSeqNum(bi + 1)}`;
+return `<button type="button" class="btn btn-sm ${isAct ? '' : 'btn-outline'}" style="${isAct ? 'background:#1d4ed8; color:#fff; box-shadow:0 2px 6px rgba(29,78,216,0.28);' : 'background:#fff;'}" onclick="switchAiPreviewExamTab(${bi})">📄 Đề ${bi + 1} (${codeTxt}) • ${(it.questions || []).length} câu ${isSv ? '✔' : ''}</button>`;
+}).join("")}
+</div>` : "";
         revContainer.innerHTML = `
 <div style="border:1.5px solid #93c5fd; background:#f8fafc; border-radius:10px; padding:14px;">
-<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-<div>
-<b style="color:#1e3a8a;">📋 XEM TRƯỚC ĐỀ AI VỪA TẠO: ${first.examObj.title}</b>
-<div style="font-size:0.83rem; color:#475569;">Tổng cộng ${batch.length} đề × ${qs.length} câu (Khối ${first.examObj.grade}). Kiểm tra xong thầy bấm <b>💾 LƯU VÀO MỤC ĐÃ CHỌN</b>.</div>
-${first.councilReport ? `<div style="margin-top:6px; padding:7px 10px; border-radius:8px; background:#ecfdf5; border:1px solid #6ee7b7; font-size:0.8rem; color:#065f46;">
-<b>🏛️ Biên bản Hội đồng 10 Chuyên gia (Nhóm 1 & Nhóm 2):</b>
-Trình độ: <b>${first.councilReport.regionLabel}</b> •
-Trùng dạng so với ${first.councilReport.comparedExamCount} đề trước: <b>${first.councilReport.overlapPct}% (chuẩn ≤ ${first.councilReport.maxOverlapPct}%)</b> •
-Trùng hình ảnh/bối cảnh: <b>${first.councilReport.visualCollisions + first.councilReport.sceneCollisions}</b> •
-Câu Nhóm 1 viết lại theo yêu cầu Nhóm 2: <b>${first.councilReport.repairedCount}</b>
-<div style="margin-top:2px; color:#047857;"><i>Nhận xét Nhóm 2:</i> ${first.councilReport.verdict}</div>
+${tabsHtml}
+<div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+<div style="flex:1 1 360px;">
+<b style="color:#1e3a8a;">📋 XEM TRƯỚC ĐỀ ${activeIdx + 1}/${batch.length}: ${cur.examObj.title} ${isCurSaved ? '<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:10px; font-size:0.76rem; margin-left:6px;">✔ Đã lưu</span>' : ''}</b>
+<div style="font-size:0.83rem; color:#475569; margin-top:2px;">Đang xem <b>Đề ${activeIdx + 1}/${batch.length}</b> • ${qs.length} câu (Khối ${cur.examObj.grade}). Thầy có thể chỉnh sửa từng câu, đổi câu khác, lưu riêng đề này hoặc lưu tất cả ${batch.length} đề.</div>
+${cur.councilReport ? `<div style="margin-top:6px; padding:7px 10px; border-radius:8px; background:#ecfdf5; border:1px solid #6ee7b7; font-size:0.8rem; color:#065f46;">
+<b>🏛️ Biên bản Hội đồng 10 Chuyên gia (Nhóm 1 & Nhóm 2 – Đề ${activeIdx + 1}):</b>
+Trình độ: <b>${cur.councilReport.regionLabel}</b> •
+Trùng dạng so với ${cur.councilReport.comparedExamCount} đề trước: <b>${cur.councilReport.overlapPct}% (chuẩn ≤ ${cur.councilReport.maxOverlapPct}%)</b> •
+Trùng hình ảnh/bối cảnh: <b>${cur.councilReport.visualCollisions + cur.councilReport.sceneCollisions}</b> •
+Câu Nhóm 1 viết lại theo yêu cầu Nhóm 2: <b>${cur.councilReport.repairedCount}</b>
+<div style="margin-top:2px; color:#047857;"><i>Nhận xét Nhóm 2:</i> ${cur.councilReport.verdict}</div>
 </div>` : ""}
 </div>
-<div style="display:flex; gap:8px; flex-wrap:wrap;">
-<button type="button" class="btn btn-outline btn-sm" onclick="document.querySelectorAll('.ai-rev-key-box').forEach(el=>el.classList.toggle('hidden'))">👁️ Ẩn/Hiện đáp án & lời giải</button>
-<button type="button" class="btn btn-success btn-sm" onclick="saveAiExamToList()">💾 Lưu ngay (${batch.length} đề)</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="beginExamSession(window._lastAiGeneratedBatch[0].examObj, window._lastAiGeneratedBatch[0].questions)">▶ Thi thử đề 1</button>
+<div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+<button type="button" class="btn btn-outline btn-sm" onclick="document.querySelectorAll('.ai-rev-key-box').forEach(el=>el.classList.toggle('hidden'))">👁️ Ẩn/Hiện đáp án</button>
+<button type="button" class="btn btn-sm" style="background:#0d9488;" onclick="saveSinglePreviewedAiExam(${activeIdx})">💾 Lưu riêng Đề ${activeIdx + 1}</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="saveSinglePreviewedAiExamWithPrompt(${activeIdx})">🏷️ Đặt tên & Lưu Đề ${activeIdx + 1}</button>
+${batch.length > 1 ? `<button type="button" class="btn btn-success btn-sm" onclick="saveAiExamToList()">💾 Lưu tất cả (${batch.length} đề)</button>` : ''}
+<button type="button" class="btn btn-outline btn-sm" onclick="beginExamSession(window._lastAiGeneratedBatch[${activeIdx}].examObj, window._lastAiGeneratedBatch[${activeIdx}].questions)">▶ Thi thử Đề ${activeIdx + 1}</button>
 </div>
 </div>
 ${qs.map((q, idx) => {
+const locLabel = getShortLessonLabelForBadge(cur.examObj.grade, q.lessonId, q.chapterId);
 const stList = Array.isArray(q.statements) && q.statements.length > 0
 ? `<div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.68; color:#0f172a; margin-top:8px;">${q.statements.map((st, si) => `<div style="margin-top:5px;"><b>${["a)","b)","c)","d)"][si] || (si+1+")")}</b> ${st.text || ""}</div>`).join("")}</div>`
 : (q.type === 'tf' ? `<div style="font-size:0.84rem; color:#b45309; margin-top:6px;">⚠️ Câu Đúng/Sai chưa có đủ 4 mệnh đề a, b, c, d.</div>` : "");
@@ -6813,10 +6938,13 @@ const keySummary = q.type === 'tf' && Array.isArray(q.statements)
 return `
                     <div class="preview-q-item" style="margin-top:8px; padding:10px 12px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-                            <div style="font-size:0.84rem; font-weight:700; color:#1e3a8a;">Câu ${idx + 1} [${(q.type || 'mcq').toUpperCase()}${q.level ? ' – ' + q.level : ''}]</div>
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span style="font-size:0.84rem; font-weight:700; color:#1e3a8a;">Câu ${idx + 1} [${(q.type || 'mcq').toUpperCase()}${q.level ? ' – ' + q.level : ''}]</span>
+                                ${locLabel ? `<span style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:8px; padding:1px 7px; font-size:0.74rem; font-weight:600;">📂 ${locLabel}</span>` : ''}
+                            </div>
                             <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openAiPreviewQuestionEditor(${idx})">✏️ Sửa câu</button>
-                                <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx})">🔄 Đổi câu khác</button>
+                                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openAiPreviewQuestionEditor(${idx}, ${activeIdx})">✏️ Sửa câu</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx}, ${activeIdx})">🔄 Đổi câu khác</button>
                             </div>
                         </div>
                         <div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.68; color:#0f172a;">${q.q || ""}</div>
@@ -6831,16 +6959,17 @@ return `
 }).join("")}
 </div>
 `;
-        if (ta) ta.value = buildFullAiPromptFromMatrix(first.examObj);
+        if (ta) ta.value = buildFullAiPromptFromMatrix(cur.examObj);
         if (typeof renderMath === "function") renderMath();
     }
-    async function replaceSingleAiQuestion(qIndex) {
+    async function replaceSingleAiQuestion(qIndex, examIdx) {
         const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
             ? window._lastAiGeneratedBatch
             : (window._lastAiGeneratedExam && Array.isArray(window._lastAiGeneratedExam.questions)
-                ? [{ codeLabel: "101", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }]
+                ? [{ codeLabel: "01", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }]
                 : null);
-        if (!batch || !batch[0] || !Array.isArray(batch[0].questions) || !batch[0].questions[qIndex]) {
+        const eIdx = Math.max(0, Math.min((batch ? batch.length : 1) - 1, typeof examIdx === "number" ? examIdx : (window._aiPreviewActiveIdx || 0)));
+        if (!batch || !batch[eIdx] || !Array.isArray(batch[eIdx].questions) || !batch[eIdx].questions[qIndex]) {
             alert("Không tìm thấy câu hỏi cần đổi.");
             return;
         }
@@ -6856,7 +6985,7 @@ return `
             btn.innerText = "⏳ Đang sinh câu mới...";
         }
         try {
-            const first = batch[0];
+            const first = batch[eIdx];
             const oldQ = first.questions[qIndex];
             const grade = first.examObj?.grade || document.getElementById('ai-grade')?.value || "12";
             const qType = oldQ.type || "mcq";
@@ -6901,7 +7030,7 @@ ${existingStems}
                 pools[first.examObj.id] = first.questions;
                 otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
             } catch (e) {}
-            renderAiGeneratedReviewBox(batch);
+            renderAiGeneratedReviewBox(batch, eIdx);
         } catch (err) {
             alert("❌ Không thể đổi câu hỏi: " + err.message);
             if (btn) {
@@ -6910,11 +7039,9 @@ ${existingStems}
             }
         }
     }
-    function resolveLessonAndChapterForQuestion(q, fallbackExamObj) {
-        const grade = String((q && q.grade) || (fallbackExamObj && fallbackExamObj.grade) || (document.getElementById('ai-grade')?.value) || selectedFolderGrade || "12");
+    function inferLessonAndChapterFromContent(q, gradeHint) {
+        const grade = String((q && q.grade) || gradeHint || (document.getElementById('ai-grade')?.value) || selectedFolderGrade || "12");
         const chapters = (CURRICULUM_TREE[grade] && CURRICULUM_TREE[grade].chapters) || [];
-        let chapterId = (q && q.chapterId) || "";
-        let lessonId = (q && q.lessonId) || "";
         const validLessonIds = new Set();
         const lessonToChapter = {};
         chapters.forEach(ch => {
@@ -6923,18 +7050,177 @@ ${existingStems}
                 lessonToChapter[ls.id] = ch.id;
             });
         });
+        const pick = (lsId) => {
+            if (lsId && validLessonIds.has(lsId)) {
+                return { grade, chapterId: lessonToChapter[lsId], lessonId: lsId, confident: true };
+            }
+            return null;
+        };
+        const rawParts = [
+            (q && q._rawSource && q._rawSource.q) || (q && q.q) || "",
+            ...(Array.isArray(q && q.options) ? q.options : []),
+            ...(Array.isArray(q && q.statements) ? q.statements.map(s => (s && s.text) || "") : []),
+            (q && q._rawSource && q._rawSource.solution) || (q && q.solution) || "",
+            (q && q.subtopic_tag) || ""
+        ].join(" ");
+        const txt = rawParts.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>/gi, " ").replace(/\s+/g, " ");
+        const rawDiag = String((q && q._rawSource && q._rawSource.q) || (q && q.q) || "");
+
+        if (grade === "12") {
+            // Chương 6: Xác suất có điều kiện & Bayes
+            if (/bayes|xác suất toàn phần|biến cố.*điều kiện|P\([A-Z]\|[A-Z]\)/i.test(txt)) {
+                return pick(/bayes|toàn phần|nguyên nhân|sơ đồ cây/i.test(txt) ? "T12_C6_B19" : "T12_C6_B18");
+            }
+            // Chương 5: Mặt phẳng, Đường thẳng, Góc, Mặt cầu trong Oxyz
+            if (/mặt cầu|\(S\)|tâm mặt cầu|bán kính mặt cầu|vùng phủ sóng.*Oxyz|drone_sphere/i.test(txt + " " + rawDiag)) {
+                return pick("T12_C5_B17");
+            }
+            if (/Oxyz/i.test(txt) && /góc giữa đường thẳng.*mặt phẳng|góc giữa hai mặt phẳng|góc giữa hai đường thẳng/i.test(txt)) {
+                return pick("T12_C5_B16");
+            }
+            if (/Oxyz/i.test(txt) && /phương trình đường thẳng|vectơ chỉ phương|tham số.*đường thẳng|chính tắc.*đường thẳng|chéo nhau/i.test(txt)) {
+                return pick("T12_C5_B15");
+            }
+            if (/Oxyz/i.test(txt) && /phương trình mặt phẳng|vectơ pháp tuyến|khoảng cách từ.*đến mặt phẳng|mặt phẳng\s*\(P\)/i.test(txt)) {
+                return pick("T12_C5_B14");
+            }
+            // Chương 4: Nguyên hàm & Tích phân
+            if (/diện tích hình phẳng|thể tích.*khối tròn xoay|quay quanh trục Ox|thiết diện.*tích phân/i.test(txt)) {
+                return pick("T12_C4_B13");
+            }
+            if (/tích phân|\\int_|∫/i.test(txt) && !/nguyên hàm/i.test(txt)) {
+                return pick("T12_C4_B12");
+            }
+            if (/nguyên hàm|họ nguyên hàm/i.test(txt)) {
+                return pick("T12_C4_B11");
+            }
+            // Chương 3: Mẫu số liệu ghép nhóm
+            if (/mẫu số liệu ghép nhóm|freq_table|khoảng biến thiên|khoảng tứ phân vị|tứ phân vị|giá trị ngoại lệ|phương sai|độ lệch chuẩn|bảng tần số ghép nhóm|cỡ mẫu/i.test(txt + " " + rawDiag)) {
+                if (/phương sai|độ lệch chuẩn|\bs\^2\b|\bs²\b|ổn định hơn|đồng đều hơn/i.test(txt) && !/khoảng tứ phân vị|tứ phân vị thứ|khoảng biến thiên/i.test(txt)) {
+                    return pick("T12_C3_B10");
+                }
+                return pick("T12_C3_B9");
+            }
+            // Chương 2: Vectơ & Hệ tọa độ Oxyz
+            if (/Oxyz|tọa độ.*không gian|vectơ.*không gian|quy tắc hình hộp|hình lập phương|hình hộp|đèn chùm|lực căng dây|hợp lực|flycam|drone|tấm bạt|khinh khí cầu|trực thăng|tích vô hướng|trọng tâm.*tứ diện|tứ diện/i.test(txt + " " + rawDiag)) {
+                if (!/Oxyz|\(\s*-?\d+\s*;\s*-?\d+\s*;\s*-?\d+\s*\)/i.test(txt)) {
+                    return pick("T12_C2_B6");
+                }
+                if (/hình chiếu vuông góc|điểm đối xứng|hệ trục tọa độ Oxyz|vectơ đơn vị|\\vec\{i\}|\\overrightarrow\{i\}|tọa độ của vectơ\s*\\overrightarrow\{OM\}/i.test(txt) && !/tích vô hướng|góc giữa|trọng tâm|trung điểm|độ dài|flycam|drone/i.test(txt)) {
+                    return pick("T12_C2_B7");
+                }
+                if (/biểu thức tọa độ|tích vô hướng|góc giữa|trung điểm|trọng tâm|độ dài đoạn|cùng phương|vuông góc|flycam|drone|tấm bạt|khinh khí cầu|trực thăng/i.test(txt)) {
+                    return pick("T12_C2_B8");
+                }
+                return pick("T12_C2_B7");
+            }
+            // Chương 1: Ứng dụng đạo hàm
+            if (/tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|đường tiệm cận/i.test(txt)) {
+                return pick("T12_C1_B3");
+            }
+            if (/bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|xe máy điện|cầu vòm|bồn chứa|thùng|xe cứu hỏa|mái che|cột đèn|bờ hồ|dây cáp.*sông|tối ưu|lớn nhất.*thu được|nhỏ nhất.*chi phí|thang cứu hộ/i.test(txt)) {
+                return pick("T12_C1_B5");
+            }
+            if (/đồ thị của hàm số nào|đường cong trong hình|tâm đối xứng của đồ thị|khảo sát.*vẽ đồ thị/i.test(txt)) {
+                return pick("T12_C1_B4");
+            }
+            if (/giá trị lớn nhất|giá trị nhỏ nhất|GTLN|GTNN|\\max_|\\min_/i.test(txt) && !/bảng biến thiên|cực đại|cực tiểu|đồng biến|nghịch biến/i.test(txt)) {
+                return pick("T12_C1_B2");
+            }
+            if (/đồng biến|nghịch biến|đơn điệu|cực đại|cực tiểu|cực trị|bảng biến thiên/i.test(txt)) {
+                return pick("T12_C1_B1");
+            }
+        } else if (grade === "11") {
+            if (/đạo hàm cấp hai|gia tốc/i.test(txt)) return pick("T11_C9_B33");
+            if (/tiếp tuyến|ý nghĩa.*đạo hàm/i.test(txt)) return pick("T11_C9_B31");
+            if (/đạo hàm|y'|f'\(x\)/i.test(txt)) return pick("T11_C9_B32");
+            if (/xác suất.*độc lập|quy tắc nhân xác suất/i.test(txt)) return pick("T11_C8_B30");
+            if (/biến cố hợp|xung khắc|quy tắc cộng xác suất/i.test(txt)) return pick("T11_C8_B29");
+            if (/thể tích.*chóp|thể tích.*lăng trụ|chóp cụt/i.test(txt)) return pick("T11_C7_B27");
+            if (/khoảng cách từ.*đến mặt phẳng|khoảng cách giữa hai đường thẳng chéo nhau/i.test(txt)) return pick("T11_C7_B26");
+            if (/nhị diện|hai mặt phẳng vuông góc/i.test(txt)) return pick("T11_C7_B25");
+            if (/góc giữa đường thẳng và mặt phẳng|hình chiếu vuông góc/i.test(txt)) return pick("T11_C7_B24");
+            if (/đường thẳng vuông góc.*mặt phẳng|ba đường vuông góc/i.test(txt)) return pick("T11_C7_B23");
+            if (/phương trình mũ|bất phương trình mũ|phương trình lôgarit|bất phương trình lôgarit/i.test(txt)) return pick("T11_C6_B21");
+            if (/hàm số mũ|hàm số lôgarit/i.test(txt)) return pick("T11_C6_B20");
+            if (/lôgarit|logarit|\\log|\\ln/i.test(txt)) return pick("T11_C6_B19");
+            if (/lũy thừa/i.test(txt)) return pick("T11_C6_B18");
+            if (/liên tục/i.test(txt)) return pick("T11_C5_B17");
+            if (/giới hạn.*hàm số|\\lim_\{x/i.test(txt)) return pick("T11_C5_B16");
+            if (/giới hạn.*dãy số|cấp số nhân lùi vô hạn|\\lim/i.test(txt)) return pick("T11_C5_B15");
+            if (/phép chiếu song song/i.test(txt)) return pick("T11_C4_B14");
+            if (/hai mặt phẳng song song|thales.*không gian|hình lăng trụ|hình hộp/i.test(txt)) return pick("T11_C4_B13");
+            if (/đường thẳng song song.*mặt phẳng/i.test(txt)) return pick("T11_C4_B12");
+            if (/hai đường thẳng song song|chéo nhau/i.test(txt)) return pick("T11_C4_B11");
+            if (/giao tuyến|giao điểm.*mặt phẳng|hình chóp/i.test(txt)) return pick("T11_C4_B10");
+            if (/mẫu số liệu ghép nhóm|trung vị|tứ phân vị|mốt|freq_table/i.test(txt + " " + rawDiag)) return pick("T11_C3_B9");
+            if (/cấp số nhân/i.test(txt)) return pick("T11_C2_B7");
+            if (/cấp số cộng/i.test(txt)) return pick("T11_C2_B6");
+            if (/dãy số/i.test(txt)) return pick("T11_C2_B5");
+            if (/phương trình lượng giác/i.test(txt)) return pick("T11_C1_B4");
+            if (/hàm số lượng giác|chu kì.*tuần hoàn/i.test(txt)) return pick("T11_C1_B3");
+            if (/công thức cộng|nhân đôi|hạ bậc/i.test(txt)) return pick("T11_C1_B2");
+            if (/radian|độ dài cung|sin|cos|tan|cot/i.test(txt)) return pick("T11_C1_B1");
+        } else if (grade === "10") {
+            if (/xác suất|không gian mẫu|biến cố/i.test(txt)) return pick("T10_C9_B27");
+            if (/nhị thức newton/i.test(txt)) return pick("T10_C8_B25");
+            if (/hoán vị|chỉnh hợp|tổ hợp/i.test(txt)) return pick("T10_C8_B24");
+            if (/quy tắc cộng|quy tắc nhân/i.test(txt)) return pick("T10_C8_B23");
+            if (/elip|hypebol|parabol.*tiêu điểm|conic/i.test(txt)) return pick("T10_C7_B22");
+            if (/phương trình đường tròn|tâm đường tròn/i.test(txt)) return pick("T10_C7_B21");
+            if (/khoảng cách từ.*đến đường thẳng|góc giữa hai đường thẳng/i.test(txt)) return pick("T10_C7_B20");
+            if (/phương trình đường thẳng|vectơ pháp tuyến|vectơ chỉ phương/i.test(txt)) return pick("T10_C7_B19");
+            if (/dấu.*tam thức|bất phương trình bậc hai/i.test(txt)) return pick("T10_C6_B17");
+            if (/hàm số bậc hai|đỉnh parabol|trục đối xứng/i.test(txt)) return pick("T10_C6_B16");
+            if (/tập xác định|đồng biến|nghịch biến/i.test(txt)) return pick("T10_C6_B15");
+            if (/khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ/i.test(txt)) return pick("T10_C5_B14");
+            if (/trung vị|tứ phân vị|mốt|số trung bình/i.test(txt)) return pick("T10_C5_B13");
+            if (/số gần đúng|sai số/i.test(txt)) return pick("T10_C5_B12");
+            if (/tích vô hướng|góc giữa hai vectơ/i.test(txt)) return pick("T10_C4_B11");
+            if (/tọa độ.*Oxy|trung điểm|trọng tâm/i.test(txt)) return pick("T10_C4_B10");
+            if (/vectơ/i.test(txt)) return pick("T10_C4_B8");
+            if (/định lí côsin|định lí sin|heron|diện tích tam giác/i.test(txt)) return pick("T10_C3_B6");
+            if (/sin|cos|tan|cot/i.test(txt)) return pick("T10_C3_B5");
+            if (/hệ bất phương trình bậc nhất hai ẩn|miền nghiệm/i.test(txt)) return pick("T10_C2_B4");
+            if (/tập hợp|giao.*hợp|khoảng|đoạn/i.test(txt)) return pick("T10_C1_B2");
+            if (/mệnh đề|phủ định|kéo theo/i.test(txt)) return pick("T10_C1_B1");
+        }
+        const existingLs = (q && q.lessonId) || "";
+        if (existingLs && validLessonIds.has(existingLs)) {
+            return { grade, chapterId: lessonToChapter[existingLs], lessonId: existingLs, confident: false };
+        }
+        return { grade, chapterId: "", lessonId: "", confident: false };
+    }
+    function resolveLessonAndChapterForQuestion(q, fallbackExamObj) {
+        const grade = String((q && q.grade) || (fallbackExamObj && fallbackExamObj.grade) || (document.getElementById('ai-grade')?.value) || selectedFolderGrade || "12");
+        const chapters = (CURRICULUM_TREE[grade] && CURRICULUM_TREE[grade].chapters) || [];
+        const validLessonIds = new Set();
+        const lessonToChapter = {};
+        chapters.forEach(ch => {
+            (ch.lessons || []).forEach(ls => {
+                validLessonIds.add(ls.id);
+                lessonToChapter[ls.id] = ch.id;
+            });
+        });
+        const firstCh = chapters[0];
+        const firstLs = firstCh && firstCh.lessons && firstCh.lessons[0];
+        const defaultFirstLsId = firstLs ? firstLs.id : "T12_C1_B1";
+        const contentLoc = inferLessonAndChapterFromContent(q, grade);
+        let lessonId = (q && q.lessonId) || "";
+        let chapterId = (q && q.chapterId) || "";
+
+        // Nếu nội dung nhận diện chắc chắn thuộc bài/chương khác với bài 1 mặc định (hoặc khác chương bị gán sai) -> ưu tiên phân loại đúng theo nội dung!
+        if (contentLoc.confident && contentLoc.lessonId && validLessonIds.has(contentLoc.lessonId)) {
+            if (!lessonId || !validLessonIds.has(lessonId) || lessonId === defaultFirstLsId || lessonToChapter[lessonId] !== contentLoc.chapterId) {
+                return { grade, chapterId: contentLoc.chapterId, lessonId: contentLoc.lessonId };
+            }
+        }
         if (lessonId && validLessonIds.has(lessonId)) {
             chapterId = lessonToChapter[lessonId] || chapterId;
             return { grade, chapterId, lessonId };
         }
-        const qPlain = String((q && q.q) || "").toLowerCase();
-        for (const ch of chapters) {
-            for (const ls of (ch.lessons || [])) {
-                const shortTitle = String(ls.title || "").replace(/^(bài\s*\d+\.|cđ\s*\d+[^.]*\.)/i, "").trim().toLowerCase();
-                if (shortTitle && shortTitle.length >= 6 && qPlain.includes(shortTitle)) {
-                    return { grade, chapterId: ch.id, lessonId: ls.id };
-                }
-            }
+        if (contentLoc.lessonId && validLessonIds.has(contentLoc.lessonId)) {
+            return { grade, chapterId: contentLoc.chapterId, lessonId: contentLoc.lessonId };
         }
         if (fallbackExamObj && Array.isArray(fallbackExamObj.matrix)) {
             for (const r of fallbackExamObj.matrix) {
@@ -6955,13 +7241,66 @@ ${existingStems}
                 return { grade, chapterId: matchedCh.id, lessonId: matchedCh.lessons[0].id };
             }
         }
-        const firstCh = chapters[0];
-        const firstLs = firstCh && firstCh.lessons && firstCh.lessons[0];
         return {
             grade,
             chapterId: firstCh ? firstCh.id : "T12_C1",
-            lessonId: firstLs ? firstLs.id : "T12_C1_B1"
+            lessonId: defaultFirstLsId
         };
+    }
+    function reclassifyQuestionBankForGrade(grade) {
+        const g = String(grade || selectedFolderGrade || "12");
+        let movedLesson = 0;
+        let updatedLevel = 0;
+        const fixItem = (q) => {
+            if (!q || String(q.grade) !== g) return q;
+            const loc = resolveLessonAndChapterForQuestion(q, null);
+            let changed = false;
+            if (loc.lessonId && (q.lessonId !== loc.lessonId || q.chapterId !== loc.chapterId)) {
+                q.chapterId = loc.chapterId;
+                q.lessonId = loc.lessonId;
+                movedLesson++;
+                changed = true;
+            }
+            if (q.type !== "tf") {
+                const inferredLvl = inferCognitiveLevelFromSolution(q);
+                if (inferredLvl && ["NB", "TH", "VD"].includes(inferredLvl) && q.level !== inferredLvl) {
+                    q.level = inferredLvl;
+                    updatedLevel++;
+                    changed = true;
+                }
+            } else if (q.level !== "") {
+                q.level = "";
+                changed = true;
+            }
+            return q;
+        };
+        (window.ALL_QUESTIONS || []).forEach(fixItem);
+        try {
+            const saved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
+            if (Array.isArray(saved) && saved.length > 0) {
+                saved.forEach(sq => {
+                    if (!sq || String(sq.grade) !== g) return;
+                    const loc = resolveLessonAndChapterForQuestion(sq, null);
+                    if (loc.lessonId) {
+                        sq.chapterId = loc.chapterId;
+                        sq.lessonId = loc.lessonId;
+                    }
+                    if (sq.type !== "tf") {
+                        const inf = inferCognitiveLevelFromSolution(sq);
+                        if (inf && ["NB", "TH", "VD"].includes(inf)) sq.level = inf;
+                    } else {
+                        sq.level = "";
+                    }
+                });
+                otapWriteJson('CUSTOM_WORD_QUESTIONS', saved);
+            }
+        } catch (e) {}
+        if (typeof renderQuestionBankTreePanel === "function") renderQuestionBankTreePanel();
+        if (typeof renderPracticePanel === "function") {
+            const pracPanel = document.getElementById('panel-practice');
+            if (pracPanel && !pracPanel.classList.contains('hidden')) renderPracticePanel();
+        }
+        alert(`✅ Đã phân loại lại Ngân hàng Toán ${g}!\n• Đã chuyển đúng Chương/Bài cho: ${movedLesson} câu hỏi.\n• Đã chuẩn hóa lại Mức độ (NB/TH/VD) cho: ${updatedLevel} câu hỏi.`);
     }
     function ch0Id(chapters) {
         return (chapters && chapters[0] && chapters[0].id) || "T12_C1";
@@ -7108,7 +7447,7 @@ ${existingStems}
         let pools = {};
         pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
         batch.forEach((item, idx) => {
-            const suffix = batch.length > 1 ? ` – Mã đề ${item.codeLabel || (101 + idx)}` : "";
+            const suffix = batch.length > 1 ? ` – Đề ${item.codeLabel || formatExamSeqNum(idx + 1)}` : "";
             const finalTitle = `${chosenTitle}${suffix}`;
             item.examObj.title = finalTitle;
             item.examObj.examCategory = /giữa kì|cuối kì|tốt nghiệp|thường xuyên/i.test(finalTitle) ? "test" : (item.examObj.examCategory || "practice");
@@ -7153,10 +7492,11 @@ ${existingStems}
         pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
         if (batch.length > 0) {
             batch.forEach(item => {
-                if (!localCreated.some(e => e.id === item.examObj.id)) {
-                    localCreated.push(item.examObj);
-                }
+                const exPos = localCreated.findIndex(e => e.id === item.examObj.id);
+                if (exPos >= 0) localCreated[exPos] = item.examObj;
+                else localCreated.push(item.examObj);
                 pools[item.examObj.id] = item.questions;
+                window._aiPreviewSavedIds.add(item.examObj.id);
                 syncExamToGoogleSheets(item.examObj, item.questions);
             });
             otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
@@ -7166,6 +7506,7 @@ ${existingStems}
             document.getElementById('ai-exam-preview-text').value = buildFullAiPromptFromMatrix(batch[0].examObj);
             const bankSyncRes = syncAiQuestionsToQuestionBank(batch);
             const bankNote = bankSyncRes.addedCount > 0 ? `\n• Đã tự động cập nhật +${bankSyncRes.addedCount} câu vào Ngân hàng câu hỏi (đúng bài, dạng & mức độ).` : "";
+            renderAiGeneratedReviewBox(batch, window._aiPreviewActiveIdx || 0);
             alert(`Đã lưu trọn bộ ${batch.length} đề AI khác dạng (mỗi đề ${batch[0].questions.length} câu hỏi) vào danh sách Đề kiểm tra & đồng bộ cho Học sinh!${bankNote}`);
         } else {
             if (!localCreated.some(e => e.id === fallbackObj.id)) {
@@ -7300,8 +7641,9 @@ ${existingStems}
         if (hasParameter) {
             return mathStepSignals >= 2 ? "VD" : "TH";
         }
-        // 4. Câu nhận biết trực quan 1 bước (đọc đồ thị / BBT / tiệm cận / hình chiếu / tọa độ vectơ đơn giản) không cần lập phương trình/đạo hàm phức tạp
-        if (isVisualDirectRead && !hasDerivativeInSol && mathStepSignals <= 1) {
+        // 4. Câu nhận biết trực quan 1 bước (đọc đồ thị / BBT / hình chiếu / tọa độ vectơ đơn giản) không cần tính toán nhiều bước
+        const hasCalcStep = /(?:\sqrt|√|phương sai|độ lệch chuẩn|tứ phân vị|trung vị|trung bình|độ dài|tích vô hướng|cos\(|góc giữa|khoảng cách|tiệm cận xiên|nguyên hàm|tích phân|cực trị|đồng biến|nghịch biến|GTLN|GTNN|giá trị lớn nhất|giá trị nhỏ nhất)/i.test(plainQ + " " + plainSol);
+        if (isVisualDirectRead && !hasDerivativeInSol && mathStepSignals <= 1 && !(origLvl === "TH" && hasCalcStep)) {
             return "NB";
         }
         // 4b. Câu tính toán thuần túy theo công thức có sẵn (phương sai, độ lệch chuẩn, tứ phân vị, tọa độ/độ dài/tích vô hướng/góc cơ bản...) => LUÔN LÀ [TH], không đẩy lên [VD] chỉ vì tính dài!
@@ -9297,6 +9639,7 @@ ${lsQs.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick
 <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem các bài học, số câu từng mức độ và thao tác nạp/xem câu hỏi (tự động phân trang 20 câu/trang chống lag).</div>
 </div>
 <div class="collapse-toolbar">
+<button type="button" class="btn btn-sm" style="background:#0d9488;" title="Tự động phân loại lại toàn bộ câu hỏi bị dồn sai vào Bài 1 / NB về đúng Chương, Bài & Mức độ" onclick="reclassifyQuestionBankForGrade('${selectedFolderGrade}')">🧭 Phân loại lại Chương/Bài & Mức độ</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', true)">📂 Mở tất cả chương</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', false)">🔼 Thu gọn tất cả</button>
 </div>
@@ -9461,6 +9804,21 @@ return `
         document.getElementById('eq-id').value = qObj.id;
         document.getElementById('eq-type').value = qObj.type || 'mcq';
         document.getElementById('eq-level').value = qObj.level || 'NB';
+        const eqLsSel = document.getElementById('eq-lesson');
+        if (eqLsSel) {
+            const qGrade = String(qObj.grade || selectedFolderGrade || document.getElementById('ai-grade')?.value || '12');
+            const chs = (CURRICULUM_TREE[qGrade] && CURRICULUM_TREE[qGrade].chapters) || [];
+            let optsHtml = '';
+            chs.forEach(c => {
+                (c.lessons || []).forEach(l => {
+                    optsHtml += `<option value="${l.id}" data-ch="${c.id}">${c.title} – ${l.title}</option>`;
+                });
+            });
+            eqLsSel.innerHTML = optsHtml;
+            if (qObj.lessonId && eqLsSel.querySelector(`option[value="${qObj.lessonId}"]`)) {
+                eqLsSel.value = qObj.lessonId;
+            }
+        }
         document.getElementById('eq-q').value = htmlMathTypeToEditableText(qObj.q || '');
         document.getElementById('eq-options').value = Array.isArray(qObj.options) ? qObj.options.map(o => htmlMathTypeToEditableText(o)).join('\n') : '';
         document.getElementById('eq-answer').value = qObj.answer !== undefined ? String(qObj.answer) : '0';
@@ -9474,13 +9832,14 @@ return `
         toggleEditQuestionFieldsByType();
         document.getElementById('edit-question-modal').classList.remove('hidden');
     }
-    function openAiPreviewQuestionEditor(qIndex) {
+    function openAiPreviewQuestionEditor(qIndex, examIdx) {
         const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
             ? window._lastAiGeneratedBatch
-            : (window._lastAiGeneratedExam ? [{ codeLabel: "101", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
-        const qObj = batch && batch[0] && Array.isArray(batch[0].questions) ? batch[0].questions[qIndex] : null;
+            : (window._lastAiGeneratedExam ? [{ codeLabel: "01", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
+        const eIdx = Math.max(0, Math.min((batch ? batch.length : 1) - 1, typeof examIdx === "number" ? examIdx : (window._aiPreviewActiveIdx || 0)));
+        const qObj = batch && batch[eIdx] && Array.isArray(batch[eIdx].questions) ? batch[eIdx].questions[qIndex] : null;
         if (!qObj) return;
-        openEditQuestionModal(qObj, { source: "ai_preview", qIndex });
+        openEditQuestionModal(qObj, { source: "ai_preview", examIdx: eIdx, qIndex });
     }
     function getQuestionsForExamEditor(exObj) {
         if (!exObj) return [];
@@ -10276,10 +10635,15 @@ ${docRelsItems}
         const rawQ = document.getElementById('eq-q').value;
         const rawSol = document.getElementById('eq-solution').value;
         const rawAns = document.getElementById('eq-answer').value.trim();
+        const eqLsEl = document.getElementById('eq-lesson');
+        const chosenLessonId = eqLsEl && eqLsEl.value ? eqLsEl.value : (baseObj.lessonId || '');
+        const chosenChapterId = (eqLsEl && eqLsEl.selectedOptions && eqLsEl.selectedOptions[0]?.dataset?.ch) || baseObj.chapterId || '';
         const updated = {
             ...baseObj,
+            chapterId: chosenChapterId,
+            lessonId: chosenLessonId,
             type: qType,
-            level: qLevel,
+            level: qType === 'tf' ? '' : qLevel,
             q: rawQ,
             solution: rawSol
         };
@@ -10315,16 +10679,17 @@ ${docRelsItems}
         if (ctx && ctx.source === "ai_preview" && typeof ctx.qIndex === "number") {
             const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
                 ? window._lastAiGeneratedBatch
-                : (window._lastAiGeneratedExam ? [{ codeLabel: "101", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
-            if (batch && batch[0] && Array.isArray(batch[0].questions) && batch[0].questions[ctx.qIndex]) {
-                batch[0].questions[ctx.qIndex] = updated;
-                window._lastAiGeneratedExam = { examObj: batch[0].examObj, questions: batch[0].questions };
+                : (window._lastAiGeneratedExam ? [{ codeLabel: "01", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
+            const eIdx = Math.max(0, Math.min((batch ? batch.length : 1) - 1, typeof ctx.examIdx === "number" ? ctx.examIdx : (window._aiPreviewActiveIdx || 0)));
+            if (batch && batch[eIdx] && Array.isArray(batch[eIdx].questions) && batch[eIdx].questions[ctx.qIndex]) {
+                batch[eIdx].questions[ctx.qIndex] = updated;
+                window._lastAiGeneratedExam = { examObj: batch[eIdx].examObj, questions: batch[eIdx].questions };
                 try {
                     const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
-                    pools[batch[0].examObj.id] = batch[0].questions;
+                    pools[batch[eIdx].examObj.id] = batch[eIdx].questions;
                     otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
                 } catch (e) {}
-                renderAiGeneratedReviewBox(batch);
+                renderAiGeneratedReviewBox(batch, eIdx);
             }
         }
         if (ctx && ctx.source === "exam_editor" && ctx.examId && typeof ctx.qIndex === "number") {
