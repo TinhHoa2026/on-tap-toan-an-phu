@@ -12,7 +12,7 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
-<style>:root{--primary:#1a56db;--primary-dark:#1e3a8a;--bg:#f1f5f9;--card:#ffffff;--text:#1e293b;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;}*{box-sizing:border-box;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;}body{background-color:var(--bg);color:var(--text);margin:0;padding:0;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;line-height:1.55;}header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:14px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);}header h1{margin:0;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.5px;}header p{margin:4px 0 0;font-size:0.88rem;opacity:0.92;}.container{max-width:1160px;margin:20px auto;padding:0 15px;}.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);margin-bottom:20px;border:1px solid var(--border);}.form-group{margin-bottom:16px;}label{display:block;font-weight:600;margin-bottom:6px;}input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.98rem;outline:none;transition:0.2s;background:#fff;}input:focus,select:focus,textarea:focus{border-color:var(--primary);}.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;}.btn:hover{background:var(--primary-dark);}.btn-full{width:100%;}.btn-success{background:var(--success);}.btn-success:hover{background:#047857;}.btn-danger{background:var(--danger);}.btn-danger:hover{background:#b91c1c;}.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}.btn-outline:hover{background:#eff6ff;}.btn-gmail{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;}.btn-gmail:hover{background:#f8fafc;border-color:#94a3b8;}.btn-sm{padding:6px 12px;font-size:0.85rem;}.role-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}.role-btn{padding:10px 8px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer;transition:0.15s;font-size:0.9rem;}.role-btn.active{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.portal-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.user-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1e40af;padding:6px 14px;border-radius:20px;font-weight:600;font-size:0.9rem;}.role-tag{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:10px;font-size:0.78rem;font-weight:700;}.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px;}.folder-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden;}.folder-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.12);}.folder-card.recommended{border-color:#2563eb;background:linear-gradient(to bottom right,#ffffff,#eff6ff);}.folder-icon{font-size:2.4rem;margin-bottom:8px;}.folder-title{font-size:1.2rem;font-weight:800;color:#1e3a8a;margin:0 0 6px;}.folder-desc{font-size:0.9rem;color:var(--muted);margin:0;line-height:1.5;}.tag-rec{position:absolute;top:12px;right:12px;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:12px;}.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:600;color:var(--muted);margin-bottom:16px;flex-wrap:wrap;}.breadcrumb span.link{color:var(--primary);cursor:pointer;text-decoration:underline;}.sub-tabs{display:flex;gap:10px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;flex-wrap:wrap;}.tab-btn{padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:1.5px solid transparent;background:#e2e8f0;color:#334155;transition:0.15s;font-size:0.92rem;}.tab-btn.active{background:var(--primary);color:#fff;}.chapter-box{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden;}.chapter-head{background:#f8fafc;padding:12px 16px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);}.lesson-list{padding:8px 16px;}.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px dashed #e2e8f0;gap:10px;flex-wrap:wrap;}.lesson-item:last-child{border-bottom:none;}.q-badge{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:700;}.lesson-questions-drawer{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin:6px 0 10px;}.q-item-row{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;}.lecture-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff;}.lecture-card,.lecture-card *{font-family:'Times New Roman',Times,serif;}.lecture-body{margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border-left:4px solid var(--primary);line-height:1.6;}.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem;}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center;}.matrix-table th{background:#1e3a8a;color:#fff;}.matrix-table td.left{text-align:left;font-weight:600;}.matrix-table input[type="number"]{width:56px;padding:4px;text-align:center;font-weight:700;}.pw-setup-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px;margin-bottom:14px;}.word-upload-box{background:#f8fafc;border:1.5px dashed #93c5fd;border-radius:10px;padding:16px;margin-top:12px;}.preview-q-item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:10px;}.preview-q-item img,.question-card img,.solution-box img,.q-item-row img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;display:block;}.math-eq-chip{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:1px 6px;border-radius:4px;font-weight:600;}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px;}.perm-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;}.perm-check{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;cursor:pointer;}.perm-check input{width:auto;transform:scale(1.15);}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px;}.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03);}.kpi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}.kpi-val{font-size:1.55rem;font-weight:800;color:#0f172a;line-height:1.1;}.kpi-lbl{font-size:0.85rem;color:var(--muted);margin-top:3px;font-weight:500;}.stat-nav{display:flex;gap:18px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;padding-bottom:2px;}.stat-nav-item{padding:8px 4px;font-weight:700;font-size:0.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:0.15s;}.stat-nav-item.active{color:var(--primary);border-bottom-color:var(--primary);}.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;}.filter-controls{display:flex;gap:10px;flex-wrap:wrap;flex:1;}.filter-controls select,.filter-controls input{max-width:220px;padding:8px 12px;font-size:0.9rem;}.data-table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;}.data-table th,.data-table td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;}.data-table th{background:#f8fafc;font-weight:700;color:#334155;border-top:1px solid var(--border);}.data-table tr:hover{background:#f8fafc;}.status-done{color:var(--success);font-weight:700;}.status-doing{color:var(--warning);font-weight:700;}.status-none{color:var(--danger);font-weight:700;}.legend-dots{display:flex;gap:14px;font-size:0.85rem;font-weight:600;justify-content:flex-end;margin-bottom:8px;}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}.bar-lbl{width:150px;font-weight:600;font-size:0.88rem;}.bar-track{flex:1;background:#e2e8f0;height:22px;border-radius:6px;overflow:hidden;}.bar-fill{height:100%;background:var(--primary);transition:0.4s;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:0.8rem;font-weight:700;}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:15px;}.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2);border:1px solid var(--border);}.exam-bar{position:sticky;top:0;z-index:100;background:#fff;padding:12px 20px;border-bottom:2px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05);}.timer{font-size:1.15rem;font-weight:bold;color:var(--danger);background:#fef2f2;padding:6px 14px;border-radius:8px;border:1px solid #fecaca;}.violate-badge{font-size:0.85rem;font-weight:600;color:var(--warning);background:#fffbeb;padding:5px 10px;border-radius:6px;border:1px solid #fde68a;}.section-header{background:#1e3a8a;color:white;padding:10px 16px;border-radius:8px;font-weight:700;margin:20px 0 12px;font-size:1.02rem;}.question-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;border-left:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,0.04);}.q-title{font-family:'Times New Roman',Times,serif;font-size:12.2pt;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.62;}.question-card,.option-label,.tf-table td,.solution-box{font-family:'Times New Roman',Times,serif;}.badge{display:inline-block;padding:2px 8px;font-size:0.78rem;border-radius:4px;background:#dbeafe;color:#1e40af;margin-right:6px;}.option-label{display:flex;align-items:center;padding:10px 14px;margin:8px 0;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:0.15s;font-size:12.2pt;line-height:1.62;}.option-label:hover{background:#f8fafc;border-color:#93c5fd;}.option-label input{width:auto;margin-right:12px;transform:scale(1.22);}.tf-table{width:100%;border-collapse:collapse;margin-top:10px;}.tf-table th,.tf-table td{border:1px solid #e5e7eb;padding:11px 14px;text-align:left;vertical-align:middle;}.tf-table th{background:#f8fafc;font-weight:700;text-align:center;font-size:11.5pt;}.tf-table td{font-size:12.2pt;line-height:1.65;color:#0f172a;}.tf-table td > strong:first-child{margin-right:6px;display:inline-block;}.tf-table td.center{text-align:center;width:80px;}.tf-table input[type="radio"]{width:auto;transform:scale(1.25);cursor:pointer;}.short-input-wrap{margin-top:10px;max-width:280px;}.correct-opt{background:#ecfdf5 !important;border-color:var(--success) !important;font-weight:600;}.wrong-opt{background:#fef2f2 !important;border-color:var(--danger) !important;}.solution-box{margin-top:12px;padding:14px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6;font-size:0.95rem;line-height:1.55;}.score-banner{text-align:center;padding:24px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;border:2px solid #6ee7b7;margin-bottom:20px;}.score-big{font-size:2.5rem;font-weight:800;color:var(--success);margin:8px 0;}.pw-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 200px;min-width:180px;width:100%;font-size:16px;}@media (max-width:520px){.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 100%;min-width:100%;}.pw-input-row .pw-toggle-btn,.pw-input-row .pw-save-btn{flex:1 1 auto;justify-content:center;}}.pw-toggle-btn,.pw-save-btn{padding:9px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:0.15s;}.pw-toggle-btn:hover,.pw-save-btn:hover{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.pw-save-btn.saved{background:#ecfdf5;border-color:var(--success);color:var(--success);}.katex,.katex *{font-family:'Times New Roman',Times,serif !important;}.mt-eq{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;display:inline;line-height:1.84;white-space:normal;text-indent:0 !important;}.mt-eq .mt-eq,.mt-eq .mathtype-expr,.mt-eq .mt-formula{font-size:1em !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.mt-eq-nowrap,.mt-atom{white-space:nowrap !important;}.mt-eq *,.mt-atom,.mt-vec,.mt-frac,.mt-sqrt,.mt-abs-vec,.mt-over,.mt-int-wrap,.mt-op-under,.mt-eval-wrap,.mt-dot,.mt-cases,.mt-angle-hat{text-indent:0 !important;}.mt-var{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-num,.mt-func,.mt-txt{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;}.mt-lcgreek{font-family:'Times New Roman','Be Vietnam Pro',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-sym,.mt-ucgreek{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 2px;}.mt-neg{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 1px 0 0;}.mt-dot{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:700 !important;vertical-align:0;margin:0 2px;display:inline-block;line-height:1;}.mt-sub{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-style:normal !important;font-weight:normal !important;vertical-align:-0.24em;line-height:0;}.mt-sup{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-weight:normal !important;vertical-align:0.48em;line-height:0;}.mt-sup .mt-sym,.mt-sub .mt-sym,.mt-sup .mt-neg,.mt-sub .mt-neg{margin:0 0.5px !important;}.mt-sup-frac{display:inline-flex !important;align-items:center !important;overflow:hidden !important;vertical-align:0.44em !important;position:static !important;top:0 !important;font-size:0.65em !important;line-height:1 !important;padding:1px 1px 2px !important;margin:0 1px !important;}.mt-sup-frac .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;top:0 !important;font-size:1em !important;line-height:1.04 !important;}.mt-sup-frac .mt-frac > span:first-child{padding:0 3px 1px !important;border-bottom:1.05px solid currentColor !important;}.mt-sup-frac .mt-frac > span:last-child{padding:1px 3px 0 !important;}.mt-theory-numbered{list-style:none !important;margin-left:-18px !important;}.mt-delim-wrap{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;white-space:nowrap !important;}.mt-delim-tall{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:1px 1px !important;white-space:nowrap !important;}.mt-delim-svg{display:block !important;width:0.42em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-delim-body{display:inline-flex !important;align-items:center !important;padding:1px 1px !important;}.mt-delim-pow{align-self:flex-start !important;font-size:0.74em !important;line-height:1 !important;margin-top:-0.18em !important;margin-left:1px !important;}.mt-delim-pow .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;font-size:0.84em !important;line-height:1.04 !important;top:0 !important;margin:0 1px !important;}.mt-vec + sup,.mt-vec + .mt-sup,.mt-abs-vec + sup,.mt-abs-vec + .mt-sup{vertical-align:0.74em !important;margin-left:1.5px !important;}.mt-vec + .mt-sup-frac,.mt-abs-vec + .mt-sup-frac{vertical-align:0.72em !important;top:0 !important;margin-left:1.5px !important;}.mt-frac{display:inline-grid !important;grid-template-rows:1fr 1fr !important;grid-template-columns:auto !important;align-items:start !important;justify-items:stretch !important;vertical-align:middle !important;position:relative !important;top:-0.05em !important;margin:2px 4px !important;font-family:'Times New Roman',Times,serif !important;font-size:0.96em !important;line-height:1.24 !important;}.mt-frac > span:first-child{display:block !important;align-self:end !important;justify-self:stretch !important;border-bottom:1.25px solid currentColor !important;padding:0 6px 2px !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac > span:last-child{display:block !important;align-self:start !important;justify-self:stretch !important;padding:2px 6px 0 !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac .mt-frac{font-size:0.86em !important;top:-0.03em !important;margin:1px 2px !important;}.mt-int-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;line-height:1.08;}.mt-int-sym{font-family:'Times New Roman',Times,serif !important;font-size:1.35em;font-style:normal !important;font-weight:normal !important;line-height:1.0;display:block;}.mt-int-top,.mt-int-bot{font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;text-align:center;display:block;white-space:nowrap;}.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;margin-left:2px;text-align:left;}.mt-eval-wrap{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px;}.mt-eval-bar{border-left:1.35px solid currentColor;display:inline-block;height:1.5em;margin-right:2px;}.ms-key-fm,.ms-key-fm .mt-eq,.ms-key-fm .mt-atom,.ms-key-fm .mt-var,.ms-key-fm .mt-num,.ms-key-fm .mt-func,.ms-key-fm .mt-sym,.ms-key-fm .mt-neg,.ms-key-fm .mt-lcgreek,.ms-key-fm .mt-ucgreek,.ms-key-fm .mt-vec,.ms-key-fm .mt-frac,.ms-key-fm .mt-sqrt,.ms-key-fm .mt-angle-hat{color:inherit !important;font-weight:700 !important;height:auto;overflow-wrap:normal;word-break:keep-all;}.ms-key-fm .mt-frac > span:first-child{border-bottom-color:currentColor !important;}.ms-key-fm .mt-sqrt-body{border-top-color:currentColor !important;}.mt-step-line{display:block;margin:4px 0 4px 10px;padding-left:9px;border-left:2.5px solid #93c5fd;}.mt-step-bullet{display:inline-block;margin-left:10px;margin-right:4px;font-weight:700;color:#1e3a8a;}.mt-quad-sep{display:inline-block;width:0.85em;}.mt-vec{position:relative !important;display:inline-block !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-weight:700 !important;font-style:normal !important;padding:0.38em 0.14em 0 0.08em !important;margin:0 2px !important;text-align:center !important;line-height:1.08 !important;vertical-align:baseline !important;white-space:nowrap !important;}.mt-vec::before{content:"" !important;position:absolute !important;top:0.14em !important;left:0.05em !important;right:3px !important;height:1.2px !important;background:currentColor !important;border:none !important;}.mt-vec::after{content:"" !important;position:absolute !important;top:calc(0.14em - 2px) !important;right:0 !important;width:0 !important;height:0 !important;border-top:2.6px solid transparent !important;border-bottom:2.6px solid transparent !important;border-left:4.8px solid currentColor !important;}.mt-abs-vec{position:relative !important;display:inline-flex !important;align-items:baseline !important;vertical-align:baseline !important;border:none !important;padding:0.16em 0.28em 0.06em 0.28em !important;margin:0 2px !important;line-height:1.1 !important;white-space:nowrap !important;}.mt-abs-vec::before,.mt-abs-vec::after{content:"" !important;position:absolute !important;top:-0.02em !important;bottom:-0.04em !important;width:1.3px !important;background:currentColor !important;}.mt-abs-vec::before{left:0.05em !important;}.mt-abs-vec::after{right:0.05em !important;}.mt-frac .mt-vec{font-size:0.94em !important;}.mt-frac .mt-abs-vec{padding:0.14em 0.22em 0.06em 0.22em !important;}.mt-angle-hat{position:relative !important;display:inline-block !important;vertical-align:baseline !important;padding:0.34em 0.08em 0 0.08em !important;line-height:1.08 !important;margin:0 2px !important;white-space:nowrap !important;}.mt-hat-svg{position:absolute !important;top:0.02em !important;left:0.04em !important;right:0.04em !important;width:calc(100% - 0.08em) !important;height:0.30em !important;display:block !important;pointer-events:none !important;overflow:visible !important;}.mt-angle-txt{display:inline !important;text-align:center !important;padding:0 !important;}.mt-cases{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 4px !important;gap:4px !important;line-height:1.45 !important;}.mt-cases-brace{display:block !important;width:0.65em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-cases-body{display:inline-flex !important;flex-direction:column !important;justify-content:center !important;text-align:left !important;gap:2px !important;}.mt-cases-row{display:block !important;white-space:nowrap !important;}.mt-op-under{display:inline-table !important;vertical-align:baseline !important;border-collapse:collapse !important;margin:0 3px !important;font-family:'Times New Roman',Times,serif !important;line-height:1.15 !important;}.mt-op-under > .mt-op-main{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.2 !important;}.mt-op-under > .mt-op-sub{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.15 !important;}.mt-sqrt{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 3px !important;white-space:nowrap !important;}.mt-sqrt-svg{display:block !important;width:0.62em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-sqrt-body{border-top:1.25px solid currentColor !important;padding:3px 5px 1px 3px !important;display:inline-flex !important;align-items:center !important;line-height:1.26 !important;}.mt-sqrt-inner{display:inline !important;line-height:1.26 !important;}.mt-root-deg{font-family:'Times New Roman',Times,serif !important;font-size:0.66em !important;align-self:flex-start !important;margin-top:0.04em !important;margin-right:-0.26em !important;line-height:1 !important;position:relative !important;z-index:1 !important;}.mt-over{border-top:1.25px solid currentColor !important;display:inline-block !important;vertical-align:baseline !important;line-height:1.02 !important;padding-top:1px !important;margin:0 1px !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:italic !important;font-weight:normal !important;}.mathtype-expr,.mt-formula{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;}.mathtype-var{font-style:italic;}.lecture-body{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}@media (max-width:640px){.container{padding:0 8px;margin:12px auto;}.card{padding:14px 12px;}.lecture-body{padding:10px 10px;font-size:15px !important;line-height:1.72 !important;}.mt-eq,.mathtype-expr,.mt-formula{font-size:1.16em !important;line-height:1.76 !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.q-title{font-size:15.5px !important;}}.ai-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}.auto-status-banner{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.auto-status-banner.stopped{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.ai-note-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;}.ai-note-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:0.84rem;font-weight:600;cursor:pointer;user-select:none;transition:0.15s;}.ai-note-chip:hover{border-color:var(--primary);background:#eff6ff;}.ai-note-chip input{width:auto;margin:0;accent-color:var(--primary);cursor:pointer;}.ai-note-chip.active{background:#eff6ff;border-color:var(--primary);color:#1e3a8a;}.ai-progress-panel{margin-top:14px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #93c5fd;}.ai-progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}.ai-progress-stage{font-size:0.9rem;font-weight:700;color:#1e3a8a;}.ai-progress-pct{font-size:1.05rem;font-weight:800;color:var(--primary);background:#dbeafe;padding:2px 10px;border-radius:14px;}.ai-progress-track{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;}.ai-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#059669);border-radius:999px;transition:width 0.35s ease;}.exam-workspace-shell{display:flex;flex-direction:column;gap:14px;}.exam-cat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;}.exam-cat-pill{padding:7px 14px;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:0.85rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:6px;}.exam-cat-pill:hover{border-color:var(--primary);background:#eff6ff;}.exam-cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(26,86,219,0.25);}.exam-cat-count{background:rgba(15,23,42,0.08);padding:1px 7px;border-radius:10px;font-size:0.76rem;}.exam-cat-pill.active .exam-cat-count{background:rgba(255,255,255,0.24);color:#fff;}.exam-section-card{border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04);}.exam-section-head{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.96rem;}.exam-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;padding:12px 14px;}.exam-tile{border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:0.15s;}.exam-tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,0.08);}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;}.sticky-builder-bar{position:sticky;bottom:8px;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(6px);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;}.lesson-compact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px dashed #e2e8f0;gap:8px;flex-wrap:wrap;}.lesson-compact-row:last-child{border-bottom:none;}.lesson-chips-wrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 260px;}.exam-lesson-group{border-top:1px dashed #bfdbfe;padding:10px 14px 4px;}.exam-lesson-group:first-child{border-top:none;}.exam-lesson-subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#f8fafc;border-left:3.5px solid #2563eb;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:0.87rem;font-weight:700;color:#1e3a8a;}.exam-sync-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:9px;font-size:0.82rem;font-weight:600;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;margin-bottom:12px;}.exam-sync-strip.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46;}.exam-sync-strip.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.exam-origin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:8px;font-size:0.7rem;font-weight:700;}.exam-origin-badge.cloud{background:#dcfce7;color:#166534;}.exam-origin-badge.local{background:#fee2e2;color:#991b1b;}.exam-sync-strip.danger{background:#fef2f2;border-color:#fca5a5;color:#991b1b;}@media (max-width:600px){.portal-topbar{padding:8px 12px;gap:8px;}#staff-topbar-actions{width:100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}#staff-topbar-actions .btn{width:100%;padding:8px 8px;font-size:0.82rem;min-height:38px;}.sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.tab-btn{width:100%;text-align:center;padding:9px 8px;font-size:0.86rem;min-height:40px;}.sticky-builder-bar{padding:8px 10px;gap:6px;}.sticky-builder-bar .btn{min-height:36px;font-size:0.82rem;}.exam-cat-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;}.exam-cat-pill{justify-content:space-between;align-items:center;padding:7px 9px;font-size:0.8rem;border-radius:10px;width:100%;line-height:1.2;text-align:left;}.exam-cat-pill > span:first-child{display:inline-flex;align-items:center;gap:4px;min-width:0;}.exam-section-head{padding:10px 12px;font-size:0.9rem;}.exam-cards-grid{grid-template-columns:1fr;padding:10px;gap:8px;}.exam-tile{padding:10px;}}.collapsible-head{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.collapsible-head:hover{filter:brightness(0.97);}.collapse-chevron{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:0.92rem;font-weight:800;color:var(--primary);flex-shrink:0;transition:transform 0.15s ease;}.matrix-ch-row{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.matrix-ch-row:hover{background:#e0ecff !important;}.collapse-toolbar{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;}.hidden{display:none !important;}</style>
+<style>:root{--primary:#1a56db;--primary-dark:#1e3a8a;--bg:#f1f5f9;--card:#ffffff;--text:#1e293b;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;}*{box-sizing:border-box;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;}body{background-color:var(--bg);color:var(--text);margin:0;padding:0;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;line-height:1.55;}header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:14px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);}header h1{margin:0;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.5px;}header p{margin:4px 0 0;font-size:0.88rem;opacity:0.92;}.container{max-width:1160px;margin:20px auto;padding:0 15px;}.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);margin-bottom:20px;border:1px solid var(--border);}.form-group{margin-bottom:16px;}label{display:block;font-weight:600;margin-bottom:6px;}input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.98rem;outline:none;transition:0.2s;background:#fff;}input:focus,select:focus,textarea:focus{border-color:var(--primary);}.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;}.btn:hover{background:var(--primary-dark);}.btn-full{width:100%;}.btn-success{background:var(--success);}.btn-success:hover{background:#047857;}.btn-danger{background:var(--danger);}.btn-danger:hover{background:#b91c1c;}.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}.btn-outline:hover{background:#eff6ff;}.btn-gmail{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;}.btn-gmail:hover{background:#f8fafc;border-color:#94a3b8;}.btn-sm{padding:6px 12px;font-size:0.85rem;}.role-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}.role-btn{padding:10px 8px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer;transition:0.15s;font-size:0.9rem;}.role-btn.active{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.portal-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.user-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1e40af;padding:6px 14px;border-radius:20px;font-weight:600;font-size:0.9rem;}.role-tag{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:10px;font-size:0.78rem;font-weight:700;}.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px;}.folder-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden;}.folder-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.12);}.folder-card.recommended{border-color:#2563eb;background:linear-gradient(to bottom right,#ffffff,#eff6ff);}.folder-icon{font-size:2.4rem;margin-bottom:8px;}.folder-title{font-size:1.2rem;font-weight:800;color:#1e3a8a;margin:0 0 6px;}.folder-desc{font-size:0.9rem;color:var(--muted);margin:0;line-height:1.5;}.tag-rec{position:absolute;top:12px;right:12px;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:12px;}.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:600;color:var(--muted);margin-bottom:16px;flex-wrap:wrap;}.breadcrumb span.link{color:var(--primary);cursor:pointer;text-decoration:underline;}.sub-tabs{display:flex;gap:10px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;flex-wrap:wrap;}.tab-btn{padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:1.5px solid transparent;background:#e2e8f0;color:#334155;transition:0.15s;font-size:0.92rem;}.tab-btn.active{background:var(--primary);color:#fff;}.chapter-box{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden;}.chapter-head{background:#f8fafc;padding:12px 16px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);}.lesson-list{padding:8px 16px;}.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px dashed #e2e8f0;gap:10px;flex-wrap:wrap;}.lesson-item:last-child{border-bottom:none;}.q-badge{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:700;}.lesson-questions-drawer{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin:6px 0 10px;}.q-item-row{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;}.lecture-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff;}.lecture-card,.lecture-card *{font-family:'Times New Roman',Times,serif;}.lecture-body{margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border-left:4px solid var(--primary);line-height:1.6;}.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem;}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center;}.matrix-table th{background:#1e3a8a;color:#fff;}.matrix-table td.left{text-align:left;font-weight:600;}.matrix-table input[type="number"]{width:56px;padding:4px;text-align:center;font-weight:700;}.pw-setup-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px;margin-bottom:14px;}.word-upload-box{background:#f8fafc;border:1.5px dashed #93c5fd;border-radius:10px;padding:16px;margin-top:12px;}.preview-q-item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:10px;}.preview-q-item img,.question-card img,.solution-box img,.q-item-row img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;display:block;}.math-eq-chip{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:1px 6px;border-radius:4px;font-weight:600;}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px;}.perm-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;}.perm-check{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;cursor:pointer;}.perm-check input{width:auto;transform:scale(1.15);}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px;}.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03);}.kpi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}.kpi-val{font-size:1.55rem;font-weight:800;color:#0f172a;line-height:1.1;}.kpi-lbl{font-size:0.85rem;color:var(--muted);margin-top:3px;font-weight:500;}.stat-nav{display:flex;gap:18px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;padding-bottom:2px;}.stat-nav-item{padding:8px 4px;font-weight:700;font-size:0.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:0.15s;}.stat-nav-item.active{color:var(--primary);border-bottom-color:var(--primary);}.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;}.filter-controls{display:flex;gap:10px;flex-wrap:wrap;flex:1;}.filter-controls select,.filter-controls input{max-width:220px;padding:8px 12px;font-size:0.9rem;}.data-table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;}.data-table th,.data-table td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;}.data-table th{background:#f8fafc;font-weight:700;color:#334155;border-top:1px solid var(--border);}.data-table tr:hover{background:#f8fafc;}.status-done{color:var(--success);font-weight:700;}.status-doing{color:var(--warning);font-weight:700;}.status-none{color:var(--danger);font-weight:700;}.legend-dots{display:flex;gap:14px;font-size:0.85rem;font-weight:600;justify-content:flex-end;margin-bottom:8px;}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}.bar-lbl{width:150px;font-weight:600;font-size:0.88rem;}.bar-track{flex:1;background:#e2e8f0;height:22px;border-radius:6px;overflow:hidden;}.bar-fill{height:100%;background:var(--primary);transition:0.4s;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:0.8rem;font-weight:700;}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:15px;}.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2);border:1px solid var(--border);}.exam-bar{position:sticky;top:0;z-index:100;background:#fff;padding:12px 20px;border-bottom:2px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05);}.timer{font-size:1.15rem;font-weight:bold;color:var(--danger);background:#fef2f2;padding:6px 14px;border-radius:8px;border:1px solid #fecaca;}.violate-badge{font-size:0.85rem;font-weight:600;color:var(--warning);background:#fffbeb;padding:5px 10px;border-radius:6px;border:1px solid #fde68a;}.section-header{background:#1e3a8a;color:white;padding:10px 16px;border-radius:8px;font-weight:700;margin:20px 0 12px;font-size:1.02rem;}.question-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;border-left:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,0.04);}.q-title{font-family:'Times New Roman',Times,serif;font-size:13pt;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.68;}.question-card,.option-label,.tf-table td,.solution-box{font-family:'Times New Roman',Times,serif;}.badge{display:inline-block;padding:2px 8px;font-size:0.78rem;border-radius:4px;background:#dbeafe;color:#1e40af;margin-right:6px;}.option-label{display:flex;align-items:center;padding:10px 14px;margin:8px 0;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:0.15s;font-size:13pt;line-height:1.68;}.option-label:hover{background:#f8fafc;border-color:#93c5fd;}.option-label input{width:auto;margin-right:12px;transform:scale(1.24);}.tf-table{width:100%;border-collapse:collapse;margin-top:10px;}.tf-table th,.tf-table td{border:1px solid #e5e7eb;padding:12px 14px;text-align:left;vertical-align:middle;}.tf-table th{background:#f8fafc;font-weight:700;text-align:center;font-size:12.2pt;font-family:'Times New Roman',Times,serif;}.tf-table td{font-size:13pt !important;line-height:1.7 !important;color:#0f172a;font-family:'Times New Roman',Times,serif !important;}.tf-table td > strong:first-child{margin-right:7px;display:inline-block;font-size:13pt !important;color:#0f172a;}.tf-table td.center{text-align:center;width:82px;}.tf-table input[type="radio"]{width:auto;transform:scale(1.28);cursor:pointer;}.mt-prime{font-family:'Times New Roman',Times,serif !important;font-style:normal !important;font-weight:700 !important;margin-left:0.16em !important;margin-right:0.05em !important;font-size:1.06em !important;display:inline-block !important;line-height:1 !important;vertical-align:0.04em !important;}.mt-var-f{padding-left:0.1em !important;padding-right:0.09em !important;display:inline-block !important;}.exam-mode-group{margin:10px 12px 12px;border-radius:11px;overflow:hidden;border:1.5px solid #cbd5e1;background:#fff;}.exam-mode-group.trial{border-color:#10b981;background:#f0fdf4;}.exam-mode-group.strict{border-color:#dc2626;background:#fef2f2;}.exam-mode-head{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.9rem;}.exam-mode-group.trial .exam-mode-head{background:#dcfce7;color:#065f46;border-bottom:1px solid #86efac;}.exam-mode-group.strict .exam-mode-head{background:#fee2e2;color:#991b1b;border-bottom:1px solid #fca5a5;}.strict-rules-notice{margin:10px 12px 2px;padding:10px 13px;border-radius:8px;background:#fff;border:1.2px dashed #ef4444;color:#7f1d1d;font-size:0.83rem;line-height:1.55;}.student-update-guide{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #60a5fa;color:#1e3a8a;font-size:0.86rem;margin-bottom:12px;}.short-input-wrap{margin-top:10px;max-width:280px;}.correct-opt{background:#ecfdf5 !important;border-color:var(--success) !important;font-weight:600;}.wrong-opt{background:#fef2f2 !important;border-color:var(--danger) !important;}.solution-box{margin-top:12px;padding:14px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6;font-size:0.95rem;line-height:1.55;}.score-banner{text-align:center;padding:24px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;border:2px solid #6ee7b7;margin-bottom:20px;}.score-big{font-size:2.5rem;font-weight:800;color:var(--success);margin:8px 0;}.pw-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 200px;min-width:180px;width:100%;font-size:16px;}@media (max-width:520px){.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 100%;min-width:100%;}.pw-input-row .pw-toggle-btn,.pw-input-row .pw-save-btn{flex:1 1 auto;justify-content:center;}}.pw-toggle-btn,.pw-save-btn{padding:9px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:0.15s;}.pw-toggle-btn:hover,.pw-save-btn:hover{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.pw-save-btn.saved{background:#ecfdf5;border-color:var(--success);color:var(--success);}.katex,.katex *{font-family:'Times New Roman',Times,serif !important;}.mt-eq{font-family:'Times New Roman',Times,serif !important;font-size:1.16em !important;color:#0f172a;display:inline;line-height:1.84;white-space:normal;text-indent:0 !important;padding-left:0.12em;padding-right:0.06em;}.mt-eq .mt-eq,.mt-eq .mathtype-expr,.mt-eq .mt-formula{font-size:1em !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.mt-eq-nowrap,.mt-atom{white-space:nowrap !important;}.mt-eq *,.mt-atom,.mt-vec,.mt-frac,.mt-sqrt,.mt-abs-vec,.mt-over,.mt-int-wrap,.mt-op-under,.mt-eval-wrap,.mt-dot,.mt-cases,.mt-angle-hat{text-indent:0 !important;}.mt-var{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-num,.mt-func,.mt-txt{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;}.mt-lcgreek{font-family:'Times New Roman','Be Vietnam Pro',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-sym,.mt-ucgreek{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 2px;}.mt-neg{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 1px 0 0;}.mt-dot{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:700 !important;vertical-align:0;margin:0 2px;display:inline-block;line-height:1;}.mt-sub{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-style:normal !important;font-weight:normal !important;vertical-align:-0.24em;line-height:0;}.mt-sup{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-weight:normal !important;vertical-align:0.48em;line-height:0;}.mt-sup .mt-sym,.mt-sub .mt-sym,.mt-sup .mt-neg,.mt-sub .mt-neg{margin:0 0.5px !important;}.mt-sup-frac{display:inline-flex !important;align-items:center !important;overflow:hidden !important;vertical-align:0.44em !important;position:static !important;top:0 !important;font-size:0.65em !important;line-height:1 !important;padding:1px 1px 2px !important;margin:0 1px !important;}.mt-sup-frac .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;top:0 !important;font-size:1em !important;line-height:1.04 !important;}.mt-sup-frac .mt-frac > span:first-child{padding:0 3px 1px !important;border-bottom:1.05px solid currentColor !important;}.mt-sup-frac .mt-frac > span:last-child{padding:1px 3px 0 !important;}.mt-theory-numbered{list-style:none !important;margin-left:-18px !important;}.mt-delim-wrap{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;white-space:nowrap !important;}.mt-delim-tall{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:1px 1px !important;white-space:nowrap !important;}.mt-delim-svg{display:block !important;width:0.42em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-delim-body{display:inline-flex !important;align-items:center !important;padding:1px 1px !important;}.mt-delim-pow{align-self:flex-start !important;font-size:0.74em !important;line-height:1 !important;margin-top:-0.18em !important;margin-left:1px !important;}.mt-delim-pow .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;font-size:0.84em !important;line-height:1.04 !important;top:0 !important;margin:0 1px !important;}.mt-vec + sup,.mt-vec + .mt-sup,.mt-abs-vec + sup,.mt-abs-vec + .mt-sup{vertical-align:0.74em !important;margin-left:1.5px !important;}.mt-vec + .mt-sup-frac,.mt-abs-vec + .mt-sup-frac{vertical-align:0.72em !important;top:0 !important;margin-left:1.5px !important;}.mt-frac{display:inline-grid !important;grid-template-rows:1fr 1fr !important;grid-template-columns:auto !important;align-items:start !important;justify-items:stretch !important;vertical-align:middle !important;position:relative !important;top:-0.05em !important;margin:2px 4px !important;font-family:'Times New Roman',Times,serif !important;font-size:0.96em !important;line-height:1.24 !important;}.mt-frac > span:first-child{display:block !important;align-self:end !important;justify-self:stretch !important;border-bottom:1.25px solid currentColor !important;padding:0 6px 2px !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac > span:last-child{display:block !important;align-self:start !important;justify-self:stretch !important;padding:2px 6px 0 !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac .mt-frac{font-size:0.86em !important;top:-0.03em !important;margin:1px 2px !important;}.mt-int-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;line-height:1.08;}.mt-int-sym{font-family:'Times New Roman',Times,serif !important;font-size:1.35em;font-style:normal !important;font-weight:normal !important;line-height:1.0;display:block;}.mt-int-top,.mt-int-bot{font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;text-align:center;display:block;white-space:nowrap;}.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;margin-left:2px;text-align:left;}.mt-eval-wrap{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px;}.mt-eval-bar{border-left:1.35px solid currentColor;display:inline-block;height:1.5em;margin-right:2px;}.ms-key-fm,.ms-key-fm .mt-eq,.ms-key-fm .mt-atom,.ms-key-fm .mt-var,.ms-key-fm .mt-num,.ms-key-fm .mt-func,.ms-key-fm .mt-sym,.ms-key-fm .mt-neg,.ms-key-fm .mt-lcgreek,.ms-key-fm .mt-ucgreek,.ms-key-fm .mt-vec,.ms-key-fm .mt-frac,.ms-key-fm .mt-sqrt,.ms-key-fm .mt-angle-hat{color:inherit !important;font-weight:700 !important;height:auto;overflow-wrap:normal;word-break:keep-all;}.ms-key-fm .mt-frac > span:first-child{border-bottom-color:currentColor !important;}.ms-key-fm .mt-sqrt-body{border-top-color:currentColor !important;}.mt-step-line{display:block;margin:4px 0 4px 10px;padding-left:9px;border-left:2.5px solid #93c5fd;}.mt-step-bullet{display:inline-block;margin-left:10px;margin-right:4px;font-weight:700;color:#1e3a8a;}.mt-quad-sep{display:inline-block;width:0.85em;}.mt-vec{position:relative !important;display:inline-block !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-weight:700 !important;font-style:normal !important;padding:0.38em 0.14em 0 0.08em !important;margin:0 2px !important;text-align:center !important;line-height:1.08 !important;vertical-align:baseline !important;white-space:nowrap !important;}.mt-vec::before{content:"" !important;position:absolute !important;top:0.14em !important;left:0.05em !important;right:3px !important;height:1.2px !important;background:currentColor !important;border:none !important;}.mt-vec::after{content:"" !important;position:absolute !important;top:calc(0.14em - 2px) !important;right:0 !important;width:0 !important;height:0 !important;border-top:2.6px solid transparent !important;border-bottom:2.6px solid transparent !important;border-left:4.8px solid currentColor !important;}.mt-abs-vec{position:relative !important;display:inline-flex !important;align-items:baseline !important;vertical-align:baseline !important;border:none !important;padding:0.16em 0.28em 0.06em 0.28em !important;margin:0 2px !important;line-height:1.1 !important;white-space:nowrap !important;}.mt-abs-vec::before,.mt-abs-vec::after{content:"" !important;position:absolute !important;top:-0.02em !important;bottom:-0.04em !important;width:1.3px !important;background:currentColor !important;}.mt-abs-vec::before{left:0.05em !important;}.mt-abs-vec::after{right:0.05em !important;}.mt-frac .mt-vec{font-size:0.94em !important;}.mt-frac .mt-abs-vec{padding:0.14em 0.22em 0.06em 0.22em !important;}.mt-angle-hat{position:relative !important;display:inline-block !important;vertical-align:baseline !important;padding:0.34em 0.08em 0 0.08em !important;line-height:1.08 !important;margin:0 2px !important;white-space:nowrap !important;}.mt-hat-svg{position:absolute !important;top:0.02em !important;left:0.04em !important;right:0.04em !important;width:calc(100% - 0.08em) !important;height:0.30em !important;display:block !important;pointer-events:none !important;overflow:visible !important;}.mt-angle-txt{display:inline !important;text-align:center !important;padding:0 !important;}.mt-cases{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 4px !important;gap:4px !important;line-height:1.45 !important;}.mt-cases-brace{display:block !important;width:0.65em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-cases-body{display:inline-flex !important;flex-direction:column !important;justify-content:center !important;text-align:left !important;gap:2px !important;}.mt-cases-row{display:block !important;white-space:nowrap !important;}.mt-op-under{display:inline-table !important;vertical-align:baseline !important;border-collapse:collapse !important;margin:0 3px !important;font-family:'Times New Roman',Times,serif !important;line-height:1.15 !important;}.mt-op-under > .mt-op-main{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.2 !important;}.mt-op-under > .mt-op-sub{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.15 !important;}.mt-sqrt{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 3px !important;white-space:nowrap !important;}.mt-sqrt-svg{display:block !important;width:0.62em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-sqrt-body{border-top:1.25px solid currentColor !important;padding:3px 5px 1px 3px !important;display:inline-flex !important;align-items:center !important;line-height:1.26 !important;}.mt-sqrt-inner{display:inline !important;line-height:1.26 !important;}.mt-root-deg{font-family:'Times New Roman',Times,serif !important;font-size:0.66em !important;align-self:flex-start !important;margin-top:0.04em !important;margin-right:-0.26em !important;line-height:1 !important;position:relative !important;z-index:1 !important;}.mt-over{border-top:1.25px solid currentColor !important;display:inline-block !important;vertical-align:baseline !important;line-height:1.02 !important;padding-top:1px !important;margin:0 1px !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:italic !important;font-weight:normal !important;}.mathtype-expr,.mt-formula{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;}.mathtype-var{font-style:italic;}.lecture-body{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}@media (max-width:640px){.container{padding:0 8px;margin:12px auto;}.card{padding:14px 12px;}.lecture-body{padding:10px 10px;font-size:15px !important;line-height:1.72 !important;}.mt-eq,.mathtype-expr,.mt-formula{font-size:1.16em !important;line-height:1.76 !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.q-title,.option-label,.tf-table td,.tf-table td > strong:first-child{font-size:16px !important;}}.ai-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}.auto-status-banner{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.auto-status-banner.stopped{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.ai-note-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;}.ai-note-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:0.84rem;font-weight:600;cursor:pointer;user-select:none;transition:0.15s;}.ai-note-chip:hover{border-color:var(--primary);background:#eff6ff;}.ai-note-chip input{width:auto;margin:0;accent-color:var(--primary);cursor:pointer;}.ai-note-chip.active{background:#eff6ff;border-color:var(--primary);color:#1e3a8a;}.ai-progress-panel{margin-top:14px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #93c5fd;}.ai-progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}.ai-progress-stage{font-size:0.9rem;font-weight:700;color:#1e3a8a;}.ai-progress-pct{font-size:1.05rem;font-weight:800;color:var(--primary);background:#dbeafe;padding:2px 10px;border-radius:14px;}.ai-progress-track{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;}.ai-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#059669);border-radius:999px;transition:width 0.35s ease;}.exam-workspace-shell{display:flex;flex-direction:column;gap:14px;}.exam-cat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;}.exam-cat-pill{padding:7px 14px;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:0.85rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:6px;}.exam-cat-pill:hover{border-color:var(--primary);background:#eff6ff;}.exam-cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(26,86,219,0.25);}.exam-cat-count{background:rgba(15,23,42,0.08);padding:1px 7px;border-radius:10px;font-size:0.76rem;}.exam-cat-pill.active .exam-cat-count{background:rgba(255,255,255,0.24);color:#fff;}.exam-section-card{border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04);}.exam-section-head{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.96rem;}.exam-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;padding:12px 14px;}.exam-tile{border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:0.15s;}.exam-tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,0.08);}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;}.sticky-builder-bar{position:sticky;bottom:8px;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(6px);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;}.lesson-compact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px dashed #e2e8f0;gap:8px;flex-wrap:wrap;}.lesson-compact-row:last-child{border-bottom:none;}.lesson-chips-wrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 260px;}.exam-lesson-group{border-top:1px dashed #bfdbfe;padding:10px 14px 4px;}.exam-lesson-group:first-child{border-top:none;}.exam-lesson-subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#f8fafc;border-left:3.5px solid #2563eb;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:0.87rem;font-weight:700;color:#1e3a8a;}.exam-sync-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:9px;font-size:0.82rem;font-weight:600;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;margin-bottom:12px;}.exam-sync-strip.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46;}.exam-sync-strip.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.exam-origin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:8px;font-size:0.7rem;font-weight:700;}.exam-origin-badge.cloud{background:#dcfce7;color:#166534;}.exam-origin-badge.local{background:#fee2e2;color:#991b1b;}.exam-sync-strip.danger{background:#fef2f2;border-color:#fca5a5;color:#991b1b;}@media (max-width:600px){.portal-topbar{padding:8px 12px;gap:8px;}#staff-topbar-actions{width:100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}#staff-topbar-actions .btn{width:100%;padding:8px 8px;font-size:0.82rem;min-height:38px;}.sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.tab-btn{width:100%;text-align:center;padding:9px 8px;font-size:0.86rem;min-height:40px;}.sticky-builder-bar{padding:8px 10px;gap:6px;}.sticky-builder-bar .btn{min-height:36px;font-size:0.82rem;}.exam-cat-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;}.exam-cat-pill{justify-content:space-between;align-items:center;padding:7px 9px;font-size:0.8rem;border-radius:10px;width:100%;line-height:1.2;text-align:left;}.exam-cat-pill > span:first-child{display:inline-flex;align-items:center;gap:4px;min-width:0;}.exam-section-head{padding:10px 12px;font-size:0.9rem;}.exam-cards-grid{grid-template-columns:1fr;padding:10px;gap:8px;}.exam-tile{padding:10px;}}.collapsible-head{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.collapsible-head:hover{filter:brightness(0.97);}.collapse-chevron{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:0.92rem;font-weight:800;color:var(--primary);flex-shrink:0;transition:transform 0.15s ease;}.matrix-ch-row{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.matrix-ch-row:hover{background:#e0ecff !important;}.collapse-toolbar{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;}.hidden{display:none !important;}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -906,7 +906,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261213e"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261213f"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
 (function(){
@@ -1894,7 +1894,7 @@ return out.trim();
 function formatMathTypeInlineTokens(exprHtml) {
 let skipDepth = 0;
 const htmlTagRe = /^(<\/?(?:span|sub|sup|svg|path|br|strong|em|b|i|div|table|tr|td|th|img)\b[^>]*>)$/i;
-const skipTagRe = /^<(span|sub|sup|svg)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-sup|mt-sup-frac|mt-root-deg|mt-func|mt-var|mt-num|mt-sym|mt-neg|mt-txt|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub|mt-int-sym|mt-eval-bar|mt-sqrt-svg|mt-hat-svg|mt-cases-brace|mt-delim-svg)\b[^"]*"[^>]*>/i;
+const skipTagRe = /^<(span|sub|sup|svg)\b[^>]*class="[^"]*\b(mt-vec|mt-sub|mt-sup|mt-sup-frac|mt-root-deg|mt-func|mt-var|mt-var-f|mt-prime|mt-num|mt-sym|mt-neg|mt-txt|mt-lcgreek|mt-ucgreek|mt-dot|mt-op-main|mt-op-sub|mt-int-sym|mt-eval-bar|mt-sqrt-svg|mt-hat-svg|mt-cases-brace|mt-delim-svg)\b[^"]*"[^>]*>/i;
 let prevVisibleChar = "";
 return exprHtml.split(/(<\/?(?:span|sub|sup|svg|path|br|strong|em|b|i|div|table|tr|td|th|img)\b[^>]*>)/gi).map(part => {
 if (!part) return part;
@@ -1915,14 +1915,19 @@ if (tr) prevVisibleChar = tr[tr.length - 1];
 return part;
 }
 return part.replace(
-/\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min|sup|inf|deg)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|([+−-])|([=≠≤≥≈≡⇒⇔→↔∈∉⊂⊃⊆⊇⊄⊅⊈⊉∪∩∅∀∃±∓×⊥∥∞‖<>])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
-function(match, fnName, lcGreek, ucGreek, dotOp, addSub, sym, latinVar, numLit, offset, fullStr) {
+/\b(sin|cos|tan|cot|arcsin|arccos|arctan|log|ln|lim|max|min|sup|inf|deg)\b|([αβγδεζηθικλμνξπρστυφχψω])|([ΔΣΩΠΦΨΛΓΘ])|([·•●∙])|('''|''|'|‴|″|′)|([+−-])|([=≠≤≥≈≡⇒⇔→↔∈∉⊂⊃⊆⊇⊄⊅⊈⊉∪∩∅∀∃±∓×⊥∥∞‖<>])|([A-Za-z])|(\d+(?:[\.,]\d+)?)/g,
+function(match, fnName, lcGreek, ucGreek, dotOp, primeTok, addSub, sym, latinVar, numLit, offset, fullStr) {
 const beforeSlice = fullStr.slice(0, offset).trim();
 const lastCh = beforeSlice ? beforeSlice[beforeSlice.length - 1] : prevVisibleChar;
 if (fnName) { prevVisibleChar = "X"; return `<span class="mt-func">${fnName}</span>`; }
 if (lcGreek) { prevVisibleChar = "X"; return `<span class="mt-lcgreek">${lcGreek}</span>`; }
 if (ucGreek) { prevVisibleChar = "X"; return `<span class="mt-ucgreek">${ucGreek}</span>`; }
 if (dotOp) { prevVisibleChar = "·"; return `<span class="mt-dot">·</span>`; }
+if (primeTok) {
+prevVisibleChar = "′";
+const pGlyph = (primeTok === "'''" || primeTok === "‴") ? "‴" : ((primeTok === "''" || primeTok === "″") ? "″" : "′");
+return `<span class="mt-prime">${pGlyph}</span>`;
+}
 if (addSub) {
 const isMinus = (addSub === "-" || addSub === "−");
 const glyph = isMinus ? "−" : "+";
@@ -1935,7 +1940,7 @@ prevVisibleChar = sym;
 const safeSym = sym === "<" ? "&lt;" : (sym === ">" ? "&gt;" : sym);
 return `<span class="mt-sym">${safeSym}</span>`;
 }
-if (latinVar) { prevVisibleChar = latinVar; return `<span class="mt-var">${latinVar}</span>`; }
+if (latinVar) { prevVisibleChar = latinVar; return latinVar === "f" ? `<span class="mt-var mt-var-f">f</span>` : `<span class="mt-var">${latinVar}</span>`; }
 if (numLit) { prevVisibleChar = "0"; return `<span class="mt-num">${numLit}</span>`; }
 return match;
 }
@@ -2249,7 +2254,7 @@ ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(canvas.width - 12, y); ctx.stroke
 });
 ctx.beginPath(); ctx.moveTo(107, 12); ctx.lineTo(107, 278); ctx.stroke();
 const hdrLabelY = (spec && spec.yLabel) || "f(x)";
-const hdrLabelYp = (spec && spec.ypLabel) || "f'(x)";
+const hdrLabelYp = String((spec && spec.ypLabel) || "f'(x)").replace(/f'/g, "f ′").replace(/y'/g, "y ′");
 drawRoundText(ctx, "x", 60, 46, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
 drawRoundText(ctx, hdrLabelYp, 60, 111, 20, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
 drawRoundText(ctx, hdrLabelY, 60, 210, 21, { italic: true, weight: "600", align: "center", baseline: "middle", halo: false });
@@ -2258,11 +2263,21 @@ const rawYp = (spec && Array.isArray(spec.yp)) ? spec.yp : [];
 const n = xList.length;
 const segSigns = [];
 const ptMarkers = [];
+const hasOuterMarkers = rawYp.length >= (2 * n - 1) && (String(rawYp[0] || "").trim() === "" || String(rawYp[0] || "").trim() === "||");
 for (let i = 0; i < n; i++) {
-const mTok = String(rawYp[2 * i + 1] ?? (i === 0 || i === n - 1 ? "" : "0")).trim();
+const xTok = String(xList[i] || "").trim();
+const isInf = /∞|infty/i.test(xTok);
+let mTok = "";
+if (!isInf && i > 0 && i < n - 1) {
+const rawIdx = hasOuterMarkers ? (2 * i) : (2 * i - 1);
+mTok = String(rawYp[rawIdx] ?? "0").trim();
+} else if (!isInf && hasOuterMarkers) {
+mTok = String(rawYp[2 * i] ?? "").trim();
+}
 ptMarkers.push(mTok);
 if (i < n - 1) {
-const sRaw = String(rawYp[2 * i] ?? "+").trim();
+const sIdx = hasOuterMarkers ? (2 * i + 1) : (2 * i);
+const sRaw = String(rawYp[sIdx] ?? "+").trim();
 const sNorm = sRaw.includes("+") ? "+" : (sRaw.includes("-") || sRaw === "−" ? "-" : "+");
 segSigns.push(sNorm);
 }
@@ -4014,7 +4029,16 @@ out += drawRealWorldIllustrationPng({ scene: "vehicle_motion" }, false, out);
 } else if (/du lịch|chuyến tour|đoàn khách|xe khách/i.test(out)) {
 out += drawRealWorldIllustrationPng({ scene: "travel_revenue" }, false, out);
 } else if (/đèn chùm|dây xích.*treo|lực căng.*dây/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "chandelier_force" }, false, out);
+const nC = /3\s*(?:sợi|dây)|ba\s*(?:sợi|dây)/i.test(out) ? 3 : 4;
+const mAng = out.match(/(\d+)\s*(?:°|\^\\?circ)/);
+const mMass = out.match(/(?:khối lượng|nặng|m\s*=)\s*(\d+(?:[.,]\d+)?)\s*kg/i);
+const mWt = out.match(/(?:trọng lượng|P\s*=)\s*(\d+(?:[.,]\d+)?)\s*N\b/i);
+out += _svgRw("chandelier_force", {
+cables: nC,
+...(mAng ? { angleLabel: `${mAng[1]}°` } : {}),
+...(mMass ? { massLabel: `m = ${mMass[1]} kg` } : {}),
+...(mWt ? { weightLabel: `P = ${mWt[1]} N` } : {})
+});
 } else if (/tấm bạt/i.test(out) && /Oxyz/i.test(out)) {
 out += drawRealWorldIllustrationPng({ scene: "tarp_triangle" }, false, out);
 } else if (/dệt vải|vải lụa|hộ sản xuất.*chi phí.*lợi nhuận|linh kiện/i.test(out)) {
@@ -4705,7 +4729,7 @@ s = s.replace(/\$([^$]+)\$/g, function(_, eq) {
 return renderMathSegment(eq);
 });
 s = s.replace(/\uE007/g, '<span class="mt-quad-sep"></span>');
-s = s.replace(/([A-Za-zÀ-ỹ0-9])(<span class="mt-eq(?:\s+[^"]*)?">)/g, "$1 $2");
+s = s.replace(/([A-Za-z0-9\u00C0-\u024F\u1E00-\u1EFF])(<span class="mt-eq(?:\s+[^"]*)?">)/g, "$1 $2");
 s = s.replace(/\\{1,2}textm\b/g, " m");
 s = s.replace(/"(<span class="mt-eq(?:\s+[^"]*)?">[\s\S]*?<\/span>)"/g, "$1");
 s = s.replace(/\\n/g, "<br>");
@@ -4790,8 +4814,10 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 1. CHUẨN HÓA 3 MỨC ĐỘ NHẬN THỨC (NB – TH/KẾT NỐI – VD) & RÀNG BUỘC TỪNG DẠNG CÂU HỎI:
    - Phân loại dựa trên BẢN CHẤT TƯ DUY (không mặc định câu dài là VD, không mặc định trắc nghiệm là NB, không tạo VD bằng cách đưa kiến thức ngoài chương trình hoặc lớp dưới):
      + [NB] Nhận biết (0–1 bước): Nhớ lại/nhận diện trực tiếp công thức, định nghĩa hoặc ĐỌC TRỰC TIẾP từ đồ thị/bảng biến thiên/bảng số liệu/hình vẽ. CẤM: tham số m, giải PT bậc ≥ 2, bài thực tế phải lập hàm, bẫy đổi dấu ẩn.
-     + [TH] Thông hiểu / Kết nối (ĐÚNG 2 bước): Thực hiện 2 bước biến đổi quen thuộc rồi kết luận (tính y' -> tìm cực trị/đơn điệu; tìm tiệm cận; tính tọa độ vectơ -> tính độ dài/góc; tính từ bảng ghép nhóm). CẤM: câu chỉ nhìn hình 1 bước (tụt xuống NB) hoặc bài tối ưu thực tế phải tự lập hàm từ đầu.
-     + [VD] Vận dụng (≥ 3 bước): Kết nối ≥ 2 đơn vị kiến thức hoặc MÔ HÌNH HÓA THỰC TIỄN (đặt ẩn & điều kiện -> lập hàm/hệ thức -> giải đạo hàm/hình học/xác suất -> đối chiếu thực tế). CẤM: câu thay số 1–2 bước như tính f'(x0) hay đọc trực tiếp.
+     + [TH] Thông hiểu / Kết nối (áp dụng công thức quen thuộc, 2 bước hoặc tính toán thuần túy theo quy trình có sẵn): Tính y' -> tìm cực trị/đơn điệu; tìm tiệm cận; tính tọa độ vectơ -> độ dài/góc/trọng tâm; tính trung bình, trung vị, tứ phân vị Q1/Q3, khoảng tứ phân vị, phương sai s², độ lệch chuẩn s từ bảng ghép nhóm đã cho; tính tích phân trực tiếp. QUY TẮC VÀNG: Mọi câu tính toán dễ dàng theo công thức có sẵn (dù phải bấm máy/tính nhiều phép cộng trừ) ĐỀU XẾP MỨC [TH], TUYỆT ĐỐI KHÔNG xếp vào mức [VD]!
+     + [VD] Vận dụng (TƯ DUY MÔ HÌNH HÓA HOẶC TỔNG HỢP LIÊN KIẾN THỨC): Bắt buộc phải tự chuyển bài toán thực tiễn thành hàm số/hệ trục/mô hình hình học (KHÔNG cho sẵn công thức mục tiêu), hoặc giải bài toán tối ưu GTLN–GTNN thực tế, hoặc kết hợp ≥ 2 đơn vị kiến thức không rập khuôn. CẤM: câu chỉ thay số/áp công thức thẳng (như tính f'(x0), tính s²/ΔQ đơn thuần, tính độ dài AB từ tọa độ có sẵn) đặt vào mức [VD].
+   - KHÓA CỨNG ĐÚNG CHƯƠNG & ĐÚNG BÀI HỌC (lessonId): Mọi câu hỏi PHẢI dùng đúng kiến thức và phương pháp của đúng Chương & Bài học được chọn trong Ma trận (ví dụ: câu thuộc Chương 1 Bài 5 dùng đạo hàm hàm đa thức/phân thức/căn thức đại số theo SGK KNTT 12, KHÔNG đưa đạo hàm lượng giác phức tạp hay bài toán của chương khác vào; câu thuộc Chương 2 Oxyz dùng vectơ/tọa độ Oxyz; câu thuộc Chương 3 dùng mẫu số liệu ghép nhóm).
+   - CHUẨN KÝ HIỆU MATHTYPE SGK DỄ NHÌN: Luôn có dấu cách giữa chữ tiếng Việt và công thức $...$ (ví dụ: "đạo hàm $f'(x) = x + 3$"); dùng ký hiệu đạo hàm $f'(x)$, $y'$ rõ ràng chuẩn SGK.
    - Phần I (mcq – 4 PA): 3 phương án nhiễu phải là lỗi sai thật của HS, cấu trúc & độ dài tương đương đáp án đúng, CHỈ 1 đáp án đúng duy nhất, không lộ đáp án.
    - Phần II (tf – Đúng/Sai 4 ý): Cả 4 ý a), b), c), d) khai thác chung 1 ngữ cảnh và leo thang chuẩn: a) [NB] -> b) [TH] -> c) [TH–VD] -> d) [VD ĐÚNG BÀI/CHƯƠNG ĐANG THI] (TUYỆT ĐỐI CẤM lấy kiến thức lớp dưới như tiếp tuyến lớp 11 làm ý d) Chương Hàm số Toán 12). Tỉ lệ Đúng/Sai linh hoạt (2Đ–2S, 3Đ–1S, 1Đ–3S).
    - Phần III (short – Trả lời ngắn): Ưu tiên bài toán thực tiễn đa dạng; đáp án là 1 SỐ DUY NHẤT tối đa 4 ký tự (tính cả dấu âm và dấu phẩy, vd: -2,5 hoặc 12,4). Nếu không nguyên BẮT BUỘC ghi rõ quy tắc làm tròn ("làm tròn đến hàng phần mười / hàng đơn vị").
@@ -4825,7 +4851,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
      + Trực thăng & khinh khí cầu chuyển động trong Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"two_objects_xyz","aLabel":"A(1; 2; 1)","bLabel":"B(21; 17; 11)","v1Label":"v₁","v2Label":"v₂"}]
      + Flycam/Drone bay thẳng Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"drone_xyz","A":[10,20,5],"B":[40,60,125],"timeText":"t = 13 s"}]
      + Flycam đi vào vùng phủ sóng mặt cầu (S): [DIAGRAM:{"diagramType":"realworld","scene":"drone_sphere"}]
-     + Đèn chùm / lực căng dây cáp: [DIAGRAM:{"diagramType":"realworld","scene":"chandelier_force"}]
+     + Đèn chùm chuẩn hình 3D (chỉ rõ 3 hoặc 4 dây cân xứng trên vành tròn, trục thẳng đứng SO & lực căng): [DIAGRAM:{"diagramType":"realworld","scene":"chandelier_force","cables":4,"angleLabel":"30°","weightLabel":"P = 200 N"}]
      + Tấm bạt tam giác Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"tarp_triangle","A":[1,2,3],"B":[3,0,1],"C":[2,4,2]}]
      + Đi dây cáp qua sông tối ưu chi phí: [DIAGRAM:{"diagramType":"realworld","scene":"river_cable"}]
      + Cầu vòm parabol / cổng chào: [DIAGRAM:{"diagramType":"realworld","scene":"parabolic_bridge","spanLabel":"12 m","heightLabel":"h"}]
@@ -5151,6 +5177,21 @@ function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
                 addReject(idx, `Đáp số Trả lời ngắn '${cleanAns}' dài hơn chuẩn phiếu tô (cần làm tròn gọn <= 4 ký tự)`);
             }
         }
+        // Tiêu chí 2b: Khớp 100% Chương & Bài học + chống nhầm câu tính toán dễ dàng thành VD
+        const qCh = String(q.chapterId || (q.lessonId && q.lessonId.split("_").slice(0, 2).join("_")) || "").toUpperCase();
+        const plainSolAud = String((q && q._rawSource && q._rawSource.solution) || (q && q.solution) || "").replace(/<[^>]+>/g, " ");
+        if (qCh === "T12_C2" && /đạo hàm|f'\(x\)|L'\(α\)|bảng biến thiên|tiệm cận/i.test(plainQ + " " + plainSolAud) && !/Oxyz|vectơ|tọa độ/i.test(plainQ)) {
+            addReject(idx, "Lạc chương: ô Ma trận thuộc Chương 2 (Vectơ & Oxyz) nhưng câu hỏi lại là bài toán đạo hàm/khảo sát");
+        }
+        if (qCh === "T12_C3" && !/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ|trung vị|trung bình)/i.test(plainQ)) {
+            addReject(idx, "Lạc chương: ô Ma trận thuộc Chương 3 (Mẫu số liệu ghép nhóm) nhưng câu hỏi không thuộc thống kê");
+        }
+        if (qCh === "T12_C1" && /\\frac\{\d+\}\{\\sin|\\frac\{\d+\}\{\\cos|tan\^3/i.test(plainSolAud)) {
+            addReject(idx, "Phương pháp giải dùng đạo hàm lượng giác phức tạp không sát bài ứng dụng đạo hàm đại số SGK KNTT Toán 12");
+        }
+        if (qLvl === "VD" && /(tính phương sai|tính độ lệch chuẩn|tính khoảng tứ phân vị|tìm tọa độ trung điểm|tính độ dài đoạn)/i.test(plainQ) && !/(lớn nhất|nhỏ nhất|tối ưu|tham số)/i.test(plainQ)) {
+            addReject(idx, "Sai mức độ nhận thức: câu chỉ tính toán theo công thức có sẵn phải xếp mức [TH], không xếp [VD]");
+        }
         // Tiêu chí 3: Kiểm định Đồ họa kép (câu có yếu tố hình phải có bản thô ở đề & bản tô màu ở lời giải)
         if (otapQuestionNeedsVisual(plainQ) && !/<svg\b|<img\b|<table\b/i.test(String(q.q || ""))) {
             missingVisuals++;
@@ -5250,7 +5291,7 @@ async function runGroup2IndependentAiAudit(questions, aiObj, tier1Report, apiKey
         const auditPrompt = `Bạn là NHÓM 2 (5 Chuyên gia Thẩm định Xuất bản độc lập: Chủ tịch Ma trận, Giám khảo YCCĐ KNTT, Giám khảo Chống trùng lặp <= 30%, Giám khảo Đồ họa Kép, Giám khảo Giải độc lập & Kiểm định Thực tế).
 Hãy thẩm định khắt khe đề Toán ${aiObj.grade} (${region.label}) do Nhóm 1 vừa nộp theo quy trình 4 kiểm định:
 1. GIẢI ĐỘC LẬP: Tự giải lại từng câu (kiểm tra ĐKXĐ, tương đương biến đổi, nghiệm ngoại lai, đáp án đúng duy nhất, phương án nhiễu không vô tình đúng).
-2. MỨC ĐỘ NHẬN THỨC: Kiểm tra NB (0–1 bước), TH (đúng 2 bước), VD (>= 3 bước); ý d) câu Đúng/Sai phải là VD đúng chương/bài (không dùng tiếp tuyến lớp 11 cho Toán 12); không ngoài chương trình KNTT 2018.
+2. KHỚP CHƯƠNG–BÀI & MỨC ĐỘ NHẬN THỨC: Câu hỏi PHẢI khớp 100% đúng Chương & Bài trong Ma trận (không dùng đạo hàm lượng giác cho bài ứng dụng đạo hàm đại số, không lạc chương); câu tính toán theo công thức có sẵn (kể cả tính dài như phương sai/độ lệch chuẩn/tọa độ cơ bản) là [TH], KHÔNG phải [VD]; ý d) câu Đúng/Sai là VD đúng chương/bài.
 3. KIỂM ĐỊNH 5 TẦNG BÀI TOÁN THỰC TẾ: Bối cảnh có thật, số liệu & đơn vị hợp lý, mô hình chặt chẽ, có quy tắc làm tròn rõ ràng (Trả lời ngắn <= 4 ký tự), không quanh quẩn chỉ dạng hộp/rào vườn.
 4. CHỐNG TRÙNG & NGÔN NGỮ: Không trùng ý tưởng/hình vẽ; tiếng Việt chuẩn mực, 1 cách hiểu duy nhất.
 DANH SÁCH CÂU HỎI NHÓM 1 NỘP:
@@ -5417,7 +5458,8 @@ let uploadedAiSpecText = "";
 let uploadedAiSpecFileName = "";
 function openAiExamGeneratorView() {
 if (!hasStaffCapability('createMatrix')) return;
-hideAllPortalViews();
+otapPushNavSnapshot();
+        hideAllPortalViews();
 document.getElementById('view-ai-exam-generator').classList.remove('hidden');
 document.getElementById('ai-exam-preview-box').classList.add('hidden');
 document.getElementById('ai-clone-result-box').classList.add('hidden');
@@ -6396,12 +6438,15 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
             for (let exIdx = 0; exIdx < examCount; exIdx++) {
                 const startPct = Math.round((exIdx / examCount) * 90) + 4;
                 const endPct = Math.round(((exIdx + 1) / examCount) * 90);
-                const codeSuffix = examCount > 1 ? ` – Mã đề ${101 + exIdx}` : "";
                 const inferredCat = /giữa kì|cuối kì|tốt nghiệp|thường xuyên/i.test(baseAiObj.title || "") ? "test" : "practice";
+                const seqStartNo = getNextSequentialExamNumber(baseAiObj.grade, getTestExamSubCategory(baseAiObj), Boolean(baseAiObj.strictMode));
+                const seqCode = formatExamSeqNum(seqStartNo + exIdx);
+                const codeSuffix = ` – Đề ${seqCode}`;
                 const aiObj = {
                     ...baseAiObj,
                     examCategory: inferredCat,
-                    id: `${baseAiObj.id}${examCount > 1 ? `_M${101 + exIdx}` : ""}`,
+                    seqNumber: seqStartNo + exIdx,
+                    id: `${baseAiObj.id}_D${seqCode}_${exIdx}`,
                     title: `${baseAiObj.title}${codeSuffix}`
                 };
                 const previousTopicsSummary = generatedBatch.length > 0
@@ -6760,7 +6805,7 @@ Câu Nhóm 1 viết lại theo yêu cầu Nhóm 2: <b>${first.councilReport.repa
 </div>
 ${qs.map((q, idx) => {
 const stList = Array.isArray(q.statements) && q.statements.length > 0
-? `<div style="font-size:0.88rem; color:#334155; margin-top:6px;">${q.statements.map((st, si) => `<div style="margin-top:3px;"><b>${["a)","b)","c)","d)"][si] || (si+1+")")}</b> ${st.text || ""}</div>`).join("")}</div>`
+? `<div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.68; color:#0f172a; margin-top:8px;">${q.statements.map((st, si) => `<div style="margin-top:5px;"><b>${["a)","b)","c)","d)"][si] || (si+1+")")}</b> ${st.text || ""}</div>`).join("")}</div>`
 : (q.type === 'tf' ? `<div style="font-size:0.84rem; color:#b45309; margin-top:6px;">⚠️ Câu Đúng/Sai chưa có đủ 4 mệnh đề a, b, c, d.</div>` : "");
 const keySummary = q.type === 'tf' && Array.isArray(q.statements)
 ? q.statements.map((st, si) => `${"abcd"[si]}: ${st.correct ? "Đúng" : "Sai"}`).join(" | ")
@@ -6774,8 +6819,8 @@ return `
                                 <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx})">🔄 Đổi câu khác</button>
                             </div>
                         </div>
-                        <div>${q.q || ""}</div>
-                        ${Array.isArray(q.options) && q.options.length > 0 ? `<div style="font-size:0.88rem; color:#334155; margin-top:6px;">${q.options.map((o, oi) => `<div><b>${["A","B","C","D"][oi] || oi}.</b> ${o}</div>`).join("")}</div>` : ""}
+                        <div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.68; color:#0f172a;">${q.q || ""}</div>
+                        ${Array.isArray(q.options) && q.options.length > 0 ? `<div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.65; color:#0f172a; margin-top:6px;">${q.options.map((o, oi) => `<div style="margin-top:4px;"><b>${["A","B","C","D"][oi] || oi}.</b> ${o}</div>`).join("")}</div>` : ""}
                         ${stList}
                         <div class="ai-rev-key-box" style="margin-top:8px; padding:8px 10px; background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px; font-size:0.85rem;">
                             <div style="font-weight:700; color:#059669;">✔ ${keySummary}</div>
@@ -7259,12 +7304,18 @@ ${existingStems}
         if (isVisualDirectRead && !hasDerivativeInSol && mathStepSignals <= 1) {
             return "NB";
         }
-        // 5. Bài thuần túy có đạo hàm + giải phương trình + đối chiếu (>= 3 tín hiệu bước toán) => VD; 1-2 tín hiệu => TH
-        if (mathStepSignals >= 4 || (hasDerivativeInSol && hasOptOrSolveInSol && mathStepSignals >= 3 && origLvl === "VD")) {
+        // 4b. Câu tính toán thuần túy theo công thức có sẵn (phương sai, độ lệch chuẩn, tứ phân vị, tọa độ/độ dài/tích vô hướng/góc cơ bản...) => LUÔN LÀ [TH], không đẩy lên [VD] chỉ vì tính dài!
+        const isMechanicalFormulaCalc = /(tính phương sai|tính độ lệch chuẩn|tính khoảng tứ phân vị|tìm tứ phân vị|tính trung vị|tính số trung bình|tính tích vô hướng|tính độ dài đoạn thẳng|tính góc giữa hai vectơ|tìm tọa độ trọng tâm|tìm tọa độ trung điểm)/i.test(plainQ)
+            && !/(lớn nhất|nhỏ nhất|tối ưu|tối đa|tối thiểu|tham số|chứng minh|so sánh.*ổn định.*quyết định)/i.test(plainQ);
+        if (isMechanicalFormulaCalc) {
+            return "TH";
+        }
+        // 5. Bài thuần túy có đạo hàm + giải phương trình + đối chiếu thực sự tổng hợp => VD; tính toán quen thuộc => TH
+        if (hasDerivativeInSol && hasOptOrSolveInSol && /(lớn nhất|nhỏ nhất|tối đa|tối thiểu|tham số|cực trị.*thỏa)/i.test(plainQ) && mathStepSignals >= 3) {
             return "VD";
         }
         if (hasDerivativeInSol || mathStepSignals >= 2) {
-            return (origLvl === "VD" && mathStepSignals >= 3) ? "VD" : "TH";
+            return (origLvl === "VD" && hasParameter && mathStepSignals >= 3) ? "VD" : "TH";
         }
         return (origLvl === "NB" || origLvl === "TH" || origLvl === "VD") ? origLvl : "NB";
     }
@@ -7639,9 +7690,10 @@ ${blueprintJson}`;
         if (cloneBtn) cloneBtn.disabled = true;
         updateAiCloneProgressUI(4, `⏳ Đang phân tích đề gốc (${sourceBlueprint.length} câu) & khóa cấu trúc chủ đề 1-1...`, apiKey ? "Chế độ AI Đẳng cấu: Gemini sẽ biến đổi câu hỏi & số liệu đẹp cho từng mã đề." : "Chế độ Toán học Cục bộ (chưa nhập API Key): Biến đổi đẳng cấu chính xác & giữ đúng chủ đề.");
         try {
+            const baseCloneSeq = getNextSequentialExamNumber(sourceExam.grade, getTestExamSubCategory(sourceExam), Boolean(sourceExam.strictMode));
             for (let i = 1; i <= cloneCount; i++) {
-                const codeSuffix = String(100 + i);
-                const examId = `${sourceExam.id}_MA_${codeSuffix}_${Date.now().toString().slice(-3)}`;
+                const codeSuffix = formatExamSeqNum(baseCloneSeq + i - 1);
+                const examId = `${sourceExam.id}_DE_${codeSuffix}_${Date.now().toString().slice(-3)}`;
                 const basePct = 5 + Math.round(((i - 1) / cloneCount) * 88);
                 let finalCodeQuestions = [];
                 if (apiKey) {
@@ -7774,7 +7826,7 @@ ${blueprintJson}`;
                 const clonedExam = {
                     ...sourceExam,
                     id: examId,
-                    title: `${sourceExam.title} – Mã đề ${codeSuffix}`,
+                    title: `${String(sourceExam.title || '').replace(/\s*[–-]\s*(?:Mã đề|Đề)\s*\d+$/i, '').trim()} – Đề ${codeSuffix}`,
                     matrix: (sourceExam.matrix || []).map(rule => ({ ...rule }))
                 };
                 localCreated.push(clonedExam);
@@ -8105,6 +8157,48 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
         document.getElementById('portal-screen').classList.add('hidden');
         document.getElementById('login-screen').classList.remove('hidden');
     }
+    window._otapNavStack = window._otapNavStack || [];
+    window._otapCurrentSubTab = window._otapCurrentSubTab || 'lectures';
+    function otapCaptureCurrentPortalSnapshot() {
+        const ids = ['view-root-folders', 'view-grade-detail', 'view-matrix-builder', 'view-ai-exam-generator', 'view-stats-dashboard', 'view-admin-panel'];
+        let activeView = 'view-root-folders';
+        for (const id of ids) {
+            const el = document.getElementById(id);
+            if (el && !el.classList.contains('hidden')) {
+                activeView = id;
+                break;
+            }
+        }
+        return {
+            view: activeView,
+            grade: selectedFolderGrade || '10',
+            subTab: window._otapCurrentSubTab || 'lectures',
+            examFilter: window._activeExamCategoryFilter || 'ALL'
+        };
+    }
+    function otapPushNavSnapshot() {
+        const snap = otapCaptureCurrentPortalSnapshot();
+        const top = window._otapNavStack[window._otapNavStack.length - 1];
+        if (!top || top.view !== snap.view || top.grade !== snap.grade || top.subTab !== snap.subTab) {
+            window._otapNavStack.push(snap);
+            if (window._otapNavStack.length > 20) window._otapNavStack.shift();
+        }
+    }
+    function otapRestorePortalSnapshot(snap) {
+        if (!snap || !snap.view || snap.view === 'view-root-folders') {
+            showRootFolders();
+            return;
+        }
+        if (snap.view === 'view-grade-detail') {
+            window._activeExamCategoryFilter = snap.examFilter || 'ALL';
+            openGradeFolder(snap.grade || selectedFolderGrade || '10', snap.subTab || 'exams', true);
+            return;
+        }
+        hideAllPortalViews();
+        const el = document.getElementById(snap.view);
+        if (el) el.classList.remove('hidden');
+        else showRootFolders();
+    }
     function goBackPreviousFolder() {
         const examScreen = document.getElementById('exam-screen');
         const resScreen = document.getElementById('result-screen');
@@ -8114,20 +8208,32 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
             isSubmitted = true;
             examScreen.classList.add('hidden');
             document.getElementById('portal-screen').classList.remove('hidden');
-            openGradeFolder(selectedFolderGrade || "10");
+            const prevSnap = window._otapNavStack.pop() || { view: 'view-grade-detail', grade: selectedFolderGrade || '12', subTab: window._otapCurrentSubTab || 'exams', examFilter: window._activeExamCategoryFilter || 'ALL' };
+            otapRestorePortalSnapshot(prevSnap);
+            window.scrollTo(0, 0);
             return;
         }
         if (resScreen && !resScreen.classList.contains('hidden')) {
             resScreen.classList.add('hidden');
             document.getElementById('portal-screen').classList.remove('hidden');
-            openGradeFolder(selectedFolderGrade || "10");
+            const prevSnap = window._otapNavStack.pop() || { view: 'view-grade-detail', grade: selectedFolderGrade || '12', subTab: window._otapCurrentSubTab || 'exams', examFilter: window._activeExamCategoryFilter || 'ALL' };
+            otapRestorePortalSnapshot(prevSnap);
+            window.scrollTo(0, 0);
             return;
         }
         if (gradeView && !gradeView.classList.contains('hidden')) {
+            window._otapNavStack = [];
             showRootFolders();
+            window.scrollTo(0, 0);
             return;
         }
-        showRootFolders();
+        const prevSnap = window._otapNavStack.pop();
+        if (prevSnap) {
+            otapRestorePortalSnapshot(prevSnap);
+        } else {
+            showRootFolders();
+        }
+        window.scrollTo(0, 0);
     }
     function hideAllPortalViews() {
         ['view-root-folders', 'view-grade-detail', 'view-matrix-builder', 'view-ai-exam-generator', 'view-stats-dashboard', 'view-admin-panel'].forEach(id => {
@@ -8156,13 +8262,14 @@ ${isStudent ? '• Bài giảng & Đề ôn luyện' : '• Bài giảng, Ngân 
 `;
         }).join('');
     }
-    function openGradeFolder(grade) {
+    function openGradeFolder(grade, targetTab, skipPush) {
+        if (!skipPush) otapPushNavSnapshot();
         selectedFolderGrade = grade;
         hideAllPortalViews();
         document.getElementById('view-grade-detail').classList.remove('hidden');
         document.getElementById('bc-grade-name').innerText = "📁 " + CURRICULUM_TREE[grade].name;
         applyRolePermissions();
-        switchSubTab('lectures');
+        switchSubTab(targetTab || 'lectures');
         try { loadQuestionBankForGrade(grade, false); } catch (e) {}
         try { pullExamsFromGoogleSheets(false); } catch (e) {}
     }
@@ -8173,6 +8280,7 @@ ${isStudent ? '• Bài giảng & Đề ôn luyện' : '• Bài giảng, Ngân 
         if (tabName === 'bank' && !hasStaffCapability('uploadWord') && !hasStaffCapability('viewBank')) {
             tabName = 'lectures';
         }
+        window._otapCurrentSubTab = tabName;
         ['lectures', 'practice', 'bank', 'exams'].forEach(t => {
             document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
             document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
@@ -8187,6 +8295,7 @@ ${isStudent ? '• Bài giảng & Đề ôn luyện' : '• Bài giảng, Ngân 
     // =========================================================================
     function openAdminManagementView() {
         if (currentUser.role !== "admin") return;
+        otapPushNavSnapshot();
         hideAllPortalViews();
         document.getElementById('view-admin-panel').classList.remove('hidden');
         document.getElementById('perm-upload-word').checked = Boolean(teacherPermissions.uploadWord);
@@ -9063,7 +9172,7 @@ ${ch.lessons.map(ls => {
 const lsQs = gradeQs.filter(q => q.lessonId === ls.id);
 const lsExams = getLessonAssociatedExams(selectedFolderGrade, ch.id, ls.id);
 const codeBadgesHtml = lsExams.map((ex, idx) => {
-const codeNo = idx + 1;
+const codeNo = formatExamSeqNum(idx + 1);
 const pal = EXAM_COLOR_PALETTE[idx % EXAM_COLOR_PALETTE.length];
 const shortTitle = getCompactExamName(ex.title, idx);
 return `
@@ -11464,33 +11573,72 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
         const unsyncedLocalExams = testExams.filter(ex => !isExamCloudPublished(ex));
         const renderExamTile = (ex, idx, sec) => {
             const hasPw = ex.password && ex.password.trim() !== "";
+            const isStrict = Boolean(ex.strictMode);
             const disp = getCleanExamCardDisplay(ex, idx, sec.key);
             const onCloud = isExamCloudPublished(ex);
+            const cardBorder = isStrict ? "#ef4444" : "#10b981";
+            const titleCol = isStrict ? "#991b1b" : "#065f46";
+            const btnBg = isStrict ? "#dc2626" : "#059669";
+            const btnTxt = hasPw
+                ? (isStrict ? "🔑 NHẬP MÃ & THI NGHIÊM TÚC" : "🔑 NHẬP MÃ & THI THỬ")
+                : (isStrict ? "🔒 VÀO THI NGHIÊM TÚC ➔" : "📝 LÀM BÀI THI THỬ ➔");
             return `
-<div class="exam-tile" style="background:${sec.bg}; border:1.5px solid ${sec.border};">
+<div class="exam-tile" style="background:#ffffff; border:1.6px solid ${cardBorder}; border-left:4.5px solid ${cardBorder};">
 <div>
 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-<strong style="font-size:0.93rem; color:${sec.text}; line-height:1.3;">${sec.icon} ${disp.title}</strong>
-<span style="background:#fff; color:${sec.text}; border:1px solid ${sec.border}; border-radius:10px; padding:1px 8px; font-size:0.74rem; font-weight:800; white-space:nowrap; flex-shrink:0;">${disp.badge}</span>
+<strong style="font-size:0.93rem; color:${titleCol}; line-height:1.3;">${isStrict ? '🔒' : '📝'} ${disp.title}</strong>
+<span style="background:${isStrict ? '#fee2e2' : '#dcfce7'}; color:${titleCol}; border:1px solid ${cardBorder}; border-radius:10px; padding:2px 9px; font-size:0.76rem; font-weight:800; white-space:nowrap; flex-shrink:0;">${disp.badge}</span>
 </div>
 ${disp.subtitle ? `<div style="font-size:0.8rem; color:#1e3a8a; font-weight:600; margin-top:3px; line-height:1.3;">📄 ${disp.subtitle}</div>` : ''}
 <div style="font-size:0.79rem; color:#475569; margin-top:5px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-<span>⏱ ${ex.durationMinutes}p</span>
-${hasPw ? '<span style="color:#b45309; font-weight:700;">🔑 Mật khẩu</span>' : '<span style="color:#0284c7;">🔓 Tự do</span>'}
-${ex.strictMode ? '<span style="color:var(--danger); font-weight:700;">🔒 Nghiêm túc</span>' : '<span style="color:var(--success); font-weight:600;">📋 Thi thử</span>'}
+<span>⏱ ${ex.durationMinutes} phút</span>
+${hasPw ? '<span style="color:#b45309; font-weight:700;">🔑 Có mật khẩu</span>' : '<span style="color:#0284c7;">🔓 Mở tự do</span>'}
+${isStrict ? '<span style="color:#dc2626; font-weight:700;">• Làm 1 lần, cấm chuyển tab</span>' : '<span style="color:#059669; font-weight:600;">• Làm nhiều lần</span>'}
 ${canStaffEdit ? (onCloud
 ? '<span class="exam-origin-badge cloud" title="Đề này đã có trên máy chủ, điện thoại học sinh thấy được">☁️ ĐT thấy</span>'
 : '<span class="exam-origin-badge local" title="Đề mới chỉ lưu trên máy tính này, điện thoại học sinh CHƯA thấy">⚠️ Chỉ ở máy này</span>') : ''}
 </div>
 </div>
 <div class="exam-tile-actions">
-<button type="button" class="btn btn-sm" style="background:${sec.border}; flex:1;" onclick="launchMatrixExamById('${ex.id}')">${hasPw ? '🔑 NHẬP MÃ & THI' : 'LÀM BÀI ➔'}</button>
+<button type="button" class="btn btn-sm" style="background:${btnBg}; flex:1;" onclick="launchMatrixExamById('${ex.id}')">${btnTxt}</button>
 ${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm" title="Tải file Word (.docx) Đề & Lời giải chi tiết (công thức LaTeX)" onclick="downloadExamToWordDocx('${ex.id}')">📥 Tải Word</button>` : ''}
 ${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${ex.id}')">✏️ Sửa đề</button>` : ''}
 ${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${ex.id}')">🗑️ Xóa</button>` : ''}
 </div>
 </div>
 `;
+        };
+        const renderDualModeExamGroups = (list, sec) => {
+            const trialList = list.filter(e => !e.strictMode);
+            const strictList = list.filter(e => Boolean(e.strictMode));
+            let out = "";
+            if (trialList.length > 0) {
+                out += `
+<div class="exam-mode-group trial">
+<div class="exam-mode-head">
+<span>🟢 MỤC 1: ĐỀ THI THỬ / ÔN LUYỆN TỰ DO (${trialList.length} đề)</span>
+<span style="font-size:0.78rem; font-weight:600;">Được làm nhiều lần • Xem lời giải chi tiết ngay sau khi nộp</span>
+</div>
+<div class="exam-cards-grid">${trialList.map((ex, idx) => renderExamTile(ex, idx, sec)).join('')}</div>
+</div>`;
+            }
+            if (strictList.length > 0) {
+                out += `
+<div class="exam-mode-group strict">
+<div class="exam-mode-head">
+<span>🔴 MỤC 2: ĐỀ KIỂM TRA NGHIÊM TÚC – TÍNH ĐIỂM (${strictList.length} đề)</span>
+<span style="font-size:0.78rem; font-weight:700;">Chỉ làm 1 lần • Chống gian lận chuyển tab</span>
+</div>
+<div class="strict-rules-notice">
+<b>📌 QUY ĐỊNH BẮT BUỘC ĐỐI VỚI ĐỀ KIỂM TRA NGHIÊM TÚC:</b><br>
+1. Mỗi học sinh chỉ được nộp bài <b>duy nhất 01 lần</b> (sau khi nộp hệ thống sẽ khóa đề và ghi điểm vào bảng điểm lớp).<br>
+2. <b>Không chuyển tab / không thoát khỏi màn hình thi</b> quá <b>02 lần</b>; nếu vi phạm hệ thống sẽ tự động thu bài.<br>
+3. Chuẩn bị giấy nháp, máy tính cầm tay và kiểm tra mạng ổn định trước khi bấm <b>VÀO THI NGHIÊM TÚC</b>. Hết giờ hệ thống tự động nộp bài.
+</div>
+<div class="exam-cards-grid">${strictList.map((ex, idx) => renderExamTile(ex, idx, sec)).join('')}</div>
+</div>`;
+            }
+            return out;
         };
         const pillsHtml = [
             `<button type="button" class="exam-cat-pill ${activeFilter === 'ALL' ? 'active' : ''}" onclick="setExamCategoryFilter('ALL')"><span>📚 Tất cả</span> <span class="exam-cat-count">${testExams.length}</span></button>`,
@@ -11515,11 +11663,19 @@ ${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xó
 </div>
 </div>
 `;
+        } else if (!canStaffEdit) {
+            const stExtra = (syncSt.status === 'syncing') ? `<b>${syncSt.text}</b>` : `📢 <b>Hướng dẫn học sinh:</b> Nếu em chưa thấy đề kiểm tra mới nhất thầy/cô vừa phát hành, hãy bấm nút <b>🔄 Cập nhật đề mới</b> bên phải để tải ngay bộ đề mới nhất!`;
+            syncBannerHtml = `
+<div class="student-update-guide">
+<span>${stExtra}</span>
+<button type="button" class="btn btn-sm" style="background:#1d4ed8; white-space:nowrap;" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Cập nhật đề mới</button>
+</div>
+`;
         } else if (syncSt.text) {
             syncBannerHtml = `
 <div class="exam-sync-strip ${syncSt.status === 'ok' ? 'ok' : (syncSt.status === 'warn' ? 'warn' : '')}">
 <span>${syncSt.text}</span>
-${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openSyncCenterModal()">⚙️ Trung tâm đồng bộ</button>` : ''}
+<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openSyncCenterModal()">⚙️ Trung tâm đồng bộ</button>
 </div>
 `;
         }
@@ -11533,7 +11689,7 @@ ${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" style="pa
 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-exams', '.exam-sec-body, .exam-ls-body', true)">📂 Mở tất cả</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-exams', '.exam-sec-body, .exam-ls-body', false)">🔼 Thu gọn tất cả</button>
-${canStaffEdit ? `<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="openSyncCenterModal()">🚀 Phát hành cho ĐT</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Tải đề mới nhất</button>`}
+${canStaffEdit ? `<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="openSyncCenterModal()">🚀 Phát hành cho ĐT</button>` : `<button type="button" class="btn btn-sm" style="background:#2563eb;" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Cập nhật đề mới</button>`}
 ${canStaffEdit && testExams.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteAllExamsInGradeByAdmin()">🗑️ Xóa tất cả</button>` : ''}
 </div>
 </div>
@@ -11571,14 +11727,14 @@ ${syncBannerHtml}
 </span>
 <span class="q-badge" style="white-space:nowrap;">${grp.exams.length} đề</span>
 </div>
-<div id="${gBodyId}" class="exam-cards-grid exam-ls-body ${autoOpenGrp ? '' : 'hidden'}" style="padding:0 0 10px;">
-${grp.exams.map((ex, idx) => renderExamTile(ex, idx, sec)).join('')}
+<div id="${gBodyId}" class="exam-ls-body ${autoOpenGrp ? '' : 'hidden'}" style="padding:0 0 10px;">
+${renderDualModeExamGroups(grp.exams, sec)}
 </div>
 </div>
 `;
                 }).join('');
             } else {
-                bodyHtml = `<div class="exam-cards-grid">${secExams.map((ex, idx) => renderExamTile(ex, idx, sec)).join('')}</div>`;
+                bodyHtml = renderDualModeExamGroups(secExams, sec);
             }
             html += `
 <div class="exam-section-card" style="border-color:${sec.border};">
@@ -11603,6 +11759,7 @@ ${bodyHtml}
     }
     function openStatsDashboard() {
         if (!hasStaffCapability('viewStats')) return;
+        otapPushNavSnapshot();
         hideAllPortalViews();
         document.getElementById('view-stats-dashboard').classList.remove('hidden');
         const examSel = document.getElementById('stat-exam-filter');
@@ -11941,6 +12098,17 @@ return `
                 return;
             }
         }
+        if (ex.strictMode && !isStaffRole) {
+            const okRule = confirm(
+                `🔒 XÁC NHẬN QUY ĐỊNH THI NGHIÊM TÚC\n\n` +
+                `• Đề thi: ${ex.title} (${ex.durationMinutes} phút)\n` +
+                `• Chỉ được làm DUY NHẤT 01 LẦN (nộp xong hệ thống sẽ khóa).\n` +
+                `• KHÔNG chuyển tab hoặc thoát khỏi màn hình quá ${ex.maxTabSwitches || 2} lần (vi phạm tự động nộp bài).\n` +
+                `• Hết giờ hệ thống tự động thu bài và gửi điểm cho giáo viên.\n\n` +
+                `Em đã sẵn sàng bắt đầu tính giờ ngay bây giờ chưa?`
+            );
+            if (!okRule) return;
+        }
         if (ex.password && ex.password.trim() !== "") {
             pendingPasswordExam = ex;
             document.getElementById('pw-exam-title').innerText = ex.title;
@@ -11982,6 +12150,7 @@ return `
     }
     function openTeacherMatrixModal() {
         if (!hasStaffCapability('createMatrix')) return;
+        otapPushNavSnapshot();
         hideAllPortalViews();
         document.getElementById('view-matrix-builder').classList.remove('hidden');
         document.getElementById('mb-export-box').classList.add('hidden');
@@ -12312,6 +12481,21 @@ return `
         if (clean.length > 36) return clean.slice(0, 34).trim() + "…";
         return clean || `Đề ${fallbackIdx + 1}`;
     }
+    function formatExamSeqNum(n) {
+        const num = Math.max(1, parseInt(n, 10) || 1);
+        return num < 10 ? "0" + num : String(num);
+    }
+    function getNextSequentialExamNumber(grade, subCatKey, isStrictMode) {
+        const g = String(grade || "12");
+        const delSet = typeof getDeletedExamIdsSet === "function" ? getDeletedExamIdsSet() : new Set();
+        const sameGroup = getAllExamsList().filter(e =>
+            e && !delSet.has(e.id) &&
+            String(e.grade) === g &&
+            getTestExamSubCategory(e) === subCatKey &&
+            Boolean(e.strictMode) === Boolean(isStrictMode)
+        );
+        return sameGroup.length + 1;
+    }
     function getCleanExamCardDisplay(ex, idx, subCatKey) {
         const raw = String(ex?.title || "")
             .replace(/<[^>]+>/g, " ")
@@ -12319,8 +12503,7 @@ return `
             .replace(/Phản biện 2 vòng/gi, "")
             .replace(/\s+/g, " ")
             .trim();
-        const codeMatch = raw.match(/(?:Mã đề|Đề)\s*(\d{2,4})/i);
-        const badgeLabel = codeMatch ? `Đề ${codeMatch[1]}` : `Mã ${idx + 1}`;
+        const badgeLabel = `Đề ${formatExamSeqNum(idx + 1)}`;
         if (subCatKey === "thuong_xuyen") {
             const lsMeta = resolveExamLessonMeta(ex);
             const headName = lsMeta.shortCode && lsMeta.shortCode !== "KTTX"
@@ -12557,6 +12740,7 @@ return `
         beginExamSession(exObj, readyQuestions);
     }
     function beginExamSession(meta, rawQuestions) {
+        otapPushNavSnapshot();
         activeExamMeta = meta;
         timeLeft = meta.durationMinutes * 60;
         tabSwitchCount = 0;
@@ -12830,9 +13014,7 @@ ${bodyHTML}
         }
     }
     function backToPortalAfterExam() {
-        document.getElementById('result-screen').classList.add('hidden');
-        document.getElementById('portal-screen').classList.remove('hidden');
-        window.scrollTo(0, 0);
+        goBackPreviousFolder();
     }
     // =========================================================================
     // HỆ THỐNG NẠP BÀI GIẢNG ĐỘNG CHO TOÀN BỘ TOÁN 10 – 11 – 12 (KHÔNG CẦN SỬA index.html)
