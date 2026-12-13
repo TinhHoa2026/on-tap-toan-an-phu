@@ -9679,6 +9679,14 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
     }
     function formatLectureMathType(rawText, preserveSteps) {
         let s = collapsePipeSeparatedCharacters(String(rawText || ''));
+        // Khôi phục lệnh LaTeX bị nuốt dấu '\' (rac -> \frac, pm -> \pm, sigma -> \sigma, sqrt -> \sqrt)
+        s = s
+            .replace(/([=≈<>:;|+−\-]|^|\s)rac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, "$1\\frac{$2}{$3}")
+            .replace(/\brac([A-Za-z0-9]+)\{([^{}]+)\}/g, "\\frac{$1}{$2}")
+            .replace(/\brac([A-Za-z0-9]{1,2})([A-Za-z0-9]{1,2})\b/g, "\\frac{$1}{$2}")
+            .replace(/\bpm\s*(?=\\?frac|x|a|e|[0-9(])/g, "\\pm ")
+            .replace(/\bsigma\s*(?=\(|=|\s|$)/g, "\\sigma ")
+            .replace(/\bsqrt\s*([a-zA-Z0-9(])/g, "\\sqrt{$1}");
         // Gỡ dấu $ lẻ thừa nằm sát cụm toán học hoặc đầu/cuối công thức khi dữ liệu nguồn gõ dư dấu $
         s = s.replace(/\$\s*(?=[A-Za-z0-9α-ωΑ-Ω\(\[\|\\]|<span)/g, function(m, offset, full) {
             const rest = full.slice(offset + m.length);
@@ -9691,6 +9699,12 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
             if ((before.match(/\$/g) || []).length % 2 === 0) return leftPart;
             return m;
         });
+        if ((s.match(/\$/g) || []).length % 2 === 1) {
+            s = s.replace(/(\$)([^$\n<]+?)(\s*\([^)]*\))(?=$|[.,;!?]|<)/, "$1$2$3$1");
+            if ((s.match(/\$/g) || []).length % 2 === 1) {
+                s = s.replace(/(\$)([^$\n<]+?)(?=$|[.,;!?]|<)/, "$1$2$1");
+            }
+        }
         s = s.replace(/\bf\^\(x\)/g, "f'(x)");
         s = s.replace(/(\\{1,2}mathbb\{[NRZQ]\}|[ℕℝℤℚ])\s*\^\s*(?:\{\s*\*\s*\}|\*)/g, "$1^{∗}");
         s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -9724,10 +9738,42 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
         return null;
     }
     const T12_C1_B4_RATIONAL_21_FORMULA = `**Nhận diện nhanh hàm phân thức bậc 2/bậc 1 $y = \\frac{ax^2 + bx + c}{px + q}$ ($a, p \\ne 0$, đa thức tử không chia hết cho mẫu):**<ul style="margin:6px 0 2px; padding-left:22px; list-style-type:circle;"><li style="margin-bottom:4px;">Chia đa thức đưa về dạng $y = mx + n + \\frac{k}{px + q}$ với $m = \\frac{a}{p},\\; k \\ne 0$</li><li style="margin-bottom:4px;">TCĐ $x = -\\frac{q}{p}$; TCX $y = mx + n$; Tâm đối xứng $I$ là giao điểm của TCĐ và TCX</li><li style="margin-bottom:4px;">Nhánh phải ($x \\to +\\infty$) đi lên $\\Rightarrow m = \\frac{a}{p} > 0$, đi xuống $\\Rightarrow m = \\frac{a}{p} < 0$</li><li style="margin-bottom:4px;">Giao trục $Oy$ tại $\\left(0; \\frac{c}{q}\\right)$ (với $q \\ne 0$)</li><li style="margin-bottom:2px;">Cực trị ($y' = m - \\frac{kp}{(px + q)^2}$): có $2$ điểm cực trị đối xứng qua $I$ khi $mkp > 0$; không có cực trị khi $mkp < 0$.</li></ul>`;
+    function scrubStrayLatexArtifacts(str) {
+        if (!str || typeof str !== "string") return str;
+        let t = str
+            .replace(/([=≈<>:;|+−\-]|^|\s)rac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, "$1\\\\frac{$2}{$3}")
+            .replace(/\brac([A-Za-z0-9]+)\{([^{}]+)\}/g, "\\\\frac{$1}{$2}")
+            .replace(/\brac([A-Za-z0-9]{1,2})([A-Za-z0-9]{1,2})\b/g, "\\\\frac{$1}{$2}")
+            .replace(/\bpm\s*(?=\\\\?frac|x|a|e|[0-9(])/g, "\\\\pm ")
+            .replace(/\bsigma\s*(?=\(|=|\s|$)/g, "\\\\sigma ");
+        if ((t.match(/\$/g) || []).length % 2 === 1) {
+            t = t.replace(/(\ $)([^$\n<]+?)(\s*\([^)]*\))(?=$|[.,;!?]|<)/, "$1$2$3$1");
+            if ((t.match(/\$/g) || []).length % 2 === 1) {
+                t = t.replace(/(\ $)([^$\n<]+?)(?=$|[.,;!?]|<)/, "$1$2$1");
+            }
+        }
+        return t;
+    }
     function ensureCoreLectureFormulas(lsDetail) {
         if (!lsDetail || typeof lsDetail !== "object") return lsDetail;
         const lid = String(lsDetail.lesson_id || "").toUpperCase();
         const ltitle = String(lsDetail.lesson_title || "");
+        if (Array.isArray(lsDetail.theory)) {
+            lsDetail.theory = lsDetail.theory.map(item => typeof item === "string" ? scrubStrayLatexArtifacts(item) : item);
+        }
+        if (Array.isArray(lsDetail.formulas)) {
+            lsDetail.formulas = lsDetail.formulas.map(item => typeof item === "string" ? scrubStrayLatexArtifacts(item) : item);
+        }
+        if (typeof lsDetail.svg_title === "string") {
+            lsDetail.svg_title = scrubStrayLatexArtifacts(lsDetail.svg_title);
+        }
+        const isT10CD = /^T10_CD/i.test(lid) || /chuyên\s*đề.*10|hệ phương trình bậc nhất ba ẩn|quy nạp toán học|nhị thức newton|ba đường conic/i.test(ltitle);
+        if (isT10CD) {
+            const st = String(lsDetail.svg_title || "");
+            if (/3\s*ẩn.*quy\s*nạp.*conic|hệ phương trình bậc nhất ba ẩn/i.test(st) && !/conic|elip|hypebol|parabol/i.test(ltitle)) {
+                lsDetail.svg_title = `Hình minh họa: ${ltitle}`;
+            }
+        }
         const isT12C1B4 = lid === "T12_C1_B4" || (/bài\s*4\b/i.test(ltitle) && /khảo sát/i.test(ltitle));
         if (isT12C1B4) {
             if (!Array.isArray(lsDetail.formulas)) lsDetail.formulas = [];
@@ -9831,7 +9877,7 @@ Tự động rà soát toàn bộ các chương/bài của <b>Toán ${selectedFo
 </div>
 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
 <button type="button" class="btn btn-sm" onclick="runLectureDeepCouncilAudit('${selectedFolderGrade}')">🔍 1. Dò quét nội dung thiếu (Khối ${selectedFolderGrade})</button>
-<button type="button" class="btn btn-success btn-sm" id="btn-lec-council-fix-all" onclick="aiCouncilSupplementAllMissingInGrade('${selectedFolderGrade}')">✨ 2. Hội đồng AI tự bổ sung TẤT CẢ mục thiếu</button>
+<button type="button" class="btn btn-success btn-sm" id="btn-lec-council-fix-all" onclick="aiCouncilSupplementAllMissingInGrade('${selectedFolderGrade}')">✨ 2. Hội đồng AI bổ sung & kiểm định 3 vòng</button>
 <button type="button" class="btn btn-sm" style="background:#0f766e;" id="btn-lec-gh-push-all" onclick="pushUpdatedLecturesToGitHub('${selectedFolderGrade}')">🚀 3. Đẩy thẳng lên GitHub (${dirtyCount > 0 ? dirtyCount + ' chương mới' : 'Đồng bộ 1 chạm'})</button>
 <button type="button" class="btn btn-outline btn-sm" id="btn-lec-ai-semantic-audit" onclick="runAiSemanticDeepAudit('${selectedFolderGrade}')">🧠 AI rà soát ngữ nghĩa SGK</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="openLectureRulesModal('${selectedFolderGrade}')">📜 Quy tắc kiểm định</button>
@@ -15074,26 +15120,35 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
             if (!sanitized || sanitized.lesson_details.length === 0) {
                 throw new Error("Dữ liệu AI trả về chưa đủ cấu trúc bài học.");
             }
-            // Vòng 2: Tự phản biện & kiểm định lại ngay trên kết quả vừa sinh
+            // VÒNG 2: Phản biện khắc khe từng bài (đúng kiến thức bài, không suy luận lệch, đủ mục thiếu, sạch lỗi $ và ký hiệu)
             if (!silentMode) {
-                updateLectureCouncilProgress(72, `🔍 Vòng 2/2: Hội đồng phản biện đang kiểm định chất lượng ${ch.title}...`, "Kiểm tra đủ bài, đủ dạng hàm, sạch lỗi MathType và SVG hợp lệ.");
+                updateLectureCouncilProgress(55, `🔍 Vòng 2/3: Hội đồng phản biện khắc khe từng bài của ${ch.title}...`, "Rà soát đúng kiến thức từng bài, không suy luận tự ý, làm sạch dấu $ & ký hiệu.");
             }
             window.LECTURE_CHAPTER_STORE[ch.id] = sanitized;
-            const postAudit = auditSingleLectureChapter(g, ch);
-            // Nếu Vòng 2 vẫn thấy còn sót bài thiếu SVG hoặc lỗi nghiêm trọng -> tự gọi vá nhanh 1 nhịp nữa
-            if (postAudit.missingLessons.length > 0 || postAudit.weakLessons.some(w => w.reasons.some(r => r.includes("SVG") || r.includes("bắt buộc")))) {
-                if (!silentMode) {
-                    updateLectureCouncilProgress(84, `🛠️ Hội đồng Vòng 2 đang tự vá ${postAudit.issues.length} điểm còn sót ở ${ch.title}...`, postAudit.issues[0] || "");
+            const auditR1 = auditSingleLectureChapter(g, ch);
+            const critiquePromptR2 = `${AI_LECTURE_STRICT_RULES}\nVAI TRÒ: Ban Phản biện Khắc khe Hội đồng Toán THPT (bám sát tuyệt đối SGK GDPT 2018 – KNTT, KHÔNG cho phép AI tự suy luận ngoài kiến thức từng bài).\nNHIỆM VỤ: Phản biện khắc khe bản nháp Vòng 1 của chương "${ch.title}" (${ch.id}) và sửa lại CHÍNH XÁC TỪNG BÀI:\n- Kiểm tra từng bài có khớp đúng tên bài, đúng kiến thức trọng tâm, đúng công thức/phương pháp của bài đó không (tuyệt đối không nhầm lẫn kiến thức giữa các bài hoặc gán nhầm hình/công thức không thuộc bài).\n- Tự bổ sung TẤT CẢ mục còn thiếu trong lý thuyết, công thức, phương pháp giải và hình minh họa SVG chuẩn.\n- Làm sạch triệt để dấu $ dư thừa, lỗi mất dấu gạch chéo ngược LaTeX (như rac -> \\frac, pm -> \\pm, sigma -> \\sigma), viết chuẩn MathType/SGK.\n- Giữ cấu trúc tinh gọn, cô đọng, đúng trọng tâm, không rườm rà làm phình to dữ liệu.\nDANH SÁCH ĐIỂM CẦN KHẮC PHỤC TỪ KIỂM ĐỊNH VÒNG 1:\n${auditR1.issues.length > 0 ? auditR1.issues.join("\n") : "Rà soát kỹ từng mục lý thuyết, công thức và ký hiệu của từng bài để loại bỏ mọi sai lệch hoặc thiếu sót."}\nBẢN NHÁP VÒNG 1 CẦN PHẢN BIỆN & CHỈNH SỬA:\n${JSON.stringify(sanitized)}\nTRẢ VỀ ĐÚNG 1 OBJECT JSON HOÀN CHỈNH SAU PHẢN BIỆN KHẮC KHE VÒNG 2.`;
+            try {
+                const rawRes2 = await callGeminiJsonObject(critiquePromptR2, apiKey);
+                const sanitized2 = sanitizeLectureObjectPostAi(rawRes2, g, ch);
+                if (sanitized2 && sanitized2.lesson_details.length >= sanitized.lesson_details.length) {
+                    sanitized = sanitized2;
                 }
-                const fixPrompt = `${promptRound1}\n\nPHẢN BIỆN VÒNG 2 PHÁT HIỆN BẢN NHÁP VỪA RỒI VẪN CÒN THIẾU:\n${postAudit.issues.join("\n")}\nHãy khắc phục TRIỆT ĐỂ toàn bộ các lỗi trên và xuất lại JSON hoàn chỉnh 100%!`;
-                try {
-                    const rawRes2 = await callGeminiJsonObject(fixPrompt, apiKey);
-                    const sanitized2 = sanitizeLectureObjectPostAi(rawRes2, g, ch);
-                    if (sanitized2 && sanitized2.lesson_details.length >= sanitized.lesson_details.length) {
-                        sanitized = sanitized2;
-                    }
-                } catch (_) {}
+            } catch (_) {}
+
+            // VÒNG 3: Kiểm tra lại độc lập lần cuối trước khi chốt & xuất dữ liệu
+            if (!silentMode) {
+                updateLectureCouncilProgress(82, `✅ Vòng 3/3: Kiểm tra lại lần cuối toàn bộ bài của ${ch.title}...`, "Đối chiếu lần 3 từng bài trước khi chốt lưu & xuất dữ liệu.");
             }
+            window.LECTURE_CHAPTER_STORE[ch.id] = sanitized;
+            const auditR2 = auditSingleLectureChapter(g, ch);
+            const verifyPromptR3 = `${AI_LECTURE_STRICT_RULES}\nVAI TRÒ: Chuyên viên Kiểm chứng Lần 3 Hội đồng Toán THPT.\nNHIỆM VỤ: Kiểm tra lại lần cuối từng bài của chương "${ch.title}" (${ch.id}). Nếu còn bất kỳ thiếu sót về mục kiến thức, sai ký hiệu toán học hoặc dư dấu $, hãy sửa ngay; nếu bài nào đã chuẩn xác thì giữ gọn gàng, không làm phình to nội dung.\n${auditR2.issues.length > 0 ? `CÁC VẤN ĐỀ CÒN TỒN TẠI:\n${auditR2.issues.join("\n")}\n` : "Đảm bảo 100% các bài đều đầy đủ mục, đúng kiến thức bài và sạch ký hiệu.\n"}DỮ LIỆU SAU VÒNG 2:\n${JSON.stringify(sanitized)}\nTRẢ VỀ ĐÚNG 1 OBJECT JSON DUY NHẤT ĐÃ KIỂM CHỨNG LẦN 3.`;
+            try {
+                const rawRes3 = await callGeminiJsonObject(verifyPromptR3, apiKey);
+                const sanitized3 = sanitizeLectureObjectPostAi(rawRes3, g, ch);
+                if (sanitized3 && sanitized3.lesson_details.length >= sanitized.lesson_details.length) {
+                    sanitized = sanitized3;
+                }
+            } catch (_) {}
             window.LECTURE_CHAPTER_STORE[ch.id] = sanitized;
             window._dirtyLectureChapterIds.add(ch.id);
             otapWriteJson('CUSTOM_LECTURE_' + ch.id, sanitized);
