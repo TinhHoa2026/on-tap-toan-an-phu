@@ -169,6 +169,7 @@
 <button type="button" class="btn btn-success btn-sm hidden" id="btn-top-stats" onclick="openStatsDashboard()">📊 Thống kê & Xuất Excel</button>
 <button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-matrix" onclick="openTeacherMatrixModal()">⚙️ Soạn đề theo Ma trận</button>
 <button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-ai-exam" onclick="openAiExamGeneratorView()">🤖 Tạo đề bằng AI</button>
+<button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-storage" onclick="openStorageManagerModal()">💾 Bộ nhớ</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="logoutPortal()">Đăng xuất</button>
 </div>
 <div id="student-topbar-actions" class="hidden">
@@ -788,6 +789,64 @@ Mã Apps Script hiện tại của thầy mới chỉ lưu điểm, chưa có h�
 </div>
 </div>
 </div>
+
+<div id="storage-manager-modal" class="modal-backdrop hidden">
+<div class="modal-box" style="max-width:760px; max-height:92vh; overflow-y:auto;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+<h3 style="margin:0; color:var(--primary);">💾 QUẢN TRỊ & TỐI ƯU BỘ NHỚ TRÌNH DUYỆT (5 GIẢI PHÁP)</h3>
+<button type="button" class="btn btn-outline btn-sm" onclick="closeStorageManagerModal()">✖ Đóng</button>
+</div>
+<div id="sm-summary-banner" style="padding:10px 14px; border-radius:9px; background:#eff6ff; border:1.5px solid #93c5fd; font-size:0.88rem; margin-bottom:12px;"></div>
+<div style="border:1.5px solid #10b981; background:#ecfdf5; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+<div style="font-weight:800; color:#065f46; margin-bottom:4px;">⚡ BƯỚC 1 (KHUYÊN DÙNG — 1 CHẠM): Nén ảnh Base64 & Chuyển toàn bộ kho dữ liệu sang IndexedDB</div>
+<div style="font-size:0.84rem; color:#047857; margin-bottom:8px;">
+Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh PNG tự vẽ thừa (vẽ lại tức thì từ công thức khi mở đề), chuyển toàn bộ dữ liệu lớn từ <code>localStorage</code> (giới hạn 5 MB) sang <code>IndexedDB</code> (hàng trăm MB, chống đơ lag) và giải phóng <code>localStorage</code> về mức siêu nhẹ!
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+<button type="button" class="btn btn-success btn-sm" id="btn-sm-oneclick-opt" onclick="runOneClickStorageOptimization()">⚡ TỐI ƯU & CHUYỂN SANG INDEXEDDB NGAY</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="downloadPublishedExamsJsonFile()">💾 Sao lưu toàn bộ Đề (.json)</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="downloadGradeQuestionBankJsFile(selectedFolderGrade || '12')">📦 Sao lưu Ngân hàng Khối đang chọn (.js)</button>
+</div>
+<div id="sm-opt-result" style="font-size:0.84rem; font-weight:700; color:#065f46; margin-top:6px;"></div>
+</div>
+<div style="border:1.5px solid #93c5fd; background:#f8fafc; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+<div style="font-weight:800; color:#1e3a8a;">🔍 BƯỚC 2: Bảng kiểm kê dung lượng từng khóa (không cần mở F12 Console)</div>
+<button type="button" class="btn btn-outline btn-sm" onclick="renderStorageManagerModalContent()">🔄 Quét lại</button>
+</div>
+<div id="sm-keys-table-wrap" style="max-height:210px; overflow-y:auto; border:1px solid #cbd5e1; border-radius:8px; background:#fff;"></div>
+</div>
+<div style="border:1.5px solid #fcd34d; background:#fffbeb; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+<div style="font-weight:800; color:#92400e; margin-bottom:6px;">🧹 BƯỚC 3: Dọn bộ nhớ có chọn lọc an toàn (không làm mất đề chưa phát hành)</div>
+<div style="display:grid; gap:6px; font-size:0.86rem; color:#1e293b;">
+<label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer; margin:0;">
+<input type="checkbox" id="sm-chk-lectures" checked style="width:auto; transform:scale(1.15);">
+<span>Dọn bộ nhớ đệm bài giảng cũ (<code>CUSTOM_LECTURE_*</code>) — <b>An toàn 100%</b> (web nạp trực tiếp từ GitHub) <b id="sm-lbl-lec-kb" style="color:#0369a1;"></b></span>
+</label>
+<label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer; margin:0;">
+<input type="checkbox" id="sm-chk-cloud-exams" checked style="width:auto; transform:scale(1.15);">
+<span>Dọn bản nháp đề thi <b>đã phát hành lên GitHub</b> (tự động giữ lại đề chưa phát hành) <b id="sm-lbl-cloud-cnt" style="color:#059669;"></b></span>
+</label>
+<label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer; margin:0;">
+<input type="checkbox" id="sm-chk-records" style="width:auto; transform:scale(1.15);">
+<span>Dọn lịch sử lượt làm bài lưu tạm trên máy này (<code>AN_PHU_EXAM_RECORDS</code>) <b id="sm-lbl-rec-kb" style="color:#b45309;"></b></span>
+</label>
+<label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer; margin:0;">
+<input type="checkbox" id="sm-chk-bank" style="width:auto; transform:scale(1.15);">
+<span>Dọn Ngân hàng câu hỏi Word tạm (<code>CUSTOM_WORD_QUESTIONS</code> — chỉ chọn sau khi đã xuất file .js lên GitHub) <b id="sm-lbl-bank-kb" style="color:#dc2626;"></b></span>
+</label>
+</div>
+<div id="sm-other-apps-box" class="hidden" style="margin-top:10px; padding:10px; border-radius:8px; background:#fef2f2; border:1px solid #fca5a5;">
+<div style="font-weight:700; color:#991b1b; font-size:0.84rem; margin-bottom:6px;">⚠️ Phát hiện dữ liệu của WEB KHÁC dùng chung tên miền <code>tinhhoa2026.github.io</code> (tích chọn nếu bạn muốn dọn):</div>
+<div id="sm-other-apps-list" style="display:grid; gap:4px; font-size:0.82rem;"></div>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+<button type="button" class="btn btn-danger btn-sm" onclick="executeSelectiveStorageCleanup()">🧹 THỰC HIỆN DỌN CÁC MỤC ĐÃ CHỌN</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="closeStorageManagerModal()">Đóng</button>
+</div>
+</div>
+</div>
+</div>
 <div id="password-modal" class="modal-backdrop hidden">
 <div class="modal-box">
 <h3 style="margin-top:0; color:var(--primary);">🔑 ĐỀ KIỂM TRA CÓ MẬT KHẨU</h3>
@@ -846,6 +905,394 @@ document.head.appendChild(s);
 }
 </script>
 <script>
+
+// =========================================================================
+// HỆ THỐNG LƯU TRỮ TỐI ƯU 5 GIẢI PHÁP (OTAP_AnPhuToanDB_v1 — IndexedDB + Nén Base64 + Chống mất dữ liệu)
+// =========================================================================
+const OTAP_DB_NAME = "OTAP_AnPhuToanDB_v1";
+const OTAP_DB_STORE = "kv";
+const OTAP_HEAVY_EXACT_KEYS = new Set([
+    "AI_CLONED_EXAM_POOLS",
+    "CUSTOM_WORD_QUESTIONS",
+    "CUSTOM_MATRIX_EXAMS",
+    "AN_PHU_EXAM_RECORDS"
+]);
+const OTAP_LIGHT_EXACT_KEYS = new Set([
+    "GEMINI_API_KEY_CFG",
+    "GH_SYNC_CFG",
+    "SAVED_LOGIN_PASSWORDS",
+    "TEACHER_PERMISSIONS_CFG",
+    "SITE_CONFIG_CFG",
+    "DELETED_EXAM_IDS",
+    "DAILY_LECTURE_AUTO_STOPPED",
+    "DAILY_LECTURE_LAST_RUN_DAY",
+    "OTAP_MIGRATION_V1"
+]);
+window._otapIdbMirror = window._otapIdbMirror || {};
+window._otapIdbByteMap = window._otapIdbByteMap || {};
+window._otapIdbReady = false;
+window._otapIdbSupported = (typeof indexedDB !== "undefined");
+window._otapQuotaAlertShown = false;
+window._otapLastMigrationInfo = null;
+
+function otapIsHeavyKey(key) {
+    if (!key) return false;
+    return OTAP_HEAVY_EXACT_KEYS.has(key) || String(key).startsWith("CUSTOM_LECTURE_");
+}
+function otapIsOwnAppKey(key) {
+    if (!key) return false;
+    const k = String(key);
+    return otapIsHeavyKey(k)
+        || OTAP_LIGHT_EXACT_KEYS.has(k)
+        || k.startsWith("OTAP_")
+        || k.startsWith("LOCK_")
+        || k.startsWith("EXAM_LOCK_")
+        || k.startsWith("DONE_")
+        || /^SCORE_|^SUBMIT_|^AN_PHU_/.test(k);
+}
+const AnPhuDB = (function() {
+    let dbPromise = null;
+    function openDB() {
+        if (!window._otapIdbSupported) return Promise.reject(new Error("IndexedDB không khả dụng"));
+        if (!dbPromise) {
+            dbPromise = new Promise((resolve, reject) => {
+                try {
+                    const req = indexedDB.open(OTAP_DB_NAME, 1);
+                    req.onupgradeneeded = () => {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(OTAP_DB_STORE)) {
+                            db.createObjectStore(OTAP_DB_STORE);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error || new Error("Lỗi mở IndexedDB"));
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+        return dbPromise;
+    }
+    return {
+        async get(key, fallback) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(OTAP_DB_STORE, "readonly");
+                const req = tx.objectStore(OTAP_DB_STORE).get(key);
+                req.onsuccess = () => resolve(req.result !== undefined ? req.result : fallback);
+                req.onerror = () => reject(req.error);
+            });
+        },
+        async set(key, val) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(OTAP_DB_STORE, "readwrite");
+                tx.objectStore(OTAP_DB_STORE).put(val, key);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        },
+        async del(key) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(OTAP_DB_STORE, "readwrite");
+                tx.objectStore(OTAP_DB_STORE).delete(key);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        },
+        async getAllEntries() {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const out = {};
+                const tx = db.transaction(OTAP_DB_STORE, "readonly");
+                const store = tx.objectStore(OTAP_DB_STORE);
+                const req = store.openCursor();
+                req.onsuccess = (ev) => {
+                    const cursor = ev.target.result;
+                    if (cursor) {
+                        out[cursor.key] = cursor.value;
+                        cursor.continue();
+                    } else {
+                        resolve(out);
+                    }
+                };
+                req.onerror = () => reject(req.error);
+            });
+        }
+    };
+})();
+
+function otapEstimateJsonBytes(key, val) {
+    try {
+        const s = typeof val === "string" ? val : JSON.stringify(val);
+        return (String(key || "").length + (s ? s.length : 0)) * 2;
+    } catch (e) {
+        return 0;
+    }
+}
+
+// Giải pháp 2: Rút gọn câu hỏi trước khi lưu (bỏ ảnh Canvas PNG Base64 tự vẽ lại được & giữ gọn LaTeX/[DIAGRAM])
+function otapCompactQuestionForStorage(q) {
+    if (!q || typeof q !== "object") return q;
+    const hasRaw = Boolean(q._rawSource && typeof q._rawSource === "object");
+    const out = hasRaw ? { ...q, ...q._rawSource } : { ...q };
+    delete out._rawSource;
+    if (hasRaw) {
+        delete out._mtNormalized;
+    }
+    const stripReconstructibleCanvasPng = (str) => {
+        if (typeof str !== "string" || str.indexOf("data:image/png;base64,") === -1) return str;
+        const autoAltRe = /<img\b[^>]*src=["']data:image\/png;base64,[^"']+["'][^>]*alt=["'](?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*>/gi;
+        const autoAltRe2 = /<img\b[^>]*alt=["'](?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*src=["']data:image\/png;base64,[^"']+["'][^>]*>/gi;
+        return str.replace(autoAltRe, "").replace(autoAltRe2, "").trim();
+    };
+    if (typeof out.q === "string") out.q = stripReconstructibleCanvasPng(out.q);
+    if (typeof out.solution === "string") out.solution = stripReconstructibleCanvasPng(out.solution);
+    return out;
+}
+
+function otapCompactValueForKey(key, val) {
+    try {
+        if (key === "AI_CLONED_EXAM_POOLS" && val && typeof val === "object" && !Array.isArray(val)) {
+            const compacted = {};
+            Object.keys(val).forEach(exId => {
+                const arr = val[exId];
+                compacted[exId] = Array.isArray(arr) ? arr.map(otapCompactQuestionForStorage) : arr;
+            });
+            return compacted;
+        }
+        if (key === "CUSTOM_WORD_QUESTIONS" && Array.isArray(val)) {
+            return val.map(otapCompactQuestionForStorage);
+        }
+    } catch (e) {}
+    return val;
+}
+
+// Giải pháp 2: Nén ảnh chụp thật từ file Word (.docx) hoặc Nano Banana sang WebP/JPEG gọn nhẹ (giảm 80-90%)
+function compressImageDataUrl(dataUrl, maxWidth, quality) {
+    return new Promise((resolve) => {
+        try {
+            if (!dataUrl || typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) {
+                resolve(dataUrl);
+                return;
+            }
+            if (/^data:image\/svg\+xml/i.test(dataUrl) || dataUrl.length < 36000) {
+                resolve(dataUrl);
+                return;
+            }
+            const img = new Image();
+            img.onload = function() {
+                try {
+                    const maxW = maxWidth || 820;
+                    const qVal = quality || 0.72;
+                    let w = img.naturalWidth || img.width || 600;
+                    let h = img.naturalHeight || img.height || 400;
+                    if (w > maxW) {
+                        h = Math.round((h * maxW) / w);
+                        w = maxW;
+                    }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.max(1, w);
+                    canvas.height = Math.max(1, h);
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) { resolve(dataUrl); return; }
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    let best = canvas.toDataURL("image/webp", qVal);
+                    if (!best || !best.startsWith("data:image/webp")) {
+                        best = canvas.toDataURL("image/jpeg", qVal);
+                    }
+                    resolve(best && best.length < dataUrl.length ? best : dataUrl);
+                } catch (e) {
+                    resolve(dataUrl);
+                }
+            };
+            img.onerror = function() { resolve(dataUrl); };
+            img.src = dataUrl;
+        } catch (e) {
+            resolve(dataUrl);
+        }
+    });
+}
+
+// Giải pháp 4: Ghi localStorage an toàn — không bao giờ nuốt lỗi QuotaExceededError âm thầm
+function safeLocalSet(key, strVal) {
+    try {
+        localStorage.setItem(key, strVal);
+        return true;
+    } catch (err) {
+        try {
+            const lecKeys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith("CUSTOM_LECTURE_")) lecKeys.push(k);
+            }
+            lecKeys.forEach(k => localStorage.removeItem(k));
+            localStorage.setItem(key, strVal);
+            return true;
+        } catch (err2) {
+            if (!window._otapQuotaAlertShown) {
+                window._otapQuotaAlertShown = true;
+                setTimeout(() => { window._otapQuotaAlertShown = false; }, 12000);
+                alert("⚠️ Bộ nhớ localStorage trình duyệt đã ĐẦY (100%) nên không thể lưu khóa '" + key + "'!\n\nThầy hãy bấm nút '💾 Bộ nhớ' trên thanh công cụ để chuyển dữ liệu sang IndexedDB & giải phóng bộ nhớ chỉ bằng 1 chạm (giữ nguyên 100% đề và câu hỏi).");
+            }
+            return false;
+        }
+    }
+}
+
+function otapReadJson(key, fallback) {
+    try {
+        if (otapIsHeavyKey(key) && Object.prototype.hasOwnProperty.call(window._otapIdbMirror, key)) {
+            const v = window._otapIdbMirror[key];
+            return v !== undefined ? v : fallback;
+        }
+        const raw = localStorage.getItem(key);
+        if (raw !== null && raw !== undefined && raw !== "") {
+            return JSON.parse(raw);
+        }
+    } catch (e) {}
+    return fallback;
+}
+
+function otapWriteJson(key, val) {
+    const payload = otapCompactValueForKey(key, val);
+    if (otapIsHeavyKey(key)) {
+        window._otapIdbMirror[key] = payload;
+        window._otapIdbByteMap[key] = otapEstimateJsonBytes(key, payload);
+        if (window._otapIdbSupported) {
+            AnPhuDB.set(key, payload).then(() => {
+                try { localStorage.removeItem(key); } catch (_) {}
+            }).catch(() => {
+                safeLocalSet(key, JSON.stringify(payload));
+            });
+            return true;
+        }
+        return safeLocalSet(key, JSON.stringify(payload));
+    }
+    return safeLocalSet(key, JSON.stringify(payload));
+}
+
+function otapRemoveKey(key) {
+    if (Object.prototype.hasOwnProperty.call(window._otapIdbMirror, key)) {
+        delete window._otapIdbMirror[key];
+    }
+    if (Object.prototype.hasOwnProperty.call(window._otapIdbByteMap, key)) {
+        delete window._otapIdbByteMap[key];
+    }
+    try { localStorage.removeItem(key); } catch (_) {}
+    if (window._otapIdbSupported && otapIsHeavyKey(key)) {
+        AnPhuDB.del(key).catch(() => {});
+    }
+}
+
+function otapMergeHeavyValues(key, idbVal, lsVal) {
+    if (idbVal === undefined || idbVal === null) return lsVal;
+    if (lsVal === undefined || lsVal === null) return idbVal;
+    if (key === "AI_CLONED_EXAM_POOLS" && typeof idbVal === "object" && typeof lsVal === "object") {
+        return { ...idbVal, ...lsVal };
+    }
+    if ((key === "CUSTOM_WORD_QUESTIONS" || key === "CUSTOM_MATRIX_EXAMS") && Array.isArray(idbVal) && Array.isArray(lsVal)) {
+        const byId = new Map();
+        idbVal.forEach(item => { if (item && item.id) byId.set(item.id, item); });
+        lsVal.forEach(item => { if (item && item.id) byId.set(item.id, item); });
+        return [...byId.values()];
+    }
+    if (key === "AN_PHU_EXAM_RECORDS" && Array.isArray(idbVal) && Array.isArray(lsVal)) {
+        const seen = new Set(idbVal.map(r => `${r.time}|${r.name}|${r.exam}|${r.score}`));
+        const merged = [...idbVal];
+        lsVal.forEach(r => {
+            const sig = `${r.time}|${r.name}|${r.exam}|${r.score}`;
+            if (!seen.has(sig)) { merged.push(r); seen.add(sig); }
+        });
+        return merged;
+    }
+    return lsVal;
+}
+
+// Giải pháp 3: Tự động di trú dữ liệu lớn từ localStorage sang IndexedDB khi mở web (không mất dữ liệu)
+async function otapBootstrapIndexedDbAndAutoMigrate(manualTrigger) {
+    if (!window._otapIdbSupported) {
+        window._otapIdbReady = true;
+        return { migratedKeys: 0, freedKB: 0, idbKB: 0 };
+    }
+    let migratedKeys = 0;
+    let freedBytes = 0;
+    try {
+        const existingEntries = await AnPhuDB.getAllEntries();
+        Object.keys(existingEntries).forEach(k => {
+            const val = existingEntries[k];
+            if (!Object.prototype.hasOwnProperty.call(window._otapIdbMirror, k)) {
+                window._otapIdbMirror[k] = val;
+            }
+            window._otapIdbByteMap[k] = otapEstimateJsonBytes(k, window._otapIdbMirror[k]);
+        });
+        const lsHeavyKeys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && otapIsHeavyKey(k)) lsHeavyKeys.push(k);
+        }
+        for (const k of lsHeavyKeys) {
+            try {
+                const rawStr = localStorage.getItem(k);
+                if (rawStr === null) continue;
+                const oldBytes = (k.length + rawStr.length) * 2;
+                const parsed = JSON.parse(rawStr);
+                const merged = otapMergeHeavyValues(k, window._otapIdbMirror[k], parsed);
+                const compacted = otapCompactValueForKey(k, merged);
+                await AnPhuDB.set(k, compacted);
+                window._otapIdbMirror[k] = compacted;
+                window._otapIdbByteMap[k] = otapEstimateJsonBytes(k, compacted);
+                localStorage.removeItem(k);
+                migratedKeys++;
+                freedBytes += oldBytes;
+            } catch (migErr) {}
+        }
+        if (manualTrigger) {
+            for (const k of Object.keys(window._otapIdbMirror)) {
+                if (k === "AI_CLONED_EXAM_POOLS" || k === "CUSTOM_WORD_QUESTIONS") {
+                    const compacted = otapCompactValueForKey(k, window._otapIdbMirror[k]);
+                    await AnPhuDB.set(k, compacted);
+                    window._otapIdbMirror[k] = compacted;
+                    window._otapIdbByteMap[k] = otapEstimateJsonBytes(k, compacted);
+                }
+            }
+        }
+        window._otapIdbReady = true;
+        if (typeof loadExamRecordsFromStorage === "function") loadExamRecordsFromStorage();
+        if (typeof loadSavedCustomQuestions === "function") loadSavedCustomQuestions();
+        if (Array.isArray(window.ALL_QUESTIONS)) {
+            window.ALL_QUESTIONS.forEach(q => {
+                if (q && !q._mtNormalized && typeof applyMathTypeConversionToQuestion === "function") {
+                    applyMathTypeConversionToQuestion(q, false);
+                }
+            });
+        }
+        if (migratedKeys > 0) {
+            window._otapLastMigrationInfo = {
+                migratedKeys,
+                freedKB: Math.round(freedBytes / 1024),
+                at: new Date().toLocaleTimeString("vi-VN")
+            };
+        }
+        const refreshIfVisible = (id, fn) => {
+            const el = document.getElementById(id);
+            if (el && !el.classList.contains("hidden") && typeof fn === "function") fn();
+        };
+        refreshIfVisible("panel-bank", typeof renderQuestionBankTreePanel === "function" ? renderQuestionBankTreePanel : null);
+        refreshIfVisible("panel-exams", typeof renderExamsPanel === "function" ? renderExamsPanel : null);
+        refreshIfVisible("panel-practice", typeof renderPracticePanel === "function" ? renderPracticePanel : null);
+        refreshIfVisible("panel-lectures", typeof renderLecturesTreePanel === "function" ? () => renderLecturesTreePanel(true) : null);
+        const totalIdbBytes = Object.values(window._otapIdbByteMap).reduce((a, b) => a + b, 0);
+        return { migratedKeys, freedKB: Math.round(freedBytes / 1024), idbKB: Math.round(totalIdbBytes / 1024) };
+    } catch (e) {
+        window._otapIdbReady = true;
+        return { migratedKeys: 0, freedKB: 0, idbKB: 0 };
+    }
+}
+
 const TEACHER_PASSWORDS = ["GVTOAN2026", "THAYTINH"];
 const ADMIN_PASSWORDS = ["ADMIN2026", "ADMINANPHU"];
 const DEFAULT_TEACHER_PERMISSIONS = {
@@ -1157,17 +1604,17 @@ let currentStatTab = "students";
 let wordUploadDrafts = {};
 function loadExamRecordsFromStorage() {
 try {
-examRecords = JSON.parse(localStorage.getItem('AN_PHU_EXAM_RECORDS') || '[]');
+examRecords = otapReadJson('AN_PHU_EXAM_RECORDS', []);
 } catch (e) {
 examRecords = [];
 }
 }
 function saveExamRecordsToStorage() {
-localStorage.setItem('AN_PHU_EXAM_RECORDS', JSON.stringify(examRecords));
+otapWriteJson('AN_PHU_EXAM_RECORDS', examRecords);
 }
 function loadSavedCustomQuestions() {
 try {
-const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
+const saved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
 if (Array.isArray(saved) && saved.length > 0) {
 window.REGISTER_QUESTIONS(saved);
 }
@@ -1178,6 +1625,7 @@ try { loadSavedPasswordsOnInit(); } catch (e) {}
 try { loadExamRecordsFromStorage(); } catch (e) {}
 try { loadSavedCustomQuestions(); } catch (e) {}
 try { normalizeAllQuestionsToMathType(); } catch (e) {}
+otapBootstrapIndexedDbAndAutoMigrate(false);
 setTimeout(() => { try { if (typeof pullExamsFromGoogleSheets === "function") pullExamsFromGoogleSheets(true); } catch (e) {} }, 250);
 function initMobileFriendlyLoginBindings() {
 loadSavedPasswordsOnInit();
@@ -1260,7 +1708,7 @@ if (p2 && !p2.classList.contains('hidden')) renderPracticePanel();
 function getAllExamsList() {
 let localCreated = [];
 try {
-localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]');
+localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
 } catch (e) {}
 const delSet = new Set([
 ...(getDeletedExamIdsSet ? [...getDeletedExamIdsSet()] : []),
@@ -1365,7 +1813,7 @@ if (!passVal) return;
 try {
 const store = JSON.parse(localStorage.getItem('SAVED_LOGIN_PASSWORDS') || '{}');
 store[role] = passVal;
-localStorage.setItem('SAVED_LOGIN_PASSWORDS', JSON.stringify(store));
+safeLocalSet('SAVED_LOGIN_PASSWORDS', JSON.stringify(store));
 updateSavedPasswordButtonsUI();
 } catch (e) {}
 }
@@ -4142,6 +4590,15 @@ return convertLatexToMathTypeFormat(stripped, true);
 function applyMathTypeConversionToQuestion(qObj, forceReconvert) {
 if (!qObj) return qObj;
 if (qObj._mtNormalized && !forceReconvert) return qObj;
+if (!qObj._rawSource && ((typeof qObj.q === "string" && (qObj.q.includes("[DIAGRAM:") || qObj.q.includes("$"))) || (typeof qObj.solution === "string" && (qObj.solution.includes("[DIAGRAM:") || qObj.solution.includes("$"))))) {
+qObj._rawSource = {
+q: qObj.q,
+options: Array.isArray(qObj.options) ? [...qObj.options] : undefined,
+statements: Array.isArray(qObj.statements) ? qObj.statements.map(st => ({ ...st })) : undefined,
+answer: qObj.answer,
+solution: qObj.solution
+};
+}
 qObj.q = convertLatexToMathTypeFormat(qObj.q, false, qObj);
 if (Array.isArray(qObj.options)) {
 qObj.options = qObj.options.map(opt => convertTextOnlyMathType(cleanOptionDuplicatePrefix(opt)));
@@ -4176,21 +4633,6 @@ function normalizeAllQuestionsToMathType() {
 if (Array.isArray(window.ALL_QUESTIONS)) {
 window.ALL_QUESTIONS.forEach(q => applyMathTypeConversionToQuestion(q, false));
 }
-try {
-const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
-if (Array.isArray(saved) && saved.length > 0) {
-let changed = false;
-saved.forEach(q => {
-if (!q._mtNormalized) {
-applyMathTypeConversionToQuestion(q, false);
-changed = true;
-}
-});
-if (changed) {
-localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved));
-}
-}
-} catch (e) {}
 }
 const AI_STRICT_PROMPT_RULES = `Bạn là Hội đồng 3 chuyên gia phản biện khắt khe nhất (Chuyên gia Toán học GDPT 2018 – KNTT, Chuyên gia Kiểm tra Đánh giá theo Ma trận & Mức độ nhận thức, Chuyên gia Đồ họa Trực quan).
 QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
@@ -4697,7 +5139,7 @@ if (!key) {
 alert("Thầy vui lòng dán mã Gemini API Key (bắt đầu bằng AIza...) trước khi lưu.");
 return;
 }
-localStorage.setItem('GEMINI_API_KEY_CFG', key);
+safeLocalSet('GEMINI_API_KEY_CFG', key);
 const btn = document.getElementById('btn-save-gemini-key');
 if (btn) {
 btn.classList.add('saved');
@@ -5491,7 +5933,8 @@ ${repairLines}`;
                         for (let i = 0; i < nanoTargets.length; i++) {
                             const targetQ = nanoTargets[i];
                             const plainQ = String(targetQ.q || "").replace(/<[^>]+>/g, " ").trim();
-                            const dataUrl = await generateNanoBananaIllustrationDataUrl(plainQ, apiKey, imgModelsCache);
+                            const rawDataUrl = await generateNanoBananaIllustrationDataUrl(plainQ, apiKey, imgModelsCache);
+                            const dataUrl = rawDataUrl ? await compressImageDataUrl(rawDataUrl, 760, 0.76) : "";
                             if (dataUrl && !/<svg\b|<img\b/i.test(targetQ.q)) {
                                 const nbImgHtml = `<img src="${dataUrl}" alt="Hình minh họa thực tế dự phòng (Nano Banana 2)" style="display:block;max-width:100%;width:440px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,0.08);">`;
                                 targetQ.q += nbImgHtml;
@@ -5502,11 +5945,11 @@ ${repairLines}`;
                 generatedBatch.push({ codeLabel: String(101 + exIdx), examObj: aiObj, questions: finalQuestions });
             }
             let pools = {};
-            try { pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}'); } catch (e) { pools = {}; }
+            pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             generatedBatch.forEach(item => {
                 pools[item.examObj.id] = item.questions;
             });
-            try { localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools)); } catch (e) {}
+            otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
             window._lastAiGeneratedBatch = generatedBatch;
             window._lastAiGeneratedExam = {
                 examObj: generatedBatch[0].examObj,
@@ -5682,9 +6125,9 @@ ${existingStems}
             first.questions[qIndex] = finalNewQ;
             window._lastAiGeneratedExam = { examObj: first.examObj, questions: first.questions };
             try {
-                const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
                 pools[first.examObj.id] = first.questions;
-                localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+                otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
             } catch (e) {}
             renderAiGeneratedReviewBox(batch);
         } catch (err) {
@@ -5783,7 +6226,7 @@ ${existingStems}
             return { addedCount: 0, skippedCount: 0, breakdown: [] };
         }
         let existingSaved = [];
-        try { existingSaved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]'); } catch (e) { existingSaved = []; }
+        existingSaved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
         if (!Array.isArray(existingSaved)) existingSaved = [];
         const seenFingerprints = new Set(
             [...(window.ALL_QUESTIONS || []), ...existingSaved].map(item => {
@@ -5831,7 +6274,7 @@ ${existingStems}
         if (addedItems.length > 0) {
             window.REGISTER_QUESTIONS(addedItems);
             existingSaved.push(...addedItems);
-            try { localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(existingSaved)); } catch (e) {}
+            otapWriteJson('CUSTOM_WORD_QUESTIONS', existingSaved);
             if (typeof renderQuestionBankTreePanel === "function") {
                 const bankPanel = document.getElementById('panel-bank');
                 if (bankPanel && !bankPanel.classList.contains('hidden')) renderQuestionBankTreePanel();
@@ -5889,9 +6332,9 @@ ${existingStems}
             chosenTitle = entered.trim() || suggestedTitle;
         }
         let localCreated = [];
-        try { localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+        localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
         let pools = {};
-        try { pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}'); } catch (e) { pools = {}; }
+        pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
         batch.forEach((item, idx) => {
             const suffix = batch.length > 1 ? ` – Mã đề ${item.codeLabel || (101 + idx)}` : "";
             const finalTitle = `${chosenTitle}${suffix}`;
@@ -5910,8 +6353,8 @@ ${existingStems}
             examObj: batch[0].examObj,
             questions: batch[0].questions
         };
-        try { localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated)); } catch (e) {}
-        try { localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools)); } catch (e) {}
+        otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
+        otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
         populateAiCloneSourceSelect();
         if (typeof renderExamsPanel === "function") {
             const examPanel = document.getElementById('panel-exams');
@@ -5933,9 +6376,9 @@ ${existingStems}
             return;
         }
         let localCreated = [];
-        try { localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+        localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
         let pools = {};
-        try { pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}'); } catch (e) { pools = {}; }
+        pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
         if (batch.length > 0) {
             batch.forEach(item => {
                 if (!localCreated.some(e => e.id === item.examObj.id)) {
@@ -5944,8 +6387,8 @@ ${existingStems}
                 pools[item.examObj.id] = item.questions;
                 syncExamToGoogleSheets(item.examObj, item.questions);
             });
-            try { localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated)); } catch (e) {}
-            try { localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools)); } catch (e) {}
+            otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
+            otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
             populateAiCloneSourceSelect();
             document.getElementById('ai-exam-preview-box').classList.remove('hidden');
             document.getElementById('ai-exam-preview-text').value = buildFullAiPromptFromMatrix(batch[0].examObj);
@@ -5955,7 +6398,7 @@ ${existingStems}
         } else {
             if (!localCreated.some(e => e.id === fallbackObj.id)) {
                 localCreated.push(fallbackObj);
-                try { localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated)); } catch (e) {}
+                otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
             }
             syncExamToGoogleSheets(fallbackObj, []);
             populateAiCloneSourceSelect();
@@ -6418,9 +6861,9 @@ ${blueprintJson}`;
         const apiKey = (document.getElementById('ai-gemini-key')?.value || localStorage.getItem('GEMINI_API_KEY_CFG') || "").trim();
         normalizeAllQuestionsToMathType();
         let localCreated = [];
-        try { localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+        localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
         let customExamPools = {};
-        try { customExamPools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}'); } catch (e) { customExamPools = {}; }
+        customExamPools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
         let existingSourcePool = Array.isArray(customExamPools[sourceExam.id]) ? customExamPools[sourceExam.id] : [];
         // Nếu đề gốc chưa có pool cố định, rút đúng 1 bộ câu chuẩn theo ma trận để làm đề gốc chuẩn
         if (existingSourcePool.length === 0) {
@@ -6577,8 +7020,8 @@ ${blueprintJson}`;
                 const donePct = 5 + Math.round((i / cloneCount) * 90);
                 updateAiCloneProgressUI(donePct, `✔ Đã hoàn tất & phản biện Mã đề ${codeSuffix} (${i}/${cloneCount})!`);
             }
-            try { localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(customExamPools)); } catch (e) {}
-            try { localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated)); } catch (e) {}
+            otapWriteJson('AI_CLONED_EXAM_POOLS', customExamPools);
+            otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
             createdCodes.forEach(cExam => syncExamToGoogleSheets(cExam, customExamPools[cExam.id] || []));
             populateAiCloneSourceSelect();
             updateAiCloneProgressUI(
@@ -6612,10 +7055,10 @@ ${createdCodes.map(c => `
     function toggleDailyLectureAutoUpdate() {
         const currentlyStopped = isDailyLectureAutoUpdateStopped();
         if (!currentlyStopped) {
-            localStorage.setItem('DAILY_LECTURE_AUTO_STOPPED', 'true');
+            safeLocalSet('DAILY_LECTURE_AUTO_STOPPED', 'true');
             alert("Đã kết thúc chế độ tự cập nhật bài giảng hằng ngày.");
         } else {
-            localStorage.setItem('DAILY_LECTURE_AUTO_STOPPED', 'false');
+            safeLocalSet('DAILY_LECTURE_AUTO_STOPPED', 'false');
             runDailyAutoLectureOptimization(true);
             alert("Đã kích hoạt lại chế độ tự cập nhật bài giảng cho 3 khối mỗi ngày.");
         }
@@ -6647,7 +7090,7 @@ ${createdCodes.map(c => `
                 window.LECTURE_LIBRARY.push(optimizedEntry);
             }
         });
-        localStorage.setItem('DAILY_LECTURE_LAST_RUN_DAY', todayStr);
+        safeLocalSet('DAILY_LECTURE_LAST_RUN_DAY', todayStr);
     }
     function renderMath(targetEl) {
         if (!window.renderMathInElement) return;
@@ -6822,6 +7265,7 @@ ${createdCodes.map(c => `
         document.getElementById('btn-top-stats').classList.toggle('hidden', !hasStaffCapability('viewStats'));
         document.getElementById('btn-top-matrix').classList.toggle('hidden', !hasStaffCapability('createMatrix'));
         document.getElementById('btn-top-ai-exam').classList.toggle('hidden', !hasStaffCapability('createMatrix'));
+const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _stBtnTop.classList.toggle('hidden', isStudent);
         const canShowBankTab = isAdmin || (currentUser.role === "teacher" && (teacherPermissions.uploadWord || teacherPermissions.viewBank));
         document.getElementById('tab-bank').classList.toggle('hidden', !canShowBankTab);
         // Luôn mở tab "📝 Đề kiểm tra" cho cả Học sinh, Giáo viên và Admin để học sinh thấy & làm đề AI / đề kiểm tra
@@ -6998,19 +7442,19 @@ ${isStudent ? '• Bài giảng & Đề ôn luyện' : '• Bài giảng, Ngân 
             createMatrix: document.getElementById('perm-create-matrix').checked,
             viewStats: document.getElementById('perm-view-stats').checked
         };
-        localStorage.setItem('TEACHER_PERMISSIONS_CFG', JSON.stringify(teacherPermissions));
+        safeLocalSet('TEACHER_PERMISSIONS_CFG', JSON.stringify(teacherPermissions));
         alert("Đã lưu cấu hình phân quyền cho vai trò Giáo viên.");
     }
     function resetDefaultTeacherPermissions() {
         teacherPermissions = { ...DEFAULT_TEACHER_PERMISSIONS };
-        localStorage.setItem('TEACHER_PERMISSIONS_CFG', JSON.stringify(teacherPermissions));
+        safeLocalSet('TEACHER_PERMISSIONS_CFG', JSON.stringify(teacherPermissions));
         openAdminManagementView();
     }
     function saveSiteSettingsFromAdmin() {
         siteConfig.title = document.getElementById('adm-site-title').value.trim() || siteConfig.title;
         siteConfig.subtitle = document.getElementById('adm-site-subtitle').value.trim() || siteConfig.subtitle;
         siteConfig.sheetsUrl = document.getElementById('adm-sheets-url').value.trim();
-        localStorage.setItem('SITE_CONFIG_CFG', JSON.stringify(siteConfig));
+        safeLocalSet('SITE_CONFIG_CFG', JSON.stringify(siteConfig));
         applySiteConfigToHeader();
         alert("Đã cập nhật cấu hình trang web.");
     }
@@ -7036,15 +7480,15 @@ ${isStudent ? '• Bài giảng & Đề ôn luyện' : '• Bài giảng, Ngân 
         if (!confirm("Xóa câu hỏi này khỏi ngân hàng?")) return;
         window.ALL_QUESTIONS = window.ALL_QUESTIONS.filter(q => q.id !== qId);
         try {
-            const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
+            const saved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
             const filteredSaved = saved.filter(q => q.id !== qId);
-            localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(filteredSaved));
+            otapWriteJson('CUSTOM_WORD_QUESTIONS', filteredSaved);
         } catch (e) {}
         renderAdminQuestionManager();
     }
     function clearAllCustomQuestionsAdmin() {
         if (!confirm("Xóa toàn bộ câu hỏi đã nạp thêm khỏi ngân hàng?")) return;
-        localStorage.removeItem('CUSTOM_WORD_QUESTIONS');
+        otapRemoveKey('CUSTOM_WORD_QUESTIONS');
         window.ALL_QUESTIONS = [...DEFAULT_QUESTIONS];
         renderAdminQuestionManager();
         alert("Đã đặt lại ngân hàng câu hỏi về mặc định.");
@@ -7056,25 +7500,247 @@ ${isStudent ? '• Bài giảng & Đề ôn luyện' : '• Bài giảng, Ngân 
         let totalBytes = 0;
         let bankBytes = 0;
         let examBytes = 0;
+        let lectureBytes = 0;
+        let recordsBytes = 0;
+        let configBytes = 0;
+        let otherAppBytes = 0;
+        const lsKeys = [];
         try {
             for (let i = 0; i < localStorage.length; i++) {
                 const k = localStorage.key(i);
                 const v = localStorage.getItem(k) || "";
                 const b = (k.length + v.length) * 2;
                 totalBytes += b;
-                if (k === 'CUSTOM_WORD_QUESTIONS') bankBytes += b;
-                if (k === 'AI_CLONED_EXAM_POOLS' || k === 'CUSTOM_MATRIX_EXAMS') examBytes += b;
+                let group = "other";
+                if (k === 'CUSTOM_WORD_QUESTIONS') { bankBytes += b; group = "bank"; }
+                else if (k === 'AI_CLONED_EXAM_POOLS' || k === 'CUSTOM_MATRIX_EXAMS') { examBytes += b; group = "exam"; }
+                else if (k && k.startsWith('CUSTOM_LECTURE_')) { lectureBytes += b; group = "lecture"; }
+                else if (k === 'AN_PHU_EXAM_RECORDS') { recordsBytes += b; group = "records"; }
+                else if (otapIsOwnAppKey(k)) { configBytes += b; group = "config"; }
+                else { otherAppBytes += b; group = "other"; }
+                lsKeys.push({ key: k, kb: Math.max(1, Math.round(b / 1024)), bytes: b, group, store: "localStorage" });
             }
         } catch (e) {}
+        lsKeys.sort((a, b) => b.bytes - a.bytes);
+        let idbTotalBytes = 0;
+        const idbKeys = [];
+        Object.keys(window._otapIdbByteMap || {}).forEach(k => {
+            const b = Number(window._otapIdbByteMap[k] || 0);
+            if (b > 0) {
+                idbTotalBytes += b;
+                idbKeys.push({ key: k, kb: Math.max(1, Math.round(b / 1024)), bytes: b, store: "IndexedDB" });
+            }
+        });
+        idbKeys.sort((a, b) => b.bytes - a.bytes);
         const maxBytes = 4.5 * 1024 * 1024;
         const pct = Math.min(100, Math.round((totalBytes / maxBytes) * 100));
         return {
             totalKB: Math.round(totalBytes / 1024),
             bankKB: Math.round(bankBytes / 1024),
             examKB: Math.round(examBytes / 1024),
+            lectureKB: Math.round(lectureBytes / 1024),
+            recordsKB: Math.round(recordsBytes / 1024),
+            configKB: Math.round(configBytes / 1024),
+            otherAppKB: Math.round(otherAppBytes / 1024),
+            idbTotalKB: Math.round(idbTotalBytes / 1024),
+            lsKeys,
+            idbKeys,
             pct,
             status: pct >= 80 ? 'danger' : (pct >= 55 ? 'warn' : 'ok')
         };
+    }
+    function openStorageManagerModal() {
+        const modal = document.getElementById('storage-manager-modal');
+        if (!modal) return;
+        const resEl = document.getElementById('sm-opt-result');
+        if (resEl) resEl.innerText = "";
+        renderStorageManagerModalContent();
+        modal.classList.remove('hidden');
+    }
+    function closeStorageManagerModal() {
+        const modal = document.getElementById('storage-manager-modal');
+        if (modal) modal.classList.add('hidden');
+    }
+    function renderStorageManagerModalContent() {
+        const st = getLocalStorageUsageStats();
+        const banner = document.getElementById('sm-summary-banner');
+        const tblWrap = document.getElementById('sm-keys-table-wrap');
+        const otherBox = document.getElementById('sm-other-apps-box');
+        const otherList = document.getElementById('sm-other-apps-list');
+        if (banner) {
+            const bg = st.status === 'danger' ? '#fef2f2' : (st.status === 'warn' ? '#fffbeb' : '#ecfdf5');
+            const bd = st.status === 'danger' ? '#fca5a5' : (st.status === 'warn' ? '#fcd34d' : '#6ee7b7');
+            const fg = st.status === 'danger' ? '#991b1b' : (st.status === 'warn' ? '#92400e' : '#065f46');
+            banner.style.background = bg;
+            banner.style.borderColor = bd;
+            banner.style.color = fg;
+            const migTxt = window._otapLastMigrationInfo
+                ? `<div style="margin-top:4px; font-size:0.82rem; color:#065f46;">✅ Đã tự động chuyển ${window._otapLastMigrationInfo.migratedKeys} mục (${window._otapLastMigrationInfo.freedKB} KB) sang IndexedDB lúc ${window._otapLastMigrationInfo.at}.</div>`
+                : "";
+            banner.innerHTML = `
+                <div style="font-weight:800; font-size:0.94rem;">
+                    💾 localStorage: ${st.totalKB.toLocaleString('vi-VN')} KB / 4.600 KB (${st.pct}%) &nbsp;|&nbsp; 🗄️ IndexedDB (không giới hạn nhỏ): ${st.idbTotalKB.toLocaleString('vi-VN')} KB
+                </div>
+                <div style="margin-top:4px; font-size:0.82rem; display:flex; gap:10px; flex-wrap:wrap;">
+                    <span>• Kho đề (LS): <b>${st.examKB} KB</b></span>
+                    <span>• Ngân hàng tạm (LS): <b>${st.bankKB} KB</b></span>
+                    <span>• Bài giảng tạm (LS): <b>${st.lectureKB} KB</b></span>
+                    <span>• Lịch sử thi (LS): <b>${st.recordsKB} KB</b></span>
+                    <span>• Web khác cùng tên miền: <b style="color:${st.otherAppKB > 100 ? '#dc2626' : 'inherit'};">${st.otherAppKB} KB</b></span>
+                </div>
+                ${migTxt}
+            `;
+        }
+        const lblLec = document.getElementById('sm-lbl-lec-kb');
+        const lblCloud = document.getElementById('sm-lbl-cloud-cnt');
+        const lblRec = document.getElementById('sm-lbl-rec-kb');
+        const lblBank = document.getElementById('sm-lbl-bank-kb');
+        const lecTotalKB = st.lectureKB + Math.round(Object.keys(window._otapIdbByteMap || {}).filter(k => k.startsWith('CUSTOM_LECTURE_')).reduce((s, k) => s + (window._otapIdbByteMap[k] || 0), 0) / 1024);
+        const recTotalKB = st.recordsKB + Math.round(((window._otapIdbByteMap || {}).AN_PHU_EXAM_RECORDS || 0) / 1024);
+        const bankTotalKB = st.bankKB + Math.round(((window._otapIdbByteMap || {}).CUSTOM_WORD_QUESTIONS || 0) / 1024);
+        const localExList = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
+        const cloudDraftCnt = Array.isArray(localExList) ? localExList.filter(e => e && window._cloudConfirmedExamIds && window._cloudConfirmedExamIds.has(e.id)).length : 0;
+        if (lblLec) lblLec.innerText = `(${lecTotalKB} KB)`;
+        if (lblCloud) lblCloud.innerText = `(${cloudDraftCnt} đề đã lên GitHub)`;
+        if (lblRec) lblRec.innerText = `(${recTotalKB} KB)`;
+        if (lblBank) lblBank.innerText = `(${bankTotalKB} KB)`;
+
+        const allRows = [
+            ...st.lsKeys.map(r => ({
+                ...r,
+                sourceTag: r.group === 'other'
+                    ? `<span class="badge" style="background:#fee2e2;color:#991b1b;">⚠️ Web khác cùng tên miền</span>`
+                    : `<span class="badge" style="background:#dbeafe;color:#1e40af;">localStorage (Cổng Toán)</span>`
+            })),
+            ...st.idbKeys.map(r => ({
+                ...r,
+                sourceTag: `<span class="badge" style="background:#dcfce7;color:#166534;">IndexedDB (Siêu nhẹ)</span>`
+            }))
+        ];
+        if (tblWrap) {
+            if (allRows.length === 0) {
+                tblWrap.innerHTML = `<div style="padding:12px; color:#059669; font-weight:600;">✅ Trình duyệt hoàn toàn sạch (0 KB).</div>`;
+            } else {
+                tblWrap.innerHTML = `
+                    <table class="data-table" style="font-size:0.82rem; margin:0;">
+                        <thead><tr><th>Tên khóa dữ liệu</th><th>Nơi lưu</th><th style="text-align:right;">Dung lượng</th></tr></thead>
+                        <tbody>
+                            ${allRows.map(r => `
+                                <tr>
+                                    <td style="font-family:monospace; word-break:break-all;">${r.key}</td>
+                                    <td>${r.sourceTag}</td>
+                                    <td style="text-align:right; font-weight:700; color:${r.store === 'localStorage' && r.kb >= 500 ? '#dc2626' : '#0f172a'};">${r.kb.toLocaleString('vi-VN')} KB</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+        }
+        const otherKeys = st.lsKeys.filter(r => r.group === 'other');
+        if (otherBox && otherList) {
+            if (otherKeys.length > 0) {
+                otherBox.classList.remove('hidden');
+                otherList.innerHTML = otherKeys.map(r => `
+                    <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer; margin:0;">
+                        <input type="checkbox" class="sm-other-key-chk" value="${r.key.replace(/"/g, '&quot;')}" style="width:auto;">
+                        <span style="font-family:monospace;">${r.key}</span>
+                        <span style="color:#b91c1c; font-weight:800;">(${r.kb.toLocaleString('vi-VN')} KB)</span>
+                    </label>
+                `).join('');
+            } else {
+                otherBox.classList.add('hidden');
+                otherList.innerHTML = "";
+            }
+        }
+    }
+    async function runOneClickStorageOptimization() {
+        const btn = document.getElementById('btn-sm-oneclick-opt');
+        const resEl = document.getElementById('sm-opt-result');
+        if (btn) btn.disabled = true;
+        if (resEl) resEl.innerText = "⏳ Đang nén ảnh Base64 thừa & chuyển toàn bộ dữ liệu lớn sang IndexedDB...";
+        try {
+            const before = getLocalStorageUsageStats();
+            await otapBootstrapIndexedDbAndAutoMigrate(true);
+            const after = getLocalStorageUsageStats();
+            const savedLs = Math.max(0, before.totalKB - after.totalKB);
+            if (resEl) {
+                resEl.innerText = `✅ Hoàn tất! localStorage giảm từ ${before.totalKB.toLocaleString('vi-VN')} KB xuống ${after.totalKB.toLocaleString('vi-VN')} KB (giải phóng ${savedLs.toLocaleString('vi-VN')} KB). IndexedDB đang lưu an toàn ${after.idbTotalKB.toLocaleString('vi-VN')} KB (100% đề & câu hỏi còn nguyên)!`;
+            }
+            renderStorageManagerModalContent();
+            const bankPanel = document.getElementById('panel-bank');
+            if (bankPanel && !bankPanel.classList.contains('hidden') && typeof renderQuestionBankTreePanel === "function") {
+                renderQuestionBankTreePanel();
+            }
+        } catch (e) {
+            if (resEl) resEl.innerText = "❌ Lỗi tối ưu: " + e.message;
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
+    function executeSelectiveStorageCleanup() {
+        const chkLec = document.getElementById('sm-chk-lectures')?.checked;
+        const chkCloud = document.getElementById('sm-chk-cloud-exams')?.checked;
+        const chkRec = document.getElementById('sm-chk-records')?.checked;
+        const chkBank = document.getElementById('sm-chk-bank')?.checked;
+        const otherChecked = Array.from(document.querySelectorAll('.sm-other-key-chk:checked')).map(el => el.value);
+        if (!chkLec && !chkCloud && !chkRec && !chkBank && otherChecked.length === 0) {
+            alert("Thầy vui lòng tích chọn ít nhất 1 mục cần dọn.");
+            return;
+        }
+        if (chkBank && !confirm("⚠️ Thầy đang chọn xóa Ngân hàng câu hỏi Word tạm.
+Hãy chắc chắn thầy đã bấm '📦 Sao lưu Ngân hàng (.js)' và tải lên GitHub trước khi dọn. Tiếp tục?")) {
+            return;
+        }
+        let cleanedNotes = [];
+        if (chkLec) {
+            const lecKeys = new Set();
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith("CUSTOM_LECTURE_")) lecKeys.add(k);
+            }
+            Object.keys(window._otapIdbMirror || {}).forEach(k => { if (k.startsWith("CUSTOM_LECTURE_")) lecKeys.add(k); });
+            lecKeys.forEach(k => otapRemoveKey(k));
+            cleanedNotes.push(`Đã dọn ${lecKeys.size} cache bài giảng cũ`);
+        }
+        if (chkCloud) {
+            const cloudIds = window._cloudConfirmedExamIds || new Set();
+            const curEx = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
+            const remEx = Array.isArray(curEx) ? curEx.filter(e => e && !cloudIds.has(e.id)) : [];
+            const removedExCnt = (Array.isArray(curEx) ? curEx.length : 0) - remEx.length;
+            otapWriteJson('CUSTOM_MATRIX_EXAMS', remEx);
+            const curPools = { ...otapReadJson('AI_CLONED_EXAM_POOLS', {}) };
+            let removedPoolCnt = 0;
+            Object.keys(curPools).forEach(exId => {
+                if (cloudIds.has(exId)) {
+                    delete curPools[exId];
+                    removedPoolCnt++;
+                }
+            });
+            otapWriteJson('AI_CLONED_EXAM_POOLS', curPools);
+            cleanedNotes.push(`Đã dọn ${Math.max(removedExCnt, removedPoolCnt)} bản nháp đề đã lên GitHub`);
+        }
+        if (chkRec) {
+            examRecords = [];
+            otapRemoveKey('AN_PHU_EXAM_RECORDS');
+            cleanedNotes.push("Đã dọn lịch sử lượt làm bài cục bộ");
+        }
+        if (chkBank) {
+            otapRemoveKey('CUSTOM_WORD_QUESTIONS');
+            cleanedNotes.push("Đã dọn Ngân hàng câu hỏi Word tạm");
+        }
+        if (otherChecked.length > 0) {
+            otherChecked.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+            cleanedNotes.push(`Đã dọn ${otherChecked.length} khóa của web khác cùng tên miền`);
+        }
+        renderStorageManagerModalContent();
+        const bankPanel = document.getElementById('panel-bank');
+        if (bankPanel && !bankPanel.classList.contains('hidden') && typeof renderQuestionBankTreePanel === "function") {
+            renderQuestionBankTreePanel();
+        }
+        alert("✅ Đã hoàn tất dọn bộ nhớ thông minh:
+• " + cleanedNotes.join("
+• "));
     }
     function downloadGradeQuestionBankJsFile(grade) {
         const g = String(grade || selectedFolderGrade || "12");
@@ -7098,19 +7764,7 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
         alert(`Đã xuất file ngan_hang_khoi_${g}.js (${list.length} câu).\nThầy tải file này lên thư mục GitHub: ngan-hang-de/khoi-${g}/ để mọi máy học sinh đều đọc được và giảm tải bộ nhớ trình duyệt!`);
     }
     function clearLocalWordBankCacheOnly() {
-        let localCount = 0;
-        try {
-            const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
-            localCount = Array.isArray(saved) ? saved.length : 0;
-        } catch (e) {}
-        if (localCount === 0) {
-            alert("Bộ nhớ tạm câu hỏi Word trên trình duyệt hiện đang trống (0 KB) — web đang rất nhẹ!");
-            return;
-        }
-        if (!confirm(`Bạn có chắc muốn dọn ${localCount} câu hỏi đang lưu tạm trong trình duyệt không?\n(Hãy chắc chắn đã bấm "📦 Xuất file .js" và tải lên thư mục ngan-hang-de/ trên GitHub trước khi dọn!)`)) return;
-        localStorage.removeItem('CUSTOM_WORD_QUESTIONS');
-        alert("Đã giải phóng bộ nhớ trình duyệt! Hãy bấm F5 để nạp sạch lại từ GitHub.");
-        renderQuestionBankTreePanel();
+        openStorageManagerModal();
     }
     function setAdminQPage(p) {
         window._adminQPage = Math.max(1, Number(p) || 1);
@@ -7593,9 +8247,9 @@ return `
         if (!confirm(`Xóa dữ liệu đề/câu hỏi gắn với "${lessonTitle}" không?`)) return;
         window.ALL_QUESTIONS = (window.ALL_QUESTIONS || []).filter(q => q.lessonId !== lessonId);
         try {
-            const savedCustom = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
+            const savedCustom = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
             const filteredCustom = savedCustom.filter(q => q.lessonId !== lessonId);
-            localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(filteredCustom));
+            otapWriteJson('CUSTOM_WORD_QUESTIONS', filteredCustom);
         } catch (e) {}
         renderPracticePanel();
         if (typeof renderQuestionBankTreePanel === "function") {
@@ -7748,16 +8402,19 @@ ${lsQs.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick
             const stStats = getLocalStorageUsageStats();
             const stCls = stStats.status === 'danger' ? 'danger' : (stStats.status === 'warn' ? 'warn' : 'ok');
             const stLabel = stStats.status === 'danger'
-                ? '⚠️ Bộ nhớ tạm gần đầy — nên xuất file .js lên GitHub rồi dọn bộ nhớ tạm!'
-                : (stStats.status === 'warn' ? '⚡ Khuyến nghị xuất file .js lên GitHub định kỳ để giữ web siêu mượt.' : '✅ Web đang chạy rất nhẹ và mượt.');
+                ? '⚠️ localStorage gần đầy — bấm "⚡ Tối ưu & Kiểm kê (1 chạm)" để chuyển sang IndexedDB & dọn an toàn!'
+                : (stStats.status === 'warn' ? '⚡ Khuyến nghị bấm "⚡ Tối ưu & Kiểm kê" để giữ web siêu mượt.' : '✅ Web đang chạy rất nhẹ và mượt.');
+            const otherWarn = stStats.otherAppKB > 50 ? ` • <b style="color:#b91c1c;">Web khác cùng tên miền: ${stStats.otherAppKB} KB</b>` : '';
             html += `
 <div class="exam-sync-strip ${stCls}" style="margin-bottom:14px;">
 <div>
-💾 <b>Bộ nhớ trình duyệt:</b> ${stStats.totalKB} KB / 4.600 KB (${stStats.pct}% — Ngân hàng tạm: ${stStats.bankKB} KB) • <span>${stLabel}</span>
+💾 <b>localStorage:</b> ${stStats.totalKB.toLocaleString('vi-VN')} KB / 4.600 KB (${stStats.pct}%) | 🗄️ <b>IndexedDB:</b> ${stStats.idbTotalKB.toLocaleString('vi-VN')} KB • <span>${stLabel}</span>
+<div style="font-size:0.78rem; margin-top:3px; opacity:0.92;">Chi tiết localStorage — Ngân hàng: <b>${stStats.bankKB} KB</b> • Kho đề: <b>${stStats.examKB} KB</b> • Bài giảng: <b>${stStats.lectureKB} KB</b> • Lịch sử: <b>${stStats.recordsKB} KB</b>${otherWarn}</div>
 </div>
 <div style="display:flex; gap:6px; flex-wrap:wrap;">
+<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="openStorageManagerModal()">⚡ Tối ưu & Kiểm kê (1 chạm)</button>
 <button type="button" class="btn btn-success btn-sm" onclick="downloadGradeQuestionBankJsFile('${selectedFolderGrade}')">📦 Xuất file .js Khối ${selectedFolderGrade} lên GitHub</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="clearLocalWordBankCacheOnly()">🧹 Dọn bộ nhớ tạm</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="clearLocalWordBankCacheOnly()">🧹 Dọn thông minh</button>
 </div>
 </div>
 <div class="card">
@@ -7893,7 +8550,7 @@ return `
         const foundMain = (window.ALL_QUESTIONS || []).find(item => item.id === qIdOrSpec);
         if (foundMain) return foundMain;
         try {
-            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             for (const exId of Object.keys(pools || {})) {
                 const arr = pools[exId];
                 if (Array.isArray(arr)) {
@@ -7955,7 +8612,7 @@ return `
     function getQuestionsForExamEditor(exObj) {
         if (!exObj) return [];
         try {
-            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             if (Array.isArray(pools[exObj.id]) && pools[exObj.id].length > 0) return pools[exObj.id];
         } catch (e) {}
         if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[exObj.id]) && window.PUBLISHED_EXAM_POOLS[exObj.id].length > 0) {
@@ -7973,7 +8630,7 @@ return `
     function getQuestionsForExamWordExport(exObj) {
         if (!exObj) return [];
         try {
-            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             if (Array.isArray(pools[exObj.id]) && pools[exObj.id].length > 0) return pools[exObj.id];
         } catch (e) {}
         if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[exObj.id]) && window.PUBLISHED_EXAM_POOLS[exObj.id].length > 0) {
@@ -8538,10 +9195,10 @@ ${pList.join("\n    ")}
         const qObj = qs[qIndex];
         if (!qObj) return;
         try {
-            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             if (!Array.isArray(pools[ex.id]) || pools[ex.id].length === 0) {
                 pools[ex.id] = qs;
-                localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+                otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
             }
         } catch (e) {}
         openEditQuestionModal(qObj, { source: "exam_editor", examId: ex.id, qIndex });
@@ -8569,11 +9226,11 @@ ${pList.join("\n    ")}
             password: newPw
         };
         let localCreated = [];
-        try { localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+        localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
         const lIdx = localCreated.findIndex(item => item.id === examId);
         if (lIdx >= 0) localCreated[lIdx] = updatedEx;
         else localCreated.push(updatedEx);
-        try { localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated)); } catch (e) {}
+        otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
         if (Array.isArray(window.PUBLISHED_EXAMS)) {
             const pIdx = window.PUBLISHED_EXAMS.findIndex(item => item.id === examId);
             if (pIdx >= 0) window.PUBLISHED_EXAMS[pIdx] = updatedEx;
@@ -8632,11 +9289,11 @@ ${pList.join("\n    ")}
             window.ALL_QUESTIONS[idx] = updated;
         }
         try {
-            const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
+            const saved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
             const sIdx = saved.findIndex(item => item.id === qId);
             if (sIdx >= 0) {
                 saved[sIdx] = updated;
-                localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved));
+                otapWriteJson('CUSTOM_WORD_QUESTIONS', saved);
             }
         } catch (e) {}
         if (ctx && ctx.source === "ai_preview" && typeof ctx.qIndex === "number") {
@@ -8647,19 +9304,19 @@ ${pList.join("\n    ")}
                 batch[0].questions[ctx.qIndex] = updated;
                 window._lastAiGeneratedExam = { examObj: batch[0].examObj, questions: batch[0].questions };
                 try {
-                    const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                    const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
                     pools[batch[0].examObj.id] = batch[0].questions;
-                    localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+                    otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
                 } catch (e) {}
                 renderAiGeneratedReviewBox(batch);
             }
         }
         if (ctx && ctx.source === "exam_editor" && ctx.examId && typeof ctx.qIndex === "number") {
             try {
-                const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
                 if (Array.isArray(pools[ctx.examId]) && pools[ctx.examId][ctx.qIndex]) {
                     pools[ctx.examId][ctx.qIndex] = updated;
-                    localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+                    otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
                 }
                 if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[ctx.examId]) && window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex]) {
                     window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex] = updated;
@@ -8682,8 +9339,8 @@ ${pList.join("\n    ")}
         if (!confirm("Xóa câu hỏi này khỏi ngân hàng?")) return;
         window.ALL_QUESTIONS = window.ALL_QUESTIONS.filter(item => item.id !== qId);
         try {
-            const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
-            localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved.filter(item => item.id !== qId)));
+            const saved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
+            otapWriteJson('CUSTOM_WORD_QUESTIONS', saved.filter(item => item.id !== qId));
         } catch (e) {}
         expandedLessonDrawerKey = drawerKey || expandedLessonDrawerKey;
         renderQuestionBankTreePanel();
@@ -8692,8 +9349,8 @@ ${pList.join("\n    ")}
         if (!confirm(`Xóa toàn bộ câu hỏi thuộc chuyên đề "${chapterTitle}"?`)) return;
         window.ALL_QUESTIONS = window.ALL_QUESTIONS.filter(item => !(item.grade === grade && item.chapterId === chapterId));
         try {
-            const saved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]');
-            localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(saved.filter(item => !(item.grade === grade && item.chapterId === chapterId))));
+            const saved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
+            otapWriteJson('CUSTOM_WORD_QUESTIONS', saved.filter(item => !(item.grade === grade && item.chapterId === chapterId)));
         } catch (e) {}
         renderQuestionBankTreePanel();
         alert(`Đã xóa câu hỏi thuộc chuyên đề "${chapterTitle}".`);
@@ -8996,6 +9653,17 @@ ${pList.join("\n    ")}
             const result = await mammoth.convertToHtml({ arrayBuffer: processedBuffer });
             const tempDiv = document.createElement('div');
             tempDiv.innerHTML = result.value;
+            const rawImgs = Array.from(tempDiv.querySelectorAll('img'));
+            if (rawImgs.length > 0) {
+                statusEl.innerText = `⏳ Đang tự động nén ${rawImgs.length} hình ảnh từ file Word sang WebP/JPEG siêu nhẹ...`;
+                for (const imgEl of rawImgs) {
+                    const srcAttr = imgEl.getAttribute('src') || '';
+                    if (srcAttr.startsWith('data:image/') && srcAttr.length > 36000) {
+                        const compressedSrc = await compressImageDataUrl(srcAttr, 820, 0.72);
+                        imgEl.setAttribute('src', compressedSrc);
+                    }
+                }
+            }
             const blocks = [];
             Array.from(tempDiv.children).forEach(el => {
                 const tag = el.tagName.toLowerCase();
@@ -9258,12 +9926,12 @@ ${extraHtml}
         window._tfOnlyImportMode = false;
         window.REGISTER_QUESTIONS(items);
         let existingSaved = [];
-        try { existingSaved = JSON.parse(localStorage.getItem('CUSTOM_WORD_QUESTIONS') || '[]'); } catch (e) {}
+        existingSaved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
         const idSeen = new Set(existingSaved.map(x => x.id));
         items.forEach(it => { if (!idSeen.has(it.id)) { existingSaved.push(it); idSeen.add(it.id); } });
         let quotaWarn = "";
         try {
-            localStorage.setItem('CUSTOM_WORD_QUESTIONS', JSON.stringify(existingSaved));
+            otapWriteJson('CUSTOM_WORD_QUESTIONS', existingSaved);
         } catch (lsErr) {
             quotaWarn = "\n⚠️ Lưu ý: Bộ nhớ tạm trình duyệt (5 MB) đã đầy nên câu hỏi mới chỉ giữ trên phiên hiện tại. Thầy hãy bấm ngay nút '📦 Xuất file .js lên GitHub' ở trên để lưu vĩnh viễn không giới hạn dung lượng!";
         }
@@ -9381,7 +10049,7 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
             ...getDeletedExamIdsSet(),
             ...(window.PUBLISHED_DELETED_IDS || [])
         ]);
-        const localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]');
+        const localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
         const mergedMap = new Map();
         [...(window.PUBLISHED_EXAMS || []), ...localCreated].forEach(rawEx => {
             const ex = normalizeSingleExamRecord(rawEx);
@@ -9390,12 +10058,12 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
             }
         });
         const examsOut = [...mergedMap.values()];
-        const localPools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+        const localPools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
         const poolsOut = {};
         examsOut.forEach(ex => {
             const p = localPools[ex.id] || (window.PUBLISHED_EXAM_POOLS || {})[ex.id];
             if (Array.isArray(p) && p.length > 0) {
-                poolsOut[ex.id] = p;
+                poolsOut[ex.id] = p.map(otapCompactQuestionForStorage);
             }
         });
         return {
@@ -9451,7 +10119,7 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
         const repo = (document.getElementById('gh-sync-repo')?.value || "TinhHoa2026/on-tap-toan-an-phu").trim();
         const token = (document.getElementById('gh-sync-token')?.value || "").trim();
         try {
-            localStorage.setItem('GH_SYNC_CFG', JSON.stringify({ repo, token }));
+            safeLocalSet('GH_SYNC_CFG', JSON.stringify({ repo, token }));
         } catch (e) {}
         const st = document.getElementById('gh-sync-status');
         if (st) st.innerText = token ? "✔ Đã lưu GitHub Token trên máy này." : "⚠️ Chưa nhập Token.";
@@ -9506,6 +10174,15 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
             }
             bundle.exams.forEach(ex => window._cloudConfirmedExamIds.add(ex.id));
             window.PUBLISHED_EXAMS = bundle.exams;
+            window.PUBLISHED_EXAM_POOLS = { ...(window.PUBLISHED_EXAM_POOLS || {}), ...(bundle.pools || {}) };
+            try {
+                const pubSet = new Set(bundle.exams.map(e => e.id));
+                const remExams = otapReadJson('CUSTOM_MATRIX_EXAMS', []).filter(e => e && !pubSet.has(e.id));
+                otapWriteJson('CUSTOM_MATRIX_EXAMS', remExams);
+                const curPools = { ...otapReadJson('AI_CLONED_EXAM_POOLS', {}) };
+                pubSet.forEach(id => { delete curPools[id]; });
+                otapWriteJson('AI_CLONED_EXAM_POOLS', curPools);
+            } catch (_) {}
             window._examSyncState = {
                 status: "ok",
                 text: `✔ Đã phát hành ${bundle.exams.length} đề trực tiếp lên GitHub! Chờ ~30 giây là mọi điện thoại học sinh thấy đủ.`,
@@ -9529,7 +10206,7 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
             let qList = Array.isArray(questionsArr) && questionsArr.length > 0 ? questionsArr : [];
             if (qList.length === 0) {
                 try {
-                    const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+                    const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
                     if (Array.isArray(pools[examObj.id])) qList = pools[examObj.id];
                 } catch (e) {}
             }
@@ -9577,8 +10254,8 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
     }
     async function pushAllLocalExamsToGoogleSheets(showFeedback) {
         try {
-            const localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]');
-            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            const localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
+            const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             const delSet = getDeletedExamIdsSet();
             const validList = localCreated.filter(e => e && e.id && !delSet.has(e.id));
             window._examSyncState = { status: "syncing", text: `⏳ Đang đẩy & kiểm tra ${validList.length} đề lên Google Sheets...`, sheetsSupported: null, remoteCount: 0 };
@@ -9689,9 +10366,9 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
                 return { ok: true, sheetsSupported: Boolean(data && data.ok === true), remoteCount: 0 };
             }
             let localExams = [];
-            try { localExams = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+            localExams = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
             let localPools = {};
-            try { localPools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}'); } catch (e) {}
+            localPools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             const delSet = getDeletedExamIdsSet();
             let addedCnt = 0;
             let validRemoteCount = 0;
@@ -9733,8 +10410,8 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
                 }
             });
             if (validRemoteCount > 0) {
-                try { localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localExams)); } catch (e) {}
-                try { localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(localPools)); } catch (e) {}
+                otapWriteJson('CUSTOM_MATRIX_EXAMS', localExams);
+                otapWriteJson('AI_CLONED_EXAM_POOLS', localPools);
                 try { migrateMisplacedFinalExamsOnce(); } catch (e) {}
                 window._examSyncState = {
                     status: "ok",
@@ -9770,7 +10447,7 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
             hash = ((hash << 5) - hash + seedStr.charCodeAt(i)) | 0;
         }
         const chosen = groupExamIds[Math.abs(hash) % groupExamIds.length];
-        try { localStorage.setItem(lockKey, chosen); } catch (e) {}
+        safeLocalSet(lockKey, chosen);
         return chosen;
     }
     function getDeletedExamIdsSet() {
@@ -9781,20 +10458,20 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
         }
     }
     function saveDeletedExamIdsSet(idSet) {
-        localStorage.setItem('DELETED_EXAM_IDS', JSON.stringify([...idSet]));
+        safeLocalSet('DELETED_EXAM_IDS', JSON.stringify([...idSet]));
     }
     function deleteSingleExamByStaff(examId) {
         if (currentUser.role !== "admin" && currentUser.role !== "teacher") return;
         if (!confirm("Thầy/Admin có chắc chắn muốn xóa đề này không?")) return;
         try {
-            const localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]');
+            const localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
             const remaining = localCreated.filter(e => e.id !== examId);
-            localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(remaining));
+            otapWriteJson('CUSTOM_MATRIX_EXAMS', remaining);
         } catch (e) {}
         try {
-            const pools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             delete pools[examId];
-            localStorage.setItem('AI_CLONED_EXAM_POOLS', JSON.stringify(pools));
+            otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
         } catch (e) {}
         const delSet = getDeletedExamIdsSet();
         delSet.add(examId);
@@ -9815,9 +10492,9 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
         examsInGrade.forEach(ex => delSet.add(ex.id));
         saveDeletedExamIdsSet(delSet);
         try {
-            const localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]');
+            const localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
             const remaining = localCreated.filter(e => !(String(e.grade) === String(selectedFolderGrade) && isTeacherTestExamItem(e)));
-            localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(remaining));
+            otapWriteJson('CUSTOM_MATRIX_EXAMS', remaining);
         } catch (e) {}
         renderExamsPanel();
         populateAiCloneSourceSelect();
@@ -10575,9 +11252,9 @@ return `
         }
         obj.examCategory = "test";
         let localCreated = [];
-        try { localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]'); } catch (e) {}
+        localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
         localCreated.push(obj);
-        localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated));
+        otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
         syncExamToGoogleSheets(obj, []);
         exportMatrixConfigCode(obj);
         alert("Đã lưu đề kiểm tra vào mục Đề kiểm tra & đồng bộ cho Học sinh!");
@@ -10764,7 +11441,7 @@ return `
     }
     function migrateMisplacedFinalExamsOnce() {
         try {
-            const localCreated = JSON.parse(localStorage.getItem('CUSTOM_MATRIX_EXAMS') || '[]');
+            const localCreated = otapReadJson('CUSTOM_MATRIX_EXAMS', []);
             let changed = false;
             localCreated.forEach(ex => {
                 if (!ex || !ex.title) return;
@@ -10783,7 +11460,7 @@ return `
                 }
             });
             if (changed) {
-                localStorage.setItem('CUSTOM_MATRIX_EXAMS', JSON.stringify(localCreated));
+                otapWriteJson('CUSTOM_MATRIX_EXAMS', localCreated);
             }
         } catch (e) {}
     }
@@ -10894,7 +11571,7 @@ return `
     function runExamFromMatrixObject(exObj, showCriticLog) {
         normalizeAllQuestionsToMathType();
         try {
-            const localPools = JSON.parse(localStorage.getItem('AI_CLONED_EXAM_POOLS') || '{}');
+            const localPools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             const publishedPools = window.PUBLISHED_EXAM_POOLS || {};
             const prePool = (exObj && exObj.id && Array.isArray(localPools[exObj.id]) && localPools[exObj.id].length > 0)
                 ? localPools[exObj.id]
@@ -10988,7 +11665,8 @@ return `
         });
         saveExamRecordsToStorage();
         // BẮT BUỘC sắp xếp từ Dễ đến Khó (NB -> TH -> VD -> VDC) trong từng dạng; chỉ đảo thứ tự ngẫu nhiên giữa các câu CÙNG MỨC ĐỘ
-        const orderedQuestions = sortQuestionsEasyToHardBySection(rawQuestions, true);
+        const hydratedQuestions = (rawQuestions || []).map(item => applyMathTypeConversionToQuestion({ ...item }, false));
+        const orderedQuestions = sortQuestionsEasyToHardBySection(hydratedQuestions, true);
         preparedQuestions = orderedQuestions.map(item => {
             if (item.type === "mcq" && Array.isArray(item.options) && item.options.length > 0) {
                 const correctText = item.options[item.answer];
@@ -11211,7 +11889,7 @@ ${bodyHTML}
         saveExamRecordsToStorage();
         if (activeExamMeta.strictMode) {
             const lockKey = `submitted_${activeExamMeta.id}_${currentUser.cls}_${currentUser.name}`;
-            localStorage.setItem(lockKey, finalScore10);
+            safeLocalSet(lockKey, String(finalScore10));
         }
         document.getElementById('exam-screen').classList.add('hidden');
         document.getElementById('result-screen').classList.remove('hidden');
@@ -11336,12 +12014,9 @@ ${bodyHTML}
             const chapters = CURRICULUM_TREE[g]?.chapters || [];
             chapters.forEach(ch => {
                 if (window.LECTURE_CHAPTER_STORE[ch.id]) return;
-                const raw = localStorage.getItem('CUSTOM_LECTURE_' + ch.id);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && (Array.isArray(parsed.summary_theory) || Array.isArray(parsed.lesson_details))) {
-                        window.LECTURE_CHAPTER_STORE[ch.id] = parsed;
-                    }
+                const parsed = otapReadJson('CUSTOM_LECTURE_' + ch.id, null);
+                if (parsed && (Array.isArray(parsed.summary_theory) || Array.isArray(parsed.lesson_details))) {
+                    window.LECTURE_CHAPTER_STORE[ch.id] = parsed;
                 }
             });
         } catch (e) {}
@@ -11428,7 +12103,7 @@ ${bodyHTML}
         if (!CURRICULUM_TREE[g]) return;
         if (forceReload) {
             (CURRICULUM_TREE[g].chapters || []).forEach(ch => {
-                try { localStorage.removeItem('CUSTOM_LECTURE_' + ch.id); } catch (_) {}
+                otapRemoveKey('CUSTOM_LECTURE_' + ch.id);
                 delete window.LECTURE_CHAPTER_STORE[ch.id];
             });
         } else {
@@ -11560,8 +12235,8 @@ ${bodyHTML}
         const ghTok = (document.getElementById('lec-council-gh-token')?.value || "").trim();
         const ghRepo = (document.getElementById('lec-council-gh-repo')?.value || "TinhHoa2026/on-tap-toan-an-phu").trim();
         try {
-            if (gKey) localStorage.setItem('GEMINI_API_KEY_CFG', gKey);
-            localStorage.setItem('GH_SYNC_CFG', JSON.stringify({ repo: ghRepo, token: ghTok }));
+            if (gKey) safeLocalSet('GEMINI_API_KEY_CFG', gKey);
+            safeLocalSet('GH_SYNC_CFG', JSON.stringify({ repo: ghRepo, token: ghTok }));
         } catch (e) {}
         const msgEl = document.getElementById('lec-council-key-msg');
         if (msgEl) msgEl.innerText = "✔ Đã lưu Key AI & GitHub Token trên máy này!";
@@ -11921,7 +12596,7 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
             }
             window.LECTURE_CHAPTER_STORE[ch.id] = sanitized;
             window._dirtyLectureChapterIds.add(ch.id);
-            try { localStorage.setItem('CUSTOM_LECTURE_' + ch.id, JSON.stringify(sanitized)); } catch (e) {}
+            otapWriteJson('CUSTOM_LECTURE_' + ch.id, sanitized);
             if (!silentMode) {
                 updateLectureCouncilProgress(100, `✅ Đã hoàn tất phản biện & bổ sung ${ch.title}!`, "Thầy có thể xem trực tiếp ngay trên web hoặc bấm '🚀 3. Đẩy thẳng lên GitHub' để phát hành cho mọi học sinh.");
                 await runLectureDeepCouncilAudit(g);
@@ -12019,6 +12694,7 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                 throw new Error(`GitHub HTTP ${putResp.status}: ${errTxt.slice(0, 140)}`);
             }
             window._dirtyLectureChapterIds.delete(chId);
+            otapRemoveKey('CUSTOM_LECTURE_' + chId);
             if (!silentMode) {
                 await runLectureDeepCouncilAudit(g);
                 renderLecturesTreePanel(true);
@@ -12122,7 +12798,7 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                 (CURRICULUM_TREE[bundleGrade]?.chapters || []).forEach(ch => {
                     if (window.LECTURE_CHAPTER_STORE[ch.id]) {
                         window._dirtyLectureChapterIds.add(ch.id);
-                        try { localStorage.setItem('CUSTOM_LECTURE_' + ch.id, JSON.stringify(window.LECTURE_CHAPTER_STORE[ch.id])); } catch (e) {}
+                        otapWriteJson('CUSTOM_LECTURE_' + ch.id, window.LECTURE_CHAPTER_STORE[ch.id]);
                     }
                 });
                 if (!skipRender) renderLecturesTreePanel(true);
@@ -12134,7 +12810,7 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                 || (CURRICULUM_TREE[selectedFolderGrade]?.chapters?.[0]?.id || "T12_C1");
             window.LECTURE_CHAPTER_STORE[targetChId] = dataObj;
             window._dirtyLectureChapterIds.add(targetChId);
-            try { localStorage.setItem('CUSTOM_LECTURE_' + targetChId, JSON.stringify(dataObj)); } catch (e) {}
+            otapWriteJson('CUSTOM_LECTURE_' + targetChId, dataObj);
             if (!skipRender) renderLecturesTreePanel(true);
             return true;
         }
