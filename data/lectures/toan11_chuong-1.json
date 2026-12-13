@@ -1,0 +1,87 @@
+{
+  "chapter_id": "T11_CD",
+  "title": "Chuyên đề học tập Toán 11",
+  "summary": "Phép biến hình trong mặt phẳng, Lí thuyết đồ thị và Vẽ kĩ thuật ứng dụng trong thực tiễn.",
+  "summary_theory": [
+    {
+      "topic": "Chuyên đề 1: Phép biến hình trong mặt phẳng",
+      "content": "(1) Phép tịnh tiến, đối xứng trục, đối xứng tâm và phép quay là các phép dời hình bảo toàn khoảng cách giữa hai điểm bất kì.\n(2) Phép vị tự và phép đồng dạng thay đổi khoảng cách theo tỉ số cố định.\n(3) Biểu thức tọa độ và tính chất hình học là công cụ giải toán chính."
+    },
+    {
+      "topic": "Chuyên đề 2: Lí thuyết đồ thị",
+      "content": "(1) Đồ thị gồm tập đỉnh và tập cạnh biểu diễn các mối quan hệ.\n(2) Định lí bắt tay khẳng định tổng bậc các đỉnh bằng hai lần số cạnh.\n(3) Chu trình Euler và Hamilton giải quyết bài toán tìm đường đi tối ưu."
+    },
+    {
+      "topic": "Chuyên đề 3: Vẽ kĩ thuật",
+      "content": "(1) Hình chiếu vuông góc biểu diễn vật thể qua 3 mặt phẳng hình chiếu.\n(2) Hình chiếu trục đo thể hiện đồng thời ba chiều không gian.\n(3) Đọc và vẽ bản vẽ kĩ thuật đúng tiêu chuẩn."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Chủ đề 1: Thiết kế hoa văn và hình học đối xứng",
+      "formulas": [
+        "Bước 1: Xác định tâm quay hoặc trục đối xứng của họa tiết cơ sở.",
+        "Bước 2: Áp dụng công thức phép quay $Q_{(O, \\varphi)}$ hoặc đối xứng trục để nhân bản họa tiết.",
+        "Bước 3: Hoàn thiện bản thiết kế hoa văn trang trí."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 2: Tối ưu hóa lộ trình giao hàng với Lí thuyết đồ thị",
+      "formulas": [
+        "Bước 1: Xây dựng đồ thị với các đỉnh là địa điểm và cạnh là quãng đường.",
+        "Bước 2: Kiểm tra điều kiện tồn tại chu trình hoặc đường đi Euler/Hamilton.",
+        "Bước 3: Tìm đường đi ngắn nhất để tối ưu hóa chi phí vận chuyển."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T11_CD1_B1_7",
+      "lesson_title": "CĐ 1 – Bài 1–7. Phép biến hình, tịnh tiến, đối xứng, quay, dời hình, vị tự, đồng dạng",
+      "theory": [
+        "Phép tịnh tiến theo vectơ $\\overrightarrow{u}(a; b)$ biến điểm $M(x; y)$ thành điểm $M'(x'; y')$ thỏa mãn:\n(1) $\\overrightarrow{MM'} = \\overrightarrow{u}$\n(2) $x' = x + a$\n(3) $y' = y + b$",
+        "Phép quay tâm $O$ góc quay $\\varphi$ biến điểm $M$ thành điểm $M'$ sao cho:\n(1) $OM = OM'$\n(2) $(\\overrightarrow{OM}, \\overrightarrow{OM'}) = \\varphi$",
+        "Phép vị tự tỉ số $k$ ($k \\neq 0$) tâm $O$ biến điểm $M$ thành $M'$ thỏa mãn:\n(1) $\\overrightarrow{OM'} = k\\overrightarrow{OM}$\n(2) Biến đoạn thẳng thành đoạn thẳng có độ dài nhân với $|k|$\n(3) Biến tam giác thành tam giác đồng dạng với tỉ số $|k|$."
+      ],
+      "formulas": [
+        "Biểu thức tọa độ phép tịnh tiến: $T_{\\overrightarrow{u}(a;b)}: \\begin{cases} x' = x + a \\\\ y' = y + b \\end{cases}$",
+        "Biểu thức tọa độ phép đối xứng tâm $O$: $Đ_O: \\begin{cases} x' = -x \\\\ y' = -y \\end{cases}$",
+        "Biểu thức tọa độ phép vị tự tâm $O$: $V_{(O, k)}: \\begin{cases} x' = kx \\\\ y' = ky \\end{cases}$"
+      ],
+      "svg_title": "Minh họa phép biến hình, tịnh tiến, quay và vị tự trong mặt phẳng",
+      "svg_code": ""
+    },
+    {
+      "lesson_id": "T11_CD2_B8_10",
+      "lesson_title": "CĐ 2 – Bài 8–10. Khái niệm lý thuyết đồ thị, Euler, Hamilton, đường đi tối ưu",
+      "theory": [
+        "Đồ thị vô hướng $G = (V, E)$ gồm tập các đỉnh $V$ và tập các cạnh $E$ nối các cặp đỉnh:\n(1) Bậc của đỉnh $\\deg(v)$ là số cạnh liên thuộc với đỉnh $v$.\n(2) Tổng bậc của tất cả các đỉnh bằng hai lần số cạnh.\n(3) Đồ thị liên thông là đồ thị có đường đi giữa mọi cặp đỉnh.",
+        "Chu trình và đường đi Euler:\n(1) Đường đi Euler là đường đi đi qua mỗi cạnh của đồ thị đúng một lần.\n(2) Chu trình Euler là đường đi Euler xuất phát và kết thúc tại cùng một đỉnh.\n(3) Định lí Euler: Đồ thị liên thông có chu trình Euler khi và chỉ khi mọi đỉnh đều có bậc chẵn.",
+        "Đường đi Hamilton:\n(1) Đường đi Hamilton là đường đi qua mỗi đỉnh của đồ thị đúng một lần.\n(2) Chu trình Hamilton là chu trình đi qua mỗi đỉnh đúng một lần.\n(3) Ứng dụng giải quyết bài toán người đưa thư và tối ưu hóa lộ trình."
+      ],
+      "formulas": [
+        "Định lí bắt tay: $\\sum_{v \\in V} \\deg(v) = 2|E|$",
+        "Số đỉnh bậc lẻ trong mọi đồ thị luôn là một số chẵn.",
+        "Đường đi ngắn nhất trên đồ thị có trọng số giải quyết bằng thuật toán Dijkstra."
+      ],
+      "svg_title": "Minh họa đồ thị vô hướng, chu trình Euler và Hamilton",
+      "svg_code": ""
+    },
+    {
+      "lesson_id": "T11_CD3_B11_12",
+      "lesson_title": "CĐ 3 – Bài 11–12. Hình chiếu vuông góc, trục đo & Bản vẽ kĩ thuật",
+      "theory": [
+        "Hình chiếu vuông góc:\n(1) Sử dụng ba mặt phẳng hình chiếu vuông góc gồm mặt phẳng đứng, mặt phẳng bằng và mặt phẳng cạnh.\n(2) Biểu diễn chính xác hình dạng và kích thước của vật thể ba chiều trên mặt phẳng hai chiều.\n(3) Đảm bảo tính liên hệ giữa các hình chiếu.",
+        "Hình chiếu trục đo:\n(1) Biểu diễn đồng thời ba chiều (chiều dài, chiều rộng, chiều cao) của vật thể trên một hình vẽ duy nhất.\n(2) Các loại hình chiếu trục đo thường gặp: Hình chiếu trục đo vuông góc đều và hình chiếu trục đo xiên góc cân.\n(3) Hệ số biến dạng theo các trục tọa độ.",
+        "Bản vẽ kĩ thuật:\n(1) Tuân thủ các tiêu chuẩn trình bày bản vẽ (nét vẽ, tỉ lệ, chữ viết).\n(2) Ghi kích thước đầy đủ và chính xác theo quy định.\n(3) Đọc và vẽ được bản vẽ chi tiết và bản vẽ lắp đơn giản."
+      ],
+      "formulas": [
+        "Hệ số biến dạng theo trục trong hình chiếu trục đo vuông góc đều: $p = q = r = 1$.",
+        "Góc trục đo trong hình chiếu vuông góc đều: $\\widehat{XOY} = \\widehat{YOZ} = \\widehat{ZOX} = 120^{\\circ}$.",
+        "Quy tắc bố trí các hình chiếu: Hình chiếu bằng đặt dưới hình chiếu đứng, hình chiếu cạnh đặt bên phải hình chiếu đứng."
+      ],
+      "svg_title": "Minh họa hình chiếu vuông góc và hình chiếu trục đo của vật thể",
+      "svg_code": ""
+    }
+  ]
+}
