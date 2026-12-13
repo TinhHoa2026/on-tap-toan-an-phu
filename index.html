@@ -383,12 +383,12 @@
 <div class="breadcrumb">
 <span class="link" onclick="showRootFolders()">🏠 Quay lại Trang chủ</span>
 <span>/</span>
-<span style="color:#0f172a;">🤖 Tự tạo đề bằng AI theo Ma trận & Bản đặc tả (Phản biện độc lập 2 vòng)</span>
+<span style="color:#0f172a;">🤖 Tự tạo đề bằng AI theo Bộ Quy Tắc 5 Trụ Cột – Hội đồng 10 Chuyên gia (2 Nhóm)</span>
 </div>
 <div class="card">
-<h3 style="margin-top:0; color:var(--primary);">🤖 TỰ TẠO ĐỀ KIỂM TRA BẰNG AI THEO MA TRẬN</h3>
+<h3 style="margin-top:0; color:var(--primary);">🤖 TỰ TẠO ĐỀ BẰNG AI – HỘI ĐỒNG 10 CHUYÊN GIA (2 NHÓM)</h3>
 <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
-Chọn số câu trực tiếp theo <b>Chương / Bài học</b> giống mục Soạn đề theo ma trận. Hệ thống tự động gắn <b>Yêu cầu cần đạt (GDPT 2018 – KNTT)</b>, <b>câu lệnh ràng buộc mức độ NB – TH – VD</b> và chạy <b>2 vòng phản biện độc lập</b> trước khi xuất đề chuẩn MathType.
+Áp dụng trọn bộ <b>5 Trụ cột</b>: <b>Nhóm 1 (5 chuyên gia)</b> biên soạn tuần tự từng câu theo ma trận & phản biện nội bộ 2 vòng (đúng mức độ NB–TH–VD, phù hợp vùng miền, đồ họa kép bản thô đề ↔ tô màu lời giải) → <b>Nhóm 2 (5 chuyên gia)</b> thẩm định độc lập 6 tiêu chí & chống lặp dạng ≤ 30%, không trùng hình ảnh/bối cảnh thực tế (dự phòng <b>Nano Banana 3</b>).
 </p>
 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
 <div>
@@ -419,6 +419,14 @@ Chọn số câu trực tiếp theo <b>Chương / Bài học</b> giống mục S
 <select id="ai-strict">
 <option value="false">Ôn luyện tự do</option>
 <option value="true">Thi nghiêm túc</option>
+</select>
+</div>
+<div>
+<label>5. Trình độ HS theo vùng miền:</label>
+<select id="ai-region-level">
+<option value="co_ban">Cơ bản (Đại trà / Vùng nông thôn – THPT An Phú)</option>
+<option value="chuan">Chuẩn (Phân hóa Tốt nghiệp THPT)</option>
+<option value="kha_gioi">Khá – Giỏi (Bồi dưỡng / Ôn điểm 9+)</option>
 </select>
 </div>
 </div>
@@ -459,7 +467,7 @@ Nếu không tải file, AI sẽ tự động bám sát <b>Yêu cầu cần đ�
 <label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Ưu tiên bài toán thực tế ngắn gọn, gắn với đời sống" checked onchange="syncAiPresetChipStyle(this)"> ✔ Bài toán thực tế ngắn gọn</label>
 <label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Hình vẽ đề bài là hình thô chỉ ký hiệu đúng giả thuyết đã cho, không chú thích thêm ẩn phụ (như chiều cao h, tâm O...)" checked onchange="syncAiPresetChipStyle(this)"> ✔ Hình vẽ thô chỉ ký hiệu giả thuyết</label>
 <label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Dùng Icon thực tế sinh động (flycam, bể nước, đèn chùm...) và vẽ đúng tỉ lệ 3D trong 2D kèm mũi tên trục Ox, Oy, Oz" checked onchange="syncAiPresetChipStyle(this)"> ✔ Icon thực tế & đúng tỉ lệ 3D→2D</label>
-<label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" id="ai-opt-nano-banana" value="Dự phòng Nano Banana 2 khi bài toán thực tế chưa có hình SVG phù hợp" onchange="syncAiPresetChipStyle(this)"> 🍌 Dự phòng Nano Banana 2 (chỉ khi thiếu SVG)</label>
+<label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" id="ai-opt-nano-banana" value="Dự phòng Nano Banana 3 khi bài toán thực tế chưa có hình SVG phù hợp" onchange="syncAiPresetChipStyle(this)"> 🍌 Dự phòng Nano Banana 3 (chỉ khi thiếu SVG)</label>
 <label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Không dùng tham số phức tạp (m, a, b)" onchange="syncAiPresetChipStyle(this)"> Không dùng tham số phức tạp</label>
 <label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Bám sát cấu trúc đề minh họa TN THPT 2025–2026" onchange="syncAiPresetChipStyle(this)"> Bám sát đề minh họa TN THPT</label>
 <label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Lời giải chi tiết từng bước dễ hiểu cho học sinh tự ôn tập" checked onchange="syncAiPresetChipStyle(this)"> ✔ Lời giải chi tiết từng bước</label>
@@ -508,18 +516,25 @@ Nếu không tải file, AI sẽ tự động bám sát <b>Yêu cầu cần đ�
 <span class="q-badge" style="background:#fff; color:#065f46; border:1px solid #6ee7b7;">Bấm để mở / thu gọn</span>
 </div>
 <div id="ai-clone-tool-body" class="hidden" style="padding:14px 16px;">
-<p style="font-size:0.88rem; color:#047857; margin:0 0 12px;">Chọn đề gốc đã tạo từ ma trận và số lượng mã đề cần nhân bản. AI sẽ bám sát đề gốc để sinh các biến thể đẳng cấu (thay đổi tham số/bối cảnh tương đương, xáo trộn phương án) và phản biện độc lập 2 vòng trước khi xuất đồng loạt.</p>
-<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:end;">
+<p style="font-size:0.88rem; color:#047857; margin:0 0 12px;">Hội đồng 10 chuyên gia (Nhóm 1 biên soạn tuần tự 2 vòng → Nhóm 2 thẩm định độc lập) nhân bản nhiều đề từ đề gốc: <b>0% trùng câu hỏi, 0% trùng hình ảnh (đồ thị/BBT/hình học), 0% trùng bối cảnh thực tế</b>, đồ họa kép bản thô ↔ lời giải tô màu sắc nét từ kho SVG của web.</p>
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; align-items:end;">
 <div>
 <label>1. Chọn Đề gốc từ Ma trận:</label>
 <select id="ai-clone-source-exam"></select>
 </div>
 <div>
-<label>2. Số lượng đề nhân bản (mã đề):</label>
+<label>2. Chế độ nhân bản & Chống lặp:</label>
+<select id="ai-clone-mode">
+<option value="fresh_30">Đề mới chống lặp dạng ≤ 30% (đổi dạng, đổi hình & bối cảnh thực tế)</option>
+<option value="isomorphic">Mã đề đẳng cấu cùng kỳ thi (khớp ma trận, 100% khác số liệu/hình/bối cảnh)</option>
+</select>
+</div>
+<div>
+<label>3. Số lượng đề nhân bản (mã đề):</label>
 <input type="number" id="ai-clone-count" value="4" min="1" max="30">
 </div>
 <div>
-<button type="button" class="btn btn-success btn-full" id="btn-run-ai-clone" onclick="cloneSimilarExamsWithTwoRoundCritic()">🧬 NHÂN BẢN ĐỀ TƯƠNG TỰ (PHẢN BIỆN 2 VÒNG)</button>
+<button type="button" class="btn btn-success btn-full" id="btn-run-ai-clone" onclick="cloneSimilarExamsWithTwoRoundCritic()">🧬 NHÂN BẢN ĐỀ TƯƠNG TỰ (HỘI ĐỒNG 10 CHUYÊN GIA)</button>
 </div>
 </div>
 <div id="ai-clone-progress-panel" class="ai-progress-panel hidden" style="margin-top:12px;">
@@ -891,7 +906,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261213c"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261213d"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
 (function(){
@@ -3637,11 +3652,62 @@ return { diagramType: "graph", kind: "parabola", a, b, c };
 } catch (e) {}
 return null;
 }
+function replaceWebModelTagsBalanced(rawStr, replacerFn) {
+if (!rawStr || typeof rawStr !== "string") return rawStr;
+let out = "";
+let i = 0;
+const prefix = "[WEB_MODEL:";
+while (i < rawStr.length) {
+const startIdx = rawStr.indexOf(prefix, i);
+if (startIdx === -1) { out += rawStr.slice(i); break; }
+out += rawStr.slice(i, startIdx);
+const braceStart = startIdx + prefix.length;
+if (rawStr[braceStart] !== "{") { out += prefix; i = braceStart; continue; }
+let depth = 0, inStr = false, esc = false, j = braceStart, endTagIdx = -1;
+while (j < rawStr.length) {
+const ch = rawStr[j];
+if (inStr) {
+if (esc) esc = false;
+else if (ch === "\\") esc = true;
+else if (ch === '"') inStr = false;
+} else {
+if (ch === '"') inStr = true;
+else if (ch === "{") depth++;
+else if (ch === "}") {
+depth--;
+if (depth === 0) { if (rawStr[j + 1] === "]") endTagIdx = j + 1; break; }
+}
+}
+j++;
+}
+if (endTagIdx !== -1) {
+const jsonStr = rawStr.slice(braceStart, endTagIdx);
+const fullTag = rawStr.slice(startIdx, endTagIdx + 1);
+out += replacerFn(fullTag, jsonStr);
+i = endTagIdx + 1;
+} else {
+out += rawStr.slice(startIdx, braceStart);
+i = braceStart;
+}
+}
+return out;
+}
 function renderDiagramTagInText(rawStr, isSolutionMode, qObj) {
 if (!rawStr || typeof rawStr !== "string") return rawStr;
 const isGraphRecognitionQ = !isSolutionMode && /đồ thị của hàm số nào|đường cong trong hình|đồ thị như hình/i.test(rawStr);
 const inferredFromAnswer = isGraphRecognitionQ ? inferFunctionGraphSpecFromCorrectOption(qObj) : null;
-return replaceDiagramTagsBalanced(rawStr, function(_, jsonStr) {
+let out = replaceWebModelTagsBalanced(rawStr, function(_, jsonStr) {
+try {
+const spec = JSON.parse(jsonStr);
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderWebModelForExam === "function") {
+const renderedSvg = window.MATH_SVG_ENGINE.renderWebModelForExam(spec, Boolean(isSolutionMode));
+if (renderedSvg) return renderedSvg;
+}
+if (spec.scene) return drawRealWorldIllustrationPng(spec, Boolean(isSolutionMode), rawStr);
+} catch (e) {}
+return "";
+});
+out = replaceDiagramTagsBalanced(out, function(_, jsonStr) {
 try {
 const spec = JSON.parse(jsonStr);
 if (spec.diagramType === "graph") {
@@ -3651,12 +3717,34 @@ return drawFunctionGraphPng(inferredFromAnswer);
 return drawFunctionGraphPng(spec);
 }
 if (spec.diagramType === "variation") return drawVariationTablePng(spec);
-if (spec.diagramType === "freq_table") return drawGroupedFrequencyTablePng(spec, rawStr);
-if (spec.diagramType === "geometry") return drawGeometryDiagramPng(spec, isSolutionMode);
-if (spec.diagramType === "realworld") return drawRealWorldIllustrationPng(spec, isSolutionMode, rawStr);
+if (spec.diagramType === "freq_table") return drawGroupedFrequencyTablePng(spec, out);
+if (spec.diagramType === "polygon_2d") {
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+return window.MATH_SVG_ENGINE.renderDualModePolygon2D(spec, Boolean(isSolutionMode));
+}
+}
+if (spec.diagramType === "solid_3d") {
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
+return window.MATH_SVG_ENGINE.renderDualModeSolid3D(spec, Boolean(isSolutionMode));
+}
+}
+if (spec.diagramType === "geometry") {
+if ((spec.shape === "cone" || spec.shape === "cylinder" || spec.shape === "sphere") && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
+return window.MATH_SVG_ENGINE.renderDualModeSolid3D(spec, Boolean(isSolutionMode));
+}
+return drawGeometryDiagramPng(spec, isSolutionMode);
+}
+if (spec.diagramType === "realworld") {
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
+const svgRw = window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(spec.scene, spec, Boolean(isSolutionMode));
+if (svgRw) return svgRw;
+}
+return drawRealWorldIllustrationPng(spec, isSolutionMode, out);
+}
 } catch (e) {}
 return "";
 });
+return out;
 }
 function autoParsePlainVariationBlock(s) {
 if (!/bảng biến thiên/i.test(s) || /<img|<table|<svg/i.test(s)) return s;
@@ -3821,10 +3909,16 @@ return drawGroupedFrequencyTablePng(spec, outText);
 function ensureVisualConsistency(qHtml, isSolutionMode, qObj) {
 if (!qHtml || typeof qHtml !== "string") return qHtml;
 let extractedDiagTags = [];
-let cleanedInput = replaceDiagramTagsBalanced(qHtml, function(fullTag) {
+let cleanedInput = replaceWebModelTagsBalanced(
+replaceDiagramTagsBalanced(qHtml, function(fullTag) {
 extractedDiagTags.push(fullTag);
 return " ";
-}).replace(/\[DIAGRAM:\{[^\]]*$/g, " ").replace(/\s{2,}/g, " ").trim();
+}),
+function(fullTag) {
+extractedDiagTags.push(fullTag);
+return " ";
+}
+).replace(/\[(?:DIAGRAM|WEB_MODEL):\{[^\]]*$/g, " ").replace(/\s{2,}/g, " ").trim();
 if (extractedDiagTags.length > 0) {
 cleanedInput = cleanedInput + " " + extractedDiagTags.join("");
 }
@@ -3903,6 +3997,30 @@ out += drawGeometryDiagramPng({ shape: "tetrahedron" }, false);
 out += drawGeometryDiagramPng({ shape: "regular_pyramid" }, false);
 } else if (/hình chóp\s*S\.ABCD/i.test(out)) {
 out += drawGeometryDiagramPng({ shape: "pyramid_SA_perp" }, false);
+} else if (/cầu vòm|cổng chào.*parabol|vòm parabol/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg("parabolic_bridge", {}, false);
+} else if (/vòng quay|cabin|đu quay/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg("ferris_wheel", {}, false);
+} else if (/thủy triều|sóng biển|dao động điều hòa/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg("tidal_wave", {}, false);
+} else if (/dây cáp.*sông|bờ sông.*tối ưu|kéo đường dây/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg("river_cable", {}, false);
+} else if (/hình nón|khối nón/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModeSolid3D({ shape: "cone" }, false);
+} else if (/hình trụ|khối trụ/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModeSolid3D({ shape: "cylinder" }, false);
+} else if (/mặt cầu|khối cầu/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModeSolid3D({ shape: "sphere" }, false);
+} else if (/lục giác đều/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "regular_hexagon" }, false);
+} else if (/hình thang/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "trapezoid" }, false);
+} else if (/hình bình hành/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "parallelogram" }, false);
+} else if (/tam giác vuông/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "right_triangle" }, false);
+} else if (/tam giác\s*ABC/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "triangle" }, false);
 }
 }
 return out;
@@ -4584,13 +4702,13 @@ return s.replace(/\s{2,}/g, " ").trim();
 }
 function convertTextOnlyMathType(rawStr) {
 if (!rawStr || typeof rawStr !== "string") return rawStr;
-const stripped = replaceDiagramTagsBalanced(rawStr, () => "").replace(/\[DIAGRAM:\{[^\]]*$/g, "").trim();
+const stripped = replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawStr, () => ""), () => "").replace(/\[(?:DIAGRAM|WEB_MODEL):\{[^\]]*$/g, "").trim();
 return convertLatexToMathTypeFormat(stripped, true);
 }
 function applyMathTypeConversionToQuestion(qObj, forceReconvert) {
 if (!qObj) return qObj;
 if (qObj._mtNormalized && !forceReconvert) return qObj;
-if (!qObj._rawSource && ((typeof qObj.q === "string" && (qObj.q.includes("[DIAGRAM:") || qObj.q.includes("$"))) || (typeof qObj.solution === "string" && (qObj.solution.includes("[DIAGRAM:") || qObj.solution.includes("$"))))) {
+if (!qObj._rawSource && ((typeof qObj.q === "string" && (qObj.q.includes("[DIAGRAM:") || qObj.q.includes("[WEB_MODEL:") || qObj.q.includes("$"))) || (typeof qObj.solution === "string" && (qObj.solution.includes("[DIAGRAM:") || qObj.solution.includes("[WEB_MODEL:") || qObj.solution.includes("$"))))) {
 qObj._rawSource = {
 q: qObj.q,
 options: Array.isArray(qObj.options) ? [...qObj.options] : undefined,
@@ -4650,9 +4768,9 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 2. TUÂN THỦ CHƯƠNG TRÌNH GDPT 2018 – SÁCH KẾT NỐI TRI THỨC (TOÁN 12):
    - KHÔNG có hàm trùng phương (y = ax^4 + bx^2 + c). Khảo sát hàm số chỉ dùng hàm bậc ba, hàm phân thức bậc nhất/bậc nhất hoặc bậc hai/bậc nhất (tiệm cận xiên).
    - Tọa độ điểm/vectơ và khoảng/đoạn dùng dấu chấm phẩy (;), ví dụ: $A(1; 2; 3)$, $x \\in [0; 3]$. Tích vô hướng dùng $\\cdot$.
-3. NGUYÊN TẮC ƯU TIÊN TUYỆT ĐỐI SVG TRƯỚC RỒI MỚI ĐẾN NANO BANANA 2 + BẢNG QUY TẮC VẼ HÌNH CHO TỪNG DẠNG CÂU HỎI:
+3. NGUYÊN TẮC ƯU TIÊN TUYỆT ĐỐI SVG TRƯỚC RỒI MỚI ĐẾN NANO BANANA 3 + BẢNG QUY TẮC VẼ HÌNH CHO TỪNG DẠNG CÂU HỎI:
    - ƯU TIÊN 100% VECTOR SVG CHUẨN TOÁN HỌC (Times New Roman: biến số in nghiêng, chữ số/đơn vị/tên hàm đứng thẳng) cho MỌI hình vẽ: đồ thị hàm số, bảng biến thiên, bảng tần số ghép nhóm, hình học phẳng/không gian (chóp, lăng trụ, nón, trụ, cầu, hệ trục Oxyz) và bài toán thực tế (cắt bìa, rào vườn, bể nước, cầu vòm, quỹ đạo, lực căng dây).
-   - CHỈ dùng Nano Banana 2 làm phương án dự phòng khi câu hỏi thực tế không có bất kỳ hình vẽ <svg> nào phù hợp và giáo viên đã bật tùy chọn dự phòng Nano Banana 2.
+   - CHỈ dùng Nano Banana 3 làm phương án dự phòng khi câu hỏi thực tế không có bất kỳ hình vẽ <svg> nào phù hợp và giáo viên đã bật tùy chọn dự phòng Nano Banana 3.
    - QUY TẮC CHUNG VỀ DỰNG HÌNH 2D & 3D CHUẨN TỈ LỆ:
      + Hình ở đề bài CHỈ ký hiệu thô đúng giả thuyết đã cho (KHÔNG chú thích thêm biến ẩn phụ như chiều cao h của bể, tâm O, đường cao phụ hay đáp số); các chữ chú thích dùng font tròn cỡ lớn rõ nét.
      + Mọi điểm biểu diễn tọa độ trong 2D/3D (A, B, C, M, N, S...) BẮT BUỘC có chấm tròn biểu diễn đúng tọa độ tỉ lệ, Icon thực tế (Flycam, trực thăng, khinh khí cầu...) đặt lệch nhẹ để không che khuất chấm tròn tọa độ; trục Ox, Oy, Oz phải có mũi tên và lưới/đường gióng đúng tỉ lệ 3D→2D.
@@ -4707,6 +4825,518 @@ const AI_LECTURE_STRICT_RULES = `QUY TẮC BẮT BUỘC KHI BIÊN SOẠN BÀI GI
 1. ĐỦ KIẾN THỨC – ĐỦ DẠNG – ĐỦ HÌNH: Không tự ý cắt gọt bất kỳ dạng bài/dạng hàm/định lí trọng tâm nào của SGK; viết tinh gọn, tách từng bước (1), (2), (3) và Bước 1, Bước 2, Bước 3 trên các dòng riêng biệt.
 2. CHUẨN KÝ HIỆU SGK & MATHTYPE: Tích phân viết $\int f(x)\,\mathrm{d}x$ (không có dấu phẩy trước dx), khoảng/tọa độ dùng dấu chấm phẩy (;), không dùng hàm trùng phương ở Toán 12.
 3. HÌNH MINH HỌA SVG ĐẦY ĐỦ: Mỗi bài có hình vẽ vector SVG sắc nét (font Times New Roman) minh họa ĐỦ các dạng chính trong bài (ví dụ: Bài 4 Toán 12 có đủ đồ thị hàm bậc 3, hàm bậc 1/bậc 1 và hàm bậc 2/bậc 1 không cắt đường tiệm cận).`;
+
+// =========================================================================
+// BỘ QUY TẮC 5 TRỤ CỘT – HỘI ĐỒNG 10 CHUYÊN GIA (2 NHÓM) & CHỐNG LẶP XUYÊN ĐỀ (<= 30%)
+// =========================================================================
+const CURRICULUM_SUBTOPIC_TAXONOMY = {
+    "T10_C1": ["MENH_DE_PHU_DINH", "MENH_DE_KEO_THEO_DAO", "TAP_HOP_GIAO_HOP_HIEU", "TAP_HOP_SO_THUC_KHOANG", "TOAN_THUC_TE_BIEU_DO_VEN"],
+    "T10_C2": ["MIEN_NGHIEM_BPT_1", "HE_BPT_BAC_NHAT_2_AN", "TOI_UU_TUYEN_TINH_THUC_TE"],
+    "T10_C3": ["GIA_TRI_LUONG_GIAC_0_180", "DINH_LI_COSIN", "DINH_LI_SIN", "DIEN_TICH_TAM_GIAC", "DO_DAC_THUC_TE_GOC"],
+    "T10_C4": ["KHAI_NIEM_VECTO_CUNG_PHUONG", "TONG_HIEU_QUY_TAC_3_DIEM", "TICH_VECTO_VOI_SO_TRONG_TAM", "TOA_DO_VECTO_OXY", "TICH_VO_HUONG_GOC_OXY"],
+    "T10_C5": ["SO_GAN_DUNG_SAI_SO", "TRUNG_BINH_TRUNG_VI_MOT", "TU_PHAN_VI_PHUONG_SAI_DO_LECH_CHUAN"],
+    "T10_C6": ["TAP_XAC_DINH_DON_DIEU", "HAM_BAC_HAI_PARABOL", "DAU_TAM_THUC_BAC_HAI", "PHUONG_TRINH_QUY_VE_BAC_HAI", "THUC_TE_PARABOL_QUY_DAO"],
+    "T10_C7": ["PT_DUONG_THANG_VTPT_VTCP", "GOC_KHOANG_CACH_OXY", "PT_DUONG_TRON_TIEP_TUYEN", "BA_DUONG_CONIC_ELIP_HYPEBOL_PARABOL"],
+    "T10_C8": ["QUY_TAC_CONG_NHAN", "HOAN_VI_CHINH_HOP_TO_HOP", "NHI_THUC_NEWTON_N5"],
+    "T10_C9": ["KHONG_GIAN_MAU_BIEN_CO", "XAC_SUAT_CO_DIEN"],
+    "T11_C1": ["GOC_LUONG_GIAC_RADIAN", "CONG_THUC_LUONG_GIAC", "HAM_SO_LUONG_GIAC_DO_THI", "PT_LUONG_GIAC_CO_BAN", "THUC_TE_VONG_QUAY_THUY_TRIEU"],
+    "T11_C2": ["DAY_SO_TANG_GIAM_BI_CHAN", "CAP_SO_CONG_UN_SN", "CAP_SO_NHAN_UN_SN", "THUC_TE_LAI_KEP_TANG_TRUONG"],
+    "T11_C3": ["TRUNG_BINH_MAU_GHEP_NHOM", "TRUNG_VI_TU_PHAN_VI_GHEP_NHOM", "MOT_MAU_GHEP_NHOM"],
+    "T11_C4": ["GIAO_TUYEN_GIAO_DIEM", "HAI_DUONG_THANG_SONG_SONG", "DUONG_THANG_SONG_SONG_MAT_PHANG", "HAI_MAT_PHANG_SONG_SONG_LANG_TRU"],
+    "T11_C5": ["GIOI_HAN_DAY_SO", "GIOI_HAN_HAM_SO", "HAM_SO_LIEN_TUC"],
+    "T11_C6": ["LUY_THUA_SO_MU_THUC", "LOGARIT_BIEN_DOI", "HAM_MU_HAM_LOGARIT_DO_THI", "PT_BPT_MU_LOGARIT", "THUC_TE_BAN_RA_PHONG_XA_LAI_KEP"],
+    "T11_C7": ["DUONG_VUONG_GOC_MAT", "GOC_DUONG_MAT_NHI_DIEN", "KHOANG_CACH_KHONG_GIAN", "THE_TICH_CHOP_LANG_TRU"],
+    "T11_C8": ["BIEN_CO_HOP_GIAO_DOC_LAP", "CONG_THUC_CONG_NHAN_XAC_SUAT"],
+    "T11_C9": ["QUY_TAC_DAO_HAM", "TIEP_TUYEN_DO_THI", "DAO_HAM_CAP_HAI_GIA_TOC"],
+    "T12_C1": ["B1_DOC_BBT_DON_DIEU", "B1_DOC_DO_THI_CUC_TRI", "B1_TINH_Y_PHAY_BAC3_PHAN_THUC", "B2_GTLN_GTNN_TREN_DOAN", "B3_TIEM_CAN_DUNG_NGANG_XIEN", "B4_NHAN_DANG_DO_THI_3_HO", "B5_TOI_UU_THUC_TE_HINH_HOC_KINH_TE"],
+    "T12_C2": ["B6_QUY_TAC_HINH_HOP_VECTO_3D", "B6_LUC_CANG_DAY_HOP_LUC", "B7_TOA_DO_DIEM_HINH_CHIEU_DOI_XUNG", "B8_BIEU_THUC_TOA_DO_TICH_VO_HUONG", "B8_THUC_TE_FLYCAM_OXYZ"],
+    "T12_C3": ["B9_KHOANG_BIEN_THIEN_R", "B9_KHOANG_TU_PHAN_VI_DELTA_Q", "B9_GIA_TRI_NGOAI_LE", "B10_PHUONG_SAI_DO_LECH_CHUAN"],
+    "T12_C4": ["B11_NGUYEN_HAM_CO_BAN", "B12_TICH_PHAN_NEWTON_LEIBNIZ", "B13_DIEN_TICH_HINH_PHANG", "B13_THE_TICH_KHOI_TRON_XOAY"],
+    "T12_C5": ["B14_PT_MAT_PHANG_KHOANG_CACH", "B15_PT_DUONG_THANG_OXYZ", "B16_GOC_DUONG_MAT_OXYZ", "B17_PT_MAT_CAU_RADAR_OXYZ"],
+    "T12_C6": ["B18_XAC_SUAT_CO_DIEU_KIEN", "B19_XAC_SUAT_TOAN_PHAN", "B19_CONG_THUC_BAYES_THUC_TE"]
+};
+
+const OTAP_ALL_REALWORLD_SCENES = [
+    "drone_xyz", "drone_sphere", "two_objects_xyz", "tarp_triangle",
+    "open_tank", "cardboard_box", "fence_wall", "vehicle_motion",
+    "travel_revenue", "chandelier_force", "textile_factory",
+    "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable",
+    "sun_shadow", "ladder_wall", "solar_panel"
+];
+
+function getSelectedRegionLevelProfile() {
+    const val = (document.getElementById("ai-region-level")?.value || "co_ban").trim();
+    if (val === "kha_gioi") {
+        return {
+            code: "kha_gioi",
+            label: "Khá – Giỏi (Bồi dưỡng / Ôn điểm 9+)",
+            promptRule: "TRÌNH ĐỘ VÙNG MIỀN – KHÁ GIỎI (9+): Tăng chiều sâu tư duy ở các câu [TH]/[VD] và ý c), d) của câu Đúng/Sai; kết hợp đọc đồ thị/bảng biến thiên với bài toán tối ưu thực tiễn có ràng buộc 2 điều kiện, số liệu vẫn tính gọn đẹp."
+        };
+    }
+    if (val === "chuan") {
+        return {
+            code: "chuan",
+            label: "Chuẩn (Phân hóa Tốt nghiệp THPT)",
+            promptRule: "TRÌNH ĐỘ VÙNG MIỀN – CHUẨN PHÂN HÓA TN THPT: Bám sát chuẩn đề minh họa TN THPT, phân hóa rõ ràng từ dễ đến khó (NB 1 bước -> TH 2 bước -> VD 3 bước), ý d) câu Đúng/Sai và câu Trả lời ngắn [VD] mang tính mô hình hóa thực tiễn rõ nét."
+        };
+    }
+    return {
+        code: "co_ban",
+        label: "Cơ bản (Đại trà / Vùng nông thôn – THPT An Phú)",
+        promptRule: "TRÌNH ĐỘ VÙNG MIỀN – CƠ BẢN ĐẠI TRÀ (VÙNG NÔNG THÔN – THPT AN PHÚ): Câu dẫn ngắn gọn, trong sáng, trực diện; số liệu là số nguyên nhỏ hoặc phân số tối giản đẹp, nghiệm đẹp; bối cảnh thực tế gần gũi đời sống địa phương (vườn rau, bể nước, sân trường, mái nhà, quãng đường, doanh thu hộ gia đình); TUYỆT ĐỐI KHÔNG gài bẫy mẹo đánh đố vượt trình độ học sinh."
+    };
+}
+
+function otapNormalizeTokensForJaccard(rawText) {
+    const plain = replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(String(rawText || ""), () => " "), () => " ")
+        .replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>/gi, " ")
+        .replace(/[\$\\{}()[\].,;:!?'"`]/g, " ")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    const words = plain.split(" ").filter(w => w.length >= 2);
+    const shingles = new Set();
+    for (let i = 0; i < words.length; i++) {
+        shingles.add(words[i]);
+        if (i + 1 < words.length) shingles.add(words[i] + "_" + words[i + 1]);
+    }
+    return shingles;
+}
+
+function otapJaccardSim(setA, setB) {
+    if (!setA || !setB || setA.size === 0 || setB.size === 0) return 0;
+    let inter = 0;
+    setA.forEach(x => { if (setB.has(x)) inter++; });
+    const union = setA.size + setB.size - inter;
+    return union > 0 ? inter / union : 0;
+}
+
+function otapInferSubtopicTag(qObj) {
+    if (qObj && qObj.subtopic_tag && String(qObj.subtopic_tag).trim()) {
+        return String(qObj.subtopic_tag).trim().toUpperCase();
+    }
+    const rawText = String((qObj?._rawSource?.q || qObj?.q || "") + " " + (qObj?.solution || "")).replace(/<[^>]+>/g, " ").toLowerCase();
+    if (/bảng biến thiên/i.test(rawText)) return "DOC_BBT_DON_DIEU_CUC_TRI";
+    if (/tiệm cận xiên/i.test(rawText)) return "TIEM_CAN_XIEN";
+    if (/tiệm cận/i.test(rawText)) return "TIEM_CAN_DUNG_NGANG";
+    if (/giá trị lớn nhất|giá trị nhỏ nhất|gtln|gtnn|\bmax\b|\bmin\b/i.test(rawText)) {
+        return /bể|hộp|rào|doanh thu|lợi nhuận|chi phí|cắt bìa|dây cáp|sản phẩm/i.test(rawText) ? "TOI_UU_THUC_TE" : "GTLN_GTNN_DOAN";
+    }
+    if (/đồ thị.*hàm số nào|đường cong trong hình/i.test(rawText)) return "NHAN_DANG_DO_THI";
+    if (/cực đại|cực tiểu|cực trị/i.test(rawText)) return "CUC_TRI_HAM_SO";
+    if (/đồng biến|nghịch biến/i.test(rawText)) return "DON_DIEU_HAM_SO";
+    if (/ngoại lệ/i.test(rawText)) return "GIA_TRI_NGOAI_LE";
+    if (/khoảng tứ phân vị|tứ phân vị/i.test(rawText)) return "TU_PHAN_VI_GHEP_NHOM";
+    if (/phương sai|độ lệch chuẩn/i.test(rawText)) return "PHUONG_SAI_DO_LECH_CHUAN";
+    if (/khoảng biến thiên/i.test(rawText)) return "KHOANG_BIEN_THIEN";
+    if (/flycam|drone|khinh khí cầu|trực thăng|radar/i.test(rawText)) return "THUC_TE_OXYZ_CHUYEN_DONG";
+    if (/đèn chùm|lực căng|hợp lực/i.test(rawText)) return "THUC_TE_LUC_CANG_VECTO";
+    if (/mặt cầu/i.test(rawText)) return "MAT_CAU_OXYZ";
+    if (/mặt phẳng/i.test(rawText)) return "MAT_PHANG_OXYZ";
+    if (/nguyên hàm/i.test(rawText)) return "NGUYEN_HAM";
+    if (/diện tích hình phẳng/i.test(rawText)) return "DIEN_TICH_TICH_PHAN";
+    if (/thể tích.*tròn xoay/i.test(rawText)) return "THE_TICH_TRON_XOAY";
+    if (/tích phân/i.test(rawText)) return "TICH_PHAN";
+    if (/bayes/i.test(rawText)) return "XAC_SUAT_BAYES";
+    if (/xác suất có điều kiện/i.test(rawText)) return "XAC_SUAT_DIEU_KIEN";
+    if (/cấp số cộng/i.test(rawText)) return "CAP_SO_CONG";
+    if (/cấp số nhân/i.test(rawText)) return "CAP_SO_NHAN";
+    if (/lôgarit|logarit|hàm số mũ/i.test(rawText)) return "MU_LOGARIT";
+    if (/lượng giác|vòng quay|thủy triều/i.test(rawText)) return "LUONG_GIAC";
+    if (/hình chóp|tứ diện|lăng trụ|hình hộp|lập phương/i.test(rawText)) return "HINH_KHONG_GIAN_3D";
+    if (/Oxyz|tọa độ/i.test(rawText)) return "TOA_DO_VECTO";
+    return (qObj?.lessonId || "GENERAL") + "_" + String(qObj?.type || "mcq").toUpperCase();
+}
+
+function otapExtractQuestionSignature(qObj) {
+    const rawQ = String((qObj && qObj._rawSource && qObj._rawSource.q) || (qObj && qObj.q) || "");
+    let visualSig = qObj && qObj.visual_signature ? String(qObj.visual_signature).trim() : "";
+    let realworldScene = qObj && qObj.realworld_scene ? String(qObj.realworld_scene).trim().toLowerCase() : "";
+    replaceDiagramTagsBalanced(rawQ, function(_, jsonStr) {
+        try {
+            const sp = JSON.parse(jsonStr);
+            if (!visualSig) {
+                if (sp.diagramType === "graph") visualSig = `graph|${sp.kind}|${sp.a ?? ""}|${sp.b ?? ""}|${sp.c ?? ""}|${sp.d ?? ""}|${sp.va ?? ""}|${sp.ha ?? ""}|${sp.k ?? ""}`;
+                else if (sp.diagramType === "variation") visualSig = `variation|${(sp.x || []).join(",")}|${(sp.yp || []).join(",")}`;
+                else if (sp.diagramType === "freq_table") visualSig = `freq|${(sp.groups || []).join(",")}|${(sp.freqs || []).join(",")}`;
+                else if (sp.diagramType === "realworld") visualSig = `realworld|${sp.scene || ""}`;
+                else if (sp.diagramType === "geometry" || sp.diagramType === "solid_3d" || sp.diagramType === "polygon_2d") visualSig = `${sp.diagramType}|${sp.shape || sp.solid || sp.polygon || ""}`;
+            }
+            if (sp.diagramType === "realworld" && sp.scene && !realworldScene) {
+                realworldScene = String(sp.scene).toLowerCase();
+            }
+        } catch (_) {}
+        return "";
+    });
+    replaceWebModelTagsBalanced(rawQ, function(_, jsonStr) {
+        try {
+            const sp = JSON.parse(jsonStr);
+            if (!visualSig) visualSig = `webmodel|${sp.chapter || ""}|${sp.index ?? ""}|${sp.scene || sp.polygon || sp.solid || sp.preset || ""}`;
+            if (sp.scene && !realworldScene) realworldScene = String(sp.scene).toLowerCase();
+        } catch (_) {}
+        return "";
+    });
+    return {
+        subtopicTag: otapInferSubtopicTag(qObj),
+        visualSig: visualSig || "",
+        realworldScene: realworldScene || "",
+        stemShingles: otapNormalizeTokensForJaccard(rawQ)
+    };
+}
+
+function otapBuildPublishedRegistry(grade, extraExamBatches) {
+    const g = String(grade || "12");
+    const subtopicSet = new Set();
+    const visualSet = new Set();
+    const recentScenes = [];
+    const stemList = [];
+    const examSources = [];
+    const pubExams = (window.PUBLISHED_EXAMS || []).filter(e => e && String(e.grade) === g);
+    const pubPools = window.PUBLISHED_EXAM_POOLS || {};
+    pubExams.forEach(ex => {
+        if (Array.isArray(pubPools[ex.id]) && pubPools[ex.id].length > 0) {
+            examSources.push({ title: ex.title || ex.id, questions: pubPools[ex.id] });
+        }
+    });
+    const localEx = otapReadJson("CUSTOM_MATRIX_EXAMS", []).filter(e => e && String(e.grade) === g);
+    const localPools = otapReadJson("AI_CLONED_EXAM_POOLS", {});
+    localEx.forEach(ex => {
+        if (Array.isArray(localPools[ex.id]) && localPools[ex.id].length > 0 && !pubPools[ex.id]) {
+            examSources.push({ title: ex.title || ex.id, questions: localPools[ex.id] });
+        }
+    });
+    if (Array.isArray(extraExamBatches)) {
+        extraExamBatches.forEach(b => {
+            if (b && Array.isArray(b.questions) && b.questions.length > 0) {
+                examSources.push({ title: (b.examObj && b.examObj.title) || "Đề trước trong đợt", questions: b.questions });
+            }
+        });
+    }
+    const recent3 = examSources.slice(-3);
+    examSources.forEach(src => {
+        src.questions.forEach(q => {
+            const sig = otapExtractQuestionSignature(q);
+            if (sig.subtopicTag) subtopicSet.add(sig.subtopicTag);
+            if (sig.visualSig) visualSet.add(sig.visualSig);
+            if (sig.stemShingles.size > 0) stemList.push({ title: src.title, shingles: sig.stemShingles, subtopicTag: sig.subtopicTag });
+        });
+    });
+    recent3.forEach(src => {
+        src.questions.forEach(q => {
+            const sig = otapExtractQuestionSignature(q);
+            if (sig.realworldScene && !recentScenes.includes(sig.realworldScene)) {
+                recentScenes.push(sig.realworldScene);
+            }
+        });
+    });
+    const availableFreshScenes = OTAP_ALL_REALWORLD_SCENES.filter(sc => !recentScenes.includes(sc));
+    return {
+        examCount: examSources.length,
+        subtopicSet,
+        visualSet,
+        recentScenes,
+        availableFreshScenes: availableFreshScenes.length > 0 ? availableFreshScenes : OTAP_ALL_REALWORLD_SCENES,
+        stemList
+    };
+}
+
+function otapQuestionNeedsVisual(plainText) {
+    return /(hình vẽ|đồ thị|bảng biến thiên|bảng tần số|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|mặt cầu|tam giác|hình thang|hình bình hành|lục giác|đường tròn|parabol|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|bể nước|tấm bìa|rào|flycam|drone|đèn chùm|tấm bạt)/i.test(plainText || "");
+}
+
+function otapEnsureDualModeSolutionVisual(qObj) {
+    if (!qObj || !qObj.solution) return qObj;
+    const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
+    const solStr = String(qObj.solution || "");
+    if (/<svg\b|<img\b/i.test(solStr)) return qObj;
+    const hasDiagTag = rawQ.includes("[DIAGRAM:") || rawQ.includes("[WEB_MODEL:");
+    const plain = rawQ.replace(/<[^>]+>/g, " ");
+    const needsSolPic = hasDiagTag || /(tam giác|tứ giác|hình thang|hình bình hành|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|khoảng cách|góc|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|tấm bìa|flycam|tấm bạt)/i.test(plain);
+    if (!needsSolPic) return qObj;
+    let renderedSol = "";
+    if (hasDiagTag) {
+        renderedSol = renderDiagramTagInText(rawQ, true, qObj);
+    } else {
+        renderedSol = ensureVisualConsistency(rawQ, true, qObj);
+    }
+    const svgMatch = renderedSol.match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
+    if (svgMatch) {
+        qObj.solution = `<div style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (đầy đủ đường phụ & tô màu trực quan):</div>${svgMatch[0]}</div>` + qObj.solution;
+    }
+    return qObj;
+}
+
+// Tầng 1 của Nhóm 2 (5 chuyên gia thẩm định xuất bản): Chấm định lượng 6 tiêu chí (0 tốn API)
+function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
+    const opts = options || {};
+    const maxOverlapPct = opts.maxOverlapPct !== undefined ? opts.maxOverlapPct : 30;
+    const enforceCrossExam = Boolean(opts.enforceCrossExam && registry && registry.examCount > 0);
+    const grade = String((aiObj && aiObj.grade) || "12");
+    const rejectedMap = new Map();
+    const addReject = (idx, reason) => {
+        if (!rejectedMap.has(idx)) rejectedMap.set(idx, []);
+        rejectedMap.get(idx).push(reason);
+    };
+
+    const intraVisuals = new Set();
+    const intraScenes = new Set();
+    const intraStems = [];
+    let matchedOldSubtopics = 0;
+    let visualCollisions = 0;
+    let sceneCollisions = 0;
+    let blacklistErrors = 0;
+    let missingVisuals = 0;
+    const overlapCandidateIndices = [];
+
+    (questions || []).forEach((q, idx) => {
+        const rawQ = String((q && q._rawSource && q._rawSource.q) || (q && q.q) || "");
+        const plainQ = rawQ.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>/gi, " ").replace(/\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/g, " ").trim();
+        const wholeStr = JSON.stringify(q || {});
+        const sig = otapExtractQuestionSignature(q);
+
+        // Tiêu chí 1: Danh sách cấm ngoài chương trình GDPT 2018 - KNTT
+        if (grade === "12" && (/hàm trùng phương|ax\^4\s*\+\s*bx\^2|x\^4\s*[+-]\s*\d*x\^2/i.test(wholeStr) || /số phức|phần ảo|môđun của số phức/i.test(wholeStr))) {
+            blacklistErrors++;
+            addReject(idx, "Ngoài chương trình KNTT Toán 12 (hàm trùng phương hoặc số phức)");
+        }
+        // Tiêu chí 2: Kiểm tra mức độ nhận thức [NB] không được gài bài toán thực tế nhiều bước
+        if (q.type !== "tf" && String(q.level || "").toUpperCase() === "NB") {
+            const isHeavyRealworld = /(đặt\s+x|lập\s+hàm|tối\s+ưu|lớn\s+nhất.*chi\s+phí|doanh\s+thu.*lớn\s+nhất|cắt\s+bỏ\s+4\s+góc|rào.*tường)/i.test(plainQ);
+            if (isHeavyRealworld) {
+                addReject(idx, "Vượt mức độ nhận thức: câu [NB] nhưng chứa bài toán thực tế nhiều bước (thuộc [VD])");
+            }
+        }
+        // Tiêu chí 3: Kiểm định Đồ họa kép (câu có yếu tố hình phải có bản thô ở đề & bản tô màu ở lời giải)
+        if (otapQuestionNeedsVisual(plainQ) && !/<svg\b|<img\b|<table\b/i.test(String(q.q || ""))) {
+            missingVisuals++;
+            addReject(idx, "Thiếu hình vẽ bản thô giả thuyết cho câu hỏi có yếu tố hình học/đồ thị/thực tế");
+        }
+        // Tiêu chí 4: Không trùng câu/hình trong nội bộ cùng đề
+        if (sig.visualSig) {
+            if (intraVisuals.has(sig.visualSig)) {
+                visualCollisions++;
+                addReject(idx, `Trùng hình vẽ (${sig.visualSig}) với câu khác trong cùng đề`);
+            }
+            intraVisuals.add(sig.visualSig);
+        }
+        if (sig.realworldScene) {
+            if (intraScenes.has(sig.realworldScene)) {
+                sceneCollisions++;
+                addReject(idx, `Trùng bối cảnh thực tế (${sig.realworldScene}) trong cùng đề`);
+            }
+            intraScenes.add(sig.realworldScene);
+        }
+        for (let p = 0; p < intraStems.length; p++) {
+            if (otapJaccardSim(sig.stemShingles, intraStems[p]) >= 0.52) {
+                addReject(idx, `Trùng câu chữ với Câu ${p + 1} trong cùng đề`);
+                break;
+            }
+        }
+        intraStems.push(sig.stemShingles);
+
+        // Tiêu chí 5 & 6: Kiểm định xuyên đề với kho đề đã xuất bản
+        if (enforceCrossExam) {
+            if (sig.visualSig && registry.visualSet.has(sig.visualSig)) {
+                visualCollisions++;
+                addReject(idx, `Trùng hình ảnh (${sig.visualSig}) với đề đã xuất bản trước`);
+            }
+            if (sig.realworldScene && registry.recentScenes.includes(sig.realworldScene)) {
+                sceneCollisions++;
+                addReject(idx, `Trùng bối cảnh thực tế (${sig.realworldScene}) với 3 đề gần nhất`);
+            }
+            for (let k = 0; k < registry.stemList.length; k++) {
+                if (otapJaccardSim(sig.stemShingles, registry.stemList[k].shingles) >= 0.45) {
+                    addReject(idx, `Trùng nội dung câu hỏi với đề trước (${registry.stemList[k].title})`);
+                    break;
+                }
+            }
+            if (sig.subtopicTag && registry.subtopicSet.has(sig.subtopicTag)) {
+                matchedOldSubtopics++;
+                overlapCandidateIndices.push(idx);
+            }
+        }
+    });
+
+    const totalQ = Math.max(1, (questions || []).length);
+    const overlapPct = enforceCrossExam ? Math.round((matchedOldSubtopics / totalQ) * 100) : 0;
+    if (enforceCrossExam && overlapPct > maxOverlapPct) {
+        const maxAllowedCnt = Math.floor((totalQ * maxOverlapPct) / 100);
+        const excessIndices = overlapCandidateIndices.slice(maxAllowedCnt);
+        excessIndices.forEach(idx => {
+            addReject(idx, `Vượt ngưỡng trùng dạng ${overlapPct}% > ${maxOverlapPct}% so với các đề đã xuất bản trước (cần đổi sang dạng toán khác)`);
+        });
+    }
+
+    const rejectedIndices = [...rejectedMap.keys()].sort((a, b) => a - b);
+    const reasonsByIndex = {};
+    rejectedIndices.forEach(idx => { reasonsByIndex[idx] = rejectedMap.get(idx); });
+    return {
+        passed: rejectedIndices.length === 0,
+        totalQ: (questions || []).length,
+        overlapPct,
+        maxOverlapPct,
+        visualCollisions,
+        sceneCollisions,
+        blacklistErrors,
+        missingVisuals,
+        rejectedIndices,
+        reasonsByIndex,
+        comparedExamCount: registry ? registry.examCount : 0
+    };
+}
+
+// Tầng 2 của Nhóm 2 (5 chuyên gia thẩm định xuất bản độc lập bằng AI)
+async function runGroup2IndependentAiAudit(questions, aiObj, tier1Report, apiKey) {
+    if (!apiKey || !Array.isArray(questions) || questions.length === 0) {
+        return { aiRejectedIndices: [], aiReasons: {}, verdict: "Đã thẩm định định lượng Tầng 1 bởi Nhóm 2 (5 chuyên gia)." };
+    }
+    try {
+        const region = getSelectedRegionLevelProfile();
+        const compactList = questions.map((q, idx) => ({
+            index: idx,
+            type: q.type,
+            level: q.level || "TF",
+            subtopic: otapInferSubtopicTag(q),
+            q: String((q._rawSource && q._rawSource.q) || q.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[HINH_VE]").slice(0, 320),
+            answer: q.answer,
+            statements_ans: Array.isArray(q.statements) ? q.statements.map(s => s.correct) : undefined,
+            solution_preview: String((q._rawSource && q._rawSource.solution) || q.solution || "").replace(/<[^>]+>/g, " ").slice(0, 220)
+        }));
+        const auditPrompt = `Bạn là NHÓM 2 (5 Chuyên gia Thẩm định Xuất bản độc lập: Chủ tịch Ma trận, Giám khảo YCCĐ KNTT, Giám khảo Chống trùng lặp <= 30%, Giám khảo Đồ họa Kép, Giám khảo Kiểm toán Đáp án).
+Hãy thẩm định khắt khe đề Toán ${aiObj.grade} (${region.label}) do Nhóm 1 vừa nộp:
+1. Kiểm tra tính chính xác tuyệt đối của đáp án & lời giải từng câu.
+2. Kiểm tra đúng mức độ nhận thức (NB 1 bước, TH 2 bước, VD >= 3 bước), không ngoài chương trình KNTT 2018.
+3. Kiểm tra không có câu trùng ý tưởng/hình vẽ, ngôn ngữ trong sáng phù hợp trình độ vùng miền.
+DANH SÁCH CÂU HỎI NHÓM 1 NỘP:
+${JSON.stringify(compactList)}
+CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ (không kèm text ngoài):
+{"approved": true/false, "rejected": [{"index": 0, "reason": "lý do ngắn gọn"}], "verdict": "nhận xét tổng hợp 1 câu của Chủ tịch Nhóm 2"}`;
+        const res = await callGeminiJsonObject(auditPrompt, apiKey);
+        const aiRejectedIndices = [];
+        const aiReasons = {};
+        if (res && Array.isArray(res.rejected)) {
+            res.rejected.forEach(item => {
+                const idx = parseInt(item?.index, 10);
+                if (!isNaN(idx) && idx >= 0 && idx < questions.length) {
+                    aiRejectedIndices.push(idx);
+                    aiReasons[idx] = String(item.reason || "Nhóm 2 yêu cầu biên soạn lại cho chuẩn YCCĐ/đáp án");
+                }
+            });
+        }
+        return {
+            aiRejectedIndices: [...new Set(aiRejectedIndices)],
+            aiReasons,
+            verdict: String(res?.verdict || "Nhóm 2 (5 chuyên gia) đã thẩm định độc lập toàn bộ cấu trúc, đáp án, mức độ và đồ họa kép.")
+        };
+    } catch (e) {
+        return { aiRejectedIndices: [], aiReasons: {}, verdict: "Nhóm 2 đã hoàn tất kiểm định 6 tiêu chí định lượng (Tầng 1)." };
+    }
+}
+
+// Gửi riêng các câu bị Nhóm 2 đánh rớt về Nhóm 1 viết lại (tối đa 2 lượt)
+async function repairRejectedQuestionsWithGroup1(questions, rejectedIndices, reasonsByIndex, aiObj, registry, apiKey) {
+    if (!apiKey || !Array.isArray(rejectedIndices) || rejectedIndices.length === 0) return { questions, repairedCount: 0 };
+    const region = getSelectedRegionLevelProfile();
+    const targetSpecs = rejectedIndices.slice(0, 6).map(idx => {
+        const q = questions[idx];
+        return {
+            index: idx,
+            type: q.type,
+            level: q.level || (q.type === "tf" ? "" : "NB"),
+            points: q.points || (q.type === "tf" ? 1.0 : (q.type === "short" ? 0.5 : 0.25)),
+            lessonId: q.lessonId || aiObj.matrix?.[0]?.lessonId || "",
+            reasons: reasonsByIndex[idx] || ["Cần đổi dạng toán & hình vẽ hoàn toàn mới"]
+        };
+    });
+    const bannedVisuals = [...(registry?.visualSet || [])].slice(-20);
+    const bannedScenes = (registry?.recentScenes || []).slice(-10);
+    const freshScenes = (registry?.availableFreshScenes || OTAP_ALL_REALWORLD_SCENES).slice(0, 8);
+    const repairPrompt = `${AI_STRICT_PROMPT_RULES}
+=== YÊU CẦU NHÓM 1 VIẾT LẠI CÁC CÂU BỊ NHÓM 2 ĐÁNH RỚT (PHẢN BIỆN 2 VÒNG NGHIÊM KHẮC) ===
+${region.promptRule}
+Khối: Toán ${aiObj.grade}. Hãy viết lại ĐÚNG ${targetSpecs.length} câu sau (giữ đúng "type", "level", "points" và trả về theo ĐÚNG THỨ TỰ trong mảng JSON).
+- TUYỆT ĐỐI KHÔNG dùng lại các chữ ký hình ảnh sau: ${bannedVisuals.join(", ") || "không có"}.
+- TUYỆT ĐỐI KHÔNG dùng lại các bối cảnh thực tế sau: ${bannedScenes.join(", ") || "không có"}.
+- ƯU TIÊN chọn bối cảnh thực tế mới trong kho web: ${freshScenes.join(", ")}.
+- Với câu hình học/đồ thị/thực tế: đặt thẻ [DIAGRAM:{...}] hoặc [WEB_MODEL:{...}] ở cuối "q" (bản thô) và giải chi tiết có tô màu trong "solution".
+DANH SÁCH CÂU CẦN NHÓM 1 VIẾT LẠI:
+${JSON.stringify(targetSpecs)}`;
+    try {
+        const rewritten = await callGeminiToGenerateQuestions(repairPrompt, apiKey);
+        if (!Array.isArray(rewritten) || rewritten.length === 0) return { questions, repairedCount: 0 };
+        const updated = [...questions];
+        let repairedCount = 0;
+        targetSpecs.forEach((sp, i) => {
+            const cand = rewritten[i];
+            if (!cand || !cand.q) return;
+            const rawSnap = {
+                type: sp.type,
+                level: sp.type === "tf" ? "" : (cand.level || sp.level || "NB"),
+                points: sp.points,
+                subtopic_tag: cand.subtopic_tag || "",
+                realworld_scene: cand.realworld_scene || "",
+                q: cand.q || "",
+                options: Array.isArray(cand.options) ? [...cand.options] : undefined,
+                answer: cand.answer !== undefined ? cand.answer : (sp.type === "mcq" ? 0 : ""),
+                statements: Array.isArray(cand.statements) ? cand.statements.map(st => ({ ...st })) : undefined,
+                solution: cand.solution || ""
+            };
+            const converted = applyMathTypeConversionToQuestion({
+                ...updated[sp.index],
+                ...rawSnap,
+                _rawSource: rawSnap,
+                _mtNormalized: false
+            }, true);
+            converted.q = cleanRedundantTextAroundDiagrams(converted.q);
+            otapEnsureDualModeSolutionVisual(converted);
+            updated[sp.index] = converted;
+            repairedCount++;
+        });
+        return { questions: updated, repairedCount };
+    } catch (e) {
+        return { questions, repairedCount: 0 };
+    }
+}
+
+function otapBuildCouncilPromptDirective(aiObj, registry, options) {
+    const opts = options || {};
+    const region = getSelectedRegionLevelProfile();
+    const usedCh = [...new Set((aiObj.matrix || []).map(r => r.chapterId).filter(Boolean))];
+    const taxonomyHints = usedCh.map(ch => {
+        const tags = CURRICULUM_SUBTOPIC_TAXONOMY[ch] || [];
+        return tags.length > 0 ? `- ${ch}: ${tags.join(", ")}` : "";
+    }).filter(Boolean).join("\n");
+    const bannedVis = registry && registry.visualSet.size > 0 ? [...registry.visualSet].slice(-18).join("; ") : "Chưa có";
+    const bannedScenes = registry && registry.recentScenes.length > 0 ? registry.recentScenes.join(", ") : "Chưa có";
+    const freshScenes = (registry?.availableFreshScenes || OTAP_ALL_REALWORLD_SCENES).slice(0, 10).join(", ");
+    const recentSubtopics = registry && registry.subtopicSet.size > 0 ? [...registry.subtopicSet].slice(-16).join(", ") : "Chưa có";
+    const webCatalog = (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.listWebModelsCatalog === "function")
+        ? window.MATH_SVG_ENGINE.listWebModelsCatalog()
+        : { polygons2D: ["triangle", "trapezoid", "parallelogram", "regular_hexagon", "circle_chord"], solids3D: ["cone", "cylinder", "sphere"], realWorldSvgScenes: ["parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel"] };
+    const overlapRule = (registry && registry.examCount > 0)
+        ? `- LUẬT CHỐNG LẶP XUYÊN ĐỀ (${registry.examCount} đề đã có trước): Tỷ lệ trùng mã dạng toán (subtopic_tag) tối đa <= ${opts.maxOverlapPct || 30}% (dù cùng dạng PHẢI khác hoàn toàn câu hỏi, số liệu và hình ảnh). CẤM TUYỆT ĐỐI lặp lại hình ảnh (${bannedVis}) và CẤM lặp bối cảnh thực tế 3 đề gần nhất (${bannedScenes}).\n- ƯU TIÊN dùng các bối cảnh thực tế MỚI chưa xuất hiện: ${freshScenes}.\n- Các dạng đã xuất hiện ở đề trước (hạn chế <= 30%): ${recentSubtopics}.`
+        : `- ĐỀ ĐẦU TIÊN CỦA CHỦ ĐỀ: Bắt buộc đa dạng tối đa các nhánh dạng toán của từng bài học, mỗi câu chọn một subtopic_tag khác nhau trong danh mục bên dưới.`;
+    return `
+--- QUY TRÌNH HỘI ĐỒNG 10 CHUYÊN GIA (CHIA 2 NHÓM) & 5 TRỤ CỘT ---
+1. QUY TRÌNH NHÓM 1 (5 CHUYÊN GIA BIÊN SOẠN TUẦN TỰ):
+   - Biên soạn lần lượt từng câu 1 -> 2 -> ... theo đúng ô Ma trận.
+   - Sau MỖI câu, tự chạy phản biện nội bộ 2 vòng trước khi soạn câu kế tiếp:
+     + Vòng 1A (Chuyên môn): Khớp 100% YCCĐ SGK KNTT 2018, đúng số bước giải của mức độ (NB=1 bước, TH=2 bước, VD>=3 bước), KHÔNG vượt mức độ, KHÔNG ra ngoài chương trình, đáp án khớp lời giải 100%.
+     + Vòng 1B (Chống trùng & Đồ họa kép): Khác dạng với các câu trước đó trong đề, gắn đủ trường "subtopic_tag" và "realworld_scene" (nếu là bài thực tế).
+2. ${region.promptRule}
+3. QUY TẮC ĐỒ HỌA KÉP (BẢN THÔ ĐỀ BÀI <-> ĐẦY ĐỦ TÔ MÀU LỜI GIẢI) & KHO HÌNH MẪU WEB:
+   - Mọi câu có yếu tố hình (Đa giác, chóp, lăng trụ, nón/trụ/cầu, bảng biến thiên, đồ thị, bài toán thực tế) BẮT BUỘC đặt thẻ hình ở CUỐI "q":
+     + Đa giác 2D: [DIAGRAM:{"diagramType":"polygon_2d","shape":"triangle|right_triangle|trapezoid|parallelogram|rectangle|regular_hexagon|circle_chord"}]
+     + Khối tròn xoay 3D: [DIAGRAM:{"diagramType":"solid_3d","shape":"cone|cylinder|sphere"}] hoặc hình không gian [DIAGRAM:{"diagramType":"geometry","shape":"pyramid_SA_perp|regular_pyramid|tetrahedron|prism_tri|cube"}]
+     + Mô hình thực tế SVG sắc nét từ kho web: [WEB_MODEL:{"scene":"${webCatalog.realWorldSvgScenes.join("|")}"}] hoặc [WEB_MODEL:{"chapter":"T12_C1","index":0}] hoặc [DIAGRAM:{"diagramType":"realworld","scene":"..."}]
+   - Trong "q": CHỈ vẽ bản thô đúng giả thuyết ban đầu. Trong "solution": hệ thống tự dựng bản hình đầy đủ đường phụ & tô màu trực quan (và lời giải ghi rõ các đường phụ/góc/thiết diện tương ứng).
+   - Ưu tiên tuyệt đối kho SVG của web; CHỈ dùng Nano Banana 3 làm dự phòng khi câu thực tế chưa có mẫu SVG phù hợp.
+4. CHỐNG TRÙNG LẶP & PHỦ DẠNG TOÁN:
+${overlapRule}
+${taxonomyHints ? "DANH MỤC MÃ DẠNG TOÁN (subtopic_tag) THEO CHƯƠNG:\n" + taxonomyHints : ""}
+5. CHUẨN BỊ ĐỂ NHÓM 2 (5 CHUYÊN GIA THẨM ĐỊNH XUẤT BẢN) DUYỆT: Mỗi phần tử JSON nên kèm thêm "subtopic_tag" và "realworld_scene" (nếu có) để Nhóm 2 kiểm định tự động.`;
+}
+
 const CURRICULUM_YCCD = {
 "T10_C1": "Nhận biết mệnh đề, mệnh đề phủ định, kéo theo, tương đương, ký hiệu ∀, ∃; thực hiện các phép toán tập hợp (giao, hợp, hiệu, phần bù) và vận dụng giải bài toán thực tiễn.",
 "T10_C2": "Nhận biết và biểu diễn miền nghiệm của bất phương trình, hệ bất phương trình bậc nhất hai ẩn; vận dụng giải bài toán tối ưu tuyến tính đơn giản.",
@@ -5091,7 +5721,10 @@ return `- ${chId}: ${CURRICULUM_YCCD[chId] || "Bám sát SGK Toán GDPT 2018 –
 }).join("\n");
 yccdSection = `--- YÊU CẦU CẦN ĐẠT (GDPT 2018 – KNTT) ÁP DỤNG ---\n${yccdLines}`;
 }
+const regPreview = otapBuildPublishedRegistry(aiObj.grade, []);
+const councilBlock = otapBuildCouncilPromptDirective(aiObj, regPreview, { maxOverlapPct: 30 });
 return `${AI_STRICT_PROMPT_RULES}
+${councilBlock}
 --- THÔNG TIN ĐỀ KIỂM TRA ---
 - Khối: Toán ${aiObj.grade} | Loại đề: ${aiObj.title} | Thời gian: ${aiObj.durationMinutes} phút
 ${extraNote ? `- Ghi chú riêng của giáo viên: ${extraNote}` : ""}
@@ -5639,7 +6272,7 @@ Cấu trúc phần tử:
     }
     async function discoverNanoBananaImageModel(apiKey) {
         const cleanKey = String(apiKey || "").replace(/\s+/g, "");
-        const fallbackModels = ["gemini-2.5-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.0-flash-exp-image-generation"];
+        const fallbackModels = ["gemini-3.1-flash-image-preview", "gemini-3-pro-image-preview", "gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"];
         try {
             const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(cleanKey));
             if (resp.ok) {
@@ -5658,7 +6291,7 @@ Cấu trúc phần tử:
     }
     async function generateNanoBananaIllustrationDataUrl(questionPlainText, apiKey, imgModels) {
         const cleanKey = String(apiKey || "").replace(/\s+/g, "");
-        const prompt = `Tạo một hình ảnh minh họa thực tế trực quan, hiện đại, sắc nét chuẩn sách giáo khoa Toán THPT Kết nối tri thức (phong cách Nano Banana 2: ảnh/đồ họa 3D sạch đẹp, ánh sáng tự nhiên, bố cục rõ ràng) cho bài toán thực tế sau:
+        const prompt = `Tạo một hình ảnh minh họa thực tế trực quan, hiện đại, sắc nét chuẩn sách giáo khoa Toán THPT Kết nối tri thức (phong cách Nano Banana 3: ảnh/đồ họa 3D sạch đẹp, ánh sáng tự nhiên, bố cục rõ ràng) cho bài toán thực tế sau:
 "${questionPlainText.slice(0, 450)}"
 QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 - Minh họa sinh động đúng bối cảnh thực tế (ví dụ: bác nông dân rào lưới thép khu vườn rau sát tường đá, tấm bìa kraft cắt 4 góc có chiếc kéo kèm mũi tên gấp thành hộp quà 3D, xe máy điện tăng tốc trên đường ven biển, dây chuyền nhà máy sản xuất, văn phòng công ty du lịch có biểu đồ doanh thu, bể nước không nắp hoặc đèn chùm treo).
@@ -5725,12 +6358,14 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
                     ? `\n\n--- CÁC DẠNG CÂU ĐÃ XUẤT HIỆN Ở CÁC ĐỀ TRƯỚC (TUYỆT ĐỐI KHÔNG LẶP LẠI, PHẢI KHAI THÁC CÁC DẠNG TOÁN & KHÍA CẠNH KIẾN THỨC KHÁC ĐỂ PHỦ HẾT BÀI/CHƯƠNG/CHỦ ĐỀ) ---\n` +
                       generatedBatch.flatMap(b => b.questions.map((q, qi) => `- Đề ${b.codeLabel} Câu ${qi + 1}: ${String(q.q || "").replace(/<[^>]+>|\[DIAGRAM:[\s\S]*?\]|\s+/g, " ").trim().slice(0, 110)}`)).slice(-36).join("\n")
                     : "";
+                const liveRegistry = otapBuildPublishedRegistry(aiObj.grade, generatedBatch);
+                const liveCouncilDirective = otapBuildCouncilPromptDirective(aiObj, liveRegistry, { maxOverlapPct: 30 });
                 const diversePrompt = `${basePrompt}
---- YÊU CẦU PHỦ HẾT KIẾN THỨC & KHÁC DẠNG CHO ĐỀ SỐ ${exIdx + 1}/${examCount}${codeSuffix} ---
-- Đề số ${exIdx + 1}/${examCount}: Mỗi câu hỏi trong đề phải khai thác một DẠNG TOÁN / KHÍA CẠNH KIẾN THỨC KHÁC NHAU (ví dụ: xét tính đơn điệu trên khoảng/tham số, tìm điểm cực trị từ biểu thức/đồ thị/BBT, GTLN-GTNN trên đoạn/khoảng/thực tế, tiệm cận đứng/ngang/xiên, nhận dạng đồ thị, ứng dụng tối ưu...) để tổng hợp các đề sinh ra PHỦ KÍN 100% kiến thức từng bài, từng chương và từng chủ đề.
-- Tuyệt đối KHÔNG dùng lại cùng dạng bài, hàm số hay bộ số liệu với các đề khác.${previousTopicsSummary}`;
-                updateAiProgressUI(startPct, `✍️ Đang biên soạn Đề ${exIdx + 1}/${examCount}${codeSuffix} (phủ kín kiến thức & khác dạng)...`, `Đang gọi Hội đồng AI biên soạn và phản biện độc lập 2 vòng cho đề ${exIdx + 1}/${examCount}.`);
-                startAiProgressCreep(Math.max(startPct + 5, endPct - 10), `✍️ Đang sinh câu hỏi & phản biện 2 vòng cho Đề ${exIdx + 1}/${examCount}${codeSuffix}...`);
+${liveCouncilDirective}
+--- YÊU CẦU NHÓM 1 BIÊN SOẠN TUẦN TỰ ĐỀ SỐ ${exIdx + 1}/${examCount}${codeSuffix} ---
+- Đề số ${exIdx + 1}/${examCount}: Mỗi câu hỏi trong đề phải khai thác một nhánh dạng toán (subtopic_tag) riêng biệt, phủ kín kiến thức từng bài/chương; nếu đã có ${liveRegistry.examCount} đề trước thì trùng dạng tối đa <= 30% và 0% trùng hình ảnh / bối cảnh thực tế.${previousTopicsSummary}`;
+                updateAiProgressUI(startPct, `👨‍🏫 Nhóm 1 (5 chuyên gia) đang biên soạn & phản biện 2 vòng Đề ${exIdx + 1}/${examCount}${codeSuffix}...`, `Đang đối chiếu ${liveRegistry.examCount} đề đã xuất bản (luật <= 30% trùng dạng, 0% trùng hình/bối cảnh thực tế).`);
+                startAiProgressCreep(Math.max(startPct + 5, endPct - 16), `👨‍🏫 Nhóm 1 đang biên soạn tuần tự từng câu & phản biện nội bộ 2 vòng (Đề ${exIdx + 1}/${examCount})...`);
                 const rawQuestions = await callGeminiToGenerateQuestions(diversePrompt, apiKey);
                 stopAiProgressCreep();
                 let normalized = rawQuestions
@@ -5754,6 +6389,8 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
                             type: qType,
                             level: q.level || (qType === "tf" ? "" : "NB"),
                             points: Number(q.points) > 0 ? Number(q.points) : defaultPts,
+                            subtopic_tag: q.subtopic_tag || "",
+                            realworld_scene: q.realworld_scene || "",
                             q: q.q || "",
                             options: Array.isArray(q.options) ? [...q.options] : undefined,
                             answer: q.answer !== undefined ? q.answer : (qType === "mcq" ? 0 : ""),
@@ -5909,7 +6546,7 @@ ${repairLines}`;
                         id: `${aiObj.id}_Q${qIdx + 1}`
                     }));
                 }
-                // Tầng 1: Đảm bảo 100% câu hỏi có hình minh họa/đồ thị/bảng SVG hoặc đồ họa chuẩn trước khi xét dự phòng Nano Banana 2
+                // Tầng 1: Đảm bảo 100% câu hỏi có hình minh họa/đồ thị/bảng SVG hoặc đồ họa chuẩn trước khi xét dự phòng Nano Banana 3
                 finalQuestions = finalQuestions.map(item => {
                     if (item && typeof item.q === "string" && !/<svg\b|<img\b|<table\b/i.test(item.q)) {
                         const hasVisualCue = /(hình vẽ|đồ thị|bảng biến thiên|bảng tần số|hình chóp|lăng trụ|hình nón|hình trụ|hình cầu|tứ diện|tam giác|hình chữ nhật|hình vuông|đường tròn|parabol|tiệm cận|bể|hộp|rào|cầu|quỹ đạo|flycam|drone|đèn chùm)/i.test(item.q);
@@ -5919,7 +6556,7 @@ ${repairLines}`;
                     }
                     return item;
                 });
-                // Tầng 2 (Dự phòng): Chỉ gọi Nano Banana 2 khi bật tùy chọn VÀ câu hỏi thực tế KHÔNG CÓ hình <svg> / <img> nào
+                // Tầng 2 (Dự phòng): Chỉ gọi Nano Banana 3 khi bật tùy chọn VÀ câu hỏi thực tế KHÔNG CÓ hình <svg> / <img> nào
                 if (useNanoBanana) {
                     const nanoTargets = finalQuestions.filter(item => {
                         if (!item || typeof item.q !== "string") return false;
@@ -5936,13 +6573,45 @@ ${repairLines}`;
                             const rawDataUrl = await generateNanoBananaIllustrationDataUrl(plainQ, apiKey, imgModelsCache);
                             const dataUrl = rawDataUrl ? await compressImageDataUrl(rawDataUrl, 760, 0.76) : "";
                             if (dataUrl && !/<svg\b|<img\b/i.test(targetQ.q)) {
-                                const nbImgHtml = `<img src="${dataUrl}" alt="Hình minh họa thực tế dự phòng (Nano Banana 2)" style="display:block;max-width:100%;width:440px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,0.08);">`;
+                                const nbImgHtml = `<img src="${dataUrl}" alt="Hình minh họa thực tế dự phòng (Nano Banana 3)" style="display:block;max-width:100%;width:440px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,0.08);">`;
                                 targetQ.q += nbImgHtml;
                             }
                         }
                     }
                 }
-                generatedBatch.push({ codeLabel: String(101 + exIdx), examObj: aiObj, questions: finalQuestions });
+                // Đảm bảo đồ họa kép: bản tô màu đầy đủ trong lời giải cho mọi câu có hình
+                finalQuestions = finalQuestions.map(item => otapEnsureDualModeSolutionVisual(item));
+                // NHÓM 2 (5 CHUYÊN GIA THẨM ĐỊNH XUẤT BẢN ĐỘC LẬP): Tầng 1 định lượng + Tầng 2 AI độc lập + Trả Nhóm 1 viết lại câu lỗi
+                updateAiProgressUI(Math.min(96, endPct - 6), `🏛️ Nhóm 2 (5 chuyên gia) đang thẩm định xuất bản Đề ${exIdx + 1}/${examCount}${codeSuffix}...`, `Đang kiểm định 6 tiêu chí: Ma trận, YCCĐ KNTT, mức độ vùng miền, đồ họa kép và luật chống lặp <= 30%.`);
+                let tier1 = otapAuditExamByGroup2Tier1(finalQuestions, aiObj, liveRegistry, { maxOverlapPct: 30, enforceCrossExam: liveRegistry.examCount > 0 });
+                let totalRepairedByG1 = 0;
+                const g2Ai = await runGroup2IndependentAiAudit(finalQuestions, aiObj, tier1, apiKey);
+                const mergedRejectSet = new Set([...(tier1.rejectedIndices || []), ...(g2Ai.aiRejectedIndices || [])]);
+                const mergedReasons = { ...(tier1.reasonsByIndex || {}) };
+                Object.keys(g2Ai.aiReasons || {}).forEach(k => {
+                    const idxK = Number(k);
+                    mergedReasons[idxK] = [...(mergedReasons[idxK] || []), "Nhóm 2 AI: " + g2Ai.aiReasons[k]];
+                });
+                if (mergedRejectSet.size > 0) {
+                    updateAiProgressUI(Math.min(97, endPct - 3), `🔄 Nhóm 2 đánh rớt ${mergedRejectSet.size} câu → Đang gửi Nhóm 1 viết lại chuẩn 5 trụ cột...`, "Đang đổi dạng toán/hình vẽ/bối cảnh mới và phản biện lại 2 vòng.");
+                    const rep1 = await repairRejectedQuestionsWithGroup1(finalQuestions, [...mergedRejectSet], mergedReasons, aiObj, liveRegistry, apiKey);
+                    finalQuestions = rep1.questions;
+                    totalRepairedByG1 += rep1.repairedCount;
+                    tier1 = otapAuditExamByGroup2Tier1(finalQuestions, aiObj, liveRegistry, { maxOverlapPct: 30, enforceCrossExam: liveRegistry.examCount > 0 });
+                }
+                const councilReport = {
+                    regionLabel: getSelectedRegionLevelProfile().label,
+                    comparedExamCount: tier1.comparedExamCount,
+                    overlapPct: tier1.overlapPct,
+                    maxOverlapPct: tier1.maxOverlapPct,
+                    visualCollisions: tier1.visualCollisions,
+                    sceneCollisions: tier1.sceneCollisions,
+                    blacklistErrors: tier1.blacklistErrors,
+                    repairedCount: totalRepairedByG1,
+                    approved: tier1.passed,
+                    verdict: g2Ai.verdict
+                };
+                generatedBatch.push({ codeLabel: String(101 + exIdx), examObj: aiObj, questions: finalQuestions, councilReport });
             }
             let pools = {};
             pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
@@ -5959,7 +6628,7 @@ ${repairLines}`;
             const targetTypeLabel = baseAiObj.title || "Đề kiểm tra";
             updateAiProgressUI(
                 100,
-                `✔ Hoàn tất 100%! Đã tạo ${examCount} đề AI Toán ${baseAiObj.grade} (${generatedBatch[0].questions.length} câu/đề, đã phản biện 2 vòng).`,
+                `✔ Hoàn tất 100%! Hội đồng 10 chuyên gia (Nhóm 1 & Nhóm 2) đã xuất bản ${examCount} đề Toán ${baseAiObj.grade} (${generatedBatch[0].questions.length} câu/đề, trùng dạng ${generatedBatch[0].councilReport?.overlapPct ?? 0}% <= 30%).`,
                 `Chọn '💾 LƯU VÀO MỤC ĐÃ CHỌN' (${targetTypeLabel}) để lưu & đồng bộ cho học sinh, hoặc bấm '▶ Thi thử đề 1' bên dưới.`
             );
             renderAiGeneratedReviewBox(generatedBatch);
@@ -6024,6 +6693,14 @@ function renderAiGeneratedReviewBox(batch) {
 <div>
 <b style="color:#1e3a8a;">📋 XEM TRƯỚC ĐỀ AI VỪA TẠO: ${first.examObj.title}</b>
 <div style="font-size:0.83rem; color:#475569;">Tổng cộng ${batch.length} đề × ${qs.length} câu (Khối ${first.examObj.grade}). Kiểm tra xong thầy bấm <b>💾 LƯU VÀO MỤC ĐÃ CHỌN</b>.</div>
+${first.councilReport ? `<div style="margin-top:6px; padding:7px 10px; border-radius:8px; background:#ecfdf5; border:1px solid #6ee7b7; font-size:0.8rem; color:#065f46;">
+<b>🏛️ Biên bản Hội đồng 10 Chuyên gia (Nhóm 1 & Nhóm 2):</b>
+Trình độ: <b>${first.councilReport.regionLabel}</b> •
+Trùng dạng so với ${first.councilReport.comparedExamCount} đề trước: <b>${first.councilReport.overlapPct}% (chuẩn ≤ ${first.councilReport.maxOverlapPct}%)</b> •
+Trùng hình ảnh/bối cảnh: <b>${first.councilReport.visualCollisions + first.councilReport.sceneCollisions}</b> •
+Câu Nhóm 1 viết lại theo yêu cầu Nhóm 2: <b>${first.councilReport.repairedCount}</b>
+<div style="margin-top:2px; color:#047857;"><i>Nhận xét Nhóm 2:</i> ${first.councilReport.verdict}</div>
+</div>` : ""}
 </div>
 <div style="display:flex; gap:8px; flex-wrap:wrap;">
 <button type="button" class="btn btn-outline btn-sm" onclick="document.querySelectorAll('.ai-rev-key-box').forEach(el=>el.classList.toggle('hidden'))">👁️ Ẩn/Hiện đáp án & lời giải</button>
@@ -6589,13 +7266,7 @@ ${existingStems}
             }
             if (round1Pass && round2Pass) {
                 verified.push(q);
-                if (q.solution && !/<img|<svg/i.test(q.solution) && /(tam giác|tứ giác|ngũ giác|lục giác|đường tròn|hình chóp|tứ diện|hình lăng trụ|hình trụ|hình cầu|thiết diện|khoảng cách|góc)/i.test(plainText)) {
-                    const solDiag = ensureVisualConsistency(q.q, true, q);
-                    const solImgMatch = solDiag.match(/<img[^>]+>/i);
-                    if (solImgMatch) {
-                        q.solution = `${solImgMatch[0]}<br>${q.solution}`;
-                    }
-                }
+                otapEnsureDualModeSolutionVisual(q);
                 auditLogs.push(`Câu ${idx + 1} [${q.level}]: Vòng 1 (Giả thuyết & Hình thô) ĐẠT ✓ | Vòng 2 (Phương án, Lời giải & Hình tô màu) ĐẠT ✓`);
             } else {
                 auditLogs.push(`Câu ${idx + 1}: Bị loại do chưa đạt kiểm định phản biện (${!round1Pass ? "Lỗi giả thuyết" : "Lỗi phương án/đáp án"}).`);
@@ -6802,7 +7473,7 @@ ${existingStems}
         if (fillEl) fillEl.style.width = `${safePct}%`;
         if (subEl && subnoteText) subEl.innerText = subnoteText;
     }
-    function buildIsomorphicClonePromptForCode(sourceExam, sourceBlueprint, codeSuffix, variantIdx) {
+    function buildIsomorphicClonePromptForCode(sourceExam, sourceBlueprint, codeSuffix, variantIdx, cloneMode, liveRegistry) {
         const totalMcq = sourceBlueprint.filter(x => x.type === "mcq").length;
         const totalTf = sourceBlueprint.filter(x => x.type === "tf").length;
         const totalShort = sourceBlueprint.filter(x => x.type === "short").length;
@@ -6833,8 +7504,22 @@ ${existingStems}
             "Ưu tiên bộ tham số đẹp mới, đổi dạng yêu cầu tương đương ở cả Trắc nghiệm, Đúng/Sai và Trả lời ngắn để học sinh không thể chép bài nhau."
         ];
         const hint = variantStyleHints[(variantIdx - 1) % variantStyleHints.length];
+        const mode = cloneMode || "fresh_30";
+        const region = getSelectedRegionLevelProfile();
+        const bannedVis = liveRegistry && liveRegistry.visualSet.size > 0 ? [...liveRegistry.visualSet].slice(-20).join("; ") : "không có";
+        const bannedScenes = liveRegistry && liveRegistry.recentScenes.length > 0 ? liveRegistry.recentScenes.join(", ") : "không có";
+        const freshScenes = (liveRegistry?.availableFreshScenes || OTAP_ALL_REALWORLD_SCENES).slice(0, 10).join(", ");
+        const modeDirective = mode === "fresh_30"
+            ? "CHẾ ĐỘ ĐỀ MỚI CHỐNG LẶP <= 30%: Giữ đúng số câu theo bài & mức độ của đề gốc, NHƯNG tối đa chỉ 30% câu cùng dạng nhỏ (subtopic_tag) với đề gốc & các đề trước; >= 70% câu phải chuyển sang nhánh dạng toán khác của cùng bài/chương. 100% câu hỏi, hình vẽ và bối cảnh thực tế phải KHÁC HOÀN TOÀN!"
+            : "CHẾ ĐỘ MÃ ĐỀ ĐẲNG CẤU CÙNG KỲ THI: Khớp 1-1 vị trí ma trận đề gốc để đảm bảo công bằng phòng thi, nhưng 100% câu hỏi, hàm số, số liệu, bảng biến thiên, đồ thị, hình không gian và bối cảnh thực tế phải KHÁC HOÀN TOÀN đề gốc và các mã đề đã sinh!";
         return `${AI_STRICT_PROMPT_RULES}
-=== NHIỆM VỤ ĐẶC BIỆT: HỘI ĐỒNG PHẢN BIỆN NHÂN BẢN ĐẲNG CẤU 1-1 CHO MÃ ĐỀ ${codeSuffix} (CHỐNG COPY 100%) ===
+=== HỘI ĐỒNG 10 CHUYÊN GIA (NHÓM 1 BIÊN SOẠN 2 VÒNG -> NHÓM 2 THẨM ĐỊNH) – NHÂN BẢN MÃ ĐỀ ${codeSuffix} ===
+${region.promptRule}
+${modeDirective}
+- CẤM TUYỆT ĐỐI lặp lại chữ ký hình ảnh đã có: ${bannedVis}
+- CẤM TUYỆT ĐỐI lặp lại bối cảnh câu thực tế gần đây: ${bannedScenes}
+- BẮT BUỘC chọn bối cảnh câu thực tế MỚI từ kho đồ họa SVG sắc nét của web ([WEB_MODEL:{"scene":"..."}] hoặc [DIAGRAM:{"diagramType":"realworld","scene":"..."}]): ${freshScenes}
+- ĐỒ HỌA KÉP: Đề bài chỉ vẽ bản thô đúng giả thuyết; lời giải vẽ đầy đủ đường phụ & tô màu trực quan. Ưu tiên SVG web trước, chỉ dự phòng Nano Banana 3 khi thật cần thiết.
 Đề gốc: "${sourceExam.title}" (Toán ${sourceExam.grade}) gồm ĐÚNG ${sourceBlueprint.length} câu (${totalMcq} MCQ, ${totalTf} Đúng/Sai, ${totalShort} Trả lời ngắn, ${totalEssay} Tự luận).
 BẮT BUỘC PHÂN BỔ NỘI DUNG KHỚP 100% ĐỀ GỐC (VI PHẠM LÀ LOẠI):
 ${topicSummaryByPart}
@@ -6916,7 +7601,12 @@ ${blueprintJson}`;
                         `Đang đối chiếu 1-1 đủ ${sourceBlueprint.length} câu & giữ đúng 100% tỷ lệ chủ đề từng phần của đề gốc.`
                     );
                     try {
-                        const clonePrompt = buildIsomorphicClonePromptForCode(sourceExam, sourceBlueprint, codeSuffix, i);
+                        const cloneMode = (document.getElementById('ai-clone-mode')?.value || "fresh_30");
+                        const cloneRegistry = otapBuildPublishedRegistry(sourceExam.grade, [
+                            { examObj: sourceExam, questions: existingSourcePool },
+                            ...createdCodes.map(ce => ({ examObj: ce, questions: customExamPools[ce.id] || [] }))
+                        ]);
+                        const clonePrompt = buildIsomorphicClonePromptForCode(sourceExam, sourceBlueprint, codeSuffix, i, cloneMode, cloneRegistry);
                         const aiRawList = await callGeminiToGenerateQuestions(clonePrompt, apiKey);
                         if (Array.isArray(aiRawList) && aiRawList.length > 0) {
                             // Ánh xạ & phản biện 1-1 với từng câu đề gốc theo đúng loại & chủ đề!
@@ -7002,12 +7692,34 @@ ${blueprintJson}`;
                     });
                 }
                 const criticCheck = runTwoRoundExpertCritic(finalCodeQuestions);
-                const verifiedList = sortQuestionsEasyToHardBySection(
+                let verifiedList = sortQuestionsEasyToHardBySection(
                     (criticCheck.verified && criticCheck.verified.length === finalCodeQuestions.length)
                         ? criticCheck.verified
                         : finalCodeQuestions.map(q => applyMathTypeConversionToQuestion({ ...q })),
                     false
-                ).map((item, qIdx) => ({ ...item, id: `${examId}_Q${qIdx + 1}` }));
+                ).map((item, qIdx) => otapEnsureDualModeSolutionVisual({ ...item, id: `${examId}_Q${qIdx + 1}` }));
+                const cloneModeNow = (document.getElementById('ai-clone-mode')?.value || "fresh_30");
+                const g2CloneReg = otapBuildPublishedRegistry(sourceExam.grade, [
+                    { examObj: sourceExam, questions: existingSourcePool },
+                    ...createdCodes.map(ce => ({ examObj: ce, questions: customExamPools[ce.id] || [] }))
+                ]);
+                let g2CloneAudit = otapAuditExamByGroup2Tier1(verifiedList, sourceExam, g2CloneReg, {
+                    maxOverlapPct: cloneModeNow === "fresh_30" ? 30 : 100,
+                    enforceCrossExam: true
+                });
+                if (apiKey && g2CloneAudit.rejectedIndices.length > 0) {
+                    updateAiCloneProgressUI(
+                        Math.min(95, basePct + 6),
+                        `🏛️ Nhóm 2 phát hiện ${g2CloneAudit.rejectedIndices.length} câu trùng/chưa đạt ở Mã đề ${codeSuffix} → Gửi Nhóm 1 viết lại...`,
+                        `Trùng dạng hiện tại: ${g2CloneAudit.overlapPct}% | Trùng hình/bối cảnh: ${g2CloneAudit.visualCollisions + g2CloneAudit.sceneCollisions}.`
+                    );
+                    const repClone = await repairRejectedQuestionsWithGroup1(verifiedList, g2CloneAudit.rejectedIndices, g2CloneAudit.reasonsByIndex, sourceExam, g2CloneReg, apiKey);
+                    verifiedList = repClone.questions.map((item, qIdx) => ({ ...item, id: `${examId}_Q${qIdx + 1}` }));
+                    g2CloneAudit = otapAuditExamByGroup2Tier1(verifiedList, sourceExam, g2CloneReg, {
+                        maxOverlapPct: cloneModeNow === "fresh_30" ? 30 : 100,
+                        enforceCrossExam: true
+                    });
+                }
                 customExamPools[examId] = verifiedList;
                 const clonedExam = {
                     ...sourceExam,
