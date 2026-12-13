@@ -5447,7 +5447,7 @@ function otapDetectOutOfScopeReason(qObj, expectedChapterId, allowedChaptersSet,
             return "Vượt ngoài chương trình GDPT 2018 Toán 12 (hàm trùng phương hoặc số phức)";
         }
         // 2. Chặn tuyệt đối Chương 5 (Mặt phẳng, Đường thẳng, Mặt cầu Oxyz) lọt vào Chương 2 hoặc đề HK1 không có T12_C5!
-        const hasC5PlaneSphereLine = /phương trình mặt phẳng|vectơ pháp tuyến|\bvtpt\b|mặt phẳng\s*\(\s*[PQRαβ]\s*\)\s*:|khoảng cách từ.*đến mặt phẳng|phương trình mặt cầu|mặt cầu\s*\(\s*S\s*\)|mặt cầu tâm|tiếp xúc với mặt phẳng|tiếp xúc mặt phẳng|bán kính mặt cầu|phương trình đường thẳng|phương trình tham số|phương trình chính tắc|vectơ chỉ phương|\bvtcp\b|hai đường thẳng chéo nhau|góc giữa đường thẳng và mặt phẳng|góc giữa hai mặt phẳng|tích có hướng|\(\s*x\s*[+-−]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*\+\s*\(\s*y\s*[+-−]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*\+\s*\(\s*z\s*[+-−]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*=/i.test(txt);
+        const hasC5PlaneSphereLine = /phương trình mặt phẳng|vectơ pháp tuyến|\bvtpt\b|mặt phẳng\s*\(\s*[PQRαβ]\s*\)\s*:|khoảng cách từ.*đến mặt phẳng|phương trình mặt cầu|mặt cầu\s*\(\s*S\s*\)|mặt cầu tâm|tiếp xúc với mặt phẳng|tiếp xúc mặt phẳng|bán kính mặt cầu|phương trình đường thẳng|phương trình tham số|phương trình chính tắc|vectơ chỉ phương|\bvtcp\b|hai đường thẳng chéo nhau|góc giữa đường thẳng và mặt phẳng|góc giữa hai mặt phẳng|tích có hướng|\(\s*x\s*[+−-]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*\+\s*\(\s*y\s*[+−-]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*\+\s*\(\s*z\s*[+−-]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*=/i.test(txt);
         const allowC5 = allowedChaptersSet && allowedChaptersSet.size > 0 ? allowedChaptersSet.has("T12_C5") : (expCh === "T12_C5");
         if (hasC5PlaneSphereLine && (expCh === "T12_C2" || expCh === "T12_C1" || expCh === "T12_C3" || !allowC5)) {
             return `Vượt phạm vi kiến thức (thuộc Chương 5 HK2 – Phương trình mặt phẳng / đường thẳng / mặt cầu trong Oxyz, KHÔNG thuộc ${expCh || "Ma trận đã chọn"})`;
@@ -8370,28 +8370,30 @@ ${existingStems}
                 if (!Array.isArray(q.statements) || q.statements.length !== 4) {
                     round2Pass = false;
                 } else if (q.solution) {
-                    // Đối chiếu tự động từng ý a), b), c), d) trong lời giải với cờ correct của câu Đúng/Sai
-                    const solPlain = otapStripHtmlKeepMathText(String((q._rawSource && q._rawSource.solution) || q.solution || ""));
-                    const labels = ["a", "b", "c", "d"];
-                    for (let si = 0; si < 4; si++) {
-                        const lbl = labels[si];
-                        const nextLbl = labels[si + 1];
-                        const segRe = nextLbl
-                            ? new RegExp(`(?:^|\s)${lbl}\)\s*([\s\S]*?)(?=(?:\s${nextLbl}\)|$))`, "i")
-                            : new RegExp(`(?:^|\s)${lbl}\)\s*([\s\S]*)$`, "i");
-                        const mSeg = solPlain.match(segRe);
-                        if (mSeg && mSeg[1]) {
-                            const segTxt = mSeg[1];
-                            const tags = [...segTxt.matchAll(/(?:\(\s*(Đúng|Sai)\s*\)|(?:⇒|=>|->|:)\s*(Đúng|Sai)\b|\b(Đúng|Sai)\s*\.?\s*$)/gi)];
-                            if (tags.length > 0) {
-                                const lastTag = tags[tags.length - 1];
-                                const verdict = String(lastTag[1] || lastTag[2] || lastTag[3] || "").toLowerCase();
-                                if (verdict === "đúng") q.statements[si].correct = true;
-                                else if (verdict === "sai") q.statements[si].correct = false;
+                    try {
+                        // Đối chiếu tự động từng ý a), b), c), d) trong lời giải với cờ correct của câu Đúng/Sai
+                        const solPlain = otapStripHtmlKeepMathText(String((q._rawSource && q._rawSource.solution) || q.solution || ""));
+                        const labels = ["a", "b", "c", "d"];
+                        for (let si = 0; si < 4; si++) {
+                            const lbl = labels[si];
+                            const nextLbl = labels[si + 1];
+                            const segRe = nextLbl
+                                ? new RegExp(`(?:^|\\s)${lbl}\\)\\s*([\\s\\S]*?)(?=(?:\\s${nextLbl}\\)|$))`, "i")
+                                : new RegExp(`(?:^|\\s)${lbl}\\)\\s*([\\s\\S]*)$`, "i");
+                            const mSeg = solPlain.match(segRe);
+                            if (mSeg && mSeg[1]) {
+                                const segTxt = mSeg[1];
+                                const tags = [...segTxt.matchAll(/(?:\(\s*(Đúng|Sai)\s*\)|(?:⇒|=>|->|:)\s*(Đúng|Sai)\b|\b(Đúng|Sai)\s*\.?\s*$)/gi)];
+                                if (tags.length > 0) {
+                                    const lastTag = tags[tags.length - 1];
+                                    const verdict = String(lastTag[1] || lastTag[2] || lastTag[3] || "").toLowerCase();
+                                    if (verdict === "đúng") q.statements[si].correct = true;
+                                    else if (verdict === "sai") q.statements[si].correct = false;
+                                }
                             }
                         }
-                    }
-                    q.solution = otapStripAiMetaNotes(q.solution);
+                        q.solution = otapStripAiMetaNotes(q.solution);
+                    } catch (_tfSyncErr) {}
                 }
             } else if (q.type === "short") {
                 if (q.answer === undefined || q.answer === null || String(q.answer).trim() === "") {
@@ -12674,10 +12676,10 @@ ${canStaffEdit ? (onCloud
 </div>
 </div>
 <div class="exam-tile-actions">
-<button type="button" class="btn btn-sm" style="background:${btnBg}; flex:1;" onclick="launchMatrixExamById('${ex.id}')">${btnTxt}</button>
-${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm" title="Tải file Word (.docx) Đề & Lời giải chi tiết (công thức LaTeX)" onclick="downloadExamToWordDocx('${ex.id}')">📥 Tải Word</button>` : ''}
-${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${ex.id}')">✏️ Sửa đề</button>` : ''}
-${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${ex.id}')">🗑️ Xóa</button>` : ''}
+<button type="button" class="btn btn-sm" style="background:${btnBg}; flex:1;" onclick="launchMatrixExamById('${String(ex.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">${btnTxt}</button>
+${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm" title="Tải file Word (.docx) Đề & Lời giải chi tiết (công thức LaTeX)" onclick="downloadExamToWordDocx('${String(ex.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">📥 Tải Word</button>` : ''}
+${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${String(ex.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">✏️ Sửa đề</button>` : ''}
+${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${String(ex.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">🗑️ Xóa</button>` : ''}
 </div>
 </div>
 `;
@@ -13745,9 +13747,17 @@ return `
                     ? publishedPools[exObj.id]
                     : null);
             if (prePool && prePool.length > 0) {
-                const criticPre = runTwoRoundExpertCritic(prePool);
-                if (criticPre.verified.length > 0) {
-                    beginExamSession(exObj, criticPre.verified);
+                let readyPre = [];
+                try {
+                    const criticPre = runTwoRoundExpertCritic(prePool);
+                    readyPre = (criticPre && Array.isArray(criticPre.verified) && criticPre.verified.length > 0)
+                        ? criticPre.verified
+                        : prePool.map(q => applyMathTypeConversionToQuestion({ ...q }, false));
+                } catch (_cpErr) {
+                    readyPre = prePool.map(q => applyMathTypeConversionToQuestion({ ...q }, false));
+                }
+                if (readyPre.length > 0) {
+                    beginExamSession(exObj, readyPre);
                     return;
                 }
             }
@@ -13798,13 +13808,18 @@ return `
             });
             drawn.push(...picked);
         }
-        const criticResult = runTwoRoundExpertCritic(drawn);
+        let criticResult = { verified: [], auditLogs: [] };
+        try {
+            criticResult = runTwoRoundExpertCritic(drawn);
+        } catch (_drErr) {
+            criticResult = { verified: drawn.map(q => applyMathTypeConversionToQuestion({ ...q }, false)), auditLogs: [] };
+        }
         if (showCriticLog && document.getElementById('ai-exam-preview-box')) {
             document.getElementById('ai-exam-preview-box').classList.remove('hidden');
-            document.getElementById('ai-exam-preview-text').value = criticResult.auditLogs.join("\n");
+            document.getElementById('ai-exam-preview-text').value = (criticResult.auditLogs || []).join("\n");
         }
         const readyQuestions = sortQuestionsEasyToHardBySection(
-            criticResult.verified.length > 0 ? criticResult.verified : drawn.map(applyMathTypeConversionToQuestion),
+            (criticResult.verified && criticResult.verified.length > 0) ? criticResult.verified : drawn.map(q => applyMathTypeConversionToQuestion({ ...q }, false)),
             false
         );
         if (readyQuestions.length === 0) {
