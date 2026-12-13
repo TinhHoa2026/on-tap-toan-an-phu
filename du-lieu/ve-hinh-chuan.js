@@ -1347,7 +1347,7 @@ txt(553, 117, "Phủ định của “∃x ∈ X, P(x)”", { size: 12.5, bold: 
 txt(533, 137, "là “∀x ∈ X, ", { size: 13, bold: true, fill: "#dc2626", anchor: "end", noHalo: true }) +
 svgOverline(550, 137, "P(x)", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle", barWidth: 28, noHalo: true }) +
 txt(567, 137, "”", { size: 13, bold: true, fill: "#dc2626", anchor: "start", noHalo: true }) +
-txt(553, 170, "Đổi quan hệ: (= ↔ ≠)  •  (> ↔ ≤)  •  (< ↔ ≥)", { size: 12, bold: true, fill: "#334155", anchor: "middle" }) +
+txt(553, 170, "Đổi quan hệ: (= ↔ ≠)  •  (> ↔ \le)  •  (< ↔ ≥)", { size: 12, bold: true, fill: "#334155", anchor: "middle" }) +
 txt(553, 189, "Đổi liên kết: (“và” ↔ “hoặc”)  •  (“hữu hạn” ↔ “vô hạn”)", { size: 11.5, fill: "#475569", anchor: "middle" })
 );
 return figureWithFormulas(svg, [
@@ -1384,13 +1384,13 @@ const subR = svgWrap(740, 214,
 panelBox(6, 6, 728, 202, "Biểu diễn các tập con thường dùng của ℝ trên trục số & Tính chất đặc trưng") +
 `<line x1="370" y1="32" x2="370" y2="198" stroke="#e2e8f0" stroke-width="1.2"/>` +
 svgIntervalRow(20, 56, 146, "open_ab", "(a; b)", "{x ∈ ℝ | a < x < b}") +
-svgIntervalRow(20, 96, 146, "closed_ab", "[a; b]", "{x ∈ ℝ | a ≤ x ≤ b}") +
-svgIntervalRow(20, 136, 146, "half_L", "[a; b)", "{x ∈ ℝ | a ≤ x < b}") +
-svgIntervalRow(20, 176, 146, "half_R", "(a; b]", "{x ∈ ℝ | a < x ≤ b}") +
+svgIntervalRow(20, 96, 146, "closed_ab", "[a; b]", "{x ∈ ℝ | a \le x \le b}") +
+svgIntervalRow(20, 136, 146, "half_L", "[a; b)", "{x ∈ ℝ | a \le x < b}") +
+svgIntervalRow(20, 176, 146, "half_R", "(a; b]", "{x ∈ ℝ | a < x \le b}") +
 svgIntervalRow(384, 56, 146, "open_a_inf", "(a; +∞)", "{x ∈ ℝ | x > a}") +
 svgIntervalRow(384, 96, 146, "closed_a_inf", "[a; +∞)", "{x ∈ ℝ | x ≥ a}") +
 svgIntervalRow(384, 136, 146, "open_inf_b", "(−∞; b)", "{x ∈ ℝ | x < b}") +
-svgIntervalRow(384, 176, 146, "closed_inf_b", "(−∞; b]", "{x ∈ ℝ | x ≤ b}")
+svgIntervalRow(384, 176, 146, "closed_inf_b", "(−∞; b]", "{x ∈ ℝ | x \le b}")
 );
 return figureWithFormulas(vennSvg + subR, [
 { label: "Quan hệ tập số & Số tập con:", formula: "$\\mathbb{N}^{∗} \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$<br>Tập $n$ phần tử có $2^n$ tập con", tone: "blue" },
@@ -1413,7 +1413,7 @@ txt(108, 151, "[", { size: 18, bold: true, fill: "#059669", anchor: "middle" }) 
 txt(254, 151, "]", { size: 18, bold: true, fill: "#059669", anchor: "middle" }) +
 txt(108, 168, "a", { size: 13, italic: true, anchor: "middle" }) +
 txt(254, 168, "b", { size: 13, italic: true, anchor: "middle" }) +
-txt(181, 131, "[a; b] = {x ∈ ℝ | a ≤ x ≤ b}", { size: 12, bold: true, fill: "#065f46", anchor: "middle" }) +
+txt(181, 131, "[a; b] = {x ∈ ℝ | a \le x \le b}", { size: 12, bold: true, fill: "#065f46", anchor: "middle" }) +
 panelBox(372, 6, 362, 186, "2. Quy tắc gạch bỏ trên trục số khi tìm A ∩ B, A \\ B") +
 `<rect x="390" y="42" width="326" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>` +
 txt(553, 60, "Tìm A ∩ B: Biểu diễn A (gạch ngoài A),", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
@@ -1432,7 +1432,7 @@ T10_C2_B3: function () {
 const box = makeCoordBox(88, 36, 404, 170, -1.0, 4.2, -1.0, 3.6);
 const p1 = [box.toX(-0.4), box.toY(3.4)], p2 = [box.toX(3.8), box.toY(-0.8)];
 const svg = svgWrap(580, 228,
-panelBox(6, 6, 568, 216, "Biểu diễn miền nghiệm của BPT bậc nhất hai ẩn: x + y ≤ 3") +
+panelBox(6, 6, 568, 216, "Biểu diễn miền nghiệm của BPT bậc nhất hai ẩn: x + y \le 3") +
 `<polygon points="${r2(box.bx)},${r2(box.by)} ${r2(box.toX(-0.6))},${r2(box.by)} ${r2(box.toX(4.2))},${r2(box.toY(-1.2))} ${r2(box.bx)},${r2(box.toY(-1.2))}" fill="#3b82f6" fill-opacity="0.22" clip-path="url(#${box.clipId})"/>` +
 box.axesSvg +
 `<line x1="${r2(p1[0])}" y1="${r2(p1[1])}" x2="${r2(p2[0])}" y2="${r2(p2[1])}" stroke="#1d4ed8" stroke-width="2.4" clip-path="url(#${box.clipId})"/>` +
@@ -1441,7 +1441,7 @@ dot(box.toX(3), box.oy, "#1e3a8a", 3.5) +
 dot(box.ox, box.toY(3), "#1e3a8a", 3.5) +
 txt(box.toX(3), box.oy + 16, "3", { size: 13, anchor: "middle" }) +
 txt(box.ox - 12, box.toY(3) + 4, "3", { size: 13, anchor: "end" }) +
-txt(box.ox + 10, box.oy + 16, "O(0; 0) ∈ miền nghiệm (0 + 0 ≤ 3)", { size: 12, bold: true, fill: "#dc2626" }) +
+txt(box.ox + 10, box.oy + 16, "O(0; 0) ∈ miền nghiệm (0 + 0 \le 3)", { size: 12, bold: true, fill: "#dc2626" }) +
 txt(box.toX(2.5), box.toY(0.8) - 10, "d: x + y = 3", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8" }) +
 txt(box.toX(0.9), box.toY(1.2), "Miền nghiệm", { size: 13.5, bold: true, fill: "#1e3a8a", anchor: "middle" }),
 box.clipDef
@@ -1506,7 +1506,7 @@ const ang = (60 * Math.PI) / 180;
 const mx = cx + R * Math.cos(ang), my = cy - R * Math.sin(ang);
 const m2x = cx - R * Math.cos(ang), m2y = my;
 const svg = svgWrap(580, 224,
-panelBox(6, 6, 568, 212, "Nửa đường tròn đơn vị (0° ≤ α ≤ 180°) & Hai góc bù nhau") +
+panelBox(6, 6, 568, 212, "Nửa đường tròn đơn vị (0° \le α \le 180°) & Hai góc bù nhau") +
 arrowLine(42, cy, 352, cy, "#0f172a", 1.5, null, false, 8) +
 arrowLine(cx, cy + 16, cx, 36, "#0f172a", 1.5, null, false, 8) +
 `<path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}" fill="#eff6ff" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="2.2"/>` +
@@ -1784,7 +1784,7 @@ txt(176, 142, "Q₁", { size: 13.5, italic: true, bold: true, fill: "#dc2626", a
 txt(284, 142, "Q₂ = Me", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
 txt(392, 142, "Q₃", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
 txt(500, 140, "xₙ (max)", { size: 12, italic: true, anchor: "middle" }) +
-txt(290, 66, "Sắp xếp mẫu theo thứ tự không giảm: x₁ ≤ x₂ ≤ ... ≤ xₙ", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" })
+txt(290, 66, "Sắp xếp mẫu theo thứ tự không giảm: x₁ \le x₂ \le ... \le xₙ", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" })
 );
 return figureWithFormulas(svg, [
 { label: "Số trung bình:", formula: "$\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$", tone: "blue" },
@@ -2420,7 +2420,7 @@ txt(465, 114, "Không lẫn độ & rad", { size: 11.2, fill: "#dc2626", anchor:
 arrowLine(542, 91, 570, 91, "#d97706", 2.0) +
 `<rect x="570" y="48" width="146" height="86" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
 txt(643, 72, "Bước 4: Lọc nghiệm", { size: 12, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
-txt(643, 94, "Giải a ≤ x(k) ≤ b", { size: 11.5, italic: true, anchor: "middle", noHalo: true }) +
+txt(643, 94, "Giải a \le x(k) \le b", { size: 11.5, italic: true, anchor: "middle", noHalo: true }) +
 txt(643, 114, "đếm các giá trị k ∈ ℤ", { size: 11.4, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
 );
 return figureWithFormulas(svg, [
@@ -2570,7 +2570,7 @@ dot(190, 128, "#1d4ed8", 4.2) + dot(304, 128, "#dc2626", 4.6) + dot(418, 128, "#
 txt(190, 152, "Q₁ (n/4)", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
 txt(304, 152, "Me = Q₂ (n/2)", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
 txt(418, 152, "Q₃ (3n/4)", { size: 12.5, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
-txt(320, 62, "Thứ tự kiểm tra luôn đúng: a₁ ≤ Q₁ ≤ Me ≤ Q₃ ≤ aₘ₊₁", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+txt(320, 62, "Thứ tự kiểm tra luôn đúng: a₁ \le Q₁ \le Me \le Q₃ \le aₘ₊₁", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
 txt(320, 180, "Nhóm chứa Mốt (Mo) là nhóm có tần số nⱼ lớn nhất", { size: 12, bold: true, fill: "#b91c1c", anchor: "middle" })
 );
 return figureWithFormulas(svg, [
