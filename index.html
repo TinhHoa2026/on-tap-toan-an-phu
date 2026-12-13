@@ -12,7 +12,7 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
-<style>:root{--primary:#1a56db;--primary-dark:#1e3a8a;--bg:#f1f5f9;--card:#ffffff;--text:#1e293b;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;}*{box-sizing:border-box;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;}body{background-color:var(--bg);color:var(--text);margin:0;padding:0;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;line-height:1.55;}header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:14px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);}header h1{margin:0;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.5px;}header p{margin:4px 0 0;font-size:0.88rem;opacity:0.92;}.container{max-width:1160px;margin:20px auto;padding:0 15px;}.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);margin-bottom:20px;border:1px solid var(--border);}.form-group{margin-bottom:16px;}label{display:block;font-weight:600;margin-bottom:6px;}input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.98rem;outline:none;transition:0.2s;background:#fff;}input:focus,select:focus,textarea:focus{border-color:var(--primary);}.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;}.btn:hover{background:var(--primary-dark);}.btn-full{width:100%;}.btn-success{background:var(--success);}.btn-success:hover{background:#047857;}.btn-danger{background:var(--danger);}.btn-danger:hover{background:#b91c1c;}.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}.btn-outline:hover{background:#eff6ff;}.btn-gmail{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;}.btn-gmail:hover{background:#f8fafc;border-color:#94a3b8;}.btn-sm{padding:6px 12px;font-size:0.85rem;}.role-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}.role-btn{padding:10px 8px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer;transition:0.15s;font-size:0.9rem;}.role-btn.active{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.portal-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.user-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1e40af;padding:6px 14px;border-radius:20px;font-weight:600;font-size:0.9rem;}.role-tag{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:10px;font-size:0.78rem;font-weight:700;}.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px;}.folder-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden;}.folder-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.12);}.folder-card.recommended{border-color:#2563eb;background:linear-gradient(to bottom right,#ffffff,#eff6ff);}.folder-icon{font-size:2.4rem;margin-bottom:8px;}.folder-title{font-size:1.2rem;font-weight:800;color:#1e3a8a;margin:0 0 6px;}.folder-desc{font-size:0.9rem;color:var(--muted);margin:0;line-height:1.5;}.tag-rec{position:absolute;top:12px;right:12px;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:12px;}.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:600;color:var(--muted);margin-bottom:16px;flex-wrap:wrap;}.breadcrumb span.link{color:var(--primary);cursor:pointer;text-decoration:underline;}.sub-tabs{display:flex;gap:10px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;flex-wrap:wrap;}.tab-btn{padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:1.5px solid transparent;background:#e2e8f0;color:#334155;transition:0.15s;font-size:0.92rem;}.tab-btn.active{background:var(--primary);color:#fff;}.chapter-box{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden;}.chapter-head{background:#f8fafc;padding:12px 16px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);}.lesson-list{padding:8px 16px;}.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px dashed #e2e8f0;gap:10px;flex-wrap:wrap;}.lesson-item:last-child{border-bottom:none;}.q-badge{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:700;}.lesson-questions-drawer{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin:6px 0 10px;}.q-item-row{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;}.lecture-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff;}.lecture-card,.lecture-card *{font-family:'Times New Roman',Times,serif;}.lecture-body{margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border-left:4px solid var(--primary);line-height:1.6;}.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem;}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center;}.matrix-table th{background:#1e3a8a;color:#fff;}.matrix-table td.left{text-align:left;font-weight:600;}.matrix-table input[type="number"]{width:56px;padding:4px;text-align:center;font-weight:700;}.pw-setup-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px;margin-bottom:14px;}.word-upload-box{background:#f8fafc;border:1.5px dashed #93c5fd;border-radius:10px;padding:16px;margin-top:12px;}.preview-q-item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:10px;}.preview-q-item img,.question-card img,.solution-box img,.q-item-row img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;display:block;}.math-eq-chip{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:1px 6px;border-radius:4px;font-weight:600;}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px;}.perm-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;}.perm-check{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;cursor:pointer;}.perm-check input{width:auto;transform:scale(1.15);}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px;}.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03);}.kpi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}.kpi-val{font-size:1.55rem;font-weight:800;color:#0f172a;line-height:1.1;}.kpi-lbl{font-size:0.85rem;color:var(--muted);margin-top:3px;font-weight:500;}.stat-nav{display:flex;gap:18px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;padding-bottom:2px;}.stat-nav-item{padding:8px 4px;font-weight:700;font-size:0.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:0.15s;}.stat-nav-item.active{color:var(--primary);border-bottom-color:var(--primary);}.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;}.filter-controls{display:flex;gap:10px;flex-wrap:wrap;flex:1;}.filter-controls select,.filter-controls input{max-width:220px;padding:8px 12px;font-size:0.9rem;}.data-table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;}.data-table th,.data-table td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;}.data-table th{background:#f8fafc;font-weight:700;color:#334155;border-top:1px solid var(--border);}.data-table tr:hover{background:#f8fafc;}.status-done{color:var(--success);font-weight:700;}.status-doing{color:var(--warning);font-weight:700;}.status-none{color:var(--danger);font-weight:700;}.legend-dots{display:flex;gap:14px;font-size:0.85rem;font-weight:600;justify-content:flex-end;margin-bottom:8px;}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}.bar-lbl{width:150px;font-weight:600;font-size:0.88rem;}.bar-track{flex:1;background:#e2e8f0;height:22px;border-radius:6px;overflow:hidden;}.bar-fill{height:100%;background:var(--primary);transition:0.4s;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:0.8rem;font-weight:700;}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:15px;}.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2);border:1px solid var(--border);}.exam-bar{position:sticky;top:0;z-index:100;background:#fff;padding:12px 20px;border-bottom:2px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05);}.timer{font-size:1.15rem;font-weight:bold;color:var(--danger);background:#fef2f2;padding:6px 14px;border-radius:8px;border:1px solid #fecaca;}.violate-badge{font-size:0.85rem;font-weight:600;color:var(--warning);background:#fffbeb;padding:5px 10px;border-radius:6px;border:1px solid #fde68a;}.section-header{background:#1e3a8a;color:white;padding:10px 16px;border-radius:8px;font-weight:700;margin:20px 0 12px;font-size:1.02rem;}.question-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;border-left:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,0.04);}.q-title{font-family:'Times New Roman',Times,serif;font-size:13pt;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.68;}.question-card,.option-label,.tf-table td,.solution-box{font-family:'Times New Roman',Times,serif;}.badge{display:inline-block;padding:2px 8px;font-size:0.78rem;border-radius:4px;background:#dbeafe;color:#1e40af;margin-right:6px;}.option-label{display:flex;align-items:center;padding:10px 14px;margin:8px 0;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:0.15s;font-size:13pt;line-height:1.68;}.option-label:hover{background:#f8fafc;border-color:#93c5fd;}.option-label input{width:auto;margin-right:12px;transform:scale(1.24);}.tf-table{width:100%;border-collapse:collapse;margin-top:10px;}.tf-table th,.tf-table td{border:1px solid #e5e7eb;padding:12px 14px;text-align:left;vertical-align:middle;}.tf-table th{background:#f8fafc;font-weight:700;text-align:center;font-size:12.2pt;font-family:'Times New Roman',Times,serif;}.tf-table td{font-size:13pt !important;line-height:1.7 !important;color:#0f172a;font-family:'Times New Roman',Times,serif !important;}.tf-table td > strong:first-child{margin-right:7px;display:inline-block;font-size:13pt !important;color:#0f172a;}.tf-table td.center{text-align:center;width:82px;}.tf-table input[type="radio"]{width:auto;transform:scale(1.28);cursor:pointer;}.mt-prime{font-family:'Times New Roman',Times,serif !important;font-style:normal !important;font-weight:700 !important;margin-left:0.16em !important;margin-right:0.05em !important;font-size:1.06em !important;display:inline-block !important;line-height:1 !important;vertical-align:0.04em !important;}.mt-var-f{padding-left:0.1em !important;padding-right:0.09em !important;display:inline-block !important;}.exam-mode-group{margin:10px 12px 12px;border-radius:11px;overflow:hidden;border:1.5px solid #cbd5e1;background:#fff;}.exam-mode-group.trial{border-color:#10b981;background:#f0fdf4;}.exam-mode-group.strict{border-color:#dc2626;background:#fef2f2;}.exam-mode-head{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.9rem;}.exam-mode-group.trial .exam-mode-head{background:#dcfce7;color:#065f46;border-bottom:1px solid #86efac;}.exam-mode-group.strict .exam-mode-head{background:#fee2e2;color:#991b1b;border-bottom:1px solid #fca5a5;}.strict-rules-notice{margin:10px 12px 2px;padding:10px 13px;border-radius:8px;background:#fff;border:1.2px dashed #ef4444;color:#7f1d1d;font-size:0.83rem;line-height:1.55;}.student-update-guide{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #60a5fa;color:#1e3a8a;font-size:0.86rem;margin-bottom:12px;}.short-input-wrap{margin-top:10px;max-width:280px;}.correct-opt{background:#ecfdf5 !important;border-color:var(--success) !important;font-weight:600;}.wrong-opt{background:#fef2f2 !important;border-color:var(--danger) !important;}.solution-box{margin-top:12px;padding:14px 16px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6;font-family:'Times New Roman',Times,serif !important;font-size:13pt !important;line-height:1.72 !important;color:#0f172a;}.ai-rev-key-box{font-family:'Times New Roman',Times,serif !important;font-size:13pt !important;line-height:1.72 !important;color:#0f172a;}.ai-rev-key-box .mt-eq,.solution-box .mt-eq,.question-card .mt-eq,.preview-q-item .mt-eq{font-size:1.04em !important;line-height:1.68;}.mt-sol-line{display:block;margin:4px 0;}.score-banner{text-align:center;padding:24px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;border:2px solid #6ee7b7;margin-bottom:20px;}.score-big{font-size:2.5rem;font-weight:800;color:var(--success);margin:8px 0;}.pw-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 200px;min-width:180px;width:100%;font-size:16px;}@media (max-width:520px){.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 100%;min-width:100%;}.pw-input-row .pw-toggle-btn,.pw-input-row .pw-save-btn{flex:1 1 auto;justify-content:center;}}.pw-toggle-btn,.pw-save-btn{padding:9px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:0.15s;}.pw-toggle-btn:hover,.pw-save-btn:hover{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.pw-save-btn.saved{background:#ecfdf5;border-color:var(--success);color:var(--success);}.katex,.katex *{font-family:'Times New Roman',Times,serif !important;}.mt-eq{font-family:'Times New Roman',Times,serif !important;font-size:1.16em !important;color:#0f172a;display:inline;line-height:1.84;white-space:normal;text-indent:0 !important;padding-left:0.12em;padding-right:0.06em;}.mt-eq .mt-eq,.mt-eq .mathtype-expr,.mt-eq .mt-formula{font-size:1em !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.mt-eq-nowrap,.mt-atom{white-space:nowrap !important;}.mt-eq *,.mt-atom,.mt-vec,.mt-frac,.mt-sqrt,.mt-abs-vec,.mt-over,.mt-int-wrap,.mt-op-under,.mt-eval-wrap,.mt-dot,.mt-cases,.mt-angle-hat{text-indent:0 !important;}.mt-var{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-num,.mt-func,.mt-txt{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;}.mt-lcgreek{font-family:'Times New Roman','Be Vietnam Pro',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-sym,.mt-ucgreek{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 2px;}.mt-neg{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 1px 0 0;}.mt-dot{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:700 !important;vertical-align:0;margin:0 2px;display:inline-block;line-height:1;}.mt-sub{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-style:normal !important;font-weight:normal !important;vertical-align:-0.24em;line-height:0;}.mt-sup{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-weight:normal !important;vertical-align:0.48em;line-height:0;}.mt-sup .mt-sym,.mt-sub .mt-sym,.mt-sup .mt-neg,.mt-sub .mt-neg{margin:0 0.5px !important;}.mt-sup-frac{display:inline-flex !important;align-items:center !important;overflow:hidden !important;vertical-align:0.44em !important;position:static !important;top:0 !important;font-size:0.65em !important;line-height:1 !important;padding:1px 1px 2px !important;margin:0 1px !important;}.mt-sup-frac .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;top:0 !important;font-size:1em !important;line-height:1.04 !important;}.mt-sup-frac .mt-frac > span:first-child{padding:0 3px 1px !important;border-bottom:1.05px solid currentColor !important;}.mt-sup-frac .mt-frac > span:last-child{padding:1px 3px 0 !important;}.mt-theory-numbered{list-style:none !important;margin-left:-18px !important;}.mt-delim-wrap{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;white-space:nowrap !important;}.mt-delim-tall{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:1px 1px !important;white-space:nowrap !important;}.mt-delim-svg{display:block !important;width:0.42em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-delim-body{display:inline-flex !important;align-items:center !important;padding:1px 1px !important;}.mt-delim-pow{align-self:flex-start !important;font-size:0.74em !important;line-height:1 !important;margin-top:-0.18em !important;margin-left:1px !important;}.mt-delim-pow .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;font-size:0.84em !important;line-height:1.04 !important;top:0 !important;margin:0 1px !important;}.mt-vec + sup,.mt-vec + .mt-sup,.mt-abs-vec + sup,.mt-abs-vec + .mt-sup{vertical-align:0.74em !important;margin-left:1.5px !important;}.mt-vec + .mt-sup-frac,.mt-abs-vec + .mt-sup-frac{vertical-align:0.72em !important;top:0 !important;margin-left:1.5px !important;}.mt-frac{display:inline-grid !important;grid-template-rows:1fr 1fr !important;grid-template-columns:auto !important;align-items:start !important;justify-items:stretch !important;vertical-align:middle !important;position:relative !important;top:-0.05em !important;margin:2px 4px !important;font-family:'Times New Roman',Times,serif !important;font-size:0.96em !important;line-height:1.24 !important;}.mt-frac > span:first-child{display:block !important;align-self:end !important;justify-self:stretch !important;border-bottom:1.25px solid currentColor !important;padding:0 6px 2px !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac > span:last-child{display:block !important;align-self:start !important;justify-self:stretch !important;padding:2px 6px 0 !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac .mt-frac{font-size:0.86em !important;top:-0.03em !important;margin:1px 2px !important;}.mt-int-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;line-height:1.08;}.mt-int-sym{font-family:'Times New Roman',Times,serif !important;font-size:1.35em;font-style:normal !important;font-weight:normal !important;line-height:1.0;display:block;}.mt-int-top,.mt-int-bot{font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;text-align:center;display:block;white-space:nowrap;}.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;margin-left:2px;text-align:left;}.mt-eval-wrap{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px;}.mt-eval-bar{border-left:1.35px solid currentColor;display:inline-block;height:1.5em;margin-right:2px;}.ms-key-fm,.ms-key-fm .mt-eq,.ms-key-fm .mt-atom,.ms-key-fm .mt-var,.ms-key-fm .mt-num,.ms-key-fm .mt-func,.ms-key-fm .mt-sym,.ms-key-fm .mt-neg,.ms-key-fm .mt-lcgreek,.ms-key-fm .mt-ucgreek,.ms-key-fm .mt-vec,.ms-key-fm .mt-frac,.ms-key-fm .mt-sqrt,.ms-key-fm .mt-angle-hat{color:inherit !important;font-weight:700 !important;height:auto;overflow-wrap:normal;word-break:keep-all;}.ms-key-fm .mt-frac > span:first-child{border-bottom-color:currentColor !important;}.ms-key-fm .mt-sqrt-body{border-top-color:currentColor !important;}.mt-step-line{display:block;margin:4px 0 4px 10px;padding-left:9px;border-left:2.5px solid #93c5fd;}.mt-step-bullet{display:inline-block;margin-left:10px;margin-right:4px;font-weight:700;color:#1e3a8a;}.mt-quad-sep{display:inline-block;width:0.85em;}.mt-vec{position:relative !important;display:inline-block !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-weight:700 !important;font-style:normal !important;padding:0.38em 0.14em 0 0.08em !important;margin:0 2px !important;text-align:center !important;line-height:1.08 !important;vertical-align:baseline !important;white-space:nowrap !important;}.mt-vec::before{content:"" !important;position:absolute !important;top:0.14em !important;left:0.05em !important;right:3px !important;height:1.2px !important;background:currentColor !important;border:none !important;}.mt-vec::after{content:"" !important;position:absolute !important;top:calc(0.14em - 2px) !important;right:0 !important;width:0 !important;height:0 !important;border-top:2.6px solid transparent !important;border-bottom:2.6px solid transparent !important;border-left:4.8px solid currentColor !important;}.mt-abs-vec{position:relative !important;display:inline-flex !important;align-items:baseline !important;vertical-align:baseline !important;border:none !important;padding:0.16em 0.28em 0.06em 0.28em !important;margin:0 2px !important;line-height:1.1 !important;white-space:nowrap !important;}.mt-abs-vec::before,.mt-abs-vec::after{content:"" !important;position:absolute !important;top:-0.02em !important;bottom:-0.04em !important;width:1.3px !important;background:currentColor !important;}.mt-abs-vec::before{left:0.05em !important;}.mt-abs-vec::after{right:0.05em !important;}.mt-frac .mt-vec{font-size:0.94em !important;}.mt-frac .mt-abs-vec{padding:0.14em 0.22em 0.06em 0.22em !important;}.mt-angle-hat{position:relative !important;display:inline-block !important;vertical-align:baseline !important;padding:0.34em 0.08em 0 0.08em !important;line-height:1.08 !important;margin:0 2px !important;white-space:nowrap !important;}.mt-hat-svg{position:absolute !important;top:0.02em !important;left:0.04em !important;right:0.04em !important;width:calc(100% - 0.08em) !important;height:0.30em !important;display:block !important;pointer-events:none !important;overflow:visible !important;}.mt-angle-txt{display:inline !important;text-align:center !important;padding:0 !important;}.mt-cases{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 4px !important;gap:4px !important;line-height:1.45 !important;}.mt-cases-brace{display:block !important;width:0.65em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-cases-body{display:inline-flex !important;flex-direction:column !important;justify-content:center !important;text-align:left !important;gap:2px !important;}.mt-cases-row{display:block !important;white-space:nowrap !important;}.mt-op-under{display:inline-table !important;vertical-align:baseline !important;border-collapse:collapse !important;margin:0 3px !important;font-family:'Times New Roman',Times,serif !important;line-height:1.15 !important;}.mt-op-under > .mt-op-main{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.2 !important;}.mt-op-under > .mt-op-sub{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.15 !important;}.mt-sqrt{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 3px !important;white-space:nowrap !important;}.mt-sqrt-svg{display:block !important;width:0.62em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-sqrt-body{border-top:1.25px solid currentColor !important;padding:3px 5px 1px 3px !important;display:inline-flex !important;align-items:center !important;line-height:1.26 !important;}.mt-sqrt-inner{display:inline !important;line-height:1.26 !important;}.mt-root-deg{font-family:'Times New Roman',Times,serif !important;font-size:0.66em !important;align-self:flex-start !important;margin-top:0.04em !important;margin-right:-0.26em !important;line-height:1 !important;position:relative !important;z-index:1 !important;}.mt-over{border-top:1.25px solid currentColor !important;display:inline-block !important;vertical-align:baseline !important;line-height:1.02 !important;padding-top:1px !important;margin:0 1px !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:italic !important;font-weight:normal !important;}.mathtype-expr,.mt-formula{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;}.mathtype-var{font-style:italic;}.lecture-body{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}@media (max-width:640px){.container{padding:0 8px;margin:12px auto;}.card{padding:14px 12px;}.lecture-body{padding:10px 10px;font-size:15px !important;line-height:1.72 !important;}.mt-eq,.mathtype-expr,.mt-formula{font-size:1.16em !important;line-height:1.76 !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.q-title,.option-label,.tf-table td,.tf-table td > strong:first-child,.solution-box,.ai-rev-key-box{font-size:16px !important;}}.ai-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}.auto-status-banner{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.auto-status-banner.stopped{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.ai-note-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;}.ai-note-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:0.84rem;font-weight:600;cursor:pointer;user-select:none;transition:0.15s;}.ai-note-chip:hover{border-color:var(--primary);background:#eff6ff;}.ai-note-chip input{width:auto;margin:0;accent-color:var(--primary);cursor:pointer;}.ai-note-chip.active{background:#eff6ff;border-color:var(--primary);color:#1e3a8a;}.ai-progress-panel{margin-top:14px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #93c5fd;}.ai-progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}.ai-progress-stage{font-size:0.9rem;font-weight:700;color:#1e3a8a;}.ai-progress-pct{font-size:1.05rem;font-weight:800;color:var(--primary);background:#dbeafe;padding:2px 10px;border-radius:14px;}.ai-progress-track{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;}.ai-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#059669);border-radius:999px;transition:width 0.35s ease;}.exam-workspace-shell{display:flex;flex-direction:column;gap:14px;}.exam-cat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;}.exam-cat-pill{padding:7px 14px;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:0.85rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:6px;}.exam-cat-pill:hover{border-color:var(--primary);background:#eff6ff;}.exam-cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(26,86,219,0.25);}.exam-cat-count{background:rgba(15,23,42,0.08);padding:1px 7px;border-radius:10px;font-size:0.76rem;}.exam-cat-pill.active .exam-cat-count{background:rgba(255,255,255,0.24);color:#fff;}.exam-section-card{border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04);}.exam-section-head{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.96rem;}.exam-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;padding:12px 14px;}.exam-tile{border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:0.15s;}.exam-tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,0.08);}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;}.sticky-builder-bar{position:sticky;bottom:8px;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(6px);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;}.lesson-compact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px dashed #e2e8f0;gap:8px;flex-wrap:wrap;}.lesson-compact-row:last-child{border-bottom:none;}.lesson-chips-wrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 260px;}.exam-lesson-group{border-top:1px dashed #bfdbfe;padding:10px 14px 4px;}.exam-lesson-group:first-child{border-top:none;}.exam-lesson-subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#f8fafc;border-left:3.5px solid #2563eb;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:0.87rem;font-weight:700;color:#1e3a8a;}.exam-sync-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:9px;font-size:0.82rem;font-weight:600;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;margin-bottom:12px;}.exam-sync-strip.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46;}.exam-sync-strip.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.exam-origin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:8px;font-size:0.7rem;font-weight:700;}.exam-origin-badge.cloud{background:#dcfce7;color:#166534;}.exam-origin-badge.local{background:#fee2e2;color:#991b1b;}.exam-sync-strip.danger{background:#fef2f2;border-color:#fca5a5;color:#991b1b;}@media (max-width:600px){.portal-topbar{padding:8px 12px;gap:8px;}#staff-topbar-actions{width:100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}#staff-topbar-actions .btn{width:100%;padding:8px 8px;font-size:0.82rem;min-height:38px;}.sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.tab-btn{width:100%;text-align:center;padding:9px 8px;font-size:0.86rem;min-height:40px;}.sticky-builder-bar{padding:8px 10px;gap:6px;}.sticky-builder-bar .btn{min-height:36px;font-size:0.82rem;}.exam-cat-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;}.exam-cat-pill{justify-content:space-between;align-items:center;padding:7px 9px;font-size:0.8rem;border-radius:10px;width:100%;line-height:1.2;text-align:left;}.exam-cat-pill > span:first-child{display:inline-flex;align-items:center;gap:4px;min-width:0;}.exam-section-head{padding:10px 12px;font-size:0.9rem;}.exam-cards-grid{grid-template-columns:1fr;padding:10px;gap:8px;}.exam-tile{padding:10px;}}.collapsible-head{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.collapsible-head:hover{filter:brightness(0.97);}.collapse-chevron{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:0.92rem;font-weight:800;color:var(--primary);flex-shrink:0;transition:transform 0.15s ease;}.matrix-ch-row{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.matrix-ch-row:hover{background:#e0ecff !important;}.collapse-toolbar{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;}.hidden{display:none !important;}</style>
+<style>:root{--primary:#1a56db;--primary-dark:#1e3a8a;--bg:#f1f5f9;--card:#ffffff;--text:#1e293b;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;}*{box-sizing:border-box;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;}body{background-color:var(--bg);color:var(--text);margin:0;padding:0;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;line-height:1.55;}header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:14px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);}header h1{margin:0;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.5px;}header p{margin:4px 0 0;font-size:0.88rem;opacity:0.92;}.container{max-width:1160px;margin:20px auto;padding:0 15px;}.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);margin-bottom:20px;border:1px solid var(--border);}.form-group{margin-bottom:16px;}label{display:block;font-weight:600;margin-bottom:6px;}input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.98rem;outline:none;transition:0.2s;background:#fff;}input:focus,select:focus,textarea:focus{border-color:var(--primary);}.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;}.btn:hover{background:var(--primary-dark);}.btn-full{width:100%;}.btn-success{background:var(--success);}.btn-success:hover{background:#047857;}.btn-danger{background:var(--danger);}.btn-danger:hover{background:#b91c1c;}.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}.btn-outline:hover{background:#eff6ff;}.btn-gmail{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;}.btn-gmail:hover{background:#f8fafc;border-color:#94a3b8;}.btn-sm{padding:6px 12px;font-size:0.85rem;}.role-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}.role-btn{padding:10px 8px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer;transition:0.15s;font-size:0.9rem;}.role-btn.active{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.portal-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.user-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1e40af;padding:6px 14px;border-radius:20px;font-weight:600;font-size:0.9rem;}.role-tag{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:10px;font-size:0.78rem;font-weight:700;}.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px;}.folder-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden;}.folder-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.12);}.folder-card.recommended{border-color:#2563eb;background:linear-gradient(to bottom right,#ffffff,#eff6ff);}.folder-icon{font-size:2.4rem;margin-bottom:8px;}.folder-title{font-size:1.2rem;font-weight:800;color:#1e3a8a;margin:0 0 6px;}.folder-desc{font-size:0.9rem;color:var(--muted);margin:0;line-height:1.5;}.tag-rec{position:absolute;top:12px;right:12px;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:12px;}.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:600;color:var(--muted);margin-bottom:16px;flex-wrap:wrap;}.breadcrumb span.link{color:var(--primary);cursor:pointer;text-decoration:underline;}.sub-tabs{display:flex;gap:10px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;flex-wrap:wrap;}.tab-btn{padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:1.5px solid transparent;background:#e2e8f0;color:#334155;transition:0.15s;font-size:0.92rem;}.tab-btn.active{background:var(--primary);color:#fff;}.chapter-box{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden;}.chapter-head{background:#f8fafc;padding:12px 16px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);}.lesson-list{padding:8px 16px;}.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px dashed #e2e8f0;gap:10px;flex-wrap:wrap;}.lesson-item:last-child{border-bottom:none;}.q-badge{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:700;}.lesson-questions-drawer{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin:6px 0 10px;}.q-item-row{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;}.lecture-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff;}.lecture-card,.lecture-card *{font-family:'Times New Roman',Times,serif;}.lecture-body{margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border-left:4px solid var(--primary);line-height:1.6;}.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem;}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center;}.matrix-table th{background:#1e3a8a;color:#fff;}.matrix-table td.left{text-align:left;font-weight:600;}.matrix-table input[type="number"]{width:56px;padding:4px;text-align:center;font-weight:700;}.pw-setup-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px;margin-bottom:14px;}.word-upload-box{background:#f8fafc;border:1.5px dashed #93c5fd;border-radius:10px;padding:16px;margin-top:12px;}.preview-q-item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:10px;}.preview-q-item img,.question-card img,.solution-box img,.q-item-row img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;display:block;}.math-eq-chip{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:1px 6px;border-radius:4px;font-weight:600;}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px;}.perm-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;}.perm-check{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;cursor:pointer;}.perm-check input{width:auto;transform:scale(1.15);}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px;}.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03);}.kpi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}.kpi-val{font-size:1.55rem;font-weight:800;color:#0f172a;line-height:1.1;}.kpi-lbl{font-size:0.85rem;color:var(--muted);margin-top:3px;font-weight:500;}.stat-nav{display:flex;gap:18px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;padding-bottom:2px;}.stat-nav-item{padding:8px 4px;font-weight:700;font-size:0.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:0.15s;}.stat-nav-item.active{color:var(--primary);border-bottom-color:var(--primary);}.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;}.filter-controls{display:flex;gap:10px;flex-wrap:wrap;flex:1;}.filter-controls select,.filter-controls input{max-width:220px;padding:8px 12px;font-size:0.9rem;}.data-table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;}.data-table th,.data-table td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;}.data-table th{background:#f8fafc;font-weight:700;color:#334155;border-top:1px solid var(--border);}.data-table tr:hover{background:#f8fafc;}.status-done{color:var(--success);font-weight:700;}.status-doing{color:var(--warning);font-weight:700;}.status-none{color:var(--danger);font-weight:700;}.legend-dots{display:flex;gap:14px;font-size:0.85rem;font-weight:600;justify-content:flex-end;margin-bottom:8px;}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}.bar-lbl{width:150px;font-weight:600;font-size:0.88rem;}.bar-track{flex:1;background:#e2e8f0;height:22px;border-radius:6px;overflow:hidden;}.bar-fill{height:100%;background:var(--primary);transition:0.4s;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:0.8rem;font-weight:700;}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:15px;}.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2);border:1px solid var(--border);}.exam-bar{position:sticky;top:0;z-index:100;background:#fff;padding:12px 20px;border-bottom:2px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05);}.timer{font-size:1.15rem;font-weight:bold;color:var(--danger);background:#fef2f2;padding:6px 14px;border-radius:8px;border:1px solid #fecaca;}.violate-badge{font-size:0.85rem;font-weight:600;color:var(--warning);background:#fffbeb;padding:5px 10px;border-radius:6px;border:1px solid #fde68a;}.section-header{background:#1e3a8a;color:white;padding:10px 16px;border-radius:8px;font-weight:700;margin:20px 0 12px;font-size:1.02rem;}.question-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;border-left:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,0.04);}.q-title{font-family:'Times New Roman',Times,serif;font-size:13pt;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.68;}.question-card,.option-label,.tf-table td,.solution-box{font-family:'Times New Roman',Times,serif;}.badge{display:inline-block;padding:2px 8px;font-size:0.78rem;border-radius:4px;background:#dbeafe;color:#1e40af;margin-right:6px;}.option-label{display:flex;align-items:center;padding:10px 14px;margin:8px 0;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:0.15s;font-size:13pt;line-height:1.68;}.option-label:hover{background:#f8fafc;border-color:#93c5fd;}.option-label input{width:auto;margin-right:12px;transform:scale(1.24);}.tf-table{width:100%;border-collapse:collapse;margin-top:10px;}.tf-table th,.tf-table td{border:1px solid #e5e7eb;padding:12px 14px;text-align:left;vertical-align:middle;}.tf-table th{background:#f8fafc;font-weight:700;text-align:center;font-size:12.2pt;font-family:'Times New Roman',Times,serif;}.tf-table td{font-size:13pt !important;line-height:1.7 !important;color:#0f172a;font-family:'Times New Roman',Times,serif !important;}.tf-table td > strong:first-child{margin-right:7px;display:inline-block;font-size:13pt !important;color:#0f172a;}.tf-table td.center{text-align:center;width:82px;}.tf-table input[type="radio"]{width:auto;transform:scale(1.28);cursor:pointer;}.mt-prime{font-family:'Times New Roman',Times,serif !important;font-style:normal !important;font-weight:700 !important;margin-left:0.16em !important;margin-right:0.05em !important;font-size:1.06em !important;display:inline-block !important;line-height:1 !important;vertical-align:0.04em !important;}.mt-var-f{padding-left:0.1em !important;padding-right:0.09em !important;display:inline-block !important;}.exam-mode-group{margin:10px 12px 12px;border-radius:11px;overflow:hidden;border:1.5px solid #cbd5e1;background:#fff;}.exam-mode-group.trial{border-color:#10b981;background:#f0fdf4;}.exam-mode-group.strict{border-color:#dc2626;background:#fef2f2;}.exam-mode-head{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.9rem;}.exam-mode-group.trial .exam-mode-head{background:#dcfce7;color:#065f46;border-bottom:1px solid #86efac;}.exam-mode-group.strict .exam-mode-head{background:#fee2e2;color:#991b1b;border-bottom:1px solid #fca5a5;}.strict-rules-notice{margin:10px 12px 2px;padding:10px 13px;border-radius:8px;background:#fff;border:1.2px dashed #ef4444;color:#7f1d1d;font-size:0.83rem;line-height:1.55;}.student-update-guide{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #60a5fa;color:#1e3a8a;font-size:0.86rem;margin-bottom:12px;}.short-input-wrap{margin-top:10px;max-width:280px;}.correct-opt{background:#ecfdf5 !important;border-color:var(--success) !important;font-weight:600;}.wrong-opt{background:#fef2f2 !important;border-color:var(--danger) !important;}.solution-box{margin-top:12px;padding:14px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6;font-size:0.95rem;line-height:1.55;}.score-banner{text-align:center;padding:24px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;border:2px solid #6ee7b7;margin-bottom:20px;}.score-big{font-size:2.5rem;font-weight:800;color:var(--success);margin:8px 0;}.pw-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 200px;min-width:180px;width:100%;font-size:16px;}@media (max-width:520px){.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 100%;min-width:100%;}.pw-input-row .pw-toggle-btn,.pw-input-row .pw-save-btn{flex:1 1 auto;justify-content:center;}}.pw-toggle-btn,.pw-save-btn{padding:9px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:0.15s;}.pw-toggle-btn:hover,.pw-save-btn:hover{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.pw-save-btn.saved{background:#ecfdf5;border-color:var(--success);color:var(--success);}.katex,.katex *{font-family:'Times New Roman',Times,serif !important;}.mt-eq{font-family:'Times New Roman',Times,serif !important;font-size:1.16em !important;color:#0f172a;display:inline;line-height:1.84;white-space:normal;text-indent:0 !important;padding-left:0.12em;padding-right:0.06em;}.mt-eq .mt-eq,.mt-eq .mathtype-expr,.mt-eq .mt-formula{font-size:1em !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.mt-eq-nowrap,.mt-atom{white-space:nowrap !important;}.mt-eq *,.mt-atom,.mt-vec,.mt-frac,.mt-sqrt,.mt-abs-vec,.mt-over,.mt-int-wrap,.mt-op-under,.mt-eval-wrap,.mt-dot,.mt-cases,.mt-angle-hat{text-indent:0 !important;}.mt-var{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-num,.mt-func,.mt-txt{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;}.mt-lcgreek{font-family:'Times New Roman','Be Vietnam Pro',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-sym,.mt-ucgreek{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 2px;}.mt-neg{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 1px 0 0;}.mt-dot{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:700 !important;vertical-align:0;margin:0 2px;display:inline-block;line-height:1;}.mt-sub{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-style:normal !important;font-weight:normal !important;vertical-align:-0.24em;line-height:0;}.mt-sup{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-weight:normal !important;vertical-align:0.48em;line-height:0;}.mt-sup .mt-sym,.mt-sub .mt-sym,.mt-sup .mt-neg,.mt-sub .mt-neg{margin:0 0.5px !important;}.mt-sup-frac{display:inline-flex !important;align-items:center !important;overflow:hidden !important;vertical-align:0.44em !important;position:static !important;top:0 !important;font-size:0.65em !important;line-height:1 !important;padding:1px 1px 2px !important;margin:0 1px !important;}.mt-sup-frac .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;top:0 !important;font-size:1em !important;line-height:1.04 !important;}.mt-sup-frac .mt-frac > span:first-child{padding:0 3px 1px !important;border-bottom:1.05px solid currentColor !important;}.mt-sup-frac .mt-frac > span:last-child{padding:1px 3px 0 !important;}.mt-theory-numbered{list-style:none !important;margin-left:-18px !important;}.mt-delim-wrap{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;white-space:nowrap !important;}.mt-delim-tall{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:1px 1px !important;white-space:nowrap !important;}.mt-delim-svg{display:block !important;width:0.42em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-delim-body{display:inline-flex !important;align-items:center !important;padding:1px 1px !important;}.mt-delim-pow{align-self:flex-start !important;font-size:0.74em !important;line-height:1 !important;margin-top:-0.18em !important;margin-left:1px !important;}.mt-delim-pow .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;font-size:0.84em !important;line-height:1.04 !important;top:0 !important;margin:0 1px !important;}.mt-vec + sup,.mt-vec + .mt-sup,.mt-abs-vec + sup,.mt-abs-vec + .mt-sup{vertical-align:0.74em !important;margin-left:1.5px !important;}.mt-vec + .mt-sup-frac,.mt-abs-vec + .mt-sup-frac{vertical-align:0.72em !important;top:0 !important;margin-left:1.5px !important;}.mt-frac{display:inline-grid !important;grid-template-rows:1fr 1fr !important;grid-template-columns:auto !important;align-items:start !important;justify-items:stretch !important;vertical-align:middle !important;position:relative !important;top:-0.05em !important;margin:2px 4px !important;font-family:'Times New Roman',Times,serif !important;font-size:0.96em !important;line-height:1.24 !important;}.mt-frac > span:first-child{display:block !important;align-self:end !important;justify-self:stretch !important;border-bottom:1.25px solid currentColor !important;padding:0 6px 2px !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac > span:last-child{display:block !important;align-self:start !important;justify-self:stretch !important;padding:2px 6px 0 !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac .mt-frac{font-size:0.86em !important;top:-0.03em !important;margin:1px 2px !important;}.mt-int-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;line-height:1.08;}.mt-int-sym{font-family:'Times New Roman',Times,serif !important;font-size:1.35em;font-style:normal !important;font-weight:normal !important;line-height:1.0;display:block;}.mt-int-top,.mt-int-bot{font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;text-align:center;display:block;white-space:nowrap;}.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;margin-left:2px;text-align:left;}.mt-eval-wrap{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px;}.mt-eval-bar{border-left:1.35px solid currentColor;display:inline-block;height:1.5em;margin-right:2px;}.ms-key-fm,.ms-key-fm .mt-eq,.ms-key-fm .mt-atom,.ms-key-fm .mt-var,.ms-key-fm .mt-num,.ms-key-fm .mt-func,.ms-key-fm .mt-sym,.ms-key-fm .mt-neg,.ms-key-fm .mt-lcgreek,.ms-key-fm .mt-ucgreek,.ms-key-fm .mt-vec,.ms-key-fm .mt-frac,.ms-key-fm .mt-sqrt,.ms-key-fm .mt-angle-hat{color:inherit !important;font-weight:700 !important;height:auto;overflow-wrap:normal;word-break:keep-all;}.ms-key-fm .mt-frac > span:first-child{border-bottom-color:currentColor !important;}.ms-key-fm .mt-sqrt-body{border-top-color:currentColor !important;}.mt-step-line{display:block;margin:4px 0 4px 10px;padding-left:9px;border-left:2.5px solid #93c5fd;}.mt-step-bullet{display:inline-block;margin-left:10px;margin-right:4px;font-weight:700;color:#1e3a8a;}.mt-quad-sep{display:inline-block;width:0.85em;}.mt-vec{position:relative !important;display:inline-block !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-weight:700 !important;font-style:normal !important;padding:0.38em 0.14em 0 0.08em !important;margin:0 2px !important;text-align:center !important;line-height:1.08 !important;vertical-align:baseline !important;white-space:nowrap !important;}.mt-vec::before{content:"" !important;position:absolute !important;top:0.14em !important;left:0.05em !important;right:3px !important;height:1.2px !important;background:currentColor !important;border:none !important;}.mt-vec::after{content:"" !important;position:absolute !important;top:calc(0.14em - 2px) !important;right:0 !important;width:0 !important;height:0 !important;border-top:2.6px solid transparent !important;border-bottom:2.6px solid transparent !important;border-left:4.8px solid currentColor !important;}.mt-abs-vec{position:relative !important;display:inline-flex !important;align-items:baseline !important;vertical-align:baseline !important;border:none !important;padding:0.16em 0.28em 0.06em 0.28em !important;margin:0 2px !important;line-height:1.1 !important;white-space:nowrap !important;}.mt-abs-vec::before,.mt-abs-vec::after{content:"" !important;position:absolute !important;top:-0.02em !important;bottom:-0.04em !important;width:1.3px !important;background:currentColor !important;}.mt-abs-vec::before{left:0.05em !important;}.mt-abs-vec::after{right:0.05em !important;}.mt-frac .mt-vec{font-size:0.94em !important;}.mt-frac .mt-abs-vec{padding:0.14em 0.22em 0.06em 0.22em !important;}.mt-angle-hat{position:relative !important;display:inline-block !important;vertical-align:baseline !important;padding:0.34em 0.08em 0 0.08em !important;line-height:1.08 !important;margin:0 2px !important;white-space:nowrap !important;}.mt-hat-svg{position:absolute !important;top:0.02em !important;left:0.04em !important;right:0.04em !important;width:calc(100% - 0.08em) !important;height:0.30em !important;display:block !important;pointer-events:none !important;overflow:visible !important;}.mt-angle-txt{display:inline !important;text-align:center !important;padding:0 !important;}.mt-cases{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 4px !important;gap:4px !important;line-height:1.45 !important;}.mt-cases-brace{display:block !important;width:0.65em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-cases-body{display:inline-flex !important;flex-direction:column !important;justify-content:center !important;text-align:left !important;gap:2px !important;}.mt-cases-row{display:block !important;white-space:nowrap !important;}.mt-op-under{display:inline-table !important;vertical-align:baseline !important;border-collapse:collapse !important;margin:0 3px !important;font-family:'Times New Roman',Times,serif !important;line-height:1.15 !important;}.mt-op-under > .mt-op-main{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.2 !important;}.mt-op-under > .mt-op-sub{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.15 !important;}.mt-sqrt{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 3px !important;white-space:nowrap !important;}.mt-sqrt-svg{display:block !important;width:0.62em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-sqrt-body{border-top:1.25px solid currentColor !important;padding:3px 5px 1px 3px !important;display:inline-flex !important;align-items:center !important;line-height:1.26 !important;}.mt-sqrt-inner{display:inline !important;line-height:1.26 !important;}.mt-root-deg{font-family:'Times New Roman',Times,serif !important;font-size:0.66em !important;align-self:flex-start !important;margin-top:0.04em !important;margin-right:-0.26em !important;line-height:1 !important;position:relative !important;z-index:1 !important;}.mt-over{border-top:1.25px solid currentColor !important;display:inline-block !important;vertical-align:baseline !important;line-height:1.02 !important;padding-top:1px !important;margin:0 1px !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:italic !important;font-weight:normal !important;}.mathtype-expr,.mt-formula{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;}.mathtype-var{font-style:italic;}.lecture-body{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}@media (max-width:640px){.container{padding:0 8px;margin:12px auto;}.card{padding:14px 12px;}.lecture-body{padding:10px 10px;font-size:15px !important;line-height:1.72 !important;}.mt-eq,.mathtype-expr,.mt-formula{font-size:1.16em !important;line-height:1.76 !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.q-title,.option-label,.tf-table td,.tf-table td > strong:first-child{font-size:16px !important;}}.ai-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}.auto-status-banner{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.auto-status-banner.stopped{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.ai-note-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;}.ai-note-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:0.84rem;font-weight:600;cursor:pointer;user-select:none;transition:0.15s;}.ai-note-chip:hover{border-color:var(--primary);background:#eff6ff;}.ai-note-chip input{width:auto;margin:0;accent-color:var(--primary);cursor:pointer;}.ai-note-chip.active{background:#eff6ff;border-color:var(--primary);color:#1e3a8a;}.ai-progress-panel{margin-top:14px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #93c5fd;}.ai-progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}.ai-progress-stage{font-size:0.9rem;font-weight:700;color:#1e3a8a;}.ai-progress-pct{font-size:1.05rem;font-weight:800;color:var(--primary);background:#dbeafe;padding:2px 10px;border-radius:14px;}.ai-progress-track{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;}.ai-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#059669);border-radius:999px;transition:width 0.35s ease;}.exam-workspace-shell{display:flex;flex-direction:column;gap:14px;}.exam-cat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;}.exam-cat-pill{padding:7px 14px;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:0.85rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:6px;}.exam-cat-pill:hover{border-color:var(--primary);background:#eff6ff;}.exam-cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(26,86,219,0.25);}.exam-cat-count{background:rgba(15,23,42,0.08);padding:1px 7px;border-radius:10px;font-size:0.76rem;}.exam-cat-pill.active .exam-cat-count{background:rgba(255,255,255,0.24);color:#fff;}.exam-section-card{border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04);}.exam-section-head{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.96rem;}.exam-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;padding:12px 14px;}.exam-tile{border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:0.15s;}.exam-tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,0.08);}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;}.sticky-builder-bar{position:sticky;bottom:8px;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(6px);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;}.lesson-compact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px dashed #e2e8f0;gap:8px;flex-wrap:wrap;}.lesson-compact-row:last-child{border-bottom:none;}.lesson-chips-wrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 260px;}.exam-lesson-group{border-top:1px dashed #bfdbfe;padding:10px 14px 4px;}.exam-lesson-group:first-child{border-top:none;}.exam-lesson-subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#f8fafc;border-left:3.5px solid #2563eb;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:0.87rem;font-weight:700;color:#1e3a8a;}.exam-sync-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:9px;font-size:0.82rem;font-weight:600;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;margin-bottom:12px;}.exam-sync-strip.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46;}.exam-sync-strip.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.exam-origin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:8px;font-size:0.7rem;font-weight:700;}.exam-origin-badge.cloud{background:#dcfce7;color:#166534;}.exam-origin-badge.local{background:#fee2e2;color:#991b1b;}.exam-sync-strip.danger{background:#fef2f2;border-color:#fca5a5;color:#991b1b;}@media (max-width:600px){.portal-topbar{padding:8px 12px;gap:8px;}#staff-topbar-actions{width:100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}#staff-topbar-actions .btn{width:100%;padding:8px 8px;font-size:0.82rem;min-height:38px;}.sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.tab-btn{width:100%;text-align:center;padding:9px 8px;font-size:0.86rem;min-height:40px;}.sticky-builder-bar{padding:8px 10px;gap:6px;}.sticky-builder-bar .btn{min-height:36px;font-size:0.82rem;}.exam-cat-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;}.exam-cat-pill{justify-content:space-between;align-items:center;padding:7px 9px;font-size:0.8rem;border-radius:10px;width:100%;line-height:1.2;text-align:left;}.exam-cat-pill > span:first-child{display:inline-flex;align-items:center;gap:4px;min-width:0;}.exam-section-head{padding:10px 12px;font-size:0.9rem;}.exam-cards-grid{grid-template-columns:1fr;padding:10px;gap:8px;}.exam-tile{padding:10px;}}.collapsible-head{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.collapsible-head:hover{filter:brightness(0.97);}.collapse-chevron{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:0.92rem;font-weight:800;color:var(--primary);flex-shrink:0;transition:transform 0.15s ease;}.matrix-ch-row{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.matrix-ch-row:hover{background:#e0ecff !important;}.collapse-toolbar{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;}.hidden{display:none !important;}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -3532,112 +3532,61 @@ return "";
 return "";
 }
 }
-function otapSafeParseTagJson(rawJsonStr) {
-    if (!rawJsonStr || typeof rawJsonStr !== "string") return null;
-    let s = rawJsonStr
-        .replace(/<[^>]+>/g, "")
-        .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
-        .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
-        .replace(/\\{1,2}infty/g, "∞")
-        .replace(/[−–—]/g, "-")
-        .trim();
-    if (!s.startsWith("{")) s = "{" + s;
-    if (!s.endsWith("}")) s = s + "}";
-    const tryParse = (txt) => { try { return JSON.parse(txt); } catch (_) { return null; } };
-    let obj = tryParse(s);
-    if (obj) return obj;
-    // Sửa lỗi dấu phẩy thừa trước ] hoặc } và nháy đơn
-    let fixed = s
-        .replace(/,\s*([}\]])/g, "$1")
-        .replace(/([{,]\s*)'([^']+)'\s*:/g, '$1"$2":')
-        .replace(/:\s*'([^']*)'/g, ':"$1"')
-        .replace(/([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:/g, '$1"$2":');
-    obj = tryParse(fixed);
-    if (obj) return obj;
-    // Escape các dấu backslash lạc trong chuỗi JSON
-    fixed = fixed.replace(/\\(?!["\\/bfnrtu])/g, "\\\\");
-    return tryParse(fixed);
-}
-function otapReplacePrefixedTagTolerant(rawStr, tagName, replacerFn) {
-    if (!rawStr || typeof rawStr !== "string") return rawStr;
-    let out = "";
-    let i = 0;
-    const tagRe = new RegExp("\\[" + tagName + "\\s*:", "gi");
-    while (i < rawStr.length) {
-        tagRe.lastIndex = i;
-        const m = tagRe.exec(rawStr);
-        if (!m) {
-            out += rawStr.slice(i);
-            break;
-        }
-        const startIdx = m.index;
-        out += rawStr.slice(i, startIdx);
-        let bodyStart = m.index + m[0].length;
-        while (bodyStart < rawStr.length && /\s/.test(rawStr[bodyStart])) bodyStart++;
-        if (rawStr[bodyStart] === "{") {
-            let depth = 0, inStr = false, esc = false, j = bodyStart, closeBraceIdx = -1;
-            while (j < rawStr.length) {
-                const ch = rawStr[j];
-                if (inStr) {
-                    if (esc) esc = false;
-                    else if (ch === "\\") esc = true;
-                    else if (ch === '"') inStr = false;
-                } else {
-                    if (ch === '"') inStr = true;
-                    else if (ch === "{") depth++;
-                    else if (ch === "}") {
-                        depth--;
-                        if (depth === 0) { closeBraceIdx = j; break; }
-                    }
-                }
-                j++;
-            }
-            if (closeBraceIdx !== -1) {
-                let endIdx = closeBraceIdx + 1;
-                while (endIdx < rawStr.length && /\s/.test(rawStr[endIdx])) endIdx++;
-                if (rawStr[endIdx] === "]") endIdx++;
-                const jsonStr = rawStr.slice(bodyStart, closeBraceIdx + 1);
-                const fullTag = rawStr.slice(startIdx, endIdx);
-                out += replacerFn(fullTag, jsonStr);
-                i = endIdx;
-                continue;
-            }
-        }
-        // Trường hợp AI quên ngoặc nhọn { } (ví dụ: [DIAGRAM:"diagramType":"variation",...]) hoặc bị rút mất ngoặc nhọn:
-        if (/^["'A-Za-z]/.test(rawStr.slice(bodyStart))) {
-            let sqDepth = 1, inStr = false, esc = false, j = bodyStart, endBracketIdx = -1;
-            while (j < rawStr.length) {
-                const ch = rawStr[j];
-                if (inStr) {
-                    if (esc) esc = false;
-                    else if (ch === "\\") esc = true;
-                    else if (ch === '"') inStr = false;
-                } else {
-                    if (ch === '"') inStr = true;
-                    else if (ch === "[") sqDepth++;
-                    else if (ch === "]") {
-                        sqDepth--;
-                        if (sqDepth === 0) { endBracketIdx = j; break; }
-                    }
-                }
-                j++;
-            }
-            if (endBracketIdx !== -1) {
-                const inner = rawStr.slice(bodyStart, endBracketIdx).trim();
-                const jsonStr = inner.startsWith("{") ? inner : `{${inner}}`;
-                const fullTag = rawStr.slice(startIdx, endBracketIdx + 1);
-                out += replacerFn(fullTag, jsonStr);
-                i = endBracketIdx + 1;
-                continue;
-            }
-        }
-        out += m[0];
-        i = m.index + m[0].length;
-    }
-    return out;
-}
 function replaceDiagramTagsBalanced(rawStr, replacerFn) {
-    return otapReplacePrefixedTagTolerant(rawStr, "DIAGRAM", replacerFn);
+if (!rawStr || typeof rawStr !== "string") return rawStr;
+let out = "";
+let i = 0;
+const prefix = "[DIAGRAM:";
+while (i < rawStr.length) {
+const startIdx = rawStr.indexOf(prefix, i);
+if (startIdx === -1) {
+out += rawStr.slice(i);
+break;
+}
+out += rawStr.slice(i, startIdx);
+const braceStart = startIdx + prefix.length;
+if (rawStr[braceStart] !== "{") {
+out += prefix;
+i = braceStart;
+continue;
+}
+let depth = 0;
+let inStr = false;
+let esc = false;
+let j = braceStart;
+let endTagIdx = -1;
+while (j < rawStr.length) {
+const ch = rawStr[j];
+if (inStr) {
+if (esc) esc = false;
+else if (ch === "\\") esc = true;
+else if (ch === '"') inStr = false;
+} else {
+if (ch === '"') inStr = true;
+else if (ch === "{") depth++;
+else if (ch === "}") {
+depth--;
+if (depth === 0) {
+if (rawStr[j + 1] === "]") {
+endTagIdx = j + 1;
+}
+break;
+}
+}
+}
+j++;
+}
+if (endTagIdx !== -1) {
+const jsonStr = rawStr.slice(braceStart, endTagIdx);
+const fullTag = rawStr.slice(startIdx, endTagIdx + 1);
+out += replacerFn(fullTag, jsonStr);
+i = endTagIdx + 1;
+} else {
+out += rawStr.slice(startIdx, braceStart);
+i = braceStart;
+}
+}
+return out;
 }
 function parseCoeffToken(raw, defaultIfEmpty) {
 const t = String(raw || "").replace(/\s+/g, "").replace(",", ".");
@@ -3730,171 +3679,98 @@ return { diagramType: "graph", kind: "parabola", a, b, c };
 return null;
 }
 function replaceWebModelTagsBalanced(rawStr, replacerFn) {
-    return otapReplacePrefixedTagTolerant(rawStr, "WEB_MODEL", replacerFn);
+if (!rawStr || typeof rawStr !== "string") return rawStr;
+let out = "";
+let i = 0;
+const prefix = "[WEB_MODEL:";
+while (i < rawStr.length) {
+const startIdx = rawStr.indexOf(prefix, i);
+if (startIdx === -1) { out += rawStr.slice(i); break; }
+out += rawStr.slice(i, startIdx);
+const braceStart = startIdx + prefix.length;
+if (rawStr[braceStart] !== "{") { out += prefix; i = braceStart; continue; }
+let depth = 0, inStr = false, esc = false, j = braceStart, endTagIdx = -1;
+while (j < rawStr.length) {
+const ch = rawStr[j];
+if (inStr) {
+if (esc) esc = false;
+else if (ch === "\\") esc = true;
+else if (ch === '"') inStr = false;
+} else {
+if (ch === '"') inStr = true;
+else if (ch === "{") depth++;
+else if (ch === "}") {
+depth--;
+if (depth === 0) { if (rawStr[j + 1] === "]") endTagIdx = j + 1; break; }
 }
-
-function otapRenderExtraRealWorldSvg(scene, params, isSolutionMode) {
-    const sc = String(scene || "").toLowerCase();
-    const p = params || {};
-    const sol = Boolean(isSolutionMode);
-    const wrap = (w, h, inner) => `<div class="ms-svg-wrap" style="text-align:center;margin:10px auto;"><svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 3px 8px rgba(15,23,42,0.06);font-family:'Times New Roman',Times,serif;" xmlns="http://www.w3.org/2000/svg">${inner}</svg></div>`;
-    if (sc === "cylindrical_can") {
-        const vLbl = p.volume || "V";
-        return wrap(420, 240, `
-            <defs><linearGradient id="canG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient></defs>
-            <path d="M135,58 L135,176 A75,22 0 0,0 285,176 L285,58 Z" fill="url(#canG)" stroke="#0f172a" stroke-width="2"/>
-            <ellipse cx="210" cy="58" rx="75" ry="22" fill="#f0f9ff" stroke="#0f172a" stroke-width="2"/>
-            <path d="M135,176 A75,22 0 0,1 285,176" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
-            <text x="210" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">${vLbl}</text>
-            ${sol ? `<line x1="210" y1="58" x2="210" y2="176" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
-            <line x1="210" y1="58" x2="285" y2="58" stroke="#059669" stroke-width="2"/>
-            <circle cx="210" cy="58" r="3" fill="#0f172a"/><circle cx="210" cy="176" r="3" fill="#0f172a"/>
-            <text x="248" y="52" text-anchor="middle" font-size="16" font-style="italic" font-weight="700" fill="#059669">r</text>
-            <text x="196" y="124" text-anchor="middle" font-size="16" font-style="italic" font-weight="700" fill="#dc2626">h</text>` : ''}
-        `);
-    }
-    if (sc === "gutter_trapezoid") {
-        const wLbl = p.sideLabel || "";
-        return wrap(440, 220, `
-            <polygon points="75,62 145,162 295,162 365,62" fill="${sol ? '#dcfce7' : '#e0f2fe'}" fill-opacity="0.65" stroke="none"/>
-            <polyline points="75,62 145,162 295,162 365,62" fill="none" stroke="#0f172a" stroke-width="3"/>
-            <line x1="75" y1="62" x2="365" y2="62" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="6,4"/>
-            ${wLbl ? `<text x="220" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">${wLbl}</text>` : ''}
-            ${sol ? `<line x1="145" y1="62" x2="145" y2="162" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
-            <line x1="295" y1="62" x2="295" y2="162" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
-            <rect x="145" y="150" width="11" height="12" fill="none" stroke="#dc2626" stroke-width="1.2"/>
-            <text x="132" y="118" font-size="16" font-style="italic" font-weight="700" fill="#dc2626">h</text>
-            <text x="108" y="54" font-size="15" font-style="italic" fill="#059669">x</text>
-            <text x="330" y="54" font-size="15" font-style="italic" fill="#059669">x</text>` : ''}
-        `);
-    }
-    if (sc === "window_norman") {
-        return wrap(400, 250, `
-            <path d="M125,112 A75,75 0 0,1 275,112 L275,212 L125,212 Z" fill="${sol ? '#fef3c7' : '#e0f2fe'}" fill-opacity="0.7" stroke="#1e3a8a" stroke-width="2.6"/>
-            <line x1="125" y1="112" x2="275" y2="112" stroke="#1e3a8a" stroke-width="1.8"/>
-            <line x1="200" y1="37" x2="200" y2="212" stroke="#64748b" stroke-width="1.3" stroke-dasharray="${sol ? '5,3' : '0'}"/>
-            ${sol ? `<line x1="200" y1="112" x2="275" y2="112" stroke="#dc2626" stroke-width="2.2"/>
-            <circle cx="200" cy="112" r="3.5" fill="#dc2626"/>
-            <text x="238" y="104" text-anchor="middle" font-size="16" font-style="italic" font-weight="700" fill="#dc2626">r</text>
-            <text x="290" y="166" font-size="16" font-style="italic" font-weight="700" fill="#059669">y</text>
-            <text x="200" y="232" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="#1e3a8a">2r</text>` : ''}
-        `);
-    }
-    if (sc === "poster_margin") {
-        return wrap(380, 250, `
-            <rect x="80" y="20" width="220" height="210" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
-            <rect x="115" y="54" width="150" height="142" fill="${sol ? '#dbeafe' : '#eff6ff'}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
-            <text x="190" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Vùng in chữ</text>
-            ${sol ? `<text x="190" y="42" text-anchor="middle" font-size="14" fill="#dc2626">Lề trên</text>
-            <text x="190" y="216" text-anchor="middle" font-size="14" fill="#dc2626">Lề dưới</text>
-            <text x="97" y="128" text-anchor="middle" font-size="13" fill="#059669">Lề</text>
-            <text x="190" y="150" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="#059669">x · y = S</text>` : ''}
-        `);
-    }
-    if (sc === "cable_bridge_3d") {
-        return wrap(460, 260, `
-            <defs><marker id="ar3d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#334155"/></marker></defs>
-            <line x1="170" y1="190" x2="72" y2="235" stroke="#334155" stroke-width="1.8" marker-end="url(#ar3d)"/>
-            <line x1="170" y1="190" x2="415" y2="190" stroke="#334155" stroke-width="1.8" marker-end="url(#ar3d)"/>
-            <line x1="170" y1="190" x2="170" y2="28" stroke="#334155" stroke-width="1.8" marker-end="url(#ar3d)"/>
-            <text x="60" y="244" font-size="16" font-style="italic" font-weight="700">x</text>
-            <text x="422" y="195" font-size="16" font-style="italic" font-weight="700">y</text>
-            <text x="178" y="34" font-size="16" font-style="italic" font-weight="700">z</text>
-            <text x="152" y="186" font-size="15" font-style="italic" font-weight="700">O</text>
-            <line x1="170" y1="190" x2="170" y2="62" stroke="#1e3a8a" stroke-width="4.2"/>
-            <circle cx="170" cy="62" r="5" fill="#dc2626"/>
-            <text x="182" y="64" font-size="16" font-style="italic" font-weight="700" fill="#dc2626">S</text>
-            <line x1="170" y1="62" x2="105" y2="218" stroke="#2563eb" stroke-width="2"/>
-            <line x1="170" y1="62" x2="345" y2="190" stroke="#2563eb" stroke-width="2"/>
-            <line x1="170" y1="62" x2="265" y2="225" stroke="#2563eb" stroke-width="2"/>
-            <circle cx="105" cy="218" r="4" fill="#1d4ed8"/><text x="90" y="214" font-size="15" font-style="italic" font-weight="700">A</text>
-            <circle cx="345" cy="190" r="4" fill="#1d4ed8"/><text x="352" y="182" font-size="15" font-style="italic" font-weight="700">B</text>
-            <circle cx="265" cy="225" r="4" fill="#1d4ed8"/><text x="274" y="236" font-size="15" font-style="italic" font-weight="700">C</text>
-            ${sol ? `<polygon points="105,218 345,190 265,225" fill="#bfdbfe" fill-opacity="0.35" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,3"/>` : ''}
-        `);
-    }
-    if (sc === "warehouse_roof_3d") {
-        return wrap(460, 260, `
-            <defs><marker id="arW3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#334155"/></marker></defs>
-            <line x1="135" y1="200" x2="62" y2="236" stroke="#334155" stroke-width="1.6" marker-end="url(#arW3)"/>
-            <line x1="135" y1="200" x2="425" y2="200" stroke="#334155" stroke-width="1.6" marker-end="url(#arW3)"/>
-            <line x1="135" y1="200" x2="135" y2="26" stroke="#334155" stroke-width="1.6" marker-end="url(#arW3)"/>
-            <text x="50" y="244" font-size="16" font-style="italic" font-weight="700">x</text>
-            <text x="432" y="205" font-size="16" font-style="italic" font-weight="700">y</text>
-            <text x="142" y="34" font-size="16" font-style="italic" font-weight="700">z</text>
-            <polygon points="105,135 280,135 335,100 160,100" fill="${sol ? '#fed7aa' : '#e0f2fe'}" fill-opacity="0.65" stroke="#1e3a8a" stroke-width="2.2"/>
-            <polygon points="220,56 105,135 280,135" fill="#bae6fd" fill-opacity="0.45" stroke="#0f172a" stroke-width="2"/>
-            <polygon points="220,56 280,135 335,100 275,34" fill="#93c5fd" fill-opacity="0.45" stroke="#0f172a" stroke-width="2"/>
-            <line x1="105" y1="135" x2="105" y2="216" stroke="#0f172a" stroke-width="2"/>
-            <line x1="280" y1="135" x2="280" y2="216" stroke="#0f172a" stroke-width="2"/>
-            <line x1="335" y1="100" x2="335" y2="180" stroke="#0f172a" stroke-width="2"/>
-            <line x1="105" y1="216" x2="280" y2="216" stroke="#0f172a" stroke-width="2"/>
-            <line x1="280" y1="216" x2="335" y2="180" stroke="#0f172a" stroke-width="2"/>
-            ${sol ? `<line x1="220" y1="56" x2="220" y2="135" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
-            <circle cx="220" cy="56" r="4" fill="#dc2626"/><text x="206" y="52" font-size="15" font-style="italic" font-weight="700" fill="#dc2626">P</text>` : ''}
-        `);
-    }
-    return "";
 }
-
+j++;
+}
+if (endTagIdx !== -1) {
+const jsonStr = rawStr.slice(braceStart, endTagIdx);
+const fullTag = rawStr.slice(startIdx, endTagIdx + 1);
+out += replacerFn(fullTag, jsonStr);
+i = endTagIdx + 1;
+} else {
+out += rawStr.slice(startIdx, braceStart);
+i = braceStart;
+}
+}
+return out;
+}
 function renderDiagramTagInText(rawStr, isSolutionMode, qObj) {
-    if (!rawStr || typeof rawStr !== "string") return rawStr;
-    const isGraphRecognitionQ = !isSolutionMode && /đồ thị của hàm số nào|đường cong trong hình|đồ thị như hình/i.test(rawStr);
-    const inferredFromAnswer = isGraphRecognitionQ ? inferFunctionGraphSpecFromCorrectOption(qObj) : null;
-    let out = replaceWebModelTagsBalanced(rawStr, function(_, jsonStr) {
-        try {
-            const spec = otapSafeParseTagJson(jsonStr);
-            if (!spec) return "";
-            if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderWebModelForExam === "function") {
-                const renderedSvg = window.MATH_SVG_ENGINE.renderWebModelForExam(spec, Boolean(isSolutionMode));
-                if (renderedSvg) return renderedSvg;
-            }
-            if (spec.scene) return drawRealWorldIllustrationPng(spec, Boolean(isSolutionMode), rawStr);
-        } catch (e) {}
-        return "";
-    });
-    out = replaceDiagramTagsBalanced(out, function(_, jsonStr) {
-        try {
-            const spec = otapSafeParseTagJson(jsonStr);
-            if (!spec) return "";
-            const dtype = String(spec.diagramType || (spec.yp ? "variation" : (spec.groups ? "freq_table" : (spec.scene ? "realworld" : (spec.kind ? "graph" : (spec.shape ? "geometry" : "")))))).toLowerCase();
-            if (dtype === "graph") {
-                if (inferredFromAnswer) {
-                    return drawFunctionGraphPng(inferredFromAnswer);
-                }
-                return drawFunctionGraphPng(spec);
-            }
-            if (dtype === "variation") return drawVariationTablePng(spec);
-            if (dtype === "freq_table") return drawGroupedFrequencyTablePng(spec, out);
-            if (dtype === "polygon_2d") {
-                if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
-                    return window.MATH_SVG_ENGINE.renderDualModePolygon2D(spec, Boolean(isSolutionMode));
-                }
-            }
-            if (dtype === "solid_3d") {
-                if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
-                    return window.MATH_SVG_ENGINE.renderDualModeSolid3D(spec, Boolean(isSolutionMode));
-                }
-            }
-            if (dtype === "geometry") {
-                if ((spec.shape === "cone" || spec.shape === "cylinder" || spec.shape === "sphere") && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
-                    return window.MATH_SVG_ENGINE.renderDualModeSolid3D(spec, Boolean(isSolutionMode));
-                }
-                return drawGeometryDiagramPng(spec, isSolutionMode);
-            }
-            if (dtype === "realworld") {
-                const extraSvg = otapRenderExtraRealWorldSvg(spec.scene, spec, Boolean(isSolutionMode));
-                if (extraSvg) return extraSvg;
-                if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
-                    const svgRw = window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(spec.scene, spec, Boolean(isSolutionMode));
-                    if (svgRw) return svgRw;
-                }
-                return drawRealWorldIllustrationPng(spec, isSolutionMode, out);
-            }
-        } catch (e) {}
-        return "";
-    });
-    return out;
+if (!rawStr || typeof rawStr !== "string") return rawStr;
+const isGraphRecognitionQ = !isSolutionMode && /đồ thị của hàm số nào|đường cong trong hình|đồ thị như hình/i.test(rawStr);
+const inferredFromAnswer = isGraphRecognitionQ ? inferFunctionGraphSpecFromCorrectOption(qObj) : null;
+let out = replaceWebModelTagsBalanced(rawStr, function(_, jsonStr) {
+try {
+const spec = JSON.parse(jsonStr);
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderWebModelForExam === "function") {
+const renderedSvg = window.MATH_SVG_ENGINE.renderWebModelForExam(spec, Boolean(isSolutionMode));
+if (renderedSvg) return renderedSvg;
+}
+if (spec.scene) return drawRealWorldIllustrationPng(spec, Boolean(isSolutionMode), rawStr);
+} catch (e) {}
+return "";
+});
+out = replaceDiagramTagsBalanced(out, function(_, jsonStr) {
+try {
+const spec = JSON.parse(jsonStr);
+if (spec.diagramType === "graph") {
+if (inferredFromAnswer) {
+return drawFunctionGraphPng(inferredFromAnswer);
+}
+return drawFunctionGraphPng(spec);
+}
+if (spec.diagramType === "variation") return drawVariationTablePng(spec);
+if (spec.diagramType === "freq_table") return drawGroupedFrequencyTablePng(spec, out);
+if (spec.diagramType === "polygon_2d") {
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+return window.MATH_SVG_ENGINE.renderDualModePolygon2D(spec, Boolean(isSolutionMode));
+}
+}
+if (spec.diagramType === "solid_3d") {
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
+return window.MATH_SVG_ENGINE.renderDualModeSolid3D(spec, Boolean(isSolutionMode));
+}
+}
+if (spec.diagramType === "geometry") {
+if ((spec.shape === "cone" || spec.shape === "cylinder" || spec.shape === "sphere") && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
+return window.MATH_SVG_ENGINE.renderDualModeSolid3D(spec, Boolean(isSolutionMode));
+}
+return drawGeometryDiagramPng(spec, isSolutionMode);
+}
+if (spec.diagramType === "realworld") {
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
+const svgRw = window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(spec.scene, spec, Boolean(isSolutionMode));
+if (svgRw) return svgRw;
+}
+return drawRealWorldIllustrationPng(spec, isSolutionMode, out);
+}
+} catch (e) {}
+return "";
+});
+return out;
 }
 function autoParsePlainVariationBlock(s) {
 if (!/bảng biến thiên/i.test(s) || /<img|<table|<svg/i.test(s)) return s;
@@ -4017,8 +3893,8 @@ critNums = [0, 2];
 }
 const x1 = String(critNums[0]).replace(".", ",");
 const x2 = String(critNums[1]).replace(".", ",");
-const asksInc = /đồng biến/i.test(stemText) || (!/nghịch biến/i.test(stemText) && /đồng biến/i.test(correctOpt));
-const asksDec = /nghịch biến/i.test(stemText) || (!/đồng biến/i.test(stemText) && /nghịch biến/i.test(correctOpt));
+const asksInc = /đồng biến/i.test(stemText);
+const asksDec = /nghịch biến/i.test(stemText);
 const ansHasMidInterval = correctOpt.includes(`${x1}; ${x2}`) || correctOpt.includes(`${x1};${x2}`);
 const ansHasOuter = /∞|infty/i.test(correctOpt);
 let midPlus = true;
@@ -4068,11 +3944,7 @@ function(fullTag) {
 extractedDiagTags.push(fullTag);
 return " ";
 }
-).replace(/\[(?:DIAGRAM|WEB_MODEL)\s*:[^\]]*$/gi, " ").replace(/\s{2,}/g, " ").trim();
-// Tự phục hồi nếu câu đã từng bị lưu kèm thẻ [DIAGRAM:...] lỗi + ảnh dự phòng cũ
-if (extractedDiagTags.length > 0 && /<img\b[^>]*alt=["'](?:Bảng biến thiên|Đồ thị hàm số|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*>/i.test(cleanedInput)) {
-cleanedInput = cleanedInput.replace(/<img\b[^>]*alt=["'](?:Bảng biến thiên|Đồ thị hàm số|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*>/gi, " ").replace(/\s{2,}/g, " ").trim();
-}
+).replace(/\[(?:DIAGRAM|WEB_MODEL):\{[^\]]*$/g, " ").replace(/\s{2,}/g, " ").trim();
 if (extractedDiagTags.length > 0) {
 cleanedInput = cleanedInput + " " + extractedDiagTags.join("");
 }
@@ -4199,92 +4071,67 @@ out += window.MATH_SVG_ENGINE.renderDualModeSolid3D({ shape: "cone" }, false);
 out += window.MATH_SVG_ENGINE.renderDualModeSolid3D({ shape: "cylinder" }, false);
 } else if (/mặt cầu|khối cầu/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
 out += window.MATH_SVG_ENGINE.renderDualModeSolid3D({ shape: "sphere" }, false);
-} else if (/lon sữa|hộp.*hình trụ|bồn.*hình trụ|thùng.*hình trụ/i.test(out)) {
-out += otapRenderExtraRealWorldSvg("cylindrical_can", {}, Boolean(isSolutionMode));
-} else if (/máng nước|máng dẫn|gấp.*máng|tấm tôn.*hình thang/i.test(out)) {
-out += otapRenderExtraRealWorldSvg("gutter_trapezoid", {}, Boolean(isSolutionMode));
-} else if (/cửa sổ.*vòm|bán nguyệt|nửa đường tròn.*chữ nhật/i.test(out)) {
-out += otapRenderExtraRealWorldSvg("window_norman", {}, Boolean(isSolutionMode));
-} else if (/áp phích|trang sách.*lề|tờ giấy.*lề|vùng in/i.test(out)) {
-out += otapRenderExtraRealWorldSvg("poster_margin", {}, Boolean(isSolutionMode));
-} else if (/trạm phát sóng|cột thu phát|cột 5G|cáp neo.*Oxyz/i.test(out)) {
-out += otapRenderExtraRealWorldSvg("cable_bridge_3d", {}, Boolean(isSolutionMode));
-} else if (/mái nhà kho|nhà kính.*Oxyz|mái vòm.*Oxyz/i.test(out)) {
-out += otapRenderExtraRealWorldSvg("warehouse_roof_3d", {}, Boolean(isSolutionMode));
-} else if (!/Oxyz|không gian/i.test(out) && /lục giác đều/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
-out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "regular_hexagon" }, Boolean(isSolutionMode));
-} else if (!/Oxyz|không gian/i.test(out) && /hình thang/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
-out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "trapezoid" }, Boolean(isSolutionMode));
-} else if (!/Oxyz|không gian/i.test(out) && /hình bình hành/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
-out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "parallelogram" }, Boolean(isSolutionMode));
-} else if (!/Oxyz|không gian/i.test(out) && /tam giác vuông/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
-out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "right_triangle" }, Boolean(isSolutionMode));
-} else if (!/Oxyz|không gian/i.test(out) && /tam giác\s*ABC/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
-out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "triangle" }, Boolean(isSolutionMode));
+} else if (/lục giác đều/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "regular_hexagon" }, false);
+} else if (/hình thang/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "trapezoid" }, false);
+} else if (/hình bình hành/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "parallelogram" }, false);
+} else if (/tam giác vuông/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "right_triangle" }, false);
+} else if (/tam giác\s*ABC/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "triangle" }, false);
 }
 }
 return out;
 }
-function otapStripAiMetaNotes(str) {
-    if (!str || typeof str !== "string") return "";
-    return str
-        .replace(/\*?\(\s*(?:Sửa lại|Lưu ý|Chú ý|Ghi chú|Kiểm tra lại)[^)\n]*\)\*?/gi, " ")
-        .replace(/^\s*(?:Lưu ý|Ghi chú)\s*:\s*(?:Sửa lại|đáp án)[^\n<]*/gim, " ")
-        .replace(/\s{2,}/g, " ")
-        .trim();
-}
 function formatStructuredStepsHtml(rawHtml, isSolutionMode) {
-    if (!rawHtml || typeof rawHtml !== "string") return rawHtml;
-    const mediaProt = [];
-    let t = rawHtml.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi, function(tag) {
-        const idx = mediaProt.length;
-        mediaProt.push(tag);
-        return `\uE201${idx}\uE202`;
-    });
-    t = otapStripAiMetaNotes(t);
-    t = t.replace(/\r\n?/g, "\n").replace(/\n\s*/g, "<br>");
-    t = t.replace(/([:;\.]|<br>|\s)\s*(\([1-9]\))(?=\s+[A-ZÀ-Ỹa-zà-ỹ<])/g, function(full, prev, numTok) {
-        const keepPrev = prev === "<br>" ? "" : prev.trim();
-        return `${keepPrev}<br><span class="mt-step-bullet"><strong>${numTok}</strong></span>`;
-    });
-    const hasQuadSep = /mt-quad-sep/.test(t);
-    t = t.replace(/(^|<br>|[:;\.\s])\s*(?:<strong>|<b>)?(Bước\s*\d+\s*[:\.]?)(?:<\/strong>|<\/b>)?\s*/gi, function(full, prev, stepTok) {
-        const p = prev === "<br>" ? "" : prev.trim();
-        if (hasQuadSep) {
-            return `${p ? p + " " : ""}<strong>${stepTok}</strong> `;
-        }
-        const br = (prev === "" && full.indexOf(stepTok) === 0) ? "" : "<br>";
-        return `${p}${br}<span class="mt-step-bullet"><strong>${stepTok}</strong></span>`;
-    });
-    t = t.replace(/<br>\s*[-–•]\s+(?![^<]*>)/g, '<br><span class="mt-step-bullet">•</span>');
-    if (isSolutionMode) {
-        // Ngắt dòng rõ ràng trước từng ý a), b), c), d)
-        t = t.replace(/(?:^|<br>|\s)(?:<b>|<strong>)?([a-d]\))(?:<\/b>|<\/strong>)?\s+/g, "<br><strong>$1</strong> ");
-        // Ngắt dòng rõ ràng giữa các bước tính toán trong lời giải (bảo vệ dấu chấm thập phân)
-        t = t.replace(/([.!?;]\s*(?:\([^)]+\)\s*\.?\s*)?)(?=(?:Ta\s+có|Cho\s+|Xét\s+|Tính\s+|Thay\s+|Đặt\s+|Gọi\s+|Khi\s+đó|Từ\s+|Vì\s+|Do\s+|Do\s+đó|Suy\s+ra|Lập\s+bảng|Bảng\s+biến\s+thiên|Hàm\s+số|Đồ\s+thị|Đạo\s+hàm|Tập\s+xác\s+định|Điều\s+kiện|Tiệm\s+cận|Tọa\s+độ|Độ\s+dài|Tích\s+vô\s+hướng|Giá\s+trị|Diện\s+tích|Thể\s+tích|Chiều\s+cao|Chi\s+phí|Lợi\s+nhuận|Doanh\s+thu|Cỡ\s+mẫu|Khoảng\s+|Phương\s+sai|Độ\s+lệch\s+chuẩn|Tứ\s+phân\s+vị|Trên\s+đoạn|Vậy\s+|Kết\s+luận|Chọn\s+|Khẳng\s+định|Mặt\s+khác|Theo\s+))/g, "$1<br>");
-        // Ngắt dòng trước dấu gạch đầu dòng liệt kê ý
-        t = t.replace(/\s+-\s+(?=\$|<span|[A-Za-zÀ-ỹ0-9(])/g, '<br><span class="mt-step-bullet">•</span>');
-    }
-    t = t.replace(/^(?:\s*<br>\s*)+/i, "").replace(/(?:<br>\s*){3,}/gi, "<br><br>");
-    if (mediaProt.length > 0) {
-        t = t.replace(/\uE201(\d+)\uE202/g, function(_, iStr) {
-            return mediaProt[Number(iStr)] || "";
-        });
-    }
-    return t;
+if (!rawHtml || typeof rawHtml !== "string") return rawHtml;
+const mediaProt = [];
+let t = rawHtml.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi, function(tag) {
+const idx = mediaProt.length;
+mediaProt.push(tag);
+return `\uE201${idx}\uE202`;
+});
+t = t.replace(/\r\n?/g, "\n").replace(/\n\s*/g, "<br>");
+t = t.replace(/([:;\.]|<br>|\s)\s*(\([1-9]\))(?=\s+[A-ZÀ-Ỹa-zà-ỹ<])/g, function(full, prev, numTok) {
+const keepPrev = prev === "<br>" ? "" : prev.trim();
+return `${keepPrev}<br><span class="mt-step-bullet"><strong>${numTok}</strong></span>`;
+});
+const hasQuadSep = /mt-quad-sep/.test(t);
+t = t.replace(/(^|<br>|[:;\.\s])\s*(?:<strong>|<b>)?(Bước\s*\d+\s*[:\.]?)(?:<\/strong>|<\/b>)?\s*/gi, function(full, prev, stepTok) {
+const p = prev === "<br>" ? "" : prev.trim();
+if (hasQuadSep) {
+return `${p ? p + " " : ""}<strong>${stepTok}</strong> `;
+}
+const br = (prev === "" && full.indexOf(stepTok) === 0) ? "" : "<br>";
+return `${p}${br}<span class="mt-step-bullet"><strong>${stepTok}</strong></span>`;
+});
+t = t.replace(/<br>\s*[-–•]\s+(?![^<]*>)/g, '<br><span class="mt-step-bullet">•</span>');
+if (isSolutionMode) {
+t = t
+.replace(/(?:^|<br>|\s)([a-d]\))\s+/g, "<br><b>$1</b> ")
+.replace(/\.\s+(Vì\s+|Do\s+đó|Suy\s+ra|Ta\s+có|Khoảng\s+|Tập\s+xác\s+định|Đạo\s+hàm|Hàm\s+số|Đồ\s+thị|Tiệm\s+cận|Vậy\s+|Kết\s+luận|Gọi\s+|Đặt\s+|Xét\s+)/g, ".<br>$1")
+.replace(/\s+-\s+(?=\$|<span|[A-Za-zÀ-ỹ0-9(])/g, '<br><span class="mt-step-bullet">•</span>');
+}
+t = t.replace(/^(?:\s*<br>\s*)+/i, "").replace(/(?:<br>\s*){3,}/gi, "<br><br>");
+if (mediaProt.length > 0) {
+t = t.replace(/\uE201(\d+)\uE202/g, function(_, iStr) {
+return mediaProt[Number(iStr)] || "";
+});
+}
+return t;
 }
 function formatSolutionHtml(rawSol, qObj) {
-    if (!rawSol) return "";
-    let txt = String(rawSol).replace(/^(?:<[^>]+>\s*)*(?:lời\s*giải(?:\s*chi\s*tiết)?\s*[:\.]\s*(?:<\/[^>]+>\s*)*)+/i, "").trim();
-    txt = convertLatexToMathTypeFormat(txt, true, qObj);
-    return formatStructuredStepsHtml(txt, true);
+if (!rawSol) return "";
+let txt = String(rawSol).replace(/^(?:<[^>]+>\s*)*(?:lời\s*giải(?:\s*chi\s*tiết)?\s*[:\.]\s*(?:<\/[^>]+>\s*)*)+/i, "").trim();
+txt = formatStructuredStepsHtml(txt, true);
+return convertLatexToMathTypeFormat(txt, true, qObj);
 }
-function convertLatexToMathTypeFormat(inputStr, isSolutionMode, qObj, skipAutoVisual) {
+function convertLatexToMathTypeFormat(inputStr, isSolutionMode, qObj) {
 if (!inputStr || typeof inputStr !== "string") return inputStr;
 let s = cleanDuplicateLabelsAndHighlights(collapsePipeSeparatedCharacters(inputStr));
-if (!skipAutoVisual) {
 s = ensureVisualConsistency(s, Boolean(isSolutionMode), qObj);
-}
 const mediaBlocks = [];
 s = s.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi, function(tag) {
 const idx = mediaBlocks.length;
@@ -4292,25 +4139,6 @@ mediaBlocks.push(tag);
 return `\uE104${idx}\uE105`;
 });
 s = s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
-// Khắc phục ký tự điều khiển bị hỏng khi AI escape JSON (vd: \x02a -> \vec{a}, ký tự ASCII control lạc)
-s = s.replace(/\\x0[0-9a-fA-F]([A-Za-z0-9]{1,3})/g, "\\vec{$1}");
-s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]+([A-Za-z0-9]{1,3})/g, function(_, tok) {
-    return /^[a-zA-Z]$/.test(tok) ? `\\vec{${tok}}` : tok;
-});
-s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
-// Chuẩn hóa cặp dấu toán LaTeX \(...\) và \[...\] sang $...$ để không bao giờ lộ \( \) ra đề bài
-s = s.replace(/\\{1,2}\(([\s\S]*?)\\{1,2}\)/g, function(_, inner) { return "$" + inner + "$"; });
-s = s.replace(/\\{1,2}\[([\s\S]*?)\\{1,2}\]/g, function(_, inner) { return "$$" + inner + "$$"; });
-// Chuyển \left[ \begin{array}{...} ... \end{array} \right. và \left\{ \begin{array}{...} ... \end{array} \right. TRƯỚC khi xử lý ngoặc đơn lẻ!
-s = s.replace(/\\{1,2}left\s*\[([\s\S]*?)\\{1,2}begin\{array\}(?:\{[^{}]*\})?([\s\S]*?)\\{1,2}end\{array\}(?:\s*\\{1,2}right\s*[\.\]])?/g, function(_, pre, body) {
-    return `\uE021${body}\uE022`;
-});
-s = s.replace(/\\{1,2}left\s*\\{1,2}\{([\s\S]*?)\\{1,2}begin\{array\}(?:\{[^{}]*\})?([\s\S]*?)\\{1,2}end\{array\}(?:\s*\\{1,2}right\s*[\.\}])?/g, function(_, pre, body) {
-    return `\uE023${body}\uE024`;
-});
-s = s.replace(/\\{1,2}begin\{array\}(?:\{[^{}]*\})?([\s\S]*?)\\{1,2}end\{array\}/g, function(_, body) {
-    return `\uE023${body}\uE024`;
-});
 s = s.replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2");
 s = s.replace(/(\\{1,2}mathbb\{N\}|ℕ)\s*\^\s*(?:\{\s*[*∗]\s*\}|[*∗])/g, "$1^{∗}");
 s = s.replace(/(\d)\s*\{\s*\}\s*(\d)/g, "$1,$2");
@@ -4767,23 +4595,17 @@ i += 1;
 }
 return out;
 }
-function renderMtSystemBlock(body, isSquareBracket) {
+s = s.replace(/\\{1,2}begin\{(?:cases|aligned|align\*?)\}([\s\S]*?)\\{1,2}end\{(?:cases|aligned|align\*?)\}/g, function(_, body) {
 const parts = String(body || "")
 .split(/\\\\|<br>/i)
 .map(p => p.replace(/&/g, " ").trim())
 .filter(Boolean);
 if (parts.length === 0) return "";
 const rowsHtml = parts.map(p => `<span class="mt-cases-row">${wrapVecAbsInEq(formatMathTypeInlineTokens(p))}</span>`).join("");
-const braceSvg = isSquareBracket
-? `<svg class="mt-cases-brace" style="width:0.52em;" viewBox="0 0 12 48" preserveAspectRatio="none" aria-hidden="true"><path d="M 10 2 L 3 2 L 3 46 L 10 46" fill="none" stroke="currentColor" stroke-width="1.45" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-: `<svg class="mt-cases-brace" viewBox="0 0 14 48" preserveAspectRatio="none" aria-hidden="true"><path d="M 12 2 C 7 2, 7 6, 7 12 L 7 19 C 7 22, 4 24, 1.5 24 C 4 24, 7 26, 7 29 L 7 36 C 7 42, 7 46, 12 46" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`;
+const braceSvg = `<svg class="mt-cases-brace" viewBox="0 0 14 48" preserveAspectRatio="none" aria-hidden="true"><path d="M 12 2 C 7 2, 7 6, 7 12 L 7 19 C 7 22, 4 24, 1.5 24 C 4 24, 7 26, 7 29 L 7 36 C 7 42, 7 46, 12 46" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`;
 return `<span class="mt-cases">${braceSvg}<span class="mt-cases-body">${rowsHtml}</span></span>`;
-}
-s = s.replace(/\uE021([\s\S]*?)\uE022/g, (_, body) => renderMtSystemBlock(body, true));
-s = s.replace(/\uE023([\s\S]*?)\uE024/g, (_, body) => renderMtSystemBlock(body, false));
-s = s.replace(/\\{1,2}begin\{(?:cases|aligned|align\*?|array|matrix|pmatrix|bmatrix)\}(?:\{[^{}]*\})?([\s\S]*?)\\{1,2}end\{(?:cases|aligned|align\*?|array|matrix|pmatrix|bmatrix)\}/g, (_, body) => renderMtSystemBlock(body, false));
-s = s.replace(/\\{1,2}(?:begin|end)\{(?:cases|aligned|align\*?|array|matrix|pmatrix|bmatrix)\}(?:\{[^{}]*\})?/g, "");
-s = s.replace(/\\{1,2}(?:left|right)\s*\./g, "");
+});
+s = s.replace(/\\{1,2}(?:begin|end)\{(?:cases|aligned|align\*?)\}/g, "");
 s = s.replace(/(=\s*)(x\s*[∈∉]\s*[ℝℕℤℚ]\s*\|\s*[^<\n.?!]+)/g, function(_, eqSign, setExpr) {
 return `${eqSign}\uE001${setExpr.trim()}\uE002`;
 });
@@ -4940,13 +4762,12 @@ return s.replace(/\s{2,}/g, " ").trim();
 }
 function convertTextOnlyMathType(rawStr) {
 if (!rawStr || typeof rawStr !== "string") return rawStr;
-const stripped = replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawStr, () => ""), () => "").replace(/\[(?:DIAGRAM|WEB_MODEL)\s*:[^\]]*$/gi, "").trim();
-return convertLatexToMathTypeFormat(stripped, true, null, true);
+const stripped = replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawStr, () => ""), () => "").replace(/\[(?:DIAGRAM|WEB_MODEL):\{[^\]]*$/g, "").trim();
+return convertLatexToMathTypeFormat(stripped, true);
 }
 function applyMathTypeConversionToQuestion(qObj, forceReconvert) {
 if (!qObj) return qObj;
-const hasLeakedDiagTag = (typeof qObj.q === "string" && /\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.q)) || (typeof qObj.solution === "string" && /\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.solution));
-if (qObj._mtNormalized && !forceReconvert && !hasLeakedDiagTag) return qObj;
+if (qObj._mtNormalized && !forceReconvert) return qObj;
 if (!qObj._rawSource && ((typeof qObj.q === "string" && (qObj.q.includes("[DIAGRAM:") || qObj.q.includes("[WEB_MODEL:") || qObj.q.includes("$"))) || (typeof qObj.solution === "string" && (qObj.solution.includes("[DIAGRAM:") || qObj.solution.includes("[WEB_MODEL:") || qObj.solution.includes("$"))))) {
 qObj._rawSource = {
 q: qObj.q,
@@ -5012,7 +4833,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 
 3. QUY TẮC VẼ HÌNH GỌN–NHẸ–ĐẸP–CHÍNH XÁC 100% (0 TỐN DUNG LƯỢNG INDEXEDDB):
    - NGUYÊN TẮC VÀNG: "AI chỉ xuất THẺ THÔNG SỐ TOÁN HỌC (~100 byte) – Web tự dựng Vector SVG sắc nét bằng thuật toán". TUYỆT ĐỐI KHÔNG chèn ảnh Base64 và HẠN CHẾ TỐI ĐA tự viết tọa độ SVG thô dễ lệch trục.
-   - Đặt thẻ [DIAGRAM:{...}] ở CUỐI chuỗi "q" (viết LIỀN có đủ ngoặc nhọn {...} sau dấu hai chấm, KHÔNG cắt ngang câu văn). Câu nhắc "hình vẽ bên / bảng biến thiên / bảng sau" BẮT BUỘC phải có thẻ hình khớp 100% số liệu giả thuyết.
+   - Đặt thẻ [DIAGRAM:{...}] ở CUỐI chuỗi "q" (KHÔNG cắt ngang câu văn). Câu nhắc "hình vẽ bên / bảng biến thiên / bảng sau" BẮT BUỘC phải có thẻ hình khớp 100% số liệu giả thuyết.
    - ĐỒ HỌA KÉP 2 CHẾ ĐỘ: Ở Đề bài ("q") Web tự vẽ BẢN THÔ đúng giả thuyết (không ghi thêm ẩn phụ h, x, tâm O chưa cho); ở Lời giải ("solution") Web tự vẽ BẢN TRỰC QUAN kèm đường phụ, góc, thiết diện & tô màu nổi bật.
    - (A) Đồ thị hàm số:
      + Phân thức 1/1: [DIAGRAM:{"diagramType":"graph","kind":"rational","va":1,"ha":2,"k":-1}]
@@ -5042,15 +4863,10 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
      + Sóng thủy triều / dao động điều hòa: [DIAGRAM:{"diagramType":"realworld","scene":"tidal_wave"}]
      + Tấm pin mặt trời / mái nghiêng góc nhị diện: [DIAGRAM:{"diagramType":"realworld","scene":"solar_panel"}]
      + Bóng nắng / thang tựa tường: [DIAGRAM:{"diagramType":"realworld","scene":"sun_shadow"}]
-     + Lon sữa / bồn chứa hình trụ tối ưu vật liệu: [DIAGRAM:{"diagramType":"realworld","scene":"cylindrical_can","volume":"V = 1 lít"}]
-     + Máng dẫn nước gấp tôn tiết diện hình thang lớn nhất: [DIAGRAM:{"diagramType":"realworld","scene":"gutter_trapezoid","sideLabel":"30 cm"}]
-     + Cửa sổ vòm bán nguyệt (khung chữ nhật + nửa đường tròn): [DIAGRAM:{"diagramType":"realworld","scene":"window_norman"}]
-     + Trang sách / áp phích có lề tối ưu vùng in: [DIAGRAM:{"diagramType":"realworld","scene":"poster_margin"}]
-     + Trạm phát sóng 5G / cột cáp neo 3D trong Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"cable_bridge_3d"}]
-     + Mái nhà kho / nhà kính nông nghiệp 3D trong Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"warehouse_roof_3d"}]
+     + Bể chứa nước không nắp: [DIAGRAM:{"diagramType":"realworld","scene":"open_tank","volume":"V = 32 m³","sideLabel":"x"}]
+     + Rào khu đất sát tường đá (chỉ dùng tối đa 1 lần trong 4 đề): [DIAGRAM:{"diagramType":"realworld","scene":"fence_wall","totalLabel":"40 m lưới thép"}]
+     + Tấm bìa cắt 4 góc gấp hộp (chỉ dùng tối đa 1 lần trong 4 đề): [DIAGRAM:{"diagramType":"realworld","scene":"cardboard_box"}]
      + Xe chuyển động tăng tốc / doanh thu tour / hộ sản xuất: scene="vehicle_motion" | "travel_revenue" | "textile_factory".
-     + CẤM LẶP BỂ CÁ / BỂ NƯỚC KHÔNG NẮP: TUYỆT ĐỐI KHÔNG ra lại bài toán "xây bể chứa nước / bể cá hình hộp chữ nhật không nắp đáy vuông" nếu không có trong danh sách scene mới được giao!
-   - CẤM VIẾT \begin{array}, \(...\), \[...\] và ghi chú tự sửa *(Sửa lại...)*: Mọi công thức BẮT BUỘC đặt trong $...$, hệ phương trình dùng \begin{cases}...\end{cases}, phương trình tuyển (hoặc) viết rõ "$x = 0$ hoặc $x = 2$".
 
 4. TRUNG THỰC CHUYÊN MÔN: Không tự đánh dấu đạt khi chưa kiểm chứng lại toàn bộ phép tính, điều kiện xác định và đối chiếu đáp án với lời giải.`;
 const AI_LECTURE_STRICT_RULES = `QUY TẮC BẮT BUỘC KHI BIÊN SOẠN BÀI GIẢNG (TOÁN 10–11–12 GDPT 2018 – KNTT):
@@ -5091,25 +4907,23 @@ const CURRICULUM_SUBTOPIC_TAXONOMY = {
 const OTAP_ALL_REALWORLD_SCENES = [
     "park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump",
     "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "river_cable",
-    "cylindrical_can", "gutter_trapezoid", "window_norman", "poster_margin",
-    "cable_bridge_3d", "warehouse_roof_3d",
     "drone_xyz", "drone_sphere", "tarp_triangle", "chandelier_force",
     "parabolic_bridge", "ferris_wheel", "tidal_wave", "solar_panel",
-    "sun_shadow", "vehicle_motion", "travel_revenue", "textile_factory",
-    "fence_wall", "cardboard_box", "open_tank", "ladder_wall"
+    "sun_shadow", "open_tank", "vehicle_motion", "travel_revenue",
+    "textile_factory", "fence_wall", "cardboard_box", "ladder_wall"
 ];
 const CHAPTER_REALWORLD_SCENE_POOL = {
     "T10_C3": ["river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "sun_shadow"],
     "T10_C4": ["chandelier_force", "river_survey_ab", "sun_shadow"],
-    "T10_C6": ["parabolic_bridge", "window_norman", "travel_revenue", "fence_wall"],
+    "T10_C6": ["parabolic_bridge", "fence_wall", "travel_revenue"],
     "T10_C7": ["park_lake_square", "engineer_canal_pump", "radar_airplane"],
     "T11_C1": ["ferris_wheel", "tidal_wave", "sun_shadow"],
     "T11_C7": ["solar_panel", "lighthouse_ships", "sun_shadow", "ladder_wall"],
     "T11_C9": ["radar_airplane", "vehicle_motion", "fire_truck_ladder"],
-    "T12_C1": ["cylindrical_can", "gutter_trapezoid", "window_norman", "poster_margin", "park_lake_square", "fire_truck_ladder", "radar_airplane", "river_cable", "travel_revenue", "textile_factory", "vehicle_motion", "parabolic_bridge", "fence_wall", "cardboard_box"],
-    "T12_C2": ["cable_bridge_3d", "warehouse_roof_3d", "two_objects_xyz", "drone_xyz", "chandelier_force", "tarp_triangle", "solar_panel"],
-    "T12_C4": ["parabolic_bridge", "window_norman", "vehicle_motion", "park_lake_square", "cylindrical_can"],
-    "T12_C5": ["cable_bridge_3d", "warehouse_roof_3d", "drone_sphere", "two_objects_xyz", "drone_xyz", "tarp_triangle", "radar_airplane", "solar_panel"]
+    "T12_C1": ["park_lake_square", "fire_truck_ladder", "radar_airplane", "river_cable", "open_tank", "travel_revenue", "textile_factory", "vehicle_motion", "parabolic_bridge", "fence_wall", "cardboard_box"],
+    "T12_C2": ["two_objects_xyz", "drone_xyz", "chandelier_force", "tarp_triangle", "solar_panel"],
+    "T12_C4": ["parabolic_bridge", "vehicle_motion", "open_tank", "park_lake_square"],
+    "T12_C5": ["drone_sphere", "two_objects_xyz", "drone_xyz", "tarp_triangle", "radar_airplane", "solar_panel"]
 };
 
 function getSelectedRegionLevelProfile() {
@@ -5196,47 +5010,13 @@ function otapInferSubtopicTag(qObj) {
     return (qObj?.lessonId || "GENERAL") + "_" + String(qObj?.type || "mcq").toUpperCase();
 }
 
-function otapInferRealworldSceneFromText(rawText) {
-    const t = otapStripHtmlKeepMathText(String(rawText || "")).toLowerCase();
-    if (!t) return "";
-    if (/bể chứa|bể nước|bể cá|hồ cá|hình hộp chữ nhật không nắp/.test(t)) return "open_tank";
-    if (/tấm bìa|cắt (?:bỏ )?(?:ở )?(?:bốn|4) góc|gấp (?:thành|lên).*hộp/.test(t)) return "cardboard_box";
-    if (/lưới thép|hàng rào|rào.*bức tường|bác nông dân.*rào/.test(t)) return "fence_wall";
-    if (/lon sữa|hộp.*hình trụ|bồn.*hình trụ|thùng.*hình trụ/.test(t)) return "cylindrical_can";
-    if (/máng nước|máng dẫn|tấm tôn.*hình thang/.test(t)) return "gutter_trapezoid";
-    if (/cửa sổ.*vòm|bán nguyệt|nửa đường tròn.*chữ nhật/.test(t)) return "window_norman";
-    if (/áp phích|trang sách.*lề|tờ giấy.*lề|vùng in/.test(t)) return "poster_margin";
-    if (/trạm phát sóng|cột thu phát|cột 5g|cáp neo/.test(t)) return "cable_bridge_3d";
-    if (/mái nhà kho|nhà kính.*oxyz/.test(t)) return "warehouse_roof_3d";
-    if (/cột đèn|bờ hồ.*đường đi|hồ nước.*con đường/.test(t)) return "park_lake_square";
-    if (/cọc tiêu|bờ sông.*đo khoảng cách/.test(t)) return "river_survey_ab";
-    if (/hải đăng/.test(t)) return "lighthouse_ships";
-    if (/trụ bơm|mương nước/.test(t)) return "engineer_canal_pump";
-    if (/radar|anten.*máy bay/.test(t)) return "radar_airplane";
-    if (/cứu hỏa|cứu hoả|thang.*mái che/.test(t)) return "fire_truck_ladder";
-    if (/mặt cầu|vùng phát sóng|vùng phủ sóng/.test(t) && /flycam|drone|thiết bị bay|oxyz/.test(t)) return "drone_sphere";
-    if (/trực thăng|khinh khí cầu/.test(t)) return "two_objects_xyz";
-    if (/flycam|drone|máy bay không người lái|thiết bị bay/.test(t)) return "drone_xyz";
-    if (/đèn chùm|lực căng.*dây|dây xích.*treo/.test(t)) return "chandelier_force";
-    if (/tấm bạt/.test(t)) return "tarp_triangle";
-    if (/dây cáp.*sông|kéo đường dây.*sông/.test(t)) return "river_cable";
-    if (/cầu vòm|cổng chào.*parabol|vòm parabol/.test(t)) return "parabolic_bridge";
-    if (/vòng quay|cabin|đu quay/.test(t)) return "ferris_wheel";
-    if (/thủy triều|sóng biển/.test(t)) return "tidal_wave";
-    if (/pin mặt trời|mái nghiêng/.test(t)) return "solar_panel";
-    if (/dệt vải|vải lụa|hộ sản xuất.*chi phí.*lợi nhuận|linh kiện/.test(t)) return "textile_factory";
-    if (/du lịch|chuyến tour|đoàn khách/.test(t)) return "travel_revenue";
-    if (/xe máy điện|tăng tốc|quãng đường.*vận tốc/.test(t)) return "vehicle_motion";
-    return "";
-}
 function otapExtractQuestionSignature(qObj) {
     const rawQ = String((qObj && qObj._rawSource && qObj._rawSource.q) || (qObj && qObj.q) || "");
     let visualSig = qObj && qObj.visual_signature ? String(qObj.visual_signature).trim() : "";
     let realworldScene = qObj && qObj.realworld_scene ? String(qObj.realworld_scene).trim().toLowerCase() : "";
     replaceDiagramTagsBalanced(rawQ, function(_, jsonStr) {
         try {
-            const sp = otapSafeParseTagJson(jsonStr);
-            if (!sp) return "";
+            const sp = JSON.parse(jsonStr);
             if (!visualSig) {
                 if (sp.diagramType === "graph") visualSig = `graph|${sp.kind}|${sp.a ?? ""}|${sp.b ?? ""}|${sp.c ?? ""}|${sp.d ?? ""}|${sp.va ?? ""}|${sp.ha ?? ""}|${sp.k ?? ""}`;
                 else if (sp.diagramType === "variation") visualSig = `variation|${(sp.x || []).join(",")}|${(sp.yp || []).join(",")}`;
@@ -5252,19 +5032,12 @@ function otapExtractQuestionSignature(qObj) {
     });
     replaceWebModelTagsBalanced(rawQ, function(_, jsonStr) {
         try {
-            const sp = otapSafeParseTagJson(jsonStr);
-            if (!sp) return "";
+            const sp = JSON.parse(jsonStr);
             if (!visualSig) visualSig = `webmodel|${sp.chapter || ""}|${sp.index ?? ""}|${sp.scene || sp.polygon || sp.solid || sp.preset || ""}`;
             if (sp.scene && !realworldScene) realworldScene = String(sp.scene).toLowerCase();
         } catch (_) {}
         return "";
     });
-    if (!realworldScene) {
-        realworldScene = otapInferRealworldSceneFromText(rawQ);
-    }
-    if (!visualSig && realworldScene) {
-        visualSig = `realworld|${realworldScene}`;
-    }
     return {
         subtopicTag: otapInferSubtopicTag(qObj),
         visualSig: visualSig || "",
@@ -5277,7 +5050,6 @@ function otapBuildPublishedRegistry(grade, extraExamBatches) {
     const g = String(grade || "12");
     const subtopicSet = new Set();
     const visualSet = new Set();
-    const allUsedScenesSet = new Set();
     const recentScenes = [];
     const stemList = [];
     const examSources = [];
@@ -5302,17 +5074,16 @@ function otapBuildPublishedRegistry(grade, extraExamBatches) {
             }
         });
     }
+    const recent3 = examSources.slice(-3);
     examSources.forEach(src => {
         src.questions.forEach(q => {
             const sig = otapExtractQuestionSignature(q);
             if (sig.subtopicTag) subtopicSet.add(sig.subtopicTag);
             if (sig.visualSig) visualSet.add(sig.visualSig);
-            if (sig.realworldScene) allUsedScenesSet.add(sig.realworldScene);
             if (sig.stemShingles.size > 0) stemList.push({ title: src.title, shingles: sig.stemShingles, subtopicTag: sig.subtopicTag });
         });
     });
-    // Cấm toàn bộ bối cảnh thực tế đã xuất hiện trong các đề hiện có (ưu tiên mới nhất lên đầu)
-    examSources.slice(-8).forEach(src => {
+    recent3.forEach(src => {
         src.questions.forEach(q => {
             const sig = otapExtractQuestionSignature(q);
             if (sig.realworldScene && !recentScenes.includes(sig.realworldScene)) {
@@ -5320,22 +5091,21 @@ function otapBuildPublishedRegistry(grade, extraExamBatches) {
             }
         });
     });
-    const bannedScenesSet = new Set([...allUsedScenesSet, ...recentScenes]);
-    const availableFreshScenes = OTAP_ALL_REALWORLD_SCENES.filter(sc => !bannedScenesSet.has(sc));
+    const availableFreshScenes = OTAP_ALL_REALWORLD_SCENES.filter(sc => !recentScenes.includes(sc));
     return {
-        grade: g,
         examCount: examSources.length,
         subtopicSet,
         visualSet,
-        allUsedScenesSet,
-        recentScenes: [...bannedScenesSet],
-        availableFreshScenes: availableFreshScenes.length > 0 ? availableFreshScenes : OTAP_ALL_REALWORLD_SCENES.filter(sc => sc !== "open_tank"),
+        recentScenes,
+        availableFreshScenes: availableFreshScenes.length > 0 ? availableFreshScenes : OTAP_ALL_REALWORLD_SCENES,
         stemList
     };
 }
+
 function otapQuestionNeedsVisual(plainText) {
-    return /(hình vẽ bên|như hình vẽ|đường cong trong hình|đồ thị như hình|bảng biến thiên|bảng tần số|bảng phân bố|như bảng sau|hình chóp|lăng trụ|tứ diện|hình lập phương|hình hộp|bể chứa|tấm bìa|rào.*tường|flycam|drone|đèn chùm|tấm bạt|cầu vòm|vòng quay|dây cáp.*sông|cọc tiêu|hải đăng|mương nước|trụ bơm|radar|cứu hỏa|cứu hoả|lon sữa|máng nước|cửa sổ.*vòm|áp phích|trạm phát sóng|nhà kho)/i.test(String(plainText || ""));
+    return /(hình vẽ|đồ thị|bảng biến thiên|bảng tần số|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|mặt cầu|tam giác|hình thang|hình bình hành|lục giác|đường tròn|parabol|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|bể nước|tấm bìa|rào|flycam|drone|đèn chùm|tấm bạt)/i.test(plainText || "");
 }
+
 function otapEnsureDualModeSolutionVisual(qObj) {
     if (!qObj || !qObj.solution) return qObj;
     const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
@@ -5343,8 +5113,7 @@ function otapEnsureDualModeSolutionVisual(qObj) {
     if (/<svg\b|<img\b/i.test(solStr)) return qObj;
     const hasDiagTag = rawQ.includes("[DIAGRAM:") || rawQ.includes("[WEB_MODEL:");
     const plain = rawQ.replace(/<[^>]+>/g, " ");
-    const is3dOxyzPlain = /Oxyz|không gian/i.test(plain);
-    const needsSolPic = hasDiagTag || (!is3dOxyzPlain && /(tam giác|tứ giác|hình thang|hình bình hành|lục giác|đường tròn)/i.test(plain)) || /(hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|tấm bìa|flycam|tấm bạt|hải đăng|cọc tiêu|con sông|mương nước|trụ bơm|radar|cứu hỏa|cứu hoả|cột đèn|bờ hồ|trực thăng|khinh khí cầu|rào|tấm pin|lon sữa|máng nước|cửa sổ.*vòm|áp phích|trạm phát sóng|nhà kho)/i.test(plain);
+    const needsSolPic = hasDiagTag || /(tam giác|tứ giác|hình thang|hình bình hành|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|khoảng cách|góc|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|tấm bìa|flycam|tấm bạt|hải đăng|cọc tiêu|con sông|mương nước|trụ bơm|radar|cứu hỏa|cứu hoả|cột đèn|bờ hồ|trực thăng|khinh khí cầu|rào|tấm pin)/i.test(plain);
     if (!needsSolPic) return qObj;
     let renderedSol = "";
     if (hasDiagTag) {
@@ -5357,139 +5126,6 @@ function otapEnsureDualModeSolutionVisual(qObj) {
         qObj.solution = `<div style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (đầy đủ đường phụ & tô màu trực quan):</div>${svgMatch[0]}</div>` + qObj.solution;
     }
     return qObj;
-}
-
-
-const OTAP_T12_CHAPTER_ALLOWED_SUMMARY = {
-    "T12_C1": "Chương 1 (Đơn điệu, cực trị, GTLN-GTNN, tiệm cận, khảo sát đồ thị bậc 3 & phân thức 1/1, 2/1, tối ưu đạo hàm)",
-    "T12_C2": "Chương 2 (CHỈ vectơ trong không gian, quy tắc hình hộp, tọa độ điểm/vectơ Oxyz, hình chiếu, đối xứng, tổng/hiệu/nhân số, trung điểm, trọng tâm, độ dài, tích vô hướng, góc giữa hai vectơ — TUYỆT ĐỐI CẤM phương trình mặt phẳng, đường thẳng, mặt cầu!)",
-    "T12_C3": "Chương 3 (Mẫu số liệu ghép nhóm: khoảng biến thiên, khoảng tứ phân vị, giá trị ngoại lệ, phương sai, độ lệch chuẩn)",
-    "T12_C4": "Chương 4 (Nguyên hàm, tích phân, diện tích hình phẳng, thể tích khối tròn xoay)",
-    "T12_C5": "Chương 5 (Phương trình mặt phẳng, phương trình đường thẳng, góc, phương trình mặt cầu trong Oxyz)",
-    "T12_C6": "Chương 6 (Xác suất có điều kiện, công thức xác suất toàn phần, Bayes)"
-};
-
-function otapGetAllowedChaptersSet(aiObj) {
-    const set = new Set();
-    const grade = String((aiObj && aiObj.grade) || "12");
-    const lsToCh = {};
-    ((CURRICULUM_TREE[grade] && CURRICULUM_TREE[grade].chapters) || []).forEach(c => {
-        (c.lessons || []).forEach(l => { lsToCh[l.id] = c.id; });
-    });
-    if (aiObj && Array.isArray(aiObj.matrix)) {
-        aiObj.matrix.forEach(r => {
-            const ch = r.chapterId || lsToCh[r.lessonId] || (r.lessonId ? String(r.lessonId).split("_").slice(0, 2).join("_") : "");
-            if (ch) set.add(String(ch).toUpperCase());
-        });
-    }
-    if (set.size === 0 && aiObj && aiObj.chapterId) {
-        set.add(String(aiObj.chapterId).toUpperCase());
-    }
-    return set;
-}
-
-function otapBuildScopeLockDirective(aiObj, focusChapterId) {
-    const grade = String((aiObj && aiObj.grade) || "12");
-    const allowedSet = otapGetAllowedChaptersSet(aiObj);
-    if (focusChapterId) allowedSet.add(String(focusChapterId).toUpperCase());
-    const allChapters = (CURRICULUM_TREE[grade] && CURRICULUM_TREE[grade].chapters) || [];
-    const allowedList = [];
-    const forbiddenList = [];
-    allChapters.forEach(ch => {
-        const cid = String(ch.id || "").toUpperCase();
-        const label = `${cid} (${ch.title || cid})`;
-        if (allowedSet.size === 0 || allowedSet.has(cid)) {
-            allowedList.push(OTAP_T12_CHAPTER_ALLOWED_SUMMARY[cid] || label);
-        } else {
-            forbiddenList.push(label);
-        }
-    });
-    const extraHardBans = [];
-    if (grade === "12") {
-        extraHardBans.push("CẤM hàm trùng phương y = ax^4 + bx^2 + c và số phức (đã bỏ khỏi CT GDPT 2018).");
-        if (!allowedSet.has("T12_C5") || String(focusChapterId || "").toUpperCase() === "T12_C2") {
-            extraHardBans.push("CẤM TUYỆT ĐỐI kiến thức Chương 5 (HK2): KHÔNG viết phương trình mặt phẳng (P): ax+by+cz+d=0, KHÔNG vectơ pháp tuyến, KHÔNG khoảng cách từ điểm đến mặt phẳng, KHÔNG phương trình đường thẳng tham số/chính tắc, KHÔNG vectơ chỉ phương, KHÔNG phương trình mặt cầu (S): (x-a)^2+(y-b)^2+(z-c)^2=R^2, KHÔNG tiếp xúc mặt phẳng/cắt trục tọa độ của mặt cầu!");
-        }
-        if (!allowedSet.has("T12_C4")) {
-            extraHardBans.push("CẤM TUYỆT ĐỐI kiến thức Chương 4 (HK2): KHÔNG nguyên hàm, KHÔNG tích phân, KHÔNG diện tích hình phẳng/thể tích khối tròn xoay!");
-        }
-        if (!allowedSet.has("T12_C6")) {
-            extraHardBans.push("CẤM TUYỆT ĐỐI kiến thức Chương 6 (HK2): KHÔNG xác suất có điều kiện P(A|B), KHÔNG công thức xác suất toàn phần, KHÔNG Bayes!");
-        }
-        if (allowedSet.has("T12_C2") || String(focusChapterId || "").toUpperCase() === "T12_C2") {
-            extraHardBans.push("RIÊNG CHƯƠNG 2 (Bài 6, 7, 8): CHỈ ĐƯỢC HỎI về vectơ trong không gian, quy tắc hình hộp/ba điểm, tọa độ điểm & vectơ trong Oxyz, hình chiếu lên trục/mặt tọa độ (Oxy, Oyz, Oxz), điểm đối xứng, tổng/hiệu/nhân số, trung điểm, trọng tâm, độ dài đoạn thẳng, tích vô hướng, góc giữa hai vectơ, kiểm tra vuông góc/thẳng hàng/hình bình hành/tam giác vuông.");
-        }
-    }
-    return `
---- KHÓA CỨNG RANH GIỚI CHƯƠNG TRÌNH – CHỐNG VƯỢT PHẠM VI KIẾN THỨC (VI PHẠM SẼ BỊ ĐÁNH RỚT NGAY) ---
-- PHẠM VI DUY NHẤT ĐƯỢC PHÉP RA ĐỀ (Toán ${grade}):
-  + ${allowedList.join("\n  + ") || "Đúng các bài trong Ma trận."}
-${forbiddenList.length > 0 ? `- CÁC CHƯƠNG KHÔNG CÓ TRONG MA TRẬN (CẤM ĐƯA BẤT KỲ KHÁI NIỆM/CÔNG THỨC NÀO VÀO ĐỀ HOẶC Ý c, d CÂU ĐÚNG/SAI): ${forbiddenList.join("; ")}.` : ""}
-${extraHardBans.length > 0 ? "- LỆNH CẤM CỨNG:\n  * " + extraHardBans.join("\n  * ") : ""}`;
-}
-
-function otapDetectOutOfScopeReason(qObj, expectedChapterId, allowedChaptersSet, gradeHint) {
-    if (!qObj) return "";
-    const grade = String(gradeHint || qObj.grade || "12");
-    const expCh = String(expectedChapterId || qObj.chapterId || (qObj.lessonId ? String(qObj.lessonId).split("_").slice(0, 2).join("_") : "") || "").toUpperCase();
-    const rawParts = [
-        (qObj._rawSource && qObj._rawSource.q) || qObj.q || "",
-        ...(Array.isArray(qObj.options) ? qObj.options : []),
-        ...(Array.isArray(qObj.statements) ? qObj.statements.map(s => (s && s.text) || "") : []),
-        (qObj._rawSource && qObj._rawSource.solution) || qObj.solution || ""
-    ].join(" ");
-    const txt = otapStripHtmlKeepMathText(rawParts);
-    if (!txt) return "";
-
-    if (grade === "12") {
-        // 1. Cấm kiến thức ngoài CT GDPT 2018
-        if (/hàm trùng phương|ax\^4\s*\+\s*bx\^2|x\^4\s*[+-]\s*\d*x\^2/i.test(txt) || /số phức|phần ảo|môđun của số phức/i.test(txt)) {
-            return "Vượt ngoài chương trình GDPT 2018 Toán 12 (hàm trùng phương hoặc số phức)";
-        }
-        // 2. Chặn tuyệt đối Chương 5 (Mặt phẳng, Đường thẳng, Mặt cầu Oxyz) lọt vào Chương 2 hoặc đề HK1 không có T12_C5!
-        const hasC5PlaneSphereLine = /phương trình mặt phẳng|vectơ pháp tuyến|\bvtpt\b|mặt phẳng\s*\(\s*[PQRαβ]\s*\)\s*:|khoảng cách từ.*đến mặt phẳng|phương trình mặt cầu|mặt cầu\s*\(\s*S\s*\)|mặt cầu tâm|tiếp xúc với mặt phẳng|tiếp xúc mặt phẳng|bán kính mặt cầu|phương trình đường thẳng|phương trình tham số|phương trình chính tắc|vectơ chỉ phương|\bvtcp\b|hai đường thẳng chéo nhau|góc giữa đường thẳng và mặt phẳng|góc giữa hai mặt phẳng|tích có hướng|\(\s*x\s*[+−-]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*\+\s*\(\s*y\s*[+−-]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*\+\s*\(\s*z\s*[+−-]\s*\d+(?:[.,]\d+)?\s*\)\s*\^?\s*2\s*=/i.test(txt);
-        const allowC5 = allowedChaptersSet && allowedChaptersSet.size > 0 ? allowedChaptersSet.has("T12_C5") : (expCh === "T12_C5");
-        if (hasC5PlaneSphereLine && (expCh === "T12_C2" || expCh === "T12_C1" || expCh === "T12_C3" || !allowC5)) {
-            return `Vượt phạm vi kiến thức (thuộc Chương 5 HK2 – Phương trình mặt phẳng / đường thẳng / mặt cầu trong Oxyz, KHÔNG thuộc ${expCh || "Ma trận đã chọn"})`;
-        }
-        // 3. Chặn tuyệt đối Chương 4 (Nguyên hàm, Tích phân) lọt vào đề không có T12_C4
-        const hasC4Integral = /nguyên hàm|tích phân|diện tích hình phẳng|thể tích.*khối tròn xoay|\\int|∫/i.test(txt);
-        const allowC4 = allowedChaptersSet && allowedChaptersSet.size > 0 ? allowedChaptersSet.has("T12_C4") : (expCh === "T12_C4");
-        if (hasC4Integral && (expCh && expCh !== "T12_C4" || !allowC4)) {
-            return `Vượt phạm vi kiến thức (thuộc Chương 4 HK2 – Nguyên hàm & Tích phân, KHÔNG thuộc ${expCh || "Ma trận đã chọn"})`;
-        }
-        // 4. Chặn tuyệt đối Chương 6 (Xác suất có điều kiện / Bayes) lọt vào đề không có T12_C6
-        const hasC6Prob = /xác suất có điều kiện|xác suất toàn phần|\bbayes\b|P\s*\(\s*[A-Z]\s*\|\s*[A-Z]\s*\)/i.test(txt);
-        const allowC6 = allowedChaptersSet && allowedChaptersSet.size > 0 ? allowedChaptersSet.has("T12_C6") : (expCh === "T12_C6");
-        if (hasC6Prob && (expCh && expCh !== "T12_C6" || !allowC6)) {
-            return `Vượt phạm vi kiến thức (thuộc Chương 6 HK2 – Xác suất có điều kiện / Bayes, KHÔNG thuộc ${expCh || "Ma trận đã chọn"})`;
-        }
-        // 5. Chặn chéo giữa Chương 1, 2, 3
-        if (expCh === "T12_C1" && (/Oxyz|mẫu số liệu ghép nhóm|khoảng tứ phân vị|phương sai/i.test(txt))) {
-            return "Lạc chương: ô Ma trận thuộc Chương 1 (Ứng dụng đạo hàm) nhưng nội dung thuộc Chương 2 hoặc Chương 3";
-        }
-        if (expCh === "T12_C2" && (/đạo hàm|f'\(x\)|bảng biến thiên|tiệm cận|mẫu số liệu ghép nhóm|khoảng tứ phân vị/i.test(txt)) && !/Oxyz|vectơ/i.test(txt)) {
-            return "Lạc chương: ô Ma trận thuộc Chương 2 (Vectơ & Oxyz) nhưng nội dung thuộc Chương 1 hoặc Chương 3";
-        }
-        if (expCh === "T12_C3" && !/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ|trung vị|trung bình)/i.test(txt)) {
-            return "Lạc chương: ô Ma trận thuộc Chương 3 (Mẫu số liệu ghép nhóm) nhưng câu hỏi không thuộc thống kê";
-        }
-    }
-
-    // 6. Hậu kiểm tổng quát cho cả Khối 10, 11, 12 bằng bộ nhận diện chương từ nội dung thật
-    if (typeof inferLessonAndChapterFromContent === "function") {
-        const inferred = inferLessonAndChapterFromContent(qObj, grade);
-        if (inferred && inferred.confident && inferred.chapterId) {
-            const infCh = String(inferred.chapterId).toUpperCase();
-            if (allowedChaptersSet && allowedChaptersSet.size > 0 && !allowedChaptersSet.has(infCh)) {
-                return `Vượt phạm vi Ma trận: nội dung câu hỏi thuộc ${infCh} (chưa nằm trong phạm vi các chương giáo viên chọn)`;
-            }
-            if (expCh && infCh !== expCh) {
-                return `Lạc chương: ô Ma trận yêu cầu ${expCh} nhưng nội dung câu hỏi thuộc ${infCh}`;
-            }
-        }
-    }
-    return "";
 }
 
 // Tầng 1 của Nhóm 2 (5 chuyên gia thẩm định xuất bản): Chấm định lượng 6 tiêu chí (0 tốn API)
@@ -5545,14 +5181,14 @@ function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
                 addReject(idx, `Đáp số Trả lời ngắn '${cleanAns}' dài hơn chuẩn phiếu tô (cần làm tròn gọn <= 4 ký tự)`);
             }
         }
-        // Tiêu chí 2b: KHÓA CỨNG PHẠM VI CHƯƠNG TRÌNH & BÀI HỌC (chặn tuyệt đối vượt chương HK2 / lạc chương)
-        const allowedChSet = otapGetAllowedChaptersSet(aiObj);
+        // Tiêu chí 2b: Khớp 100% Chương & Bài học + chống nhầm câu tính toán dễ dàng thành VD
         const qCh = String(q.chapterId || (q.lessonId && q.lessonId.split("_").slice(0, 2).join("_")) || "").toUpperCase();
         const plainSolAud = String((q && q._rawSource && q._rawSource.solution) || (q && q.solution) || "").replace(/<[^>]+>/g, " ");
-        const scopeErr = otapDetectOutOfScopeReason(q, qCh, allowedChSet, grade);
-        if (scopeErr) {
-            blacklistErrors++;
-            addReject(idx, scopeErr);
+        if (qCh === "T12_C2" && /đạo hàm|f'\(x\)|L'\(α\)|bảng biến thiên|tiệm cận/i.test(plainQ + " " + plainSolAud) && !/Oxyz|vectơ|tọa độ/i.test(plainQ)) {
+            addReject(idx, "Lạc chương: ô Ma trận thuộc Chương 2 (Vectơ & Oxyz) nhưng câu hỏi lại là bài toán đạo hàm/khảo sát");
+        }
+        if (qCh === "T12_C3" && !/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ|trung vị|trung bình)/i.test(plainQ)) {
+            addReject(idx, "Lạc chương: ô Ma trận thuộc Chương 3 (Mẫu số liệu ghép nhóm) nhưng câu hỏi không thuộc thống kê");
         }
         if (qCh === "T12_C1" && /\\frac\{\d+\}\{\\sin|\\frac\{\d+\}\{\\cos|tan\^3/i.test(plainSolAud)) {
             addReject(idx, "Phương pháp giải dùng đạo hàm lượng giác phức tạp không sát bài ứng dụng đạo hàm đại số SGK KNTT Toán 12");
@@ -5580,13 +5216,9 @@ function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
             }
             intraScenes.add(sig.realworldScene);
         }
-        // Kiểm tra rò rỉ mã LaTeX thô / ký tự lỗi trong câu hỏi, phương án hoặc lời giải
-        if (/\\begin\{?array|\\end\{?array|\\x0[0-9a-fA-F]|\\\(|\\\)|\*\(Sửa lại/i.test(wholeStr)) {
-            addReject(idx, "Lỗi định dạng công thức LaTeX thô (\begin{array} / \( \) / ký tự hỏng)");
-        }
         for (let p = 0; p < intraStems.length; p++) {
-            if (otapJaccardSim(sig.stemShingles, intraStems[p]) >= 0.38) {
-                addReject(idx, `Trùng nội dung với Câu ${p + 1} trong cùng đề`);
+            if (otapJaccardSim(sig.stemShingles, intraStems[p]) >= 0.52) {
+                addReject(idx, `Trùng câu chữ với Câu ${p + 1} trong cùng đề`);
                 break;
             }
         }
@@ -5598,9 +5230,9 @@ function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
                 visualCollisions++;
                 addReject(idx, `Trùng hình ảnh (${sig.visualSig}) với đề đã xuất bản trước`);
             }
-            if (sig.realworldScene && ((registry.allUsedScenesSet && registry.allUsedScenesSet.has(sig.realworldScene)) || registry.recentScenes.includes(sig.realworldScene))) {
+            if (sig.realworldScene && registry.recentScenes.includes(sig.realworldScene)) {
                 sceneCollisions++;
-                addReject(idx, `Trùng bối cảnh thực tế (${sig.realworldScene}) đã có trong kho đề của web — phải chọn bối cảnh thực tế mới`);
+                addReject(idx, `Trùng bối cảnh thực tế (${sig.realworldScene}) với 3 đề gần nhất`);
             }
             for (let k = 0; k < registry.stemList.length; k++) {
                 if (otapJaccardSim(sig.stemShingles, registry.stemList[k].shingles) >= 0.45) {
@@ -5650,16 +5282,12 @@ async function runGroup2IndependentAiAudit(questions, aiObj, tier1Report, apiKey
     }
     try {
         const region = getSelectedRegionLevelProfile();
-        const scopeDirectiveG2 = otapBuildScopeLockDirective(aiObj);
         const compactList = questions.map((q, idx) => ({
             index: idx,
-            chapterId: q.chapterId || "",
-            lessonId: q.lessonId || "",
             type: q.type,
             level: q.level || "TF",
             subtopic: otapInferSubtopicTag(q),
-            q: String((q._rawSource && q._rawSource.q) || q.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[HINH_VE]").slice(0, 340),
-            statements: Array.isArray(q.statements) ? q.statements.map(s => String(s.text || "").replace(/<[^>]+>/g, " ").slice(0, 120)) : undefined,
+            q: String((q._rawSource && q._rawSource.q) || q.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[HINH_VE]").slice(0, 320),
             answer: q.answer,
             statements_ans: Array.isArray(q.statements) ? q.statements.map(s => s.correct) : undefined,
             solution_preview: String((q._rawSource && q._rawSource.solution) || q.solution || "").replace(/<[^>]+>/g, " ").slice(0, 220)
@@ -5670,7 +5298,6 @@ Hãy thẩm định khắt khe đề Toán ${aiObj.grade} (${region.label}) do N
 2. KHỚP CHƯƠNG–BÀI & MỨC ĐỘ NHẬN THỨC: Câu hỏi PHẢI khớp 100% đúng Chương & Bài trong Ma trận (không dùng đạo hàm lượng giác cho bài ứng dụng đạo hàm đại số, không lạc chương); câu tính toán theo công thức có sẵn (kể cả tính dài như phương sai/độ lệch chuẩn/tọa độ cơ bản) là [TH], KHÔNG phải [VD]; ý d) câu Đúng/Sai là VD đúng chương/bài.
 3. KIỂM ĐỊNH 5 TẦNG BÀI TOÁN THỰC TẾ: Bối cảnh có thật, số liệu & đơn vị hợp lý, mô hình chặt chẽ, có quy tắc làm tròn rõ ràng (Trả lời ngắn <= 4 ký tự), không quanh quẩn chỉ dạng hộp/rào vườn.
 4. CHỐNG TRÙNG & NGÔN NGỮ: Không trùng ý tưởng/hình vẽ; tiếng Việt chuẩn mực, 1 cách hiểu duy nhất.
-${scopeDirectiveG2}
 DANH SÁCH CÂU HỎI NHÓM 1 NỘP:
 ${JSON.stringify(compactList)}
 CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ (không kèm text ngoài):
@@ -5701,7 +5328,7 @@ CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ (không kèm text ngoài):
 async function repairRejectedQuestionsWithGroup1(questions, rejectedIndices, reasonsByIndex, aiObj, registry, apiKey) {
     if (!apiKey || !Array.isArray(rejectedIndices) || rejectedIndices.length === 0) return { questions, repairedCount: 0 };
     const region = getSelectedRegionLevelProfile();
-    const targetSpecs = rejectedIndices.slice(0, 12).map(idx => {
+    const targetSpecs = rejectedIndices.slice(0, 6).map(idx => {
         const q = questions[idx];
         return {
             index: idx,
@@ -5714,11 +5341,9 @@ async function repairRejectedQuestionsWithGroup1(questions, rejectedIndices, rea
         };
     });
     const bannedVisuals = [...(registry?.visualSet || [])].slice(-20);
-    const bannedScenes = [...new Set([...(registry?.recentScenes || []), ...questions.map(qq => otapExtractQuestionSignature(qq).realworldScene).filter(Boolean)])];
+    const bannedScenes = (registry?.recentScenes || []).slice(-10);
     const freshScenes = (registry?.availableFreshScenes || OTAP_ALL_REALWORLD_SCENES).slice(0, 8);
-    const scopeLockRep = otapBuildScopeLockDirective(aiObj);
     const repairPrompt = `${AI_STRICT_PROMPT_RULES}
-${scopeLockRep}
 === YÊU CẦU NHÓM 1 VIẾT LẠI CÁC CÂU BỊ NHÓM 2 ĐÁNH RỚT (PHẢN BIỆN 2 VÒNG NGHIÊM KHẮC) ===
 ${region.promptRule}
 Khối: Toán ${aiObj.grade}. Hãy viết lại ĐÚNG ${targetSpecs.length} câu sau (giữ đúng "type", "level", "points" và trả về theo ĐÚNG THỨ TỰ trong mảng JSON).
@@ -6204,7 +5829,6 @@ ${extraNote ? `- Ghi chú riêng của giáo viên: ${extraNote}` : ""}
 --- MA TRẬN SỐ CÂU CẦN SINH ---
 ${matrixLines}
 ${quotaLockBlock}
-${otapBuildScopeLockDirective(aiObj)}
 ${modelLockSection}
 ${yccdSection}`;
 }
@@ -6266,7 +5890,7 @@ btn.innerText = savedKey ? "✓ Đã lưu Key" : "💾 Lưu Key";
 }
 function repairLatexInJsonString(str) {
 return str.replace(
-/\\(\\|"|\/|u[0-9a-fA-F]{4}|n(?!eq\b|e\b|otin\b|abla\b|u\b)|r(?!ight|ho\b|angle\b|m\b)|t(?!ext\b|an\b|imes\b|heta\b|frac\b|o\b|riangle\b|au\b)|f(?!rac\b|orall\b)|b(?!eta\b|inom\b|ar\b|egin\b|ot\b|ig\b|matrix\b|oldsymbol\b))|\\(.)/g,
+/\\(\\|"|\/|u[0-9a-fA-F]{4}|n(?!eq\b|e\b|otin\b)|r(?!ight|ho\b|angle\b)|t(?!ext\b|an\b|imes\b|heta\b|frac\b|o\b|riangle\b)|f(?!rac\b|orall\b)|b(?!eta\b|inom\b|ar\b|egin\b|ot\b))|\\(.)/g,
 function(_, validEsc, badEsc) {
 if (validEsc !== undefined) return "\\" + validEsc;
 return "\\\\" + badEsc;
@@ -6474,32 +6098,12 @@ Cấu trúc phần tử:
         }
         return { targetMcq, targetTf, targetShort, targetEssay };
     }
-    function buildKnttCompliantBackupQuestion(qType, grade, chapterId, lessonId, indexNum, requiredLevel, avoidContext) {
+    function buildKnttCompliantBackupQuestion(qType, grade, chapterId, lessonId, indexNum, requiredLevel) {
         const reqLvl = String(requiredLevel || "").toUpperCase();
-        const g = String(grade || "12");
-        const ch = String(chapterId || (lessonId ? String(lessonId).split("_").slice(0, 2).join("_") : "") || `T${g}_C1`);
-        const ls = lessonId || `${ch}_B1`;
-        const id = `AI_FILL_${g}_${qType}_${Date.now()}_${indexNum}_${Math.floor(Math.random()*90+10)}`;
-        const usedScenes = new Set(avoidContext && avoidContext.usedScenes ? [...avoidContext.usedScenes] : []);
-        const usedStems = Array.isArray(avoidContext && avoidContext.usedStems) ? avoidContext.usedStems : [];
-        const pickBestCandidate = (bankArr) => {
-            const chMatched = bankArr.filter(it => !it.chapterId || it.chapterId === ch);
-            const primary = chMatched.length > 0 ? chMatched : bankArr;
-            const scored = primary.map((it, i) => {
-                const sc = otapInferRealworldSceneFromText(it.q) || it.scene || "";
-                const sh = otapNormalizeTokensForJaccard(it.q);
-                const dupStem = usedStems.some(us => otapJaccardSim(sh, us) >= 0.40);
-                const dupScene = sc && usedScenes.has(sc);
-                const penalty = (dupStem ? 100 : 0) + (dupScene ? 40 : 0) + (it.lessonId === ls ? -5 : 0);
-                return { it, penalty, order: (i + Math.max(0, (indexNum || 1) - 1)) % primary.length };
-            }).sort((a, b) => a.penalty - b.penalty || a.order - b.order);
-            const chosen = scored[0].it;
-            const chosenSc = otapInferRealworldSceneFromText(chosen.q) || chosen.scene || "";
-            if (avoidContext && avoidContext.usedScenes && chosenSc) avoidContext.usedScenes.add(chosenSc);
-            if (avoidContext && Array.isArray(avoidContext.usedStems)) avoidContext.usedStems.push(otapNormalizeTokensForJaccard(chosen.q));
-            return chosen;
-        };
-
+        const g = grade || "12";
+        const ch = chapterId || "T12_C1";
+        const ls = lessonId || "T12_C1_B1";
+        const id = `AI_FILL_${g}_${qType}_${Date.now()}_${indexNum}`;
         if (qType === "tf") {
             const tfBank = [
                 {
@@ -6511,7 +6115,7 @@ Cấu trúc phần tử:
                         { text: "Giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$ bằng $-2$.", correct: false },
                         { text: "Đồ thị hàm số nhận điểm $I(0; 2)$ làm tâm đối xứng.", correct: true }
                     ],
-                    solution: "a) Đạo hàm $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = -1$ hoặc $x = 1$. Hàm số đồng biến trên $(-\\infty; -1)$ và $(1; +\\infty)$ (Đúng).\nb) Cực đại tại $x = -1$ với $y(-1) = 4$ (Đúng).\nc) Trên $[0; 2]$, $y(0) = 2, y(1) = 0, y(2) = 4$ nên giá trị nhỏ nhất bằng $0 \\neq -2$ (Sai).\nd) Điểm uốn $I(0; 2)$ là tâm đối xứng của đồ thị hàm bậc ba (Đúng)."
+                    solution: "Đạo hàm $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Trên $[0; 2]$, $\\min_{[0; 2]} y = y(1) = 0$."
                 },
                 {
                     chapterId: "T12_C1", lessonId: "T12_C1_B4",
@@ -6522,10 +6126,10 @@ Cấu trúc phần tử:
                         { text: "Hàm số đồng biến trên từng khoảng xác định.", correct: false },
                         { text: "Tâm đối xứng của đồ thị hàm số là điểm $I(1; 2)$.", correct: true }
                     ],
-                    solution: "a) Nghiệm mẫu $x - 1 = 0 \\Leftrightarrow x = 1$ là tiệm cận đứng (Đúng).\nb) Tỉ số hệ số bậc cao nhất $\\frac{2}{1} = 2$ nên tiệm cận ngang $y = 2$ (Đúng).\nc) Ta có $y' = \\frac{-1}{(x - 1)^2} < 0$ với mọi $x \\neq 1$ nên hàm số nghịch biến trên từng khoảng xác định (Sai).\nd) Giao điểm hai đường tiệm cận $I(1; 2)$ là tâm đối xứng (Đúng)."
+                    solution: "Ta có $y' = \\frac{-1}{(x - 1)^2} < 0$ với mọi $x \\neq 1$ nên hàm số nghịch biến trên từng khoảng xác định."
                 },
                 {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B8",
+                    chapterId: "T12_C2", lessonId: "T12_C2_B7",
                     q: "Trong không gian $Oxyz$, cho hai vectơ $\\overrightarrow{a} = (1; -2; 2)$ và $\\overrightarrow{b} = (2; 1; -2)$. Xét tính đúng sai:",
                     statements: [
                         { text: "Độ dài vectơ $\\overrightarrow{a}$ bằng $3$.", correct: true },
@@ -6533,18 +6137,7 @@ Cấu trúc phần tử:
                         { text: "Tọa độ vectơ $\\overrightarrow{a} + \\overrightarrow{b}$ là $(3; -1; 0)$.", correct: true },
                         { text: "Hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ vuông góc với nhau.", correct: false }
                     ],
-                    solution: "a) $|\\overrightarrow{a}| = \\sqrt{1^2 + (-2)^2 + 2^2} = 3$ (Đúng).\nb) $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 1\\cdot 2 + (-2)\\cdot 1 + 2\\cdot(-2) = -4$ (Đúng).\nc) $\\overrightarrow{a} + \\overrightarrow{b} = (1+2; -2+1; 2-2) = (3; -1; 0)$ (Đúng).\nd) Vì $\\overrightarrow{a}\\cdot\\overrightarrow{b} = -4 \\neq 0$ nên hai vectơ không vuông góc (Sai)."
-                },
-                {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B8",
-                    q: "Trong không gian với hệ trục tọa độ $Oxyz$, cho ba điểm $A(1; 2; -1)$, $B(3; 0; 1)$ và $C(2; 4; 0)$. Xét tính đúng sai của các khẳng định sau:",
-                    statements: [
-                        { text: "Tọa độ trung điểm $M$ của đoạn thẳng $AB$ là $M(2; 1; 0)$.", correct: true },
-                        { text: "Tọa độ vectơ $\\overrightarrow{AB}$ là $(2; -2; 2)$ và độ dài $AB = 2\\sqrt{3}$.", correct: true },
-                        { text: "Tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ bằng $2$.", correct: false },
-                        { text: "Điểm $D(0; 6; -2)$ là đỉnh thứ tư để tứ giác $ABCD$ là hình bình hành.", correct: true }
-                    ],
-                    solution: "a) Trung điểm $M\\left(\\frac{1+3}{2}; \\frac{2+0}{2}; \\frac{-1+1}{2}\\right) = (2; 1; 0)$ (Đúng).\nb) Ta có $\\overrightarrow{AB} = (2; -2; 2)$ và $AB = \\sqrt{2^2 + (-2)^2 + 2^2} = 2\\sqrt{3}$ (Đúng).\nc) Ta có $\\overrightarrow{AC} = (1; 2; 1)$, suy ra $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 2\\cdot 1 + (-2)\\cdot 2 + 2\\cdot 1 = 0 \\neq 2$ (Sai).\nd) Tứ giác $ABCD$ là hình bình hành khi $\\overrightarrow{AD} = \\overrightarrow{BC} = (-1; 4; -1)$, suy ra $D = A + \\overrightarrow{BC} = (0; 6; -2)$ (Đúng)."
+                    solution: "$|\\overrightarrow{a}| = \\sqrt{1 + 4 + 4} = 3$; $\\overrightarrow{a}\\cdot\\overrightarrow{b} = 2 - 2 - 4 = -4 \\neq 0$."
                 },
                 {
                     chapterId: "T12_C3", lessonId: "T12_C3_B9",
@@ -6555,71 +6148,53 @@ Cấu trúc phần tử:
                         { text: "Nhóm chứa tứ phân vị thứ nhất $Q_1$ là $[10; 20)$.", correct: true },
                         { text: "Phương sai của mẫu số liệu ghép nhóm luôn nhỏ hơn $0$.", correct: false }
                     ],
-                    solution: "a) Cỡ mẫu $n = 5 + 15 + 20 + 10 = 50$ (Đúng).\nb) Khoảng biến thiên $R = 40 - 0 = 40$ phút (Đúng).\nc) Vị trí $Q_1$ là $\\frac{50}{4} = 12,5$, thuộc nhóm $[10; 20)$ vì $5 < 12,5 \\le 20$ (Đúng).\nd) Phương sai $s^2 \\ge 0$ luôn không âm (Sai)."
+                    solution: "Cỡ mẫu $n = 5 + 15 + 20 + 10 = 50$; khoảng biến thiên $R = 40 - 0 = 40$; vị trí $Q_1$ là $\\frac{50}{4} = 12,5$ thuộc nhóm $[10; 20)$."
                 }
             ];
-            const picked = pickBestCandidate(tfBank);
+            const picked = tfBank[(indexNum - 1) % tfBank.length];
             return applyMathTypeConversionToQuestion({
                 id, grade: g, chapterId: picked.chapterId, lessonId: picked.lessonId,
                 type: "tf", level: "", points: 1.0,
-                q: picked.q, statements: picked.statements.map(s => ({ ...s })), solution: picked.solution
+                q: picked.q, statements: picked.statements, solution: picked.solution
             });
         }
         if (qType === "short") {
             const shortRealWorldBank = [
                 {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B5", scene: "cylindrical_can",
-                    q: "Một xưởng sản xuất muốn chế tạo một hộp hình trụ kín hai đáy có thể tích bằng $16\\pi\\text{ dm}^3$ sao cho diện tích vật liệu dùng ít nhất. Khi đó bán kính đáy $r$ (dm) của hộp trụ bằng bao nhiêu?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"cylindrical_can\",\"volume\":\"V = 16π dm³\"}]",
-                    answer: "2",
-                    solution: "Chiều cao hộp trụ là $h = \\frac{V}{\\pi r^2} = \\frac{16}{r^2}$.\nDiện tích toàn phần là $S(r) = 2\\pi r^2 + 2\\pi r h = 2\\pi\\left(r^2 + \\frac{16}{r}\\right)$ với $r > 0$.\nTa có $S'(r) = 2\\pi\\left(2r - \\frac{16}{r^2}\\right) = 0 \\Leftrightarrow r^3 = 8 \\Leftrightarrow r = 2$.\nVậy bán kính đáy tối ưu là $r = 2\\text{ dm}$."
-                },
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B5", scene: "poster_margin",
-                    q: "Một tờ áp phích hình chữ nhật có diện tích phần in chữ là $200\\text{ cm}^2$. Biết lề trên và lề dưới đều rộng $2\\text{ cm}$, lề trái và lề phải đều rộng $1\\text{ cm}$. Diện tích nhỏ nhất của cả tờ áp phích bằng bao nhiêu $\\text{cm}^2$?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"poster_margin\"}]",
-                    answer: "288",
-                    solution: "Gọi chiều rộng phần in là $x$ ($x > 0$), suy ra chiều cao phần in là $\\frac{200}{x}$.\nKích thước cả tờ áp phích là $(x + 2)$ và $\\left(\\frac{200}{x} + 4\\right)$.\nDiện tích tờ áp phích là $S(x) = (x + 2)\\left(\\frac{200}{x} + 4\\right) = 208 + 4x + \\frac{400}{x}$.\nTa có $S'(x) = 4 - \\frac{400}{x^2} = 0 \\Leftrightarrow x = 10$.\nKhi đó $S_{\\min} = S(10) = 208 + 40 + 40 = 288\\text{ cm}^2$."
-                },
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B5", scene: "gutter_trapezoid",
-                    q: "Từ một tấm tôn rộng $30\\text{ cm}$, người thợ gập hai mép hai bên mỗi bên $10\\text{ cm}$ tạo thành máng dẫn nước có mặt cắt hình thang cân với đáy nhỏ $10\\text{ cm}$ và hai cạnh bên đều bằng $10\\text{ cm}$. Diện tích mặt cắt ngang lớn nhất của máng đạt được bằng bao nhiêu $\\text{cm}^2$ (làm tròn đến hàng đơn vị)?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"gutter_trapezoid\",\"sideLabel\":\"Đáy nhỏ 10 cm, cạnh bên 10 cm\"}]",
-                    answer: "130",
-                    solution: "Gọi $\\alpha$ là góc nghiêng của thành máng so với phương thẳng đứng ($0 < \\alpha < \\frac{\\pi}{2}$).\nĐáy lớn của hình thang là $10 + 20\\sin\\alpha$ và chiều cao là $10\\cos\\alpha$.\nDiện tích mặt cắt $S(\\alpha) = 100(1 + \\sin\\alpha)\\cos\\alpha$.\nĐạo hàm $S'(\\alpha) = 100(\\cos^2\\alpha - \\sin\\alpha - \\sin^2\\alpha) = 100(1 - \\sin\\alpha - 2\\sin^2\\alpha) = 0 \\Leftrightarrow \\sin\\alpha = \\frac{1}{2} \\Leftrightarrow \\alpha = 30^\\circ$.\nVậy $S_{\\max} = 100\\cdot\\frac{3}{2}\\cdot\\frac{\\sqrt{3}}{2} = 75\\sqrt{3} \\approx 130\\text{ cm}^2$."
-                },
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B5", scene: "textile_factory",
+                    chapterId: "T12_C1", lessonId: "T12_C1_B2",
                     q: "Một hộ làm nghề dệt vải lụa tơ tằm sản xuất mỗi ngày được $x$ mét vải lụa ($1 \\le x \\le 18$). Tổng chi phí sản xuất $x$ mét vải lụa (tính bằng nghìn đồng) cho bởi hàm chi phí $C(x) = x^3 - 3x^2 - 20x + 500$. Biết giá bán mỗi mét vải là $220$ nghìn đồng. Lợi nhuận tối đa mỗi ngày của hộ sản xuất đạt được bằng bao nhiêu nghìn đồng?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"textile_factory\"}]",
                     answer: "1900",
-                    solution: "Lợi nhuận mỗi ngày là $L(x) = 220x - C(x) = -x^3 + 3x^2 + 240x - 500$.\nĐạo hàm $L'(x) = -3x^2 + 6x + 240 = 0 \\Leftrightarrow x = 10 \\in [1; 18]$.\nVậy lợi nhuận tối đa là $L(10) = 1900$ nghìn đồng."
+                    solution: "Lợi nhuận $L(x) = 220x - C(x) = -x^3 + 3x^2 + 240x - 500$. Đạo hàm $L'(x) = -3x^2 + 6x + 240 = 0 \\Leftrightarrow x = 10 \\in [1; 18]$. Lợi nhuận tối đa là $L(10) = 1900$ nghìn đồng."
                 },
                 {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B8", scene: "cable_bridge_3d",
-                    q: "Trong không gian $Oxyz$ (đơn vị mét), đỉnh một trụ phát sóng 5G đặt tại $S(0; 0; 12)$ được neo bằng dây cáp tới mốc cố định $A(3; 4; 0)$ trên mặt đất. Độ dài sợi dây cáp $SA$ bằng bao nhiêu mét?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"cable_bridge_3d\"}]",
-                    answer: "13",
-                    solution: "Ta có $\\overrightarrow{SA} = (3; 4; -12)$.\nĐộ dài sợi dây cáp là $SA = \\sqrt{3^2 + 4^2 + (-12)^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13\\text{ m}$."
+                    chapterId: "T12_C1", lessonId: "T12_C1_B5",
+                    q: "Người ta muốn xây một bể chứa nước dạng hình hộp chữ nhật không nắp có thể tích bằng $32\\text{ m}^3$, đáy bể là hình vuông cạnh $x$ (m) như hình minh họa. Chi phí thuê nhân công xây dựng bể là $500$ nghìn đồng/$\\text{m}^2$ (tính theo diện tích các mặt xung quanh và mặt đáy). Chi phí thuê nhân công thấp nhất để xây bể là bao nhiêu triệu đồng?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\"}]",
+                    answer: "24",
+                    solution: "Chiều cao bể $h = \\frac{32}{x^2}$. Diện tích cần xây $S(x) = x^2 + 4xh = x^2 + \\frac{128}{x}$. Ta có $S'(x) = 2x - \\frac{128}{x^2} = 0 \\Leftrightarrow x = 4\\text{ m}$, khi đó $S_{\\min} = 48\\text{ m}^2$. Chi phí thấp nhất là $48 \\cdot 0,5 = 24$ triệu đồng."
                 },
                 {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B7", scene: "drone_xyz",
+                    chapterId: "T12_C2", lessonId: "T12_C2_B7",
                     q: "Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), một máy bay không người lái (drone) xuất phát từ điểm $A(10; 20; 15)$ bay thẳng đều đến vị trí giao hàng $B(40; 60; 15)$ trong thời gian $10$ giây như hình minh họa. Tốc độ bay của drone bằng bao nhiêu m/s?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\"}]",
                     answer: "5",
-                    solution: "Quãng đường bay là $AB = \\sqrt{(40 - 10)^2 + (60 - 20)^2 + (15 - 15)^2} = \\sqrt{900 + 1600} = 50\\text{ m}$.\nTốc độ bay của drone là $v = \\frac{50}{10} = 5\\text{ m/s}$."
+                    solution: "Quãng đường bay $AB = \\sqrt{(40 - 10)^2 + (60 - 20)^2 + (15 - 15)^2} = \\sqrt{900 + 1600} = 50\\text{ m}$. Tốc độ $v = \\frac{50}{10} = 5\\text{ m/s}$.[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\"}]"
                 },
                 {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B8", scene: "tarp_triangle",
+                    chapterId: "T12_C2", lessonId: "T12_C2_B8",
                     q: "Trong không gian $Oxyz$, một tấm bạt hình tam giác được căng cố định tại ba điểm $A(1; 2; 3)$, $B(3; 0; 1)$ và $C(2; 4; 2)$ như hình minh họa. Trọng tâm $G(a; b; c)$ của tấm bạt có tổng hoành độ, tung độ và cao độ $a + b + c$ bằng bao nhiêu?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"tarp_triangle\"}]",
                     answer: "6",
-                    solution: "Tọa độ trọng tâm là $G\\left(\\frac{1+3+2}{3}; \\frac{2+0+4}{3}; \\frac{3+1+2}{3}\\right) = (2; 2; 2)$.\nVậy $a + b + c = 2 + 2 + 2 = 6$."
+                    solution: "Tọa độ trọng tâm $G\\left(\\frac{1+3+2}{3}; \\frac{2+0+4}{3}; \\frac{3+1+2}{3}\\right) = (2; 2; 2)$. Vậy $a + b + c = 2 + 2 + 2 = 6$.[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"tarp_triangle\"}]"
                 },
                 {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B6", scene: "chandelier_force",
+                    chapterId: "T12_C2", lessonId: "T12_C2_B6",
                     q: "Một chiếc đèn chùm treo có khối lượng $m = 5\\text{ kg}$ được thiết kế với bốn đoạn dây xích $SA, SB, SC, SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều có các cạnh bên hợp với phương thẳng đứng một góc $30^\\circ$. Lấy $g = 10\\text{ m/s}^2$. Độ lớn lực căng của mỗi sợi dây xích bằng bao nhiêu Niutơn (làm tròn kết quả đến hàng phần chục)?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"chandelier_force\"}]",
                     answer: "14,4",
-                    solution: "Trọng lực tác dụng lên đèn chùm là $P = mg = 50\\text{ N}$.\nĐiều kiện cân bằng theo phương thẳng đứng: $4T\\cos 30^\\circ = 50$.\nSuy ra $T = \\frac{50}{2\\sqrt{3}} \\approx 14,4\\text{ N}$."
+                    solution: "Trọng lực $P = mg = 50\\text{ N}$. Cân bằng theo phương thẳng đứng: $4T\\cos 30^\\circ = 50 \\Rightarrow T = \\frac{50}{2\\sqrt{3}} \\approx 14,4\\text{ N}$."
                 },
                 {
-                    chapterId: "T12_C3", lessonId: "T12_C3_B9", scene: "",
+                    chapterId: "T12_C3", lessonId: "T12_C3_B9",
                     q: "Thống kê điểm kiểm tra môn Toán của $40$ học sinh lớp $12A1$ được cho trong bảng phân bố tần số ghép nhóm sau:[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhóm điểm\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[5; 6)\",\"[6; 7)\",\"[7; 8)\",\"[8; 9)\",\"[9; 10]\"],\"freqs\":[\"4\",\"8\",\"14\",\"10\",\"4\"]}]Tính khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm).",
                     answer: "1,65",
-                    solution: "Cỡ mẫu $n = 40$.\nTứ phân vị thứ nhất $Q_1 = 6 + \\frac{10 - 4}{8}\\cdot 1 = 6,75$.\nTứ phân vị thứ ba $Q_3 = 8 + \\frac{30 - 26}{10}\\cdot 1 = 8,4$.\nKhoảng tứ phân vị là $\\Delta_Q = 8,4 - 6,75 = 1,65$."
+                    solution: "Cỡ mẫu $n = 40$. $Q_1 = 6 + \\frac{10 - 4}{8}\\cdot 1 = 6,75$; $Q_3 = 8 + \\frac{30 - 26}{10}\\cdot 1 = 8,4$. Khoảng tứ phân vị $\\Delta_Q = 8,4 - 6,75 = 1,65$."
                 }
             ];
             const shortNbBank = [
@@ -6627,19 +6202,19 @@ Cấu trúc phần tử:
                     chapterId: "T12_C1", lessonId: "T12_C1_B3", level: "NB",
                     q: "Đồ thị hàm số $y = \\frac{3x - 2}{x - 1}$ có đường tiệm cận ngang là đường thẳng $y = a$. Giá trị của $a$ bằng bao nhiêu?",
                     answer: "3",
-                    solution: "Tiệm cận ngang của đồ thị hàm số $y = \\frac{3x - 2}{x - 1}$ là $y = 3$.\nVậy $a = 3$."
+                    solution: "Tiệm cận ngang của đồ thị hàm số $y = \\frac{3x - 2}{x - 1}$ là $y = 3$, suy ra $a = 3$."
                 },
                 {
                     chapterId: "T12_C2", lessonId: "T12_C2_B7", level: "NB",
                     q: "Trong không gian $Oxyz$, cho vectơ $\\overrightarrow{u} = 2\\overrightarrow{i} - 3\\overrightarrow{j} + 5\\overrightarrow{k}$ có tọa độ $(a; b; c)$. Tổng $a + b + c$ bằng bao nhiêu?",
                     answer: "4",
-                    solution: "Ta có $\\overrightarrow{u} = (2; -3; 5)$.\nSuy ra $a + b + c = 2 - 3 + 5 = 4$."
+                    solution: "Ta có $\\overrightarrow{u} = (2; -3; 5)$ nên $a + b + c = 2 - 3 + 5 = 4$."
                 },
                 {
                     chapterId: "T12_C3", lessonId: "T12_C3_B9", level: "NB",
                     q: "Cho mẫu số liệu ghép nhóm có nhóm đầu tiên là $[10; 20)$ và nhóm cuối cùng là $[50; 60]$ (tần số đều dương). Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm trên bằng bao nhiêu?",
                     answer: "50",
-                    solution: "Khoảng biến thiên của mẫu số liệu là $R = 60 - 10 = 50$."
+                    solution: "Khoảng biến thiên là $R = 60 - 10 = 50$."
                 }
             ];
             const shortThBank = [
@@ -6647,26 +6222,26 @@ Cấu trúc phần tử:
                     chapterId: "T12_C1", lessonId: "T12_C1_B2", level: "TH",
                     q: "Tìm giá trị lớn nhất của hàm số $y = -x^2 + 6x - 4$ trên đoạn $[0; 4]$.",
                     answer: "5",
-                    solution: "Đạo hàm $y' = -2x + 6 = 0 \\Leftrightarrow x = 3 \\in [0; 4]$.\nTính $y(0) = -4$, $y(3) = 5$, $y(4) = 4$.\nVậy giá trị lớn nhất của hàm số trên $[0; 4]$ bằng $5$."
+                    solution: "Đạo hàm $y' = -2x + 6 = 0 \\Leftrightarrow x = 3 \\in [0; 4]$. So sánh $y(0) = -4, y(3) = 5, y(4) = 4$ suy ra GTLN bằng $5$."
                 },
                 {
                     chapterId: "T12_C2", lessonId: "T12_C2_B8", level: "TH",
                     q: "Trong không gian $Oxyz$, cho hai điểm $A(1; 2; 3)$ và $B(3; 0; 1)$. Độ dài đoạn thẳng $AB$ bằng $\\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?",
                     answer: "12",
-                    solution: "Ta có $\\overrightarrow{AB} = (2; -2; -2)$.\nĐộ dài $AB = \\sqrt{2^2 + (-2)^2 + (-2)^2} = \\sqrt{12}$.\nVậy $a = 12$."
+                    solution: "$\\overrightarrow{AB} = (2; -2; -2) \\Rightarrow AB = \\sqrt{2^2 + (-2)^2 + (-2)^2} = \\sqrt{12}$. Vậy $a = 12$."
                 },
                 {
-                    chapterId: "T12_C3", lessonId: "T12_C3_B10", level: "TH",
-                    q: "Cho mẫu số liệu ghép nhóm có phương sai $s^2 = 6,25$. Độ lệch chuẩn $s$ của mẫu số liệu ghép nhóm đó bằng bao nhiêu?",
-                    answer: "2,5",
-                    solution: "Độ lệch chuẩn của mẫu số liệu là $s = \\sqrt{s^2} = \\sqrt{6,25} = 2,5$."
+                    chapterId: "T12_C1", lessonId: "T12_C1_B1", level: "TH",
+                    q: "Tìm giá trị cực đại của hàm số $y = x^3 - 3x + 5$.",
+                    answer: "7",
+                    solution: "Đạo hàm $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Hàm số đạt cực đại tại $x = -1$ với $y_{\\text{CĐ}} = y(-1) = 7$."
                 }
             ];
             let pool = shortRealWorldBank;
             let finalLvl = "VD";
             if (reqLvl === "NB") { pool = shortNbBank; finalLvl = "NB"; }
             else if (reqLvl === "TH") { pool = shortThBank; finalLvl = "TH"; }
-            const picked = pickBestCandidate(pool);
+            const picked = pool[(indexNum - 1) % pool.length];
             return applyMathTypeConversionToQuestion({
                 id, grade: g, chapterId: picked.chapterId, lessonId: picked.lessonId,
                 type: "short", level: picked.level || finalLvl, points: 0.5,
@@ -6675,69 +6250,62 @@ Cấu trúc phần tử:
         }
         const mcqTemplates = [
             {
-                chapterId: "T12_C1", lessonId: "T12_C1_B4", level: "NB",
+                level: "NB",
                 q: "Đồ thị của hàm số nào dưới đây có dạng như đường cong trong hình vẽ bên?[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1,\"points\":[{\"x\":-1,\"y\":3},{\"x\":1,\"y\":-1},{\"x\":0,\"y\":1}]}]",
                 options: ["$y = x^3 - 3x + 1$", "$y = -x^3 + 3x + 1$", "$y = \\frac{x + 1}{x - 1}$", "$y = x^3 + 3x + 1$"],
                 answer: 0,
-                solution: "Đồ thị có hai điểm cực trị $(-1; 3)$ và $(1; -1)$, đi qua $(0; 1)$ và nhánh phải đi lên.\nVậy hàm số cần tìm là $y = x^3 - 3x + 1$."
+                solution: "Đồ thị có hai điểm cực trị $(-1; 3)$ và $(1; -1)$, đi qua $(0; 1)$ và nhánh phải đi lên nên là hàm số $y = x^3 - 3x + 1$."
             },
             {
-                chapterId: "T12_C1", lessonId: "T12_C1_B3", level: "NB",
-                q: "Cho hàm số $y = \\frac{2x - 1}{x + 1}$ có đồ thị như hình vẽ bên. Đường tiệm cận đứng của đồ thị hàm số là:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":2,\"k\":-3}]",
-                options: ["$x = -1$", "$y = 2$", "$x = 1$", "$y = -1$"],
+                level: "NB",
+                q: "Cho hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ có đồ thị như hình vẽ bên. Tọa độ điểm cực tiểu của đồ thị hàm số đã cho là:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_neg\",\"a\":-1,\"b\":0,\"c\":3,\"d\":1,\"points\":[{\"x\":-1,\"y\":-1},{\"x\":1,\"y\":3},{\"x\":0,\"y\":1}]}]",
+                options: ["$(-1; -1)$", "$(1; 3)$", "$(0; 1)$", "$(-1; 3)$"],
                 answer: 0,
-                solution: "Nghiệm của mẫu thức $x + 1 = 0 \\Leftrightarrow x = -1$.\nVậy đường tiệm cận đứng của đồ thị là $x = -1$."
+                solution: "Quan sát đồ thị hàm số, điểm cực tiểu của đồ thị có hoành độ $x = -1$ và tung độ $y = -1$, tức điểm $(-1; -1)$."
             },
             {
-                chapterId: "T12_C1", lessonId: "T12_C1_B4", level: "TH",
+                level: "TH",
                 q: "Đồ thị hàm số $y = \\frac{2x + 1}{x - 1}$ có tâm đối xứng là điểm:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":1,\"ha\":2,\"k\":3}]",
                 options: ["$(1; 2)$", "$(-1; 2)$", "$(2; 1)$", "$(1; -2)$"],
                 answer: 0,
-                solution: "Đồ thị có tiệm cận đứng $x = 1$ và tiệm cận ngang $y = 2$.\nVậy tâm đối xứng là giao điểm $I(1; 2)$."
+                solution: "Đồ thị hàm số có tiệm cận đứng $x = 1$ và tiệm cận ngang $y = 2$ nên tâm đối xứng là giao điểm $I(1; 2)$."
             },
             {
-                chapterId: "T12_C2", lessonId: "T12_C2_B7", level: "NB",
-                q: "Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(3; -2; 5)$ lên mặt phẳng $(Oxy)$ có tọa độ là:",
-                options: ["$(3; -2; 0)$", "$(0; 0; 5)$", "$(3; 0; 5)$", "$(0; -2; 5)$"],
+                level: "NB",
+                q: "Cho hàm số $y = \\frac{2x - 1}{x + 1}$ có đồ thị như hình vẽ bên. Đường tiệm cận đứng của đồ thị hàm số là:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":2,\"k\":-3}]",
+                options: ["$x = -1$", "$y = 2$", "$x = 1$", "$y = -1$"],
                 answer: 0,
-                solution: "Hình chiếu vuông góc của $M(x; y; z)$ lên $(Oxy)$ có cao độ bằng $0$.\nVậy tọa độ hình chiếu là $(3; -2; 0)$."
+                solution: "Quan sát đồ thị và mẫu thức $x + 1 = 0 \\Leftrightarrow x = -1$, đường tiệm cận đứng là $x = -1$."
             },
             {
-                chapterId: "T12_C2", lessonId: "T12_C2_B8", level: "TH",
-                q: "Trong không gian $Oxyz$, cho hai vectơ $\\overrightarrow{u} = (2; -1; 3)$ và $\\overrightarrow{v} = (1; 4; -2)$. Tích vô hướng $\\overrightarrow{u} \\cdot \\overrightarrow{v}$ bằng:",
-                options: ["$-8$", "$4$", "$-4$", "$8$"],
-                answer: 0,
-                solution: "Ta có $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 2\\cdot 1 + (-1)\\cdot 4 + 3\\cdot(-2) = 2 - 4 - 6 = -8$."
-            },
-            {
-                chapterId: "T12_C3", lessonId: "T12_C3_B9", level: "TH",
+                level: "TH",
                 q: "Cho mẫu số liệu ghép nhóm về chiều cao của học sinh (đơn vị: cm) có tứ phân vị thứ nhất $Q_1 = 155$ và tứ phân vị thứ ba $Q_3 = 170$. Khoảng tứ phân vị của mẫu số liệu ghép nhóm đó là:",
                 options: ["$15$", "$25$", "$325$", "$8,5$"],
                 answer: 0,
-                solution: "Khoảng tứ phân vị là $\\Delta_Q = Q_3 - Q_1 = 170 - 155 = 15$."
+                solution: "Khoảng tứ phân vị của mẫu số liệu ghép nhóm là $\\Delta_Q = Q_3 - Q_1 = 170 - 155 = 15$."
             },
             {
-                chapterId: "T12_C3", lessonId: "T12_C3_B9", level: "NB",
+                level: "NB",
                 q: "Cho mẫu số liệu ghép nhóm về thời gian tự học (phút) của học sinh lớp $12$ như bảng sau:[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[30; 45)\",\"[45; 60)\",\"[60; 75)\",\"[75; 90)\"],\"freqs\":[\"6\",\"14\",\"12\",\"8\"]}]Khoảng biến thiên của mẫu số liệu ghép nhóm trên bằng:",
                 options: ["$60$", "$15$", "$30$", "$90$"],
                 answer: 0,
-                solution: "Khoảng biến thiên của mẫu số liệu là $R = 90 - 30 = 60$."
+                solution: "Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 90 - 30 = 60$."
             }
         ];
         const mcqVdTemplates = [
             {
-                chapterId: "T12_C1", lessonId: "T12_C1_B1", level: "VD",
+                level: "VD",
                 q: "Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y = \\frac{1}{3}x^3 - mx^2 + (m + 2)x + 1$ đồng biến trên $\\mathbb{R}$?",
                 options: ["$4$", "$3$", "$5$", "$2$"],
                 answer: 0,
-                solution: "Ta có $y' = x^2 - 2mx + m + 2 \\ge 0$ với mọi $x \\in \\mathbb{R}$.\nĐiều kiện là $\\Delta' = m^2 - m - 2 \\le 0 \\Leftrightarrow -1 \\le m \\le 2$.\nVậy có $4$ giá trị nguyên $m \\in \\{-1; 0; 1; 2\\}$."
+                solution: "Ta có $y' = x^2 - 2mx + m + 2 \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = m^2 - m - 2 \\le 0 \\Leftrightarrow -1 \\le m \\le 2$. Có $4$ giá trị nguyên $m \\in \\{-1; 0; 1; 2\\}$."
             },
             {
-                chapterId: "T12_C2", lessonId: "T12_C2_B8", level: "VD",
-                q: "Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1; 0; 2)$, $B(3; 2; 0)$ và $C(2; -1; 4)$. Tọa độ điểm $D$ để tứ giác $ABCD$ là hình bình hành là:",
-                options: ["$(0; -3; 6)$", "$(4; 1; 2)$", "$(0; 3; 6)$", "$(2; -3; 2)$"],
+                level: "VD",
+                q: "Người ta dùng $40\\text{ m}$ lưới thép để rào ba cạnh của một mảnh vườn hình chữ nhật sát một bức tường thẳng có sẵn (bức tường làm cạnh thứ tư). Diện tích lớn nhất của mảnh vườn rào được là:[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\"}]",
+                options: ["$200\\text{ m}^2$", "$100\\text{ m}^2$", "$400\\text{ m}^2$", "$150\\text{ m}^2$"],
                 answer: 0,
-                solution: "Tứ giác $ABCD$ là hình bình hành khi $\\overrightarrow{AD} = \\overrightarrow{BC}$.\nTa có $\\overrightarrow{BC} = (-1; -3; 4)$.\nSuy ra $D = A + \\overrightarrow{BC} = (0; -3; 6)$."
+                solution: "Gọi chiều rộng là $x$ ($0 < x < 20$), chiều dài song song tường là $40 - 2x$. Diện tích $S(x) = x(40 - 2x) = -2x^2 + 40x$. Đạo hàm $S'(x) = -4x + 40 = 0 \\Leftrightarrow x = 10$. Vậy $S_{\\max} = S(10) = 200\\text{ m}^2$."
             }
         ];
         let mcqPool = mcqTemplates;
@@ -6745,10 +6313,10 @@ Cấu trúc phần tử:
         else if (reqLvl === "TH") mcqPool = mcqTemplates.filter(t => t.level === "TH");
         else if (reqLvl === "VD") mcqPool = mcqVdTemplates;
         if (mcqPool.length === 0) mcqPool = mcqTemplates;
-        const picked = pickBestCandidate(mcqPool);
+        const picked = mcqPool[(indexNum - 1) % mcqPool.length];
         return applyMathTypeConversionToQuestion({
-            id, grade: g, chapterId: picked.chapterId || ch, lessonId: picked.lessonId || ls, type: "mcq", level: reqLvl || picked.level || "NB", points: 0.25,
-            q: picked.q, options: [...picked.options], answer: picked.answer, solution: picked.solution
+            id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: reqLvl || picked.level || "NB", points: 0.25,
+            q: picked.q, options: picked.options, answer: picked.answer, solution: picked.solution
         });
     }
     function cleanRedundantTextAroundDiagrams(qHtml) {
@@ -6976,27 +6544,25 @@ ${liveCouncilDirective}
                         ((CURRICULUM_TREE[aiObj.grade] && CURRICULUM_TREE[aiObj.grade].chapters) || []).forEach(c => {
                             (c.lessons || []).forEach(l => { _chByLs[l.id] = c.id; });
                         });
-                        const _allowedChSet = otapGetAllowedChaptersSet(aiObj);
                         const _candMatchesSlotLevel = (cand, slot) => slot.type === "tf" || String(cand.level || "").toUpperCase() === slot.level;
-                        const _candInScopeForSlot = (cand, slotCh) => !otapDetectOutOfScopeReason(cand, slotCh, _allowedChSet, aiObj.grade);
                         levelQuotas.slots.forEach(slot => {
                             const slotCh = slot.chapterId || _chByLs[slot.lessonId] || "";
-                            // Ưu tiên 1: khớp chính xác type + level + lessonId VÀ nội dung thực sự thuộc đúng phạm vi chương!
+                            // Ưu tiên 1: khớp chính xác type + level + lessonId
                             let foundIdx = finalQuestions.findIndex((cand, ci) =>
                                 !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot) &&
-                                slot.lessonId && cand.lessonId === slot.lessonId && _candInScopeForSlot(cand, slotCh)
+                                slot.lessonId && cand.lessonId === slot.lessonId
                             );
-                            // Ưu tiên 2: khớp type + level + cùng chapterId VÀ đúng phạm vi chương
+                            // Ưu tiên 2: khớp type + level + cùng chapterId
                             if (foundIdx === -1 && slotCh) {
                                 foundIdx = finalQuestions.findIndex((cand, ci) =>
                                     !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot) &&
-                                    (cand.chapterId === slotCh || _chByLs[cand.lessonId] === slotCh) && _candInScopeForSlot(cand, slotCh)
+                                    (cand.chapterId === slotCh || _chByLs[cand.lessonId] === slotCh)
                                 );
                             }
-                            // Ưu tiên 3: chỉ khớp tự do khi slot KHÔNG khóa chương VÀ không vượt phạm vi ma trận
-                            if (foundIdx === -1 && !slotCh) {
+                            // Ưu tiên 3: khớp type + level bất kỳ
+                            if (foundIdx === -1) {
                                 foundIdx = finalQuestions.findIndex((cand, ci) =>
-                                    !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot) && _candInScopeForSlot(cand, "")
+                                    !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot)
                                 );
                             }
                             if (foundIdx !== -1) {
@@ -7031,8 +6597,7 @@ ${liveCouncilDirective}
                                     return `  ${si + 1}. Bài: ${sl.lessonTitle || "Toán " + aiObj.grade} | type="${sl.type}" | level="${sl.level}" | ${stepRule}`;
                                 }).join("\n");
                                 const repairPrompt = `${AI_STRICT_PROMPT_RULES}
-${otapBuildScopeLockDirective(aiObj)}
---- LỆNH BỔ SUNG / THAY THẾ CÁC CÂU BỊ LỆCH MỨC ĐỘ HOẶC VƯỢT PHẠM VI KIẾN THỨC (KHỚP 100% MA TRẬN GIÁO VIÊN) ---
+--- LỆNH BỔ SUNG / THAY THẾ CÁC CÂU BỊ LỆCH MỨC ĐỘ (KHỚP 100% MA TRẬN GIÁO VIÊN) ---
 Hãy sinh CHÍNH XÁC ${missingSlots.length} câu hỏi Toán ${aiObj.grade} tương ứng đúng từng vị trí sau (KHÔNG được sai mức độ NB/TH/VD, KHÔNG trùng câu đã có):
 ${repairLines}`;
                                 const repairedRaw = await callGeminiToGenerateQuestions(repairPrompt, apiKey);
@@ -7056,12 +6621,10 @@ ${repairLines}`;
                                 const repUsed = new Set();
                                 const stillMissing = [];
                                 missingSlots.forEach(sl => {
-                                    const slCh = sl.chapterId || _chByLs[sl.lessonId] || "";
                                     const rMatchIdx = repairedChecked.findIndex((rc, ri) =>
                                         !repUsed.has(ri) &&
                                         rc.type === sl.type &&
-                                        (sl.type === "tf" || String(rc.level || "").toUpperCase() === sl.level) &&
-                                        !otapDetectOutOfScopeReason(rc, slCh, _allowedChSet, aiObj.grade)
+                                        (sl.type === "tf" || String(rc.level || "").toUpperCase() === sl.level)
                                     );
                                     if (rMatchIdx !== -1) {
                                         repUsed.add(rMatchIdx);
@@ -7070,13 +6633,9 @@ ${repairLines}`;
                                         stillMissing.push(sl);
                                     }
                                 });
-                                const avoidCtx = {
-                                    usedScenes: new Set([...(liveRegistry?.recentScenes || []), ...matchedBySlot.map(qq => otapExtractQuestionSignature(qq).realworldScene).filter(Boolean)]),
-                                    usedStems: matchedBySlot.map(qq => otapExtractQuestionSignature(qq).stemShingles)
-                                };
                                 stillMissing.forEach((sl, smIdx) => {
                                     matchedBySlot.push(applyMathTypeConversionToQuestion(
-                                        buildKnttCompliantBackupQuestion(sl.type, aiObj.grade, sl.chapterId || aiObj.chapterId, sl.lessonId, smIdx + 31 + exIdx * 10, sl.level, avoidCtx)
+                                        buildKnttCompliantBackupQuestion(sl.type, aiObj.grade, sl.chapterId || aiObj.chapterId, sl.lessonId, smIdx + 31 + exIdx * 10, sl.level)
                                     ));
                                 });
                             } catch (repErr) {
@@ -7175,27 +6734,6 @@ ${repairLines}`;
                     totalRepairedByG1 += rep1.repairedCount;
                     tier1 = otapAuditExamByGroup2Tier1(finalQuestions, aiObj, liveRegistry, { maxOverlapPct: 30, enforceCrossExam: liveRegistry.examCount > 0 });
                 }
-                // Chốt chặn cuối 100%: TUYỆT ĐỐI KHÔNG để lọt câu vượt phạm vi kiến thức/chương, trùng bối cảnh thực tế hoặc trùng nội dung!
-                const finalAllowedChSet = otapGetAllowedChaptersSet(aiObj);
-                const finalSeenScenes = new Set(liveRegistry?.allUsedScenesSet || []);
-                const finalSeenStems = [];
-                const finalAvoidCtx = { usedScenes: finalSeenScenes, usedStems: finalSeenStems };
-                finalQuestions = finalQuestions.map((fq, fIdx) => {
-                    const fsig = otapExtractQuestionSignature(fq);
-                    const fqCh = String(fq.chapterId || (fq.lessonId ? String(fq.lessonId).split("_").slice(0, 2).join("_") : "") || aiObj.chapterId || "").toUpperCase();
-                    const finalScopeErr = otapDetectOutOfScopeReason(fq, fqCh, finalAllowedChSet, aiObj.grade);
-                    const isIntraSceneDup = fsig.realworldScene && finalQuestions.slice(0, fIdx).some(prevQ => otapExtractQuestionSignature(prevQ).realworldScene === fsig.realworldScene);
-                    const isIntraStemDup = finalSeenStems.some(us => otapJaccardSim(fsig.stemShingles, us) >= 0.40);
-                    if (finalScopeErr || isIntraSceneDup || isIntraStemDup) {
-                        const replacement = buildKnttCompliantBackupQuestion(fq.type, aiObj.grade, fqCh || aiObj.chapterId, fq.lessonId, fIdx + 51 + exIdx * 13, fq.level, finalAvoidCtx);
-                        replacement.id = fq.id;
-                        replacement.points = fq.points;
-                        return replacement;
-                    }
-                    if (fsig.realworldScene) finalSeenScenes.add(fsig.realworldScene);
-                    finalSeenStems.push(fsig.stemShingles);
-                    return fq;
-                });
                 const councilReport = {
                     regionLabel: getSelectedRegionLevelProfile().label,
                     comparedExamCount: tier1.comparedExamCount,
@@ -7409,12 +6947,12 @@ return `
                                 <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx}, ${activeIdx})">🔄 Đổi câu khác</button>
                             </div>
                         </div>
-                        <div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.68; color:#0f172a;">${(q.q && /\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(q.q)) ? ensureVisualConsistency(q.q, false, q) : (q.q || "")}</div>
+                        <div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.68; color:#0f172a;">${q.q || ""}</div>
                         ${Array.isArray(q.options) && q.options.length > 0 ? `<div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.65; color:#0f172a; margin-top:6px;">${q.options.map((o, oi) => `<div style="margin-top:4px;"><b>${["A","B","C","D"][oi] || oi}.</b> ${o}</div>`).join("")}</div>` : ""}
                         ${stList}
-                        <div class="ai-rev-key-box" style="margin-top:8px; padding:10px 14px; background:#eff6ff; border-left:3.5px solid #2563eb; border-radius:8px;">
-                            <div style="font-weight:700; color:#059669; font-family:'Be Vietnam Pro',sans-serif; font-size:0.9rem; margin-bottom:4px;">✔ ${keySummary}</div>
-                            ${q.solution ? `<div style="margin-top:4px; color:#0f172a;"><b>Lời giải:</b><div style="margin-top:4px;">${formatSolutionHtml(q.solution, q)}</div></div>` : ""}
+                        <div class="ai-rev-key-box" style="margin-top:8px; padding:8px 10px; background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px; font-size:0.85rem;">
+                            <div style="font-weight:700; color:#059669;">✔ ${keySummary}</div>
+                            ${q.solution ? `<div style="margin-top:4px; color:#1e293b;"><b>Lời giải:</b> ${formatSolutionHtml(q.solution, q)}</div>` : ""}
                         </div>
                     </div>
                 `;
@@ -7460,10 +6998,7 @@ return `
                     : (qType === "short"
                         ? 'Trả lời ngắn ("type":"short", "answer" là 1 số nguyên hoặc số thập phân viết bằng dấu phẩy như "18,2", KHÔNG dùng 18{,}2)'
                         : 'Tự luận ("type":"essay")'));
-            const swapChId = oldQ.chapterId || (oldQ.lessonId ? String(oldQ.lessonId).split("_").slice(0, 2).join("_") : "") || first.examObj?.chapterId || "";
-            const swapScopeLock = otapBuildScopeLockDirective(first.examObj, swapChId);
             const swapPrompt = `${AI_STRICT_PROMPT_RULES}
-${swapScopeLock}
 === NHIỆM VỤ: ĐỔI DUY NHẤT 1 CÂU HỎI THAY THẾ CHO CÂU ${qIndex + 1} ===
 - Khối: Toán ${grade} | Dạng bắt buộc: ${typeDesc} | Mức độ: ${qLevel || "Phân hóa NB-TH-VD"} | Điểm: ${oldQ.points || 0.25}
 - Bài học / Chủ đề cũ cần bám sát: ${oldQ.lessonId || first.examObj?.chapterId || ("Toán " + grade)}
@@ -7487,18 +7022,7 @@ ${existingStems}
                 points: oldQ.points || (qType === "tf" ? 1.0 : (qType === "short" ? 0.5 : 0.25))
             };
             const checked = runTwoRoundExpertCritic([cand]);
-            let finalNewQ = (checked.verified && checked.verified[0]) ? checked.verified[0] : applyMathTypeConversionToQuestion(cand);
-            const swapAllowedSet = otapGetAllowedChaptersSet(first.examObj);
-            const swapScopeErr = otapDetectOutOfScopeReason(finalNewQ, swapChId, swapAllowedSet, grade);
-            if (swapScopeErr) {
-                const avoidSwap = {
-                    usedScenes: new Set(first.questions.map(qq => otapExtractQuestionSignature(qq).realworldScene).filter(Boolean)),
-                    usedStems: first.questions.map(qq => otapExtractQuestionSignature(qq).stemShingles)
-                };
-                finalNewQ = buildKnttCompliantBackupQuestion(qType, grade, swapChId, oldQ.lessonId, qIndex + 71, qLevel, avoidSwap);
-                finalNewQ.id = cand.id;
-                finalNewQ.points = cand.points;
-            }
+            const finalNewQ = (checked.verified && checked.verified[0]) ? checked.verified[0] : applyMathTypeConversionToQuestion(cand);
             first.questions[qIndex] = finalNewQ;
             window._lastAiGeneratedExam = { examObj: first.examObj, questions: first.questions };
             try {
@@ -8369,31 +7893,6 @@ ${existingStems}
             } else if (q.type === "tf") {
                 if (!Array.isArray(q.statements) || q.statements.length !== 4) {
                     round2Pass = false;
-                } else if (q.solution) {
-                    try {
-                        // Đối chiếu tự động từng ý a), b), c), d) trong lời giải với cờ correct của câu Đúng/Sai
-                        const solPlain = otapStripHtmlKeepMathText(String((q._rawSource && q._rawSource.solution) || q.solution || ""));
-                        const labels = ["a", "b", "c", "d"];
-                        for (let si = 0; si < 4; si++) {
-                            const lbl = labels[si];
-                            const nextLbl = labels[si + 1];
-                            const segRe = nextLbl
-                                ? new RegExp(`(?:^|\\s)${lbl}\\)\\s*([\\s\\S]*?)(?=(?:\\s${nextLbl}\\)|$))`, "i")
-                                : new RegExp(`(?:^|\\s)${lbl}\\)\\s*([\\s\\S]*)$`, "i");
-                            const mSeg = solPlain.match(segRe);
-                            if (mSeg && mSeg[1]) {
-                                const segTxt = mSeg[1];
-                                const tags = [...segTxt.matchAll(/(?:\(\s*(Đúng|Sai)\s*\)|(?:⇒|=>|->|:)\s*(Đúng|Sai)\b|\b(Đúng|Sai)\s*\.?\s*$)/gi)];
-                                if (tags.length > 0) {
-                                    const lastTag = tags[tags.length - 1];
-                                    const verdict = String(lastTag[1] || lastTag[2] || lastTag[3] || "").toLowerCase();
-                                    if (verdict === "đúng") q.statements[si].correct = true;
-                                    else if (verdict === "sai") q.statements[si].correct = false;
-                                }
-                            }
-                        }
-                        q.solution = otapStripAiMetaNotes(q.solution);
-                    } catch (_tfSyncErr) {}
                 }
             } else if (q.type === "short") {
                 if (q.answer === undefined || q.answer === null || String(q.answer).trim() === "") {
@@ -11512,7 +11011,7 @@ ${docRelsItems}
             bodyHtml += `<div class="option-label correct-opt">Đáp án: <strong>&nbsp;${copyQ.answer}</strong></div>`;
         }
         if (copyQ.solution) {
-            const cleanSol = formatSolutionHtml(copyQ.solution, copyQ);
+            const cleanSol = convertLatexToMathTypeFormat(String(copyQ.solution).replace(/^\s*lời\s*giải\s*:\s*/i, ""));
             bodyHtml += `<div class="solution-box"><strong>Lời giải chi tiết:</strong> ${cleanSol}</div>`;
         }
         document.getElementById('preview-question-body').innerHTML = bodyHtml;
@@ -12676,10 +12175,10 @@ ${canStaffEdit ? (onCloud
 </div>
 </div>
 <div class="exam-tile-actions">
-<button type="button" class="btn btn-sm" style="background:${btnBg}; flex:1;" onclick="launchMatrixExamById('${String(ex.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">${btnTxt}</button>
-${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm" title="Tải file Word (.docx) Đề & Lời giải chi tiết (công thức LaTeX)" onclick="downloadExamToWordDocx('${String(ex.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">📥 Tải Word</button>` : ''}
-${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${String(ex.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">✏️ Sửa đề</button>` : ''}
-${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${String(ex.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">🗑️ Xóa</button>` : ''}
+<button type="button" class="btn btn-sm" style="background:${btnBg}; flex:1;" onclick="launchMatrixExamById('${ex.id}')">${btnTxt}</button>
+${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm" title="Tải file Word (.docx) Đề & Lời giải chi tiết (công thức LaTeX)" onclick="downloadExamToWordDocx('${ex.id}')">📥 Tải Word</button>` : ''}
+${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${ex.id}')">✏️ Sửa đề</button>` : ''}
+${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${ex.id}')">🗑️ Xóa</button>` : ''}
 </div>
 </div>
 `;
@@ -13747,17 +13246,9 @@ return `
                     ? publishedPools[exObj.id]
                     : null);
             if (prePool && prePool.length > 0) {
-                let readyPre = [];
-                try {
-                    const criticPre = runTwoRoundExpertCritic(prePool);
-                    readyPre = (criticPre && Array.isArray(criticPre.verified) && criticPre.verified.length > 0)
-                        ? criticPre.verified
-                        : prePool.map(q => applyMathTypeConversionToQuestion({ ...q }, false));
-                } catch (_cpErr) {
-                    readyPre = prePool.map(q => applyMathTypeConversionToQuestion({ ...q }, false));
-                }
-                if (readyPre.length > 0) {
-                    beginExamSession(exObj, readyPre);
+                const criticPre = runTwoRoundExpertCritic(prePool);
+                if (criticPre.verified.length > 0) {
+                    beginExamSession(exObj, criticPre.verified);
                     return;
                 }
             }
@@ -13808,18 +13299,13 @@ return `
             });
             drawn.push(...picked);
         }
-        let criticResult = { verified: [], auditLogs: [] };
-        try {
-            criticResult = runTwoRoundExpertCritic(drawn);
-        } catch (_drErr) {
-            criticResult = { verified: drawn.map(q => applyMathTypeConversionToQuestion({ ...q }, false)), auditLogs: [] };
-        }
+        const criticResult = runTwoRoundExpertCritic(drawn);
         if (showCriticLog && document.getElementById('ai-exam-preview-box')) {
             document.getElementById('ai-exam-preview-box').classList.remove('hidden');
-            document.getElementById('ai-exam-preview-text').value = (criticResult.auditLogs || []).join("\n");
+            document.getElementById('ai-exam-preview-text').value = criticResult.auditLogs.join("\n");
         }
         const readyQuestions = sortQuestionsEasyToHardBySection(
-            (criticResult.verified && criticResult.verified.length > 0) ? criticResult.verified : drawn.map(q => applyMathTypeConversionToQuestion({ ...q }, false)),
+            criticResult.verified.length > 0 ? criticResult.verified : drawn.map(applyMathTypeConversionToQuestion),
             false
         );
         if (readyQuestions.length === 0) {
@@ -14049,7 +13535,7 @@ ${q.type === 'tf' ? '<span class="badge" style="background:#dcfce7; color:#16653
 <span style="float:right; color:${isFull ? 'var(--success)' : 'var(--danger)'}">+${earned} / ${q.points}đ</span>
 </div>
 ${bodyHTML}
-<div class="solution-box"><strong>Lời giải chi tiết:</strong><div style="margin-top:4px;">${formatSolutionHtml(q.solution, q)}</div></div>
+<div class="solution-box"><strong>Lời giải chi tiết:</strong> ${convertLatexToMathTypeFormat(String(q.solution || '').replace(/^(?:<[^>]+>\s*)*(?:lời\s*giải\s*:\s*(?:<\/[^>]+>\s*)*)+/i, ''))}</div>
 </div>
 `;
         }).join('');
