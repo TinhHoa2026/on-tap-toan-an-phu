@@ -1,0 +1,76 @@
+{
+  "chapter_id": "T10_C1",
+  "title": "Chương 1. Mệnh đề và Tập hợp",
+  "summary": "Hệ thống hóa các khái niệm nền tảng về logic mệnh đề, các tập hợp số và kỹ năng thực hiện phép toán trên tập hợp để giải quyết bài toán thực tiễn.",
+  "summary_theory": [
+    {
+      "topic": "1. Mệnh đề và logic toán học",
+      "content": "Nội dung trọng tâm bao gồm:\n(1) Nhận biết mệnh đề, mệnh đề chứa biến và tính đúng sai.\n(2) Phủ định mệnh đề bằng cách đảo ngược các ký hiệu logic.\n(3) Mối quan hệ kéo theo ($P \\Rightarrow Q$) và tương đương ($P \\Leftrightarrow Q$)."
+    },
+    {
+      "topic": "2. Tập hợp và các phép toán",
+      "content": "Nội dung trọng tâm bao gồm:\n(1) Cách xác định tập hợp và quan hệ con, bằng nhau.\n(2) Các tập con của $\\mathbb{R}$ như khoảng, đoạn, nửa khoảng.\n(3) Thực hiện các phép toán Giao, Hợp, Hiệu và Phần bù."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Mô hình 1: Giải toán thực tế bằng Biểu đồ Ven",
+      "formulas": [
+        "Công thức cộng số phần tử: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.\nBước 1: Xác định các tập hợp thành phần và phần giao nhau.\nBước 2: Điền số liệu vào biểu đồ Ven từ trong ra ngoài (phần giao trước).\nBước 3: Tính toán các giá trị còn lại theo yêu cầu đề bài."
+      ]
+    },
+    {
+      "model_name": "Mô hình 2: Biểu diễn và tính toán trên trục số",
+      "formulas": [
+        "Điều kiện tập con: $[a; b] \\subset [c; d] \\Leftrightarrow c \\le a < b \\le d$.\nBước 1: Vẽ trục số và biểu diễn các đầu mút theo thứ tự tăng dần.\nBước 2: Sử dụng ngoặc tròn ( ; ) hoặc vuông [ ; ] để xác định tập hợp.\nBước 3: Thực hiện gạch bỏ phần không thuộc kết quả của phép toán (Giao/Hợp/Hiệu)."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T10_C1_B1",
+      "lesson_title": "Bài 1. Mệnh đề",
+      "theory": [
+        "**Mệnh đề:** Là một câu khẳng định có tính đúng hoặc sai xác định.\n(1) Một mệnh đề không thể vừa đúng vừa sai.\n(2) Câu cảm thán, câu hỏi không phải là mệnh đề.",
+        "**Mệnh đề phủ định ($\\overline{P}$):**\n(1) Nếu $P$ đúng thì $\\overline{P}$ sai và ngược lại.\n(2) Quy tắc đổi ký hiệu: $(= \\leftrightarrow \\ne)$, $(> \\leftrightarrow \\le)$, $(< \\leftrightarrow \\ge)$, $(\\forall \\leftrightarrow \\exists)$.",
+        "**Mệnh đề kéo theo ($P \\Rightarrow Q$):**\n(1) Chỉ sai khi $P$ đúng và $Q$ sai.\n(2) $P$ là điều kiện đủ để có $Q$; $Q$ là điều kiện cần để có $P$.",
+        "**Mệnh đề tương đương ($P \\Leftrightarrow Q$):**\n(1) Đúng khi cả $P \\Rightarrow Q$ và $Q \\Rightarrow P$ đều đúng.\n(2) $P$ là điều kiện cần và đủ để có $Q$."
+      ],
+      "formulas": [
+        "Phủ định của mệnh đề chứa ký hiệu $\\forall$: $\\overline{\\forall x \\in X, P(x)} \\equiv \\exists x \\in X, \\overline{P(x)}$.",
+        "Phủ định của mệnh đề chứa ký hiệu $\\exists$: $\\overline{\\exists x \\in X, P(x)} \\equiv \\forall x \\in X, \\overline{P(x)}$."
+      ],
+      "svg_title": "Bảng chân trị và các ký hiệu logic cơ bản",
+      "svg_preset": "T10_C1_B1"
+    },
+    {
+      "lesson_id": "T10_C1_B2",
+      "lesson_title": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+      "theory": [
+        "**Tập hợp và Tập con:**\n(1) $A \\subset B \\Leftrightarrow \\forall x (x \\in A \\Rightarrow x \\in B)$.\n(2) Tập rỗng $\\emptyset$ là con của mọi tập hợp.\n(3) Số tập con của tập có $n$ phần tử là $2^n$.",
+        "**Các phép toán trên tập hợp:**\n(1) Giao: $A \\cap B = \\{x \\mid x \\in A \\text{ và } x \\in B\\}$.\n(2) Hợp: $A \\cup B = \\{x \\mid x \\in A \\text{ hoặc } x \\in B\\}$.\n(3) Hiệu: $A \\setminus B = \\{x \\mid x \\in A \\text{ và } x \\notin B\\}$.\n(4) Phần bù: Nếu $B \\subset A$ thì $C_A B = A \\setminus B$.",
+        "**Các tập hợp số trên trục số:**\n(1) Khoảng $(a; b)$, Đoạn $[a; b]$.\n(2) Nửa khoảng $[a; b)$, $(a; b]$, $[a; +\\infty)$, $(-\\infty; b]$."
+      ],
+      "formulas": [
+        "Công thức đếm: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.",
+        "Quan hệ các tập hợp số: $\\mathbb{N}^* \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$."
+      ],
+      "svg_title": "Minh họa Giao, Hợp, Hiệu bằng biểu đồ Ven",
+      "svg_preset": "T10_C1_B2"
+    },
+    {
+      "lesson_id": "T10_C1_BT",
+      "lesson_title": "Bài tập cuối chương I",
+      "theory": [
+        "**Tổng hợp phương pháp giải toán:**\n(1) Chứng minh mệnh đề: Dùng định nghĩa hoặc phản chứng.\n(2) Xác định tập hợp: Liệt kê hoặc nêu tính chất đặc trưng.\n(3) Toán thực tế: Sử dụng biểu đồ Ven để phân loại đối tượng.",
+        "**Kỹ năng xử lý trên trục số:**\nBước 1: Vẽ trục số nằm ngang, mũi tên hướng sang phải.\nBước 2: Đánh dấu các điểm mút theo thứ tự từ nhỏ đến lớn.\nBước 3: Dùng các ký hiệu ( ; ) hoặc [ ; ] và gạch bỏ phần không lấy tùy theo phép toán $\\cap, \\cup, \\setminus$."
+      ],
+      "formulas": [
+        "Phần bù trong tập số thực: $C_{\\mathbb{R}} A = \\mathbb{R} \\setminus A$.",
+        "Điều kiện để $A \\cap B = \\emptyset$ với $A, B$ là các khoảng/đoạn."
+      ],
+      "svg_title": "Biểu diễn phép toán giao của hai tập hợp trên trục số",
+      "svg_preset": "T10_C1_BT"
+    }
+  ]
+}
