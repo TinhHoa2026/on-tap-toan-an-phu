@@ -1,0 +1,135 @@
+{
+  "chapter_id": "T11_C7",
+  "title": "Chương 7. Quan hệ vuông góc trong không gian",
+  "summary": "Chương này cung cấp các kiến thức nền tảng về quan hệ vuông góc, các loại góc, khoảng cách và thể tích khối đa diện trong không gian theo chương trình GDPT 2018.",
+  "summary_theory": [
+    {
+      "topic": "1. Quan hệ vuông góc và Góc",
+      "content": "(1) Đường thẳng vuông góc mặt phẳng: $d \\perp (P)$ khi $d$ vuông góc với hai đường thẳng cắt nhau trong $(P)$.\n(2) Góc giữa đường và mặt: Là góc giữa đường thẳng và hình chiếu của nó trên mặt phẳng.\n(3) Góc nhị diện: Xác định qua góc phẳng nhị diện tạo bởi hai tia cùng vuông góc với cạnh chung."
+    },
+    {
+      "topic": "2. Khoảng cách và Thể tích",
+      "content": "(1) Khoảng cách: Từ điểm đến mặt, giữa đường và mặt song song, giữa hai mặt song song và giữa hai đường chéo nhau.\n(2) Thể tích: Khối chóp $V = \\frac{1}{3}Sh$; Khối lăng trụ $V = Sh$; Khối chóp cụt đều $V = \\frac{1}{3}h(S + \\sqrt{SS'} + S').$"
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Mô hình 1: Xác định góc trong kiến trúc và xây dựng",
+      "formulas": [
+        "Góc dốc mái nhà: Xác định bằng góc phẳng nhị diện giữa mặt mái và mặt sàn ngang.",
+        "Góc nghiêng của thang hoặc dây cáp: Xác định bằng góc giữa đường thẳng (thang/cáp) và mặt phẳng (đất/tường)."
+      ]
+    },
+    {
+      "model_name": "Mô hình 2: Tính toán dung tích vật thể",
+      "formulas": [
+        "Thể tích bể chứa hình hộp: $V = a \\cdot b \\cdot c$.",
+        "Thể tích gầu xúc hình chóp cụt: $V = \\frac{1}{3}h(S_1 + \\sqrt{S_1 S_2} + S_2)$."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T11_C7_B22",
+      "lesson_title": "Bài 22. Hai đường thẳng vuông góc",
+      "theory": [
+        "**Góc giữa hai đường thẳng:** Trong không gian, góc giữa hai đường thẳng $a, b$ là góc giữa hai đường thẳng $a', b'$ cùng đi qua một điểm và lần lượt song song với $a, b$. Ký hiệu $(a; b)$.\n(1) $0^\\circ \\le (a; b) \\le 90^\\circ$.\n(2) Nếu $a \\parallel b$ hoặc $a \\equiv b$ thì $(a; b) = 0^\\circ$.",
+        "**Hai đường thẳng vuông góc:** $a \\perp b \\Leftrightarrow (a; b) = 90^\\circ$.\n(1) Hai đường thẳng vuông góc có thể cắt nhau hoặc chéo nhau.\n(2) Nếu $a \\parallel b$ và $c \\perp a$ thì $c \\perp b$."
+      ],
+      "formulas": [
+        "Sử dụng định lí Côsin trong tam giác: $\\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$. Nếu $\\cos A < 0$ thì $\\cos(a; b) = |\\cos A|$.",
+        "Sử dụng tích vô hướng: $\\cos(a; b) = \\frac{|\\vec{u} \\cdot \\vec{v}|}{|\\vec{u}| \\cdot |\\vec{v}|}$ với $\\vec{u}, \\vec{v}$ là các vectơ chỉ phương."
+      ],
+      "svg_title": "Minh họa góc giữa hai đường thẳng chéo nhau",
+      "svg_preset": "T11_C7_B22"
+    },
+    {
+      "lesson_id": "T11_C7_B23",
+      "lesson_title": "Bài 23. Đường thẳng vuông góc với mặt phẳng",
+      "theory": [
+        "**Định nghĩa:** Đường thẳng $d$ được gọi là vuông góc với mặt phẳng $(P)$ nếu $d$ vuông góc với mọi đường thẳng nằm trong $(P)$.",
+        "**Điều kiện chứng minh:**\n(1) Bước 1: Tìm hai đường thẳng $a, b$ cắt nhau nằm trong $(P)$.\n(2) Bước 2: Chứng minh $d \\perp a$ và $d \\perp b$.\n(3) Bước 3: Kết luận $d \\perp (P)$.",
+        "**Định lí ba đường vuông góc:** Cho $a \\subset (P)$ và $b \\not\\perp (P)$. Gọi $b'$ là hình chiếu của $b$ trên $(P)$. Khi đó $a \\perp b \\Leftrightarrow a \\perp b'$."
+      ],
+      "formulas": [
+        "Chứng minh đường vuông góc mặt: $\\begin{cases} d \\perp a \\\\ d \\perp b \\\\ a, b \\subset (P), a \\cap b = \\{M\\} \\end{cases} \\Rightarrow d \\perp (P)$.",
+        "Chứng minh hai đường vuông góc: Để chứng minh $a \\perp b$, ta chứng minh $a \\perp (P)$ với $(P)$ chứa $b$."
+      ],
+      "svg_title": "Đường thẳng vuông góc với mặt phẳng và Định lí 3 đường vuông góc",
+      "svg_preset": "T11_C7_B23"
+    },
+    {
+      "lesson_id": "T11_C7_B24",
+      "lesson_title": "Bài 24. Phép chiếu vuông góc. Góc giữa đường và mặt",
+      "theory": [
+        "**Phép chiếu vuông góc:** Hình chiếu vuông góc của điểm $M$ lên mặt phẳng $(P)$ là giao điểm $H$ của đường thẳng qua $M$ vuông góc với $(P)$.",
+        "**Góc giữa đường thẳng và mặt phẳng:**\n(1) Nếu $d \\perp (P)$, góc bằng $90^\\circ$.\n(2) Nếu $d \\parallel (P)$ hoặc $d \\subset (P)$, góc bằng $0^\\circ$.\n(3) Trường hợp còn lại, góc giữa $d$ và $(P)$ là góc giữa $d$ và hình chiếu $d'$ của nó trên $(P)$."
+      ],
+      "formulas": [
+        "Quy trình 3 bước xác định góc giữa $SA$ và $(P)$:\nBước 1: Tìm giao điểm $A = SA \\cap (P)$.\nBước 2: Tìm hình chiếu $H$ của $S$ lên $(P)$ ($SH \\perp (P)$).\nBước 3: Góc cần tìm là $\\widehat{SAH}$.",
+        "Công thức tính: $\\sin\\widehat{SAH} = \\frac{SH}{SA}; \\tan\\widehat{SAH} = \\frac{SH}{AH}$."
+      ],
+      "svg_title": "Xác định góc giữa đường thẳng và mặt phẳng",
+      "svg_preset": "T11_C7_B24"
+    },
+    {
+      "lesson_id": "T11_C7_B25",
+      "lesson_title": "Bài 25. Hai mặt phẳng vuông góc",
+      "theory": [
+        "**Góc nhị diện:** Là hình tạo bởi hai nửa mặt phẳng có chung một đường thẳng (bờ).\n(1) Cách tính: Tìm góc phẳng nhị diện $\\widehat{xOy}$ với $Ox \\perp$ cạnh chung, $Oy \\perp$ cạnh chung.",
+        "**Hai mặt phẳng vuông góc:** $(P) \\perp (Q)$ khi góc giữa chúng bằng $90^\\circ$.\n(1) Điều kiện: $(P)$ chứa một đường thẳng vuông góc với $(Q)$.\n(2) Tính chất: Nếu $(P) \\perp (Q)$, đường thẳng nào nằm trong $(P)$ mà vuông góc với giao tuyến thì vuông góc với $(Q)$."
+      ],
+      "formulas": [
+        "Xác định góc phẳng nhị diện $[S, AB, C]$:\nBước 1: Tìm giao tuyến $AB$.\nBước 2: Từ chân đường cao $H$, kẻ $HK \\perp AB$.\nBước 3: Góc là $\\widehat{SKH}$.",
+        "Hệ quả giao tuyến: $\\begin{cases} (P) \\cap (Q) = \\Delta \\\\ (P) \\perp (R), (Q) \\perp (R) \\end{cases} \\Rightarrow \\Delta \\perp (R)$."
+      ],
+      "svg_title": "Mô hình hai mặt phẳng vuông góc và góc nhị diện",
+      "svg_preset": "T11_C7_B25"
+    },
+    {
+      "lesson_id": "T11_C7_B26",
+      "lesson_title": "Bài 26. Khoảng cách",
+      "theory": [
+        "**Khoảng cách từ điểm đến mặt phẳng:** $d(M; (P)) = MH$ với $H$ là hình chiếu của $M$ trên $(P)$.",
+        "**Khoảng cách giữa hai đường thẳng chéo nhau:**\n(1) Là độ dài đoạn vuông góc chung.\n(2) Bằng khoảng cách từ đường này đến mặt phẳng chứa đường kia và song song với nó."
+      ],
+      "formulas": [
+        "Kỹ thuật 3 nét kẻ tính $d(H; (SAB))$:\nNét 1: $HK \\perp AB$.\nNét 2: Nối $SK$.\nNét 3: $HI \\perp SK$. Khi đó $d = HI$.",
+        "Công thức nghịch đảo bình phương: $\\frac{1}{HI^2} = \\frac{1}{SH^2} + \\frac{1}{HK^2}$.",
+        "Công thức đổi điểm: $\\frac{d(M; (P))}{d(H; (P))} = \\frac{MI}{HI}$ với $MH \\cap (P) = \\{I\\}$."
+      ],
+      "svg_title": "Kỹ thuật 3 nét kẻ xác định khoảng cách",
+      "svg_preset": "T11_C7_B26"
+    },
+    {
+      "lesson_id": "T11_C7_B27",
+      "lesson_title": "Bài 27. Thể tích",
+      "theory": [
+        "**Thể tích khối chóp:** $V = \\frac{1}{3} S_{\\text{đáy}} \\cdot h$.",
+        "**Thể tích khối lăng trụ:** $V = S_{\\text{đáy}} \\cdot h$.",
+        "**Thể tích khối chóp cụt đều:** $V = \\frac{1}{3}h(S + \\sqrt{SS'} + S')$ với $S, S'$ là diện tích hai đáy."
+      ],
+      "formulas": [
+        "Tỉ số thể tích (Simson) cho khối chóp tam giác: $\\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA} \\cdot \\frac{SB'}{SB} \\cdot \\frac{SC'}{SC}$.",
+        "Diện tích tam giác đều cạnh $a$: $S = \\frac{a^2\\sqrt{3}}{4}$.",
+        "Diện tích hình thoi: $S = \\frac{1}{2} d_1 d_2$."
+      ],
+      "svg_title": "Các khối đa diện: Chóp, Lăng trụ, Chóp cụt",
+      "svg_preset": "T11_C7_B27"
+    },
+    {
+      "lesson_id": "T11_C7_BT",
+      "lesson_title": "Bài tập cuối chương VII",
+      "theory": [
+        "**Tổng hợp phương pháp xác định chân đường cao $H$:**\n(1) Cạnh bên vuông góc đáy: $H$ là điểm đó.\n(2) Mặt bên vuông góc đáy: $H$ nằm trên giao tuyến.\n(3) Các cạnh bên bằng nhau: $H$ là tâm đường tròn ngoại tiếp đáy.\n(4) Các mặt bên tạo với đáy góc bằng nhau: $H$ là tâm đường tròn nội tiếp đáy.",
+        "**Hệ thống hóa các loại góc:** Góc giữa hai đường thẳng, góc giữa đường và mặt, góc nhị diện."
+      ],
+      "formulas": [
+        "Liên hệ Thể tích - Khoảng cách: $d(S; (ABC)) = \\frac{3V_{S.ABC}}{S_{\\Delta ABC}}$.",
+        "Phương pháp tọa độ hóa (bổ trợ): Gắn hệ trục $Oxyz$ vào các hình có 3 cạnh vuông góc tại một đỉnh (hình lập phương, hình hộp chữ nhật)."
+      ],
+      "svg_title": "Sơ đồ tư duy tổng kết quan hệ vuông góc",
+      "svg_preset": "T11_C7_BT"
+    }
+  ]
+}
