@@ -2224,33 +2224,43 @@ T10_C9_BT: function () {
 return PRESETS.T10_C9_B27();
 },
 T10_CD: function () {
-const svg = svgWrap(740, 198,
-panelBox(6, 6, 236, 186, "1. Hệ PT bậc nhất 3 ẩn") +
-txt(124, 62, "Dạng tam giác / Gauss:", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
-txt(124, 88, "a₁x + b₁y + c₁z = d₁", { size: 12, italic: true, anchor: "middle" }) +
-txt(124, 110, "       b₂y + c₂z = d₂", { size: 12, italic: true, anchor: "middle" }) +
-txt(124, 132, "              c₃z = d₃", { size: 12, italic: true, anchor: "middle" }) +
-txt(124, 164, "Khử dần ẩn từ dưới lên", { size: 11.8, bold: true, fill: "#059669", anchor: "middle" }) +
-panelBox(252, 6, 236, 186, "2. Phương pháp Quy nạp") +
-txt(370, 62, "Chứng minh P(n) đúng ∀n ≥ n₀:", { size: 12, bold: true, fill: "#065f46", anchor: "middle" }) +
-txt(370, 90, "• Bước 1: Kiểm tra với n = n₀", { size: 12, anchor: "middle" }) +
-txt(370, 114, "• Bước 2: Giả sử đúng với n = k", { size: 12, anchor: "middle" }) +
-txt(370, 138, "Chứng minh đúng với n = k + 1", { size: 12, bold: true, fill: "#dc2626", anchor: "middle" }) +
-panelBox(498, 6, 236, 186, "3. Tâm sai e của Conic") +
-txt(564, 62, "e =", { size: 12.5, italic: true, bold: true, fill: "#7c3aed", anchor: "end" }) +
-svgFrac(598, 62, "MF", "d(M, Δ)", { size: 11.4, bold: true, fill: "#7c3aed", barWidth: 46 }) +
-txt(630, 62, "=", { size: 12.5, bold: true, fill: "#7c3aed", anchor: "middle" }) +
-svgFrac(648, 62, "c", "a", { size: 12, bold: true, fill: "#7c3aed", barWidth: 16 }) +
-txt(616, 90, "• 0 < e < 1: Đường Elip", { size: 12, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
-txt(616, 114, "• e = 1: Đường Parabol", { size: 12, bold: true, fill: "#059669", anchor: "middle" }) +
-txt(616, 138, "• e > 1: Đường Hypebol", { size: 12, bold: true, fill: "#dc2626", anchor: "middle" }) +
-txt(622, 168, "Đường chuẩn: x = ±", { size: 11.8, italic: true, anchor: "end" }) +
-svgFrac(638, 168, "a", "e", { size: 11.6, bold: true, fill: "#0f172a", barWidth: 14 })
+const bE = makeCoordBox(26, 40, 212, 138, -3.6, 3.6, -2.5, 2.5, { xLabel: "x", yLabel: "y", hideOrigin: true });
+const bH = makeCoordBox(274, 40, 212, 138, -3.6, 3.6, -2.5, 2.5, { xLabel: "x", yLabel: "y", hideOrigin: true });
+const bP = makeCoordBox(522, 40, 212, 138, -1.6, 4.4, -2.5, 2.5, { xLabel: "x", yLabel: "y", hideOrigin: true });
+const aE = 2.6, bEv = 1.65, cE = Math.sqrt(aE * aE - bEv * bEv);
+const aH = 1.35, bHv = 1.15, cH = Math.sqrt(aH * aH + bHv * bHv);
+const hRightX = (y) => aH * Math.sqrt(1 + (y * y) / (bHv * bHv));
+const hLeftX = (y) => -hRightX(y);
+const pPar = 1.35;
+const svg = svgWrap(760, 202,
+panelBox(6, 6, 244, 190, "1. Elip (0 &lt; e &lt; 1): MF₁ + MF₂ = 2a") +
+bE.axesSvg +
+`<ellipse cx="${r2(bE.ox)}" cy="${r2(bE.oy)}" rx="${r2(bE.toX(aE) - bE.ox)}" ry="${r2(bE.oy - bE.toY(bEv))}" fill="#dbeafe" fill-opacity="0.38" stroke="#1d4ed8" stroke-width="2.2"/>` +
+dot(bE.toX(-cE), bE.oy, "#dc2626", 3.6) + dot(bE.toX(cE), bE.oy, "#dc2626", 3.6) +
+txt(bE.toX(-cE), bE.oy + 14, "F₁", { size: 11.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+txt(bE.toX(cE), bE.oy + 14, "F₂", { size: 11.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+panelBox(258, 6, 244, 190, "2. Hypebol (e &gt; 1): |MF₁ − MF₂| = 2a") +
+bH.axesSvg +
+`<line x1="${r2(bH.toX(-3.2))}" y1="${r2(bH.toY(-3.2 * bHv / aH))}" x2="${r2(bH.toX(3.2))}" y2="${r2(bH.toY(3.2 * bHv / aH))}" stroke="#94a3b8" stroke-width="1.15" stroke-dasharray="4,3" clip-path="url(#${bH.clipId})"/>` +
+`<line x1="${r2(bH.toX(-3.2))}" y1="${r2(bH.toY(3.2 * bHv / aH))}" x2="${r2(bH.toX(3.2))}" y2="${r2(bH.toY(-3.2 * bHv / aH))}" stroke="#94a3b8" stroke-width="1.15" stroke-dasharray="4,3" clip-path="url(#${bH.clipId})"/>` +
+`<path d="M ${r2(bH.toX(hRightX(-2.4)))} ${r2(bH.toY(-2.4))} Q ${r2(bH.toX(aH * 0.72))} ${r2(bH.oy)} ${r2(bH.toX(hRightX(2.4)))} ${r2(bH.toY(2.4))}" fill="none" stroke="#059669" stroke-width="2.2" clip-path="url(#${bH.clipId})"/>` +
+`<path d="M ${r2(bH.toX(hLeftX(-2.4)))} ${r2(bH.toY(-2.4))} Q ${r2(bH.toX(-aH * 0.72))} ${r2(bH.oy)} ${r2(bH.toX(hLeftX(2.4)))} ${r2(bH.toY(2.4))}" fill="none" stroke="#059669" stroke-width="2.2" clip-path="url(#${bH.clipId})"/>` +
+dot(bH.toX(-cH), bH.oy, "#dc2626", 3.6) + dot(bH.toX(cH), bH.oy, "#dc2626", 3.6) +
+txt(bH.toX(-cH), bH.oy + 14, "F₁", { size: 11.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+txt(bH.toX(cH), bH.oy + 14, "F₂", { size: 11.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+panelBox(510, 6, 244, 190, "3. Parabol (e = 1): MF = d(M, Δ)") +
+bP.axesSvg +
+`<line x1="${r2(bP.toX(-pPar / 2))}" y1="${r2(bP.by)}" x2="${r2(bP.toX(-pPar / 2))}" y2="${r2(bP.by + bP.bh)}" stroke="#dc2626" stroke-width="1.45" stroke-dasharray="4,3"/>` +
+`<path d="M ${r2(bP.toX(3.4))} ${r2(bP.toY(-2.4))} Q ${r2(bP.toX(-3.4))} ${r2(bP.oy)} ${r2(bP.toX(3.4))} ${r2(bP.toY(2.4))}" fill="none" stroke="#dc2626" stroke-width="2.2" clip-path="url(#${bP.clipId})"/>` +
+dot(bP.toX(pPar / 2), bP.oy, "#dc2626", 3.6) +
+txt(bP.toX(pPar / 2) + 6, bP.oy - 7, "F", { size: 12, italic: true, bold: true, fill: "#dc2626" }) +
+txt(bP.toX(-pPar / 2) - 4, bP.by + 13, "Δ", { size: 12, italic: true, bold: true, fill: "#dc2626", anchor: "end" }),
+bE.clipDef + bH.clipDef + bP.clipDef
 );
 return figureWithFormulas(svg, [
-{ label: "Nhị thức Newton tổng quát:", formula: "$(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k$<br>Số hạng tổng quát: $T_{k+1} = C_n^k a^{n-k} b^k$", tone: "purple" },
-{ label: "Định nghĩa thống nhất Conic:", formula: "$\\frac{MF}{d(M, \\Delta)} = e$<br>$e < 1$: Elip; $e = 1$: Parabol; $e > 1$: Hypebol", tone: "blue" }
-], 740);
+{ label: "Định nghĩa thống nhất Conic:", formula: "$e = \frac{MF}{d(M, \Delta)} = \frac{c}{a}$  |  Đường chuẩn: $x = \pm\frac{a}{e}$", tone: "purple" },
+{ label: "Phân loại theo tâm sai:", formula: "$0 < e < 1$: Elip  •  $e = 1$: Parabol  •  $e > 1$: Hypebol", tone: "blue" }
+], 760);
 }
 ,
 T11_C1_B1: function () {
