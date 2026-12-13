@@ -1,0 +1,114 @@
+{
+  "chapter_id": "T11_C6",
+  "title": "Chương 6. Hàm số mũ và hàm số lôgarit",
+  "summary": "Lũy thừa với số mũ thực, định nghĩa và quy tắc tính lôgarit, tính chất – đồ thị hàm số mũ và hàm số lôgarit, phương trình và bất phương trình mũ – lôgarit.",
+  "summary_theory": [
+    {
+      "topic": "1. Lũy thừa với số mũ thực & Lôgarit (Bài 18, 19)",
+      "content": "(1) Lũy thừa với cơ số $a > 0$: $a^\\alpha \\cdot a^\\beta = a^{\\alpha+\\beta}$; $\\frac{a^\\alpha}{a^\\beta} = a^{\\alpha-\\beta}$; $(a^\\alpha)^\\beta = a^{\\alpha\\beta}$; $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$.\n(2) Lôgarit với $0 < a \\ne 1, b > 0$: $\\log_a b = \\alpha \\Leftrightarrow a^\\alpha = b$.\n(3) Các tính chất cơ bản: $\\log_a(MN) = \\log_a M + \\log_a N$; $\\log_a\\frac{M}{N} = \\log_a M - \\log_a N$; $\\log_a M^\\alpha = \\alpha\\log_a M$; $\\log_a b = \\frac{\\log_c b}{\\log_c a}$."
+    },
+    {
+      "topic": "2. Hàm số, Phương trình & Bất phương trình mũ – lôgarit (Bài 20, 21)",
+      "content": "(1) Tính đơn điệu: $y = a^x$ (TXĐ $\\mathbb{R}$, TGT $(0; +\\infty)$) và $y = \\log_a x$ (TXĐ $(0; +\\infty)$, TGT $\\mathbb{R}$) đều đồng biến khi $a > 1$, nghịch biến khi $0 < a < 1$.\n(2) Phương trình cơ bản: $a^x = b$ có nghiệm $x = \\log_a b$ khi $b > 0$; $\\log_a x = b$ có nghiệm $x = a^b$.\n(3) Bất phương trình: Khi bỏ cơ số $a$, giữ nguyên chiều nếu $a > 1$, đổi chiều nếu $0 < a < 1$ (luôn kèm điều kiện xác định cho lôgarit)."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Mô hình 1: Lãi kép ngân hàng, Tăng trưởng dân số & Phân rã phóng xạ",
+      "formulas": [
+        "Bước 1: Xác định đại lượng ban đầu $P$ (hoặc $m_0$), tốc độ tăng trưởng/lãi suất $r$ và thời gian $n$ (hoặc $t$).",
+        "Bước 2: Áp dụng công thức lãi kép $A = P(1 + r)^n$ hoặc lãi kép liên tục $A = P e^{rt}$.",
+        "Bước 3: Áp dụng công thức phân rã phóng xạ $m(t) = m_0 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{t}{T}}$ với $T$ là chu kì bán rã."
+      ]
+    },
+    {
+      "model_name": "Mô hình 2: Độ pH dung dịch, Độ lớn động đất Richter & Mức cường độ âm",
+      "formulas": [
+        "Bước 1: Xác định đại lượng cần tính hoặc đại lượng đã biết theo thang đo lôgarit thập phân.",
+        "Bước 2: Áp dụng công thức tính độ pH: $\\text{pH} = -\\log[\\text{H}^+]$.",
+        "Bước 3: Áp dụng công thức độ lớn động đất $M = \\log A - \\log A_0$ và mức cường độ âm $L = 10\\log\\frac{I}{I_0}$ (với $I_0 = 10^{-12}\\text{ W/m}^2$)."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T11_C6_B18",
+      "lesson_title": "Bài 18. Lũy thừa với số mũ thực",
+      "theory": [
+        "Bước 1: Điều kiện tồn tại của $a^\\alpha$: Với $\\alpha \\in \\mathbb{N}^*$ thì $a \\in \\mathbb{R}$; với $\\alpha \\in \\mathbb{Z}, \\alpha \\le 0$ thì $a \\ne 0$; với $\\alpha \\notin \\mathbb{Z}$ thì bắt buộc cơ số $a > 0$.",
+        "Bước 2: Căn bậc $n$ và số mũ hữu tỉ: Với $a > 0, m \\in \\mathbb{Z}, n \\in \\mathbb{N}^* (n \\ge 2)$, ta có $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$. Đặc biệt $a^{-n} = \\frac{1}{a^n}$ và $a^0 = 1$ ($a \\ne 0$).",
+        "Bước 3: So sánh hai lũy thừa cùng cơ số ($a > 0$): Nếu $a > 1$ thì $a^\\alpha > a^\\beta \\Leftrightarrow \\alpha > \\beta$; nếu $0 < a < 1$ thì $a^\\alpha > a^\\beta \\Leftrightarrow \\alpha < \\beta$."
+      ],
+      "formulas": [
+        "Các phép toán lũy thừa ($a, b > 0$): $a^\\alpha \\cdot a^\\beta = a^{\\alpha + \\beta}$; $\\frac{a^\\alpha}{a^\\beta} = a^{\\alpha - \\beta}$; $(a^\\alpha)^\\beta = a^{\\alpha\\beta}$; $(ab)^\\alpha = a^\\alpha b^\\alpha$; $\\left(\\frac{a}{b}\\right)^\\alpha = \\frac{a^\\alpha}{b^\\alpha}$.",
+        "Đổi căn sang lũy thừa ($a > 0$): $\\sqrt[n]{a^m} = a^{\\frac{m}{n}}$ ($m \\in \\mathbb{Z}, n \\in \\mathbb{N}^*, n \\ge 2$); $\\sqrt[n]{\\sqrt[k]{a}} = a^{\\frac{1}{nk}}$."
+      ],
+      "svg_title": "Điều kiện cơ số theo loại số mũ & Hệ thống quy tắc tính Lũy thừa",
+      "svg_preset": "T11_C6_B18"
+    },
+    {
+      "lesson_id": "T11_C6_B19",
+      "lesson_title": "Bài 19. Lôgarit",
+      "theory": [
+        "Bước 1: Định nghĩa: Cho $a > 0, a \\ne 1$ và $b > 0$. Số thực $\\alpha$ thỏa mãn $a^\\alpha = b$ gọi là lôgarit cơ số $a$ của $b$, kí hiệu $\\log_a b = \\alpha$.",
+        "Bước 2: Các giá trị đặc biệt: $\\log_a 1 = 0$; $\\log_a a = 1$; $\\log_a a^\\alpha = \\alpha$; $a^{\\log_a b} = b$.",
+        "Bước 3: Lôgarit thập phân & Lôgarit tự nhiên: $\\log b = \\log_{10} b$ (cơ số $10$); $\\ln b = \\log_e b$ (cơ số $e \\approx 2,71828$)."
+      ],
+      "formulas": [
+        "Quy tắc tính ($0 < a \\ne 1, M, N > 0$): $\\log_a(MN) = \\log_a M + \\log_a N$; $\\log_a\\frac{M}{N} = \\log_a M - \\log_a N$; $\\log_a M^\\alpha = \\alpha\\log_a M$.",
+        "Đưa mũ ở cơ số ra ngoài: $\\log_{a^\\beta} M = \\frac{1}{\\beta}\\log_a M$ (với $\\beta \\ne 0$).",
+        "Công thức đổi cơ số ($0 < c \\ne 1$): $\\log_a b = \\frac{\\log_c b}{\\log_c a}$; $\\log_a b = \\frac{1}{\\log_b a}$; $\\log_a b \\cdot \\log_b c = \\log_a c$."
+      ],
+      "svg_title": "Định nghĩa Lôgarit, 4 quy tắc biến đổi & Công thức đổi cơ số",
+      "svg_preset": "T11_C6_B19"
+    },
+    {
+      "lesson_id": "T11_C6_B20",
+      "lesson_title": "Bài 20. Hàm số mũ và hàm số lôgarit",
+      "theory": [
+        "Bước 1: Hàm số mũ $y = a^x$ ($0 < a \\ne 1$): TXĐ $D = \\mathbb{R}$, TGT $T = (0; +\\infty)$. Đồ thị luôn nằm phía trên trục $Ox$, đi qua $(0; 1)$ và $(1; a)$, nhận trục $Ox$ làm tiệm cận ngang. Đồng biến khi $a > 1$; nghịch biến khi $0 < a < 1$.",
+        "Bước 2: Hàm số lôgarit $y = \\log_a x$ ($0 < a \\ne 1$): TXĐ $D = (0; +\\infty)$, TGT $T = \\mathbb{R}$. Đồ thị luôn nằm bên phải trục $Oy$, đi qua $(1; 0)$ và $(a; 1)$, nhận trục $Oy$ làm tiệm cận đứng. Đồng biến khi $a > 1$; nghịch biến khi $0 < a < 1$.",
+        "Bước 3: Quan hệ đối xứng: Đồ thị hai hàm số $y = a^x$ và $y = \\log_a x$ đối xứng nhau qua đường phân giác thứ nhất $y = x$."
+      ],
+      "formulas": [
+        "Điều kiện xác định hàm lôgarit hợp: $y = \\log_a u(x)$ xác định khi $u(x) > 0$ (nếu cơ số chứa biến $a(x)$ thì thêm điều kiện $0 < a(x) \\ne 1$).",
+        "Mẹo so sánh cơ số từ đồ thị: Với hàm mũ $y = a^x$, kẻ đường thẳng đứng $x = 1$ để xác định tung độ giao điểm là $a$; với hàm lôgarit $y = \\log_a x$, kẻ đường thẳng ngang $y = 1$ để xác định hoành độ giao điểm là $a$."
+      ],
+      "svg_title": "Đồ thị hàm số mũ y = aˣ và hàm số lôgarit y = logₐx đối xứng qua đường y = x",
+      "svg_preset": "T11_C6_B20"
+    },
+    {
+      "lesson_id": "T11_C6_B21",
+      "lesson_title": "Bài 21. Phương trình, bất phương trình mũ và lôgarit",
+      "theory": [
+        "Bước 1: Phương trình mũ & lôgarit cơ bản ($0 < a \\ne 1$): $a^x = b$ có nghiệm duy nhất $x = \\log_a b$ khi $b > 0$ (vô nghiệm khi $b \\le 0$). Phương trình $\\log_a x = b$ luôn có nghiệm duy nhất $x = a^b$ với mọi $b \\in \\mathbb{R}$.",
+        "Bước 2: Bất phương trình mũ & lôgarit: Tính đơn điệu của cơ số quyết định chiều bất đẳng thức: cơ số $a > 1$ giữ nguyên chiều, cơ số $0 < a < 1$ đổi chiều bất đẳng thức.",
+        "Bước 3: Lưu ý điều kiện xác định: Với bất phương trình lôgarit chứa biểu thức phức tạp, luôn phải đặt điều kiện biểu thức dưới dấu lôgarit dương trước khi biến đổi."
+      ],
+      "formulas": [
+        "Phương trình cùng cơ số ($0 < a \\ne 1$): $a^{f(x)} = a^{g(x)} \\Leftrightarrow f(x) = g(x)$; $\\log_a f(x) = \\log_a g(x) \\Leftrightarrow \\begin{cases} f(x) = g(x) \\\\ f(x) > 0 \\end{cases}$.",
+        "Bất phương trình mũ ($0 < a \\ne 1$): Nếu $a > 1$ thì $a^{f(x)} > a^{g(x)} \\Leftrightarrow f(x) > g(x)$; nếu $0 < a < 1$ thì $a^{f(x)} > a^{g(x)} \\Leftrightarrow f(x) < g(x)$.",
+        "Bất phương trình lôgarit ($0 < a \\ne 1$): Nếu $a > 1$ thì $\\log_a f(x) > \\log_a g(x) \\Leftrightarrow f(x) > g(x) > 0$; nếu $0 < a < 1$ thì $\\log_a f(x) > \\log_a g(x) \\Leftrightarrow 0 < f(x) < g(x)$.",
+        "Phương pháp nâng cao: Đưa về cùng cơ số, đặt ẩn phụ ($t = a^x > 0$ hoặc $t = \\log_a x$), hoặc lấy lôgarit hai vế."
+      ],
+      "svg_title": "Sơ đồ quy tắc giải Phương trình & Bất phương trình Mũ – Lôgarit (Chú ý cơ số a)",
+      "svg_preset": "T11_C6_B21"
+    },
+    {
+      "lesson_id": "T11_C6_BT",
+      "lesson_title": "Bài tập cuối chương VI",
+      "theory": [
+        "Bước 1: Rà soát 3 lỗi dễ mất điểm Chương 6: (1) Quên đặt điều kiện $u(x) > 0$ trước khi gộp $\\log_a u + \\log_a v = \\log_a(uv)$; (2) Quên đổi chiều bất phương trình khi cơ số $0 < a < 1$; (3) Quên quy đổi đồng bộ kì hạn lãi suất $r$ và số kì $n$ trong bài toán lãi kép.",
+        "Bước 2: Hệ thống hóa phương pháp giải các dạng toán trọng tâm từ cơ bản đến nâng cao.",
+        "Bước 3: Luyện tập các bài toán thực tế gắn liền với mô hình lãi suất, tăng trưởng và thang đo lôgarit."
+      ],
+      "formulas": [
+        "Công thức lãi kép: $A = P(1 + r)^n \\Rightarrow n = \\log_{1+r}\\frac{A}{P}$.",
+        "Công thức phóng xạ: $m(t) = m_0 \\cdot 2^{-\\frac{t}{T}}$.",
+        "Công thức tính độ pH: $\\text{pH} = -\\log[\\text{H}^+]$."
+      ],
+      "svg_title": "Tổng hợp 3 công thức ứng dụng thực tế Lãi kép – Phóng xạ – Thang Lôgarit",
+      "svg_preset": "T11_C6_BT"
+    }
+  ]
+}
