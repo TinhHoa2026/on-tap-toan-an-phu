@@ -1,0 +1,96 @@
+{
+  "grade": "12",
+  "chapter_id": "T12_C4",
+  "title": "Chương 4. Nguyên hàm và tích phân",
+  "summary": "Khái niệm và bảng nguyên hàm cơ bản; định nghĩa, tính chất và công thức Newton – Leibniz của tích phân; ứng dụng tính diện tích hình phẳng và thể tích vật thể – khối tròn xoay.",
+  "summary_theory": [
+    {
+      "topic": "1. Nguyên hàm & Tích phân xác định (Bài 11, 12)",
+      "content": "- **Nguyên hàm:** $\\int f(x)\\,\\mathrm{d}x = F(x) + C \\Leftrightarrow F'(x) = f(x)$ trên $K$.\n- **Công thức Newton – Leibniz:** Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên $[a; b]$ thì $\\int_{a}^{b} f(x)\\,\\mathrm{d}x = F(b) - F(a)$."
+    },
+    {
+      "topic": "2. Ứng dụng hình học của tích phân (Bài 13)",
+      "content": "- **Diện tích hình phẳng:** Giới hạn bởi $y = f(x)$, $y = g(x)$, $x = a$, $x = b$ là $S = \\int_{a}^{b} |f(x) - g(x)|\\,\\mathrm{d}x$.\n- **Thể tích vật thể & khối tròn xoay:** Theo thiết diện $S(x)$: $V = \\int_{a}^{b} S(x)\\,\\mathrm{d}x$; quay quanh trục $Ox$: $V = \\pi \\int_{a}^{b} [f(x)]^2\\,\\mathrm{d}x$."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Mô hình 1: Tính quãng đường chuyển động từ hàm vận tốc v(t)",
+      "formulas": [
+        "Quãng đường đi được từ thời điểm $t_1$ đến $t_2$: $s = \\int_{t_1}^{t_2} v(t)\\,\\mathrm{d}t$ (khi $v(t) \\ge 0$)."
+      ]
+    },
+    {
+      "model_name": "Mô hình 2: Tổng lưu lượng chảy / Sản lượng tích lũy theo tốc độ r(t)",
+      "formulas": [
+        "Tổng lượng thay đổi trên $[t_1; t_2]$: $\\Delta Q = \\int_{t_1}^{t_2} r(t)\\,\\mathrm{d}t$."
+      ]
+    },
+    {
+      "model_name": "Mô hình 3: Tính diện tích cổng Parabol, hoa văn & Thể tích bình tròn xoay",
+      "formulas": [
+        "Diện tích cổng Parabol cao $h$, rộng $2a$: $S = \\frac{4}{3}ah$; thể tích vật xoay quanh $Ox$: $V = \\pi\\int_{a}^{b}[f(x)]^2\\,\\mathrm{d}x$."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T12_C4_B11",
+      "lesson_title": "Bài 11. Nguyên hàm",
+      "svg_preset": "T12_C4_B11",
+      "svg_title": "Họ đường cong nguyên hàm y = F(x) + C có cùng hệ số góc tiếp tuyến f(x₀)",
+      "theory": [
+        "**1. Định nghĩa nguyên hàm:** Hàm số $F(x)$ là một nguyên hàm của $f(x)$ trên khoảng/đoạn $K$ nếu $F'(x) = f(x), \\forall x \\in K$. Họ tất cả các nguyên hàm của $f(x)$ kí hiệu là $\\int f(x)\\,\\mathrm{d}x = F(x) + C$ ($C \\in \\mathbb{R}$).",
+        "**2. Tính chất cơ bản:** $\\int k f(x)\\,\\mathrm{d}x = k\\int f(x)\\,\\mathrm{d}x$ ($k \\ne 0$); $\\int [f(x) \\pm g(x)]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x \\pm \\int g(x)\\,\\mathrm{d}x$."
+      ],
+      "formulas": [
+        "Nguyên hàm hàm lũy thừa & phân thức: $\\int x^\\alpha\\,\\mathrm{d}x = \\frac{x^{\\alpha + 1}}{\\alpha + 1} + C$ ($\\alpha \\ne -1$); $\\quad \\int \\frac{1}{x}\\,\\mathrm{d}x = \\ln|x| + C$; $\\quad \\int \\frac{1}{x^2}\\,\\mathrm{d}x = -\\frac{1}{x} + C$.",
+        "Nguyên hàm hàm mũ: $\\int e^x\\,\\mathrm{d}x = e^x + C$; $\\quad \\int a^x\\,\\mathrm{d}x = \\frac{a^x}{\\ln a} + C$ ($0 < a \\ne 1$).",
+        "Nguyên hàm hàm lượng giác: $\\int \\cos x\\,\\mathrm{d}x = \\sin x + C$; $\\quad \\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$; $\\quad \\int \\frac{1}{\\cos^2 x}\\,\\mathrm{d}x = \\tan x + C$; $\\quad \\int \\frac{1}{\\sin^2 x}\\,\\mathrm{d}x = -\\cot x + C$.",
+        "Nguyên hàm mở rộng hàm hợp bậc nhất ($a \\ne 0$): $\\int f(ax + b)\\,\\mathrm{d}x = \\frac{1}{a} F(ax + b) + C$."
+      ]
+    },
+    {
+      "lesson_id": "T12_C4_B12",
+      "lesson_title": "Bài 12. Tích phân",
+      "svg_preset": "T12_C4_B12",
+      "svg_title": "Ý nghĩa hình học của tích phân xác định trên đoạn [a; b] và Công thức Newton – Leibniz",
+      "theory": [
+        "**1. Định nghĩa & Công thức Newton – Leibniz:** Cho $f(x)$ liên tục trên $[a; b]$ và $F(x)$ là một nguyên hàm của $f(x)$ trên $[a; b]$. Hiệu $F(b) - F(a)$ gọi là tích phân của $f(x)$ từ $a$ đến $b$, kí hiệu $\\int_{a}^{b} f(x)\\,\\mathrm{d}x = F(x)\\big|_{a}^{b} = F(b) - F(a)$.",
+        "**2. Ý nghĩa hình học:** Nếu $f(x)$ liên tục và không âm trên $[a; b]$ thì $\\int_{a}^{b} f(x)\\,\\mathrm{d}x$ chính là diện tích hình thang cong giới hạn bởi đồ thị $y = f(x)$, trục $Ox$ và hai đường thẳng $x = a, x = b$."
+      ],
+      "formulas": [
+        "Các tính chất quan trọng: $\\int_{a}^{a} f(x)\\,\\mathrm{d}x = 0$; $\\quad \\int_{b}^{a} f(x)\\,\\mathrm{d}x = -\\int_{a}^{b} f(x)\\,\\mathrm{d}x$; $\\quad \\int_{a}^{b} f(x)\\,\\mathrm{d}x = \\int_{a}^{c} f(x)\\,\\mathrm{d}x + \\int_{c}^{b} f(x)\\,\\mathrm{d}x$.",
+        "Tích phân của hàm đạo hàm: $\\int_{a}^{b} f'(x)\\,\\mathrm{d}x = f(b) - f(a)$."
+      ]
+    },
+    {
+      "lesson_id": "T12_C4_B13",
+      "lesson_title": "Bài 13. Ứng dụng hình học của tích phân",
+      "svg_preset": "T12_C4_B13",
+      "svg_title": "Diện tích hình phẳng giữa hai đồ thị và Thể tích khối tròn xoay quay quanh trục Ox",
+      "theory": [
+        "**1. Diện tích hình phẳng:** Hình phẳng giới hạn bởi hai đồ thị $y = f(x), y = g(x)$ liên tục trên $[a; b]$ và hai đường thẳng $x = a, x = b$ có diện tích $S = \\int_{a}^{b} |f(x) - g(x)|\\,\\mathrm{d}x$.",
+        "**2. Thể tích vật thể & Khối tròn xoay:** Vật thể có diện tích thiết diện vuông góc trục $Ox$ tại hoành độ $x \\in [a; b]$ là $S(x)$ có thể tích $V = \\int_{a}^{b} S(x)\\,\\mathrm{d}x$. Khi quay hình thang cong $y = f(x), y = 0, x = a, x = b$ quanh trục $Ox$, thiết diện là hình tròn bán kính $|f(x)|$ nên $V = \\pi \\int_{a}^{b} [f(x)]^2\\,\\mathrm{d}x$."
+      ],
+      "formulas": [
+        "Diện tích hình phẳng: Giới hạn bởi $y = f(x)$, $Ox$: $S = \\int_{a}^{b} |f(x)|\\,\\mathrm{d}x$; $\\quad$ Giữa hai đường cong: $S = \\int_{a}^{b} |f(x) - g(x)|\\,\\mathrm{d}x$.",
+        "Thể tích vật thể & Khối tròn xoay: Thiết diện $S(x)$: $V = \\int_{a}^{b} S(x)\\,\\mathrm{d}x$; $\\quad$ Khối tròn xoay quanh $Ox$: $V = \\pi \\int_{a}^{b} [f(x)]^2\\,\\mathrm{d}x$."
+      ]
+    },
+    {
+      "lesson_id": "T12_C4_BT",
+      "lesson_title": "Bài tập cuối chương IV",
+      "svg_preset": "T12_C4_BT",
+      "svg_title": "Liên hệ đồ thị f'(x) với diện tích S₁, S₂ và Kĩ thuật tách cận tại giao điểm c",
+      "theory": [
+        "**1. Liên hệ đồ thị đạo hàm $y = f'(x)$ và giá trị hàm số:** Nếu trên $[a; c]$ đồ thị $f'(x)$ nằm trên $Ox$ (diện tích $S_1$) và trên $[c; b]$ nằm dưới $Ox$ (diện tích $S_2$) thì $f(b) - f(a) = S_1 - S_2$.",
+        "**2. Xử lí dấu giá trị tuyệt đối trong diện tích hình phẳng:** Giải phương trình hoành độ giao điểm $f(x) = g(x)$ tìm các nghiệm $c_i \\in (a; b)$ để tách cận rồi đưa dấu $|\\dots|$ ra ngoài từng tích phân con."
+      ],
+      "formulas": [
+        "Đồ thị đạo hàm: $\\int_{a}^{b} f'(x)\\,\\mathrm{d}x = f(b) - f(a) = S_{\\text{trên}} - S_{\\text{dưới}}$.",
+        "Tách cận tính diện tích (có 1 nghiệm $c \\in (a; b)$): $S = \\left|\\int_{a}^{c}[f(x) - g(x)]\\,\\mathrm{d}x\\right| + \\left|\\int_{c}^{b}[f(x) - g(x)]\\,\\mathrm{d}x\\right|$."
+      ]
+    }
+  ]
+}
