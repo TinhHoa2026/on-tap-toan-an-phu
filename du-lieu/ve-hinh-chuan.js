@@ -5555,6 +5555,404 @@ body += txt(B[0] - 14, B[1] + 16, "B", { size: 14.5, italic: true, bold: true })
 body += txt(C[0] + 8, C[1] + 16, "C", { size: 14.5, italic: true, bold: true });
 return svgWrap(420, 212, body);
 }
+if (sc === "park_lake_square") {
+const curveLbl = escAmp(p.curveLabel || "y = (2x + 1)/(x - 1)");
+const lineLbl = escAmp(p.lineLabel || "y = -x + 4");
+const xIntLbl = escAmp(String(p.xInt !== undefined ? p.xInt : 4));
+const yIntLbl = escAmp(String(p.yInt !== undefined ? p.yInt : 4));
+const ox = 112, oy = 210, scU = 22;
+const pt = (x, y) => [r2(ox + x * scU), r2(oy - y * scU)];
+let body = "";
+body += arrowLine(48, oy, 382, oy, "#1e3a8a", 1.5);
+body += arrowLine(ox, 232, ox, 22, "#1e3a8a", 1.5);
+for (let k = -1; k <= 10; k++) {
+if (k === 0) continue;
+const [tx] = pt(k, 0);
+if (tx > 56 && tx < 368) body += `<circle cx="${tx}" cy="${oy}" r="1.9" fill="#fff" stroke="#1e3a8a" stroke-width="1"/>`;
+}
+for (let k = 1; k <= 7; k++) {
+const [, ty] = pt(0, k);
+if (ty > 32) body += `<circle cx="${ox}" cy="${ty}" r="1.9" fill="#fff" stroke="#1e3a8a" stroke-width="1"/>`;
+}
+// Line y = -x + 4 (x from -1.1 to 4.7)
+const [lx1, ly1] = pt(-1.1, 5.1), [lx2, ly2] = pt(4.7, -0.7);
+body += `<line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="#1e3a8a" stroke-width="1.9"/>`;
+// Branch of y = (2x+1)/(x-1) for x > 1 (x from 1.55 to 9.8)
+let curveD = "";
+for (let x = 1.58; x <= 9.8; x += 0.14) {
+const y = (2 * x + 1) / (x - 1);
+if (y > 7.6) continue;
+const [px, py] = pt(x, y);
+curveD += (curveD ? " L " : "M ") + `${px},${py}`;
+}
+body += `<path d="${curveD}" fill="none" stroke="#1e3a8a" stroke-width="2.1"/>`;
+// Exact square ABCD with A, D on y = -x + 4 and B, C on y = (2x+1)/(x-1)
+// Exact coordinates for this geometry: D(0.95, 3.05), A(2.35, 1.65), B(3.75, 3.05), C(2.35, 4.45) -> shifted nicely to sit right on both curves:
+// Solve for y=(2x+1)/(x-1) and y=-x+4: symmetric about y=x+1 (center I(1,2))!
+// Let u = x - 1, v = y - 2 => uv = 3 and u + v = 1 (line is u+v = 1? x+y=4 => u+1+v+2=4 => u+v=1!)
+// Square vertices symmetric wrt u=v: D(1+u1, 2+v1), A(1+v1, 2+u1) on u+v=1, and B, C on uv=3.
+// If side = s, midpoint on u+v=1 is (0.5, 0.5), normal dir (1,1)/sqrt(2), tangent (1,-1)/sqrt(2).
+// (0.5 + s/sqrt(2) + s/(2sqrt(2)))*(0.5 + s/sqrt(2) - s/(2sqrt(2))) = 3 => (0.5 + s/sqrt(2))^2 - s^2/8 = 3
+// Let t = s/sqrt(2): (0.5+t)^2 - t^2/4 = 3 => 0.75 t^2 + t - 2.75 = 0 => 3t^2 + 4t - 11 = 0 => t = (-2 + sqrt(37))/3 ~ 1.3609
+// Half-side along (1,-1)/sqrt(2) is t/2 = 0.6805 -> D: u=-0.18, v=1.18 => (0.82, 3.18); A: u=1.18, v=-0.18 => (2.18, 1.82);
+// B: u=2.54, v=1.18 => (3.54, 3.18); C: u=1.18, v=2.54 => (2.18, 4.54)! 100% EXACT!
+const A = pt(2.18, 1.82), B = pt(3.54, 3.18), C = pt(2.18, 4.54), D = pt(0.82, 3.18);
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#6366f1" fill-opacity="0.34" stroke="#1e3a8a" stroke-width="1.8"/>`;
+// Right angle marks inside square at A, B, C, D
+const ra = 7;
+body += `<polyline points="${r2(A[0]-ra)},${r2(A[1]-ra)} ${r2(A[0])},${r2(A[1]-2*ra)} ${r2(A[0]+ra)},${r2(A[1]-ra)}" fill="none" stroke="#1e3a8a" stroke-width="1.15"/>`;
+body += `<polyline points="${r2(B[0]-ra)},${r2(B[1]-ra)} ${r2(B[0]-2*ra)},${r2(B[1])} ${r2(B[0]-ra)},${r2(B[1]+ra)}" fill="none" stroke="#1e3a8a" stroke-width="1.15"/>`;
+body += `<polyline points="${r2(C[0]-ra)},${r2(C[1]+ra)} ${r2(C[0])},${r2(C[1]+2*ra)} ${r2(C[0]+ra)},${r2(C[1]+ra)}" fill="none" stroke="#1e3a8a" stroke-width="1.15"/>`;
+body += `<polyline points="${r2(D[0]+ra)},${r2(D[1]-ra)} ${r2(D[0]+2*ra)},${r2(D[1])} ${r2(D[0]+ra)},${r2(D[1]+ra)}" fill="none" stroke="#1e3a8a" stroke-width="1.15"/>`;
+if (sol) {
+const I = pt(1, 2);
+const M = pt(1.5, 2.5);
+const M2 = pt(2.86, 3.86);
+body += `<line x1="${pt(1, 0)[0]}" y1="28" x2="${pt(1, 0)[0]}" y2="226" stroke="#dc2626" stroke-width="1.25" stroke-dasharray="4,3"/>`;
+body += `<line x1="56" y1="${pt(0, 2)[1]}" x2="366" y2="${pt(0, 2)[1]}" stroke="#dc2626" stroke-width="1.25" stroke-dasharray="4,3"/>`;
+body += `<line x1="${I[0]}" y1="${I[1]}" x2="${M2[0]}" y2="${M2[1]}" stroke="#059669" stroke-width="1.7" stroke-dasharray="5,3"/>`;
+body += dot(I[0], I[1], "#dc2626", 3.5) + txt(I[0] - 12, I[1] - 6, "I", { size: 13.5, italic: true, bold: true, fill: "#dc2626" });
+body += dot(M[0], M[1], "#059669", 3.2) + txt(M[0] - 12, M[1] + 15, "M", { size: 12.5, italic: true, bold: true, fill: "#059669" });
+}
+[A, B, C, D].forEach(([px, py]) => {
+body += `<circle cx="${px}" cy="${py}" r="3.1" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>`;
+});
+body += txt(A[0] - 8, A[1] + 17, "A", { size: 14, italic: true, bold: true });
+body += txt(B[0] + 10, B[1] - 4, "B", { size: 14, italic: true, bold: true });
+body += txt(C[0] + 8, C[1] - 8, "C", { size: 14, italic: true, bold: true });
+body += txt(D[0] - 18, D[1] + 5, "D", { size: 14, italic: true, bold: true });
+body += txt(ox - 14, oy + 16, "O", { size: 14, italic: true, bold: true });
+body += txt(376, oy - 7, "x", { size: 14, italic: true, bold: true });
+body += txt(ox - 14, 28, "y", { size: 14, italic: true, bold: true });
+body += txt(ox - 12, pt(0, 4)[1] + 4, yIntLbl, { size: 13, anchor: "end" });
+body += txt(pt(4, 0)[0], oy + 17, xIntLbl, { size: 13, anchor: "middle" });
+body += txt(294, 108, curveLbl, { size: 13, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle" });
+body += txt(248, 194, lineLbl, { size: 13, italic: true, bold: true, fill: "#1e3a8a" });
+return svgWrap(430, 248, body);
+}
+if (sc === "river_survey_ab") {
+const cdLbl = escAmp(p.cdLabel || (p.cd ? `${p.cd} m` : "60 m"));
+const A = [152, 42], B = [312, 88], C = [108, 212], D = [242, 212];
+let body = "";
+// Gently curving blue river band between A,B and C,D
+body += `<path d="M 62,152 Q 112,142 162,150 T 262,144 T 364,136 L 364,174 Q 312,182 262,176 T 162,184 T 62,190 Z" fill="#bae6fd" fill-opacity="0.62" stroke="#38bdf8" stroke-width="1.3"/>`;
+if (sol) {
+body += `<polygon points="${A[0]},${A[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#dcfce7" fill-opacity="0.38"/>`;
+body += `<polygon points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#fef3c7" fill-opacity="0.38"/>`;
+body += `<path d="M ${C[0]+28},${C[1]} A 28 28 0 0 0 ${r2(C[0]+7)},${r2(C[1]-27)}" fill="none" stroke="#059669" stroke-width="1.6"/>`;
+body += `<path d="M ${D[0]-28},${D[1]} A 28 28 0 0 1 ${r2(D[0]-13)},${r2(D[1]-24)}" fill="none" stroke="#2563eb" stroke-width="1.6"/>`;
+}
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${C[0]}" y1="${C[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#0f172a" stroke-width="2.1"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#b91c1c" stroke-width="2.7"/>`;
+[A, B, C, D].forEach(([px, py]) => { body += dot(px, py, "#0f172a", 3.4); });
+body += txt(214, 168, "Con sông", { size: 13.5, italic: true, fill: "#0284c7", anchor: "middle" });
+body += txt(A[0] - 14, A[1] - 6, "A", { size: 15, italic: true, bold: true });
+body += txt(B[0] + 10, B[1] - 4, "B", { size: 15, italic: true, bold: true });
+body += txt(C[0] - 16, C[1] + 15, "C", { size: 15, italic: true, bold: true });
+body += txt(D[0] + 8, D[1] + 15, "D", { size: 15, italic: true, bold: true });
+body += txt((C[0] + D[0]) / 2, C[1] + 22, cdLbl, { size: 14, bold: true, fill: "#0f172a", anchor: "middle" });
+return svgWrap(430, 246, body);
+}
+if (sc === "lighthouse_ships") {
+const hLbl = escAmp(p.hLabel || (p.h ? `${p.h} m` : "60 m"));
+const angA = escAmp(p.angALabel || (p.angA ? `${p.angA}°` : "30°"));
+const angB = escAmp(p.angBLabel || (p.angB ? `${p.angB}°` : "45°"));
+const angH = escAmp(p.angHLabel || (p.angH ? `${p.angH}°` : "30°"));
+const M = [126, 46], H = [126, 198], B = [258, 166], A = [358, 198];
+let body = "";
+// Sky & sea backdrop
+body += `<rect x="48" y="14" width="356" height="104" fill="#dbeafe" fill-opacity="0.72"/>`;
+body += `<rect x="48" y="118" width="356" height="106" fill="#93c5fd" fill-opacity="0.58"/>`;
+// Rocky promontory under lighthouse
+body += `<polygon points="48,186 150,186 168,198 152,206 48,224" fill="#e7e5e4" stroke="#78716c" stroke-width="1.1"/>`;
+// Red-white striped lighthouse tower
+body += `<polygon points="113,192 139,192 134,64 118,64" fill="#ffffff" stroke="#7f1d1d" stroke-width="1.2"/>`;
+body += `<polygon points="114,174 138,174 137,154 115,154" fill="#dc2626"/>`;
+body += `<polygon points="115.5,134 136.5,134 135.5,114 116.5,114" fill="#dc2626"/>`;
+body += `<polygon points="117,94 135,94 134.2,74 117.8,74" fill="#dc2626"/>`;
+// Lantern room & dome
+body += `<rect x="115" y="59" width="22" height="5" fill="#991b1b"/>`;
+body += `<rect x="119" y="42" width="14" height="17" fill="#fef08a" stroke="#b45309" stroke-width="1"/>`;
+body += `<path d="M 116,42 Q 126,28 136,42 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>`;
+body += `<line x1="126" y1="24" x2="126" y2="33" stroke="#7f1d1d" stroke-width="1.5"/>`;
+if (sol) {
+body += `<polygon points="${H[0]},${H[1]} ${B[0]},${B[1]} ${A[0]},${A[1]}" fill="#fef08a" fill-opacity="0.45"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#dc2626" stroke-width="2.6"/>`;
+}
+// Ships B & A
+body += `<polygon points="${B[0]-16},${B[1]-2} ${B[0]+18},${B[1]-2} ${B[0]+13},${B[1]+5} ${B[0]-12},${B[1]+5}" fill="#1e3a8a" stroke="#0f172a" stroke-width="1"/>`;
+body += `<rect x="${B[0]-6}" y="${B[1]-9}" width="12" height="7" fill="#f8fafc" stroke="#1e293b" stroke-width="0.9"/>`;
+body += `<polygon points="${A[0]-20},${A[1]-2} ${A[0]+22},${A[1]-2} ${A[0]+16},${A[1]+7} ${A[0]-14},${A[1]+7}" fill="#b91c1c" stroke="#0f172a" stroke-width="1"/>`;
+body += `<rect x="${A[0]-8}" y="${A[1]-10}" width="16" height="8" fill="#f8fafc" stroke="#1e293b" stroke-width="0.9"/>`;
+// Geometry lines
+body += `<line x1="${M[0]}" y1="${M[1]}" x2="${H[0]}" y2="${H[1]}" stroke="#0f172a" stroke-width="1.7"/>`;
+body += `<line x1="${H[0]}" y1="${H[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#0f172a" stroke-width="1.7"/>`;
+body += `<line x1="${H[0]}" y1="${H[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#0f172a" stroke-width="1.7"/>`;
+if (!sol) body += `<line x1="${B[0]}" y1="${B[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#0f172a" stroke-width="1.6"/>`;
+body += `<line x1="${M[0]}" y1="${M[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="5,4"/>`;
+body += `<line x1="${M[0]}" y1="${M[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="5,4"/>`;
+// Height dimension arrow on left
+body += `<line x1="78" y1="${M[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#334155" stroke-width="1"/>`;
+body += `<line x1="78" y1="${H[1]}" x2="${H[0]}" y2="${H[1]}" stroke="#334155" stroke-width="1"/>`;
+body += arrowLine(86, H[1], 86, M[1], "#0f172a", 1.2);
+body += arrowLine(86, M[1], 86, H[1], "#0f172a", 1.2);
+// Angle arcs
+body += `<path d="M ${H[0]+54},${H[1]} A 54 54 0 0 0 ${r2(H[0]+52)},${r2(H[1]-13)}" fill="none" stroke="#0f172a" stroke-width="1.15"/>`;
+body += `<path d="M ${B[0]-32},${B[1]+8} A 33 33 0 0 1 ${r2(B[0]-22)},${r2(B[1]-24)}" fill="none" stroke="#0f172a" stroke-width="1.15"/>`;
+body += `<path d="M ${A[0]-38},${A[1]} A 38 38 0 0 1 ${r2(A[0]-32)},${r2(A[1]-21)}" fill="none" stroke="#0f172a" stroke-width="1.15"/>`;
+body += txt(76, (M[1] + H[1]) / 2 + 4, hLbl, { size: 13.5, bold: true, anchor: "end" });
+body += txt(M[0] + 15, M[1] - 4, "M", { size: 15, italic: true, bold: true });
+body += txt(H[0], H[1] + 20, "H", { size: 15, italic: true, bold: true, anchor: "middle" });
+body += txt(B[0] + 14, B[1] - 12, "B", { size: 15, italic: true, bold: true });
+body += txt(A[0] + 16, A[1] - 14, "A", { size: 15, italic: true, bold: true });
+body += txt(H[0] + 64, H[1] - 3, angH, { size: 12.5, bold: true });
+body += txt(B[0] - 48, B[1] - 6, angB, { size: 12.5, bold: true });
+body += txt(A[0] - 54, A[1] - 16, angA, { size: 12.5, bold: true });
+return svgWrap(430, 236, body);
+}
+if (sc === "engineer_canal_pump") {
+const dLbl = escAmp(p.dLabel || "d");
+let body = "";
+if (!sol) {
+// RAW MODE: Vivid real-world canal + garden + surveyor + A,B,C & pump O
+body += `<rect x="14" y="12" width="402" height="58" rx="6" fill="#bae6fd"/>`;
+body += `<rect x="14" y="70" width="402" height="162" fill="#bbf7d0"/>`;
+body += `<polygon points="74,70 120,70 416,184 416,232 232,232" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4"/>`;
+body += `<polygon points="74,70 84,70 248,232 232,232" fill="#94a3b8"/>`;
+// Small trees in garden
+[[172, 68], [214, 66], [278, 68], [344, 128]].forEach(([tx, ty]) => {
+body += `<rect x="${tx-3}" y="${ty}" width="6" height="14" fill="#78350f"/>`;
+body += `<circle cx="${tx}" cy="${ty-6}" r="14" fill="#22c55e" stroke="#15803d" stroke-width="1.2"/>`;
+});
+// Pump station icon at O
+const A = [174, 88], B = [312, 86], C = [346, 152], O = [242, 118];
+body += `<rect x="${O[0]+4}" y="${O[1]-10}" width="26" height="16" fill="#f1f5f9" stroke="#334155" stroke-width="1.1"/>`;
+body += `<polygon points="${O[0]+1},${O[1]-10} ${O[0]+17},${O[1]-20} ${O[0]+33},${O[1]-10}" fill="#dc2626"/>`;
+// Surveyor tripod on left bank
+body += `<line x1="78" y1="126" x2="62" y2="196" stroke="#b45309" stroke-width="2.4"/>`;
+body += `<line x1="78" y1="126" x2="94" y2="196" stroke="#b45309" stroke-width="2.4"/>`;
+body += `<line x1="78" y1="126" x2="78" y2="198" stroke="#d97706" stroke-width="2.4"/>`;
+body += `<rect x="70" y="114" width="16" height="11" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="1.2"/>`;
+body += `<circle cx="52" cy="118" r="8" fill="#fde68a" stroke="#1e293b" stroke-width="1.1"/>`;
+body += `<path d="M 43,115 Q 52,104 61,115 Z" fill="#ffffff" stroke="#334155" stroke-width="1"/>`;
+body += `<rect x="44" y="128" width="16" height="28" rx="4" fill="#84cc16" stroke="#365314" stroke-width="1.1"/>`;
+body += `<line x1="48" y1="156" x2="46" y2="196" stroke="#1e3a8a" stroke-width="5"/>`;
+body += `<line x1="56" y1="156" x2="58" y2="196" stroke="#1e3a8a" stroke-width="5"/>`;
+// Dashed red triangle ABC & point O
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+[A, B, C, O].forEach(([px, py]) => {
+body += `<circle cx="${px}" cy="${py}" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.6"/>`;
+});
+body += txt(A[0], A[1] - 11, "A", { size: 15, bold: true, fill: "#b91c1c", anchor: "middle" });
+body += txt(B[0] - 4, B[1] - 11, "B", { size: 15, bold: true, fill: "#b91c1c", anchor: "middle" });
+body += txt(C[0] + 14, C[1] + 5, "C", { size: 15, bold: true, fill: "#b91c1c" });
+body += txt(O[0] - 4, O[1] + 19, "O", { size: 15, bold: true, fill: "#b91c1c", anchor: "middle" });
+body += txt(152, 162, "Con mương nước", { size: 12.5, italic: true, bold: true, fill: "#0c4a6e", anchor: "middle" });
+body += txt(354, 54, "Khu vườn", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" });
+body += `<rect x="108" y="18" width="214" height="22" rx="11" fill="#1e3a8a"/><text x="215" y="33" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Minh họa: Vị trí đo đạc &amp; trụ bơm</text>`;
+return svgWrap(430, 244, body);
+}
+// SOLUTION MODE: Clean geometric modeling diagram (M, N, circumcircle of ABC, center O, radius R, angles)
+const M = [66, 134], N = [194, 212];
+const A = [212, 48], B = [302, 54], C = [340, 138];
+const O = [252, 128], R = 88;
+body += `<rect x="16" y="14" width="398" height="218" fill="#fefce8" stroke="#cbd5e1" stroke-width="1"/>`;
+body += `<polygon points="82,14 414,200 414,232 356,232 16,42 16,14" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.1"/>`;
+body += `<polygon points="82,14 414,14 414,200" fill="#ecfdf5" fill-opacity="0.82"/>`;
+body += `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="none" stroke="#1e3a8a" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="none" stroke="#0f172a" stroke-width="2"/>`;
+// Sightlines from M (green) and N (purple)
+[A, B, C].forEach(([px, py]) => {
+body += `<line x1="${M[0]}" y1="${M[1]}" x2="${px}" y2="${py}" stroke="#15803d" stroke-width="1.2" stroke-dasharray="6,3,1.5,3"/>`;
+body += `<line x1="${N[0]}" y1="${N[1]}" x2="${px}" y2="${py}" stroke="#7e22ce" stroke-width="1.2" stroke-dasharray="6,3,1.5,3"/>`;
+body += `<line x1="${O[0]}" y1="${O[1]}" x2="${px}" y2="${py}" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>`;
+});
+body += `<line x1="${M[0]}" y1="${M[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#78350f" stroke-width="2.1"/>`;
+body += `<path d="M ${M[0]+48},${M[1]+29} A 56 56 0 0 0 ${M[0]+56},${M[1]}" fill="none" stroke="#15803d" stroke-width="1.4"/>`;
+body += `<path d="M ${N[0]-38},${N[1]-23} A 44 44 0 0 1 ${N[0]+14},${N[1]-42}" fill="none" stroke="#7e22ce" stroke-width="1.4"/>`;
+[A, B, C].forEach(([px, py]) => { body += dot(px, py, "#1e3a8a", 3.4); });
+body += dot(O[0], O[1], "#dc2626", 4.2);
+body += dot(M[0], M[1], "#78350f", 3.6);
+body += dot(N[0], N[1], "#78350f", 3.6);
+body += txt(A[0] - 12, A[1] - 8, "A", { size: 14, italic: true, bold: true });
+body += txt(B[0] + 10, B[1] - 6, "B", { size: 14, italic: true, bold: true });
+body += txt(C[0] + 12, C[1] + 5, "C", { size: 14, italic: true, bold: true });
+body += txt(O[0] - 14, O[1] + 16, "O", { size: 14, italic: true, bold: true, fill: "#dc2626" });
+body += txt(222, 92, "R", { size: 13.5, italic: true, bold: true, fill: "#dc2626" });
+body += txt(M[0] - 18, M[1] + 5, "M", { size: 14, italic: true, bold: true, fill: "#78350f" });
+body += txt(N[0], N[1] + 17, "N", { size: 14, italic: true, bold: true, fill: "#78350f", anchor: "middle" });
+body += txt((M[0]+N[0])/2 - 12, (M[1]+N[1])/2 + 16, dLbl, { size: 13.5, italic: true, bold: true, fill: "#78350f" });
+body += txt(362, 34, "Khu vườn", { size: 12, bold: true, fill: "#166534", anchor: "middle" });
+return svgWrap(430, 244, body);
+}
+if (sc === "radar_airplane") {
+const hLbl = escAmp(p.hLabel || (p.h ? `${p.h} km` : "10 km"));
+const xLbl = escAmp(p.xLabel || "x");
+const sLbl = escAmp(p.sLabel || "s");
+const O = [118, 198], P = [312, 74], H = [118, 74];
+let body = "";
+if (sol) {
+body += `<polygon points="${O[0]},${O[1]} ${H[0]},${H[1]} ${P[0]},${P[1]}" fill="#dbeafe" fill-opacity="0.52"/>`;
+body += `<polyline points="${H[0]},${H[1]+11} ${H[0]+11},${H[1]+11} ${H[0]+11},${H[1]}" fill="none" stroke="#dc2626" stroke-width="1.35"/>`;
+}
+body += arrowLine(O[0], O[1], 386, O[1], "#1e293b", 1.5);
+body += arrowLine(O[0], O[1], O[0], 24, "#1e293b", 1.5);
+// Radar concentric quarter-arcs
+[26, 44, 62, 80].forEach(rad => {
+body += `<path d="M ${O[0]},${O[1]-rad} A ${rad} ${rad} 0 0 1 ${O[0]+rad},${O[1]}" fill="none" stroke="#334155" stroke-width="1.05"/>`;
+});
+// Radar tower icon left of origin
+body += `<polygon points="${O[0]-22},${O[1]} ${O[0]-12},${O[1]} ${O[0]-17},${O[1]-22}" fill="#dc2626" stroke="#1e293b" stroke-width="1"/>`;
+body += `<path d="M ${O[0]-25},${O[1]-26} A 9 9 0 0 0 ${O[0]-25},${O[1]-10}" fill="none" stroke="#0284c7" stroke-width="1.2"/>`;
+body += `<path d="M ${O[0]-9},${O[1]-26} A 9 9 0 0 1 ${O[0]-9},${O[1]-10}" fill="none" stroke="#0284c7" stroke-width="1.2"/>`;
+// Dashed lines x and s
+body += `<line x1="${H[0]}" y1="${H[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="6,4"/>`;
+body += `<line x1="${O[0]}" y1="${O[1]}" x2="${P[0]}" y2="${P[1]}" stroke="${sol ? '#dc2626' : '#0f172a'}" stroke-width="${sol ? 2.1 : 1.5}" stroke-dasharray="6,4"/>`;
+// Sleek vector airplane at P
+body += `<g transform="translate(${P[0]},${P[1]-4})">`;
+body += `<ellipse cx="6" cy="0" rx="24" ry="5.5" fill="#bae6fd" stroke="#0f172a" stroke-width="1.2"/>`;
+body += `<polygon points="-14,-2 -24,-13 -16,-13 -6,-2" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>`;
+body += `<polygon points="0,3 -14,15 -6,15 10,3" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>`;
+body += `<polygon points="4,-4 0,-15 7,-15 12,-4" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>`;
+body += `</g>`;
+// Height dimension arrow
+body += arrowLine(98, O[1], 98, H[1], "#1e293b", 1.2);
+body += arrowLine(98, H[1], 98, O[1], "#1e293b", 1.2);
+body += txt(88, (O[1] + H[1]) / 2 + 5, hLbl, { size: 14, bold: true, anchor: "end" });
+body += txt((H[0] + P[0]) / 2, H[1] + 17, xLbl, { size: 15, italic: true, bold: true, anchor: "middle" });
+body += txt((O[0] + P[0]) / 2 + 12, (O[1] + P[1]) / 2 + 14, sLbl, { size: 15, italic: true, bold: true, fill: sol ? "#dc2626" : "#0f172a" });
+body += txt(O[0] - 12, 32, "y", { size: 15, italic: true, bold: true });
+body += txt(380, O[1] + 17, "x", { size: 15, italic: true, bold: true });
+return svgWrap(420, 224, body);
+}
+if (sc === "fire_truck_ladder") {
+const hLbl = escAmp(p.hLabel || (p.h ? `${p.h} m` : "10 m"));
+const wLbl = escAmp(p.wLabel || (p.w ? `${p.w} m` : "12 m"));
+let body = "";
+// Building facade with checkerboard window pattern
+body += `<rect x="74" y="18" width="66" height="202" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>`;
+for (let r = 0; r < 14; r++) {
+for (let c = 0; c < 4; c++) {
+if ((r + c) % 2 === 0) {
+body += `<rect x="${76 + c * 16}" y="${20 + r * 14}" width="14" height="12" fill="#0f172a"/>`;
+} else {
+body += `<rect x="${76 + c * 16}" y="${20 + r * 14}" width="14" height="12" fill="#e0f2fe"/>`;
+}
+}
+}
+// Overhang / canopy area (height = 10 m, width = 12 m)
+const wallX = 140, groundY = 220, roofY = 148, roofOutX = 244;
+body += `<rect x="${wallX}" y="${roofY}" width="${roofOutX - wallX}" height="${groundY - roofY}" fill="#f1f5f9" fill-opacity="0.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+body += `<line x1="${wallX}" y1="${roofY}" x2="${roofOutX}" y2="${roofY}" stroke="#475569" stroke-width="2.2"/>`;
+if (sol) {
+body += `<polygon points="${wallX},68 ${wallX},${roofY} ${roofOutX},${roofY}" fill="#fee2e2" fill-opacity="0.65"/>`;
+body += `<polygon points="${roofOutX},${roofY} ${roofOutX},${groundY} 336,${groundY}" fill="#dbeafe" fill-opacity="0.65"/>`;
+body += `<line x1="${roofOutX}" y1="${roofY}" x2="${roofOutX}" y2="${groundY}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+body += txt(294, 212, "x", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" });
+body += txt(wallX + 12, 114, "y", { size: 13.5, italic: true, bold: true, fill: "#dc2626" });
+}
+// Ground line
+body += `<line x1="56" y1="${groundY}" x2="386" y2="${groundY}" stroke="#334155" stroke-width="1.8"/>`;
+// Ladder from fire truck (336, 198) over canopy corner (244, 148) to building wall (140, 74)
+const L1 = [140, 74], L2 = [336, 198];
+body += `<line x1="${L1[0]}" y1="${L1[1]-3}" x2="${L2[0]}" y2="${L2[1]-3}" stroke="#1e293b" stroke-width="2"/>`;
+body += `<line x1="${L1[0]}" y1="${L1[1]+4}" x2="${L2[0]}" y2="${L2[1]+4}" stroke="#1e293b" stroke-width="2"/>`;
+for (let k = 1; k <= 12; k++) {
+const t = k / 13;
+const rx = r2(L1[0] + (L2[0] - L1[0]) * t), ry = r2(L1[1] + (L2[1] - L1[1]) * t);
+body += `<line x1="${rx}" y1="${ry-3}" x2="${rx}" y2="${ry+4}" stroke="#475569" stroke-width="1.1"/>`;
+}
+// Fire truck icon
+body += `<rect x="292" y="192" width="74" height="22" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.3"/>`;
+body += `<rect x="296" y="196" width="14" height="9" fill="#bae6fd" stroke="#1e293b" stroke-width="0.9"/>`;
+body += `<rect x="314" y="196" width="12" height="9" fill="#bae6fd" stroke="#1e293b" stroke-width="0.9"/>`;
+body += `<circle cx="308" cy="215" r="6" fill="#1e293b"/><circle cx="308" cy="215" r="2.5" fill="#cbd5e1"/>`;
+body += `<circle cx="344" cy="215" r="6" fill="#1e293b"/><circle cx="344" cy="215" r="2.5" fill="#cbd5e1"/>`;
+body += `<circle cx="358" cy="215" r="6" fill="#1e293b"/><circle cx="358" cy="215" r="2.5" fill="#cbd5e1"/>`;
+// Dimension arrows: 10 m vertical & 12 m horizontal
+body += arrowLine(158, groundY, 158, roofY, "#1e293b", 1.2);
+body += arrowLine(158, roofY, 158, groundY, "#1e293b", 1.2);
+body += `<rect x="143" y="175" width="32" height="18" rx="3" fill="#e2e8f0"/><text x="159" y="188" font-size="12" font-weight="700" text-anchor="middle">${hLbl}</text>`;
+body += arrowLine(wallX, 134, roofOutX, 134, "#1e293b", 1.2);
+body += arrowLine(roofOutX, 134, wallX, 134, "#1e293b", 1.2);
+body += `<rect x="174" y="124" width="36" height="18" rx="3" fill="#e2e8f0"/><text x="192" y="137" font-size="12" font-weight="700" text-anchor="middle">${wLbl}</text>`;
+return svgWrap(420, 236, body);
+}
+if (sc === "two_objects_xyz") {
+const aLbl = escAmp(p.aLabel || "A(1; 2; 1)");
+const bLbl = escAmp(p.bLabel || "B(21; 17; 11)");
+const v1Lbl = escAmp(p.v1Label || "v₁");
+const v2Lbl = escAmp(p.v2Label || "v₂");
+const O = [208, 184];
+const A = [108, 162], M = [194, 112], B = [258, 58], N = [346, 134];
+let body = "";
+// Oxyz axes with tick marks
+body += arrowLine(O[0], O[1], 78, 224, "#475569", 1.5);
+body += arrowLine(O[0], O[1], 392, 214, "#475569", 1.5);
+body += arrowLine(O[0], O[1], 208, 20, "#475569", 1.5);
+// Dashed projections onto Oxy
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${A[0]}" y2="196" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${B[0]}" y2="168" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+body += `<line x1="${N[0]}" y1="${N[1]}" x2="${N[0]}" y2="200" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+body += `<line x1="${B[0]}" y1="168" x2="${N[0]}" y2="200" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+// Velocity trajectory arrows
+body += arrowLine(A[0], A[1], M[0], M[1], "#1e3a8a", 2.6);
+body += arrowLine(B[0], B[1], N[0], N[1], "#9a3412", 2.6);
+if (sol) {
+body += `<line x1="${M[0]}" y1="${M[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="5,4"/>`;
+body += txt((M[0]+N[0])/2, (M[1]+N[1])/2 - 8, "MN min", { size: 12.5, bold: true, fill: "#dc2626", anchor: "middle" });
+}
+// Helicopter SVG icon near M
+body += `<g transform="translate(${M[0]-10},${M[1]-22})"><line x1="-18" y1="-10" x2="18" y2="-10" stroke="#1e3a8a" stroke-width="1.8"/><line x1="0" y1="-10" x2="0" y2="-4" stroke="#1e3a8a" stroke-width="1.6"/><line x1="-8" y1="0" x2="-22" y2="-4" stroke="#1d4ed8" stroke-width="2.6"/><ellipse cx="2" cy="0" rx="12" ry="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/><ellipse cx="7" cy="-1" rx="5" ry="3.2" fill="#bae6fd"/><line x1="-8" y1="8" x2="10" y2="8" stroke="#334155" stroke-width="1.4"/></g>`;
+// Hot air balloon SVG icon near N
+body += `<g transform="translate(${N[0]+2},${N[1]-28})"><path d="M -4,8 C -16,-2 -16,-22 0,-22 C 16,-22 16,-2 4,8 Z" fill="#f59e0b" stroke="#9a3412" stroke-width="1.2"/><path d="M 0,-22 C -6,-10 -5,0 -2,8 M 0,-22 C 6,-10 5,0 2,8" fill="none" stroke="#dc2626" stroke-width="1.1"/><rect x="-4" y="11" width="8" height="6" fill="#78350f"/></g>`;
+[A, M, B, N].forEach(([px, py]) => { body += dot(px, py, "#0f172a", 3.4); });
+body += txt(A[0] - 8, A[1] + 16, aLbl, { size: 13.5, bold: true, anchor: "end" });
+body += txt(B[0] + 6, B[1] - 8, bLbl, { size: 13.5, bold: true });
+body += txt(M[0] + 10, M[1] + 5, "M(t)", { size: 13.5, italic: true, bold: true });
+body += txt(N[0] + 10, N[1] + 14, "N(t)", { size: 13.5, italic: true, bold: true });
+body += txt(138, 126, v1Lbl, { size: 13, italic: true, bold: true, fill: "#1e3a8a", anchor: "end" });
+body += txt(284, 148, v2Lbl, { size: 13, italic: true, bold: true, fill: "#9a3412", anchor: "end" });
+body += txt(O[0] + 4, O[1] + 20, "O(0; 0; 0)", { size: 13, bold: true });
+body += txt(66, 232, "x", { size: 14.5, italic: true, bold: true });
+body += txt(396, 222, "y", { size: 14.5, italic: true, bold: true });
+body += txt(216, 28, "z", { size: 14.5, italic: true, bold: true });
+return svgWrap(430, 244, body);
+}
+if (sc === "fence_wall") {
+const totalLbl = escAmp(p.totalLabel || (p.length ? `Tổng lưới rào 3 cạnh: ${p.length} m` : "Khu đất hình chữ nhật rào 3 cạnh sát tường"));
+let body = "";
+// Brick wall at top
+body += `<rect x="44" y="28" width="332" height="44" fill="#94a3b8" stroke="#475569" stroke-width="1.8"/>`;
+[43, 58].forEach(ry => { body += `<line x1="44" y1="${ry}" x2="376" y2="${ry}" stroke="#64748b" stroke-width="1"/>`; });
+for (let rx = 74; rx < 370; rx += 42) {
+body += `<line x1="${rx}" y1="28" x2="${rx}" y2="43" stroke="#64748b" stroke-width="1"/>`;
+body += `<line x1="${rx+20}" y1="43" x2="${rx+20}" y2="58" stroke="#64748b" stroke-width="1"/>`;
+body += `<line x1="${rx}" y1="58" x2="${rx}" y2="72" stroke="#64748b" stroke-width="1"/>`;
+}
+body += txt(210, 54, "Bức tường đá có sẵn", { size: 13, bold: true, fill: "#ffffff", anchor: "middle" });
+// Garden area
+body += `<polygon points="94,72 326,72 354,174 66,174" fill="#dcfce7" stroke="#1e3a8a" stroke-width="2.6"/>`;
+body += `<line x1="94" y1="72" x2="326" y2="72" stroke="#475569" stroke-width="2.2"/>`;
+// Small green crops inside garden
+for (let row = 0; row < 3; row++) {
+for (let col = 0; col < 6; col++) {
+body += `<circle cx="${116 + col * 38}" cy="${98 + row * 25}" r="7.5" fill="#22c55e" fill-opacity="0.72"/>`;
+}
+}
+if (sol) {
+body += txt(64, 128, "x", { size: 15, italic: true, bold: true, fill: "#dc2626", anchor: "end" });
+body += txt(356, 128, "x", { size: 15, italic: true, bold: true, fill: "#dc2626" });
+body += txt(210, 194, p.sideLabel || "L − 2x", { size: 14, italic: true, bold: true, fill: "#dc2626", anchor: "middle" });
+} else {
+body += txt(210, 198, totalLbl, { size: 13, bold: true, fill: "#1e3a8a", anchor: "middle" });
+}
+return svgWrap(420, 214, body);
+}
 if (sc === "solar_panel") {
 const A = [92, 166], B = [276, 166], C = [332, 114], D = [148, 114];
 const C1 = [332, 62], D1 = [148, 62];
@@ -5610,12 +6008,12 @@ return {
 chapterModels,
 polygons2D: ["triangle", "right_triangle", "trapezoid", "parallelogram", "rectangle", "regular_hexagon", "circle_chord"],
 solids3D: ["cone", "cylinder", "sphere", "pyramid_SA_perp"],
-realWorldSvgScenes: ["parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel"]
+realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel"]
 };
 }
 
 global.MATH_SVG_ENGINE = {
-version: "7.3-5pillars-10experts-dualsvg",
+version: "8.0-parametric-realworld-svg",
 listPresets: function () { return Object.keys(PRESETS); },
 listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
 hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
