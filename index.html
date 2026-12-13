@@ -1118,7 +1118,7 @@ function compressImageDataUrl(dataUrl, maxWidth, quality) {
 }
 
 // Giải pháp 4: Ghi localStorage an toàn — không bao giờ nuốt lỗi QuotaExceededError âm thầm
-function safeLocalSet(key, strVal) {
+function safeLocalSet(key, strVal, silentMode) {
     try {
         localStorage.setItem(key, strVal);
         return true;
@@ -1133,7 +1133,7 @@ function safeLocalSet(key, strVal) {
             localStorage.setItem(key, strVal);
             return true;
         } catch (err2) {
-            if (!window._otapQuotaAlertShown) {
+            if (!silentMode && !window._otapQuotaAlertShown) {
                 window._otapQuotaAlertShown = true;
                 setTimeout(() => { window._otapQuotaAlertShown = false; }, 12000);
                 alert("⚠️ Bộ nhớ localStorage trình duyệt đã ĐẦY (100%) nên không thể lưu khóa '" + key + "'!\n\nThầy hãy bấm nút '💾 Bộ nhớ' trên thanh công cụ để chuyển dữ liệu sang IndexedDB & giải phóng bộ nhớ chỉ bằng 1 chạm (giữ nguyên 100% đề và câu hỏi).");
@@ -1808,12 +1808,12 @@ const show = inp.type === "password";
 inp.type = show ? "text" : "password";
 if (btn) btn.innerText = show ? "🙈 Ẩn" : "👁️ Hiện";
 }
-function persistSavedPassword(role, passVal) {
+function persistSavedPassword(role, passVal, silentMode) {
 if (!passVal) return;
 try {
 const store = JSON.parse(localStorage.getItem('SAVED_LOGIN_PASSWORDS') || '{}');
 store[role] = passVal;
-safeLocalSet('SAVED_LOGIN_PASSWORDS', JSON.stringify(store));
+safeLocalSet('SAVED_LOGIN_PASSWORDS', JSON.stringify(store), Boolean(silentMode));
 updateSavedPasswordButtonsUI();
 } catch (e) {}
 }
@@ -7120,7 +7120,8 @@ ${createdCodes.map(c => `
     function onGmailClassChange() {
         const cls = document.getElementById('gmail-class-select').value || "10A1";
         const sel = document.getElementById('gmail-student-select');
-        const list = STUDENT_ROSTER[cls] || [];
+        const _rosterMap = (typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
+        const list = _rosterMap[cls] || [];
         sel.innerHTML = '<option value="">-- Chọn họ và tên từ danh sách lớp --</option>' +
             list.map((st, idx) => `<option value="${st}" translate="no">${idx + 1}. ${st}</option>`).join('');
     }
@@ -7221,7 +7222,8 @@ ${createdCodes.map(c => `
         const selectName = document.getElementById('student-name-select');
         if (!clsEl || !selectName) return;
         const cls = (clsEl.value || "").trim().toUpperCase();
-        const students = STUDENT_ROSTER[cls] || [];
+        const _rosterMap = (typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
+        const students = _rosterMap[cls] || [];
         if (cls && students.length > 0) {
             if (_lastPopulatedClass === cls && selectName.options.length > 1) return;
             _lastPopulatedClass = cls;
@@ -7237,7 +7239,8 @@ ${createdCodes.map(c => `
         const selectName = document.getElementById('student-name-select');
         if (!clsEl || !selectName) return;
         const cls = (clsEl.value || "").trim().toUpperCase();
-        if (cls && STUDENT_ROSTER[cls] && selectName.options.length <= 1) {
+        const _rosterMap = (typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
+        if (cls && _rosterMap[cls] && selectName.options.length <= 1) {
             _lastPopulatedClass = "";
             onClassChange();
         }
@@ -7315,7 +7318,7 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
                 }
                 currentUser = { name: aName, cls: "Quản trị", grade: "10", role: "admin", email: "" };
                 document.getElementById('portal-user-label').innerText = aName;
-                persistSavedPassword('admin', aPass);
+                persistSavedPassword('admin', aPass, true);
             } else {
                 const tName = (document.getElementById('teacher-name-input')?.value || "").trim() || "Giáo viên";
                 const tPass = (document.getElementById('teacher-pass-input')?.value || "").trim();
@@ -7325,7 +7328,7 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
                 }
                 currentUser = { name: tName, cls: "Tổ Toán", grade: "10", role: "teacher", email: "" };
                 document.getElementById('portal-user-label').innerText = tName;
-                persistSavedPassword('teacher', tPass);
+                persistSavedPassword('teacher', tPass, true);
             }
             applyRolePermissions();
             document.getElementById('login-screen').classList.add('hidden');
@@ -7688,17 +7691,18 @@ ${isStudent ? '• Bài giảng & Đề ôn luyện' : '• Bài giảng, Ngân 
             alert("Thầy vui lòng tích chọn ít nhất 1 mục cần dọn.");
             return;
         }
-        if (chkBank && !confirm("⚠️ Thầy đang chọn xóa Ngân hàng câu hỏi Word tạm.
-Hãy chắc chắn thầy đã bấm '📦 Sao lưu Ngân hàng (.js)' và tải lên GitHub trước khi dọn. Tiếp tục?")) {
+        if (chkBank && !confirm("⚠️ Thầy đang chọn xóa Ngân hàng câu hỏi Word tạm.\nHãy chắc chắn thầy đã bấm '📦 Sao lưu Ngân hàng (.js)' và tải lên GitHub trước khi dọn. Tiếp tục?")) {
             return;
         }
         let cleanedNotes = [];
         if (chkLec) {
             const lecKeys = new Set();
-            for (let i = 0; i < localStorage.length; i++) {
-                const k = localStorage.key(i);
-                if (k && k.startsWith("CUSTOM_LECTURE_")) lecKeys.add(k);
-            }
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && k.startsWith("CUSTOM_LECTURE_")) lecKeys.add(k);
+                }
+            } catch (_) {}
             Object.keys(window._otapIdbMirror || {}).forEach(k => { if (k.startsWith("CUSTOM_LECTURE_")) lecKeys.add(k); });
             lecKeys.forEach(k => otapRemoveKey(k));
             cleanedNotes.push(`Đã dọn ${lecKeys.size} cache bài giảng cũ`);
@@ -7738,9 +7742,7 @@ Hãy chắc chắn thầy đã bấm '📦 Sao lưu Ngân hàng (.js)' và tải
         if (bankPanel && !bankPanel.classList.contains('hidden') && typeof renderQuestionBankTreePanel === "function") {
             renderQuestionBankTreePanel();
         }
-        alert("✅ Đã hoàn tất dọn bộ nhớ thông minh:
-• " + cleanedNotes.join("
-• "));
+        alert("✅ Đã hoàn tất dọn bộ nhớ thông minh:\n• " + cleanedNotes.join("\n• "));
     }
     function downloadGradeQuestionBankJsFile(grade) {
         const g = String(grade || selectedFolderGrade || "12");
@@ -9931,7 +9933,8 @@ ${extraHtml}
         items.forEach(it => { if (!idSeen.has(it.id)) { existingSaved.push(it); idSeen.add(it.id); } });
         let quotaWarn = "";
         try {
-            otapWriteJson('CUSTOM_WORD_QUESTIONS', existingSaved);
+            const savedOk = otapWriteJson('CUSTOM_WORD_QUESTIONS', existingSaved);
+            if (!savedOk) throw new Error("Storage full");
         } catch (lsErr) {
             quotaWarn = "\n⚠️ Lưu ý: Bộ nhớ tạm trình duyệt (5 MB) đã đầy nên câu hỏi mới chỉ giữ trên phiên hiện tại. Thầy hãy bấm ngay nút '📦 Xuất file .js lên GitHub' ở trên để lưu vĩnh viễn không giới hạn dung lượng!";
         }
