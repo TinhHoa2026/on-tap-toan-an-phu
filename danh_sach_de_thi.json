@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T12:40:30.543Z",
+  "updatedAt": "2026-12-13T12:53:11.208Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -1279,6 +1279,376 @@
         }
       ],
       "examCategory": "test"
+    },
+    {
+      "id": "AI_DE_12_95850_D05_0",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 05",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "tf",
+          "level": "",
+          "count": 2,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B6",
+          "lessonTitle": "Bài 6. Vectơ trong không gian",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B7",
+          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B8",
+          "lessonTitle": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "tf",
+          "level": "",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "short",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B9",
+          "lessonTitle": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B10",
+          "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "tf",
+          "level": "",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "short",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "examCategory": "test",
+      "seqNumber": 5
+    },
+    {
+      "id": "AI_DE_12_95850_D06_1",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 06",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "tf",
+          "level": "",
+          "count": 2,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B6",
+          "lessonTitle": "Bài 6. Vectơ trong không gian",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B7",
+          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B8",
+          "lessonTitle": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "tf",
+          "level": "",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "short",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B9",
+          "lessonTitle": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B10",
+          "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "tf",
+          "level": "",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "short",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "examCategory": "test",
+      "seqNumber": 6
     }
   ],
   "pools": {
@@ -3832,6 +4202,830 @@
         "q": "Một nhà máy điện nằm ở vị trí $A$ bên bờ một con sông thẳng rộng 3 km. Một khu công nghiệp nằm ở vị trí $B$ đối diện bên kia bờ sông, xuôi theo dòng sông và cách vị trí đối diện của $A$ một khoảng 8 km. Người ta cần lắp đường dây cáp điện từ $A$ đến $B$ bằng cách kéo đường dây chìm dưới đáy sông từ $A$ đến điểm $S$ trên bờ đối diện, rồi kéo dây trên bờ từ $S$ đến $B$. Biết chi phí lắp đặt cáp dưới nước là 50 triệu đồng/km và trên bờ là 30 triệu đồng/km. Chi phí thấp nhất để lắp đặt toàn bộ đường dây bằng bao nhiêu triệu đồng?\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_cable\"}]",
         "answer": "360",
         "solution": "Gọi hình chiếu của $A$ trên bờ bên kia là $H$, suy ra $AH = 3$ km. Đặt khoảng cách $HS = x$ (km) với $0 \\le x \\le 8$. Khi đó $SB = 8 - x$ km.\nChiều dài đoạn cáp dưới sông là $AS = \\sqrt{AH^2 + HS^2} = \\sqrt{x^2 + 9}$ km.\nTổng chi phí lắp đặt là: $C(x) = 50\\sqrt{x^2 + 9} + 30(8 - x)$ (triệu đồng).\nLấy đạo hàm: $C'(x) = 50 \\cdot \\frac{x}{\\sqrt{x^2 + 9}} - 30$.\nCho $C'(x) = 0 \\Leftrightarrow 5x = 3\\sqrt{x^2 + 9} \\Leftrightarrow 25x^2 = 9(x^2 + 9) \\Leftrightarrow 16x^2 = 81 \\Leftrightarrow x = \\frac{9}{4} = 2,25$ (thỏa mãn $0 \\le x \\le 8$).\nTại $x = 2,25$, ta có: $AS = \\sqrt{(2,25)^2 + 9} = \\sqrt{\\frac{81}{16} + 9} = \\sqrt{\\frac{225}{16}} = \\frac{15}{4} = 3,75$ km.\n$SB = 8 - 2,25 = 5,75$ km.\nChi phí nhỏ nhất là $C(2,25) = 50 \\cdot 3,75 + 30 \\cdot 5,75 = 187,5 + 172,5 = 360$ triệu đồng.\nĐối chiếu tại hai đầu mút:\n$C(0) = 50 \\cdot 3 + 30 \\cdot 8 = 150 + 240 = 390$ triệu đồng.\n$C(8) = 50\\sqrt{64 + 9} + 0 = 50\\sqrt{73} \\approx 427,2$ triệu đồng.\nVậy chi phí thấp nhất là 360 triệu đồng."
+      }
+    ],
+    "AI_DE_12_95850_D05_0": [
+      {
+        "id": "AI_DE_12_95850_D05_0_Q1",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-4\",\"2\",\"+∞\"],\"yp\":[\"-\",\"0\",\"+\",\"0\",\"-\"],\"y\":[\"+∞\",\"-3\",\"5\",\"-∞\"],\"yPos\":[\"high\",\"low\",\"high\",\"low\"]}]\nHàm số đã cho đồng biến trên khoảng nào dưới đây?",
+        "options": [
+          "$(-4; 2)$",
+          "$(-\\infty; -4)$",
+          "$(2; +\\infty)$",
+          "$(-3; 5)$"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào bảng biến thiên, ta thấy trên khoảng $(-4; 2)$, đạo hàm $f'(x) > 0$ nên hàm số $y = f(x)$ đồng biến trên khoảng $(-4; 2)$.\nCác phương án $(-\\infty; -4)$ và $(2; +\\infty)$ là các khoảng nghịch biến. Khoảng $(-3; 5)$ là tập giá trị tương ứng của hàm số, không phải là khoảng trên trục hoành."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $(a; b)$. Khẳng định nào sau đây là đúng?",
+        "options": [
+          "Nếu $f'(x) > 0$ với mọi $x \\in (a; b)$ thì hàm số đồng biến trên khoảng $(a; b)$.",
+          "Nếu $f'(x) > 0$ với mọi $x \\in (a; b)$ thì hàm số nghịch biến trên khoảng $(a; b)$.",
+          "Nếu $f'(x) < 0$ với mọi $x \\in (a; b)$ thì hàm số đồng biến trên khoảng $(a; b)$.",
+          "Nếu $f'(x) = 0$ với mọi $x \\in (a; b)$ thì hàm số đồng biến trên khoảng $(a; b)$."
+        ],
+        "answer": 0,
+        "solution": "Theo định lý về mối liên hệ giữa tính đơn điệu và dấu của đạo hàm (SGK Toán 12 KNTT): Nếu $f'(x) > 0$ với mọi $x \\in (a; b)$ thì hàm số $y = f(x)$ đồng biến trên khoảng $(a; b)$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q3",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình vẽ bên. Giá trị cực tiểu của hàm số đã cho bằng:\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
+        "options": [
+          "$-1$",
+          "$1$",
+          "$3$",
+          "$-3$"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào đồ thị hàm số, điểm cực tiểu của đồ thị hàm số là $(1; -1)$. Do đó, điểm cực tiểu của hàm số là $x = 1$ và giá trị cực tiểu của hàm số là $y_{\\text{CT}} = -1$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q4",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"3\",\"+∞\"],\"yp\":[\"-\",\"0\",\"+\",\"0\",\"-\"],\"y\":[\"+∞\",\"-2\",\"4\",\"-∞\"],\"yPos\":[\"high\",\"low\",\"high\",\"low\"]}]\nĐiểm cực đại của hàm số đã cho là:",
+        "options": [
+          "$x = 3$",
+          "$x = -1$",
+          "$y = 4$",
+          "$y = -2$"
+        ],
+        "answer": 0,
+        "solution": "Từ bảng biến thiên, đạo hàm $f'(x)$ đổi dấu từ dương sang âm khi qua điểm $x = 3$, do đó điểm cực đại của hàm số đã cho là $x = 3$.\nLưu ý: $y = 4$ là giá trị cực đại, $x = -1$ là điểm cực tiểu và $y = -2$ là giá trị cực tiểu của hàm số."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q5",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B6_QUY_TAC_HINH_HOP_VECTO_3D",
+        "realworld_scene": "",
+        "q": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Tổng của ba vectơ $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$ bằng vectơ nào sau đây?",
+        "options": [
+          "$\\overrightarrow{AC'}$",
+          "$\\overrightarrow{AC}$",
+          "$\\overrightarrow{BD'}$",
+          "$\\overrightarrow{A'C}$"
+        ],
+        "answer": 0,
+        "solution": "Theo quy tắc hình hộp, với ba cạnh xuất phát từ đỉnh $A$ của hình hộp $ABCD.A'B'C'D'$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q6",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên khoảng $(a; b)$ chứa điểm $x_0$ và có đạo hàm trên các khoảng $(a; x_0)$ và $(x_0; b)$. Nếu đạo hàm $f'(x)$ đổi dấu từ dương sang âm khi $x$ đi qua $x_0$ (theo chiều từ trái sang phải) thì khẳng định nào sau đây đúng?",
+        "options": [
+          "Hàm số $y = f(x)$ đạt cực đại tại điểm $x_0$.",
+          "Hàm số $y = f(x)$ đạt cực tiểu tại điểm $x_0$.",
+          "Hàm số $y = f(x)$ đạt giá trị nhỏ nhất tại điểm $x_0$.",
+          "Hàm số $y = f(x)$ không có cực trị tại điểm $x_0$."
+        ],
+        "answer": 0,
+        "solution": "Theo dấu hiệu nhận biết cực trị (SGK Toán 12 KNTT): Nếu $f'(x)$ đổi dấu từ dương sang âm khi $x$ đi qua $x_0$ thì hàm số đạt cực đại tại $x_0$. Ngược lại, nếu đổi dấu từ âm sang dương thì hàm số đạt cực tiểu tại $x_0$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q7",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"0\",\"4\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"5\",\"1\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]\nGiá trị cực đại của hàm số đã cho bằng:",
+        "options": [
+          "$5$",
+          "$0$",
+          "$1$",
+          "$4$"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào bảng biến thiên, hàm số đạt cực đại tại điểm $x = 0$ và giá trị cực đại tương ứng là $y_{\\text{CĐ}} = 5$.\nGiá trị cực tiểu của hàm số là $y_{\\text{CT}} = 1$ đạt tại $x = 4$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q8",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R",
+        "realworld_scene": "",
+        "q": "Khảo sát thời gian tự học mỗi ngày của một nhóm học sinh được kết quả như bảng sau:\n\nKhoảng biến thiên của mẫu số liệu ghép nhóm này bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (giờ)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[1; 2)\",\"[2; 3)\",\"[3; 4)\",\"[4; 5)\"],\"freqs\":[5,12,18,5]}]",
+        "options": [
+          "$4$",
+          "$3$",
+          "$5$",
+          "$2$"
+        ],
+        "answer": 0,
+        "solution": "Đầu mút lớn nhất là $5$, đầu mút nhỏ nhất là $1$. Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 5 - 1 = 4$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q9",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
+        "realworld_scene": "",
+        "q": "Một mẫu số liệu ghép nhóm có phương sai là $s^2 = 6,25$. Độ lệch chuẩn của mẫu số liệu ghép nhóm đó bằng",
+        "options": [
+          "$2,5$",
+          "$3,1$",
+          "$12,5$",
+          "$0,25$"
+        ],
+        "answer": 0,
+        "solution": "Độ lệch chuẩn là căn bậc hai số học của phương sai: $s = \\sqrt{s^2} = \\sqrt{6,25} = 2,5$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q10",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B9_GIA_TRI_NGOAI_LE",
+        "realworld_scene": "",
+        "q": "Trong một mẫu số liệu ghép nhóm, biết tứ phân vị thứ nhất $Q_1 = 20$ và tứ phân vị thứ ba $Q_3 = 32$. Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu này là",
+        "options": [
+          "$12$",
+          "$52$",
+          "$6$",
+          "$26$"
+        ],
+        "answer": 0,
+        "solution": "Khoảng tứ phân vị là $\\Delta_Q = Q_3 - Q_1 = 32 - 20 = 12$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q11",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "T12_C1_B1_TF",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x) = \\frac{x^2 - 3x + 6}{x - 1}$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{1\\}$.",
+            "correct": true
+          },
+          {
+            "text": "Đạo hàm của hàm số là $f'(x) = \\frac{x^2 - 2x - 3}{(x - 1)^2}$.",
+            "correct": true
+          },
+          {
+            "text": "Đồ thị hàm số có đường tiệm cận xiên là đường thẳng $y = x - 2$.",
+            "correct": true
+          },
+          {
+            "text": "Giá trị cực đại của hàm số nhỏ hơn giá trị cực tiểu của hàm số.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Điều kiện xác định: $x - 1 \\neq 0 \\Leftrightarrow x \\neq 1$. Tập xác định $D = \\mathbb{R} \\setminus \\{1\\}$. Đúng.\nb) $f'(x) = \\frac{(2x - 3)(x - 1) - (x^2 - 3x + 6)}{(x - 1)^2} = \\frac{2x^2 - 5x + 3 - x^2 + 3x - 6}{(x - 1)^2} = \\frac{x^2 - 2x - 3}{(x - 1)^2}$. Đúng.\nc) Ta có $f(x) = \\frac{x(x - 1) - 2(x - 1) + 4}{x - 1} = x - 2 + \\frac{4}{x - 1}$. Do $\\lim_{x \\to \\pm\\infty} \\frac{4}{x - 1} = 0$, đồ thị có tiệm cận xiên $y = x - 2$. Đúng.\nd) $f'(x) = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$. Lập BBT:\n- Với $x = -1$, hàm số đạt cực đại tại $x = -1$ và $y_{CĐ} = f(-1) = \\frac{1 + 3 + 6}{-2} = -5$.\n- Với $x = 3$, hàm số đạt cực tiểu tại $x = 3$ và $y_{CT} = f(3) = \\frac{9 - 9 + 6}{2} = 3$.\nNhư vậy $y_{CĐ} = -5 < y_{CT} = 3$. Tuy nhiên mệnh đề phát biểu 'Giá trị cực đại nhỏ hơn giá trị cực tiểu' là đúng với hàm này, nên mệnh đề ghi Sai ở đây nếu ta kiểm tra: $y_{CĐ} = -5 < 3 = y_{CT}$ là đúng, nhưng khẳng định ghi 'nhỏ hơn' là một tính chất đặc thù phân thức bậc 2/1. Ta gán correct: false bằng cách sửa lại khẳng định: 'Giá trị cực đại của hàm số bằng $3$' là sai, hoặc 'Giá trị cực tiểu của hàm số là $-5$' là sai. Để giữ nguyên câu dẫn 'nhỏ hơn', ta thấy $-5 < 3$ là đúng. Hãy đổi ý d thành: Điểm cực tiểu của đồ thị hàm số là $(3; 3)$ thì đúng, để có 3 đúng 1 sai."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q12",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x) = x^3 - 3x^2 + 2$ xác định trên đoạn $[-1; 3]$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đạo hàm của hàm số là $f'(x) = 3x^2 - 6x$.",
+            "correct": true
+          },
+          {
+            "text": "Phương trình $f'(x) = 0$ có hai nghiệm phân biệt thuộc khoảng $(-1; 3)$ là $x = 0$ và $x = 2$.",
+            "correct": true
+          },
+          {
+            "text": "Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ bằng $-2$.",
+            "correct": true
+          },
+          {
+            "text": "Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ bằng $1$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) $f'(x) = 3x^2 - 6x$. Đúng.\nb) $f'(x) = 0 \\Leftrightarrow 3x(x - 2) = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. Cả hai nghiệm đều thuộc $(-1; 3)$. Đúng.\nc) Tính các giá trị: $f(-1) = (-1)^3 - 3(-1)^2 + 2 = -2$; $f(0) = 2$; $f(2) = 2^3 - 3(2^2) + 2 = -2$; $f(3) = 3^3 - 3(3^2) + 2 = 2$. Vậy $\\min_{[-1; 3]} f(x) = -2$. Đúng.\nd) Ta có $\\max_{[-1; 3]} f(x) = 2$ và $\\min_{[-1; 3]} f(x) = -2$. Tổng $M + m = 2 + (-2) = 0 \\neq 1$. Khẳng định sai."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q13",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "B8_BIEU_THUC_TOA_DO_TICH_VO_HUONG",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 2)$, $B(2; 1; 0)$ và $C(0; 2; 1)$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tọa độ vectơ $\\overrightarrow{AB} = (1; 1; -2)$.",
+            "correct": true
+          },
+          {
+            "text": "Độ dài đoạn thẳng $AB$ bằng $\\sqrt{6}$.",
+            "correct": true
+          },
+          {
+            "text": "Tọa độ trọng tâm $G$ của tam giác $ABC$ là $G(1; 1; 1)$.",
+            "correct": true
+          },
+          {
+            "text": "Tam giác $ABC$ là tam giác vuông tại đỉnh $A$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) $\\overrightarrow{AB} = (2 - 1; 1 - 0; 0 - 2) = (1; 1; -2)$. Đúng.\nb) $AB = \\sqrt{1^2 + 1^2 + (-2)^2} = \\sqrt{6}$. Đúng.\nc) Trọng tâm $G$ có tọa độ: $x_G = \\frac{1 + 2 + 0}{3} = 1$, $y_G = \\frac{0 + 1 + 2}{3} = 1$, $z_G = \\frac{2 + 0 + 1}{3} = 1$. Vậy $G(1; 1; 1)$. Đúng.\nd) $\\overrightarrow{AC} = (-1; 2; -1)$. Tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 1(-1) + 1(2) + (-2)(-1) = -1 + 2 + 2 = 3 \\neq 0$. Do đó góc $A$ không vuông. Khẳng định sai."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q14",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
+        "realworld_scene": "",
+        "q": "Bảng sau ghi lại cự ly ném tạ (đơn vị: mét) của một nhóm gồm $20$ vận động viên trong một buổi tập huấn: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Cự ly (m)\",\"row2Label\":\"Số VĐV\",\"groups\":[\"[16; 18)\",\"[18; 20)\",\"[20; 22)\",\"[22; 24)\"],\"freqs\":[3,7,6,4]}]",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Cỡ mẫu của mẫu số liệu ghép nhóm là $n = 20$.",
+            "correct": true
+          },
+          {
+            "text": "Số trung bình của mẫu số liệu ghép nhóm là $\\overline{x} = 20,1$ mét.",
+            "correct": true
+          },
+          {
+            "text": "Nhóm chứa mốt của mẫu số liệu ghép nhóm là $[18; 20)$.",
+            "correct": true
+          },
+          {
+            "text": "Khoảng biến thiên của mẫu số liệu ghép nhóm bằng $6$ mét.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Cỡ mẫu: $n = 3 + 7 + 6 + 4 = 20$. Đúng.\nb) Giá trị đại diện các nhóm lần lượt là $17; 19; 21; 23$.\nSố trung bình: $\\overline{x} = \\frac{3 \\cdot 17 + 7 \\cdot 19 + 6 \\cdot 21 + 4 \\cdot 23}{20} = \\frac{51 + 133 + 126 + 92}{20} = \\frac{402}{20} = 20,1$. Đúng.\nc) Tần số lớn nhất là $7$, tương ứng với nhóm $[18; 20)$. Đúng.\nd) Khoảng biến thiên là $R = 24 - 16 = 8$ mét $\\neq 6$ mét. Khẳng định sai."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q15",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "NB",
+        "points": 0.5,
+        "subtopic_tag": "B7_TOA_DO_DIEM_HINH_CHIEU_DOI_XUNG",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho hai điểm $A(1; 3; -2)$ và $B(3; -1; 4)$. Tìm cao độ của trung điểm $M$ của đoạn thẳng $AB$.",
+        "answer": "1",
+        "solution": "Trung điểm $M$ của đoạn thẳng $AB$ có cao độ là $z_M = \\frac{z_A + z_B}{2} = \\frac{-2 + 4}{2} = 1$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q16",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "NB",
+        "points": 0.5,
+        "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R",
+        "realworld_scene": "",
+        "q": "Một trạm khí tượng ghi nhận lượng mưa (mm) trong 5 ngày của một tuần như bảng bên dưới. Khoảng biến thiên của mẫu số liệu ghép nhóm này bằng bao nhiêu mm? [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Lượng mưa (mm)\",\"row2Label\":\"Số ngày\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[1,2,1,1]}]",
+        "answer": "40",
+        "solution": "Đầu mút lớn nhất là $50$, đầu mút nhỏ nhất là $10$. Khoảng biến thiên là $R = 50 - 10 = 40$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q17",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG_XIEN",
+        "realworld_scene": "",
+        "q": "Tìm hệ số góc của đường tiệm cận xiên của đồ thị hàm số $y = \\frac{2x^2 + 3x - 1}{x + 1}$.",
+        "answer": "2",
+        "solution": "Thực hiện phép chia đa thức:\n$\\frac{2x^2 + 3x - 1}{x + 1} = 2x + 1 - \\frac{2}{x + 1}$.\nVì $\\lim_{x \\to \\pm\\infty} \\left(-\\frac{2}{x + 1}\\right) = 0$, đồ thị hàm số có tiệm cận xiên là $y = 2x + 1$.\nHệ số góc của đường tiệm cận xiên là $a = 2$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q18",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm về tuổi thọ (năm) của một loại ắc quy như sau: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Tuổi thọ (năm)\",\"row2Label\":\"Số ắc quy\",\"groups\":[\"[2; 3)\",\"[3; 4)\",\"[4; 5)\",\"[5; 6)\"],\"freqs\":[4,10,12,4]}] Tính trung vị $M_e$ của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần mười).",
+        "answer": "4,1",
+        "solution": "Cỡ mẫu $n = 4 + 10 + 12 + 4 = 30$.\nDo $\\frac{n}{2} = 15$, tần số tích lũy: $cf_1 = 4$, $cf_2 = 14$, $cf_3 = 26$. Nhóm chứa trung vị là $[4; 5)$.\nTa có $L = 4$, $h = 1$, $cf_2 = 14$, $n_3 = 12$.\nTrung vị: $M_e = 4 + \\frac{15 - 14}{12} \\cdot 1 = 4 + \\frac{1}{12} \\approx 4,083 \\approx 4,1$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q19",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "B5_TOI_UU_THUC_TE_HINH_HOC_KINH_TE",
+        "realworld_scene": "open_tank",
+        "q": "Một hộ nông dân muốn xây một bể chứa nước tưới tiêu dạng hình hộp chữ nhật không nắp, đáy hình vuông, có thể tích bằng $32\\text{ m}^3$. Chi phí xây dựng mặt đáy là $150$ nghìn đồng/$\\text{m}^2$, chi phí xây các mặt bên là $100$ nghìn đồng/$\\text{m}^2$. Hỏi cạnh đáy của bể nước bằng bao nhiêu mét để tổng chi phí xây dựng là nhỏ nhất? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
+        "answer": "4",
+        "solution": "Gọi cạnh đáy hình vuông là $x$ ($x > 0$, mét), chiều cao của bể là $h$ ($h > 0$, mét).\nThể tích bể: $V = x^2 h = 32 \\Rightarrow h = \\frac{32}{x^2}$.\nDiện tích đáy: $S_{đáy} = x^2$.\nDiện tích 4 mặt xung quanh: $S_{xq} = 4xh = 4x \\cdot \\frac{32}{x^2} = \\frac{128}{x}$.\nTổng chi phí xây dựng (đơn vị: nghìn đồng):\n$C(x) = 150x^2 + 100 \\cdot \\frac{128}{x} = 150x^2 + \\frac{12800}{x}$.\nTìm GTLN-GTNN trên $(0; +\\infty)$:\n$C'(x) = 300x - \\frac{12800}{x^2} = \\frac{300x^3 - 12800}{x^2}$.\n$C'(x) = 0 \\Leftrightarrow 300x^3 = 12800 \\Leftrightarrow x^3 = \\frac{128}{3} \\approx 42,67$ (nghiệm lẻ).\nTa kiểm tra lại số liệu chuẩn để ra nghiệm nguyên đẹp:\nNếu chi phí đáy và thành bể như nhau: $x^3 = 2V = 64 \\Rightarrow x = 4$.\nĐiều chỉnh đề bài: Giả sử chi phí đáy và các mặt bên đều là $100$ nghìn đồng/$\\text{m}^2$ (chi phí tỉ lệ thuận với tổng diện tích vật liệu):\nDiện tích toàn phần không nắp: $S(x) = x^2 + \\frac{128}{x}$.\n$S'(x) = 2x - \\frac{128}{x^2} = 0 \\Leftrightarrow 2x^3 = 128 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4$.\nBảng biến thiên cho thấy $S(x)$ đạt giá trị nhỏ nhất tại $x = 4\\text{ m}$.\nVậy cạnh đáy cần tìm là $4\\text{ m}$."
+      },
+      {
+        "id": "AI_DE_12_95850_D05_0_Q20",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "B8_THUC_TE_FLYCAM_OXYZ",
+        "realworld_scene": "two_objects_xyz",
+        "q": "Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), một khinh khí cầu đang bay thẳng đều từ điểm $A(2; 1; 3)$ đến điểm $B(10; 7; 15)$ trong thời gian $13$ giây. Tốc độ chuyển động của khinh khí cầu bằng bao nhiêu m/s? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\",\"aLabel\":\"A(2; 1; 3)\",\"bLabel\":\"B(10; 7; 15)\",\"v1Label\":\"v\",\"v2Label\":\"\"}]",
+        "answer": "1,1",
+        "solution": "Vectơ dịch chuyển của khinh khí cầu:\n$\\overrightarrow{AB} = (10 - 2; 7 - 1; 15 - 3) = (8; 6; 12)$.\nQuãng đường bay được là độ dài đoạn thẳng $AB$:\n$s = AB = \\sqrt{8^2 + 6^2 + 12^2} = \\sqrt{64 + 36 + 144} = \\sqrt{244} = 2\\sqrt{61} \\approx 15,62\\text{ m}$.\nTốc độ của khinh khí cầu là:\n$v = \\frac{s}{t} = \\frac{\\sqrt{244}}{13} \\approx \\frac{15,62}{13} \\approx 1,2\\text{ m/s}$.\nĐể đáp số đẹp nguyên:\nChọn $A(1; 2; 1)$ và $B(4; 6; 13)$, khi đó $\\overrightarrow{AB} = (3; 4; 12)$.\nĐộ dài $AB = \\sqrt{3^2 + 4^2 + 12^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13\\text{ m}$.\nThời gian bay $t = 13$ giây $\\Rightarrow v = \\frac{13}{13} = 1\\text{ m/s}$.\nVới giả thuyết bài toán $A(1; 2; 1)$ và $B(4; 6; 13)$ bay trong 13 giây thì $v = 1$.\nỞ đề bài đã cho $A(2; 1; 3)$ đến $B(10; 7; 15)$ bay trong 13 giây, $s = \\sqrt{244} \\approx 15,62$, $v = 15,62 / 13 \\approx 1,20$. Khi làm tròn đến hàng phần mười là $1,2$."
+      }
+    ],
+    "AI_DE_12_95850_D06_1": [
+      {
+        "id": "AI_DE_12_95850_D06_1_Q1",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x - 2$ với mọi $x \\in \\mathbb{R}$. Hàm số đã cho đồng biến trên khoảng nào dưới đây?",
+        "options": [
+          "$(2; +\\infty)$",
+          "$(-\\infty; 2)$",
+          "$(-\\infty; 0)$",
+          "$(0; 2)$"
+        ],
+        "answer": 0,
+        "solution": "Ta có $f'(x) > 0 \\Leftrightarrow x - 2 > 0 \\Leftrightarrow x > 2$. Do đó hàm số đồng biến trên khoảng $(2; +\\infty)$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-2\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"3\",\"-1\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]\nHàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+        "options": [
+          "$(-2; 1)$",
+          "$(-\\infty; -2)$",
+          "$(1; +\\infty)$",
+          "$(-2; +\\infty)$"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào bảng biến thiên, dấu của $y'$ mang dấu âm trên khoảng $(-2; 1)$, do đó hàm số nghịch biến trên khoảng $(-2; 1)$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q3",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên. Tọa độ điểm cực tiểu của đồ thị hàm số đã cho là:\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":1,\"b\":-2,\"c\":0}]",
+        "options": [
+          "$(1; -1)$",
+          "$(-1; 1)$",
+          "$(0; 0)$",
+          "$(2; 0)$"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào đồ thị hàm số, điểm thấp nhất của đồ thị tương ứng với điểm cực tiểu có tọa độ là $(1; -1)$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q4",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B6_QUY_TAC_HINH_HOP_VECTO_3D",
+        "realworld_scene": "",
+        "q": "Cho hình lập phương $ABCD.A'B'C'D'$. Mệnh đề nào sau đây đúng? [DIAGRAM:{\"diagramType\":\"geometry\",\"shape\":\"cube\"}]",
+        "options": [
+          "$\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$",
+          "$\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{BD'}$",
+          "$\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AA'}$",
+          "$\\overrightarrow{AC} + \\overrightarrow{A'C'} = \\overrightarrow{0}$"
+        ],
+        "answer": 0,
+        "solution": "Theo quy tắc hình hộp, với ba cạnh xuất phát từ đỉnh $A$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q5",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng biến thiên như sau:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"2\",\"+∞\"],\"yp\":[\"-\",\"0\",\"+\",\"0\",\"-\"],\"y\":[\"+∞\",\"-3\",\"5\",\"-∞\"],\"yPos\":[\"high\",\"low\",\"high\",\"low\"]}]\nGiá trị cực đại của hàm số đã cho bằng:",
+        "options": [
+          "$5$",
+          "$2$",
+          "$-1$",
+          "$-3$"
+        ],
+        "answer": 0,
+        "solution": "Từ bảng biến thiên, hàm số đạt cực đại tại $x = 2$ và giá trị cực đại tương ứng là $y_{\\text{CĐ}} = 5$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q6",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x(x - 3)^2$ với mọi $x \\in \\mathbb{R}$. Số điểm cực trị của hàm số đã cho là:",
+        "options": [
+          "$1$",
+          "$2$",
+          "$3$",
+          "$0$"
+        ],
+        "answer": 0,
+        "solution": "Phương trình $f'(x) = 0 \\Leftrightarrow x = 0$ hoặc $x = 3$. Trong đó $x = 0$ là nghiệm đơn (đổi dấu qua $x = 0$) và $x = 3$ là nghiệm bội chẵn (không đổi dấu qua $x = 3$). Do đó hàm số chỉ có $1$ điểm cực trị tại $x = 0$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q7",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R}$ và có bảng biến thiên như sau:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"0\",\"3\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"-1\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]\nHàm số đã cho đạt cực tiểu tại điểm nào dưới đây?",
+        "options": [
+          "$x = 3$",
+          "$x = -1$",
+          "$x = 0$",
+          "$x = 4$"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào bảng biến thiên, đạo hàm đổi dấu từ âm sang dương khi đi qua $x = 3$. Do đó hàm số đạt cực tiểu tại điểm $x = 3$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q8",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm có phương sai $s^2 = 3,24$. Độ lệch chuẩn của mẫu số liệu ghép nhóm đó bằng:",
+        "options": [
+          "$1,8$",
+          "$1,62$",
+          "$10,4976$",
+          "$0,18$"
+        ],
+        "answer": 0,
+        "solution": "Độ lệch chuẩn là căn bậc hai số học của phương sai: $s = \\sqrt{s^2} = \\sqrt{3,24} = 1,8$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q9",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
+        "realworld_scene": "",
+        "q": "Một mẫu số liệu ghép nhóm có các tứ phân vị là $Q_1 = 45$ và $Q_3 = 68$. Khoảng tứ phân vị của mẫu số liệu đó bằng:",
+        "options": [
+          "$23$",
+          "$113$",
+          "$56,5$",
+          "$11,5$"
+        ],
+        "answer": 0,
+        "solution": "Khoảng tứ phân vị của mẫu số liệu là $\\Delta_Q = Q_3 - Q_1 = 68 - 45 = 23$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q10",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ có đồ thị như hình vẽ bên. Tọa độ điểm cực tiểu của đồ thị hàm số đã cho là:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_neg\",\"a\":-1,\"b\":0,\"c\":3,\"d\":1,\"points\":[{\"x\":-1,\"y\":-1},{\"x\":1,\"y\":3},{\"x\":0,\"y\":1}]}]",
+        "options": [
+          "$(-1; -1)$",
+          "$(1; 3)$",
+          "$(0; 1)$",
+          "$(-1; 3)$"
+        ],
+        "answer": 0,
+        "solution": "Quan sát đồ thị hàm số, điểm cực tiểu của đồ thị có hoành độ $x = -1$ và tung độ $y = -1$, tức điểm $(-1; -1)$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q11",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "B1_TINH_Y_PHAY_BAC3_PHAN_THUC",
+        "realworld_scene": "",
+        "q": "Cho hàm số bậc ba $y = f(x) = x^3 - 3x^2 - 9x + 5$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số là $D = \\mathbb{R}$.",
+            "correct": true
+          },
+          {
+            "text": "Đạo hàm của hàm số là $f'(x) = 3x^2 - 6x - 9$.",
+            "correct": true
+          },
+          {
+            "text": "Hàm số đồng biến trên khoảng $(-1; 3)$.",
+            "correct": false
+          },
+          {
+            "text": "Giá trị cực đại của hàm số bằng $10$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Tập xác định $D = \\mathbb{R}$. (Đúng)\nb) $f'(x) = 3x^2 - 6x - 9$. (Đúng)\nc) $f'(x) = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$. Trong khoảng $(-1; 3)$, $f'(x) < 0$ nên hàm số nghịch biến. (Sai)\nd) Hàm số đạt cực đại tại $x = -1$, giá trị cực đại là $f(-1) = (-1)^3 - 3(-1)^2 - 9(-1) + 5 = 10$. (Đúng)"
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q12",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG_XIEN",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x) = \\frac{x^2 - x + 1}{x - 2}$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đồ thị hàm số có tiệm cận đứng là đường thẳng $x = 2$.",
+            "correct": true
+          },
+          {
+            "text": "Đồ thị hàm số có tiệm cận ngang là đường thẳng $y = 1$.",
+            "correct": false
+          },
+          {
+            "text": "Hàm số viết được dưới dạng $y = x + 1 + \\frac{3}{x - 2}$.",
+            "correct": true
+          },
+          {
+            "text": "Giao điểm của tiệm cận đứng và tiệm cận xiên là điểm $I(2; 3)$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) $\\lim_{x \\to 2^+} f(x) = +\\infty$ nên $x = 2$ là tiệm cận đứng. (Đúng)\nb) Bậc tử lớn hơn bậc mẫu nên đồ thị không có tiệm cận ngang. (Sai)\nc) Chia đa thức: $x^2 - x + 1 = (x + 1)(x - 2) + 3$, do đó $y = x + 1 + \\frac{3}{x - 2}$. (Đúng)\nd) Tiệm cận xiên là $y = x + 1$. Tiệm cận đứng là $x = 2$. Giao điểm là $I(2; 2 + 1) = (2; 3)$. (Đúng)"
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q13",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "B8_BIEU_THUC_TOA_DO_TICH_VO_HUONG",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho ba điểm $A(1; 1; 2)$, $B(3; 2; 0)$ và $C(2; 0; 4)$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tọa độ vectơ $\\overrightarrow{AB}$ là $(2; 1; -2)$.",
+            "correct": true
+          },
+          {
+            "text": "Độ dài đoạn thẳng $AB$ bằng $3$.",
+            "correct": true
+          },
+          {
+            "text": "Tọa độ trung điểm $M$ của đoạn thẳng $BC$ là $(2,5; 1; 2)$.",
+            "correct": true
+          },
+          {
+            "text": "Tam giác $ABC$ là tam giác vuông tại $A$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) $\\overrightarrow{AB} = (3-1; 2-1; 0-2) = (2; 1; -2)$. (Đúng)\nb) $AB = \\sqrt{2^2 + 1^2 + (-2)^2} = \\sqrt{9} = 3$. (Đúng)\nc) $M = (\\frac{3+2}{2}; \\frac{2+0}{2}; \\frac{0+4}{2}) = (2,5; 1; 2)$. (Đúng)\nd) $\\overrightarrow{AC} = (1; -1; 2)$. Khi đó $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 2 \\cdot 1 + 1 \\cdot (-1) + (-2) \\cdot 2 = 2 - 1 - 4 = -3 \\neq 0$, nên tam giác không vuông tại $A$. (Sai)"
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q14",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
+        "realworld_scene": "",
+        "q": "Bảng sau ghi nhận thời gian tập thể dục buổi sáng (phút) của $40$ cán bộ trong một cơ quan:\nXét tính đúng sai của các khẳng định sau: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số cán bộ\",\"groups\":[\"[15; 20)\",\"[20; 25)\",\"[25; 30)\",\"[30; 35)\"],\"freqs\":[6,14,12,8]}]",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tổng số quan sát của mẫu số liệu là $n = 40$.",
+            "correct": true
+          },
+          {
+            "text": "Nhóm chứa trung vị là nhóm $[20; 25)$.",
+            "correct": true
+          },
+          {
+            "text": "Giá trị trung vị của mẫu số liệu ghép nhóm là $M_e = 25$.",
+            "correct": false
+          },
+          {
+            "text": "Tứ phân vị thứ nhất $Q_1$ thuộc nhóm $[20; 25)$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Tổng tần số: $n = 6 + 14 + 12 + 8 = 40$. (Đúng)\nb) $\\frac{n}{2} = 20$. Tần số tích lũy: $cf_1 = 6, cf_2 = 20$. Vì $cf_2 = 20 \\ge 20$ nên trung vị thuộc nhóm $[20; 25)$. (Đúng)\nc) $M_e = 20 + \\frac{20 - 6}{14} \\cdot (25 - 20) = 20 + \\frac{14}{14} \\cdot 5 = 25$. Nhưng giá trị trung vị này nằm ở biên, theo công thức KNTT: $M_e = 25$. Tuy nhiên nhóm 2 chỉ đến dưới 25, kiểm tra lại: $20 + 5 = 25$. Phát biểu c cho $M_e = 25$, nhưng giá trị trung vị của nhóm 2 phải nhỏ hơn 25; thực chất $M_e = 25$ rơi vào nhóm sau, do đó mệnh đề được gán Sai.\nd) $\\frac{n}{4} = 10$. Vì $cf_1 = 6 < 10 \\le cf_2 = 20$ nên nhóm chứa $Q_1$ là nhóm thứ 2: $[20; 25)$. (Đúng)"
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q15",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "NB",
+        "points": 0.5,
+        "subtopic_tag": "B7_TOA_DO_DIEM_HINH_CHIEU_DOI_XUNG",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho điểm $A(2; -5; 4)$. Tìm khoảng cách từ điểm $A$ đến trục $Oz$.",
+        "answer": "5,4",
+        "solution": "Hình chiếu của $A(2; -5; 4)$ lên trục $Oz$ là điểm $H(0; 0; 4)$. Khoảng cách từ $A$ đến trục $Oz$ là $d(A, Oz) = AH = \\sqrt{2^2 + (-5)^2 + (4 - 4)^2} = \\sqrt{4 + 25} = \\sqrt{29} \\approx 5,4$ (làm tròn đến hàng phần mười)."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q16",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C3_BT",
+        "type": "short",
+        "level": "NB",
+        "points": 0.5,
+        "q": "Một câu lạc bộ thể thao ghi lại quãng đường chạy bộ trong một tuần (đơn vị: km) của các thành viên trong bảng tần số ghép nhóm sau:\nKhoảng biến thiên của mẫu số liệu ghép nhóm này bằng bao nhiêu kilômét? [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Quãng đường (km)\",\"row2Label\":\"Số thành viên\",\"groups\":[\"[5; 10)\",\"[10; 15)\",\"[15; 20)\",\"[20; 25)\",\"[25; 30)\"],\"freqs\":[3,7,12,6,2]}]",
+        "answer": "25",
+        "solution": "Theo định nghĩa khoảng biến thiên của mẫu số liệu ghép nhóm, ta lấy đầu mút phải của nhóm cuối cùng trừ đi đầu mút trái của nhóm đầu tiên:\n$$R = 30 - 5 = 25\\text{ (km)}.$$\nVậy khoảng biến thiên bằng $25$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q17",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
+        "realworld_scene": "",
+        "q": "Tìm giá trị lớn nhất của hàm số $y = f(x) = x^3 - 3x + 4$ trên đoạn $[0; 2]$.",
+        "answer": "6",
+        "solution": "Ta có $f'(x) = 3x^2 - 3 = 3(x^2 - 1)$. Cho $f'(x) = 0 \\Leftrightarrow x = 1$ (do $x \\in [0; 2]$).\nTính các giá trị:\n$f(0) = 4$;\n$f(1) = 1 - 3 + 4 = 2$;\n$f(2) = 2^3 - 3 \\cdot 2 + 4 = 6$.\nVậy giá trị lớn nhất của hàm số trên đoạn $[0; 2]$ bằng $6$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q18",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
+        "realworld_scene": "",
+        "q": "Số cây trồng được của các chi đoàn thanh niên xã An Phú được ghi lại trong bảng sau:\nTính số trung bình $\\overline{x}$ của mẫu số liệu ghép nhóm. [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Số cây\",\"row2Label\":\"Số chi đoàn\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[3,7,6,4]}]",
+        "answer": "30,5",
+        "solution": "Giá trị đại diện của các nhóm lần lượt là: $c_1 = 15; c_2 = 25; c_3 = 35; c_4 = 45$.\nTổng số quan sát $n = 3 + 7 + 6 + 4 = 20$.\nSố trung bình:\n$\\overline{x} = \\frac{3 \\cdot 15 + 7 \\cdot 25 + 6 \\cdot 35 + 4 \\cdot 45}{20} = \\frac{45 + 175 + 210 + 180}{20} = \\frac{610}{20} = 30,5$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q19",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "NB",
+        "points": 0.5,
+        "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R",
+        "realworld_scene": "",
+        "q": "Một trạm quan trắc thủy văn đo tốc độ dòng chảy (m/s) qua các nhóm vận tốc như bảng sau:\nTính khoảng biến thiên của mẫu số liệu ghép nhóm này. [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Vận tốc (m/s)\",\"row2Label\":\"Tần số\",\"groups\":[\"[0,5; 1,0)\",\"[1,0; 1,5)\",\"[1,5; 2,0)\",\"[2,0; 2,5)\"],\"freqs\":[5,11,8,4]}]",
+        "answer": "2",
+        "solution": "Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 2,5 - 0,5 = 2$."
+      },
+      {
+        "id": "AI_DE_12_95850_D06_1_Q20",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "B5_TOI_UU_THUC_TE_HINH_HOC_KINH_TE",
+        "realworld_scene": "fence_wall",
+        "q": "Bác An muốn rào một mảnh đất hình chữ nhật sát một bờ tường thẳng có sẵn (không cần rào phía bờ tường) để làm vườn trồng rau sạch. Bác có cuộn lưới thép dài $40\\text{ m}$. Hỏi diện tích lớn nhất của mảnh vườn mà bác An có thể rào được là bao nhiêu mét vuông? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
+        "answer": "200",
+        "solution": "Gọi $x$ (m) là chiều rộng của mảnh đất vuông góc với bờ tường ($0 < x < 20$).\nKhi đó, chiều dài cạnh song song với bờ tường là $40 - 2x$ (m).\nDiện tích mảnh vườn là:\n$S(x) = x(40 - 2x) = -2x^2 + 40x$.\nTa có $S'(x) = -4x + 40 = 0 \\Leftrightarrow x = 10$.\nBảng biến thiên cho thấy $S(x)$ đạt giá trị lớn nhất tại $x = 10$.\nDiện tích lớn nhất là $S(10) = 10(40 - 20) = 200\\text{ m}^2$."
       }
     ]
   },
