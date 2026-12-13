@@ -7039,20 +7039,62 @@ ${existingStems}
             }
         }
     }
+    function otapStripHtmlKeepMathText(rawHtml) {
+        if (!rawHtml || typeof rawHtml !== "string") return "";
+        let t = String(rawHtml);
+        const alts = [];
+        t = t.replace(/<img\b[^>]*alt=["']([^"']+)["'][^>]*>/gi, (_, altTxt) => {
+            if (altTxt) alts.push(altTxt);
+            return " ";
+        });
+        t = t.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi, " ");
+        t = t.replace(/<\/?(?:br|p|div|li|ul|ol|tr|td|th|table|h[1-6])\b[^>]*>/gi, " ");
+        // Loại bỏ thẻ inline MathType (<span>, <sub>, <sup>, <b>, <i>...) KHÔNG chèn dấu cách để giữ nguyên "Oxyz", "f'(x)", "A(1; -2; 3)", "s²"
+        t = t.replace(/<[^>]+>/g, "");
+        t = t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
+        if (alts.length > 0) t += " " + alts.join(" ");
+        return t
+            .replace(/[′’`]/g, "'")
+            .replace(/[−–—]/g, "-")
+            .replace(/²/g, "^2")
+            .replace(/³/g, "^3")
+            .replace(/₁/g, "_1").replace(/₂/g, "_2").replace(/₃/g, "_3")
+            .replace(/≤/g, "<=").replace(/≥/g, ">=")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+    function otapNormalizeQuestionStemKey(qObj) {
+        const raw = (qObj && qObj._rawSource && qObj._rawSource.q) || (qObj && qObj.q) || "";
+        return otapStripHtmlKeepMathText(raw)
+            .replace(/\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi, " ")
+            .replace(/[^\p{L}\p{N}]+/gu, "")
+            .toLowerCase()
+            .slice(0, 120);
+    }
     function inferLessonAndChapterFromContent(q, gradeHint) {
         const grade = String((q && q.grade) || gradeHint || (document.getElementById('ai-grade')?.value) || selectedFolderGrade || "12");
         const chapters = (CURRICULUM_TREE[grade] && CURRICULUM_TREE[grade].chapters) || [];
         const validLessonIds = new Set();
         const lessonToChapter = {};
+        const allLessons = [];
         chapters.forEach(ch => {
             (ch.lessons || []).forEach(ls => {
                 validLessonIds.add(ls.id);
                 lessonToChapter[ls.id] = ch.id;
+                allLessons.push({ chapterId: ch.id, chapterTitle: ch.title || "", lessonId: ls.id, lessonTitle: ls.title || "" });
             });
         });
-        const pick = (lsId) => {
-            if (lsId && validLessonIds.has(lsId)) {
-                return { grade, chapterId: lessonToChapter[lsId], lessonId: lsId, confident: true };
+        const findLesson = (preferredId, titleRegex, chapterRegex) => {
+            if (preferredId && validLessonIds.has(preferredId)) {
+                return { grade, chapterId: lessonToChapter[preferredId], lessonId: preferredId, confident: true };
+            }
+            if (titleRegex) {
+                const hit = allLessons.find(x => (!chapterRegex || chapterRegex.test(x.chapterTitle)) && titleRegex.test(x.lessonTitle));
+                if (hit) return { grade, chapterId: hit.chapterId, lessonId: hit.lessonId, confident: true };
+            }
+            if (chapterRegex) {
+                const hitCh = allLessons.find(x => chapterRegex.test(x.chapterTitle));
+                if (hitCh) return { grade, chapterId: hitCh.chapterId, lessonId: hitCh.lessonId, confident: true };
             }
             return null;
         };
@@ -7061,130 +7103,135 @@ ${existingStems}
             ...(Array.isArray(q && q.options) ? q.options : []),
             ...(Array.isArray(q && q.statements) ? q.statements.map(s => (s && s.text) || "") : []),
             (q && q._rawSource && q._rawSource.solution) || (q && q.solution) || "",
-            (q && q.subtopic_tag) || ""
+            (q && q.subtopic_tag) || "",
+            (q && q.realworld_scene) || ""
         ].join(" ");
-        const txt = rawParts.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>/gi, " ").replace(/\s+/g, " ");
+        const txt = otapStripHtmlKeepMathText(rawParts);
         const rawDiag = String((q && q._rawSource && q._rawSource.q) || (q && q.q) || "");
+        const combo = txt + " " + rawDiag;
+        let res = null;
 
         if (grade === "12") {
-            // Chương 6: Xác suất có điều kiện & Bayes
-            if (/bayes|xác suất toàn phần|biến cố.*điều kiện|P\([A-Z]\|[A-Z]\)/i.test(txt)) {
-                return pick(/bayes|toàn phần|nguyên nhân|sơ đồ cây/i.test(txt) ? "T12_C6_B19" : "T12_C6_B18");
+            // Chương 6: Xác suất có điều kiện & Công thức xác suất toàn phần / Bayes
+            if (/bayes|xác suất toàn phần|xác suất có điều kiện|biến cố.*điều kiện|P\s*\(\s*[A-Z]\s*\|\s*[A-Z]\s*\)/i.test(txt)) {
+                res = /bayes|toàn phần|nguyên nhân|sơ đồ cây/i.test(txt)
+                    ? findLesson("T12_C6_B19", /toàn phần|bayes/i, /chương\s*6|xác suất/i)
+                    : findLesson("T12_C6_B18", /điều kiện/i, /chương\s*6|xác suất/i);
             }
             // Chương 5: Mặt phẳng, Đường thẳng, Góc, Mặt cầu trong Oxyz
-            if (/mặt cầu|\(S\)|tâm mặt cầu|bán kính mặt cầu|vùng phủ sóng.*Oxyz|drone_sphere/i.test(txt + " " + rawDiag)) {
-                return pick("T12_C5_B17");
+            else if (/mặt cầu|\(S\)\s*:|tâm mặt cầu|bán kính mặt cầu|vùng phủ sóng.*Oxyz|drone_sphere/i.test(combo)) {
+                res = findLesson("T12_C5_B17", /mặt cầu/i, /chương\s*5|mặt phẳng/i);
             }
-            if (/Oxyz/i.test(txt) && /góc giữa đường thẳng.*mặt phẳng|góc giữa hai mặt phẳng|góc giữa hai đường thẳng/i.test(txt)) {
-                return pick("T12_C5_B16");
+            else if (/Oxyz/i.test(txt) && /góc giữa đường thẳng.*mặt phẳng|góc giữa hai mặt phẳng|góc giữa hai đường thẳng/i.test(txt)) {
+                res = findLesson("T12_C5_B16", /góc/i, /chương\s*5|mặt phẳng/i);
             }
-            if (/Oxyz/i.test(txt) && /phương trình đường thẳng|vectơ chỉ phương|tham số.*đường thẳng|chính tắc.*đường thẳng|chéo nhau/i.test(txt)) {
-                return pick("T12_C5_B15");
+            else if (/Oxyz/i.test(txt) && /phương trình đường thẳng|vectơ chỉ phương|tham số.*đường thẳng|chính tắc.*đường thẳng|hai đường thẳng chéo nhau/i.test(txt)) {
+                res = findLesson("T12_C5_B15", /đường thẳng/i, /chương\s*5|mặt phẳng/i);
             }
-            if (/Oxyz/i.test(txt) && /phương trình mặt phẳng|vectơ pháp tuyến|khoảng cách từ.*đến mặt phẳng|mặt phẳng\s*\(P\)/i.test(txt)) {
-                return pick("T12_C5_B14");
+            else if (/Oxyz/i.test(txt) && /phương trình mặt phẳng|vectơ pháp tuyến|khoảng cách từ.*đến mặt phẳng|mặt phẳng\s*\(P\)/i.test(txt)) {
+                res = findLesson("T12_C5_B14", /mặt phẳng/i, /chương\s*5|mặt phẳng/i);
             }
             // Chương 4: Nguyên hàm & Tích phân
-            if (/diện tích hình phẳng|thể tích.*khối tròn xoay|quay quanh trục Ox|thiết diện.*tích phân/i.test(txt)) {
-                return pick("T12_C4_B13");
+            else if (/diện tích hình phẳng|thể tích.*khối tròn xoay|quay quanh trục Ox|thiết diện.*tích phân/i.test(txt)) {
+                res = findLesson("T12_C4_B13", /ứng dụng.*tích phân|hình học/i, /chương\s*4|nguyên hàm/i);
             }
-            if (/tích phân|\\int_|∫/i.test(txt) && !/nguyên hàm/i.test(txt)) {
-                return pick("T12_C4_B12");
+            else if (/tích phân|\\int_|∫/i.test(txt) && !/họ nguyên hàm|nguyên hàm của hàm số/i.test(txt)) {
+                res = findLesson("T12_C4_B12", /tích phân/i, /chương\s*4|nguyên hàm/i);
             }
-            if (/nguyên hàm|họ nguyên hàm/i.test(txt)) {
-                return pick("T12_C4_B11");
+            else if (/nguyên hàm|họ nguyên hàm/i.test(txt)) {
+                res = findLesson("T12_C4_B11", /nguyên hàm/i, /chương\s*4|nguyên hàm/i);
             }
             // Chương 3: Mẫu số liệu ghép nhóm
-            if (/mẫu số liệu ghép nhóm|freq_table|khoảng biến thiên|khoảng tứ phân vị|tứ phân vị|giá trị ngoại lệ|phương sai|độ lệch chuẩn|bảng tần số ghép nhóm|cỡ mẫu/i.test(txt + " " + rawDiag)) {
-                if (/phương sai|độ lệch chuẩn|\bs\^2\b|\bs²\b|ổn định hơn|đồng đều hơn/i.test(txt) && !/khoảng tứ phân vị|tứ phân vị thứ|khoảng biến thiên/i.test(txt)) {
-                    return pick("T12_C3_B10");
+            else if (/mẫu số liệu ghép nhóm|freq_table|bảng phân bố tần số ghép nhóm|bảng tần số ghép nhóm|khoảng biến thiên|khoảng tứ phân vị|tứ phân vị|giá trị ngoại lệ|phương sai|độ lệch chuẩn|cỡ mẫu/i.test(combo)) {
+                if (/phương sai|độ lệch chuẩn|\bs\^2\b|\bs_?x\^2\b|ổn định hơn|đồng đều hơn/i.test(txt) && !/khoảng tứ phân vị|tứ phân vị thứ|khoảng biến thiên/i.test(txt)) {
+                    res = findLesson("T12_C3_B10", /phương sai|độ lệch chuẩn/i, /chương\s*3|phân tán|ghép nhóm/i);
+                } else {
+                    res = findLesson("T12_C3_B9", /khoảng biến thiên|tứ phân vị/i, /chương\s*3|phân tán|ghép nhóm/i);
                 }
-                return pick("T12_C3_B9");
             }
             // Chương 2: Vectơ & Hệ tọa độ Oxyz
-            if (/Oxyz|tọa độ.*không gian|vectơ.*không gian|quy tắc hình hộp|hình lập phương|hình hộp|đèn chùm|lực căng dây|hợp lực|flycam|drone|tấm bạt|khinh khí cầu|trực thăng|tích vô hướng|trọng tâm.*tứ diện|tứ diện/i.test(txt + " " + rawDiag)) {
-                if (!/Oxyz|\(\s*-?\d+\s*;\s*-?\d+\s*;\s*-?\d+\s*\)/i.test(txt)) {
-                    return pick("T12_C2_B6");
+            else if (/Oxyz|tọa độ.*không gian|vectơ.*không gian|quy tắc hình hộp|hình lập phương|hình hộp|đèn chùm|lực căng dây|hợp lực|flycam|drone|tấm bạt|khinh khí cầu|trực thăng|tích vô hướng|trọng tâm.*tứ diện|tứ diện|\(\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*\)/i.test(combo)) {
+                const has3DCoord = /Oxyz|\(\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*\)/i.test(txt);
+                if (!has3DCoord) {
+                    res = findLesson("T12_C2_B6", /vectơ trong không gian/i, /chương\s*2|vectơ/i);
+                } else if (/biểu thức tọa độ|tích vô hướng|góc giữa hai vectơ|góc giữa.*vectơ|trung điểm|trọng tâm|độ dài đoạn|độ dài vectơ|cùng phương|vuông góc|flycam|drone|tấm bạt|khinh khí cầu|trực thăng|vận tốc.*Oxyz|khoảng cách giữa hai/i.test(txt)) {
+                    res = findLesson("T12_C2_B8", /biểu thức tọa độ/i, /chương\s*2|vectơ/i);
+                } else {
+                    res = findLesson("T12_C2_B7", /hệ trục tọa độ/i, /chương\s*2|vectơ/i);
                 }
-                if (/hình chiếu vuông góc|điểm đối xứng|hệ trục tọa độ Oxyz|vectơ đơn vị|\\vec\{i\}|\\overrightarrow\{i\}|tọa độ của vectơ\s*\\overrightarrow\{OM\}/i.test(txt) && !/tích vô hướng|góc giữa|trọng tâm|trung điểm|độ dài|flycam|drone/i.test(txt)) {
-                    return pick("T12_C2_B7");
-                }
-                if (/biểu thức tọa độ|tích vô hướng|góc giữa|trung điểm|trọng tâm|độ dài đoạn|cùng phương|vuông góc|flycam|drone|tấm bạt|khinh khí cầu|trực thăng/i.test(txt)) {
-                    return pick("T12_C2_B8");
-                }
-                return pick("T12_C2_B7");
             }
             // Chương 1: Ứng dụng đạo hàm
-            if (/tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|đường tiệm cận/i.test(txt)) {
-                return pick("T12_C1_B3");
+            else if (/tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|đường tiệm cận/i.test(txt)) {
+                res = findLesson("T12_C1_B3", /tiệm cận/i, /chương\s*1|đạo hàm/i);
             }
-            if (/bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|xe máy điện|cầu vòm|bồn chứa|thùng|xe cứu hỏa|mái che|cột đèn|bờ hồ|dây cáp.*sông|tối ưu|lớn nhất.*thu được|nhỏ nhất.*chi phí|thang cứu hộ/i.test(txt)) {
-                return pick("T12_C1_B5");
+            else if (/bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|xe máy điện|cầu vòm|bồn chứa|thùng|xe cứu hỏa|mái che|cột đèn|bờ hồ|dây cáp.*sông|tối ưu|lớn nhất.*thu được|nhỏ nhất.*chi phí|thang cứu hộ|nồng độ|dân số|vi khuẩn|tốc độ tăng trưởng|chuyến tour|du lịch|vé.*khách|quãng đường.*vận tốc/i.test(txt)) {
+                res = findLesson("T12_C1_B5", /thực tiễn|ứng dụng/i, /chương\s*1|đạo hàm/i);
             }
-            if (/đồ thị của hàm số nào|đường cong trong hình|tâm đối xứng của đồ thị|khảo sát.*vẽ đồ thị/i.test(txt)) {
-                return pick("T12_C1_B4");
+            else if (/đồ thị của hàm số nào|đường cong trong hình|đường cong ở hình|tâm đối xứng của đồ thị|khảo sát.*vẽ đồ thị/i.test(txt)) {
+                res = findLesson("T12_C1_B4", /khảo sát|vẽ đồ thị/i, /chương\s*1|đạo hàm/i);
             }
-            if (/giá trị lớn nhất|giá trị nhỏ nhất|GTLN|GTNN|\\max_|\\min_/i.test(txt) && !/bảng biến thiên|cực đại|cực tiểu|đồng biến|nghịch biến/i.test(txt)) {
-                return pick("T12_C1_B2");
+            else if (/giá trị lớn nhất|giá trị nhỏ nhất|GTLN|GTNN|\\max_|\\min_|\bmax\b|\bmin\b/i.test(txt) && !/bảng biến thiên|cực đại|cực tiểu|đồng biến|nghịch biến/i.test(txt)) {
+                res = findLesson("T12_C1_B2", /giá trị lớn nhất|nhỏ nhất/i, /chương\s*1|đạo hàm/i);
             }
-            if (/đồng biến|nghịch biến|đơn điệu|cực đại|cực tiểu|cực trị|bảng biến thiên/i.test(txt)) {
-                return pick("T12_C1_B1");
+            else if (/đồng biến|nghịch biến|đơn điệu|cực đại|cực tiểu|cực trị|bảng biến thiên/i.test(txt)) {
+                res = findLesson("T12_C1_B1", /đơn điệu|cực trị/i, /chương\s*1|đạo hàm/i);
             }
         } else if (grade === "11") {
-            if (/đạo hàm cấp hai|gia tốc/i.test(txt)) return pick("T11_C9_B33");
-            if (/tiếp tuyến|ý nghĩa.*đạo hàm/i.test(txt)) return pick("T11_C9_B31");
-            if (/đạo hàm|y'|f'\(x\)/i.test(txt)) return pick("T11_C9_B32");
-            if (/xác suất.*độc lập|quy tắc nhân xác suất/i.test(txt)) return pick("T11_C8_B30");
-            if (/biến cố hợp|xung khắc|quy tắc cộng xác suất/i.test(txt)) return pick("T11_C8_B29");
-            if (/thể tích.*chóp|thể tích.*lăng trụ|chóp cụt/i.test(txt)) return pick("T11_C7_B27");
-            if (/khoảng cách từ.*đến mặt phẳng|khoảng cách giữa hai đường thẳng chéo nhau/i.test(txt)) return pick("T11_C7_B26");
-            if (/nhị diện|hai mặt phẳng vuông góc/i.test(txt)) return pick("T11_C7_B25");
-            if (/góc giữa đường thẳng và mặt phẳng|hình chiếu vuông góc/i.test(txt)) return pick("T11_C7_B24");
-            if (/đường thẳng vuông góc.*mặt phẳng|ba đường vuông góc/i.test(txt)) return pick("T11_C7_B23");
-            if (/phương trình mũ|bất phương trình mũ|phương trình lôgarit|bất phương trình lôgarit/i.test(txt)) return pick("T11_C6_B21");
-            if (/hàm số mũ|hàm số lôgarit/i.test(txt)) return pick("T11_C6_B20");
-            if (/lôgarit|logarit|\\log|\\ln/i.test(txt)) return pick("T11_C6_B19");
-            if (/lũy thừa/i.test(txt)) return pick("T11_C6_B18");
-            if (/liên tục/i.test(txt)) return pick("T11_C5_B17");
-            if (/giới hạn.*hàm số|\\lim_\{x/i.test(txt)) return pick("T11_C5_B16");
-            if (/giới hạn.*dãy số|cấp số nhân lùi vô hạn|\\lim/i.test(txt)) return pick("T11_C5_B15");
-            if (/phép chiếu song song/i.test(txt)) return pick("T11_C4_B14");
-            if (/hai mặt phẳng song song|thales.*không gian|hình lăng trụ|hình hộp/i.test(txt)) return pick("T11_C4_B13");
-            if (/đường thẳng song song.*mặt phẳng/i.test(txt)) return pick("T11_C4_B12");
-            if (/hai đường thẳng song song|chéo nhau/i.test(txt)) return pick("T11_C4_B11");
-            if (/giao tuyến|giao điểm.*mặt phẳng|hình chóp/i.test(txt)) return pick("T11_C4_B10");
-            if (/mẫu số liệu ghép nhóm|trung vị|tứ phân vị|mốt|freq_table/i.test(txt + " " + rawDiag)) return pick("T11_C3_B9");
-            if (/cấp số nhân/i.test(txt)) return pick("T11_C2_B7");
-            if (/cấp số cộng/i.test(txt)) return pick("T11_C2_B6");
-            if (/dãy số/i.test(txt)) return pick("T11_C2_B5");
-            if (/phương trình lượng giác/i.test(txt)) return pick("T11_C1_B4");
-            if (/hàm số lượng giác|chu kì.*tuần hoàn/i.test(txt)) return pick("T11_C1_B3");
-            if (/công thức cộng|nhân đôi|hạ bậc/i.test(txt)) return pick("T11_C1_B2");
-            if (/radian|độ dài cung|sin|cos|tan|cot/i.test(txt)) return pick("T11_C1_B1");
+            if (/đạo hàm cấp hai|gia tốc/i.test(txt)) res = findLesson("T11_C9_B33", /cấp hai/i);
+            else if (/tiếp tuyến|ý nghĩa.*đạo hàm/i.test(txt)) res = findLesson("T11_C9_B31", /định nghĩa|ý nghĩa.*đạo hàm/i);
+            else if (/đạo hàm|y'|f'\(x\)/i.test(txt)) res = findLesson("T11_C9_B32", /quy tắc tính đạo hàm/i);
+            else if (/xác suất.*độc lập|quy tắc nhân xác suất/i.test(txt)) res = findLesson("T11_C8_B30", /quy tắc nhân/i);
+            else if (/biến cố hợp|xung khắc|quy tắc cộng xác suất/i.test(txt)) res = findLesson("T11_C8_B29", /quy tắc cộng/i);
+            else if (/thể tích.*chóp|thể tích.*lăng trụ|chóp cụt/i.test(txt)) res = findLesson("T11_C7_B27", /thể tích/i);
+            else if (/khoảng cách từ.*đến mặt phẳng|khoảng cách giữa hai đường thẳng chéo nhau/i.test(txt)) res = findLesson("T11_C7_B26", /khoảng cách/i);
+            else if (/nhị diện|hai mặt phẳng vuông góc/i.test(txt)) res = findLesson("T11_C7_B25", /hai mặt phẳng vuông góc/i);
+            else if (/góc giữa đường thẳng và mặt phẳng|hình chiếu vuông góc/i.test(txt)) res = findLesson("T11_C7_B24", /góc|hình chiếu/i);
+            else if (/đường thẳng vuông góc.*mặt phẳng|ba đường vuông góc/i.test(txt)) res = findLesson("T11_C7_B23", /đường thẳng vuông góc/i);
+            else if (/phương trình mũ|bất phương trình mũ|phương trình lôgarit|bất phương trình lôgarit/i.test(txt)) res = findLesson("T11_C6_B21", /phương trình.*mũ|lôgarit/i);
+            else if (/hàm số mũ|hàm số lôgarit/i.test(txt)) res = findLesson("T11_C6_B20", /hàm số mũ|lôgarit/i);
+            else if (/lôgarit|logarit|\\log|\\ln/i.test(txt)) res = findLesson("T11_C6_B19", /lôgarit/i);
+            else if (/lũy thừa/i.test(txt)) res = findLesson("T11_C6_B18", /lũy thừa/i);
+            else if (/liên tục/i.test(txt)) res = findLesson("T11_C5_B17", /liên tục/i);
+            else if (/giới hạn.*hàm số|\\lim_\{x/i.test(txt)) res = findLesson("T11_C5_B16", /giới hạn.*hàm số/i);
+            else if (/giới hạn.*dãy số|cấp số nhân lùi vô hạn|\\lim/i.test(txt)) res = findLesson("T11_C5_B15", /giới hạn.*dãy số/i);
+            else if (/phép chiếu song song/i.test(txt)) res = findLesson("T11_C4_B14", /phép chiếu/i);
+            else if (/hai mặt phẳng song song|thales.*không gian|hình lăng trụ|hình hộp/i.test(txt)) res = findLesson("T11_C4_B13", /hai mặt phẳng song song/i);
+            else if (/đường thẳng song song.*mặt phẳng/i.test(txt)) res = findLesson("T11_C4_B12", /đường thẳng.*song song.*mặt phẳng/i);
+            else if (/hai đường thẳng song song|chéo nhau/i.test(txt)) res = findLesson("T11_C4_B11", /hai đường thẳng song song/i);
+            else if (/giao tuyến|giao điểm.*mặt phẳng|hình chóp/i.test(txt)) res = findLesson("T11_C4_B10", /đường thẳng và mặt phẳng/i);
+            else if (/mẫu số liệu ghép nhóm|trung vị|tứ phân vị|mốt|freq_table/i.test(combo)) res = findLesson("T11_C3_B9", /mẫu số liệu|trung tâm/i);
+            else if (/cấp số nhân/i.test(txt)) res = findLesson("T11_C2_B7", /cấp số nhân/i);
+            else if (/cấp số cộng/i.test(txt)) res = findLesson("T11_C2_B6", /cấp số cộng/i);
+            else if (/dãy số/i.test(txt)) res = findLesson("T11_C2_B5", /dãy số/i);
+            else if (/phương trình lượng giác/i.test(txt)) res = findLesson("T11_C1_B4", /phương trình lượng giác/i);
+            else if (/hàm số lượng giác|chu kì.*tuần hoàn/i.test(txt)) res = findLesson("T11_C1_B3", /hàm số lượng giác/i);
+            else if (/công thức cộng|nhân đôi|hạ bậc/i.test(txt)) res = findLesson("T11_C1_B2", /công thức lượng giác/i);
+            else if (/radian|độ dài cung|sin|cos|tan|cot/i.test(txt)) res = findLesson("T11_C1_B1", /giá trị lượng giác/i);
         } else if (grade === "10") {
-            if (/xác suất|không gian mẫu|biến cố/i.test(txt)) return pick("T10_C9_B27");
-            if (/nhị thức newton/i.test(txt)) return pick("T10_C8_B25");
-            if (/hoán vị|chỉnh hợp|tổ hợp/i.test(txt)) return pick("T10_C8_B24");
-            if (/quy tắc cộng|quy tắc nhân/i.test(txt)) return pick("T10_C8_B23");
-            if (/elip|hypebol|parabol.*tiêu điểm|conic/i.test(txt)) return pick("T10_C7_B22");
-            if (/phương trình đường tròn|tâm đường tròn/i.test(txt)) return pick("T10_C7_B21");
-            if (/khoảng cách từ.*đến đường thẳng|góc giữa hai đường thẳng/i.test(txt)) return pick("T10_C7_B20");
-            if (/phương trình đường thẳng|vectơ pháp tuyến|vectơ chỉ phương/i.test(txt)) return pick("T10_C7_B19");
-            if (/dấu.*tam thức|bất phương trình bậc hai/i.test(txt)) return pick("T10_C6_B17");
-            if (/hàm số bậc hai|đỉnh parabol|trục đối xứng/i.test(txt)) return pick("T10_C6_B16");
-            if (/tập xác định|đồng biến|nghịch biến/i.test(txt)) return pick("T10_C6_B15");
-            if (/khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ/i.test(txt)) return pick("T10_C5_B14");
-            if (/trung vị|tứ phân vị|mốt|số trung bình/i.test(txt)) return pick("T10_C5_B13");
-            if (/số gần đúng|sai số/i.test(txt)) return pick("T10_C5_B12");
-            if (/tích vô hướng|góc giữa hai vectơ/i.test(txt)) return pick("T10_C4_B11");
-            if (/tọa độ.*Oxy|trung điểm|trọng tâm/i.test(txt)) return pick("T10_C4_B10");
-            if (/vectơ/i.test(txt)) return pick("T10_C4_B8");
-            if (/định lí côsin|định lí sin|heron|diện tích tam giác/i.test(txt)) return pick("T10_C3_B6");
-            if (/sin|cos|tan|cot/i.test(txt)) return pick("T10_C3_B5");
-            if (/hệ bất phương trình bậc nhất hai ẩn|miền nghiệm/i.test(txt)) return pick("T10_C2_B4");
-            if (/tập hợp|giao.*hợp|khoảng|đoạn/i.test(txt)) return pick("T10_C1_B2");
-            if (/mệnh đề|phủ định|kéo theo/i.test(txt)) return pick("T10_C1_B1");
+            if (/xác suất|không gian mẫu|biến cố/i.test(txt)) res = findLesson("T10_C9_B27", /xác suất/i);
+            else if (/nhị thức newton/i.test(txt)) res = findLesson("T10_C8_B25", /nhị thức/i);
+            else if (/hoán vị|chỉnh hợp|tổ hợp/i.test(txt)) res = findLesson("T10_C8_B24", /hoán vị|tổ hợp/i);
+            else if (/quy tắc cộng|quy tắc nhân/i.test(txt)) res = findLesson("T10_C8_B23", /quy tắc đếm/i);
+            else if (/elip|hypebol|parabol.*tiêu điểm|conic/i.test(txt)) res = findLesson("T10_C7_B22", /conic/i);
+            else if (/phương trình đường tròn|tâm đường tròn/i.test(txt)) res = findLesson("T10_C7_B21", /đường tròn/i);
+            else if (/khoảng cách từ.*đến đường thẳng|góc giữa hai đường thẳng/i.test(txt)) res = findLesson("T10_C7_B20", /vị trí tương đối|góc|khoảng cách/i);
+            else if (/phương trình đường thẳng|vectơ pháp tuyến|vectơ chỉ phương/i.test(txt)) res = findLesson("T10_C7_B19", /phương trình đường thẳng/i);
+            else if (/dấu.*tam thức|bất phương trình bậc hai/i.test(txt)) res = findLesson("T10_C6_B17", /tam thức/i);
+            else if (/hàm số bậc hai|đỉnh parabol|trục đối xứng/i.test(txt)) res = findLesson("T10_C6_B16", /hàm số bậc hai/i);
+            else if (/tập xác định|đồng biến|nghịch biến/i.test(txt)) res = findLesson("T10_C6_B15", /hàm số/i);
+            else if (/khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ/i.test(txt)) res = findLesson("T10_C5_B14", /phân tán/i);
+            else if (/trung vị|tứ phân vị|mốt|số trung bình/i.test(txt)) res = findLesson("T10_C5_B13", /xu thế trung tâm/i);
+            else if (/số gần đúng|sai số/i.test(txt)) res = findLesson("T10_C5_B12", /số gần đúng/i);
+            else if (/tích vô hướng|góc giữa hai vectơ/i.test(txt)) res = findLesson("T10_C4_B11", /tích vô hướng/i);
+            else if (/tọa độ.*Oxy|trung điểm|trọng tâm/i.test(txt)) res = findLesson("T10_C4_B10", /tọa độ/i);
+            else if (/vectơ/i.test(txt)) res = findLesson("T10_C4_B8", /vectơ/i);
+            else if (/định lí côsin|định lí sin|heron|diện tích tam giác/i.test(txt)) res = findLesson("T10_C3_B6", /hệ thức lượng/i);
+            else if (/sin|cos|tan|cot/i.test(txt)) res = findLesson("T10_C3_B5", /giá trị lượng giác/i);
+            else if (/hệ bất phương trình bậc nhất hai ẩn|miền nghiệm/i.test(txt)) res = findLesson("T10_C2_B4", /bất phương trình/i);
+            else if (/tập hợp|giao.*hợp|khoảng|đoạn/i.test(txt)) res = findLesson("T10_C1_B2", /tập hợp/i);
+            else if (/mệnh đề|phủ định|kéo theo/i.test(txt)) res = findLesson("T10_C1_B1", /mệnh đề/i);
         }
+        if (res && res.lessonId) return res;
         const existingLs = (q && q.lessonId) || "";
         if (existingLs && validLessonIds.has(existingLs)) {
             return { grade, chapterId: lessonToChapter[existingLs], lessonId: existingLs, confident: false };
@@ -7205,11 +7252,10 @@ ${existingStems}
         const firstCh = chapters[0];
         const firstLs = firstCh && firstCh.lessons && firstCh.lessons[0];
         const defaultFirstLsId = firstLs ? firstLs.id : "T12_C1_B1";
-        const contentLoc = inferLessonAndChapterFromContent(q, grade);
+        const contentLoc = inferLessonAndChapterFromContent(q, grade) || { grade, chapterId: "", lessonId: "", confident: false };
         let lessonId = (q && q.lessonId) || "";
         let chapterId = (q && q.chapterId) || "";
 
-        // Nếu nội dung nhận diện chắc chắn thuộc bài/chương khác với bài 1 mặc định (hoặc khác chương bị gán sai) -> ưu tiên phân loại đúng theo nội dung!
         if (contentLoc.confident && contentLoc.lessonId && validLessonIds.has(contentLoc.lessonId)) {
             if (!lessonId || !validLessonIds.has(lessonId) || lessonId === defaultFirstLsId || lessonToChapter[lessonId] !== contentLoc.chapterId) {
                 return { grade, chapterId: contentLoc.chapterId, lessonId: contentLoc.lessonId };
@@ -7247,60 +7293,203 @@ ${existingStems}
             lessonId: defaultFirstLsId
         };
     }
-    function reclassifyQuestionBankForGrade(grade) {
+    // Đối chiếu toàn bộ các đề hiện có (Ma trận + Kho câu hỏi đề đã tạo/phát hành) để lấy chính xác Chương/Bài & Mức độ cho từng câu!
+    function buildExamMatrixReclassificationMap(grade) {
         const g = String(grade || selectedFolderGrade || "12");
+        const chapters = (CURRICULUM_TREE[g] && CURRICULUM_TREE[g].chapters) || [];
+        const validLessonIds = new Set();
+        const lessonToChapter = {};
+        chapters.forEach(ch => {
+            (ch.lessons || []).forEach(ls => {
+                validLessonIds.add(ls.id);
+                lessonToChapter[ls.id] = ch.id;
+            });
+        });
+        const byId = new Map();
+        const byText = new Map();
+        const allExams = (typeof getAllExamsList === "function" ? getAllExamsList() : []).filter(ex => ex && String(ex.grade) === g);
+        const localPools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
+        const pubPools = window.PUBLISHED_EXAM_POOLS || {};
+        let poolsMutated = false;
+
+        allExams.forEach(ex => {
+            const rawPool = Array.isArray(localPools[ex.id]) && localPools[ex.id].length > 0
+                ? localPools[ex.id]
+                : (Array.isArray(pubPools[ex.id]) && pubPools[ex.id].length > 0 ? pubPools[ex.id] : null);
+            if (!rawPool || rawPool.length === 0) return;
+            const slots = (typeof extractMatrixLevelQuotas === "function" && Array.isArray(ex.matrix) && ex.matrix.length > 0)
+                ? extractMatrixLevelQuotas(ex).slots.map(sl => {
+                    const lsId = sl.lessonId && validLessonIds.has(sl.lessonId) ? sl.lessonId : "";
+                    const chId = (lsId ? lessonToChapter[lsId] : "") || sl.chapterId || "";
+                    return { ...sl, lessonId: lsId, chapterId: chId };
+                })
+                : [];
+            const usedSlotIdx = new Set();
+            const qAssignments = new Array(rawPool.length).fill(null);
+
+            if (slots.length > 0) {
+                const qInfos = rawPool.map((q, qi) => {
+                    const cLoc = inferLessonAndChapterFromContent({ ...q, grade: g }, g);
+                    const infLvl = q.type === "tf" ? "" : inferCognitiveLevelFromSolution(q);
+                    return { qi, q, type: q.type || "mcq", cLoc, infLvl };
+                });
+                const tryMatch = (matcherFn) => {
+                    qInfos.forEach(info => {
+                        if (qAssignments[info.qi]) return;
+                        const sIdx = slots.findIndex((sl, si) => !usedSlotIdx.has(si) && matcherFn(info, sl));
+                        if (sIdx !== -1) {
+                            usedSlotIdx.add(sIdx);
+                            qAssignments[info.qi] = slots[sIdx];
+                        }
+                    });
+                };
+                // 5 vòng ghép cặp tối ưu từ chính xác nhất -> dự phòng theo đúng cấu trúc Ma trận
+                tryMatch((inf, sl) => inf.type === sl.type && inf.cLoc.confident && sl.lessonId && inf.cLoc.lessonId === sl.lessonId && (sl.type === "tf" || inf.infLvl === sl.level));
+                tryMatch((inf, sl) => inf.type === sl.type && inf.cLoc.confident && sl.lessonId && inf.cLoc.lessonId === sl.lessonId);
+                tryMatch((inf, sl) => inf.type === sl.type && inf.cLoc.confident && sl.chapterId && inf.cLoc.chapterId === sl.chapterId && (sl.type === "tf" || inf.infLvl === sl.level));
+                tryMatch((inf, sl) => inf.type === sl.type && (sl.type === "tf" || inf.infLvl === sl.level));
+                tryMatch((inf, sl) => inf.type === sl.type);
+            }
+
+            rawPool.forEach((q, qi) => {
+                if (!q) return;
+                const sl = qAssignments[qi];
+                const cLoc = inferLessonAndChapterFromContent({ ...q, grade: g }, g);
+                const infLvl = q.type === "tf" ? "" : inferCognitiveLevelFromSolution(q);
+                let finalLs = "";
+                let finalCh = "";
+                if (cLoc.confident && cLoc.lessonId && validLessonIds.has(cLoc.lessonId)) {
+                    // Nếu nội dung nhận diện chắc chắn thuộc chương/bài nào -> ưu tiên, đặc biệt nếu slot bị khác chương
+                    if (!sl || !sl.lessonId || sl.chapterId !== cLoc.chapterId || cLoc.lessonId === sl.lessonId) {
+                        finalLs = cLoc.lessonId;
+                        finalCh = cLoc.chapterId;
+                    } else {
+                        // Cùng chương: ưu tiên nội dung vì chính xác từng bài trong chương
+                        finalLs = cLoc.lessonId;
+                        finalCh = cLoc.chapterId;
+                    }
+                } else if (sl && sl.lessonId && validLessonIds.has(sl.lessonId)) {
+                    finalLs = sl.lessonId;
+                    finalCh = sl.chapterId || lessonToChapter[sl.lessonId];
+                }
+                const finalLvl = q.type === "tf"
+                    ? ""
+                    : ((sl && ["NB", "TH", "VD"].includes(sl.level)) ? sl.level : (["NB", "TH", "VD"].includes(infLvl) ? infLvl : (q.level || "NB")));
+                if (finalLs) {
+                    const rec = { chapterId: finalCh, lessonId: finalLs, level: finalLvl, fromMatrix: Boolean(sl) };
+                    if (q.id) byId.set(q.id, rec);
+                    const stemKey = otapNormalizeQuestionStemKey(q);
+                    if (stemKey && stemKey.length >= 12) byText.set(stemKey, rec);
+                    // Đồng bộ ngược lại vào chính đề thi trong pool để lần sau xuất/đồng bộ cũng chuẩn luôn
+                    if (q.lessonId !== finalLs || q.chapterId !== finalCh || q.level !== finalLvl) {
+                        q.chapterId = finalCh;
+                        q.lessonId = finalLs;
+                        q.level = finalLvl;
+                        if (localPools[ex.id]) poolsMutated = true;
+                    }
+                }
+            });
+        });
+
+        if (poolsMutated) {
+            otapWriteJson('AI_CLONED_EXAM_POOLS', localPools);
+        }
+        return { byId, byText, examCount: allExams.length };
+    }
+    function reclassifyQuestionBankForGrade(grade, silentMode) {
+        const g = String(grade || selectedFolderGrade || "12");
+        const chapters = (CURRICULUM_TREE[g] && CURRICULUM_TREE[g].chapters) || [];
+        const validLessonIds = new Set();
+        const lessonToChapter = {};
+        const lessonTitleMap = {};
+        chapters.forEach(ch => {
+            (ch.lessons || []).forEach(ls => {
+                validLessonIds.add(ls.id);
+                lessonToChapter[ls.id] = ch.id;
+                const chNum = (ch.title.match(/Chương\s*(\d+)/i) || [])[1];
+                lessonTitleMap[ls.id] = `${chNum ? 'C' + chNum + ' • ' : ''}${ls.title}`;
+            });
+        });
+        const examMap = buildExamMatrixReclassificationMap(g);
         let movedLesson = 0;
         let updatedLevel = 0;
-        const fixItem = (q) => {
-            if (!q || String(q.grade) !== g) return q;
-            const loc = resolveLessonAndChapterForQuestion(q, null);
-            let changed = false;
-            if (loc.lessonId && (q.lessonId !== loc.lessonId || q.chapterId !== loc.chapterId)) {
-                q.chapterId = loc.chapterId;
-                q.lessonId = loc.lessonId;
-                movedLesson++;
-                changed = true;
+        const distCount = new Map();
+        const lvlCount = { NB: 0, TH: 0, VD: 0, TF: 0 };
+
+        const classifyOne = (q, trackStats) => {
+            if (!q || String(q.grade) !== g) return;
+            const stemKey = otapNormalizeQuestionStemKey(q);
+            const hint = (q.id && examMap.byId.get(q.id)) || (stemKey && examMap.byText.get(stemKey)) || null;
+            const cLoc = inferLessonAndChapterFromContent(q, g);
+
+            let newLs = q.lessonId || "";
+            let newCh = q.chapterId || "";
+            if (cLoc.confident && cLoc.lessonId && validLessonIds.has(cLoc.lessonId)) {
+                newLs = cLoc.lessonId;
+                newCh = cLoc.chapterId;
+            } else if (hint && hint.lessonId && validLessonIds.has(hint.lessonId)) {
+                newLs = hint.lessonId;
+                newCh = hint.chapterId || lessonToChapter[hint.lessonId];
+            } else {
+                const fallbackLoc = resolveLessonAndChapterForQuestion(q, null);
+                newLs = fallbackLoc.lessonId;
+                newCh = fallbackLoc.chapterId;
             }
+
+            if (newLs && (q.lessonId !== newLs || q.chapterId !== newCh)) {
+                q.chapterId = newCh;
+                q.lessonId = newLs;
+                if (trackStats) movedLesson++;
+            }
+
+            let newLvl = "";
             if (q.type !== "tf") {
-                const inferredLvl = inferCognitiveLevelFromSolution(q);
-                if (inferredLvl && ["NB", "TH", "VD"].includes(inferredLvl) && q.level !== inferredLvl) {
-                    q.level = inferredLvl;
-                    updatedLevel++;
-                    changed = true;
+                const infLvl = inferCognitiveLevelFromSolution(q);
+                if (hint && hint.fromMatrix && ["NB", "TH", "VD"].includes(hint.level)) {
+                    newLvl = hint.level;
+                } else if (["NB", "TH", "VD"].includes(infLvl)) {
+                    newLvl = infLvl;
+                } else {
+                    newLvl = ["NB", "TH", "VD"].includes(q.level) ? q.level : "NB";
                 }
-            } else if (q.level !== "") {
-                q.level = "";
-                changed = true;
             }
-            return q;
+            if (q.level !== newLvl) {
+                q.level = newLvl;
+                if (trackStats) updatedLevel++;
+            }
+            if (trackStats) {
+                distCount.set(q.lessonId, (distCount.get(q.lessonId) || 0) + 1);
+                if (q.type === "tf") lvlCount.TF++;
+                else if (lvlCount[q.level] !== undefined) lvlCount[q.level]++;
+            }
         };
-        (window.ALL_QUESTIONS || []).forEach(fixItem);
+
+        (window.ALL_QUESTIONS || []).forEach(q => classifyOne(q, true));
         try {
             const saved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
             if (Array.isArray(saved) && saved.length > 0) {
-                saved.forEach(sq => {
-                    if (!sq || String(sq.grade) !== g) return;
-                    const loc = resolveLessonAndChapterForQuestion(sq, null);
-                    if (loc.lessonId) {
-                        sq.chapterId = loc.chapterId;
-                        sq.lessonId = loc.lessonId;
-                    }
-                    if (sq.type !== "tf") {
-                        const inf = inferCognitiveLevelFromSolution(sq);
-                        if (inf && ["NB", "TH", "VD"].includes(inf)) sq.level = inf;
-                    } else {
-                        sq.level = "";
-                    }
-                });
+                saved.forEach(sq => classifyOne(sq, false));
                 otapWriteJson('CUSTOM_WORD_QUESTIONS', saved);
             }
         } catch (e) {}
-        if (typeof renderQuestionBankTreePanel === "function") renderQuestionBankTreePanel();
+
+        if (!silentMode && typeof renderQuestionBankTreePanel === "function") {
+            const bp = document.getElementById('panel-bank');
+            if (bp && !bp.classList.contains('hidden')) renderQuestionBankTreePanel();
+        }
         if (typeof renderPracticePanel === "function") {
             const pracPanel = document.getElementById('panel-practice');
             if (pracPanel && !pracPanel.classList.contains('hidden')) renderPracticePanel();
         }
-        alert(`✅ Đã phân loại lại Ngân hàng Toán ${g}!\n• Đã chuyển đúng Chương/Bài cho: ${movedLesson} câu hỏi.\n• Đã chuẩn hóa lại Mức độ (NB/TH/VD) cho: ${updatedLevel} câu hỏi.`);
+        if (!silentMode) {
+            const topLines = [...distCount.entries()]
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10)
+                .map(([lsId, cnt]) => `  • ${lessonTitleMap[lsId] || lsId}: ${cnt} câu`)
+                .join("\n");
+            alert(`✅ Đã tự động phân loại Ngân hàng Toán ${g} (kết hợp Ma trận từ ${examMap.examCount} đề hiện có & nội dung toán học)!\n• Đã chuyển đúng Chương/Bài cho: ${movedLesson} câu.\n• Đã chuẩn hóa lại Mức độ cho: ${updatedLevel} câu (NB: ${lvlCount.NB} | TH: ${lvlCount.TH} | VD: ${lvlCount.VD} | ĐS: ${lvlCount.TF}).\n\nPhân bổ sau khi xếp:\n${topLines}\n\n💡 Mẹo: Thầy bấm thêm nút "📦 Xuất file .js Khối ${g} lên GitHub" nếu muốn lưu cố định bản phân loại này lên GitHub.`);
+        }
+        return { movedLesson, updatedLevel, lvlCount, examCount: examMap.examCount };
     }
     function ch0Id(chapters) {
         return (chapters && chapters[0] && chapters[0].id) || "T12_C1";
@@ -7616,8 +7805,8 @@ ${existingStems}
     function inferCognitiveLevelFromSolution(qObj) {
         if (!qObj || qObj.type === "tf") return qObj?.level || "";
         const origLvl = String(qObj.level || "").toUpperCase().trim();
-        const plainQ = String(qObj.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-        const plainSol = String(qObj.solution || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        const plainQ = otapStripHtmlKeepMathText((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
+        const plainSol = otapStripHtmlKeepMathText((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "");
         const isRealWorldModel = /(bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|flycam|drone|đèn chùm|lực căng|xe máy điện|tăng tốc|vận tốc|quỹ đạo|cầu vòm|bồn chứa|thùng|hải đăng|cọc tiêu|con sông|con mương|trụ bơm|radar|máy bay|xe cứu hỏa|mái che|cột đèn|bờ hồ|công viên|khinh khí cầu|trực thăng|vòng quay|thủy triều|tấm pin)/i.test(plainQ);
         const hasGivenFormula = /(?:y|f\(x\)|C\(x\)|L\(x\)|R\(x\)|P\(x\)|S\(x\)|V\(x\)|v\(t\)|h\(t\))\s*=/.test(plainQ);
         const hasParameter = /(?:tham số|tìm\s*(?:tất cả\s*)?(?:các\s*)?(?:giá trị\s*(?:nguyên\s*)?(?:của\s*)?)?m\b|chứa tham số)/i.test(plainQ);
@@ -7646,15 +7835,18 @@ ${existingStems}
         if (isVisualDirectRead && !hasDerivativeInSol && mathStepSignals <= 1 && !(origLvl === "TH" && hasCalcStep)) {
             return "NB";
         }
-        // 4b. Câu tính toán thuần túy theo công thức có sẵn (phương sai, độ lệch chuẩn, tứ phân vị, tọa độ/độ dài/tích vô hướng/góc cơ bản...) => LUÔN LÀ [TH], không đẩy lên [VD] chỉ vì tính dài!
-        const isMechanicalFormulaCalc = /(tính phương sai|tính độ lệch chuẩn|tính khoảng tứ phân vị|tìm tứ phân vị|tính trung vị|tính số trung bình|tính tích vô hướng|tính độ dài đoạn thẳng|tính góc giữa hai vectơ|tìm tọa độ trọng tâm|tìm tọa độ trung điểm)/i.test(plainQ)
-            && !/(lớn nhất|nhỏ nhất|tối ưu|tối đa|tối thiểu|tham số|chứng minh|so sánh.*ổn định.*quyết định)/i.test(plainQ);
-        if (isMechanicalFormulaCalc) {
+        // 4b. Câu tính toán thuần túy theo công thức có sẵn (phương sai, độ lệch chuẩn, tứ phân vị, tọa độ/độ dài/tích vô hướng/góc cơ bản, tiệm cận xiên, GTLN/GTNN trên đoạn...) => LUÔN LÀ [TH], không dồn về [NB] cũng không đẩy lên [VD]!
+        const isMechanicalFormulaCalc = /(phương sai|độ lệch chuẩn|khoảng tứ phân vị|tứ phân vị thứ|trung vị|số trung bình|tích vô hướng|độ dài đoạn|độ dài vectơ|góc giữa hai vectơ|trọng tâm|trung điểm|tiệm cận xiên|tính tích phân|nguyên hàm.*thỏa mãn|giá trị lớn nhất.*trên đoạn|giá trị nhỏ nhất.*trên đoạn|số điểm cực trị của hàm số|tọa độ điểm cực)/i.test(plainQ)
+            && !/(lớn nhất.*thu được|nhỏ nhất.*chi phí|tối ưu|tham số|chứng minh|so sánh.*ổn định.*quyết định)/i.test(plainQ);
+        if (isMechanicalFormulaCalc && !isVisualDirectRead) {
             return "TH";
         }
         // 5. Bài thuần túy có đạo hàm + giải phương trình + đối chiếu thực sự tổng hợp => VD; tính toán quen thuộc => TH
         if (hasDerivativeInSol && hasOptOrSolveInSol && /(lớn nhất|nhỏ nhất|tối đa|tối thiểu|tham số|cực trị.*thỏa)/i.test(plainQ) && mathStepSignals >= 3) {
             return "VD";
+        }
+        if (qObj.type === "short" && (hasDerivativeInSol || hasOptOrSolveInSol || mathStepSignals >= 2)) {
+            return mathStepSignals >= 3 ? "VD" : "TH";
         }
         if (hasDerivativeInSol || mathStepSignals >= 2) {
             return (origLvl === "VD" && hasParameter && mathStepSignals >= 3) ? "VD" : "TH";
@@ -9553,8 +9745,25 @@ ${lsQs.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick
     // =========================================================================
     // NGÂN HÀNG CÂU HỎI, NẠP WORD & XEM LẠI CÂU HỎI ĐÃ ÚP LÊN
     // =========================================================================
+    window._autoReclassifiedGrades = window._autoReclassifiedGrades || {};
+    function maybeAutoReclassifyPiledUpBank(grade) {
+        const g = String(grade || selectedFolderGrade || "12");
+        if (window._autoReclassifiedGrades[g]) return null;
+        const chapters = (CURRICULUM_TREE[g] && CURRICULUM_TREE[g].chapters) || [];
+        const firstLsId = chapters[0] && chapters[0].lessons && chapters[0].lessons[0] && chapters[0].lessons[0].id;
+        if (!firstLsId) return null;
+        const gQs = (window.ALL_QUESTIONS || []).filter(q => q && String(q.grade) === g);
+        if (gQs.length < 15) return null;
+        const firstLsCnt = gQs.filter(q => q.lessonId === firstLsId).length;
+        if (firstLsCnt / gQs.length >= 0.55) {
+            window._autoReclassifiedGrades[g] = true;
+            return reclassifyQuestionBankForGrade(g, true);
+        }
+        return null;
+    }
     function renderQuestionBankTreePanel() {
         const panel = document.getElementById('panel-bank');
+        const autoRes = maybeAutoReclassifyPiledUpBank(selectedFolderGrade);
         const chapters = CURRICULUM_TREE[selectedFolderGrade].chapters;
         const gradeQs = window.ALL_QUESTIONS.filter(q => q.grade === selectedFolderGrade);
         const canUploadWord = hasStaffCapability('uploadWord');
@@ -9637,9 +9846,10 @@ ${lsQs.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick
 <div>
 <h3 style="margin:0; color:var(--primary);">CÂY THƯ MỤC NGÂN HÀNG CÂU HỎI THEO MỨC ĐỘ</h3>
 <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem các bài học, số câu từng mức độ và thao tác nạp/xem câu hỏi (tự động phân trang 20 câu/trang chống lag).</div>
+${autoRes && (autoRes.movedLesson > 0 || autoRes.updatedLevel > 0) ? `<div style="margin-top:6px; padding:6px 10px; border-radius:8px; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; font-size:0.82rem; font-weight:600;">✅ Hệ thống vừa tự động phân loại lại <b>${autoRes.movedLesson}</b> câu về đúng Chương/Bài và chuẩn hóa mức độ cho <b>${autoRes.updatedLevel}</b> câu dựa trên Ma trận đề & nội dung toán học!</div>` : ""}
 </div>
 <div class="collapse-toolbar">
-<button type="button" class="btn btn-sm" style="background:#0d9488;" title="Tự động phân loại lại toàn bộ câu hỏi bị dồn sai vào Bài 1 / NB về đúng Chương, Bài & Mức độ" onclick="reclassifyQuestionBankForGrade('${selectedFolderGrade}')">🧭 Phân loại lại Chương/Bài & Mức độ</button>
+<button type="button" class="btn btn-sm" style="background:#0d9488;" title="Tự động đối chiếu Ma trận các đề hiện có & nội dung toán học để phân bổ toàn bộ câu hỏi về đúng Chương, Bài & Mức độ" onclick="reclassifyQuestionBankForGrade('${selectedFolderGrade}', false)">🧭 Phân loại tự động theo Ma trận đề & Nội dung</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', true)">📂 Mở tất cả chương</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', false)">🔼 Thu gọn tất cả</button>
 </div>
