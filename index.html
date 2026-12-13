@@ -12,7 +12,7 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
-<style>:root{--primary:#1a56db;--primary-dark:#1e3a8a;--bg:#f1f5f9;--card:#ffffff;--text:#1e293b;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;}*{box-sizing:border-box;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;}body{background-color:var(--bg);color:var(--text);margin:0;padding:0;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;line-height:1.55;}header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:14px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);}header h1{margin:0;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.5px;}header p{margin:4px 0 0;font-size:0.88rem;opacity:0.92;}.container{max-width:1160px;margin:20px auto;padding:0 15px;}.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);margin-bottom:20px;border:1px solid var(--border);}.form-group{margin-bottom:16px;}label{display:block;font-weight:600;margin-bottom:6px;}input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.98rem;outline:none;transition:0.2s;background:#fff;}input:focus,select:focus,textarea:focus{border-color:var(--primary);}.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;}.btn:hover{background:var(--primary-dark);}.btn-full{width:100%;}.btn-success{background:var(--success);}.btn-success:hover{background:#047857;}.btn-danger{background:var(--danger);}.btn-danger:hover{background:#b91c1c;}.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}.btn-outline:hover{background:#eff6ff;}.btn-gmail{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;}.btn-gmail:hover{background:#f8fafc;border-color:#94a3b8;}.btn-sm{padding:6px 12px;font-size:0.85rem;}.role-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}.role-btn{padding:10px 8px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer;transition:0.15s;font-size:0.9rem;}.role-btn.active{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.portal-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.user-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1e40af;padding:6px 14px;border-radius:20px;font-weight:600;font-size:0.9rem;}.role-tag{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:10px;font-size:0.78rem;font-weight:700;}.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px;}.folder-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden;}.folder-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.12);}.folder-card.recommended{border-color:#2563eb;background:linear-gradient(to bottom right,#ffffff,#eff6ff);}.folder-icon{font-size:2.4rem;margin-bottom:8px;}.folder-title{font-size:1.2rem;font-weight:800;color:#1e3a8a;margin:0 0 6px;}.folder-desc{font-size:0.9rem;color:var(--muted);margin:0;line-height:1.5;}.tag-rec{position:absolute;top:12px;right:12px;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:12px;}.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:600;color:var(--muted);margin-bottom:16px;flex-wrap:wrap;}.breadcrumb span.link{color:var(--primary);cursor:pointer;text-decoration:underline;}.sub-tabs{display:flex;gap:10px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;flex-wrap:wrap;}.tab-btn{padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:1.5px solid transparent;background:#e2e8f0;color:#334155;transition:0.15s;font-size:0.92rem;}.tab-btn.active{background:var(--primary);color:#fff;}.chapter-box{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden;}.chapter-head{background:#f8fafc;padding:12px 16px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);}.lesson-list{padding:8px 16px;}.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px dashed #e2e8f0;gap:10px;flex-wrap:wrap;}.lesson-item:last-child{border-bottom:none;}.q-badge{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:700;}.lesson-questions-drawer{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin:6px 0 10px;}.q-item-row{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;}.lecture-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff;}.lecture-card,.lecture-card *{font-family:'Times New Roman',Times,serif;}.lecture-body{margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border-left:4px solid var(--primary);line-height:1.6;}.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem;}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center;}.matrix-table th{background:#1e3a8a;color:#fff;}.matrix-table td.left{text-align:left;font-weight:600;}.matrix-table input[type="number"]{width:56px;padding:4px;text-align:center;font-weight:700;}.pw-setup-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px;margin-bottom:14px;}.word-upload-box{background:#f8fafc;border:1.5px dashed #93c5fd;border-radius:10px;padding:16px;margin-top:12px;}.preview-q-item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:10px;}.preview-q-item img,.question-card img,.solution-box img,.q-item-row img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;display:block;}.math-eq-chip{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:1px 6px;border-radius:4px;font-weight:600;}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px;}.perm-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;}.perm-check{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;cursor:pointer;}.perm-check input{width:auto;transform:scale(1.15);}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px;}.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03);}.kpi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}.kpi-val{font-size:1.55rem;font-weight:800;color:#0f172a;line-height:1.1;}.kpi-lbl{font-size:0.85rem;color:var(--muted);margin-top:3px;font-weight:500;}.stat-nav{display:flex;gap:18px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;padding-bottom:2px;}.stat-nav-item{padding:8px 4px;font-weight:700;font-size:0.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:0.15s;}.stat-nav-item.active{color:var(--primary);border-bottom-color:var(--primary);}.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;}.filter-controls{display:flex;gap:10px;flex-wrap:wrap;flex:1;}.filter-controls select,.filter-controls input{max-width:220px;padding:8px 12px;font-size:0.9rem;}.data-table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;}.data-table th,.data-table td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;}.data-table th{background:#f8fafc;font-weight:700;color:#334155;border-top:1px solid var(--border);}.data-table tr:hover{background:#f8fafc;}.status-done{color:var(--success);font-weight:700;}.status-doing{color:var(--warning);font-weight:700;}.status-none{color:var(--danger);font-weight:700;}.legend-dots{display:flex;gap:14px;font-size:0.85rem;font-weight:600;justify-content:flex-end;margin-bottom:8px;}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}.bar-lbl{width:150px;font-weight:600;font-size:0.88rem;}.bar-track{flex:1;background:#e2e8f0;height:22px;border-radius:6px;overflow:hidden;}.bar-fill{height:100%;background:var(--primary);transition:0.4s;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:0.8rem;font-weight:700;}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:15px;}.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2);border:1px solid var(--border);}.exam-bar{position:sticky;top:0;z-index:100;background:#fff;padding:12px 20px;border-bottom:2px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05);}.timer{font-size:1.15rem;font-weight:bold;color:var(--danger);background:#fef2f2;padding:6px 14px;border-radius:8px;border:1px solid #fecaca;}.violate-badge{font-size:0.85rem;font-weight:600;color:var(--warning);background:#fffbeb;padding:5px 10px;border-radius:6px;border:1px solid #fde68a;}.section-header{background:#1e3a8a;color:white;padding:10px 16px;border-radius:8px;font-weight:700;margin:20px 0 12px;font-size:1.02rem;}.question-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;border-left:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,0.04);}.q-title{font-family:'Times New Roman',Times,serif;font-size:12.2pt;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.62;}.question-card,.option-label,.tf-table td,.solution-box{font-family:'Times New Roman',Times,serif;}.badge{display:inline-block;padding:2px 8px;font-size:0.78rem;border-radius:4px;background:#dbeafe;color:#1e40af;margin-right:6px;}.option-label{display:flex;align-items:center;padding:10px 14px;margin:8px 0;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:0.15s;}.option-label:hover{background:#f8fafc;border-color:#93c5fd;}.option-label input{width:auto;margin-right:12px;transform:scale(1.2);}.tf-table{width:100%;border-collapse:collapse;margin-top:8px;}.tf-table th,.tf-table td{border:1px solid #e5e7eb;padding:10px 12px;text-align:left;}.tf-table th{background:#f8fafc;font-weight:700;text-align:center;}.tf-table td.center{text-align:center;width:75px;}.short-input-wrap{margin-top:10px;max-width:280px;}.correct-opt{background:#ecfdf5 !important;border-color:var(--success) !important;font-weight:600;}.wrong-opt{background:#fef2f2 !important;border-color:var(--danger) !important;}.solution-box{margin-top:12px;padding:14px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6;font-size:0.95rem;line-height:1.55;}.score-banner{text-align:center;padding:24px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;border:2px solid #6ee7b7;margin-bottom:20px;}.score-big{font-size:2.5rem;font-weight:800;color:var(--success);margin:8px 0;}.pw-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 200px;min-width:180px;width:100%;font-size:16px;}@media (max-width:520px){.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 100%;min-width:100%;}.pw-input-row .pw-toggle-btn,.pw-input-row .pw-save-btn{flex:1 1 auto;justify-content:center;}}.pw-toggle-btn,.pw-save-btn{padding:9px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:0.15s;}.pw-toggle-btn:hover,.pw-save-btn:hover{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.pw-save-btn.saved{background:#ecfdf5;border-color:var(--success);color:var(--success);}.katex,.katex *{font-family:'Times New Roman',Times,serif !important;}.mt-eq{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;display:inline;line-height:1.84;white-space:normal;text-indent:0 !important;}.mt-eq .mt-eq,.mt-eq .mathtype-expr,.mt-eq .mt-formula{font-size:1em !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.mt-eq-nowrap,.mt-atom{white-space:nowrap !important;}.mt-eq *,.mt-atom,.mt-vec,.mt-frac,.mt-sqrt,.mt-abs-vec,.mt-over,.mt-int-wrap,.mt-op-under,.mt-eval-wrap,.mt-dot,.mt-cases,.mt-angle-hat{text-indent:0 !important;}.mt-var{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-num,.mt-func,.mt-txt{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;}.mt-lcgreek{font-family:'Times New Roman','Be Vietnam Pro',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-sym,.mt-ucgreek{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 2px;}.mt-neg{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 1px 0 0;}.mt-dot{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:700 !important;vertical-align:0;margin:0 2px;display:inline-block;line-height:1;}.mt-sub{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-style:normal !important;font-weight:normal !important;vertical-align:-0.24em;line-height:0;}.mt-sup{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-weight:normal !important;vertical-align:0.48em;line-height:0;}.mt-sup .mt-sym,.mt-sub .mt-sym,.mt-sup .mt-neg,.mt-sub .mt-neg{margin:0 0.5px !important;}.mt-sup-frac{display:inline-flex !important;align-items:center !important;overflow:hidden !important;vertical-align:0.44em !important;position:static !important;top:0 !important;font-size:0.65em !important;line-height:1 !important;padding:1px 1px 2px !important;margin:0 1px !important;}.mt-sup-frac .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;top:0 !important;font-size:1em !important;line-height:1.04 !important;}.mt-sup-frac .mt-frac > span:first-child{padding:0 3px 1px !important;border-bottom:1.05px solid currentColor !important;}.mt-sup-frac .mt-frac > span:last-child{padding:1px 3px 0 !important;}.mt-theory-numbered{list-style:none !important;margin-left:-18px !important;}.mt-delim-wrap{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;white-space:nowrap !important;}.mt-delim-tall{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:1px 1px !important;white-space:nowrap !important;}.mt-delim-svg{display:block !important;width:0.42em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-delim-body{display:inline-flex !important;align-items:center !important;padding:1px 1px !important;}.mt-delim-pow{align-self:flex-start !important;font-size:0.74em !important;line-height:1 !important;margin-top:-0.18em !important;margin-left:1px !important;}.mt-delim-pow .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;font-size:0.84em !important;line-height:1.04 !important;top:0 !important;margin:0 1px !important;}.mt-vec + sup,.mt-vec + .mt-sup,.mt-abs-vec + sup,.mt-abs-vec + .mt-sup{vertical-align:0.74em !important;margin-left:1.5px !important;}.mt-vec + .mt-sup-frac,.mt-abs-vec + .mt-sup-frac{vertical-align:0.72em !important;top:0 !important;margin-left:1.5px !important;}.mt-frac{display:inline-grid !important;grid-template-rows:1fr 1fr !important;grid-template-columns:auto !important;align-items:start !important;justify-items:stretch !important;vertical-align:middle !important;position:relative !important;top:-0.05em !important;margin:2px 4px !important;font-family:'Times New Roman',Times,serif !important;font-size:0.96em !important;line-height:1.24 !important;}.mt-frac > span:first-child{display:block !important;align-self:end !important;justify-self:stretch !important;border-bottom:1.25px solid currentColor !important;padding:0 6px 2px !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac > span:last-child{display:block !important;align-self:start !important;justify-self:stretch !important;padding:2px 6px 0 !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac .mt-frac{font-size:0.86em !important;top:-0.03em !important;margin:1px 2px !important;}.mt-int-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;line-height:1.08;}.mt-int-sym{font-family:'Times New Roman',Times,serif !important;font-size:1.35em;font-style:normal !important;font-weight:normal !important;line-height:1.0;display:block;}.mt-int-top,.mt-int-bot{font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;text-align:center;display:block;white-space:nowrap;}.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;margin-left:2px;text-align:left;}.mt-eval-wrap{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px;}.mt-eval-bar{border-left:1.35px solid currentColor;display:inline-block;height:1.5em;margin-right:2px;}.ms-key-fm,.ms-key-fm .mt-eq,.ms-key-fm .mt-atom,.ms-key-fm .mt-var,.ms-key-fm .mt-num,.ms-key-fm .mt-func,.ms-key-fm .mt-sym,.ms-key-fm .mt-neg,.ms-key-fm .mt-lcgreek,.ms-key-fm .mt-ucgreek,.ms-key-fm .mt-vec,.ms-key-fm .mt-frac,.ms-key-fm .mt-sqrt,.ms-key-fm .mt-angle-hat{color:inherit !important;font-weight:700 !important;height:auto;overflow-wrap:normal;word-break:keep-all;}.ms-key-fm .mt-frac > span:first-child{border-bottom-color:currentColor !important;}.ms-key-fm .mt-sqrt-body{border-top-color:currentColor !important;}.mt-step-line{display:block;margin:4px 0 4px 10px;padding-left:9px;border-left:2.5px solid #93c5fd;}.mt-step-bullet{display:inline-block;margin-left:10px;margin-right:4px;font-weight:700;color:#1e3a8a;}.mt-quad-sep{display:inline-block;width:0.85em;}.mt-vec{position:relative !important;display:inline-block !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-weight:700 !important;font-style:normal !important;padding:0.38em 0.14em 0 0.08em !important;margin:0 2px !important;text-align:center !important;line-height:1.08 !important;vertical-align:baseline !important;white-space:nowrap !important;}.mt-vec::before{content:"" !important;position:absolute !important;top:0.14em !important;left:0.05em !important;right:3px !important;height:1.2px !important;background:currentColor !important;border:none !important;}.mt-vec::after{content:"" !important;position:absolute !important;top:calc(0.14em - 2px) !important;right:0 !important;width:0 !important;height:0 !important;border-top:2.6px solid transparent !important;border-bottom:2.6px solid transparent !important;border-left:4.8px solid currentColor !important;}.mt-abs-vec{position:relative !important;display:inline-flex !important;align-items:baseline !important;vertical-align:baseline !important;border:none !important;padding:0.16em 0.28em 0.06em 0.28em !important;margin:0 2px !important;line-height:1.1 !important;white-space:nowrap !important;}.mt-abs-vec::before,.mt-abs-vec::after{content:"" !important;position:absolute !important;top:-0.02em !important;bottom:-0.04em !important;width:1.3px !important;background:currentColor !important;}.mt-abs-vec::before{left:0.05em !important;}.mt-abs-vec::after{right:0.05em !important;}.mt-frac .mt-vec{font-size:0.94em !important;}.mt-frac .mt-abs-vec{padding:0.14em 0.22em 0.06em 0.22em !important;}.mt-angle-hat{position:relative !important;display:inline-block !important;vertical-align:baseline !important;padding:0.34em 0.08em 0 0.08em !important;line-height:1.08 !important;margin:0 2px !important;white-space:nowrap !important;}.mt-hat-svg{position:absolute !important;top:0.02em !important;left:0.04em !important;right:0.04em !important;width:calc(100% - 0.08em) !important;height:0.30em !important;display:block !important;pointer-events:none !important;overflow:visible !important;}.mt-angle-txt{display:inline !important;text-align:center !important;padding:0 !important;}.mt-cases{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 4px !important;gap:4px !important;line-height:1.45 !important;}.mt-cases-brace{display:block !important;width:0.65em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-cases-body{display:inline-flex !important;flex-direction:column !important;justify-content:center !important;text-align:left !important;gap:2px !important;}.mt-cases-row{display:block !important;white-space:nowrap !important;}.mt-op-under{display:inline-table !important;vertical-align:baseline !important;border-collapse:collapse !important;margin:0 3px !important;font-family:'Times New Roman',Times,serif !important;line-height:1.15 !important;}.mt-op-under > .mt-op-main{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.2 !important;}.mt-op-under > .mt-op-sub{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.15 !important;}.mt-sqrt{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 3px !important;white-space:nowrap !important;}.mt-sqrt-svg{display:block !important;width:0.62em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-sqrt-body{border-top:1.25px solid currentColor !important;padding:3px 5px 1px 3px !important;display:inline-flex !important;align-items:center !important;line-height:1.26 !important;}.mt-sqrt-inner{display:inline !important;line-height:1.26 !important;}.mt-root-deg{font-family:'Times New Roman',Times,serif !important;font-size:0.66em !important;align-self:flex-start !important;margin-top:0.04em !important;margin-right:-0.26em !important;line-height:1 !important;position:relative !important;z-index:1 !important;}.mt-over{border-top:1.25px solid currentColor !important;display:inline-block !important;vertical-align:baseline !important;line-height:1.02 !important;padding-top:1px !important;margin:0 1px !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:italic !important;font-weight:normal !important;}.mathtype-expr,.mt-formula{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;}.mathtype-var{font-style:italic;}.lecture-body{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}@media (max-width:640px){.container{padding:0 8px;margin:12px auto;}.card{padding:14px 12px;}.lecture-body{padding:10px 10px;font-size:15px !important;line-height:1.72 !important;}.mt-eq,.mathtype-expr,.mt-formula{font-size:1.16em !important;line-height:1.76 !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.q-title{font-size:15.5px !important;}}.ai-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}.auto-status-banner{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.auto-status-banner.stopped{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.ai-note-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;}.ai-note-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:0.84rem;font-weight:600;cursor:pointer;user-select:none;transition:0.15s;}.ai-note-chip:hover{border-color:var(--primary);background:#eff6ff;}.ai-note-chip input{width:auto;margin:0;accent-color:var(--primary);cursor:pointer;}.ai-note-chip.active{background:#eff6ff;border-color:var(--primary);color:#1e3a8a;}.ai-progress-panel{margin-top:14px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #93c5fd;}.ai-progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}.ai-progress-stage{font-size:0.9rem;font-weight:700;color:#1e3a8a;}.ai-progress-pct{font-size:1.05rem;font-weight:800;color:var(--primary);background:#dbeafe;padding:2px 10px;border-radius:14px;}.ai-progress-track{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;}.ai-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#059669);border-radius:999px;transition:width 0.35s ease;}.exam-workspace-shell{display:flex;flex-direction:column;gap:14px;}.exam-cat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;}.exam-cat-pill{padding:7px 14px;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:0.85rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:6px;}.exam-cat-pill:hover{border-color:var(--primary);background:#eff6ff;}.exam-cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(26,86,219,0.25);}.exam-cat-count{background:rgba(15,23,42,0.08);padding:1px 7px;border-radius:10px;font-size:0.76rem;}.exam-cat-pill.active .exam-cat-count{background:rgba(255,255,255,0.24);color:#fff;}.exam-section-card{border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04);}.exam-section-head{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.96rem;}.exam-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;padding:12px 14px;}.exam-tile{border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:0.15s;}.exam-tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,0.08);}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;}.sticky-builder-bar{position:sticky;bottom:8px;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(6px);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;}.lesson-compact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px dashed #e2e8f0;gap:8px;flex-wrap:wrap;}.lesson-compact-row:last-child{border-bottom:none;}.lesson-chips-wrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 260px;}.exam-lesson-group{border-top:1px dashed #bfdbfe;padding:10px 14px 4px;}.exam-lesson-group:first-child{border-top:none;}.exam-lesson-subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#f8fafc;border-left:3.5px solid #2563eb;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:0.87rem;font-weight:700;color:#1e3a8a;}.exam-sync-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:9px;font-size:0.82rem;font-weight:600;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;margin-bottom:12px;}.exam-sync-strip.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46;}.exam-sync-strip.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.exam-origin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:8px;font-size:0.7rem;font-weight:700;}.exam-origin-badge.cloud{background:#dcfce7;color:#166534;}.exam-origin-badge.local{background:#fee2e2;color:#991b1b;}.exam-sync-strip.danger{background:#fef2f2;border-color:#fca5a5;color:#991b1b;}@media (max-width:600px){.portal-topbar{padding:8px 12px;gap:8px;}#staff-topbar-actions{width:100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}#staff-topbar-actions .btn{width:100%;padding:8px 8px;font-size:0.82rem;min-height:38px;}.sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.tab-btn{width:100%;text-align:center;padding:9px 8px;font-size:0.86rem;min-height:40px;}.sticky-builder-bar{padding:8px 10px;gap:6px;}.sticky-builder-bar .btn{min-height:36px;font-size:0.82rem;}.exam-cat-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;}.exam-cat-pill{justify-content:space-between;align-items:center;padding:7px 9px;font-size:0.8rem;border-radius:10px;width:100%;line-height:1.2;text-align:left;}.exam-cat-pill > span:first-child{display:inline-flex;align-items:center;gap:4px;min-width:0;}.exam-section-head{padding:10px 12px;font-size:0.9rem;}.exam-cards-grid{grid-template-columns:1fr;padding:10px;gap:8px;}.exam-tile{padding:10px;}}.collapsible-head{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.collapsible-head:hover{filter:brightness(0.97);}.collapse-chevron{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:0.92rem;font-weight:800;color:var(--primary);flex-shrink:0;transition:transform 0.15s ease;}.matrix-ch-row{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.matrix-ch-row:hover{background:#e0ecff !important;}.collapse-toolbar{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;}.hidden{display:none !important;}</style>
+<style>:root{--primary:#1a56db;--primary-dark:#1e3a8a;--bg:#f1f5f9;--card:#ffffff;--text:#1e293b;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;}*{box-sizing:border-box;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;}body{background-color:var(--bg);color:var(--text);margin:0;padding:0;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;line-height:1.55;}header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:14px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);}header h1{margin:0;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.5px;}header p{margin:4px 0 0;font-size:0.88rem;opacity:0.92;}.container{max-width:1160px;margin:20px auto;padding:0 15px;}.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);margin-bottom:20px;border:1px solid var(--border);}.form-group{margin-bottom:16px;}label{display:block;font-weight:600;margin-bottom:6px;}input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.98rem;outline:none;transition:0.2s;background:#fff;}input:focus,select:focus,textarea:focus{border-color:var(--primary);}.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;}.btn:hover{background:var(--primary-dark);}.btn-full{width:100%;}.btn-success{background:var(--success);}.btn-success:hover{background:#047857;}.btn-danger{background:var(--danger);}.btn-danger:hover{background:#b91c1c;}.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}.btn-outline:hover{background:#eff6ff;}.btn-gmail{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1;}.btn-gmail:hover{background:#f8fafc;border-color:#94a3b8;}.btn-sm{padding:6px 12px;font-size:0.85rem;}.role-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}.role-btn{padding:10px 8px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer;transition:0.15s;font-size:0.9rem;}.role-btn.active{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.portal-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.user-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1e40af;padding:6px 14px;border-radius:20px;font-weight:600;font-size:0.9rem;}.role-tag{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:10px;font-size:0.78rem;font-weight:700;}.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px;}.folder-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden;}.folder-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.12);}.folder-card.recommended{border-color:#2563eb;background:linear-gradient(to bottom right,#ffffff,#eff6ff);}.folder-icon{font-size:2.4rem;margin-bottom:8px;}.folder-title{font-size:1.2rem;font-weight:800;color:#1e3a8a;margin:0 0 6px;}.folder-desc{font-size:0.9rem;color:var(--muted);margin:0;line-height:1.5;}.tag-rec{position:absolute;top:12px;right:12px;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:12px;}.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:600;color:var(--muted);margin-bottom:16px;flex-wrap:wrap;}.breadcrumb span.link{color:var(--primary);cursor:pointer;text-decoration:underline;}.sub-tabs{display:flex;gap:10px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;flex-wrap:wrap;}.tab-btn{padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:1.5px solid transparent;background:#e2e8f0;color:#334155;transition:0.15s;font-size:0.92rem;}.tab-btn.active{background:var(--primary);color:#fff;}.chapter-box{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden;}.chapter-head{background:#f8fafc;padding:12px 16px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);}.lesson-list{padding:8px 16px;}.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px dashed #e2e8f0;gap:10px;flex-wrap:wrap;}.lesson-item:last-child{border-bottom:none;}.q-badge{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:700;}.lesson-questions-drawer{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin:6px 0 10px;}.q-item-row{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;}.lecture-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff;}.lecture-card,.lecture-card *{font-family:'Times New Roman',Times,serif;}.lecture-body{margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border-left:4px solid var(--primary);line-height:1.6;}.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem;}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center;}.matrix-table th{background:#1e3a8a;color:#fff;}.matrix-table td.left{text-align:left;font-weight:600;}.matrix-table input[type="number"]{width:56px;padding:4px;text-align:center;font-weight:700;}.pw-setup-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px;margin-bottom:14px;}.word-upload-box{background:#f8fafc;border:1.5px dashed #93c5fd;border-radius:10px;padding:16px;margin-top:12px;}.preview-q-item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:10px;}.preview-q-item img,.question-card img,.solution-box img,.q-item-row img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;display:block;}.math-eq-chip{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:1px 6px;border-radius:4px;font-weight:600;}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px;}.perm-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;}.perm-check{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;cursor:pointer;}.perm-check input{width:auto;transform:scale(1.15);}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px;}.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03);}.kpi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}.kpi-val{font-size:1.55rem;font-weight:800;color:#0f172a;line-height:1.1;}.kpi-lbl{font-size:0.85rem;color:var(--muted);margin-top:3px;font-weight:500;}.stat-nav{display:flex;gap:18px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;padding-bottom:2px;}.stat-nav-item{padding:8px 4px;font-weight:700;font-size:0.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:0.15s;}.stat-nav-item.active{color:var(--primary);border-bottom-color:var(--primary);}.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;}.filter-controls{display:flex;gap:10px;flex-wrap:wrap;flex:1;}.filter-controls select,.filter-controls input{max-width:220px;padding:8px 12px;font-size:0.9rem;}.data-table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;}.data-table th,.data-table td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;}.data-table th{background:#f8fafc;font-weight:700;color:#334155;border-top:1px solid var(--border);}.data-table tr:hover{background:#f8fafc;}.status-done{color:var(--success);font-weight:700;}.status-doing{color:var(--warning);font-weight:700;}.status-none{color:var(--danger);font-weight:700;}.legend-dots{display:flex;gap:14px;font-size:0.85rem;font-weight:600;justify-content:flex-end;margin-bottom:8px;}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}.bar-lbl{width:150px;font-weight:600;font-size:0.88rem;}.bar-track{flex:1;background:#e2e8f0;height:22px;border-radius:6px;overflow:hidden;}.bar-fill{height:100%;background:var(--primary);transition:0.4s;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:0.8rem;font-weight:700;}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:15px;}.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2);border:1px solid var(--border);}.exam-bar{position:sticky;top:0;z-index:100;background:#fff;padding:12px 20px;border-bottom:2px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05);}.timer{font-size:1.15rem;font-weight:bold;color:var(--danger);background:#fef2f2;padding:6px 14px;border-radius:8px;border:1px solid #fecaca;}.violate-badge{font-size:0.85rem;font-weight:600;color:var(--warning);background:#fffbeb;padding:5px 10px;border-radius:6px;border:1px solid #fde68a;}.section-header{background:#1e3a8a;color:white;padding:10px 16px;border-radius:8px;font-weight:700;margin:20px 0 12px;font-size:1.02rem;}.question-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;border-left:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,0.04);}.q-title{font-family:'Times New Roman',Times,serif;font-size:12.2pt;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.62;}.question-card,.option-label,.tf-table td,.solution-box{font-family:'Times New Roman',Times,serif;}.badge{display:inline-block;padding:2px 8px;font-size:0.78rem;border-radius:4px;background:#dbeafe;color:#1e40af;margin-right:6px;}.option-label{display:flex;align-items:center;padding:10px 14px;margin:8px 0;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:0.15s;font-size:12.2pt;line-height:1.62;}.option-label:hover{background:#f8fafc;border-color:#93c5fd;}.option-label input{width:auto;margin-right:12px;transform:scale(1.22);}.tf-table{width:100%;border-collapse:collapse;margin-top:10px;}.tf-table th,.tf-table td{border:1px solid #e5e7eb;padding:11px 14px;text-align:left;vertical-align:middle;}.tf-table th{background:#f8fafc;font-weight:700;text-align:center;font-size:11.5pt;}.tf-table td{font-size:12.2pt;line-height:1.65;color:#0f172a;}.tf-table td > strong:first-child{margin-right:6px;display:inline-block;}.tf-table td.center{text-align:center;width:80px;}.tf-table input[type="radio"]{width:auto;transform:scale(1.25);cursor:pointer;}.short-input-wrap{margin-top:10px;max-width:280px;}.correct-opt{background:#ecfdf5 !important;border-color:var(--success) !important;font-weight:600;}.wrong-opt{background:#fef2f2 !important;border-color:var(--danger) !important;}.solution-box{margin-top:12px;padding:14px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6;font-size:0.95rem;line-height:1.55;}.score-banner{text-align:center;padding:24px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;border:2px solid #6ee7b7;margin-bottom:20px;}.score-big{font-size:2.5rem;font-weight:800;color:var(--success);margin:8px 0;}.pw-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 200px;min-width:180px;width:100%;font-size:16px;}@media (max-width:520px){.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 100%;min-width:100%;}.pw-input-row .pw-toggle-btn,.pw-input-row .pw-save-btn{flex:1 1 auto;justify-content:center;}}.pw-toggle-btn,.pw-save-btn{padding:9px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:0.15s;}.pw-toggle-btn:hover,.pw-save-btn:hover{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark);}.pw-save-btn.saved{background:#ecfdf5;border-color:var(--success);color:var(--success);}.katex,.katex *{font-family:'Times New Roman',Times,serif !important;}.mt-eq{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;display:inline;line-height:1.84;white-space:normal;text-indent:0 !important;}.mt-eq .mt-eq,.mt-eq .mathtype-expr,.mt-eq .mt-formula{font-size:1em !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.mt-eq-nowrap,.mt-atom{white-space:nowrap !important;}.mt-eq *,.mt-atom,.mt-vec,.mt-frac,.mt-sqrt,.mt-abs-vec,.mt-over,.mt-int-wrap,.mt-op-under,.mt-eval-wrap,.mt-dot,.mt-cases,.mt-angle-hat{text-indent:0 !important;}.mt-var{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-num,.mt-func,.mt-txt{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;}.mt-lcgreek{font-family:'Times New Roman','Be Vietnam Pro',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important;}.mt-sym,.mt-ucgreek{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 2px;}.mt-neg{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 1px 0 0;}.mt-dot{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:700 !important;vertical-align:0;margin:0 2px;display:inline-block;line-height:1;}.mt-sub{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-style:normal !important;font-weight:normal !important;vertical-align:-0.24em;line-height:0;}.mt-sup{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-weight:normal !important;vertical-align:0.48em;line-height:0;}.mt-sup .mt-sym,.mt-sub .mt-sym,.mt-sup .mt-neg,.mt-sub .mt-neg{margin:0 0.5px !important;}.mt-sup-frac{display:inline-flex !important;align-items:center !important;overflow:hidden !important;vertical-align:0.44em !important;position:static !important;top:0 !important;font-size:0.65em !important;line-height:1 !important;padding:1px 1px 2px !important;margin:0 1px !important;}.mt-sup-frac .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;top:0 !important;font-size:1em !important;line-height:1.04 !important;}.mt-sup-frac .mt-frac > span:first-child{padding:0 3px 1px !important;border-bottom:1.05px solid currentColor !important;}.mt-sup-frac .mt-frac > span:last-child{padding:1px 3px 0 !important;}.mt-theory-numbered{list-style:none !important;margin-left:-18px !important;}.mt-delim-wrap{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;white-space:nowrap !important;}.mt-delim-tall{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:1px 1px !important;white-space:nowrap !important;}.mt-delim-svg{display:block !important;width:0.42em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-delim-body{display:inline-flex !important;align-items:center !important;padding:1px 1px !important;}.mt-delim-pow{align-self:flex-start !important;font-size:0.74em !important;line-height:1 !important;margin-top:-0.18em !important;margin-left:1px !important;}.mt-delim-pow .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;font-size:0.84em !important;line-height:1.04 !important;top:0 !important;margin:0 1px !important;}.mt-vec + sup,.mt-vec + .mt-sup,.mt-abs-vec + sup,.mt-abs-vec + .mt-sup{vertical-align:0.74em !important;margin-left:1.5px !important;}.mt-vec + .mt-sup-frac,.mt-abs-vec + .mt-sup-frac{vertical-align:0.72em !important;top:0 !important;margin-left:1.5px !important;}.mt-frac{display:inline-grid !important;grid-template-rows:1fr 1fr !important;grid-template-columns:auto !important;align-items:start !important;justify-items:stretch !important;vertical-align:middle !important;position:relative !important;top:-0.05em !important;margin:2px 4px !important;font-family:'Times New Roman',Times,serif !important;font-size:0.96em !important;line-height:1.24 !important;}.mt-frac > span:first-child{display:block !important;align-self:end !important;justify-self:stretch !important;border-bottom:1.25px solid currentColor !important;padding:0 6px 2px !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac > span:last-child{display:block !important;align-self:start !important;justify-self:stretch !important;padding:2px 6px 0 !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important;}.mt-frac .mt-frac{font-size:0.86em !important;top:-0.03em !important;margin:1px 2px !important;}.mt-int-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;line-height:1.08;}.mt-int-sym{font-family:'Times New Roman',Times,serif !important;font-size:1.35em;font-style:normal !important;font-weight:normal !important;line-height:1.0;display:block;}.mt-int-top,.mt-int-bot{font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;text-align:center;display:block;white-space:nowrap;}.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;margin-left:2px;text-align:left;}.mt-eval-wrap{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px;}.mt-eval-bar{border-left:1.35px solid currentColor;display:inline-block;height:1.5em;margin-right:2px;}.ms-key-fm,.ms-key-fm .mt-eq,.ms-key-fm .mt-atom,.ms-key-fm .mt-var,.ms-key-fm .mt-num,.ms-key-fm .mt-func,.ms-key-fm .mt-sym,.ms-key-fm .mt-neg,.ms-key-fm .mt-lcgreek,.ms-key-fm .mt-ucgreek,.ms-key-fm .mt-vec,.ms-key-fm .mt-frac,.ms-key-fm .mt-sqrt,.ms-key-fm .mt-angle-hat{color:inherit !important;font-weight:700 !important;height:auto;overflow-wrap:normal;word-break:keep-all;}.ms-key-fm .mt-frac > span:first-child{border-bottom-color:currentColor !important;}.ms-key-fm .mt-sqrt-body{border-top-color:currentColor !important;}.mt-step-line{display:block;margin:4px 0 4px 10px;padding-left:9px;border-left:2.5px solid #93c5fd;}.mt-step-bullet{display:inline-block;margin-left:10px;margin-right:4px;font-weight:700;color:#1e3a8a;}.mt-quad-sep{display:inline-block;width:0.85em;}.mt-vec{position:relative !important;display:inline-block !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-weight:700 !important;font-style:normal !important;padding:0.38em 0.14em 0 0.08em !important;margin:0 2px !important;text-align:center !important;line-height:1.08 !important;vertical-align:baseline !important;white-space:nowrap !important;}.mt-vec::before{content:"" !important;position:absolute !important;top:0.14em !important;left:0.05em !important;right:3px !important;height:1.2px !important;background:currentColor !important;border:none !important;}.mt-vec::after{content:"" !important;position:absolute !important;top:calc(0.14em - 2px) !important;right:0 !important;width:0 !important;height:0 !important;border-top:2.6px solid transparent !important;border-bottom:2.6px solid transparent !important;border-left:4.8px solid currentColor !important;}.mt-abs-vec{position:relative !important;display:inline-flex !important;align-items:baseline !important;vertical-align:baseline !important;border:none !important;padding:0.16em 0.28em 0.06em 0.28em !important;margin:0 2px !important;line-height:1.1 !important;white-space:nowrap !important;}.mt-abs-vec::before,.mt-abs-vec::after{content:"" !important;position:absolute !important;top:-0.02em !important;bottom:-0.04em !important;width:1.3px !important;background:currentColor !important;}.mt-abs-vec::before{left:0.05em !important;}.mt-abs-vec::after{right:0.05em !important;}.mt-frac .mt-vec{font-size:0.94em !important;}.mt-frac .mt-abs-vec{padding:0.14em 0.22em 0.06em 0.22em !important;}.mt-angle-hat{position:relative !important;display:inline-block !important;vertical-align:baseline !important;padding:0.34em 0.08em 0 0.08em !important;line-height:1.08 !important;margin:0 2px !important;white-space:nowrap !important;}.mt-hat-svg{position:absolute !important;top:0.02em !important;left:0.04em !important;right:0.04em !important;width:calc(100% - 0.08em) !important;height:0.30em !important;display:block !important;pointer-events:none !important;overflow:visible !important;}.mt-angle-txt{display:inline !important;text-align:center !important;padding:0 !important;}.mt-cases{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 4px !important;gap:4px !important;line-height:1.45 !important;}.mt-cases-brace{display:block !important;width:0.65em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-cases-body{display:inline-flex !important;flex-direction:column !important;justify-content:center !important;text-align:left !important;gap:2px !important;}.mt-cases-row{display:block !important;white-space:nowrap !important;}.mt-op-under{display:inline-table !important;vertical-align:baseline !important;border-collapse:collapse !important;margin:0 3px !important;font-family:'Times New Roman',Times,serif !important;line-height:1.15 !important;}.mt-op-under > .mt-op-main{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.2 !important;}.mt-op-under > .mt-op-sub{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.15 !important;}.mt-sqrt{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 3px !important;white-space:nowrap !important;}.mt-sqrt-svg{display:block !important;width:0.62em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important;}.mt-sqrt-body{border-top:1.25px solid currentColor !important;padding:3px 5px 1px 3px !important;display:inline-flex !important;align-items:center !important;line-height:1.26 !important;}.mt-sqrt-inner{display:inline !important;line-height:1.26 !important;}.mt-root-deg{font-family:'Times New Roman',Times,serif !important;font-size:0.66em !important;align-self:flex-start !important;margin-top:0.04em !important;margin-right:-0.26em !important;line-height:1 !important;position:relative !important;z-index:1 !important;}.mt-over{border-top:1.25px solid currentColor !important;display:inline-block !important;vertical-align:baseline !important;line-height:1.02 !important;padding-top:1px !important;margin:0 1px !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:italic !important;font-weight:normal !important;}.mathtype-expr,.mt-formula{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a;}.mathtype-var{font-style:italic;}.lecture-body{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}@media (max-width:640px){.container{padding:0 8px;margin:12px auto;}.card{padding:14px 12px;}.lecture-body{padding:10px 10px;font-size:15px !important;line-height:1.72 !important;}.mt-eq,.mathtype-expr,.mt-formula{font-size:1.16em !important;line-height:1.76 !important;}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important;}.q-title{font-size:15.5px !important;}}.ai-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px;}.auto-status-banner{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}.auto-status-banner.stopped{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.ai-note-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;}.ai-note-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:0.84rem;font-weight:600;cursor:pointer;user-select:none;transition:0.15s;}.ai-note-chip:hover{border-color:var(--primary);background:#eff6ff;}.ai-note-chip input{width:auto;margin:0;accent-color:var(--primary);cursor:pointer;}.ai-note-chip.active{background:#eff6ff;border-color:var(--primary);color:#1e3a8a;}.ai-progress-panel{margin-top:14px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #93c5fd;}.ai-progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}.ai-progress-stage{font-size:0.9rem;font-weight:700;color:#1e3a8a;}.ai-progress-pct{font-size:1.05rem;font-weight:800;color:var(--primary);background:#dbeafe;padding:2px 10px;border-radius:14px;}.ai-progress-track{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;}.ai-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#059669);border-radius:999px;transition:width 0.35s ease;}.exam-workspace-shell{display:flex;flex-direction:column;gap:14px;}.exam-cat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;}.exam-cat-pill{padding:7px 14px;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:0.85rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:6px;}.exam-cat-pill:hover{border-color:var(--primary);background:#eff6ff;}.exam-cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(26,86,219,0.25);}.exam-cat-count{background:rgba(15,23,42,0.08);padding:1px 7px;border-radius:10px;font-size:0.76rem;}.exam-cat-pill.active .exam-cat-count{background:rgba(255,255,255,0.24);color:#fff;}.exam-section-card{border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04);}.exam-section-head{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.96rem;}.exam-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;padding:12px 14px;}.exam-tile{border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:0.15s;}.exam-tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,0.08);}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;}.sticky-builder-bar{position:sticky;bottom:8px;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(6px);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;}.lesson-compact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px dashed #e2e8f0;gap:8px;flex-wrap:wrap;}.lesson-compact-row:last-child{border-bottom:none;}.lesson-chips-wrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 260px;}.exam-lesson-group{border-top:1px dashed #bfdbfe;padding:10px 14px 4px;}.exam-lesson-group:first-child{border-top:none;}.exam-lesson-subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#f8fafc;border-left:3.5px solid #2563eb;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:0.87rem;font-weight:700;color:#1e3a8a;}.exam-sync-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:9px;font-size:0.82rem;font-weight:600;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;margin-bottom:12px;}.exam-sync-strip.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46;}.exam-sync-strip.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e;}.exam-origin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:8px;font-size:0.7rem;font-weight:700;}.exam-origin-badge.cloud{background:#dcfce7;color:#166534;}.exam-origin-badge.local{background:#fee2e2;color:#991b1b;}.exam-sync-strip.danger{background:#fef2f2;border-color:#fca5a5;color:#991b1b;}@media (max-width:600px){.portal-topbar{padding:8px 12px;gap:8px;}#staff-topbar-actions{width:100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}#staff-topbar-actions .btn{width:100%;padding:8px 8px;font-size:0.82rem;min-height:38px;}.sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.tab-btn{width:100%;text-align:center;padding:9px 8px;font-size:0.86rem;min-height:40px;}.sticky-builder-bar{padding:8px 10px;gap:6px;}.sticky-builder-bar .btn{min-height:36px;font-size:0.82rem;}.exam-cat-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;}.exam-cat-pill{justify-content:space-between;align-items:center;padding:7px 9px;font-size:0.8rem;border-radius:10px;width:100%;line-height:1.2;text-align:left;}.exam-cat-pill > span:first-child{display:inline-flex;align-items:center;gap:4px;min-width:0;}.exam-section-head{padding:10px 12px;font-size:0.9rem;}.exam-cards-grid{grid-template-columns:1fr;padding:10px;gap:8px;}.exam-tile{padding:10px;}}.collapsible-head{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.collapsible-head:hover{filter:brightness(0.97);}.collapse-chevron{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:0.92rem;font-weight:800;color:var(--primary);flex-shrink:0;transition:transform 0.15s ease;}.matrix-ch-row{cursor:pointer;user-select:none;transition:background-color 0.15s ease;}.matrix-ch-row:hover{background:#e0ecff !important;}.collapse-toolbar{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;}.hidden{display:none !important;}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -906,7 +906,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261213d"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261213e"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
 (function(){
@@ -1057,10 +1057,17 @@ function otapCompactQuestionForStorage(q) {
         delete out._mtNormalized;
     }
     const stripReconstructibleCanvasPng = (str) => {
-        if (typeof str !== "string" || str.indexOf("data:image/png;base64,") === -1) return str;
-        const autoAltRe = /<img\b[^>]*src=["']data:image\/png;base64,[^"']+["'][^>]*alt=["'](?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*>/gi;
-        const autoAltRe2 = /<img\b[^>]*alt=["'](?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*src=["']data:image\/png;base64,[^"']+["'][^>]*>/gi;
-        return str.replace(autoAltRe, "").replace(autoAltRe2, "").trim();
+        if (typeof str !== "string") return str;
+        let sOut = str;
+        if (sOut.indexOf("data:image/png;base64,") !== -1) {
+            const autoAltRe = /<img\b[^>]*src=["']data:image\/png;base64,[^"']+["'][^>]*alt=["'](?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*>/gi;
+            const autoAltRe2 = /<img\b[^>]*alt=["'](?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*src=["']data:image\/png;base64,[^"']+["'][^>]*>/gi;
+            sOut = sOut.replace(autoAltRe, "").replace(autoAltRe2, "");
+        }
+        if ((sOut.indexOf("[DIAGRAM:") !== -1 || sOut.indexOf("[WEB_MODEL:") !== -1) && sOut.indexOf("<svg") !== -1) {
+            sOut = sOut.replace(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>/gi, "");
+        }
+        return sOut.trim();
     };
     if (typeof out.q === "string") out.q = stripReconstructibleCanvasPng(out.q);
     if (typeof out.solution === "string") out.solution = stripReconstructibleCanvasPng(out.solution);
@@ -3964,19 +3971,44 @@ if (mentionsGrouped && asksFromTable && !alreadyGivenParams) {
 out += buildContextAwareFallbackFreqTable(out);
 }
 }
-if (!isSolutionMode && !/<img|<table|<svg/i.test(out)) {
-if (/mặt cầu|\(S\)|vùng phát sóng|vùng phủ sóng/i.test(out) && /flycam|drone|thiết bị bay|Oxyz/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "drone_sphere" }, false, out);
+if (!/<img|<table|<svg/i.test(out)) {
+const _svgRw = (scName, paramsObj) => {
+if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
+const sHtml = window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(scName, paramsObj || {}, Boolean(isSolutionMode));
+if (sHtml) return sHtml;
+}
+return drawRealWorldIllustrationPng({ scene: scName, ...(paramsObj || {}) }, Boolean(isSolutionMode), out);
+};
+if (/cột đèn|bờ hồ.*đường đi|hồ nước.*con đường/i.test(out) && /hình vuông|Oxy/i.test(out)) {
+out += _svgRw("park_lake_square", {});
+} else if (/cọc tiêu|hai vị trí.*bờ sông|đo khoảng cách.*con sông/i.test(out)) {
+const mCd = out.match(/CD\s*=\s*(\d+(?:[.,]\d+)?)\s*(m|km)?/i);
+out += _svgRw("river_survey_ab", mCd ? { cdLabel: `${mCd[1]} ${mCd[2] || "m"}` } : {});
+} else if (/hải đăng|ngọn hải đăng/i.test(out)) {
+const mH = out.match(/cao\s*(\d+(?:[.,]\d+)?)\s*(m|km)?/i);
+out += _svgRw("lighthouse_ships", mH ? { hLabel: `${mH[1]} ${mH[2] || "m"}` } : {});
+} else if (/trụ bơm|mương nước|kỹ sư.*đo đạc/i.test(out)) {
+out += _svgRw("engineer_canal_pump", {});
+} else if (/radar|anten/i.test(out) && /máy bay/i.test(out)) {
+const mKm = out.match(/độ cao\s*(\d+(?:[.,]\d+)?)\s*(km|m)?/i);
+out += _svgRw("radar_airplane", mKm ? { hLabel: `${mKm[1]} ${mKm[2] || "km"}` } : {});
+} else if (/cứu hỏa|cứu hoả|thang.*mái che|vượt qua phần mái/i.test(out)) {
+const mHt = out.match(/cao\s*(?:hơn\s*)?(\d+(?:[.,]\d+)?)\s*m/i);
+const mWd = out.match(/nhô ra\s*(\d+(?:[.,]\d+)?)\s*m/i);
+out += _svgRw("fire_truck_ladder", { ...(mHt ? { hLabel: `${mHt[1]} m` } : {}), ...(mWd ? { wLabel: `${mWd[1]} m` } : {}) });
+} else if (/mặt cầu|\(S\)|vùng phát sóng|vùng phủ sóng/i.test(out) && /flycam|drone|thiết bị bay|Oxyz/i.test(out)) {
+out += drawRealWorldIllustrationPng({ scene: "drone_sphere" }, Boolean(isSolutionMode), out);
 } else if (/trực thăng|khinh khí cầu/i.test(out) && /Oxyz/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "two_objects_xyz" }, false, out);
+out += _svgRw("two_objects_xyz", {});
 } else if (/flycam|drone|máy bay không người lái|thiết bị bay/i.test(out) && /Oxyz/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "drone_xyz" }, false, out);
+out += drawRealWorldIllustrationPng({ scene: "drone_xyz" }, Boolean(isSolutionMode), out);
 } else if (/bể chứa nước|bể nước|hình hộp chữ nhật không nắp/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "open_tank" }, false, out);
+out += drawRealWorldIllustrationPng({ scene: "open_tank" }, Boolean(isSolutionMode), out);
 } else if (/tấm bìa|cắt (?:bỏ )?(?:ở )?(?:bốn|4) góc|gấp (?:thành|lên).*hộp/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "cardboard_box" }, false, out);
+out += drawRealWorldIllustrationPng({ scene: "cardboard_box" }, Boolean(isSolutionMode), out);
 } else if (/rào|lưới thép|bức tường/i.test(out) && /khu đất|vườn|diện tích/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "fence_wall" }, false, out);
+const mL = out.match(/(\d+(?:[.,]\d+)?)\s*m\s*(?:lưới|hàng rào)/i);
+out += _svgRw("fence_wall", mL ? { totalLabel: `Tổng lưới rào 3 cạnh: ${mL[1]} m` } : {});
 } else if (/xe máy điện|tăng tốc|quãng đường.*vận tốc/i.test(out)) {
 out += drawRealWorldIllustrationPng({ scene: "vehicle_motion" }, false, out);
 } else if (/du lịch|chuyến tour|đoàn khách|xe khách/i.test(out)) {
@@ -4752,75 +4784,61 @@ if (Array.isArray(window.ALL_QUESTIONS)) {
 window.ALL_QUESTIONS.forEach(q => applyMathTypeConversionToQuestion(q, false));
 }
 }
-const AI_STRICT_PROMPT_RULES = `Bạn là Hội đồng 3 chuyên gia phản biện khắt khe nhất (Chuyên gia Toán học GDPT 2018 – KNTT, Chuyên gia Kiểm tra Đánh giá theo Ma trận & Mức độ nhận thức, Chuyên gia Đồ họa Trực quan).
+const AI_STRICT_PROMPT_RULES = `Bạn là Hội đồng Chuyên gia Toán học GDPT 2018 – KNTT (đồng thời đảm nhiệm: Phân tích YCCĐ & Ma trận, Biên soạn câu hỏi chuẩn mực, Giải độc lập kiểm chứng đáp án, Kiểm định bài toán thực tế 5 tầng, và Thẩm định đồ họa SVG gọn-nhẹ).
 QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
-1. KHỚP 100% SỐ CÂU TỪNG DẠNG, ĐỊNH NGHĨA MỨC ĐỘ NHẬN THỨC (NB – TH – VD) & YCCĐ CỦA MA TRẬN:
-   - Sinh đúng số câu từng phần theo Ma trận/Bản đặc tả. TUYỆT ĐỐI KHÔNG sinh câu Tự luận nếu ma trận có 0 câu tự luận.
-   - BẮT BUỘC PHÂN ĐỊNH RÕ 3 MỨC ĐỘ NHẬN THỨC THEO SỐ BƯỚC GIẢI:
-     + [NB] Nhận biết (CHỈ 1 BƯỚC): Nhìn trực tiếp đồ thị, bảng biến thiên, bảng số liệu hoặc áp dụng thẳng 1 công thức cơ bản là ra ngay kết quả (ví dụ: đọc tọa độ điểm cực đại/cực tiểu, đọc đường tiệm cận đứng/ngang, xác định khoảng đồng biến/nghịch biến trên đồ thị/BBT, nhận dạng dáng đồ thị). TUYỆT ĐỐI CẤM đưa bài toán thực tế nhiều bước (lập hàm tối ưu diện tích, thể tích, doanh thu, lợi nhuận, cắt bìa gấp hộp, rào vườn...) vào mức [NB]!
-     + [TH] Thông hiểu (ĐÚNG 2 BƯỚC): Thực hiện 2 bước biến đổi và suy luận cơ bản để ra kết quả (ví dụ: tính đạo hàm y' rồi tìm điểm cực trị / xét chiều biến thiên; tính giới hạn hoặc đối chiếu hệ số tìm tiệm cận; tìm GTLN/GTNN hàm số đơn giản trên đoạn cho trước).
-     + [VD] Vận dụng (TỪ 3 BƯỚC TRỞ LÊN): Bài toán tổng hợp hoặc bài toán thực tế phải trải qua ít nhất 3 bước (Bước 1: Đặt ẩn và điều kiện thực tế; Bước 2: Thiết lập hàm số/mô hình toán học; Bước 3: Tính đạo hàm, lập bảng biến thiên/tìm cực trị và đối chiếu kết luận). Mọi bài toán tối ưu thực tế (rào vườn, cắt bìa, bể nước, doanh thu, lợi nhuận, vận tốc...) BẮT BUỘC xếp vào mức [VD] (hoặc tối thiểu [TH] nếu đã cho sẵn hàm số).
-   - RÀNG BUỘC CỨNG ĐÚNG MỨC ĐỘ & THỨ TỰ TỪ DỄ ĐẾN KHÓ:
-     + TUYỆT ĐỐI KHÔNG tự ý sinh câu [VD] (như bài toán thực tế phải đặt ẩn/lập hàm, bài tham số m, bài ≥ 3 bước) cho ô giáo viên đặt là [NB] hoặc [TH]; và TUYỆT ĐỐI KHÔNG sinh câu [NB] 1 bước cho ô giáo viên đặt là [VD].
-     + Nếu giáo viên chọn ô [NB] ở bài có yếu tố thực tế (như Bài 5), CHỈ ra câu nhận biết 1 bước (ví dụ: đọc GTLN/GTNN trên đồ thị hoặc nhận diện hàm mục tiêu/miền xác định), KHÔNG được ra bài toán tối ưu 3–4 bước.
-     + TRONG TỪNG DẠNG CÂU HỎI (Trắc nghiệm 4 PA, Đúng/Sai, Trả lời ngắn, Tự luận), BẮT BUỘC sắp xếp câu hỏi theo thứ tự TỪ DỄ ĐẾN KHÓ: tất cả các câu [NB] đứng đầu, tiếp theo là các câu [TH], cuối cùng là các câu [VD]/[VDC].
-   - Các câu hỏi trong cùng đề KHÔNG được dùng trùng một hình vẽ hoặc trùng một hàm số.
-2. TUÂN THỦ CHƯƠNG TRÌNH GDPT 2018 – SÁCH KẾT NỐI TRI THỨC (TOÁN 12):
-   - KHÔNG có hàm trùng phương (y = ax^4 + bx^2 + c). Khảo sát hàm số chỉ dùng hàm bậc ba, hàm phân thức bậc nhất/bậc nhất hoặc bậc hai/bậc nhất (tiệm cận xiên).
-   - Tọa độ điểm/vectơ và khoảng/đoạn dùng dấu chấm phẩy (;), ví dụ: $A(1; 2; 3)$, $x \\in [0; 3]$. Tích vô hướng dùng $\\cdot$.
-3. NGUYÊN TẮC ƯU TIÊN TUYỆT ĐỐI SVG TRƯỚC RỒI MỚI ĐẾN NANO BANANA 3 + BẢNG QUY TẮC VẼ HÌNH CHO TỪNG DẠNG CÂU HỎI:
-   - ƯU TIÊN 100% VECTOR SVG CHUẨN TOÁN HỌC (Times New Roman: biến số in nghiêng, chữ số/đơn vị/tên hàm đứng thẳng) cho MỌI hình vẽ: đồ thị hàm số, bảng biến thiên, bảng tần số ghép nhóm, hình học phẳng/không gian (chóp, lăng trụ, nón, trụ, cầu, hệ trục Oxyz) và bài toán thực tế (cắt bìa, rào vườn, bể nước, cầu vòm, quỹ đạo, lực căng dây).
-   - CHỈ dùng Nano Banana 3 làm phương án dự phòng khi câu hỏi thực tế không có bất kỳ hình vẽ <svg> nào phù hợp và giáo viên đã bật tùy chọn dự phòng Nano Banana 3.
-   - QUY TẮC CHUNG VỀ DỰNG HÌNH 2D & 3D CHUẨN TỈ LỆ:
-     + Hình ở đề bài CHỈ ký hiệu thô đúng giả thuyết đã cho (KHÔNG chú thích thêm biến ẩn phụ như chiều cao h của bể, tâm O, đường cao phụ hay đáp số); các chữ chú thích dùng font tròn cỡ lớn rõ nét.
-     + Mọi điểm biểu diễn tọa độ trong 2D/3D (A, B, C, M, N, S...) BẮT BUỘC có chấm tròn biểu diễn đúng tọa độ tỉ lệ, Icon thực tế (Flycam, trực thăng, khinh khí cầu...) đặt lệch nhẹ để không che khuất chấm tròn tọa độ; trục Ox, Oy, Oz phải có mũi tên và lưới/đường gióng đúng tỉ lệ 3D→2D.
-     + Bài toán lực căng dây / đèn chùm: BẮT BUỘC vẽ rõ các vectơ lực căng dọc theo các sợi dây (T1, T2, T3, T4) và trọng lực P, chấm tròn tại S, A, B, C, D.
-     + Đặt thẻ [DIAGRAM:{...}] ở CUỐI câu dẫn (KHÔNG chèn giữa chừng câu văn). TUYỆT ĐỐI KHÔNG để câu hỏi nhắc "bảng biến thiên như sau" hay "hình vẽ bên" mà thiếu thẻ [DIAGRAM:{...}].
-   - (A) Câu hỏi Bảng biến thiên: BẮT BUỘC chèn [DIAGRAM:{"diagramType":"variation","x":["-∞","0","2","+∞"],"yp":["+","0","-","0","+"],"y":["-∞","3","-1","+∞"],"yPos":["low","high","low","high"]}] ngay sau cụm "như sau:" trong "q" (với tiệm cận đứng dùng "||" ở yp và "-∞|+∞" ở y).
-   - (B) Câu hỏi Đồ thị hàm số: BẮT BUỘC chèn đúng loại đồ thị khớp 100% giả thuyết:
-     + Phân thức bậc 1/bậc 1: [DIAGRAM:{"diagramType":"graph","kind":"rational","va":1,"ha":2,"k":-1}].
-     + Phân thức bậc 2/bậc 1 (tiệm cận xiên): [DIAGRAM:{"diagramType":"graph","kind":"oblique_rational","va":1,"m":1,"n":1,"k":1}].
-     + Hàm bậc ba: [DIAGRAM:{"diagramType":"graph","kind":"cubic_pos","a":1,"b":0,"c":-3,"d":1}] (hai câu đồ thị khác nhau phải dùng 2 hàm khác nhau).
-     + Parabol bậc hai: [DIAGRAM:{"diagramType":"graph","kind":"parabola","a":1,"b":-2,"c":-3}].
-   - (C) Câu hỏi Thống kê mẫu số liệu ghép nhóm: CHỈ chèn [DIAGRAM:{"diagramType":"freq_table","row1Label":"...","row2Label":"...","groups":[...],"freqs":[...]}] khi cần tính từ bảng tần số. BẮT BUỘC độ dài mảng "freqs" PHẢI BẰNG ĐÚNG độ dài mảng "groups", mọi phần tử là số nguyên dương (không bao giờ thiếu nhóm cuối) và tổng tần số bằng đúng cỡ mẫu n trong đề. Nếu đề đã cho sẵn $Q_1, Q_3$ hoặc $R$ hoặc $s^2$, TUYỆT ĐỐI KHÔNG chèn bảng. Không chèn bảng vào ý con a, b, c, d.
-   - (D) Câu hỏi Hình học phẳng & không gian (tam giác, tứ giác, ngũ giác, lục giác, đường tròn, hình chóp, tứ diện, hình lăng trụ, hình trụ, hình cầu):
-     + Trong CÂU HỎI: BẮT BUỘC vẽ hình thô đúng giả thuyết ban đầu (nét liền cho cạnh thấy, nét đứt cho cạnh khuất/đường sinh khuất/đáy sau; chưa vẽ đường phụ, đường cao dựng thêm hay tô màu lời giải). Chèn thẻ [DIAGRAM:{"diagramType":"geometry","shape":"regular_pyramid"}] (hoặc "pyramid_SA_perp", "cube", "tetrahedron", "prism_tri") hoặc [DIAGRAM:{"diagramType":"realworld","scene":"..."}] phù hợp giả thuyết.
-     + Trong LỜI GIẢI: BẮT BUỘC vẽ đầy đủ hình (kèm đường phụ, đường cao, mặt cắt, thiết diện, tâm/bán kính/trọng tâm/trung điểm) và TÔ ĐẬM – TÔ MÀU trực quan nổi bật các yếu tố cần tìm để học sinh dễ quan sát và dễ hiểu.
-   - (E) Câu hỏi Bài toán thực tế (Vận dụng / Trả lời ngắn – chuẩn trực quan theo mẫu câu thực tế): BẮT BUỘC chèn thẻ [DIAGRAM:{"diagramType":"realworld","scene":"..."}] phù hợp bối cảnh, đúng dữ liệu giả thuyết, đúng tỉ lệ 3D→2D, mũi tên 3 trục Ox, Oy, Oz và Icon vật thể thực tế sinh động:
-     * Flycam / Drone bay thẳng trong Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"drone_xyz","A":[10,20,5],"B":[40,60,125],"timeText":"t = 13 giây"}].
-     * Flycam / Thiết bị bay đi vào vùng mặt cầu (S) trong Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"drone_sphere"}].
-     * Hai vật chuyển động trong Oxyz (trực thăng & khinh khí cầu): [DIAGRAM:{"diagramType":"realworld","scene":"two_objects_xyz"}].
-     * Tấm bạt tam giác trong Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"tarp_triangle","A":[1,2,3],"B":[3,0,1],"C":[2,4,2]}].
-     * Bể chứa nước không nắp: [DIAGRAM:{"diagramType":"realworld","scene":"open_tank","volume":"V = 32 m³","sideLabel":"x"}] (KHÔNG chú thích thêm h).
-     * Tấm bìa cắt 4 góc gấp hộp quà: [DIAGRAM:{"diagramType":"realworld","scene":"cardboard_box"}].
-     * Rào khu đất sát tường đá: [DIAGRAM:{"diagramType":"realworld","scene":"fence_wall"}].
-     * Xe máy điện / phương tiện chuyển động tăng tốc: [DIAGRAM:{"diagramType":"realworld","scene":"vehicle_motion"}].
-     * Công ty du lịch / doanh thu bán vé / tour: [DIAGRAM:{"diagramType":"realworld","scene":"travel_revenue"}].
-     * Đèn chùm / lực căng dây xích: [DIAGRAM:{"diagramType":"realworld","scene":"chandelier_force"}].
-     * Hộ sản xuất / dệt vải / linh kiện tối ưu chi phí: [DIAGRAM:{"diagramType":"realworld","scene":"textile_factory"}].
-4. RÀNG BUỘC PHỦ TOÀN DIỆN KIẾN THỨC & KHÁC DẠNG GIỮA CÁC ĐỀ SINH RA:
-   - Các câu hỏi trong cùng 1 đề VÀ giữa các đề được sinh ra trong cùng đợt PHẢI KHÁC DẠNG BÀI, KHÁC BỐI CẢNH VÀ KHÁC BỘ SỐ LIỆU (không được lặp đi lặp lại cùng 1 mô-típ câu hỏi).
-   - BẮT BUỘC phân bổ đều các câu hỏi để PHỦ HẾT TẤT CẢ CÁC DẠNG TOÁN, MẠCH KIẾN THỨC VÀ YÊU CẦU CẦN ĐẠT của từng bài học / từng chương / từng chủ đề trong phạm vi ma trận đã chọn.
-- (F) BÀI TOÁN THỰC TẾ ĐẶC THÙ (vòng quay cabin, cầu vòm parabol/elip, sóng thủy triều, con lắc, bể nước nghiêng, hình học thực tế theo chuẩn tài liệu ôn thi TN THPT):
-     + Khi câu hỏi thực tế không thuộc các mẫu [DIAGRAM:...] có sẵn ở mục (E), AI BẮT BUỘC tự sinh trực tiếp thẻ <svg viewBox='0 0 420 250' style='max-width:100%;width:420px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;'>...</svg> đặt ở CUỐI chuỗi "q" (và thêm bản SVG có đường phụ/tô màu giải thích vào "solution").
-     + Quy chuẩn đồ họa SVG bắt buộc: (1) Nền trắng, trục Ox/Oy có mũi tên nhọn sắc nét, đánh dấu gốc O; (2) Đường cong/mô hình chính nét liền màu #1d4ed8 hoặc #dc2626 (stroke-width='2.4'); (3) Đường gióng kích thước, bán kính, mực nước dùng nét đứt stroke-dasharray='5,4' màu #64748b; (4) Nhãn chữ/số dùng font-family='Times New Roman, serif' font-size='13' rõ ràng, KHÔNG chồng đè nét vẽ, KHÔNG ghi đáp số lên hình đề bài.
-     + Mẫu SVG 1 — Cầu vòm parabol:
-       <svg viewBox='0 0 420 220' style='max-width:100%;width:420px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;'><line x1='30' y1='180' x2='390' y2='180' stroke='#334155' stroke-width='1.5'/><polygon points='390,180 382,176 382,184' fill='#334155'/><line x1='210' y1='200' x2='210' y2='20' stroke='#334155' stroke-width='1.5'/><polygon points='210,20 206,28 214,28' fill='#334155'/><path d='M 70,180 Q 210,-50 350,180' fill='none' stroke='#1d4ed8' stroke-width='2.5'/><text x='382' y='196' font-family='Times New Roman, serif' font-size='13' font-style='italic'>x</text><text x='218' y='28' font-family='Times New Roman, serif' font-size='13' font-style='italic'>y</text><text x='196' y='195' font-family='Times New Roman, serif' font-size='13' font-style='italic'>O</text></svg>
-     + Mẫu SVG 2 — Vòng quay cabin / chuyển động tròn (thể hiện tâm quay, bán kính R, nét đứt quỹ đạo & bán kính):
-       <svg viewBox='0 0 420 240' style='max-width:100%;width:420px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;'><line x1='30' y1='190' x2='390' y2='190' stroke='#334155' stroke-width='1.5'/><polygon points='390,190 382,186 382,194' fill='#334155'/><circle cx='210' cy='115' r='68' fill='none' stroke='#1d4ed8' stroke-width='2.4'/><line x1='210' y1='115' x2='258' y2='67' stroke='#dc2626' stroke-width='2' stroke-dasharray='5,4'/><line x1='210' y1='115' x2='210' y2='190' stroke='#64748b' stroke-width='1.4' stroke-dasharray='4,4'/><circle cx='210' cy='115' r='3.5' fill='#0f172a'/><circle cx='258' cy='67' r='4' fill='#dc2626'/><text x='195' y='110' font-family='Times New Roman, serif' font-size='13' font-style='italic'>O</text><text x='265' y='65' font-family='Times New Roman, serif' font-size='13' font-style='italic' fill='#dc2626'>M</text><text x='238' y='83' font-family='Times New Roman, serif' font-size='13' font-style='italic' fill='#dc2626'>R</text></svg>
-     + Mẫu SVG 3 — Sóng thủy triều / dao động hình sin (trục Ox, Oy có mũi tên, đường cong hình sin màu xanh đậm, mực trung bình nét đứt):
-       <svg viewBox='0 0 420 220' style='max-width:100%;width:420px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;'><line x1='25' y1='115' x2='395' y2='115' stroke='#334155' stroke-width='1.5'/><polygon points='395,115 387,111 387,119' fill='#334155'/><line x1='50' y1='195' x2='50' y2='20' stroke='#334155' stroke-width='1.5'/><polygon points='50,20 46,28 54,28' fill='#334155'/><line x1='50' y1='115' x2='380' y2='115' stroke='#64748b' stroke-width='1.2' stroke-dasharray='5,4'/><path d='M 50,115 Q 92,45 134,115 T 218,115 T 302,115 T 380,115' fill='none' stroke='#1d4ed8' stroke-width='2.4'/><text x='386' y='132' font-family='Times New Roman, serif' font-size='13' font-style='italic'>t</text><text x='58' y='28' font-family='Times New Roman, serif' font-size='13' font-style='italic'>h</text><text x='36' y='130' font-family='Times New Roman, serif' font-size='13' font-style='italic'>O</text></svg>
-     + Mẫu SVG 4 — Mô hình khối tròn xoay / bể chứa nước thực tế (đường sinh cong, trục đối xứng nét đứt, mặt cắt đáy rõ ràng):
-       <svg viewBox='0 0 420 230' style='max-width:100%;width:420px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;'><line x1='210' y1='20' x2='210' y2='210' stroke='#64748b' stroke-width='1.3' stroke-dasharray='5,4'/><ellipse cx='210' cy='55' rx='75' ry='20' fill='none' stroke='#1d4ed8' stroke-width='2'/><ellipse cx='210' cy='180' rx='95' ry='24' fill='#e0f2fe' fill-opacity='0.6' stroke='#1d4ed8' stroke-width='2'/><path d='M 135,55 Q 112,120 115,180' fill='none' stroke='#1d4ed8' stroke-width='2.4'/><path d='M 285,55 Q 308,120 305,180' fill='none' stroke='#1d4ed8' stroke-width='2.4'/><line x1='210' y1='55' x2='285' y2='55' stroke='#dc2626' stroke-width='1.6' stroke-dasharray='4,3'/><text x='242' y='49' font-family='Times New Roman, serif' font-size='13' font-style='italic' fill='#dc2626'>r</text></svg>
-5. PHẢN BIỆN KHẮT KHE 3 VÒNG TRƯỚC KHI XUẤT:
-   - Vòng 1: Kiểm tra khớp số câu từng dạng theo ma trận, phủ đủ các nhánh kiến thức của từng bài/chương/chủ đề, không hàm trùng phương, không câu hỏi ngớ ngẩn/trùng dạng, đúng mức độ NB/TH/VD.
-   - Vòng 2: Đối chiếu từng hình vẽ/bảng với giả thuyết câu hỏi (đúng tiệm cận, đúng tọa độ cực trị, không dư bảng, 2 câu khác nhau dùng 2 hình khác nhau).
-   - Vòng 3: Giải lại toàn bộ câu hỏi và từng ý a, b, c, d đảm bảo đáp án chuẩn xác 100%.
-   - QUY TẮC SỐ THẬP PHÂN & ĐỒ THỊ: Số thập phân viết trực tiếp bằng dấu phẩy (ví dụ 1,6 hoặc 18,2), TUYỆT ĐỐI KHÔNG dùng 1{,}6 hay 18{,}2. Câu nhận diện đồ thị phải khớp 100% dấu hệ số a, tọa độ cực trị và đường tiệm cận với đáp án đúng.
-6. RÀNG BUỘC ĐẦY ĐỦ KIẾN THỨC – ĐỦ DẠNG – ĐỦ HÌNH MINH HỌA (TINH GỌN NHƯNG TUYỆT ĐỐI KHÔNG CẮT GỌT CHƯƠNG TRÌNH):
-   - Bám sát 100% SGK GDPT 2018 – Kết nối tri thức với cuộc sống: trình bày cô đọng, tách từng bước (1), (2), (3) rõ dòng nhưng PHẢI ĐỦ mọi dạng toán, dạng hàm số, điều kiện xác định và hình vẽ minh họa tương ứng.
-   - Ví dụ bắt buộc: Bài Khảo sát hàm số (Toán 12) phải có đủ cả 3 họ hàm (bậc ba, phân thức bậc 1/bậc 1 và phân thức bậc 2/bậc 1) cùng phương pháp giải và hình vẽ minh họa đủ 3 dạng.
-   - Ký hiệu tích phân viết chuẩn SGK $\int f(x)\,\mathrm{d}x$ (tuyệt đối KHÔNG có dấu phẩy giữa $f(x)$ và $\mathrm{d}x$).`;
+
+1. CHUẨN HÓA 3 MỨC ĐỘ NHẬN THỨC (NB – TH/KẾT NỐI – VD) & RÀNG BUỘC TỪNG DẠNG CÂU HỎI:
+   - Phân loại dựa trên BẢN CHẤT TƯ DUY (không mặc định câu dài là VD, không mặc định trắc nghiệm là NB, không tạo VD bằng cách đưa kiến thức ngoài chương trình hoặc lớp dưới):
+     + [NB] Nhận biết (0–1 bước): Nhớ lại/nhận diện trực tiếp công thức, định nghĩa hoặc ĐỌC TRỰC TIẾP từ đồ thị/bảng biến thiên/bảng số liệu/hình vẽ. CẤM: tham số m, giải PT bậc ≥ 2, bài thực tế phải lập hàm, bẫy đổi dấu ẩn.
+     + [TH] Thông hiểu / Kết nối (ĐÚNG 2 bước): Thực hiện 2 bước biến đổi quen thuộc rồi kết luận (tính y' -> tìm cực trị/đơn điệu; tìm tiệm cận; tính tọa độ vectơ -> tính độ dài/góc; tính từ bảng ghép nhóm). CẤM: câu chỉ nhìn hình 1 bước (tụt xuống NB) hoặc bài tối ưu thực tế phải tự lập hàm từ đầu.
+     + [VD] Vận dụng (≥ 3 bước): Kết nối ≥ 2 đơn vị kiến thức hoặc MÔ HÌNH HÓA THỰC TIỄN (đặt ẩn & điều kiện -> lập hàm/hệ thức -> giải đạo hàm/hình học/xác suất -> đối chiếu thực tế). CẤM: câu thay số 1–2 bước như tính f'(x0) hay đọc trực tiếp.
+   - Phần I (mcq – 4 PA): 3 phương án nhiễu phải là lỗi sai thật của HS, cấu trúc & độ dài tương đương đáp án đúng, CHỈ 1 đáp án đúng duy nhất, không lộ đáp án.
+   - Phần II (tf – Đúng/Sai 4 ý): Cả 4 ý a), b), c), d) khai thác chung 1 ngữ cảnh và leo thang chuẩn: a) [NB] -> b) [TH] -> c) [TH–VD] -> d) [VD ĐÚNG BÀI/CHƯƠNG ĐANG THI] (TUYỆT ĐỐI CẤM lấy kiến thức lớp dưới như tiếp tuyến lớp 11 làm ý d) Chương Hàm số Toán 12). Tỉ lệ Đúng/Sai linh hoạt (2Đ–2S, 3Đ–1S, 1Đ–3S).
+   - Phần III (short – Trả lời ngắn): Ưu tiên bài toán thực tiễn đa dạng; đáp án là 1 SỐ DUY NHẤT tối đa 4 ký tự (tính cả dấu âm và dấu phẩy, vd: -2,5 hoặc 12,4). Nếu không nguyên BẮT BUỘC ghi rõ quy tắc làm tròn ("làm tròn đến hàng phần mười / hàng đơn vị").
+   - Khóa biên chương trình KNTT 2018: Toán 12 CẤM hàm trùng phương y = ax^4 + bx^2 + c và số phức. Sắp xếp câu trong từng phần từ dễ đến khó: NB -> TH -> VD.
+
+2. KIỂM CHỨNG KHOA HỌC, GIẢI ĐỘC LẬP & KIỂM ĐỊNH 5 TẦNG BÀI TOÁN THỰC TẾ:
+   - GIẢI ĐỘC LẬP (Môn Toán): Tạm bỏ đáp án đã viết để tự giải lại từ đầu từng câu; kiểm tra điều kiện xác định, tính tương đương phép biến đổi, nghiệm ngoại lai, ký hiệu chuẩn SGK (tọa độ/khoảng dùng chấm phẩy ";", tích vô hướng dùng "\\cdot", số thập phân viết trực tiếp dấu phẩy như 1,6 TUYỆT ĐỐI KHÔNG viết 1{,}6, tích phân viết $\int f(x)\,\mathrm{d}x$).
+   - KIỂM ĐỊNH 5 TẦNG BÀI TOÁN THỰC TẾ: (1) Bối cảnh có thật, gần gũi HS, không giả tạo; (2) Dữ kiện có độ lớn & đơn vị hợp lý, không thiếu điều kiện ngầm; (3) Mô hình toán học chặt chẽ có miền giá trị của biến; (4) Kết quả hợp lý thực tế & nêu rõ làm tròn; (5) Diễn đạt tiếng Việt trong sáng, ngắn gọn, 1 cách hiểu duy nhất.
+
+3. QUY TẮC VẼ HÌNH GỌN–NHẸ–ĐẸP–CHÍNH XÁC 100% (0 TỐN DUNG LƯỢNG INDEXEDDB):
+   - NGUYÊN TẮC VÀNG: "AI chỉ xuất THẺ THÔNG SỐ TOÁN HỌC (~100 byte) – Web tự dựng Vector SVG sắc nét bằng thuật toán". TUYỆT ĐỐI KHÔNG chèn ảnh Base64 và HẠN CHẾ TỐI ĐA tự viết tọa độ SVG thô dễ lệch trục.
+   - Đặt thẻ [DIAGRAM:{...}] ở CUỐI chuỗi "q" (KHÔNG cắt ngang câu văn). Câu nhắc "hình vẽ bên / bảng biến thiên / bảng sau" BẮT BUỘC phải có thẻ hình khớp 100% số liệu giả thuyết.
+   - ĐỒ HỌA KÉP 2 CHẾ ĐỘ: Ở Đề bài ("q") Web tự vẽ BẢN THÔ đúng giả thuyết (không ghi thêm ẩn phụ h, x, tâm O chưa cho); ở Lời giải ("solution") Web tự vẽ BẢN TRỰC QUAN kèm đường phụ, góc, thiết diện & tô màu nổi bật.
+   - (A) Đồ thị hàm số:
+     + Phân thức 1/1: [DIAGRAM:{"diagramType":"graph","kind":"rational","va":1,"ha":2,"k":-1}]
+     + Phân thức 2/1 (tiệm cận xiên): [DIAGRAM:{"diagramType":"graph","kind":"oblique_rational","va":1,"m":1,"n":1,"k":1}]
+     + Hàm bậc ba: [DIAGRAM:{"diagramType":"graph","kind":"cubic_pos","a":1,"b":0,"c":-3,"d":1}]
+     + Parabol: [DIAGRAM:{"diagramType":"graph","kind":"parabola","a":1,"b":-2,"c":-3}]
+   - (B) Bảng biến thiên: [DIAGRAM:{"diagramType":"variation","x":["-∞","0","2","+∞"],"yp":["+","0","-","0","+"],"y":["-∞","3","-1","+∞"],"yPos":["low","high","low","high"]}] (tiệm cận đứng dùng "||" và "-∞|+∞").
+   - (C) Bảng tần số ghép nhóm (CHỈ chèn khi đề cần tính từ bảng; độ dài freqs == groups, tổng == n): [DIAGRAM:{"diagramType":"freq_table","row1Label":"...","row2Label":"...","groups":[...],"freqs":[...]}]
+   - (D) Hình học 2D & 3D:
+     + Đa giác 2D: [DIAGRAM:{"diagramType":"polygon_2d","shape":"triangle|right_triangle|trapezoid|parallelogram|rectangle|regular_hexagon|circle_chord"}]
+     + Hình học không gian: [DIAGRAM:{"diagramType":"geometry","shape":"pyramid_SA_perp|regular_pyramid|tetrahedron|prism_tri|cube"}] hoặc khối tròn xoay [DIAGRAM:{"diagramType":"solid_3d","shape":"cone|cylinder|sphere"}]
+   - (E) KHO 18+ MÔ HÌNH THỰC TẾ SVG PHONG PHÚ (CẤM QUANH QUẨN 2 DẠNG HỘP & RÀO VƯỜN — PHẢI XOAY VÒNG ĐA DẠNG THEO CHƯƠNG):
+     + Hồ nước đồ thị phân thức & đường đi – 4 cột đèn hình vuông: [DIAGRAM:{"diagramType":"realworld","scene":"park_lake_square","curveLabel":"y=(2x+1)/(x-1)","lineLabel":"y=-x+4","xInt":4,"yInt":4}]
+     + Đo khoảng cách 2 cọc tiêu A, B bên kia con sông: [DIAGRAM:{"diagramType":"realworld","scene":"river_survey_ab","cdLabel":"60 m"}]
+     + Ngọn hải đăng trên biển & 2 chiếc tàu A, B: [DIAGRAM:{"diagramType":"realworld","scene":"lighthouse_ships","hLabel":"60 m","angA":30,"angB":45,"angH":30}]
+     + Kỹ sư đo đạc bên kia con mương đặt trụ bơm O (kép cảnh thực <-> sơ đồ hình học): [DIAGRAM:{"diagramType":"realworld","scene":"engineer_canal_pump","dLabel":"d"}]
+     + Máy bay & trạm Radar (tốc độ thay đổi / đạo hàm / liên hệ x, s): [DIAGRAM:{"diagramType":"realworld","scene":"radar_airplane","hLabel":"10 km","xLabel":"x","sLabel":"s"}]
+     + Xe cứu hỏa bắc thang vượt mái che tòa nhà cao tầng: [DIAGRAM:{"diagramType":"realworld","scene":"fire_truck_ladder","hLabel":"10 m","wLabel":"12 m"}]
+     + Trực thăng & khinh khí cầu chuyển động trong Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"two_objects_xyz","aLabel":"A(1; 2; 1)","bLabel":"B(21; 17; 11)","v1Label":"v₁","v2Label":"v₂"}]
+     + Flycam/Drone bay thẳng Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"drone_xyz","A":[10,20,5],"B":[40,60,125],"timeText":"t = 13 s"}]
+     + Flycam đi vào vùng phủ sóng mặt cầu (S): [DIAGRAM:{"diagramType":"realworld","scene":"drone_sphere"}]
+     + Đèn chùm / lực căng dây cáp: [DIAGRAM:{"diagramType":"realworld","scene":"chandelier_force"}]
+     + Tấm bạt tam giác Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"tarp_triangle","A":[1,2,3],"B":[3,0,1],"C":[2,4,2]}]
+     + Đi dây cáp qua sông tối ưu chi phí: [DIAGRAM:{"diagramType":"realworld","scene":"river_cable"}]
+     + Cầu vòm parabol / cổng chào: [DIAGRAM:{"diagramType":"realworld","scene":"parabolic_bridge","spanLabel":"12 m","heightLabel":"h"}]
+     + Vòng quay cabin / đu quay: [DIAGRAM:{"diagramType":"realworld","scene":"ferris_wheel","radiusLabel":"R"}]
+     + Sóng thủy triều / dao động điều hòa: [DIAGRAM:{"diagramType":"realworld","scene":"tidal_wave"}]
+     + Tấm pin mặt trời / mái nghiêng góc nhị diện: [DIAGRAM:{"diagramType":"realworld","scene":"solar_panel"}]
+     + Bóng nắng / thang tựa tường: [DIAGRAM:{"diagramType":"realworld","scene":"sun_shadow"}]
+     + Bể chứa nước không nắp: [DIAGRAM:{"diagramType":"realworld","scene":"open_tank","volume":"V = 32 m³","sideLabel":"x"}]
+     + Rào khu đất sát tường đá (chỉ dùng tối đa 1 lần trong 4 đề): [DIAGRAM:{"diagramType":"realworld","scene":"fence_wall","totalLabel":"40 m lưới thép"}]
+     + Tấm bìa cắt 4 góc gấp hộp (chỉ dùng tối đa 1 lần trong 4 đề): [DIAGRAM:{"diagramType":"realworld","scene":"cardboard_box"}]
+     + Xe chuyển động tăng tốc / doanh thu tour / hộ sản xuất: scene="vehicle_motion" | "travel_revenue" | "textile_factory".
+
+4. TRUNG THỰC CHUYÊN MÔN: Không tự đánh dấu đạt khi chưa kiểm chứng lại toàn bộ phép tính, điều kiện xác định và đối chiếu đáp án với lời giải.`;
 const AI_LECTURE_STRICT_RULES = `QUY TẮC BẮT BUỘC KHI BIÊN SOẠN BÀI GIẢNG (TOÁN 10–11–12 GDPT 2018 – KNTT):
 1. ĐỦ KIẾN THỨC – ĐỦ DẠNG – ĐỦ HÌNH: Không tự ý cắt gọt bất kỳ dạng bài/dạng hàm/định lí trọng tâm nào của SGK; viết tinh gọn, tách từng bước (1), (2), (3) và Bước 1, Bước 2, Bước 3 trên các dòng riêng biệt.
 2. CHUẨN KÝ HIỆU SGK & MATHTYPE: Tích phân viết $\int f(x)\,\mathrm{d}x$ (không có dấu phẩy trước dx), khoảng/tọa độ dùng dấu chấm phẩy (;), không dùng hàm trùng phương ở Toán 12.
@@ -4857,12 +4875,26 @@ const CURRICULUM_SUBTOPIC_TAXONOMY = {
 };
 
 const OTAP_ALL_REALWORLD_SCENES = [
-    "drone_xyz", "drone_sphere", "two_objects_xyz", "tarp_triangle",
-    "open_tank", "cardboard_box", "fence_wall", "vehicle_motion",
-    "travel_revenue", "chandelier_force", "textile_factory",
-    "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable",
-    "sun_shadow", "ladder_wall", "solar_panel"
+    "park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump",
+    "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "river_cable",
+    "drone_xyz", "drone_sphere", "tarp_triangle", "chandelier_force",
+    "parabolic_bridge", "ferris_wheel", "tidal_wave", "solar_panel",
+    "sun_shadow", "open_tank", "vehicle_motion", "travel_revenue",
+    "textile_factory", "fence_wall", "cardboard_box", "ladder_wall"
 ];
+const CHAPTER_REALWORLD_SCENE_POOL = {
+    "T10_C3": ["river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "sun_shadow"],
+    "T10_C4": ["chandelier_force", "river_survey_ab", "sun_shadow"],
+    "T10_C6": ["parabolic_bridge", "fence_wall", "travel_revenue"],
+    "T10_C7": ["park_lake_square", "engineer_canal_pump", "radar_airplane"],
+    "T11_C1": ["ferris_wheel", "tidal_wave", "sun_shadow"],
+    "T11_C7": ["solar_panel", "lighthouse_ships", "sun_shadow", "ladder_wall"],
+    "T11_C9": ["radar_airplane", "vehicle_motion", "fire_truck_ladder"],
+    "T12_C1": ["park_lake_square", "fire_truck_ladder", "radar_airplane", "river_cable", "open_tank", "travel_revenue", "textile_factory", "vehicle_motion", "parabolic_bridge", "fence_wall", "cardboard_box"],
+    "T12_C2": ["two_objects_xyz", "drone_xyz", "chandelier_force", "tarp_triangle", "solar_panel"],
+    "T12_C4": ["parabolic_bridge", "vehicle_motion", "open_tank", "park_lake_square"],
+    "T12_C5": ["drone_sphere", "two_objects_xyz", "drone_xyz", "tarp_triangle", "radar_airplane", "solar_panel"]
+};
 
 function getSelectedRegionLevelProfile() {
     const val = (document.getElementById("ai-region-level")?.value || "co_ban").trim();
@@ -5051,7 +5083,7 @@ function otapEnsureDualModeSolutionVisual(qObj) {
     if (/<svg\b|<img\b/i.test(solStr)) return qObj;
     const hasDiagTag = rawQ.includes("[DIAGRAM:") || rawQ.includes("[WEB_MODEL:");
     const plain = rawQ.replace(/<[^>]+>/g, " ");
-    const needsSolPic = hasDiagTag || /(tam giác|tứ giác|hình thang|hình bình hành|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|khoảng cách|góc|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|tấm bìa|flycam|tấm bạt)/i.test(plain);
+    const needsSolPic = hasDiagTag || /(tam giác|tứ giác|hình thang|hình bình hành|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|khoảng cách|góc|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|tấm bìa|flycam|tấm bạt|hải đăng|cọc tiêu|con sông|mương nước|trụ bơm|radar|cứu hỏa|cứu hoả|cột đèn|bờ hồ|trực thăng|khinh khí cầu|rào|tấm pin)/i.test(plain);
     if (!needsSolPic) return qObj;
     let renderedSol = "";
     if (hasDiagTag) {
@@ -5099,11 +5131,24 @@ function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
             blacklistErrors++;
             addReject(idx, "Ngoài chương trình KNTT Toán 12 (hàm trùng phương hoặc số phức)");
         }
-        // Tiêu chí 2: Kiểm tra mức độ nhận thức [NB] không được gài bài toán thực tế nhiều bước
-        if (q.type !== "tf" && String(q.level || "").toUpperCase() === "NB") {
-            const isHeavyRealworld = /(đặt\s+x|lập\s+hàm|tối\s+ưu|lớn\s+nhất.*chi\s+phí|doanh\s+thu.*lớn\s+nhất|cắt\s+bỏ\s+4\s+góc|rào.*tường)/i.test(plainQ);
+        // Tiêu chí 2: Kiểm tra chặt mức độ nhận thức NB - TH - VD & chuẩn từng dạng câu hỏi
+        const qLvl = String(q.level || "").toUpperCase().trim();
+        if (q.type !== "tf" && qLvl === "NB") {
+            const isHeavyRealworld = /(đặt\s+x|lập\s+hàm|tối\s+ưu|lớn\s+nhất.*chi\s+phí|doanh\s+thu.*lớn\s+nhất|cắt\s+bỏ\s+4\s+góc|rào.*tường|hải\s+đăng|cứu\s+hỏa|radar|cọc\s+tiêu|trụ\s+bơm|tham\s+số\s+m)/i.test(plainQ);
             if (isHeavyRealworld) {
-                addReject(idx, "Vượt mức độ nhận thức: câu [NB] nhưng chứa bài toán thực tế nhiều bước (thuộc [VD])");
+                addReject(idx, "Vượt mức độ nhận thức: câu [NB] nhưng chứa bài toán thực tế nhiều bước hoặc tham số (thuộc [VD])");
+            }
+        }
+        if (q.type === "tf" && grade === "12" && Array.isArray(q.statements) && q.statements.length === 4) {
+            const stD = String(q.statements[3]?.text || "").replace(/<[^>]+>/g, " ");
+            if (/tiếp tuyến.*hệ số góc|phương trình tiếp tuyến tại điểm/i.test(stD)) {
+                addReject(idx, "Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toán 12)");
+            }
+        }
+        if (q.type === "short" && q.answer !== undefined) {
+            const cleanAns = String(q.answer).replace(/<[^>]+>/g, "").replace(/\s+/g, "").trim();
+            if (cleanAns.length > 5 && /^-?[0-9.,]+$/.test(cleanAns)) {
+                addReject(idx, `Đáp số Trả lời ngắn '${cleanAns}' dài hơn chuẩn phiếu tô (cần làm tròn gọn <= 4 ký tự)`);
             }
         }
         // Tiêu chí 3: Kiểm định Đồ họa kép (câu có yếu tố hình phải có bản thô ở đề & bản tô màu ở lời giải)
@@ -5202,11 +5247,12 @@ async function runGroup2IndependentAiAudit(questions, aiObj, tier1Report, apiKey
             statements_ans: Array.isArray(q.statements) ? q.statements.map(s => s.correct) : undefined,
             solution_preview: String((q._rawSource && q._rawSource.solution) || q.solution || "").replace(/<[^>]+>/g, " ").slice(0, 220)
         }));
-        const auditPrompt = `Bạn là NHÓM 2 (5 Chuyên gia Thẩm định Xuất bản độc lập: Chủ tịch Ma trận, Giám khảo YCCĐ KNTT, Giám khảo Chống trùng lặp <= 30%, Giám khảo Đồ họa Kép, Giám khảo Kiểm toán Đáp án).
-Hãy thẩm định khắt khe đề Toán ${aiObj.grade} (${region.label}) do Nhóm 1 vừa nộp:
-1. Kiểm tra tính chính xác tuyệt đối của đáp án & lời giải từng câu.
-2. Kiểm tra đúng mức độ nhận thức (NB 1 bước, TH 2 bước, VD >= 3 bước), không ngoài chương trình KNTT 2018.
-3. Kiểm tra không có câu trùng ý tưởng/hình vẽ, ngôn ngữ trong sáng phù hợp trình độ vùng miền.
+        const auditPrompt = `Bạn là NHÓM 2 (5 Chuyên gia Thẩm định Xuất bản độc lập: Chủ tịch Ma trận, Giám khảo YCCĐ KNTT, Giám khảo Chống trùng lặp <= 30%, Giám khảo Đồ họa Kép, Giám khảo Giải độc lập & Kiểm định Thực tế).
+Hãy thẩm định khắt khe đề Toán ${aiObj.grade} (${region.label}) do Nhóm 1 vừa nộp theo quy trình 4 kiểm định:
+1. GIẢI ĐỘC LẬP: Tự giải lại từng câu (kiểm tra ĐKXĐ, tương đương biến đổi, nghiệm ngoại lai, đáp án đúng duy nhất, phương án nhiễu không vô tình đúng).
+2. MỨC ĐỘ NHẬN THỨC: Kiểm tra NB (0–1 bước), TH (đúng 2 bước), VD (>= 3 bước); ý d) câu Đúng/Sai phải là VD đúng chương/bài (không dùng tiếp tuyến lớp 11 cho Toán 12); không ngoài chương trình KNTT 2018.
+3. KIỂM ĐỊNH 5 TẦNG BÀI TOÁN THỰC TẾ: Bối cảnh có thật, số liệu & đơn vị hợp lý, mô hình chặt chẽ, có quy tắc làm tròn rõ ràng (Trả lời ngắn <= 4 ký tự), không quanh quẩn chỉ dạng hộp/rào vườn.
+4. CHỐNG TRÙNG & NGÔN NGỮ: Không trùng ý tưởng/hình vẽ; tiếng Việt chuẩn mực, 1 cách hiểu duy nhất.
 DANH SÁCH CÂU HỎI NHÓM 1 NỘP:
 ${JSON.stringify(compactList)}
 CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ (không kèm text ngoài):
@@ -5308,11 +5354,15 @@ function otapBuildCouncilPromptDirective(aiObj, registry, options) {
     }).filter(Boolean).join("\n");
     const bannedVis = registry && registry.visualSet.size > 0 ? [...registry.visualSet].slice(-18).join("; ") : "Chưa có";
     const bannedScenes = registry && registry.recentScenes.length > 0 ? registry.recentScenes.join(", ") : "Chưa có";
-    const freshScenes = (registry?.availableFreshScenes || OTAP_ALL_REALWORLD_SCENES).slice(0, 10).join(", ");
+    const chapterMatchedScenes = [...new Set(usedCh.flatMap(ch => CHAPTER_REALWORLD_SCENE_POOL[ch] || []))];
+    const recentBannedSet = new Set(registry?.recentScenes || []);
+    const priorityFresh = chapterMatchedScenes.filter(sc => !recentBannedSet.has(sc));
+    const fallbackFresh = (registry?.availableFreshScenes || OTAP_ALL_REALWORLD_SCENES).filter(sc => !priorityFresh.includes(sc));
+    const freshScenes = [...priorityFresh, ...fallbackFresh].slice(0, 12).join(", ");
     const recentSubtopics = registry && registry.subtopicSet.size > 0 ? [...registry.subtopicSet].slice(-16).join(", ") : "Chưa có";
     const webCatalog = (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.listWebModelsCatalog === "function")
         ? window.MATH_SVG_ENGINE.listWebModelsCatalog()
-        : { polygons2D: ["triangle", "trapezoid", "parallelogram", "regular_hexagon", "circle_chord"], solids3D: ["cone", "cylinder", "sphere"], realWorldSvgScenes: ["parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel"] };
+        : { polygons2D: ["triangle", "trapezoid", "parallelogram", "regular_hexagon", "circle_chord"], solids3D: ["cone", "cylinder", "sphere"], realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "solar_panel", "fence_wall"] };
     const overlapRule = (registry && registry.examCount > 0)
         ? `- LUẬT CHỐNG LẶP XUYÊN ĐỀ (${registry.examCount} đề đã có trước): Tỷ lệ trùng mã dạng toán (subtopic_tag) tối đa <= ${opts.maxOverlapPct || 30}% (dù cùng dạng PHẢI khác hoàn toàn câu hỏi, số liệu và hình ảnh). CẤM TUYỆT ĐỐI lặp lại hình ảnh (${bannedVis}) và CẤM lặp bối cảnh thực tế 3 đề gần nhất (${bannedScenes}).\n- ƯU TIÊN dùng các bối cảnh thực tế MỚI chưa xuất hiện: ${freshScenes}.\n- Các dạng đã xuất hiện ở đề trước (hạn chế <= 30%): ${recentSubtopics}.`
         : `- ĐỀ ĐẦU TIÊN CỦA CHỦ ĐỀ: Bắt buộc đa dạng tối đa các nhánh dạng toán của từng bài học, mỗi câu chọn một subtopic_tag khác nhau trong danh mục bên dưới.`;
@@ -7182,7 +7232,7 @@ ${existingStems}
         const origLvl = String(qObj.level || "").toUpperCase().trim();
         const plainQ = String(qObj.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
         const plainSol = String(qObj.solution || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-        const isRealWorldModel = /(bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|flycam|drone|đèn chùm|lực căng|xe máy điện|tăng tốc|vận tốc|quỹ đạo|cầu vòm|bồn chứa|thùng)/i.test(plainQ);
+        const isRealWorldModel = /(bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|flycam|drone|đèn chùm|lực căng|xe máy điện|tăng tốc|vận tốc|quỹ đạo|cầu vòm|bồn chứa|thùng|hải đăng|cọc tiêu|con sông|con mương|trụ bơm|radar|máy bay|xe cứu hỏa|mái che|cột đèn|bờ hồ|công viên|khinh khí cầu|trực thăng|vòng quay|thủy triều|tấm pin)/i.test(plainQ);
         const hasGivenFormula = /(?:y|f\(x\)|C\(x\)|L\(x\)|R\(x\)|P\(x\)|S\(x\)|V\(x\)|v\(t\)|h\(t\))\s*=/.test(plainQ);
         const hasParameter = /(?:tham số|tìm\s*(?:tất cả\s*)?(?:các\s*)?(?:giá trị\s*(?:nguyên\s*)?(?:của\s*)?)?m\b|chứa tham số)/i.test(plainQ);
         const isVisualDirectRead = /(?:như hình vẽ|hình vẽ bên|đường cong trong hình|bảng biến thiên như sau|có bảng biến thiên|như bảng sau|tọa độ vectơ|hình chiếu vuông góc|điểm đối xứng|tâm đối xứng|đường tiệm cận đứng|đường tiệm cận ngang|khoảng biến thiên|cỡ mẫu)/i.test(plainQ);
@@ -9467,8 +9517,8 @@ return `
     function htmlMathTypeToLatexForWord(rawHtml, mediaList, isSolutionMode, qObj) {
         if (!rawHtml || typeof rawHtml !== "string") return "";
         let src = String(rawHtml);
-        // Nếu còn thẻ [DIAGRAM:...] thì dựng thành ảnh PNG trước để nhúng vào Word
-        if (src.indexOf("[DIAGRAM:") !== -1 && typeof renderDiagramTagInText === "function") {
+        // Nếu còn thẻ [DIAGRAM:...] hoặc [WEB_MODEL:...] thì dựng thành hình trước để nhúng vào Word
+        if ((src.indexOf("[DIAGRAM:") !== -1 || src.indexOf("[WEB_MODEL:") !== -1) && typeof renderDiagramTagInText === "function") {
             try { src = renderDiagramTagInText(src, Boolean(isSolutionMode), qObj); } catch (e) {}
         }
         src = cleanDuplicateLabelsAndHighlights(src);
@@ -9494,14 +9544,16 @@ return `
             if (tag === "BR") return "\n";
             if (tag === "IMG") {
                 const imgSrc = node.getAttribute("src") || "";
-                const mData = imgSrc.match(/^data:image\/(png|jpeg|jpg);base64,([A-Za-z0-9+/=\s]+)$/i);
+                const mData = imgSrc.match(/^data:image\/(png|jpeg|jpg|webp|svg\+xml);base64,([A-Za-z0-9+/=\s]+)$/i);
                 if (mData && Array.isArray(mediaList)) {
-                    const ext = mData[1].toLowerCase() === "png" ? "png" : "jpeg";
+                    const rawFmt = mData[1].toLowerCase();
+                    const ext = rawFmt === "png" ? "png" : ((rawFmt === "jpeg" || rawFmt === "jpg") ? "jpeg" : "png");
                     const b64 = mData[2].replace(/\s+/g, "");
                     const idx = mediaList.length;
                     mediaList.push({
                         ext,
                         b64,
+                        rawDataUrl: (rawFmt === "webp" || rawFmt === "svg+xml") ? imgSrc : "",
                         w: node.naturalWidth || parseInt(node.getAttribute("width"), 10) || 460,
                         h: node.naturalHeight || parseInt(node.getAttribute("height"), 10) || 320
                     });
@@ -9510,7 +9562,27 @@ return `
                 return "\n[Hình minh họa]\n";
             }
             if (tag === "SVG") {
-                if (/\b(?:mt-hat-svg|mt-sqrt-svg|mt-cases-brace)\b/.test(cls)) return "";
+                if (/\b(?:mt-hat-svg|mt-sqrt-svg|mt-cases-brace|mt-delim-svg)\b/.test(cls)) return "";
+                if (Array.isArray(mediaList)) {
+                    try {
+                        let svgMarkup = node.outerHTML || "";
+                        if (svgMarkup && svgMarkup.indexOf("xmlns=") === -1) {
+                            svgMarkup = svgMarkup.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+                        }
+                        const vb = (node.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+                        const wPx = (vb.length === 4 && vb[2] > 0) ? Math.round(vb[2]) : (parseInt(node.getAttribute("width"), 10) || 440);
+                        const hPx = (vb.length === 4 && vb[3] > 0) ? Math.round(vb[3]) : (parseInt(node.getAttribute("height"), 10) || 260);
+                        const idx = mediaList.length;
+                        mediaList.push({
+                            ext: "png",
+                            b64: "",
+                            svgMarkup,
+                            w: wPx,
+                            h: hPx
+                        });
+                        return `\n[[DOCX_IMG:${idx}]]\n`;
+                    } catch (_) {}
+                }
                 return "";
             }
             if (/\bmt-step-bullet\b/.test(cls)) {
@@ -9620,8 +9692,63 @@ return `
         res = res.replace(/\$\$/g, " ").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
         return res;
     }
+    function rasterizeMediaItemToPngBase64(item) {
+        return new Promise((resolve) => {
+            try {
+                if (!item || (!item.rawDataUrl && !item.svgMarkup)) {
+                    resolve(item);
+                    return;
+                }
+                const img = new Image();
+                let objUrl = "";
+                const done = (ok) => {
+                    if (objUrl) { try { URL.revokeObjectURL(objUrl); } catch (_) {} }
+                    resolve(ok ? item : null);
+                };
+                img.onload = function() {
+                    try {
+                        const scale = item.svgMarkup ? 2 : 1;
+                        const w = Math.max(10, Math.round((img.naturalWidth || item.w || 460) * scale));
+                        const h = Math.max(10, Math.round((img.naturalHeight || item.h || 320) * scale));
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        if (!ctx) { done(false); return; }
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const pngUrl = canvas.toDataURL("image/png");
+                        const m = pngUrl.match(/^data:image\/png;base64,(.+)$/i);
+                        if (m) {
+                            item.ext = "png";
+                            item.b64 = m[1];
+                            item.w = Math.round(w / scale);
+                            item.h = Math.round(h / scale);
+                            done(true);
+                        } else {
+                            done(false);
+                        }
+                    } catch (_) {
+                        done(false);
+                    }
+                };
+                img.onerror = function() { done(false); };
+                if (item.svgMarkup) {
+                    const blob = new Blob([item.svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+                    objUrl = URL.createObjectURL(blob);
+                    img.src = objUrl;
+                } else {
+                    img.src = item.rawDataUrl;
+                }
+            } catch (_) {
+                resolve(null);
+            }
+        });
+    }
     function xmlEscapeDocx(str) {
         return String(str || "")
+            .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, "")
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
@@ -9630,11 +9757,11 @@ return `
     }
     function buildDocxParagraphXml(text, opts) {
         const o = opts || {};
+        const spBefore = Math.max(0, Math.round(o.spaceBefore !== undefined ? o.spaceBefore : 40));
+        const spAfter = Math.max(0, Math.round(o.spaceAfter !== undefined ? o.spaceAfter : 80));
+        const indent = o.indentLeft ? `<w:ind w:left="${Math.round(o.indentLeft)}"/>` : "";
         const align = o.align ? `<w:jc w:val="${o.align}"/>` : "";
-        const spBefore = o.spaceBefore !== undefined ? o.spaceBefore : 40;
-        const spAfter = o.spaceAfter !== undefined ? o.spaceAfter : 80;
-        const indent = o.indentLeft ? `<w:ind w:left="${o.indentLeft}"/>` : "";
-        const sz = (o.sizePt || 13) * 2;
+        const sz = Math.round((o.sizePt || 13) * 2);
         const boldTag = o.bold ? "<w:b/>" : "";
         const italicTag = o.italic ? "<w:i/>" : "";
         const colorTag = o.color ? `<w:color w:val="${o.color}"/>` : "";
@@ -9647,17 +9774,20 @@ return `
         if (text !== undefined && text !== null && String(text) !== "") {
             runsXml += `<w:r>${rPr}<w:t xml:space="preserve">${xmlEscapeDocx(text)}</w:t></w:r>`;
         }
-        return `<w:p><w:pPr>${align}<w:spacing w:before="${spBefore}" w:after="${spAfter}" w:line="276" w:lineRule="auto"/>${indent}</w:pPr>${runsXml}</w:p>`;
+        // Chuẩn thứ tự ECMA-376 CT_PPrBase: w:spacing -> w:ind -> w:jc (tuyệt đối không đặt w:jc trước w:spacing)
+        return `<w:p><w:pPr><w:spacing w:before="${spBefore}" w:after="${spAfter}" w:line="276" w:lineRule="auto"/>${indent}${align}</w:pPr>${runsXml}</w:p>`;
     }
-    function buildDocxImageParagraphXml(rId, imgIdx, widthPx, heightPx) {
+    function buildDocxImageParagraphXml(rId, imgIdx, widthPx, heightPx, ext) {
         const maxCmW = 13.5;
         const emuPerCm = 360000;
         const ratio = (widthPx > 0 && heightPx > 0) ? (heightPx / widthPx) : 0.68;
         const targetCmW = Math.min(maxCmW, Math.max(6.0, (widthPx || 440) / 38));
         const cx = Math.round(targetCmW * emuPerCm);
         const cy = Math.round(targetCmW * ratio * emuPerCm);
-        const docPrId = 100 + imgIdx;
-        return `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="80" w:after="100"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${docPrId}" name="Hinh_${docPrId}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${docPrId}" name="image_${docPrId}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+        const docPrId = 1 + imgIdx;
+        const cNvPrId = 1001 + imgIdx;
+        const imgExt = ext || "png";
+        return `<w:p><w:pPr><w:spacing w:before="80" w:after="100"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${docPrId}" name="Picture ${docPrId}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${cNvPrId}" name="image${docPrId}.${imgExt}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
     }
     function appendRichLatexLinesToDocx(paragraphs, rawText, mediaList, firstLinePrefix, opts) {
         const lines = String(rawText || "").split("\n");
@@ -9670,7 +9800,7 @@ return `
                 const idx = parseInt(imgM[1], 10);
                 const item = mediaList[idx];
                 if (item) {
-                    paragraphs.push(buildDocxImageParagraphXml(`rIdImg${idx + 1}`, idx, item.w, item.h));
+                    paragraphs.push({ __docxImgIdx: idx });
                 }
                 return;
             }
@@ -9799,63 +9929,126 @@ return `
             return;
         }
         try {
+            // Chuyển đổi ảnh SVG / WebP sang PNG chuẩn để Microsoft Word mở trực tiếp không báo lỗi
+            for (let mi = 0; mi < mediaList.length; mi++) {
+                const mItem = mediaList[mi];
+                if (mItem && (mItem.rawDataUrl || mItem.svgMarkup)) {
+                    await rasterizeMediaItemToPngBase64(mItem);
+                }
+            }
             const zip = new JSZip();
-            const hasPng = mediaList.some(m => m.ext === "png");
-            const hasJpg = mediaList.some(m => m.ext !== "png");
+            const validMediaMap = new Map();
+            let nextRelNum = 3; // rId1 = styles.xml, rId2 = settings.xml
+            let imgSeq = 0;
+            let docRelsItems = `  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>\n  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>`;
+            let hasPng = false;
+            let hasJpeg = false;
+            mediaList.forEach((m, origIdx) => {
+                if (!m || !m.b64) return;
+                imgSeq++;
+                const rId = `rId${nextRelNum++}`;
+                const ext = m.ext === "jpeg" ? "jpeg" : "png";
+                if (ext === "png") hasPng = true; else hasJpeg = true;
+                const fname = `media/image${imgSeq}.${ext}`;
+                docRelsItems += `\n  <Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${fname}"/>`;
+                zip.file(`word/${fname}`, m.b64, { base64: true });
+                validMediaMap.set(origIdx, { rId, imgIdx: imgSeq - 1, w: m.w, h: m.h, ext });
+            });
+            const resolvedParagraphs = pList.map(entry => {
+                if (entry && typeof entry === "object" && entry.__docxImgIdx !== undefined) {
+                    const info = validMediaMap.get(entry.__docxImgIdx);
+                    return info ? buildDocxImageParagraphXml(info.rId, info.imgIdx, info.w, info.h, info.ext) : "";
+                }
+                return entry;
+            }).filter(Boolean);
+            const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+            const safeDocTitle = xmlEscapeDocx(String(ex.title || "Đề kiểm tra Toán"));
             const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-<Default Extension="xml" ContentType="application/xml"/>
-${hasPng ? '<Default Extension="png" ContentType="image/png"/>' : ''}
-${hasJpg ? '<Default Extension="jpeg" ContentType="image/jpeg"/>' : ''}
-<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>${hasPng ? '\n  <Default Extension="png" ContentType="image/png"/>' : ''}${hasJpeg ? '\n  <Default Extension="jpeg" ContentType="image/jpeg"/>' : ''}
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+  <Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>
+  <Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+  <Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
 </Types>`;
             const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
 </Relationships>`;
-            let docRelsItems = `<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
-            mediaList.forEach((m, idx) => {
-                const fname = `media/image${idx + 1}.${m.ext}`;
-                docRelsItems += `\n  <Relationship Id="rIdImg${idx + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${fname}"/>`;
-                zip.file(`word/${fname}`, m.b64, { base64: true });
-            });
+            // BẮT BUỘC dùng namespace chuẩn ECMA-376: package/2006/relationships (KHÔNG được dùng officeDocument/2006/relationships)
             const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 ${docRelsItems}
 </Relationships>`;
             const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-<w:docDefaults>
-<w:rPrDefault>
-<w:rPr>
-<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
-<w:sz w:val="26"/>
-<w:szCs w:val="26"/>
-</w:rPr>
-</w:rPrDefault>
-</w:docDefaults>
+  <w:docDefaults>
+    <w:rPrDefault>
+      <w:rPr>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+        <w:sz w:val="26"/>
+        <w:szCs w:val="26"/>
+      </w:rPr>
+    </w:rPrDefault>
+    <w:pPrDefault>
+      <w:pPr>
+        <w:spacing w:after="120" w:line="276" w:lineRule="auto"/>
+      </w:pPr>
+    </w:pPrDefault>
+  </w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+    <w:qFormat/>
+  </w:style>
 </w:styles>`;
+            const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:zoom w:percent="100"/>
+  <w:defaultTabStop w:val="720"/>
+  <w:compat>
+    <w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
+  </w:compat>
+</w:settings>`;
+            const coreXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <dc:title>${safeDocTitle}</dc:title>
+  <dc:creator>Tổ Toán - Trường THPT An Phú</dc:creator>
+  <cp:lastModifiedBy>Tổ Toán - Trường THPT An Phú</cp:lastModifiedBy>
+  <cp:revision>1</cp:revision>
+  <dcterms:created xsi:type="dcterms:W3CDTF">${nowIso}</dcterms:created>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">${nowIso}</dcterms:modified>
+</cp:coreProperties>`;
+            const appXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">
+  <Application>Microsoft Office Word</Application>
+  <Company>Trường THPT An Phú</Company>
+</Properties>`;
             const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
-<w:body>
-${pList.join("\n    ")}
-<w:sectPr>
-<w:pgSz w:w="11906" w:h="16838"/>
-<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/>
-</w:sectPr>
-</w:body>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+  <w:body>
+    ${resolvedParagraphs.join("\n    ")}
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
 </w:document>`;
             zip.file("[Content_Types].xml", contentTypesXml);
             zip.file("_rels/.rels", rootRelsXml);
+            zip.file("docProps/core.xml", coreXml);
+            zip.file("docProps/app.xml", appXml);
             zip.file("word/_rels/document.xml.rels", docRelsXml);
             zip.file("word/styles.xml", stylesXml);
+            zip.file("word/settings.xml", settingsXml);
             zip.file("word/document.xml", documentXml);
             const blob = await zip.generateAsync({
                 type: "blob",
+                compression: "DEFLATE",
+                compressionOptions: { level: 6 },
                 mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             });
             const url = URL.createObjectURL(blob);
@@ -11740,7 +11933,8 @@ return `
     function launchMatrixExamById(examId) {
         const ex = getAllExamsList().find(e => e.id === examId);
         if (!ex) return;
-        if (ex.strictMode) {
+        const isStaffRole = (currentUser.role === "admin" || currentUser.role === "teacher");
+        if (ex.strictMode && !isStaffRole) {
             const lockKey = `submitted_${ex.id}_${currentUser.cls}_${currentUser.name}`;
             if (localStorage.getItem(lockKey)) {
                 alert(`Đã hoàn thành bài kiểm tra này với số điểm ${localStorage.getItem(lockKey)}/10.`);
@@ -12602,7 +12796,7 @@ ${bodyHTML}
         if (doingIdx !== -1) examRecords[doingIdx] = recordObj;
         else examRecords.push(recordObj);
         saveExamRecordsToStorage();
-        if (activeExamMeta.strictMode) {
+        if (activeExamMeta.strictMode && currentUser.role !== "admin" && currentUser.role !== "teacher") {
             const lockKey = `submitted_${activeExamMeta.id}_${currentUser.cls}_${currentUser.name}`;
             safeLocalSet(lockKey, String(finalScore10));
         }
