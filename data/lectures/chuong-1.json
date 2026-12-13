@@ -1,86 +1,127 @@
 {
   "chapter_id": "chuong-1",
-  "title": "Chuyên đề học tập Toán 12",
-  "summary": "Nội dung Chuyên đề học tập Toán 12 gồm Biến ngẫu nhiên rời rạc, Phân bố nhị thức, Quy hoạch tuyến tính, Vận dụng đạo hàm tối ưu và Toán tài chính lãi suất.",
+  "title": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+  "summary": "Tính đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất, 3 loại đường tiệm cận, khảo sát 3 họ đồ thị chuẩn SGK và bài toán tối ưu thực tiễn.",
   "summary_theory": [
     {
-      "topic": "1. Biến ngẫu nhiên rời rạc và Phân bố xác suất",
-      "content": "Biến ngẫu nhiên rời rạc nhận các giá trị rời rạc xác định.\n(1) Lập bảng phân bố xác suất với tổng các xác suất bằng 1.\n(2) Tính kì vọng, phương sai và độ lệch chuẩn.\n(3) Áp dụng phân bố Bernoulli và phân bố nhị thức cho các bài toán thử nghiệm lặp."
+      "topic": "1. Tính đơn điệu và Cực trị của hàm số (Bài 1)",
+      "content": "- **Tính đơn điệu:** Hàm số $y = f(x)$ có đạo hàm trên $K$: (1) nếu $f'(x) \\ge 0$ (bằng $0$ tại hữu hạn điểm) thì **đồng biến** trên $K$; (2) nếu $f'(x) \\le 0$ (bằng $0$ tại hữu hạn điểm) thì **nghịch biến** trên $K$.\n- **Cực trị:** Qua $x_0$ mà $f'(x)$ đổi dấu từ **dương sang âm** $(+ \\to -)$ thì $x_0$ là **điểm cực đại** ($y_{\\text{CĐ}} = f(x_0)$); (2) đổi dấu từ **âm sang dương** $(- \\to +)$ thì $x_0$ là **điểm cực tiểu** ($y_{\\text{CT}} = f(x_0)$)."
     },
     {
-      "topic": "2. Quy hoạch tuyến tính và Tối ưu hóa thực tế",
-      "content": "Bài toán quy hoạch tuyến tính tìm giá trị lớn nhất hoặc nhỏ nhất của hàm mục tiêu tuyến tính.\n(1) Xác định miền nghiệm của hệ bất phương trình bậc nhất hai ẩn.\n(2) Tìm tọa độ các đỉnh của đa giác miền nghiệm.\n(3) Thay tọa độ các đỉnh vào hàm mục tiêu để tìm giá trị tối ưu."
-    },
-    {
-      "topic": "3. Toán tài chính và Lãi suất",
-      "content": "Các mô hình tính tiền tệ, lãi suất và đầu tư.\n(1) Sử dụng công thức lãi đơn và lãi kép cho gửi tiết kiệm.\n(2) Sử dụng công thức trả góp và dư nợ giảm dần cho tín dụng vay nợ.\n(3) Tính toán giá trị hiện tại và giá trị tương lai của dòng tiền đầu tư."
+      "topic": "2. GTLN – GTNN, Đường tiệm cận & Khảo sát 3 họ đồ thị (Bài 2, 3, 4, 5)",
+      "content": "- **GTLN – GTNN trên đoạn $[a; b]$:** (1) So sánh $f(a), f(b)$ và $f(x_i)$ với $x_i \\in (a; b)$ làm $f'(x_i) = 0$ hoặc không xác định.\n- **3 đường tiệm cận:** (1) TCN $y = y_0$ ($\\lim_{x \\to \\pm\\infty} f(x) = y_0$); (2) TCĐ $x = x_0$ ($\\lim_{x \\to x_0^\\pm} f(x) = \\pm\\infty$); (3) TCX $y = ax + b$ ($\\lim_{x \\to \\pm\\infty} [f(x) - (ax + b)] = 0$).\n- **3 họ đồ thị chuẩn SGK:** Hàm bậc ba $y = ax^3 + bx^2 + cx + d$; hàm hữu tỉ bậc 1/bậc 1 $y = \\frac{ax + b}{cx + d}$; hàm hữu tỉ bậc 2/bậc 1 $y = \\frac{ax^2 + bx + c}{mx + n}$."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Chủ đề 1: Tối ưu hóa chi phí và lợi nhuận bằng đạo hàm",
+      "model_name": "Mô hình 1: Bài toán tối ưu kinh tế (Doanh thu – Chi phí – Lợi nhuận)",
       "formulas": [
-        "Bước 1: Lập hàm số biểu diễn đại lượng cần tối ưu theo một biến số thực tế x.",
-        "Bước 2: Tìm tập xác định và tính đạo hàm cấp một f'(x).",
-        "Bước 3: Giải phương trình f'(x) = 0 và lập bảng biến thiên để tìm giá trị lớn nhất hoặc nhỏ nhất."
+        "Doanh thu $R(x) = x \\cdot p(x)$; chi phí $C(x)$; lợi nhuận $P(x) = R(x) - C(x)$.",
+        "Lợi nhuận lớn nhất đạt tại $x_0$ thỏa mãn $P'(x_0) = 0$ (tức $R'(x_0) = C'(x_0)$)."
       ]
     },
     {
-      "model_name": "Chủ đề 2: Mô hình lãi suất kép và vay nợ trả góp",
+      "model_name": "Mô hình 2: Tốc độ thay đổi đại lượng & Ngưỡng bão hòa",
       "formulas": [
-        "Công thức lãi kép: A = P(1 + r)^n",
-        "Công thức trả góp dư nợ giảm dần: Tổng tiền gốc và lãi trả đều hàng kỳ theo dư nợ thực tế.",
-        "Công thức giá trị tương lai và hiện tại của niên kim."
+        "Tốc độ biến thiên tức thời của đại lượng $y(t)$ là $y'(t)$; trạng thái ổn định lâu dài là TCN $\\lim_{t \\to +\\infty} y(t)$."
+      ]
+    },
+    {
+      "model_name": "Mô hình 3: Tối ưu hình học (Cắt bìa gấp hộp, rào đất, bể chứa)",
+      "formulas": [
+        "Đặt ẩn $x$ kèm điều kiện thực tế $\\to$ biểu diễn diện tích/thể tích theo $x$ $\\to$ tìm cực trị bằng đạo hàm."
       ]
     }
   ],
   "lesson_details": [
     {
-      "lesson_id": "T12_CD1_B1_2",
-      "lesson_title": "CĐ 1 – Bài 1–2. Biến ngẫu nhiên rời rạc, Bernoulli & Phân bố nhị thức",
+      "lesson_id": "T12_C1_B1",
+      "lesson_title": "Bài 1. Tính đơn điệu và cực trị của hàm số",
       "theory": [
-        "Biến ngẫu nhiên rời rạc X là đại lượng nhận các giá trị thực x_i rời rạc với xác suất tương ứng P(X = x_i) = p_i.",
-        "(1) Lập bảng phân bố xác suất sao cho tổng tất cả các xác suất p_i luôn bằng 1.\n(2) Tính kì vọng E(X) = \\sum x_i p_i biểu thị giá trị trung bình.\n(3) Tính phương sai V(X) = E(X^2) - [E(X)]^2 và độ lệch chuẩn \\sigma(X) = \\sqrt{V(X)}.",
-        "Phép thử Bernoulli và phân bố nhị thức B(n, p):\n(1) Xét phép thử lặp lại độc lập n lần, mỗi lần có xác suất thành công là p.\n(2) Xác suất có đúng k lần thành công được tính bởi công thức P(X = k) = C_n^k p^k (1 - p)^{n - k}.\n(3) Kì vọng của biến ngẫu nhiên phân bố nhị thức là E(X) = np và phương sai là V(X) = np(1 - p)."
+        "**1. Tính đơn điệu của hàm số trên khoảng $K$:** Cho $y = f(x)$ có đạo hàm trên $K$: \n (1) Nếu $f'(x) \\ge 0, \\forall x \\in K$ và $f'(x) = 0$ chỉ tại hữu hạn điểm thì $f(x)$ đồng biến trên $K$; \n (2) Nếu $f'(x) \\le 0, \\forall x \\in K$ và $f'(x) = 0$ chỉ tại hữu hạn điểm thì $f(x)$ nghịch biến trên $K$.",
+        "**2. Điểm cực đại, điểm cực tiểu của hàm số:** Giả sử $f(x)$ liên tục trên $(a; b)$ chứa $x_0$ và có đạo hàm trên $(a; b) \\setminus \\{x_0\\}$: \n (1) Nếu $f'(x)$ đổi dấu từ dương sang âm $(+ \\to -)$ khi qua $x_0$ thì $x_0$ là điểm cực đại ($y_{\\text{CĐ}} = f(x_0)$); \n (2) Nếu $f'(x)$ đổi dấu từ âm sang dương $(- \\to +)$ khi qua $x_0$ thì $x_0$ là điểm cực tiểu ($y_{\\text{CT}} = f(x_0)$).",
+        "**3. Phân biệt thuật ngữ tránh mất điểm:** $x_0$ là *điểm cực trị của hàm số*; $y_0 = f(x_0)$ là *giá trị cực trị*; cặp tọa độ $M(x_0; y_0)$ là *điểm cực trị của đồ thị hàm số*."
       ],
       "formulas": [
-        "P(X = x_i) = p_i với \\sum p_i = 1",
-        "E(X) = \\sum_{i} x_i p_i",
-        "P(X = k) = C_n^k p^k (1 - p)^{n - k}"
+        "Bước 1: Tìm tập xác định $D$. \n Bước 2: Tính $f'(x)$, giải $f'(x) = 0$ và tìm các điểm $f'(x)$ không xác định. \n Bước 3: Lập bảng biến thiên xét dấu $f'(x)$ rồi kết luận các khoảng đơn điệu và cực trị.",
+        "Điều kiện hàm bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$): Có 2 điểm cực trị $\\Leftrightarrow \\Delta_{y'} = b^2 - 3ac > 0$; Luôn đồng biến trên $\\mathbb{R} \\Leftrightarrow a > 0$ và $b^2 - 3ac \\le 0$; Luôn nghịch biến trên $\\mathbb{R} \\Leftrightarrow a < 0$ và $b^2 - 3ac \\le 0$.",
+        "Hàm nhất biến $y = \\frac{ax + b}{cx + d}$ ($c \\ne 0$): $y' = \\frac{ad - bc}{(cx + d)^2}$ (hàm không bao giờ có cực trị; luôn đơn điệu trên từng khoảng xác định)."
       ],
-      "svg_title": "Minh họa phân bố xác suất rời rạc và phân bố nhị thức",
-      "svg_code": ""
+      "svg_title": "Minh họa Tính đơn điệu (Đồng biến – Nghịch biến) và Điểm cực đại – Cực tiểu",
+      "svg_preset": "T12_C1_B1"
     },
     {
-      "lesson_id": "T12_CD2_B3_4",
-      "lesson_title": "CĐ 2 – Bài 3–4. Quy hoạch tuyến tính & Vận dụng đạo hàm giải bài toán tối ưu",
+      "lesson_id": "T12_C1_B2",
+      "lesson_title": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
       "theory": [
-        "Bài toán quy hoạch tuyến tính:\n(1) Biểu diễn các điều kiện ràng buộc thành hệ bất phương trình bậc nhất hai ẩn.\n(2) Biểu diễn miền nghiệm của hệ bất phương trình trên mặt phẳng tọa độ.\n(3) Tính giá trị của hàm mục tiêu F(x; y) = ax + by tại các đỉnh của miền nghiệm để tìm giá trị lớn nhất hoặc nhỏ nhất.",
-        "Vận dụng đạo hàm giải bài toán tối ưu thực tế:\n(1) Bước 1: Chọn ẩn số và xác định điều kiện cho ẩn, đặt ẩn là x.\n(2) Bước 2: Lập hàm số biểu diễn đại lượng cần tối ưu theo ẩn x.\n(3) Bước 3: Khảo sát hàm số bằng đạo hàm trên tập xác định để tìm giá trị tối ưu của bài toán thực tế."
+        "**1. Định nghĩa chuẩn SGK về Giá trị lớn nhất và Giá trị nhỏ nhất:** Cho hàm số $y = f(x)$ xác định trên tập $D$: \n (1) Số $M$ là *giá trị lớn nhất* của $f(x)$ trên $D$ nếu $f(x) \\le M, \\forall x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$ (Kí hiệu: $M = \\max_D f(x)$); \n (2) Số $m$ là *giá trị nhỏ nhất* của $f(x)$ trên $D$ nếu $f(x) \\ge m, \\forall x \\in D$ và tồn tại $x_1 \\in D$ sao cho $f(x_1) = m$ (Kí hiệu: $m = \\min_D f(x)$).",
+        "**2. Quy tắc tìm GTLN – GTNN của hàm liên tục trên đoạn $[a; b]$:** \n Bước 1: Tính $f'(x)$, tìm tất cả các điểm $x_1, \\dots, x_n \\in (a; b)$ tại đó $f'(x) = 0$ hoặc không tồn tại $f'(x)$; \n Bước 2: Tính các giá trị $f(a), f(b), f(x_1), \\dots, f(x_n)$; \n Bước 3: So sánh các giá trị trên để kết luận $M = \\max_{[a;b]} f(x)$ và $m = \\min_{[a;b]} f(x)$."
       ],
       "formulas": [
-        "F(x; y) = ax + by",
-        "f'(x) = 0",
-        "\\max_{[a; b]} f(x) \\text{ hoặc } \\min_{[a; b]} f(x)"
+        "Hàm đơn điệu trên đoạn $[a; b]$: GTLN và GTNN luôn đạt tại hai đầu mút $a, b$ (đặc biệt với hàm phân thức bậc 1/bậc 1 $y = \\frac{ax + b}{cx + d}$ liên tục trên đoạn $[\\alpha; \\beta]$ không chứa cực điểm: $\\{M; m\\} = \\{f(\\alpha); f(\\beta)\\}$).",
+        "Tìm GTLN – GTNN trên khoảng $(a; b)$ hoặc nửa khoảng: Bắt buộc tính đạo hàm, lập bảng biến thiên trên miền xác định và đối chiếu giới hạn tại các đầu mút."
       ],
-      "svg_title": "Minh họa miền nghiệm quy hoạch tuyến tính và đồ thị tối ưu hóa",
-      "svg_code": ""
+      "svg_title": "Minh họa Giá trị lớn nhất M và Giá trị nhỏ nhất m của hàm số trên đoạn [a; b]",
+      "svg_preset": "T12_C1_B2"
     },
     {
-      "lesson_id": "T12_CD3_B1_3",
-      "lesson_title": "CĐ 3 – Bài 1–3. Tiền tệ lãi suất, Tín dụng vay nợ & Đầu tư tài chính",
+      "lesson_id": "T12_C1_B3",
+      "lesson_title": "Bài 3. Đường tiệm cận của đồ thị hàm số",
       "theory": [
-        "Tiền tệ và lãi suất cơ bản:\n(1) Lãi đơn: Tiền lãi không gộp vào vốn gốc sau mỗi kì tính lãi.\n(2) Lãi kép: Tiền lãi sau mỗi kì được nhập vào vốn gốc để tính lãi cho kì tiếp theo.\n(3) Công thức lãi kép tính số tiền thu được sau n kì là A = P(1 + r)^n với P là vốn ban đầu, r là lãi suất một kì.",
-        "Tín dụng vay nợ và trả góp:\n(1) Vay trả góp theo dư nợ giảm dần: Tiền gốc trả đều hàng tháng và tiền lãi tính trên số dư nợ thực tế còn lại.\n(2) Vay trả góp đều hàng tháng: Khoản tiền trả hàng tháng cố định gồm cả gốc và lãi dựa trên niên kim.\n(3) Lập bảng tính toán kế hoạch trả nợ chi tiết cho từng tháng.",
-        "Đầu tư tài chính:\n(1) Tính toán giá trị tương lai của các khoản đầu tư định kì.\n(2) Tính toán giá trị hiện tại của dòng tiền trong tương lai.\n(3) Đánh giá hiệu quả kinh tế và lựa chọn phương án đầu tư tối ưu."
+        "**1. Đường tiệm cận ngang (TCN):** Đường thẳng $y = y_0$ là đường tiệm cận ngang của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x \\to -\\infty} f(x) = y_0$.",
+        "**2. Đường tiệm cận đứng (TCĐ):** Đường thẳng $x = x_0$ là đường tiệm cận đứng của đồ thị hàm số $y = f(x)$ nếu ít nhất một trong các giới hạn một bên $\\lim_{x \\to x_0^+} f(x), \\lim_{x \\to x_0^-} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.",
+        "**3. Đường tiệm cận xiên (TCX):** Đường thẳng $y = ax + b$ ($a \\ne 0$) là đường tiệm cận xiên của đồ thị hàm số $y = f(x)$ nếu $\\lim_{x \\to +\\infty} [f(x) - (ax + b)] = 0$ hoặc $\\lim_{x \\to -\\infty} [f(x) - (ax + b)] = 0$."
       ],
       "formulas": [
-        "A = P(1 + r)^n",
-        "T_{lãi} = \\text{Dư nợ thực tế} \\times r",
-        "PV = \\frac{FV}{(1 + r)^n}"
+        "Hàm phân thức bậc 1/bậc 1 $y = \\frac{ax + b}{cx + d}$ ($c \\ne 0, ad - bc \\ne 0$): \n (1) Tiệm cận đứng: $x = -\\frac{d}{c}$; \n (2) Tiệm cận ngang: $y = \\frac{a}{c}$.",
+        "Hàm phân thức bậc 2/bậc 1 $y = \\frac{ax^2 + bx + c}{mx + n} = px + q + \\frac{r}{mx + n}$ ($r \\ne 0$): \n (1) Tiệm cận đứng: $x = -\\frac{n}{m}$; \n (2) Tiệm cận xiên: $y = px + q$.",
+        "Công thức tổng quát tìm hệ số tiệm cận xiên $y = ax + b$: \n (1) $a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ ($a \\ne 0$); \n (2) $b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$."
       ],
-      "svg_title": "Minh họa biểu đồ tăng trưởng lãi suất và dòng tiền tài chính",
-      "svg_code": ""
+      "svg_title": "Minh họa 3 loại đường tiệm cận: Tiệm cận đứng, Tiệm cận ngang và Tiệm cận xiên",
+      "svg_preset": "T12_C1_B3"
+    },
+    {
+      "lesson_id": "T12_C1_B4",
+      "lesson_title": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+      "theory": [
+        "**1. Sơ đồ 3 bước khảo sát hàm số:** \n Bước 1: Tìm tập xác định $D$ của hàm số; \n Bước 2: Xét sự biến thiên (tính $y'$, tìm cực trị, tìm giới hạn tại vô cực và các đường tiệm cận, lập bảng biến thiên); \n Bước 3: Vẽ đồ thị (xác định giao điểm với các trục tọa độ $Ox, Oy$, điểm cực trị, tiệm cận và tâm đối xứng nếu có).",
+        "**2. Ba họ hàm số trọng tâm chuẩn SGK KNTT:** \n (1) Hàm đa thức bậc ba $y = ax^3 + bx^2 + cx + d$ ($a \\ne 0$): có tâm đối xứng là điểm uốn $I$ với $x_I = -\\frac{b}{3a}$; \n (2) Hàm hữu tỉ bậc 1 trên bậc 1 $y = \\frac{ax + b}{cx + d}$ ($c \\ne 0, ad - bc \\ne 0$): có tiệm cận đứng, tiệm cận ngang và tâm đối xứng là giao điểm 2 tiệm cận; \n (3) Hàm hữu tỉ bậc 2 trên bậc 1 $y = \\frac{ax^2 + bx + c}{mx + n}$ ($am \\ne 0$, đa thức tử không chia hết cho mẫu): có tiệm cận đứng, tiệm cận xiên và tâm đối xứng là giao điểm 2 tiệm cận."
+      ],
+      "formulas": [
+        "Nhận diện nhanh dấu hệ số hàm bậc ba $y = ax^3 + bx^2 + cx + d$: \n Nhánh phải đi lên $\\Rightarrow a > 0$, đi xuống $\\Rightarrow a < 0$; Giao trục $Oy$ tại $(0; d) \\Rightarrow$ xác định dấu $d$; Tổng và tích 2 hoành độ cực trị: $x_1 + x_2 = -\\frac{2b}{3a}$, $x_1 x_2 = \\frac{c}{3a}$.",
+        "Nhận diện nhanh hàm phân thức bậc 1/bậc 1 $y = \\frac{ax + b}{cx + d}$: \n Tiệm cận đứng $x = -\\frac{d}{c}$, tiệm cận ngang $y = \\frac{a}{c}$; Giao $Oy$ tại $\\left(0; \\frac{b}{d}\\right)$; Đồng biến khi $ad - bc > 0$, nghịch biến khi $ad - bc < 0$.",
+        "Nhận diện nhanh hàm phân thức bậc 2/bậc 1 $y = \\frac{ax^2 + bx + c}{px + q}$ ($a, p \\ne 0$): \n Chia đa thức đưa về dạng $y = mx + n + \\frac{k}{px + q}$ với $m = \\frac{a}{p},\\; k \\ne 0$; Tiệm cận đứng $x = -\\frac{q}{p}$, tiệm cận xiên $y = mx + n$; Nhánh phải đi lên khi $m > 0$, đi xuống khi $m < 0$."
+      ],
+      "svg_title": "3 họ đồ thị chuẩn SGK Toán 12 KNTT: Bậc ba – Bậc 1/Bậc 1 – Bậc 2/Bậc 1",
+      "svg_preset": "T12_C1_B4"
+    },
+    {
+      "lesson_id": "T12_C1_B5",
+      "lesson_title": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+      "theory": [
+        "**1. Quy trình 4 bước giải bài toán tối ưu thực tiễn:** \n Bước 1: Chọn ẩn số $x$ và đặt miền điều kiện thực tế của $x$; \n Bước 2: Biểu diễn đại lượng cần tối ưu thành hàm số $y = f(x)$; \n Bước 3: Tính $f'(x)$, lập bảng biến thiên tìm GTLN hoặc GTNN của hàm số trên miền điều kiện; \n Bước 4: Đối chiếu điều kiện và kết luận kèm đơn vị đo chính xác.",
+        "**2. Hai nhóm ứng dụng kinh điển:** \n (1) Nhóm kinh tế: hàm chi phí $C(x)$, doanh thu $R(x) = x \\cdot p(x)$, lợi nhuận $P(x) = R(x) - C(x)$, chi phí trung bình $\\overline{C}(x) = \\frac{C(x)}{x}$; \n (2) Nhóm hình học & vật lí: gấp hộp thể tích lớn nhất, rào đất diện tích lớn nhất, bể chứa diện tích vật liệu nhỏ nhất, vận tốc tức thời $v(t) = s'(t)$, gia tốc tức thời $a(t) = v'(t)$."
+      ],
+      "formulas": [
+        "Tối ưu lợi nhuận kinh tế: $P(x) = R(x) - C(x)$ đạt cực đại tại $x_0$ thỏa mãn phương trình đạo hàm $P'(x_0) = 0 \\Leftrightarrow R'(x_0) = C'(x_0)$.",
+        "Cắt 4 góc hình vuông cạnh $x$ từ tấm bìa hình vuông cạnh $a$ để gấp hộp không nắp: Thể tích $V(x) = x(a - 2x)^2$ với $0 < x < \\frac{a}{2}$; Thể tích đạt giá trị lớn nhất tại $x = \\frac{a}{6}$."
+      ],
+      "svg_title": "Mô hình tối ưu hình học (Cắt bìa gấp hộp) và Tối ưu kinh tế (Hàm lợi nhuận)",
+      "svg_preset": "T12_C1_B5"
+    },
+    {
+      "lesson_id": "T12_C1_BT",
+      "lesson_title": "Bài tập cuối chương I",
+      "theory": [
+        "**1. Tương giao đồ thị & Biện luận số nghiệm:** Số nghiệm thực của phương trình $f(x) = m$ đúng bằng số giao điểm của đồ thị $(C): y = f(x)$ và đường thẳng nằm ngang $d: y = m$ song song hoặc trùng với trục hoành.",
+        "**2. Tiếp tuyến của đồ thị $(C): y = f(x)$:** Tiếp tuyến tại điểm $M_0(x_0; y_0) \\in (C)$ có hệ số góc $k = f'(x_0)$; riêng tiếp tuyến tại điểm cực trị luôn nằm ngang và song song (hoặc trùng) với trục hoành $Ox$."
+      ],
+      "formulas": [
+        "Biện luận số nghiệm phương trình bậc ba $f(x) = m$ qua bảng biến thiên: \n (1) Có 3 nghiệm phân biệt: $y_{\\text{CT}} < m < y_{\\text{CĐ}}$; \n (2) Có 2 nghiệm phân biệt: $m = y_{\\text{CT}}$ hoặc $m = y_{\\text{CĐ}}$; \n (3) Có 1 nghiệm duy nhất: $m > y_{\\text{CĐ}}$ hoặc $m < y_{\\text{CT}}$.",
+        "Phương trình tiếp tuyến của đồ thị hàm số tại điểm $M_0(x_0; y_0)$: $y = f'(x_0)(x - x_0) + y_0$."
+      ],
+      "svg_title": "Tương giao đồ thị y = f(x) với đường thẳng y = m và Tiếp tuyến tại điểm uốn – cực trị",
+      "svg_preset": "T12_C1_BT"
     }
   ]
 }
