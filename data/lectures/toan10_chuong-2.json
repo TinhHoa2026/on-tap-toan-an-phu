@@ -1,15 +1,15 @@
 {
   "chapter_id": "T10_C2",
   "title": "Chương 2. Bất phương trình và hệ BPT bậc nhất 2 ẩn",
-  "summary": "Hệ thống lý thuyết về bất phương trình bậc nhất hai ẩn, cách biểu diễn miền nghiệm trên mặt phẳng tọa độ Oxy và ứng dụng giải bài toán tối ưu tuyến tính.",
+  "summary": "Chương này cung cấp kiến thức về cách xác định miền nghiệm của bất phương trình và hệ bất phương trình bậc nhất hai ẩn, từ đó ứng dụng giải quyết các bài toán tối ưu hóa trong thực tế thông qua việc tìm giá trị lớn nhất và nhỏ nhất của biểu thức tuyến tính trên miền đa giác.",
   "summary_theory": [
     {
       "topic": "1. Bất phương trình bậc nhất hai ẩn & Biểu diễn miền nghiệm (Bài 3)",
-      "content": "- Dạng tổng quát: $ax + by \\le c$ (hoặc $<, \\ge, >$) với $a, b$ không đồng thời bằng $0$.\n- Quy tắc biểu diễn miền nghiệm:\nBước 1: Vẽ đường thẳng bờ $d: ax + by = c$ (nét liền nếu có dấu $=$, nét đứt nếu $<, >$).\nBước 2: Lấy điểm thử $M_0(x_0; y_0) \\notin d$ (thường chọn $O(0; 0)$ khi $c \\ne 0$).\nBước 3: Thay tọa độ $M_0$ vào vế trái để xác định nửa mặt phẳng nghiệm và gạch bỏ miền còn lại."
+      "content": "- **Dạng tổng quát:** $ax + by \\le c$ (hoặc $<, \\ge, >$) với $a, b$ không đồng thời bằng $0$.\n- **Quy tắc biểu diễn miền nghiệm:**\n(1) Vẽ đường thẳng bờ $d: ax + by = c$ (nét liền nếu có dấu $=$, nét đứt nếu $<, >$).\n(2) Lấy điểm thử $M_0(x_0; y_0) \\notin d$ (thường chọn $O(0; 0)$ khi $c \\ne 0$).\n(3) Xác định nửa mặt phẳng nghiệm dựa trên việc so sánh giá trị tại $M_0$ và gạch bỏ miền còn lại."
     },
     {
       "topic": "2. Hệ BPT bậc nhất hai ẩn & Bài toán tối ưu tuyến tính (Bài 4)",
-      "content": "- Miền nghiệm của hệ:\nBước 1: Biểu diễn miền nghiệm của từng BPT trên cùng mặt phẳng $Oxy$.\nBước 2: Gạch bỏ các miền không thuộc nghiệm của từng BPT.\nBước 3: Phần không bị gạch là miền nghiệm của hệ.\n- Định lí GTLN, GTNN: Biểu thức $F(x; y) = mx + ny$ trên miền đa giác lồi $A_1A_2\\dots A_k$ luôn đạt giá trị lớn nhất và nhỏ nhất tại các đỉnh của đa giác."
+      "content": "- **Miền nghiệm của hệ:** Là giao các miền nghiệm của tất cả các bất phương trình trong hệ (phần không bị gạch bỏ trên mặt phẳng $Oxy$).\n- **Định lí GTLN, GTNN:** Biểu thức $F(x; y) = mx + ny$ trên miền đa giác lồi $A_1A_2\\dots A_k$ luôn đạt giá trị lớn nhất và giá trị nhỏ nhất tại các đỉnh của đa giác."
     }
   ],
   "practical_models": [
@@ -17,18 +17,16 @@
       "model_name": "Mô hình 1: Bài toán tối đa hóa lợi nhuận sản xuất",
       "formulas": [
         "Bước 1: Đặt số lượng hai loại sản phẩm là $x, y$ ($x \\ge 0, y \\ge 0$).",
-        "Bước 2: Lập hệ BPT ràng buộc nguyên liệu, giờ công và hàm lợi nhuận $F(x; y) = mx + ny$.",
-        "Bước 3: Tìm tọa độ các đỉnh của miền nghiệm đa giác lồi.",
-        "Bước 4: Tính giá trị của $F(x; y)$ tại các đỉnh để chọn phương án đạt $\\max F$."
+        "Bước 2: Lập hệ BPT ràng buộc về nguyên liệu, giờ công, vốn đầu tư.",
+        "Bước 3: Tính giá trị hàm lợi nhuận $F(x; y) = mx + ny$ tại các đỉnh của miền đa giác lồi để chọn phương án đạt $\\max F$."
       ]
     },
     {
       "model_name": "Mô hình 2: Bài toán tối thiểu hóa chi phí (pha chế, dinh dưỡng, vận tải)",
       "formulas": [
-        "Bước 1: Đặt biến và lập hệ BPT ràng buộc định mức tối thiểu ($\\ge$).",
-        "Bước 2: Xác định hàm chi phí $C(x; y) = c_1x + c_2y$.",
-        "Bước 3: Vẽ miền nghiệm và xác định tọa độ các đỉnh.",
-        "Bước 4: So sánh $C(x; y)$ tại các đỉnh và kiểm tra điều kiện nguyên $x, y \\in \\mathbb{N}$."
+        "Bước 1: Lập hệ BPT ràng buộc định mức tối thiểu (dấu $\\ge$) cho các tiêu chí.",
+        "Bước 2: Thiết lập hàm chi phí $C(x; y) = c_1x + c_2y$.",
+        "Bước 3: So sánh $C(x; y)$ tại các đỉnh miền nghiệm và kiểm tra điều kiện nguyên $x, y \\in \\mathbb{N}$ nếu bài toán yêu cầu số lượng nguyên."
       ]
     }
   ],
@@ -37,42 +35,47 @@
       "lesson_id": "T10_C2_B3",
       "lesson_title": "Bài 3. Bất phương trình bậc nhất hai ẩn",
       "theory": [
-        "**Khái niệm:** Bất phương trình bậc nhất hai ẩn $x, y$ có dạng tổng quát là $ax + by \\le c$ (hoặc $ax + by < c$, $ax + by \\ge c$, $ax + by > c$), trong đó $a, b, c$ là các số thực, $a$ và $b$ không đồng thời bằng $0$. Cặp số $(x_0; y_0)$ gọi là một nghiệm nếu $ax_0 + by_0 \\le c$ là mệnh đề đúng.",
-        "**Quy tắc biểu diễn miền nghiệm trên mặt phẳng tọa độ Oxy:**\nBước 1: Vẽ đường thẳng bờ $d: ax + by = c$ (vẽ nét liền nếu BPT có dấu $\\le$ hoặc $\\ge$, vẽ nét đứt nếu BPT có dấu $<$ hoặc $>$).\nBước 2: Chọn một điểm thử $M_0(x_0; y_0) \\notin d$ (thường chọn gốc tọa độ $O(0; 0)$ nếu đường thẳng không đi qua gốc tọa độ).\nBước 3: Tính giá trị $ax_0 + by_0$ và so sánh với $c$. Nếu thỏa mãn bất phương trình thì nửa mặt phẳng bờ $d$ chứa $M_0$ là miền nghiệm; ngược lại, nửa mặt phẳng không chứa $M_0$ là miền nghiệm (gạch bỏ phần không thuộc miền nghiệm)."
+        "**Khái niệm:** Bất phương trình bậc nhất hai ẩn $x, y$ có dạng tổng quát là $ax + by < c$ (hoặc $ax + by > c, ax + by \\le c, ax + by \\ge c$), trong đó $a, b, c$ là những số thực đã cho, $a$ và $b$ không đồng thời bằng $0$.",
+        "**Biểu diễn hình học của miền nghiệm:**\nTrong mặt phẳng tọa độ $Oxy$, tập hợp các điểm có tọa độ thỏa mãn bất phương trình bậc nhất hai ẩn được gọi là miền nghiệm của bất phương trình đó.\nĐường thẳng $d: ax + by = c$ chia mặt phẳng thành hai nửa mặt phẳng đối nhau, một trong hai nửa mặt phẳng đó (có thể tính cả bờ $d$) là miền nghiệm của bất phương trình.",
+        "**Quy trình 3 bước xác định miền nghiệm của $ax + by \\le c$:**\nBước 1: Trên mặt phẳng tọa độ $Oxy$, vẽ đường thẳng $d: ax + by = c$.\nBước 2: Lấy một điểm $M_0(x_0; y_0)$ không thuộc $d$ (ta thường chọn gốc tọa độ $O(0; 0)$ nếu $c \\ne 0$).\nBước 3: Tính $ax_0 + by_0$ và so sánh với $c$.\n(1) Nếu $ax_0 + by_0 < c$ thì nửa mặt phẳng chứa $M_0$ (kể cả bờ $d$) là miền nghiệm.\n(2) Nếu $ax_0 + by_0 > c$ thì nửa mặt phẳng không chứa $M_0$ (kể cả bờ $d$) là miền nghiệm."
       ],
       "formulas": [
-        "Bất phương trình bậc nhất hai ẩn luôn có vô số nghiệm.",
-        "Miền nghiệm của bất phương trình bậc nhất hai ẩn là một nửa mặt phẳng bờ $d: ax + by = c$ (có hoặc không kể bờ $d$)."
+        "Cặp số $(x_0; y_0)$ là nghiệm của BPT $ax + by < c$ khi và chỉ khi $ax_0 + by_0 < c$ là một mệnh đề đúng.",
+        "Nếu $c \\ne 0$, ta chọn điểm thử là $O(0; 0)$. Nếu $c = 0$, ta chọn một điểm bất kỳ không nằm trên đường thẳng $d$, ví dụ $M(1; 0)$ hoặc $M(0; 1)$.",
+        "Lưu ý về nét vẽ: Dùng nét đứt cho các BPT có dấu $<$ hoặc $>$ (không lấy bờ); dùng nét liền cho các BPT có dấu $\\le$ hoặc $\\ge$ (có lấy bờ)."
       ],
-      "svg_title": "Biểu diễn miền nghiệm của BPT bậc nhất hai ẩn trên mặt phẳng tọa độ Oxy",
+      "svg_title": "Biểu diễn miền nghiệm của bất phương trình x + y - 2 <= 0",
       "svg_preset": "T10_C2_B3"
     },
     {
       "lesson_id": "T10_C2_B4",
       "lesson_title": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
       "theory": [
-        "**Khái niệm hệ BPT bậc nhất hai ẩn:** Là hệ gồm hai hay nhiều bất phương trình bậc nhất hai ẩn trên cùng một tập hợp các biến. Nghiệm của hệ là cặp số $(x_0; y_0)$ đồng thời là nghiệm của tất cả các bất phương trình trong hệ đó.",
-        "**Công thức & Phương pháp xác định miền nghiệm:**\nBước 1: Trên cùng một mặt phẳng tọa độ $Oxy$, biểu diễn miền nghiệm của từng bất phương trình trong hệ bằng cách vẽ các đường thẳng bờ và gạch bỏ phần không phải miền nghiệm.\nBước 2: Miền không bị gạch bỏ chính là miền nghiệm của hệ bất phương trình (thường là một miền đa giác lồi hoặc miền mở).\nBước 3: Xác định tọa độ các đỉnh của miền đa giác lồi (nếu có) bằng cách giải các hệ phương trình hoành độ giao điểm của các đường thẳng bờ.",
-        "**Định lí tìm GTLN, GTNN của biểu thức tuyến tính:** Giá trị lớn nhất (GTLN) và giá trị nhỏ nhất (GTNN) của biểu thức $F(x; y) = mx + ny$ trên miền đa giác lồi $A_1A_2\\dots A_k$ luôn đạt được tại một trong các đỉnh $A_1, A_2, \\dots, A_k$ của đa giác đó."
+        "**Định nghĩa:** Hệ bất phương trình bậc nhất hai ẩn là một hệ gồm hai hay nhiều bất phương trình bậc nhất hai ẩn. Mỗi nghiệm chung của tất cả các bất phương trình trong hệ được gọi là một nghiệm của hệ bất phương trình đó.",
+        "**Miền nghiệm của hệ:** Trong mặt phẳng tọa độ $Oxy$, tập hợp các điểm có tọa độ thỏa mãn mọi bất phương trình trong hệ được gọi là miền nghiệm của hệ. Miền nghiệm này thường là một miền đa giác (tam giác, tứ giác,...) hoặc một miền không giới hạn.",
+        "**Giá trị lớn nhất và nhỏ nhất của biểu thức tuyến tính:**\nXét biểu thức $F(x; y) = mx + ny$ với $(x; y)$ là tọa độ các điểm thuộc miền nghiệm là một đa giác $A_1A_2\\dots A_k$.\n(1) Bước 1: Xác định tọa độ các đỉnh $A_1, A_2, \\dots, A_k$ của đa giác.\n(2) Bước 2: Tính giá trị của biểu thức $F$ tại các đỉnh này: $F_1 = F(A_1), F_2 = F(A_2), \\dots, F_k = F(A_k)$.\n(3) Bước 3: Giá trị lớn nhất của $F$ là số lớn nhất trong các giá trị $F_i$; giá trị nhỏ nhất của $F$ là số nhỏ nhất trong các giá trị $F_i$."
       ],
       "formulas": [
-        "Miền nghiệm của hệ BPT là giao các miền nghiệm của các BPT thành phần.",
-        "Để tìm GTLN/GTNN của $F(x; y) = mx + ny$, ta tính giá trị của $F$ tại tất cả các đỉnh $A_i$ của miền đa giác lồi rồi so sánh các giá trị đó."
+        "Phương pháp xác định miền nghiệm hệ BPT: Vẽ các đường thẳng tương ứng, xác định miền nghiệm của từng BPT rồi lấy phần giao (phần không bị gạch).",
+        "Định lí: Biểu thức $F(x; y) = ax + by$ đạt GTLN và GTNN tại các đỉnh của miền nghiệm đa giác lồi.",
+        "Tọa độ đỉnh của đa giác là nghiệm của các hệ phương trình bậc nhất hai ẩn tạo bởi các cặp đường thẳng biên tương ứng."
       ],
-      "svg_title": "Miền nghiệm đa giác lồi của Hệ BPT & Định lí GTLN, GTNN tại các đỉnh",
+      "svg_title": "Miền nghiệm của hệ BPT tạo thành một tam giác",
       "svg_preset": "T10_C2_B4"
     },
     {
       "lesson_id": "T10_C2_BT",
       "lesson_title": "Bài tập cuối chương II",
       "theory": [
-        "**Công thức & Phương pháp giải bài toán tối ưu tuyến tính thực tiễn:**\nBước 1: Đặt ẩn số phù hợp cho các đại lượng cần tìm (ví dụ $x, y$) và xác định điều kiện ràng buộc ban đầu ($x \\ge 0, y \\ge 0$).\nBước 2: Lập hệ bất phương trình bậc nhất hai ẩn biểu diễn các điều kiện ràng buộc của bài toán (về nguyên liệu, thời gian, kinh phí, nhu cầu dinh dưỡng).\nBước 3: Thiết lập hàm mục tiêu tuyến tính cần tối ưu hóa: $F(x; y) = mx + ny$ (thể hiện lợi nhuận, chi phí, tổng số lượng).\nBước 4: Biểu diễn miền nghiệm của hệ bất phương trình trên mặt phẳng tọa độ $Oxy$, tìm tọa độ các đỉnh của miền đa giác lồi và tính giá trị hàm mục tiêu tại các đỉnh để kết luận phương án tối ưu."
+        "**Tổng kết quy trình giải bài toán tối ưu thực tế:**\nBước 1: Phân tích đề bài, chọn hai đại lượng cần tìm làm ẩn $x$ và $y$. Đặt điều kiện cho ẩn (thường là $x \\ge 0, y \\ge 0$).\nBước 2: Lập các bất phương trình biểu diễn các điều kiện ràng buộc của bài toán (về tài nguyên, thời gian, chi phí...).\nBước 3: Lập hàm mục tiêu $F(x; y) = ax + by$ (thường là lợi nhuận hoặc tổng chi phí).\nBước 4: Biểu diễn miền nghiệm của hệ BPT trên mặt phẳng $Oxy$. Xác định tọa độ các đỉnh của miền đa giác nghiệm.\nBước 5: Tính giá trị của $F(x; y)$ tại các đỉnh và kết luận phương án tối ưu.",
+        "**Lưu ý khi giải toán:**\n(1) Nếu miền nghiệm là miền không giới hạn, cần xem xét xu hướng của hàm $F$ để kết luận về GTLN/GTNN.\n(2) Nếu bài toán yêu cầu nghiệm nguyên (ví dụ: số sản phẩm, số người), ta cần kiểm tra các điểm có tọa độ nguyên gần các đỉnh hoặc trong miền nghiệm."
       ],
       "formulas": [
-        "Lưu ý đặc biệt: Nếu đại lượng $x, y$ biểu diễn số lượng sản phẩm, số chuyến xe, số lượng người thì nghiệm tối ưu tìm được phải thỏa mãn điều kiện nguyên $x, y \\in \\mathbb{N}$ (hoặc $\\mathbb{Z}^+$).",
-        "Giá trị tối ưu (lớn nhất hoặc nhỏ nhất) của hàm mục tiêu tuyến tính trên miền đa giác lồi luôn đạt tại một trong các đỉnh của miền đa giác."
+        "Hàm mục tiêu tổng quát: $F(x; y) = ax + by + c$.",
+        "Điều kiện để miền nghiệm là đa giác: Hệ phải có các bất phương trình chặn trên và chặn dưới cho cả $x$ và $y$.",
+        "Kỹ thuật tìm tọa độ giao điểm: Giải hệ phương trình $\\begin{cases} a_1x + b_1y = c_1 \\\\ a_2x + b_2y = c_2 \\end{cases}$."
       ],
-      "svg_title": "Quy trình 4 bước mô hình hóa & giải bài toán tối ưu thực tế bằng Hệ BPT hai ẩn",
+      "svg_title": "Mô hình hóa bài toán tối ưu với miền nghiệm đa giác",
       "svg_preset": "T10_C2_BT"
     }
   ]
