@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T03:44:24.911Z",
+  "updatedAt": "2026-12-13T04:40:00.498Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -11,46 +11,6 @@
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "test"
-    },
-    {
-      "id": "AI_DE_10_31119",
-      "grade": "10",
-      "chapterId": "T10_C4",
-      "title": "Đề kiểm tra thường xuyên – Toán 10 – Tích vô hướng của hai vectơ (10 câu)",
-      "durationMinutes": 15,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B11",
-          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
-          "type": "mcq",
-          "level": "NB",
-          "count": 5,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B11",
-          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
-          "type": "mcq",
-          "level": "TH",
-          "count": 4,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B11",
-          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        }
-      ],
       "examCategory": "test"
     },
     {
@@ -1035,18 +995,6 @@
           "pointsEach": 0.5
         }
       ],
-      "examCategory": "test"
-    },
-    {
-      "id": "AI_DE_10_49577",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng)",
-      "durationMinutes": 90,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [],
       "examCategory": "test"
     }
   ],
@@ -2330,6 +2278,10 @@
     "AI_DE_12_03086_MA_102_993",
     "AI_DE_12_03086_MA_103_140",
     "AI_DE_12_03086_MA_104_293",
-    "AI_DE_12_93833"
+    "AI_DE_12_93833",
+    "TX4_TOAN10_MATRAN",
+    "AI_DE_10_31119",
+    "CBM_TOAN10_MATRAN",
+    "AI_DE_10_49577"
   ]
 }
