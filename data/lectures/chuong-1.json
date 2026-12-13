@@ -1,35 +1,36 @@
 {
   "chapter_id": "chuong-1",
   "title": "Chuyên đề học tập Toán 12",
-  "summary": "Chuyên đề cung cấp các ứng dụng sâu rộng của Toán học trong xác suất hiện đại, tối ưu hóa nguồn lực và quản lý tài chính cá nhân.",
+  "summary": "Nội dung Chuyên đề học tập Toán 12 gồm Biến ngẫu nhiên rời rạc, Phân bố nhị thức, Quy hoạch tuyến tính, Vận dụng đạo hàm tối ưu và Toán tài chính lãi suất.",
   "summary_theory": [
     {
-      "topic": "1. Biến ngẫu nhiên rời rạc và Phân bố nhị thức",
-      "content": "Nghiên cứu các đại lượng ngẫu nhiên có giá trị hữu hạn và mô hình thử nghiệm Bernoulli.\n(1) Lập bảng phân bố xác suất của biến ngẫu nhiên rời rạc.\n(2) Tính các số đặc trưng: Kỳ vọng $E(X)$, Phương sai $V(X)$ và Độ lệch chuẩn $\\sigma(X)$.\n(3) Áp dụng công thức Bernoulli $P(X=k) = C_n^k p^k (1-p)^{n-k}$ cho các bài toán lặp."
+      "topic": "1. Biến ngẫu nhiên rời rạc và Phân bố xác suất",
+      "content": "Biến ngẫu nhiên rời rạc nhận các giá trị rời rạc xác định.\n(1) Lập bảng phân bố xác suất với tổng các xác suất bằng 1.\n(2) Tính kì vọng, phương sai và độ lệch chuẩn.\n(3) Áp dụng phân bố Bernoulli và phân bố nhị thức cho các bài toán thử nghiệm lặp."
     },
     {
-      "topic": "2. Quy hoạch tuyến tính và Tối ưu hóa",
-      "content": "Tìm phương án tối ưu cho các bài toán thực tế dựa trên hệ ràng buộc bậc nhất.\n(1) Thiết lập các biến số và hệ bất phương trình mô tả giới hạn nguồn lực.\n(2) Xác định miền nghiệm của hệ bất phương trình (thường là một đa giác lồi).\n(3) Tìm giá trị lớn nhất hoặc nhỏ nhất của hàm mục tiêu $F = ax + by$ tại các đỉnh của đa giác."
+      "topic": "2. Quy hoạch tuyến tính và Tối ưu hóa thực tế",
+      "content": "Bài toán quy hoạch tuyến tính tìm giá trị lớn nhất hoặc nhỏ nhất của hàm mục tiêu tuyến tính.\n(1) Xác định miền nghiệm của hệ bất phương trình bậc nhất hai ẩn.\n(2) Tìm tọa độ các đỉnh của đa giác miền nghiệm.\n(3) Thay tọa độ các đỉnh vào hàm mục tiêu để tìm giá trị tối ưu."
     },
     {
-      "topic": "3. Toán học tài chính",
-      "content": "Ứng dụng các dãy số và hàm số vào tính toán tiền tệ.\n(1) Tính lãi đơn và lãi kép cho các khoản tiết kiệm.\n(2) Tính toán các khoản vay trả góp định kỳ.\n(3) Đánh giá hiệu quả đầu tư thông qua các chỉ số tài chính."
+      "topic": "3. Toán tài chính và Lãi suất",
+      "content": "Các mô hình tính tiền tệ, lãi suất và đầu tư.\n(1) Sử dụng công thức lãi đơn và lãi kép cho gửi tiết kiệm.\n(2) Sử dụng công thức trả góp và dư nợ giảm dần cho tín dụng vay nợ.\n(3) Tính toán giá trị hiện tại và giá trị tương lai của dòng tiền đầu tư."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Chủ đề 1: Mô hình hóa bài toán sản xuất tối ưu",
+      "model_name": "Chủ đề 1: Tối ưu hóa chi phí và lợi nhuận bằng đạo hàm",
       "formulas": [
-        "Bước 1: Gọi $x; y$ lần lượt là số lượng sản phẩm loại A và B cần sản xuất.",
-        "Bước 2: Lập hệ bất phương trình ràng buộc về nguyên liệu, nhân công và thời gian.",
-        "Bước 3: Xác định hàm lợi nhuận $F(x; y) = ax + by$ và tìm cực trị trên miền nghiệm."
+        "Bước 1: Lập hàm số biểu diễn đại lượng cần tối ưu theo một biến số thực tế x.",
+        "Bước 2: Tìm tập xác định và tính đạo hàm cấp một f'(x).",
+        "Bước 3: Giải phương trình f'(x) = 0 và lập bảng biến thiên để tìm giá trị lớn nhất hoặc nhỏ nhất."
       ]
     },
     {
-      "model_name": "Chủ đề 2: Mô hình vay vốn và trả góp ngân hàng",
+      "model_name": "Chủ đề 2: Mô hình lãi suất kép và vay nợ trả góp",
       "formulas": [
-        "Công thức lãi kép: $A = P(1+r)^n$.",
-        "Công thức trả góp hàng tháng: $M = \\frac{P \\cdot r(1+r)^n}{(1+r)^n - 1}$."
+        "Công thức lãi kép: A = P(1 + r)^n",
+        "Công thức trả góp dư nợ giảm dần: Tổng tiền gốc và lãi trả đều hàng kỳ theo dư nợ thực tế.",
+        "Công thức giá trị tương lai và hiện tại của niên kim."
       ]
     }
   ],
@@ -38,44 +39,47 @@
       "lesson_id": "T12_CD1_B1_2",
       "lesson_title": "CĐ 1 – Bài 1–2. Biến ngẫu nhiên rời rạc, Bernoulli & Phân bố nhị thức",
       "theory": [
-        "Biến ngẫu nhiên rời rạc là biến nhận các giá trị riêng biệt thuộc một tập hữu hạn.\n(1) Bảng phân bố xác suất gồm các cặp giá trị $(x_i; p_i)$ với $\\sum p_i = 1$.\n(2) Kỳ vọng $E(X) = \\sum x_i p_i$ phản ánh giá trị trung bình.\n(3) Phương sai $V(X) = \\sum (x_i - E(X))^2 p_i$ phản ánh độ phân tán.",
-        "Phép thử Bernoulli là phép thử chỉ có hai kết quả: Thành công (xác suất $p$) hoặc Thất bại (xác suất $1-p$).\n(1) Dãy phép thử Bernoulli là $n$ phép thử độc lập.\n(2) Biến ngẫu nhiên $X$ tuân theo phân bố nhị thức $B(n; p)$ nếu $X$ là số lần thành công.\n(3) Công thức xác suất: $P(X=k) = C_n^k p^k (1-p)^{n-k}$."
+        "Biến ngẫu nhiên rời rạc X là đại lượng nhận các giá trị thực x_i rời rạc với xác suất tương ứng P(X = x_i) = p_i.",
+        "(1) Lập bảng phân bố xác suất sao cho tổng tất cả các xác suất p_i luôn bằng 1.\n(2) Tính kì vọng E(X) = \\sum x_i p_i biểu thị giá trị trung bình.\n(3) Tính phương sai V(X) = E(X^2) - [E(X)]^2 và độ lệch chuẩn \\sigma(X) = \\sqrt{V(X)}.",
+        "Phép thử Bernoulli và phân bố nhị thức B(n, p):\n(1) Xét phép thử lặp lại độc lập n lần, mỗi lần có xác suất thành công là p.\n(2) Xác suất có đúng k lần thành công được tính bởi công thức P(X = k) = C_n^k p^k (1 - p)^{n - k}.\n(3) Kì vọng của biến ngẫu nhiên phân bố nhị thức là E(X) = np và phương sai là V(X) = np(1 - p)."
       ],
       "formulas": [
-        "Kỳ vọng: $E(X) = x_1 p_1 + x_2 p_2 + ... + x_n p_n$.",
-        "Phương sai: $V(X) = E(X^2) - [E(X)]^2$.",
-        "Đối với $X \\sim B(n; p)$: $E(X) = np$ và $V(X) = np(1-p)$."
+        "P(X = x_i) = p_i với \\sum p_i = 1",
+        "E(X) = \\sum_{i} x_i p_i",
+        "P(X = k) = C_n^k p^k (1 - p)^{n - k}"
       ],
-      "svg_title": "Biểu đồ phân bố nhị thức và bảng xác suất",
+      "svg_title": "Minh họa phân bố xác suất rời rạc và phân bố nhị thức",
       "svg_code": ""
     },
     {
       "lesson_id": "T12_CD2_B3_4",
       "lesson_title": "CĐ 2 – Bài 3–4. Quy hoạch tuyến tính & Vận dụng đạo hàm giải bài toán tối ưu",
       "theory": [
-        "Bài toán quy hoạch tuyến tính hai biến:\nBước 1: Xác định các biến số $x; y$ và điều kiện.\nBước 2: Lập hệ bất phương trình bậc nhất mô tả các ràng buộc.\nBước 3: Biểu diễn miền nghiệm trên mặt phẳng tọa độ $Oxy$.\nBước 4: Xác định tọa độ các đỉnh của miền nghiệm và tính giá trị hàm mục tiêu $F(x; y) = ax + by$.",
-        "Vận dụng đạo hàm giải bài toán tối ưu:\n(1) Thiết lập hàm số $f(x)$ cho đại lượng cần tối ưu hóa.\n(2) Tìm tập xác định và tính đạo hàm $f'(x)$.\n(3) Lập bảng biến thiên để tìm giá trị lớn nhất hoặc nhỏ nhất trên khoảng đang xét."
+        "Bài toán quy hoạch tuyến tính:\n(1) Biểu diễn các điều kiện ràng buộc thành hệ bất phương trình bậc nhất hai ẩn.\n(2) Biểu diễn miền nghiệm của hệ bất phương trình trên mặt phẳng tọa độ.\n(3) Tính giá trị của hàm mục tiêu F(x; y) = ax + by tại các đỉnh của miền nghiệm để tìm giá trị lớn nhất hoặc nhỏ nhất.",
+        "Vận dụng đạo hàm giải bài toán tối ưu thực tế:\n(1) Bước 1: Chọn ẩn số và xác định điều kiện cho ẩn, đặt ẩn là x.\n(2) Bước 2: Lập hàm số biểu diễn đại lượng cần tối ưu theo ẩn x.\n(3) Bước 3: Khảo sát hàm số bằng đạo hàm trên tập xác định để tìm giá trị tối ưu của bài toán thực tế."
       ],
       "formulas": [
-        "Hàm mục tiêu: $F = ax + by + c$.",
-        "Định lý: Giá trị tối ưu của hàm mục tiêu trên một đa giác lồi luôn đạt được tại một trong các đỉnh của đa giác đó."
+        "F(x; y) = ax + by",
+        "f'(x) = 0",
+        "\\max_{[a; b]} f(x) \\text{ hoặc } \\min_{[a; b]} f(x)"
       ],
-      "svg_title": "Miền nghiệm của hệ bất phương trình và các đỉnh tối ưu",
+      "svg_title": "Minh họa miền nghiệm quy hoạch tuyến tính và đồ thị tối ưu hóa",
       "svg_code": ""
     },
     {
       "lesson_id": "T12_CD3_B1_3",
       "lesson_title": "CĐ 3 – Bài 1–3. Tiền tệ lãi suất, Tín dụng vay nợ & Đầu tư tài chính",
       "theory": [
-        "Lãi suất và Tiền tệ:\n(1) Lãi đơn: Tiền lãi chỉ tính trên số vốn gốc ban đầu.\n(2) Lãi kép: Tiền lãi của kỳ trước được cộng dồn vào vốn gốc để tính lãi cho kỳ sau.\n(3) Công thức tổng quát: $A = P(1+r)^n$.",
-        "Tín dụng và Đầu tư:\n(1) Vay trả góp: Người vay trả một số tiền cố định mỗi kỳ bao gồm cả gốc và lãi.\n(2) Giá trị hiện tại ròng (NPV): Tổng các dòng tiền trong tương lai được quy về thời điểm hiện tại.\n(3) Tỷ suất hoàn vốn nội bộ (IRR): Lãi suất làm cho NPV bằng 0."
+        "Tiền tệ và lãi suất cơ bản:\n(1) Lãi đơn: Tiền lãi không gộp vào vốn gốc sau mỗi kì tính lãi.\n(2) Lãi kép: Tiền lãi sau mỗi kì được nhập vào vốn gốc để tính lãi cho kì tiếp theo.\n(3) Công thức lãi kép tính số tiền thu được sau n kì là A = P(1 + r)^n với P là vốn ban đầu, r là lãi suất một kì.",
+        "Tín dụng vay nợ và trả góp:\n(1) Vay trả góp theo dư nợ giảm dần: Tiền gốc trả đều hàng tháng và tiền lãi tính trên số dư nợ thực tế còn lại.\n(2) Vay trả góp đều hàng tháng: Khoản tiền trả hàng tháng cố định gồm cả gốc và lãi dựa trên niên kim.\n(3) Lập bảng tính toán kế hoạch trả nợ chi tiết cho từng tháng.",
+        "Đầu tư tài chính:\n(1) Tính toán giá trị tương lai của các khoản đầu tư định kì.\n(2) Tính toán giá trị hiện tại của dòng tiền trong tương lai.\n(3) Đánh giá hiệu quả kinh tế và lựa chọn phương án đầu tư tối ưu."
       ],
       "formulas": [
-        "Lãi đơn: $S = P(1 + nr)$.",
-        "Lãi kép liên tục: $A = P \\cdot e^{rt}$.",
-        "Giá trị hiện tại của dòng tiền: $PV = \\frac{FV}{(1+r)^n}$."
+        "A = P(1 + r)^n",
+        "T_{lãi} = \\text{Dư nợ thực tế} \\times r",
+        "PV = \\frac{FV}{(1 + r)^n}"
       ],
-      "svg_title": "Đồ thị tăng trưởng lãi kép và dòng tiền đầu tư",
+      "svg_title": "Minh họa biểu đồ tăng trưởng lãi suất và dòng tiền tài chính",
       "svg_code": ""
     }
   ]
