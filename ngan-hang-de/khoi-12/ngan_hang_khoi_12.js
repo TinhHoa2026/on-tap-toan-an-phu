@@ -91,9 +91,9 @@ window.REGISTER_QUESTIONS([
     "lessonId": "T12_C1_B2",
     "type": "short",
     "level": "VD",
-    "q": "Tìm giá trị lớn nhất của <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-neg\">−</span><span class=\"mt-var\">x</span><sup class=\"mt-sup\"><span class=\"mt-num\">2</span></sup> <span class=\"mt-sym\">+</span> <span class=\"mt-num\">4</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">+</span> <span class=\"mt-num\">5</span></span> trên <span class=\"mt-eq mt-eq-nowrap\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">3</span>]</span>.",
+    "q": "Tìm giá trị lớn nhất của <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var mt-var-f\">f</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-neg\">−</span><span class=\"mt-var\">x</span><sup class=\"mt-sup\"><span class=\"mt-num\">2</span></sup> <span class=\"mt-sym\">+</span> <span class=\"mt-num\">4</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">+</span> <span class=\"mt-num\">5</span></span> trên <span class=\"mt-eq mt-eq-nowrap\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">3</span>]</span>.",
     "answer": "9",
-    "solution": "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-op-under\"><span class=\"mt-op-main\">max</span><span class=\"mt-op-sub\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">3</span>]</span></span> <span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-var\">f</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">9</span></span>.",
+    "solution": "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-op-under\"><span class=\"mt-op-main\">max</span><span class=\"mt-op-sub\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">3</span>]</span></span> <span class=\"mt-var mt-var-f\">f</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-var mt-var-f\">f</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">9</span></span>.",
     "_rawSource": {
       "q": "Tìm giá trị lớn nhất của $f(x) = -x^2 + 4x + 5$ trên $[0; 3]$.",
       "answer": "9",
