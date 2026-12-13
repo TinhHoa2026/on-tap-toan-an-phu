@@ -1,0 +1,95 @@
+{
+  "chapter_id": "T11_C9",
+  "title": "Chương 9. Đạo hàm",
+  "summary": "Định nghĩa, ý nghĩa hình học (tiếp tuyến) và ý nghĩa vật lí của đạo hàm; bảng đạo hàm cơ bản, quy tắc tính đạo hàm tổng – hiệu – tích – thương – hàm hợp và đạo hàm cấp hai.",
+  "summary_theory": [
+    {
+      "topic": "1. Định nghĩa, Ý nghĩa hình học – vật lí & Tiếp tuyến (Bài 31)",
+      "content": "- **Định nghĩa:** (1) $f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$\n(2) $f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x}$.\n- **Tiếp tuyến tại $M_0(x_0; y_0) \\in (C)$:** (1) Hệ số góc $k = f'(x_0)$\n(2) Phương trình: $y = f'(x_0)(x - x_0) + y_0$.\n- **Ý nghĩa vật lí:** (1) Vận tốc tức thời $v(t) = s'(t)$\n(2) Cường độ dòng điện tức thời $I(t) = Q'(t)$."
+    },
+    {
+      "topic": "2. Quy tắc tính đạo hàm, Hàm hợp & Đạo hàm cấp hai (Bài 32, 33)",
+      "content": "- **Quy tắc:** (1) $(u \\pm v)' = u' \\pm v'; (uv)' = u'v + uv'$\n(2) $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$\n(3) Đạo hàm hàm hợp: $[f(u(x))]' = f'(u) \\cdot u'(x)$.\n- **Đạo hàm cấp hai:** (1) $y'' = (y')'$\n(2) Gia tốc tức thời của chuyển động: $a(t) = v'(t) = s''(t)$."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Mô hình 1: Vận tốc tức thời & Gia tốc trong chuyển động cơ học",
+      "formulas": [
+        "Bước 1: Lập phương trình quãng đường $s(t)$.",
+        "Bước 2: Tính vận tốc tức thời $v(t) = s'(t)$ và gia tốc tức thời $a(t) = v'(t) = s''(t)$.",
+        "Bước 3: Giải phương trình $v(t) = 0$ để tìm thời điểm vật dừng lại; giải $a(t) = 0$ để tìm thời điểm gia tốc triệt tiêu."
+      ]
+    },
+    {
+      "model_name": "Mô hình 2: Tiếp tuyến đồ thị & Tốc độ biến thiên đại lượng kinh tế – sinh học",
+      "formulas": [
+        "Bước 1: Tính đạo hàm $y' = f'(x)$ để xác định hệ số góc tiếp tuyến $k = f'(x_0)$.",
+        "Bước 2: Sử dụng điều kiện song song ($f'(x_0) = a$) hoặc vuông góc ($f'(x_0) = -\\frac{1}{a}$) với đường thẳng $y = ax + b$ để tìm tiếp điểm.",
+        "Bước 3: Xác định tốc độ tăng trưởng tức thời của đại lượng kinh tế – sinh học tại thời điểm $t_0$ thông qua giá trị đạo hàm $f'(t_0)$."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T11_C9_B31",
+      "lesson_title": "Bài 31. Định nghĩa và ý nghĩa của đạo hàm",
+      "theory": [
+        "**Định nghĩa đạo hàm tại điểm $x_0$:** \n(1) Là giới hạn hữu hạn $f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$.\n(2) Đặt $\\Delta x = x - x_0, \\Delta y = f(x_0 + \\Delta x) - f(x_0)$, ta có $f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{\\Delta y}{\\Delta x}$.",
+        "**Ý nghĩa hình học:** \n(1) $f'(x_0)$ là hệ số góc của tiếp tuyến tại điểm $M_0(x_0; f(x_0))$ của đồ thị $(C): y = f(x)$.\n(2) Phương trình tiếp tuyến: $y = f'(x_0)(x - x_0) + f(x_0)$.",
+        "**Ý nghĩa vật lí:** \n(1) Vận tốc tức thời của chuyển động $s = s(t)$ tại thời điểm $t_0$ là $v(t_0) = s'(t_0)$.\n(2) Cường độ dòng điện tức thời là $I(t_0) = Q'(t_0)$."
+      ],
+      "formulas": [
+        "Bước 1: Tính tỉ số $\\frac{\\Delta y}{\\Delta x}$ tại điểm $x_0$.",
+        "Bước 2: Lấy giới hạn $\\lim_{\\Delta x \\to 0} \\frac{\\Delta y}{\\Delta x}$ để tìm đạo hàm $f'(x_0)$.",
+        "Bước 3: Viết phương trình tiếp tuyến theo công thức $y = f'(x_0)(x - x_0) + y_0$."
+      ],
+      "svg_title": "Ý nghĩa hình học của Đạo hàm: Cát tuyến tiến về Tiếp tuyến tại M₀(x₀; f(x₀))",
+      "svg_preset": "T11_C9_B31"
+    },
+    {
+      "lesson_id": "T11_C9_B32",
+      "lesson_title": "Bài 32. Các quy tắc tính đạo hàm",
+      "theory": [
+        "**Quy tắc đại số đạo hàm:** \n(1) $(u \\pm v)' = u' \\pm v'$\n(2) $(uv)' = u'v + uv'$\n(3) $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$ ($v \\ne 0$).",
+        "**Quy tắc đạo hàm hàm hợp:** \n(1) Nếu $y = f(u)$ và $u = u(x)$ thì $y'_x = y'_u \\cdot u'_x$.\n(2) Đạo hàm các hàm số sơ cấp cơ bản: $(x^n)' = nx^{n-1}$, $(\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}$, $(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$, $(e^x)' = e^x$, $(\\ln x)' = \\frac{1}{x}$."
+      ],
+      "formulas": [
+        "Bước 1: Xác định cấu trúc hàm số (tổng, hiệu, tích, thương hay hàm hợp).",
+        "Bước 2: Áp dụng bảng đạo hàm cơ bản và các quy tắc tính đạo hàm tương ứng.",
+        "Bước 3: Rút gọn biểu thức đạo hàm thu được."
+      ],
+      "svg_title": "Bảng tổng hợp Đạo hàm các hàm số sơ cấp cơ bản & Quy tắc hàm hợp",
+      "svg_preset": "T11_C9_B32"
+    },
+    {
+      "lesson_id": "T11_C9_B33",
+      "lesson_title": "Bài 33. Đạo hàm cấp hai",
+      "theory": [
+        "**Định nghĩa đạo hàm cấp hai:** \n(1) Cho hàm số $y = f(x)$ có đạo hàm $y' = f'(x)$.\n(2) Nếu hàm số $f'(x)$ lại có đạo hàm thì đạo hàm của $f'(x)$ gọi là đạo hàm cấp hai của $f(x)$, kí hiệu là $y''$ hoặc $f''(x) = (f'(x))'$.",
+        "**Ý nghĩa cơ học:** \n(1) Đạo hàm cấp hai $s''(t)$ biểu diễn gia tốc tức thời $a(t)$ của chuyển động thẳng $s = s(t)$.\n(2) Mối liên hệ: $v(t) = s'(t)$ và $a(t) = v'(t) = s''(t)$."
+      ],
+      "formulas": [
+        "Bước 1: Tính đạo hàm cấp một $y' = f'(x)$ của hàm số.",
+        "Bước 2: Tiếp tục tính đạo hàm của hàm số $y'$ để thu được đạo hàm cấp hai $y'' = (y')'$.",
+        "Bước 3: Thay giá trị biến số vào biểu thức $y''$ nếu bài toán yêu cầu tính giá trị tại một điểm."
+      ],
+      "svg_title": "Liên hệ Quãng đường s(t) → Vận tốc v(t) = s'(t) → Gia tốc a(t) = s''(t)",
+      "svg_preset": "T11_C9_B33"
+    },
+    {
+      "lesson_id": "T11_C9_BT",
+      "lesson_title": "Bài tập cuối chương IX",
+      "theory": [
+        "**Hệ thống kiến thức trọng tâm:** \n(1) Thành thạo định nghĩa đạo hàm và ý nghĩa hình học, vật lí.\n(2) Nắm vững bảng đạo hàm cơ bản, quy tắc tính đạo hàm và đạo hàm hàm hợp.\n(3) Vận dụng linh hoạt đạo hàm cấp hai trong các bài toán chuyển động và khảo sát hàm số ở chương trình Toán 12."
+      ],
+      "formulas": [
+        "Bước 1: Đọc kĩ đề bài, xác định rõ yêu cầu (tính đạo hàm, viết phương trình tiếp tuyến hay bài toán chuyển động).",
+        "Bước 2: Lựa chọn công thức và quy tắc đạo hàm phù hợp cho từng dạng toán cụ thể.",
+        "Bước 3: Kiểm tra lại kết quả bằng máy tính cầm tay với phím bấm đạo hàm tại một điểm $\\frac{d}{dx}(\\text{biểu thức})|_{x=x_0}$."
+      ],
+      "svg_title": "Tổng ôn 3 dạng bài trọng tâm Chương 9: Đạo hàm – Tiếp tuyến – Chuyển động",
+      "svg_preset": "T11_C9_BT"
+    }
+  ]
+}
