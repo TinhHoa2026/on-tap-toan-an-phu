@@ -1,32 +1,32 @@
 {
   "chapter_id": "T10_C6",
   "title": "Chương 6. Hàm số, đồ thị và ứng dụng",
-  "summary": "Hệ thống kiến thức toàn diện về hàm số, hàm số bậc hai, định lí về dấu tam thức bậc hai và các dạng phương trình quy về phương trình bậc hai.",
+  "summary": "Hệ thống toàn diện về hàm số, trọng tâm là khảo sát hàm số bậc hai, xét dấu tam thức bậc hai và ứng dụng giải phương trình, bất phương trình cùng các bài toán thực tế tối ưu.",
   "summary_theory": [
     {
-      "topic": "1. Hàm số & Hàm số bậc hai y = ax² + bx + c (Bài 15, 16)",
-      "content": "- **Tập xác định & Sự biến thiên:** \n(1) Điều kiện mẫu khác $0$, biểu thức trong căn bậc hai không âm. \n(2) Hàm đồng biến có đồ thị đi lên, nghịch biến có đồ thị đi xuống từ trái sang phải. \n- **Đồ thị Parabol:** \n(1) $y = ax^2 + bx + c$ ($a \\ne 0$) có đỉnh $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$, trục đối xứng $x = -\\frac{b}{2a}$, cắt $Oy$ tại $(0; c)$. \n(2) Bề lõm quay lên khi $a > 0$ và quay xuống khi $a < 0$."
+      "topic": "1. Đại cương về hàm số và Hàm số bậc hai",
+      "content": "- Hàm số xác định trên $D$ là quy tắc gán mỗi $x \\in D$ với duy nhất một $y \\in \\mathbb{R}$.\n- Hàm số bậc hai $y = ax^2 + bx + c$ ($a \\ne 0$) có đồ thị là Parabol với:\n(1) Đỉnh $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$.\n(2) Trục đối xứng $x = -\\frac{b}{2a}$.\n(3) Bề lõm hướng lên nếu $a > 0$, hướng xuống nếu $a < 0$."
     },
     {
-      "topic": "2. Dấu tam thức bậc hai & Phương trình quy về bậc hai (Bài 17, 18)",
-      "content": "- **Dấu tam thức $f(x) = ax^2 + bx + c$:** \n(1) $\\Delta < 0 \\Rightarrow f(x)$ cùng dấu $a$ với mọi $x \\in \\mathbb{R}$. \n(2) $\\Delta = 0 \\Rightarrow$ cùng dấu $a$ với mọi $x \\ne -\\frac{b}{2a}$. \n(3) $\\Delta > 0 \\Rightarrow$ <em>trong trái – ngoài cùng</em> dấu hệ số $a$. \n- **Phương trình chứa căn:** \n(1) $\\sqrt{f(x)} = \\sqrt{g(x)} \\Leftrightarrow \\begin{cases} f(x) \\ge 0 \\\\ f(x) = g(x) \\end{cases}$. \n(2) $\\sqrt{f(x)} = g(x) \\Leftrightarrow \\begin{cases} g(x) \\ge 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$."
+      "topic": "2. Tam thức bậc hai và Phương trình chứa căn",
+      "content": "- Dấu tam thức bậc hai phụ thuộc vào hệ số $a$ và biệt thức $\\Delta$:\n(1) $\\Delta < 0$: $f(x)$ cùng dấu $a$ với mọi $x$.\n(2) $\\Delta = 0$: $f(x)$ cùng dấu $a$ với mọi $x \\ne -\\frac{b}{2a}$.\n(3) $\\Delta > 0$: Trong trái - ngoài cùng dấu với $a$.\n- Phương trình chứa căn được giải bằng cách bình phương hai vế và thử lại nghiệm hoặc đặt điều kiện có nghĩa."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Mô hình 1: Bài toán cổng vòm, nhịp cầu, quỹ đạo vật ném dạng Parabol",
+      "model_name": "Chủ đề 1: Bài toán chuyển động và quỹ đạo (Parabol)",
       "formulas": [
-        "Bước 1: Gắn hệ trục tọa độ $Oxy$ sao cho đỉnh Parabol nằm trên trục $Oy$ (dạng $y = ax^2 + c$) hoặc đi qua gốc $O$.",
-        "Bước 2: Thay tọa độ các điểm đã biết vào phương trình để tìm các hệ số $a, b, c$.",
-        "Bước 3: Sử dụng phương trình vừa tìm được để trả lời yêu cầu bài toán."
+        "Bước 1: Chọn hệ trục tọa độ $Oxy$ thích hợp (thường gốc $O$ tại mặt đất hoặc chân công trình).",
+        "Bước 2: Xác định các điểm đi qua để tìm phương trình $y = ax^2 + bx + c$.",
+        "Bước 3: Giải phương trình hoặc tìm cực trị của hàm số để trả lời yêu cầu bài toán."
       ]
     },
     {
-      "model_name": "Mô hình 2: Tối ưu doanh thu, lợi nhuận, diện tích bằng hàm bậc hai",
+      "model_name": "Chủ đề 2: Tối ưu hóa lợi nhuận và chi phí",
       "formulas": [
-        "Bước 1: Đặt ẩn số phù hợp và thiết lập hàm số biểu diễn đại lượng cần tối ưu dưới dạng hàm bậc hai $f(x) = ax^2 + bx + c$.",
-        "Bước 2: Xác định hệ số $a$ (với $a < 0$) và tìm tọa độ đỉnh của Parabol.",
-        "Bước 3: Kết luận giá trị lớn nhất của đại lượng là tung độ đỉnh $\\max f(x) = -\\frac{\\Delta}{4a}$ đạt được tại $x = -\\frac{b}{2a}$."
+        "Bước 1: Lập hàm bậc hai biểu diễn lợi nhuận $P(x)$ theo biến $x$ (giá bán hoặc số lượng).",
+        "Bước 2: Tìm tọa độ đỉnh của Parabol $x_0 = -\\frac{b}{2a}$.",
+        "Bước 3: Kết luận giá trị tối ưu $P_{\\max}$ đạt được tại $x_0$."
       ]
     }
   ],
@@ -35,72 +35,70 @@
       "lesson_id": "T10_C6_B15",
       "lesson_title": "Bài 15. Hàm số",
       "theory": [
-        "**Hàm số, Tập xác định & Tập giá trị:** \n(1) Cho tập khác rỗng $D \\subset \\mathbb{R}$. Hàm số $f$ xác định trên $D$ là quy tắc đặt tương ứng mỗi $x \\in D$ với duy nhất một $y \\in \\mathbb{R}$. \n(2) $D$ gọi là <em>tập xác định</em>, $T = \\{f(x) \\mid x \\in D\\}$ gọi là <em>tập giá trị</em>.",
-        "**Đồ thị hàm số:** \n(1) Là tập hợp tất cả các điểm $M(x; f(x))$ trên mặt phẳng tọa độ $Oxy$ với mọi $x \\in D$. \n(2) Điểm $M(x_0; y_0)$ thuộc đồ thị $\\Leftrightarrow x_0 \\in D$ và $y_0 = f(x_0)$.",
-        "**Sự biến thiên của hàm số:** \n(1) Hàm số đồng biến trên $(a; b)$ nếu $\\forall x_1, x_2 \\in (a; b), x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$ (đồ thị đi lên từ trái sang phải). \n(2) Hàm số nghịch biến trên $(a; b)$ nếu $\\forall x_1, x_2 \\in (a; b), x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$ (đồ thị đi xuống từ trái sang phải)."
+        "**Khái niệm hàm số:** Cho tập $D \\subset \\mathbb{R}$. Nếu với mỗi giá trị $x \\in D$ có một và chỉ một giá trị $y \\in \\mathbb{R}$ tương ứng thì ta có một hàm số.\n(1) $x$ là biến số, $y$ là hàm số của $x$.\n(2) $D$ là tập xác định, $T = \\{f(x) \\mid x \\in D\\}$ là tập giá trị.",
+        "**Sự biến thiên:**\n- Hàm số đồng biến trên $K$ nếu $\\forall x_1, x_2 \\in K, x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$.\n- Hàm số nghịch biến trên $K$ nếu $\\forall x_1, x_2 \\in K, x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$."
       ],
       "formulas": [
-        "Phương pháp tìm tập xác định: \nBước 1: Liệt kê các điều kiện của mẫu số và biểu thức dưới dấu căn. \nBước 2: Giải các bất phương trình/phương trình điều kiện. \nBước 3: Viết tập xác định dưới dạng khoảng, đoạn, nửa khoảng.",
-        "3 điều kiện xác định cơ bản: \n(1) $\\frac{P(x)}{Q(x)}$ có nghĩa $\\Leftrightarrow Q(x) \\ne 0$. \n(2) $\\sqrt{P(x)}$ có nghĩa $\\Leftrightarrow P(x) \\ge 0$. \n(3) $\\frac{P(x)}{\\sqrt{Q(x)}}$ có nghĩa $\\Leftrightarrow Q(x) > 0$.",
-        "Xét tính đồng biến, nghịch biến: \nBước 1: Lấy hai số tùy ý $x_1, x_2 \\in D$ sao cho $x_1 < x_2$. \nBước 2: Lập hiệu $H = f(x_2) - f(x_1)$ hoặc tỉ số. \nBước 3: Đánh giá dấu của $H$ để kết luận hàm đồng biến ($H > 0$) hay nghịch biến ($H < 0$)."
+        "**Phương pháp tìm tập xác định:**\nBước 1: Phân thức $\\frac{P(x)}{Q(x)}$ xác định khi $Q(x) \\ne 0$.\nBước 2: Căn thức $\\sqrt{P(x)}$ xác định khi $P(x) \\ge 0$.\nBước 3: Kết hợp các điều kiện bằng phép giao tập hợp.",
+        "**Xét tính đơn điệu bằng tỉ số biến thiên:**\nBước 1: Lấy $x_1, x_2$ phân biệt thuộc khoảng $K$.\nBước 2: Tính $A = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}$.\nBước 3: Nếu $A > 0$ thì hàm số đồng biến; nếu $A < 0$ thì hàm số nghịch biến."
       ],
-      "svg_title": "Đồ thị hàm số đồng biến (đi lên) và nghịch biến (đi xuống) trên khoảng (a; b)",
+      "svg_title": "Đồ thị minh họa hàm số đồng biến và nghịch biến",
       "svg_preset": "T10_C6_B15"
     },
     {
       "lesson_id": "T10_C6_B16",
       "lesson_title": "Bài 16. Hàm số bậc hai",
       "theory": [
-        "**Định nghĩa:** Hàm số bậc hai có dạng $y = ax^2 + bx + c$ với $a, b, c \\in \\mathbb{R}$ và $a \\ne 0$, tập xác định $D = \\mathbb{R}$.",
-        "**Đồ thị Parabol $(P)$:** \n(1) Có đỉnh $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$, nhận đường thẳng $x = -\\frac{b}{2a}$ làm trục đối xứng. \n(2) Cắt trục tung $Oy$ tại điểm $(0; c)$. \n(3) Bề lõm quay lên trên khi $a > 0$ và quay xuống dưới khi $a < 0$.",
-        "**Chiều biến thiên & Cực trị:** \n(1) Khi $a > 0$: Hàm số nghịch biến trên $\\left(-\\infty; -\\frac{b}{2a}\\right)$, đồng biến trên $\\left(-\\frac{b}{2a}; +\\infty\\right)$ và đạt GTNN $y_{\\min} = -\\frac{\\Delta}{4a}$ tại $x = -\\frac{b}{2a}$. \n(2) Khi $a < 0$: Hàm số đồng biến trên $\\left(-\\infty; -\\frac{b}{2a}\\right)$, nghịch biến trên $\\left(-\\frac{b}{2a}; +\\infty\\right)$ và đạt GTLN $y_{\\max} = -\\frac{\\Delta}{4a}$ tại $x = -\\frac{b}{2a}$."
+        "**Định nghĩa:** Hàm số bậc hai là hàm số cho bởi công thức $y = ax^2 + bx + c$ ($a \\ne 0$).",
+        "**Đồ thị:** Là một đường Parabol $(P)$ có:\n(1) Đỉnh $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$.\n(2) Trục đối xứng là đường thẳng $x = -\\frac{b}{2a}$.\n(3) Hướng bề lõm: Lên trên nếu $a > 0$, xuống dưới nếu $a < 0$."
       ],
       "formulas": [
-        "Tọa độ đỉnh Parabol: $x_I = -\\frac{b}{2a}$, $y_I = f(x_I) = -\\frac{\\Delta}{4a}$ (với $\\Delta = b^2 - 4ac$).",
-        "Xác định Parabol $y = ax^2 + bx + c$: Lập hệ 3 phương trình từ các giả thiết đỉnh $I$, trục đối xứng, điểm đi qua."
+        "**Các bước vẽ đồ thị Parabol:**\nBước 1: Xác định tọa độ đỉnh $I$.\nBước 2: Vẽ trục đối xứng $x = -\\frac{b}{2a}$.\nBước 3: Tìm giao điểm với trục tung $(0; c)$ và trục hoành (nếu có).\nBước 4: Lấy thêm một số điểm đối xứng và vẽ đường cong.",
+        "**Bảng biến thiên:**\n- Nếu $a > 0$: Hàm số giảm trên $(-\\infty; -b/2a)$ và tăng trên $(-b/2a; +\\infty)$.\n- Nếu $a < 0$: Hàm số tăng trên $(-\\infty; -b/2a)$ và giảm trên $(-b/2a; +\\infty)$."
       ],
-      "svg_title": "Đồ thị hàm số bậc hai y = ax² + bx + c (Parabol) với a > 0 và a < 0",
+      "svg_title": "Đồ thị Parabol trong hai trường hợp a > 0 và a < 0",
       "svg_preset": "T10_C6_B16"
     },
     {
       "lesson_id": "T10_C6_B17",
       "lesson_title": "Bài 17. Dấu của tam thức bậc hai",
       "theory": [
-        "**Tam thức bậc hai:** Là biểu thức $f(x) = ax^2 + bx + c$ với $a, b, c \\in \\mathbb{R}$ và $a \\ne 0$; biệt thức $\\Delta = b^2 - 4ac$ (hoặc $\\Delta' = b'^2 - ac$).",
-        "**Định lí về dấu tam thức bậc hai:** \n(1) Nếu $\\Delta < 0$: $f(x)$ luôn cùng dấu với hệ số $a$ với mọi $x \\in \\mathbb{R}$. \n(2) Nếu $\\Delta = 0$: $f(x)$ cùng dấu với hệ số $a$ với mọi $x \\ne -\\frac{b}{2a}$ và $f\\left(-\\frac{b}{2a}\\right) = 0$. \n(3) Nếu $\\Delta > 0$ ($f(x)$ có 2 nghiệm phân biệt $x_1 < x_2$): Áp dụng quy tắc <em>trong trái – ngoài cùng</em> ($f(x)$ trái dấu với $a$ trên $(x_1; x_2)$ và cùng dấu với $a$ trên $(-\\infty; x_1) \\cup (x_2; +\\infty)$)."
+        "**Tam thức bậc hai:** $f(x) = ax^2 + bx + c$ ($a \\ne 0$).",
+        "**Định lí về dấu:**\n(1) Nếu $\\Delta < 0$: $f(x)$ luôn cùng dấu với $a$ với mọi $x \\in \\mathbb{R}$.\n(2) Nếu $\\Delta = 0$: $f(x)$ cùng dấu với $a$ với mọi $x \\ne -\\frac{b}{2a}$.\n(3) Nếu $\\Delta > 0$: $f(x)$ có hai nghiệm $x_1, x_2$. Trong khoảng $(x_1; x_2)$, $f(x)$ trái dấu với $a$; ngoài khoảng $[x_1; x_2]$, $f(x)$ cùng dấu với $a$."
       ],
       "formulas": [
-        "$ax^2 + bx + c > 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta < 0 \\end{cases}$; $\\quad ax^2 + bx + c \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta \\le 0 \\end{cases}$.",
-        "$ax^2 + bx + c < 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a < 0 \\\\ \\Delta < 0 \\end{cases}$; $\\quad ax^2 + bx + c \\le 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a < 0 \\\\ \\Delta \\le 0 \\end{cases}$."
+        "**Điều kiện để tam thức không đổi dấu trên $\\mathbb{R}$:**\n- $ax^2 + bx + c > 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow a > 0$ và $\\Delta < 0$.\n- $ax^2 + bx + c < 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow a < 0$ và $\\Delta < 0$.",
+        "**Giải bất phương trình bậc hai:**\nBước 1: Tính $\\Delta$ và tìm nghiệm của tam thức.\nBước 2: Lập bảng xét dấu hoặc dùng quy tắc 'Trong trái - Ngoài cùng'.\nBước 3: Chọn tập nghiệm phù hợp với chiều của bất phương trình."
       ],
-      "svg_title": "Minh họa dấu của tam thức bậc hai f(x) = ax² + bx + c theo Δ < 0, Δ = 0, Δ > 0",
+      "svg_title": "Minh họa dấu tam thức bậc hai trên trục số",
       "svg_preset": "T10_C6_B17"
     },
     {
       "lesson_id": "T10_C6_B18",
       "lesson_title": "Bài 18. Phương trình quy về phương trình bậc hai",
       "theory": [
-        "**Dạng 1: Phương trình $\\sqrt{ax^2 + bx + c} = \\sqrt{dx^2 + ex + f}$:** Bình phương hai vế đưa về phương trình $ax^2 + bx + c = dx^2 + ex + f$, giải tìm $x$ rồi **thử lại nghiệm** vào phương trình ban đầu để loại nghiệm ngoại lai.",
-        "**Dạng 2: Phương trình $\\sqrt{ax^2 + bx + c} = dx + e$:** Đặt điều kiện $dx + e \\ge 0$, bình phương hai vế đưa về $ax^2 + bx + c = (dx + e)^2$, giải tìm $x$ rồi đối chiếu điều kiện $dx + e \\ge 0$ (hoặc thử lại nghiệm)."
+        "**Dạng 1: $\\sqrt{ax^2 + bx + c} = \\sqrt{dx^2 + ex + f}$**\n(1) Bình phương hai vế để mất căn.\n(2) Giải phương trình bậc hai thu được.\n(3) Thử lại các nghiệm vào phương trình ban đầu để loại nghiệm ngoại lai.",
+        "**Dạng 2: $\\sqrt{ax^2 + bx + c} = dx + e$**\n(1) Đặt điều kiện vế không chứa căn không âm: $dx + e \\ge 0$.\n(2) Bình phương hai vế: $ax^2 + bx + c = (dx + e)^2$.\n(3) Giải phương trình và đối chiếu điều kiện."
       ],
       "formulas": [
-        "$\\sqrt{f(x)} = \\sqrt{g(x)} \\Leftrightarrow \\begin{cases} f(x) \\ge 0 \\text{ (hoặc } g(x) \\ge 0\\text{)} \\\\ f(x) = g(x) \\end{cases}$.",
-        "$\\sqrt{f(x)} = g(x) \\Leftrightarrow \\begin{cases} g(x) \\ge 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$."
+        "**Công thức biến đổi tương đương:**\n$\\sqrt{f(x)} = g(x) \\Leftrightarrow \\begin{cases} g(x) \\ge 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$",
+        "**Quy trình giải tổng quát:**\nBước 1: Xác định dạng phương trình.\nBước 2: Thực hiện phép bình phương hoặc đặt điều kiện.\nBước 3: Giải phương trình hệ quả và kiểm tra tính hợp lệ của nghiệm."
       ],
-      "svg_title": "Sơ đồ giải hai dạng phương trình chứa căn quy về phương trình bậc hai",
+      "svg_title": "Sơ đồ tư duy giải phương trình chứa căn",
       "svg_preset": "T10_C6_B18"
     },
     {
       "lesson_id": "T10_C6_BT",
       "lesson_title": "Bài tập cuối chương VI",
       "theory": [
-        "**Tổng hợp Chương VI:** \n(1) Khảo sát và vẽ đồ thị hàm số bậc hai. \n(2) Tìm điều kiện tham số $m$ để tam thức bậc hai không đổi dấu trên $\\mathbb{R}$. \n(3) Giải bất phương trình tích, thương chứa ẩn ở mẫu bằng bảng xét dấu và giải phương trình chứa căn."
+        "**Hệ thống kiến thức:**\n(1) Hàm số, tập xác định và sự biến thiên.\n(2) Đồ thị hàm số bậc hai và các bài toán liên quan (cực trị, tương giao).\n(3) Bất phương trình bậc hai và ứng dụng xét dấu.\n(4) Phương trình chứa căn thức.",
+        "**Kỹ năng trọng tâm:** Giải quyết các bài toán thực tế liên quan đến quỹ đạo chuyển động và tối ưu hóa chi phí sản xuất dựa trên mô hình hàm số bậc hai."
       ],
       "formulas": [
-        "Phương pháp giải BPT tích, thương chứa ẩn ở mẫu: \nBước 1: Chuyển toàn bộ các hạng tử về vế trái, quy đồng mẫu thức để đưa về dạng $\\frac{P(x)}{Q(x)} \\ge 0$ (hoặc $\\le, >, <$). \nBước 2: Tìm nghiệm của tử thức và mẫu thức. \nBước 3: Lập bảng xét dấu vế trái và kết luận nghiệm của bất phương trình.",
-        "Khi giải BPT chứa ẩn ở mẫu $\\frac{P(x)}{Q(x)} \\ge 0$: KHÔNG nhân chéo khử mẫu; chuyển toàn bộ sang vế trái, quy đồng mẫu thức và lập bảng xét dấu."
+        "**Phương pháp giải bất phương trình tích/thương:**\nBước 1: Đưa bất phương trình về dạng $f(x) > 0$ hoặc $f(x) < 0$.\nBước 2: Tìm nghiệm của từng nhân tử và các giá trị làm mẫu thức không xác định.\nBước 3: Lập bảng xét dấu chung và kết luận.",
+        "**Tìm tham số m để phương trình bậc hai có nghiệm thỏa mãn điều kiện:**\nBước 1: Sử dụng điều kiện $\\Delta \\ge 0$ để phương trình có nghiệm.\nBước 2: Sử dụng định lí Vi-ét: $x_1 + x_2 = -b/a$; $x_1 x_2 = c/a$.\nBước 3: Biến đổi biểu thức điều kiện theo tổng và tích để tìm $m$."
       ],
-      "svg_title": "Quy tắc đan dấu qua nghiệm bội lẻ và giữ dấu qua nghiệm bội chẵn",
+      "svg_title": "Tổng hợp các dạng đồ thị và miền nghiệm",
       "svg_preset": "T10_C6_BT"
     }
   ]
