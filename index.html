@@ -16,7 +16,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>.math-sub-op{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;}.math-sub-op .op-top{font-weight:700;color:#0f172a;font-size:0.98em;}.math-sub-op .op-bot{font-size:0.76em;color:#1e3a8a;margin-top:1px;}.lesson-lecture-card{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;margin-bottom:14px;background:#f8fafc;}.lesson-lecture-title{margin:0 0 8px;color:#1e3a8a;font-size:1rem;font-weight:800;}</style>
+<style>.math-sub-op{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;}.math-sub-op .op-top{font-weight:700;color:#0f172a;font-size:0.98em;}.math-sub-op .op-bot{font-size:0.76em;color:#1e3a8a;margin-top:1px;}.lesson-lecture-card{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;margin-bottom:14px;background:#f8fafc;}.lesson-lecture-title{margin:0 0 8px;color:#1e3a8a;font-size:1rem;font-weight:800;}
+/* === JOINT 15-EXPERT REFINED DESIGN SYSTEM (CLEAN, COMPACT, HIGH-CONTRAST) === */
+:root{--primary:#1d4ed8;--primary-dark:#1e3a8a;--bg:#f4f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;--radius:12px;}
+body{background:var(--bg);color:var(--text);}
+header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%);padding:12px 18px;box-shadow:0 3px 12px rgba(30,58,138,0.18);}
+header h1{font-size:1.18rem;letter-spacing:0.4px;}
+header p{font-size:0.84rem;opacity:0.9;margin-top:2px;}
+.container{max-width:1140px;margin:16px auto;padding:0 14px;}
+.card{border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(15,23,42,0.045);margin-bottom:16px;border:1px solid var(--border);}
+.portal-topbar{background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);padding:8px 18px;position:sticky;top:0;z-index:80;box-shadow:0 1px 6px rgba(15,23,42,0.05);}
+.btn{border-radius:9px;font-weight:600;letter-spacing:0.01em;padding:9px 15px;font-size:0.9rem;}
+.btn-sm{padding:6px 11px;font-size:0.83rem;border-radius:8px;}
+.btn-ghost{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;}
+.btn-ghost:hover{background:#e2e8f0;color:#0f172a;}
+.nav-crumb-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 1px 4px rgba(15,23,42,0.03);}
+.nav-crumb-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.nav-crumb-bar .breadcrumb{margin:0;font-size:0.9rem;}
+.panel-head-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #f1f5f9;}
+.panel-head-title{margin:0;color:var(--primary-dark);font-size:1.05rem;font-weight:800;}
+.panel-head-sub{font-size:0.82rem;color:var(--muted);margin-top:2px;}
+.panel-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.sub-tabs{display:flex;gap:8px;margin-bottom:14px;background:#e8eef7;padding:5px;border-radius:11px;border:none;}
+.tab-btn{padding:8px 15px;border-radius:8px;font-weight:700;background:transparent;color:#334155;font-size:0.89rem;flex:1 1 auto;text-align:center;}
+.tab-btn:hover{background:rgba(255,255,255,0.65);color:var(--primary-dark);}
+.tab-btn.active{background:#fff;color:var(--primary);box-shadow:0 2px 6px rgba(29,78,216,0.14);}
+.ai-pill-strip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+.ai-pill-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;}
+.ai-pill-tag.green{background:#ecfdf5;color:#065f46;border-color:#a7f3d0;}
+.ai-pill-tag.amber{background:#fffbeb;color:#92400e;border-color:#fde68a;}
+.compact-drawer{border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;margin-bottom:12px;overflow:hidden;}
+.compact-drawer-head{padding:9px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;font-size:0.87rem;font-weight:700;color:#1e3a8a;background:#f1f5f9;}
+.compact-drawer-head:hover{background:#e2e8f0;}
+.compact-drawer-body{padding:12px 14px;background:#fff;border-top:1px solid #e2e8f0;}
+.exam-tile{border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(15,23,42,0.04);}
+.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;margin-top:4px;}
+.exam-tile-actions .btn-icon{padding:6px 9px;min-width:34px;font-size:0.82rem;}
+.strict-rules-notice{padding:8px 12px;font-size:0.81rem;line-height:1.45;}
+.sticky-builder-bar{padding:9px 14px;border-radius:12px;border:1.5px solid #93c5fd;background:rgba(255,255,255,0.97);}
+@media (max-width:600px){.nav-crumb-bar{padding:7px 10px;}.exam-tile-actions{flex-wrap:wrap;}.panel-head-row{gap:8px;}}
+</style>
 </head>
 <body class="notranslate" translate="no">
 <header>
@@ -164,13 +203,13 @@
 👤 <span id="portal-user-label" class="notranslate" translate="no"></span>
 <span class="role-tag" id="portal-role-badge">Học sinh</span>
 </div>
-<div style="display:flex; gap:8px; flex-wrap:wrap;" id="staff-topbar-actions">
-<button type="button" class="btn btn-danger btn-sm hidden" id="btn-top-admin" onclick="openAdminManagementView()">🛡️ Quản lý chuyên sâu & Phân quyền GV</button>
-<button type="button" class="btn btn-success btn-sm hidden" id="btn-top-stats" onclick="openStatsDashboard()">📊 Thống kê & Xuất Excel</button>
-<button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-matrix" onclick="openTeacherMatrixModal()">⚙️ Soạn đề theo Ma trận</button>
-<button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-ai-exam" onclick="openAiExamGeneratorView()">🤖 Tạo đề bằng AI</button>
+<div style="display:flex; gap:6px; flex-wrap:wrap;" id="staff-topbar-actions">
+<button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-ai-exam" onclick="openAiExamGeneratorView()">🤖 Tạo đề AI</button>
+<button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-matrix" onclick="openTeacherMatrixModal()">⚙️ Ma trận</button>
+<button type="button" class="btn btn-success btn-sm hidden" id="btn-top-stats" onclick="openStatsDashboard()">📊 Thống kê</button>
 <button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-storage" onclick="openStorageManagerModal()">💾 Bộ nhớ</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="logoutPortal()">Đăng xuất</button>
+<button type="button" class="btn btn-danger btn-sm hidden" id="btn-top-admin" onclick="openAdminManagementView()">🛡️ Quản trị</button>
+<button type="button" class="btn btn-ghost btn-sm" onclick="logoutPortal()">Đăng xuất</button>
 </div>
 <div id="student-topbar-actions" class="hidden">
 <button type="button" class="btn btn-outline btn-sm" onclick="logoutPortal()">Đổi học sinh</button>
@@ -183,16 +222,20 @@
 <div class="grade-grid" id="grade-folders-container"></div>
 </div>
 <div id="view-grade-detail" class="hidden">
-<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button>
+<div class="nav-crumb-bar">
+<div class="nav-crumb-left">
+<button type="button" class="btn btn-ghost btn-sm" onclick="goBackPreviousFolder()">⬅ Quay lại</button>
 <div class="breadcrumb">
 <span class="link" onclick="showRootFolders()">🏠 Trang chủ</span>
 <span>/</span>
 <span id="bc-grade-name" style="color:#0f172a;"></span>
 </div>
+</div>
+</div>
 <div class="sub-tabs">
 <button type="button" class="tab-btn active" id="tab-lectures" onclick="switchSubTab('lectures')">📖 Bài giảng</button>
-<button type="button" class="tab-btn" id="tab-practice" onclick="switchSubTab('practice')">✍️ Đề ôn luyện</button>
-<button type="button" class="tab-btn hidden" id="tab-bank" onclick="switchSubTab('bank')">🗂️ Ngân hàng câu hỏi & Nạp Word</button>
+<button type="button" class="tab-btn" id="tab-practice" onclick="switchSubTab('practice')">✍️ Ôn luyện</button>
+<button type="button" class="tab-btn hidden" id="tab-bank" onclick="switchSubTab('bank')">🗂️ Ngân hàng</button>
 <button type="button" class="tab-btn hidden" id="tab-exams" onclick="switchSubTab('exams')">📝 Đề kiểm tra</button>
 </div>
 <div id="panel-lectures"></div>
@@ -201,17 +244,16 @@
 <div id="panel-exams" class="hidden"></div>
 </div>
 <div id="view-admin-panel" class="hidden">
-<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-<button type="button" class="btn btn-outline btn-sm" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button>
-<div class="collapse-toolbar">
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('view-admin-panel', '.adm-sec-body', true)">📂 Mở tất cả mục</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('view-admin-panel', '.adm-sec-body', false)">🔼 Thu gọn tất cả</button>
-</div>
-</div>
+<div class="nav-crumb-bar">
+<div class="nav-crumb-left">
+<button type="button" class="btn btn-ghost btn-sm" onclick="goBackPreviousFolder()">⬅ Quay lại</button>
 <div class="breadcrumb">
-<span class="link" onclick="showRootFolders()">🏠 Quay lại Trang chủ</span>
+<span class="link" onclick="showRootFolders()">🏠 Trang chủ</span>
 <span>/</span>
-<span style="color:#0f172a;">🛡️ Quản lý chuyên sâu trang web, Ngân hàng câu hỏi & Phân quyền Giáo viên</span>
+<span style="color:#0f172a;">🛡️ Quản trị hệ thống</span>
+</div>
+</div>
+<button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup('view-admin-panel', '.adm-sec-body', this)">📂 Mở tất cả</button>
 </div>
 <div class="card" style="padding:0; overflow:hidden;">
 <div class="chapter-head collapsible-head" style="padding:14px 18px;" onclick="toggleCollapsibleSection('adm-sec-perm-body', 'adm-sec-perm-chev')">
@@ -314,11 +356,15 @@
 </div>
 </div>
 <div id="view-matrix-builder" class="hidden">
-<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button>
+<div class="nav-crumb-bar">
+<div class="nav-crumb-left">
+<button type="button" class="btn btn-ghost btn-sm" onclick="goBackPreviousFolder()">⬅ Quay lại</button>
 <div class="breadcrumb">
-<span class="link" onclick="showRootFolders()">🏠 Quay lại Trang chủ</span>
+<span class="link" onclick="showRootFolders()">🏠 Trang chủ</span>
 <span>/</span>
-<span style="color:#0f172a;">⚙️ Soạn đề theo Ma trận</span>
+<span style="color:#0f172a;">⚙️ Soạn đề Ma trận</span>
+</div>
+</div>
 </div>
 <div class="card">
 <h3 style="margin-top:0; color:var(--primary);">SOẠN ĐỀ KIỂM TRA THEO MA TRẬN</h3>
@@ -365,11 +411,11 @@
 </div>
 <div id="mb-table-container" style="overflow-x:auto;"></div>
 <div class="sticky-builder-bar">
-<span style="font-size:0.84rem; font-weight:700; color:#1e3a8a;">⚡ Thao tác nhanh (luôn hiển thị):</span>
-<div style="display:flex; gap:8px; flex-wrap:wrap;">
-<button type="button" class="btn btn-success btn-sm" onclick="saveAndPublishMatrixExam()">💾 LƯU VÀO ĐỀ KIỂM TRA</button>
-<button type="button" class="btn btn-sm" onclick="generateAndRunMatrixExam()">▶ TẠO ĐỀ & THI THỬ</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="exportMatrixConfigCode()">📋 XUẤT MÃ</button>
+<span style="font-size:0.83rem; font-weight:700; color:#1e3a8a;">⚙️ Thao tác ma trận</span>
+<div style="display:flex; gap:7px; flex-wrap:wrap;">
+<button type="button" class="btn btn-success btn-sm" onclick="saveAndPublishMatrixExam()">💾 Lưu đề</button>
+<button type="button" class="btn btn-sm" onclick="generateAndRunMatrixExam()">▶ Thi thử</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="exportMatrixConfigCode()">📋 Xuất mã</button>
 </div>
 </div>
 <div id="mb-export-box" class="hidden" style="margin-top:14px;">
@@ -379,20 +425,30 @@
 </div>
 </div>
 <div id="view-ai-exam-generator" class="hidden">
-<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button>
+<div class="nav-crumb-bar">
+<div class="nav-crumb-left">
+<button type="button" class="btn btn-ghost btn-sm" onclick="goBackPreviousFolder()">⬅ Quay lại</button>
 <div class="breadcrumb">
-<span class="link" onclick="showRootFolders()">🏠 Quay lại Trang chủ</span>
+<span class="link" onclick="showRootFolders()">🏠 Trang chủ</span>
 <span>/</span>
-<span style="color:#0f172a;">🤖 Tự tạo đề bằng AI theo Bộ Quy Tắc 5 Trụ Cột – Hội đồng 10 Chuyên gia (2 Nhóm)</span>
+<span style="color:#0f172a;">🤖 Tạo đề AI</span>
+</div>
+</div>
 </div>
 <div class="card">
-<h3 style="margin-top:0; color:var(--primary);">🤖 TỰ TẠO ĐỀ BẰNG AI – HỘI ĐỒNG 10 CHUYÊN GIA (2 NHÓM)</h3>
-<p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
-Áp dụng trọn bộ <b>5 Trụ cột</b>: <b>Nhóm 1 (5 chuyên gia)</b> biên soạn tuần tự từng câu theo ma trận & phản biện nội bộ 2 vòng (đúng mức độ NB–TH–VD, phù hợp vùng miền, đồ họa kép bản thô đề ↔ tô màu lời giải) → <b>Nhóm 2 (5 chuyên gia)</b> thẩm định độc lập 6 tiêu chí & chống lặp dạng ≤ 30%, không trùng hình ảnh/bối cảnh thực tế (dự phòng <b>Nano Banana 3</b>).
-</p>
-<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
+<div class="panel-head-row">
 <div>
-<label>1. Chọn Khối:</label>
+<h3 class="panel-head-title">🤖 TẠO ĐỀ BẰNG AI (HỘI ĐỒNG 10 CHUYÊN GIA)</h3>
+<div class="panel-head-sub">Bám sát YCCĐ KNTT • Đúng mức độ NB–TH–VD • Chống lặp xuyên đề ≤ 30%</div>
+</div>
+<div class="ai-pill-strip" style="margin:0;">
+<span class="ai-pill-tag">👨‍🏫 Nhóm 1: Soạn & phản biện 2 vòng</span>
+<span class="ai-pill-tag green">🏛️ Nhóm 2: Thẩm định 7 chốt chặn</span>
+</div>
+</div>
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap:10px; margin-bottom:12px;">
+<div>
+<label>1. Khối:</label>
 <select id="ai-grade" onchange="renderAiMatrixBuilderTable()">
 <option value="10">Toán 10</option>
 <option value="11">Toán 11</option>
@@ -400,168 +456,166 @@
 </select>
 </div>
 <div>
-<label>2. Loại / Mục đề muốn tạo:</label>
+<label>2. Loại đề:</label>
 <select id="ai-exam-type" onchange="syncExamTypeDefaults('ai')">
-<option value="Đề ôn luyện theo bài">✍️ Đề ôn luyện theo bài (Mục Đề ôn luyện)</option>
-<option value="Đề kiểm tra thường xuyên">📌 Đề kiểm tra thường xuyên (Mục Đề kiểm tra)</option>
-<option value="Đề kiểm tra giữa kì">📘 Đề kiểm tra giữa kì (Mục Đề kiểm tra)</option>
-<option value="Đề kiểm tra cuối kì 1">📕 Đề kiểm tra cuối kì 1 (Mục Đề kiểm tra)</option>
-<option value="Đề kiểm tra cuối kì 2">📙 Đề kiểm tra cuối kì 2 (Mục Đề kiểm tra)</option>
-<option value="Đề ôn thi tốt nghiệp THPT">🎓 Đề ôn tốt nghiệp THPT (Khối 12)</option>
+<option value="Đề ôn luyện theo bài">✍️ Đề ôn luyện theo bài</option>
+<option value="Đề kiểm tra thường xuyên">📌 Kiểm tra thường xuyên</option>
+<option value="Đề kiểm tra giữa kì">📘 Kiểm tra giữa kì</option>
+<option value="Đề kiểm tra cuối kì 1">📕 Kiểm tra cuối kì 1</option>
+<option value="Đề kiểm tra cuối kì 2">📙 Kiểm tra cuối kì 2</option>
+<option value="Đề ôn thi tốt nghiệp THPT">🎓 Ôn tốt nghiệp THPT (12)</option>
 </select>
 </div>
 <div>
-<label>3. Thời gian làm bài (phút):</label>
+<label>3. Thời gian (phút):</label>
 <input type="number" id="ai-duration" value="15" min="5" max="120">
 </div>
 <div>
-<label>4. Chế độ thi:</label>
+<label>4. Chế độ:</label>
 <select id="ai-strict">
-<option value="false">Ôn luyện tự do</option>
+<option value="false">Thi thử tự do</option>
 <option value="true">Thi nghiêm túc</option>
 </select>
 </div>
 <div>
-<label>5. Trình độ HS theo vùng miền:</label>
+<label>5. Mức vùng miền:</label>
 <select id="ai-region-level">
-<option value="co_ban">Cơ bản (Đại trà / Vùng nông thôn – THPT An Phú)</option>
-<option value="chuan">Chuẩn (Phân hóa Tốt nghiệp THPT)</option>
-<option value="kha_gioi">Khá – Giỏi (Bồi dưỡng / Ôn điểm 9+)</option>
+<option value="co_ban">Cơ bản (THPT An Phú)</option>
+<option value="chuan">Chuẩn TN THPT</option>
+<option value="kha_gioi">Khá – Giỏi (9+)</option>
 </select>
 </div>
 </div>
-<div class="pw-setup-box" style="margin-bottom:14px;">
-<label for="ai-gemini-key" style="color:#92400e; margin-bottom:6px;">
-🔑 Gemini API Key (để AI tự sinh trọn bộ đề mới trực tiếp từ Ma trận / Bản đặc tả):
-</label>
+<div class="pw-setup-box" style="margin-bottom:12px; padding:10px 14px;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+<label for="ai-gemini-key" style="color:#92400e; margin:0; font-size:0.88rem;">🔑 Gemini API Key:</label>
+<span id="ai-gen-live-status" style="font-size:0.82rem; font-weight:600; color:#1e40af;"></span>
+</div>
 <div class="pw-input-row">
-<input type="password" id="ai-gemini-key" placeholder="Dán mã AIza... lấy miễn phí tại aistudio.google.com/apikey" autocapitalize="off" autocorrect="off" spellcheck="false">
+<input type="password" id="ai-gemini-key" placeholder="Dán mã AIza... (aistudio.google.com/apikey)" autocapitalize="off" autocorrect="off" spellcheck="false">
 <button type="button" class="pw-toggle-btn" id="btn-toggle-gemini-key" onclick="togglePasswordVisibility('ai-gemini-key', 'btn-toggle-gemini-key')">👁️ Hiện</button>
 <button type="button" class="pw-save-btn" id="btn-save-gemini-key" onclick="saveGeminiApiKey()">💾 Lưu Key</button>
 </div>
-<div id="ai-gen-live-status" style="font-size:0.86rem; font-weight:600; color:#1e40af; margin-top:6px;"></div>
 </div>
-<div class="word-upload-box" style="margin-top:0; margin-bottom:14px; background:#eff6ff; border-color:#93c5fd;">
-<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+<div id="ai-matrix-table-wrap" style="overflow-x:auto; margin-bottom:12px;"></div>
+<div class="compact-drawer">
+<div class="compact-drawer-head" onclick="toggleCollapsibleSection('ai-optional-settings-body', 'ai-optional-settings-chev')">
+<span style="display:inline-flex; align-items:center; gap:6px;"><span class="collapse-chevron" id="ai-optional-settings-chev">▸</span><span>⚙️ Tùy chọn nâng cao (File đặc tả • Ràng buộc phụ • Nano Banana 3)</span></span>
+<span class="q-badge">Mặc định đã tối ưu</span>
+</div>
+<div id="ai-optional-settings-body" class="compact-drawer-body hidden">
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px dashed #cbd5e1;">
 <div>
-<label style="margin:0; color:var(--primary-dark);">📎 Tải lên Ma trận / Bản đặc tả riêng (.docx hoặc .txt) – Không bắt buộc:</label>
-<div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">
-Nếu không tải file, AI sẽ tự động bám sát <b>Yêu cầu cần đạt Toán 10–11–12</b> tích hợp sẵn theo các ô ma trận thầy chọn bên dưới.
+<label style="margin:0; font-size:0.86rem; color:var(--primary-dark);">📎 Tải Ma trận / Bản đặc tả riêng (.docx, .txt) – Không bắt buộc:</label>
+<div id="ai-spec-status" style="font-size:0.82rem; font-weight:600; color:#059669; margin-top:2px;"></div>
 </div>
+<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+<input type="file" id="ai-spec-file" accept=".docx,.txt" onchange="handleAiSpecFileUpload(event)" style="max-width:240px; padding:5px 8px; font-size:0.84rem;">
+<button type="button" class="btn btn-ghost btn-sm" onclick="clearAiSpecFile()">✖ Xóa</button>
 </div>
-<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-<input type="file" id="ai-spec-file" accept=".docx,.txt" onchange="handleAiSpecFileUpload(event)" style="max-width:260px; padding:6px 10px; font-size:0.86rem;">
-<button type="button" class="btn btn-outline btn-sm" onclick="clearAiSpecFile()">✖ Xóa file</button>
-</div>
-</div>
-<div id="ai-spec-status" style="font-size:0.85rem; font-weight:600; color:#059669; margin-top:6px;"></div>
-</div>
-<div id="ai-matrix-table-wrap" style="overflow-x:auto; margin-bottom:14px;"></div>
-<div class="form-group" style="margin-bottom:14px;">
-<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-<label for="ai-extra-note" style="margin:0;">Ghi chú / Ràng buộc tối ưu khi soạn đề (chọn nhanh hoặc tự nhập thêm):</label>
-<button type="button" class="btn btn-outline btn-sm" onclick="clearCustomAiExtraNote()" style="padding:3px 9px; font-size:0.78rem;">✖ Xóa chữ tự nhập</button>
 </div>
 <div class="ai-note-presets" id="ai-note-presets">
 <label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Số nguyên hoặc phân số đẹp, tính toán gọn gàng" checked onchange="syncAiPresetChipStyle(this)"> ✔ Số đẹp, tính gọn</label>
-<label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Ưu tiên bài toán thực tế ngắn gọn, gắn với đời sống" checked onchange="syncAiPresetChipStyle(this)"> ✔ Bài toán thực tế ngắn gọn</label>
-<label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Hình vẽ đề bài là hình thô chỉ ký hiệu đúng giả thuyết đã cho, không chú thích thêm ẩn phụ (như chiều cao h, tâm O...)" checked onchange="syncAiPresetChipStyle(this)"> ✔ Hình vẽ thô chỉ ký hiệu giả thuyết</label>
-<label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Dùng Icon thực tế sinh động (flycam, bể nước, đèn chùm...) và vẽ đúng tỉ lệ 3D trong 2D kèm mũi tên trục Ox, Oy, Oz" checked onchange="syncAiPresetChipStyle(this)"> ✔ Icon thực tế & đúng tỉ lệ 3D→2D</label>
-<label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" id="ai-opt-nano-banana" value="Dự phòng Nano Banana 3 khi bài toán thực tế chưa có hình SVG phù hợp" onchange="syncAiPresetChipStyle(this)"> 🍌 Dự phòng Nano Banana 3 (chỉ khi thiếu SVG)</label>
-<label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Không dùng tham số phức tạp (m, a, b)" onchange="syncAiPresetChipStyle(this)"> Không dùng tham số phức tạp</label>
-<label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Bám sát cấu trúc đề minh họa TN THPT 2025–2026" onchange="syncAiPresetChipStyle(this)"> Bám sát đề minh họa TN THPT</label>
-<label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Lời giải chi tiết từng bước dễ hiểu cho học sinh tự ôn tập" checked onchange="syncAiPresetChipStyle(this)"> ✔ Lời giải chi tiết từng bước</label>
+<label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Ưu tiên bài toán thực tế ngắn gọn, gắn với đời sống" checked onchange="syncAiPresetChipStyle(this)"> ✔ Thực tế ngắn gọn</label>
+<label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Hình vẽ đề bài là hình thô chỉ ký hiệu đúng giả thuyết đã cho, không chú thích thêm ẩn phụ (như chiều cao h, tâm O...)" checked onchange="syncAiPresetChipStyle(this)"> ✔ Hình thô chuẩn giả thuyết</label>
+<label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Dùng Icon thực tế sinh động và vẽ đúng tỉ lệ 3D trong 2D kèm mũi tên trục Ox, Oy, Oz" checked onchange="syncAiPresetChipStyle(this)"> ✔ SVG trực quan 3D→2D</label>
+<label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" id="ai-opt-nano-banana" value="Dự phòng Nano Banana 3 khi bài toán thực tế chưa có hình SVG phù hợp" onchange="syncAiPresetChipStyle(this)"> 🍌 Nano Banana 3 (dự phòng)</label>
+<label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Không dùng tham số phức tạp (m, a, b)" onchange="syncAiPresetChipStyle(this)"> Không tham số phức tạp</label>
+<label class="ai-note-chip"><input type="checkbox" class="ai-preset-chk" value="Bám sát cấu trúc đề minh họa TN THPT 2025–2026" onchange="syncAiPresetChipStyle(this)"> Chuẩn TN THPT</label>
+<label class="ai-note-chip active"><input type="checkbox" class="ai-preset-chk" value="Lời giải chi tiết từng bước dễ hiểu cho học sinh tự ôn tập" checked onchange="syncAiPresetChipStyle(this)"> ✔ Lời giải chi tiết</label>
 </div>
-<input type="text" id="ai-extra-note" placeholder="Hoặc giáo viên tự viết thêm yêu cầu riêng (ví dụ: Tập trung bài toán kinh tế, không lặp dạng câu vận dụng...)">
+<div style="display:flex; gap:6px; align-items:center;">
+<input type="text" id="ai-extra-note" placeholder="Yêu cầu riêng thêm (không bắt buộc)..." style="font-size:0.88rem; padding:7px 10px;">
+<button type="button" class="btn btn-ghost btn-sm" onclick="clearCustomAiExtraNote()" title="Xóa ghi chú">✖</button>
+</div>
+</div>
 </div>
 <div class="sticky-builder-bar">
 <div style="display:inline-flex; align-items:center; gap:6px; background:#eff6ff; border:1.5px solid #93c5fd; padding:4px 9px; border-radius:8px;">
-<label for="ai-batch-exam-count" style="margin:0; font-size:0.84rem; color:#1e3a8a; white-space:nowrap;">📑 Số đề:</label>
-<input type="number" id="ai-batch-exam-count" value="1" min="1" max="20" style="width:56px; padding:3px 5px; text-align:center; font-weight:800; color:#1e3a8a;">
+<label for="ai-batch-exam-count" style="margin:0; font-size:0.83rem; color:#1e3a8a; white-space:nowrap;">📑 Số đề:</label>
+<input type="number" id="ai-batch-exam-count" value="1" min="1" max="20" style="width:52px; padding:3px 5px; text-align:center; font-weight:800; color:#1e3a8a;">
 </div>
 <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
-<button type="button" class="btn btn-success btn-sm" id="btn-run-ai-exam" onclick="runAiGeneratedExamNow()">✨ AI TẠO ĐỀ & THI NGAY</button>
-<button type="button" class="btn btn-sm" onclick="saveAiExamToList()">💾 LƯU VÀO MỤC ĐÃ CHỌN</button>
-<button type="button" class="btn btn-outline btn-sm" id="btn-save-ai-named" onclick="saveGeneratedAiExamWithTitlePrompt()">🏷️ Lưu & Đặt tên</button>
-<button type="button" class="btn btn-outline btn-sm" id="btn-push-ai-to-bank" onclick="pushAiQuestionsToQuestionBankUI()">📥 Đưa vào Ngân hàng</button>
+<button type="button" class="btn btn-success btn-sm" id="btn-run-ai-exam" onclick="runAiGeneratedExamNow()">✨ Tạo đề AI</button>
+<button type="button" class="btn btn-sm" id="btn-save-ai-unified" onclick="saveAiExamsUnified()">💾 Lưu đề & Ngân hàng</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="copyAiMasterPromptFromMatrix()">📋 Chép lệnh AI</button>
 </div>
 </div>
-<div id="ai-post-gen-save-bar" class="hidden" style="margin-top:12px; padding:12px 14px; border-radius:10px; background:#f0fdf4; border:1.5px solid #6ee7b7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-<div>
-<div style="font-weight:700; color:#065f46; font-size:0.92rem;" id="ai-post-gen-summary">✅ AI đã sinh xong đề! Thầy có thể lưu lại ngay:</div>
-<div style="font-size:0.82rem; color:#047857;" id="ai-post-gen-suggested">Tên gợi ý của AI sẽ tự động đề xuất khi bấm lưu.</div>
-</div>
-<button type="button" class="btn btn-success" id="btn-post-gen-save-exam" onclick="saveGeneratedAiExamWithTitlePrompt()">💾 LƯU ĐỀ (ĐẶT TÊN / GỢI Ý AI)</button>
-</div>
+<div id="ai-post-gen-save-bar" class="hidden" style="display:none !important;"><span id="ai-post-gen-summary"></span><span id="ai-post-gen-suggested"></span></div>
 <div id="ai-progress-panel" class="ai-progress-panel hidden">
 <div class="ai-progress-header">
-<span class="ai-progress-stage" id="ai-progress-stage">⏳ Đang khởi tạo tiến trình tạo đề AI...</span>
+<span class="ai-progress-stage" id="ai-progress-stage">⏳ Đang khởi tạo...</span>
 <div style="display:flex; align-items:center; gap:8px;">
-<span id="ai-progress-elapsed" style="font-size:0.84rem; color:var(--muted); font-weight:600;">0s</span>
+<span id="ai-progress-elapsed" style="font-size:0.83rem; color:var(--muted); font-weight:600;">0s</span>
 <span class="ai-progress-pct" id="ai-progress-pct">0%</span>
 </div>
 </div>
 <div class="ai-progress-track">
 <div class="ai-progress-fill" id="ai-progress-fill"></div>
 </div>
-<div id="ai-progress-subnote" style="font-size:0.82rem; color:#475569; margin-top:6px;">Giáo viên có thể theo dõi % hoàn thành trực tiếp để chủ động công việc.</div>
+<div id="ai-progress-subnote" style="font-size:0.81rem; color:#475569; margin-top:5px;">Đang thực thi kiểm định 7 chốt chặn.</div>
 </div>
-<div class="word-upload-box" style="margin-top:18px; padding:0; border-color:#6ee7b7; background:#f0fdf4; overflow:hidden;">
-<div class="chapter-head collapsible-head" style="background:#dcfce7; border-bottom-color:#6ee7b7; padding:12px 16px;" onclick="toggleCollapsibleSection('ai-clone-tool-body', 'ai-clone-tool-chev')">
-<span style="display:inline-flex; align-items:center; gap:8px; color:#065f46; font-weight:800;">
-<span class="collapse-chevron" id="ai-clone-tool-chev" style="color:#065f46;">▸</span>
-<span>📑 CÔNG CỤ NHÂN BẢN NHIỀU ĐỀ THI TƯƠNG TỰ BẰNG AI (CHỐNG COPY)</span>
-</span>
-<span class="q-badge" style="background:#fff; color:#065f46; border:1px solid #6ee7b7;">Bấm để mở / thu gọn</span>
+<div class="compact-drawer" style="margin-top:14px; border-color:#86efac;">
+<div class="compact-drawer-head" style="background:#ecfdf5; color:#065f46;" onclick="toggleCollapsibleSection('ai-clone-tool-body', 'ai-clone-tool-chev')">
+<span style="display:inline-flex; align-items:center; gap:6px;"><span class="collapse-chevron" id="ai-clone-tool-chev" style="color:#065f46;">▸</span><span>🧬 Nhân bản nhiều mã đề tương tự (Chống copy)</span></span>
+<span class="q-badge" style="background:#fff; color:#065f46; border:1px solid #86efac;">0% trùng hình & bối cảnh</span>
 </div>
-<div id="ai-clone-tool-body" class="hidden" style="padding:14px 16px;">
-<p style="font-size:0.88rem; color:#047857; margin:0 0 12px;">Hội đồng 10 chuyên gia (Nhóm 1 biên soạn tuần tự 2 vòng → Nhóm 2 thẩm định độc lập) nhân bản nhiều đề từ đề gốc: <b>0% trùng câu hỏi, 0% trùng hình ảnh (đồ thị/BBT/hình học), 0% trùng bối cảnh thực tế</b>, đồ họa kép bản thô ↔ lời giải tô màu sắc nét từ kho SVG của web.</p>
-<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; align-items:end;">
+<div id="ai-clone-tool-body" class="compact-drawer-body hidden">
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap:10px; align-items:end;">
 <div>
-<label>1. Chọn Đề gốc từ Ma trận:</label>
+<label style="font-size:0.85rem;">1. Đề gốc:</label>
 <select id="ai-clone-source-exam"></select>
 </div>
 <div>
-<label>2. Chế độ nhân bản & Chống lặp:</label>
+<label style="font-size:0.85rem;">2. Chế độ chống lặp:</label>
 <select id="ai-clone-mode">
-<option value="fresh_30">Đề mới chống lặp dạng ≤ 30% (đổi dạng, đổi hình & bối cảnh thực tế)</option>
-<option value="isomorphic">Mã đề đẳng cấu cùng kỳ thi (khớp ma trận, 100% khác số liệu/hình/bối cảnh)</option>
+<option value="fresh_30">Đổi dạng ≤ 30% (đổi hình & bối cảnh)</option>
+<option value="isomorphic">Mã đề đẳng cấu (khác số liệu & hình)</option>
 </select>
 </div>
 <div>
-<label>3. Số lượng đề nhân bản (mã đề):</label>
+<label style="font-size:0.85rem;">3. Số mã đề:</label>
 <input type="number" id="ai-clone-count" value="4" min="1" max="30">
 </div>
 <div>
-<button type="button" class="btn btn-success btn-full" id="btn-run-ai-clone" onclick="cloneSimilarExamsWithTwoRoundCritic()">🧬 NHÂN BẢN ĐỀ TƯƠNG TỰ (HỘI ĐỒNG 10 CHUYÊN GIA)</button>
+<button type="button" class="btn btn-success btn-full btn-sm" id="btn-run-ai-clone" onclick="cloneSimilarExamsWithTwoRoundCritic()">🧬 Nhân bản ngay</button>
 </div>
 </div>
-<div id="ai-clone-progress-panel" class="ai-progress-panel hidden" style="margin-top:12px;">
+<div id="ai-clone-progress-panel" class="ai-progress-panel hidden" style="margin-top:10px;">
 <div class="ai-progress-header">
-<span class="ai-progress-stage" id="ai-clone-progress-stage">⏳ Đang khởi tạo nhân bản đẳng cấu bằng AI...</span>
+<span class="ai-progress-stage" id="ai-clone-progress-stage">⏳ Đang nhân bản...</span>
 <span class="ai-progress-pct" id="ai-clone-progress-pct">0%</span>
 </div>
 <div class="ai-progress-track">
 <div class="ai-progress-fill" id="ai-clone-progress-fill"></div>
 </div>
-<div id="ai-clone-progress-subnote" style="font-size:0.82rem; color:#475569; margin-top:6px;">Giữ đúng 100% số câu & phân bổ nội dung từng phần của đề gốc, thay đổi câu hỏi & số liệu đẹp chống copy.</div>
+<div id="ai-clone-progress-subnote" style="font-size:0.8rem; color:#475569; margin-top:4px;">Giữ chuẩn cấu trúc đề gốc, 100% khác số liệu & hình ảnh.</div>
 </div>
-<div id="ai-clone-result-box" class="hidden" style="margin-top:12px;"></div>
+<div id="ai-clone-result-box" class="hidden" style="margin-top:10px;"></div>
 </div>
 </div>
-<div id="ai-exam-preview-box" class="hidden" style="margin-top:14px;">
-<label>Câu lệnh AI chuẩn hóa (đã ghép Quy tắc ràng buộc + Ma trận + YCCĐ / Bản đặc tả):</label>
-                    <textarea id="ai-exam-preview-text" rows="10"></textarea>
+<div id="ai-exam-preview-box" class="hidden" style="margin-top:12px;">
+<div class="compact-drawer">
+<div class="compact-drawer-head" onclick="toggleCollapsibleSection('ai-prompt-raw-wrap', 'ai-prompt-raw-chev')">
+<span style="display:inline-flex; align-items:center; gap:6px;"><span class="collapse-chevron" id="ai-prompt-raw-chev">▸</span><span>📋 Câu lệnh AI chuẩn hóa (nhấn để xem/chép)</span></span>
+</div>
+<div id="ai-prompt-raw-wrap" class="compact-drawer-body hidden">
+<textarea id="ai-exam-preview-text" rows="8"></textarea>
+</div>
+</div>
 </div>
 </div>
 </div>
 <div id="view-stats-dashboard" class="hidden">
-<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:10px;" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button>
+<div class="nav-crumb-bar">
+<div class="nav-crumb-left">
+<button type="button" class="btn btn-ghost btn-sm" onclick="goBackPreviousFolder()">⬅ Quay lại</button>
 <div class="breadcrumb">
-<span class="link" onclick="showRootFolders()">🏠 Quay lại Trang chủ</span>
+<span class="link" onclick="showRootFolders()">🏠 Trang chủ</span>
 <span>/</span>
-<span style="color:#0f172a;">📊 Thống kê & Xuất Excel</span>
+<span style="color:#0f172a;">📊 Thống kê</span>
+</div>
+</div>
 </div>
 <div class="card" style="padding:16px 20px; margin-bottom:16px;">
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -906,7 +960,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 <h3 style="color: var(--primary);">Chi tiết bài làm & Lời giải tham khảo:</h3>
 <div id="review-container"></div>
-<div style="display:flex; gap:10px; flex-wrap:wrap;"><button type="button" class="btn btn-outline" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button><button type="button" class="btn btn-full" style="flex:1;" onclick="backToPortalAfterExam()">⬅ QUAY VỀ THƯ MỤC</button></div>
+<div style="display:flex; justify-content:center;"><button type="button" class="btn btn-full" onclick="backToPortalAfterExam()">⬅ Quay về thư mục</button></div>
 </div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
@@ -4744,7 +4798,7 @@ s = s.replace(/(\d+)\s*\{\s*,?\s*\}\s*(\d+)/g, "$1,$2");
 s = s.replace(/\{\}/g, "");
 s = s.replace(/\{([^{}]+)\}/g, "$1");
 s = s.replace(/\^\s*°/g, "°");
-s = s.replace(/(?<=<\/span>)\s*[·•●∙]\s*(?=<span)/g, '<span class="mt-dot">·</span>');
+s = s.replace(/(<\/span>)\s*[·•●∙]\s*(?=<span)/g, '$1<span class="mt-dot">·</span>');
 s = s.replace(/([ℝℕℤℚ]\s*\\\s*)(?!\uE001|\{)((?:(?:<span class="mt-(?:num|var|sym|frac|sqrt|eq)">[\s\S]*?<\/span>|[+-]?\d+(?:[.,]\d+)?|[a-zA-Z])(?:\s*[;,]\s*)?)+)/g, function(full, prefix, body) {
 const trimmed = body.trim().replace(/[.,;]+$/, "");
 const trailing = body.slice(body.lastIndexOf(trimmed) + trimmed.length);
@@ -4765,28 +4819,36 @@ if (!rawStr || typeof rawStr !== "string") return rawStr;
 const stripped = replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawStr, () => ""), () => "").replace(/\[(?:DIAGRAM|WEB_MODEL):\{[^\]]*$/g, "").trim();
 return convertLatexToMathTypeFormat(stripped, true);
 }
+function otapEscapeHtmlAttr(str) {
+return String(str ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 function applyMathTypeConversionToQuestion(qObj, forceReconvert) {
-if (!qObj) return qObj;
-if (qObj._mtNormalized && !forceReconvert) return qObj;
+if (!qObj || typeof qObj !== "object") return qObj;
+const hasLeakedTag = (typeof qObj.q === "string" && /\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.q)) || (typeof qObj.solution === "string" && /\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.solution));
+if (qObj._mtNormalized && !forceReconvert && !hasLeakedTag) return qObj;
 if (!qObj._rawSource && ((typeof qObj.q === "string" && (qObj.q.includes("[DIAGRAM:") || qObj.q.includes("[WEB_MODEL:") || qObj.q.includes("$"))) || (typeof qObj.solution === "string" && (qObj.solution.includes("[DIAGRAM:") || qObj.solution.includes("[WEB_MODEL:") || qObj.solution.includes("$"))))) {
 qObj._rawSource = {
 q: qObj.q,
 options: Array.isArray(qObj.options) ? [...qObj.options] : undefined,
-statements: Array.isArray(qObj.statements) ? qObj.statements.map(st => ({ ...st })) : undefined,
+statements: Array.isArray(qObj.statements) ? qObj.statements.map(st => ({ ...(st || {}) })) : undefined,
 answer: qObj.answer,
 solution: qObj.solution
 };
 }
-qObj.q = convertLatexToMathTypeFormat(qObj.q, false, qObj);
+qObj.q = convertLatexToMathTypeFormat(String(qObj.q || ""), false, qObj);
 if (Array.isArray(qObj.options)) {
-qObj.options = qObj.options.map(opt => convertTextOnlyMathType(cleanOptionDuplicatePrefix(opt)));
+qObj.options = qObj.options.map(opt => convertTextOnlyMathType(cleanOptionDuplicatePrefix(String(opt ?? ""))));
 }
 if (Array.isArray(qObj.statements)) {
-qObj.statements = qObj.statements.map(st => ({
-...st,
-text: convertTextOnlyMathType(st.text.replace(/^\s*[a-d][\.\)]\s*/i, "")),
-explain: st.explain ? convertTextOnlyMathType(String(st.explain).replace(/^(?:giải\s*ý\s*:\s*)+/i, "")) : ""
-}));
+qObj.statements = qObj.statements.map(st => {
+const safeSt = (st && typeof st === "object") ? st : { text: String(st ?? ""), correct: false };
+return {
+...safeSt,
+text: convertTextOnlyMathType(String(safeSt.text || "").replace(/^\s*[a-d][\.\)]\s*/i, "")),
+correct: Boolean(safeSt.correct),
+explain: safeSt.explain ? convertTextOnlyMathType(String(safeSt.explain).replace(/^(?:giải\s*ý\s*:\s*)+/i, "")) : ""
+};
+});
 }
 if (typeof qObj.answer === "string") {
 qObj.answer = qObj.type === "short"
@@ -4809,7 +4871,9 @@ return qObj;
 }
 function normalizeAllQuestionsToMathType() {
 if (Array.isArray(window.ALL_QUESTIONS)) {
-window.ALL_QUESTIONS.forEach(q => applyMathTypeConversionToQuestion(q, false));
+window.ALL_QUESTIONS.forEach(q => {
+try { applyMathTypeConversionToQuestion(q, false); } catch (_mtErr) {}
+});
 }
 }
 const AI_STRICT_PROMPT_RULES = `Bạn là Hội đồng Chuyên gia Toán học GDPT 2018 – KNTT (đồng thời đảm nhiệm: Phân tích YCCĐ & Ma trận, Biên soạn câu hỏi chuẩn mực, Giải độc lập kiểm chứng đáp án, Kiểm định bài toán thực tế 5 tầng, và Thẩm định đồ họa SVG gọn-nhẹ).
@@ -5129,6 +5193,93 @@ function otapEnsureDualModeSolutionVisual(qObj) {
 }
 
 // Tầng 1 của Nhóm 2 (5 chuyên gia thẩm định xuất bản): Chấm định lượng 6 tiêu chí (0 tốn API)
+
+// =========================================================================
+// HỆ THỐNG RÀNG BUỘC AI CHẶT CHẼ 7 CHỐT CHẶN (KHÓA PHẠM VI + KHÓA SLOT + KIỂM ĐỊNH ĐÁP ÁN)
+// =========================================================================
+function otapGetAllowedChaptersSet(aiObj) {
+    const set = new Set();
+    if (aiObj && aiObj.chapterId) set.add(String(aiObj.chapterId).toUpperCase());
+    ((aiObj && aiObj.matrix) || []).forEach(r => {
+        const ch = r.chapterId || (r.lessonId ? String(r.lessonId).split("_").slice(0, 2).join("_") : "");
+        if (ch) set.add(String(ch).toUpperCase());
+    });
+    return set;
+}
+
+function otapDetectOutOfScopeReason(qObj, targetChId, allowedChSet, grade) {
+    if (!qObj) return "";
+    const g = String(grade || qObj.grade || "12");
+    const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "").replace(/<[^>]+>/g, " ");
+    const rawSol = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "").replace(/<[^>]+>/g, " ");
+    const txt = rawQ + " " + rawSol;
+    const ch = String(targetChId || qObj.chapterId || (qObj.lessonId ? String(qObj.lessonId).split("_").slice(0, 2).join("_") : "") || "").toUpperCase();
+    if (g === "12") {
+        if (/hàm trùng phương|ax\^4\s*\+\s*bx\^2|x\^4\s*[+-]\s*\d*x\^2/i.test(txt)) return "Ngoài chương trình KNTT 12 (hàm trùng phương)";
+        if (/số phức|phần ảo|môđun của số phức|z\s*=\s*\d+\s*[+-]\s*\d*i/i.test(txt)) return "Ngoài chương trình KNTT 12 (số phức)";
+    }
+    if (!ch) return "";
+    if (ch === "T12_C1" && /(mẫu số liệu ghép nhóm|khoảng tứ phân vị|tích phân|nguyên hàm|xác suất có điều kiện|bayes|mặt cầu\s*\(S\)|hệ trục tọa độ\s*Oxyz)/i.test(rawQ)) {
+        return "Lạc chương: ô thuộc T12_C1 (Hàm số) nhưng nội dung thuộc chương khác";
+    }
+    if (ch === "T12_C2" && /(tiệm cận|bảng biến thiên|mẫu số liệu ghép nhóm|tích phân|nguyên hàm|xác suất có điều kiện)/i.test(rawQ) && !/Oxyz|vectơ|tọa độ/i.test(rawQ)) {
+        return "Lạc chương: ô thuộc T12_C2 (Vectơ & Oxyz) nhưng nội dung thuộc chương khác";
+    }
+    if (ch === "T12_C3" && !/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ|trung vị|trung bình)/i.test(txt)) {
+        return "Lạc chương: ô thuộc T12_C3 (Thống kê ghép nhóm) nhưng thiếu ngữ cảnh thống kê";
+    }
+    if (ch === "T12_C4" && !/(nguyên hàm|tích phân|diện tích hình phẳng|thể tích.*tròn xoay|\int|F\(x\)|vận tốc.*quãng đường)/i.test(txt)) {
+        return "Lạc chương: ô thuộc T12_C4 (Nguyên hàm – Tích phân)";
+    }
+    if (ch === "T12_C5" && !/(Oxyz|mặt phẳng|đường thẳng|mặt cầu|vectơ pháp tuyến|vectơ chỉ phương|tâm.*bán kính)/i.test(txt)) {
+        return "Lạc chương: ô thuộc T12_C5 (Phương pháp tọa độ Oxyz)";
+    }
+    if (ch === "T12_C6" && !/(xác suất|biến cố|Bayes|toàn phần|có điều kiện|P\(A)/i.test(txt)) {
+        return "Lạc chương: ô thuộc T12_C6 (Xác suất có điều kiện)";
+    }
+    if (allowedChSet && allowedChSet.size > 0 && qObj.chapterId) {
+        const qCh = String(qObj.chapterId).toUpperCase();
+        if (qCh && !allowedChSet.has(qCh)) {
+            return `Vượt phạm vi ma trận (${qCh} không nằm trong các chương đã chọn)`;
+        }
+    }
+    return "";
+}
+
+function otapBuildSlotContractDirectives(aiObj, registry, examIdx) {
+    const quotas = typeof extractMatrixLevelQuotas === "function" ? extractMatrixLevelQuotas(aiObj) : { slots: [] };
+    const slots = Array.isArray(quotas.slots) ? quotas.slots : [];
+    const usedSubtopics = new Set([...(registry?.subtopicSet || [])]);
+    const usedScenes = new Set([...(registry?.recentScenes || [])]);
+    const examShift = Math.max(0, Number(examIdx) || 0);
+    return slots.map((sl, idx) => {
+        const ch = String(sl.chapterId || (sl.lessonId ? String(sl.lessonId).split("_").slice(0, 2).join("_") : "") || aiObj.chapterId || "").toUpperCase();
+        const chTags = CURRICULUM_SUBTOPIC_TAXONOMY[ch] || [`${sl.lessonId || ch || "TOPIC"}_V1`, `${sl.lessonId || ch || "TOPIC"}_V2`];
+        const freshTags = chTags.filter(t => !usedSubtopics.has(t));
+        const tagPool = freshTags.length > 0 ? freshTags : chTags;
+        const chosenTag = tagPool[(idx + examShift * 2) % tagPool.length];
+        usedSubtopics.add(chosenTag);
+        let assignedScene = "";
+        if (sl.type === "short" || sl.level === "VD") {
+            const chScenes = CHAPTER_REALWORLD_SCENE_POOL[ch] || OTAP_ALL_REALWORLD_SCENES;
+            const freshSc = chScenes.filter(sc => !usedScenes.has(sc));
+            const scPool = freshSc.length > 0 ? freshSc : OTAP_ALL_REALWORLD_SCENES.filter(sc => !usedScenes.has(sc));
+            assignedScene = (scPool.length > 0 ? scPool : chScenes)[(idx + examShift) % (scPool.length > 0 ? scPool.length : chScenes.length)];
+            if (assignedScene) usedScenes.add(assignedScene);
+        }
+        return {
+            slot_index: idx,
+            chapterId: ch,
+            lessonId: sl.lessonId || "",
+            lessonTitle: sl.lessonTitle || "",
+            type: sl.type,
+            level: sl.type === "tf" ? "" : (sl.level || "NB"),
+            subtopic_tag: chosenTag,
+            realworld_scene: assignedScene
+        };
+    });
+}
+
 function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
     const opts = options || {};
     const maxOverlapPct = opts.maxOverlapPct !== undefined ? opts.maxOverlapPct : 30;
@@ -5156,10 +5307,38 @@ function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
         const wholeStr = JSON.stringify(q || {});
         const sig = otapExtractQuestionSignature(q);
 
-        // Tiêu chí 1: Danh sách cấm ngoài chương trình GDPT 2018 - KNTT
-        if (grade === "12" && (/hàm trùng phương|ax\^4\s*\+\s*bx\^2|x\^4\s*[+-]\s*\d*x\^2/i.test(wholeStr) || /số phức|phần ảo|môđun của số phức/i.test(wholeStr))) {
+        // Tiêu chí 1: Danh sách cấm & Khóa cứng phạm vi Chương/Bài GDPT 2018 - KNTT
+        const allowedChSet = otapGetAllowedChaptersSet(aiObj);
+        const scopeErr = otapDetectOutOfScopeReason(q, q.chapterId, allowedChSet, grade);
+        if (scopeErr) {
             blacklistErrors++;
-            addReject(idx, "Ngoài chương trình KNTT Toán 12 (hàm trùng phương hoặc số phức)");
+            addReject(idx, scopeErr);
+        }
+        // Tiêu chí 1b: Toàn vẹn cấu trúc đáp án & quy tắc phiếu tô
+        if (q.type === "mcq") {
+            const opts = Array.isArray(q.options) ? q.options.map(o => String(o || "").replace(/<[^>]+>/g, "").trim()).filter(Boolean) : [];
+            const distinctOpts = new Set(opts.map(o => o.toLowerCase().replace(/\s+/g, "")));
+            if (opts.length !== 4 || distinctOpts.size < 4 || typeof q.answer !== "number" || q.answer < 0 || q.answer > 3) {
+                addReject(idx, "Câu MCQ thiếu đủ 4 phương án phân biệt hoặc chỉ số đáp án không hợp lệ");
+            }
+        } else if (q.type === "tf") {
+            const sts = Array.isArray(q.statements) ? q.statements : [];
+            if (sts.length !== 4 || sts.some(s => !s || typeof s.correct !== "boolean" || !String(s.text || "").replace(/<[^>]+>/g, "").trim())) {
+                addReject(idx, "Câu Đúng/Sai thiếu đủ 4 mệnh đề hợp lệ a, b, c, d");
+            }
+        } else if (q.type === "short") {
+            const cleanAns0 = String(q.answer ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, "").trim();
+            if (!cleanAns0 || !/^-?\d+(?:[.,]\d+)?$/.test(cleanAns0)) {
+                addReject(idx, "Câu Trả lời ngắn phải có đáp số là 1 giá trị số duy nhất");
+            } else if (cleanAns0.length > 4) {
+                addReject(idx, `Đáp số Trả lời ngắn '${cleanAns0}' vượt quá 4 ký tự chuẩn phiếu tô`);
+            }
+            if (/[.,]/.test(cleanAns0) && !/làm tròn|hàng phần|chữ số thập phân/i.test(plainQ) && cleanAns0.split(/[.,]/)[1]?.length >= 2) {
+                addReject(idx, "Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn");
+            }
+        }
+        if (/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(String(q.q || "") + String(q.solution || ""))) {
+            addReject(idx, "Còn sót thẻ hình [DIAGRAM]/[WEB_MODEL] chưa được render");
         }
         // Tiêu chí 2: Kiểm tra chặt mức độ nhận thức NB - TH - VD & chuẩn từng dạng câu hỏi
         const qLvl = String(q.level || "").toUpperCase().trim();
@@ -5609,10 +5788,7 @@ const chapters = CURRICULUM_TREE[grade]?.chapters || [];
 let html = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                 <span style="font-size:0.86rem; color:#334155; font-weight:600;">💡 Bấm vào từng <b>Chương</b> bên dưới để xổ các bài học cần nhập số câu:</span>
-                <div class="collapse-toolbar">
-                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMatrixChapters('ai', true)">📂 Mở tất cả chương</button>
-                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMatrixChapters('ai', false)">🔼 Thu gọn tất cả</button>
-                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup(null, null, this, 'ai')">📂 Mở tất cả</button>
             </div>
             <table class="matrix-table">
                 <thead>
@@ -5666,7 +5842,7 @@ html += `
                 </tbody>
                 <tfoot>
                     <tr style="background:#eff6ff;font-weight:800;color:#1e3a8a;">
-                        <td class="left">TỔNG SỐ CÂU THEO TỪNG CỘT</td>
+                        <td class="left">TỔNG SỐ CÂU THEO TỪNG CỘT <span class="q-badge" id="ai-tot-grand" style="margin-left:6px;">0</span></td>
                         <td id="ai-tot-mcq-nb">0</td>
                         <td id="ai-tot-mcq-th">0</td>
                         <td id="ai-tot-mcq-vd">0</td>
@@ -5742,7 +5918,8 @@ const customText = (document.getElementById('ai-extra-note')?.value || "").trim(
 if (customText) presetVals.push(customText);
 return presetVals.join("; ");
 }
-function buildFullAiPromptFromMatrix(aiObj) {
+function buildFullAiPromptFromMatrix(aiObj, opts) {
+const pOpts = opts || {};
 const extraNote = collectCombinedTeacherNotes();
 const usedChapters = new Set();
 let sumMcq = 0, sumTf = 0, sumShort = 0;
@@ -5819,8 +5996,15 @@ return `- ${chId}: ${CURRICULUM_YCCD[chId] || "Bám sát SGK Toán GDPT 2018 –
 }).join("\n");
 yccdSection = `--- YÊU CẦU CẦN ĐẠT (GDPT 2018 – KNTT) ÁP DỤNG ---\n${yccdLines}`;
 }
-const regPreview = otapBuildPublishedRegistry(aiObj.grade, []);
+const regPreview = pOpts.registry || otapBuildPublishedRegistry(aiObj.grade, []);
 const councilBlock = otapBuildCouncilPromptDirective(aiObj, regPreview, { maxOverlapPct: 30 });
+const slotContracts = Array.isArray(pOpts.slotDirectives) && pOpts.slotDirectives.length > 0
+? pOpts.slotDirectives
+: otapBuildSlotContractDirectives(aiObj, regPreview, pOpts.examIndex || 0);
+const slotLockTable = slotContracts.length > 0
+? `\n--- HỢP ĐỒNG KHÓA CỨNG TỪNG CÂU (BẮT BUỘC TRẢ ĐÚNG slot_index, chapterId, lessonId, type, level, subtopic_tag) ---\n` +
+slotContracts.map(s => `  • slot_index=${s.slot_index} | ${s.chapterId}/${s.lessonId} | type="${s.type}" | level="${s.level}" | subtopic_tag="${s.subtopic_tag}"${s.realworld_scene ? ` | realworld_scene="${s.realworld_scene}"` : ""}`).join("\n")
+: "";
 return `${AI_STRICT_PROMPT_RULES}
 ${councilBlock}
 --- THÔNG TIN ĐỀ KIỂM TRA ---
@@ -5829,6 +6013,7 @@ ${extraNote ? `- Ghi chú riêng của giáo viên: ${extraNote}` : ""}
 --- MA TRẬN SỐ CÂU CẦN SINH ---
 ${matrixLines}
 ${quotaLockBlock}
+${slotLockTable}
 ${modelLockSection}
 ${yccdSection}`;
 }
@@ -6098,225 +6283,242 @@ Cấu trúc phần tử:
         }
         return { targetMcq, targetTf, targetShort, targetEssay };
     }
-    function buildKnttCompliantBackupQuestion(qType, grade, chapterId, lessonId, indexNum, requiredLevel) {
+    function buildKnttCompliantBackupQuestion(qType, grade, chapterId, lessonId, indexNum, requiredLevel, avoidContext) {
         const reqLvl = String(requiredLevel || "").toUpperCase();
-        const g = grade || "12";
-        const ch = chapterId || "T12_C1";
-        const ls = lessonId || "T12_C1_B1";
-        const id = `AI_FILL_${g}_${qType}_${Date.now()}_${indexNum}`;
+        const g = String(grade || "12");
+        const ch = String(chapterId || (lessonId ? String(lessonId).split("_").slice(0, 2).join("_") : "") || `T${g}_C1`).toUpperCase();
+        const ls = lessonId || `${ch}_B1`;
+        const seed = Math.max(1, parseInt(indexNum, 10) || 1) + Math.floor(Math.random() * 5);
+        const id = `AI_FILL_${g}_${qType}_${Date.now()}_${seed}_${Math.floor(Math.random() * 900 + 100)}`;
+        const p = (seed % 5) + 1;
+        const qn = ((seed + 2) % 4) + 1;
+
+        // Sinh động theo Khối 10 & Khối 11 để không bao giờ lạc khối 12
+        if (g === "10") {
+            const x1 = p, y1 = qn, x2 = p + 3, y2 = qn + 4;
+            if (qType === "tf") {
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "tf", level: "", points: 1.0,
+                    q: `Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(${x1}; ${y1})$ và $B(${x2}; ${y2})$. Xét tính đúng sai của các khẳng định sau:`,
+                    statements: [
+                        { text: `Tọa độ vectơ $\overrightarrow{AB}$ là $(3; 4)$.`, correct: true },
+                        { text: `Độ dài đoạn thẳng $AB$ bằng $5$.`, correct: true },
+                        { text: `Hoành độ trung điểm $M$ của $AB$ bằng $${x1 + 2}$.`, correct: false },
+                        { text: `Vectơ $\overrightarrow{n} = (4; -3)$ vuông góc với $\overrightarrow{AB}$.`, correct: true }
+                    ],
+                    solution: `a) $\overrightarrow{AB} = (${x2}-${x1}; ${y2}-${y1}) = (3; 4)$ (Đúng).\nb) $AB = \sqrt{3^2 + 4^2} = 5$ (Đúng).\nc) $x_M = \frac{${x1}+${x2}}{2} = ${(x1+x2)/2} \ne ${x1+2}$ (Sai).\nd) $\overrightarrow{n}\cdot\overrightarrow{AB} = 4\cdot 3 - 3\cdot 4 = 0$ (Đúng).`
+                });
+            }
+            if (qType === "short") {
+                const ans = 3 * p + 4 * qn;
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: reqLvl || "TH", points: 0.5,
+                    q: `Trong mặt phẳng $Oxy$, cho hai vectơ $\overrightarrow{u} = (${p}; ${qn})$ và $\overrightarrow{v} = (3; 4)$. Tính tích vô hướng $\overrightarrow{u}\cdot\overrightarrow{v}$.`,
+                    answer: String(ans),
+                    solution: `$\overrightarrow{u}\cdot\overrightarrow{v} = ${p}\cdot 3 + ${qn}\cdot 4 = ${ans}$.`
+                });
+            }
+            const mVal = p + 1, bVal = 2 * qn;
+            return applyMathTypeConversionToQuestion({
+                id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: reqLvl || "NB", points: 0.25,
+                q: `Trong mặt phẳng $Oxy$, tọa độ trung điểm của đoạn thẳng nối $A(${mVal}; 2)$ và $B(${mVal + 4}; ${bVal})$ là:`,
+                options: [`$(${mVal + 2}; ${1 + qn})$`, `$(${mVal + 4}; ${2 + bVal})$`, `$(${mVal}; ${qn})$`, `$(${mVal + 1}; ${1 + qn})$`],
+                answer: 0,
+                solution: `Trung điểm có tọa độ $\left(\frac{${mVal}+${mVal+4}}{2}; \frac{2+${bVal}}{2}\right) = (${mVal+2}; ${1+qn})$.`
+            });
+        }
+
+        if (g === "11") {
+            const u1 = p + 1, dVal = qn + 1;
+            const u5 = u1 + 4 * dVal;
+            const s5 = (5 * (u1 + u5)) / 2;
+            if (qType === "tf") {
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "tf", level: "", points: 1.0,
+                    q: `Cho cấp số cộng $(u_n)$ có $u_1 = ${u1}$ và công sai $d = ${dVal}$. Xét tính đúng sai của các mệnh đề sau:`,
+                    statements: [
+                        { text: `Số hạng thứ hai là $u_2 = ${u1 + dVal}$.`, correct: true },
+                        { text: `Số hạng thứ năm là $u_5 = ${u5}$.`, correct: true },
+                        { text: `Số hạng tổng quát là $u_n = ${dVal}n + ${u1}$.`, correct: false },
+                        { text: `Tổng $5$ số hạng đầu tiên là $S_5 = ${s5}$.`, correct: true }
+                    ],
+                    solution: `a) $u_2 = ${u1}+${dVal} = ${u1+dVal}$ (Đúng).\nb) $u_5 = ${u1}+4\cdot${dVal} = ${u5}$ (Đúng).\nc) $u_n = ${u1}+(n-1)${dVal} = ${dVal}n + ${u1-dVal}$ (Sai).\nd) $S_5 = \frac{5(${u1}+${u5})}{2} = ${s5}$ (Đúng).`
+                });
+            }
+            if (qType === "short") {
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: reqLvl || "TH", points: 0.5,
+                    q: `Cho cấp số cộng $(u_n)$ có $u_1 = ${u1}$ và công sai $d = ${dVal}$. Tính giá trị số hạng $u_5$.`,
+                    answer: String(u5),
+                    solution: `$u_5 = u_1 + 4d = ${u1} + 4\cdot${dVal} = ${u5}$.`
+                });
+            }
+            return applyMathTypeConversionToQuestion({
+                id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: reqLvl || "NB", points: 0.25,
+                q: `Cho cấp số cộng $(u_n)$ có $u_1 = ${u1}$ và công sai $d = ${dVal}$. Số hạng $u_3$ bằng:`,
+                options: [`$${u1 + 2 * dVal}$`, `$${u1 + 3 * dVal}$`, `$${u1 + dVal}$`, `$${u1 * dVal}$`],
+                answer: 0,
+                solution: `$u_3 = u_1 + 2d = ${u1} + 2\cdot${dVal} = ${u1 + 2 * dVal}$.`
+            });
+        }
+
+        // Khối 12: Sinh tham số động theo ĐÚNG Chương (C1..C6)
+        const va = (seed % 3) + 1;
+        const ha = ((seed + 1) % 3) + 2;
         if (qType === "tf") {
-            const tfBank = [
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B1",
-                    q: "Cho hàm số $y = x^3 - 3x + 2$. Xét tính đúng sai của các mệnh đề sau:",
+            if (ch === "T12_C2" || ch === "T12_C5") {
+                const ax = p, ay = -2, az = 2;
+                const bx = 2, by = qn, bz = -1;
+                const dot = ax * bx + ay * by + az * bz;
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "tf", level: "", points: 1.0,
+                    q: `Trong không gian $Oxyz$, cho hai vectơ $\overrightarrow{a} = (${ax}; ${ay}; ${az})$ và $\overrightarrow{b} = (${bx}; ${by}; ${bz})$. Xét tính đúng sai:`,
                     statements: [
-                        { text: "Hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(1; +\\infty)$.", correct: true },
-                        { text: "Đồ thị hàm số có điểm cực đại là $(-1; 4)$.", correct: true },
-                        { text: "Giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$ bằng $-2$.", correct: false },
-                        { text: "Đồ thị hàm số nhận điểm $I(0; 2)$ làm tâm đối xứng.", correct: true }
+                        { text: `Tọa độ vectơ $\overrightarrow{a} + \overrightarrow{b}$ là $(${ax + bx}; ${ay + by}; ${az + bz})$.`, correct: true },
+                        { text: `Tích vô hướng $\overrightarrow{a}\cdot\overrightarrow{b}$ bằng $${dot}$.`, correct: true },
+                        { text: `Tọa độ vectơ $2\overrightarrow{a}$ là $(${2 * ax}; ${2 * ay}; ${az})$.`, correct: false },
+                        { text: `Bình phương độ dài $|\overrightarrow{a}|^2$ bằng $${ax * ax + 8}$.`, correct: true }
                     ],
-                    solution: "Đạo hàm $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Trên $[0; 2]$, $\\min_{[0; 2]} y = y(1) = 0$."
-                },
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B4",
-                    q: "Cho hàm số $y = \\frac{2x - 1}{x - 1}$. Xét tính đúng sai của các khẳng định sau:",
+                    solution: `a) $\overrightarrow{a}+\overrightarrow{b} = (${ax+bx}; ${ay+by}; ${az+bz})$ (Đúng).\nb) $\overrightarrow{a}\cdot\overrightarrow{b} = ${ax}\cdot${bx} + (${ay})\cdot${by} + ${az}\cdot(${bz}) = ${dot}$ (Đúng).\nc) $2\overrightarrow{a} = (${2*ax}; ${2*ay}; ${2*az})$ (Sai).\nd) $|\overrightarrow{a}|^2 = ${ax}^2 + (-2)^2 + 2^2 = ${ax*ax+8}$ (Đúng).`
+                });
+            }
+            if (ch === "T12_C3") {
+                const f1 = 4 + p, f2 = 12 + qn, f3 = 16, f4 = 8;
+                const nTot = f1 + f2 + f3 + f4;
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "tf", level: "", points: 1.0,
+                    q: `Cho mẫu số liệu ghép nhóm về thời gian hoàn thành bài tập (phút) như bảng sau:[DIAGRAM:{"diagramType":"freq_table","row1Label":"Thời gian (phút)","row2Label":"Số học sinh","groups":["[10; 20)","[20; 30)","[30; 40)","[40; 50)"],"freqs":["${f1}","${f2}","${f3}","${f4}"]}]Xét tính đúng sai:`,
                     statements: [
-                        { text: "Đồ thị hàm số có đường tiệm cận đứng là $x = 1$.", correct: true },
-                        { text: "Đồ thị hàm số có đường tiệm cận ngang là $y = 2$.", correct: true },
-                        { text: "Hàm số đồng biến trên từng khoảng xác định.", correct: false },
-                        { text: "Tâm đối xứng của đồ thị hàm số là điểm $I(1; 2)$.", correct: true }
+                        { text: `Cỡ mẫu của mẫu số liệu là $n = ${nTot}$.`, correct: true },
+                        { text: `Khoảng biến thiên của mẫu số liệu ghép nhóm là $40$ phút.`, correct: true },
+                        { text: `Giá trị đại diện của nhóm $[20; 30)$ là $25$.`, correct: true },
+                        { text: `Độ lệch chuẩn của mẫu số liệu có thể nhận giá trị âm.`, correct: false }
                     ],
-                    solution: "Ta có $y' = \\frac{-1}{(x - 1)^2} < 0$ với mọi $x \\neq 1$ nên hàm số nghịch biến trên từng khoảng xác định."
-                },
-                {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B7",
-                    q: "Trong không gian $Oxyz$, cho hai vectơ $\\overrightarrow{a} = (1; -2; 2)$ và $\\overrightarrow{b} = (2; 1; -2)$. Xét tính đúng sai:",
-                    statements: [
-                        { text: "Độ dài vectơ $\\overrightarrow{a}$ bằng $3$.", correct: true },
-                        { text: "Tích vô hướng $\\overrightarrow{a} \\cdot \\overrightarrow{b}$ bằng $-4$.", correct: true },
-                        { text: "Tọa độ vectơ $\\overrightarrow{a} + \\overrightarrow{b}$ là $(3; -1; 0)$.", correct: true },
-                        { text: "Hai vectơ $\\overrightarrow{a}$ và $\\overrightarrow{b}$ vuông góc với nhau.", correct: false }
-                    ],
-                    solution: "$|\\overrightarrow{a}| = \\sqrt{1 + 4 + 4} = 3$; $\\overrightarrow{a}\\cdot\\overrightarrow{b} = 2 - 2 - 4 = -4 \\neq 0$."
-                },
-                {
-                    chapterId: "T12_C3", lessonId: "T12_C3_B9",
-                    q: "Cho mẫu số liệu ghép nhóm về thời gian chờ khám bệnh (phút) tại một phòng khám như bảng sau:[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số bệnh nhân\",\"groups\":[\"[0; 10)\",\"[10; 20)\",\"[20; 30)\",\"[30; 40)\"],\"freqs\":[\"5\",\"15\",\"20\",\"10\"]}]Xét tính đúng sai của các khẳng định sau:",
-                    statements: [
-                        { text: "Cỡ mẫu của mẫu số liệu là $n = 50$.", correct: true },
-                        { text: "Khoảng biến thiên của mẫu số liệu ghép nhóm là $40$ phút.", correct: true },
-                        { text: "Nhóm chứa tứ phân vị thứ nhất $Q_1$ là $[10; 20)$.", correct: true },
-                        { text: "Phương sai của mẫu số liệu ghép nhóm luôn nhỏ hơn $0$.", correct: false }
-                    ],
-                    solution: "Cỡ mẫu $n = 5 + 15 + 20 + 10 = 50$; khoảng biến thiên $R = 40 - 0 = 40$; vị trí $Q_1$ là $\\frac{50}{4} = 12,5$ thuộc nhóm $[10; 20)$."
-                }
-            ];
-            const picked = tfBank[(indexNum - 1) % tfBank.length];
+                    solution: `a) $n = ${f1}+${f2}+${f3}+${f4} = ${nTot}$ (Đúng).\nb) $R = 50 - 10 = 40$ (Đúng).\nc) Trung điểm nhóm $[20; 30)$ là $25$ (Đúng).\nd) Độ lệch chuẩn $s \ge 0$ luôn không âm (Sai).`
+                });
+            }
+            const kNum = ha * va - 1;
+            const cVal = p;
             return applyMathTypeConversionToQuestion({
-                id, grade: g, chapterId: picked.chapterId, lessonId: picked.lessonId,
-                type: "tf", level: "", points: 1.0,
-                q: picked.q, statements: picked.statements, solution: picked.solution
+                id, grade: g, chapterId: ch, lessonId: ls, type: "tf", level: "", points: 1.0,
+                q: `Cho hàm số $y = \frac{${ha}x - ${kNum}}{x - ${va}}$. Xét tính đúng sai của các khẳng định sau:`,
+                statements: [
+                    { text: `Đồ thị hàm số có tiệm cận đứng là $x = ${va}$.`, correct: true },
+                    { text: `Đồ thị hàm số có tiệm cận ngang là $y = ${ha}$.`, correct: true },
+                    { text: `Hàm số đồng biến trên từng khoảng xác định.`, correct: false },
+                    { text: `Tâm đối xứng của đồ thị là $I(${va}; ${ha})$.`, correct: true }
+                ],
+                solution: `a) Tiệm cận đứng $x = ${va}$ (Đúng).\nb) Tiệm cận ngang $y = ${ha}$ (Đúng).\nc) $y' = \frac{${-ha*va + kNum}}{(x-${va})^2} = \frac{-1}{(x-${va})^2} < 0$ nên hàm số nghịch biến (Sai).\nd) Tâm đối xứng $I(${va}; ${ha})$ (Đúng).`
             });
         }
+
         if (qType === "short") {
-            const shortRealWorldBank = [
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B2",
-                    q: "Một hộ làm nghề dệt vải lụa tơ tằm sản xuất mỗi ngày được $x$ mét vải lụa ($1 \\le x \\le 18$). Tổng chi phí sản xuất $x$ mét vải lụa (tính bằng nghìn đồng) cho bởi hàm chi phí $C(x) = x^3 - 3x^2 - 20x + 500$. Biết giá bán mỗi mét vải là $220$ nghìn đồng. Lợi nhuận tối đa mỗi ngày của hộ sản xuất đạt được bằng bao nhiêu nghìn đồng?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"textile_factory\"}]",
-                    answer: "1900",
-                    solution: "Lợi nhuận $L(x) = 220x - C(x) = -x^3 + 3x^2 + 240x - 500$. Đạo hàm $L'(x) = -3x^2 + 6x + 240 = 0 \\Leftrightarrow x = 10 \\in [1; 18]$. Lợi nhuận tối đa là $L(10) = 1900$ nghìn đồng."
-                },
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B5",
-                    q: "Người ta muốn xây một bể chứa nước dạng hình hộp chữ nhật không nắp có thể tích bằng $32\\text{ m}^3$, đáy bể là hình vuông cạnh $x$ (m) như hình minh họa. Chi phí thuê nhân công xây dựng bể là $500$ nghìn đồng/$\\text{m}^2$ (tính theo diện tích các mặt xung quanh và mặt đáy). Chi phí thuê nhân công thấp nhất để xây bể là bao nhiêu triệu đồng?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\"}]",
-                    answer: "24",
-                    solution: "Chiều cao bể $h = \\frac{32}{x^2}$. Diện tích cần xây $S(x) = x^2 + 4xh = x^2 + \\frac{128}{x}$. Ta có $S'(x) = 2x - \\frac{128}{x^2} = 0 \\Leftrightarrow x = 4\\text{ m}$, khi đó $S_{\\min} = 48\\text{ m}^2$. Chi phí thấp nhất là $48 \\cdot 0,5 = 24$ triệu đồng."
-                },
-                {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B7",
-                    q: "Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), một máy bay không người lái (drone) xuất phát từ điểm $A(10; 20; 15)$ bay thẳng đều đến vị trí giao hàng $B(40; 60; 15)$ trong thời gian $10$ giây như hình minh họa. Tốc độ bay của drone bằng bao nhiêu m/s?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\"}]",
+            if (reqLvl === "NB") {
+                if (ch === "T12_C2" || ch === "T12_C5") {
+                    return applyMathTypeConversionToQuestion({
+                        id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: "NB", points: 0.5,
+                        q: `Trong không gian $Oxyz$, cho vectơ $\overrightarrow{u} = ${p}\overrightarrow{i} - ${qn}\overrightarrow{j} + 4\overrightarrow{k}$ có tọa độ $(a; b; c)$. Tính $a + b + c$.`,
+                        answer: String(p - qn + 4),
+                        solution: `Ta có $\overrightarrow{u} = (${p}; -${qn}; 4) \Rightarrow a+b+c = ${p - qn + 4}$.`
+                    });
+                }
+                if (ch === "T12_C3") {
+                    const lo = p * 10, hi = lo + 40;
+                    return applyMathTypeConversionToQuestion({
+                        id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: "NB", points: 0.5,
+                        q: `Cho mẫu số liệu ghép nhóm có nhóm đầu tiên là $[${lo}; ${lo + 10})$ và nhóm cuối cùng là $[${hi - 10}; ${hi}]$ (tần số đều dương). Khoảng biến thiên $R$ bằng bao nhiêu?`,
+                        answer: "40",
+                        solution: `Khoảng biến thiên $R = ${hi} - ${lo} = 40$.`
+                    });
+                }
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: "NB", points: 0.5,
+                    q: `Đồ thị hàm số $y = \frac{${ha}x - 1}{x - ${va}}$ có tiệm cận ngang $y = a$. Giá trị của $a$ bằng bao nhiêu?`,
+                    answer: String(ha),
+                    solution: `Tiệm cận ngang là $y = ${ha}$, suy ra $a = ${ha}$.`
+                });
+            }
+            if (ch === "T12_C2" || ch === "T12_C5") {
+                const hTower = 12;
+                const dA = 5;
+                const lenCab = 13;
+                const sceneChoice = (seed % 2 === 0) ? "drone_xyz" : "tarp_triangle";
+                if (sceneChoice === "tarp_triangle") {
+                    const sumG = 3 + p;
+                    return applyMathTypeConversionToQuestion({
+                        id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: reqLvl || "VD", points: 0.5,
+                        q: `Trong không gian $Oxyz$, một tấm bạt tam giác căng tại $A(${p}; 2; 1)$, $B(${p + 3}; 0; 2)$ và $C(${p}; 4; 3)$.[DIAGRAM:{"diagramType":"realworld","scene":"tarp_triangle","A":[${p},2,1],"B":[${p+3},0,2],"C":[${p},4,3]}]Tổng ba tọa độ trọng tâm $G(a; b; c)$ của tấm bạt bằng bao nhiêu?`,
+                        answer: String(p + 5),
+                        solution: `$G(${p+1}; 2; 2) \Rightarrow a + b + c = ${p + 5}$.`
+                    });
+                }
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: reqLvl || "VD", points: 0.5,
+                    q: `Trong không gian $Oxyz$ (đơn vị mét), một flycam bay thẳng đều từ $A(${p}; 10; 5)$ đến $B(${p + 30}; 50; 5)$ trong $10$ giây.[DIAGRAM:{"diagramType":"realworld","scene":"drone_xyz","A":[${p},10,5],"B":[${p+30},50,5],"timeText":"t = 10 s"}]Tốc độ bay của flycam bằng bao nhiêu m/s?`,
                     answer: "5",
-                    solution: "Quãng đường bay $AB = \\sqrt{(40 - 10)^2 + (60 - 20)^2 + (15 - 15)^2} = \\sqrt{900 + 1600} = 50\\text{ m}$. Tốc độ $v = \\frac{50}{10} = 5\\text{ m/s}$.[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\"}]"
-                },
-                {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B8",
-                    q: "Trong không gian $Oxyz$, một tấm bạt hình tam giác được căng cố định tại ba điểm $A(1; 2; 3)$, $B(3; 0; 1)$ và $C(2; 4; 2)$ như hình minh họa. Trọng tâm $G(a; b; c)$ của tấm bạt có tổng hoành độ, tung độ và cao độ $a + b + c$ bằng bao nhiêu?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"tarp_triangle\"}]",
-                    answer: "6",
-                    solution: "Tọa độ trọng tâm $G\\left(\\frac{1+3+2}{3}; \\frac{2+0+4}{3}; \\frac{3+1+2}{3}\\right) = (2; 2; 2)$. Vậy $a + b + c = 2 + 2 + 2 = 6$.[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"tarp_triangle\"}]"
-                },
-                {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B6",
-                    q: "Một chiếc đèn chùm treo có khối lượng $m = 5\\text{ kg}$ được thiết kế với bốn đoạn dây xích $SA, SB, SC, SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều có các cạnh bên hợp với phương thẳng đứng một góc $30^\\circ$. Lấy $g = 10\\text{ m/s}^2$. Độ lớn lực căng của mỗi sợi dây xích bằng bao nhiêu Niutơn (làm tròn kết quả đến hàng phần chục)?[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"chandelier_force\"}]",
-                    answer: "14,4",
-                    solution: "Trọng lực $P = mg = 50\\text{ N}$. Cân bằng theo phương thẳng đứng: $4T\\cos 30^\\circ = 50 \\Rightarrow T = \\frac{50}{2\\sqrt{3}} \\approx 14,4\\text{ N}$."
-                },
-                {
-                    chapterId: "T12_C3", lessonId: "T12_C3_B9",
-                    q: "Thống kê điểm kiểm tra môn Toán của $40$ học sinh lớp $12A1$ được cho trong bảng phân bố tần số ghép nhóm sau:[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhóm điểm\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[5; 6)\",\"[6; 7)\",\"[7; 8)\",\"[8; 9)\",\"[9; 10]\"],\"freqs\":[\"4\",\"8\",\"14\",\"10\",\"4\"]}]Tính khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm).",
-                    answer: "1,65",
-                    solution: "Cỡ mẫu $n = 40$. $Q_1 = 6 + \\frac{10 - 4}{8}\\cdot 1 = 6,75$; $Q_3 = 8 + \\frac{30 - 26}{10}\\cdot 1 = 8,4$. Khoảng tứ phân vị $\\Delta_Q = 8,4 - 6,75 = 1,65$."
-                }
-            ];
-            const shortNbBank = [
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B3", level: "NB",
-                    q: "Đồ thị hàm số $y = \\frac{3x - 2}{x - 1}$ có đường tiệm cận ngang là đường thẳng $y = a$. Giá trị của $a$ bằng bao nhiêu?",
-                    answer: "3",
-                    solution: "Tiệm cận ngang của đồ thị hàm số $y = \\frac{3x - 2}{x - 1}$ là $y = 3$, suy ra $a = 3$."
-                },
-                {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B7", level: "NB",
-                    q: "Trong không gian $Oxyz$, cho vectơ $\\overrightarrow{u} = 2\\overrightarrow{i} - 3\\overrightarrow{j} + 5\\overrightarrow{k}$ có tọa độ $(a; b; c)$. Tổng $a + b + c$ bằng bao nhiêu?",
-                    answer: "4",
-                    solution: "Ta có $\\overrightarrow{u} = (2; -3; 5)$ nên $a + b + c = 2 - 3 + 5 = 4$."
-                },
-                {
-                    chapterId: "T12_C3", lessonId: "T12_C3_B9", level: "NB",
-                    q: "Cho mẫu số liệu ghép nhóm có nhóm đầu tiên là $[10; 20)$ và nhóm cuối cùng là $[50; 60]$ (tần số đều dương). Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm trên bằng bao nhiêu?",
-                    answer: "50",
-                    solution: "Khoảng biến thiên là $R = 60 - 10 = 50$."
-                }
-            ];
-            const shortThBank = [
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B2", level: "TH",
-                    q: "Tìm giá trị lớn nhất của hàm số $y = -x^2 + 6x - 4$ trên đoạn $[0; 4]$.",
-                    answer: "5",
-                    solution: "Đạo hàm $y' = -2x + 6 = 0 \\Leftrightarrow x = 3 \\in [0; 4]$. So sánh $y(0) = -4, y(3) = 5, y(4) = 4$ suy ra GTLN bằng $5$."
-                },
-                {
-                    chapterId: "T12_C2", lessonId: "T12_C2_B8", level: "TH",
-                    q: "Trong không gian $Oxyz$, cho hai điểm $A(1; 2; 3)$ và $B(3; 0; 1)$. Độ dài đoạn thẳng $AB$ bằng $\\sqrt{a}$. Giá trị của $a$ bằng bao nhiêu?",
-                    answer: "12",
-                    solution: "$\\overrightarrow{AB} = (2; -2; -2) \\Rightarrow AB = \\sqrt{2^2 + (-2)^2 + (-2)^2} = \\sqrt{12}$. Vậy $a = 12$."
-                },
-                {
-                    chapterId: "T12_C1", lessonId: "T12_C1_B1", level: "TH",
-                    q: "Tìm giá trị cực đại của hàm số $y = x^3 - 3x + 5$.",
-                    answer: "7",
-                    solution: "Đạo hàm $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Hàm số đạt cực đại tại $x = -1$ với $y_{\\text{CĐ}} = y(-1) = 7$."
-                }
-            ];
-            let pool = shortRealWorldBank;
-            let finalLvl = "VD";
-            if (reqLvl === "NB") { pool = shortNbBank; finalLvl = "NB"; }
-            else if (reqLvl === "TH") { pool = shortThBank; finalLvl = "TH"; }
-            const picked = pool[(indexNum - 1) % pool.length];
+                    solution: `Quãng đường $AB = \sqrt{30^2 + 40^2} = 50\text{ m}$. Tốc độ $v = \frac{50}{10} = 5\text{ m/s}$.`
+                });
+            }
+            if (ch === "T12_C3") {
+                const q1v = 50 + p, q3v = 65 + p + qn;
+                return applyMathTypeConversionToQuestion({
+                    id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: reqLvl || "TH", points: 0.5,
+                    q: `Một mẫu số liệu ghép nhóm có tứ phân vị thứ nhất $Q_1 = ${q1v}$ và tứ phân vị thứ ba $Q_3 = ${q3v}$. Khoảng tứ phân vị $\Delta_Q$ bằng bao nhiêu?`,
+                    answer: String(q3v - q1v),
+                    solution: `$\Delta_Q = Q_3 - Q_1 = ${q3v} - ${q1v} = ${q3v - q1v}$.`
+                });
+            }
+            // C1 / default: xoay vòng tham số thực tế tối ưu
+            const rOpt = (seed % 3) + 2; // 2, 3, 4
+            const volCoeff = 2 * rOpt * rOpt * rOpt; // V = volCoeff * pi -> S = 2pi(r^2 + volCoeff/r) -> S'=0 => r^3 = volCoeff/2 = rOpt^3
             return applyMathTypeConversionToQuestion({
-                id, grade: g, chapterId: picked.chapterId, lessonId: picked.lessonId,
-                type: "short", level: picked.level || finalLvl, points: 0.5,
-                q: picked.q, answer: picked.answer, solution: picked.solution
+                id, grade: g, chapterId: ch, lessonId: ls, type: "short", level: reqLvl || "VD", points: 0.5,
+                q: `Một xưởng cơ khí chế tạo hộp hình trụ kín hai đáy có thể tích bằng $${volCoeff}\pi\text{ dm}^3$ sao cho tốn ít vật liệu nhất. Bán kính đáy $r$ (dm) của hộp trụ bằng bao nhiêu?[DIAGRAM:{"diagramType":"solid_3d","shape":"cylinder"}]`,
+                answer: String(rOpt),
+                solution: `Chiều cao $h = \frac{${volCoeff}}{r^2}$. Diện tích toàn phần $S(r) = 2\pi\left(r^2 + \frac{${volCoeff}}{r}\right)$.\nĐạo hàm $S'(r) = 2\pi\left(2r - \frac{${volCoeff}}{r^2}\right) = 0 \Leftrightarrow r^3 = ${rOpt*rOpt*rOpt} \Leftrightarrow r = ${rOpt}$.`
             });
         }
-        const mcqTemplates = [
-            {
-                level: "NB",
-                q: "Đồ thị của hàm số nào dưới đây có dạng như đường cong trong hình vẽ bên?[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1,\"points\":[{\"x\":-1,\"y\":3},{\"x\":1,\"y\":-1},{\"x\":0,\"y\":1}]}]",
-                options: ["$y = x^3 - 3x + 1$", "$y = -x^3 + 3x + 1$", "$y = \\frac{x + 1}{x - 1}$", "$y = x^3 + 3x + 1$"],
+
+        // MCQ Grade 12 động theo chương & mức độ
+        if (ch === "T12_C2" || ch === "T12_C5") {
+            const mx = p + 1, my = -qn, mz = p + 3;
+            return applyMathTypeConversionToQuestion({
+                id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: reqLvl || "NB", points: 0.25,
+                q: `Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(${mx}; ${my}; ${mz})$ lên mặt phẳng $(Oxy)$ có tọa độ là:`,
+                options: [`$(${mx}; ${my}; 0)$`, `$(0; 0; ${mz})$`, `$(${mx}; 0; ${mz})$`, `$(0; ${my}; ${mz})$`],
                 answer: 0,
-                solution: "Đồ thị có hai điểm cực trị $(-1; 3)$ và $(1; -1)$, đi qua $(0; 1)$ và nhánh phải đi lên nên là hàm số $y = x^3 - 3x + 1$."
-            },
-            {
-                level: "NB",
-                q: "Cho hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ có đồ thị như hình vẽ bên. Tọa độ điểm cực tiểu của đồ thị hàm số đã cho là:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_neg\",\"a\":-1,\"b\":0,\"c\":3,\"d\":1,\"points\":[{\"x\":-1,\"y\":-1},{\"x\":1,\"y\":3},{\"x\":0,\"y\":1}]}]",
-                options: ["$(-1; -1)$", "$(1; 3)$", "$(0; 1)$", "$(-1; 3)$"],
+                solution: `Hình chiếu vuông góc lên $(Oxy)$ có cao độ $z = 0$, nên tọa độ là $(${mx}; ${my}; 0)$.`
+            });
+        }
+        if (ch === "T12_C3") {
+            const q1 = 150 + p, dq = 10 + qn * 2, q3 = q1 + dq;
+            return applyMathTypeConversionToQuestion({
+                id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: reqLvl || "TH", points: 0.25,
+                q: `Cho mẫu số liệu ghép nhóm có tứ phân vị thứ nhất $Q_1 = ${q1}$ và tứ phân vị thứ ba $Q_3 = ${q3}$. Khoảng tứ phân vị của mẫu số liệu đó là:`,
+                options: [`$${dq}$`, `$${dq + 5}$`, `$${q1 + q3}$`, `$${Math.max(2, dq - 4)}$`],
                 answer: 0,
-                solution: "Quan sát đồ thị hàm số, điểm cực tiểu của đồ thị có hoành độ $x = -1$ và tung độ $y = -1$, tức điểm $(-1; -1)$."
-            },
-            {
-                level: "TH",
-                q: "Đồ thị hàm số $y = \\frac{2x + 1}{x - 1}$ có tâm đối xứng là điểm:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":1,\"ha\":2,\"k\":3}]",
-                options: ["$(1; 2)$", "$(-1; 2)$", "$(2; 1)$", "$(1; -2)$"],
+                solution: `Khoảng tứ phân vị là $\Delta_Q = Q_3 - Q_1 = ${q3} - ${q1} = ${dq}$.`
+            });
+        }
+        if (reqLvl === "VD") {
+            const mMax = (seed % 4) + 1; // 1..4 -> luôn thuộc chặt trong [-5; 5]
+            const cntInt = mMax + 2; // số nguyên trong [-1; mMax]: {-1, 0, ..., mMax}
+            const linTerm = mMax === 1 ? `${mMax}` : (mMax === 2 ? `(m + ${mMax})` : `(${mMax - 1}m + ${mMax})`);
+            const deltaMid = mMax === 1 ? "" : (mMax === 2 ? " - m" : ` - ${mMax - 1}m`);
+            return applyMathTypeConversionToQuestion({
+                id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: "VD", points: 0.25,
+                q: `Có bao nhiêu giá trị nguyên của tham số $m \in [-5; 5]$ để hàm số $y = \frac{1}{3}x^3 - mx^2 + ${linTerm}x + 1$ đồng biến trên $\mathbb{R}$?`,
+                options: [`$${cntInt}$`, `$${cntInt - 1}$`, `$${cntInt + 1}$`, `$${cntInt + 2}$`],
                 answer: 0,
-                solution: "Đồ thị hàm số có tiệm cận đứng $x = 1$ và tiệm cận ngang $y = 2$ nên tâm đối xứng là giao điểm $I(1; 2)$."
-            },
-            {
-                level: "NB",
-                q: "Cho hàm số $y = \\frac{2x - 1}{x + 1}$ có đồ thị như hình vẽ bên. Đường tiệm cận đứng của đồ thị hàm số là:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":2,\"k\":-3}]",
-                options: ["$x = -1$", "$y = 2$", "$x = 1$", "$y = -1$"],
-                answer: 0,
-                solution: "Quan sát đồ thị và mẫu thức $x + 1 = 0 \\Leftrightarrow x = -1$, đường tiệm cận đứng là $x = -1$."
-            },
-            {
-                level: "TH",
-                q: "Cho mẫu số liệu ghép nhóm về chiều cao của học sinh (đơn vị: cm) có tứ phân vị thứ nhất $Q_1 = 155$ và tứ phân vị thứ ba $Q_3 = 170$. Khoảng tứ phân vị của mẫu số liệu ghép nhóm đó là:",
-                options: ["$15$", "$25$", "$325$", "$8,5$"],
-                answer: 0,
-                solution: "Khoảng tứ phân vị của mẫu số liệu ghép nhóm là $\\Delta_Q = Q_3 - Q_1 = 170 - 155 = 15$."
-            },
-            {
-                level: "NB",
-                q: "Cho mẫu số liệu ghép nhóm về thời gian tự học (phút) của học sinh lớp $12$ như bảng sau:[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[30; 45)\",\"[45; 60)\",\"[60; 75)\",\"[75; 90)\"],\"freqs\":[\"6\",\"14\",\"12\",\"8\"]}]Khoảng biến thiên của mẫu số liệu ghép nhóm trên bằng:",
-                options: ["$60$", "$15$", "$30$", "$90$"],
-                answer: 0,
-                solution: "Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 90 - 30 = 60$."
-            }
-        ];
-        const mcqVdTemplates = [
-            {
-                level: "VD",
-                q: "Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y = \\frac{1}{3}x^3 - mx^2 + (m + 2)x + 1$ đồng biến trên $\\mathbb{R}$?",
-                options: ["$4$", "$3$", "$5$", "$2$"],
-                answer: 0,
-                solution: "Ta có $y' = x^2 - 2mx + m + 2 \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = m^2 - m - 2 \\le 0 \\Leftrightarrow -1 \\le m \\le 2$. Có $4$ giá trị nguyên $m \\in \\{-1; 0; 1; 2\\}$."
-            },
-            {
-                level: "VD",
-                q: "Người ta dùng $40\\text{ m}$ lưới thép để rào ba cạnh của một mảnh vườn hình chữ nhật sát một bức tường thẳng có sẵn (bức tường làm cạnh thứ tư). Diện tích lớn nhất của mảnh vườn rào được là:[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\"}]",
-                options: ["$200\\text{ m}^2$", "$100\\text{ m}^2$", "$400\\text{ m}^2$", "$150\\text{ m}^2$"],
-                answer: 0,
-                solution: "Gọi chiều rộng là $x$ ($0 < x < 20$), chiều dài song song tường là $40 - 2x$. Diện tích $S(x) = x(40 - 2x) = -2x^2 + 40x$. Đạo hàm $S'(x) = -4x + 40 = 0 \\Leftrightarrow x = 10$. Vậy $S_{\\max} = S(10) = 200\\text{ m}^2$."
-            }
-        ];
-        let mcqPool = mcqTemplates;
-        if (reqLvl === "NB") mcqPool = mcqTemplates.filter(t => t.level === "NB");
-        else if (reqLvl === "TH") mcqPool = mcqTemplates.filter(t => t.level === "TH");
-        else if (reqLvl === "VD") mcqPool = mcqVdTemplates;
-        if (mcqPool.length === 0) mcqPool = mcqTemplates;
-        const picked = mcqPool[(indexNum - 1) % mcqPool.length];
+                solution: `Ta có $y' = x^2 - 2mx + ${linTerm} \ge 0, \forall x \in \mathbb{R} \Leftrightarrow \Delta' = m^2${deltaMid} - ${mMax} \le 0 \Leftrightarrow -1 \le m \le ${mMax}$.\nVì $m \in \mathbb{Z} \cap [-5; 5]$ nên có $${cntInt}$ giá trị nguyên của $m$.`
+            });
+        }
         return applyMathTypeConversionToQuestion({
-            id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: reqLvl || picked.level || "NB", points: 0.25,
-            q: picked.q, options: picked.options, answer: picked.answer, solution: picked.solution
+            id, grade: g, chapterId: ch, lessonId: ls, type: "mcq", level: reqLvl || "NB", points: 0.25,
+            q: `Đồ thị hàm số $y = \frac{${ha}x + 1}{x - ${va}}$ có đường tiệm cận đứng là:[DIAGRAM:{"diagramType":"graph","kind":"rational","va":${va},"ha":${ha},"k":${ha*va+1}}]`,
+            options: [`$x = ${va}$`, `$y = ${ha}$`, `$x = -${va}$`, `$y = -${ha}$`],
+            answer: 0,
+            solution: `Nghiệm mẫu thức $x - ${va} = 0 \Leftrightarrow x = ${va}$ là đường tiệm cận đứng.`
         });
     }
     function cleanRedundantTextAroundDiagrams(qHtml) {
@@ -6440,7 +6642,6 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
         let imgModelsCache = null;
         try {
             const targets = parseMatrixTargetCounts(baseAiObj);
-            const basePrompt = buildFullAiPromptFromMatrix(baseAiObj);
             for (let exIdx = 0; exIdx < examCount; exIdx++) {
                 const startPct = Math.round((exIdx / examCount) * 90) + 4;
                 const endPct = Math.round(((exIdx + 1) / examCount) * 90);
@@ -6456,15 +6657,15 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
                     title: `${baseAiObj.title}${codeSuffix}`
                 };
                 const previousTopicsSummary = generatedBatch.length > 0
-                    ? `\n\n--- CÁC DẠNG CÂU ĐÃ XUẤT HIỆN Ở CÁC ĐỀ TRƯỚC (TUYỆT ĐỐI KHÔNG LẶP LẠI, PHẢI KHAI THÁC CÁC DẠNG TOÁN & KHÍA CẠNH KIẾN THỨC KHÁC ĐỂ PHỦ HẾT BÀI/CHƯƠNG/CHỦ ĐỀ) ---\n` +
-                      generatedBatch.flatMap(b => b.questions.map((q, qi) => `- Đề ${b.codeLabel} Câu ${qi + 1}: ${String(q.q || "").replace(/<[^>]+>|\[DIAGRAM:[\s\S]*?\]|\s+/g, " ").trim().slice(0, 110)}`)).slice(-36).join("\n")
+                    ? `\n\n--- CÁC CÂU ĐÃ XUẤT HIỆN Ở CÁC ĐỀ TRƯỚC (CẤM LẶP LẠI Ý TƯỞNG/SỐ LIỆU/HÌNH ẢNH) ---\n` +
+                      generatedBatch.flatMap(b => b.questions.map((q, qi) => `- Đề ${b.codeLabel} Câu ${qi + 1}: ${String(q.q || "").replace(/<[^>]+>|\[DIAGRAM:[\s\S]*?\]|\s+/g, " ").trim().slice(0, 100)}`)).slice(-32).join("\n")
                     : "";
                 const liveRegistry = otapBuildPublishedRegistry(aiObj.grade, generatedBatch);
-                const liveCouncilDirective = otapBuildCouncilPromptDirective(aiObj, liveRegistry, { maxOverlapPct: 30 });
-                const diversePrompt = `${basePrompt}
-${liveCouncilDirective}
---- YÊU CẦU NHÓM 1 BIÊN SOẠN TUẦN TỰ ĐỀ SỐ ${exIdx + 1}/${examCount}${codeSuffix} ---
-- Đề số ${exIdx + 1}/${examCount}: Mỗi câu hỏi trong đề phải khai thác một nhánh dạng toán (subtopic_tag) riêng biệt, phủ kín kiến thức từng bài/chương; nếu đã có ${liveRegistry.examCount} đề trước thì trùng dạng tối đa <= 30% và 0% trùng hình ảnh / bối cảnh thực tế.${previousTopicsSummary}`;
+                const slotDirectives = otapBuildSlotContractDirectives(aiObj, liveRegistry, exIdx);
+                const unifiedPrompt = buildFullAiPromptFromMatrix(aiObj, { registry: liveRegistry, slotDirectives, examIndex: exIdx, examTotal: examCount });
+                const diversePrompt = `${unifiedPrompt}
+--- LỆNH THỰC THI ĐỀ SỐ ${exIdx + 1}/${examCount}${codeSuffix} ---
+Bắt buộc tuân thủ 100% bảng HỢP ĐỒNG KHÓA CỨNG TỪNG CÂU (đúng số lượng, đúng slot_index, đúng subtopic_tag và realworld_scene mới, trùng dạng <= 30% và 0% trùng hình so với ${liveRegistry.examCount} đề trước).${previousTopicsSummary}`;
                 updateAiProgressUI(startPct, `👨‍🏫 Nhóm 1 (5 chuyên gia) đang biên soạn & phản biện 2 vòng Đề ${exIdx + 1}/${examCount}${codeSuffix}...`, `Đang đối chiếu ${liveRegistry.examCount} đề đã xuất bản (luật <= 30% trùng dạng, 0% trùng hình/bối cảnh thực tế).`);
                 startAiProgressCreep(Math.max(startPct + 5, endPct - 16), `👨‍🏫 Nhóm 1 đang biên soạn tuần tự từng câu & phản biện nội bộ 2 vòng (Đề ${exIdx + 1}/${examCount})...`);
                 const rawQuestions = await callGeminiToGenerateQuestions(diversePrompt, apiKey);
@@ -6727,12 +6928,16 @@ ${repairLines}`;
                     const idxK = Number(k);
                     mergedReasons[idxK] = [...(mergedReasons[idxK] || []), "Nhóm 2 AI: " + g2Ai.aiReasons[k]];
                 });
-                if (mergedRejectSet.size > 0) {
-                    updateAiProgressUI(Math.min(97, endPct - 3), `🔄 Nhóm 2 đánh rớt ${mergedRejectSet.size} câu → Đang gửi Nhóm 1 viết lại chuẩn 5 trụ cột...`, "Đang đổi dạng toán/hình vẽ/bối cảnh mới và phản biện lại 2 vòng.");
-                    const rep1 = await repairRejectedQuestionsWithGroup1(finalQuestions, [...mergedRejectSet], mergedReasons, aiObj, liveRegistry, apiKey);
-                    finalQuestions = rep1.questions;
-                    totalRepairedByG1 += rep1.repairedCount;
+                for (let repairRound = 1; repairRound <= 2; repairRound++) {
+                    const curRejects = repairRound === 1 ? [...mergedRejectSet] : [...(tier1.rejectedIndices || [])];
+                    if (curRejects.length === 0) break;
+                    const curReasons = repairRound === 1 ? mergedReasons : (tier1.reasonsByIndex || {});
+                    updateAiProgressUI(Math.min(97, endPct - (4 - repairRound)), `🔄 Vòng sửa ${repairRound}/2: Nhóm 2 trả lại ${curRejects.length} câu cho Nhóm 1 viết lại...`, "Đang khóa chặt đúng YCCĐ, mức độ, đáp số và chống lặp hình/bối cảnh.");
+                    const repOut = await repairRejectedQuestionsWithGroup1(finalQuestions, curRejects, curReasons, aiObj, liveRegistry, apiKey);
+                    finalQuestions = repOut.questions;
+                    totalRepairedByG1 += repOut.repairedCount;
                     tier1 = otapAuditExamByGroup2Tier1(finalQuestions, aiObj, liveRegistry, { maxOverlapPct: 30, enforceCrossExam: liveRegistry.examCount > 0 });
+                    if (tier1.passed) break;
                 }
                 const councilReport = {
                     regionLabel: getSelectedRegionLevelProfile().label,
@@ -6774,6 +6979,29 @@ ${repairLines}`;
         } finally {
             stopAiProgressCreep();
             if (runBtn) runBtn.disabled = false;
+        }
+    }
+    function saveAiExamsUnified() {
+        const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
+            ? window._lastAiGeneratedBatch
+            : (window._lastAiGeneratedExam && Array.isArray(window._lastAiGeneratedExam.questions) && window._lastAiGeneratedExam.questions.length > 0
+                ? [{ codeLabel: "01", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }]
+                : []);
+        if (batch.length === 0) {
+            saveAiExamToList();
+            return;
+        }
+        const suggested = suggestAiExamTitleFromContext(batch);
+        const promptMsg = batch.length > 1
+            ? `Lưu trọn bộ ${batch.length} đề AI (+ tự động cập nhật vào Ngân hàng câu hỏi).
+Giữ tên gợi ý hoặc nhập tên chung mới:`
+            : `Lưu đề AI (+ tự động cập nhật vào Ngân hàng câu hỏi).
+Giữ tên gợi ý hoặc nhập tên đề mới:`;
+        const entered = window.prompt(promptMsg, suggested);
+        if (entered === null) return;
+        saveGeneratedAiExamWithTitlePrompt(entered.trim() || suggested);
+        if (typeof renderAiGeneratedReviewBox === "function") {
+            renderAiGeneratedReviewBox(batch, window._aiPreviewActiveIdx || 0);
         }
     }
     function suggestAiExamTitleFromContext(batchOrExam) {
@@ -6919,12 +7147,10 @@ Câu Nhóm 1 viết lại theo yêu cầu Nhóm 2: <b>${cur.councilReport.repair
 <div style="margin-top:2px; color:#047857;"><i>Nhận xét Nhóm 2:</i> ${cur.councilReport.verdict}</div>
 </div>` : ""}
 </div>
-<div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
-<button type="button" class="btn btn-outline btn-sm" onclick="document.querySelectorAll('.ai-rev-key-box').forEach(el=>el.classList.toggle('hidden'))">👁️ Ẩn/Hiện đáp án</button>
-<button type="button" class="btn btn-sm" style="background:#0d9488;" onclick="saveSinglePreviewedAiExam(${activeIdx})">💾 Lưu riêng Đề ${activeIdx + 1}</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="saveSinglePreviewedAiExamWithPrompt(${activeIdx})">🏷️ Đặt tên & Lưu Đề ${activeIdx + 1}</button>
-${batch.length > 1 ? `<button type="button" class="btn btn-success btn-sm" onclick="saveAiExamToList()">💾 Lưu tất cả (${batch.length} đề)</button>` : ''}
-<button type="button" class="btn btn-outline btn-sm" onclick="beginExamSession(window._lastAiGeneratedBatch[${activeIdx}].examObj, window._lastAiGeneratedBatch[${activeIdx}].questions)">▶ Thi thử Đề ${activeIdx + 1}</button>
+<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+<button type="button" class="btn btn-ghost btn-sm" onclick="document.querySelectorAll('.ai-rev-key-box').forEach(el=>el.classList.toggle('hidden'))">👁️ Đáp án</button>
+<button type="button" class="btn btn-success btn-sm" onclick="${batch.length > 1 ? 'saveAiExamsUnified()' : `saveSinglePreviewedAiExamWithPrompt(${activeIdx})`}">💾 ${batch.length > 1 ? `Lưu ${batch.length} đề` : 'Lưu đề'}</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="beginExamSession(window._lastAiGeneratedBatch[${activeIdx}].examObj, window._lastAiGeneratedBatch[${activeIdx}].questions)">▶ Thi thử</button>
 </div>
 </div>
 ${qs.map((q, idx) => {
@@ -9240,6 +9466,25 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
         }
         if (willOpen && typeof renderMath === 'function') renderMath();
     }
+    function toggleExpandCollapseGroup(containerId, bodySelector, btnEl, matrixPrefix) {
+        if (matrixPrefix) {
+            const rows = document.querySelectorAll(`tr[data-mat-ch^="${matrixPrefix}_"]`);
+            const anyHidden = Array.from(rows).some(r => r.classList.contains('hidden'));
+            toggleAllMatrixChapters(matrixPrefix, anyHidden);
+            if (btnEl) btnEl.innerText = anyHidden ? '🔼 Thu gọn' : '📂 Mở tất cả';
+            return;
+        }
+        const root = containerId ? document.getElementById(containerId) : document;
+        if (!root) return;
+        const targets = Array.from(root.querySelectorAll(bodySelector));
+        const anyHidden = targets.some(el => el.classList.contains('hidden'));
+        if (containerId === 'panel-lectures' && bodySelector === '.lec-ch-body') {
+            toggleAllLectureChapters(anyHidden);
+        } else {
+            toggleAllCollapsibleInContainer(containerId, bodySelector, anyHidden);
+        }
+        if (btnEl) btnEl.innerText = anyHidden ? '🔼 Thu gọn' : '📂 Mở tất cả';
+    }
     function toggleAllCollapsibleInContainer(containerId, bodySelector, expandAll) {
         const root = containerId ? document.getElementById(containerId) : document;
         if (!root) return;
@@ -9430,14 +9675,14 @@ ${lsDetail.theory_svg_title ? `<div style="font-size:10.8pt; font-weight:700; co
         const isStaff = currentUser.role === "admin" || currentUser.role === "teacher";
         let html = `
 <div class="card">
-<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+<div class="panel-head-row">
 <div>
-<h3 style="margin:0; color:var(--primary);">📖 BÀI GIẢNG – ${CURRICULUM_TREE[selectedFolderGrade].name}</h3>
-<div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem danh sách bài; bấm từng bài để mở lý thuyết, công thức và hình vẽ.</div>
+<h3 class="panel-head-title">📖 BÀI GIẢNG – ${CURRICULUM_TREE[selectedFolderGrade].name}</h3>
+<div class="panel-head-sub">Bấm vào từng chương và bài để xem lý thuyết, công thức & hình SVG.</div>
 </div>
-<div class="collapse-toolbar">
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLectureChapters(true)">📂 Mở tất cả chương</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLectureChapters(false)">🔼 Thu gọn tất cả</button>
+<div class="panel-actions">
+<button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup('panel-lectures', '.lec-ch-body', this)">📂 Mở tất cả</button>
+${isStaff ? `<button type="button" class="btn btn-sm" onclick="toggleLectureSourceUpdater()">🛠️ Cập nhật & AI</button><button type="button" class="btn btn-ghost btn-sm" onclick="loadLecturesForGrade('${selectedFolderGrade}', true)" title="Tải lại từ GitHub">🔄</button>` : ''}
 </div>
 </div>
 `;
@@ -9447,17 +9692,6 @@ ${lsDetail.theory_svg_title ? `<div style="font-size:10.8pt; font-weight:700; co
             const savedGhCfg = (() => { try { return JSON.parse(localStorage.getItem('GH_SYNC_CFG') || '{}'); } catch (e) { return {}; } })();
             const cachedReportHtml = (window._lectureCouncilReportHtml && window._lectureCouncilReportHtml[selectedFolderGrade]) || "";
             html += `
-<div class="auto-status-banner" style="background:#eff6ff; border-color:#93c5fd; color:#1e3a8a;">
-<div>
-<b>🛠️ Trung tâm Bài giảng Khối ${selectedFolderGrade}:</b>
-<span style="color:#334155; font-weight:500;">Hội đồng phản biện AI tự dò thiếu, bổ sung đủ dạng – đủ hình SVG và đẩy thẳng lên GitHub 1 chạm (không cần sửa <code>index.html</code>).</span>
-</div>
-<div style="display:flex; gap:8px; flex-wrap:wrap;">
-<button type="button" class="btn btn-sm" onclick="toggleLectureSourceUpdater()">📥 Cập nhật nguồn & Hội đồng phản biện</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="loadLecturesForGrade('${selectedFolderGrade}', true)">🔄 Tải lại từ GitHub</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllLessonDetailBoxes(true)">📖 Mở hết chi tiết</button>
-</div>
-</div>
 <div id="lecture-source-updater-box" class="word-upload-box ${prevUpdaterOpen ? '' : 'hidden'}" style="margin-bottom:14px; background:#f8fafc; border-color:#93c5fd;">
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
 <div style="font-weight:800; color:#1e3a8a; font-size:0.96rem;">🛡️ HỘI ĐỒNG PHẢN BIỆN CHUYÊN SÂU & CẬP NHẬT NGUỒN BÀI GIẢNG (KHỐI ${selectedFolderGrade})</div>
@@ -9676,10 +9910,7 @@ return `
 <h3 style="margin:0; color:var(--primary);">✍️ ĐỀ ÔN LUYỆN THEO CHƯƠNG – BÀI (${CURRICULUM_TREE[selectedFolderGrade].name})</h3>
 <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem danh sách bài và mở nhanh các <b>Đề 1, Đề 2...</b>. Các đề thi Giữa kì / Cuối kì / Ôn tốt nghiệp nằm ở tab <b>📝 Đề kiểm tra</b>.</div>
 </div>
-<div class="collapse-toolbar">
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-practice', '.prac-ch-body', true)">📂 Mở tất cả chương</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-practice', '.prac-ch-body', false)">🔼 Thu gọn tất cả</button>
-</div>
+<button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup('panel-practice', '.prac-ch-body', this)">📂 Mở tất cả</button>
 </div>
 `;
         chapters.forEach(ch => {
@@ -9709,10 +9940,11 @@ const codeBadgesHtml = lsExams.map((ex, idx) => {
 const codeNo = formatExamSeqNum(idx + 1);
 const pal = EXAM_COLOR_PALETTE[idx % EXAM_COLOR_PALETTE.length];
 const shortTitle = getCompactExamName(ex.title, idx);
+const safeExId = otapEscapeHtmlAttr(ex.id);
 return `
                                     <span style="display:inline-flex; align-items:center; border:1.5px solid ${pal.border}; background:${pal.bg}; border-radius:7px; overflow:hidden;">
-                                        <button type="button" style="border:none; background:transparent; color:${pal.text}; padding:4px 9px; font-size:0.78rem; font-weight:800; cursor:pointer;" title="${shortTitle.replace(/"/g, '&quot;')}" onclick="startSpecificExamById('${ex.id}')">Đề ${codeNo}</button>
-                                        ${canStaffEdit ? `<button type="button" title="Tải file Word (.docx) Đề ${codeNo} & Lời giải chi tiết (LaTeX)" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#047857; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" onclick="downloadExamToWordDocx('${ex.id}')">📥</button><button type="button" title="Xóa Đề ${codeNo}" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#dc2626; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" onclick="deleteSingleExamByStaff('${ex.id}')">✕</button>` : ''}
+                                        <button type="button" style="border:none; background:transparent; color:${pal.text}; padding:4px 9px; font-size:0.78rem; font-weight:800; cursor:pointer;" title="${otapEscapeHtmlAttr(shortTitle)}" data-exam-id="${safeExId}" onclick="startSpecificExamById(this.dataset.examId)">Đề ${codeNo}</button>
+                                        ${canStaffEdit ? `<button type="button" title="Tải Word (.docx)" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#047857; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" data-exam-id="${safeExId}" onclick="downloadExamToWordDocx(this.dataset.examId)">📥</button><button type="button" title="Xóa Đề ${codeNo}" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#dc2626; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" data-exam-id="${safeExId}" onclick="deleteSingleExamByStaff(this.dataset.examId)">✕</button>` : ''}
                                     </span>
                                 `;
 }).join('');
@@ -9830,28 +10062,25 @@ ${lsQs.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick
                 : (stStats.status === 'warn' ? '⚡ Khuyến nghị bấm "⚡ Tối ưu & Kiểm kê" để giữ web siêu mượt.' : '✅ Web đang chạy rất nhẹ và mượt.');
             const otherWarn = stStats.otherAppKB > 50 ? ` • <b style="color:#b91c1c;">Web khác cùng tên miền: ${stStats.otherAppKB} KB</b>` : '';
             html += `
-<div class="exam-sync-strip ${stCls}" style="margin-bottom:14px;">
-<div>
-💾 <b>localStorage:</b> ${stStats.totalKB.toLocaleString('vi-VN')} KB / 4.600 KB (${stStats.pct}%) | 🗄️ <b>IndexedDB:</b> ${stStats.idbTotalKB.toLocaleString('vi-VN')} KB • <span>${stLabel}</span>
-<div style="font-size:0.78rem; margin-top:3px; opacity:0.92;">Chi tiết localStorage — Ngân hàng: <b>${stStats.bankKB} KB</b> • Kho đề: <b>${stStats.examKB} KB</b> • Bài giảng: <b>${stStats.lectureKB} KB</b> • Lịch sử: <b>${stStats.recordsKB} KB</b>${otherWarn}</div>
+<div class="exam-sync-strip ${stCls}" style="margin-bottom:12px;">
+<div style="font-size:0.82rem;">
+💾 <b>Bộ nhớ:</b> ${stStats.pct}% (${stStats.totalKB.toLocaleString('vi-VN')} KB) • <b>IndexedDB:</b> ${stStats.idbTotalKB.toLocaleString('vi-VN')} KB${otherWarn}
 </div>
 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="openStorageManagerModal()">⚡ Tối ưu & Kiểm kê (1 chạm)</button>
-<button type="button" class="btn btn-success btn-sm" onclick="downloadGradeQuestionBankJsFile('${selectedFolderGrade}')">📦 Xuất file .js Khối ${selectedFolderGrade} lên GitHub</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="clearLocalWordBankCacheOnly()">🧹 Dọn thông minh</button>
+<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="openStorageManagerModal()">⚡ Tối ưu</button>
+<button type="button" class="btn btn-success btn-sm" onclick="downloadGradeQuestionBankJsFile('${selectedFolderGrade}')">📦 Xuất .js</button>
 </div>
 </div>
 <div class="card">
-<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+<div class="panel-head-row">
 <div>
-<h3 style="margin:0; color:var(--primary);">CÂY THƯ MỤC NGÂN HÀNG CÂU HỎI THEO MỨC ĐỘ</h3>
-<div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Chương</b> để xem các bài học, số câu từng mức độ và thao tác nạp/xem câu hỏi (tự động phân trang 20 câu/trang chống lag).</div>
-${autoRes && (autoRes.movedLesson > 0 || autoRes.updatedLevel > 0) ? `<div style="margin-top:6px; padding:6px 10px; border-radius:8px; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; font-size:0.82rem; font-weight:600;">✅ Hệ thống vừa tự động phân loại lại <b>${autoRes.movedLesson}</b> câu về đúng Chương/Bài và chuẩn hóa mức độ cho <b>${autoRes.updatedLevel}</b> câu dựa trên Ma trận đề & nội dung toán học!</div>` : ""}
+<h3 class="panel-head-title">🗂️ NGÂN HÀNG CÂU HỎI – ${CURRICULUM_TREE[selectedFolderGrade].name}</h3>
+<div class="panel-head-sub">Bấm vào chương để xem câu hỏi theo bài & mức độ NB – TH – VD – ĐS.</div>
+${autoRes && (autoRes.movedLesson > 0 || autoRes.updatedLevel > 0) ? `<div style="margin-top:5px; font-size:0.8rem; color:#059669; font-weight:600;">✅ Đã tự phân loại ${autoRes.movedLesson} câu & chuẩn hóa ${autoRes.updatedLevel} mức độ.</div>` : ""}
 </div>
-<div class="collapse-toolbar">
-<button type="button" class="btn btn-sm" style="background:#0d9488;" title="Tự động đối chiếu Ma trận các đề hiện có & nội dung toán học để phân bổ toàn bộ câu hỏi về đúng Chương, Bài & Mức độ" onclick="reclassifyQuestionBankForGrade('${selectedFolderGrade}', false)">🧭 Phân loại tự động theo Ma trận đề & Nội dung</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', true)">📂 Mở tất cả chương</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-bank', '.bank-ch-body', false)">🔼 Thu gọn tất cả</button>
+<div class="panel-actions">
+<button type="button" class="btn btn-sm" style="background:#0d9488;" onclick="reclassifyQuestionBankForGrade('${selectedFolderGrade}', false)">🧭 Phân loại</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup('panel-bank', '.bank-ch-body', this)">📂 Mở tất cả</button>
 </div>
 </div>
 `;
@@ -9942,13 +10171,7 @@ return `
                                             <span class="q-badge">VD: ${vdCnt}</span>
                                             <span class="q-badge" style="background:#dcfce7; color:#166534;">ĐS: ${tfCnt}</span>
                                             <button type="button" class="btn btn-outline btn-sm" onclick="toggleLessonQuestionsDrawer('${drawerKey}')">👁️ Xem (${lsQs.length})</button>
-                                            ${canUploadWord ? `
-<button type="button" class="btn btn-outline btn-sm" onclick="quickSelectWordTarget('${ls.id}', 'NB')">+ Nạp NB</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="quickSelectWordTarget('${ls.id}', 'TH')">+ Nạp TH</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="quickSelectWordTarget('${ls.id}', 'VD')">+ Nạp VD</button>
-<button type="button" class="btn btn-outline btn-sm" style="border-color:#059669; color:#059669;" onclick="quickSelectWordTargetTf('${ls.id}')">+ Nạp Đúng sai</button>
-<button type="button" class="btn btn-success btn-sm" onclick="quickSelectWordTargetAll('${ls.id}')">+ Nạp hết</button>
-` : ""}
+                                            ${canUploadWord ? `<button type="button" class="btn btn-success btn-sm" title="Nạp câu hỏi Word vào bài này (tự nhận diện 4 dạng & mức độ)" onclick="quickSelectWordTargetAll('${ls.id}')">+ Nạp Word</button>` : ""}
                                         </div>
                                     </div>
                                     ${drawerHtml}
@@ -12154,31 +12377,32 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
             const cardBorder = isStrict ? "#ef4444" : "#10b981";
             const titleCol = isStrict ? "#991b1b" : "#065f46";
             const btnBg = isStrict ? "#dc2626" : "#059669";
+            const safeIdAttr = otapEscapeHtmlAttr(ex.id);
             const btnTxt = hasPw
-                ? (isStrict ? "🔑 NHẬP MÃ & THI NGHIÊM TÚC" : "🔑 NHẬP MÃ & THI THỬ")
-                : (isStrict ? "🔒 VÀO THI NGHIÊM TÚC ➔" : "📝 LÀM BÀI THI THỬ ➔");
+                ? (isStrict ? "🔑 Nhập mã & Thi" : "🔑 Nhập mã")
+                : (isStrict ? "🔒 Vào thi" : "▶ Thi thử");
             return `
-<div class="exam-tile" style="background:#ffffff; border:1.6px solid ${cardBorder}; border-left:4.5px solid ${cardBorder};">
+<div class="exam-tile" style="background:#ffffff; border:1.5px solid ${cardBorder}; border-left:4px solid ${cardBorder};">
 <div>
 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-<strong style="font-size:0.93rem; color:${titleCol}; line-height:1.3;">${isStrict ? '🔒' : '📝'} ${disp.title}</strong>
-<span style="background:${isStrict ? '#fee2e2' : '#dcfce7'}; color:${titleCol}; border:1px solid ${cardBorder}; border-radius:10px; padding:2px 9px; font-size:0.76rem; font-weight:800; white-space:nowrap; flex-shrink:0;">${disp.badge}</span>
+<strong style="font-size:0.92rem; color:${titleCol}; line-height:1.3;">${isStrict ? '🔒' : '📝'} ${disp.title}</strong>
+<span style="background:${isStrict ? '#fee2e2' : '#dcfce7'}; color:${titleCol}; border:1px solid ${cardBorder}; border-radius:10px; padding:2px 8px; font-size:0.74rem; font-weight:800; white-space:nowrap; flex-shrink:0;">${disp.badge}</span>
 </div>
-${disp.subtitle ? `<div style="font-size:0.8rem; color:#1e3a8a; font-weight:600; margin-top:3px; line-height:1.3;">📄 ${disp.subtitle}</div>` : ''}
-<div style="font-size:0.79rem; color:#475569; margin-top:5px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-<span>⏱ ${ex.durationMinutes} phút</span>
-${hasPw ? '<span style="color:#b45309; font-weight:700;">🔑 Có mật khẩu</span>' : '<span style="color:#0284c7;">🔓 Mở tự do</span>'}
-${isStrict ? '<span style="color:#dc2626; font-weight:700;">• Làm 1 lần, cấm chuyển tab</span>' : '<span style="color:#059669; font-weight:600;">• Làm nhiều lần</span>'}
+${disp.subtitle ? `<div style="font-size:0.79rem; color:#1e3a8a; font-weight:600; margin-top:3px; line-height:1.3;">📄 ${disp.subtitle}</div>` : ''}
+<div style="font-size:0.78rem; color:#475569; margin-top:5px; display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+<span>⏱ ${ex.durationMinutes}p</span>
+${hasPw ? '<span style="color:#b45309; font-weight:700;">🔑 Khóa mã</span>' : '<span style="color:#0284c7;">🔓 Tự do</span>'}
+${isStrict ? '<span style="color:#dc2626; font-weight:700;">• 1 lần</span>' : '<span style="color:#059669;">• Nhiều lần</span>'}
 ${canStaffEdit ? (onCloud
-? '<span class="exam-origin-badge cloud" title="Đề này đã có trên máy chủ, điện thoại học sinh thấy được">☁️ ĐT thấy</span>'
-: '<span class="exam-origin-badge local" title="Đề mới chỉ lưu trên máy tính này, điện thoại học sinh CHƯA thấy">⚠️ Chỉ ở máy này</span>') : ''}
+? '<span class="exam-origin-badge cloud">☁️ Đã đồng bộ</span>'
+: '<span class="exam-origin-badge local">⚠️ Chưa phát hành</span>') : ''}
 </div>
 </div>
 <div class="exam-tile-actions">
-<button type="button" class="btn btn-sm" style="background:${btnBg}; flex:1;" onclick="launchMatrixExamById('${ex.id}')">${btnTxt}</button>
-${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm" title="Tải file Word (.docx) Đề & Lời giải chi tiết (công thức LaTeX)" onclick="downloadExamToWordDocx('${ex.id}')">📥 Tải Word</button>` : ''}
-${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm" title="Sửa thông tin & từng câu hỏi của đề này" onclick="openExamEditorModal('${ex.id}')">✏️ Sửa đề</button>` : ''}
-${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xóa đề này" onclick="deleteSingleExamByStaff('${ex.id}')">🗑️ Xóa</button>` : ''}
+<button type="button" class="btn btn-sm" style="background:${btnBg}; flex:1;" data-exam-id="${safeIdAttr}" onclick="launchMatrixExamById(this.dataset.examId)">${btnTxt}</button>
+${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm btn-icon" title="Tải Word (.docx)" data-exam-id="${safeIdAttr}" onclick="downloadExamToWordDocx(this.dataset.examId)">📥</button>` : ''}
+${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm btn-icon" title="Sửa đề" data-exam-id="${safeIdAttr}" onclick="openExamEditorModal(this.dataset.examId)">✏️</button>` : ''}
+${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm btn-icon" title="Xóa đề" data-exam-id="${safeIdAttr}" onclick="deleteSingleExamByStaff(this.dataset.examId)">🗑️</button>` : ''}
 </div>
 </div>
 `;
@@ -12205,10 +12429,7 @@ ${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xó
 <span style="font-size:0.78rem; font-weight:700;">Chỉ làm 1 lần • Chống gian lận chuyển tab</span>
 </div>
 <div class="strict-rules-notice">
-<b>📌 QUY ĐỊNH BẮT BUỘC ĐỐI VỚI ĐỀ KIỂM TRA NGHIÊM TÚC:</b><br>
-1. Mỗi học sinh chỉ được nộp bài <b>duy nhất 01 lần</b> (sau khi nộp hệ thống sẽ khóa đề và ghi điểm vào bảng điểm lớp).<br>
-2. <b>Không chuyển tab / không thoát khỏi màn hình thi</b> quá <b>02 lần</b>; nếu vi phạm hệ thống sẽ tự động thu bài.<br>
-3. Chuẩn bị giấy nháp, máy tính cầm tay và kiểm tra mạng ổn định trước khi bấm <b>VÀO THI NGHIÊM TÚC</b>. Hết giờ hệ thống tự động nộp bài.
+<b>📌 Quy định thi nghiêm túc:</b> Làm <b>01 lần duy nhất</b> • Không rời tab quá <b>02 lần</b> • Hết giờ tự thu bài.
 </div>
 <div class="exam-cards-grid">${strictList.map((ex, idx) => renderExamTile(ex, idx, sec)).join('')}</div>
 </div>`;
@@ -12229,43 +12450,25 @@ ${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm" title="Xó
         const syncSt = window._examSyncState || {};
         let syncBannerHtml = "";
         if (canStaffEdit && unsyncedLocalExams.length > 0) {
-            syncBannerHtml = `
-<div class="exam-sync-strip danger">
-<span>⚠️ <b>Đang có ${unsyncedLocalExams.length} đề mới chỉ lưu trên máy tính này — Điện thoại học sinh CHƯA THẤY!</b> Hãy phát hành ngay để đồng bộ sang điện thoại:</span>
-<div style="display:flex; gap:6px; flex-wrap:wrap;">
-<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="openSyncCenterModal()">🚀 Phát hành cho ĐT</button>
-<button type="button" class="btn btn-success btn-sm" onclick="downloadPublishedExamsJsFile()">📦 Tải file GitHub</button>
-</div>
-</div>
-`;
-        } else if (!canStaffEdit) {
-            const stExtra = (syncSt.status === 'syncing') ? `<b>${syncSt.text}</b>` : `📢 <b>Hướng dẫn học sinh:</b> Nếu em chưa thấy đề kiểm tra mới nhất thầy/cô vừa phát hành, hãy bấm nút <b>🔄 Cập nhật đề mới</b> bên phải để tải ngay bộ đề mới nhất!`;
-            syncBannerHtml = `
-<div class="student-update-guide">
-<span>${stExtra}</span>
-<button type="button" class="btn btn-sm" style="background:#1d4ed8; white-space:nowrap;" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Cập nhật đề mới</button>
-</div>
-`;
-        } else if (syncSt.text) {
-            syncBannerHtml = `
-<div class="exam-sync-strip ${syncSt.status === 'ok' ? 'ok' : (syncSt.status === 'warn' ? 'warn' : '')}">
-<span>${syncSt.text}</span>
-<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openSyncCenterModal()">⚙️ Trung tâm đồng bộ</button>
-</div>
-`;
+            syncBannerHtml = `<div class="exam-sync-strip danger"><span>⚠️ Có <b>${unsyncedLocalExams.length} đề</b> chưa phát hành lên máy chủ (điện thoại HS chưa thấy). Bấm <b>🚀 Phát hành</b> phía trên.</span></div>`;
+        } else if (!canStaffEdit && syncSt.status === 'syncing') {
+            syncBannerHtml = `<div class="exam-sync-strip ok"><span>${syncSt.text}</span></div>`;
+        } else if (canStaffEdit && syncSt.text) {
+            syncBannerHtml = `<div class="exam-sync-strip ${syncSt.status === 'ok' ? 'ok' : (syncSt.status === 'warn' ? 'warn' : '')}"><span>${syncSt.text}</span></div>`;
         }
         let html = `
 <div class="card" style="padding:16px 18px;">
-<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+<div class="panel-head-row">
 <div>
-<h3 style="margin:0; color:var(--primary); font-size:1.08rem;">📝 ĐỀ KIỂM TRA & THI – ${CURRICULUM_TREE[gradeStr].name}</h3>
-<div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">Bấm vào từng <b>Mục đề</b> (hoặc từng bài ở mục Thường xuyên) để xổ danh sách đề cần làm.</div>
+<h3 class="panel-head-title">📝 ĐỀ KIỂM TRA – ${CURRICULUM_TREE[gradeStr].name}</h3>
+<div class="panel-head-sub">Chọn mục đề bên dưới để bắt đầu làm bài.</div>
 </div>
-<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-exams', '.exam-sec-body, .exam-ls-body', true)">📂 Mở tất cả</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllCollapsibleInContainer('panel-exams', '.exam-sec-body, .exam-ls-body', false)">🔼 Thu gọn tất cả</button>
-${canStaffEdit ? `<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="openSyncCenterModal()">🚀 Phát hành cho ĐT</button>` : `<button type="button" class="btn btn-sm" style="background:#2563eb;" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Cập nhật đề mới</button>`}
-${canStaffEdit && testExams.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteAllExamsInGradeByAdmin()">🗑️ Xóa tất cả</button>` : ''}
+<div class="panel-actions">
+<button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup('panel-exams', '.exam-sec-body, .exam-ls-body', this)">📂 Mở tất cả</button>
+${canStaffEdit
+    ? `<button type="button" class="btn btn-sm" style="background:${unsyncedLocalExams.length > 0 ? '#dc2626' : '#0f766e'};" onclick="openSyncCenterModal()">🚀 Phát hành${unsyncedLocalExams.length > 0 ? ` (${unsyncedLocalExams.length})` : ''}</button>`
+    : `<button type="button" class="btn btn-sm" style="background:#1d4ed8;" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Cập nhật đề</button>`}
+${canStaffEdit && testExams.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteAllExamsInGradeByAdmin()">🗑️ Xóa hết</button>` : ''}
 </div>
 </div>
 ${syncBannerHtml}
@@ -12663,8 +12866,12 @@ return `
         }
     }
     function launchMatrixExamById(examId) {
-        const ex = getAllExamsList().find(e => e.id === examId);
-        if (!ex) return;
+        const targetId = String(examId ?? "").trim();
+        const ex = getAllExamsList().find(e => e && String(e.id ?? "").trim() === targetId);
+        if (!ex) {
+            alert("Không tìm thấy dữ liệu đề thi này. Vui lòng bấm '🔄 Cập nhật đề' rồi thử lại.");
+            return;
+        }
         const isStaffRole = (currentUser.role === "admin" || currentUser.role === "teacher");
         if (ex.strictMode && !isStaffRole) {
             const lockKey = `submitted_${ex.id}_${currentUser.cls}_${currentUser.name}`;
@@ -12790,10 +12997,7 @@ return `
         document.getElementById('mb-table-container').innerHTML = `
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
 <span style="font-size:0.86rem; color:#334155; font-weight:600;">💡 Bấm vào từng <b>Chương</b> để xổ các bài học cần rút câu từ ngân hàng:</span>
-<div class="collapse-toolbar">
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMatrixChapters('mb', true)">📂 Mở tất cả chương</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="toggleAllMatrixChapters('mb', false)">🔼 Thu gọn tất cả</button>
-</div>
+<button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup(null, null, this, 'mb')">📂 Mở tất cả</button>
 </div>
 <table class="matrix-table">
 <thead>
@@ -13210,7 +13414,8 @@ return `
         });
     }
     function startSpecificExamById(examId) {
-        const ex = getAllExamsList().find(e => e.id === examId);
+        const targetId = String(examId ?? "").trim();
+        const ex = getAllExamsList().find(e => e && String(e.id ?? "").trim() === targetId);
         if (!ex) {
             alert("Không tìm thấy đề này.");
             return;
@@ -13236,23 +13441,36 @@ return `
         }, selected);
     }
     function runExamFromMatrixObject(exObj, showCriticLog) {
-        normalizeAllQuestionsToMathType();
+        if (!exObj) { alert("Không tìm thấy cấu hình đề thi."); return; }
+        try { normalizeAllQuestionsToMathType(); } catch (_nErr) {}
+        let prePool = null;
         try {
             const localPools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
             const publishedPools = window.PUBLISHED_EXAM_POOLS || {};
-            const prePool = (exObj && exObj.id && Array.isArray(localPools[exObj.id]) && localPools[exObj.id].length > 0)
-                ? localPools[exObj.id]
-                : (exObj && exObj.id && Array.isArray(publishedPools[exObj.id]) && publishedPools[exObj.id].length > 0
-                    ? publishedPools[exObj.id]
-                    : null);
-            if (prePool && prePool.length > 0) {
-                const criticPre = runTwoRoundExpertCritic(prePool);
-                if (criticPre.verified.length > 0) {
-                    beginExamSession(exObj, criticPre.verified);
-                    return;
-                }
+            const exId = String(exObj.id || "").trim();
+            if (exId && Array.isArray(localPools[exId]) && localPools[exId].length > 0) {
+                prePool = localPools[exId];
+            } else if (exId && Array.isArray(publishedPools[exId]) && publishedPools[exId].length > 0) {
+                prePool = publishedPools[exId];
+            } else if (Array.isArray(exObj.questions) && exObj.questions.length > 0) {
+                prePool = exObj.questions;
             }
-        } catch (e) {}
+        } catch (_poolErr) { prePool = null; }
+        if (prePool && prePool.length > 0) {
+            let readyPre = [];
+            try {
+                const criticPre = runTwoRoundExpertCritic(prePool);
+                readyPre = (criticPre && Array.isArray(criticPre.verified) && criticPre.verified.length > 0)
+                    ? criticPre.verified
+                    : prePool.map(q => applyMathTypeConversionToQuestion({ ...q }, false));
+            } catch (_cErr) {
+                readyPre = prePool.map(q => applyMathTypeConversionToQuestion({ ...q }, false));
+            }
+            if (readyPre.length > 0) {
+                beginExamSession(exObj, readyPre);
+                return;
+            }
+        }
         let drawn = [];
         const usedIds = new Set();
         const matrixRules = Array.isArray(exObj.matrix) && exObj.matrix.length > 0
@@ -13299,13 +13517,18 @@ return `
             });
             drawn.push(...picked);
         }
-        const criticResult = runTwoRoundExpertCritic(drawn);
+        let criticResult = { verified: [], auditLogs: [] };
+        try {
+            criticResult = runTwoRoundExpertCritic(drawn);
+        } catch (_drErr) {
+            criticResult = { verified: drawn.map(q => applyMathTypeConversionToQuestion({ ...q }, false)), auditLogs: [] };
+        }
         if (showCriticLog && document.getElementById('ai-exam-preview-box')) {
             document.getElementById('ai-exam-preview-box').classList.remove('hidden');
-            document.getElementById('ai-exam-preview-text').value = criticResult.auditLogs.join("\n");
+            document.getElementById('ai-exam-preview-text').value = (criticResult.auditLogs || []).join("\n");
         }
         const readyQuestions = sortQuestionsEasyToHardBySection(
-            criticResult.verified.length > 0 ? criticResult.verified : drawn.map(applyMathTypeConversionToQuestion),
+            (criticResult.verified && criticResult.verified.length > 0) ? criticResult.verified : drawn.map(q => applyMathTypeConversionToQuestion({ ...q }, false)),
             false
         );
         if (readyQuestions.length === 0) {
@@ -13316,8 +13539,13 @@ return `
     }
     function beginExamSession(meta, rawQuestions) {
         otapPushNavSnapshot();
-        activeExamMeta = meta;
-        timeLeft = meta.durationMinutes * 60;
+        const safeMeta = {
+            ...(meta || {}),
+            durationMinutes: Math.max(1, Number(meta && meta.durationMinutes) || 15),
+            maxTabSwitches: Math.max(1, Number(meta && meta.maxTabSwitches) || 2)
+        };
+        activeExamMeta = safeMeta;
+        timeLeft = safeMeta.durationMinutes * 60;
         tabSwitchCount = 0;
         isSubmitted = false;
         const nowStr = new Date().toLocaleString('vi-VN');
@@ -13325,27 +13553,34 @@ return `
             time: nowStr,
             name: currentUser.name,
             cls: currentUser.cls,
-            exam: meta.id,
+            exam: safeMeta.id || "EXAM",
             score: 0,
             detail: "Đang làm bài...",
             tabSwitches: 0,
             status: "DOING"
         });
         saveExamRecordsToStorage();
-        // BẮT BUỘC sắp xếp từ Dễ đến Khó (NB -> TH -> VD -> VDC) trong từng dạng; chỉ đảo thứ tự ngẫu nhiên giữa các câu CÙNG MỨC ĐỘ
-        const hydratedQuestions = (rawQuestions || []).map(item => applyMathTypeConversionToQuestion({ ...item }, false));
+        const hydratedQuestions = (rawQuestions || []).filter(Boolean).map(item => {
+            try { return applyMathTypeConversionToQuestion({ ...item }, false); } catch (_e) { return { ...item }; }
+        });
         const orderedQuestions = sortQuestionsEasyToHardBySection(hydratedQuestions, true);
         preparedQuestions = orderedQuestions.map(item => {
-            if (item.type === "mcq" && Array.isArray(item.options) && item.options.length > 0) {
-                const correctText = item.options[item.answer];
-                const mixedOpts = shuffleArray(item.options);
-                return { ...item, mixedOptions: mixedOpts, correctIndex: mixedOpts.indexOf(correctText) };
+            if (item.type === "mcq") {
+                const opts = Array.isArray(item.options) && item.options.length > 0 ? item.options : ["A", "B", "C", "D"];
+                const ansIdx = (typeof item.answer === "number" && item.answer >= 0 && item.answer < opts.length) ? item.answer : 0;
+                const correctText = opts[ansIdx];
+                const mixedOpts = shuffleArray(opts);
+                return { ...item, options: opts, mixedOptions: mixedOpts, correctIndex: Math.max(0, mixedOpts.indexOf(correctText)) };
+            }
+            if (item.type === "tf") {
+                const sts = Array.isArray(item.statements) ? item.statements.map(s => ({ text: String(s?.text || ""), correct: Boolean(s?.correct), explain: s?.explain || "" })) : [];
+                return { ...item, statements: sts };
             }
             return item;
         });
         document.getElementById('display-student').innerText = "Thí sinh: " + currentUser.name;
         document.getElementById('display-class').innerText = "Lớp: " + currentUser.cls;
-        document.getElementById('violation-display').innerText = `Chuyển tab: 0/${meta.maxTabSwitches}`;
+        document.getElementById('violation-display').innerText = `Chuyển tab: 0/${safeMeta.maxTabSwitches}`;
         document.getElementById('violation-display').classList.toggle('hidden', !meta.strictMode);
         document.getElementById('portal-screen').classList.add('hidden');
         document.getElementById('result-screen').classList.add('hidden');
@@ -13375,28 +13610,35 @@ return `
                 currentSection = "essay";
                 html += `<div class="section-header">PHẦN IV. TỰ LUẬN</div>`;
             }
+            const qTitleHtml = q._mtNormalized ? String(q.q || "") : convertLatexToMathTypeFormat(String(q.q || ""), false, q);
+            const ptsLbl = q.points || (q.type === "tf" ? 1 : (q.type === "short" ? 0.5 : 0.25));
             if (q.type === "mcq") {
+                const optsList = Array.isArray(q.mixedOptions) ? q.mixedOptions : (Array.isArray(q.options) ? q.options : []);
                 html += `
 <div class="question-card">
-<div class="q-title"><span class="badge">${q.points}đ</span> Câu ${idx + 1}: ${q.level ? `<b>[${q.level}]</b> ` : ''}${convertLatexToMathTypeFormat(q.q)}</div>
-${q.mixedOptions.map((opt, optIdx) => `
+<div class="q-title"><span class="badge">${ptsLbl}đ</span> Câu ${idx + 1}: ${q.level ? `<b>[${q.level}]</b> ` : ''}${qTitleHtml}</div>
+${optsList.map((opt, optIdx) => {
+    const optHtml = q._mtNormalized ? cleanOptionDuplicatePrefix(String(opt || "")) : convertTextOnlyMathType(cleanOptionDuplicatePrefix(String(opt || "")));
+    return `
                             <label class="option-label">
                                 <input type="radio" name="q_${idx}" value="${optIdx}">
-                                <span><strong>${letters[optIdx]}.</strong> ${convertLatexToMathTypeFormat(cleanOptionDuplicatePrefix(opt))}</span>
+                                <span><strong>${letters[optIdx] || optIdx}.</strong> ${optHtml}</span>
                             </label>
-                        `).join('')}
+                        `;
+}).join('')}
 </div>
 `;
             } else if (q.type === "tf") {
+                const stList = Array.isArray(q.statements) ? q.statements : [];
                 html += `
 <div class="question-card">
-<div class="q-title"><span class="badge" style="background:#dcfce7; color:#166534;">Đúng / Sai (${q.points}đ)</span> Câu ${idx + 1}: ${convertLatexToMathTypeFormat(q.q)}</div>
+<div class="q-title"><span class="badge" style="background:#dcfce7; color:#166534;">Đúng / Sai (${ptsLbl}đ)</span> Câu ${idx + 1}: ${qTitleHtml}</div>
 <table class="tf-table">
 <thead><tr><th>Mệnh đề</th><th class="center">Đúng</th><th class="center">Sai</th></tr></thead>
 <tbody>
-${q.statements.map((st, sIdx) => `
+${stList.map((st, sIdx) => `
                                     <tr>
-                                        <td><strong>${subLetters[sIdx]}</strong> ${st.text}</td>
+                                        <td><strong>${subLetters[sIdx] || (sIdx + 1 + ")")}</strong> ${String(st?.text || "")}</td>
                                         <td class="center"><input type="radio" name="q_${idx}_${sIdx}" value="true"></td>
                                         <td class="center"><input type="radio" name="q_${idx}_${sIdx}" value="false"></td>
                                     </tr>
@@ -13408,7 +13650,7 @@ ${q.statements.map((st, sIdx) => `
             } else if (q.type === "short") {
                 html += `
 <div class="question-card">
-<div class="q-title"><span class="badge">${q.points}đ</span> Câu ${idx + 1}: ${q.level ? `<b>[${q.level}]</b> ` : ''}${convertLatexToMathTypeFormat(q.q)}</div>
+<div class="q-title"><span class="badge">${ptsLbl}đ</span> Câu ${idx + 1}: ${q.level ? `<b>[${q.level}]</b> ` : ''}${qTitleHtml}</div>
 <div class="short-input-wrap">
 <input type="text" id="q_short_${idx}" placeholder="Nhập đáp số">
 </div>
@@ -13417,7 +13659,7 @@ ${q.statements.map((st, sIdx) => `
             } else if (q.type === "essay") {
                 html += `
 <div class="question-card">
-<div class="q-title"><span class="badge">${q.points}đ</span> Câu ${idx + 1}: ${q.level ? `<b>[${q.level}]</b> ` : ''}${convertLatexToMathTypeFormat(q.q)}</div>
+<div class="q-title"><span class="badge">${ptsLbl}đ</span> Câu ${idx + 1}: ${q.level ? `<b>[${q.level}]</b> ` : ''}${qTitleHtml}</div>
                         <textarea id="q_essay_${idx}" rows="4" placeholder="Trình bày lời giải tự luận của em..."></textarea>
 </div>
 `;
