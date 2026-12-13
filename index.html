@@ -770,6 +770,104 @@ header p{font-size:0.84rem;opacity:0.9;margin-top:2px;}
 </div>
 </div>
 </div>
+<div id="edit-lecture-modal" class="modal-backdrop hidden">
+<div class="modal-box" style="max-width:720px; max-height:92vh; overflow-y:auto;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+<h3 style="margin:0; color:var(--primary);" id="elm-heading">✏️ CHỈNH SỬA BÀI GIẢNG (CHUẨN MATHTYPE)</h3>
+<button type="button" class="btn btn-outline btn-sm" onclick="closeEditLectureModal()">✖ Đóng</button>
+</div>
+<input type="hidden" id="elm-grade">
+<input type="hidden" id="elm-ch-id">
+<input type="hidden" id="elm-ls-id">
+<div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:9px; padding:10px 12px; margin-bottom:12px;">
+<label for="elm-ai-note" style="font-size:0.84rem; color:#065f46; margin-bottom:5px;">✨ Bổ sung nhanh bằng AI (không cần sửa file index.html):</label>
+<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+<input type="text" id="elm-ai-note" placeholder="Nhập phần thiếu, VD: Bổ sung công thức hàm bậc 2/bậc 1 vào mục II..." style="flex:1 1 260px; font-size:0.86rem; padding:7px 10px;">
+<button type="button" class="btn btn-success btn-sm" id="btn-elm-ai-patch" onclick="aiSupplementSingleLessonFromModal()">✨ AI bổ sung vào bài này</button>
+</div>
+<div id="elm-ai-status" style="font-size:0.81rem; font-weight:700; color:#047857; margin-top:5px;"></div>
+</div>
+<div class="form-group">
+<label for="elm-title">Tên bài học:</label>
+<input type="text" id="elm-title">
+</div>
+<div class="form-group">
+<label for="elm-theory">I. Lý thuyết trọng tâm (mỗi mục ngăn cách bằng 1 dòng trống):</label>
+<textarea id="elm-theory" rows="5" style="font-size:0.88rem; line-height:1.5;"></textarea>
+</div>
+<div class="form-group">
+<label for="elm-formulas">II. Công thức & Phương pháp giải (mỗi ý chính ngăn cách bằng 1 dòng trống):</label>
+<textarea id="elm-formulas" rows="7" style="font-size:0.88rem; line-height:1.5;"></textarea>
+</div>
+<div class="form-group">
+<label for="elm-svg-title">Tiêu đề hình minh họa SVG:</label>
+<input type="text" id="elm-svg-title">
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+<button type="button" class="btn btn-success btn-sm" onclick="saveEditedLectureLesson(false)">💾 Lưu trên web</button>
+<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="saveEditedLectureLesson(true)">🚀 Lưu & Đẩy thẳng GitHub</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="closeEditLectureModal()">Hủy</button>
+</div>
+</div>
+</div>
+<div id="lecture-rules-modal" class="modal-backdrop hidden">
+<div class="modal-box" style="max-width:740px; max-height:92vh; overflow-y:auto;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+<h3 style="margin:0; color:var(--primary);">📜 QUY TẮC KIỂM ĐỊNH TỔNG QUÁT & ĐỘNG (KHỐI 10–11–12)</h3>
+<button type="button" class="btn btn-outline btn-sm" onclick="closeLectureRulesModal()">✖ Đóng</button>
+</div>
+<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:9px 12px; font-size:0.82rem; color:#1e3a8a; margin-bottom:12px; line-height:1.5;">
+<b>4 lớp kiểm định tổng quát tự động áp dụng cho mọi bài:</b><br>
+1) <b>Tách vùng kiểm định</b>: Không lấy tiêu đề hình SVG làm căn cứ công thức.<br>
+2) <b>Đối chiếu chéo Hình SVG ↔ Mục II Công thức</b> &amp; <b>Tên bài ↔ Lý thuyết/Công thức</b>.<br>
+3) <b>Chuẩn GDPT 2018 &amp; MathType</b>: Đủ lý thuyết/công thức/SVG, sạch lỗi LaTeX.<br>
+4) <b>Quy tắc động bên dưới</b> lưu thẳng vào <code>data/lectures/audit_rules.json</code> trên GitHub — thêm/sửa bất kỳ lúc nào mà <b>không cần cập nhật lại index.html</b>.
+</div>
+<div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:10px 12px; margin-bottom:12px;">
+<div style="font-weight:700; color:#0f172a; font-size:0.86rem; margin-bottom:8px;">➕ Thêm quy tắc bắt buộc mới cho bất kỳ bài học nào:</div>
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-bottom:8px;">
+<div>
+<label style="font-size:0.8rem; margin-bottom:3px;">Khối:</label>
+<select id="lrm-grade" onchange="populateLectureRulesLessonSelect()" style="font-size:0.84rem; padding:6px 8px;">
+<option value="10">Toán 10</option>
+<option value="11">Toán 11</option>
+<option value="12" selected>Toán 12</option>
+</select>
+</div>
+<div style="grid-column: span 2;">
+<label style="font-size:0.8rem; margin-bottom:3px;">Bài học áp dụng:</label>
+<select id="lrm-lesson" style="font-size:0.84rem; padding:6px 8px;"></select>
+</div>
+</div>
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:8px;">
+<div>
+<label style="font-size:0.8rem; margin-bottom:3px;">Phạm vi kiểm tra:</label>
+<select id="lrm-scope" style="font-size:0.84rem; padding:6px 8px;">
+<option value="formulas">Mục II – Công thức & PP giải</option>
+<option value="content">Mục I & II (Lý thuyết + Công thức)</option>
+<option value="theory">Mục I – Lý thuyết trọng tâm</option>
+<option value="svg">Hình vẽ Vector SVG</option>
+</select>
+</div>
+<div>
+<label style="font-size:0.8rem; margin-bottom:3px;">Tên tiêu chí bắt buộc:</label>
+<input type="text" id="lrm-label" placeholder="VD: Công thức nhận diện hàm bậc 2/bậc 1" style="font-size:0.84rem; padding:6px 8px;">
+</div>
+<div>
+<label style="font-size:0.8rem; margin-bottom:3px;">Từ khóa khớp (ngăn cách bởi |):</label>
+<input type="text" id="lrm-pattern" placeholder="VD: bậc 2/bậc 1|tiệm cận xiên|TCX" style="font-size:0.84rem; padding:6px 8px;">
+</div>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+<button type="button" class="btn btn-success btn-sm" onclick="addCustomLectureAuditRule()">➕ Thêm quy tắc</button>
+<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="pushLectureAuditRulesToGitHub()">🚀 Lưu quy tắc lên GitHub</button>
+<span id="lrm-status" style="font-size:0.82rem; font-weight:700; color:#047857;"></span>
+</div>
+</div>
+<div style="font-weight:700; color:#1e3a8a; font-size:0.86rem; margin-bottom:6px;">Danh sách quy tắc động đã lưu (áp dụng ngay khi bấm Dò quét):</div>
+<div id="lrm-rules-list" style="max-height:240px; overflow-y:auto; border:1px solid #cbd5e1; border-radius:8px; padding:8px; background:#fff; font-size:0.83rem;"></div>
+</div>
+</div>
 <div id="edit-exam-modal" class="modal-backdrop hidden">
 <div class="modal-box" style="max-width:760px; max-height:92vh; overflow-y:auto;">
 <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
@@ -9613,8 +9711,25 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
         }
         return null;
     }
+    const T12_C1_B4_RATIONAL_21_FORMULA = `**Nhận diện nhanh hàm phân thức bậc 2/bậc 1 $y = \\frac{ax^2 + bx + c}{px + q}$ ($a, p \\ne 0$, đa thức tử không chia hết cho mẫu):**<ul style="margin:6px 0 2px; padding-left:22px; list-style-type:circle;"><li style="margin-bottom:4px;">Chia đa thức đưa về dạng $y = mx + n + \\frac{k}{px + q}$ với $m = \\frac{a}{p},\\; k \\ne 0$</li><li style="margin-bottom:4px;">TCĐ $x = -\\frac{q}{p}$; TCX $y = mx + n$; Tâm đối xứng $I$ là giao điểm của TCĐ và TCX</li><li style="margin-bottom:4px;">Nhánh phải ($x \\to +\\infty$) đi lên $\\Rightarrow m = \\frac{a}{p} > 0$, đi xuống $\\Rightarrow m = \\frac{a}{p} < 0$</li><li style="margin-bottom:4px;">Giao trục $Oy$ tại $\\left(0; \\frac{c}{q}\\right)$ (với $q \\ne 0$)</li><li style="margin-bottom:2px;">Cực trị ($y' = m - \\frac{kp}{(px + q)^2}$): có $2$ điểm cực trị đối xứng qua $I$ khi $mkp > 0$; không có cực trị khi $mkp < 0$.</li></ul>`;
+    function ensureCoreLectureFormulas(lsDetail) {
+        if (!lsDetail || typeof lsDetail !== "object") return lsDetail;
+        const lid = String(lsDetail.lesson_id || "").toUpperCase();
+        const ltitle = String(lsDetail.lesson_title || "");
+        const isT12C1B4 = lid === "T12_C1_B4" || (/bài\s*4\b/i.test(ltitle) && /khảo sát/i.test(ltitle));
+        if (isT12C1B4) {
+            if (!Array.isArray(lsDetail.formulas)) lsDetail.formulas = [];
+            const fmJoined = lsDetail.formulas.join(" ");
+            if (!/bậc\s*2\s*(?:trên|\/)\s*bậc\s*1|tiệm cận xiên|\bTCX\b|ax\^2\s*\+\s*bx\s*\+\s*c/i.test(fmJoined)) {
+                lsDetail.formulas.push(T12_C1_B4_RATIONAL_21_FORMULA);
+                if (window._dirtyLectureChapterIds) window._dirtyLectureChapterIds.add("T12_C1");
+            }
+        }
+        return lsDetail;
+    }
     function buildLessonDetailInnerHtml(lsDetail) {
         if (!lsDetail) return '';
+        ensureCoreLectureFormulas(lsDetail);
         let h = `<div class="mt-lesson-root" style="font-size:15.5px; color:#0f172a; line-height:1.74;">`;
         if (Array.isArray(lsDetail.theory) && lsDetail.theory.length > 0) {
             h += `<div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">I. Lý thuyết trọng tâm:</div><ul style="margin:0 0 12px; padding-left:20px;">`;
@@ -9706,6 +9821,8 @@ Tự động rà soát toàn bộ các chương/bài của <b>Toán ${selectedFo
 <button type="button" class="btn btn-sm" onclick="runLectureDeepCouncilAudit('${selectedFolderGrade}')">🔍 1. Dò quét nội dung thiếu (Khối ${selectedFolderGrade})</button>
 <button type="button" class="btn btn-success btn-sm" id="btn-lec-council-fix-all" onclick="aiCouncilSupplementAllMissingInGrade('${selectedFolderGrade}')">✨ 2. Hội đồng AI tự bổ sung TẤT CẢ mục thiếu</button>
 <button type="button" class="btn btn-sm" style="background:#0f766e;" id="btn-lec-gh-push-all" onclick="pushUpdatedLecturesToGitHub('${selectedFolderGrade}')">🚀 3. Đẩy thẳng lên GitHub (${dirtyCount > 0 ? dirtyCount + ' chương mới' : 'Đồng bộ 1 chạm'})</button>
+<button type="button" class="btn btn-outline btn-sm" id="btn-lec-ai-semantic-audit" onclick="runAiSemanticDeepAudit('${selectedFolderGrade}')">🧠 AI rà soát ngữ nghĩa SGK</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="openLectureRulesModal('${selectedFolderGrade}')">📜 Quy tắc kiểm định</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleCollapsibleSection('lec-council-keys-box', 'lec-council-keys-chev')"><span id="lec-council-keys-chev">▸</span> ⚙️ Key AI / GitHub (${savedGemKey ? 'AI✓' : 'AI?'} • ${savedGhCfg.token ? 'GH✓' : 'GH?'})</button>
 </div>
 <div id="lec-council-keys-box" class="hidden" style="background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:10px 12px; margin-bottom:10px;">
@@ -9820,7 +9937,10 @@ return `
                                     <div class="lesson-item" style="flex-direction:column; align-items:stretch;">
                                         <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:10px; flex-wrap:wrap; cursor:pointer;" onclick="toggleLessonDetailBox('${ls.id}')">
                                             <span style="font-weight:700; color:#0f172a;">📄 ${ls.title}</span>
-                                            <button type="button" class="btn btn-outline btn-sm" id="btn-ls-detail-${ls.id}" onclick="event.stopPropagation(); toggleLessonDetailBox('${ls.id}')">${lsOpen ? '🔼 Thu gọn bài giảng' : '📖 Xem bài giảng & hình vẽ'}</button>
+                                            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                                ${isStaff ? `<button type="button" class="btn btn-ghost btn-sm" title="Chỉnh sửa nội dung bài giảng này" onclick="event.stopPropagation(); openEditLectureModal('${selectedFolderGrade}', '${ch.id}', '${ls.id}')">✏️ Sửa</button>` : ''}
+                                                <button type="button" class="btn btn-outline btn-sm" id="btn-ls-detail-${ls.id}" onclick="event.stopPropagation(); toggleLessonDetailBox('${ls.id}')">${lsOpen ? '🔼 Thu gọn bài giảng' : '📖 Xem bài giảng & hình vẽ'}</button>
+                                            </div>
                                         </div>
                                         <div id="ls-detail-${ls.id}" class="lecture-body ${lsOpen ? '' : 'hidden'}" style="width:100%; margin-top:8px;">
                                             ${buildLessonDetailInnerHtml(detail)}
@@ -9844,6 +9964,126 @@ return `
         if (typeof renderMath === 'function') renderMath();
         if (!skipFetch && typeof loadLecturesForGrade === "function") {
             loadLecturesForGrade(selectedFolderGrade, false);
+        }
+    }
+    function openEditLectureModal(grade, chId, lessonId) {
+        if (currentUser.role !== "admin" && currentUser.role !== "teacher") return;
+        const g = String(grade || selectedFolderGrade || "12");
+        const ch = (CURRICULUM_TREE[g]?.chapters || []).find(c => c.id === chId);
+        const ls = ch ? (ch.lessons || []).find(l => l.id === lessonId) : null;
+        const chData = (window.LECTURE_CHAPTER_STORE || {})[chId];
+        const detail = (ls && chData) ? findLessonDetailInChapterData(ls, chData) : null;
+        if (!detail) {
+            alert("Bài học này chưa có dữ liệu JSON để sửa. Thầy hãy dùng Hội đồng AI bổ sung trước.");
+            return;
+        }
+        ensureCoreLectureFormulas(detail);
+        document.getElementById('elm-grade').value = g;
+        document.getElementById('elm-ch-id').value = chId;
+        document.getElementById('elm-ls-id').value = lessonId;
+        document.getElementById('elm-heading').innerText = `✏️ SỬA BÀI GIẢNG: ${ls.title}`;
+        document.getElementById('elm-title').value = detail.lesson_title || ls.title || "";
+        document.getElementById('elm-theory').value = (Array.isArray(detail.theory) ? detail.theory : []).join("\n\n");
+        document.getElementById('elm-formulas').value = (Array.isArray(detail.formulas) ? detail.formulas : []).join("\n\n");
+        document.getElementById('elm-svg-title').value = detail.svg_title || "";
+        if (document.getElementById('elm-ai-note')) document.getElementById('elm-ai-note').value = "";
+        if (document.getElementById('elm-ai-status')) document.getElementById('elm-ai-status').innerText = "";
+        document.getElementById('edit-lecture-modal').classList.remove('hidden');
+    }
+    function closeEditLectureModal() {
+        document.getElementById('edit-lecture-modal')?.classList.add('hidden');
+    }
+    async function saveEditedLectureLesson(pushToGitHub) {
+        const g = document.getElementById('elm-grade')?.value || selectedFolderGrade || "12";
+        const chId = document.getElementById('elm-ch-id')?.value || "";
+        const lessonId = document.getElementById('elm-ls-id')?.value || "";
+        const ch = (CURRICULUM_TREE[g]?.chapters || []).find(c => c.id === chId);
+        const ls = ch ? (ch.lessons || []).find(l => l.id === lessonId) : null;
+        const chData = (window.LECTURE_CHAPTER_STORE || {})[chId];
+        const detail = (ls && chData) ? findLessonDetailInChapterData(ls, chData) : null;
+        if (!detail) return;
+        const splitBlocks = (txt) => String(txt || "").replace(/\r\n?/g, "\n").split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
+        const newTitle = (document.getElementById('elm-title')?.value || "").trim();
+        if (newTitle) detail.lesson_title = newTitle;
+        detail.theory = splitBlocks(document.getElementById('elm-theory')?.value || "");
+        detail.formulas = splitBlocks(document.getElementById('elm-formulas')?.value || "");
+        detail.svg_title = (document.getElementById('elm-svg-title')?.value || "").trim();
+        window._dirtyLectureChapterIds.add(chId);
+        otapWriteJson('CUSTOM_LECTURE_' + chId, chData);
+        closeEditLectureModal();
+        renderLecturesTreePanel(true);
+        if (pushToGitHub) {
+            const ok = await pushSingleLectureChapterToGitHub(g, chId, false);
+            if (ok) {
+                alert(`✅ Đã lưu và đẩy trực tiếp ${ch.title} lên GitHub! Chờ ~30 giây để web cập nhật cho toàn trường.`);
+            }
+        } else {
+            alert(`✅ Đã lưu chỉnh sửa bài giảng ngay trên web! Thầy có thể bấm 'Đẩy GitHub' để đồng bộ vĩnh viễn.`);
+        }
+    }
+    async function aiSupplementSingleLessonFromModal() {
+        const g = document.getElementById('elm-grade')?.value || selectedFolderGrade || "12";
+        const chId = document.getElementById('elm-ch-id')?.value || "";
+        const lessonId = document.getElementById('elm-ls-id')?.value || "";
+        const userNote = (document.getElementById('elm-ai-note')?.value || "").trim();
+        const statusEl = document.getElementById('elm-ai-status');
+        const btn = document.getElementById('btn-elm-ai-patch');
+        const apiKey = getActiveGeminiKeyForLectureCouncil();
+        if (!apiKey) {
+            if (statusEl) statusEl.innerText = "⚠️ Chưa có Gemini API Key. Hãy nhập ở mục ⚙️ Key AI / GitHub trước.";
+            return;
+        }
+        const ch = (CURRICULUM_TREE[g]?.chapters || []).find(c => c.id === chId);
+        const ls = ch ? (ch.lessons || []).find(l => l.id === lessonId) : null;
+        if (!ch || !ls) return;
+        const splitBlocks = (txt) => String(txt || "").replace(/\r\n?/g, "\n").split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
+        const curTheory = splitBlocks(document.getElementById('elm-theory')?.value || "");
+        const curFormulas = splitBlocks(document.getElementById('elm-formulas')?.value || "");
+        const curSvgTitle = (document.getElementById('elm-svg-title')?.value || "").trim();
+        const curTitle = (document.getElementById('elm-title')?.value || ls.title || "").trim();
+        if (btn) btn.disabled = true;
+        if (statusEl) statusEl.innerText = "⏳ AI đang phân tích bài học và bổ sung phần còn thiếu chuẩn SGK – MathType...";
+        const prompt = `${AI_LECTURE_STRICT_RULES}
+NHIỆM VỤ: Bổ sung & hoàn thiện DUY NHẤT bài học sau (GIỮ NGUYÊN 100% nội dung đúng hiện có, TUYỆT ĐỐI KHÔNG cắt gọt):
+- Khối: Toán ${g} | Chương: ${ch.title}
+- Bài học: ${curTitle} (lesson_id: "${ls.id}")
+- Yêu cầu cần đạt chương: ${CURRICULUM_YCCD[ch.id] || ch.title}
+- Tiêu đề hình vẽ SVG hiện tại: "${curSvgTitle}"
+- YÊU CẦU CỤ THỂ CỦA GIÁO VIÊN: ${userNote || "Đối chiếu chặt SGK GDPT 2018 – KNTT và tiêu đề hình vẽ SVG; tự phát hiện và bổ sung mọi dạng bài, công thức nhận diện hoặc định lí trọng tâm còn thiếu vào mục I hoặc mục II."}
+- NỘI DUNG HIỆN CÓ:
+${JSON.stringify({ lesson_title: curTitle, theory: curTheory, formulas: curFormulas, svg_title: curSvgTitle })}
+
+TRẢ VỀ ĐÚNG 1 OBJECT JSON DUY NHẤT (không viết chữ ngoài JSON):
+{
+  "lesson_title": "${curTitle}",
+  "theory": ["Mục lý thuyết 1...", "Mục lý thuyết 2..."],
+  "formulas": ["**Tên mục công thức 1:** ... (có thể dùng danh sách <ul><li> chuẩn đẹp đồng bộ)", "**Tên mục công thức 2:** ..."],
+  "svg_title": "${curSvgTitle}",
+  "added_summary": "Tóm tắt ngắn 1 câu những gì vừa bổ sung"
+}`;
+        try {
+            const res = await callGeminiJsonObject(prompt, apiKey);
+            if (!res || (!Array.isArray(res.theory) && !Array.isArray(res.formulas))) {
+                throw new Error("AI trả về dữ liệu chưa đúng cấu trúc.");
+            }
+            const cleanLatex = (s) => String(s || "")
+                .replace(/\\int([^$]{0,60}[^\\]),\s*(?:\\mathrm\{d\}|d)([a-zA-Z])/g, "\\int$1\\,\\mathrm{d}$2")
+                .replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2")
+                .trim();
+            if (Array.isArray(res.theory) && res.theory.length > 0) {
+                document.getElementById('elm-theory').value = res.theory.map(cleanLatex).filter(Boolean).join("\n\n");
+            }
+            if (Array.isArray(res.formulas) && res.formulas.length > 0) {
+                document.getElementById('elm-formulas').value = res.formulas.map(cleanLatex).filter(Boolean).join("\n\n");
+            }
+            if (res.svg_title) {
+                document.getElementById('elm-svg-title').value = cleanLatex(res.svg_title);
+            }
+            if (statusEl) statusEl.innerText = `✅ Xong! ${res.added_summary || "Đã điền phần bổ sung vào khung bên dưới."} Kiểm tra lại rồi bấm '🚀 Lưu & Đẩy thẳng GitHub'.`;
+        } catch (err) {
+            if (statusEl) statusEl.innerText = `❌ Lỗi AI: ${err.message}`;
+        } finally {
+            if (btn) btn.disabled = false;
         }
     }
     function toggleLectureBody(lecId) {
@@ -13997,6 +14237,7 @@ ${bodyHTML}
                         } else if (/t12_bai_giang\.json/i.test(p) || (g === "12" && data.chapters && typeof data.chapters === "object")) {
                             assignGradeBundleToChapters("12", data);
                         } else {
+                            if (Array.isArray(data.lesson_details)) data.lesson_details.forEach(ensureCoreLectureFormulas);
                             window.LECTURE_CHAPTER_STORE[ch.id] = data;
                         }
                         return true;
@@ -14069,9 +14310,9 @@ ${bodyHTML}
             { label: "Tiệm cận xiên", regex: /tiệm cận xiên/i }
         ],
         "T12_C1_B4": [
-            { label: "Hàm đa thức bậc ba", regex: /bậc ba|ax\^3|ax³/i },
-            { label: "Hàm hữu tỉ bậc 1 trên bậc 1 (không bị cắt gọt!)", regex: /bậc 1\s*(?:trên|\/)\s*bậc 1|ad\s*-\s*bc|cx\s*\+\s*d/i },
-            { label: "Hàm hữu tỉ bậc 2 trên bậc 1 (tiệm cận xiên)", regex: /bậc 2\s*(?:trên|\/)\s*bậc 1|mx\s*\+\s*n/i },
+            { label: "Hàm đa thức bậc ba", checkFormulas: true, regex: /bậc ba|ax\^3|ax³/i },
+            { label: "Hàm hữu tỉ bậc 1 trên bậc 1 (không bị cắt gọt!)", checkFormulas: true, regex: /bậc 1\s*(?:trên|\/)\s*bậc 1|ad\s*-\s*bc|cx\s*\+\s*d/i },
+            { label: "Công thức nhận diện hàm hữu tỉ bậc 2 trên bậc 1 (tiệm cận xiên) ở mục II", checkFormulas: true, regex: /bậc 2\s*(?:trên|\/)\s*bậc 1|tiệm cận xiên|\bTCX\b|mx\s*\+\s*n/i },
             { label: "Hình minh họa đủ 2 dạng hàm hữu tỉ trong SVG", checkSvg: true, regex: /hữu tỉ|TCN|TCX|bậc 1/i }
         ],
         "T12_C1_B5": [
@@ -14195,23 +14436,50 @@ ${bodyHTML}
             const fmArr = Array.isArray(detail.formulas) ? detail.formulas : [];
             const engineHasSvg = Boolean(window.MATH_SVG_ENGINE && window.MATH_SVG_ENGINE.hasPreset(detail));
             const svgStr = engineHasSvg ? window.MATH_SVG_ENGINE.render(detail) : String(detail.svg_code || "").trim();
-            const fullText = [thArr.join(" "), fmArr.join(" "), String(detail.svg_title || "")].join(" ");
+            const theoryText = thArr.join(" ");
+            const formulaText = fmArr.join(" ");
+            // LỚP 1 (TỔNG QUÁT): Tách biệt hoàn toàn Nội dung (Mục I + II) khỏi Tiêu đề hình vẽ (svg_title)
+            const contentText = (theoryText + " " + formulaText).trim();
+            const svgFullText = (svgStr + " " + String(detail.svg_title || "")).trim();
             if (thArr.length === 0) lsIssues.push("thiếu Lý thuyết trọng tâm");
             if (fmArr.length < 2) lsIssues.push("thiếu Công thức & Phương pháp giải (< 2 mục)");
             if (!engineHasSvg && (!svgStr || !svgStr.startsWith("<svg") || !svgStr.endsWith("</svg>"))) {
                 lsIssues.push("thiếu hình minh họa Vector SVG");
             }
-            if (String(grade) === "12" && /trùng phương|ax\^4\s*\+\s*bx\^2/i.test(fullText)) {
+            if (String(grade) === "12" && /trùng phương|ax\^4\s*\+\s*bx\^2/i.test(contentText)) {
                 lsIssues.push("có nhắc hàm trùng phương (không thuộc SGK GDPT 2018)");
             }
-            if (/\\int[\s\S]{0,60}[^\\],\s*(?:\\mathrm\{d\}|d)[a-z]/i.test(fullText)) {
+            if (String(grade) === "12" && /số phức|môđun số phức/i.test(contentText)) {
+                lsIssues.push("có nhắc số phức (không thuộc SGK GDPT 2018)");
+            }
+            if (/\\int[\s\S]{0,60}[^\\],\s*(?:\\mathrm\{d\}|d)[a-z]/i.test(contentText)) {
                 lsIssues.push("có dấu phẩy thừa trước dx");
             }
-            // Kiểm tra danh mục kiến thức bắt buộc (chống cắt gọt!)
-            const reqs = LECTURE_CORE_REQUIREMENTS[ls.id] || [];
+            // LỚP 2A (TỔNG QUÁT): Đối chiếu chéo các dạng liệt kê trên tiêu đề hình vẽ SVG <-> Mục II Công thức
+            const svgSubItems = extractEnumeratedItemsFromSvgTitle(detail.svg_title || "");
+            svgSubItems.forEach(item => {
+                if (!matchSemanticTermInText(item, formulaText) && !matchSemanticTermInText(item, contentText)) {
+                    lsIssues.push(`hình vẽ có mục "${item}" nhưng nội dung bài chưa trình bày`);
+                } else if (/bậc\s*\d|tiệm cận|công thức|đồ thị|phương trình/i.test(item) && !matchSemanticTermInText(item, formulaText)) {
+                    lsIssues.push(`hình vẽ có "${item}" nhưng Mục II Công thức còn thiếu`);
+                }
+            });
+            // LỚP 2B (TỔNG QUÁT): Đối chiếu chéo các vế khái niệm trong Tên bài học <-> Nội dung Mục I & II
+            const titleClauses = extractConceptClausesFromLessonTitle(ls.title || "");
+            titleClauses.forEach(clause => {
+                if (!matchSemanticTermInText(clause, contentText)) {
+                    lsIssues.push(`thiếu vế kiến thức theo tên bài: "${clause}"`);
+                }
+            });
+            // LỚP 3 (ĐỘNG + MẶC ĐỊNH): Hợp nhất quy tắc chuẩn & quy tắc động từ data/lectures/audit_rules.json
+            const reqs = getEffectiveLectureAuditRules(ls.id);
             reqs.forEach(req => {
-                const targetStr = req.checkSvg ? (svgStr + " " + String(detail.svg_title || "")) : fullText;
-                if (!req.regex.test(targetStr)) {
+                const scope = req.scope || (req.checkSvg ? "svg" : (req.checkFormulas ? "formulas" : "content"));
+                const targetStr = scope === "svg"
+                    ? svgFullText
+                    : (scope === "formulas" ? formulaText : (scope === "theory" ? theoryText : contentText));
+                const rx = req.regex instanceof RegExp ? req.regex : buildSafeAuditRegex(req.pattern || "");
+                if (rx && !rx.test(targetStr)) {
                     lsIssues.push("thiếu nội dung bắt buộc: " + req.label);
                 }
             });
@@ -14230,11 +14498,323 @@ ${bodyHTML}
         const status = issues.length === 0 ? "ok" : "partial";
         return { ch, chData, status, issues, missingLessons, weakLessons, scorePct };
     }
+    window._remoteLectureAuditRules = window._remoteLectureAuditRules || null;
+    function getLocalCustomAuditRulesMap() {
+        try {
+            const raw = JSON.parse(localStorage.getItem('CUSTOM_LECTURE_AUDIT_RULES') || '{}');
+            return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+        } catch (e) {
+            return {};
+        }
+    }
+    async function loadLectureAuditRulesOnce(forceReload) {
+        if (window._remoteLectureAuditRules !== null && !forceReload) return window._remoteLectureAuditRules;
+        window._remoteLectureAuditRules = {};
+        try {
+            const r = await fetch('./data/lectures/audit_rules.json?v=' + Date.now(), { cache: 'no-store' });
+            if (r.ok) {
+                const data = await r.json();
+                if (data && typeof data === 'object' && !Array.isArray(data)) {
+                    window._remoteLectureAuditRules = data.rules && typeof data.rules === 'object' ? data.rules : data;
+                }
+            }
+        } catch (_) {}
+        return window._remoteLectureAuditRules;
+    }
+    function buildSafeAuditRegex(patternStr) {
+        const p = String(patternStr || "").trim();
+        if (!p) return null;
+        try {
+            return new RegExp(p, "i");
+        } catch (_) {
+            const parts = p.split("|").map(x => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean);
+            return parts.length > 0 ? new RegExp(parts.join("|"), "i") : null;
+        }
+    }
+    function getEffectiveLectureAuditRules(lessonId) {
+        const lid = String(lessonId || "");
+        const base = Array.isArray(LECTURE_CORE_REQUIREMENTS[lid]) ? LECTURE_CORE_REQUIREMENTS[lid] : [];
+        const remoteMap = window._remoteLectureAuditRules || {};
+        const localMap = getLocalCustomAuditRulesMap();
+        const mergedCustom = [...(Array.isArray(remoteMap[lid]) ? remoteMap[lid] : []), ...(Array.isArray(localMap[lid]) ? localMap[lid] : [])];
+        const seen = new Set(base.map(r => (r.label || "").toLowerCase()));
+        const extra = [];
+        mergedCustom.forEach(r => {
+            if (!r || !r.label || !r.pattern) return;
+            const k = String(r.label).toLowerCase();
+            if (!seen.has(k)) {
+                seen.add(k);
+                extra.push({ label: r.label, scope: r.scope || "formulas", pattern: r.pattern });
+            }
+        });
+        return [...base, ...extra];
+    }
+    function normalizeTextForSemanticMatch(txt) {
+        return String(txt || "")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/\\(?:frac|dfrac|tfrac|mathrm|text|overrightarrow|vec|left|right)/g, " ")
+            .replace(/[\${}\[\]().,;:!?*_]/g, " ")
+            .toLowerCase()
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+    function extractEnumeratedItemsFromSvgTitle(svgTitle) {
+        const raw = String(svgTitle || "").trim();
+        const colonIdx = raw.indexOf(":");
+        if (colonIdx === -1) return [];
+        const tail = raw.slice(colonIdx + 1).trim();
+        const parts = tail.split(/\s*[–—]\s*|\s+-\s+|\s*,\s*/).map(s => s.trim()).filter(s => s.length >= 4 && s.length <= 42);
+        return parts.length >= 2 ? parts : [];
+    }
+    function extractConceptClausesFromLessonTitle(lessonTitle) {
+        const clean = String(lessonTitle || "").replace(/^bài\s*\d+\s*[\.:\-–—]?\s*/i, "").trim();
+        if (!clean || /bài tập cuối chương|ôn tập chương|hoạt động thực hành/i.test(clean)) return [];
+        const parts = clean.split(/\s+và\s+|\s*[–—,]\s*/i).map(s => s.trim()).filter(s => s.length >= 6 && s.length <= 48);
+        if (parts.length < 2) return [];
+        return parts.filter(p => !/^(?:một số|khái niệm|ứng dụng|phương pháp|bài toán|thực tiễn|trong không gian|trong mặt phẳng)$/i.test(p));
+    }
+    function matchSemanticTermInText(term, targetText) {
+        const normTarget = normalizeTextForSemanticMatch(targetText);
+        if (!normTarget) return false;
+        const normTerm = normalizeTextForSemanticMatch(term);
+        if (!normTerm) return true;
+        if (normTarget.includes(normTerm)) return true;
+        // Khớp dạng rút gọn phân thức: "bậc 2/bậc 1" <-> "bậc 2 trên bậc 1" / "tiệm cận xiên" / "mx + n"
+        const mRat = normTerm.match(/bậc\s*(\d+)\s*(?:\/|trên)\s*bậc\s*(\d+)/);
+        if (mRat) {
+            const rxRat = new RegExp(`bậc\\s*${mRat[1]}\\s*(?:\/|trên)\\s*bậc\\s*${mRat[2]}`, "i");
+            if (rxRat.test(targetText)) return true;
+            if (mRat[1] === "2" && mRat[2] === "1" && /tiệm cận xiên|\bTCX\b|mx\s*\+\s*n/i.test(targetText)) return true;
+            if (mRat[1] === "1" && mRat[2] === "1" && /ad\s*-\s*bc|cx\s*\+\s*d/i.test(targetText)) return true;
+            return false;
+        }
+        const stopWords = new Set(["của", "các", "một", "trong", "cho", "với", "hàm", "số", "đồ", "thị", "tính", "cách", "quy", "tắc", "dạng", "họ", "chuẩn", "sgk", "toán"]);
+        const tokens = normTerm.split(" ").filter(w => w.length >= 2 && !stopWords.has(w));
+        if (tokens.length === 0) return true;
+        const hitCount = tokens.filter(tok => normTarget.includes(tok)).length;
+        return hitCount >= Math.max(1, Math.ceil(tokens.length * 0.7));
+    }
+    function openLectureRulesModal(grade) {
+        if (currentUser.role !== "admin" && currentUser.role !== "teacher") return;
+        const g = String(grade || selectedFolderGrade || "12");
+        const gSel = document.getElementById('lrm-grade');
+        if (gSel) gSel.value = g;
+        populateLectureRulesLessonSelect();
+        renderLectureRulesListInModal();
+        const st = document.getElementById('lrm-status');
+        if (st) st.innerText = "";
+        document.getElementById('lecture-rules-modal')?.classList.remove('hidden');
+    }
+    function closeLectureRulesModal() {
+        document.getElementById('lecture-rules-modal')?.classList.add('hidden');
+    }
+    function populateLectureRulesLessonSelect() {
+        const g = document.getElementById('lrm-grade')?.value || "12";
+        const sel = document.getElementById('lrm-lesson');
+        if (!sel || !CURRICULUM_TREE[g]) return;
+        let opts = "";
+        (CURRICULUM_TREE[g].chapters || []).forEach(ch => {
+            opts += `<optgroup label="${otapEscapeHtmlAttr(ch.title)}">`;
+            (ch.lessons || []).forEach(ls => {
+                opts += `<option value="${ls.id}">${otapEscapeHtmlAttr(ls.title)} (${ls.id})</option>`;
+            });
+            opts += `</optgroup>`;
+        });
+        sel.innerHTML = opts;
+    }
+    function getMergedCustomAuditRulesObject() {
+        const out = {};
+        const remoteMap = window._remoteLectureAuditRules || {};
+        const localMap = getLocalCustomAuditRulesMap();
+        const allIds = new Set([...Object.keys(remoteMap), ...Object.keys(localMap)]);
+        allIds.forEach(lid => {
+            const list = [];
+            const seen = new Set();
+            [...(Array.isArray(remoteMap[lid]) ? remoteMap[lid] : []), ...(Array.isArray(localMap[lid]) ? localMap[lid] : [])].forEach(r => {
+                if (!r || !r.label || !r.pattern) return;
+                const sig = `${r.scope || 'formulas'}|${r.label}`;
+                if (!seen.has(sig)) {
+                    seen.add(sig);
+                    list.push({ label: r.label, scope: r.scope || "formulas", pattern: r.pattern });
+                }
+            });
+            if (list.length > 0) out[lid] = list;
+        });
+        return out;
+    }
+    function renderLectureRulesListInModal() {
+        const box = document.getElementById('lrm-rules-list');
+        if (!box) return;
+        const map = getMergedCustomAuditRulesObject();
+        const keys = Object.keys(map);
+        if (keys.length === 0) {
+            box.innerHTML = `<div style="color:#64748b; padding:6px;">Chưa có quy tắc động riêng nào — hệ thống đang chạy sẵn 4 lớp kiểm định tổng quát + bộ chuẩn mặc định. Thầy có thể thêm quy tắc mới ở khung trên bất cứ lúc nào.</div>`;
+            return;
+        }
+        const scopeLabel = { formulas: "Mục II Công thức", content: "Lý thuyết + Công thức", theory: "Mục I Lý thuyết", svg: "Hình SVG" };
+        let html = "";
+        keys.forEach(lid => {
+            (map[lid] || []).forEach((r, idx) => {
+                html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px dashed #e2e8f0;">
+                    <div><b>[${lid}]</b> <span class="q-badge" style="background:#e0f2fe; color:#0369a1;">${scopeLabel[r.scope] || r.scope}</span> ${otapEscapeHtmlAttr(r.label)} <span style="color:#64748b;">(khớp: <code>${otapEscapeHtmlAttr(r.pattern)}</code>)</span></div>
+                    <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 8px; font-size:0.76rem;" onclick="deleteCustomLectureAuditRule('${lid}', ${idx})">🗑️ Xóa</button>
+                </div>`;
+            });
+        });
+        box.innerHTML = html;
+    }
+    function addCustomLectureAuditRule() {
+        const lid = document.getElementById('lrm-lesson')?.value || "";
+        const scope = document.getElementById('lrm-scope')?.value || "formulas";
+        const label = (document.getElementById('lrm-label')?.value || "").trim();
+        const pattern = (document.getElementById('lrm-pattern')?.value || "").trim();
+        const st = document.getElementById('lrm-status');
+        if (!lid || !label || !pattern) {
+            if (st) st.innerText = "⚠️ Vui lòng chọn bài và nhập đủ Tên tiêu chí + Từ khóa khớp.";
+            return;
+        }
+        const map = getMergedCustomAuditRulesObject();
+        if (!Array.isArray(map[lid])) map[lid] = [];
+        map[lid].push({ label, scope, pattern });
+        window._remoteLectureAuditRules = map;
+        safeLocalSet('CUSTOM_LECTURE_AUDIT_RULES', JSON.stringify(map));
+        document.getElementById('lrm-label').value = "";
+        document.getElementById('lrm-pattern').value = "";
+        renderLectureRulesListInModal();
+        if (st) st.innerText = "✅ Đã thêm quy tắc (áp dụng ngay trên máy này). Bấm '🚀 Lưu quy tắc lên GitHub' để đồng bộ toàn trường!";
+        runLectureDeepCouncilAudit(selectedFolderGrade);
+    }
+    function deleteCustomLectureAuditRule(lid, idx) {
+        const map = getMergedCustomAuditRulesObject();
+        if (!Array.isArray(map[lid])) return;
+        map[lid].splice(idx, 1);
+        if (map[lid].length === 0) delete map[lid];
+        window._remoteLectureAuditRules = map;
+        safeLocalSet('CUSTOM_LECTURE_AUDIT_RULES', JSON.stringify(map));
+        renderLectureRulesListInModal();
+        runLectureDeepCouncilAudit(selectedFolderGrade);
+    }
+    async function pushLectureAuditRulesToGitHub() {
+        const st = document.getElementById('lrm-status');
+        const cfgSaved = (() => { try { return JSON.parse(localStorage.getItem('GH_SYNC_CFG') || '{}'); } catch (e) { return {}; } })();
+        const repo = (document.getElementById('lec-council-gh-repo')?.value || cfgSaved.repo || "TinhHoa2026/on-tap-toan-an-phu").trim();
+        const token = (document.getElementById('lec-council-gh-token')?.value || cfgSaved.token || "").trim();
+        if (!token) {
+            if (st) st.innerText = "⚠️ Chưa có GitHub Token. Hãy lưu Token ở mục ⚙️ Key AI / GitHub trước.";
+            return;
+        }
+        const filePath = "data/lectures/audit_rules.json";
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+        const payload = { updatedAt: new Date().toISOString(), rules: getMergedCustomAuditRulesObject() };
+        if (st) st.innerText = "⏳ Đang lưu data/lectures/audit_rules.json lên GitHub...";
+        try {
+            let sha = undefined;
+            const getResp = await fetch(apiUrl, { headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" } });
+            if (getResp.ok) {
+                const ex = await getResp.json();
+                sha = ex.sha;
+            }
+            const putResp = await fetch(apiUrl, {
+                method: "PUT",
+                headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    message: `Cap nhat quy tac kiem dinh bai giang ${filePath}`,
+                    content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+                    sha
+                })
+            });
+            if (!putResp.ok) throw new Error(`HTTP ${putResp.status}`);
+            if (st) st.innerText = "✅ Đã lưu data/lectures/audit_rules.json lên GitHub thành công!";
+        } catch (err) {
+            if (st) st.innerText = `❌ Lỗi đẩy GitHub: ${err.message}`;
+        }
+    }
+    async function runAiSemanticDeepAudit(grade) {
+        const g = String(grade || selectedFolderGrade || "12");
+        const apiKey = getActiveGeminiKeyForLectureCouncil();
+        if (!apiKey) {
+            toggleCollapsibleSection('lec-council-keys-box', 'lec-council-keys-chev', true);
+            alert("Thầy cần nhập Gemini API Key ở mục ⚙️ Key AI / GitHub để chạy AI rà soát ngữ nghĩa SGK!");
+            return;
+        }
+        const btn = document.getElementById('btn-lec-ai-semantic-audit');
+        if (btn) btn.disabled = true;
+        updateLectureCouncilProgress(20, `🧠 AI đang rà soát ngữ nghĩa toàn bộ bài giảng Toán ${g} đối chiếu SGK GDPT 2018 – KNTT...`, "Phát hiện các dạng hàm, định lí hoặc công thức bị thiếu mà bộ lọc từ khóa có thể chưa thấy.");
+        try {
+            await loadLecturesForGrade(g, false);
+            const chapters = CURRICULUM_TREE[g]?.chapters || [];
+            const digest = chapters.map(ch => {
+                const chData = (window.LECTURE_CHAPTER_STORE || {})[ch.id] || null;
+                return {
+                    chapter_id: ch.id,
+                    chapter_title: ch.title,
+                    yccd: CURRICULUM_YCCD[ch.id] || "",
+                    lessons: ch.lessons.map(ls => {
+                        const d = findLessonDetailInChapterData(ls, chData);
+                        if (!d) return { lesson_id: ls.id, title: ls.title, status: "MISSING_ALL" };
+                        return {
+                            lesson_id: ls.id,
+                            title: ls.title,
+                            theory_count: (d.theory || []).length,
+                            theory_preview: (d.theory || []).join(" | ").slice(0, 320),
+                            formulas_count: (d.formulas || []).length,
+                            formulas_preview: (d.formulas || []).join(" | ").slice(0, 420),
+                            svg_title: d.svg_title || ""
+                        };
+                    })
+                };
+            });
+            const prompt = `Bạn là Hội đồng Chuyên gia Toán THPT (GDPT 2018 – SGK Kết nối tri thức với cuộc sống).
+NHIỆM VỤ: Rà soát ngữ nghĩa toàn bộ các bài giảng Toán ${g} dưới đây và chỉ ra ĐÚNG các lỗ hổng thực sự nghiêm trọng (ví dụ: thiếu hẳn 1 dạng hàm, thiếu công thức trọng tâm ở mục II so với tên bài hoặc hình vẽ SVG, thiếu quy tắc chính trong SGK KNTT). KHÔNG bắt lỗi vụn vặt.
+DỮ LIỆU BÀI GIẢNG HIỆN CÓ:
+${JSON.stringify(digest)}
+
+TRẢ VỀ ĐÚNG 1 OBJECT JSON DUY NHẤT:
+{
+  "summary": "Tóm tắt ngắn 1 câu kết quả rà soát ngữ nghĩa Toán ${g}",
+  "findings": [
+    {
+      "chapter_id": "MÃ_CHƯƠNG",
+      "lesson_id": "MÃ_BÀI",
+      "lesson_title": "Tên bài",
+      "missing_detail": "Mô tả cụ thể phần thiếu cần bổ sung vào mục I hay mục II"
+    }
+  ]
+}`;
+            updateLectureCouncilProgress(65, `🔍 Đang tổng hợp báo cáo phản biện ngữ nghĩa Toán ${g}...`, "Sắp hoàn tất đối chiếu với khung YCCĐ KNTT.");
+            const res = await callGeminiJsonObject(prompt, apiKey);
+            const findings = Array.isArray(res?.findings) ? res.findings : [];
+            const slot = document.getElementById('lec-council-report-slot');
+            updateLectureCouncilProgress(100, `✅ Hoàn tất AI rà soát ngữ nghĩa Toán ${g}: phát hiện ${findings.length} điểm cần lưu ý.`, res?.summary || "");
+            if (slot) {
+                const findingsHtml = findings.length === 0
+                    ? `<div style="padding:10px 12px; border-radius:8px; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; font-weight:700; margin-bottom:10px;">🧠 AI rà soát ngữ nghĩa Toán ${g}: Không phát hiện thiếu sót kiến thức trọng tâm nào so với SGK GDPT 2018 – KNTT!</div>`
+                    : `<div style="padding:10px 12px; border-radius:8px; background:#fef2f2; border:1.5px solid #fca5a5; margin-bottom:10px;">
+                        <div style="font-weight:800; color:#991b1b; margin-bottom:6px;">🧠 AI phát hiện ${findings.length} điểm thiếu kiến thức cần bổ sung (bấm nút để mở sửa & bổ sung ngay, không cần sửa index.html):</div>
+                        ${findings.map(f => `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding:6px 8px; background:#fff; border-radius:6px; border:1px solid #fecaca; margin-bottom:6px; font-size:0.83rem;">
+                            <div><b>${otapEscapeHtmlAttr(f.lesson_title || f.lesson_id)}</b>: ${otapEscapeHtmlAttr(f.missing_detail || "")}</div>
+                            <button type="button" class="btn btn-success btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openEditLectureModalWithAiNote('${g}', '${otapEscapeHtmlAttr(f.chapter_id)}', '${otapEscapeHtmlAttr(f.lesson_id)}', '${otapEscapeHtmlAttr(f.missing_detail || '')}')">✨ Mở sửa & AI bổ sung</button>
+                        </div>`).join("")}
+                    </div>`;
+                slot.innerHTML = findingsHtml + (window._lectureCouncilReportHtml[g] || "");
+            }
+        } catch (err) {
+            updateLectureCouncilProgress(100, `❌ Lỗi AI rà soát ngữ nghĩa: ${err.message}`, "Thử lại sau vài giây.");
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
+    function openEditLectureModalWithAiNote(grade, chId, lessonId, noteText) {
+        openEditLectureModal(grade, chId, lessonId);
+        const inp = document.getElementById('elm-ai-note');
+        if (inp) inp.value = noteText || "";
+    }
     async function runLectureDeepCouncilAudit(grade) {
         const g = String(grade || selectedFolderGrade || "12");
         if (!CURRICULUM_TREE[g]) return [];
         const slot = document.getElementById('lec-council-report-slot');
         if (slot) slot.innerHTML = `<div style="padding:10px; color:#1e3a8a; font-weight:700;">⏳ Hội đồng phản biện đang nạp dữ liệu mới nhất và dò quét toàn bộ Khối ${g}...</div>`;
+        await loadLectureAuditRulesOnce(false);
         await loadLecturesForGrade(g, false);
         const chapters = CURRICULUM_TREE[g].chapters || [];
         const audits = chapters.map(ch => auditSingleLectureChapter(g, ch));
@@ -14561,6 +15141,7 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
     async function pushSingleLectureChapterToGitHub(grade, chId, silentMode) {
         const g = String(grade || selectedFolderGrade || "12");
         const chData = (window.LECTURE_CHAPTER_STORE || {})[chId];
+        if (chData && Array.isArray(chData.lesson_details)) chData.lesson_details.forEach(ensureCoreLectureFormulas);
         if (!chData) {
             if (!silentMode) alert("Chương này chưa có dữ liệu để đẩy lên GitHub.");
             return false;
