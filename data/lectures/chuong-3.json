@@ -1,34 +1,32 @@
 {
   "chapter_id": "chuong-3",
   "title": "Chương 3. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
-  "summary": "Khoảng biến thiên, khoảng tứ phân vị, quy tắc phát hiện giá trị ngoại lệ, phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm.",
+  "summary": "Chương này hướng dẫn cách tính và ý nghĩa của các số đặc trưng đo mức độ phân tán bao gồm khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn để đánh giá độ đồng đều của dữ liệu ghép nhóm.",
   "summary_theory": [
     {
-      "topic": "1. Khoảng biến thiên & Khoảng tứ phân vị (Bài 9)",
-      "content": "- **Khoảng biến thiên:** $R = u_{k+1} - u_1$ (hiệu đầu mút phải nhóm cuối và đầu mút trái nhóm đầu có tần số dương).\n- **Khoảng tứ phân vị:** $\\Delta_Q = Q_3 - Q_1$ (đo độ phân tán của $50\\%$ dữ liệu trung tâm, không bị ảnh hưởng bởi giá trị ngoại lệ).\n- **Giá trị ngoại lệ:** $x > Q_3 + 1,5\\Delta_Q$ hoặc $x < Q_1 - 1,5\\Delta_Q$."
+      "topic": "1. Khoảng biến thiên và Khoảng tứ phân vị",
+      "content": "Để xác định độ trải rộng của dữ liệu:\n(1) Khoảng biến thiên $R = u_{k+1} - u_1$ dùng cho toàn bộ mẫu.\n(2) Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ dùng để đo độ phân tán của 50% dữ liệu trung tâm.\n(3) Giá trị ngoại lệ được xác định nếu nằm ngoài khoảng $[Q_1 - 1,5\\Delta_Q; Q_3 + 1,5\\Delta_Q]$."
     },
     {
-      "topic": "2. Phương sai và Độ lệch chuẩn (Bài 10)",
-      "content": "- **Giá trị đại diện & Số trung bình:** $c_i = \\frac{u_i + u_{i+1}}{2}$; $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i$.\n- **Phương sai & Độ lệch chuẩn:** $s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$; $s = \\sqrt{s^2}$. Độ lệch chuẩn $s$ càng nhỏ thì mẫu số liệu càng đồng đều, ổn định."
+      "topic": "2. Phương sai và Độ lệch chuẩn",
+      "content": "Để đánh giá độ tập trung quanh số trung bình:\n(1) Tính giá trị đại diện $c_i$ và số trung bình $\\overline{x}$.\n(2) Tính phương sai $s^2$ theo độ lệch bình phương.\n(3) Độ lệch chuẩn $s = \\sqrt{s^2}$ giúp so sánh độ ổn định giữa các mẫu số liệu cùng đơn vị đo."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Mô hình 1: So sánh độ đồng đều giữa hai lớp / hai dây chuyền sản xuất",
+      "model_name": "Chủ đề 1: So sánh độ đồng đều của hai mẫu số liệu",
       "formulas": [
-        "Hai mẫu có cùng số trung bình $\\overline{x}$: mẫu nào có $s$ (hoặc $\\Delta_Q$) nhỏ hơn thì ổn định, đồng đều hơn."
+        "Bước 1: Tính số trung bình $\\overline{x}_1, \\overline{x}_2$ của hai mẫu.",
+        "Bước 2: Nếu $\\overline{x}_1 \\approx \\overline{x}_2$, tính độ lệch chuẩn $s_1, s_2$.",
+        "Bước 3: Mẫu nào có độ lệch chuẩn nhỏ hơn thì dữ liệu đồng đều và ổn định hơn."
       ]
     },
     {
-      "model_name": "Mô hình 2: Kiểm soát chất lượng & Phát hiện giá trị ngoại lệ",
+      "model_name": "Chủ đề 2: Nhận diện và xử lý giá trị ngoại lệ",
       "formulas": [
-        "Ngưỡng ngoại lệ trên $U = Q_3 + 1,5\\Delta_Q$; ngưỡng ngoại lệ dưới $L = Q_1 - 1,5\\Delta_Q$."
-      ]
-    },
-    {
-      "model_name": "Mô hình 3: Kiểm tra nhanh bằng máy tính Casio fx-580VN X / 880BTG",
-      "formulas": [
-        "Nhập cột giá trị đại diện $c_i$ và tần số $n_i$ ở chế độ Statistics (1-Var); đọc $\\overline{x}$, $\\sigma^2 x = s^2$, $\\sigma x = s$."
+        "Bước 1: Tính các tứ phân vị $Q_1, Q_3$ và khoảng tứ phân vị $\\Delta_Q$.",
+        "Bước 2: Xác định ngưỡng dưới $L = Q_1 - 1,5\\Delta_Q$ và ngưỡng trên $U = Q_3 + 1,5\\Delta_Q$.",
+        "Bước 3: Giá trị $x$ là ngoại lệ nếu $x < L$ hoặc $x > U$."
       ]
     }
   ],
@@ -37,43 +35,46 @@
       "lesson_id": "T12_C3_B9",
       "lesson_title": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị",
       "theory": [
-        "**1. Khoảng biến thiên $R$:** \nBước 1: Xác định nhóm đầu tiên có tần số dương có đầu mút trái là $u_1$ và nhóm cuối cùng có tần số dương có đầu mút phải là $u_{k+1}$.\nBước 2: Tính khoảng biến thiên theo công thức $R = u_{k+1} - u_1$.\nBước 3: Đánh giá độ trải rộng toàn mẫu (nhưng lưu ý $R$ rất nhạy cảm với giá trị ngoại lệ).",
-        "**2. Tứ phân vị $Q_1, Q_2, Q_3$ và Khoảng tứ phân vị $\\Delta_Q$:** \nBước 1: Lập bảng tần số tích lũy để xác định nhóm chứa $Q_1$ (chứa giá trị thứ $\\frac{n}{4}$) và nhóm chứa $Q_3$ (chứa giá trị thứ $\\frac{3n}{4}$). \nBước 2: Áp dụng công thức nội suy để tính chính xác $Q_1$ và $Q_3$. \nBước 3: Tính khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ để đo độ phân tán của $50\\%$ dữ liệu trung tâm, không bị ảnh hưởng bởi giá trị ngoại lệ."
+        "**1. Khoảng biến thiên $R$:**\nLà hiệu số giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên có tần số dương.\nÝ nghĩa: Phản ánh độ trải rộng của toàn bộ mẫu số liệu.",
+        "**2. Khoảng tứ phân vị $\\Delta_Q$:**\nĐược tính bằng công thức $\\Delta_Q = Q_3 - Q_1$.\nÝ nghĩa: Đo độ phân tán của số liệu ở chính giữa mẫu, không bị ảnh hưởng bởi các giá trị quá lớn hoặc quá nhỏ (ngoại lệ)."
       ],
       "formulas": [
-        "Khoảng biến thiên & Khoảng tứ phân vị: $R = u_{k+1} - u_1$; $\\quad \\Delta_Q = Q_3 - Q_1$.",
-        "Công thức tính $Q_1$ và $Q_3$: $Q_1 = u_p + \\frac{\\frac{n}{4} - C_{p-1}}{n_p}(u_{p+1} - u_p)$; $\\quad Q_3 = u_q + \\frac{\\frac{3n}{4} - C_{q-1}}{n_q}(u_{q+1} - u_q)$.",
-        "Quy tắc phát hiện giá trị ngoại lệ: $x$ là giá trị ngoại lệ nếu $x > Q_3 + 1,5\\Delta_Q$ hoặc $x < Q_1 - 1,5\\Delta_Q$."
+        "Công thức khoảng biến thiên: $R = u_{k+1} - u_1$.",
+        "Quy trình tính tứ phân vị $Q_p$ ($p=1, 3$):\nBước 1: Xác định nhóm chứa tứ phân vị dựa trên tần số tích lũy.\nBước 2: Áp dụng $Q_p = u_m + \\frac{\\frac{pn}{4} - C_{m-1}}{n_m}(u_{m+1} - u_m)$.",
+        "Công thức khoảng tứ phân vị: $\\Delta_Q = Q_3 - Q_1$."
       ],
-      "svg_title": "Biểu đồ hộp (Boxplot) minh họa Khoảng biến thiên R, Khoảng tứ phân vị ΔQ và Ngoại lệ",
+      "svg_title": "Biểu đồ hộp minh họa khoảng biến thiên, các tứ phân vị và giá trị ngoại lệ",
       "svg_preset": "T12_C3_B9"
     },
     {
       "lesson_id": "T12_C3_B10",
       "lesson_title": "Bài 10. Phương sai và độ lệch chuẩn",
       "theory": [
-        "**1. Phương sai $s^2$ và Độ lệch chuẩn $s$:** \nBước 1: Tính giá trị đại diện $c_i$ cho mỗi nhóm số liệu ghép nhóm. \nBước 2: Tính số trung bình $\\overline{x}$ của mẫu số liệu ghép nhóm. \nBước 3: Tính phương sai $s^2$ theo công thức trung bình bình phương độ lệch và suy ra độ lệch chuẩn $s = \\sqrt{s^2}$.",
-        "**2. Ý nghĩa so sánh thực tiễn:** \nBước 1: Kiểm tra xem hai mẫu số liệu có cùng đơn vị đo và số trung bình xấp xỉ nhau hay không. \nBước 2: So sánh giá trị độ lệch chuẩn $s$ (hoặc phương sai $s^2$) của hai mẫu. \nBước 3: Kết luận mẫu nào có độ lệch chuẩn nhỏ hơn thì có mức độ phân tán thấp hơn, tức là ổn định và đồng đều hơn."
+        "**1. Phương sai $s^2$:**\nLà trung bình cộng của các bình phương độ lệch từ mỗi giá trị đại diện đến số trung bình.\nCông thức: $s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i(c_i - \\overline{x})^2$.",
+        "**2. Độ lệch chuẩn $s$:**\nLà căn bậc hai số học của phương sai: $s = \\sqrt{s^2}$.\nĐộ lệch chuẩn có cùng đơn vị với mẫu số liệu, giúp đánh giá mức độ phân tán quanh số trung bình."
       ],
       "formulas": [
-        "Giá trị đại diện & Số trung bình: $c_i = \\frac{u_i + u_{i+1}}{2}$; $\\quad \\overline{x} = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i$.",
-        "Phương sai & Độ lệch chuẩn: $s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i(c_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$; $\\quad s = \\sqrt{s^2}$."
+        "Giá trị đại diện nhóm $[u_i; u_{i+1})$: $c_i = \\frac{u_i + u_{i+1}}{2}$.",
+        "Số trung bình: $\\overline{x} = \\frac{n_1 c_1 + n_2 c_2 + ... + n_k c_k}{n}$.",
+        "Công thức tính nhanh phương sai: $s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$.",
+        "Độ lệch chuẩn: $s = \\sqrt{s^2}$."
       ],
-      "svg_title": "Ý nghĩa của Độ lệch chuẩn s: Mức độ tập trung và phân tán quanh số trung bình",
+      "svg_title": "Đồ thị phân bố tần suất minh họa ý nghĩa của độ lệch chuẩn",
       "svg_preset": "T12_C3_B10"
     },
     {
       "lesson_id": "T12_C3_BT",
       "lesson_title": "Bài tập cuối chương III",
       "theory": [
-        "**1. Lựa chọn số đặc trưng phù hợp:** \nBước 1: Phân tích đặc điểm của mẫu số liệu (có chứa giá trị ngoại lệ bất thường hay không, phân phối đối xứng hay lệch). \nBước 2: Sử dụng khoảng tứ phân vị $\\Delta_Q$ và trung vị nếu mẫu có giá trị ngoại lệ. \nBước 3: Sử dụng số trung bình $\\overline{x}$ và độ lệch chuẩn $s$ khi mẫu đối xứng và không có giá trị ngoại lệ.",
-        "**2. Kiểm tra chéo bằng máy tính Casio:** \nBước 1: Bật chế độ thống kê 1 biến (Statistics -> 1-Var) và mở cột tần số (Frequency). \nBước 2: Nhập đầy đủ giá trị đại diện $c_i$ vào cột $X$ và tần số $n_i$ vào cột Frequency. \nBước 3: Đọc kết quả $\\overline{x}$, phương sai $\\sigma^2 x = s^2$, và độ lệch chuẩn $\\sigma x = s$, lưu ý tuyệt đối không nhầm sang $s_x$ (độ lệch chuẩn mẫu hiệu chỉnh chia $n - 1$)."
+        "**1. Tổng hợp các số đặc trưng:**\n(1) Khoảng biến thiên $R$: Dễ tính nhưng nhạy cảm với ngoại lệ.\n(2) Khoảng tứ phân vị $\\Delta_Q$: Ổn định khi mẫu có giá trị bất thường.\n(3) Độ lệch chuẩn $s$: Phản ánh chính xác độ tập trung dữ liệu.",
+        "**2. Lựa chọn số đặc trưng:**\nKhi cần so sánh độ đồng đều của hai tập dữ liệu có cùng đơn vị và số trung bình xấp xỉ nhau, ta ưu tiên dùng độ lệch chuẩn $s$."
       ],
       "formulas": [
-        "Tóm tắt 4 số đặc trưng phân tán: $R = u_{k+1} - u_1$; $\\quad \\Delta_Q = Q_3 - Q_1$; $\\quad s^2 = \\frac{1}{n}\\sum_{i=1}^{k} n_i c_i^2 - \\overline{x}^2$; $\\quad s = \\sqrt{s^2}$.",
-        "Phương pháp giải toán thực tế: Lập bảng tần số ghép nhóm, tính giá trị đại diện, tính số trung bình, sau đó tính lần lượt các số đặc trưng đo mức độ phân tán để đưa ra kết luận so sánh kinh tế - xã hội hoặc kỹ thuật."
+        "Phương pháp giải bài tập tổng hợp:\nBước 1: Lập bảng giá trị đại diện $c_i$ và tần số tích lũy $C_i$.\nBước 2: Tính các số đo xu thế trung tâm (Số trung bình, Trung vị, Tứ phân vị).\nBước 3: Tính các số đo mức độ phân tán ($R, \\Delta_Q, s^2, s$).",
+        "Công thức kiểm tra giá trị ngoại lệ: $x < Q_1 - 1,5\\Delta_Q$ hoặc $x > Q_3 + 1,5\\Delta_Q$.",
+        "Sử dụng máy tính Casio (Menu 6 -> 1-Variable): Nhập $c_i$ vào cột X, $n_i$ vào cột Frequency để xuất kết quả $\\overline{x}$ và $\\sigma x$."
       ],
-      "svg_title": "Biểu đồ tần số ghép nhóm & So sánh độ phân tán giữa hai mẫu số liệu",
+      "svg_title": "Biểu đồ so sánh độ phân tán giữa hai mẫu số liệu ghép nhóm",
       "svg_preset": "T12_C3_BT"
     }
   ]
