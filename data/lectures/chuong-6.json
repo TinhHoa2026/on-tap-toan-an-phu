@@ -5,11 +5,11 @@
   "summary_theory": [
     {
       "topic": "1. Xác suất có điều kiện & Công thức nhân (Bài 18)",
-      "content": "- **Định nghĩa:** Với $P(B) > 0$, xác suất của $A$ biết $B$ đã xảy ra là $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$.\n(1) Xác định không gian mẫu của biến cố điều kiện $B$.\n(2) Tính số phần tử hoặc xác suất của giao hai biến cố $A \\cap B$.\n(3) Áp dụng công thức để tìm xác suất có điều kiện.\n- **Công thức nhân:** $P(AB) = P(B) \\cdot P(A|B) = P(A) \\cdot P(B|A)$."
+      "content": "- **Định nghĩa:** Với $P(B) > 0$, xác suất của $A$ biết $B$ đã xảy ra là $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$.\n- **Công thức nhân:** (1) $P(AB) = P(B) \\cdot P(A|B)$.\n(2) $P(AB) = P(A) \\cdot P(B|A)$."
     },
     {
       "topic": "2. Xác suất toàn phần & Công thức Bayes (Bài 19)",
-      "content": "- **Xác suất toàn phần:** $P(B) = P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})$.\n(1) Phân chia không gian mẫu thành các biến cố đầy đủ.\n(2) Tính xác suất của từng nhánh.\n(3) Tổng hợp lại để tính xác suất toàn phần.\n- **Công thức Bayes:** $P(A|B) = \\frac{P(A) \\cdot P(B|A)}{P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})}$."
+      "content": "- **Xác suất toàn phần:** (1) Phân chia không gian mẫu thành các biến cố đầy đủ. (2) Áp dụng tổng xác suất các nhánh đi tới kết quả $B$: $P(B) = P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})$.\n- **Công thức Bayes:** (1) Xác định xác suất toàn phần của mẫu. (2) Tính xác suất ngược: $P(A|B) = \\frac{P(A) \\cdot P(B|A)}{P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})}$."
     }
   ],
   "practical_models": [
@@ -17,27 +17,21 @@
       "model_name": "Mô hình 1: Xét nghiệm y khoa (Độ nhạy, Dương tính giả & Xác suất mắc bệnh thật)",
       "formulas": [
         "Biết xét nghiệm dương tính ($B$), tính xác suất thật sự mắc bệnh ($A$): áp dụng công thức Bayes $P(A|B) = \\frac{P(A)P(B|A)}{P(B)}$.",
-        "Bước 1: Gọi biến cố $A$ (mắc bệnh) và $B$ (xét nghiệm dương tính).",
-        "Bước 2: Xác định các xác suất thành phần $P(A)$, $P(B|A)$, $P(B|\\overline{A})$.",
-        "Bước 3: Tính xác suất toàn phần $P(B)$ và áp dụng công thức Bayes."
+        "Bước 1: Gọi biến cố $A$ là mắc bệnh, $B$ là xét nghiệm dương tính.\nBước 2: Lập bảng hoặc sơ đồ cây tính $P(B)$.\nBước 3: Tính $P(A|B)$."
       ]
     },
     {
       "model_name": "Mô hình 2: Kiểm tra chất lượng sản phẩm từ nhiều dây chuyền / phân xưởng",
       "formulas": [
-        "Tỉ lệ phế phẩm chung dùng công thức toàn phần $P(B)$; biết sản phẩm là phế phẩm, tìm xác suất do máy $i$ sản xuất dùng công thức Bayes.",
-        "Bước 1: Xác định tỉ lệ sản lượng và tỉ lệ phế phẩm của từng dây chuyền.",
-        "Bước 2: Áp dụng công thức xác suất toàn phần để tính tổng tỉ lệ phế phẩm.",
-        "Bước 3: Dùng công thức Bayes để tính xác suất ngược."
+        "Tỉ lệ phế phẩm chung dùng công thức toàn phần $P(B)$.",
+        "Biết sản phẩm là phế phẩm, tìm xác suất do máy $i$ sản xuất dùng công thức Bayes."
       ]
     },
     {
       "model_name": "Mô hình 3: Rút không hoàn lại hai lần liên tiếp & Sơ đồ cây",
       "formulas": [
         "Vẽ sơ đồ cây 2 tầng: nhân xác suất dọc theo từng nhánh và cộng các nhánh cùng kết quả.",
-        "Bước 1: Xây dựng sơ đồ cây biểu diễn các lần lấy.",
-        "Bước 2: Điền xác suất lên các nhánh (lưu ý sự thay đổi số lượng ở lần thứ hai do không hoàn lại).",
-        "Bước 3: Tính xác suất các kết quả bằng quy tắc nhân và cộng xác suất."
+        "Bước 1: Xác định tỉ lệ từng nhánh ở tầng 1.\nBước 2: Xác định xác suất có điều kiện ở tầng 2."
       ]
     }
   ],
@@ -46,8 +40,8 @@
       "lesson_id": "T12_C6_B18",
       "lesson_title": "Bài 18. Xác suất có điều kiện",
       "theory": [
-        "**1. Định nghĩa xác suất có điều kiện:** Xác suất của biến cố $A$ với điều kiện biến cố $B$ đã xảy ra (với $P(B) > 0$) là $P(A|B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{n(A \\cap B)}{n(B)}$.\n(1) Thu hẹp không gian mẫu xuống còn biến cố $B$.\n(2) Đếm số kết cục thuận lợi cho cả $A$ và $B$ là $n(A \\cap B)$.\n(3) Lập tỉ số để tìm xác suất.",
-        "**2. Công thức nhân xác suất:** Với hai biến cố $A, B$ bất kì có $P(A) > 0, P(B) > 0$, ta có $P(AB) = P(B) \\cdot P(A|B) = P(A) \\cdot P(B|A)$. Nếu $A, B$ độc lập thì $P(A|B) = P(A)$.\n(1) Nhận diện tính độc lập hoặc phụ thuộc của hai biến cố.\n(2) Áp dụng công thức nhân xác suất theo sơ đồ phù hợp.\n(3) Tính toán kết quả cuối cùng."
+        "**1. Định nghĩa xác suất có điều kiện:** Xác suất của biến cố $A$ với điều kiện biến cố $B$ đã xảy ra (với $P(B) > 0$) là $P(A|B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{n(A \\cap B)}{n(B)}$.\n(1) Xác định tập hợp $B$.\n(2) Xác định giao của hai tập hợp $A \\cap B$.\n(3) Tính tỉ số số phần tử.",
+        "**2. Công thức nhân xác suất:** Với hai biến cố $A, B$ bất kì có $P(A) > 0, P(B) > 0$, ta có $P(AB) = P(B) \\cdot P(A|B) = P(A) \\cdot P(B|A)$. Nếu $A, B$ độc lập thì $P(A|B) = P(A)$."
       ],
       "formulas": [
         "Xác suất có điều kiện & Công thức nhân: $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$; $\\quad P(AB) = P(B) \\cdot P(A|B)$.",
@@ -60,8 +54,8 @@
       "lesson_id": "T12_C6_B19",
       "lesson_title": "Bài 19. Công thức xác suất toàn phần và công thức Bayes",
       "theory": [
-        "**1. Công thức xác suất toàn phần:** Nếu $A$ và $\\overline{A}$ tạo thành hệ đầy đủ ($0 < P(A) < 1$) thì xác suất của biến cố $B$ bất kì bằng tổng xác suất các nhánh đi tới $B$.\n(1) Phân chia không gian mẫu thành các trường hợp đầy đủ.\n(2) Tính xác suất từng nhánh đi qua biến cố đó.\n(3) Cộng các xác suất lại theo công thức toàn phần.",
-        "**2. Công thức Bayes:** Dùng để tính ngược xác suất của nguyên nhân $A$ khi đã biết kết quả $B$ xảy ra ($P(B) > 0$).\n(1) Xác định kết quả quan sát $B$ và nguyên nhân $A$.\n(2) Tính xác suất toàn phần của $B$.\n(3) Áp dụng công thức Bayes để tính xác suất ngược."
+        "**1. Công thức xác suất toàn phần:** Nếu $A$ và $\\overline{A}$ tạo thành hệ đầy đủ ($0 < P(A) < 1$) thì xác suất của biến cố $B$ bất kì bằng tổng xác suất các nhánh đi tới $B$.\n(1) Phân chia không gian mẫu thành các biến cố thành phần đầy đủ.\n(2) Áp dụng công thức tính tổng các tích xác suất.",
+        "**2. Công thức Bayes:** Dùng để tính ngược xác suất của nguyên nhân $A$ khi đã biết kết quả $B$ xảy ra ($P(B) > 0$).\n(1) Tính xác suất toàn phần $P(B)$.\n(2) Lấy tử số là tích xác suất của nhánh nguyên nhân cần tìm chia cho mẫu số $P(B)$."
       ],
       "formulas": [
         "Công thức xác suất toàn phần: $P(B) = P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})$.",
@@ -74,8 +68,8 @@
       "lesson_id": "T12_C6_BT",
       "lesson_title": "Bài tập cuối chương VI",
       "theory": [
-        "**1. Quy trình 3 bước giải toán thực tế Bayes:**\nBước 1: Gọi rõ biến cố nguyên nhân ($A, \\overline{A}$) và biến cố kết quả quan sát ($B$).\nBước 2: Vẽ sơ đồ cây hoặc lập bảng chéo $2 \\times 2$ để tính xác suất toàn phần $P(B)$.\nBước 3: Áp dụng công thức Bayes để tính $P(A|B)$ và kết luận.",
-        "**2. Phân biệt nhanh câu hỏi xuôi – ngược:**\nBước 1: Đọc kĩ yêu cầu đề bài để xác định đại lượng cần tính.\nBước 2: Nếu hỏi tỉ lệ chung hoặc xác suất xảy ra kết quả ($P(B)$), dùng công thức **toàn phần**.\nBước 3: Nếu có cụm từ “biết rằng đã xảy ra $B$, tính xác suất thuộc nhóm $A$”, dùng công thức **Bayes**."
+        "**1. Quy trình 3 bước giải toán thực tế Bayes:** \nBước 1: Gọi rõ biến cố nguyên nhân ($A, \\overline{A}$) và biến cố kết quả quan sát ($B$).\nBước 2: Vẽ sơ đồ cây hoặc lập bảng chéo $2 \\times 2$ để tính xác suất toàn phần $P(B)$.\nBước 3: Áp dụng công thức Bayes để tính $P(A|B)$.",
+        "**2. Phân biệt nhanh câu hỏi xuôi – ngược:** \n(1) Hỏi tỉ lệ chung ($P(B)$) dùng **toàn phần**.\n(2) Hỏi có cụm “biết rằng đã xảy ra $B$, tính xác suất thuộc nhóm $A$” dùng **Bayes**."
       ],
       "formulas": [
         "Công thức Bayes tổng quát: $P(A|B) = \\frac{P(A) \\cdot P(B|A)}{P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})}$."
