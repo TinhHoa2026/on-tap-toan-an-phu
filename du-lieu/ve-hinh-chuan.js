@@ -3538,6 +3538,90 @@ return figureWithFormulas(svg, [
 { label: "Phép dời hình & Vị tự:", formula: "Dời hình bảo toàn khoảng cách<br>$V_{(O,k)}: \\overrightarrow{OM'} = k\\overrightarrow{OM}$", tone: "blue" },
 { label: "Đồ thị Euler:", formula: "Chu trình Euler $\\Leftrightarrow$ liên thông & mọi đỉnh bậc chẵn", tone: "green" }
 ], 740);
+},
+T12_CD_B1: function () {
+const probs = [0.03, 0.13, 0.26, 0.30, 0.19, 0.07, 0.02];
+const bx = 54, by = 166, bw = 286, bh = 112;
+let bars = "";
+bars += `<line x1="${bx}" y1="${by}" x2="${bx + bw}" y2="${by}" stroke="#334155" stroke-width="1.6"/>`;
+bars += `<line x1="${bx}" y1="${by}" x2="${bx}" y2="${by - bh - 8}" stroke="#334155" stroke-width="1.6"/>`;
+probs.forEach((p, k) => {
+const x = bx + 16 + k * 36;
+const h = Math.round(p * 300);
+const isPeak = (k === 3);
+bars += `<rect x="${x}" y="${by - h}" width="24" height="${h}" rx="3" fill="${isPeak ? "#dc2626" : "#3b82f6"}" fill-opacity="${isPeak ? "0.88" : "0.75"}" stroke="${isPeak ? "#991b1b" : "#1e3a8a"}" stroke-width="1.2"/>`;
+bars += txt(x + 12, by + 14, String(k), { size: 11.5, bold: isPeak, fill: isPeak ? "#dc2626" : "#334155", anchor: "middle", noHalo: true });
+});
+bars += txt(bx + 16 + 3 * 36 + 12, by - Math.round(0.30 * 300) - 7, "E(X) = np", { size: 11.5, bold: true, italic: true, fill: "#dc2626", anchor: "middle" });
+bars += txt(bx + bw - 4, by + 14, "k", { size: 12, italic: true, bold: true, fill: "#0f172a", anchor: "end", noHalo: true });
+bars += txt(bx - 8, by - bh - 4, "P(X=k)", { size: 11, italic: true, bold: true, fill: "#1e3a8a", anchor: "end", noHalo: true });
+const svg = svgWrap(740, 206,
+panelBox(6, 6, 360, 194, "1. Biểu đồ cột phân bố nhị thức B(n; p)") + bars +
+panelBox(374, 6, 360, 194, "2. Các số đặc trưng của biến ngẫu nhiên rời rạc") +
+txt(392, 62, "• Xác suất thành công đúng k lần:", { size: 12, bold: true, fill: "#1e3a8a" }) +
+txt(412, 86, "P(X = k) = Cₙᵏ · pᵏ · (1 − p)ⁿ⁻ᵏ  (k = 0, 1, ..., n)", { size: 12.2, italic: true, fill: "#0f172a" }) +
+txt(392, 118, "• Kỳ vọng (giá trị trung bình):", { size: 12, bold: true, fill: "#059669" }) +
+txt(412, 140, "E(X) = Σ xᵢpᵢ  |  Với B(n; p):  E(X) = np", { size: 12.2, italic: true, fill: "#065f46" }) +
+txt(392, 168, "• Phương sai & Độ lệch chuẩn:", { size: 12, bold: true, fill: "#dc2626" }) +
+txt(412, 188, "V(X) = np(1 − p)  ;  σ(X) = √V(X)", { size: 12.2, italic: true, fill: "#991b1b" })
+);
+return figureWithFormulas(svg, [
+{ label: "Phân bố nhị thức B(n; p):", formula: "$P(X = k) = C_n^k p^k (1 - p)^{n-k}$ ($0 \le k \le n$)", tone: "blue" },
+{ label: "Kỳ vọng & Phương sai:", formula: "$E(X) = np$ | $V(X) = np(1 - p)$ | $\sigma(X) = \sqrt{np(1-p)}$", tone: "red" }
+], 740);
+},
+T12_CD_B2: function () {
+const box = makeCoordBox(54, 42, 286, 136, -0.5, 6.2, -0.5, 5.2, { xLabel: "x", yLabel: "y" });
+const pO = [box.toX(0), box.toY(0)], pA = [box.toX(0), box.toY(3.5)], pB = [box.toX(2.4), box.toY(3.1)], pC = [box.toX(4.2), box.toY(1.4)], pD = [box.toX(4.2), box.toY(0)];
+const polyPts = [pO, pA, pB, pC, pD].map(p => `${r2(p[0])},${r2(p[1])}`).join(" ");
+const svg = svgWrap(740, 206,
+panelBox(6, 6, 360, 194, "1. Miền chấp nhận (đa giác lồi) trong Oxy") +
+box.axesSvg +
+`<polygon points="${polyPts}" fill="#dbeafe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2"/>` +
+`<line x1="${r2(box.toX(0.4))}" y1="${r2(box.toY(4.7))}" x2="${r2(box.toX(5.4))}" y2="${r2(box.toY(0.7))}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>` +
+dot(pB[0], pB[1], "#dc2626", 4.5) +
+txt(pA[0] - 12, pA[1] + 4, "A", { size: 12, italic: true, bold: true, fill: "#1e3a8a" }) +
+txt(pB[0] + 8, pB[1] - 7, "B (tối ưu)", { size: 11.5, bold: true, fill: "#dc2626" }) +
+txt(pC[0] + 10, pC[1], "C", { size: 12, italic: true, bold: true, fill: "#1e3a8a" }) +
+txt(pD[0] + 4, pD[1] + 14, "D", { size: 12, italic: true, bold: true, fill: "#1e3a8a" }) +
+panelBox(374, 6, 360, 194, "2. Phương pháp hình học giải QHTT") +
+txt(392, 64, "• Bài toán: Tìm max / min của F = ax + by", { size: 12, bold: true, fill: "#1e3a8a" }) +
+txt(392, 92, "• Bước 1: Biểu diễn miền nghiệm (đa giác lồi Ω).", { size: 12, fill: "#0f172a" }) +
+txt(392, 118, "• Bước 2: Tìm tọa độ tất cả các đỉnh của Ω.", { size: 12, fill: "#0f172a" }) +
+txt(392, 144, "• Bước 3: Tính F tại các đỉnh → chọn lớn/nhỏ nhất.", { size: 12, bold: true, fill: "#059669" }) +
+txt(392, 174, "Định lí: Cực trị luôn đạt tại đỉnh của miền Ω.", { size: 11.8, italic: true, bold: true, fill: "#dc2626" })
+);
+return figureWithFormulas(svg, [
+{ label: "Hàm mục tiêu:", formula: "$F(x; y) = ax + by$ đạt GTLN/GTNN tại đỉnh của miền nghiệm $\Omega$", tone: "blue" },
+{ label: "Ứng dụng:", formula: "Tối ưu sản xuất, phân bổ nguồn lực, bài toán vận tải", tone: "green" }
+], 740);
+},
+T12_CD_B3: function () {
+const box = makeCoordBox(54, 42, 286, 136, 0, 6, 0, 5.2, { xLabel: "n (kì)", yLabel: "Tiền" });
+const fComp = (x) => 1.0 * Math.pow(1.30, x);
+const fSimp = (x) => 1.0 * (1 + 0.30 * x);
+const svg = svgWrap(740, 206,
+panelBox(6, 6, 360, 194, "1. Tăng trưởng Lãi kép vs Lãi đơn") +
+box.axesSvg +
+plotFnPath(fComp, 0, 5.5, 60, box, "#dc2626", 2.4) +
+plotFnPath(fSimp, 0, 5.5, 40, box, "#1d4ed8", 2.0) +
+txt(box.toX(3.8), box.toY(3.75), "Lãi kép", { size: 11.5, bold: true, fill: "#dc2626" }) +
+txt(box.toX(4.3), box.toY(1.95), "Lãi đơn", { size: 11.5, bold: true, fill: "#1d4ed8" }) +
+panelBox(374, 6, 360, 194, "2. Công thức Toán Tài chính cốt lõi") +
+txt(392, 62, "• Lãi đơn sau n kì:", { size: 12, bold: true, fill: "#1e3a8a" }) +
+txt(412, 84, "A = P(1 + nr)", { size: 12.2, italic: true, fill: "#0f172a" }) +
+txt(392, 114, "• Lãi kép sau n kì:", { size: 12, bold: true, fill: "#dc2626" }) +
+txt(412, 136, "A = P(1 + r)ⁿ  (ghép lãi liên tục: A = P·eʳᵗ)", { size: 12.2, italic: true, fill: "#991b1b" }) +
+txt(392, 166, "• Trả góp đều mỗi kì (dư nợ giảm dần):", { size: 12, bold: true, fill: "#059669" }) +
+txt(412, 186, "m = P · r(1 + r)ⁿ / [(1 + r)ⁿ − 1]", { size: 12.2, italic: true, fill: "#065f46" })
+);
+return figureWithFormulas(svg, [
+{ label: "Lãi kép:", formula: "$A = P(1 + r)^n$ | Lãi suất thực năm: $r_{ef} = \left(1 + \frac{r}{m}\right)^m - 1$", tone: "red" },
+{ label: "Vay trả góp:", formula: "$m = \frac{P \cdot r(1+r)^n}{(1+r)^n - 1}$", tone: "green" }
+], 740);
+},
+T12_CD: function () {
+return PRESETS.T12_CD_B1();
 }
 };
 const PRACTICAL_MODELS = {
@@ -4829,9 +4913,24 @@ return null;
 }
 if (typeof input === "object") {
 if (input.svg_preset) { const k1 = resolvePresetKey(input.svg_preset); if (k1) return k1; }
-if (input.lesson_id) { const k2 = resolvePresetKey(input.lesson_id); if (k2) return k2; }
+const lidStr = String(input.lesson_id || "").trim().toUpperCase();
+if (lidStr) { const k2 = resolvePresetKey(lidStr); if (k2) return k2; }
 const title = String(input.lesson_title || "");
-const gradeHint = String(input.grade || (input.lesson_id && String(input.lesson_id).match(/^T(\d{2})_/)?.[1]) || "");
+const svgTitle = String(input.svg_title || "");
+const combinedText = (lidStr + " " + title + " " + svgTitle).trim();
+const gradeHint = String(input.grade || (lidStr.match(/^T(\d{2})_/)?.[1]) || "");
+// CHẶN TRIỆT ĐỂ LỖI NHẦM BÀI CHUYÊN ĐỀ SANG BÀI 1..19 CHÍNH KHÓA!
+const isSpecialTopic = /_CD\d*\b|chuyên\s*đề|biến ngẫu nhiên|nhị thức|bernoulli|quy hoạch tuyến tính|tiền tệ|tài chính|lãi kép|trả góp|tín dụng|đồ thị euler|vẽ kĩ thuật|phép biến hình|quy nạp toán học|hệ phương trình bậc nhất ba ẩn/i.test(combinedText);
+if (isSpecialTopic) {
+if (/biến ngẫu nhiên|nhị thức|bernoulli|kỳ vọng|phân bố xác suất/i.test(combinedText) || /^T12_CD1?_(?:B1|B2)\b/.test(lidStr)) return "T12_CD_B1";
+if (/quy hoạch tuyến tính|miền chấp nhận|hàm mục tiêu|bài toán vận tải|tối ưu tuyến tính/i.test(combinedText) || /^T12_CD2_(?:B1|B2|B3|B4)\b|^T12_CD_B(?:3|4)\b/.test(lidStr)) return "T12_CD_B2";
+if (/tiền tệ|tài chính|lãi kép|trả góp|tín dụng|lạm phát|đầu tư|tiết kiệm/i.test(combinedText) || /^T12_CD3_(?:B1|B2|B3|B4)\b|^T12_CD_B(?:5|6)\b/.test(lidStr)) return "T12_CD_B3";
+if (gradeHint === "10") return "T10_CD";
+if (gradeHint === "11") return "T11_CD";
+// Nếu bài Chuyên đề đã có svg_code riêng trong JSON mà chưa khớp preset cụ thể -> trả null để dùng svg_code riêng!
+if (input.svg_code && String(input.svg_code).trim().startsWith("<svg")) return null;
+return gradeHint === "12" ? "T12_CD" : null;
+}
 if (gradeHint === "11") {
 const mBai11 = title.match(/bài\s*(\d+)\b/i);
 if (mBai11) {
@@ -4855,7 +4954,6 @@ const rm11 = { "I":1,"II":2,"III":3,"IV":4,"V":5,"VI":6,"VII":7,"VIII":8,"IX":9,
 const c11 = rm11[mEnd11[1].toUpperCase()];
 if (c11 && PRESETS[`T11_C${c11}_BT`]) return `T11_C${c11}_BT`;
 }
-if (/chuyên\s*đề/i.test(title)) return "T11_CD";
 }
 if (gradeHint !== "10" && gradeHint !== "11") {
 const mBai = title.match(/bài\s*(\d+)\b/i);
@@ -6110,7 +6208,7 @@ realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", 
 }
 
 global.MATH_SVG_ENGINE = {
-version: "8.1-chandelier-exact-svg",
+version: "8.2-chuyen-de-svg-fixed",
 listPresets: function () { return Object.keys(PRESETS); },
 listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
 hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
