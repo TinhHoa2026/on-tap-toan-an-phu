@@ -1,83 +1,108 @@
 {
-  "chapter_id": "T10_C1",
-  "title": "Chương 1. Mệnh đề và Tập hợp",
-  "summary": "Chương này cung cấp nền tảng về logic toán học thông qua mệnh đề và các phép toán trên tập hợp, làm công cụ cơ bản để biểu diễn và giải quyết các vấn đề toán học.",
+  "chapter_id": "T10_CD",
+  "title": "Chuyên đề học tập Toán 10",
+  "summary": "Hệ thống toàn diện 3 chuyên đề học tập Toán 10 gồm Hệ phương trình bậc nhất ba ẩn, Phương pháp quy nạp toán học & Nhị thức Newton, và Ba đường Conic theo tâm sai và đường chuẩn.",
   "summary_theory": [
     {
-      "topic": "1. Mệnh đề và Logic toán học",
-      "content": "(1) Mệnh đề là câu khẳng định có tính đúng hoặc sai xác định.\n(2) Phủ định của mệnh đề $P$ là $\\overline{P}$, đổi các lượng từ $\\forall$ thành $\\exists$ và ngược lại.\n(3) Mệnh đề kéo theo $P \\Rightarrow Q$ chỉ sai khi $P$ đúng và $Q$ sai."
+      "topic": "1. Hệ phương trình bậc nhất ba ẩn (Chuyên đề 1)",
+      "content": "- Phương pháp khử Gauss:\n(1) Biến đổi hệ phương trình ban đầu thành hệ phương trình tam giác trên.\n(2) Từ phương trình cuối cùng, tìm ẩn thứ ba.\n(3) Thế ngược lên trên để tìm các ẩn còn lại và kết luận tập nghiệm (x; y; z)."
     },
     {
-      "topic": "2. Tập hợp và các phép toán",
-      "content": "(1) Tập hợp được xác định bằng cách liệt kê hoặc chỉ ra tính chất đặc trưng.\n(2) Các phép toán cơ bản bao gồm Giao ($A \\cap B$), Hợp ($A \\cup B$), Hiệu ($A \\setminus B$) và Phần bù ($C_E A$).\n(3) Các tập con của $\\mathbb{R}$ được biểu diễn trên trục số bằng các khoảng, đoạn, nửa khoảng."
+      "topic": "2. Phương pháp Quy nạp toán học & Nhị thức Newton tổng quát (Chuyên đề 2)",
+      "content": "- Chứng minh mệnh đề chứa biến n đúng \\forall n \\ge n_0:\nBước 1: Kiểm tra mệnh đề đúng với n = n_0.\nBước 2: Giả thiết mệnh đề đúng với n = k (k \\ge n_0), chứng minh nó đúng với n = k + 1.\n- Khai triển nhị thức Newton tổng quát:\n(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k với số hạng tổng quát thứ k+1 là T_{k+1} = C_n^k a^{n-k} b^k."
+    },
+    {
+      "topic": "3. Ba đường Conic và ứng dụng (Chuyên đề 3)",
+      "content": "- Định nghĩa thống nhất qua tiêu điểm F, đường chuẩn \\Delta và tâm sai e = \\frac{MF}{d(M, \\Delta)} = \\frac{c}{a}:\n(1) Elip: 0 < e < 1.\n(2) Parabol: e = 1.\n(3) Hypebol: e > 1."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Chủ đề 1: Giải toán thực tế bằng biểu đồ Ven",
+      "model_name": "Chủ đề 1: Mô hình cân bằng phản ứng hóa học và dòng điện",
       "formulas": [
-        "Công thức cộng số phần tử: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.",
-        "Bước 1: Xác định các tập hợp đối tượng trong bài toán.",
-        "Bước 2: Vẽ biểu đồ Ven minh họa các vùng giao nhau.",
-        "Bước 3: Điền số liệu và thiết lập phương trình dựa trên công thức cộng."
+        "Lập hệ phương trình bảo toàn nguyên tố cho từng nguyên tử ở hai vế phản ứng hóa học.",
+        "Áp dụng định luật Kirchhoff về dòng điện và điện áp để thiết lập hệ phương trình bậc nhất ba ẩn cho mạch điện."
       ]
     },
     {
-      "model_name": "Chủ đề 2: Tìm tham số m dựa trên quan hệ tập hợp",
+      "model_name": "Chủ đề 2: Mô hình quỹ đạo chuyển động của hành tinh (Conic)",
       "formulas": [
-        "Điều kiện $A \\subset B$: Mọi phần tử của $A$ phải thuộc $B$.",
-        "Bước 1: Biểu diễn các tập hợp trên cùng một trục số.",
-        "Bước 2: Xác định điều kiện của các đầu mút (chú ý ngoặc tròn và ngoặc vuông).",
-        "Bước 3: Giải bất phương trình tìm $m$ và thử lại các giá trị biên."
+        "Tính bán kính qua tiêu của điểm M thuộc Elip/Hypebol: MF_1 = |a + ex|, MF_2 = |a - ex|.",
+        "Xác định phương trình đường chuẩn tương ứng với tiêu điểm của đường conic: x = \\pm\\frac{a}{e}."
       ]
     }
   ],
   "lesson_details": [
     {
-      "lesson_id": "T10_C1_B1",
-      "lesson_title": "Bài 1. Mệnh đề",
+      "lesson_id": "T10_CD1_B1",
+      "lesson_title": "CĐ 1 – Bài 1. Hệ phương trình bậc nhất ba ẩn",
       "theory": [
-        "**Mệnh đề & Mệnh đề chứa biến:**\n(1) Mệnh đề là một câu khẳng định đúng hoặc một câu khẳng định sai.\n(2) Một câu không thể vừa đúng vừa sai.\n(3) Mệnh đề chứa biến $P(x)$ trở thành mệnh đề khi thay $x$ bằng một giá trị cụ thể.",
-        "**Các loại mệnh đề logic:**\n(1) Mệnh đề phủ định $\\overline{P}$: Khẳng định rằng $P$ là sai.\n(2) Mệnh đề kéo theo $P \\Rightarrow Q$: Phát biểu là 'Nếu $P$ thì $Q$'. $P$ là điều kiện đủ, $Q$ là điều kiện cần.\n(3) Mệnh đề đảo của $P \\Rightarrow Q$ là $Q \\Rightarrow P$.\n(4) Mệnh đề tương đương $P \\Leftrightarrow Q$: Đúng khi cả $P \\Rightarrow Q$ và $Q \\Rightarrow P$ đều đúng.",
-        "**Kí hiệu $\\forall$ và $\\exists$:**\n(1) $\\forall x \\in X, P(x)$: 'Với mọi $x$ thuộc $X$, $P(x)$ đúng'.\n(2) $\\exists x \\in X, P(x)$: 'Có ít nhất một $x$ thuộc $X$ sao cho $P(x)$ đúng'."
+        "Hệ phương trình bậc nhất ba ẩn là phương trình có dạng tổng quát: \\begin{cases} a_1x + b_1y + c_1z = d_1 \\\\ a_2x + b_2y + c_2z = d_2 \\\\ a_3x + b_3y + c_3z = d_3 \\end{cases}, trong đó x, y, z là ba ẩn số.",
+        "Phương pháp khử Gauss giải hệ phương trình ba ẩn:\nBước 1: Khử ẩn x từ phương trình thứ hai và thứ ba để đưa về hệ có hai ẩn y, z ở hai phương trình cuối.\nBước 2: Khử ẩn y từ phương trình thứ ba để đưa hệ về dạng tam giác trên.\nBước 3: Giải phương trình cuối tìm z, sau đó thế ngược lên trên tìm y và x."
       ],
       "formulas": [
-        "Phủ định của $\\forall$: $\\overline{\\forall x \\in X, P(x)} \\equiv \\exists x \\in X, \\overline{P(x)}$.",
-        "Phủ định của $\\exists$: $\\overline{\\exists x \\in X, P(x)} \\equiv \\forall x \\in X, \\overline{P(x)}$.",
-        "Quy tắc phủ định dấu: $(=) \\to (\\neq)$; $(>) \\to (\\leqslant)$; $(<) \\to (\\geqslant)$."
+        "Dạng tam giác trên của hệ ba ẩn: \\begin{cases} ax + by + cz = d \\\\ b'y + c'z = d' \\\\ c''z = d'' \\end{cases}.",
+        "Nghiệm của hệ được biểu diễn dưới dạng bộ ba số (x; y; z)."
       ],
-      "svg_title": "Bảng chân trị và Sơ đồ logic mệnh đề",
-      "svg_preset": "T10_C1_B1"
+      "svg_title": "Minh họa phương pháp khử Gauss đưa hệ về dạng tam giác",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 250\" width=\"100%\" height=\"100%\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 16px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"30\" y=\"30\" width=\"130\" height=\"180\" rx=\"10\" fill=\"#f0f4f8\" stroke=\"#2c3e50\" stroke-width=\"2\"/><text x=\"50\" y=\"65\">Hệ ban đầu</text><text x=\"50\" y=\"105\">3 ẩn x, y, z</text><text x=\"50\" y=\"145\">Khử dần ẩn</text><polygon points=\"185,120 215,110 215,130\" fill=\"#2c3e50\"/><rect x=\"230\" y=\"30\" width=\"240\" height=\"180\" rx=\"10\" fill=\"#e8f8f5\" stroke=\"#16a085\" stroke-width=\"2\"/><text x=\"250\" y=\"65\" font-weight=\"bold\" fill=\"#16a085\">Dạng tam giác trên</text><text x=\"250\" y=\"105\">ax + by + cz = d</text><text x=\"250\" y=\"135\">b'y + c'z = d'</text><text x=\"250\" y=\"165\">c''z = d''</text></svg>"
     },
     {
-      "lesson_id": "T10_C1_B2",
-      "lesson_title": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+      "lesson_id": "T10_CD1_B2",
+      "lesson_title": "CĐ 1 – Bài 2. Ứng dụng của hệ phương trình bậc nhất ba ẩn",
       "theory": [
-        "**Khái niệm tập hợp:**\n(1) Tập hợp có thể được xác định bằng cách liệt kê phần tử hoặc chỉ ra tính chất đặc trưng.\n(2) Tập rỗng $\\emptyset$ là tập không chứa phần tử nào.\n(3) $A \\subset B$ nếu mọi phần tử của $A$ đều thuộc $B$.",
-        "**Các phép toán trên tập hợp:**\n(1) Giao $A \\cap B = \\{x \\mid x \\in A \\text{ và } x \\in B\\}$.\n(2) Hợp $A \\cup B = \\{x \\mid x \\in A \\text{ hoặc } x \\in B\\}$.\n(3) Hiệu $A \\setminus B = \\{x \\mid x \\in A \\text{ và } x \\notin B\\}$.\n(4) Phần bù: Nếu $B \\subset A$ thì $C_A B = A \\setminus B$.",
-        "**Các tập con của $\\mathbb{R}$:**\n(1) Khoảng $(a; b)$, Đoạn $[a; b]$, Nửa khoảng $[a; b), (a; b]$.\n(2) Các tập vô hạn: $(a; +\\infty), (-\\infty; b], (-\\infty; +\\infty) = \\mathbb{R}$."
+        "Vận dụng hệ phương trình bậc nhất ba ẩn để giải các bài toán thực tiễn liên môn như cân bằng phương trình hóa học, tính toán dòng điện trong mạch điện nhiều nhánh hoặc bài toán kinh tế hỗn hợp.",
+        "Quy trình giải bài toán thực tiễn bằng cách lập hệ phương trình:\nBước 1: Lập hệ phương trình bậc nhất ba ẩn bằng cách đặt ẩn cho các đại lượng chưa biết và khai thác dữ kiện đề bài.\nBước 2: Giải hệ phương trình bằng phương pháp khử Gauss hoặc máy tính cầm tay.\nBước 3: Kiểm tra tính hợp lý của nghiệm trong thực tế và kết luận."
       ],
       "formulas": [
-        "Số tập con của tập có $n$ phần tử là $2^n$.",
-        "Công thức đếm: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.",
-        "Quan hệ các tập số: $\\mathbb{N}^* \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$."
+        "Bảo toàn nguyên tố hóa học: Số nguyên tử của mỗi nguyên tố ở vế trái bằng vế phải.",
+        "Định luật Kirchhoff 1: Tổng dòng điện đi vào một nút mạng bằng tổng dòng điện đi ra khỏi nút đó."
       ],
-      "svg_title": "Biểu đồ Ven minh họa Giao, Hợp, Hiệu và Trục số",
-      "svg_preset": "T10_C1_B2"
+      "svg_title": "Sơ đồ ứng dụng hệ phương trình ba ẩn trong bài toán thực tế",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 200\" width=\"100%\" height=\"100%\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 15px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"70\" width=\"120\" height=\"60\" rx=\"5\" fill=\"#fdfefe\" stroke=\"#2980b9\" stroke-width=\"2\"/><text x=\"40\" y=\"105\" font-weight=\"bold\" fill=\"#2980b9\">Bài toán thực tế</text><line x1=\"140\" y1=\"100\" x2=\"180\" y2=\"100\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"180\" y=\"70\" width=\"140\" height=\"60\" rx=\"5\" fill=\"#fdfefe\" stroke=\"#27ae60\" stroke-width=\"2\"/><text x=\"195\" y=\"105\" font-weight=\"bold\" fill=\"#27ae60\">Lập hệ 3 ẩn</text><line x1=\"320\" y1=\"100\" x2=\"360\" y2=\"100\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"360\" y=\"70\" width=\"120\" height=\"60\" rx=\"5\" fill=\"#fdfefe\" stroke=\"#d35400\" stroke-width=\"2\"/><text x=\"380\" y=\"105\" font-weight=\"bold\" fill=\"#d35400\">Khử Gauss</text></svg>"
     },
     {
-      "lesson_id": "T10_C1_BT",
-      "lesson_title": "Bài tập cuối chương I",
+      "lesson_id": "T10_CD2_B3",
+      "lesson_title": "CĐ 2 – Bài 3. Phương pháp quy nạp toán học",
       "theory": [
-        "**Phương pháp giải toán tổng hợp:**\n(1) Để chứng minh $A = B$, ta chứng minh $A \\subset B$ và $B \\subset A$.\n(2) Để tìm giao, hợp của các tập con trên $\\mathbb{R}$, ta sử dụng phương pháp biểu diễn trên trục số.\n(3) Đối với bài toán thực tế, sử dụng sơ đồ Ven để phân loại các nhóm đối tượng.",
-        "**Quy tắc biểu diễn trục số:**\nBước 1: Vẽ trục số và xác định các điểm mút theo thứ tự tăng dần.\nBước 2: Sử dụng ngoặc vuông $[ ]$ cho các điểm thuộc tập hợp, ngoặc tròn $( )$ cho các điểm không thuộc.\nBước 3: Gạch bỏ các phần không thuộc tập hợp tùy theo phép toán (Giao: gạch phần ngoài; Hợp: lấy tất cả)."
+        "Phương pháp quy nạp toán học dùng để chứng minh các mệnh đề P(n) đúng với mọi số tự nhiên n \\ge n_0.\nBước 1 (Cơ sở): Kiểm tra rằng mệnh đề P(n) đúng với n = n_0.\nBước 2 (Quy nạp): Giả thiết mệnh đề đúng với số tự nhiên bất kỳ n = k (k \\ge n_0), phải chứng minh rằng nó cũng đúng với n = k + 1.",
+        "Sau khi hoàn thành hai bước trên, ta kết luận mệnh đề P(n) đúng với mọi n \\ge n_0."
       ],
       "formulas": [
-        "Phần bù của một tập hợp trong $\\mathbb{R}$: $C_{\\mathbb{R}} A = \\{x \\in \\mathbb{R} \\mid x \\notin A\\}.",
-        "Điều kiện để $A \\cap B = \\emptyset$: Các khoảng biểu diễn không có điểm chung trên trục số."
+        "Bước 1: Chứng minh P(n_0) đúng.",
+        "Bước 2: Giả sử P(k) đúng với k \\ge n_0, chứng minh P(k+1) đúng."
       ],
-      "svg_title": "Tổng hợp các phép toán trên trục số thực",
-      "svg_preset": "T10_C1_BT"
+      "svg_title": "Sơ đồ nguyên lý quy nạp toán học",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 180\" width=\"100%\" height=\"100%\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 15px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"40\" y=\"50\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#f4ecf7\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"60\" y=\"80\" font-weight=\"bold\" fill=\"#8e44ad\">Bước 1: Cơ sở</text><text x=\"60\" y=\"105\">Kiểm tra n = n₀</text><line x1=\"190\" y1=\"85\" x2=\"280\" y2=\"85\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"280\" y=\"50\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#f4ecf7\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"300\" y=\"80\" font-weight=\"bold\" fill=\"#8e44ad\">Bước 2: Quy nạp</text><text x=\"300\" y=\"105\">Giả thiết k; CM k+1</text></svg>"
+    },
+    {
+      "lesson_id": "T10_CD2_B4",
+      "lesson_title": "CĐ 2 – Bài 4. Nhị thức Newton",
+      "theory": [
+        "Công thức khai triển nhị thức Newton cho số nguyên dương n:\n(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k = C_n^0 a^n + C_n^1 a^{n-1}b + \\dots + C_n^n b^n.",
+        "Tính chất của khai triển nhị thức Newton:\n(1) Số các số hạng của khai triển là n + 1.\n(2) Tổng số mũ của a và b trong mỗi số hạng luôn bằng n.\n(3) Số hạng tổng quát (số hạng thứ k+1) của khai triển là T_{k+1} = C_n^k a^{n-k} b^k."
+      ],
+      "formulas": [
+        "Khai triển tổng quát: (a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k.",
+        "Số hạng thứ k+1: T_{k+1} = C_n^k a^{n-k} b^k."
+      ],
+      "svg_title": "Tam giác Pascal và hệ số nhị thức Newton",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 200\" width=\"100%\" height=\"100%\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 15px; text-anchor: middle; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"250\" y=\"40\" font-weight=\"bold\" font-size=\"18px\">Tam giác Pascal</text><text x=\"250\" y=\"75\">1</text><text x=\"230\" y=\"105\">1</text><text x=\"270\" y=\"105\">1</text><text x=\"210\" y=\"135\">1</text><text x=\"250\" y=\"135\">2</text><text x=\"290\" y=\"135\">1</text><text x=\"190\" y=\"165\">1</text><text x=\"230\" y=\"165\">3</text><text x=\"270\" y=\"165\">3</text><text x=\"310\" y=\"165\">1</text></svg>"
+    },
+    {
+      "lesson_id": "T10_CD3_B5",
+      "lesson_title": "CĐ 3 – Bài 5–8. Elip, Hypebol, Parabol & Sự thống nhất ba đường conic",
+      "theory": [
+        "Định nghĩa thống nhất ba đường conic: Cho một điểm cố định F gọi là tiêu điểm và một đường thẳng cố định \\Delta gọi là đường chuẩn (không đi qua F). Tập hợp các điểm M sao cho tỉ số giữa khoảng cách từ M đến F và khoảng cách từ M đến \\Delta bằng hằng số dương e là đường conic.",
+        "Phân loại theo tâm sai e:\n(1) Elip: 0 < e < 1.\n(2) Parabol: e = 1.\n(3) Hypebol: e > 1.",
+        "Phương trình chính tắc của ba đường conic:\n- Elip: \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1.\n- Hypebol: \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1.\n- Parabol: y^2 = 2px (p > 0)."
+      ],
+      "formulas": [
+        "Tâm sai đường conic: e = \\frac{MF}{d(M, \\Delta)} = \\frac{c}{a}.",
+        "Bán kính qua tiêu điểm: MF_1 = |a + ex|, MF_2 = |a - ex|."
+      ],
+      "svg_title": "Minh họa ba đường Conic qua tiêu điểm và đường chuẩn",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 200\" width=\"100%\" height=\"100%\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; text-anchor: middle; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><g transform=\"translate(100,100)\"><ellipse rx=\"60\" ry=\"35\" fill=\"none\" stroke=\"#2980b9\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"0\" r=\"3\" fill=\"red\"/><text x=\"35\" y=\"20\">F</text><text x=\"0\" y=\"55\" font-weight=\"bold\">Elip (0 &lt; e &lt; 1)</text></g><g transform=\"translate(300,100)\"><path d=\"M-40,-40 Q40,0 -40,40\" fill=\"none\" stroke=\"#27ae60\" stroke-width=\"2\"/><circle cx=\"10\" cy=\"0\" r=\"3\" fill=\"red\"/><text x=\"10\" y=\"20\">F</text><text x=\"0\" y=\"55\" font-weight=\"bold\">Parabol (e = 1)</text></g><g transform=\"translate(500,100)\"><path d=\"M-30,-40 Q10,0 -30,40\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"2\"/><path d=\"M30,-40 Q-10,0 30,40\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"0\" r=\"3\" fill=\"red\"/><text x=\"25\" y=\"20\">F</text><text x=\"0\" y=\"55\" font-weight=\"bold\">Hypebol (e &gt; 1)</text></g></svg>"
     }
   ]
 }
