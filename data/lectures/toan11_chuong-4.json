@@ -1,0 +1,123 @@
+{
+  "chapter_id": "T11_C4",
+  "title": "Chương 4. Quan hệ song song trong không gian",
+  "summary": "Đại cương đường thẳng và mặt phẳng, giao tuyến – giao điểm, hai đường thẳng song song, đường thẳng song song mặt phẳng, hai mặt phẳng song song, định lí Thales và phép chiếu song song.",
+  "summary_theory": [
+    {
+      "topic": "1. Đường thẳng, mặt phẳng & Quan hệ song song đường – đường, đường – mặt (Bài 10, 11, 12)",
+      "content": "- **Giao tuyến hai mặt phẳng:**\n(1) Tìm 2 điểm chung phân biệt $A, B$ của hai mặt phẳng $\\Rightarrow (P) \\cap (Q) = AB$.\n(2) Hoặc tìm 1 điểm chung và hướng song song.\n- **Định lí giao tuyến 3 mặt phẳng:** Ba mặt phẳng đôi một cắt nhau theo 3 giao tuyến thì 3 giao tuyến đó hoặc đồng quy hoặc đôi một song song.\n- **Đường thẳng song song mặt phẳng:**\n(1) $d \\not\\subset (P)$\n(2) $d \\parallel a$\n(3) $a \\subset (P) \\Rightarrow d \\parallel (P)$."
+    },
+    {
+      "topic": "2. Hai mặt phẳng song song, Định lí Thales & Phép chiếu song song (Bài 13, 14)",
+      "content": "- **Hai mặt phẳng song song:**\n(1) Mặt phẳng $(P)$ chứa hai đường thẳng cắt nhau $a, b$\n(2) $a, b$ cùng song song với mặt phẳng $(Q)$\n(3) $\\Rightarrow (P) \\parallel (Q)$.\n- **Tính chất:** Mặt phẳng $(R)$ cắt hai mặt phẳng song song $(P), (Q)$ theo hai giao tuyến song song.\n- **Phép chiếu song song:** Bảo toàn tính thẳng hàng, thứ tự ba điểm, tính song song và tỉ số độ dài hai đoạn thẳng cùng phương (nằm trên hai đường thẳng song song hoặc trùng nhau)."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Mô hình 1: Xác định thiết diện cắt khối chóp / lăng trụ bằng quan hệ song song",
+      "formulas": [
+        "Bước 1: Tìm giao tuyến của mặt phẳng cắt với mặt đáy hoặc mặt bên của hình chóp / lăng trụ tại đoạn thẳng ban đầu.",
+        "Bước 2: Dựa vào tính chất song song (Đường thẳng song song mặt phẳng, hai mặt phẳng song song) để dựng các đoạn giao tuyến tiếp theo song song với các đường thẳng cho trước.",
+        "Bước 3: Nối các điểm biên để tạo thành đa giác khép kín là thiết diện cần tìm."
+      ]
+    },
+    {
+      "model_name": "Mô hình 2: Biểu diễn hình không gian & Bóng nắng song song",
+      "formulas": [
+        "Ánh nắng mặt trời chiếu song song tạo bóng trên mặt sân: hình chiếu của hình bình hành là hình bình hành, trung điểm biến thành trung điểm.",
+        "Dùng định lí Thales trong không gian tính tỉ số chia đoạn thẳng trên các tầng kiến trúc song song."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T11_C4_B10",
+      "lesson_title": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+      "theory": [
+        "**4 cách xác định một mặt phẳng:**\n(1) Qua 3 điểm không thẳng hàng.\n(2) Qua 1 đường thẳng và 1 điểm không thuộc đường thẳng đó.\n(3) Qua 2 đường thẳng cắt nhau.\n(4) Qua 2 đường thẳng song song.",
+        "**Hình chóp & Hình tứ diện:**\n(1) Hình tứ diện $ABCD$ là hình chóp tam giác có 4 đỉnh, 4 mặt tam giác, 6 cạnh (3 cặp cạnh đối diện chéo nhau).\n(2) Hình chóp có đáy là đa giác lồi, các mặt bên là các tam giác chung đỉnh.",
+        "**Quy tắc vẽ hình không gian & Thiết diện:**\n(1) Cạnh nhìn thấy vẽ bằng nét liền; cạnh bị khuất vẽ bằng nét đứt.\n(2) Thiết diện là phần chung của hình chóp và mặt phẳng cắt."
+      ],
+      "formulas": [
+        "Tìm giao tuyến $(P) \\cap (Q)$: Tìm 2 điểm chung phân biệt $A, B \\Rightarrow (P) \\cap (Q) = AB$.",
+        "Tìm giao điểm $I = d \\cap (P)$:\nBước 1: Chọn mặt phẳng phụ $(Q) \\supset d$;\nBước 2: Tìm giao tuyến $\\Delta = (P) \\cap (Q)$;\nBước 3: Suy ra giao điểm $I = d \\cap \\Delta$.",
+        "Chứng minh 3 điểm thẳng hàng: Chứng minh 3 điểm đó cùng thuộc giao tuyến chung của hai mặt phẳng phân biệt."
+      ],
+      "svg_title": "4 cách xác định mặt phẳng & 3 bài toán cơ bản: Giao tuyến – Giao điểm – Thiết diện",
+      "svg_preset": "T11_C4_B10"
+    },
+    {
+      "lesson_id": "T11_C4_B11",
+      "lesson_title": "Bài 11. Hai đường thẳng song song",
+      "theory": [
+        "**4 vị trí tương đối của hai đường thẳng $a, b$ trong không gian:**\n(1) Trùng nhau;\n(2) Cắt nhau;\n(3) Song song;\n(4) Chéo nhau (không đồng phẳng).",
+        "**Định lí giao tuyến của ba mặt phẳng:**\nNếu ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến đó hoặc đồng quy tại một điểm, hoặc đôi một song song.",
+        "**Hệ quả tìm giao tuyến nhanh:** Nếu hai mặt phẳng $(P)$ và $(Q)$ lần lượt chứa hai đường thẳng song song $a$ và $b$ thì giao tuyến $d$ của chúng (nếu có) sẽ song song với $a$ và $b$ (hoặc trùng với một trong hai đường thẳng đó)."
+      ],
+      "formulas": [
+        "Tính chất bắc cầu: $a \\parallel c$ và $b \\parallel c \\Rightarrow a \\parallel b$.",
+        "Giao tuyến song song:\nBước 1: Xác định điểm chung $M \\in (P) \\cap (Q)$;\nBước 2: Chỉ ra $a \\subset (P), b \\subset (Q)$ và $a \\parallel b$;\nBước 3: Kết luận $(P) \\cap (Q) = Mx \\parallel a \\parallel b$."
+      ],
+      "svg_title": "4 vị trí tương đối của 2 đường thẳng & Định lí giao tuyến 3 mặt phẳng",
+      "svg_preset": "T11_C4_B11"
+    },
+    {
+      "lesson_id": "T11_C4_B12",
+      "lesson_title": "Bài 12. Đường thẳng và mặt phẳng song song",
+      "theory": [
+        "**3 vị trí tương đối của đường thẳng $d$ và mặt phẳng $(P)$:**\n(1) $d \\subset (P)$ (vô số điểm chung);\n(2) $d$ cắt $(P)$ (1 điểm chung duy nhất);\n(3) $d \\parallel (P)$ (không có điểm chung).",
+        "**Điều kiện song song:** Nếu đường thẳng $d$ không nằm trong $(P)$ và song song với một đường thẳng $a$ nằm trong $(P)$ thì $d \\parallel (P)$.",
+        "**Định lí về giao tuyến:** Nếu $d \\parallel (P)$ thì mọi mặt phẳng $(Q)$ chứa $d$ và cắt $(P)$ đều cắt $(P)$ theo giao tuyến $\\Delta \\parallel d$."
+      ],
+      "formulas": [
+        "Chứng minh $d \\parallel (P)$:\nBước 1: Chứng minh $d \\not\\subset (P)$;\nBước 2: Chỉ ra $d \\parallel a$ với $a \\subset (P)$;\nBước 3: Kết luận $d \\parallel (P)$.",
+        "Suy ra giao tuyến song song:\nBước 1: Kiểm tra $d \\parallel (P)$;\nBước 2: Lập mặt phẳng $(Q) \\supset d$ cắt $(P)$ theo giao tuyến $\\Delta$;\nBước 3: Suy ra $\\Delta \\parallel d$."
+      ],
+      "svg_title": "Điều kiện và tính chất Đường thẳng song song với mặt phẳng",
+      "svg_preset": "T11_C4_B12"
+    },
+    {
+      "lesson_id": "T11_C4_B13",
+      "lesson_title": "Bài 13. Hai mặt phẳng song song",
+      "theory": [
+        "**Điều kiện song song:** Nếu mặt phẳng $(P)$ chứa hai đường thẳng cắt nhau $a, b$ và $a, b$ cùng song song với mặt phẳng $(Q)$ thì $(P) \\parallel (Q)$.",
+        "**Tính chất cắt bởi mặt phẳng thứ ba:** Nếu $(P) \\parallel (Q)$ và mặt phẳng $(R)$ cắt $(P), (Q)$ lần lượt theo giao tuyến $a, b$ thì $a \\parallel b$.",
+        "**Định lí Thales trong không gian:** Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì các đoạn thẳng tương ứng tỉ lệ.",
+        "**Hình lăng trụ & Hình hộp:** Hình lăng trụ có hai đáy là hai đa giác bằng nhau nằm trên hai mặt phẳng song song, các cạnh bên song song và bằng nhau, các mặt bên là hình bình hành. Hình hộp là hình lăng trụ có đáy là hình bình hành."
+      ],
+      "formulas": [
+        "Chứng minh $(P) \\parallel (Q)$:\nBước 1: Tìm hai đường thẳng cắt nhau $a, b \\subset (P)$;\nBước 2: Chứng minh $a \\parallel (Q)$ và $b \\parallel (Q)$;\nBước 3: Kết luận $(P) \\parallel (Q)$.",
+        "Định lí Thales: $(P) \\parallel (Q) \\parallel (R) \\Rightarrow \\frac{AB}{A'B'} = \\frac{BC}{B'C'} = \\frac{AC}{A'C'}$."
+      ],
+      "svg_title": "Hai mặt phẳng song song, Định lí Thales trong không gian & Hình lăng trụ – Hình hộp",
+      "svg_preset": "T11_C4_B13"
+    },
+    {
+      "lesson_id": "T11_C4_B14",
+      "lesson_title": "Bài 14. Phép chiếu song song",
+      "theory": [
+        "**Định nghĩa:** Cho mặt phẳng $(P)$ và đường thẳng $l$ cắt $(P)$. Với mỗi điểm $M$, đường thẳng qua $M$ song song hoặc trùng $l$ cắt $(P)$ tại $M'$ gọi là hình chiếu song song của $M$ trên $(P)$ theo phương $l$.",
+        "**4 tính chất bất biến cơ bản:**\n(1) Biến 3 điểm thẳng hàng thành 3 điểm thẳng hàng và giữ nguyên thứ tự;\n(2) Biến đường thẳng thành đường thẳng, tia thành tia, đoạn thẳng thành đoạn thẳng;\n(3) Biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau;\n(4) Giữ nguyên tỉ số độ dài của hai đoạn thẳng nằm trên cùng một đường thẳng hoặc trên hai đường thẳng song song."
+      ],
+      "formulas": [
+        "Hình biểu diễn chuẩn trong không gian:\n- Tam giác bất kì biểu diễn cho mọi tam giác (đều, cân, vuông);\n- Hình bình hành biểu diễn cho hình bình hành, hình chữ nhật, hình thoi, hình vuông;\n- Hình elip biểu diễn cho hình tròn.",
+        "Bảo toàn trung điểm & tỉ số độ dài:\n- $I$ là trung điểm $AB \\Rightarrow I'$ là trung điểm $A'B'$;\n- Khi $AB \\parallel CD$: $\\frac{A'B'}{C'D'} = \\frac{AB}{CD}$."
+      ],
+      "svg_title": "Minh họa Phép chiếu song song lên mặt phẳng (P) theo phương l",
+      "svg_preset": "T11_C4_B14"
+    },
+    {
+      "lesson_id": "T11_C4_BT",
+      "lesson_title": "Bài tập cuối chương IV",
+      "theory": [
+        "**Mối liên hệ chuỗi song song:** Đường $\\parallel$ Đường $\\Rightarrow$ Đường $\\parallel$ Mặt $\\Rightarrow$ Mặt $\\parallel$ Mặt $\\Rightarrow$ Các cặp giao tuyến song song. Đây là chìa khóa vàng để dựng nhanh thiết diện của hình chóp, hình lăng trụ và hình hộp."
+      ],
+      "formulas": [
+        "Phương pháp dựng thiết diện qua 1 điểm song song với mặt phẳng cho trước:\nBước 1: Xác định giao tuyến đầu tiên chứa điểm cho trước.\nBước 2: Dựng các đoạn giao tuyến song song qua các mặt bên dựa vào quan hệ song song đường - mặt và mặt - mặt.\nBước 3: Khép kín đa giác thiết diện và xác định dạng hình học (tam giác, tứ giác, hình thang,...).",
+        "Lưu ý nhận diện thiết diện: Đếm số mặt của khối đa diện mà mặt phẳng cắt đi qua để xác định thiết diện là tam giác, tứ giác, hình thang, hình bình hành hay ngũ giác."
+      ],
+      "svg_title": "Sơ đồ liên kết các định lí song song & Phương pháp dựng thiết diện",
+      "svg_preset": "T11_C4_BT"
+    }
+  ]
+}
