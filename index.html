@@ -9679,6 +9679,18 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
     }
     function formatLectureMathType(rawText, preserveSteps) {
         let s = collapsePipeSeparatedCharacters(String(rawText || ''));
+        // Gỡ dấu $ lẻ thừa nằm sát cụm toán học hoặc đầu/cuối công thức khi dữ liệu nguồn gõ dư dấu $
+        s = s.replace(/\$\s*(?=[A-Za-z0-9α-ωΑ-Ω\(\[\|\\]|<span)/g, function(m, offset, full) {
+            const rest = full.slice(offset + m.length);
+            const nextDollar = rest.indexOf("$");
+            if (nextDollar === -1 || nextDollar > 90) return "";
+            return m;
+        });
+        s = s.replace(/([A-Za-z0-9₀-₉⁺⁻ⁿ⁰¹²³⁴⁵⁶⁷⁸⁹)\]]+)\$/g, function(m, leftPart, offset, full) {
+            const before = full.slice(0, offset);
+            if ((before.match(/\$/g) || []).length % 2 === 0) return leftPart;
+            return m;
+        });
         s = s.replace(/\bf\^\(x\)/g, "f'(x)");
         s = s.replace(/(\\{1,2}mathbb\{[NRZQ]\}|[ℕℝℤℚ])\s*\^\s*(?:\{\s*\*\s*\}|\*)/g, "$1^{∗}");
         s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
