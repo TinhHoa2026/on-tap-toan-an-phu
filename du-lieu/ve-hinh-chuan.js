@@ -5953,6 +5953,103 @@ body += txt(210, 198, totalLbl, { size: 13, bold: true, fill: "#1e3a8a", anchor:
 }
 return svgWrap(420, 214, body);
 }
+if (sc === "chandelier_force") {
+const nCables = Number(p.cables || p.cableCount) === 3 ? 3 : 4;
+const angLbl = escAmp(p.angleLabel || (p.angle ? `${p.angle}°` : ""));
+const massLbl = escAmp(p.massLabel || (p.mass ? `m = ${p.mass} kg` : ""));
+const weightLbl = escAmp(p.weightLabel || (p.weight ? `P = ${p.weight} N` : ""));
+const cx = 215, sy = 40, oy = 174;
+const rx = 86, ry = 25;
+let body = "";
+// Ceiling slab + mounting hook at S
+body += `<rect x="118" y="18" width="194" height="16" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>`;
+for (let hx = 128; hx <= 302; hx += 16) {
+body += `<line x1="${hx}" y1="34" x2="${hx + 8}" y2="18" stroke="#94a3b8" stroke-width="1"/>`;
+}
+body += `<line x1="114" y1="34" x2="316" y2="34" stroke="#334155" stroke-width="2.2"/>`;
+body += `<path d="M ${cx - 6},34 L ${cx + 6},34 L ${cx},42 Z" fill="#334155"/>`;
+// Compute exact anchor points ON the horizontal ellipse (cx, oy, rx, ry)
+const anglesDeg = nCables === 3 ? [-90, 32, 148] : [-145, -35, 35, 145];
+const labels = nCables === 3 ? ["C", "B", "A"] : ["D", "C", "B", "A"];
+// Reorder cleanly: A left-front, B right-front, C back-right, D back-left (for 4 cables); A left-front, B right-front, C back (for 3 cables)
+const pts = nCables === 3
+? [
+{ lbl: "A", x: r2(cx + rx * Math.cos(152 * Math.PI / 180)), y: r2(oy + ry * Math.sin(152 * Math.PI / 180)), front: true },
+{ lbl: "B", x: r2(cx + rx * Math.cos(28 * Math.PI / 180)),  y: r2(oy + ry * Math.sin(28 * Math.PI / 180)),  front: true },
+{ lbl: "C", x: r2(cx + rx * Math.cos(-90 * Math.PI / 180)), y: r2(oy + ry * Math.sin(-90 * Math.PI / 180)), front: false }
+]
+: [
+{ lbl: "A", x: r2(cx + rx * Math.cos(150 * Math.PI / 180)),  y: r2(oy + ry * Math.sin(150 * Math.PI / 180)),  front: true },
+{ lbl: "B", x: r2(cx + rx * Math.cos(30 * Math.PI / 180)),   y: r2(oy + ry * Math.sin(30 * Math.PI / 180)),   front: true },
+{ lbl: "C", x: r2(cx + rx * Math.cos(-30 * Math.PI / 180)),  y: r2(oy + ry * Math.sin(-30 * Math.PI / 180)),  front: false },
+{ lbl: "D", x: r2(cx + rx * Math.cos(-150 * Math.PI / 180)), y: r2(oy + ry * Math.sin(-150 * Math.PI / 180)), front: false }
+];
+// Back cables (drawn behind chandelier body for realistic 3D depth)
+pts.filter(pt => !pt.front).forEach(pt => {
+body += `<line x1="${cx}" y1="${sy}" x2="${pt.x}" y2="${pt.y}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,3"/>`;
+});
+// Chandelier circular ring & symmetric lamps (centered strictly at (cx, oy))
+body += `<ellipse cx="${cx}" cy="${oy}" rx="${rx}" ry="${ry}" fill="#fef9c3" fill-opacity="0.38" stroke="#b45309" stroke-width="2.4"/>`;
+body += `<ellipse cx="${cx}" cy="${oy}" rx="${r2(rx * 0.62)}" ry="${r2(ry * 0.62)}" fill="none" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+// Small decorative warm bulbs seated on the ring
+[-62, -24, 24, 62].forEach(dx => {
+const by = oy + Math.sqrt(Math.max(0, 1 - (dx * dx) / (rx * rx))) * ry * 0.78;
+body += `<ellipse cx="${cx + dx}" cy="${r2(by - 8)}" rx="4.5" ry="7.5" fill="#fef08a" stroke="#d97706" stroke-width="1.1"/>`;
+body += `<rect x="${cx + dx - 3}" y="${r2(by - 1)}" width="6" height="3.5" fill="#92400e"/>`;
+});
+// Lower crystal pendant bowl below ring
+body += `<path d="M ${cx - 42},${oy + 22} Q ${cx},${oy + 44} ${cx + 42},${oy + 22}" fill="#e0f2fe" fill-opacity="0.55" stroke="#94a3b8" stroke-width="1.2"/>`;
+body += `<circle cx="${cx}" cy="${oy + 38}" r="4.5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.1"/>`;
+// Front cables (solid crisp lines to exact points on the ring)
+pts.filter(pt => pt.front).forEach(pt => {
+body += `<line x1="${cx}" y1="${sy}" x2="${pt.x}" y2="${pt.y}" stroke="#334155" stroke-width="2"/>`;
+});
+// Solution mode: vertical axis SO, right angle, angle arc alpha, tension vectors T1..Tn, gravity vector P
+if (sol) {
+body += `<line x1="${cx}" y1="${sy}" x2="${cx}" y2="${oy}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${cx}" y1="${oy}" x2="${pts[1].x}" y2="${pts[1].y}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3"/>`;
+body += `<polyline points="${cx},${oy - 10} ${cx + 10},${oy - 10} ${cx + 10},${oy}" fill="none" stroke="#2563eb" stroke-width="1.25"/>`;
+body += dot(cx, oy, "#2563eb", 3.2) + txt(cx - 13, oy + 4, "O", { size: 13.5, italic: true, bold: true, fill: "#2563eb" });
+// Angle arc between SO and SB
+const angB = Math.atan2(pts[1].y - sy, pts[1].x - cx);
+const ar = 42;
+body += `<path d="M ${cx},${sy + ar} A ${ar} ${ar} 0 0 0 ${r2(cx + ar * Math.cos(angB))},${r2(sy + ar * Math.sin(angB))}" fill="none" stroke="#2563eb" stroke-width="1.6"/>`;
+body += txt(cx + 18, sy + 56, angLbl || "α", { size: 13.5, italic: true, bold: true, fill: "#1d4ed8" });
+// Tension vectors T1..Tn strictly collinear along each cable toward S
+pts.forEach((pt, idx) => {
+const tFrac = 0.42;
+const ex = r2(pt.x + (cx - pt.x) * tFrac);
+const ey = r2(pt.y + (sy - pt.y) * tFrac);
+body += arrowLine(pt.x, pt.y, ex, ey, "#dc2626", 2.3, null, false, 8);
+const oxLbl = pt.x < cx ? -16 : (pt.x > cx ? 16 : 15);
+const oyLbl = pt.front ? -4 : -8;
+body += svgVec((pt.x + ex) / 2 + oxLbl, (pt.y + ey) / 2 + oyLbl, "T", String(idx + 1), { size: 12.5, fill: "#dc2626" });
+});
+// Gravity vector P straight down from O
+body += arrowLine(cx, oy + 4, cx, oy + 66, "#059669", 2.6, null, false, 9);
+body += svgVec(cx + 18, oy + 58, "P", "", { size: 13.5, fill: "#059669" });
+} else if (angLbl) {
+// Raw mode: show given angle if specified in problem text without revealing forces
+body += `<line x1="${cx}" y1="${sy}" x2="${cx}" y2="${oy}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>`;
+const angB = Math.atan2(pts[1].y - sy, pts[1].x - cx);
+const ar = 40;
+body += `<path d="M ${cx},${sy + ar} A ${ar} ${ar} 0 0 0 ${r2(cx + ar * Math.cos(angB))},${r2(sy + ar * Math.sin(angB))}" fill="none" stroke="#2563eb" stroke-width="1.4"/>`;
+body += txt(cx + 17, sy + 54, angLbl, { size: 13, bold: true, fill: "#1d4ed8" });
+}
+// Vertices & labels cleanly placed outside the ring
+body += dot(cx, sy, "#0f172a", 3.8) + txt(cx + 14, sy + 2, "S", { size: 15, italic: true, bold: true });
+pts.forEach(pt => {
+body += dot(pt.x, pt.y, pt.front ? "#1d4ed8" : "#64748b", 3.6);
+const dx = pt.x < cx - 10 ? -15 : (pt.x > cx + 10 ? 14 : 13);
+const dy = pt.front ? 16 : -8;
+body += txt(pt.x + dx, pt.y + dy, pt.lbl, { size: 14, italic: true, bold: true, fill: pt.front ? "#0f172a" : "#475569" });
+});
+const infoLine = [massLbl, weightLbl].filter(Boolean).join("  •  ");
+if (infoLine) {
+body += txt(cx, 250, infoLine, { size: 13, bold: true, fill: "#1e3a8a", anchor: "middle" });
+}
+return svgWrap(430, 260, body);
+}
 if (sc === "solar_panel") {
 const A = [92, 166], B = [276, 166], C = [332, 114], D = [148, 114];
 const C1 = [332, 62], D1 = [148, 62];
@@ -6008,12 +6105,12 @@ return {
 chapterModels,
 polygons2D: ["triangle", "right_triangle", "trapezoid", "parallelogram", "rectangle", "regular_hexagon", "circle_chord"],
 solids3D: ["cone", "cylinder", "sphere", "pyramid_SA_perp"],
-realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel"]
+realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "chandelier_force", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel"]
 };
 }
 
 global.MATH_SVG_ENGINE = {
-version: "8.0-parametric-realworld-svg",
+version: "8.1-chandelier-exact-svg",
 listPresets: function () { return Object.keys(PRESETS); },
 listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
 hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
