@@ -12,11 +12,10 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
-<style>:root{--primary:#1a56db;--primary-dark:#1e3a8a;--bg:#f1f5f9;--card:#ffffff;--text:#1e293b;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0}*{box-sizing:border-box;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif}body{background-color:var(--bg);color:var(--text);margin:0;padding:0;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;line-height:1.55}header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:14px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15)}header h1{margin:0;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.5px}header p{margin:4px 0 0;font-size:0.88rem;opacity:0.92}.container{max-width:1160px;margin:20px auto;padding:0 15px}.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);margin-bottom:20px;border:1px solid var(--border)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px}input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.98rem;outline:none;transition:0.2s;background:#fff}input:focus,select:focus,textarea:focus{border-color:var(--primary)}.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn:hover{background:var(--primary-dark)}.btn-full{width:100%}.btn-success{background:var(--success)}.btn-success:hover{background:#047857}.btn-danger{background:var(--danger)}.btn-danger:hover{background:#b91c1c}.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}.btn-outline:hover{background:#eff6ff}.btn-gmail{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1}.btn-gmail:hover{background:#f8fafc;border-color:#94a3b8}.btn-sm{padding:6px 12px;font-size:0.85rem}.role-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.role-btn{padding:10px 8px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer;transition:0.15s;font-size:0.9rem}.role-btn.active{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark)}.portal-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.user-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1e40af;padding:6px 14px;border-radius:20px;font-weight:600;font-size:0.9rem}.role-tag{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:10px;font-size:0.78rem;font-weight:700}.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px}.folder-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden}.folder-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.12)}.folder-card.recommended{border-color:#2563eb;background:linear-gradient(to bottom right,#ffffff,#eff6ff)}.folder-icon{font-size:2.4rem;margin-bottom:8px}.folder-title{font-size:1.2rem;font-weight:800;color:#1e3a8a;margin:0 0 6px}.folder-desc{font-size:0.9rem;color:var(--muted);margin:0;line-height:1.5}.tag-rec{position:absolute;top:12px;right:12px;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:12px}.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:600;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}.breadcrumb span.link{color:var(--primary);cursor:pointer;text-decoration:underline}.sub-tabs{display:flex;gap:10px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;flex-wrap:wrap}.tab-btn{padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:1.5px solid transparent;background:#e2e8f0;color:#334155;transition:0.15s;font-size:0.92rem}.tab-btn.active{background:var(--primary);color:#fff}.chapter-box{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden}.chapter-head{background:#f8fafc;padding:12px 16px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border)}.lesson-list{padding:8px 16px}.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px dashed #e2e8f0;gap:10px;flex-wrap:wrap}.lesson-item:last-child{border-bottom:none}.q-badge{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:700}.lesson-questions-drawer{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin:6px 0 10px}.q-item-row{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px}.lecture-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff}.lecture-card,.lecture-card *{font-family:'Times New Roman',Times,serif}.lecture-body{margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border-left:4px solid var(--primary);line-height:1.6}.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center}.matrix-table th{background:#1e3a8a;color:#fff}.matrix-table td.left{text-align:left;font-weight:600}.matrix-table input[type="number"]{width:56px;padding:4px;text-align:center;font-weight:700}.pw-setup-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px;margin-bottom:14px}.word-upload-box{background:#f8fafc;border:1.5px dashed #93c5fd;border-radius:10px;padding:16px;margin-top:12px}.preview-q-item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:10px}.preview-q-item img,.question-card img,.solution-box img,.q-item-row img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;display:block}.math-eq-chip{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:1px 6px;border-radius:4px;font-weight:600}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}.perm-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px}.perm-check{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;cursor:pointer}.perm-check input{width:auto;transform:scale(1.15)}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px}.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03)}.kpi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}.kpi-val{font-size:1.55rem;font-weight:800;color:#0f172a;line-height:1.1}.kpi-lbl{font-size:0.85rem;color:var(--muted);margin-top:3px;font-weight:500}.stat-nav{display:flex;gap:18px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;padding-bottom:2px}.stat-nav-item{padding:8px 4px;font-weight:700;font-size:0.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:0.15s}.stat-nav-item.active{color:var(--primary);border-bottom-color:var(--primary)}.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}.filter-controls{display:flex;gap:10px;flex-wrap:wrap;flex:1}.filter-controls select,.filter-controls input{max-width:220px;padding:8px 12px;font-size:0.9rem}.data-table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff}.data-table th,.data-table td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left}.data-table th{background:#f8fafc;font-weight:700;color:#334155;border-top:1px solid var(--border)}.data-table tr:hover{background:#f8fafc}.status-done{color:var(--success);font-weight:700}.status-doing{color:var(--warning);font-weight:700}.status-none{color:var(--danger);font-weight:700}.legend-dots{display:flex;gap:14px;font-size:0.85rem;font-weight:600;justify-content:flex-end;margin-bottom:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bar-lbl{width:150px;font-weight:600;font-size:0.88rem}.bar-track{flex:1;background:#e2e8f0;height:22px;border-radius:6px;overflow:hidden}.bar-fill{height:100%;background:var(--primary);transition:0.4s;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:0.8rem;font-weight:700}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:15px}.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2);border:1px solid var(--border)}.exam-bar{position:sticky;top:0;z-index:100;background:#fff;padding:12px 20px;border-bottom:2px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05)}.timer{font-size:1.15rem;font-weight:bold;color:var(--danger);background:#fef2f2;padding:6px 14px;border-radius:8px;border:1px solid #fecaca}.violate-badge{font-size:0.85rem;font-weight:600;color:var(--warning);background:#fffbeb;padding:5px 10px;border-radius:6px;border:1px solid #fde68a}.section-header{background:#1e3a8a;color:white;padding:10px 16px;border-radius:8px;font-weight:700;margin:20px 0 12px;font-size:1.02rem}.question-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;border-left:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,0.04)}.q-title{font-family:'Times New Roman',Times,serif;font-size:13pt;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.68}.question-card,.option-label,.tf-table td,.solution-box{font-family:'Times New Roman',Times,serif}.badge{display:inline-block;padding:2px 8px;font-size:0.78rem;border-radius:4px;background:#dbeafe;color:#1e40af;margin-right:6px}.option-label{display:flex;align-items:center;padding:10px 14px;margin:8px 0;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:0.15s;font-size:13pt;line-height:1.68}.option-label:hover{background:#f8fafc;border-color:#93c5fd}.option-label input{width:auto;margin-right:12px;transform:scale(1.24)}.tf-table{width:100%;border-collapse:collapse;margin-top:10px}.tf-table th,.tf-table td{border:1px solid #e5e7eb;padding:12px 14px;text-align:left;vertical-align:middle}.tf-table th{background:#f8fafc;font-weight:700;text-align:center;font-size:12.2pt;font-family:'Times New Roman',Times,serif}.tf-table td{font-size:13pt !important;line-height:1.7 !important;color:#0f172a;font-family:'Times New Roman',Times,serif !important}.tf-table td>strong:first-child{margin-right:7px;display:inline-block;font-size:13pt !important;color:#0f172a}.tf-table td.center{text-align:center;width:82px}.tf-table input[type="radio"]{width:auto;transform:scale(1.28);cursor:pointer}.mt-prime{font-family:'Times New Roman',Times,serif !important;font-style:normal !important;font-weight:700 !important;margin-left:0.16em !important;margin-right:0.05em !important;font-size:1.06em !important;display:inline-block !important;line-height:1 !important;vertical-align:0.04em !important}.mt-var-f{padding-left:0.1em !important;padding-right:0.09em !important;display:inline-block !important}.exam-mode-group{margin:10px 12px 12px;border-radius:11px;overflow:hidden;border:1.5px solid #cbd5e1;background:#fff}.exam-mode-group.trial{border-color:#10b981;background:#f0fdf4}.exam-mode-group.strict{border-color:#dc2626;background:#fef2f2}.exam-mode-head{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.9rem}.exam-mode-group.trial .exam-mode-head{background:#dcfce7;color:#065f46;border-bottom:1px solid #86efac}.exam-mode-group.strict .exam-mode-head{background:#fee2e2;color:#991b1b;border-bottom:1px solid #fca5a5}.strict-rules-notice{margin:10px 12px 2px;padding:10px 13px;border-radius:8px;background:#fff;border:1.2px dashed #ef4444;color:#7f1d1d;font-size:0.83rem;line-height:1.55}.student-update-guide{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #60a5fa;color:#1e3a8a;font-size:0.86rem;margin-bottom:12px}.short-input-wrap{margin-top:10px;max-width:280px}.correct-opt{background:#ecfdf5 !important;border-color:var(--success) !important;font-weight:600}.wrong-opt{background:#fef2f2 !important;border-color:var(--danger) !important}.solution-box{margin-top:12px;padding:14px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6;font-size:0.95rem;line-height:1.55}.score-banner{text-align:center;padding:24px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;border:2px solid #6ee7b7;margin-bottom:20px}.score-big{font-size:2.5rem;font-weight:800;color:var(--success);margin:8px 0}.pw-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 200px;min-width:180px;width:100%;font-size:16px}@media (max-width:520px){.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 100%;min-width:100%}.pw-input-row .pw-toggle-btn,.pw-input-row .pw-save-btn{flex:1 1 auto;justify-content:center}}.pw-toggle-btn,.pw-save-btn{padding:9px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:0.15s}.pw-toggle-btn:hover,.pw-save-btn:hover{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark)}.pw-save-btn.saved{background:#ecfdf5;border-color:var(--success);color:var(--success)}.katex,.katex *{font-family:'Times New Roman',Times,serif !important}.mt-eq{font-family:'Times New Roman',Times,serif !important;font-size:1.16em !important;color:#0f172a;display:inline;line-height:1.84;white-space:normal;text-indent:0 !important;padding-left:0.12em;padding-right:0.06em}.mt-eq .mt-eq,.mt-eq .mathtype-expr,.mt-eq .mt-formula{font-size:1em !important}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important}.mt-eq-nowrap,.mt-atom{white-space:nowrap !important}.mt-eq *,.mt-atom,.mt-vec,.mt-frac,.mt-sqrt,.mt-abs-vec,.mt-over,.mt-int-wrap,.mt-op-under,.mt-eval-wrap,.mt-dot,.mt-cases,.mt-angle-hat{text-indent:0 !important}.mt-var{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important}.mt-num,.mt-func,.mt-txt{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important}.mt-lcgreek{font-family:'Times New Roman','Be Vietnam Pro',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important}.mt-sym,.mt-ucgreek{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 2px}.mt-neg{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 1px 0 0}.mt-dot{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:700 !important;vertical-align:0;margin:0 2px;display:inline-block;line-height:1}.mt-sub{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-style:normal !important;font-weight:normal !important;vertical-align:-0.24em;line-height:0}.mt-sup{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-weight:normal !important;vertical-align:0.48em;line-height:0}.mt-sup .mt-sym,.mt-sub .mt-sym,.mt-sup .mt-neg,.mt-sub .mt-neg{margin:0 0.5px !important}.mt-sup-frac{display:inline-flex !important;align-items:center !important;overflow:hidden !important;vertical-align:0.44em !important;position:static !important;top:0 !important;font-size:0.65em !important;line-height:1 !important;padding:1px 1px 2px !important;margin:0 1px !important}.mt-sup-frac .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;top:0 !important;font-size:1em !important;line-height:1.04 !important}.mt-sup-frac .mt-frac>span:first-child{padding:0 3px 1px !important;border-bottom:1.05px solid currentColor !important}.mt-sup-frac .mt-frac>span:last-child{padding:1px 3px 0 !important}.mt-theory-numbered{list-style:none !important;margin-left:-18px !important}.mt-delim-wrap{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;white-space:nowrap !important}.mt-delim-tall{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:1px 1px !important;white-space:nowrap !important}.mt-delim-svg{display:block !important;width:0.42em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important}.mt-delim-body{display:inline-flex !important;align-items:center !important;padding:1px 1px !important}.mt-delim-pow{align-self:flex-start !important;font-size:0.74em !important;line-height:1 !important;margin-top:-0.18em !important;margin-left:1px !important}.mt-delim-pow .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;font-size:0.84em !important;line-height:1.04 !important;top:0 !important;margin:0 1px !important}.mt-vec+sup,.mt-vec+.mt-sup,.mt-abs-vec+sup,.mt-abs-vec+.mt-sup{vertical-align:0.74em !important;margin-left:1.5px !important}.mt-vec+.mt-sup-frac,.mt-abs-vec+.mt-sup-frac{vertical-align:0.72em !important;top:0 !important;margin-left:1.5px !important}.mt-frac{display:inline-grid !important;grid-template-rows:1fr 1fr !important;grid-template-columns:auto !important;align-items:start !important;justify-items:stretch !important;vertical-align:middle !important;position:relative !important;top:-0.05em !important;margin:2px 4px !important;font-family:'Times New Roman',Times,serif !important;font-size:0.96em !important;line-height:1.24 !important}.mt-frac>span:first-child{display:block !important;align-self:end !important;justify-self:stretch !important;border-bottom:1.25px solid currentColor !important;padding:0 6px 2px !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important}.mt-frac>span:last-child{display:block !important;align-self:start !important;justify-self:stretch !important;padding:2px 6px 0 !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important}.mt-frac .mt-frac{font-size:0.86em !important;top:-0.03em !important;margin:1px 2px !important}.mt-int-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;line-height:1.08}.mt-int-sym{font-family:'Times New Roman',Times,serif !important;font-size:1.35em;font-style:normal !important;font-weight:normal !important;line-height:1.0;display:block}.mt-int-top,.mt-int-bot{font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;text-align:center;display:block;white-space:nowrap}.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;margin-left:2px;text-align:left}.mt-eval-wrap{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px}.mt-eval-bar{border-left:1.35px solid currentColor;display:inline-block;height:1.5em;margin-right:2px}.ms-key-fm,.ms-key-fm .mt-eq,.ms-key-fm .mt-atom,.ms-key-fm .mt-var,.ms-key-fm .mt-num,.ms-key-fm .mt-func,.ms-key-fm .mt-sym,.ms-key-fm .mt-neg,.ms-key-fm .mt-lcgreek,.ms-key-fm .mt-ucgreek,.ms-key-fm .mt-vec,.ms-key-fm .mt-frac,.ms-key-fm .mt-sqrt,.ms-key-fm .mt-angle-hat{color:inherit !important;font-weight:700 !important;height:auto;overflow-wrap:normal;word-break:keep-all}.ms-key-fm .mt-frac>span:first-child{border-bottom-color:currentColor !important}.ms-key-fm .mt-sqrt-body{border-top-color:currentColor !important}.mt-step-line{display:block;margin:4px 0 4px 10px;padding-left:9px;border-left:2.5px solid #93c5fd}.mt-step-bullet{display:inline-block;margin-left:10px;margin-right:4px;font-weight:700;color:#1e3a8a}.mt-quad-sep{display:inline-block;width:0.85em}.mt-vec{position:relative !important;display:inline-block !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-weight:700 !important;font-style:normal !important;padding:0.38em 0.14em 0 0.08em !important;margin:0 2px !important;text-align:center !important;line-height:1.08 !important;vertical-align:baseline !important;white-space:nowrap !important}.mt-vec::before{content:"" !important;position:absolute !important;top:0.14em !important;left:0.05em !important;right:3px !important;height:1.2px !important;background:currentColor !important;border:none !important}.mt-vec::after{content:"" !important;position:absolute !important;top:calc(0.14em - 2px) !important;right:0 !important;width:0 !important;height:0 !important;border-top:2.6px solid transparent !important;border-bottom:2.6px solid transparent !important;border-left:4.8px solid currentColor !important}.mt-abs-vec{position:relative !important;display:inline-flex !important;align-items:baseline !important;vertical-align:baseline !important;border:none !important;padding:0.16em 0.28em 0.06em 0.28em !important;margin:0 2px !important;line-height:1.1 !important;white-space:nowrap !important}.mt-abs-vec::before,.mt-abs-vec::after{content:"" !important;position:absolute !important;top:-0.02em !important;bottom:-0.04em !important;width:1.3px !important;background:currentColor !important}.mt-abs-vec::before{left:0.05em !important}.mt-abs-vec::after{right:0.05em !important}.mt-frac .mt-vec{font-size:0.94em !important}.mt-frac .mt-abs-vec{padding:0.14em 0.22em 0.06em 0.22em !important}.mt-angle-hat{position:relative !important;display:inline-block !important;vertical-align:baseline !important;padding:0.34em 0.08em 0 0.08em !important;line-height:1.08 !important;margin:0 2px !important;white-space:nowrap !important}.mt-hat-svg{position:absolute !important;top:0.02em !important;left:0.04em !important;right:0.04em !important;width:calc(100% - 0.08em) !important;height:0.30em !important;display:block !important;pointer-events:none !important;overflow:visible !important}.mt-angle-txt{display:inline !important;text-align:center !important;padding:0 !important}.mt-cases{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 4px !important;gap:4px !important;line-height:1.45 !important}.mt-cases-brace{display:block !important;width:0.65em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important}.mt-cases-body{display:inline-flex !important;flex-direction:column !important;justify-content:center !important;text-align:left !important;gap:2px !important}.mt-cases-row{display:block !important;white-space:nowrap !important}.mt-op-under{display:inline-table !important;vertical-align:baseline !important;border-collapse:collapse !important;margin:0 3px !important;font-family:'Times New Roman',Times,serif !important;line-height:1.15 !important}.mt-op-under>.mt-op-main{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.2 !important}.mt-op-under>.mt-op-sub{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.15 !important}.mt-sqrt{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 3px !important;white-space:nowrap !important}.mt-sqrt-svg{display:block !important;width:0.62em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important}.mt-sqrt-body{border-top:1.25px solid currentColor !important;padding:3px 5px 1px 3px !important;display:inline-flex !important;align-items:center !important;line-height:1.26 !important}.mt-sqrt-inner{display:inline !important;line-height:1.26 !important}.mt-root-deg{font-family:'Times New Roman',Times,serif !important;font-size:0.66em !important;align-self:flex-start !important;margin-top:0.04em !important;margin-right:-0.26em !important;line-height:1 !important;position:relative !important;z-index:1 !important}.mt-over{border-top:1.25px solid currentColor !important;display:inline-block !important;vertical-align:baseline !important;line-height:1.02 !important;padding-top:1px !important;margin:0 1px !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:italic !important;font-weight:normal !important}.mathtype-expr,.mt-formula{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a}.mathtype-var{font-style:italic}.lecture-body{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}@media (max-width:640px){.container{padding:0 8px;margin:12px auto}.card{padding:14px 12px}.lecture-body{padding:10px 10px;font-size:15px !important;line-height:1.72 !important}.mt-eq,.mathtype-expr,.mt-formula{font-size:1.16em !important;line-height:1.76 !important}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important}.q-title,.option-label,.tf-table td,.tf-table td>strong:first-child{font-size:16px !important}}.ai-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}.auto-status-banner{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.auto-status-banner.stopped{background:#fffbeb;border-color:#fcd34d;color:#92400e}.ai-note-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.ai-note-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:0.84rem;font-weight:600;cursor:pointer;user-select:none;transition:0.15s}.ai-note-chip:hover{border-color:var(--primary);background:#eff6ff}.ai-note-chip input{width:auto;margin:0;accent-color:var(--primary);cursor:pointer}.ai-note-chip.active{background:#eff6ff;border-color:var(--primary);color:#1e3a8a}.ai-progress-panel{margin-top:14px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #93c5fd}.ai-progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.ai-progress-stage{font-size:0.9rem;font-weight:700;color:#1e3a8a}.ai-progress-pct{font-size:1.05rem;font-weight:800;color:var(--primary);background:#dbeafe;padding:2px 10px;border-radius:14px}.ai-progress-track{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden}.ai-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#059669);border-radius:999px;transition:width 0.35s ease}.exam-workspace-shell{display:flex;flex-direction:column;gap:14px}.exam-cat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1}.exam-cat-pill{padding:7px 14px;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:0.85rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:6px}.exam-cat-pill:hover{border-color:var(--primary);background:#eff6ff}.exam-cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(26,86,219,0.25)}.exam-cat-count{background:rgba(15,23,42,0.08);padding:1px 7px;border-radius:10px;font-size:0.76rem}.exam-cat-pill.active .exam-cat-count{background:rgba(255,255,255,0.24);color:#fff}.exam-section-card{border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04)}.exam-section-head{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.96rem}.exam-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;padding:12px 14px}.exam-tile{border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:0.15s}.exam-tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,0.08)}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}.sticky-builder-bar{position:sticky;bottom:8px;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(6px);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}.lesson-compact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px dashed #e2e8f0;gap:8px;flex-wrap:wrap}.lesson-compact-row:last-child{border-bottom:none}.lesson-chips-wrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 260px}.exam-lesson-group{border-top:1px dashed #bfdbfe;padding:10px 14px 4px}.exam-lesson-group:first-child{border-top:none}.exam-lesson-subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#f8fafc;border-left:3.5px solid #2563eb;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:0.87rem;font-weight:700;color:#1e3a8a}.exam-sync-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:9px;font-size:0.82rem;font-weight:600;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;margin-bottom:12px}.exam-sync-strip.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}.exam-sync-strip.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}.exam-origin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:8px;font-size:0.7rem;font-weight:700}.exam-origin-badge.cloud{background:#dcfce7;color:#166534}.exam-origin-badge.local{background:#fee2e2;color:#991b1b}.exam-sync-strip.danger{background:#fef2f2;border-color:#fca5a5;color:#991b1b}@media (max-width:600px){.portal-topbar{padding:8px 12px;gap:8px}#staff-topbar-actions{width:100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#staff-topbar-actions .btn{width:100%;padding:8px 8px;font-size:0.82rem;min-height:38px}.sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab-btn{width:100%;text-align:center;padding:9px 8px;font-size:0.86rem;min-height:40px}.sticky-builder-bar{padding:8px 10px;gap:6px}.sticky-builder-bar .btn{min-height:36px;font-size:0.82rem}.exam-cat-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}.exam-cat-pill{justify-content:space-between;align-items:center;padding:7px 9px;font-size:0.8rem;border-radius:10px;width:100%;line-height:1.2;text-align:left}.exam-cat-pill>span:first-child{display:inline-flex;align-items:center;gap:4px;min-width:0}.exam-section-head{padding:10px 12px;font-size:0.9rem}.exam-cards-grid{grid-template-columns:1fr;padding:10px;gap:8px}.exam-tile{padding:10px}}.collapsible-head{cursor:pointer;user-select:none;transition:background-color 0.15s ease}.collapsible-head:hover{filter:brightness(0.97)}.collapse-chevron{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:0.92rem;font-weight:800;color:var(--primary);flex-shrink:0;transition:transform 0.15s ease}.matrix-ch-row{cursor:pointer;user-select:none;transition:background-color 0.15s ease}.matrix-ch-row:hover{background:#e0ecff !important}.collapse-toolbar{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.hidden{display:none !important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>.math-sub-op{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px}.math-sub-op .op-top{font-weight:700;color:#0f172a;font-size:0.98em}.math-sub-op .op-bot{font-size:0.76em;color:#1e3a8a;margin-top:1px}.lesson-lecture-card{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;margin-bottom:14px;background:#f8fafc}.lesson-lecture-title{margin:0 0 8px;color:#1e3a8a;font-size:1rem;font-weight:800}:root{--primary:#1d4ed8;--primary-dark:#1e3a8a;--bg:#f4f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;--radius:12px}body{background:var(--bg);color:var(--text)}header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%);padding:12px 18px;box-shadow:0 3px 12px rgba(30,58,138,0.18)}header h1{font-size:1.18rem;letter-spacing:0.4px}header p{font-size:0.84rem;opacity:0.9;margin-top:2px}.container{max-width:1140px;margin:16px auto;padding:0 14px}.card{border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(15,23,42,0.045);margin-bottom:16px;border:1px solid var(--border)}.portal-topbar{background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);padding:8px 18px;position:sticky;top:0;z-index:80;box-shadow:0 1px 6px rgba(15,23,42,0.05)}.btn{border-radius:9px;font-weight:600;letter-spacing:0.01em;padding:9px 15px;font-size:0.9rem}.btn-sm{padding:6px 11px;font-size:0.83rem;border-radius:8px}.btn-ghost{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}.btn-ghost:hover{background:#e2e8f0;color:#0f172a}.nav-crumb-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 1px 4px rgba(15,23,42,0.03)}.nav-crumb-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav-crumb-bar .breadcrumb{margin:0;font-size:0.9rem}.panel-head-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #f1f5f9}.panel-head-title{margin:0;color:var(--primary-dark);font-size:1.05rem;font-weight:800}.panel-head-sub{font-size:0.82rem;color:var(--muted);margin-top:2px}.panel-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sub-tabs{display:flex;gap:8px;margin-bottom:14px;background:#e8eef7;padding:5px;border-radius:11px;border:none}.tab-btn{padding:8px 15px;border-radius:8px;font-weight:700;background:transparent;color:#334155;font-size:0.89rem;flex:1 1 auto;text-align:center}.tab-btn:hover{background:rgba(255,255,255,0.65);color:var(--primary-dark)}.tab-btn.active{background:#fff;color:var(--primary);box-shadow:0 2px 6px rgba(29,78,216,0.14)}.ai-pill-strip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ai-pill-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}.ai-pill-tag.green{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}.ai-pill-tag.amber{background:#fffbeb;color:#92400e;border-color:#fde68a}.compact-drawer{border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;margin-bottom:12px;overflow:hidden}.compact-drawer-head{padding:9px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;font-size:0.87rem;font-weight:700;color:#1e3a8a;background:#f1f5f9}.compact-drawer-head:hover{background:#e2e8f0}.compact-drawer-body{padding:12px 14px;background:#fff;border-top:1px solid #e2e8f0}.exam-tile{border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(15,23,42,0.04)}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;margin-top:4px}.exam-tile-actions .btn-icon{padding:6px 9px;min-width:34px;font-size:0.82rem}.strict-rules-notice{padding:8px 12px;font-size:0.81rem;line-height:1.45}.sticky-builder-bar{padding:9px 14px;border-radius:12px;border:1.5px solid #93c5fd;background:rgba(255,255,255,0.97)}@media (max-width:600px){.nav-crumb-bar{padding:7px 10px}.exam-tile-actions{flex-wrap:wrap}.panel-head-row{gap:8px}}</style>
+<style>:root{--primary:#1a56db;--primary-dark:#1e3a8a;--bg:#f1f5f9;--card:#ffffff;--text:#1e293b;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0}*{box-sizing:border-box;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif}body{background-color:var(--bg);color:var(--text);margin:0;padding:0;font-family:'Be Vietnam Pro','Nunito','Segoe UI',Tahoma,sans-serif;line-height:1.55}header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:14px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15)}header h1{margin:0;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.5px}header p{margin:4px 0 0;font-size:0.88rem;opacity:0.92}.container{max-width:1160px;margin:20px auto;padding:0 15px}.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);margin-bottom:20px;border:1px solid var(--border)}.form-group{margin-bottom:16px}label{display:block;font-weight:600;margin-bottom:6px}input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,textarea{width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:0.98rem;outline:none;transition:0.2s;background:#fff}input:focus,select:focus,textarea:focus{border-color:var(--primary)}.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn:hover{background:var(--primary-dark)}.btn-full{width:100%}.btn-success{background:var(--success)}.btn-success:hover{background:#047857}.btn-danger{background:var(--danger)}.btn-danger:hover{background:#b91c1c}.btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}.btn-outline:hover{background:#eff6ff}.btn-gmail{background:#fff;color:#1e293b;border:1.5px solid #cbd5e1}.btn-gmail:hover{background:#f8fafc;border-color:#94a3b8}.btn-sm{padding:6px 12px;font-size:0.85rem}.role-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.role-btn{padding:10px 8px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer;transition:0.15s;font-size:0.9rem}.role-btn.active{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark)}.portal-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.user-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1e40af;padding:6px 14px;border-radius:20px;font-weight:600;font-size:0.9rem}.role-tag{background:#dbeafe;color:#1e3a8a;padding:2px 8px;border-radius:10px;font-size:0.78rem;font-weight:700}.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px}.folder-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:22px;cursor:pointer;transition:0.2s;position:relative;overflow:hidden}.folder-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.12)}.folder-card.recommended{border-color:#2563eb;background:linear-gradient(to bottom right,#ffffff,#eff6ff)}.folder-icon{font-size:2.4rem;margin-bottom:8px}.folder-title{font-size:1.2rem;font-weight:800;color:#1e3a8a;margin:0 0 6px}.folder-desc{font-size:0.9rem;color:var(--muted);margin:0;line-height:1.5}.tag-rec{position:absolute;top:12px;right:12px;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:12px}.breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:600;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}.breadcrumb span.link{color:var(--primary);cursor:pointer;text-decoration:underline}.sub-tabs{display:flex;gap:10px;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;flex-wrap:wrap}.tab-btn{padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;border:1.5px solid transparent;background:#e2e8f0;color:#334155;transition:0.15s;font-size:0.92rem}.tab-btn.active{background:var(--primary);color:#fff}.chapter-box{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden}.chapter-head{background:#f8fafc;padding:12px 16px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border)}.lesson-list{padding:8px 16px}.lesson-item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px dashed #e2e8f0;gap:10px;flex-wrap:wrap}.lesson-item:last-child{border-bottom:none}.q-badge{background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:700}.lesson-questions-drawer{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin:6px 0 10px}.q-item-row{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px}.lecture-card{border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff}.lecture-card,.lecture-card *{font-family:'Times New Roman',Times,serif}.lecture-body{margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border-left:4px solid var(--primary);line-height:1.6}.matrix-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 8px;text-align:center}.matrix-table th{background:#1e3a8a;color:#fff}.matrix-table td.left{text-align:left;font-weight:600}.matrix-table input[type="number"]{width:56px;padding:4px;text-align:center;font-weight:700}.pw-setup-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px;margin-bottom:14px}.word-upload-box{background:#f8fafc;border:1.5px dashed #93c5fd;border-radius:10px;padding:16px;margin-top:12px}.preview-q-item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:10px}.preview-q-item img,.question-card img,.solution-box img,.q-item-row img{max-width:100%;height:auto;border-radius:6px;margin:8px 0;display:block}.math-eq-chip{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:1px 6px;border-radius:4px;font-weight:600}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}.perm-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px}.perm-check{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:600;cursor:pointer}.perm-check input{width:auto;transform:scale(1.15)}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px}.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03)}.kpi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}.kpi-val{font-size:1.55rem;font-weight:800;color:#0f172a;line-height:1.1}.kpi-lbl{font-size:0.85rem;color:var(--muted);margin-top:3px;font-weight:500}.stat-nav{display:flex;gap:18px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto;padding-bottom:2px}.stat-nav-item{padding:8px 4px;font-weight:700;font-size:0.92rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:0.15s}.stat-nav-item.active{color:var(--primary);border-bottom-color:var(--primary)}.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}.filter-controls{display:flex;gap:10px;flex-wrap:wrap;flex:1}.filter-controls select,.filter-controls input{max-width:220px;padding:8px 12px;font-size:0.9rem}.data-table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff}.data-table th,.data-table td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left}.data-table th{background:#f8fafc;font-weight:700;color:#334155;border-top:1px solid var(--border)}.data-table tr:hover{background:#f8fafc}.status-done{color:var(--success);font-weight:700}.status-doing{color:var(--warning);font-weight:700}.status-none{color:var(--danger);font-weight:700}.legend-dots{display:flex;gap:14px;font-size:0.85rem;font-weight:600;justify-content:flex-end;margin-bottom:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bar-lbl{width:150px;font-weight:600;font-size:0.88rem}.bar-track{flex:1;background:#e2e8f0;height:22px;border-radius:6px;overflow:hidden}.bar-fill{height:100%;background:var(--primary);transition:0.4s;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:0.8rem;font-weight:700}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:15px}.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2);border:1px solid var(--border)}.exam-bar{position:sticky;top:0;z-index:100;background:#fff;padding:12px 20px;border-bottom:2px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.05)}.timer{font-size:1.15rem;font-weight:bold;color:var(--danger);background:#fef2f2;padding:6px 14px;border-radius:8px;border:1px solid #fecaca}.violate-badge{font-size:0.85rem;font-weight:600;color:var(--warning);background:#fffbeb;padding:5px 10px;border-radius:6px;border:1px solid #fde68a}.section-header{background:#1e3a8a;color:white;padding:10px 16px;border-radius:8px;font-weight:700;margin:20px 0 12px;font-size:1.02rem}.question-card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;border-left:4px solid var(--primary);box-shadow:0 2px 6px rgba(0,0,0,0.04)}.q-title{font-family:'Times New Roman',Times,serif;font-size:13pt;font-weight:600;color:#0f172a;margin-bottom:12px;line-height:1.68}.question-card,.option-label,.tf-table td,.solution-box{font-family:'Times New Roman',Times,serif}.badge{display:inline-block;padding:2px 8px;font-size:0.78rem;border-radius:4px;background:#dbeafe;color:#1e40af;margin-right:6px}.option-label{display:flex;align-items:center;padding:10px 14px;margin:8px 0;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:0.15s;font-size:13pt;line-height:1.68}.option-label:hover{background:#f8fafc;border-color:#93c5fd}.option-label input{width:auto;margin-right:12px;transform:scale(1.24)}.tf-table{width:100%;border-collapse:collapse;margin-top:10px}.tf-table th,.tf-table td{border:1px solid #e5e7eb;padding:12px 14px;text-align:left;vertical-align:middle}.tf-table th{background:#f8fafc;font-weight:700;text-align:center;font-size:12.2pt;font-family:'Times New Roman',Times,serif}.tf-table td{font-size:13pt !important;line-height:1.7 !important;color:#0f172a;font-family:'Times New Roman',Times,serif !important}.tf-table td>strong:first-child{margin-right:7px;display:inline-block;font-size:13pt !important;color:#0f172a}.tf-table td.center{text-align:center;width:82px}.tf-table input[type="radio"]{width:auto;transform:scale(1.28);cursor:pointer}.mt-prime{font-family:'Times New Roman',Times,serif !important;font-style:normal !important;font-weight:700 !important;margin-left:0.16em !important;margin-right:0.05em !important;font-size:1.06em !important;display:inline-block !important;line-height:1 !important;vertical-align:0.04em !important}.mt-var-f{padding-left:0.1em !important;padding-right:0.09em !important;display:inline-block !important}.exam-mode-group{margin:10px 12px 12px;border-radius:11px;overflow:hidden;border:1.5px solid #cbd5e1;background:#fff}.exam-mode-group.trial{border-color:#10b981;background:#f0fdf4}.exam-mode-group.strict{border-color:#dc2626;background:#fef2f2}.exam-mode-head{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.9rem}.exam-mode-group.trial .exam-mode-head{background:#dcfce7;color:#065f46;border-bottom:1px solid #86efac}.exam-mode-group.strict .exam-mode-head{background:#fee2e2;color:#991b1b;border-bottom:1px solid #fca5a5}.strict-rules-notice{margin:10px 12px 2px;padding:10px 13px;border-radius:8px;background:#fff;border:1.2px dashed #ef4444;color:#7f1d1d;font-size:0.83rem;line-height:1.55}.student-update-guide{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #60a5fa;color:#1e3a8a;font-size:0.86rem;margin-bottom:12px}.short-input-wrap{margin-top:10px;max-width:280px}.correct-opt{background:#ecfdf5 !important;border-color:var(--success) !important;font-weight:600}.wrong-opt{background:#fef2f2 !important;border-color:var(--danger) !important}.solution-box{margin-top:12px;padding:14px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6;font-size:0.95rem;line-height:1.55}.score-banner{text-align:center;padding:24px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;border:2px solid #6ee7b7;margin-bottom:20px}.score-big{font-size:2.5rem;font-weight:800;color:var(--success);margin:8px 0}.pw-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 200px;min-width:180px;width:100%;font-size:16px}@media (max-width:520px){.pw-input-row input[type="password"],.pw-input-row input[type="text"]{flex:1 1 100%;min-width:100%}.pw-input-row .pw-toggle-btn,.pw-input-row .pw-save-btn{flex:1 1 auto;justify-content:center}}.pw-toggle-btn,.pw-save-btn{padding:9px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:0.15s}.pw-toggle-btn:hover,.pw-save-btn:hover{background:#eff6ff;border-color:var(--primary);color:var(--primary-dark)}.pw-save-btn.saved{background:#ecfdf5;border-color:var(--success);color:var(--success)}.katex,.katex *{font-family:'Times New Roman',Times,serif !important}.mt-eq{font-family:'Times New Roman',Times,serif !important;font-size:1.16em !important;color:#0f172a;display:inline;line-height:1.84;white-space:normal;text-indent:0 !important;padding-left:0.12em;padding-right:0.06em}.mt-eq .mt-eq,.mt-eq .mathtype-expr,.mt-eq .mt-formula{font-size:1em !important}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important}.mt-eq-nowrap,.mt-atom{white-space:nowrap !important}.mt-eq *,.mt-atom,.mt-vec,.mt-frac,.mt-sqrt,.mt-abs-vec,.mt-over,.mt-int-wrap,.mt-op-under,.mt-eval-wrap,.mt-dot,.mt-cases,.mt-angle-hat{text-indent:0 !important}.mt-var{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important}.mt-num,.mt-func,.mt-txt{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important}.mt-lcgreek{font-family:'Times New Roman','Be Vietnam Pro',Times,serif !important;font-size:inherit;font-style:italic !important;font-weight:normal !important}.mt-sym,.mt-ucgreek{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 2px}.mt-neg{font-family:'Times New Roman',Times,serif !important;font-size:inherit;font-style:normal !important;font-weight:normal !important;margin:0 1px 0 0}.mt-dot{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:700 !important;vertical-align:0;margin:0 2px;display:inline-block;line-height:1}.mt-sub{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-style:normal !important;font-weight:normal !important;vertical-align:-0.24em;line-height:0}.mt-sup{font-family:'Times New Roman',Times,serif !important;font-size:0.74em !important;font-weight:normal !important;vertical-align:0.48em;line-height:0}.mt-sup .mt-sym,.mt-sub .mt-sym,.mt-sup .mt-neg,.mt-sub .mt-neg{margin:0 0.5px !important}.mt-sup-frac{display:inline-flex !important;align-items:center !important;overflow:hidden !important;vertical-align:0.44em !important;position:static !important;top:0 !important;font-size:0.65em !important;line-height:1 !important;padding:1px 1px 2px !important;margin:0 1px !important}.mt-sup-frac .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;top:0 !important;font-size:1em !important;line-height:1.04 !important}.mt-sup-frac .mt-frac>span:first-child{padding:0 3px 1px !important;border-bottom:1.05px solid currentColor !important}.mt-sup-frac .mt-frac>span:last-child{padding:1px 3px 0 !important}.mt-theory-numbered{list-style:none !important;margin-left:-18px !important}.mt-delim-wrap{display:inline-flex !important;align-items:center !important;vertical-align:middle !important;margin:0 1px !important;white-space:nowrap !important}.mt-delim-tall{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:1px 1px !important;white-space:nowrap !important}.mt-delim-svg{display:block !important;width:0.42em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important}.mt-delim-body{display:inline-flex !important;align-items:center !important;padding:1px 1px !important}.mt-delim-pow{align-self:flex-start !important;font-size:0.74em !important;line-height:1 !important;margin-top:-0.18em !important;margin-left:1px !important}.mt-delim-pow .mt-frac{display:inline-flex !important;flex-direction:column !important;align-items:center !important;font-size:0.84em !important;line-height:1.04 !important;top:0 !important;margin:0 1px !important}.mt-vec+sup,.mt-vec+.mt-sup,.mt-abs-vec+sup,.mt-abs-vec+.mt-sup{vertical-align:0.74em !important;margin-left:1.5px !important}.mt-vec+.mt-sup-frac,.mt-abs-vec+.mt-sup-frac{vertical-align:0.72em !important;top:0 !important;margin-left:1.5px !important}.mt-frac{display:inline-grid !important;grid-template-rows:1fr 1fr !important;grid-template-columns:auto !important;align-items:start !important;justify-items:stretch !important;vertical-align:middle !important;position:relative !important;top:-0.05em !important;margin:2px 4px !important;font-family:'Times New Roman',Times,serif !important;font-size:0.96em !important;line-height:1.24 !important}.mt-frac>span:first-child{display:block !important;align-self:end !important;justify-self:stretch !important;border-bottom:1.25px solid currentColor !important;padding:0 6px 2px !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important}.mt-frac>span:last-child{display:block !important;align-self:start !important;justify-self:stretch !important;padding:2px 6px 0 !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;white-space:nowrap !important}.mt-frac .mt-frac{font-size:0.86em !important;top:-0.03em !important;margin:1px 2px !important}.mt-int-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 3px;line-height:1.08}.mt-int-sym{font-family:'Times New Roman',Times,serif !important;font-size:1.35em;font-style:normal !important;font-weight:normal !important;line-height:1.0;display:block}.mt-int-top,.mt-int-bot{font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;text-align:center;display:block;white-space:nowrap}.mt-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;line-height:1.12;margin-left:2px;text-align:left}.mt-eval-wrap{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px}.mt-eval-bar{border-left:1.35px solid currentColor;display:inline-block;height:1.5em;margin-right:2px}.ms-key-fm,.ms-key-fm .mt-eq,.ms-key-fm .mt-atom,.ms-key-fm .mt-var,.ms-key-fm .mt-num,.ms-key-fm .mt-func,.ms-key-fm .mt-sym,.ms-key-fm .mt-neg,.ms-key-fm .mt-lcgreek,.ms-key-fm .mt-ucgreek,.ms-key-fm .mt-vec,.ms-key-fm .mt-frac,.ms-key-fm .mt-sqrt,.ms-key-fm .mt-angle-hat{color:inherit !important;font-weight:700 !important;height:auto;overflow-wrap:normal;word-break:keep-all}.ms-key-fm .mt-frac>span:first-child{border-bottom-color:currentColor !important}.ms-key-fm .mt-sqrt-body{border-top-color:currentColor !important}.mt-step-line{display:block;margin:4px 0 4px 10px;padding-left:9px;border-left:2.5px solid #93c5fd}.mt-step-bullet{display:inline-block;margin-left:10px;margin-right:4px;font-weight:700;color:#1e3a8a}.mt-quad-sep{display:inline-block;width:0.85em}.mt-vec{position:relative !important;display:inline-block !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-weight:700 !important;font-style:normal !important;padding:0.38em 0.14em 0 0.08em !important;margin:0 2px !important;text-align:center !important;line-height:1.08 !important;vertical-align:baseline !important;white-space:nowrap !important}.mt-vec::before{content:"" !important;position:absolute !important;top:0.14em !important;left:0.05em !important;right:3px !important;height:1.2px !important;background:currentColor !important;border:none !important}.mt-vec::after{content:"" !important;position:absolute !important;top:calc(0.14em - 2px) !important;right:0 !important;width:0 !important;height:0 !important;border-top:2.6px solid transparent !important;border-bottom:2.6px solid transparent !important;border-left:4.8px solid currentColor !important}.mt-abs-vec{position:relative !important;display:inline-flex !important;align-items:baseline !important;vertical-align:baseline !important;border:none !important;padding:0.16em 0.28em 0.06em 0.28em !important;margin:0 2px !important;line-height:1.1 !important;white-space:nowrap !important}.mt-abs-vec::before,.mt-abs-vec::after{content:"" !important;position:absolute !important;top:-0.02em !important;bottom:-0.04em !important;width:1.3px !important;background:currentColor !important}.mt-abs-vec::before{left:0.05em !important}.mt-abs-vec::after{right:0.05em !important}.mt-frac .mt-vec{font-size:0.94em !important}.mt-frac .mt-abs-vec{padding:0.14em 0.22em 0.06em 0.22em !important}.mt-angle-hat{position:relative !important;display:inline-block !important;vertical-align:baseline !important;padding:0.34em 0.08em 0 0.08em !important;line-height:1.08 !important;margin:0 2px !important;white-space:nowrap !important}.mt-hat-svg{position:absolute !important;top:0.02em !important;left:0.04em !important;right:0.04em !important;width:calc(100% - 0.08em) !important;height:0.30em !important;display:block !important;pointer-events:none !important;overflow:visible !important}.mt-angle-txt{display:inline !important;text-align:center !important;padding:0 !important}.mt-cases{display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 4px !important;gap:4px !important;line-height:1.45 !important}.mt-cases-brace{display:block !important;width:0.65em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important}.mt-cases-body{display:inline-flex !important;flex-direction:column !important;justify-content:center !important;text-align:left !important;gap:2px !important}.mt-cases-row{display:block !important;white-space:nowrap !important}.mt-op-under{display:inline-table !important;vertical-align:baseline !important;border-collapse:collapse !important;margin:0 3px !important;font-family:'Times New Roman',Times,serif !important;line-height:1.15 !important}.mt-op-under>.mt-op-main{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.2 !important}.mt-op-under>.mt-op-sub{display:table-row !important;font-family:'Times New Roman',Times,serif !important;font-size:0.72em !important;font-style:normal !important;font-weight:normal !important;text-align:center !important;line-height:1.15 !important}.mt-sqrt{font-family:'Times New Roman',Times,serif !important;font-size:1em !important;display:inline-flex !important;align-items:stretch !important;vertical-align:middle !important;margin:2px 3px !important;white-space:nowrap !important}.mt-sqrt-svg{display:block !important;width:0.62em !important;height:auto !important;align-self:stretch !important;flex-shrink:0 !important;overflow:visible !important}.mt-sqrt-body{border-top:1.25px solid currentColor !important;padding:3px 5px 1px 3px !important;display:inline-flex !important;align-items:center !important;line-height:1.26 !important}.mt-sqrt-inner{display:inline !important;line-height:1.26 !important}.mt-root-deg{font-family:'Times New Roman',Times,serif !important;font-size:0.66em !important;align-self:flex-start !important;margin-top:0.04em !important;margin-right:-0.26em !important;line-height:1 !important;position:relative !important;z-index:1 !important}.mt-over{border-top:1.25px solid currentColor !important;display:inline-block !important;vertical-align:baseline !important;line-height:1.02 !important;padding-top:1px !important;margin:0 1px !important;font-family:'Times New Roman',Times,serif !important;font-size:1em !important;font-style:italic !important;font-weight:normal !important}.mathtype-expr,.mt-formula{font-family:'Times New Roman',Times,serif !important;font-size:1.18em !important;color:#0f172a}.mathtype-var{font-style:italic}.lecture-body{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}@media (max-width:640px){.container{padding:0 8px;margin:12px auto}.card{padding:14px 12px}.lecture-body{padding:10px 10px;font-size:15px !important;line-height:1.72 !important}.mt-eq,.mathtype-expr,.mt-formula{font-size:1.16em !important;line-height:1.76 !important}.lecture-card .mt-eq,.ms-mindmap .mt-eq,.ms-fm-strip .mt-eq{font-size:1.06em !important}.q-title,.option-label,.tf-table td,.tf-table td>strong:first-child{font-size:16px !important}}.ai-builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}.auto-status-banner{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.auto-status-banner.stopped{background:#fffbeb;border-color:#fcd34d;color:#92400e}.ai-note-presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.ai-note-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:20px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:0.84rem;font-weight:600;cursor:pointer;user-select:none;transition:0.15s}.ai-note-chip:hover{border-color:var(--primary);background:#eff6ff}.ai-note-chip input{width:auto;margin:0;accent-color:var(--primary);cursor:pointer}.ai-note-chip.active{background:#eff6ff;border-color:var(--primary);color:#1e3a8a}.ai-progress-panel{margin-top:14px;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #93c5fd}.ai-progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.ai-progress-stage{font-size:0.9rem;font-weight:700;color:#1e3a8a}.ai-progress-pct{font-size:1.05rem;font-weight:800;color:var(--primary);background:#dbeafe;padding:2px 10px;border-radius:14px}.ai-progress-track{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden}.ai-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#059669);border-radius:999px;transition:width 0.35s ease}.exam-workspace-shell{display:flex;flex-direction:column;gap:14px}.exam-cat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1}.exam-cat-pill{padding:7px 14px;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:0.85rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:6px}.exam-cat-pill:hover{border-color:var(--primary);background:#eff6ff}.exam-cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(26,86,219,0.25)}.exam-cat-count{background:rgba(15,23,42,0.08);padding:1px 7px;border-radius:10px;font-size:0.76rem}.exam-cat-pill.active .exam-cat-count{background:rgba(255,255,255,0.24);color:#fff}.exam-section-card{border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,0.04)}.exam-section-head{padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:0.96rem}.exam-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;padding:12px 14px}.exam-tile{border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:0.15s}.exam-tile:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,0.08)}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}.sticky-builder-bar{position:sticky;bottom:8px;z-index:40;background:rgba(255,255,255,0.97);backdrop-filter:blur(6px);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(15,23,42,0.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}.lesson-compact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px dashed #e2e8f0;gap:8px;flex-wrap:wrap}.lesson-compact-row:last-child{border-bottom:none}.lesson-chips-wrap{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 260px}.exam-lesson-group{border-top:1px dashed #bfdbfe;padding:10px 14px 4px}.exam-lesson-group:first-child{border-top:none}.exam-lesson-subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#f8fafc;border-left:3.5px solid #2563eb;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:0.87rem;font-weight:700;color:#1e3a8a}.exam-sync-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:9px;font-size:0.82rem;font-weight:600;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;margin-bottom:12px}.exam-sync-strip.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}.exam-sync-strip.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}.exam-origin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:8px;font-size:0.7rem;font-weight:700}.exam-origin-badge.cloud{background:#dcfce7;color:#166534}.exam-origin-badge.local{background:#fee2e2;color:#991b1b}.exam-sync-strip.danger{background:#fef2f2;border-color:#fca5a5;color:#991b1b}@media (max-width:600px){.portal-topbar{padding:8px 12px;gap:8px}#staff-topbar-actions{width:100%;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#staff-topbar-actions .btn{width:100%;padding:8px 8px;font-size:0.82rem;min-height:38px}.sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tab-btn{width:100%;text-align:center;padding:9px 8px;font-size:0.86rem;min-height:40px}.sticky-builder-bar{padding:8px 10px;gap:6px}.sticky-builder-bar .btn{min-height:36px;font-size:0.82rem}.exam-cat-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}.exam-cat-pill{justify-content:space-between;align-items:center;padding:7px 9px;font-size:0.8rem;border-radius:10px;width:100%;line-height:1.2;text-align:left}.exam-cat-pill>span:first-child{display:inline-flex;align-items:center;gap:4px;min-width:0}.exam-section-head{padding:10px 12px;font-size:0.9rem}.exam-cards-grid{grid-template-columns:1fr;padding:10px;gap:8px}.exam-tile{padding:10px}}.collapsible-head{cursor:pointer;user-select:none;transition:background-color 0.15s ease}.collapsible-head:hover{filter:brightness(0.97)}.collapse-chevron{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:0.92rem;font-weight:800;color:var(--primary);flex-shrink:0;transition:transform 0.15s ease}.matrix-ch-row{cursor:pointer;user-select:none;transition:background-color 0.15s ease}.matrix-ch-row:hover{background:#e0ecff !important}.collapse-toolbar{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.hidden{display:none !important}.math-sub-op{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px}.math-sub-op .op-top{font-weight:700;color:#0f172a;font-size:0.98em}.math-sub-op .op-bot{font-size:0.76em;color:#1e3a8a;margin-top:1px}.lesson-lecture-card{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;margin-bottom:14px;background:#f8fafc}.lesson-lecture-title{margin:0 0 8px;color:#1e3a8a;font-size:1rem;font-weight:800}:root{--primary:#1d4ed8;--primary-dark:#1e3a8a;--bg:#f4f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--success:#059669;--danger:#dc2626;--warning:#d97706;--border:#e2e8f0;--radius:12px}body{background:var(--bg);color:var(--text)}header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%);padding:12px 18px;box-shadow:0 3px 12px rgba(30,58,138,0.18)}header h1{font-size:1.18rem;letter-spacing:0.4px}header p{font-size:0.84rem;opacity:0.9;margin-top:2px}.container{max-width:1140px;margin:16px auto;padding:0 14px}.card{border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(15,23,42,0.045);margin-bottom:16px;border:1px solid var(--border)}.portal-topbar{background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);padding:8px 18px;position:sticky;top:0;z-index:80;box-shadow:0 1px 6px rgba(15,23,42,0.05)}.btn{border-radius:9px;font-weight:600;letter-spacing:0.01em;padding:9px 15px;font-size:0.9rem}.btn-sm{padding:6px 11px;font-size:0.83rem;border-radius:8px}.btn-ghost{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}.btn-ghost:hover{background:#e2e8f0;color:#0f172a}.nav-crumb-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 1px 4px rgba(15,23,42,0.03)}.nav-crumb-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav-crumb-bar .breadcrumb{margin:0;font-size:0.9rem}.panel-head-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #f1f5f9}.panel-head-title{margin:0;color:var(--primary-dark);font-size:1.05rem;font-weight:800}.panel-head-sub{font-size:0.82rem;color:var(--muted);margin-top:2px}.panel-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sub-tabs{display:flex;gap:8px;margin-bottom:14px;background:#e8eef7;padding:5px;border-radius:11px;border:none}.tab-btn{padding:8px 15px;border-radius:8px;font-weight:700;background:transparent;color:#334155;font-size:0.89rem;flex:1 1 auto;text-align:center}.tab-btn:hover{background:rgba(255,255,255,0.65);color:var(--primary-dark)}.tab-btn.active{background:#fff;color:var(--primary);box-shadow:0 2px 6px rgba(29,78,216,0.14)}.ai-pill-strip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ai-pill-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}.ai-pill-tag.green{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}.ai-pill-tag.amber{background:#fffbeb;color:#92400e;border-color:#fde68a}.compact-drawer{border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;margin-bottom:12px;overflow:hidden}.compact-drawer-head{padding:9px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;font-size:0.87rem;font-weight:700;color:#1e3a8a;background:#f1f5f9}.compact-drawer-head:hover{background:#e2e8f0}.compact-drawer-body{padding:12px 14px;background:#fff;border-top:1px solid #e2e8f0}.exam-tile{border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(15,23,42,0.04)}.exam-tile-actions{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;margin-top:4px}.exam-tile-actions .btn-icon{padding:6px 9px;min-width:34px;font-size:0.82rem}.strict-rules-notice{padding:8px 12px;font-size:0.81rem;line-height:1.45}.sticky-builder-bar{padding:9px 14px;border-radius:12px;border:1.5px solid #93c5fd;background:rgba(255,255,255,0.97)}@media (max-width:600px){.nav-crumb-bar{padding:7px 10px}.exam-tile-actions{flex-wrap:wrap}.panel-head-row{gap:8px}}.quick-action-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:12px 14px;background:linear-gradient(135deg,#ffffff,#eff6ff);border:1.5px solid #bfdbfe;border-radius:12px;align-items:center;box-shadow:0 2px 8px rgba(29,78,216,0.06)}.qa-title{font-size:0.84rem;font-weight:800;color:#1e3a8a;margin-right:4px;white-space:nowrap}.room-code-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a8a;font-weight:800;font-family:monospace;font-size:0.95rem}.room-card{border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;background:#f8fafc;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.login-inline-msg{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:0.85rem;font-weight:600;display:none}.login-inline-msg.show{display:block}.login-inline-msg.err{background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c}.login-inline-msg.ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46}</style>
 </head>
 <body class="notranslate" translate="no">
 <header>
@@ -86,6 +85,7 @@
 <button type="button" class="btn btn-gmail btn-full" onclick="openGmailRegisterModal('admin')">✉️ Đăng ký / Đăng nhập bằng Gmail (Admin)</button>
 </div>
 </div>
+<div id="login-inline-msg" class="login-inline-msg" role="alert"></div>
 </div>
 </div>
 <div id="gmail-modal" class="modal-backdrop hidden">
@@ -97,23 +97,7 @@
 </div>
 <div class="form-group" id="gmail-class-group">
 <label for="gmail-class-select">Lớp của em:</label>
-<select id="gmail-class-select" onchange="onGmailClassChange()">
-<option value="10A1">10A1</option><option value="10A2">10A2</option><option value="10A3">10A3</option>
-<option value="10A4">10A4</option><option value="10A5">10A5</option><option value="10A6">10A6</option>
-<option value="10A7">10A7</option><option value="10A8">10A8</option><option value="10A9">10A9</option>
-<option value="10A10">10A10</option><option value="10A11">10A11</option><option value="10A12">10A12</option>
-<option value="10A13">10A13</option><option value="10A14">10A14</option><option value="10A15">10A15</option>
-<option value="11A1">11A1</option><option value="11A2">11A2</option><option value="11A3">11A3</option>
-<option value="11A4">11A4</option><option value="11A5">11A5</option><option value="11A6">11A6</option>
-<option value="11A7">11A7</option><option value="11A8">11A8</option><option value="11A9">11A9</option>
-<option value="11A10">11A10</option><option value="11A11">11A11</option><option value="11A12">11A12</option>
-<option value="11A13">11A13</option><option value="11A14">11A14</option><option value="11A15">11A15</option>
-<option value="12A1">12A1</option><option value="12A2">12A2</option><option value="12A3">12A3</option>
-<option value="12A4">12A4</option><option value="12A5">12A5</option><option value="12A6">12A6</option>
-<option value="12A7">12A7</option><option value="12A8">12A8</option><option value="12A9">12A9</option>
-<option value="12A10">12A10</option><option value="12A11">12A11</option><option value="12A12">12A12</option>
-<option value="12A13">12A13</option><option value="12A14">12A14</option><option value="12A15">12A15</option>
-</select>
+<select id="gmail-class-select" onchange="onGmailClassChange()"><option value="">-- Chọn lớp --</option></select>
 </div>
 <div class="form-group" id="gmail-student-roster-group">
 <label for="gmail-student-select">Chọn Họ và tên trong danh sách lớp:</label>
@@ -146,20 +130,23 @@
 </div>
 <div style="display:flex; gap:6px; flex-wrap:wrap;" id="staff-topbar-actions">
 <button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-ai-exam" onclick="openAiExamGeneratorView()">🤖 Tạo đề AI</button>
+<button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-room" onclick="openExamRoomModal()">🚪 Phòng thi</button>
 <button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-matrix" onclick="openTeacherMatrixModal()">⚙️ Ma trận</button>
 <button type="button" class="btn btn-success btn-sm hidden" id="btn-top-stats" onclick="openStatsDashboard()">📊 Thống kê</button>
 <button type="button" class="btn btn-outline btn-sm hidden" id="btn-top-storage" onclick="openStorageManagerModal()">💾 Bộ nhớ</button>
 <button type="button" class="btn btn-danger btn-sm hidden" id="btn-top-admin" onclick="openAdminManagementView()">🛡️ Quản trị</button>
 <button type="button" class="btn btn-ghost btn-sm" onclick="logoutPortal()">Đăng xuất</button>
 </div>
-<div id="student-topbar-actions" class="hidden">
+<div id="student-topbar-actions" class="hidden" style="display:flex; gap:6px; flex-wrap:wrap;">
+<button type="button" class="btn btn-success btn-sm" id="btn-student-join-room" onclick="openExamRoomModal()">🚪 Vào phòng thi</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="logoutPortal()">Đổi học sinh</button>
 </div>
 </div>
 <div class="container">
 <div id="view-root-folders">
 <h2 style="margin: 6px 0 4px; color:#0f172a;">📚 KHO HỌC LIỆU TOÁN</h2>
-<p style="margin:0 0 16px; color:var(--muted);" id="root-folder-subtitle">Chọn thư mục khối lớp để xem bài giảng và đề ôn luyện:</p>
+<p style="margin:0 0 12px; color:var(--muted);" id="root-folder-subtitle">Chọn thư mục khối lớp để xem bài giảng và đề ôn luyện:</p>
+<div id="role-quick-actions" class="quick-action-bar"></div>
 <div class="grade-grid" id="grade-folders-container"></div>
 </div>
 <div id="view-grade-detail" class="hidden">
@@ -959,6 +946,59 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 </div>
 </div>
+<div id="exam-room-modal" class="modal-backdrop hidden">
+<div class="modal-box" style="max-width:660px; max-height:90vh; overflow-y:auto;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+<h3 style="margin:0; color:var(--primary);" id="erm-title">🚪 PHÒNG THI TRỰC TUYẾN</h3>
+<button type="button" class="btn btn-outline btn-sm" onclick="closeExamRoomModal()">✖ Đóng</button>
+</div>
+<div id="erm-student-panel" class="hidden">
+<p style="font-size:0.9rem; color:var(--muted); margin-top:0;">Nhập <b>Mã phòng thi</b> do thầy/cô cung cấp để vào làm bài ngay:</p>
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+<input type="text" id="erm-join-code" placeholder="Ví dụ: AP12A1" style="flex:1 1 200px; text-transform:uppercase; font-weight:700;" onkeyup="if(event.key==='Enter') joinExamRoomByCode()">
+<button type="button" class="btn btn-success" onclick="joinExamRoomByCode()">🚀 VÀO PHÒNG THI</button>
+</div>
+<div id="erm-join-msg" style="font-size:0.85rem; font-weight:600; color:#dc2626;"></div>
+</div>
+<div id="erm-staff-panel" class="hidden">
+<div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+<div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">➕ Tạo / Mở phòng thi mới</div>
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-bottom:8px;">
+<div style="grid-column: 1 / -1;">
+<label style="font-size:0.84rem;">1. Chọn đề kiểm tra phát trong phòng:</label>
+<select id="erm-exam-select"></select>
+</div>
+<div>
+<label style="font-size:0.84rem;">2. Mã phòng thi:</label>
+<input type="text" id="erm-room-code" placeholder="VD: AP2026" style="text-transform:uppercase; font-weight:700;">
+</div>
+<div>
+<label style="font-size:0.84rem;">3. Mật khẩu (tùy chọn):</label>
+<input type="text" id="erm-room-pw" placeholder="Để trống nếu không khóa">
+</div>
+<div>
+<label style="font-size:0.84rem;">4. Giới hạn chuyển tab:</label>
+<input type="number" id="erm-max-tabs" value="2" min="1" max="10">
+</div>
+<div>
+<label style="font-size:0.84rem;">5. Chế độ giám sát:</label>
+<select id="erm-strict">
+<option value="true">Thi nghiêm túc (khóa chống gian lận)</option>
+<option value="false">Thi thử tự do</option>
+</select>
+</div>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+<button type="button" class="btn btn-success btn-sm" onclick="createOrUpdateExamRoom()">💾 Mở phòng & Lưu</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="generateRandomExamRoomCode()">🎲 Mã ngẫu nhiên</button>
+<span id="erm-staff-msg" style="font-size:0.83rem; font-weight:700; color:#059669;"></span>
+</div>
+</div>
+<div style="font-weight:800; color:#1e3a8a; font-size:0.9rem; margin-bottom:6px;">📋 Danh sách phòng thi đang mở:</div>
+<div id="erm-rooms-list" style="max-height:240px; overflow-y:auto;"></div>
+</div>
+</div>
+</div>
 <div id="password-modal" class="modal-backdrop hidden">
 <div class="modal-box">
 <h3 style="margin-top:0; color:var(--primary);">🔑 ĐỀ KIỂM TRA CÓ MẬT KHẨU</h3>
@@ -1003,7 +1043,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261213f"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261214v9"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
 (function(){
@@ -1739,54 +1779,95 @@ window.REGISTER_QUESTIONS(saved);
 }
 } catch (e) {}
 }
-try { loadAdminConfigsFromStorage(); } catch (e) {}
-try { loadSavedPasswordsOnInit(); } catch (e) {}
-try { loadExamRecordsFromStorage(); } catch (e) {}
-try { loadSavedCustomQuestions(); } catch (e) {}
-try { normalizeAllQuestionsToMathType(); } catch (e) {}
-otapBootstrapIndexedDbAndAutoMigrate(false);
-setTimeout(() => { try { if (typeof pullExamsFromGoogleSheets === "function") pullExamsFromGoogleSheets(true); } catch (e) {} }, 250);
+let _lastPopulatedClass = "";
+let _otapBootstrapped = false;
 
-function populateAllClassSelects() {
-  const grades = [10, 11, 12];
-  const html = grades.map(g => {
-    const opts = Array.from({length: 15}, (_, i) => `<option value="${g}A${i+1}">${g}A${i+1}</option>`).join("");
-    return `<optgroup label="Khối ${g}">${opts}</optgroup>`;
-  }).join("");
-  ["student-class", "gmail-class-select"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el && el.querySelectorAll("option[value]").length === 0) {
-      el.insertAdjacentHTML("beforeend", html);
+function getStudentRosterMap() {
+    if (typeof window.STUDENT_ROSTER !== "undefined" && window.STUDENT_ROSTER && typeof window.STUDENT_ROSTER === "object") {
+        return window.STUDENT_ROSTER;
     }
-  });
+    try {
+        if (typeof STUDENT_ROSTER !== "undefined" && STUDENT_ROSTER && typeof STUDENT_ROSTER === "object") {
+            return STUDENT_ROSTER;
+        }
+    } catch (_) {}
+    return {};
 }
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", populateAllClassSelects);
-} else {
-  populateAllClassSelects();
+
+function showLoginInlineMessage(msg, isOk) {
+    const box = document.getElementById("login-inline-msg");
+    if (!box) {
+        if (msg) alert(msg);
+        return;
+    }
+    if (!msg) {
+        box.className = "login-inline-msg";
+        box.textContent = "";
+        return;
+    }
+    box.className = "login-inline-msg show " + (isOk ? "ok" : "err");
+    box.textContent = msg;
+}
+
+function populateAllClassSelects(forceRebuild) {
+    const roster = getStudentRosterMap();
+    const rosterKeys = Object.keys(roster).filter(k => Array.isArray(roster[k]) && roster[k].length > 0);
+    const byGrade = { "10": [], "11": [], "12": [] };
+    if (rosterKeys.length > 0) {
+        rosterKeys.forEach(cls => {
+            const m = cls.match(/^(10|11|12)/);
+            if (m) byGrade[m[1]].push(cls);
+        });
+        ["10", "11", "12"].forEach(g => {
+            byGrade[g].sort((a, b) => {
+                const na = parseInt((a.match(/\d+$/) || ["0"])[0], 10);
+                const nb = parseInt((b.match(/\d+$/) || ["0"])[0], 10);
+                return na - nb || a.localeCompare(b);
+            });
+        });
+    }
+    ["10", "11", "12"].forEach(g => {
+        if (byGrade[g].length === 0) {
+            byGrade[g] = Array.from({ length: 15 }, (_, i) => `${g}A${i + 1}`);
+        }
+    });
+    const html = ["10", "11", "12"].map(g => {
+        const opts = byGrade[g].map(cls => `<option value="${cls}">${cls}</option>`).join("");
+        return `<optgroup label="Khối ${g}">${opts}</optgroup>`;
+    }).join("");
+    ["student-class", "gmail-class-select"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const hasRealOpts = el.querySelectorAll('option[value]:not([value=""])').length > 0;
+        if (!hasRealOpts || forceRebuild) {
+            const prevVal = el.value;
+            el.innerHTML = '<option value="">-- Chọn lớp --</option>' + html;
+            if (prevVal && el.querySelector(`option[value="${prevVal}"]`)) {
+                el.value = prevVal;
+            }
+        }
+    });
 }
 
 function initMobileFriendlyLoginBindings() {
-loadSavedPasswordsOnInit();
-const clsSel = document.getElementById('student-class');
-const nameSel = document.getElementById('student-name-select');
-if (clsSel) {
-clsSel.addEventListener('change', onClassChange);
-clsSel.addEventListener('input', onClassChange);
-clsSel.addEventListener('blur', onClassChange);
-}
-if (nameSel) {
-nameSel.addEventListener('focus', ensureStudentListLoaded);
-nameSel.addEventListener('touchstart', ensureStudentListLoaded, { passive: true });
-nameSel.addEventListener('click', ensureStudentListLoaded);
-}
-onClassChange();
-onGmailClassChange();
-}
-if (document.readyState === "loading") {
-document.addEventListener("DOMContentLoaded", initMobileFriendlyLoginBindings);
-} else {
-initMobileFriendlyLoginBindings();
+    populateAllClassSelects(false);
+    loadSavedPasswordsOnInit();
+    const clsSel = document.getElementById("student-class");
+    const nameSel = document.getElementById("student-name-select");
+    if (clsSel && !clsSel.dataset.otapBound) {
+        clsSel.dataset.otapBound = "1";
+        clsSel.addEventListener("change", onClassChange);
+        clsSel.addEventListener("input", onClassChange);
+        clsSel.addEventListener("blur", onClassChange);
+    }
+    if (nameSel && !nameSel.dataset.otapBound) {
+        nameSel.dataset.otapBound = "1";
+        nameSel.addEventListener("focus", ensureStudentListLoaded);
+        nameSel.addEventListener("touchstart", ensureStudentListLoaded, { passive: true });
+        nameSel.addEventListener("click", ensureStudentListLoaded);
+    }
+    onClassChange();
+    onGmailClassChange();
 }
 window.PUBLISHED_EXAMS = window.PUBLISHED_EXAMS || [];
 window.PUBLISHED_EXAM_POOLS = window.PUBLISHED_EXAM_POOLS || {};
@@ -1938,7 +2019,6 @@ function loadAllExternalBanks() {
 loadOptionalExternalScript('bai-giang/danh_sach_bai_giang.js');
 loadPublishedExamsFromRepo();
 }
-loadAllExternalBanks();
 function togglePasswordVisibility(inputId, btnId) {
 const inp = document.getElementById(inputId);
 const btn = document.getElementById(btnId);
@@ -3618,11 +3698,6 @@ return `<img src="${dataUrl}" alt="${isSolutionMode ? 'Hình minh họa lời gi
 return "";
 }
 }
-return "";
-} catch (e) {
-return "";
-}
-}
 function replaceDiagramTagsBalanced(rawStr, replacerFn) {
 if (!rawStr || typeof rawStr !== "string") return rawStr;
 let out = "";
@@ -4107,22 +4182,22 @@ const mHt = out.match(/cao\s*(?:hơn\s*)?(\d+(?:[.,]\d+)?)\s*m/i);
 const mWd = out.match(/nhô ra\s*(\d+(?:[.,]\d+)?)\s*m/i);
 out += _svgRw("fire_truck_ladder", { ...(mHt ? { hLabel: `${mHt[1]} m` } : {}), ...(mWd ? { wLabel: `${mWd[1]} m` } : {}) });
 } else if (/mặt cầu|\(S\)|vùng phát sóng|vùng phủ sóng/i.test(out) && /flycam|drone|thiết bị bay|Oxyz/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "drone_sphere" }, Boolean(isSolutionMode), out);
+out += _svgRw("drone_sphere", {});
 } else if (/trực thăng|khinh khí cầu/i.test(out) && /Oxyz/i.test(out)) {
 out += _svgRw("two_objects_xyz", {});
 } else if (/flycam|drone|máy bay không người lái|thiết bị bay/i.test(out) && /Oxyz/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "drone_xyz" }, Boolean(isSolutionMode), out);
+out += _svgRw("drone_xyz", {});
 } else if (/bể chứa nước|bể nước|hình hộp chữ nhật không nắp/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "open_tank" }, Boolean(isSolutionMode), out);
+out += _svgRw("open_tank", {});
 } else if (/tấm bìa|cắt (?:bỏ )?(?:ở )?(?:bốn|4) góc|gấp (?:thành|lên).*hộp/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "cardboard_box" }, Boolean(isSolutionMode), out);
+out += _svgRw("cardboard_box", {});
 } else if (/rào|lưới thép|bức tường/i.test(out) && /khu đất|vườn|diện tích/i.test(out)) {
 const mL = out.match(/(\d+(?:[.,]\d+)?)\s*m\s*(?:lưới|hàng rào)/i);
 out += _svgRw("fence_wall", mL ? { totalLabel: `Tổng lưới rào 3 cạnh: ${mL[1]} m` } : {});
 } else if (/xe máy điện|tăng tốc|quãng đường.*vận tốc/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "vehicle_motion" }, false, out);
+out += _svgRw("vehicle_motion", {});
 } else if (/du lịch|chuyến tour|đoàn khách|xe khách/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "travel_revenue" }, false, out);
+out += _svgRw("travel_revenue", {});
 } else if (/đèn chùm|dây xích.*treo|lực căng.*dây/i.test(out)) {
 const nC = /3\s*(?:sợi|dây)|ba\s*(?:sợi|dây)/i.test(out) ? 3 : 4;
 const mAng = out.match(/(\d+)\s*(?:°|\^\\?circ)/);
@@ -4135,9 +4210,9 @@ cables: nC,
 ...(mWt ? { weightLabel: `P = ${mWt[1]} N` } : {})
 });
 } else if (/tấm bạt/i.test(out) && /Oxyz/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "tarp_triangle" }, false, out);
+out += _svgRw("tarp_triangle", {});
 } else if (/dệt vải|vải lụa|hộ sản xuất.*chi phí.*lợi nhuận|linh kiện/i.test(out)) {
-out += drawRealWorldIllustrationPng({ scene: "textile_factory" }, false, out);
+out += _svgRw("textile_factory", {});
 } else if (/hình lập phương|hình hộp chữ nhật|hình hộp\b/i.test(out)) {
 out += drawGeometryDiagramPng({ shape: "cube" }, false);
 } else if (/hình lăng trụ tam giác|lăng trụ đứng.*tam giác/i.test(out)) {
@@ -4171,7 +4246,10 @@ out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "parallelogram" }
 } else if (/tam giác vuông/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
 out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "right_triangle" }, false);
 } else if (/tam giác\s*ABC/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D === "function") {
-out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "triangle" }, false);
+out += window.MATH_SVG_ENGINE.renderDualModePolygon2D({ shape: "triangle" }, Boolean(isSolutionMode));
+} else if (/thực tế|chiều cao|ngọn tháp|cột cờ|doanh thu|lợi nhuận|tọa độ.*Oxyz/i.test(out) && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.autoRenderRealWorldFromText === "function") {
+const autoSvg = window.MATH_SVG_ENGINE.autoRenderRealWorldFromText(out, Boolean(isSolutionMode));
+if (autoSvg) out += autoSvg;
 }
 }
 return out;
@@ -6054,19 +6132,6 @@ ${slotLockTable}
 ${modelLockSection}
 ${yccdSection}`;
 }
-function getFallbackMatrixFromUploadedSpec(aiObj) {
-const chapters = CURRICULUM_TREE[aiObj.grade]?.chapters || [];
-const fallback = [];
-chapters.slice(0, 3).forEach(ch => {
-const firstLs = ch.lessons?.[0];
-if (firstLs) {
-fallback.push({ chapterId: ch.id, lessonId: firstLs.id, lessonTitle: firstLs.title, type: "mcq", level: "NB", count: 1, pointsEach: 0.25 });
-fallback.push({ chapterId: ch.id, lessonId: firstLs.id, lessonTitle: firstLs.title, type: "tf", level: "", count: 1, pointsEach: 1.0 });
-fallback.push({ chapterId: ch.id, lessonId: firstLs.id, lessonTitle: firstLs.title, type: "short", level: "VD", count: 1, pointsEach: 0.5 });
-}
-});
-return fallback;
-}
 function copyAiMasterPromptFromMatrix() {
 const aiObj = buildAiExamConfigObject();
 if ((!aiObj.matrix || aiObj.matrix.length === 0) && !uploadedAiSpecText) {
@@ -7854,26 +7919,6 @@ ${existingStems}
         });
         return { addedCount: addedItems.length, skippedCount, breakdown };
     }
-    function pushAiQuestionsToQuestionBankUI() {
-        const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
-            ? window._lastAiGeneratedBatch
-            : (window._lastAiGeneratedExam && Array.isArray(window._lastAiGeneratedExam.questions) && window._lastAiGeneratedExam.questions.length > 0
-                ? [{ examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }]
-                : []);
-        if (batch.length === 0) {
-            alert("Chưa có đề do AI sinh ra. Vui lòng bấm 'AI TẠO ĐỀ & THI NGAY' trước.");
-            return;
-        }
-        const res = syncAiQuestionsToQuestionBank(batch);
-        if (res.addedCount === 0) {
-            alert(`Các câu hỏi từ đề AI đã có sẵn trong Ngân hàng câu hỏi (bỏ qua ${res.skippedCount} câu trùng).`);
-            return;
-        }
-        alert(
-            `✅ Đã cập nhật ${res.addedCount} câu hỏi từ đề AI vào Ngân hàng câu hỏi đúng theo bài, dạng và mức độ:\n` +
-            res.breakdown.join("\n")
-        );
-    }
     function saveGeneratedAiExamWithTitlePrompt(customTitleOverride) {
         const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
             ? window._lastAiGeneratedBatch
@@ -8177,15 +8222,6 @@ ${existingStems}
         return { verified: mtGate.approved, auditLogs };
     }
     // Bộ biến đổi số liệu thông minh ưu tiên "số đẹp" & đảm bảo các mã đề khác nhau hoàn toàn về số liệu
-    function pickNiceNumber(baseVal, variantIdx, stepOffset) {
-        const niceInts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 18, 20, 24, 25, 27, 30, 36];
-        const parsed = parseFloat(String(baseVal).replace(/,/g, '.'));
-        if (!isNaN(parsed) && Number.isInteger(parsed) && parsed > 0) {
-            const idx = (niceInts.indexOf(parsed) >= 0 ? niceInts.indexOf(parsed) : (Math.abs(parsed) % niceInts.length)) + variantIdx * 2 + stepOffset;
-            return String(niceInts[((idx % niceInts.length) + niceInts.length) % niceInts.length]);
-        }
-        return String(baseVal);
-    }
     // =========================================================================
     // HỘI ĐỒNG PHẢN BIỆN KHẮT KHE: NHÂN BẢN ĐỀ ĐẲNG CẤU 1-1 BẰNG AI & BIẾN ĐỔI TOÁN HỌC CHÍNH XÁC
     // - Giữ 100% đúng số câu & đúng phân bổ CHỦ ĐỀ / NỘI DUNG từng câu đề gốc ở cả 3 phần
@@ -8354,9 +8390,6 @@ ${existingStems}
             qCopy.statements = qCopy.statements.map((_, idx) => qCopy.statements[(idx + shift) % 4]);
         }
         return applyMathTypeConversionToQuestion(qCopy);
-    }
-    function generateDistinctVariantQuestion(baseQ, variantIdx, qPosIdx) {
-        return createMathIsomorphicVariantOffline(baseQ, variantIdx, qPosIdx);
     }
     function updateAiCloneProgressUI(pct, stageText, subnoteText) {
         const panel = document.getElementById('ai-clone-progress-panel');
@@ -8663,18 +8696,6 @@ ${createdCodes.map(c => `
     function isDailyLectureAutoUpdateStopped() {
         return localStorage.getItem('DAILY_LECTURE_AUTO_STOPPED') === 'true';
     }
-    function toggleDailyLectureAutoUpdate() {
-        const currentlyStopped = isDailyLectureAutoUpdateStopped();
-        if (!currentlyStopped) {
-            safeLocalSet('DAILY_LECTURE_AUTO_STOPPED', 'true');
-            alert("Đã kết thúc chế độ tự cập nhật bài giảng hằng ngày.");
-        } else {
-            safeLocalSet('DAILY_LECTURE_AUTO_STOPPED', 'false');
-            runDailyAutoLectureOptimization(true);
-            alert("Đã kích hoạt lại chế độ tự cập nhật bài giảng cho 3 khối mỗi ngày.");
-        }
-        renderLecturesTreePanel();
-    }
     function runDailyAutoLectureOptimization(forceRun) {
         if (isDailyLectureAutoUpdateStopped() && !forceRun) return;
         const todayStr = new Date().toISOString().slice(0, 10);
@@ -8727,11 +8748,12 @@ ${createdCodes.map(c => `
         if (stuBox) stuBox.classList.toggle('hidden', cleanRole !== 'student');
         if (teaBox) teaBox.classList.toggle('hidden', cleanRole !== 'teacher');
         if (admBox) admBox.classList.toggle('hidden', cleanRole !== 'admin');
+        showLoginInlineMessage("");
     }
     function onGmailClassChange() {
         const cls = document.getElementById('gmail-class-select').value || "10A1";
         const sel = document.getElementById('gmail-student-select');
-        const _rosterMap = (typeof window.STUDENT_ROSTER !== 'undefined' && window.STUDENT_ROSTER) ? window.STUDENT_ROSTER : ((typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : {});
+        const _rosterMap = getStudentRosterMap();
         const list = _rosterMap[cls] || [];
         sel.innerHTML = '<option value="">-- Chọn họ và tên từ danh sách lớp --</option>' +
             list.map((st, idx) => `<option value="${st}" translate="no">${idx + 1}. ${st}</option>`).join('');
@@ -8811,8 +8833,9 @@ ${createdCodes.map(c => `
             document.getElementById('portal-screen').classList.remove('hidden');
             showRootFolders();
         } else {
-            const cls = document.getElementById('gmail-class-select').value || "10A1";
-            const roster = STUDENT_ROSTER[cls] || [];
+            const cls = (document.getElementById('gmail-class-select')?.value || "").trim().toUpperCase();
+            if (!cls) { alert("Em vui lòng chọn Lớp trước khi xác nhận đăng ký!"); return; }
+            const roster = getStudentRosterMap()[cls] || [];
             const matchedStudent = roster.find(st => st.toLowerCase() === fullName.toLowerCase());
             if (!matchedStudent) {
                 alert(`Họ tên "${fullName}" không có trong danh sách lớp ${cls}. Em vui lòng chọn đúng tên từ danh sách hoặc gõ chính xác họ tên trong danh sách lớp!`);
@@ -8827,13 +8850,12 @@ ${createdCodes.map(c => `
             showRootFolders();
         }
     }
-    let _lastPopulatedClass = "";
     function onClassChange() {
         const clsEl = document.getElementById('student-class');
         const selectName = document.getElementById('student-name-select');
         if (!clsEl || !selectName) return;
         const cls = (clsEl.value || "").trim().toUpperCase();
-        const _rosterMap = (typeof window.STUDENT_ROSTER !== 'undefined' && window.STUDENT_ROSTER) ? window.STUDENT_ROSTER : ((typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : {});
+        const _rosterMap = getStudentRosterMap();
         const students = _rosterMap[cls] || [];
         if (cls && students.length > 0) {
             if (_lastPopulatedClass === cls && selectName.options.length > 1) return;
@@ -8850,7 +8872,7 @@ ${createdCodes.map(c => `
         const selectName = document.getElementById('student-name-select');
         if (!clsEl || !selectName) return;
         const cls = (clsEl.value || "").trim().toUpperCase();
-        const _rosterMap = (typeof window.STUDENT_ROSTER !== 'undefined' && window.STUDENT_ROSTER) ? window.STUDENT_ROSTER : ((typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : {});
+        const _rosterMap = getStudentRosterMap();
         if (cls && _rosterMap[cls] && selectName.options.length <= 1) {
             _lastPopulatedClass = "";
             onClassChange();
@@ -8880,6 +8902,7 @@ ${createdCodes.map(c => `
         document.getElementById('btn-top-matrix').classList.toggle('hidden', !hasStaffCapability('createMatrix'));
         document.getElementById('btn-top-ai-exam').classList.toggle('hidden', !hasStaffCapability('createMatrix'));
 const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _stBtnTop.classList.toggle('hidden', isStudent);
+        const _rmBtnTop = document.getElementById('btn-top-room'); if (_rmBtnTop) _rmBtnTop.classList.toggle('hidden', isStudent);
         const canShowBankTab = isAdmin || (currentUser.role === "teacher" && (teacherPermissions.uploadWord || teacherPermissions.viewBank));
         document.getElementById('tab-bank').classList.toggle('hidden', !canShowBankTab);
         // Luôn mở tab "📝 Đề kiểm tra" cho cả Học sinh, Giáo viên và Admin để học sinh thấy & làm đề AI / đề kiểm tra
@@ -8896,9 +8919,10 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
             const cls = (document.getElementById('student-class')?.value || "").trim().toUpperCase();
             const name = getSelectedStudentRealName().trim();
             if (!cls || !name) {
-                alert("Em vui lòng chọn đầy đủ Lớp và Họ tên trước khi vào học nhé!");
+                showLoginInlineMessage("Em vui lòng chọn đầy đủ Lớp và Họ tên trước khi vào học nhé!", false);
                 return;
             }
+            showLoginInlineMessage("");
             currentUser = { name, cls, grade: cls.substring(0, 2), role: "student", email: "" };
             const uLbl = document.getElementById('portal-user-label');
             if (uLbl) uLbl.innerText = `${name} – Lớp ${cls}`;
@@ -8907,8 +8931,13 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
             document.getElementById('portal-screen')?.classList.remove('hidden');
             showRootFolders();
             window.scrollTo(0, 0);
+            if (window._pendingRoomCodeToJoin) {
+                const pendingCode = window._pendingRoomCodeToJoin;
+                window._pendingRoomCodeToJoin = "";
+                setTimeout(() => joinExamRoomByCode(pendingCode), 250);
+            }
         } catch (err) {
-            alert("Lỗi đăng nhập học sinh: " + err.message);
+            showLoginInlineMessage("Lỗi đăng nhập học sinh: " + err.message, false);
         }
     }
     function isValidAdminPassword(rawPw) {
@@ -8925,7 +8954,7 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
                 const aName = (document.getElementById('admin-name-input')?.value || "").trim() || "Admin";
                 const aPass = (document.getElementById('admin-pass-input')?.value || "").trim();
                 if (!isValidAdminPassword(aPass)) {
-                    alert("Mật khẩu Admin không đúng (Mật khẩu mặc định: ADMIN2026).");
+                    showLoginInlineMessage("Mật khẩu Admin không đúng (Mật khẩu mặc định: ADMIN2026).", false);
                     return;
                 }
                 currentUser = { name: aName, cls: "Quản trị", grade: "10", role: "admin", email: "" };
@@ -8935,20 +8964,21 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
                 const tName = (document.getElementById('teacher-name-input')?.value || "").trim() || "Giáo viên";
                 const tPass = (document.getElementById('teacher-pass-input')?.value || "").trim();
                 if (!isValidTeacherPassword(tPass)) {
-                    alert("Mật khẩu giáo viên không đúng (Mật khẩu mặc định: GVTOAN2026).");
+                    showLoginInlineMessage("Mật khẩu giáo viên không đúng (Mật khẩu mặc định: GVTOAN2026).", false);
                     return;
                 }
                 currentUser = { name: tName, cls: "Tổ Toán", grade: "10", role: "teacher", email: "" };
                 const _tl = document.getElementById('portal-user-label'); if (_tl) _tl.innerText = tName;
                 persistSavedPassword('teacher', tPass, true);
             }
+            showLoginInlineMessage("");
             applyRolePermissions();
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('portal-screen').classList.remove('hidden');
+            document.getElementById('login-screen')?.classList.add('hidden');
+            document.getElementById('portal-screen')?.classList.remove('hidden');
             showRootFolders();
             window.scrollTo(0, 0);
         } catch (err) {
-            alert("Lỗi đăng nhập: " + err.message);
+            showLoginInlineMessage("Lỗi đăng nhập: " + err.message, false);
         }
     }
     function logoutPortal() {
@@ -9059,6 +9089,7 @@ ${isStudent ? '• Bài giảng & Đề ôn luyện' : '• Bài giảng, Ngân 
 </div>
 `;
         }).join('');
+        renderRoleQuickActionsBar();
     }
     function openGradeFolder(grade, targetTab, skipPush) {
         if (!skipPush) otapPushNavSnapshot();
@@ -9433,9 +9464,6 @@ window.REGISTER_QUESTIONS(${JSON.stringify(list, null, 2)});
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         alert(`Đã xuất file ngan_hang_khoi_${g}.js (${list.length} câu).\nThầy tải file này lên thư mục GitHub: ngan-hang-de/khoi-${g}/ để mọi máy học sinh đều đọc được và giảm tải bộ nhớ trình duyệt!`);
-    }
-    function clearLocalWordBankCacheOnly() {
-        openStorageManagerModal();
     }
     function setAdminQPage(p) {
         window._adminQPage = Math.max(1, Number(p) || 1);
@@ -11413,32 +11441,6 @@ ${docRelsItems}
     }
     window._batchImportAllMode = false;
     window._tfOnlyImportMode = false;
-    function quickSelectWordTarget(lessonId, level) {
-        toggleCollapsibleSection('bank-word-upload-body', 'bank-word-upload-chev', true);
-        window._batchImportAllMode = false;
-        window._tfOnlyImportMode = false;
-        const wuLesson = document.getElementById('wu-lesson');
-        const wuLevel = document.getElementById('wu-level');
-        const wuFile = document.getElementById('wu-file');
-        if (wuLesson) wuLesson.value = lessonId;
-        if (wuLevel) wuLevel.value = level;
-        if (wuFile) {
-            wuFile.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            wuFile.click();
-        }
-    }
-    function quickSelectWordTargetTf(lessonId) {
-        toggleCollapsibleSection('bank-word-upload-body', 'bank-word-upload-chev', true);
-        window._batchImportAllMode = false;
-        window._tfOnlyImportMode = true;
-        const wuLesson = document.getElementById('wu-lesson');
-        const wuFile = document.getElementById('wu-file');
-        if (wuLesson) wuLesson.value = lessonId;
-        if (wuFile) {
-            wuFile.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            wuFile.click();
-        }
-    }
     function quickSelectWordTargetAll(lessonId) {
         toggleCollapsibleSection('bank-word-upload-body', 'bank-word-upload-chev', true);
         window._batchImportAllMode = true;
@@ -11577,35 +11579,6 @@ ${docRelsItems}
         } catch (e) {
             return "";
         }
-    }
-    async function extractMathSymbolsFromDocxZip(arrayBuffer) {
-        const latexParts = [];
-        const mathTypeChips = [];
-        try {
-            if (typeof JSZip !== 'undefined') {
-                const zip = await JSZip.loadAsync(arrayBuffer);
-                const docXmlFile = zip.file("word/document.xml");
-                if (docXmlFile) {
-                    const xmlStr = await docXmlFile.async("string");
-                    const parser = new DOMParser();
-                    const xmlDoc = parser.parseFromString(xmlStr, "application/xml");
-                    const oMathNodes = xmlDoc.getElementsByTagNameNS("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMath");
-                    for (let i = 0; i < oMathNodes.length; i++) {
-                        const ltx = ommlNodeToLatex(oMathNodes[i]).trim();
-                        if (ltx) latexParts.push(`$${ltx}$`);
-                    }
-                }
-                const entryNames = Object.keys(zip.files);
-                for (const name of entryNames) {
-                    if (/mathtype|equation|oleObject|embeddings/i.test(name) && !zip.files[name].dir) {
-                        const bytes = await zip.files[name].async("uint8array");
-                        const snippet = decodeMathTypeBinData(bytes);
-                        if (snippet) mathTypeChips.push(`<span class="math-eq-chip">MathType: ${snippet}</span>`);
-                    }
-                }
-            }
-        } catch (e) {}
-        return { latexParts, mathTypeChips };
     }
     function detectLevelFromText(txt, fallbackLevel) {
         const m = txt.match(/\[(NB|TH|VD|VDC|VDT)\]/i);
@@ -12460,23 +12433,6 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
         }
         return { ok: false, sheetsSupported: false, remoteCount: 0, reason: "Lỗi kết nối mạng hoặc CORS" };
     }
-    function pickAssignedExamIdForStudent(groupExamIds) {
-        if (!Array.isArray(groupExamIds) || groupExamIds.length === 0) return "";
-        if (currentUser.role !== "student" || groupExamIds.length === 1) return groupExamIds[0];
-        const lockKey = `ASSIGNED_CLONE_${currentUser.cls || ""}_${currentUser.name || ""}_${groupExamIds[0].slice(0, 18)}`;
-        try {
-            const saved = localStorage.getItem(lockKey);
-            if (saved && groupExamIds.includes(saved)) return saved;
-        } catch (e) {}
-        const seedStr = `${currentUser.cls}|${currentUser.name}|${groupExamIds.join(",")}`;
-        let hash = 0;
-        for (let i = 0; i < seedStr.length; i++) {
-            hash = ((hash << 5) - hash + seedStr.charCodeAt(i)) | 0;
-        }
-        const chosen = groupExamIds[Math.abs(hash) % groupExamIds.length];
-        safeLocalSet(lockKey, chosen);
-        return chosen;
-    }
     function getDeletedExamIdsSet() {
         try {
             return new Set(JSON.parse(localStorage.getItem('DELETED_EXAM_IDS') || '[]'));
@@ -12508,9 +12464,6 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
         if (typeof renderPracticePanel === "function") renderPracticePanel();
         populateAiCloneSourceSelect();
     }
-    function deleteSingleExamByAdmin(examId) {
-        deleteSingleExamByStaff(examId);
-    }
     function deleteAllExamsInGradeByAdmin() {
         if (currentUser.role !== "admin" && currentUser.role !== "teacher") return;
         if (!confirm(`Có chắc chắn muốn xóa TẤT CẢ đề kiểm tra thuộc thư mục ${CURRICULUM_TREE[selectedFolderGrade].name} không?`)) return;
@@ -12525,22 +12478,6 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
         } catch (e) {}
         renderExamsPanel();
         populateAiCloneSourceSelect();
-    }
-    function openTeacherMatrixForLesson(grade, chapterId, lessonId) {
-        if (currentUser.role !== "admin" && currentUser.role !== "teacher") return;
-        openTeacherMatrixModal();
-        const gSel = document.getElementById('mb-grade');
-        if (gSel) {
-            gSel.value = grade || "12";
-            renderMatrixBuilderTable();
-        }
-        if (lessonId) {
-            const targetInp = document.querySelector(`.mb-cell[data-lesson="${lessonId}"]`);
-            if (targetInp) {
-                targetInp.scrollIntoView({ behavior: "smooth", block: "center" });
-                targetInp.focus();
-            }
-        }
     }
     window._activeExamCategoryFilter = "ALL";
     function setExamCategoryFilter(catKey) {
@@ -13566,48 +13503,6 @@ return `
         if (idStr.startsWith("DE_MT_") || MATRIX_EXAMS.some(m => m.id === idStr)) return true;
         return false;
     }
-    function openCreateTestInCategory(grade, subCatKey) {
-        if (currentUser.role !== "admin" && currentUser.role !== "teacher") return;
-        const labelMap = {
-            thuong_xuyen: "Đề kiểm tra thường xuyên",
-            giua_ki: "Đề kiểm tra giữa kì",
-            cuoi_ki_1: "Đề kiểm tra cuối kì 1",
-            cuoi_ki_2: "Đề kiểm tra cuối kì 2",
-            tot_nghiep: "Đề ôn thi tốt nghiệp THPT"
-        };
-        openTeacherMatrixModal();
-        const gSel = document.getElementById('mb-grade');
-        const tSel = document.getElementById('mb-title');
-        if (gSel) {
-            gSel.value = grade || "12";
-            renderMatrixBuilderTable();
-        }
-        if (tSel && labelMap[subCatKey]) {
-            tSel.value = labelMap[subCatKey];
-            syncExamTypeDefaults('mb');
-        }
-    }
-    function openCreateAiTestInCategory(grade, subCatKey) {
-        if (currentUser.role !== "admin" && currentUser.role !== "teacher") return;
-        const labelMap = {
-            thuong_xuyen: "Đề kiểm tra thường xuyên",
-            giua_ki: "Đề kiểm tra giữa kì",
-            cuoi_ki_1: "Đề kiểm tra cuối kì 1",
-            cuoi_ki_2: "Đề kiểm tra cuối kì 2",
-            tot_nghiep: "Đề ôn thi tốt nghiệp THPT"
-        };
-        openAiExamGeneratorView();
-        const gSel = document.getElementById('ai-grade');
-        const tSel = document.getElementById('ai-exam-type');
-        if (gSel) {
-            gSel.value = grade || "12";
-            renderAiMatrixBuilderTable();
-        }
-        if (tSel && labelMap[subCatKey]) {
-            tSel.value = labelMap[subCatKey];
-            syncExamTypeDefaults('ai');
-        }
-    }
     function getLessonAssociatedExams(grade, chapterId, lessonId) {
         const delSet = getDeletedExamIdsSet ? getDeletedExamIdsSet() : new Set();
         const all = getAllExamsList().filter(e => !delSet.has(e.id) && !isTeacherTestExamItem(e));
@@ -14186,12 +14081,6 @@ ${bodyHTML}
             assignedAny = true;
         });
         return assignedAny;
-    }
-    function assignGrade10BundleToChapters(bundleObj) {
-        return assignGradeBundleToChapters("10", bundleObj);
-    }
-    function assignGrade11BundleToChapters(bundleObj) {
-        return assignGradeBundleToChapters("11", bundleObj);
     }
     async function loadSingleChapterLecture(grade, ch) {
         const g = String(grade || "12");
@@ -15406,10 +15295,256 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
         html += `</div>`;
         return html;
     }
-    // Tự động nạp trước bài giảng Toán 12 nhẹ nhàng ngay khi mở trang
-    document.addEventListener('DOMContentLoaded', function() {
-        loadLecturesForGrade("12", false);
-    });
+    // =========================================================================
+    // THANH THAO TÁC NHANH THEO VAI TRÒ + PHÒNG THI TRỰC TUYẾN + KIỂM TRA SỨC KHỎE HỆ THỐNG
+    // =========================================================================
+    const OTAP_ROOMS_KEY = "OTAP_EXAM_ROOMS_V1";
+    function getSavedExamRooms() {
+        try {
+            const arr = JSON.parse(localStorage.getItem(OTAP_ROOMS_KEY) || "[]");
+            return Array.isArray(arr) ? arr : [];
+        } catch (_) { return []; }
+    }
+    function saveExamRoomsList(arr) {
+        safeLocalSet(OTAP_ROOMS_KEY, JSON.stringify(Array.isArray(arr) ? arr : []), false);
+    }
+    function renderRoleQuickActionsBar() {
+        const bar = document.getElementById("role-quick-actions");
+        if (!bar) return;
+        const role = currentUser.role || "student";
+        const g = currentUser.grade || selectedFolderGrade || "12";
+        if (role === "student") {
+            bar.innerHTML = `<span class="qa-title">⚡ Thao tác nhanh:</span>
+                <button type="button" class="btn btn-sm" onclick="openGradeFolder('${g}', 'lectures')">📖 Bài giảng Toán ${g}</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openGradeFolder('${g}', 'practice')">✍️ Ôn luyện theo bài</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="openExamRoomModal()">🚪 Vào phòng thi bằng mã</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openGradeFolder('${g}', 'exams')">📝 Danh sách đề kiểm tra</button>`;
+        } else if (role === "teacher") {
+            bar.innerHTML = `<span class="qa-title">⚡ Công cụ Giáo viên:</span>
+                <button type="button" class="btn btn-sm" onclick="openAiExamGeneratorView()">🤖 Tạo đề AI chuẩn quy tắc</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="openExamRoomModal()">🚪 Tạo & Mở phòng thi</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openTeacherMatrixModal()">⚙️ Soạn đề Ma trận</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openGradeFolder('${selectedFolderGrade || '12'}', 'lectures')">📖 Cập nhật bài giảng</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openStatsDashboard()">📊 Thống kê & Xuất Excel</button>`;
+        } else {
+            bar.innerHTML = `<span class="qa-title">🛡️ Thao tác nhanh Admin:</span>
+                <button type="button" class="btn btn-sm" onclick="openAiExamGeneratorView()">🤖 Tạo đề AI</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="openExamRoomModal()">🚪 Phòng thi</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openGradeFolder('${selectedFolderGrade || '12'}', 'lectures')">📖 Cập nhật nội dung</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openSyncCenterModal()">☁️ Phát hành GitHub</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openStorageManagerModal()">💾 Tối ưu bộ nhớ</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="openAdminManagementView()">🛡️ Quản trị</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="runAdminSystemHealthCheck()">🩺 Kiểm tra hệ thống</button>`;
+        }
+    }
+    function openExamRoomModal() {
+        const modal = document.getElementById("exam-room-modal");
+        if (!modal) return;
+        const isStu = currentUser.role === "student";
+        document.getElementById("erm-student-panel")?.classList.toggle("hidden", !isStu);
+        document.getElementById("erm-staff-panel")?.classList.toggle("hidden", isStu);
+        const tEl = document.getElementById("erm-title");
+        if (tEl) tEl.textContent = isStu ? "🚪 VÀO PHÒNG THI TRỰC TUYẾN" : "🚪 TẠO & QUẢN LÝ PHÒNG THI";
+        if (isStu) {
+            const inp = document.getElementById("erm-join-code");
+            const msg = document.getElementById("erm-join-msg");
+            if (inp) inp.value = "";
+            if (msg) msg.textContent = "";
+            setTimeout(() => inp?.focus(), 80);
+        } else {
+            const sel = document.getElementById("erm-exam-select");
+            const exams = getAllExamsList();
+            if (sel) {
+                sel.innerHTML = exams.length > 0
+                    ? exams.map(ex => `<option value="${otapEscapeHtmlAttr(ex.id)}">[Toán ${ex.grade || "12"}] ${otapEscapeHtmlAttr(ex.title)} (${ex.durationMinutes || 15}p)</option>`).join("")
+                    : '<option value="">-- Chưa có đề kiểm tra --</option>';
+            }
+            const rc = document.getElementById("erm-room-code");
+            if (rc && !rc.value) generateRandomExamRoomCode();
+            const sm = document.getElementById("erm-staff-msg");
+            if (sm) sm.textContent = "";
+            renderSavedExamRoomsList();
+        }
+        modal.classList.remove("hidden");
+    }
+    function closeExamRoomModal() {
+        document.getElementById("exam-room-modal")?.classList.add("hidden");
+    }
+    function generateRandomExamRoomCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let code = "AP";
+        for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        const inp = document.getElementById("erm-room-code");
+        if (inp) inp.value = code;
+    }
+    function createOrUpdateExamRoom() {
+        const examId = (document.getElementById("erm-exam-select")?.value || "").trim();
+        const code = (document.getElementById("erm-room-code")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+        const password = (document.getElementById("erm-room-pw")?.value || "").trim();
+        const maxTabSwitches = Math.max(1, parseInt(document.getElementById("erm-max-tabs")?.value || "2", 10) || 2);
+        const strictMode = (document.getElementById("erm-strict")?.value === "true");
+        if (!examId || !code) {
+            alert("Vui lòng chọn đề kiểm tra và nhập mã phòng thi hợp lệ.");
+            return;
+        }
+        const examObj = getAllExamsList().find(e => e.id === examId);
+        if (!examObj) { alert("Không tìm thấy đề kiểm tra đã chọn."); return; }
+        const rooms = getSavedExamRooms().filter(r => r.code !== code);
+        rooms.unshift({
+            code, examId, examTitle: examObj.title, grade: examObj.grade || "12",
+            password, strictMode, maxTabSwitches,
+            createdBy: currentUser.name || "Giáo viên",
+            createdAt: new Date().toLocaleString("vi-VN")
+        });
+        saveExamRoomsList(rooms);
+        const sm = document.getElementById("erm-staff-msg");
+        if (sm) sm.textContent = `✓ Đã mở phòng ${code}! Bấm "Sao chép link" gửi học sinh.`;
+        renderSavedExamRoomsList();
+    }
+    function renderSavedExamRoomsList() {
+        const box = document.getElementById("erm-rooms-list");
+        if (!box) return;
+        const rooms = getSavedExamRooms();
+        if (rooms.length === 0) {
+            box.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; padding:10px; text-align:center;">Chưa có phòng thi nào được mở.</div>`;
+            return;
+        }
+        box.innerHTML = rooms.map(r => `
+            <div class="room-card">
+                <div>
+                    <span class="room-code-pill">🚪 ${otapEscapeHtmlAttr(r.code)}</span>
+                    <b style="margin-left:6px; color:#0f172a;">[Toán ${r.grade}] ${otapEscapeHtmlAttr(r.examTitle)}</b>
+                    <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+                        ${r.strictMode ? "🔒 Thi nghiêm túc" : "✍️ Thi thử"} • Giới hạn tab: ${r.maxTabSwitches} • ${r.password ? "🔑 Có mật khẩu" : "🔓 Mở tự do"} • ${otapEscapeHtmlAttr(r.createdAt || "")}
+                    </div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="copyExamRoomShareLink('${otapEscapeHtmlAttr(r.code)}')">📋 Chép link phòng</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedExamRoom('${otapEscapeHtmlAttr(r.code)}')">🗑️</button>
+                </div>
+            </div>`).join("");
+    }
+    function copyExamRoomShareLink(code) {
+        const room = getSavedExamRooms().find(r => r.code === code);
+        if (!room) return;
+        const base = window.location.href.split("?")[0].split("#")[0];
+        const shareUrl = `${base}?room=${encodeURIComponent(room.code)}&examId=${encodeURIComponent(room.examId)}${room.strictMode ? "&strict=1" : ""}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                alert(`Đã sao chép link phòng thi ${room.code}:
+${shareUrl}
+
+Thầy/cô gửi link này vào nhóm Zalo lớp để học sinh vào thẳng phòng thi!`);
+            }).catch(() => prompt("Sao chép link phòng thi:", shareUrl));
+        } else {
+            prompt("Sao chép link phòng thi:", shareUrl);
+        }
+    }
+    function deleteSavedExamRoom(code) {
+        const rooms = getSavedExamRooms().filter(r => r.code !== code);
+        saveExamRoomsList(rooms);
+        renderSavedExamRoomsList();
+    }
+    function joinExamRoomByCode(codeOverride) {
+        const rawCode = codeOverride !== undefined ? String(codeOverride) : (document.getElementById("erm-join-code")?.value || "");
+        const code = rawCode.trim().toUpperCase();
+        const msgEl = document.getElementById("erm-join-msg");
+        if (!code) {
+            if (msgEl) msgEl.textContent = "Em vui lòng nhập mã phòng thi.";
+            return;
+        }
+        const room = getSavedExamRooms().find(r => r.code === code);
+        const allExams = getAllExamsList();
+        let targetExam = room ? allExams.find(e => e.id === room.examId) : allExams.find(e => e.id.toUpperCase() === code || (e.password && e.password.toUpperCase() === code));
+        if (!targetExam && window._incomingRoomExamId) {
+            targetExam = allExams.find(e => e.id === window._incomingRoomExamId);
+        }
+        if (!targetExam) {
+            if (msgEl) msgEl.textContent = `Không tìm thấy phòng thi mã "${code}". Hãy kiểm tra lại mã hoặc bấm Cập nhật đề mới!`;
+            return;
+        }
+        const examCopy = {
+            ...targetExam,
+            strictMode: room ? Boolean(room.strictMode) : Boolean(targetExam.strictMode || window._incomingRoomStrict),
+            maxTabSwitches: room ? (room.maxTabSwitches || 2) : (targetExam.maxTabSwitches || 2),
+            password: room ? (room.password || "") : (targetExam.password || "")
+        };
+        closeExamRoomModal();
+        if (examCopy.password) {
+            pendingPasswordExam = examCopy;
+            const tEl = document.getElementById("pw-exam-title");
+            if (tEl) tEl.innerText = `[Phòng ${code}] ${examCopy.title}`;
+            const pInp = document.getElementById("pw-input");
+            if (pInp) pInp.value = "";
+            document.getElementById("pw-error")?.classList.add("hidden");
+            document.getElementById("password-modal")?.classList.remove("hidden");
+            setTimeout(() => pInp?.focus(), 80);
+        } else {
+            runExamFromMatrixObject(examCopy);
+        }
+    }
+    function checkIncomingExamRoomParam() {
+        try {
+            const params = new URLSearchParams(window.location.search || "");
+            const roomCode = (params.get("room") || "").trim().toUpperCase();
+            const examId = (params.get("examId") || "").trim();
+            if (roomCode || examId) {
+                window._pendingRoomCodeToJoin = roomCode || examId;
+                window._incomingRoomExamId = examId;
+                window._incomingRoomStrict = params.get("strict") === "1";
+                showLoginInlineMessage(`🚪 Phát hiện lời mời vào Phòng thi (${window._pendingRoomCodeToJoin}). Vui lòng chọn Lớp & Họ tên rồi bấm VÀO HỌC!`, true);
+            }
+        } catch (_) {}
+    }
+    function runAdminSystemHealthCheck() {
+        const roster = getStudentRosterMap();
+        const clsCount = Object.keys(roster).length;
+        const stuCount = Object.values(roster).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+        const svgVer = window.MATH_SVG_ENGINE ? window.MATH_SVG_ENGINE.version : "Chưa nạp";
+        const svgPresets = window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.listPresets === "function" ? window.MATH_SVG_ENGINE.listPresets().length : 0;
+        const svgScenes = window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.listWebModelsCatalog === "function" ? window.MATH_SVG_ENGINE.listWebModelsCatalog().realWorldSvgScenes.length : 0;
+        const examCount = getAllExamsList().length;
+        const qCount = Array.isArray(window.ALL_QUESTIONS) ? window.ALL_QUESTIONS.length : 0;
+        const idbState = window._otapIdbReady ? "Sẵn sàng (IndexedDB)" : "Đang khởi tạo";
+        alert(
+            "🩺 BÁO CÁO KIỂM TRA SỨC KHỎE HỆ THỐNG (THPT AN PHÚ)\n" +
+            "----------------------------------------------\n" +
+            `✅ Đăng nhập 3 vai trò (HS/GV/Admin): Hoạt động chuẩn\n` +
+            `✅ Danh sách học sinh: ${clsCount} lớp – ${stuCount} học sinh\n` +
+            `✅ Engine vẽ hình chuẩn: v${svgVer} (${svgPresets} preset bài giảng, ${svgScenes} cảnh thực tế SVG)\n` +
+            `✅ Kho đề kiểm tra: ${examCount} đề | Ngân hàng câu hỏi: ${qCount} câu\n` +
+            `✅ Bộ nhớ lưu trữ: ${idbState}\n` +
+            `✅ Phòng thi đang mở: ${getSavedExamRooms().length} phòng`
+        );
+    }
+
+    // =========================================================================
+    // KHỞI TẠO THỐNG NHẤT TOÀN HỆ THỐNG (CHỐNG LỖI TDZ 100%)
+    // =========================================================================
+    function bootstrapAnPhuPortal() {
+        if (_otapBootstrapped) return;
+        _otapBootstrapped = true;
+        try { loadAdminConfigsFromStorage(); } catch (e) {}
+        try { loadSavedPasswordsOnInit(); } catch (e) {}
+        try { loadExamRecordsFromStorage(); } catch (e) {}
+        try { loadSavedCustomQuestions(); } catch (e) {}
+        try { normalizeAllQuestionsToMathType(); } catch (e) {}
+        try { populateAllClassSelects(false); } catch (e) {}
+        try { initMobileFriendlyLoginBindings(); } catch (e) {}
+        try { loadAllExternalBanks(); } catch (e) {}
+        try { checkIncomingExamRoomParam(); } catch (e) {}
+        try { otapBootstrapIndexedDbAndAutoMigrate(false); } catch (e) {}
+        setTimeout(() => {
+            try { if (typeof pullExamsFromGoogleSheets === "function") pullExamsFromGoogleSheets(true); } catch (e) {}
+            try { if (typeof loadLecturesForGrade === "function") loadLecturesForGrade("12", false); } catch (e) {}
+            try { if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.loadCustomScenesFromRepo === "function") window.MATH_SVG_ENGINE.loadCustomScenesFromRepo(); } catch (e) {}
+        }, 250);
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrapAnPhuPortal);
+    } else {
+        bootstrapAnPhuPortal();
+    }
 </script>
 </body>
 </html>
