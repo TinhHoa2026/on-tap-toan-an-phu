@@ -1,1 +1,921 @@
-{"grade":"10","chapter_id":"toan-10","title":"Hệ thống Bài giảng Toán 10 – Kết nối tri thức với cuộc sống (Đầy đủ 9 Chương & Chuyên đề)","summary":"Hệ thống đầy đủ bài giảng Toán 10 theo từng chương và từng bài (SGK Kết nối tri thức với cuộc sống).","chapters":{"T10_C1":{"title":"Chương 1. Mệnh đề và Tập hợp","summary":"Hệ thống lý thuyết trọng tâm về mệnh đề, phủ định (∀, ∃), mệnh đề kéo theo – tương đương, tập hợp, các tập con của ℝ và các phép toán giao, hợp, hiệu, phần bù.","summary_theory":[{"topic":"1. Mệnh đề, phủ định và các phép liên kết logic (Bài 1)","content":"- **Mệnh đề & Mệnh đề chứa biến:** Mệnh đề là câu khẳng định hoặc đúng hoặc sai, không thể vừa đúng vừa sai.\n- **Phủ định mệnh đề:** Đổi $(= ↔ \\ne)$, $(> ↔ \\le)$, $(< ↔ \\ge)$, (“và” ↔ “hoặc”). Phủ định của “$\\forall x \\in X, P(x)$” là “$\\exists x \\in X, \\overline{P(x)}$”; phủ định của “$\\exists x \\in X, P(x)$” là “$\\forall x \\in X, \\overline{P(x)}$”.\n- **Kéo theo & Tương đương:** $P \\Rightarrow Q$ chỉ sai khi $P$ đúng và $Q$ sai ($P$ là điều kiện đủ, $Q$ là điều kiện cần). $P \\Leftrightarrow Q$ đúng khi $(P \\Rightarrow Q)$ và $(Q \\Rightarrow P)$ cùng đúng."},{"topic":"2. Tập hợp, các tập con của ℝ và các phép toán trên tập hợp (Bài 2)","content":"- **Quan hệ tập hợp & Số tập con:** $\\mathbb{N}^{∗} \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$. Tập có $n$ phần tử có đúng $2^n$ tập con.\n- **Các tập con thường dùng của $\\mathbb{R}$:** Khoảng $(a; b), (a; +\\infty), (-\\infty; b)$; Đoạn $[a; b]$; Nửa khoảng $[a; b), (a; b], [a; +\\infty), (-\\infty; b]$.\n- **Các phép toán tập hợp:** Giao $A \\cap B$, Hợp $A \\cup B$, Hiệu $A ∖ B$, Phần bù $C_E A = E ∖ A$ (khi $A \\subset E$) và công thức đếm $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$."}],"practical_models":[{"model_name":"Mô hình 1: Giải toán thực tế giao thoa nhóm đối tượng bằng Biểu đồ Ven","formulas":["Áp dụng công thức cộng tập hợp: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.","Tính số phần tử chỉ thuộc $A$: $n(A ∖ B) = n(A) - n(A \\cap B)$."]},{"model_name":"Mô hình 2: Biểu diễn tập con trên trục số & Tìm tham số m","formulas":["Điều kiện tập con: $[a; b] \\subset [c; d] \\Leftrightarrow c \\le a < b \\le d$.","Điều kiện giao bằng rỗng: $(a; b) \\cap (c; d) = \\emptyset \\Leftrightarrow b \\le c$ hoặc $d \\le a$."]}]},"T10_C2":{"title":"Chương 2. Bất phương trình và hệ BPT bậc nhất 2 ẩn","summary":"Hệ thống lý thuyết về bất phương trình bậc nhất hai ẩn, cách biểu diễn miền nghiệm trên mặt phẳng Oxy và bài toán tìm GTLN, GTNN trên miền đa giác lồi.","summary_theory":[{"topic":"1. Bất phương trình bậc nhất hai ẩn & Biểu diễn miền nghiệm (Bài 3)","content":"- **Dạng tổng quát:** $ax + by \\le c$ (hoặc $<, \\ge, >$) với $a, b$ không đồng thời bằng $0$.\n- **Quy tắc biểu diễn miền nghiệm:** Vẽ đường thẳng bờ $d: ax + by = c$ (nét liền nếu có dấu $=$, nét đứt nếu $<, >$), lấy điểm thử $M_0(x_0; y_0) \\notin d$ (thường chọn $O(0; 0)$ khi $c \\ne 0$) để xác định nửa mặt phẳng nghiệm và gạch bỏ miền còn lại."},{"topic":"2. Hệ BPT bậc nhất hai ẩn & Bài toán tối ưu tuyến tính (Bài 4)","content":"- **Miền nghiệm của hệ:** Là giao các miền nghiệm của tất cả các bất phương trình trong hệ (phần không bị gạch bỏ trên $Oxy$).\n- **Định lí GTLN, GTNN:** Biểu thức $F(x; y) = mx + ny$ trên miền đa giác lồi $A_1A_2\\dots A_k$ luôn đạt giá trị lớn nhất và giá trị nhỏ nhất tại các đỉnh của đa giác."}],"practical_models":[{"model_name":"Mô hình 1: Bài toán tối đa hóa lợi nhuận sản xuất","formulas":["Đặt số lượng hai loại sản phẩm là $x, y$ ($x \\ge 0, y \\ge 0$), lập hệ BPT ràng buộc nguyên liệu, giờ công.","Tính giá trị hàm lợi nhuận $F(x; y) = mx + ny$ tại các đỉnh của miền đa giác lồi để chọn phương án đạt $\\max F$."]},{"model_name":"Mô hình 2: Bài toán tối thiểu hóa chi phí (pha chế, dinh dưỡng, vận tải)","formulas":["Lập hệ BPT ràng buộc định mức tối thiểu ($\\ge$) và hàm chi phí $C(x; y) = c_1x + c_2y$.","So sánh $C(x; y)$ tại các đỉnh miền nghiệm và kiểm tra điều kiện nguyên $x, y \\in \\mathbb{N}$ nếu bài toán đếm số chuyến/sản phẩm."]}]},"T10_C3":{"title":"Chương 3. Hệ thức lượng trong tam giác","summary":"Hệ thống giá trị lượng giác của góc từ 0° đến 180°, tính chất hai góc bù nhau, định lí côsin, định lí sin và 5 công thức diện tích tam giác.","summary_theory":[{"topic":"1. Giá trị lượng giác của góc từ 0° đến 180° (Bài 5)","content":"- **Trên nửa đường tròn đơn vị:** $M(x_0; y_0)$ ứng với góc $\\alpha$ có $\\sin\\alpha = y_0 \\ge 0$, $\\cos\\alpha = x_0$, $\\tan\\alpha = \\frac{y_0}{x_0}$ ($\\alpha \\ne 90^\\circ$), $\\cot\\alpha = \\frac{x_0}{y_0}$ ($0^\\circ < \\alpha < 180^\\circ$).\n- **Hai góc bù nhau:** $\\sin(180^\\circ - \\alpha) = \\sin\\alpha$; $\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$; $\\tan(180^\\circ - \\alpha) = -\\tan\\alpha$; $\\cot(180^\\circ - \\alpha) = -\\cot\\alpha$.\n- **Hệ thức cơ bản:** $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\tan\\alpha \\cdot \\cot\\alpha = 1$; $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$; $1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$."},{"topic":"2. Định lí Côsin, Định lí Sin & Công thức diện tích tam giác (Bài 6)","content":"- **Định lí Côsin:** $a^2 = b^2 + c^2 - 2bc\\cos A \\Rightarrow \\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$.\n- **Định lí Sin:** $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$.\n- **Diện tích tam giác:** $S = \\frac{1}{2}ah_a = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}$ với $p = \\frac{a+b+c}{2}$."}],"practical_models":[{"model_name":"Mô hình 1: Đo chiều cao tháp, cây, ngọn núi không đo trực tiếp được","formulas":["Dùng giác kế đo góc nâng $\\alpha, \\beta$ tại hai vị trí cách nhau đoạn $d$, áp dụng định lí sin tìm cạnh xiên rồi suy ra chiều cao $h$."]},{"model_name":"Mô hình 2: Đo khoảng cách giữa hai điểm bị ngăn cách (qua sông, hồ)","formulas":["Chọn điểm trung gian $C$, đo $CA = b, CB = a$ và góc $\\widehat{ACB}$, áp dụng định lí côsin: $AB = \\sqrt{a^2 + b^2 - 2ab\\cos C}$."]}]},"T10_C4":{"title":"Chương 4. Vectơ","summary":"Hệ thống kiến thức về vectơ, các phép toán cộng – trừ – nhân với số, hệ trục tọa độ Oxy và tích vô hướng của hai vectơ.","summary_theory":[{"topic":"1. Các khái niệm mở đầu & Tổng, hiệu, tích vectơ với một số (Bài 7, 8, 9)","content":"- **Quy tắc hình học:** Ba điểm $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$; Hiệu $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$; Hình bình hành $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.\n- **Trung điểm & Trọng tâm:** $I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$; $G$ là trọng tâm $△ABC \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$.\n- **Điều kiện thẳng hàng:** $A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB} = k\\overrightarrow{AC}$ ($k \\in \\mathbb{R}$)."},{"topic":"2. Tọa độ vectơ trong Oxy & Tích vô hướng (Bài 10, 11)","content":"- **Tọa độ điểm và vectơ:** $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$, $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$; trung điểm $I\\left(\\frac{x_A+x_B}{2}; \\frac{y_A+y_B}{2}\\right)$, trọng tâm $G\\left(\\frac{x_A+x_B+x_C}{3}; \\frac{y_A+y_B+y_C}{3}\\right)$.\n- **Tích vô hướng:** $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}|\\cdot|\\overrightarrow{v}|\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = x_1x_2 + y_1y_2$; vuông góc $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$."}],"practical_models":[{"model_name":"Mô hình 1: Tổng hợp lực đồng quy bằng Quy tắc hình bình hành","formulas":["Hợp lực $\\overrightarrow{F} = \\overrightarrow{F_1} + \\overrightarrow{F_2}$; độ lớn $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos(\\overrightarrow{F_1}, \\overrightarrow{F_2})}$."]},{"model_name":"Mô hình 2: Tính công sinh bởi lực không đổi trong Vật lí","formulas":["Công của lực $\\overrightarrow{F}$ làm vật dịch chuyển theo vectơ $\\overrightarrow{d}$: $A = \\overrightarrow{F} \\cdot \\overrightarrow{d} = |\\overrightarrow{F}|\\cdot|\\overrightarrow{d}|\\cdot\\cos\\alpha$."]}]},"T10_C5":{"title":"Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm","summary":"Hệ thống kiến thức về số gần đúng, sai số, các số đặc trưng đo xu thế trung tâm và các số đặc trưng đo độ phân tán của mẫu số liệu không ghép nhóm.","summary_theory":[{"topic":"1. Số gần đúng, sai số & Các số đặc trưng đo xu thế trung tâm (Bài 12, 13)","content":"- **Sai số:** Sai số tuyệt đối $\\Delta_a = |\\overline{a} - a| \\le d$ (viết $\\overline{a} = a \\pm d$); sai số tương đối $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$.\n- **Xu thế trung tâm:** Số trung bình $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^n x_i$; Trung vị $M_e = Q_2$; Tứ phân vị $Q_1, Q_2, Q_3$ chia mẫu đã sắp xếp thành 4 phần bằng nhau; Mốt $M_o$ là giá trị có tần số lớn nhất."},{"topic":"2. Các số đặc trưng đo độ phân tán & Giá trị ngoại lệ (Bài 14)","content":"- **Đo độ phân tán:** Khoảng biến thiên $R = x_{\\max} - x_{\\min}$; Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$; Phương sai $s^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^n x_i^2 - \\overline{x}^2$; Độ lệch chuẩn $s = \\sqrt{s^2}$.\n- **Giá trị bất thường (ngoại lệ):** $x > Q_3 + 1,5\\Delta_Q$ hoặc $x < Q_1 - 1,5\\Delta_Q$."}],"practical_models":[{"model_name":"Mô hình 1: So sánh mức độ đồng đều, ổn định giữa hai mẫu số liệu","formulas":["Hai mẫu có cùng số trung bình $\\overline{x}$: mẫu nào có độ lệch chuẩn $s$ (hoặc $\\Delta_Q$) nhỏ hơn thì dữ liệu tập trung, ổn định hơn."]},{"model_name":"Mô hình 2: Phát hiện số liệu bất thường bằng quy tắc 1,5ΔQ","formulas":["Xác định $Q_1, Q_3, \\Delta_Q = Q_3 - Q_1$; mọi giá trị nằm ngoài đoạn $[Q_1 - 1,5\\Delta_Q; Q_3 + 1,5\\Delta_Q]$ là giá trị ngoại lệ."]}]},"T10_C6":{"title":"Chương 6. Hàm số, đồ thị và ứng dụng","summary":"Hệ thống kiến thức về hàm số, hàm số bậc hai (Parabol), định lí về dấu của tam thức bậc hai và hai dạng phương trình chứa căn quy về phương trình bậc hai.","summary_theory":[{"topic":"1. Hàm số & Hàm số bậc hai y = ax² + bx + c (Bài 15, 16)","content":"- **Tập xác định & Sự biến thiên:** Điều kiện mẫu khác $0$, biểu thức trong căn bậc hai không âm. Hàm đồng biến có đồ thị đi lên, nghịch biến có đồ thị đi xuống từ trái sang phải.\n- **Đồ thị Parabol:** $y = ax^2 + bx + c$ ($a \\ne 0$) có đỉnh $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$, trục đối xứng $x = -\\frac{b}{2a}$, cắt $Oy$ tại $(0; c)$; bề lõm lên khi $a > 0$ và xuống khi $a < 0$."},{"topic":"2. Dấu tam thức bậc hai & Phương trình quy về bậc hai (Bài 17, 18)","content":"- **Dấu tam thức $f(x) = ax^2 + bx + c$:** $\\Delta < 0 \\Rightarrow f(x)$ cùng dấu $a$ với mọi $x \\in \\mathbb{R}$; $\\Delta = 0 \\Rightarrow$ cùng dấu $a$ với mọi $x \\ne -\\frac{b}{2a}$; $\\Delta > 0 \\Rightarrow$ <em>trong trái – ngoài cùng</em> dấu hệ số $a$.\n- **Phương trình chứa căn:** $\\sqrt{f(x)} = \\sqrt{g(x)}$ (bình phương hai vế và kiểm tra $f(x) \\ge 0$ hoặc $g(x) \\ge 0$); $\\sqrt{f(x)} = g(x) \\Leftrightarrow g(x) \\ge 0$ và $f(x) = [g(x)]^2$."}],"practical_models":[{"model_name":"Mô hình 1: Bài toán cổng vòm, nhịp cầu, quỹ đạo vật ném dạng Parabol","formulas":["Gắn hệ trục $Oxy$ sao cho đỉnh Parabol nằm trên trục $Oy$ (dạng $y = ax^2 + c$) hoặc đi qua gốc $O$, thay tọa độ các điểm đã biết để tìm $a, b, c$."]},{"model_name":"Mô hình 2: Tối ưu doanh thu, lợi nhuận, diện tích bằng hàm bậc hai","formulas":["Lập hàm bậc hai $f(x) = ax^2 + bx + c$: với $a < 0$, $\\max f(x) = -\\frac{\\Delta}{4a}$ đạt tại $x = -\\frac{b}{2a}$."]}]},"T10_C7":{"title":"Chương 7. Phương pháp tọa độ trong mặt phẳng","summary":"Hệ thống kiến thức về phương trình đường thẳng, vị trí tương đối – góc – khoảng cách, phương trình đường tròn và ba đường conic (Elip, Hypebol, Parabol) trong Oxy.","summary_theory":[{"topic":"1. Phương trình đường thẳng, Góc và Khoảng cách trong Oxy (Bài 19, 20)","content":"- **Phương trình đường thẳng:** Tổng quát $a(x - x_0) + b(y - y_0) = 0$ (VTPT $\\overrightarrow{n} = (a; b)$); Tham số $x = x_0 + u_1t, y = y_0 + u_2t$ (VTCP $\\overrightarrow{u} = (u_1; u_2)$); Đoạn chắn $\\frac{x}{a} + \\frac{y}{b} = 1$.\n- **Góc & Khoảng cách:** $\\cos(\\Delta_1, \\Delta_2) = \\frac{|a_1a_2 + b_1b_2|}{\\sqrt{a_1^2+b_1^2}\\cdot\\sqrt{a_2^2+b_2^2}}$; $d(M_0, \\Delta) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$."},{"topic":"2. Đường tròn & Ba đường Conic (Bài 21, 22)","content":"- **Đường tròn $(C)$:** $(x - a)^2 + (y - b)^2 = R^2$ hay $x^2 + y^2 - 2ax - 2by + c = 0$ ($R = \\sqrt{a^2 + b^2 - c}$). Tiếp tuyến tại $M_0(x_0; y_0)$: $(a - x_0)(x - x_0) + (b - y_0)(y - y_0) = 0$.\n- **Ba đường Conic chính tắc:** Elip $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($c^2 = a^2 - b^2$); Hypebol $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ ($c^2 = a^2 + b^2$); Parabol $y^2 = 2px$ ($p > 0$)."}],"practical_models":[{"model_name":"Mô hình 1: Vòm kiến trúc Elip, gương Parabol & tháp làm mát Hypebol","formulas":["Chọn hệ trục $Oxy$ trùng trục đối xứng của công trình để áp dụng trực tiếp phương trình chính tắc Elip, Hypebol, Parabol."]},{"model_name":"Mô hình 2: Vùng phủ sóng trạm phát & Đường đi thẳng cắt vùng tròn","formulas":["Trạm phát tâm $I(a; b)$, bán kính $R$: tàu/xe đi vào vùng phủ sóng khi $d(I, \\Delta) < R$, quãng đường nằm trong vùng phủ sóng là $AB = 2\\sqrt{R^2 - d^2(I, \\Delta)}$."]}]},"T10_C8":{"title":"Chương 8. Đại số tổ hợp","summary":"Hệ thống kiến thức về quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp và công thức khai triển nhị thức Newton với n = 4, 5.","summary_theory":[{"topic":"1. Quy tắc đếm & Hoán vị, Chỉnh hợp, Tổ hợp (Bài 23, 24)","content":"- **Quy tắc đếm:** Quy tắc cộng ($n_1 + n_2 + \\dots + n_k$) cho các phương án độc lập; Quy tắc nhân ($n_1 \\times n_2 \\times \\dots \\times n_k$) cho các công đoạn liên tiếp.\n- **Phân biệt $P_n, A_n^k, C_n^k$:** Hoán vị $P_n = n!$ (sắp xếp tất cả $n$ phần tử); Chỉnh hợp $A_n^k = \\frac{n!}{(n-k)!}$ (chọn $k$ phần tử CÓ thứ tự); Tổ hợp $C_n^k = \\frac{n!}{k!(n-k)!}$ (chọn $k$ phần tử KHÔNG thứ tự)."},{"topic":"2. Khai triển Nhị thức Newton (Bài 25)","content":"- **Nhị thức bậc 4 và bậc 5:** $(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$; $(a + b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$.\n- **Quy luật dấu:** Với $(a - b)^n$, dấu của các số hạng đan xen $+, -, +, -, \\dots$ theo $(-1)^k$."}],"practical_models":[{"model_name":"Mô hình 1: Bài toán lập số tự nhiên, biển số xe, mật khẩu","formulas":["Chọn chữ số có ràng buộc (chữ số đầu khác $0$, số chẵn/lẻ, chia hết cho $5$) trước, sau đó áp dụng quy tắc nhân hoặc chỉnh hợp $A_n^k$."]},{"model_name":"Mô hình 2: Bài toán chọn đội tuyển, chia nhóm, lập ban cán sự","formulas":["Chọn không phân biệt chức vụ dùng tổ hợp $C_n^k$; chọn có phân công chức vụ cụ thể dùng chỉnh hợp $A_n^k$."]}]},"T10_C9":{"title":"Chương 9. Tính xác suất theo định nghĩa cổ điển","summary":"Hệ thống kiến thức về phép thử ngẫu nhiên, không gian mẫu, biến cố, biến cố đối và phương pháp tính xác suất theo định nghĩa cổ điển.","summary_theory":[{"topic":"1. Không gian mẫu, Biến cố & Định nghĩa cổ điển (Bài 26)","content":"- **Không gian mẫu $\\Omega$:** Tập hợp tất cả các kết quả có thể xảy ra của phép thử; mỗi biến cố $A$ là một tập con của $\\Omega$; biến cố đối $\\overline{A} = \\Omega ∖ A$.\n- **Công thức cổ điển:** Khi các kết quả đồng khả năng, $P(A) = \\frac{n(A)}{n(\\Omega)}$ với $0 \\le P(A) \\le 1$, $P(\\emptyset) = 0$, $P(\\Omega) = 1$."},{"topic":"2. Thực hành tính xác suất & Phương pháp biến cố đối (Bài 27)","content":"- **Quy trình 3 bước:** Đếm $n(\\Omega)$ $\\Rightarrow$ Đếm $n(A)$ (hoặc $n(\\overline{A})$) bằng quy tắc đếm, $P_n, A_n^k, C_n^k$ $\\Rightarrow$ Tính $P(A)$.\n- **Dùng biến cố đối:** Khi đề bài có từ khóa “ít nhất một...”, “không quá...”, tính $P(A) = 1 - P(\\overline{A}) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$."}],"practical_models":[{"model_name":"Mô hình 1: Xác suất chọn ngẫu nhiên & Phương pháp biến cố đối","formulas":["Bước 1: Đếm $n(\\Omega) = C_N^k$ (chọn đồng thời) hoặc $n^k$ (gieo đồng xu/xúc xắc).","Bước 2: Nếu biến cố $A$ có nhiều trường hợp, tính $n(\\overline{A})$ rồi suy ra $P(A) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$."]}]},"T10_CD":{"title":"Chuyên đề học tập Toán 10","summary":"Hệ thống 3 chuyên đề học tập Toán 10: Hệ phương trình bậc nhất ba ẩn (Gauss), Phương pháp quy nạp & Nhị thức Newton tổng quát, Ba đường Conic theo tâm sai và đường chuẩn.","summary_theory":[{"topic":"1. Hệ phương trình bậc nhất ba ẩn (Chuyên đề 1)","content":"- Dùng phương pháp khử Gauss đưa hệ về dạng tam giác trên rồi thế ngược từ dưới lên để tìm nghiệm $(x; y; z)$ và vận dụng giải các bài toán thực tiễn liên môn."},{"topic":"2. Phương pháp Quy nạp toán học & Nhị thức Newton tổng quát (Chuyên đề 2)","content":"- Chứng minh $P(n)$ đúng $\\forall n \\ge n_0$: Bước 1 kiểm tra với $n = n_0$; Bước 2 giả sử đúng với $n = k$ ($k \\ge n_0$), chứng minh đúng với $n = k + 1$.\n- Khai triển $(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k$ với số hạng thứ $k+1$ là $T_{k+1} = C_n^k a^{n-k} b^k$."},{"topic":"3. Ba đường Conic và ứng dụng (Chuyên đề 3)","content":"- Định nghĩa thống nhất qua tiêu điểm $F$, đường chuẩn $\\Delta$ và tâm sai $e = \\frac{MF}{d(M, \\Delta)} = \\frac{c}{a}$: Elip ($0 < e < 1$), Parabol ($e = 1$), Hypebol ($e > 1$)."}],"practical_models":[{"model_name":"Mô hình 1: Vận dụng hệ 3 ẩn Gauss, Quy nạp & Tâm sai Conic","formulas":["Lập hệ 3 phương trình bậc nhất từ 3 điều kiện bảo toàn (khối lượng, dòng điện, vốn đầu tư) để giải bằng khử Gauss hoặc máy tính Casio.","Tính bán kính qua tiêu của Elip/Hypebol: $MF_1 = |a + ex|$, $MF_2 = |a - ex|$ và đường chuẩn $x = \\pm\\frac{a}{e}$."]}]}},"summary_theory":[{"topic":"Hệ thống bài giảng Toán 10 theo từng chương","content":"Mỗi chương đã được tách riêng đầy đủ lý thuyết trọng tâm, mô hình thực tế và sơ đồ tư duy chuyên biệt."}],"practical_models":[],"lesson_details":[{"lesson_id":"T10_C1_B1","lesson_title":"Bài 1. Mệnh đề","svg_preset":"T10_C1_B1","svg_title":"Bảng chân trị mệnh đề kéo theo, tương đương & Quy tắc phủ định kí hiệu ∀, ∃","theory":["**Mệnh đề & Mệnh đề chứa biến:** Mệnh đề là một câu khẳng định có tính đúng hoặc sai xác định, không thể vừa đúng vừa sai (câu hỏi, câu cảm thán không phải mệnh đề). Mệnh đề chứa biến là câu khẳng định chứa biến mà với mỗi giá trị cụ thể của biến ta được một mệnh đề.","**Mệnh đề phủ định ($\\overline{P}$):** Phủ định của $P$ đúng khi $P$ sai và sai khi $P$ đúng. Khi phủ định cần đổi: $(= ↔ \\ne)$, $(> ↔ \\le)$, $(< ↔ \\ge)$, (“và” ↔ “hoặc”), (“hữu hạn” ↔ “vô hạn”).","**Mệnh đề kéo theo ($P \\Rightarrow Q$):** Chỉ sai khi $P$ đúng và $Q$ sai, đúng trong mọi trường hợp còn lại. Khi $P \\Rightarrow Q$ đúng, $P$ là <em>điều kiện đủ</em> để có $Q$, còn $Q$ là <em>điều kiện cần</em> để có $P$.","**Mệnh đề đảo & Mệnh đề tương đương ($P \\Leftrightarrow Q$):** $Q \\Rightarrow P$ là mệnh đề đảo của $P \\Rightarrow Q$. Nếu cả hai cùng đúng thì $P \\Leftrightarrow Q$ đúng ($P$ là <em>điều kiện cần và đủ</em> để có $Q$, hay $P$ <em>khi và chỉ khi</em> $Q$).","**Kí hiệu với mọi ($\\forall$) và tồn tại ($\\exists$):** Mệnh đề “$\\forall x \\in X, P(x)$” đúng nếu mọi $x_0 \\in X$ đều làm $P(x_0)$ đúng; “$\\exists x \\in X, P(x)$” đúng nếu có ít nhất một $x_0 \\in X$ làm $P(x_0)$ đúng."],"formulas":["Phủ định kí hiệu với mọi: $\\overline{\\forall x \\in X, P(x)} \\equiv \\exists x \\in X, \\overline{P(x)}$.","Phủ định kí hiệu tồn tại: $\\overline{\\exists x \\in X, P(x)} \\equiv \\forall x \\in X, \\overline{P(x)}$.","Mệnh đề tương đương: $P \\Leftrightarrow Q$ đúng $\\Leftrightarrow (P \\Rightarrow Q)$ đúng và $(Q \\Rightarrow P)$ đúng."]},{"lesson_id":"T10_C1_B2","lesson_title":"Bài 2. Tập hợp và các phép toán trên tập hợp","svg_preset":"T10_C1_B2","svg_title":"Biểu đồ Ven (Giao, Hợp, Hiệu) & Biểu diễn các tập con thường dùng của ℝ","theory":["**Mô tả tập hợp & Tập rỗng:** Mô tả bằng cách liệt kê phần tử hoặc chỉ ra tính chất đặc trưng; số phần tử của tập hữu hạn $X$ kí hiệu là $n(X)$. Tập không chứa phần tử nào là tập rỗng $\\emptyset$, $n(\\emptyset) = 0$.","**Tập con & Hai tập hợp bằng nhau:** $A \\subset B \\Leftrightarrow (\\forall x, x \\in A \\Rightarrow x \\in B)$. Tính chất: $\\emptyset \\subset A$, $A \\subset A$; tập có $n$ phần tử có đúng $2^n$ tập con. Hai tập bằng nhau $A = B \\Leftrightarrow (A \\subset B \\text{ và } B \\subset A)$.","**Mối quan hệ giữa các tập hợp số:** $\\mathbb{N}^{∗} \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$.","**Các tập con thường dùng của $\\mathbb{R}$ (viết theo tính chất đặc trưng):**\n- **Khoảng:** $(a; b) = \\{x \\in \\mathbb{R} \\mid a < x < b\\}$; $(a; +\\infty) = \\{x \\in \\mathbb{R} \\mid x > a\\}$; $(-\\infty; b) = \\{x \\in \\mathbb{R} \\mid x < b\\}$.\n- **Đoạn:** $[a; b] = \\{x \\in \\mathbb{R} \\mid a \\le x \\le b\\}$.\n- **Nửa khoảng:** $[a; b) = \\{x \\in \\mathbb{R} \\mid a \\le x < b\\}$; $(a; b] = \\{x \\in \\mathbb{R} \\mid a < x \\le b\\}$; $[a; +\\infty) = \\{x \\in \\mathbb{R} \\mid x \\ge a\\}$; $(-\\infty; b] = \\{x \\in \\mathbb{R} \\mid x \\le b\\}$.","**Giao, Hợp, Hiệu và Phần bù:** Giao $A \\cap B = \\{x \\mid x \\in A \\text{ và } x \\in B\\}$; Hợp $A \\cup B = \\{x \\mid x \\in A \\text{ hoặc } x \\in B\\}$; Hiệu $A ∖ B = \\{x \\mid x \\in A \\text{ và } x \\notin B\\}$. Khi $B \\subset A$, phần bù $C_A B = A ∖ B$."],"formulas":["Công thức đếm số phần tử: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.","Số tập con của tập có $n$ phần tử là $2^n$; số tập con có $k$ phần tử là $C_n^k$."]},{"lesson_id":"T10_C1_BT","lesson_title":"Bài tập cuối chương I","svg_preset":"T10_C1_BT","svg_title":"Biểu diễn khoảng, đoạn trên trục số & Quy tắc gạch bỏ tìm giao, hợp, hiệu","theory":["**Phương pháp biểu diễn trên trục số:** Bước 1: Biểu diễn tập thứ nhất trên trục số, gạch bỏ phần không thuộc tập đó (dùng ngoặc tròn ( ) cho đầu mút không lấy, ngoặc vuông [ ] cho đầu mút có lấy); Bước 2: Biểu diễn tập thứ hai tương tự; Bước 3: Đọc phần không bị gạch.","**Giải toán thực tế bằng sơ đồ Ven:** Gọi ẩn là số phần tử ở vùng giao nhau $n(A \\cap B)$, thiết lập phương trình dựa trên tổng số phần tử của từng tập và toàn thể."],"formulas":["Phần bù trong $\\mathbb{R}$: $C_{\\mathbb{R}} A = \\mathbb{R} ∖ A$; $A \\cap C_{\\mathbb{R}} A = \\emptyset$; $A \\cup C_{\\mathbb{R}} A = \\mathbb{R}$.","Điều kiện tập con trên trục số: $[a; b] \\subset [c; d] \\Leftrightarrow c \\le a < b \\le d$."]},{"lesson_id":"T10_C2_B3","lesson_title":"Bài 3. Bất phương trình bậc nhất hai ẩn","svg_preset":"T10_C2_B3","svg_title":"Biểu diễn miền nghiệm của BPT bậc nhất hai ẩn trên mặt phẳng tọa độ Oxy","theory":["**Khái niệm:** Bất phương trình bậc nhất hai ẩn $x, y$ có dạng $ax + by \\le c$ (hoặc $<, \\ge, >$) trong đó $a, b, c$ là các số thực đã cho và $a, b$ không đồng thời bằng $0$. Cặp số $(x_0; y_0)$ là một nghiệm nếu $ax_0 + by_0 \\le c$ là mệnh đề đúng.","**Quy tắc 3 bước biểu diễn miền nghiệm của $ax + by \\le c$ trên $Oxy$:** Bước 1: Vẽ đường thẳng bờ $d: ax + by = c$ (vẽ nét liền nếu BPT có dấu $=$, vẽ nét đứt nếu dấu $<$ hoặc $>$); Bước 2: Lấy điểm thử $M_0(x_0; y_0) \\notin d$ (thường chọn gốc tọa độ $O(0; 0)$ khi $c \\ne 0$); Bước 3: Tính $ax_0 + by_0$: nếu thỏa mãn BPT thì nửa mặt phẳng bờ $d$ chứa $M_0$ là miền nghiệm, ngược lại là nửa mặt phẳng không chứa $M_0$."],"formulas":["BPT bậc nhất hai ẩn luôn có vô số nghiệm; miền nghiệm là một nửa mặt phẳng bờ $d: ax + by = c$."]},{"lesson_id":"T10_C2_B4","lesson_title":"Bài 4. Hệ bất phương trình bậc nhất hai ẩn","svg_preset":"T10_C2_B4","svg_title":"Miền nghiệm đa giác lồi của Hệ BPT & Định lí GTLN, GTNN tại các đỉnh","theory":["**Hệ BPT bậc nhất hai ẩn:** Là hệ gồm hai hay nhiều bất phương trình bậc nhất hai ẩn; nghiệm của hệ là cặp số $(x_0; y_0)$ đồng thời là nghiệm của tất cả các BPT trong hệ.","**Cách xác định miền nghiệm:** Trên cùng mặt phẳng $Oxy$, biểu diễn miền nghiệm của từng BPT trong hệ và gạch bỏ phần không thuộc miền nghiệm. Phần không bị gạch (thường là miền đa giác lồi) là miền nghiệm của hệ.","**Tìm GTLN, GTNN của biểu thức tuyến tính:** Giá trị lớn nhất và giá trị nhỏ nhất của biểu thức $F(x; y) = mx + ny$ trên miền nghiệm đa giác lồi $A_1A_2\\dots A_k$ luôn đạt được tại một trong các đỉnh của đa giác đó."],"formulas":["Tính $F(A_1), F(A_2), \\dots, F(A_k)$ tại các đỉnh của miền đa giác rồi so sánh để kết luận $\\max F$ và $\\min F$."]},{"lesson_id":"T10_C2_BT","lesson_title":"Bài tập cuối chương II","svg_preset":"T10_C2_BT","svg_title":"Quy trình 4 bước mô hình hóa & giải bài toán tối ưu thực tế bằng Hệ BPT hai ẩn","theory":["**Mô hình hóa bài toán tối ưu thực tiễn (sản xuất, pha chế, vận tải, dinh dưỡng):** Bước 1: Đặt hai ẩn $x, y$ kèm điều kiện không âm ($x \\ge 0, y \\ge 0$); Bước 2: Thiết lập hệ BPT ràng buộc về nguyên liệu, giờ công, chi phí và lập hàm mục tiêu $F(x; y) = mx + ny$; Bước 3: Vẽ miền nghiệm đa giác lồi và tìm tọa độ các đỉnh; Bước 4: Tính giá trị $F(x; y)$ tại các đỉnh để chọn phương án tối ưu."],"formulas":["Lưu ý: Nếu $x, y$ biểu thị số sản phẩm, số chuyến xe hoặc số người thì nghiệm tối ưu phải thỏa mãn $x, y \\in \\mathbb{N}$."]},{"lesson_id":"T10_C3_B5","lesson_title":"Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°","svg_preset":"T10_C3_B5","svg_title":"Nửa đường tròn đơn vị (0° ≤ α ≤ 180°) & Tính chất hai góc bù nhau","theory":["**Định nghĩa trên nửa đường tròn đơn vị:** Với mỗi góc $\\alpha$ ($0^\\circ \\le \\alpha \\le 180^\\circ$), gọi $M(x_0; y_0)$ trên nửa đường tròn đơn vị sao cho $\\widehat{xOM} = \\alpha$. Khi đó: $\\sin\\alpha = y_0 \\ge 0$, $\\cos\\alpha = x_0$, $\\tan\\alpha = \\frac{y_0}{x_0}$ ($\\alpha \\ne 90^\\circ$), $\\cot\\alpha = \\frac{x_0}{y_0}$ ($0^\\circ < \\alpha < 180^\\circ$).","**Dấu giá trị lượng giác:** Với $0^\\circ < \\alpha < 90^\\circ$ (góc nhọn): $\\sin\\alpha, \\cos\\alpha, \\tan\\alpha, \\cot\\alpha$ đều dương. Với $90^\\circ < \\alpha < 180^\\circ$ (góc tù): $\\sin\\alpha > 0$, còn $\\cos\\alpha < 0, \\tan\\alpha < 0, \\cot\\alpha < 0$.","**Tính chất hai góc bù nhau ($\\alpha$ và $180^\\circ - \\alpha$):** $\\sin(180^\\circ - \\alpha) = \\sin\\alpha$; $\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$; $\\tan(180^\\circ - \\alpha) = -\\tan\\alpha$; $\\cot(180^\\circ - \\alpha) = -\\cot\\alpha$."],"formulas":["Hệ thức lượng giác cơ bản: $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\quad \\tan\\alpha \\cdot \\cot\\alpha = 1$ ($0^\\circ < \\alpha < 180^\\circ, \\alpha \\ne 90^\\circ$).","Công thức biến đổi: $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$ ($\\alpha \\ne 90^\\circ$); $\\quad 1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$ ($0^\\circ < \\alpha < 180^\\circ$)."]},{"lesson_id":"T10_C3_B6","lesson_title":"Bài 6. Hệ thức lượng trong tam giác","svg_preset":"T10_C3_B6","svg_title":"Tam giác ABC nội tiếp đường tròn (O; R): Định lí Côsin, Định lí Sin & Diện tích","theory":["**Định lí côsin:** Trong $△ABC$ có $BC = a, CA = b, AB = c$, bình phương một cạnh bằng tổng bình phương hai cạnh kia trừ đi hai lần tích của chúng với côsin góc xen giữa. Hệ quả dùng để tính góc khi biết 3 cạnh và nhận dạng tam giác nhọn/vuông/tù.","**Định lí sin:** Trong $△ABC$ với bán kính đường tròn ngoại tiếp $R$, tỉ số giữa độ dài mỗi cạnh và sin của góc đối diện bằng $2R$.","**Giải tam giác & Ứng dụng thực tế:** Tìm các cạnh và góc còn lại của tam giác khi biết 3 yếu tố (c-g-c, g-c-g, c-c-c), ứng dụng đo chiều cao tháp, khoảng cách hai điểm không tới được."],"formulas":["Định lí côsin & Hệ quả: $a^2 = b^2 + c^2 - 2bc\\cos A \\Rightarrow \\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$ (tương tự cho $b^2, c^2$).","Định lí sin: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$.","5 công thức diện tích tam giác: $S = \\frac{1}{2}ah_a = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}$ với $p = \\frac{a+b+c}{2}$."]},{"lesson_id":"T10_C4_B7","lesson_title":"Bài 7. Các khái niệm mở đầu","svg_preset":"T10_C4_B7","svg_title":"Khái niệm Vectơ, Giá, Độ dài, Hai vectơ cùng phương – cùng hướng – bằng nhau","theory":["**Vectơ & Độ dài vectơ:** Vectơ là một đoạn thẳng có hướng (đã chỉ rõ điểm đầu và điểm cuối), kí hiệu $\\overrightarrow{AB}$ (hoặc $\\overrightarrow{a}, \\overrightarrow{u}$). Độ dài vectơ $\\overrightarrow{AB}$ là độ dài đoạn thẳng $AB$, kí hiệu $|\\overrightarrow{AB}| = AB$.","**Giá, Phương và Hướng:** Đường thẳng đi qua điểm đầu và điểm cuối của vectơ gọi là <em>giá</em> của vectơ đó. Hai vectơ <em>cùng phương</em> nếu giá của chúng song song hoặc trùng nhau; hai vectơ cùng phương chỉ có thể <em>cùng hướng</em> hoặc <em>ngược hướng</em>.","**Hai vectơ bằng nhau & Vectơ-không:** Hai vectơ $\\overrightarrow{a} = \\overrightarrow{b}$ khi và chỉ khi chúng cùng hướng và cùng độ dài. Vectơ-không $\\overrightarrow{0} = \\overrightarrow{AA}$ có độ dài $0$, cùng phương và cùng hướng với mọi vectơ."],"formulas":["$\\overrightarrow{a} = \\overrightarrow{b} \\Leftrightarrow \\begin{cases} \\overrightarrow{a}, \\overrightarrow{b} \\text{ cùng hướng} \\\\ |\\overrightarrow{a}| = |\\overrightarrow{b}| \\end{cases}$","Từ $n$ điểm phân biệt tạo được $A_n^2 = n(n-1)$ vectơ khác $\\overrightarrow{0}$."]},{"lesson_id":"T10_C4_B8","lesson_title":"Bài 8. Tổng và hiệu của hai vectơ","svg_preset":"T10_C4_B8","svg_title":"Quy tắc ba điểm, Quy tắc hình bình hành & Quy tắc hiệu chung gốc","theory":["**Tổng hai vectơ:** Từ điểm $A$ bất kì vẽ $\\overrightarrow{AB} = \\overrightarrow{a}$ và $\\overrightarrow{BC} = \\overrightarrow{b}$ thì $\\overrightarrow{AC} = \\overrightarrow{a} + \\overrightarrow{b}$. Phép cộng vectơ có tính chất giao hoán, kết hợp và cộng với $\\overrightarrow{0}$.","**Vectơ đối & Hiệu hai vectơ:** Vectơ đối của $\\overrightarrow{a}$ kí hiệu $-\\overrightarrow{a}$ (cùng độ dài, ngược hướng với $\\overrightarrow{a}$); vectơ đối của $\\overrightarrow{AB}$ là $\\overrightarrow{BA}$. Hiệu $\\overrightarrow{a} - \\overrightarrow{b} = \\overrightarrow{a} + (-\\overrightarrow{b})$."],"formulas":["Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ (nối đuôi); $\\quad$ Quy tắc hiệu: $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$ (chung gốc).","Quy tắc hình bình hành: Cho hình bình hành $ABCD$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.","Đặc trưng trung điểm & trọng tâm: $I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\overrightarrow{0}$; $G$ là trọng tâm $△ABC \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\overrightarrow{0}$."]},{"lesson_id":"T10_C4_B9","lesson_title":"Bài 9. Tích của một vectơ với một số","svg_preset":"T10_C4_B9","svg_title":"Tích $k\\overrightarrow{a}$ ($k > 0, k < 0$) & Hệ thức trung điểm $I$, trọng tâm $G$","theory":["**Định nghĩa tích $k\\overrightarrow{a}$:** Cho số thực $k \\ne 0$ và vectơ $\\overrightarrow{a} \\ne \\overrightarrow{0}$. Tích $k\\overrightarrow{a}$ là vectơ có độ dài $|k|\\cdot|\\overrightarrow{a}|$, cùng hướng với $\\overrightarrow{a}$ nếu $k > 0$ và ngược hướng với $\\overrightarrow{a}$ nếu $k < 0$. Quy ước $0\\overrightarrow{a} = \\overrightarrow{0}$, $k\\overrightarrow{0} = \\overrightarrow{0}$.","**Tính chất & Điều kiện cùng phương:** $k(\\overrightarrow{a} \\pm \\overrightarrow{b}) = k\\overrightarrow{a} \\pm k\\overrightarrow{b}$; $(h + k)\\overrightarrow{a} = h\\overrightarrow{a} + k\\overrightarrow{a}$; $h(k\\overrightarrow{a}) = (hk)\\overrightarrow{a}$. Hai vectơ $\\overrightarrow{a}, \\overrightarrow{b}$ ($\\overrightarrow{b} \\ne \\overrightarrow{0}$) cùng phương $\\Leftrightarrow \\exists k \\in \\mathbb{R}: \\overrightarrow{a} = k\\overrightarrow{b}$."],"formulas":["Điều kiện ba điểm thẳng hàng: $A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB} = k\\overrightarrow{AC}$ ($k \\in \\mathbb{R}$).","Trung điểm $I$ của $AB$: $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ ($\\forall M$).","Trọng tâm $G$ của $△ABC$: $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$ ($\\forall M$)."]},{"lesson_id":"T10_C4_B10","lesson_title":"Bài 10. Vectơ trong mặt phẳng tọa độ","svg_preset":"T10_C4_B10","svg_title":"Hệ trục tọa độ $Oxy$, vectơ đơn vị $\\overrightarrow{i}, \\overrightarrow{j}$ & Tọa độ điểm $M(x_0; y_0)$","theory":["**Hệ trục tọa độ $Oxy$:** Gồm hai trục $Ox \\perp Oy$ tại gốc $O$ với hai vectơ đơn vị $\\overrightarrow{i} = (1; 0)$ trên $Ox$ và $\\overrightarrow{j} = (0; 1)$ trên $Oy$.","**Tọa độ vectơ & Tọa độ điểm:** $\\overrightarrow{u} = x\\overrightarrow{i} + y\\overrightarrow{j} \\Leftrightarrow \\overrightarrow{u} = (x; y)$. Điểm $M(x; y) \\Leftrightarrow \\overrightarrow{OM} = (x; y)$."],"formulas":["Phép toán tọa độ: $\\overrightarrow{u} \\pm \\overrightarrow{v} = (x_1 \\pm x_2; y_1 \\pm y_2)$; $\\quad k\\overrightarrow{u} = (kx_1; ky_1)$.","Vectơ qua 2 điểm & Độ dài đoạn thẳng: $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$; $\\quad AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.","Trung điểm $I$ của $AB$: $I\\left(\\frac{x_A+x_B}{2}; \\frac{y_A+y_B}{2}\\right)$; $\\quad$ Trọng tâm $G$ của $△ABC$: $G\\left(\\frac{x_A+x_B+x_C}{3}; \\frac{y_A+y_B+y_C}{3}\\right)$."]},{"lesson_id":"T10_C4_B11","lesson_title":"Bài 11. Tích vô hướng của hai vectơ","svg_preset":"T10_C4_B11","svg_title":"Góc giữa hai vectơ và Tích vô hướng của hai vectơ","theory":["**Góc giữa hai vectơ:** Từ điểm $A$ bất kì vẽ $\\overrightarrow{AB} = \\overrightarrow{u}$ và $\\overrightarrow{AC} = \\overrightarrow{v}$ ($\\overrightarrow{u}, \\overrightarrow{v} \\ne \\overrightarrow{0}$), khi đó $(\\overrightarrow{u}, \\overrightarrow{v}) = \\widehat{BAC}$ với $0^\\circ \\le (\\overrightarrow{u}, \\overrightarrow{v}) \\le 180^\\circ$.","**Định nghĩa tích vô hướng:** $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$ (nếu một trong hai vectơ bằng $\\overrightarrow{0}$ thì $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$). Bình phương vô hướng: $\\overrightarrow{u}^2 = |\\overrightarrow{u}|^2$."],"formulas":["Biểu thức tọa độ tích vô hướng: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$.","Độ dài vectơ & Côsin góc giữa hai vectơ: $|\\overrightarrow{u}| = \\sqrt{x_1^2 + y_1^2}$; $\\quad \\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{x_1x_2 + y_1y_2}{\\sqrt{x_1^2+y_1^2}\\cdot\\sqrt{x_2^2+y_2^2}}$.","Điều kiện vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0 \\Leftrightarrow x_1x_2 + y_1y_2 = 0$."]},{"lesson_id":"T10_C4_BT","lesson_title":"Bài tập cuối chương IV","svg_preset":"T10_C4_BT","svg_title":"Tổng hợp Chương IV: Điều kiện thẳng hàng và vuông góc trong mặt phẳng Oxy","theory":["**Tổng hợp phương pháp giải toán Chương IV:** Phân tích một vectơ theo hai vectơ không cùng phương dựa trên quy tắc ba điểm, trung điểm, trọng tâm; sử dụng phương pháp tọa độ hóa trong $Oxy$ để giải nhanh các bài toán cực trị độ dài, chứng minh thẳng hàng, vuông góc và tính công cơ học."],"formulas":["Cùng phương trong $Oxy$: $\\overrightarrow{u} = (x_1; y_1)$ và $\\overrightarrow{v} = (x_2; y_2)$ cùng phương $\\Leftrightarrow x_1y_2 - x_2y_1 = 0$.","Vuông góc trong $Oxy$: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$."]},{"lesson_id":"T10_C5_B12","lesson_title":"Bài 12. Số gần đúng và sai số","svg_preset":"T10_C5_B12","svg_title":"Biểu diễn Số gần đúng a, Số đúng và Độ chính xác d trên trục số","theory":["**Số gần đúng & Sai số tuyệt đối:** Nếu $a$ là số gần đúng của số đúng $\\overline{a}$ thì $\\Delta_a = |\\overline{a} - a|$ là sai số tuyệt đối. Nếu $\\Delta_a \\le d$ thì $d$ là <em>độ chính xác</em> của số gần đúng, viết $\\overline{a} = a \\pm d$ (tức $\\overline{a} \\in [a - d; a + d]$).","**Sai số tương đối:** $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$; sai số tương đối càng nhỏ thì chất lượng phép đo đạc/tính toán càng cao.","**Quy tắc quy tròn số gần đúng:** Nếu độ chính xác $d$ ở hàng nào thì quy tròn số $a$ đến hàng cao hơn một bậc (ví dụ $d = 0,03$ ở hàng phần trăm thì quy tròn $a$ đến hàng phần chục)."],"formulas":["Sai số tuyệt đối: $\\Delta_a = |\\overline{a} - a| \\le d$; $\\quad$ Sai số tương đối: $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$."]},{"lesson_id":"T10_C5_B13","lesson_title":"Bài 13. Các số đặc trưng đo xu thế trung tâm","svg_preset":"T10_C5_B13","svg_title":"Tứ phân vị Q₁, Q₂ (Trung vị Me), Q₃ chia mẫu số liệu thành 4 phần bằng nhau","theory":["**Số trung bình cộng ($\\overline{x}$):** $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$, đại diện cho mức độ trung bình của mẫu nhưng nhạy cảm với các giá trị bất thường quá lớn hoặc quá nhỏ.","**Trung vị ($M_e$):** Sắp xếp mẫu số liệu theo thứ tự không giảm $x_1 \\le x_2 \\le \\dots \\le x_n$. Nếu $n = 2k + 1$ (lẻ) thì $M_e = x_{k+1}$; nếu $n = 2k$ (chẵn) thì $M_e = \\frac{x_k + x_{k+1}}{2}$.","**Tứ phân vị ($Q_1, Q_2, Q_3$):** Chia mẫu số liệu đã sắp xếp thành 4 phần đều nhau: $Q_2 = M_e$, $Q_1$ là trung vị của nửa số liệu bên trái $Q_2$ (không kể $Q_2$ nếu $n$ lẻ), $Q_3$ là trung vị của nửa số liệu bên phải $Q_2$.","**Mốt ($M_o$):** Là giá trị có tần số xuất hiện lớn nhất trong mẫu số liệu (một mẫu có thể có nhiều mốt)."],"formulas":["Số trung bình: $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^n x_i = \\frac{n_1x_1 + n_2x_2 + \\dots + n_kx_k}{n}$.","Trung vị: $Q_2 = M_e$; $\\quad$ Mốt $M_o$: giá trị có tần số lớn nhất."]},{"lesson_id":"T10_C5_B14","lesson_title":"Bài 14. Các số đặc trưng đo độ phân tán","svg_preset":"T10_C5_B14","svg_title":"Khoảng biến thiên R, Khoảng tứ phân vị ΔQ và Quy tắc phát hiện giá trị ngoại lệ","theory":["**Khoảng biến thiên ($R$):** $R = x_{\\max} - x_{\\min}$, đo độ trải rộng của toàn bộ mẫu số liệu nhưng dễ bị ảnh hưởng bởi giá trị ngoại lệ.","**Khoảng tứ phân vị ($\\Delta_Q$):** $\\Delta_Q = Q_3 - Q_1$, đo độ phân tán của $50\\%$ số liệu nằm ở chính giữa mẫu, không bị ảnh hưởng bởi giá trị ngoại lệ.","**Phương sai ($s^2$) & Độ lệch chuẩn ($s$):** Đo mức độ phân tán của các số liệu quanh số trung bình $\\overline{x}$. Độ lệch chuẩn $s$ có cùng đơn vị đo với mẫu số liệu; $s$ càng nhỏ thì dữ liệu càng đồng đều, ổn định."],"formulas":["Khoảng biến thiên & Khoảng tứ phân vị: $R = x_{\\max} - x_{\\min}$; $\\quad \\Delta_Q = Q_3 - Q_1$.","Phương sai & Độ lệch chuẩn: $s^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^n x_i^2 - \\overline{x}^2$; $\\quad s = \\sqrt{s^2}$.","Quy tắc giá trị bất thường (ngoại lệ): $x > Q_3 + 1,5\\Delta_Q$ hoặc $x < Q_1 - 1,5\\Delta_Q$."]},{"lesson_id":"T10_C5_BT","lesson_title":"Bài tập cuối chương V","svg_preset":"T10_C5_BT","svg_title":"Hướng dẫn bấm máy tính Casio tính nhanh số trung bình, phương sai, độ lệch chuẩn","theory":["**Tổng hợp Chương V:** Thành thạo cả tính toán thủ công và sử dụng máy tính cầm tay (Casio fx-580VN X / 880BTG) để tìm các số đặc trưng đo xu thế trung tâm và độ phân tán, từ đó so sánh mức độ đồng đều giữa hai nhóm đối tượng trong thực tiễn."],"formulas":["Tính chất khi biến đổi dữ liệu $y_i = k x_i + c$: $\\overline{y} = k\\overline{x} + c$; $s_y = |k|\\cdot s_x$; $s_y^2 = k^2 \\cdot s_x^2$ (cộng hằng số $c$ không làm thay đổi $R, \\Delta_Q, s^2, s$)."]},{"lesson_id":"T10_C6_B15","lesson_title":"Bài 15. Hàm số","svg_preset":"T10_C6_B15","svg_title":"Đồ thị hàm số đồng biến (đi lên) và nghịch biến (đi xuống) trên khoảng (a; b)","theory":["**Hàm số, Tập xác định & Tập giá trị:** Cho tập khác rỗng $D \\subset \\mathbb{R}$. Hàm số $f$ xác định trên $D$ là quy tắc đặt tương ứng mỗi $x \\in D$ với duy nhất một $y \\in \\mathbb{R}$. $D$ gọi là <em>tập xác định</em>, $T = \\{f(x) \\mid x \\in D\\}$ gọi là <em>tập giá trị</em>.","**Đồ thị hàm số:** Là tập hợp tất cả các điểm $M(x; f(x))$ trên mặt phẳng tọa độ $Oxy$ với mọi $x \\in D$. Điểm $M(x_0; y_0)$ thuộc đồ thị $\\Leftrightarrow x_0 \\in D$ và $y_0 = f(x_0)$.","**Sự biến thiên của hàm số:** Hàm số đồng biến trên $(a; b)$ nếu $\\forall x_1, x_2 \\in (a; b), x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$ (đồ thị đi lên từ trái sang phải); nghịch biến trên $(a; b)$ nếu $\\forall x_1, x_2 \\in (a; b), x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$ (đồ thị đi xuống từ trái sang phải)."],"formulas":["3 điều kiện xác định cơ bản: $\\frac{P(x)}{Q(x)}$ có nghĩa $\\Leftrightarrow Q(x) \\ne 0$; $\\sqrt{P(x)}$ có nghĩa $\\Leftrightarrow P(x) \\ge 0$; $\\frac{P(x)}{\\sqrt{Q(x)}}$ có nghĩa $\\Leftrightarrow Q(x) > 0$."]},{"lesson_id":"T10_C6_B16","lesson_title":"Bài 16. Hàm số bậc hai","svg_preset":"T10_C6_B16","svg_title":"Đồ thị hàm số bậc hai y = ax² + bx + c (Parabol) với a > 0 và a < 0","theory":["**Định nghĩa:** Hàm số bậc hai có dạng $y = ax^2 + bx + c$ ($a \\ne 0$), tập xác định $D = \\mathbb{R}$.","**Đồ thị Parabol $(P)$:** Có đỉnh $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$, nhận đường thẳng $x = -\\frac{b}{2a}$ làm trục đối xứng, cắt trục tung $Oy$ tại điểm $(0; c)$. Bề lõm quay lên trên khi $a > 0$ và quay xuống dưới khi $a < 0$.","**Chiều biến thiên & Cực trị:** Khi $a > 0$, hàm số nghịch biến trên $\\left(-\\infty; -\\frac{b}{2a}\\right)$, đồng biến trên $\\left(-\\frac{b}{2a}; +\\infty\\right)$ và đạt GTNN $y_{\\min} = -\\frac{\\Delta}{4a}$ tại $x = -\\frac{b}{2a}$. Khi $a < 0$, hàm số đồng biến trên $\\left(-\\infty; -\\frac{b}{2a}\\right)$, nghịch biến trên $\\left(-\\frac{b}{2a}; +\\infty\\right)$ và đạt GTLN $y_{\\max} = -\\frac{\\Delta}{4a}$ tại $x = -\\frac{b}{2a}$."],"formulas":["Tọa độ đỉnh Parabol: $x_I = -\\frac{b}{2a}$, $y_I = f(x_I) = -\\frac{\\Delta}{4a}$ (với $\\Delta = b^2 - 4ac$).","Xác định Parabol $y = ax^2 + bx + c$: lập hệ 3 phương trình từ các giả thiết đỉnh $I$, trục đối xứng, điểm đi qua."]},{"lesson_id":"T10_C6_B17","lesson_title":"Bài 17. Dấu của tam thức bậc hai","svg_preset":"T10_C6_B17","svg_title":"Minh họa dấu của tam thức bậc hai f(x) = ax² + bx + c theo Δ < 0, Δ = 0, Δ > 0","theory":["**Tam thức bậc hai:** Là biểu thức $f(x) = ax^2 + bx + c$ với $a, b, c \\in \\mathbb{R}$ và $a \\ne 0$; biệt thức $\\Delta = b^2 - 4ac$ (hoặc $\\Delta' = b'^2 - ac$).","**Định lí về dấu tam thức bậc hai:**","- Nếu $\\Delta < 0$: $f(x)$ luôn cùng dấu với hệ số $a$ với mọi $x \\in \\mathbb{R}$.","- Nếu $\\Delta = 0$: $f(x)$ cùng dấu với hệ số $a$ với mọi $x \\ne -\\frac{b}{2a}$ và $f\\left(-\\frac{b}{2a}\\right) = 0$.","- Nếu $\\Delta > 0$ ($f(x)$ có 2 nghiệm phân biệt $x_1 < x_2$): Áp dụng quy tắc <em>trong trái – ngoài cùng</em> ($f(x)$ trái dấu với $a$ trên $(x_1; x_2)$ và cùng dấu với $a$ trên $(-\\infty; x_1) \\cup (x_2; +\\infty)$)."],"formulas":["$ax^2 + bx + c > 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta < 0 \\end{cases}$; $\\quad ax^2 + bx + c \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta \\le 0 \\end{cases}$.","$ax^2 + bx + c < 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a < 0 \\\\ \\Delta < 0 \\end{cases}$; $\\quad ax^2 + bx + c \\le 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a < 0 \\\\ \\Delta \\le 0 \\end{cases}$."]},{"lesson_id":"T10_C6_B18","lesson_title":"Bài 18. Phương trình quy về phương trình bậc hai","svg_preset":"T10_C6_B18","svg_title":"Sơ đồ giải hai dạng phương trình chứa căn quy về phương trình bậc hai","theory":["**Dạng 1: Phương trình $\\sqrt{ax^2 + bx + c} = \\sqrt{dx^2 + ex + f}$:** Bình phương hai vế đưa về phương trình $ax^2 + bx + c = dx^2 + ex + f$, giải tìm $x$ rồi **thử lại nghiệm** vào phương trình ban đầu để loại nghiệm ngoại lai.","**Dạng 2: Phương trình $\\sqrt{ax^2 + bx + c} = dx + e$:** Đặt điều kiện $dx + e \\ge 0$, bình phương hai vế đưa về $ax^2 + bx + c = (dx + e)^2$, giải tìm $x$ rồi đối chiếu điều kiện $dx + e \\ge 0$ (hoặc thử lại nghiệm)."],"formulas":["$\\sqrt{f(x)} = \\sqrt{g(x)} \\Leftrightarrow \\begin{cases} f(x) \\ge 0 \\text{ (hoặc } g(x) \\ge 0\\text{)} \\\\ f(x) = g(x) \\end{cases}$.","$\\sqrt{f(x)} = g(x) \\Leftrightarrow \\begin{cases} g(x) \\ge 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$."]},{"lesson_id":"T10_C6_BT","lesson_title":"Bài tập cuối chương VI","svg_preset":"T10_C6_BT","svg_title":"Quy tắc đan dấu qua nghiệm bội lẻ và giữ dấu qua nghiệm bội chẵn","theory":["**Tổng hợp Chương VI:** Khảo sát và vẽ đồ thị hàm số bậc hai; tìm điều kiện tham số $m$ để tam thức bậc hai không đổi dấu trên $\\mathbb{R}$; giải bất phương trình tích, thương chứa ẩn ở mẫu bằng bảng xét dấu và giải phương trình chứa căn."],"formulas":["Khi giải BPT chứa ẩn ở mẫu $\\frac{P(x)}{Q(x)} \\ge 0$: KHÔNG nhân chéo khử mẫu; chuyển toàn bộ sang vế trái, quy đồng mẫu thức và lập bảng xét dấu."]},{"lesson_id":"T10_C7_B19","lesson_title":"Bài 19. Phương trình đường thẳng","svg_preset":"T10_C7_B19","svg_title":"Đường thẳng $\\Delta$ qua $M_0(x_0; y_0)$: Vectơ pháp tuyến $\\overrightarrow{n}$ và Vectơ chỉ phương $\\overrightarrow{u}$","theory":["**Vectơ pháp tuyến (VTPT) & Vectơ chỉ phương (VTCP):** Vectơ $\\overrightarrow{n} = (a; b) \\ne \\overrightarrow{0}$ có giá vuông góc với $\\Delta$ là VTPT; vectơ $\\overrightarrow{u} = (u_1; u_2) \\ne \\overrightarrow{0}$ có giá song song hoặc trùng với $\\Delta$ là VTCP. Nếu $\\overrightarrow{n} = (a; b)$ là VTPT thì $\\overrightarrow{u} = (-b; a)$ là VTCP và ngược lại.","**Phương trình tổng quát & Phương trình tham số:** Đường thẳng $\\Delta$ đi qua $M_0(x_0; y_0)$ xác định duy nhất khi biết VTPT hoặc VTCP."],"formulas":["PT tổng quát: $a(x - x_0) + b(y - y_0) = 0 \\Leftrightarrow ax + by + c = 0$ ($a^2 + b^2 > 0$).","PT tham số: $\\begin{cases} x = x_0 + u_1 t \\\\ y = y_0 + u_2 t \\end{cases}$ ($t \\in \\mathbb{R}$); $\\quad$ PT đoạn chắn qua $A(a;0), B(0;b)$: $\\frac{x}{a} + \\frac{y}{b} = 1$."]},{"lesson_id":"T10_C7_B20","lesson_title":"Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách","svg_preset":"T10_C7_B20","svg_title":"Góc giữa hai đường thẳng Δ₁, Δ₂ và Khoảng cách từ điểm M₀ đến đường thẳng Δ","theory":["**Vị trí tương đối của $\\Delta_1: a_1x + b_1y + c_1 = 0$ và $\\Delta_2: a_2x + b_2y + c_2 = 0$:** Xét hệ phương trình tạo bởi hai phương trình đường thẳng: có nghiệm duy nhất $\\Leftrightarrow \\Delta_1$ cắt $\\Delta_2$; vô nghiệm $\\Leftrightarrow \\Delta_1 \\parallel \\Delta_2$; vô số nghiệm $\\Leftrightarrow \\Delta_1 \\equiv \\Delta_2$.","**Góc giữa hai đường thẳng:** Là góc nhọn hoặc vuông tạo bởi hai đường thẳng ($0^\\circ \\le \\varphi \\le 90^\\circ$), bằng hoặc bù với góc giữa hai VTPT (hoặc hai VTCP).","**Khoảng cách từ điểm đến đường thẳng:** Là độ dài đoạn vuông góc hạ từ điểm $M_0(x_0; y_0)$ xuống đường thẳng $\\Delta: ax + by + c = 0$."],"formulas":["Góc hai đường thẳng: $\\cos(\\Delta_1, \\Delta_2) = |\\cos(\\overrightarrow{n_1}, \\overrightarrow{n_2})| = \\frac{|a_1a_2 + b_1b_2|}{\\sqrt{a_1^2+b_1^2}\\cdot\\sqrt{a_2^2+b_2^2}}$.","Khoảng cách: $d(M_0, \\Delta) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$; $\\quad$ Hai đường thẳng phân giác: $\\frac{|a_1x+b_1y+c_1|}{\\sqrt{a_1^2+b_1^2}} = \\frac{|a_2x+b_2y+c_2|}{\\sqrt{a_2^2+b_2^2}}$."]},{"lesson_id":"T10_C7_B21","lesson_title":"Bài 21. Đường tròn trong mặt phẳng tọa độ","svg_preset":"T10_C7_B21","svg_title":"Đường tròn (C) tâm I(a; b), bán kính R và Tiếp tuyến tại M₀(x₀; y₀)","theory":["**Phương trình đường tròn chính tắc & khai triển:** Đường tròn $(C)$ tâm $I(a; b)$, bán kính $R$ có phương trình $(x - a)^2 + (y - b)^2 = R^2$. Dạng khai triển $x^2 + y^2 - 2ax - 2by + c = 0$ là đường tròn $\\Leftrightarrow a^2 + b^2 - c > 0$, khi đó tâm $I(a; b)$ và $R = \\sqrt{a^2 + b^2 - c}$.","**Vị trí tương đối của đường thẳng $\\Delta$ và đường tròn $(C)$:** $\\Delta$ không cắt $(C) \\Leftrightarrow d(I, \\Delta) > R$; $\\Delta$ tiếp xúc $(C) \\Leftrightarrow d(I, \\Delta) = R$; $\\Delta$ cắt $(C)$ tại hai điểm $A, B \\Leftrightarrow d(I, \\Delta) < R$ (độ dài dây cung $AB = 2\\sqrt{R^2 - d^2(I, \\Delta)}$)."],"formulas":["PT đường tròn: $(x - a)^2 + (y - b)^2 = R^2$; $\\quad$ Khai triển: $x^2 + y^2 - 2ax - 2by + c = 0$ ($R = \\sqrt{a^2+b^2-c}$).","PT tiếp tuyến của $(C)$ tại $M_0(x_0; y_0) \\in (C)$: $(a - x_0)(x - x_0) + (b - y_0)(y - y_0) = 0$."]},{"lesson_id":"T10_C7_B22","lesson_title":"Bài 22. Ba đường conic","svg_preset":"T10_C7_B22","svg_title":"Đồ thị và các yếu tố chính của Elip (E), Hypebol (H) và Parabol (P)","theory":["**Đường Elip $(E)$:** Cho $F_1(-c; 0), F_2(c; 0)$ ($F_1F_2 = 2c > 0$). Tập hợp điểm $M$ thỏa mãn $MF_1 + MF_2 = 2a$ ($a > c > 0$) là Elip có trục lớn $A_1A_2 = 2a$, trục bé $B_1B_2 = 2b$ với $b^2 = a^2 - c^2$.","**Đường Hypebol $(H)$:** Tập hợp điểm $M$ thỏa mãn $|MF_1 - MF_2| = 2a$ ($0 < a < c$) là Hypebol có trục thực $A_1A_2 = 2a$, trục ảo $2b$ với $b^2 = c^2 - a^2$, hai đường tiệm cận $y = \\pm\\frac{b}{a}x$.","**Đường Parabol $(P)$:** Tập hợp điểm $M$ cách đều tiêu điểm $F\\left(\\frac{p}{2}; 0\\right)$ và đường chuẩn $\\Delta: x = -\\frac{p}{2}$ ($p > 0$) là Parabol có đỉnh $O(0; 0)$, trục đối xứng $Ox$ và tham số tiêu $p$."],"formulas":["Elip: $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($a > b > 0, c^2 = a^2 - b^2$); bán kính qua tiêu: $MF_1 = a + \\frac{c}{a}x$, $MF_2 = a - \\frac{c}{a}x$.","Hypebol: $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ ($a, b > 0, c^2 = a^2 + b^2$).","Parabol: $y^2 = 2px$ ($p > 0$), tiêu điểm $F\\left(\\frac{p}{2}; 0\\right)$, đường chuẩn $x = -\\frac{p}{2}$, bán kính qua tiêu $MF = x + \\frac{p}{2}$."]},{"lesson_id":"T10_C8_B23","lesson_title":"Bài 23. Quy tắc đếm","svg_preset":"T10_C8_B23","svg_title":"Sơ đồ phân biệt Quy tắc cộng (m + n) và Quy tắc nhân (m · n)","theory":["**Quy tắc cộng:** Một công việc được hoàn thành bởi một trong hai phương án độc lập $A$ (có $m$ cách) hoặc $B$ (có $n$ cách) thì có $m + n$ cách thực hiện công việc đó.","**Quy tắc nhân:** Một công việc bao gồm hai công đoạn liên tiếp $A$ (có $m$ cách) và $B$ (có $n$ cách) thì có $m \\cdot n$ cách hoàn thành công việc đó.","**Sơ đồ hình cây:** Dùng để mô tả trực quan mọi khả năng xảy ra qua từng giai đoạn của bài toán đếm."],"formulas":["Quy tắc cộng: $n_1 + n_2 + \\dots + n_k$ cách; $\\quad$ Quy tắc nhân: $n_1 \\times n_2 \\times \\dots \\times n_k$ cách."]},{"lesson_id":"T10_C8_B24","lesson_title":"Bài 24. Hoán vị, chỉnh hợp và tổ hợp","svg_preset":"T10_C8_B24","svg_title":"Phân biệt Hoán vị (Pₙ), Chỉnh hợp (Aₙᵏ) và Tổ hợp (Cₙᵏ)","theory":["**Hoán vị ($P_n$):** Kết quả của sự sắp xếp thứ tự $n$ phần tử khác nhau của tập hợp $A$ ($n \\ge 1$). Số các hoán vị của $n$ phần tử là $P_n = n!$.","**Chỉnh hợp ($A_n^k$):** Kết quả của việc lấy $k$ phần tử khác nhau từ $n$ phần tử và **sắp xếp chúng theo một thứ tự nhất định** ($1 \\le k \\le n$).","**Tổ hợp ($C_n^k$):** Mỗi tập con gồm $k$ phần tử (không phân biệt thứ tự) được lấy từ $n$ phần tử đã cho ($0 \\le k \\le n$)."],"formulas":["Hoán vị: $P_n = n! = 1 \\cdot 2 \\cdots n$ (quy ước $0! = 1$).","Chỉnh hợp: $A_n^k = \\frac{n!}{(n - k)!} = n(n - 1)\\cdots(n - k + 1)$; $\\quad$ Tổ hợp: $C_n^k = \\frac{n!}{k!(n - k)!} = \\frac{A_n^k}{k!}$.","Tính chất tổ hợp: $C_n^k = C_n^{n-k}$; $\\quad C_{n-1}^{k-1} + C_{n-1}^k = C_n^k$."]},{"lesson_id":"T10_C8_B25","lesson_title":"Bài 25. Nhị thức Newton","svg_preset":"T10_C8_B25","svg_title":"Tam giác Pascal & Khai triển Nhị thức Newton (a + b)ⁿ với n = 4, 5","theory":["**Công thức khai triển $(a + b)^n$ ($n = 4, 5$):** Khai triển $(a + b)^n$ có $n + 1$ số hạng; trong mỗi số hạng, tổng số mũ của $a$ và $b$ luôn bằng $n$; các hệ số đối xứng nhau qua chính giữa và được xác định nhanh bằng tổ hợp $C_n^k$ hoặc tam giác Pascal."],"formulas":["$(a + b)^4 = C_4^0 a^4 + C_4^1 a^3b + C_4^2 a^2b^2 + C_4^3 ab^3 + C_4^4 b^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$.","$(a + b)^5 = C_5^0 a^5 + C_5^1 a^4b + C_5^2 a^3b^2 + C_5^3 a^2b^3 + C_5^4 ab^4 + C_5^5 b^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$."]},{"lesson_id":"T10_C9_B26","lesson_title":"Bài 26. Biến cố và định nghĩa cổ điển của xác suất","svg_preset":"T10_C9_B26","svg_title":"Không gian mẫu Ω, Biến cố A và Biến cố đối","theory":["**Phép thử ngẫu nhiên & Không gian mẫu ($\\Omega$):** Phép thử ngẫu nhiên là hoạt động mà ta không đoán trước được kết quả duy nhất nhưng biết tập hợp tất cả các kết quả có thể xảy ra (gọi là không gian mẫu $\\Omega$).","**Biến cố ($A$) & Biến cố đối ($\\overline{A}$):** Mỗi biến cố $A$ là một tập con của không gian mẫu $\\Omega$ ($A \\subset \\Omega$). Biến cố “$A$ không xảy ra” là biến cố đối của $A$, kí hiệu $\\overline{A} = \\Omega ∖ A$.","**Định nghĩa cổ điển của xác suất:** Giả sử phép thử có không gian mẫu $\\Omega$ gồm hữu hạn các kết quả đồng khả năng, xác suất của biến cố $A$ là $P(A) = \\frac{n(A)}{n(\\Omega)}$."],"formulas":["Công thức cổ điển: $P(A) = \\frac{n(A)}{n(\\Omega)}$; $\\quad$ Tính chất: $0 \\le P(A) \\le 1$; $P(\\emptyset) = 0$; $P(\\Omega) = 1$; $P(\\overline{A}) = 1 - P(A)$."]},{"lesson_id":"T10_C9_B27","lesson_title":"Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển","svg_preset":"T10_C9_B27","svg_title":"Quy trình 3 bước tính xác suất cổ điển & Phương pháp biến cố đối","theory":["**Phương pháp tính xác suất trực tiếp:** Bước 1: Xác định không gian mẫu $\\Omega$ và đếm $n(\\Omega)$; Bước 2: Mô tả các kết quả thuận lợi cho biến cố $A$ và dùng quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp để tính $n(A)$; Bước 3: Tính $P(A) = \\frac{n(A)}{n(\\Omega)}$.","**Phương pháp biến cố đối:** Khi bài toán yêu cầu tính xác suất biến cố $A$ chứa nhiều trường hợp (thường có từ khóa <em>“có ít nhất một...”</em>, <em>“không quá...”</em>), ta xét biến cố đối $\\overline{A}$, tính $P(\\overline{A}) = \\frac{n(\\overline{A})}{n(\\Omega)}$ rồi suy ra $P(A) = 1 - P(\\overline{A})$."],"formulas":["$P(A) = 1 - P(\\overline{A}) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$."]},{"lesson_id":"T10_C9_BT","lesson_title":"Bài tập cuối chương IX","svg_preset":"T10_C9_BT","svg_title":"Tổng hợp Chương IX: Sơ đồ giải toán xác suất cổ điển","theory":["**Tổng hợp Chương IX:** Kết hợp nhuần nhuyễn quy tắc cộng, quy tắc nhân, tổ hợp $C_n^k$, chỉnh hợp $A_n^k$, hoán vị $P_n$ và biến cố đối $\\overline{A}$ để giải các bài toán xác suất chọn người, chọn thẻ số, gieo xúc xắc, đồng xu và xếp vị trí."],"formulas":["$n(\\overline{A}) = n(\\Omega) - n(A)$; $\\quad$ Lưu ý phân biệt chọn có thứ tự ($A_n^k$) và chọn không thứ tự ($C_n^k$) khi tính $n(\\Omega)$ và $n(A)$."]},{"lesson_id":"T10_CD","lesson_title":"Chuyên đề học tập Toán 10","svg_preset":"T10_CD","svg_title":"Chuyên đề Toán 10: Hệ 3 ẩn – Phương pháp Quy nạp – Tâm sai đường Conic","theory":["**Chuyên đề 1 – Hệ phương trình bậc nhất ba ẩn:** Đưa hệ về dạng tam giác bằng phương pháp khử Gauss và ứng dụng giải bài toán thực tiễn liên môn (Hóa học, Vật lí, Kinh tế).","**Chuyên đề 2 – Phương pháp quy nạp toán học & Nhị thức Newton tổng quát:** Chứng minh mệnh đề $P(n)$ đúng $\\forall n \\ge n_0$ qua 2 bước (bước cơ sở $n = n_0$ và bước quy nạp giả sử đúng với $n = k$ để chứng minh đúng với $n = k + 1$). Khai triển $(a+b)^n$ với $n \\in \\mathbb{N}^{∗}$.","**Chuyên đề 3 – Ba đường conic và ứng dụng:** Định nghĩa thống nhất ba đường conic qua tiêu điểm $F$, đường chuẩn $\\Delta$ và tâm sai $e = \\frac{MF}{d(M, \\Delta)} = \\frac{c}{a}$ ($0 < e < 1$: Elip; $e = 1$: Parabol; $e > 1$: Hypebol)."],"formulas":["Nhị thức Newton tổng quát: $(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k$, số hạng thứ $k+1$ là $T_{k+1} = C_n^k a^{n-k} b^k$.","Định nghĩa thống nhất conic: $\\frac{MF}{d(M, \\Delta)} = e$ ($e < 1$: Elip, $e = 1$: Parabol, $e > 1$: Hypebol)."]}]}
+{
+  "grade": "10",
+  "updated_at": "2026-12-14T04:12:39.250Z",
+  "_updatedAt": 1797221559250,
+  "chapters": {
+    "T10_C1": {
+      "chapter_id": "T10_C1",
+      "title": "Chương 1. Mệnh đề và Tập hợp",
+      "summary": "Hệ thống lý thuyết trọng tâm về mệnh đề, phủ định, kéo theo, tương đương, các phép toán tập hợp và ứng dụng giải bài toán thực tiễn.",
+      "summary_theory": [
+        {
+          "topic": "1. Mệnh đề, phủ định và các phép liên kết logic (Bài 1)",
+          "content": "(1) Mệnh đề là khẳng định đúng hoặc sai, mệnh đề chứa biến phụ thuộc giá trị.\nBước 1: Nhận diện mệnh đề dựa trên tính đúng hoặc sai.\nBước 2: Xác định tính đúng sai của mệnh đề.\n(2) Phủ định đổi tính đúng sai, đảo các kí hiệu quan hệ và lượng từ $\\forall, \\exists$.\nBước 1: Xác định mệnh đề cần phủ định $P$.\nBước 2: Đổi khẳng định thành phủ định và đảo lượng từ tương ứng.\n(3) Mệnh đề kéo theo, tương đương và các tính chất chân trị."
+        },
+        {
+          "topic": "2. Tập hợp, các tập con của $\\mathbb{R}$ và các phép toán trên tập hợp (Bài 2)",
+          "content": "(1) Quan hệ tập con, tập số $\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$ và các tập con của $\\mathbb{R}$ như khoảng, đoạn, nửa khoảng.\n(2) Các phép toán trên tập hợp: Giao, hợp, hiệu và phần bù.\n(3) Công thức đếm số phần tử và ứng dụng giải toán thực tế bằng biểu đồ Ven."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Giải toán thực tế giao thoa nhóm đối tượng bằng Biểu đồ Ven",
+          "formulas": [
+            "Áp dụng công thức cộng tập hợp: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.",
+            "Tính số phần tử chỉ thuộc $A$: $n(A \\setminus B) = n(A) - n(A \\cap B)$.",
+            "Bước 1: Đặt ẩn cho phần giao nhau của các tập hợp.\nBước 2: Biểu diễn số phần tử của từng miền qua ẩn.\nBước 3: Lập phương trình và giải tìm kết quả."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Biểu diễn tập con trên trục số & Tìm tham số $m$",
+          "formulas": [
+            "Điều kiện tập con: $[a; b] \\subset [c; d] \\Leftrightarrow c \\le a < b \\le d$.",
+            "Điều kiện giao bằng rỗng: $(a; b) \\cap (c; d) = \\emptyset \\Leftrightarrow b \\le c$ hoặc $d \\le a$.",
+            "Bước 1: Vẽ biểu diễn các khoảng, đoạn trên trục số.\nBước 2: Dùng điều kiện của đầu mút để thiết lập bất phương trình.\nBước 3: Giải bất phương trình và kết luận giá trị của tham số."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221546792
+    },
+    "T10_C2": {
+      "chapter_id": "T10_C2",
+      "title": "Chương 2. Bất phương trình và hệ BPT bậc nhất 2 ẩn",
+      "summary": "Hệ thống lý thuyết về bất phương trình bậc nhất hai ẩn, cách biểu diễn miền nghiệm trên mặt phẳng tọa độ Oxy và bài toán tìm giá trị lớn nhất, nhỏ nhất trên miền đa giác lồi.",
+      "summary_theory": [
+        {
+          "topic": "1. Bất phương trình bậc nhất hai ẩn & Biểu diễn miền nghiệm (Bài 3)",
+          "content": "(1) Dạng tổng quát: $ax + by \\le c$ (hoặc $<, \\ge, >$) với $a, b$ không đồng thời bằng $0$.\n(2) Quy tắc biểu diễn miền nghiệm:\nBước 1: Vẽ đường thẳng bờ $d: ax + by = c$ (nét liền nếu có dấu $=$, nét đứt nếu $<, >$).\nBước 2: Lấy điểm thử $M_0(x_0; y_0) \\notin d$ (thường chọn $O(0; 0)$ khi $c \\ne 0$).\nBước 3: Xác định nửa mặt phẳng nghiệm và gạch bỏ miền còn lại."
+        },
+        {
+          "topic": "2. Hệ BPT bậc nhất hai ẩn & Bài toán tối ưu tuyến tính (Bài 4)",
+          "content": "(1) Miền nghiệm của hệ: Là giao các miền nghiệm của tất cả các bất phương trình trong hệ (phần không bị gạch bỏ trên mặt phẳng $Oxy$).\n(2) Định lí GTLN, GTNN: Biểu thức $F(x; y) = mx + ny$ trên miền đa giác lồi $A_1A_2\\dots A_k$ luôn đạt giá trị lớn nhất và giá trị nhỏ nhất tại các đỉnh của đa giác.\n(3) Kiểm tra điều kiện thực tế: Nếu ẩn số là số lượng sản phẩm hoặc số chuyến thì cần thỏa mãn điều kiện nguyên."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Bài toán tối đa hóa lợi nhuận sản xuất",
+          "formulas": [
+            "Bước 1: Đặt số lượng hai loại sản phẩm là $x, y$ với điều kiện $x \\ge 0, y \\ge 0$.",
+            "Bước 2: Lập hệ bất phương trình bậc nhất hai ẩn ràng buộc nguyên liệu, thời gian làm việc.",
+            "Bước 3: Xác định miền nghiệm trên mặt phẳng tọa độ và tìm tọa độ các đỉnh của miền đa giác.",
+            "Bước 4: Tính giá trị của hàm lợi nhuận $F(x; y) = mx + ny$ tại các đỉnh để chọn phương án đạt giá trị lớn nhất."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Bài toán tối thiểu hóa chi phí (pha chế, dinh dưỡng, vận tải)",
+          "formulas": [
+            "Bước 1: Đặt các biến quyết định $x, y$ cho các thành phần cần tìm.",
+            "Bước 2: Thiết lập hệ bất phương trình ràng buộc định mức tối thiểu ($\\ge$) hoặc tối đa ($\\le$).",
+            "Bước 3: Lập hàm chi phí $C(x; y) = c_1x + c_2y$.",
+            "Bước 4: So sánh giá trị của $C(x; y)$ tại các đỉnh của miền nghiệm và kiểm tra điều kiện nguyên $x, y \\in \\mathbb{N}$."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221548966
+    },
+    "T10_C3": {
+      "chapter_id": "T10_C3",
+      "title": "Chương 3. Hệ thức lượng trong tam giác",
+      "summary": "Hệ thống giá trị lượng giác của góc từ 0° đến 180°, tính chất hai góc bù nhau, định lí côsin, định lí sin và 5 công thức diện tích tam giác.",
+      "summary_theory": [
+        {
+          "topic": "1. Giá trị lượng giác của góc từ 0° đến 180° (Bài 5)",
+          "content": "- **Trên nửa đường tròn đơn vị:** $M(x_0; y_0)$ ứng với góc $\\alpha$ có $\\sin\\alpha = y_0 \\ge 0$, $\\cos\\alpha = x_0$, $\\tan\\alpha = \\frac{y_0}{x_0}$ ($\\alpha \\ne 90^\\circ$), $\\cot\\alpha = \\frac{x_0}{y_0}$ ($0^\\circ < \\alpha < 180^\\circ$).\n- **Hai góc bù nhau:** $\\sin(180^\\circ - \\alpha) = \\sin\\alpha$; $\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$; $\\tan(180^\\circ - \\alpha) = -\\tan\\alpha$; $\\cot(180^\\circ - \\alpha) = -\\cot\\alpha$.\n- **Hệ thức cơ bản:** $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\tan\\alpha \\cdot \\cot\\alpha = 1$; $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$; $1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$."
+        },
+        {
+          "topic": "2. Định lí Côsin, Định lí Sin & Công thức diện tích tam giác (Bài 6)",
+          "content": "- **Định lí Côsin:** $a^2 = b^2 + c^2 - 2bc\\cos A \\Rightarrow \\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$.\n- **Định lí Sin:** $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$.\n- **Diện tích tam giác:** $S = \\frac{1}{2}ah_a = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}$ với $p = \\frac{a+b+c}{2}$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Đo chiều cao tháp, cây, ngọn núi không đo trực tiếp được",
+          "formulas": [
+            "Dùng giác kế đo góc nâng $\\alpha, \\beta$ tại hai vị trí cách nhau đoạn $d$, áp dụng định lí sin tìm cạnh xiên rồi suy ra chiều cao $h$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Đo khoảng cách giữa hai điểm bị ngăn cách (qua sông, hồ)",
+          "formulas": [
+            "Chọn điểm trung gian $C$, đo $CA = b, CB = a$ và góc $\\widehat{ACB}$, áp dụng định lí côsin: $AB = \\sqrt{a^2 + b^2 - 2ab\\cos C}$."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221559250
+    },
+    "T10_C4": {
+      "chapter_id": "T10_C4",
+      "title": "Chương 4. Vectơ",
+      "summary": "Hệ thống kiến thức về vectơ, các phép toán cộng – trừ – nhân với số, hệ trục tọa độ Oxy và tích vô hướng của hai vectơ.",
+      "summary_theory": [
+        {
+          "topic": "1. Các khái niệm mở đầu & Tổng, hiệu, tích vectơ với một số (Bài 7, 8, 9)",
+          "content": "- **Quy tắc hình học:** Ba điểm $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$; Hiệu $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$; Hình bình hành $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.\n- **Trung điểm & Trọng tâm:** $I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$; $G$ là trọng tâm $△ABC \\Leftrightarrow \\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$.\n- **Điều kiện thẳng hàng:** $A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB} = k\\overrightarrow{AC}$ ($k \\in \\mathbb{R}$)."
+        },
+        {
+          "topic": "2. Tọa độ vectơ trong Oxy & Tích vô hướng (Bài 10, 11)",
+          "content": "- **Tọa độ điểm và vectơ:** $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$, $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$; trung điểm $I\\left(\\frac{x_A+x_B}{2}; \\frac{y_A+y_B}{2}\\right)$, trọng tâm $G\\left(\\frac{x_A+x_B+x_C}{3}; \\frac{y_A+y_B+y_C}{3}\\right)$.\n- **Tích vô hướng:** $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}|\\cdot|\\overrightarrow{v}|\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = x_1x_2 + y_1y_2$; vuông góc $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Tổng hợp lực đồng quy bằng Quy tắc hình bình hành",
+          "formulas": [
+            "Hợp lực $\\overrightarrow{F} = \\overrightarrow{F_1} + \\overrightarrow{F_2}$; độ lớn $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos(\\overrightarrow{F_1}, \\overrightarrow{F_2})}$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Tính công sinh bởi lực không đổi trong Vật lí",
+          "formulas": [
+            "Công của lực $\\overrightarrow{F}$ làm vật dịch chuyển theo vectơ $\\overrightarrow{d}$: $A = \\overrightarrow{F} \\cdot \\overrightarrow{d} = |\\overrightarrow{F}|\\cdot|\\overrightarrow{d}|\\cdot\\cos\\alpha$."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221559250
+    },
+    "T10_C5": {
+      "chapter_id": "T10_C5",
+      "title": "Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "summary": "Hệ thống kiến thức về số gần đúng, sai số, các số đặc trưng đo xu thế trung tâm và các số đặc trưng đo độ phân tán của mẫu số liệu không ghép nhóm theo chương trình SGK Toán 10 Kết nối tri thức.",
+      "summary_theory": [
+        {
+          "topic": "1. Số gần đúng, sai số & Các số đặc trưng đo xu thế trung tâm (Bài 12, 13)",
+          "content": "- **Sai số:** Sai số tuyệt đối $\\Delta_a = |\\overline{a} - a| \\le d$ (viết $\\overline{a} = a \\pm d$); sai số tương đối $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$.\n- **Xu thế trung tâm:** Số trung bình $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^n x_i$; Trung vị $M_e = Q_2$; Tứ phân vị $Q_1, Q_2, Q_3$ chia mẫu đã sắp xếp thành 4 phần bằng nhau; Mốt $M_o$ là giá trị có tần số lớn nhất."
+        },
+        {
+          "topic": "2. Các số đặc trưng đo độ phân tán & Giá trị ngoại lệ (Bài 14)",
+          "content": "- **Đo độ phân tán:** Khoảng biến thiên $R = x_{\\max} - x_{\\min}$; Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$; Phương sai $s^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^n x_i^2 - \\overline{x}^2$; Độ lệch chuẩn $s = \\sqrt{s^2}$.\n- **Giá trị bất thường (ngoại lệ):** $x > Q_3 + 1,5\\Delta_Q$ hoặc $x < Q_1 - 1,5\\Delta_Q$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: So sánh mức độ đồng đều, ổn định giữa hai mẫu số liệu",
+          "formulas": [
+            "Hai mẫu có cùng số trung bình $\\overline{x}$: mẫu nào có độ lệch chuẩn $s$ (hoặc $\\Delta_Q$) nhỏ hơn thì dữ liệu tập trung, ổn định hơn."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Phát hiện số liệu bất thường bằng quy tắc $1,5\\Delta_Q$",
+          "formulas": [
+            "Bước 1: Sắp xếp mẫu số liệu không giảm và tính $Q_1, Q_3$, sau đó tính khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$.",
+            "Bước 2: Xác định miền giá trị chấp nhận được $[Q_1 - 1,5\\Delta_Q; Q_3 + 1,5\\Delta_Q]$.",
+            "Bước 3: Mọi giá trị nằm ngoài đoạn trên được kết luận là giá trị bất thường (ngoại lệ)."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221550830
+    },
+    "T10_C6": {
+      "chapter_id": "T10_C6",
+      "title": "Chương 6. Hàm số, đồ thị và ứng dụng",
+      "summary": "Hệ thống kiến thức chuẩn xác về hàm số, hàm số bậc hai (Parabol), định lí về dấu của tam thức bậc hai và phương trình chứa căn quy về phương trình bậc hai theo chương trình GDPT 2018 sách Kết nối tri thức.",
+      "summary_theory": [
+        {
+          "topic": "1. Hàm số & Hàm số bậc hai y = ax^2 + bx + c (Bài 15, 16)",
+          "content": "- **Tập xác định & Sự biến thiên:** \n(1) Điều kiện xác định: mẫu thức khác $0$, biểu thức trong căn bậc hai không âm. \n(2) Hàm số đồng biến có đồ thị đi lên, nghịch biến có đồ thị đi xuống từ trái sang phải.\n- **Đồ thị Parabol:** \n(1) $y = ax^2 + bx + c$ ($a \\neq 0$) có đỉnh $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$, trục đối xứng $x = -\\frac{b}{2a}$, cắt trục $Oy$ tại điểm $(0; c)$. \n(2) Bề lõm quay lên trên khi $a > 0$ và quay xuống dưới khi $a < 0$."
+        },
+        {
+          "topic": "2. Dấu tam thức bậc hai & Phương trình quy về bậc hai (Bài 17, 18)",
+          "content": "- **Dấu tam thức $f(x) = ax^2 + bx + c$:** \n(1) $\\Delta < 0 \\Rightarrow f(x)$ cùng dấu với hệ số $a$ với mọi $x \\in \\mathbb{R}$. \n(2) $\\Delta = 0 \\Rightarrow f(x)$ cùng dấu với hệ số $a$ với mọi $x \\neq -\\frac{b}{2a}$. \n(3) $\\Delta > 0 \\Rightarrow$ áp dụng quy tắc <em>trong trái – ngoài cùng</em> dấu hệ số $a$.\n- **Phương trình chứa căn:** \n(1) $\\sqrt{f(x)} = \\sqrt{g(x)} \\Leftrightarrow \\begin{cases} f(x) \\geq 0 \\\\ f(x) = g(x) \\end{cases}$. \n(2) $\\sqrt{f(x)} = g(x) \\Leftrightarrow \\begin{cases} g(x) \\geq 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Bài toán cổng vòm, nhịp cầu, quỹ đạo vật ném dạng Parabol",
+          "formulas": [
+            "Bước 1: Gắn hệ trục tọa độ $Oxy$ sao cho đỉnh Parabol nằm trên trục tung hoặc đi qua gốc tọa độ dưới dạng $y = ax^2 + bx + c$.",
+            "Bước 2: Thay tọa độ các điểm đặc biệt (như gốc tọa độ, đỉnh, các điểm đi qua trên mép cổng) vào phương trình để tìm các hệ số $a, b, c$.",
+            "Bước 3: Sử dụng hàm số vừa tìm được để tính toán chiều cao, khoảng cách hoặc các đại lượng theo yêu cầu của đề bài."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Tối ưu doanh thu, lợi nhuận, diện tích bằng hàm bậc hai",
+          "formulas": [
+            "Bước 1: Đặt ẩn số thích hợp cho đại lượng cần tìm và xác định miền giá trị (điều kiện xác định) của ẩn.",
+            "Bước 2: Lập hàm bậc hai biểu diễn đại lượng cần tối ưu theo ẩn số: $f(x) = ax^2 + bx + c$ với $a \\neq 0$.",
+            "Bước 3: Với $a < 0$, giá trị lớn nhất của đại lượng đạt được là $\\max f(x) = -\\frac{\\Delta}{4a}$ tại $x = -\\frac{b}{2a}$."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221552654
+    },
+    "T10_C7": {
+      "chapter_id": "T10_C7",
+      "title": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
+      "summary": "Hệ thống kiến thức về phương trình đường thẳng, vị trí tương đối – góc – khoảng cách, phương trình đường tròn và ba đường conic (Elip, Hypebol, Parabol) trong Oxy.",
+      "summary_theory": [
+        {
+          "topic": "1. Phương trình đường thẳng, Góc và Khoảng cách trong Oxy (Bài 19, 20)",
+          "content": "- **Phương trình đường thẳng:** Tổng quát $a(x - x_0) + b(y - y_0) = 0$ (VTPT $\\overrightarrow{n} = (a; b)$); Tham số $x = x_0 + u_1t, y = y_0 + u_2t$ (VTCP $\\overrightarrow{u} = (u_1; u_2)$); Đoạn chắn $\\frac{x}{a} + \\frac{y}{b} = 1$.\n- **Góc & Khoảng cách:** $\\cos(\\Delta_1, \\Delta_2) = \\frac{|a_1a_2 + b_1b_2|}{\\sqrt{a_1^2+b_1^2}\\cdot\\sqrt{a_2^2+b_2^2}}$; $d(M_0, \\Delta) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$."
+        },
+        {
+          "topic": "2. Đường tròn & Ba đường Conic (Bài 21, 22)",
+          "content": "- **Đường tròn $(C)$:** $(x - a)^2 + (y - b)^2 = R^2$ hay $x^2 + y^2 - 2ax - 2by + c = 0$ ($R = \\sqrt{a^2 + b^2 - c}$). Tiếp tuyến tại $M_0(x_0; y_0)$: $(a - x_0)(x - x_0) + (b - y_0)(y - y_0) = 0$.\n- **Ba đường Conic chính tắc:** Elip $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($c^2 = a^2 - b^2$); Hypebol $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ ($c^2 = a^2 + b^2$); Parabol $y^2 = 2px$ ($p > 0$)."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Vòm kiến trúc Elip, gương Parabol & tháp làm mát Hypebol",
+          "formulas": [
+            "Chọn hệ trục $Oxy$ trùng trục đối xứng của công trình để áp dụng trực tiếp phương trình chính tắc Elip, Hypebol, Parabol."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Vùng phủ sóng trạm phát & Đường đi thẳng cắt vùng tròn",
+          "formulas": [
+            "Trạm phát tâm $I(a; b)$, bán kính $R$: tàu/xe đi vào vùng phủ sóng khi $d(I, \\Delta) < R$, quãng đường nằm trong vùng phủ sóng là $AB = 2\\sqrt{R^2 - d^2(I, \\Delta)}$."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221559250
+    },
+    "T10_C8": {
+      "chapter_id": "T10_C8",
+      "title": "Chương 8. Đại số tổ hợp",
+      "summary": "Hệ thống kiến thức trọng tâm về quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp và công thức khai triển nhị thức Newton (n <= 5).",
+      "summary_theory": [
+        {
+          "topic": "1. Quy tắc đếm & Hoán vị, Chỉnh hợp, Tổ hợp (Bài 23, 24)",
+          "content": "- **Quy tắc đếm:** Quy tắc cộng ($n_1 + n_2 + \\dots + n_k$) cho các phương án độc lập; Quy tắc nhân ($n_1 \\times n_2 \\times \\dots \\times n_k$) cho các công đoạn liên tiếp.\n(1) Xác định rõ yêu cầu bài toán là phương án lựa chọn độc lập hay các công đoạn thực hiện liên tiếp.\n(2) Áp dụng quy tắc cộng nếu bài toán chọn một trong các phương án.\n(3) Áp dụng quy tắc nhân nếu bài toán hoàn thành qua nhiều công đoạn liên tiếp.\n- **Phân biệt $P_n, A_n^k, C_n^k$:** Hoán vị $P_n = n!$ (sắp xếp tất cả $n$ phần tử); Chỉnh hợp $A_n^k = \\frac{n!}{(n-k)!}$ (chọn $k$ phần tử CÓ thứ tự); Tổ hợp $C_n^k = \\frac{n!}{k!(n-k)!}$ (chọn $k$ phần tử KHÔNG thứ tự)."
+        },
+        {
+          "topic": "2. Khai triển Nhị thức Newton (Bài 25)",
+          "content": "- **Nhị thức bậc 4 và bậc 5:** $(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$; $(a + b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$.\n(1) Xác định số mũ $n$ và viết hệ số tương ứng từ tam giác Pascal hoặc tổ hợp.\n(2) Viết phần lũy thừa của $a$ giảm dần từ $n$ về $0$ và phần lũy thừa của $b$ tăng dần từ $0$ đến $n$.\n(3) Tổng số mũ của $a$ và $b$ trong mỗi số hạng luôn bằng $n$.\n- **Quy luật dấu:** Với $(a - b)^n$, dấu của các số hạng đan xen $+, -, +, -, \\dots$ theo $(-1)^k$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Bài toán lập số tự nhiên, biển số xe, mật khẩu",
+          "formulas": [
+            "Bước 1: Chọn chữ số có ràng buộc (chữ số đầu khác $0$, số chẵn/lẻ, chia hết cho $5$) trước.",
+            "Bước 2: Chọn các chữ số còn lại theo yêu cầu bài toán (có thể lặp hoặc không lặp).",
+            "Bước 3: Áp dụng quy tắc nhân hoặc chỉnh hợp $A_n^k$ để tính tổng số cách lập."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Bài toán chọn đội tuyển, chia nhóm, lập ban cán sự",
+          "formulas": [
+            "Bước 1: Phân tích yêu cầu bài toán là chọn có phân công chức vụ cụ thể hay chọn nhóm thông thường.",
+            "Bước 2: Chọn không phân biệt chức vụ dùng tổ hợp $C_n^k$.",
+            "Bước 3: Chọn có phân công chức vụ cụ thể (lớp trưởng, lớp phó,...) dùng chỉnh hợp $A_n^k$ hoặc quy tắc nhân."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221554382
+    },
+    "T10_C9": {
+      "chapter_id": "T10_C9",
+      "title": "Chương 9. Tính xác suất theo định nghĩa cổ điển",
+      "summary": "Hệ thống kiến thức về phép thử ngẫu nhiên, không gian mẫu, biến cố, biến cố đối và phương pháp tính xác suất theo định nghĩa cổ điển.",
+      "summary_theory": [
+        {
+          "topic": "1. Không gian mẫu, Biến cố & Định nghĩa cổ điển (Bài 26)",
+          "content": "- **Không gian mẫu $\\Omega$:** Tập hợp tất cả các kết quả có thể xảy ra của phép thử; mỗi biến cố $A$ là một tập con của $\\Omega$; biến cố đối $\\overline{A} = \\Omega \\setminus A$.\n- **Công thức cổ điển:** Khi các kết quả đồng khả năng, $P(A) = \\frac{n(A)}{n(\\Omega)}$ với $0 \\le P(A) \\le 1$, $P(\\emptyset) = 0$, $P(\\Omega) = 1$."
+        },
+        {
+          "topic": "2. Thực hành tính xác suất & Phương pháp biến cố đối (Bài 27)",
+          "content": "- **Quy trình 3 bước:**\n(1) Đếm $n(\\Omega)$\n(2) Đếm $n(A)$ (hoặc $n(\\overline{A})$) bằng quy tắc đếm, $P_n$, $A_n^k$, $C_n^k$\n(3) Tính $P(A)$.\n- **Dùng biến cố đối:** Khi đề bài có từ khóa “ít nhất một...”, “không quá...”, tính $P(A) = 1 - P(\\overline{A}) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Xác suất chọn ngẫu nhiên & Phương pháp biến cố đối",
+          "formulas": [
+            "Bước 1: Đếm $n(\\Omega) = C_N^k$ (chọn đồng thời) hoặc $n^k$ (gieo đồng xu/xúc xắc).",
+            "Bước 2: Nếu biến cố $A$ có nhiều trường hợp, tính $n(\\overline{A})$ rồi suy ra $P(A) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Phương pháp sơ đồ cây và quy tắc đếm trong tính xác suất",
+          "formulas": [
+            "Bước 1: Xác định không gian mẫu $\\Omega$ bằng cách liệt kê sơ đồ cây hoặc áp dụng quy tắc nhân.",
+            "Bước 2: Xác định số kết quả thuận lợi cho từng nhánh của biến cố $A$ và tính xác suất tương ứng."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221556055
+    },
+    "T10_CD": {
+      "chapter_id": "T10_CD",
+      "title": "Chuyên đề học tập Toán 10",
+      "summary": "Hệ thống toàn diện Chuyên đề học tập Toán 10 gồm Hệ phương trình bậc nhất ba ẩn, Phương pháp quy nạp & Nhị thức Newton, và Ba đường Conic.",
+      "summary_theory": [
+        {
+          "topic": "1. Hệ phương trình bậc nhất ba ẩn và ứng dụng",
+          "content": "Bước 1: Lập hệ phương trình từ các dữ kiện thực tế liên môn.\nBước 2: Sử dụng phương pháp khử Gauss để đưa hệ về dạng tam giác trên.\nBước 3: Thế ngược từ dưới lên để tìm nghiệm $(x; y; z)$."
+        },
+        {
+          "topic": "2. Phương pháp quy nạp toán học & Nhị thức Newton",
+          "content": "Bước 1: Kiểm tra mệnh đề đúng với cơ sở $n = n_0$.\nBước 2: Giả sử mệnh đề đúng với $n = k \\ge n_0$.\nBước 3: Chứng minh mệnh đề đúng với $n = k + 1$."
+        },
+        {
+          "topic": "3. Ba đường Conic theo tâm sai và đường chuẩn",
+          "content": "Bước 1: Xác định tiêu điểm $F$, đường chuẩn $\\Delta$ và tâm sai $e$.\nBước 2: Phân loại Elip ($0 < e < 1$), Parabol ($e = 1$), Hypebol ($e > 1$).\nBước 3: Vận dụng công thức bán kính qua tiêu và phương trình chính tắc."
+        }
+      ],
+      "practical_models": [
+        {
+          "model_name": "Mô hình 1: Ứng dụng hệ phương trình bậc nhất ba ẩn giải bài toán thực tế",
+          "formulas": [
+            "Lập hệ phương trình bậc nhất ba ẩn từ các bài toán cân bằng phản ứng hóa học, mạch điện hoặc bài toán kinh tế.",
+            "Giải hệ bằng phương pháp khử Gauss hoặc máy tính cầm tay để tìm nghiệm chính xác $(x; y; z)$."
+          ]
+        },
+        {
+          "model_name": "Mô hình 2: Ứng dụng Nhị thức Newton và Đường Conic trong hình học thực tiễn",
+          "formulas": [
+            "Khai triển nhị thức Newton tính hệ số và số hạng tổng quát: $T_{k+1} = C_n^k a^{n-k} b^k$.",
+            "Áp dụng tính chất tâm sai đường conic $e = \\frac{c}{a}$ để giải quyết các bài toán quỹ tích và thiết kế kiến trúc."
+          ]
+        }
+      ],
+      "_updatedAt": 1797221557639
+    }
+  },
+  "lesson_details": [
+    {
+      "lesson_id": "T10_C1_B1",
+      "lesson_title": "Bài 1. Mệnh đề",
+      "theory": [
+        "(1) Mệnh đề & Mệnh đề chứa biến:\nBước 1: Nhận biết câu khẳng định có tính đúng hoặc sai xác định.\nBước 2: Loại trừ câu hỏi, câu cảm thán.\nBước 3: Xác định mệnh đề chứa biến dựa trên giá trị của biến.",
+        "(2) Mệnh đề phủ định ($\\overline{P}$):\nBước 1: Xác định tính đúng sai của mệnh đề ban đầu $P$.\nBước 2: Đổi quan hệ tương ứng ($= \\leftrightarrow \\neq$, $> \\leftrightarrow \\le$, $< \\leftrightarrow \\ge$).\nBước 3: Đổi từ nối (“và” $\\leftrightarrow$ “hoặc”, “hữu hạn” $\\leftrightarrow$ “vô hạn”).",
+        "(3) Mệnh đề kéo theo ($P \\Rightarrow Q$):\nBước 1: Kiểm tra tính đúng sai của giả thiết $P$ và kết luận $Q$.\nBước 2: Xác định mệnh đề kéo theo chỉ sai khi $P$ đúng và $Q$ sai.\nBước 3: Phát biểu điều kiện đủ $P$ và điều kiện cần $Q$.",
+        "(4) Mệnh đề đảo & Mệnh đề tương đương ($P \\Leftrightarrow Q$):\nBước 1: Lập mệnh đề đảo $Q \\Rightarrow P$.\nBước 2: Kiểm tra tính đúng sai của cả hai chiều kéo theo.\nBước 3: Kết luận mệnh đề tương đương ($P$ là điều kiện cần và đủ của $Q$).",
+        "(5) Kí hiệu với mọi ($\\forall$) và tồn tại ($\\exists$):\nBước 1: Đọc và hiểu ý nghĩa của lượng từ $\\forall$ và $\\exists$.\nBước 2: Kiểm tra tính đúng sai với mọi phần tử hoặc ít nhất một phần tử."
+      ],
+      "formulas": [
+        "Phủ định kí hiệu với mọi: $\\overline{\\forall x \\in X, P(x)} \\equiv \\exists x \\in X, \\overline{P(x)}$.",
+        "Phủ định kí hiệu tồn tại: $\\overline{\\exists x \\in X, P(x)} \\equiv \\forall x \\in X, \\overline{P(x)}$.",
+        "Mệnh đề tương đương: $P \\Leftrightarrow Q$ đúng $\\Leftrightarrow (P \\Rightarrow Q)$ đúng và $(Q \\Rightarrow P)$ đúng."
+      ],
+      "svg_title": "Bảng chân trị mệnh đề kéo theo, tương đương & Quy tắc phủ định kí hiệu $\\forall$, $\\exists$",
+      "svg_preset": "T10_C1_B1"
+    },
+    {
+      "lesson_id": "T10_C1_B2",
+      "lesson_title": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+      "theory": [
+        "(1) Mô tả tập hợp & Tập rỗng:\nBước 1: Liệt kê phần tử hoặc chỉ ra tính chất đặc trưng.\nBước 2: Xác định số phần tử $n(X)$ của tập hữu hạn $X$.\nBước 3: Xác định tập rỗng $\\emptyset$ với $n(\\emptyset) = 0$.",
+        "(2) Tập con & Hai tập hợp bằng nhau:\nBước 1: Thiết lập quan hệ $A \\subset B \\Leftrightarrow (\\forall x, x \\in A \\Rightarrow x \\in B)$.\nBước 2: Kiểm tra tính chất $\\emptyset \\subset A$ và $A \\subset A$.\nBước 3: Xác định số tập con $2^n$ và điều kiện hai tập bằng nhau $A = B$.",
+        "(3) Mối quan hệ giữa các tập hợp số:\nBước 1: Nhận diện các tập hợp số cơ bản.\nBước 2: Sắp xếp theo thứ tự bao hàm $\\mathbb{N}^* \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$.",
+        "(4) Các tập con thường dùng của $\\mathbb{R}$:\nBước 1: Xác định khoảng $(a; b)$, $(a; +\\infty)$, $(-\\infty; b)$.\nBước 2: Xác định đoạn $[a; b]$.\nBước 3: Xác định nửa khoảng $[a; b)$, $(a; b]$, $[a; +\\infty)$, $(-\\infty; b]$.",
+        "(5) Các phép toán tập hợp:\nBước 1: Xác định giao $A \\cap B$ và hợp $A \\cup B$.\nBước 2: Xác định hiệu $A \\setminus B$.\nBước 3: Xác định phần bù $C_E A = E \\setminus A$ khi $A \\subset E$."
+      ],
+      "formulas": [
+        "Công thức đếm số phần tử: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.",
+        "Số tập con của tập có $n$ phần tử là $2^n$; số tập con có $k$ phần tử là $C_n^k$."
+      ],
+      "svg_title": "Biểu đồ Ven (Giao, Hợp, Hiệu) & Biểu diễn các tập con thường dùng của $\\mathbb{R}$",
+      "svg_preset": "T10_C1_B2"
+    },
+    {
+      "lesson_id": "T10_C1_BT",
+      "lesson_title": "Bài tập cuối chương I",
+      "theory": [
+        "(1) Phương pháp biểu diễn trên trục số:\nBước 1: Biểu diễn tập thứ nhất trên trục số, gạch bỏ phần không thuộc tập đó (dùng ngoặc tròn cho đầu mút không lấy, ngoặc vuông cho đầu mút có lấy).\nBước 2: Biểu diễn tập thứ hai tương tự.\nBước 3: Đọc phần không bị gạch để tìm giao hoặc hợp.",
+        "(2) Giải toán thực tế bằng sơ đồ Ven:\nBước 1: Gọi ẩn là số phần tử ở vùng giao nhau $n(A \\cap B)$.\nBước 2: Thiết lập phương trình dựa trên tổng số phần tử của từng tập và toàn thể.\nBước 3: Giải phương trình và kết luận."
+      ],
+      "formulas": [
+        "Phần bù trong $\\mathbb{R}$: $C_{\\mathbb{R}} A = \\mathbb{R} \\setminus A$; $A \\cap C_{\\mathbb{R}} A = \\emptyset$; $A \\cup C_{\\mathbb{R}} A = \\mathbb{R}$.",
+        "Điều kiện tập con trên trục số: $[a; b] \\subset [c; d] \\Leftrightarrow c \\le a < b \\le d$."
+      ],
+      "svg_title": "Biểu diễn khoảng, đoạn trên trục số & Quy tắc gạch bỏ tìm giao, hợp, hiệu",
+      "svg_preset": "T10_C1_BT"
+    },
+    {
+      "lesson_id": "T10_C2_B3",
+      "lesson_title": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+      "theory": [
+        "**Khái niệm:** Bất phương trình bậc nhất hai ẩn $x, y$ có dạng tổng quát là $ax + by \\le c$ (hoặc $ax + by < c$, $ax + by \\ge c$, $ax + by > c$), trong đó $a, b, c$ là các số thực đã cho và $a, b$ không đồng thời bằng $0$.\nCặp số $(x_0; y_0)$ được gọi là một nghiệm của bất phương trình nếu khi thay $x = x_0$ và $y = y_0$ vào bất phương trình ta được một mệnh đề đúng.",
+        "**Quy tắc biểu diễn miền nghiệm của bất phương trình $ax + by \\le c$ trên mặt phẳng tọa độ $Oxy$:**\nBước 1: Trong mặt phẳng tọa độ $Oxy$, vẽ đường thẳng bờ $d: ax + by = c$ (vẽ nét liền nếu bất phương trình có dấu $\\le$ hoặc $\\ge$, vẽ nét đứt nếu bất phương trình có dấu $<$ hoặc $>$).\nBước 2: Chọn một điểm thử $M_0(x_0; y_0) \\notin d$ (thường chọn gốc tọa độ $O(0; 0)$ nếu đường thẳng không đi qua gốc tọa độ).\nBước 3: Tính giá trị $ax_0 + by_0$ và so sánh với $c$. Nếu khẳng định đúng thì nửa mặt phẳng bờ $d$ chứa $M_0$ là miền nghiệm; nếu sai thì nửa mặt phẳng không chứa $M_0$ là miền nghiệm (phần còn lại gạch bỏ)."
+      ],
+      "formulas": [
+        "Bất phương trình bậc nhất hai ẩn luôn có vô số nghiệm trên mặt phẳng tọa độ.",
+        "Miền nghiệm của bất phương trình $ax + by \\le c$ là một nửa mặt phẳng kể cả bờ $d: ax + by = c$."
+      ],
+      "svg_title": "Biểu diễn miền nghiệm của BPT bậc nhất hai ẩn trên mặt phẳng tọa độ Oxy",
+      "svg_preset": "T10_C2_B3"
+    },
+    {
+      "lesson_id": "T10_C2_B4",
+      "lesson_title": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+      "theory": [
+        "**Khái niệm hệ bất phương trình bậc nhất hai ẩn:** Là hệ gồm hai hay nhiều bất phương trình bậc nhất hai ẩn có chung các ẩn số. Nghiệm của hệ là cặp số $(x_0; y_0)$ đồng thời là nghiệm của tất cả các bất phương trình trong hệ đó.",
+        "**Cách xác định miền nghiệm của hệ bất phương trình:**\nBước 1: Trên cùng một mặt phẳng tọa độ $Oxy$, biểu diễn miền nghiệm của từng bất phương trình trong hệ bằng cách vẽ các đường thẳng bờ và gạch bỏ phần không phải là miền nghiệm.\nBước 2: Phần mặt phẳng không bị gạch bỏ chính là miền nghiệm của hệ bất phương trình (thường là một miền đa giác lồi hoặc miền phẳng mở).\nBước 3: Xác định tọa độ các đỉnh của miền đa giác lồi (nếu có) bằng cách giải các hệ phương trình hoành độ giao điểm của các đường thẳng bờ.",
+        "**Định lí về giá trị lớn nhất và giá trị nhỏ nhất:** Giá trị lớn nhất (GTLN) và giá trị nhỏ nhất (GTNN) của biểu thức tuyến tính $F(x; y) = mx + ny$ trên một miền đa giác lồi đạt được tại một trong các đỉnh của miền đa giác đó."
+      ],
+      "formulas": [
+        "Bước 1: Xác định tập hợp các đỉnh $A_1(x_1; y_1), A_2(x_2; y_2), \\dots, A_k(x_k; y_k)$ của miền nghiệm đa giác lồi.",
+        "Bước 2: Tính giá trị của hàm mục tiêu $F(x; y) = mx + ny$ tại từng đỉnh: $F(A_1), F(A_2), \\dots, F(A_k)$.",
+        "Bước 3: So sánh các giá trị vừa tính để kết luận giá trị lớn nhất và giá trị nhỏ nhất của $F(x; y)$ trên miền nghiệm."
+      ],
+      "svg_title": "Miền nghiệm đa giác lồi của Hệ BPT & Định lí GTLN, GTNN tại các đỉnh",
+      "svg_preset": "T10_C2_B4"
+    },
+    {
+      "lesson_id": "T10_C2_BT",
+      "lesson_title": "Bài tập cuối chương II",
+      "theory": [
+        "**Quy trình 4 bước mô hình hóa và giải bài toán tối ưu thực tế (sản xuất, pha chế, vận tải, dinh dưỡng):**\nBước 1: Đặt các ẩn số $x, y$ cho các đại lượng cần tìm và xác định điều kiện ban đầu của ẩn (thường là $x \\ge 0, y \\ge 0$).\nBước 2: Thiết lập hệ bất phương trình bậc nhất hai ẩn biểu diễn các điều kiện ràng buộc của bài toán (nguyên liệu, thời gian, kinh phí) và xây dựng hàm mục tiêu tuyến tính $F(x; y) = mx + ny$.\nBước 3: Biểu diễn miền nghiệm của hệ bất phương trình trên mặt phẳng tọa độ $Oxy$ và tìm tọa độ các đỉnh của miền đa giác lồi.\nBước 4: Tính giá trị của hàm mục tiêu tại các đỉnh, từ đó tìm giá trị lớn nhất hoặc nhỏ nhất theo yêu cầu bài toán."
+      ],
+      "formulas": [
+        "Lưu ý quan trọng: Nếu bài toán yêu cầu tìm số lượng sản phẩm, số chuyến xe hoặc số người thì nghiệm $(x; y)$ tối ưu phải thỏa mãn điều kiện nguyên $x, \\, y \\in \\mathbb{N}$ hoặc $x, \\, y \\in \\mathbb{Z}$.",
+        "Khi điểm tối ưu trên lý thuyết không có tọa độ nguyên, ta cần kiểm tra các điểm có tọa độ nguyên nằm lân cận trong miền nghiệm để chọn phương án tối ưu thực tế."
+      ],
+      "svg_title": "Quy trình 4 bước mô hình hóa & giải bài toán tối ưu thực tế bằng Hệ BPT hai ẩn",
+      "svg_preset": "T10_C2_BT"
+    },
+    {
+      "lesson_id": "T10_C3_B5",
+      "lesson_title": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
+      "svg_preset": "T10_C3_B5",
+      "svg_title": "Nửa đường tròn đơn vị (0° ≤ α ≤ 180°) & Tính chất hai góc bù nhau",
+      "theory": [
+        "**Định nghĩa trên nửa đường tròn đơn vị:** Với mỗi góc $\\alpha$ ($0^\\circ \\le \\alpha \\le 180^\\circ$), gọi $M(x_0; y_0)$ trên nửa đường tròn đơn vị sao cho $\\widehat{xOM} = \\alpha$. Khi đó: $\\sin\\alpha = y_0 \\ge 0$, $\\cos\\alpha = x_0$, $\\tan\\alpha = \\frac{y_0}{x_0}$ ($\\alpha \\ne 90^\\circ$), $\\cot\\alpha = \\frac{x_0}{y_0}$ ($0^\\circ < \\alpha < 180^\\circ$).",
+        "**Dấu giá trị lượng giác:** Với $0^\\circ < \\alpha < 90^\\circ$ (góc nhọn): $\\sin\\alpha, \\cos\\alpha, \\tan\\alpha, \\cot\\alpha$ đều dương. Với $90^\\circ < \\alpha < 180^\\circ$ (góc tù): $\\sin\\alpha > 0$, còn $\\cos\\alpha < 0, \\tan\\alpha < 0, \\cot\\alpha < 0$.",
+        "**Tính chất hai góc bù nhau ($\\alpha$ và $180^\\circ - \\alpha$):** $\\sin(180^\\circ - \\alpha) = \\sin\\alpha$; $\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$; $\\tan(180^\\circ - \\alpha) = -\\tan\\alpha$; $\\cot(180^\\circ - \\alpha) = -\\cot\\alpha$."
+      ],
+      "formulas": [
+        "Hệ thức lượng giác cơ bản: $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $\\quad \\tan\\alpha \\cdot \\cot\\alpha = 1$ ($0^\\circ < \\alpha < 180^\\circ, \\alpha \\ne 90^\\circ$).",
+        "Công thức biến đổi: $1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha}$ ($\\alpha \\ne 90^\\circ$); $\\quad 1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$ ($0^\\circ < \\alpha < 180^\\circ$)."
+      ]
+    },
+    {
+      "lesson_id": "T10_C3_B6",
+      "lesson_title": "Bài 6. Hệ thức lượng trong tam giác",
+      "svg_preset": "T10_C3_B6",
+      "svg_title": "Tam giác ABC nội tiếp đường tròn (O; R): Định lí Côsin, Định lí Sin & Diện tích",
+      "theory": [
+        "**Định lí côsin:** Trong $△ABC$ có $BC = a, CA = b, AB = c$, bình phương một cạnh bằng tổng bình phương hai cạnh kia trừ đi hai lần tích của chúng với côsin góc xen giữa. Hệ quả dùng để tính góc khi biết 3 cạnh và nhận dạng tam giác nhọn/vuông/tù.",
+        "**Định lí sin:** Trong $△ABC$ với bán kính đường tròn ngoại tiếp $R$, tỉ số giữa độ dài mỗi cạnh và sin của góc đối diện bằng $2R$.",
+        "**Giải tam giác & Ứng dụng thực tế:** Tìm các cạnh và góc còn lại của tam giác khi biết 3 yếu tố (c-g-c, g-c-g, c-c-c), ứng dụng đo chiều cao tháp, khoảng cách hai điểm không tới được."
+      ],
+      "formulas": [
+        "Định lí côsin & Hệ quả: $a^2 = b^2 + c^2 - 2bc\\cos A \\Rightarrow \\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$ (tương tự cho $b^2, c^2$).",
+        "Định lí sin: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$.",
+        "5 công thức diện tích tam giác: $S = \\frac{1}{2}ah_a = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}$ với $p = \\frac{a+b+c}{2}$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C4_B7",
+      "lesson_title": "Bài 7. Các khái niệm mở đầu",
+      "svg_preset": "T10_C4_B7",
+      "svg_title": "Khái niệm Vectơ, Giá, Độ dài, Hai vectơ cùng phương – cùng hướng – bằng nhau",
+      "theory": [
+        "**Vectơ & Độ dài vectơ:** Vectơ là một đoạn thẳng có hướng (đã chỉ rõ điểm đầu và điểm cuối), kí hiệu $\\overrightarrow{AB}$ (hoặc $\\overrightarrow{a}, \\overrightarrow{u}$). Độ dài vectơ $\\overrightarrow{AB}$ là độ dài đoạn thẳng $AB$, kí hiệu $|\\overrightarrow{AB}| = AB$.",
+        "**Giá, Phương và Hướng:** Đường thẳng đi qua điểm đầu và điểm cuối của vectơ gọi là <em>giá</em> của vectơ đó. Hai vectơ <em>cùng phương</em> nếu giá của chúng song song hoặc trùng nhau; hai vectơ cùng phương chỉ có thể <em>cùng hướng</em> hoặc <em>ngược hướng</em>.",
+        "**Hai vectơ bằng nhau & Vectơ-không:** Hai vectơ $\\overrightarrow{a} = \\overrightarrow{b}$ khi và chỉ khi chúng cùng hướng và cùng độ dài. Vectơ-không $\\overrightarrow{0} = \\overrightarrow{AA}$ có độ dài $0$, cùng phương và cùng hướng với mọi vectơ."
+      ],
+      "formulas": [
+        "$\\overrightarrow{a} = \\overrightarrow{b} \\Leftrightarrow \\begin{cases} \\overrightarrow{a}, \\overrightarrow{b} \\text{ cùng hướng} \\\\ |\\overrightarrow{a}| = |\\overrightarrow{b}| \\end{cases}$",
+        "Từ $n$ điểm phân biệt tạo được $A_n^2 = n(n-1)$ vectơ khác $\\overrightarrow{0}$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C4_B8",
+      "lesson_title": "Bài 8. Tổng và hiệu của hai vectơ",
+      "svg_preset": "T10_C4_B8",
+      "svg_title": "Quy tắc ba điểm, Quy tắc hình bình hành & Quy tắc hiệu chung gốc",
+      "theory": [
+        "**Tổng hai vectơ:** Từ điểm $A$ bất kì vẽ $\\overrightarrow{AB} = \\overrightarrow{a}$ và $\\overrightarrow{BC} = \\overrightarrow{b}$ thì $\\overrightarrow{AC} = \\overrightarrow{a} + \\overrightarrow{b}$. Phép cộng vectơ có tính chất giao hoán, kết hợp và cộng với $\\overrightarrow{0}$.",
+        "**Vectơ đối & Hiệu hai vectơ:** Vectơ đối của $\\overrightarrow{a}$ kí hiệu $-\\overrightarrow{a}$ (cùng độ dài, ngược hướng với $\\overrightarrow{a}$); vectơ đối của $\\overrightarrow{AB}$ là $\\overrightarrow{BA}$. Hiệu $\\overrightarrow{a} - \\overrightarrow{b} = \\overrightarrow{a} + (-\\overrightarrow{b})$."
+      ],
+      "formulas": [
+        "Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ (nối đuôi); $\\quad$ Quy tắc hiệu: $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$ (chung gốc).",
+        "Quy tắc hình bình hành: Cho hình bình hành $ABCD$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.",
+        "Đặc trưng trung điểm & trọng tâm: $I$ là trung điểm $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\overrightarrow{0}$; $G$ là trọng tâm $△ABC \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\overrightarrow{0}$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C4_B9",
+      "lesson_title": "Bài 9. Tích của một vectơ với một số",
+      "svg_preset": "T10_C4_B9",
+      "svg_title": "Tích $k\\overrightarrow{a}$ ($k > 0, k < 0$) & Hệ thức trung điểm $I$, trọng tâm $G$",
+      "theory": [
+        "**Định nghĩa tích $k\\overrightarrow{a}$:** Cho số thực $k \\ne 0$ và vectơ $\\overrightarrow{a} \\ne \\overrightarrow{0}$. Tích $k\\overrightarrow{a}$ là vectơ có độ dài $|k|\\cdot|\\overrightarrow{a}|$, cùng hướng với $\\overrightarrow{a}$ nếu $k > 0$ và ngược hướng với $\\overrightarrow{a}$ nếu $k < 0$. Quy ước $0\\overrightarrow{a} = \\overrightarrow{0}$, $k\\overrightarrow{0} = \\overrightarrow{0}$.",
+        "**Tính chất & Điều kiện cùng phương:** $k(\\overrightarrow{a} \\pm \\overrightarrow{b}) = k\\overrightarrow{a} \\pm k\\overrightarrow{b}$; $(h + k)\\overrightarrow{a} = h\\overrightarrow{a} + k\\overrightarrow{a}$; $h(k\\overrightarrow{a}) = (hk)\\overrightarrow{a}$. Hai vectơ $\\overrightarrow{a}, \\overrightarrow{b}$ ($\\overrightarrow{b} \\ne \\overrightarrow{0}$) cùng phương $\\Leftrightarrow \\exists k \\in \\mathbb{R}: \\overrightarrow{a} = k\\overrightarrow{b}$."
+      ],
+      "formulas": [
+        "Điều kiện ba điểm thẳng hàng: $A, B, C$ thẳng hàng $\\Leftrightarrow \\overrightarrow{AB} = k\\overrightarrow{AC}$ ($k \\in \\mathbb{R}$).",
+        "Trung điểm $I$ của $AB$: $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ ($\\forall M$).",
+        "Trọng tâm $G$ của $△ABC$: $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$ ($\\forall M$)."
+      ]
+    },
+    {
+      "lesson_id": "T10_C4_B10",
+      "lesson_title": "Bài 10. Vectơ trong mặt phẳng tọa độ",
+      "svg_preset": "T10_C4_B10",
+      "svg_title": "Hệ trục tọa độ $Oxy$, vectơ đơn vị $\\overrightarrow{i}, \\overrightarrow{j}$ & Tọa độ điểm $M(x_0; y_0)$",
+      "theory": [
+        "**Hệ trục tọa độ $Oxy$:** Gồm hai trục $Ox \\perp Oy$ tại gốc $O$ với hai vectơ đơn vị $\\overrightarrow{i} = (1; 0)$ trên $Ox$ và $\\overrightarrow{j} = (0; 1)$ trên $Oy$.",
+        "**Tọa độ vectơ & Tọa độ điểm:** $\\overrightarrow{u} = x\\overrightarrow{i} + y\\overrightarrow{j} \\Leftrightarrow \\overrightarrow{u} = (x; y)$. Điểm $M(x; y) \\Leftrightarrow \\overrightarrow{OM} = (x; y)$."
+      ],
+      "formulas": [
+        "Phép toán tọa độ: $\\overrightarrow{u} \\pm \\overrightarrow{v} = (x_1 \\\\\\\\\\pm x_2; y_1 \\pm y_2)$; $\\quad k\\overrightarrow{u} = (kx_1; ky_1)$.",
+        "Vectơ qua 2 điểm & Độ dài đoạn thẳng: $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$; $\\quad AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.",
+        "Trung điểm $I$ của $AB$: $I\\left(\\frac{x_A+x_B}{2}; \\frac{y_A+y_B}{2}\\right)$; $\\quad$ Trọng tâm $G$ của $△ABC$: $G\\left(\\frac{x_A+x_B+x_C}{3}; \\frac{y_A+y_B+y_C}{3}\\right)$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C4_B11",
+      "lesson_title": "Bài 11. Tích vô hướng của hai vectơ",
+      "svg_preset": "T10_C4_B11",
+      "svg_title": "Góc giữa hai vectơ và Tích vô hướng của hai vectơ",
+      "theory": [
+        "**Góc giữa hai vectơ:** Từ điểm $A$ bất kì vẽ $\\overrightarrow{AB} = \\overrightarrow{u}$ và $\\overrightarrow{AC} = \\overrightarrow{v}$ ($\\overrightarrow{u}, \\overrightarrow{v} \\ne \\overrightarrow{0}$), khi đó $(\\overrightarrow{u}, \\overrightarrow{v}) = \\widehat{BAC}$ với $0^\\circ \\le (\\overrightarrow{u}, \\overrightarrow{v}) \\le 180^\\circ$.",
+        "**Định nghĩa tích vô hướng:** $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$ (nếu một trong hai vectơ bằng $\\overrightarrow{0}$ thì $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$). Bình phương vô hướng: $\\overrightarrow{u}^2 = |\\overrightarrow{u}|^2$."
+      ],
+      "formulas": [
+        "Biểu thức tọa độ tích vô hướng: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = x_1x_2 + y_1y_2$.",
+        "Độ dài vectơ & Côsin góc giữa hai vectơ: $|\\overrightarrow{u}| = \\sqrt{x_1^2 + y_1^2}$; $\\quad \\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\frac{x_1x_2 + y_1y_2}{\\sqrt{x_1^2+y_1^2}\\cdot\\sqrt{x_2^2+y_2^2}}$.",
+        "Điều kiện vuông góc: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0 \\Leftrightarrow x_1x_2 + y_1y_2 = 0$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C4_BT",
+      "lesson_title": "Bài tập cuối chương IV",
+      "svg_preset": "T10_C4_BT",
+      "svg_title": "Tổng hợp Chương IV: Điều kiện thẳng hàng và vuông góc trong mặt phẳng Oxy",
+      "theory": [
+        "**Tổng hợp phương pháp giải toán Chương IV:** Phân tích một vectơ theo hai vectơ không cùng phương dựa trên quy tắc ba điểm, trung điểm, trọng tâm; sử dụng phương pháp tọa độ hóa trong $Oxy$ để giải nhanh các bài toán cực trị độ dài, chứng minh thẳng hàng, vuông góc và tính công cơ học."
+      ],
+      "formulas": [
+        "Cùng phương trong $Oxy$: $\\overrightarrow{u} = (x_1; y_1)$ và $\\overrightarrow{v} = (x_2; y_2)$ cùng phương $\\Leftrightarrow x_1y_2 - x_2y_1 = 0$.",
+        "Vuông góc trong $Oxy$: $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow x_1x_2 + y_1y_2 = 0$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C5_B12",
+      "lesson_title": "Bài 12. Số gần đúng và sai số",
+      "theory": [
+        "**Số gần đúng & Sai số tuyệt đối:** Nếu $a$ là số gần đúng của số đúng $\\overline{a}$ thì $\\Delta_a = |\\overline{a} - a|$ là sai số tuyệt đối. Nếu $\\Delta_a \\le d$ thì $d$ là độ chính xác của số gần đúng, viết $\\overline{a} = a \\pm d$ (tức $\\overline{a} \\in [a - d; a + d]$).",
+        "**Sai số tương đối:** $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$; sai số tương đối càng nhỏ thì chất lượng phép đo đạc hoặc tính toán càng cao.",
+        "**Quy tắc quy tròn số gần đúng:** Nếu độ chính xác $d$ ở hàng nào thì quy tròn số $a$ đến hàng cao hơn một bậc (ví dụ $d = 0,03$ ở hàng phần trăm thì quy tròn $a$ đến hàng phần chục)."
+      ],
+      "formulas": [
+        "Sai số tuyệt đối: $\\Delta_a = |\\overline{a} - a| \\le d$.",
+        "Sai số tương đối: $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$.",
+        "Bước 1: Xác định độ chính xác $d$ từ giả thiết hoặc từ sai số tuyệt đối cho trước.",
+        "Bước 2: Xác định hàng quy tròn dựa vào độ chính xác $d$ (hàng cao hơn một bậc so với hàng của chữ số khác 0 đầu tiên của $d$).",
+        "Bước 3: Thực hiện quy tròn số gần đúng $a$ đến hàng vừa xác định."
+      ],
+      "svg_title": "Biểu diễn Số gần đúng a, Số đúng và Độ chính xác d trên trục số",
+      "svg_preset": "T10_C5_B12"
+    },
+    {
+      "lesson_id": "T10_C5_B13",
+      "lesson_title": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+      "theory": [
+        "**Số trung bình cộng ($\\overline{x}$):** $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$, đại diện cho mức độ trung bình của mẫu nhưng nhạy cảm với các giá trị bất thường quá lớn hoặc quá nhỏ.",
+        "**Trung vị ($M_e$):** Sắp xếp mẫu số liệu theo thứ tự không giảm $x_1 \\le x_2 \\le \\dots \\le x_n$. Nếu $n = 2k + 1$ (lẻ) thì $M_e = x_{k+1}$; nếu $n = 2k$ (chẵn) thì $M_e = \\frac{x_k + x_{k+1}}{2}$.",
+        "**Tứ phân vị ($Q_1, Q_2, Q_3$):** Chia mẫu số liệu đã sắp xếp thành 4 phần đều nhau: $Q_2 = M_e$, $Q_1$ là trung vị của nửa số liệu bên trái $Q_2$ (không kể $Q_2$ nếu $n$ lẻ), $Q_3$ là trung vị của nửa số liệu bên phải $Q_2$.",
+        "**Mốt ($M_o$):** Là giá trị có tần số xuất hiện lớn nhất trong mẫu số liệu (một mẫu có thể có nhiều mốt)."
+      ],
+      "formulas": [
+        "Số trung bình: $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^n x_i = \\frac{n_1x_1 + n_2x_2 + \\dots + n_kx_k}{n}$.",
+        "Trung vị: $Q_2 = M_e$; $\\quad$ Mốt $M_o$: giá trị có tần số lớn nhất.",
+        "Bước 1: Sắp xếp dữ liệu theo thứ tự không giảm.",
+        "Bước 2: Áp dụng công thức vị trí và giá trị để tìm $Q_1, Q_2, Q_3, M_e, M_o$."
+      ],
+      "svg_title": "Tứ phân vị Q₁, Q₂ (Trung vị Me), Q₃ chia mẫu số liệu thành 4 phần bằng nhau",
+      "svg_preset": "T10_C5_B13"
+    },
+    {
+      "lesson_id": "T10_C5_B14",
+      "lesson_title": "Bài 14. Các số đặc trưng đo độ phân tán",
+      "theory": [
+        "**Khoảng biến thiên ($R$):** $R = x_{\\max} - x_{\\min}$, đo độ trải rộng của toàn bộ mẫu số liệu nhưng dễ bị ảnh hưởng bởi giá trị ngoại lệ.",
+        "**Khoảng tứ phân vị ($\\Delta_Q$):** $\\Delta_Q = Q_3 - Q_1$, đo độ phân tán của $50\\%$ số liệu nằm ở chính giữa mẫu, không bị ảnh hưởng bởi giá trị ngoại lệ.",
+        "**Phương sai ($s^2$) & Độ lệch chuẩn ($s$):** Đo mức độ phân tán của các số liệu quanh số trung bình $\\overline{x}$. Độ lệch chuẩn $s$ có cùng đơn vị đo với mẫu số liệu; $s$ càng nhỏ thì dữ liệu càng đồng đều, ổn định."
+      ],
+      "formulas": [
+        "Khoảng biến thiên & Khoảng tứ phân vị: $R = x_{\\max} - x_{\\min}$; $\\quad \\Delta_Q = Q_3 - Q_1$.",
+        "Phương sai & Độ lệch chuẩn: $s^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^n x_i^2 - \\overline{x}^2$; $\\quad s = \\sqrt{s^2}$.",
+        "Quy tắc giá trị bất thường (ngoại lệ): $x > Q_3 + 1,5\\Delta_Q$ hoặc $x < Q_1 - 1,5\\Delta_Q$."
+      ],
+      "svg_title": "Khoảng biến thiên R, Khoảng tứ phân vị ΔQ và Quy tắc phát hiện giá trị ngoại lệ",
+      "svg_preset": "T10_C5_B14"
+    },
+    {
+      "lesson_id": "T10_C5_BT",
+      "lesson_title": "Bài tập cuối chương V",
+      "theory": [
+        "**Tổng hợp Chương V:** Thành thạo cả tính toán thủ công và sử dụng máy tính cầm tay (Casio fx-580VN X / 880BTG) để tìm các số đặc trưng đo xu thế trung tâm và độ phân tán, từ đó so sánh mức độ đồng đều giữa hai nhóm đối tượng trong thực tiễn."
+      ],
+      "formulas": [
+        "Tính chất khi biến đổi dữ liệu $y_i = k x_i + c$: $\\overline{y} = k\\overline{x} + c$; $s_y = |k|\\cdot s_x$; $s_y^2 = k^2 \\cdot s_x^2$ (cộng hằng số $c$ không làm thay đổi $R, \\Delta_Q, s^2, s$).",
+        "Bước 1: Nhập mẫu số liệu vào máy tính cầm tay (Bật chế độ thống kê STAT: Menu 6 hoặc Menu 3 tuỳ dòng máy).",
+        "Bước 2: Gọi các đại lượng thống kê từ bộ nhớ máy tính để xuất kết quả $\\overline{x}, s, x_{\\min}, Q_1, M_e, Q_3, x_{\\max}$.",
+        "Bước 3: Trình bày lời giải chi tiết và kết luận bài toán thực tiễn."
+      ],
+      "svg_title": "Hướng dẫn bấm máy tính Casio tính nhanh số trung bình, phương sai, độ lệch chuẩn",
+      "svg_preset": "T10_C5_BT"
+    },
+    {
+      "lesson_id": "T10_C6_B15",
+      "lesson_title": "Bài 15. Hàm số",
+      "theory": [
+        "**Hàm số, Tập xác định & Tập giá trị:** \n(1) Cho tập khác rỗng $D \\subset \\mathbb{R}$. Hàm số $f$ xác định trên $D$ là quy tắc đặt tương ứng mỗi số $x \\in D$ với duy nhất một số $y \\in \\mathbb{R}$. \n(2) $D$ được gọi là <em>tập xác định</em>, tập hợp $T = \\{f(x) \\mid x \\in D\\}$ được gọi là <em>tập giá trị</em> của hàm số.",
+        "**Đồ thị hàm số:** \n(1) Đồ thị của hàm số $y = f(x)$ xác định trên tập $D$ là tập hợp tất cả các điểm $M(x; f(x))$ trên mặt phẳng tọa độ $Oxy$ với mọi $x \\in D$. \n(2) Điểm $M(x_0; y_0)$ thuộc đồ thị hàm số $\\Leftrightarrow x_0 \\in D$ và $y_0 = f(x_0)$.",
+        "**Sự biến thiên của hàm số:** \n(1) Hàm số đồng biến trên khoảng $(a; b)$ nếu $\\forall x_1, x_2 \\in (a; b)$, $x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$ (đồ thị đi lên từ trái sang phải). \n(2) Hàm số nghịch biến trên khoảng $(a; b)$ nếu $\\forall x_1, x_2 \\in (a; b)$, $x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$ (đồ thị đi xuống từ trái sang phải)."
+      ],
+      "formulas": [
+        "Bước 1: Nhận diện cấu trúc biểu thức chứa ẩn số trong công thức hàm số để xác định điều kiện xác định.",
+        "Bước 2: Áp dụng các điều kiện cơ bản của biểu thức đại số: \n- Biểu thức phân thức $\\frac{P(x)}{Q(x)}$ có nghĩa $\\Leftrightarrow Q(x) \\neq 0$. \n- Biểu thức căn thức bậc hai $\\sqrt{P(x)}$ có nghĩa $\\Leftrightarrow P(x) \\geq 0$. \n- Biểu thức vừa có căn vừa có mẫu $\\frac{P(x)}{\\sqrt{Q(x)}}$ có nghĩa $\\Leftrightarrow Q(x) > 0$.",
+        "Bước 3: Tổng hợp và lấy giao các tập điều kiện để kết luận tập xác định $D$ của hàm số."
+      ],
+      "svg_title": "Đồ thị minh họa hàm số đồng biến và nghịch biến trên khoảng (a; b)",
+      "svg_preset": "T10_C6_B15"
+    },
+    {
+      "lesson_id": "T10_C6_B16",
+      "lesson_title": "Bài 16. Hàm số bậc hai",
+      "theory": [
+        "**Định nghĩa hàm số bậc hai:** \n(1) Hàm số bậc hai là hàm số được cho bằng biểu thức có dạng $y = ax^2 + bx + c$, trong đó $a, b, c$ là các hằng số và $a \\neq 0$. \n(2) Tập xác định của hàm số bậc hai luôn là $D = \\mathbb{R}$.",
+        "**Đồ thị Parabol $(P)$:** \n(1) Đồ thị của hàm số bậc hai $y = ax^2 + bx + c$ ($a \\neq 0$) là một đường parabol có đỉnh là điểm $I\\left(-\\frac{b}{2a}; -\\frac{\\Delta}{4a}\\right)$ và nhận đường thẳng $x = -\\frac{b}{2a}$ làm trục đối xứng. \n(2) Đồ thị cắt trục tung $Oy$ tại điểm $(0; c)$, có bề lõm quay lên trên khi $a > 0$ và quay xuống dưới khi $a < 0$.",
+        "**Chiều biến thiên & Giá trị lớn nhất, nhỏ nhất:** \n(1) Trường hợp $a > 0$: Hàm số nghịch biến trên khoảng $\\left(-\\infty; -\\frac{b}{2a}\\right)$, đồng biến trên khoảng $\\left(-\\frac{b}{2a}; +\\infty\\right)$ và đạt giá trị nhỏ nhất $y_{\\min} = -\\frac{\\Delta}{4a}$ tại $x = -\\frac{b}{2a}$. \n(2) Trường hợp $a < 0$: Hàm số đồng biến trên khoảng $\\left(-\\infty; -\\frac{b}{2a}\\right)$, nghịch biến trên khoảng $\\left(-\\frac{b}{2a}; +\\infty\\right)$ và đạt giá trị lớn nhất $y_{\\max} = -\\frac{\\Delta}{4a}$ tại $x = -\\frac{b}{2a}$."
+      ],
+      "formulas": [
+        "Bước 1: Xác định tọa độ đỉnh của Parabol: $x_I = -\\frac{b}{2a}$, $y_I = f(x_I) = -\\frac{\\Delta}{4a}$ với biệt thức $\\Delta = b^2 - 4ac$.",
+        "Bước 2: Vẽ đường thẳng trục đối xứng $x = -\\frac{b}{2a}$, xác định tọa độ giao điểm với trục tung $(0; c)$ và lấy thêm điểm đối xứng qua trục đối xứng.",
+        "Bước 3: Xác định chiều quay của bề lõm dựa vào dấu của hệ số $a$ ($a > 0$ hướng lên, $a < 0$ hướng xuống) rồi vẽ nét cong parabol đi qua các điểm đã chấm."
+      ],
+      "svg_title": "Đồ thị hàm số bậc hai y = ax^2 + bx + c với a > 0 và a < 0",
+      "svg_preset": "T10_C6_B16"
+    },
+    {
+      "lesson_id": "T10_C6_B17",
+      "lesson_title": "Bài 17. Dấu của tam thức bậc hai",
+      "theory": [
+        "**Tam thức bậc hai:** \n(1) Tam thức bậc hai đối với $x$ là biểu thức có dạng $f(x) = ax^2 + bx + c$, trong đó $a, b, c$ là những hằng số và $a \\neq 0$. \n(2) Biệt thức của tam thức bậc hai là $\\Delta = b^2 - 4ac$ (hoặc biệt thức thu gọn $\\Delta' = b'^2 - ac$).",
+        "**Định lí về dấu tam thức bậc hai:** \n(1) Nếu $\\Delta < 0$ thì $f(x)$ luôn cùng dấu với hệ số $a$ với mọi $x \\in \\mathbb{R}$. \n(2) Nếu $\\Delta = 0$ thì $f(x)$ cùng dấu với hệ số $a$ với mọi $x \\neq -\\frac{b}{2a}$ và $f\\left(-\\frac{b}{2a}\\right) = 0$. \n(3) Nếu $\\Delta > 0$ thì $f(x)$ có hai nghiệm phân biệt $x_1 < x_2$, và áp dụng quy tắc <em>trong trái – ngoài cùng</em> ($f(x)$ trái dấu với hệ số $a$ khi $x \\in (x_1; x_2)$ và cùng dấu với hệ số $a$ khi $x \\in (-\\infty; x_1) \\cup (x_2; +\\infty)$)."
+      ],
+      "formulas": [
+        "Bước 1: Tính biệt thức $\\Delta = b^2 - 4ac$ và tìm nghiệm của tam thức bậc hai nếu $\\Delta \\geq 0$.",
+        "Bước 2: Xác định dấu của hệ số $a$ và áp dụng định lí về dấu tương ứng với từng trường hợp của $\\Delta$.",
+        "Bước 3: Áp dụng điều kiện để tam thức bậc hai không đổi dấu trên $\\mathbb{R}$: \n- $ax^2 + bx + c > 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta < 0 \\end{cases}$ \n- $ax^2 + bx + c \\geq 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta \\leq 0 \\end{cases}$ \n- $ax^2 + bx + c < 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a < 0 \\\\ \\Delta < 0 \\end{cases}$ \n- $ax^2 + bx + c \\leq 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a < 0 \\\\ \\Delta \\leq 0 \\end{cases}$"
+      ],
+      "svg_title": "Minh họa dấu của tam thức bậc hai f(x) theo các trường hợp delta âm, bằng 0, dương",
+      "svg_preset": "T10_C6_B17"
+    },
+    {
+      "lesson_id": "T10_C6_B18",
+      "lesson_title": "Bài 18. Phương trình quy về phương trình bậc hai",
+      "theory": [
+        "**Dạng 1: Phương trình $\\sqrt{ax^2 + bx + c} = \\sqrt{dx^2 + ex + f}$:** \n(1) Đặt điều kiện xác định cho một trong hai biểu thức dưới căn. \n(2) Bình phương hai vế để khử căn, đưa về phương trình bậc hai $ax^2 + bx + c = dx^2 + ex + f$. \n(3) Giải tìm nghiệm $x$ rồi đối chiếu với điều kiện xác định.",
+        "**Dạng 2: Phương trình $\\sqrt{ax^2 + bx + c} = dx + e$:** \n(1) Đặt điều kiện cho vế phải $dx + e \\geq 0$. \n(2) Bình phương hai vế của phương trình để thu được phương trình hệ quả $ax^2 + bx + c = (dx + e)^2$. \n(3) Giải tìm nghiệm rồi đối chiếu nghiệm với điều kiện của vế phải."
+      ],
+      "formulas": [
+        "Bước 1: Biến đổi phương trình chứa căn về đúng các dạng chuẩn cơ bản $\\sqrt{f(x)} = \\sqrt{g(x)}$ hoặc $\\sqrt{f(x)} = g(x)$.",
+        "Bước 2: Thiết lập hệ điều kiện tương đương: \n- $\\sqrt{f(x)} = \\sqrt{g(x)} \\Leftrightarrow \\begin{cases} f(x) \\geq 0 \\text{ (hoặc } g(x) \\geq 0\\text{)} \\\\ f(x) = g(x) \\end{cases}$. \n- $\\sqrt{f(x)} = g(x) \\Leftrightarrow \\begin{cases} g(x) \\geq 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$.",
+        "Bước 3: Giải hệ điều kiện và phương trình hệ quả, sau đó kết luận tập nghiệm chính xác của phương trình ban đầu."
+      ],
+      "svg_title": "Sơ đồ phương pháp giải phương trình chứa căn quy về phương trình bậc hai",
+      "svg_preset": "T10_C6_B18"
+    },
+    {
+      "lesson_id": "T10_C6_BT",
+      "lesson_title": "Bài tập cuối chương VI",
+      "theory": [
+        "**Tổng hợp kiến thức Chương VI:** \n(1) Khảo sát, lập bảng biến thiên và vẽ đồ thị hàm số bậc hai; xác định tọa độ đỉnh, trục đối xứng và giá trị lớn nhất, nhỏ nhất của hàm số. \n(2) Tìm tham số $m$ để tam thức bậc hai thỏa mãn điều kiện không đổi dấu hoặc mang dấu dương/âm trên tập số thực. \n(3) Giải thành thạo các dạng bất phương trình tích, bất phương trình chứa ẩn ở mẫu và phương trình chứa căn thức."
+      ],
+      "formulas": [
+        "Bước 1: Đối với bất phương trình chứa ẩn ở mẫu dạng $\\frac{P(x)}{Q(x)} \\geq 0$, tuyệt đối không nhân chéo khử mẫu khi chưa biết rõ dấu của mẫu thức.",
+        "Bước 2: Chuyển toàn bộ các hạng tử về vế trái, quy đồng mẫu thức chung để đưa bất phương trình về dạng thương hoặc tích so với số $0$.",
+        "Bước 3: Tìm nghiệm của tử thức và mẫu thức, lập bảng xét dấu tổng quát toàn bộ biểu thức và kết luận tập nghiệm."
+      ],
+      "svg_title": "Quy tắc xét dấu biểu thức tích thương và nghiệm bội lẻ bội chẵn",
+      "svg_preset": "T10_C6_BT"
+    },
+    {
+      "lesson_id": "T10_C7_B19",
+      "lesson_title": "Bài 19. Phương trình đường thẳng",
+      "svg_preset": "T10_C7_B19",
+      "svg_title": "Đường thẳng $\\Delta$ qua $M_0(x_0; y_0)$: Vectơ pháp tuyến $\\overrightarrow{n}$ và Vectơ chỉ phương $\\overrightarrow{u}$",
+      "theory": [
+        "**Vectơ pháp tuyến (VTPT) & Vectơ chỉ phương (VTCP):** Vectơ $\\overrightarrow{n} = (a; b) \\ne \\overrightarrow{0}$ có giá vuông góc với $\\Delta$ là VTPT; vectơ $\\overrightarrow{u} = (u_1; u_2) \\ne \\overrightarrow{0}$ có giá song song hoặc trùng với $\\Delta$ là VTCP. Nếu $\\overrightarrow{n} = (a; b)$ là VTPT thì $\\overrightarrow{u} = (-b; a)$ là VTCP và ngược lại.",
+        "**Phương trình tổng quát & Phương trình tham số:** Đường thẳng $\\Delta$ đi qua $M_0(x_0; y_0)$ xác định duy nhất khi biết VTPT hoặc VTCP."
+      ],
+      "formulas": [
+        "PT tổng quát: $a(x - x_0) + b(y - y_0) = 0 \\Leftrightarrow ax + by + c = 0$ ($a^2 + b^2 > 0$).",
+        "PT tham số: $\\begin{cases} x = x_0 + u_1 t \\\\ y = y_0 + u_2 t \\end{cases}$ ($t \\in \\mathbb{R}$); $\\quad$ PT đoạn chắn qua $A(a;0), B(0;b)$: $\\frac{x}{a} + \\frac{y}{b} = 1$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C7_B20",
+      "lesson_title": "Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "svg_preset": "T10_C7_B20",
+      "svg_title": "Góc giữa hai đường thẳng Δ₁, Δ₂ và Khoảng cách từ điểm M₀ đến đường thẳng Δ",
+      "theory": [
+        "**Vị trí tương đối của $\\Delta_1: a_1x + b_1y + c_1 = 0$ và $\\Delta_2: a_2x + b_2y + c_2 = 0$:** Xét hệ phương trình tạo bởi hai phương trình đường thẳng: có nghiệm duy nhất $\\Leftrightarrow \\Delta_1$ cắt $\\Delta_2$; vô nghiệm $\\Leftrightarrow \\Delta_1 \\parallel \\Delta_2$; vô số nghiệm $\\Leftrightarrow \\Delta_1 \\equiv \\Delta_2$.",
+        "**Góc giữa hai đường thẳng:** Là góc nhọn hoặc vuông tạo bởi hai đường thẳng ($0^\\circ \\le \\varphi \\le 90^\\circ$), bằng hoặc bù với góc giữa hai VTPT (hoặc hai VTCP).",
+        "**Khoảng cách từ điểm đến đường thẳng:** Là độ dài đoạn vuông góc hạ từ điểm $M_0(x_0; y_0)$ xuống đường thẳng $\\Delta: ax + by + c = 0$."
+      ],
+      "formulas": [
+        "Góc hai đường thẳng: $\\cos(\\Delta_1, \\Delta_2) = |\\cos(\\overrightarrow{n_1}, \\overrightarrow{n_2})| = \\frac{|a_1a_2 + b_1b_2|}{\\sqrt{a_1^2+b_1^2}\\cdot\\sqrt{a_2^2+b_2^2}}$.",
+        "Khoảng cách: $d(M_0, \\Delta) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$; $\\quad$ Hai đường thẳng phân giác: $\\frac{|a_1x+b_1y+c_1|}{\\sqrt{a_1^2+b_1^2}} = \\frac{|a_2x+b_2y+c_2|}{\\sqrt{a_2^2+b_2^2}}$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C7_B21",
+      "lesson_title": "Bài 21. Đường tròn trong mặt phẳng tọa độ",
+      "svg_preset": "T10_C7_B21",
+      "svg_title": "Đường tròn (C) tâm I(a; b), bán kính R và Tiếp tuyến tại M₀(x₀; y₀)",
+      "theory": [
+        "**Phương trình đường tròn chính tắc & khai triển:** Đường tròn $(C)$ tâm $I(a; b)$, bán kính $R$ có phương trình $(x - a)^2 + (y - b)^2 = R^2$. Dạng khai triển $x^2 + y^2 - 2ax - 2by + c = 0$ là đường tròn $\\Leftrightarrow a^2 + b^2 - c > 0$, khi đó tâm $I(a; b)$ và $R = \\sqrt{a^2 + b^2 - c}$.",
+        "**Vị trí tương đối của đường thẳng $\\Delta$ và đường tròn $(C)$:** $\\Delta$ không cắt $(C) \\Leftrightarrow d(I, \\Delta) > R$; $\\Delta$ tiếp xúc $(C) \\Leftrightarrow d(I, \\Delta) = R$; $\\Delta$ cắt $(C)$ tại hai điểm $A, B \\Leftrightarrow d(I, \\Delta) < R$ (độ dài dây cung $AB = 2\\sqrt{R^2 - d^2(I, \\Delta)}$)."
+      ],
+      "formulas": [
+        "PT đường tròn: $(x - a)^2 + (y - b)^2 = R^2$; $\\quad$ Khai triển: $x^2 + y^2 - 2ax - 2by + c = 0$ ($R = \\sqrt{a^2+b^2-c}$).",
+        "PT tiếp tuyến của $(C)$ tại $M_0(x_0; y_0) \\in (C)$: $(a - x_0)(x - x_0) + (b - y_0)(y - y_0) = 0$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C7_B22",
+      "lesson_title": "Bài 22. Ba đường conic",
+      "svg_preset": "T10_C7_B22",
+      "svg_title": "Đồ thị và các yếu tố chính của Elip (E), Hypebol (H) và Parabol (P)",
+      "theory": [
+        "**Đường Elip $(E)$:** Cho $F_1(-c; 0), F_2(c; 0)$ ($F_1F_2 = 2c > 0$). Tập hợp điểm $M$ thỏa mãn $MF_1 + MF_2 = 2a$ ($a > c > 0$) là Elip có trục lớn $A_1A_2 = 2a$, trục bé $B_1B_2 = 2b$ với $b^2 = a^2 - c^2$.",
+        "**Đường Hypebol $(H)$:** Tập hợp điểm $M$ thỏa mãn $|MF_1 - MF_2| = 2a$ ($0 < a < c$) là Hypebol có trục thực $A_1A_2 = 2a$, trục ảo $2b$ với $b^2 = c^2 - a^2$, hai đường tiệm cận $y = \\\\\\\\\\pm \\frac{b}{a}x$.",
+        "**Đường Parabol $(P)$:** Tập hợp điểm $M$ cách đều tiêu điểm $F\\left(\\frac{p}{2}; 0\\right)$ và đường chuẩn $\\Delta: x = -\\frac{p}{2}$ ($p > 0$) là Parabol có đỉnh $O(0; 0)$, trục đối xứng $Ox$ và tham số tiêu $p$."
+      ],
+      "formulas": [
+        "Elip: $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($a > b > 0, c^2 = a^2 - b^2$); bán kính qua tiêu: $MF_1 = a + \\frac{c}{a}x$, $MF_2 = a - \\frac{c}{a}x$.",
+        "Hypebol: $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ ($a, b > 0, c^2 = a^2 + b^2$).",
+        "Parabol: $y^2 = 2px$ ($p > 0$), tiêu điểm $F\\left(\\frac{p}{2}; 0\\right)$, đường chuẩn $x = -\\frac{p}{2}$, bán kính qua tiêu $MF = x + \\frac{p}{2}$."
+      ]
+    },
+    {
+      "lesson_id": "T10_C8_B23",
+      "lesson_title": "Bài 23. Quy tắc đếm",
+      "theory": [
+        "**Quy tắc cộng:** Một công việc được hoàn thành bởi một trong hai phương án độc lập $A$ (có $m$ cách) hoặc $B$ (có $n$ cách) thì có $m + n$ cách thực hiện công việc đó.",
+        "**Quy tắc nhân:** Một công việc bao gồm hai công đoạn liên tiếp $A$ (có $m$ cách) và $B$ (có $n$ cách) thì có $m \\cdot n$ cách hoàn thành công việc đó.",
+        "**Sơ đồ hình cây:** Dùng để mô tả trực quan mọi khả năng xảy ra qua từng giai đoạn của bài toán đếm.",
+        "**Công thức & Phương pháp giải bài toán đếm:**\n(1) Đọc kỹ đề bài, phân tích rõ công việc cần làm gồm các phương án lựa chọn độc lập hay các công đoạn thực hiện liên tiếp.\n(2) Nếu là các phương án lựa chọn rời nhau (hoặc trường hợp này hoặc trường hợp kia): Áp dụng quy tắc cộng $n_1 + n_2 + \\dots + n_k$.\n(3) Nếu là các công đoạn nối tiếp nhau (phải trải qua công đoạn 1 rồi đến công đoạn 2): Áp dụng quy tắc nhân $n_1 \\times n_2 \\times \\dots \\times n_k$."
+      ],
+      "formulas": [
+        "Quy tắc cộng: $n_1 + n_2 + \\dots + n_k$ cách.",
+        "Quy tắc nhân: $n_1 \\times n_2 \\times \\dots \\times n_k$ cách.",
+        "Phương pháp giải bước 1: Phân chia các trường hợp hoặc các công đoạn.",
+        "Phương pháp giải bước 2: Tính số cách cho từng trường hợp/công đoạn.",
+        "Phương pháp giải bước 3: Tổng hợp kết quả bằng phép cộng hoặc phép nhân."
+      ],
+      "svg_title": "Sơ đồ phân biệt Quy tắc cộng (m + n) và Quy tắc nhân (m · n)",
+      "svg_preset": "T10_C8_B23"
+    },
+    {
+      "lesson_id": "T10_C8_B24",
+      "lesson_title": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp",
+      "theory": [
+        "**Hoán vị ($P_n$):** Kết quả của sự sắp xếp thứ tự $n$ phần tử khác nhau của tập hợp $A$ ($n \\ge 1$). Số các hoán vị của $n$ phần tử là $P_n = n!$.",
+        "**Chỉnh hợp ($A_n^k$):** Kết quả của việc lấy $k$ phần tử khác nhau từ $n$ phần tử và **sắp xếp chúng theo một thứ tự nhất định** ($1 \\le k \\le n$).",
+        "**Tổ hợp ($C_n^k$):** Mỗi tập con gồm $k$ phần tử (không phân biệt thứ tự) được lấy từ $n$ phần tử đã cho ($0 \\le k \\le n$).",
+        "**Phương pháp nhận biết và giải toán:**\n(1) Xác định tổng số phần tử $n$ và số phần tử cần lấy/sắp xếp $k$.\n(2) Kiểm tra yếu tố thứ tự: Có quan tâm đến vị trí/thứ tự hay không? Có sắp xếp không?\n(3) Lựa chọn công thức phù hợp: Hoán vị $P_n$, Chỉnh hợp $A_n^k$ (có thứ tự) hoặc Tổ hợp $C_n^k$ (không có thứ tự)."
+      ],
+      "formulas": [
+        "Hoán vị: $P_n = n! = 1 \\cdot 2 \\cdots n$ (quy ước $0! = 1$).",
+        "Chỉnh hợp: $A_n^k = \\frac{n!}{(n - k)!} = n(n - 1)\\cdots(n - k + 1)$.",
+        "Tổ hợp: $C_n^k = \\frac{n!}{k!(n - k)!} = \\frac{A_n^k}{k!}$.",
+        "Tính chất tổ hợp: $C_n^k = C_n^{n-k}$; $\\quad C_{n-1}^{k-1} + C_{n-1}^k = C_n^k$."
+      ],
+      "svg_title": "Phân biệt Hoán vị (P_n), Chỉnh hợp (A_n^k) và Tổ hợp (C_n^k)",
+      "svg_preset": "T10_C8_B24"
+    },
+    {
+      "lesson_id": "T10_C8_B25",
+      "lesson_title": "Bài 25. Nhị thức Newton",
+      "theory": [
+        "**Công thức khai triển $(a + b)^n$ ($n = 4, 5$):** Khai triển $(a + b)^n$ có $n + 1$ số hạng; trong mỗi số hạng, tổng số mũ của $a$ và $b$ luôn bằng $n$; các hệ số đối xứng nhau qua chính giữa và được xác định nhanh bằng tổ hợp $C_n^k$ hoặc tam giác Pascal.",
+        "**Số hạng tổng quát trong khai triển:** Số hạng thứ $k+1$ có dạng $T_{k+1} = C_n^k a^{n-k} b^k$ với $0 \\le k \\le n$.",
+        "**Phương pháp giải toán liên quan đến khai triển Newton:**\n(1) Viết công thức khai triển hoặc số hạng tổng quát $T_{k+1} = C_n^k a^{n-k} b^k$.\n(2) Thu gọn biểu thức số hạng tổng quát, nhóm các lũy thừa của ẩn số.\n(3) Dựa vào yêu cầu bài toán (tìm hệ số của số hạng chứa $x^m$, số hạng không chứa $x$, số hạng lớn nhất) để thiết lập phương trình ẩn $k$ và giải tìm $k$."
+      ],
+      "formulas": [
+        "$(a + b)^4 = C_4^0 a^4 + C_4^1 a^3b + C_4^2 a^2b^2 + C_4^3 ab^3 + C_4^4 b^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$.",
+        "$(a + b)^5 = C_5^0 a^5 + C_5^1 a^4b + C_5^2 a^3b^2 + C_5^3 a^2b^3 + C_5^4 ab^4 + C_5^5 b^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$.",
+        "Số hạng tổng quát: $T_{k+1} = C_n^k a^{n-k} b^k$."
+      ],
+      "svg_title": "Tam giác Pascal & Khai triển Nhị thức Newton (a + b)^n với n = 4, 5",
+      "svg_preset": "T10_C8_B25"
+    },
+    {
+      "lesson_id": "T10_C9_B26",
+      "lesson_title": "Bài 26. Biến cố và định nghĩa cổ điển của xác suất",
+      "theory": [
+        "**Phép thử ngẫu nhiên & Không gian mẫu ($\\Omega$):** Phép thử ngẫu nhiên là hoạt động mà ta không đoán trước được kết quả duy nhất nhưng biết tập hợp tất cả các kết quả có thể xảy ra (gọi là không gian mẫu $\\Omega$).",
+        "**Biến cố ($A$) & Biến cố đối ($\\overline{A}$):** Mỗi biến cố $A$ là một tập con của không gian mẫu $\\Omega$ ($A \\subset \\Omega$). Biến cố “$A$ không xảy ra” là biến cố đối của $A$, kí hiệu $\\overline{A} = \\Omega \\setminus A$.",
+        "**Định nghĩa cổ điển của xác suất:**\n(1) Xét phép thử ngẫu nhiên với không gian mẫu $\\Omega$ gồm hữu hạn các kết quả đồng khả năng\n(2) Giả sử biến cố $A$ liên quan đến phép thử được mô tả là tập con $A \\subset \\Omega$\n(3) Xác suất của biến cố $A$ là $P(A) = \\frac{n(A)}{n(\\Omega)}$."
+      ],
+      "formulas": [
+        "Công thức cổ điển: $P(A) = \\frac{n(A)}{n(\\Omega)}$;",
+        "Tính chất cơ bản: $0 \\le P(A) \\le 1$; $P(\\emptyset) = 0$; $P(\\Omega) = 1$; $P(\\overline{A}) = 1 - P(A)$."
+      ],
+      "svg_title": "Không gian mẫu Ω, Biến cố A và Biến cố đối",
+      "svg_preset": "T10_C9_B26"
+    },
+    {
+      "lesson_id": "T10_C9_B27",
+      "lesson_title": "Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển",
+      "theory": [
+        "**Phương pháp tính xác suất trực tiếp:**\nBước 1: Xác định không gian mẫu $\\Omega$ và đếm số phần tử $n(\\Omega)$\nBước 2: Mô tả các kết quả thuận lợi cho biến cố $A$ và dùng quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp để tính $n(A)$\nBước 3: Tính xác suất $P(A) = \\frac{n(A)}{n(\\Omega)}$.",
+        "**Phương pháp biến cố đối:** Khi bài toán yêu cầu tính xác suất biến cố $A$ chứa nhiều trường hợp (thường có từ khóa <em>“có ít nhất một...”</em>, <em>“không quá...”</em>), ta xét biến cố đối $\\overline{A}$, tính $P(\\overline{A}) = \\frac{n(\\overline{A})}{n(\\Omega)}$ rồi suy ra $P(A) = 1 - P(\\overline{A})$."
+      ],
+      "formulas": [
+        "Công thức tính trực tiếp: $P(A) = \\frac{n(A)}{n(\\Omega)}$;",
+        "Công thức biến cố đối: $P(A) = 1 - P(\\overline{A}) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$."
+      ],
+      "svg_title": "Quy trình 3 bước tính xác suất cổ điển & Phương pháp biến cố đối",
+      "svg_preset": "T10_C9_B27"
+    },
+    {
+      "lesson_id": "T10_C9_BT",
+      "lesson_title": "Bài tập cuối chương IX",
+      "theory": [
+        "**Tổng hợp Chương IX:**\n(1) Kết hợp nhuần nhuyễn quy tắc cộng, quy tắc nhân\n(2) Sử dụng thành thạo hoán vị $P_n$, chỉnh hợp $A_n^k$, tổ hợp $C_n^k$\n(3) Vận dụng linh hoạt biến cố đối $\\overline{A}$ để giải các bài toán xác suất chọn người, chọn thẻ số, gieo xúc xắc, đồng xu và xếp vị trí."
+      ],
+      "formulas": [
+        "Công thức biến cố đối: $n(\\overline{A}) = n(\\Omega) - n(A)$;",
+        "Lưu ý phân biệt: Chọn có thứ tự dùng $A_n^k$ (hoặc nhân tầng) và chọn không thứ tự dùng $C_n^k$ khi tính $n(\\Omega)$ và $n(A)$."
+      ],
+      "svg_title": "Tổng hợp Chương IX: Sơ đồ giải toán xác suất cổ điển",
+      "svg_preset": "T10_C9_BT"
+    },
+    {
+      "lesson_id": "T10_CD1_B1",
+      "lesson_title": "CĐ 1 – Bài 1. Hệ phương trình bậc nhất ba ẩn",
+      "theory": [
+        "Bước 1: Hiểu định nghĩa hệ phương trình bậc nhất ba ẩn dạng $\\begin{cases} a_1x + b_1y + c_1z = d_1 \\\\ a_2x + b_2y + c_2z = d_2 \\\\ a_3x + b_3y + c_3z = d_3 \\end{cases}$.",
+        "Bước 2: Sử dụng các phép biến đổi sơ cấp (khử Gauss) để đưa hệ về dạng tam giác trên.",
+        "Bước 3: Thực hiện thế ngược từ phương trình cuối cùng lên trên để tìm nghiệm của hệ."
+      ],
+      "formulas": [
+        "Khử ẩn ở các phương trình dưới bằng cách nhân một số thích hợp rồi cộng trừ phương trình.",
+        "Dạng tam giác: $\\begin{cases} A_1x + B_1y + C_1z = D_1 \\\\ B_2'y + C_2'z = D_2' \\\\ C_3''z = D_3'' \\end{cases}$."
+      ],
+      "svg_title": "Minh họa phương pháp khử Gauss hệ phương trình ba ẩn",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"40\" y=\"60\">Bước 1: Khử ẩn $x$ từ PT(2) và PT(3)</text><text x=\"40\" y=\"100\">Bước 2: Khử ẩn $y$ từ PT(3)</text><text x=\"40\" y=\"140\">Bước 3: Dạng tam giác &amp; thế ngược tìm $(x; y; z)$</text></svg>"
+    },
+    {
+      "lesson_id": "T10_CD1_B2",
+      "lesson_title": "CĐ 1 – Bài 2. Ứng dụng của hệ phương trình bậc nhất ba ẩn",
+      "theory": [
+        "Bước 1: Đọc đề, chọn ba ẩn là các đại lượng cần tìm và đặt điều kiện thích hợp.",
+        "Bước 2: Lập ba phương trình bậc nhất biểu thị mối quan hệ giữa các ẩn từ giả thiết bài toán thực tế.",
+        "Bước 3: Giải hệ phương trình nhận được và đối chiếu với điều kiện thực tế để kết luận."
+      ],
+      "formulas": [
+        "Mô hình hóa bài toán thực tiễn liên môn (Hóa học, Vật lí, Kinh tế) thành hệ phương trình ba ẩn.",
+        "Nghiệm $(x; y; z)$ thỏa mãn đồng thời ba phương trình của bài toán thực tế."
+      ],
+      "svg_title": "Minh họa mô hình bài toán thực tế giải bằng hệ ba ẩn",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"40\" y=\"60\">Bước 1: Đặt ẩn cho bài toán thực tế</text><text x=\"40\" y=\"100\">Bước 2: Lập hệ 3 phương trình bậc nhất</text><text x=\"40\" y=\"140\">Bước 3: Giải hệ và kết luận nghiệm $(x; y; z)$</text></svg>"
+    },
+    {
+      "lesson_id": "T10_CD2_B3",
+      "lesson_title": "CĐ 2 – Bài 3. Phương pháp quy nạp toán học",
+      "theory": [
+        "Bước 1 (Cơ sở): Kiểm tra xem mệnh đề có đúng với số nguyên $n = n_0$ hay không.",
+        "Bước 2 (Giả thiết): Giả sử mệnh đề đúng với số nguyên bất kỳ $n = k \\ge n_0$.",
+        "Bước 3 (Kết luận): Chứng minh rằng mệnh đề cũng đúng với $n = k + 1$."
+      ],
+      "formulas": [
+        "Bước 1: Chứng minh $P(n_0)$ đúng.",
+        "Bước 2: Giả sử $P(k)$ đúng với $k \\ge n_0$.",
+        "Bước 3: Chứng minh $P(k+1)$ đúng."
+      ],
+      "svg_title": "Minh họa sơ đồ tư duy phương pháp quy nạp toán học",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"40\" y=\"60\">Bước 1: Kiểm tra cơ sở $n = n_0$</text><text x=\"40\" y=\"100\">Bước 2: Giả thiết quy nạp $n = k$</text><text x=\"40\" y=\"140\">Bước 3: Chứng minh với $n = k + 1$</text></svg>"
+    },
+    {
+      "lesson_id": "T10_CD2_B4",
+      "lesson_title": "CĐ 2 – Bài 4. Nhị thức Newton",
+      "theory": [
+        "Bước 1: Nắm vững công thức khai triển nhị thức Newton cho số nguyên dương $n$.",
+        "Bước 2: Xác định số hạng tổng quát (số hạng thứ $k+1$) trong khai triển.",
+        "Bước 3: Vận dụng tính chất của các hệ số nhị thức $C_n^k$ để giải các bài toán tìm hệ số, số hạng thỏa mãn điều kiện."
+      ],
+      "formulas": [
+        "$(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k$",
+        "Số hạng thứ $k+1$: $T_{k+1} = C_n^k a^{n-k} b^k$"
+      ],
+      "svg_title": "Minh họa tam giác Pascal và khai triển nhị thức Newton",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"40\" y=\"60\">Bước 1: Công thức khai triển tổng quát</text><text x=\"40\" y=\"100\">Bước 2: Xác định số hạng $T_{k+1} = C_n^k a^{n-k}b^k$</text><text x=\"40\" y=\"140\">Bước 3: Tính toán hệ số và số hạng thỏa mãn</text></svg>"
+    },
+    {
+      "lesson_id": "T10_CD3_B5",
+      "lesson_title": "CĐ 3 – Bài 5–8. Elip, Hypebol, Parabol & Sự thống nhất ba đường conic",
+      "theory": [
+        "Bước 1: Định nghĩa thống nhất ba đường conic qua tiêu điểm $F$, đường chuẩn $\\Delta$ và tâm sai $e = \\frac{MF}{d(M, \\Delta)} = \\frac{c}{a}$.",
+        "Bước 2: Phân loại conic theo tâm sai: Elip ($0 < e < 1$), Parabol ($e = 1$), Hypebol ($e > 1$).",
+        "Bước 3: Xác định phương trình chính tắc, tiêu cự, đỉnh và các thuộc tính hình học của từng đường conic bao gồm Elip, Hypebol và Parabol."
+      ],
+      "formulas": [
+        "Tâm sai: $e = \\frac{c}{a}$",
+        "Bán kính qua tiêu: $MF_1 = |a + ex|$, $MF_2 = |a - ex|$ (đối với Elip và Hypebol)"
+      ],
+      "svg_title": "Minh họa ba đường Conic: Elip, Hypebol và Parabol",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 13px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"30\" y=\"50\">1. Elip ($0 < e < 1$): $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$</text><text x=\"30\" y=\"90\">2. Hypebol ($e > 1$): $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$</text><text x=\"30\" y=\"130\">3. Parabol ($e = 1$): $y^2 = 2px$</text><text x=\"30\" y=\"165\">Thống nhất qua tiêu điểm $F$, đường chuẩn $\\Delta$, tâm sai $e$.</text></svg>"
+    }
+  ]
+}
