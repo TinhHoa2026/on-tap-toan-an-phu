@@ -1,35 +1,28 @@
 {
   "chapter_id": "T10_C8",
   "title": "Chương 8. Đại số tổ hợp",
-  "summary": "Chương này cung cấp các công cụ định lượng để đếm số phương án thực hiện một công việc thông qua quy tắc cộng, quy tắc nhân, các khái niệm hoán vị, chỉnh hợp, tổ hợp và khai triển nhị thức Newton.",
+  "summary": "Hệ thống kiến thức chuẩn hóa về quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp và công thức khai triển nhị thức Newton với n = 4, 5 theo chương trình GDPT 2018 Kết nối tri thức.",
   "summary_theory": [
     {
-      "topic": "1. Quy tắc đếm cơ bản",
-      "content": "- Quy tắc cộng: Áp dụng khi công việc được thực hiện bởi một trong các phương án độc lập.\n- Quy tắc nhân: Áp dụng khi công việc được thực hiện qua các công đoạn liên tiếp.\n- Phương pháp đếm phần bù:\n(1) Đếm tổng số khả năng có thể xảy ra.\n(2) Đếm số khả năng không thỏa mãn yêu cầu.\n(3) Lấy (1) trừ (2)."
+      "topic": "1. Quy tắc đếm & Hoán vị, Chỉnh hợp, Tổ hợp (Bài 23, 24)",
+      "content": "- **Quy tắc đếm:** Quy tắc cộng ($n_1 + n_2 + \\dots + n_k$) áp dụng cho các phương án độc lập; Quy tắc nhân ($n_1 \\times n_2 \\times \\dots \\times n_k$) áp dụng cho các công đoạn liên tiếp.\n- **Phân biệt $P_n, A_n^k, C_n^k$:** Hoán vị $P_n = n!$ (sắp xếp toàn bộ $n$ phần tử); Chỉnh hợp $A_n^k = \\frac{n!}{(n - k)!}$ (chọn $k$ phần tử có thứ tự); Tổ hợp $C_n^k = \\frac{n!}{k!(n - k)!}$ (chọn $k$ phần tử không cần thứ tự)."
     },
     {
-      "topic": "2. Hoán vị, Chỉnh hợp, Tổ hợp",
-      "content": "- Hoán vị: Sắp xếp thứ tự $n$ phần tử của một tập hợp.\n- Chỉnh hợp: Chọn $k$ phần tử từ $n$ phần tử và sắp xếp chúng theo thứ tự.\n- Tổ hợp: Chọn $k$ phần tử từ $n$ phần tử mà không phân biệt thứ tự."
-    },
-    {
-      "topic": "3. Nhị thức Newton",
-      "content": "- Khai triển các biểu thức có dạng $(a + b)^n$ với $n$ nguyên dương.\n- Hệ số của khai triển được xác định bằng tổ hợp $C_n^k$ hoặc tam giác Pascal."
+      "topic": "2. Khai triển Nhị thức Newton (Bài 25)",
+      "content": "- **Nhị thức bậc 4 và bậc 5:** $(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$; $(a + b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$.\n- **Quy luật dấu:** Với biểu thức $(a - b)^n$, dấu của các số hạng đan xen dương và âm theo dấu của $(-1)^k$."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Chủ đề 1: Bài toán lập số tự nhiên",
+      "model_name": "Mô hình 1: Bài toán lập số tự nhiên, biển số xe, mật khẩu",
       "formulas": [
-        "Bước 1: Gọi số cần lập có dạng $\\overline{a_1a_2\\dots a_n}$.",
-        "Bước 2: Xét các điều kiện ràng buộc (ví dụ $a_1 \\neq 0$, số chẵn thì $a_n \\in \\{0; 2; 4; 6; 8\\}$).",
-        "Bước 3: Áp dụng quy tắc nhân hoặc chỉnh hợp để tính số cách chọn từng chữ số."
+        "Ưu tiên chọn các chữ số có ràng buộc khắt khe (chữ số đầu khác $0$, chữ số tận cùng chẵn/lẻ hoặc chia hết cho $5$) trước, sau đó áp dụng quy tắc nhân hoặc chỉnh hợp $A_n^k$."
       ]
     },
     {
-      "model_name": "Chủ đề 2: Bài toán chọn người và phân công công việc",
+      "model_name": "Mô hình 2: Bài toán chọn đội tuyển, chia nhóm, lập ban cán sự",
       "formulas": [
-        "Nếu chọn $k$ người từ $n$ người để làm cùng một công việc: Dùng tổ hợp $C_n^k$.",
-        "Nếu chọn $k$ người từ $n$ người và phân công vào $k$ vị trí khác nhau: Dùng chỉnh hợp $A_n^k$."
+        "Chọn nhóm không phân biệt chức vụ sử dụng tổ hợp $C_n^k$; chọn nhóm có phân công chức vụ cụ thể sử dụng chỉnh hợp $A_n^k$ hoặc quy tắc nhân."
       ]
     }
   ],
@@ -38,49 +31,45 @@
       "lesson_id": "T10_C8_B23",
       "lesson_title": "Bài 23. Quy tắc đếm",
       "theory": [
-        "**Quy tắc cộng:**\n(1) Giả sử một công việc có thể được thực hiện theo phương án $A$ hoặc phương án $B$.\n(2) Phương án $A$ có $m$ cách thực hiện, phương án $B$ có $n$ cách thực hiện và không trùng với bất kì cách nào của phương án $A$.\n(3) Khi đó, công việc có $m + n$ cách thực hiện.",
-        "**Quy tắc nhân:**\n(1) Giả sử một công việc bao gồm hai công đoạn liên tiếp $A$ và $B$.\n(2) Công đoạn $A$ có $m$ cách thực hiện và với mỗi cách đó, có $n$ cách thực hiện công đoạn $B$.\n(3) Khi đó, công việc có $m \\cdot n$ cách thực hiện.",
-        "**Sơ đồ hình cây:**\n(1) Là sơ đồ giúp liệt kê các khả năng của một bài toán đếm.\n(2) Mỗi nhánh của cây đại diện cho một sự lựa chọn hoặc một bước thực hiện."
+        "**Quy tắc cộng:** \nBước 1: Xác định các phương án độc lập để hoàn thành công việc.\nBước 2: Đếm số cách thực hiện của từng phương án.\nBước 3: Cộng các số cách lại với nhau.",
+        "**Quy tắc nhân:** \nBước 1: Xác định các công đoạn liên tiếp để hoàn thành công việc.\nBước 2: Đếm số cách thực hiện của từng công đoạn.\nBước 3: Nhân các số cách lại với nhau.",
+        "**Sơ đồ hình cây:**\nDùng để mô tả trực quan toàn bộ các khả năng xảy ra tuần tự qua từng giai đoạn của bài toán đếm."
       ],
       "formulas": [
-        "Quy tắc cộng cho $k$ phương án: $N = n_1 + n_2 + \\dots + n_k$.",
-        "Quy tắc nhân cho $k$ công đoạn: $N = n_1 \\cdot n_2 \\cdot \\dots \\cdot n_k$.",
-        "Phương pháp đếm phần bù:\nBước 1: Đếm số cách chọn tổng quát không điều kiện.\nBước 2: Đếm số cách chọn vi phạm yêu cầu bài toán.\nBước 3: Số cách thỏa mãn = (Kết quả Bước 1) - (Kết quả Bước 2)."
+        "Quy tắc cộng: $n_1 + n_2 + \\dots + n_k$ cách",
+        "Quy tắc nhân: $n_1 \\times n_2 \\times \\dots \\times n_k$ cách"
       ],
-      "svg_title": "Sơ đồ minh họa Quy tắc cộng và Quy tắc nhân",
+      "svg_title": "Sơ đồ phân biệt Quy tắc cộng (m + n) và Quy tắc nhân (m \\cdot n)",
       "svg_preset": "T10_C8_B23"
     },
     {
       "lesson_id": "T10_C8_B24",
       "lesson_title": "Bài 24. Hoán vị, chỉnh hợp và tổ hợp",
       "theory": [
-        "**Hoán vị:**\n(1) Cho tập hợp $A$ có $n$ phần tử ($n \\ge 1$).\n(2) Mỗi kết quả của sự sắp xếp thứ tự $n$ phần tử của tập hợp $A$ được gọi là một hoán vị của $n$ phần tử đó.",
-        "**Chỉnh hợp:**\n(1) Cho tập hợp $A$ có $n$ phần tử và số nguyên $k$ với $1 \\le k \\le n$.\n(2) Kết quả của việc lấy $k$ phần tử khác nhau từ $n$ phần tử của tập hợp $A$ và sắp xếp chúng theo một thứ tự nhất định được gọi là một chỉnh hợp chập $k$ của $n$ phần tử.",
-        "**Tổ hợp:**\n(1) Cho tập hợp $A$ có $n$ phần tử và số nguyên $k$ với $0 \\le k \\le n$.\n(2) Mỗi tập con gồm $k$ phần tử của tập hợp $A$ được gọi là một tổ hợp chập $k$ của $n$ phần tử."
+        "**Hoán vị ($P_n$):**\nBước 1: Nhận diện việc sắp xếp tất cả $n$ phần tử của tập hợp $A$ ($n \\ge 1$).\nBước 2: Áp dụng công thức tính số hoán vị $P_n = n!$.",
+        "**Chỉnh hợp ($A_n^k$):**\nBước 1: Lấy ra $k$ phần tử từ $n$ phần tử cho trước ($1 \\le k \\le n$).\nBước 2: Sắp xếp $k$ phần tử đó theo một thứ tự nhất định.",
+        "**Tổ hợp ($C_n^k$):**\nBước 1: Lấy ra $k$ phần tử từ $n$ phần tử cho trước ($0 \\le k \\le n$).\nBước 2: Không quan tâm đến thứ tự sắp xếp của $k$ phần tử đó."
       ],
       "formulas": [
-        "Số các hoán vị: $P_n = n! = n(n-1)\\dots 2 \\cdot 1$.",
-        "Số các chỉnh hợp: $A_n^k = \\frac{n!}{(n-k)!}$.",
-        "Số các tổ hợp: $C_n^k = \\frac{n!}{k!(n-k)!}$.",
-        "Tính chất: $C_n^k = C_n^{n-k}$ và $C_{n-1}^{k-1} + C_{n-1}^k = C_n^k$."
+        "Hoán vị: $P_n = n! = 1 \\cdot 2 \\cdots n$ (quy ước $0! = 1$)",
+        "Chỉnh hợp: $A_n^k = \\frac{n!}{(n - k)!} = n(n - 1)\\cdots(n - k + 1)$",
+        "Tổ hợp: $C_n^k = \\frac{n!}{k!(n - k)!} = \\frac{A_n^k}{k!}$",
+        "Tính chất tổ hợp: $C_n^k = C_n^{n-k}; \\quad C_{n-1}^{k-1} + C_{n-1}^k = C_n^k$"
       ],
-      "svg_title": "Mối quan hệ giữa Hoán vị, Chỉnh hợp và Tổ hợp",
+      "svg_title": "Phân biệt Hoán vị (P_n), Chỉnh hợp (A_n^k) và Tổ hợp (C_n^k)",
       "svg_preset": "T10_C8_B24"
     },
     {
       "lesson_id": "T10_C8_B25",
       "lesson_title": "Bài 25. Nhị thức Newton",
       "theory": [
-        "**Khai triển nhị thức Newton:**\n(1) Là công thức khai triển biểu thức $(a + b)^n$.\n(2) Trong chương trình Toán 10, tập trung vào khai triển với $n$ nguyên dương.\n(3) Các hệ số của khai triển là các số tổ hợp $C_n^k$.",
-        "**Quy tắc xác định số hạng:**\n(1) Số các số hạng trong khai triển $(a + b)^n$ là $n + 1$.\n(2) Số mũ của $a$ giảm dần từ $n$ đến $0$, số mũ của $b$ tăng dần từ $0$ đến $n$.\n(3) Tổng số mũ của $a$ và $b$ trong mỗi số hạng luôn bằng $n$."
+        "**Công thức khai triển $(a + b)^n$ ($n = 4, 5$):**\nBước 1: Xác định số hạng tổng quát và số lượng số hạng ($n + 1$ số hạng).\nBước 2: Viết các hệ số thông qua tổ hợp $C_n^k$ hoặc tam giác Pascal.\nBước 3: Lũy thừa của $a$ giảm dần từ $n$ về $0$, lũy thừa của $b$ tăng dần từ $0$ đến $n$."
       ],
       "formulas": [
-        "$(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$.",
-        "$(a + b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$.",
-        "$(a - b)^4 = a^4 - 4a^3b + 6a^2b^2 - 4ab^3 + b^4$.",
-        "$(a - b)^5 = a^5 - 5a^4b + 10a^3b^2 - 10a^2b^3 + 5ab^4 - b^5$"
+        "$(a + b)^4 = C_4^0 a^4 + C_4^1 a^3b + C_4^2 a^2b^2 + C_4^3 ab^3 + C_4^4 b^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$",
+        "$(a + b)^5 = C_5^0 a^5 + C_5^1 a^4b + C_5^2 a^3b^2 + C_5^3 a^2b^3 + C_5^4 ab^4 + C_5^5 b^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$"
       ],
-      "svg_title": "Tam giác Pascal",
+      "svg_title": "Tam giác Pascal và Khai triển Nhị thức Newton (a + b)^n với n = 4, 5",
       "svg_preset": "T10_C8_B25"
     }
   ]
