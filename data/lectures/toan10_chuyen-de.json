@@ -1,34 +1,34 @@
 {
   "chapter_id": "T10_CD",
   "title": "Chuyên đề học tập Toán 10",
-  "summary": "Hệ thống toàn diện Chuyên đề học tập Toán 10 gồm Hệ phương trình bậc nhất ba ẩn, Phương pháp quy nạp & Nhị thức Newton tổng quát, và Ba đường Conic.",
+  "summary": "Hệ thống toàn diện Chuyên đề học tập Toán 10 gồm Hệ phương trình bậc nhất ba ẩn, Phương pháp quy nạp & Nhị thức Newton, và Ba đường Conic.",
   "summary_theory": [
     {
-      "topic": "1. Hệ phương trình bậc nhất ba ẩn (Chuyên đề 1)",
-      "content": "Phương pháp khử Gauss đưa hệ về dạng tam giác trên.\n(1) Khử ẩn $x$ ở phương trình thứ hai và thứ ba.\n(2) Khử ẩn $y$ ở phương trình thứ ba.\n(3) Thế ngược từ dưới lên để tìm nghiệm $(x; y; z)$."
+      "topic": "1. Hệ phương trình bậc nhất ba ẩn và ứng dụng",
+      "content": "Bước 1: Lập hệ phương trình từ các dữ kiện thực tế liên môn.\nBước 2: Sử dụng phương pháp khử Gauss để đưa hệ về dạng tam giác trên.\nBước 3: Thế ngược từ dưới lên để tìm nghiệm $(x; y; z)$."
     },
     {
-      "topic": "2. Phương pháp Quy nạp & Nhị thức Newton (Chuyên đề 2)",
-      "content": "Chứng minh mệnh đề $P(n)$ đúng với mọi $n \\ge n_0$:\nBước 1: Kiểm tra mệnh đề đúng với $n = n_0$.\nBước 2: Giả thiết mệnh đề đúng với $n = k$ ($k \\ge n_0$), chứng minh nó đúng với $n = k + 1$.\nKhai triển nhị thức Newton: $(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k$."
+      "topic": "2. Phương pháp quy nạp toán học & Nhị thức Newton",
+      "content": "Bước 1: Kiểm tra mệnh đề đúng với cơ sở $n = n_0$.\nBước 2: Giả sử mệnh đề đúng với $n = k \\ge n_0$.\nBước 3: Chứng minh mệnh đề đúng với $n = k + 1$."
     },
     {
-      "topic": "3. Ba đường Conic (Chuyên đề 3)",
-      "content": "Định nghĩa thống nhất qua tiêu điểm $F$, đường chuẩn $\\Delta$ và tâm sai $e = \\frac{MF}{d(M, \\Delta)} = \\frac{c}{a}$.\n(1) Elip: $0 < e < 1$.\n(2) Parabol: $e = 1$.\n(3) Hypebol: $e > 1$."
+      "topic": "3. Ba đường Conic theo tâm sai và đường chuẩn",
+      "content": "Bước 1: Xác định tiêu điểm $F$, đường chuẩn $\\Delta$ và tâm sai $e$.\nBước 2: Phân loại Elip ($0 < e < 1$), Parabol ($e = 1$), Hypebol ($e > 1$).\nBước 3: Vận dụng công thức bán kính qua tiêu và phương trình chính tắc."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Chủ đề 1: Mô hình toán học thực tế bằng hệ 3 ẩn và Nhị thức Newton",
+      "model_name": "Mô hình 1: Ứng dụng hệ phương trình bậc nhất ba ẩn giải bài toán thực tế",
       "formulas": [
-        "Lập hệ phương trình bậc nhất ba ẩn từ bài toán cân bằng phản ứng hóa học, mạch điện hoặc bài toán kinh tế.",
-        "Ứng dụng số hạng tổng quát $T_{k+1} = C_n^k a^{n-k} b^k$ để tìm hệ số chứa $x^m$ trong khai triển nhị thức Newton."
+        "Lập hệ phương trình bậc nhất ba ẩn từ các bài toán cân bằng phản ứng hóa học, mạch điện hoặc bài toán kinh tế.",
+        "Giải hệ bằng phương pháp khử Gauss hoặc máy tính cầm tay để tìm nghiệm chính xác $(x; y; z)$."
       ]
     },
     {
-      "model_name": "Chủ đề 2: Mô hình hình học đường Conic trong thực tế",
+      "model_name": "Mô hình 2: Ứng dụng Nhị thức Newton và Đường Conic trong hình học thực tiễn",
       "formulas": [
-        "Tính bán kính qua tiêu của Elip và Hypebol: $MF_1 = |a + ex|$, $MF_2 = |a - ex|$.",
-        "Xác định phương trình chính tắc của ba đường Conic và ứng dụng trong các bài toán quỹ tích, thiên văn."
+        "Khai triển nhị thức Newton tính hệ số và số hạng tổng quát: $T_{k+1} = C_n^k a^{n-k} b^k$.",
+        "Áp dụng tính chất tâm sai đường conic $e = \\frac{c}{a}$ để giải quyết các bài toán quỹ tích và thiết kế kiến trúc."
       ]
     }
   ],
@@ -37,72 +37,78 @@
       "lesson_id": "T10_CD1_B1",
       "lesson_title": "CĐ 1 – Bài 1. Hệ phương trình bậc nhất ba ẩn",
       "theory": [
-        "Hệ phương trình bậc nhất ba ẩn $x, y, z$ có dạng tổng quát: $\\begin{cases} a_1x + b_1y + c_1z = d_1 \\\\ a_2x + b_2y + c_2z = d_2 \\\\ a_3x + b_3y + c_3z = d_3 \\end{cases}$.",
-        "Phương pháp khử Gauss (Biến đổi sơ cấp đưa về dạng tam giác):\nBước 1: Dùng phương trình thứ nhất để khử ẩn $x$ ở phương trình thứ hai và thứ ba.\nBước 2: Dùng phương trình thứ hai (sau khi biến đổi) để khử ẩn $y$ ở phương trình thứ ba nhằm đưa hệ về dạng tam giác trên.\nBước 3: Giải phương trình một ẩn ở cuối, sau đó thế ngược lên trên để tìm các ẩn còn lại."
+        "Bước 1: Hiểu định nghĩa hệ phương trình bậc nhất ba ẩn dạng $\\begin{cases} a_1x + b_1y + c_1z = d_1 \\\\ a_2x + b_2y + c_2z = d_2 \\\\ a_3x + b_3y + c_3z = d_3 \\end{cases}$.",
+        "Bước 2: Sử dụng các phép biến đổi sơ cấp (khử Gauss) để đưa hệ về dạng tam giác trên.",
+        "Bước 3: Thực hiện thế ngược từ phương trình cuối cùng lên trên để tìm nghiệm của hệ."
       ],
       "formulas": [
-        "Dạng tam giác trên: $\\begin{cases} A_1x + B_1y + C_1z = D_1 \\\\ B_2'y + C_2'z = D_2' \\\\ C_3''z = D_3'' \\end{cases}$.",
-        "Nghiệm của hệ có thể là duy nhất $(x; y; z)$, vô nghiệm hoặc vô số nghiệm."
+        "Khử ẩn ở các phương trình dưới bằng cách nhân một số thích hợp rồi cộng trừ phương trình.",
+        "Dạng tam giác: $\\begin{cases} A_1x + B_1y + C_1z = D_1 \\\\ B_2'y + C_2'z = D_2' \\\\ C_3''z = D_3'' \\end{cases}$."
       ],
-      "svg_title": "Minh họa phương pháp khử Gauss giải hệ ba ẩn",
-      "svg_code": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' width='100%' height='100%'><style>text { font-family: 'Times New Roman', serif; }</style><rect width='600' height='300' fill='#fcfcfc'/><rect x='50' y='50' width='500' height='200' rx='10' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='300' y='90' font-size='20' font-weight='bold' text-anchor='middle'>Hệ phương trình bậc nhất ba ẩn</text><text x='100' y='140' font-size='16'>1. Khử ẩn x từ pt(2) và pt(3)</text><text x='100' y='180' font-size='16'>2. Khử ẩn y từ pt(3) -> Dạng tam giác</text><text x='100' y='220' font-size='16'>3. Thế ngược tìm nghiệm (x; y; z)</text></svg>"
+      "svg_title": "Minh họa phương pháp khử Gauss hệ phương trình ba ẩn",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"40\" y=\"60\">Bước 1: Khử ẩn $x$ từ PT(2) và PT(3)</text><text x=\"40\" y=\"100\">Bước 2: Khử ẩn $y$ từ PT(3)</text><text x=\"40\" y=\"140\">Bước 3: Dạng tam giác &amp; thế ngược tìm $(x; y; z)$</text></svg>"
     },
     {
       "lesson_id": "T10_CD1_B2",
       "lesson_title": "CĐ 1 – Bài 2. Ứng dụng của hệ phương trình bậc nhất ba ẩn",
       "theory": [
-        "Ứng dụng trong Hóa học: Cân bằng phương trình phản ứng hóa học bằng cách đặt ẩn cho hệ số các chất và lập hệ phương trình bảo toàn nguyên tố.\nBước 1: Đặt các hệ số ẩn cho từng chất trong phương trình hóa học.\nBước 2: Lập hệ phương trình bậc nhất dựa trên định luật bảo toàn số nguyên tử của từng nguyên tố.\nBước 3: Chọn nghiệm nguyên dương tối giản cho hệ số.",
-        "Ứng dụng trong Vật lí và Kinh tế: Giải các bài toán về mạch điện phức tạp (quy tắc Kirchhoff) hoặc bài toán phân bổ vốn đầu tư, cân đối thị trường."
+        "Bước 1: Đọc đề, chọn ba ẩn là các đại lượng cần tìm và đặt điều kiện thích hợp.",
+        "Bước 2: Lập ba phương trình bậc nhất biểu thị mối quan hệ giữa các ẩn từ giả thiết bài toán thực tế.",
+        "Bước 3: Giải hệ phương trình nhận được và đối chiếu với điều kiện thực tế để kết luận."
       ],
       "formulas": [
-        "Bảo toàn nguyên tố: Số nguyên tử nguyên tố trước phản ứng bằng sau phản ứng.",
-        "Giải hệ ba ẩn bằng máy tính cầm tay hoặc khử Gauss."
+        "Mô hình hóa bài toán thực tiễn liên môn (Hóa học, Vật lí, Kinh tế) thành hệ phương trình ba ẩn.",
+        "Nghiệm $(x; y; z)$ thỏa mãn đồng thời ba phương trình của bài toán thực tế."
       ],
-      "svg_title": "Minh họa bài toán thực tế cân bằng phản ứng hóa học",
-      "svg_code": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' width='100%' height='100%'><style>text { font-family: 'Times New Roman', serif; }</style><rect width='600' height='300' fill='#fcfcfc'/><rect x='50' y='50' width='500' height='200' rx='10' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='300' y='90' font-size='20' font-weight='bold' text-anchor='middle'>Ứng dụng hệ phương trình ba ẩn</text><text x='100' y='140' font-size='16'>- Cân bằng phương trình hóa học</text><text x='100' y='180' font-size='16'>- Tính cường độ dòng điện mạch Kirchhoff</text><text x='100' y='220' font-size='16'>- Bài toán kinh tế và phân bổ tài nguyên</text></svg>"
+      "svg_title": "Minh họa mô hình bài toán thực tế giải bằng hệ ba ẩn",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"40\" y=\"60\">Bước 1: Đặt ẩn cho bài toán thực tế</text><text x=\"40\" y=\"100\">Bước 2: Lập hệ 3 phương trình bậc nhất</text><text x=\"40\" y=\"140\">Bước 3: Giải hệ và kết luận nghiệm $(x; y; z)$</text></svg>"
     },
     {
       "lesson_id": "T10_CD2_B3",
       "lesson_title": "CĐ 2 – Bài 3. Phương pháp quy nạp toán học",
       "theory": [
-        "Phương pháp quy nạp toán học dùng để chứng minh những mệnh đề $P(n)$ phụ thuộc vào biến $n \\in \\mathbb{N}^*$ là đúng với mọi $n \\ge n_0$.",
-        "Các bước chứng minh:\nBước 1: Kiểm tra rằng mệnh đề $P(n)$ đúng với $n = n_0$.\nBước 2: Giả thiết mệnh đề $P(n)$ đúng với số tự nhiên bất kỳ $n = k$ ($k \\ge n_0$), phải chứng minh rằng nó cũng đúng với $n = k + 1$."
+        "Bước 1 (Cơ sở): Kiểm tra xem mệnh đề có đúng với số nguyên $n = n_0$ hay không.",
+        "Bước 2 (Giả thiết): Giả sử mệnh đề đúng với số nguyên bất kỳ $n = k \\ge n_0$.",
+        "Bước 3 (Kết luận): Chứng minh rằng mệnh đề cũng đúng với $n = k + 1$."
       ],
       "formulas": [
-        "Giả thiết quy nạp: $P(k)$ đúng ($k \\ge n_0$).",
-        "Cần chứng minh: $P(k+1)$ đúng."
+        "Bước 1: Chứng minh $P(n_0)$ đúng.",
+        "Bước 2: Giả sử $P(k)$ đúng với $k \\ge n_0$.",
+        "Bước 3: Chứng minh $P(k+1)$ đúng."
       ],
-      "svg_title": "Minh họa sơ đồ tư duy Phương pháp quy nạp toán học",
-      "svg_code": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' width='100%' height='100%'><style>text { font-family: 'Times New Roman', serif; }</style><rect width='600' height='300' fill='#fcfcfc'/><rect x='50' y='50' width='500' height='200' rx='10' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='300' y='90' font-size='20' font-weight='bold' text-anchor='middle'>Phương pháp Quy nạp toán học</text><text x='100' y='140' font-size='16'>Bước 1: Kiểm tra với n = n₀ (thường là 1)</text><text x='100' y='180' font-size='16'>Bước 2: Giả sử đúng với n = k, CM đúng với n = k + 1</text><text x='100' y='220' font-size='16'>Kết luận: Mệnh đề đúng với mọi n ≥ n₀</text></svg>"
+      "svg_title": "Minh họa sơ đồ tư duy phương pháp quy nạp toán học",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"40\" y=\"60\">Bước 1: Kiểm tra cơ sở $n = n_0$</text><text x=\"40\" y=\"100\">Bước 2: Giả thiết quy nạp $n = k$</text><text x=\"40\" y=\"140\">Bước 3: Chứng minh với $n = k + 1$</text></svg>"
     },
     {
       "lesson_id": "T10_CD2_B4",
       "lesson_title": "CĐ 2 – Bài 4. Nhị thức Newton",
       "theory": [
-        "Công thức khai triển nhị thức Newton cho biểu thức $(a + b)^n$ với $n \\in \\mathbb{N}^*$:\n$(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k = C_n^0 a^n + C_n^1 a^{n-1} b + \\dots + C_n^n b^n$.",
-        "Đặc điểm của khai triển:\n(1) Số các số hạng của khai triển là $n + 1$.\n(2) Tổng số mũ của $a$ và $b$ trong mỗi số hạng luôn bằng $n$.\n(3) Số hạng tổng quát (số hạng thứ $k + 1$) có dạng $T_{k+1} = C_n^k a^{n-k} b^k$ ($0 \\le k \\le n$)."
+        "Bước 1: Nắm vững công thức khai triển nhị thức Newton cho số nguyên dương $n$.",
+        "Bước 2: Xác định số hạng tổng quát (số hạng thứ $k+1$) trong khai triển.",
+        "Bước 3: Vận dụng tính chất của các hệ số nhị thức $C_n^k$ để giải các bài toán tìm hệ số, số hạng thỏa mãn điều kiện."
       ],
       "formulas": [
         "$(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k$",
-        "Số hạng tổng quát: $T_{k+1} = C_n^k a^{n-k} b^k$"
+        "Số hạng thứ $k+1$: $T_{k+1} = C_n^k a^{n-k} b^k$"
       ],
-      "svg_title": "Minh họa tam giác Pascal và hệ số nhị thức Newton",
-      "svg_code": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' width='100%' height='100%'><style>text { font-family: 'Times New Roman', serif; }</style><rect width='600' height='300' fill='#fcfcfc'/><rect x='50' y='50' width='500' height='200' rx='10' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='300' y='90' font-size='20' font-weight='bold' text-anchor='middle'>Nhị thức Newton và Tam giác Pascal</text><text x='100' y='140' font-size='16'>(a + b)ⁿ = \\sum C_n^k a^{n-k} b^k</text><text x='100' y='180' font-size='16'>Số hạng tổng quát: T_{k+1} = C_n^k a^{n-k} b^k</text><text x='100' y='220' font-size='16'>Hệ số đối xứng: C_n^k = C_n^{n-k}</text></svg>"
+      "svg_title": "Minh họa tam giác Pascal và khai triển nhị thức Newton",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"40\" y=\"60\">Bước 1: Công thức khai triển tổng quát</text><text x=\"40\" y=\"100\">Bước 2: Xác định số hạng $T_{k+1} = C_n^k a^{n-k}b^k$</text><text x=\"40\" y=\"140\">Bước 3: Tính toán hệ số và số hạng thỏa mãn</text></svg>"
     },
     {
       "lesson_id": "T10_CD3_B5",
       "lesson_title": "CĐ 3 – Bài 5–8. Elip, Hypebol, Parabol & Sự thống nhất ba đường conic",
       "theory": [
-        "Định nghĩa thống nhất ba đường Conic:\nCho một điểm cố định $F$ (tiêu điểm), một đường thẳng cố định $\\Delta$ không đi qua $F$ (đường chuẩn) và một số dương $e$ (tâm sai). Tập hợp các điểm $M$ sao cho tỉ số $\\frac{MF}{d(M, \\Delta)} = e$ là một đường conic.",
-        "Phân loại conic theo tâm sai $e$:\n(1) Elip: $0 < e < 1$.\n(2) Parabol: $e = 1$.\n(3) Hypebol: $e > 1$.",
-        "Phương trình chính tắc:\n- Elip: $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ với $b^2 = a^2 - c^2$.\n- Hypebol: $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ với $b^2 = c^2 - a^2$.\n- Parabol: $y^2 = 2px$ với $p > 0$."
+        "Bước 1: Định nghĩa thống nhất ba đường conic qua tiêu điểm $F$, đường chuẩn $\\Delta$ và tâm sai $e = \\frac{MF}{d(M, \\Delta)} = \\frac{c}{a}$.",
+        "Bước 2: Phân loại conic theo tâm sai: Elip ($0 < e < 1$), Parabol ($e = 1$), Hypebol ($e > 1$).",
+        "Bước 3: Xác định phương trình chính tắc, tiêu cự, đỉnh và các thuộc tính hình học của từng đường conic bao gồm Elip, Hypebol và Parabol."
       ],
       "formulas": [
         "Tâm sai: $e = \\frac{c}{a}$",
-        "Bán kính qua tiêu của Elip: $MF_1 = a + ex$; $MF_2 = a - ex$"
+        "Bán kính qua tiêu: $MF_1 = |a + ex|$, $MF_2 = |a - ex|$ (đối với Elip và Hypebol)"
       ],
       "svg_title": "Minh họa ba đường Conic: Elip, Hypebol và Parabol",
-      "svg_code": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' width='100%' height='100%'><style>text { font-family: 'Times New Roman', serif; }</style><rect width='600' height='300' fill='#fcfcfc'/><rect x='50' y='50' width='500' height='200' rx='10' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='300' y='90' font-size='20' font-weight='bold' text-anchor='middle'>Ba đường Conic và Tâm sai e</text><text x='100' y='140' font-size='16'>1. Elip (0 &lt; e &lt; 1)</text><text x='100' y='180' font-size='16'>2. Parabol (e = 1)</text><text x='100' y='220' font-size='16'>3. Hypebol (e &gt; 1)</text></svg>"
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', Times, serif; font-size: 13px; fill: #000; }</style><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" rx=\"5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"30\" y=\"50\">1. Elip ($0 < e < 1$): $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$</text><text x=\"30\" y=\"90\">2. Hypebol ($e > 1$): $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$</text><text x=\"30\" y=\"130\">3. Parabol ($e = 1$): $y^2 = 2px$</text><text x=\"30\" y=\"165\">Thống nhất qua tiêu điểm $F$, đường chuẩn $\\Delta$, tâm sai $e$.</text></svg>"
     }
-  ]
+  ],
+  "_updatedAt": 1797221557639
 }
