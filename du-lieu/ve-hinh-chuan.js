@@ -10,17 +10,33 @@ return s.split(/(<\/?tspan\b[^>]*>)/gi).map((seg, i) => i % 2 === 1 ? seg : seg.
 function fmtMT(latexText) {
 const raw = String(latexText || "");
 if (typeof global.formatLectureMathType === "function") {
-return global.formatLectureMathType(raw, false);
+return global.formatLectureMathType(raw, false)
+.replace(/(<span class="mt-lcgreek">σ<\/span>)\s+(?=\()/g, "$1");
 }
 return raw;
 }
+const EXAM_PALETTE = {
+ink: "#0f172a",
+hidden: "#64748b",
+primary: "#1d4ed8",
+primaryDark: "#1e3a8a",
+accent: "#dc2626",
+aux: "#059669",
+warm: "#d97706",
+purple: "#7c3aed",
+softBlue: "#eff6ff",
+softGreen: "#ecfdf5",
+softRed: "#fef2f2",
+softAmber: "#fffbeb",
+grid: "#e2e8f0"
+};
 function svgWrap(w, h, body, extraDefs) {
-const defs = `<defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.6px;stroke-linejoin:round;}.ms-txt{font-family:"Times New Roman",Times,serif;}</style>${extraDefs || ""}</defs>`;
+const defs = `<defs><style>.ms-halo{paint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;}.ms-txt{font-family:"Times New Roman",Times,serif;text-rendering:geometricPrecision;}</style>${extraDefs || ""}</defs>`;
 const isWide = Number(w) >= 620;
 const figCls = isWide ? "ms-svg-fig ms-svg-wide" : "ms-svg-fig";
 const wrapCls = isWide ? "ms-svg-wrap ms-svg-wrap-wide" : "ms-svg-wrap";
 const hintHtml = isWide ? `<div class="ms-mobile-pan-hint">↔ Vuốt ngang để xem rõ toàn bộ hình trên điện thoại</div>` : "";
-return `<div class="${wrapCls}">${hintHtml}<svg class="${figCls}" viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" style="max-width:${w}px;height:auto;display:block;margin:4px auto;font-family:'Times New Roman',Times,serif;" xmlns="http://www.w3.org/2000/svg">${defs}${body}</svg></div>`;
+return `<div class="${wrapCls}">${hintHtml}<svg class="${figCls}" viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" style="max-width:${w}px;height:auto;display:block;margin:6px auto;background:#ffffff;border-radius:8px;font-family:'Times New Roman',Times,serif;" xmlns="http://www.w3.org/2000/svg">${defs}${body}</svg></div>`;
 }
 function panelBox(x, y, w, h, title) {
 let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>`;
@@ -1347,7 +1363,7 @@ txt(553, 117, "Phủ định của “∃x ∈ X, P(x)”", { size: 12.5, bold: 
 txt(533, 137, "là “∀x ∈ X, ", { size: 13, bold: true, fill: "#dc2626", anchor: "end", noHalo: true }) +
 svgOverline(550, 137, "P(x)", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle", barWidth: 28, noHalo: true }) +
 txt(567, 137, "”", { size: 13, bold: true, fill: "#dc2626", anchor: "start", noHalo: true }) +
-txt(553, 170, "Đổi quan hệ: (= ↔ ≠)  •  (> ↔ \le)  •  (< ↔ ≥)", { size: 12, bold: true, fill: "#334155", anchor: "middle" }) +
+txt(553, 170, "Đổi quan hệ: (= ↔ ≠)  •  (> ↔ ≤)  •  (< ↔ ≥)", { size: 12, bold: true, fill: "#334155", anchor: "middle" }) +
 txt(553, 189, "Đổi liên kết: (“và” ↔ “hoặc”)  •  (“hữu hạn” ↔ “vô hạn”)", { size: 11.5, fill: "#475569", anchor: "middle" })
 );
 return figureWithFormulas(svg, [
@@ -1384,13 +1400,13 @@ const subR = svgWrap(740, 214,
 panelBox(6, 6, 728, 202, "Biểu diễn các tập con thường dùng của ℝ trên trục số & Tính chất đặc trưng") +
 `<line x1="370" y1="32" x2="370" y2="198" stroke="#e2e8f0" stroke-width="1.2"/>` +
 svgIntervalRow(20, 56, 146, "open_ab", "(a; b)", "{x ∈ ℝ | a < x < b}") +
-svgIntervalRow(20, 96, 146, "closed_ab", "[a; b]", "{x ∈ ℝ | a \le x \le b}") +
-svgIntervalRow(20, 136, 146, "half_L", "[a; b)", "{x ∈ ℝ | a \le x < b}") +
-svgIntervalRow(20, 176, 146, "half_R", "(a; b]", "{x ∈ ℝ | a < x \le b}") +
+svgIntervalRow(20, 96, 146, "closed_ab", "[a; b]", "{x ∈ ℝ | a ≤ x ≤ b}") +
+svgIntervalRow(20, 136, 146, "half_L", "[a; b)", "{x ∈ ℝ | a ≤ x < b}") +
+svgIntervalRow(20, 176, 146, "half_R", "(a; b]", "{x ∈ ℝ | a < x ≤ b}") +
 svgIntervalRow(384, 56, 146, "open_a_inf", "(a; +∞)", "{x ∈ ℝ | x > a}") +
 svgIntervalRow(384, 96, 146, "closed_a_inf", "[a; +∞)", "{x ∈ ℝ | x ≥ a}") +
 svgIntervalRow(384, 136, 146, "open_inf_b", "(−∞; b)", "{x ∈ ℝ | x < b}") +
-svgIntervalRow(384, 176, 146, "closed_inf_b", "(−∞; b]", "{x ∈ ℝ | x \le b}")
+svgIntervalRow(384, 176, 146, "closed_inf_b", "(−∞; b]", "{x ∈ ℝ | x ≤ b}")
 );
 return figureWithFormulas(vennSvg + subR, [
 { label: "Quan hệ tập số & Số tập con:", formula: "$\\mathbb{N}^{∗} \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$<br>Tập $n$ phần tử có $2^n$ tập con", tone: "blue" },
@@ -1413,7 +1429,7 @@ txt(108, 151, "[", { size: 18, bold: true, fill: "#059669", anchor: "middle" }) 
 txt(254, 151, "]", { size: 18, bold: true, fill: "#059669", anchor: "middle" }) +
 txt(108, 168, "a", { size: 13, italic: true, anchor: "middle" }) +
 txt(254, 168, "b", { size: 13, italic: true, anchor: "middle" }) +
-txt(181, 131, "[a; b] = {x ∈ ℝ | a \le x \le b}", { size: 12, bold: true, fill: "#065f46", anchor: "middle" }) +
+txt(181, 131, "[a; b] = {x ∈ ℝ | a ≤ x ≤ b}", { size: 12, bold: true, fill: "#065f46", anchor: "middle" }) +
 panelBox(372, 6, 362, 186, "2. Quy tắc gạch bỏ trên trục số khi tìm A ∩ B, A \\ B") +
 `<rect x="390" y="42" width="326" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>` +
 txt(553, 60, "Tìm A ∩ B: Biểu diễn A (gạch ngoài A),", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
@@ -1432,7 +1448,7 @@ T10_C2_B3: function () {
 const box = makeCoordBox(88, 36, 404, 170, -1.0, 4.2, -1.0, 3.6);
 const p1 = [box.toX(-0.4), box.toY(3.4)], p2 = [box.toX(3.8), box.toY(-0.8)];
 const svg = svgWrap(580, 228,
-panelBox(6, 6, 568, 216, "Biểu diễn miền nghiệm của BPT bậc nhất hai ẩn: x + y \le 3") +
+panelBox(6, 6, 568, 216, "Biểu diễn miền nghiệm của BPT bậc nhất hai ẩn: x + y ≤ 3") +
 `<polygon points="${r2(box.bx)},${r2(box.by)} ${r2(box.toX(-0.6))},${r2(box.by)} ${r2(box.toX(4.2))},${r2(box.toY(-1.2))} ${r2(box.bx)},${r2(box.toY(-1.2))}" fill="#3b82f6" fill-opacity="0.22" clip-path="url(#${box.clipId})"/>` +
 box.axesSvg +
 `<line x1="${r2(p1[0])}" y1="${r2(p1[1])}" x2="${r2(p2[0])}" y2="${r2(p2[1])}" stroke="#1d4ed8" stroke-width="2.4" clip-path="url(#${box.clipId})"/>` +
@@ -1441,7 +1457,7 @@ dot(box.toX(3), box.oy, "#1e3a8a", 3.5) +
 dot(box.ox, box.toY(3), "#1e3a8a", 3.5) +
 txt(box.toX(3), box.oy + 16, "3", { size: 13, anchor: "middle" }) +
 txt(box.ox - 12, box.toY(3) + 4, "3", { size: 13, anchor: "end" }) +
-txt(box.ox + 10, box.oy + 16, "O(0; 0) ∈ miền nghiệm (0 + 0 \le 3)", { size: 12, bold: true, fill: "#dc2626" }) +
+txt(box.ox + 10, box.oy + 16, "O(0; 0) ∈ miền nghiệm (0 + 0 ≤ 3)", { size: 12, bold: true, fill: "#dc2626" }) +
 txt(box.toX(2.5), box.toY(0.8) - 10, "d: x + y = 3", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8" }) +
 txt(box.toX(0.9), box.toY(1.2), "Miền nghiệm", { size: 13.5, bold: true, fill: "#1e3a8a", anchor: "middle" }),
 box.clipDef
@@ -1506,7 +1522,7 @@ const ang = (60 * Math.PI) / 180;
 const mx = cx + R * Math.cos(ang), my = cy - R * Math.sin(ang);
 const m2x = cx - R * Math.cos(ang), m2y = my;
 const svg = svgWrap(580, 224,
-panelBox(6, 6, 568, 212, "Nửa đường tròn đơn vị (0° \le α \le 180°) & Hai góc bù nhau") +
+panelBox(6, 6, 568, 212, "Nửa đường tròn đơn vị (0° ≤ α ≤ 180°) & Hai góc bù nhau") +
 arrowLine(42, cy, 352, cy, "#0f172a", 1.5, null, false, 8) +
 arrowLine(cx, cy + 16, cx, 36, "#0f172a", 1.5, null, false, 8) +
 `<path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}" fill="#eff6ff" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="2.2"/>` +
@@ -1784,7 +1800,7 @@ txt(176, 142, "Q₁", { size: 13.5, italic: true, bold: true, fill: "#dc2626", a
 txt(284, 142, "Q₂ = Me", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
 txt(392, 142, "Q₃", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
 txt(500, 140, "xₙ (max)", { size: 12, italic: true, anchor: "middle" }) +
-txt(290, 66, "Sắp xếp mẫu theo thứ tự không giảm: x₁ \le x₂ \le ... \le xₙ", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" })
+txt(290, 66, "Sắp xếp mẫu theo thứ tự không giảm: x₁ ≤ x₂ ≤ ... ≤ xₙ", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" })
 );
 return figureWithFormulas(svg, [
 { label: "Số trung bình:", formula: "$\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$", tone: "blue" },
@@ -2223,7 +2239,67 @@ return figureWithFormulas(svg, [
 T10_C9_BT: function () {
 return PRESETS.T10_C9_B27();
 },
-T10_CD: function () {
+T10_CD_B1: function () {
+const svg = svgWrap(740, 206,
+panelBox(6, 6, 360, 194, "1. Phương pháp khử Gauss (Đưa về dạng tam giác trên)") +
+`<rect x="22" y="42" width="136" height="92" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>` +
+txt(90, 62, "Hệ 3 phương trình", { size: 11.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+txt(90, 82, "a₁x + b₁y + c₁z = d₁", { size: 10.6, italic: true, anchor: "middle", noHalo: true }) +
+txt(90, 102, "a₂x + b₂y + c₂z = d₂", { size: 10.6, italic: true, anchor: "middle", noHalo: true }) +
+txt(90, 122, "a₃x + b₃y + c₃z = d₃", { size: 10.6, italic: true, anchor: "middle", noHalo: true }) +
+arrowLine(160, 88, 206, 88, "#dc2626", 2.2) +
+txt(183, 76, "Khử ẩn", { size: 10.5, bold: true, fill: "#dc2626", anchor: "middle" }) +
+`<rect x="208" y="42" width="142" height="92" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+txt(279, 62, "Dạng tam giác trên", { size: 11.5, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+txt(279, 82, "a₁x + b₁y + c₁z = d₁", { size: 10.6, italic: true, anchor: "middle", noHalo: true }) +
+txt(279, 102, "b'₂y + c'₂z = d'₂", { size: 10.6, italic: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+txt(279, 122, "c''₃z = d''₃", { size: 10.8, italic: true, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true }) +
+txt(186, 162, "Thế ngược từ dưới lên: Tìm z → tìm y → tìm x", { size: 12, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+txt(186, 184, "Bấm Casio: MENU → 9 (Equation) → 1 (Simul) → 3 ẩn", { size: 11.2, fill: "#475569", anchor: "middle" }) +
+panelBox(374, 6, 360, 194, "2. Các phép biến đổi tương đương & Ứng dụng") +
+txt(392, 58, "• Đổi chỗ hai phương trình bất kì trong hệ.", { size: 11.8, bold: true, fill: "#1e3a8a" }) +
+txt(392, 86, "• Nhân hai vế một phương trình với số k ≠ 0.", { size: 11.8, fill: "#0f172a" }) +
+txt(392, 114, "• Cộng (trừ) bội của phương trình này vào PT khác.", { size: 11.8, fill: "#0f172a" }) +
+txt(392, 144, "• Ứng dụng thực tế: Cân bằng hóa học, mạch điện,", { size: 11.8, bold: true, fill: "#059669" }) +
+txt(404, 166, "tìm đa thức bậc hai y = ax² + bx + c qua 3 điểm,", { size: 11.6, fill: "#065f46" }) +
+txt(404, 186, "bài toán kinh tế – phân bổ vốn và pha chế dung dịch.", { size: 11.6, fill: "#065f46" })
+);
+return figureWithFormulas(svg, [
+{ label: "Quy trình khử Gauss:", formula: "Khử $x$ ở PT (2), (3) $\\to$ khử $y$ ở PT (3)<br>Đưa về dạng tam giác trên rồi thế ngược $z \\to y \\to x$", tone: "blue" },
+{ label: "Dấu hiệu nghiệm:", formula: "$0\\cdot z = d \\ne 0$: Vô nghiệm  |  $0\\cdot z = 0$: Vô số nghiệm", tone: "green" }
+], 740);
+},
+T10_CD_B2: function () {
+const svg = svgWrap(740, 206,
+panelBox(6, 6, 360, 194, "1. Nguyên lí Quy nạp toán học (Hiệu ứng Domino)") +
+`<rect x="38" y="88" width="22" height="64" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" transform="rotate(14 49 152)"/>` +
+`<rect x="92" y="88" width="22" height="64" rx="4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8" transform="rotate(8 103 152)"/>` +
+`<rect x="148" y="88" width="22" height="64" rx="4" fill="#e0f2fe" stroke="#2563eb" stroke-width="1.6"/>` +
+txt(206, 124, "…", { size: 18, bold: true, fill: "#475569", anchor: "middle" }) +
+`<rect x="236" y="88" width="22" height="64" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8" transform="rotate(12 247 152)"/>` +
+`<rect x="292" y="88" width="22" height="64" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>` +
+`<line x1="22" y1="154" x2="348" y2="154" stroke="#334155" stroke-width="1.6"/>` +
+`<path d="M 248 80 Q 275 56 298 80" fill="none" stroke="#dc2626" stroke-width="1.9"/>` +
+arrowHead(292, 74, 300, 82, "#dc2626", 7.5) +
+txt(49, 174, "n₀", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+txt(103, 174, "n₀+1", { size: 11.5, italic: true, anchor: "middle" }) +
+txt(247, 174, "k", { size: 12.5, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+txt(303, 174, "k+1", { size: 12, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
+txt(74, 58, "B1: P(n₀) đúng", { size: 11.5, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+txt(275, 52, "B2: P(k) ⇒ P(k+1)", { size: 11.5, bold: true, fill: "#dc2626", anchor: "middle" }) +
+panelBox(374, 6, 360, 194, "2. Khai triển Nhị thức Newton (a + b)ⁿ") +
+txt(392, 60, "• Công thức khai triển tổng quát (n ∈ ℕ*):", { size: 12, bold: true, fill: "#1e3a8a" }) +
+txt(410, 86, "(a + b)ⁿ = Cₙ⁰aⁿ + Cₙ¹aⁿ⁻¹b + … + Cₙⁿbⁿ", { size: 12, italic: true, fill: "#0f172a" }) +
+txt(392, 118, "• Số hạng tổng quát (thứ k + 1):", { size: 12, bold: true, fill: "#dc2626" }) +
+txt(410, 142, "Tₖ₊₁ = Cₙᵏ · aⁿ⁻ᵏ · bᵏ   (0 ≤ k ≤ n)", { size: 12.4, italic: true, bold: true, fill: "#b91c1c" }) +
+txt(392, 172, "• Số số hạng: n + 1  |  Tổng hệ số: Cₙ⁰ + … + Cₙⁿ = 2ⁿ", { size: 11.5, bold: true, fill: "#059669" })
+);
+return figureWithFormulas(svg, [
+{ label: "Quy nạp toán học:", formula: "B1: Kiểm tra $P(n_0)$ đúng<br>B2: Giả sử $P(k)$ đúng ($k \\ge n_0$) $\\Rightarrow$ chứng minh $P(k+1)$ đúng", tone: "blue" },
+{ label: "Nhị thức Newton:", formula: "$(a+b)^n = \\sum_{k=0}^{n} C_n^k a^{n-k} b^k$<br>Số hạng tổng quát: $T_{k+1} = C_n^k a^{n-k} b^k$", tone: "red" }
+], 740);
+},
+T10_CD_B3: function () {
 const bE = makeCoordBox(26, 40, 212, 138, -3.6, 3.6, -2.5, 2.5, { xLabel: "x", yLabel: "y", hideOrigin: true });
 const bH = makeCoordBox(274, 40, 212, 138, -3.6, 3.6, -2.5, 2.5, { xLabel: "x", yLabel: "y", hideOrigin: true });
 const bP = makeCoordBox(522, 40, 212, 138, -1.6, 4.4, -2.5, 2.5, { xLabel: "x", yLabel: "y", hideOrigin: true });
@@ -2258,11 +2334,14 @@ txt(bP.toX(-pPar / 2) - 4, bP.by + 13, "Δ", { size: 12, italic: true, bold: tru
 bE.clipDef + bH.clipDef + bP.clipDef
 );
 return figureWithFormulas(svg, [
-{ label: "Định nghĩa thống nhất Conic:", formula: "$e = \frac{MF}{d(M, \Delta)} = \frac{c}{a}$  |  Đường chuẩn: $x = \pm\frac{a}{e}$", tone: "purple" },
+{ label: "Định nghĩa thống nhất Conic:", formula: "$e = \\frac{MF}{d(M, \\Delta)} = \\frac{c}{a}$  |  Đường chuẩn: $x = \\pm\\frac{a}{e}$", tone: "purple" },
 { label: "Phân loại theo tâm sai:", formula: "$0 < e < 1$: Elip  •  $e = 1$: Parabol  •  $e > 1$: Hypebol", tone: "blue" }
 ], 760);
 }
 ,
+T10_CD: function () {
+return PRESETS.T10_CD_B3();
+},
 T11_C1_B1: function () {
 const cx = 185, cy = 120, R = 74;
 const ang = (50 * Math.PI) / 180;
@@ -2430,7 +2509,7 @@ txt(465, 114, "Không lẫn độ & rad", { size: 11.2, fill: "#dc2626", anchor:
 arrowLine(542, 91, 570, 91, "#d97706", 2.0) +
 `<rect x="570" y="48" width="146" height="86" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>` +
 txt(643, 72, "Bước 4: Lọc nghiệm", { size: 12, bold: true, fill: "#991b1b", anchor: "middle", noHalo: true }) +
-txt(643, 94, "Giải a \le x(k) \le b", { size: 11.5, italic: true, anchor: "middle", noHalo: true }) +
+txt(643, 94, "Giải a ≤ x(k) ≤ b", { size: 11.5, italic: true, anchor: "middle", noHalo: true }) +
 txt(643, 114, "đếm các giá trị k ∈ ℤ", { size: 11.4, bold: true, fill: "#dc2626", anchor: "middle", noHalo: true })
 );
 return figureWithFormulas(svg, [
@@ -2580,7 +2659,7 @@ dot(190, 128, "#1d4ed8", 4.2) + dot(304, 128, "#dc2626", 4.6) + dot(418, 128, "#
 txt(190, 152, "Q₁ (n/4)", { size: 12.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
 txt(304, 152, "Me = Q₂ (n/2)", { size: 13, italic: true, bold: true, fill: "#dc2626", anchor: "middle" }) +
 txt(418, 152, "Q₃ (3n/4)", { size: 12.5, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
-txt(320, 62, "Thứ tự kiểm tra luôn đúng: a₁ \le Q₁ \le Me \le Q₃ \le aₘ₊₁", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+txt(320, 62, "Thứ tự kiểm tra luôn đúng: a₁ ≤ Q₁ ≤ Me ≤ Q₃ ≤ aₘ₊₁", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
 txt(320, 180, "Nhóm chứa Mốt (Mo) là nhóm có tần số nⱼ lớn nhất", { size: 12, bold: true, fill: "#b91c1c", anchor: "middle" })
 );
 return figureWithFormulas(svg, [
@@ -3517,37 +3596,124 @@ return figureWithFormulas(svg, [
 T11_C9_BT: function () {
 return PRESETS.T11_C9_B32();
 },
-T11_CD: function () {
-const svg = svgWrap(740, 198,
-panelBox(6, 6, 236, 186, "1. Phép biến hình (Mặt phẳng)") +
-`<polygon points="44,142 106,142 74,92" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>` +
-`<polygon points="148,124 210,124 178,74" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>` +
-arrowLine(74, 92, 178, 74, "#dc2626", 2.0) +
-svgVec(126, 74, "u", "", { size: 12.5, fill: "#dc2626" }) +
-txt(124, 168, "Dời hình & Vị tự V(O, k)", { size: 11.8, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
-panelBox(252, 6, 236, 186, "2. Lí thuyết Đồ thị (Euler)") +
-`<line x1="306" y1="78" x2="434" y2="78" stroke="#1d4ed8" stroke-width="2"/>` +
-`<line x1="306" y1="78" x2="306" y2="146" stroke="#1d4ed8" stroke-width="2"/>` +
-`<line x1="434" y1="78" x2="434" y2="146" stroke="#1d4ed8" stroke-width="2"/>` +
-`<line x1="306" y1="146" x2="434" y2="146" stroke="#1d4ed8" stroke-width="2"/>` +
-`<line x1="306" y1="78" x2="370" y2="48" stroke="#059669" stroke-width="2"/>` +
-`<line x1="434" y1="78" x2="370" y2="48" stroke="#059669" stroke-width="2"/>` +
-dot(370, 48, "#dc2626", 4.2) + dot(306, 78, "#1e3a8a", 4.2) + dot(434, 78, "#1e3a8a", 4.2) +
-dot(306, 146, "#1e3a8a", 4.2) + dot(434, 146, "#1e3a8a", 4.2) +
-txt(370, 170, "Σ deg(v) = 2|E|", { size: 12.5, bold: true, fill: "#065f46", anchor: "middle" }) +
-panelBox(498, 6, 236, 186, "3. Vẽ kĩ thuật (3 Hình chiếu)") +
-`<rect x="536" y="54" width="68" height="46" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
-`<rect x="624" y="54" width="56" height="46" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
-`<rect x="536" y="114" width="68" height="42" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>` +
-txt(570, 81, "Đứng", { size: 11.5, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
-txt(652, 81, "Cạnh", { size: 11.5, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
-txt(570, 139, "Bằng", { size: 11.5, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
-txt(652, 139, "Trục đo", { size: 11.5, bold: true, fill: "#7c3aed", anchor: "middle" })
+T11_CD_B1: function () {
+const svg = svgWrap(740, 206,
+panelBox(6, 6, 360, 194, "1. Phép dời hình (Tịnh tiến, Đối xứng, Quay)") +
+`<polygon points="44,158 134,158 84,84" fill="#dbeafe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="1.9"/>` +
+`<polygon points="196,126 286,126 236,52" fill="#d1fae5" fill-opacity="0.72" stroke="#059669" stroke-width="1.9"/>` +
+arrowLine(84, 84, 236, 52, "#dc2626", 2.1, null, false, 8.5) +
+arrowLine(134, 158, 286, 126, "#dc2626", 1.5, "4,3", false, 7.5) +
+dot(84, 84, "#1d4ed8", 3.5) + dot(236, 52, "#059669", 3.5) +
+svgVec(156, 56, "u", "", { size: 13, fill: "#dc2626" }) +
+txt(74, 80, "A", { size: 12.5, italic: true, bold: true, fill: "#1e3a8a" }) +
+txt(32, 166, "B", { size: 12.5, italic: true, bold: true, fill: "#1e3a8a" }) +
+txt(138, 170, "C", { size: 12.5, italic: true, bold: true, fill: "#1e3a8a" }) +
+txt(244, 52, "A'", { size: 12.5, italic: true, bold: true, fill: "#065f46" }) +
+txt(190, 140, "B'", { size: 12.5, italic: true, bold: true, fill: "#065f46" }) +
+txt(292, 134, "C'", { size: 12.5, italic: true, bold: true, fill: "#065f46" }) +
+txt(186, 188, "Bảo toàn khoảng cách: M'N' = MN  •  Biến △ thành △ bằng nhau", { size: 11.2, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+panelBox(374, 6, 360, 194, "2. Phép vị tự tâm O tỉ số k & Phép đồng dạng") +
+`<line x1="406" y1="158" x2="684" y2="54" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>` +
+`<line x1="406" y1="158" x2="704" y2="158" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>` +
+`<line x1="406" y1="158" x2="612" y2="96" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>` +
+`<polygon points="502,158 552,158 524,114" fill="#dbeafe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="1.8"/>` +
+`<polygon points="598,158 698,158 642,70" fill="#fef3c7" fill-opacity="0.65" stroke="#d97706" stroke-width="2.0"/>` +
+dot(406, 158, "#dc2626", 4.2) +
+txt(396, 166, "O", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "end" }) +
+txt(522, 108, "A", { size: 12, italic: true, bold: true, fill: "#1e3a8a" }) +
+txt(502, 172, "B", { size: 12, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+txt(552, 172, "C", { size: 12, italic: true, bold: true, fill: "#1e3a8a", anchor: "middle" }) +
+txt(646, 66, "A'", { size: 12.5, italic: true, bold: true, fill: "#b45309" }) +
+txt(598, 172, "B'", { size: 12, italic: true, bold: true, fill: "#b45309", anchor: "middle" }) +
+txt(698, 172, "C'", { size: 12, italic: true, bold: true, fill: "#b45309", anchor: "middle" }) +
+txt(554, 188, "Tỉ số vị tự k = 2:  A'B' = |k|·AB  •  S' = k²·S", { size: 11.2, bold: true, fill: "#b45309", anchor: "middle", noHalo: true })
 );
 return figureWithFormulas(svg, [
-{ label: "Phép dời hình & Vị tự:", formula: "Dời hình bảo toàn khoảng cách<br>$V_{(O,k)}: \\overrightarrow{OM'} = k\\overrightarrow{OM}$", tone: "blue" },
-{ label: "Đồ thị Euler:", formula: "Chu trình Euler $\\Leftrightarrow$ liên thông & mọi đỉnh bậc chẵn", tone: "green" }
+{ label: "Phép tịnh tiến & Phép dời hình:", formula: "$T_{\\overrightarrow{u}}(M) = M' \\Leftrightarrow \\overrightarrow{MM'} = \\overrightarrow{u}$<br>$x' = x + a,\\; y' = y + b$ (bảo toàn khoảng cách)", tone: "blue" },
+{ label: "Phép vị tự & Phép đồng dạng:", formula: "$V_{(O,k)}(M) = M' \\Leftrightarrow \\overrightarrow{OM'} = k\\overrightarrow{OM}$<br>$x' = kx,\\; y' = ky$ ($M'N' = |k|\\cdot MN$)", tone: "green" }
 ], 740);
+},
+T11_CD_B2: function () {
+const pts = [
+{ x: 186, y: 48, lbl: "A", deg: "4", lx: 186, ly: 39, anc: "middle", col: "#dc2626" },
+{ x: 274, y: 76, lbl: "B", deg: "2", lx: 288, ly: 78, anc: "start", col: "#1d4ed8" },
+{ x: 274, y: 144, lbl: "C", deg: "4", lx: 288, ly: 148, anc: "start", col: "#dc2626" },
+{ x: 186, y: 174, lbl: "D", deg: "2", lx: 186, ly: 190, anc: "middle", col: "#1d4ed8" },
+{ x: 98, y: 144, lbl: "E", deg: "4", lx: 84, ly: 148, anc: "end", col: "#dc2626" },
+{ x: 98, y: 76, lbl: "F", deg: "2", lx: 84, ly: 78, anc: "end", col: "#1d4ed8" }
+];
+const edges = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,2],[2,4],[4,0]];
+let gSvg = "";
+edges.forEach(([i, j], idx) => {
+const col = idx >= 6 ? "#059669" : "#1d4ed8";
+gSvg += `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[j].x}" y2="${pts[j].y}" stroke="${col}" stroke-width="2.1"/>`;
+});
+pts.forEach(p => {
+gSvg += dot(p.x, p.y, p.col, 4.5);
+gSvg += txt(p.lx, p.ly, `${p.lbl} (bậc ${p.deg})`, { size: 11.2, bold: true, fill: p.col, anchor: p.anc, noHalo: true });
+});
+const svg = svgWrap(740, 206,
+panelBox(6, 6, 360, 194, "1. Đồ thị G = (V, E) liên thông (mọi đỉnh bậc chẵn)") + gSvg +
+panelBox(374, 6, 360, 194, "2. Chu trình Euler, Đường đi Hamilton & Đường ngắn nhất") +
+txt(392, 56, "• Định lí bắt tay (mọi đồ thị vô hướng):", { size: 12, bold: true, fill: "#1e3a8a" }) +
+txt(410, 76, "Σ deg(v) = 2|E|  (Ở hình 1: |V|=6, |E|=9 ⇒ tổng bậc = 18)", { size: 11.4, italic: true, fill: "#0f172a" }) +
+txt(392, 104, "• Chu trình Euler (đi qua mỗi CẠNH đúng 1 lần):", { size: 12, bold: true, fill: "#059669" }) +
+txt(410, 124, "Liên thông và mọi đỉnh đều có bậc chẵn.", { size: 11.6, fill: "#065f46" }) +
+txt(392, 150, "• Đường đi Hamilton (đi qua mỗi ĐỈNH đúng 1 lần):", { size: 12, bold: true, fill: "#d97706" }) +
+txt(410, 170, "Ứng dụng bài toán người bán hàng, tìm đường ngắn nhất", { size: 11.4, fill: "#92400e" }) +
+txt(410, 188, "(thuật toán Dijkstra trên đồ thị có trọng số không âm).", { size: 11.4, fill: "#92400e" })
+);
+return figureWithFormulas(svg, [
+{ label: "Định lí bắt tay:", formula: "$\\sum_{v \\in V} \\deg(v) = 2|E|$<br>(Số đỉnh bậc lẻ luôn là số chẵn)", tone: "blue" },
+{ label: "Điều kiện Euler:", formula: "Chu trình Euler $\\Leftrightarrow$ liên thông, mọi đỉnh bậc chẵn<br>Đường đi Euler $\\Leftrightarrow$ liên thông, có $0$ hoặc $2$ đỉnh bậc lẻ", tone: "green" }
+], 740);
+},
+T11_CD_B3: function () {
+const svg = svgWrap(740, 206,
+panelBox(6, 6, 360, 194, "1. Hệ thống 3 hình chiếu vuông góc (Đứng – Bằng – Cạnh)") +
+`<line x1="202" y1="38" x2="202" y2="188" stroke="#64748b" stroke-width="1.2"/>` +
+`<line x1="28" y1="118" x2="348" y2="118" stroke="#64748b" stroke-width="1.2"/>` +
+`<line x1="202" y1="118" x2="272" y2="188" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>` +
+`<polygon points="74,56 112,56 112,82 162,82 162,102 74,102" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>` +
+`<rect x="74" y="134" width="88" height="40" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>` +
+`<line x1="112" y1="134" x2="112" y2="174" stroke="#d97706" stroke-width="1.4"/>` +
+`<rect x="234" y="56" width="40" height="46" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>` +
+`<line x1="234" y1="82" x2="274" y2="82" stroke="#059669" stroke-width="1.4"/>` +
+`<line x1="74" y1="102" x2="74" y2="134" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>` +
+`<line x1="162" y1="102" x2="162" y2="134" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>` +
+`<line x1="162" y1="56" x2="234" y2="56" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>` +
+`<line x1="162" y1="102" x2="234" y2="102" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>` +
+txt(118, 49, "Hình chiếu đứng", { size: 11, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+txt(118, 189, "Hình chiếu bằng", { size: 11, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+txt(254, 49, "Hình chiếu cạnh", { size: 11, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+txt(292, 162, "Đường 45°", { size: 10, italic: true, fill: "#64748b", noHalo: true }) +
+panelBox(374, 6, 360, 194, "2. Hình chiếu trục đo (Vuông góc đều & Xiên góc cân)") +
+arrowLine(464, 126, 464, 54, "#1d4ed8", 2.0, null, false, 8) +
+arrowLine(464, 126, 404, 160, "#1d4ed8", 2.0, null, false, 8) +
+arrowLine(464, 126, 524, 160, "#1d4ed8", 2.0, null, false, 8) +
+txt(464, 47, "z'", { size: 12, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" }) +
+txt(396, 166, "x'", { size: 12, italic: true, bold: true, fill: "#1d4ed8" }) +
+txt(528, 166, "y'", { size: 12, italic: true, bold: true, fill: "#1d4ed8" }) +
+txt(464, 152, "120°", { size: 10.5, bold: true, fill: "#dc2626", anchor: "middle" }) +
+txt(464, 180, "Vuông góc đều (p=q=r=1)", { size: 11, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+`<line x1="556" y1="42" x2="556" y2="188" stroke="#e2e8f0" stroke-width="1.2"/>` +
+arrowLine(636, 126, 636, 54, "#059669", 2.0, null, false, 8) +
+arrowLine(636, 126, 712, 126, "#059669", 2.0, null, false, 8) +
+arrowLine(636, 126, 592, 170, "#059669", 2.0, null, false, 8) +
+rightAngleMark(636, 126, 1, 0, 0, -1, 9, "#dc2626") +
+txt(636, 47, "z'", { size: 12, italic: true, bold: true, fill: "#059669", anchor: "middle" }) +
+txt(718, 130, "x'", { size: 12, italic: true, bold: true, fill: "#059669" }) +
+txt(584, 174, "y'", { size: 12, italic: true, bold: true, fill: "#059669" }) +
+txt(654, 152, "135°", { size: 10.5, bold: true, fill: "#dc2626", anchor: "middle" }) +
+txt(646, 180, "Xiên góc cân (p=r=1, q=0,5)", { size: 11, bold: true, fill: "#065f46", anchor: "middle", noHalo: true })
+);
+return figureWithFormulas(svg, [
+{ label: "3 Hình chiếu vuông góc:", formula: "Đứng (trước $\\to$ sau)  |  Bằng (trên $\\to$ dưới)<br>Cạnh (trái $\\to$ phải) — dóng thẳng hàng theo TCVN", tone: "blue" },
+{ label: "Hình chiếu trục đo:", formula: "Vuông góc đều: góc $120^\\circ$, $p = q = r = 1$<br>Xiên góc cân: góc $90^\\circ / 135^\\circ$, $p = r = 1,\\; q = 0{,}5$", tone: "green" }
+], 740);
+},
+T11_CD: function () {
+return PRESETS.T11_CD_B1();
 },
 T12_CD_B1: function () {
 const probs = [0.03, 0.13, 0.26, 0.30, 0.19, 0.07, 0.02];
@@ -3573,11 +3739,12 @@ txt(412, 86, "P(X = k) = Cₙᵏ · pᵏ · (1 − p)ⁿ⁻ᵏ  (k = 0, 1, ..., 
 txt(392, 118, "• Kỳ vọng (giá trị trung bình):", { size: 12, bold: true, fill: "#059669" }) +
 txt(412, 140, "E(X) = Σ xᵢpᵢ  |  Với B(n; p):  E(X) = np", { size: 12.2, italic: true, fill: "#065f46" }) +
 txt(392, 168, "• Phương sai & Độ lệch chuẩn:", { size: 12, bold: true, fill: "#dc2626" }) +
-txt(412, 188, "V(X) = np(1 − p)  ;  σ(X) = √V(X)", { size: 12.2, italic: true, fill: "#991b1b" })
+txt(562, 188, "V(X) = np(1 − p)  ;  σ(X) =", { size: 12.2, italic: true, fill: "#991b1b", anchor: "end" }) +
+svgSqrt(566, 188, "V(X)", { size: 12.2, fill: "#991b1b", bodyWidth: 28, noHalo: true })
 );
 return figureWithFormulas(svg, [
-{ label: "Phân bố nhị thức B(n; p):", formula: "$P(X = k) = C_n^k p^k (1 - p)^{n-k}$ ($0 \le k \le n$)", tone: "blue" },
-{ label: "Kỳ vọng & Phương sai:", formula: "$E(X) = np$ | $V(X) = np(1 - p)$ | $\sigma(X) = \sqrt{np(1-p)}$", tone: "red" }
+{ label: "Phân bố nhị thức B(n; p):", formula: "$P(X = k) = C_n^k p^k (1 - p)^{n-k}$<br>($0 \\le k \\le n$)", tone: "blue" },
+{ label: "Kỳ vọng & Phương sai:", formula: "$E(X) = np$  |  $V(X) = np(1 - p)$<br>$\\sigma(X) = \\sqrt{np(1-p)}$", tone: "red" }
 ], 740);
 },
 T12_CD_B2: function () {
@@ -3602,7 +3769,7 @@ txt(392, 144, "• Bước 3: Tính F tại các đỉnh → chọn lớn/nhỏ 
 txt(392, 174, "Định lí: Cực trị luôn đạt tại đỉnh của miền Ω.", { size: 11.8, italic: true, bold: true, fill: "#dc2626" })
 );
 return figureWithFormulas(svg, [
-{ label: "Hàm mục tiêu:", formula: "$F(x; y) = ax + by$ đạt GTLN/GTNN tại đỉnh của miền nghiệm $\Omega$", tone: "blue" },
+{ label: "Hàm mục tiêu:", formula: "$F(x; y) = ax + by$ đạt GTLN/GTNN tại đỉnh của miền nghiệm $\\Omega$", tone: "blue" },
 { label: "Ứng dụng:", formula: "Tối ưu sản xuất, phân bổ nguồn lực, bài toán vận tải", tone: "green" }
 ], 740);
 },
@@ -3618,16 +3785,17 @@ plotFnPath(fSimp, 0, 5.5, 40, box, "#1d4ed8", 2.0) +
 txt(box.toX(3.8), box.toY(3.75), "Lãi kép", { size: 11.5, bold: true, fill: "#dc2626" }) +
 txt(box.toX(4.3), box.toY(1.95), "Lãi đơn", { size: 11.5, bold: true, fill: "#1d4ed8" }) +
 panelBox(374, 6, 360, 194, "2. Công thức Toán Tài chính cốt lõi") +
-txt(392, 62, "• Lãi đơn sau n kì:", { size: 12, bold: true, fill: "#1e3a8a" }) +
-txt(412, 84, "A = P(1 + nr)", { size: 12.2, italic: true, fill: "#0f172a" }) +
-txt(392, 114, "• Lãi kép sau n kì:", { size: 12, bold: true, fill: "#dc2626" }) +
-txt(412, 136, "A = P(1 + r)ⁿ  (ghép lãi liên tục: A = P·eʳᵗ)", { size: 12.2, italic: true, fill: "#991b1b" }) +
-txt(392, 166, "• Trả góp đều mỗi kì (dư nợ giảm dần):", { size: 12, bold: true, fill: "#059669" }) +
-txt(412, 186, "m = P · r(1 + r)ⁿ / [(1 + r)ⁿ − 1]", { size: 12.2, italic: true, fill: "#065f46" })
+txt(392, 54, "• Lãi đơn sau n kì:", { size: 12, bold: true, fill: "#1e3a8a" }) +
+txt(412, 74, "A = P(1 + nr)", { size: 12.2, italic: true, fill: "#0f172a" }) +
+txt(392, 100, "• Lãi kép sau n kì:", { size: 12, bold: true, fill: "#dc2626" }) +
+txt(412, 120, "A = P(1 + r)ⁿ  (ghép lãi liên tục: A = P·eʳᵗ)", { size: 12.2, italic: true, fill: "#991b1b" }) +
+txt(392, 146, "• Trả góp đều mỗi kì (dư nợ giảm dần):", { size: 12, bold: true, fill: "#059669" }) +
+txt(442, 178, "m =", { size: 12.2, italic: true, fill: "#065f46", anchor: "end" }) +
+svgFrac(496, 178, "P · r(1 + r)ⁿ", "(1 + r)ⁿ − 1", { size: 12, fill: "#065f46", barWidth: 88, noHalo: true })
 );
 return figureWithFormulas(svg, [
-{ label: "Lãi kép:", formula: "$A = P(1 + r)^n$ | Lãi suất thực năm: $r_{ef} = \left(1 + \frac{r}{m}\right)^m - 1$", tone: "red" },
-{ label: "Vay trả góp:", formula: "$m = \frac{P \cdot r(1+r)^n}{(1+r)^n - 1}$", tone: "green" }
+{ label: "Lãi kép:", formula: "$A = P(1 + r)^n$<br>Lãi suất thực năm: $r_{\\text{ef}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$", tone: "red" },
+{ label: "Vay trả góp:", formula: "$m = \\frac{P \\cdot r(1+r)^n}{(1+r)^n - 1}$", tone: "green" }
 ], 740);
 },
 T12_CD: function () {
@@ -4190,10 +4358,58 @@ txt(115, 130, "Tiếp tuyến hệ số góc k = f'(x₀)", { size: 10.4, bold: 
 T11_CD: [
 function () {
 return svgWrap(230, 136,
-`<rect x="24" y="20" width="182" height="86" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>` +
-txt(115, 46, "Phép dời hình & Vị tự", { size: 11.5, bold: true, fill: "#5b21b6", anchor: "middle", noHalo: true }) +
-txt(115, 70, "Đồ thị Euler • Đường ngắn nhất", { size: 11.2, bold: true, fill: "#1d4ed8", anchor: "middle", noHalo: true }) +
-txt(115, 94, "Hình chiếu vuông góc & Trục đo", { size: 11, fill: "#059669", anchor: "middle", noHalo: true }));
+`<polygon points="36,104 94,104 64,58" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>` +
+`<polygon points="134,88 192,88 162,42" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>` +
+arrowLine(64, 58, 162, 42, "#dc2626", 2.0) +
+svgVec(112, 42, "u", "", { size: 12, fill: "#dc2626" }) +
+txt(115, 126, "Phép dời hình & Vị tự V(O, k)", { size: 10.8, bold: true, fill: "#1e3a8a", anchor: "middle" }));
+},
+function () {
+return svgWrap(230, 136,
+`<line x1="68" y1="54" x2="162" y2="54" stroke="#1d4ed8" stroke-width="1.8"/>` +
+`<line x1="68" y1="54" x2="68" y2="100" stroke="#1d4ed8" stroke-width="1.8"/>` +
+`<line x1="162" y1="54" x2="162" y2="100" stroke="#1d4ed8" stroke-width="1.8"/>` +
+`<line x1="68" y1="100" x2="162" y2="100" stroke="#1d4ed8" stroke-width="1.8"/>` +
+`<line x1="68" y1="54" x2="115" y2="26" stroke="#059669" stroke-width="1.8"/>` +
+`<line x1="162" y1="54" x2="115" y2="26" stroke="#059669" stroke-width="1.8"/>` +
+dot(115, 26, "#dc2626", 3.8) + dot(68, 54, "#1e3a8a", 3.6) + dot(162, 54, "#1e3a8a", 3.6) +
+dot(68, 100, "#1e3a8a", 3.6) + dot(162, 100, "#1e3a8a", 3.6) +
+txt(115, 124, "Đồ thị Euler • Hamilton • Tối ưu", { size: 10.6, bold: true, fill: "#065f46", anchor: "middle" }));
+},
+function () {
+return svgWrap(230, 136,
+`<rect x="44" y="24" width="60" height="40" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>` +
+`<rect x="122" y="24" width="52" height="40" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>` +
+`<rect x="44" y="76" width="60" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>` +
+txt(74, 48, "Đứng", { size: 11, bold: true, fill: "#1e3a8a", anchor: "middle", noHalo: true }) +
+txt(148, 48, "Cạnh", { size: 11, bold: true, fill: "#065f46", anchor: "middle", noHalo: true }) +
+txt(74, 98, "Bằng", { size: 11, bold: true, fill: "#92400e", anchor: "middle", noHalo: true }) +
+txt(148, 98, "Trục đo", { size: 11, bold: true, fill: "#7c3aed", anchor: "middle" }) +
+txt(115, 128, "3 Hình chiếu & Bản vẽ kĩ thuật", { size: 10.4, bold: true, fill: "#1e3a8a", anchor: "middle" }));
+}
+],
+T12_CD: [
+function () {
+let b = "";
+[14, 44, 72, 82, 54, 22].forEach((h, i) => {
+b += `<rect x="${26 + i * 30}" y="${106 - h}" width="22" height="${h}" rx="2" fill="${i === 3 ? '#dc2626' : '#3b82f6'}" fill-opacity="0.82"/>`;
+});
+return svgWrap(230, 136, b + `<line x1="18" y1="106" x2="212" y2="106" stroke="#334155" stroke-width="1.4"/>` +
+txt(115, 126, "Phân bố nhị thức B(n; p)", { size: 10.8, bold: true, fill: "#1e3a8a", anchor: "middle" }));
+},
+function () {
+const box = makeCoordBox(30, 16, 176, 94, 0, 5, 0, 4, { xLabel: "x", yLabel: "y" });
+return svgWrap(230, 136, box.axesSvg +
+`<polygon points="${box.toX(0)},${box.toY(0)} ${box.toX(3.8)},${box.toY(0)} ${box.toX(2.4)},${box.toY(2.8)} ${box.toX(0)},${box.toY(3.2)}" fill="#dbeafe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="1.8"/>` +
+dot(box.toX(2.4), box.toY(2.8), "#dc2626", 3.8) +
+txt(115, 128, "Quy hoạch tuyến tính (QHTT)", { size: 10.6, bold: true, fill: "#065f46", anchor: "middle" }), box.clipDef);
+},
+function () {
+const box = makeCoordBox(30, 16, 176, 94, 0, 5, 0, 4.5, { xLabel: "n", yLabel: "A" });
+return svgWrap(230, 136, box.axesSvg +
+plotFnPath((x) => 0.8 * Math.pow(1.38, x), 0, 4.6, 50, box, "#dc2626", 2.3) +
+plotFnPath((x) => 0.8 * (1 + 0.35 * x), 0, 4.6, 30, box, "#1d4ed8", 1.8) +
+txt(115, 128, "Lãi kép & Vay trả góp đều", { size: 10.6, bold: true, fill: "#b91c1c", anchor: "middle" }), box.clipDef);
 }
 ]
 };
@@ -4910,6 +5126,36 @@ items: [
 }
 ]
 );
+},
+T12_CD_MAP: function () {
+return renderHybridMindmap(
+"SƠ ĐỒ TƯ DUY CHUYÊN ĐỀ HỌC TẬP TOÁN 12",
+"Biến ngẫu nhiên rời rạc & Phân bố nhị thức – Quy hoạch tuyến tính – Toán Tài chính",
+[
+{
+title: "1. Biến ngẫu nhiên rời rạc & B(n; p)", color: "#1d4ed8", bg: "#eff6ff", keyCol: "#b91c1c", keyBg: "#fef2f2",
+items: [
+{ key: true, text: "Phân bố nhị thức $B(n; p)$: $P(X = k) = C_n^k p^k (1 - p)^{n-k}$ ($0 \\le k \\le n$)" },
+{ text: "Kỳ vọng: $E(X) = \\sum x_i p_i$; với $B(n; p)$ thì $E(X) = np$" },
+{ text: "Phương sai: $V(X) = np(1 - p)$; độ lệch chuẩn $\\sigma(X) = \\sqrt{np(1 - p)}$" }
+]
+},
+{
+title: "2. Quy hoạch tuyến tính (QHTT)", color: "#059669", bg: "#ecfdf5", keyCol: "#065f46", keyBg: "#ecfdf5",
+items: [
+{ text: "Biểu diễn miền chấp nhận $\\Omega$ (đa giác lồi) từ hệ BPT bậc nhất hai ẩn" },
+{ key: true, text: "Hàm mục tiêu $F(x; y) = ax + by$ đạt $\\max, \\min$ tại các ĐỈNH của miền $\\Omega$" }
+]
+},
+{
+title: "3. Ứng dụng Toán học trong Tài chính", color: "#d97706", bg: "#fffbeb", keyCol: "#b91c1c", keyBg: "#fef2f2",
+items: [
+{ text: "Lãi đơn: $A = P(1 + nr)$ | Lãi kép: $A = P(1 + r)^n$" },
+{ key: true, text: "Trả góp đều mỗi kì: $m = \\frac{P \\cdot r(1 + r)^n}{(1 + r)^n - 1}$" }
+]
+}
+]
+);
 }
 };
 function resolvePresetKey(input) {
@@ -4924,22 +5170,75 @@ return null;
 if (typeof input === "object") {
 if (input.svg_preset) { const k1 = resolvePresetKey(input.svg_preset); if (k1) return k1; }
 const lidStr = String(input.lesson_id || "").trim().toUpperCase();
+const cidStr = String(input.chapter_id || "").trim().toUpperCase();
 if (lidStr) { const k2 = resolvePresetKey(lidStr); if (k2) return k2; }
 const title = String(input.lesson_title || "");
 const svgTitle = String(input.svg_title || "");
-const combinedText = (lidStr + " " + title + " " + svgTitle).trim();
-const gradeHint = String(input.grade || (lidStr.match(/^T(\d{2})_/)?.[1]) || "");
-// CHẶN TRIỆT ĐỂ LỖI NHẦM BÀI CHUYÊN ĐỀ SANG BÀI 1..19 CHÍNH KHÓA!
-const isSpecialTopic = /_CD\d*\b|chuyên\s*đề|biến ngẫu nhiên|nhị thức|bernoulli|quy hoạch tuyến tính|tiền tệ|tài chính|lãi kép|trả góp|tín dụng|đồ thị euler|vẽ kĩ thuật|phép biến hình|quy nạp toán học|hệ phương trình bậc nhất ba ẩn/i.test(combinedText);
+const combinedText = (cidStr + " " + lidStr + " " + title + " " + svgTitle).trim();
+const gradeHint = String(
+input.grade ||
+(lidStr.match(/^T(\d{2})_/)?.[1]) ||
+(cidStr.match(/^T(\d{2})_/)?.[1]) ||
+""
+);
+// CHẶN TRIỆT ĐỂ LỖI NHẦM BÀI CHUYÊN ĐỀ SANG BÀI CHÍNH KHÓA VÀ CHỐNG GẮN CHÉO CHUYÊN ĐỀ NÀY SANG CHUYÊN ĐỀ KHÁC!
+const isExplicitCD =
+/(?:^|_)CD(?:\d|_|$)/i.test(lidStr) ||
+/(?:^|_)CD(?:\d|_|$)/i.test(cidStr) ||
+/(?:^|[\s\-–—\(])(?:CĐ\s*\d*|chuyên\s*đề)/i.test(title + " " + svgTitle);
+const isSpecialTopic = isExplicitCD || /biến ngẫu nhiên|phân bố nhị thức|bernoulli|quy hoạch tuyến tính|miền chấp nhận|bài toán vận tải|tiền tệ|đầu tư tài chính|tín dụng vay nợ|phép biến hình|phép tịnh tiến|phép dời hình|phép vị tự|phép đồng dạng|lý thuyết đồ thị|lí thuyết đồ thị|chu trình euler|đồ thị euler|hamilton|đường đi tối ưu|hình chiếu trục đo|bản vẽ kĩ thuật|bản vẽ kỹ thuật|vẽ kĩ thuật|hệ phương trình bậc nhất ba ẩn|khử gauss|quy nạp toán học/i.test(combinedText);
 if (isSpecialTopic) {
-if (/biến ngẫu nhiên|nhị thức|bernoulli|kỳ vọng|phân bố xác suất/i.test(combinedText) || /^T12_CD1?_(?:B1|B2)\b/.test(lidStr)) return "T12_CD_B1";
-if (/quy hoạch tuyến tính|miền chấp nhận|hàm mục tiêu|bài toán vận tải|tối ưu tuyến tính/i.test(combinedText) || /^T12_CD2_(?:B1|B2|B3|B4)\b|^T12_CD_B(?:3|4)\b/.test(lidStr)) return "T12_CD_B2";
-if (/tiền tệ|tài chính|lãi kép|trả góp|tín dụng|lạm phát|đầu tư|tiết kiệm/i.test(combinedText) || /^T12_CD3_(?:B1|B2|B3|B4)\b|^T12_CD_B(?:5|6)\b/.test(lidStr)) return "T12_CD_B3";
-if (gradeHint === "10") return "T10_CD";
-if (gradeHint === "11") return "T11_CD";
+// --- CHUYÊN ĐỀ TOÁN 12 (CĐ 1, CĐ 2, CĐ 3) ---
+if (/biến ngẫu nhiên|phân bố nhị thức|bernoulli|kỳ vọng|phân bố xác suất/i.test(combinedText) || /^T12_CD1(?:_|$)|^T12_CD_B1(?:_|$)/.test(lidStr)) return "T12_CD_B1";
+if (/quy hoạch tuyến tính|miền chấp nhận|hàm mục tiêu|bài toán vận tải|tối ưu tuyến tính/i.test(combinedText) || /^T12_CD2(?:_|$)|^T12_CD_B2(?:_|$)/.test(lidStr)) return "T12_CD_B2";
+if (/tiền tệ|tài chính|lãi kép|trả góp|tín dụng|lạm phát|đầu tư|tiết kiệm/i.test(combinedText) || /^T12_CD3(?:_|$)|^T12_CD_B3(?:_|$)/.test(lidStr)) return "T12_CD_B3";
+// --- CHUYÊN ĐỀ TOÁN 11 (CĐ 1, CĐ 2, CĐ 3) ---
+if (/phép biến hình|tịnh tiến|phép đối xứng|đối xứng trục|đối xứng tâm|phép quay|dời hình|vị tự|đồng dạng/i.test(combinedText) || /^T11_CD1(?:_|$)|^T11_CD_B1(?:_|$)/.test(lidStr)) return "T11_CD_B1";
+if (/đồ thị|euler|hamilton|đường đi tối ưu|đường đi ngắn nhất|bậc của đỉnh|bắt tay/i.test(combinedText) || /^T11_CD2(?:_|$)|^T11_CD_B2(?:_|$)/.test(lidStr)) return "T11_CD_B2";
+if (/hình chiếu vuông góc|trục đo|vẽ kĩ thuật|bản vẽ kĩ thuật|bản vẽ kỹ thuật|hình chiếu đứng|ba mặt phẳng hình chiếu/i.test(combinedText) || /^T11_CD3(?:_|$)|^T11_CD_B3(?:_|$)/.test(lidStr)) return "T11_CD_B3";
+// --- CHUYÊN ĐỀ TOÁN 10 (CĐ 1, CĐ 2, CĐ 3) ---
+if (/ba ẩn|3 ẩn|khử gauss|gauss/i.test(combinedText) || /^T10_CD1(?:_|$)|^T10_CD_B1(?:_|$)/.test(lidStr)) return "T10_CD_B1";
+if (/quy nạp|nhị thức newton/i.test(combinedText) || /^T10_CD2(?:_|$)|^T10_CD_B2(?:_|$)/.test(lidStr)) return "T10_CD_B2";
+if (/conic|elip|hypebol|parabol|tâm sai|đường chuẩn/i.test(combinedText) || /^T10_CD3(?:_|$)|^T10_CD_B3(?:_|$)/.test(lidStr)) return "T10_CD_B3";
+// Khớp theo số thứ tự "CĐ 1 / CĐ 2 / CĐ 3" kèm khối lớp
+const mCdNum = (title + " " + svgTitle).match(/CĐ\s*([123])\b/i);
+if (mCdNum) {
+const n = mCdNum[1];
+if (gradeHint === "10" && PRESETS[`T10_CD_B${n}`]) return `T10_CD_B${n}`;
+if (gradeHint === "11" && PRESETS[`T11_CD_B${n}`]) return `T11_CD_B${n}`;
+if (gradeHint === "12" && PRESETS[`T12_CD_B${n}`]) return `T12_CD_B${n}`;
+}
 // Nếu bài Chuyên đề đã có svg_code riêng trong JSON mà chưa khớp preset cụ thể -> trả null để dùng svg_code riêng!
 if (input.svg_code && String(input.svg_code).trim().startsWith("<svg")) return null;
-return gradeHint === "12" ? "T12_CD" : null;
+if (gradeHint === "10") return "T10_CD_B1";
+if (gradeHint === "11") return "T11_CD_B1";
+if (gradeHint === "12") return "T12_CD_B1";
+return null;
+}
+if (gradeHint === "10") {
+const mBai10 = title.match(/bài\s*(\d+)\b/i);
+if (mBai10) {
+const num10 = Number(mBai10[1]);
+const mapByNum10 = {
+1:"T10_C1_B1",2:"T10_C1_B2",
+3:"T10_C2_B3",4:"T10_C2_B4",
+5:"T10_C3_B5",6:"T10_C3_B6",
+7:"T10_C4_B7",8:"T10_C4_B8",9:"T10_C4_B9",10:"T10_C4_B10",11:"T10_C4_B11",
+12:"T10_C5_B12",13:"T10_C5_B13",14:"T10_C5_B14",
+15:"T10_C6_B15",16:"T10_C6_B16",17:"T10_C6_B17",18:"T10_C6_B18",
+19:"T10_C7_B19",20:"T10_C7_B20",21:"T10_C7_B21",22:"T10_C7_B22",
+23:"T10_C8_B23",24:"T10_C8_B24",25:"T10_C8_B25",
+26:"T10_C9_B26",27:"T10_C9_B27"
+};
+if (mapByNum10[num10]) return mapByNum10[num10];
+}
+const mEnd10 = title.match(/cuối\s*chương\s*(IX|VIII|VII|VI|IV|V|III|II|I|[1-9])\b/i);
+if (mEnd10) {
+const rm10 = { "I":1,"II":2,"III":3,"IV":4,"V":5,"VI":6,"VII":7,"VIII":8,"IX":9,"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9 };
+const c10 = rm10[mEnd10[1].toUpperCase()];
+if (c10 && PRESETS[`T10_C${c10}_BT`]) return `T10_C${c10}_BT`;
+}
+return null;
 }
 if (gradeHint === "11") {
 const mBai11 = title.match(/bài\s*(\d+)\b/i);
@@ -4964,8 +5263,9 @@ const rm11 = { "I":1,"II":2,"III":3,"IV":4,"V":5,"VI":6,"VII":7,"VIII":8,"IX":9,
 const c11 = rm11[mEnd11[1].toUpperCase()];
 if (c11 && PRESETS[`T11_C${c11}_BT`]) return `T11_C${c11}_BT`;
 }
+return null;
 }
-if (gradeHint !== "10" && gradeHint !== "11") {
+if (gradeHint === "12") {
 const mBai = title.match(/bài\s*(\d+)\b/i);
 if (mBai) {
 const mapByNum12 = {
@@ -6176,8 +6476,329 @@ body += txt(C1[0] + 8, C1[1] - 4, "C", { size: 14.5, italic: true, bold: true })
 body += txt(D1[0] - 14, D1[1] - 4, "D", { size: 14.5, italic: true, bold: true });
 return svgWrap(420, 204, body);
 }
+if (sc === "open_tank") {
+const A = [148, 174], B = [96, 212], C = [282, 212], D = [334, 174];
+const h = 96;
+const A1 = [A[0], A[1] - h], B1 = [B[0], B[1] - h], C1 = [C[0], C[1] - h], D1 = [D[0], D[1] - h];
+const wLvl = h * 0.58;
+const Aw = [A[0], A[1] - wLvl], Bw = [B[0], B[1] - wLvl], Cw = [C[0], C[1] - wLvl], Dw = [D[0], D[1] - wLvl];
+let body = `<polygon points="${Aw[0]},${Aw[1]} ${Bw[0]},${Bw[1]} ${Cw[0]},${Cw[1]} ${Dw[0]},${Dw[1]}" fill="#bae6fd" fill-opacity="0.52" stroke="#0284c7" stroke-width="1.2"/>`;
+body += `<polygon points="${B[0]},${B[1]} ${C[0]},${C[1]} ${C1[0]},${C1[1]} ${B1[0]},${B1[1]}" fill="#dbeafe" fill-opacity="0.34"/>`;
+body += `<polygon points="${C[0]},${C[1]} ${D[0]},${D[1]} ${D1[0]},${D1[1]} ${C1[0]},${C1[1]}" fill="#93c5fd" fill-opacity="0.34"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+body += `<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`;
+body += `<polygon points="${A1[0]},${A1[1]} ${B1[0]},${B1[1]} ${C1[0]},${C1[1]} ${D1[0]},${D1[1]}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="#0f172a" stroke-width="2.1"/>`;
+body += `<line x1="${C[0]}" y1="${C[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#0f172a" stroke-width="2.1"/>`;
+body += `<line x1="${D[0]}" y1="${D[1]}" x2="${D1[0]}" y2="${D1[1]}" stroke="#0f172a" stroke-width="2.1"/>`;
+if (p.volume) body += txt(215, 42, p.volume, { size: 14, bold: true, fill: "#1e3a8a", anchor: "middle" });
+const sLbl = p.sideLabel || (sol ? "x" : "");
+if (sLbl) {
+body += txt((B[0] + C[0]) / 2, B[1] + 20, sLbl, { size: 14.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" });
+body += txt((C[0] + D[0]) / 2 + 16, (C[1] + D[1]) / 2 + 12, sLbl, { size: 14.5, italic: true, bold: true, fill: "#1d4ed8" });
+}
+if (sol) {
+body += arrowLine(D[0] + 18, D1[1], D[0] + 18, D[1], "#dc2626", 1.7, null, true, 7.5);
+body += txt(D[0] + 28, (D[1] + D1[1]) / 2 + 5, "h", { size: 15, italic: true, bold: true, fill: "#dc2626" });
+}
+return svgWrap(430, 242, body);
+}
+if (sc === "cardboard_box") {
+const x0 = 26, y0 = 42, w = 152, c = 36;
+let body = `<rect x="${x0}" y="${y0}" width="${w}" height="${w}" fill="#fef3c7" stroke="#92400e" stroke-width="1.9"/>`;
+[[x0, y0], [x0 + w - c, y0], [x0, y0 + w - c], [x0 + w - c, y0 + w - c]].forEach(([cx, cy]) => {
+body += `<rect x="${cx}" y="${cy}" width="${c}" height="${c}" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+});
+body += `<rect x="${x0 + c}" y="${y0 + c}" width="${w - 2 * c}" height="${w - 2 * c}" fill="#fffbeb" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>`;
+body += arrowLine(190, 118, 232, 118, "#1d4ed8", 2.2, null, false, 8.5);
+const bA = [302, 82], bB = [248, 116], bC = [322, 152], bD = [376, 118];
+const bh = 46;
+body += `<polygon points="${bA[0]},${bA[1]} ${bB[0]},${bB[1]} ${bC[0]},${bC[1]} ${bD[0]},${bD[1]}" fill="#fde68a" stroke="#92400e" stroke-width="1.7"/>`;
+body += `<polygon points="${bB[0]},${bB[1]} ${bC[0]},${bC[1]} ${bC[0]},${bC[1]+bh} ${bB[0]},${bB[1]+bh}" fill="#fef3c7" stroke="#92400e" stroke-width="1.7"/>`;
+body += `<polygon points="${bC[0]},${bC[1]} ${bD[0]},${bD[1]} ${bD[0]},${bD[1]+bh} ${bC[0]},${bC[1]+bh}" fill="#f59e0b" fill-opacity="0.45" stroke="#92400e" stroke-width="1.7"/>`;
+if (p.sideLabel) body += txt(x0 + w / 2, y0 + w + 20, p.sideLabel, { size: 13.5, bold: true, fill: "#1e3a8a", anchor: "middle" });
+if (sol) {
+body += txt(x0 + c / 2, y0 - 8, "x", { size: 14, italic: true, bold: true, fill: "#dc2626", anchor: "middle" });
+body += txt(x0 - 11, y0 + c / 2 + 4, "x", { size: 14, italic: true, bold: true, fill: "#dc2626", anchor: "middle" });
+body += txt(386, bD[1] + bh / 2 + 5, "x", { size: 14, italic: true, bold: true, fill: "#dc2626" });
+body += txt((bB[0] + bC[0]) / 2 - 12, bC[1] + bh + 18, "a − 2x", { size: 13.5, italic: true, bold: true, fill: "#1d4ed8", anchor: "middle" });
+}
+return svgWrap(420, 226, body);
+}
+if (sc === "drone_xyz") {
+const pA = Array.isArray(p.A) && p.A.length === 3 ? p.A.map(Number) : [10, 20, 5];
+const pB = Array.isArray(p.B) && p.B.length === 3 ? p.B.map(Number) : [40, 60, 125];
+const O = [140, 186];
+const maxX = Math.max(10, Math.abs(pA[0]), Math.abs(pB[0])) * 1.25;
+const maxY = Math.max(10, Math.abs(pA[1]), Math.abs(pB[1])) * 1.25;
+const maxZ = Math.max(10, Math.abs(pA[2]), Math.abs(pB[2])) * 1.18;
+const pr = (x, y, z) => [r2(O[0] - (x / maxX) * 76 + (y / maxY) * 214), r2(O[1] + (x / maxX) * 44 - (z / maxZ) * 142)];
+const A = pr(pA[0], pA[1], pA[2]), A0 = pr(pA[0], pA[1], 0);
+const B = pr(pB[0], pB[1], pB[2]), B0 = pr(pB[0], pB[1], 0);
+let body = arrowLine(O[0], O[1], O[0] - 88, O[1] + 50, "#334155", 1.6, null, false, 8.5);
+body += arrowLine(O[0], O[1], O[0] + 245, O[1], "#334155", 1.6, null, false, 8.5);
+body += arrowLine(O[0], O[1], O[0], 26, "#334155", 1.6, null, false, 8.5);
+body += txt(O[0] - 96, O[1] + 62, "x", { size: 15, italic: true, bold: true });
+body += txt(O[0] + 252, O[1] + 5, "y", { size: 15, italic: true, bold: true });
+body += txt(O[0] + 10, 32, "z", { size: 15, italic: true, bold: true });
+body += txt(O[0] - 16, O[1] - 6, "O", { size: 14, italic: true, bold: true });
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${A0[0]}" y2="${A0[1]}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${B0[0]}" y2="${B0[1]}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+body += arrowLine(A[0], A[1], B[0], B[1], sol ? "#059669" : "#1d4ed8", 2.5, null, false, 9.5);
+// Drone badge near A
+body += `<rect x="${r2(A[0]-12)}" y="${r2(A[1]-22)}" width="24" height="9" rx="4" fill="#0ea5e9" stroke="#1e3a8a" stroke-width="1.2"/>`;
+body += `<line x1="${r2(A[0]-18)}" y1="${r2(A[1]-23)}" x2="${r2(A[0]-5)}" y2="${r2(A[1]-23)}" stroke="#0f172a" stroke-width="1.4"/>`;
+body += `<line x1="${r2(A[0]+5)}" y1="${r2(A[1]-23)}" x2="${r2(A[0]+18)}" y2="${r2(A[1]-23)}" stroke="#0f172a" stroke-width="1.4"/>`;
+body += dot(A[0], A[1], "#1d4ed8", 4.5) + dot(B[0], B[1], "#dc2626", 4.5);
+body += txt(A[0] + 10, A[1] + 16, `A(${pA.join("; ")})`, { size: 13, bold: true, fill: "#1e3a8a" });
+body += txt(Math.min(340, B[0] + 8), Math.max(24, B[1] - 8), `B(${pB.join("; ")})`, { size: 13, bold: true, fill: "#dc2626" });
+if (p.timeText) body += txt((A[0] + B[0]) / 2 + 12, (A[1] + B[1]) / 2 + 12, p.timeText, { size: 13, bold: true, fill: "#1d4ed8" });
+if (sol) {
+const dVal = Math.hypot(pB[0] - pA[0], pB[1] - pA[1], pB[2] - pA[2]);
+const dStr = Number.isInteger(dVal) ? String(dVal) : dVal.toFixed(1).replace(".", ",");
+body += txt((A[0] + B[0]) / 2 - 12, (A[1] + B[1]) / 2 - 12, `AB = ${dStr}`, { size: 13.5, bold: true, fill: "#059669", anchor: "end" });
+}
+return svgWrap(430, 250, body);
+}
+if (sc === "drone_sphere") {
+const cx = 200, cy = 128, R = 74;
+let body = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#e0f2fe" fill-opacity="0.52" stroke="#1d4ed8" stroke-width="1.9"/>`;
+body += draw3DCircle(cx, cy, R, 22, "#38bdf8", null, 1.3, "5,4");
+body += arrowLine(cx, cy, cx - 96, cy + 72, "#334155", 1.5, null, false, 8);
+body += arrowLine(cx, cy, cx + 148, cy, "#334155", 1.5, null, false, 8);
+body += arrowLine(cx, cy, cx, 24, "#334155", 1.5, null, false, 8);
+body += txt(cx - 102, cy + 84, "x", { size: 14.5, italic: true, bold: true });
+body += txt(cx + 154, cy + 5, "y", { size: 14.5, italic: true, bold: true });
+body += txt(cx + 10, 30, "z", { size: 14.5, italic: true, bold: true });
+const M = [354, 62], A = [266, 98], B = [132, 154], N = [52, 188];
+body += arrowLine(M[0], M[1], A[0], A[1], "#1d4ed8", 2.3, null, false, 8.5);
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#1d4ed8" stroke-width="2.2"/>`;
+body += dot(cx, cy, "#0f172a", 3.5) + txt(cx + 10, cy + 16, "I", { size: 14, italic: true, bold: true });
+body += dot(M[0], M[1], "#1d4ed8", 4.2) + txt(M[0] + 8, M[1] - 6, p.mLabel || "M", { size: 13.5, italic: true, bold: true, fill: "#1e3a8a" });
+body += dot(N[0], N[1], "#1d4ed8", 4.2) + txt(N[0] - 8, N[1] - 10, p.nLabel || "N", { size: 13.5, italic: true, bold: true, fill: "#1e3a8a" });
+body += dot(A[0], A[1], "#059669", 4.4) + txt(A[0] + 8, A[1] + 15, "A", { size: 13.5, italic: true, bold: true, fill: "#059669" });
+if (sol) {
+const H = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+body += `<line x1="${cx}" y1="${cy}" x2="${H[0]}" y2="${H[1]}" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+body += `<line x1="${cx}" y1="${cy}" x2="${A[0]}" y2="${A[1]}" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4,3"/>`;
+body += dot(B[0], B[1], "#059669", 4.2) + txt(B[0] - 14, B[1] - 6, "B", { size: 13.5, italic: true, bold: true, fill: "#059669" });
+body += txt((cx + A[0]) / 2 + 8, (cy + A[1]) / 2 - 4, "R", { size: 13.5, italic: true, bold: true, fill: "#dc2626" });
+}
+body += txt(cx - 72, cy - 58, "(S)", { size: 14.5, italic: true, bold: true, fill: "#1e3a8a" });
+return svgWrap(430, 240, body);
+}
+if (sc === "tarp_triangle") {
+const pA = Array.isArray(p.A) ? p.A : [1, 2, 3];
+const pB = Array.isArray(p.B) ? p.B : [3, 0, 1];
+const pC = Array.isArray(p.C) ? p.C : [2, 4, 2];
+const O = [148, 188];
+const pr = (x, y, z) => [r2(O[0] - 19 * x + 44 * y), r2(O[1] + 14 * x - 36 * z)];
+const A = pr(pA[0], pA[1], pA[2]), A0 = pr(pA[0], pA[1], 0);
+const B = pr(pB[0], pB[1], pB[2]), B0 = pr(pB[0], pB[1], 0);
+const C = pr(pC[0], pC[1], pC[2]), C0 = pr(pC[0], pC[1], 0);
+let body = arrowLine(O[0], O[1], O[0] - 92, O[1] + 54, "#334155", 1.5, null, false, 8);
+body += arrowLine(O[0], O[1], O[0] + 225, O[1], "#334155", 1.5, null, false, 8);
+body += arrowLine(O[0], O[1], O[0], 26, "#334155", 1.5, null, false, 8);
+body += txt(O[0] - 100, O[1] + 64, "x", { size: 14.5, italic: true, bold: true });
+body += txt(O[0] + 232, O[1] + 5, "y", { size: 14.5, italic: true, bold: true });
+body += txt(O[0] + 10, 32, "z", { size: 14.5, italic: true, bold: true });
+[[A0, A], [B0, B], [C0, C]].forEach(([q0, q1]) => {
+body += `<line x1="${q0[0]}" y1="${q0[1]}" x2="${q1[0]}" y2="${q1[1]}" stroke="#475569" stroke-width="2.4"/>`;
+});
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="#38bdf8" fill-opacity="0.35" stroke="#0369a1" stroke-width="2.2"/>`;
+body += dot(A[0], A[1], "#1d4ed8", 4.2) + txt(A[0] - 8, A[1] - 10, `A(${pA.join("; ")})`, { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" });
+body += dot(B[0], B[1], "#dc2626", 4.2) + txt(B[0] - 8, B[1] + 18, `B(${pB.join("; ")})`, { size: 12.5, bold: true, fill: "#dc2626", anchor: "middle" });
+body += dot(C[0], C[1], "#059669", 4.2) + txt(C[0] + 10, C[1] - 6, `C(${pC.join("; ")})`, { size: 12.5, bold: true, fill: "#059669" });
+if (sol) {
+const G = [r2((A[0] + B[0] + C[0]) / 3), r2((A[1] + B[1] + C[1]) / 3)];
+const Mbc = [r2((B[0] + C[0]) / 2), r2((B[1] + C[1]) / 2)];
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${Mbc[0]}" y2="${Mbc[1]}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+body += dot(G[0], G[1], "#d97706", 4.4) + txt(G[0] + 10, G[1] + 4, "G", { size: 14, italic: true, bold: true, fill: "#b45309" });
+}
+return svgWrap(430, 246, body);
+}
+if (sc === "vehicle_motion") {
+const box = makeCoordBox(54, 34, 316, 146, 0, 5.2, 0, 4.2, { xLabel: "t", yLabel: "v(t)" });
+const f = (t) => 0.7 + 1.55 * t - 0.26 * t * t;
+let body = box.axesSvg;
+if (sol) body += plotAreaPath(f, () => 0, 0.5, 4.2, 60, box, "#3b82f6", 0.24);
+body += plotFnPath(f, 0, 4.8, 80, box, "#1d4ed8", 2.5);
+if (sol) {
+const tPeak = 1.55 / 0.52;
+body += `<line x1="${r2(box.toX(tPeak))}" y1="${r2(box.toY(f(tPeak)))}" x2="${r2(box.toX(tPeak))}" y2="${r2(box.oy)}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+body += dot(box.toX(tPeak), box.toY(f(tPeak)), "#dc2626", 4.3);
+body += txt(box.toX(tPeak) + 8, box.toY(f(tPeak)) - 8, "v max", { size: 13, italic: true, bold: true, fill: "#dc2626" });
+body += txt(box.toX(2.4), box.toY(1.1), "Quãng đường S", { size: 12.5, bold: true, fill: "#1e3a8a", anchor: "middle" });
+}
+body += txt(212, 20, p.titleLabel || "Đồ thị vận tốc chuyển động v(t)", { size: 13.5, bold: true, fill: "#1e3a8a", anchor: "middle" });
+return svgWrap(420, 208, body, box.clipDef);
+}
+if (sc === "travel_revenue" || sc === "textile_factory") {
+const isRev = sc === "travel_revenue";
+const box = makeCoordBox(54, 34, 316, 146, 0, 5.2, 0, 4.2, { xLabel: "x", yLabel: isRev ? "R(x)" : "P(x)" });
+const f = (x) => -0.52 * (x - 2.6) * (x - 2.6) + 3.45;
+let body = box.axesSvg + plotFnPath(f, 0.2, 5.0, 80, box, isRev ? "#1d4ed8" : "#059669", 2.6);
+if (sol) {
+body += `<line x1="${r2(box.toX(2.6))}" y1="${r2(box.toY(3.45))}" x2="${r2(box.toX(2.6))}" y2="${r2(box.oy)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+body += `<line x1="${r2(box.toX(2.6))}" y1="${r2(box.toY(3.45))}" x2="${r2(box.ox)}" y2="${r2(box.toY(3.45))}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+body += dot(box.toX(2.6), box.toY(3.45), "#dc2626", 4.5);
+body += txt(box.toX(2.6), box.oy + 16, "x₀", { size: 13.5, italic: true, bold: true, fill: "#dc2626", anchor: "middle" });
+body += txt(box.toX(2.6) + 10, box.toY(3.45) - 6, isRev ? "R max" : "P max", { size: 13, italic: true, bold: true, fill: "#dc2626" });
+}
+body += txt(212, 20, p.titleLabel || (isRev ? "Mô hình tối ưu Doanh thu R(x)" : "Mô hình tối ưu Lợi nhuận sản xuất P(x)"), { size: 13.5, bold: true, fill: "#1e3a8a", anchor: "middle" });
+return svgWrap(420, 208, body, box.clipDef);
+}
+if (CUSTOM_SCENE_REGISTRY[sc]) {
+return renderCustomRegisteredScene(sc, p, sol);
+}
 return "";
 }
+
+// =========================================================================
+// HỆ THỐNG TỰ CẬP NHẬT & TỰ DỰNG HÌNH SVG CHO BÀI TOÁN THỰC TẾ MỚI (CHƯA CÓ CHUẨN)
+// =========================================================================
+const CUSTOM_SCENE_REGISTRY = {};
+const CUSTOM_SCENE_LS_KEY = "OTAP_CUSTOM_SVG_SCENES_V1";
+
+function renderDeclarativeScene(def, params, isSolutionMode) {
+if (!def || typeof def !== "object") return "";
+const w = Number(def.width) || 420;
+const h = Number(def.height) || 220;
+const p = params || {};
+const sol = Boolean(isSolutionMode);
+const subTxt = (raw) => String(raw || "").replace(/\{\{([a-zA-Z0-9_]+)\}\}/g, (_, k) => p[k] !== undefined ? String(p[k]) : (def.defaults && def.defaults[k] !== undefined ? String(def.defaults[k]) : ""));
+const drawEl = (el) => {
+if (!el || typeof el !== "object") return "";
+const t = el.type;
+if (t === "line") return `<line x1="${r2(el.x1)}" y1="${r2(el.y1)}" x2="${r2(el.x2)}" y2="${r2(el.y2)}" stroke="${el.stroke || EXAM_PALETTE.ink}" stroke-width="${el.sw || 2}"${el.dash ? ` stroke-dasharray="${el.dash}"` : ""}/>`;
+if (t === "arrow") return arrowLine(el.x1, el.y1, el.x2, el.y2, el.stroke || EXAM_PALETTE.primary, el.sw || 2, el.dash || null, Boolean(el.both), el.headLen || 8.5);
+if (t === "polygon") return `<polygon points="${escAmp(el.points)}" fill="${el.fill || 'none'}"${el.opacity ? ` fill-opacity="${el.opacity}"` : ""} stroke="${el.stroke || EXAM_PALETTE.ink}" stroke-width="${el.sw || 2}"/>`;
+if (t === "rect") return `<rect x="${r2(el.x)}" y="${r2(el.y)}" width="${r2(el.w)}" height="${r2(el.h)}" rx="${el.rx || 0}" fill="${el.fill || 'none'}" stroke="${el.stroke || EXAM_PALETTE.ink}" stroke-width="${el.sw || 1.8}"/>`;
+if (t === "circle") return `<circle cx="${r2(el.cx)}" cy="${r2(el.cy)}" r="${r2(el.r)}" fill="${el.fill || 'none'}" stroke="${el.stroke || EXAM_PALETTE.primary}" stroke-width="${el.sw || 2}"/>`;
+if (t === "path") return `<path d="${escAmp(el.d)}" fill="${el.fill || 'none'}" stroke="${el.stroke || EXAM_PALETTE.primary}" stroke-width="${el.sw || 2.2}"${el.dash ? ` stroke-dasharray="${el.dash}"` : ""}/>`;
+if (t === "dot") return dot(el.x, el.y, el.fill || EXAM_PALETTE.accent, el.r || 4);
+if (t === "text") return txt(el.x, el.y, subTxt(el.text), { size: el.size || 13.5, fill: el.fill || EXAM_PALETTE.ink, italic: Boolean(el.italic), bold: Boolean(el.bold), anchor: el.anchor || "start" });
+return "";
+};
+let body = def.title ? txt(w / 2, 20, subTxt(def.title), { size: 13.5, bold: true, fill: EXAM_PALETTE.primaryDark, anchor: "middle" }) : "";
+(Array.isArray(def.elements) ? def.elements : []).forEach(el => { body += drawEl(el); });
+if (sol && Array.isArray(def.solutionElements)) {
+def.solutionElements.forEach(el => { body += drawEl(el); });
+}
+return svgWrap(w, h, body);
+}
+
+function renderCustomRegisteredScene(name, params, isSolutionMode) {
+const key = String(name || "").trim().toLowerCase();
+const entry = CUSTOM_SCENE_REGISTRY[key];
+if (!entry) return "";
+if (typeof entry === "function") return entry(params || {}, Boolean(isSolutionMode));
+return renderDeclarativeScene(entry, params || {}, Boolean(isSolutionMode));
+}
+
+function registerCustomScene(name, defOrFn, persistLocal) {
+const key = String(name || "").trim().toLowerCase();
+if (!key || !defOrFn) return false;
+CUSTOM_SCENE_REGISTRY[key] = defOrFn;
+if (persistLocal && typeof defOrFn === "object" && typeof localStorage !== "undefined") {
+try {
+const saved = JSON.parse(localStorage.getItem(CUSTOM_SCENE_LS_KEY) || "{}");
+saved[key] = defOrFn;
+localStorage.setItem(CUSTOM_SCENE_LS_KEY, JSON.stringify(saved));
+} catch (_) {}
+}
+return true;
+}
+
+function hydrateCustomScenesFromStorage() {
+try {
+if (typeof localStorage === "undefined") return;
+const saved = JSON.parse(localStorage.getItem(CUSTOM_SCENE_LS_KEY) || "{}");
+if (saved && typeof saved === "object") {
+Object.keys(saved).forEach(k => {
+if (saved[k] && typeof saved[k] === "object") CUSTOM_SCENE_REGISTRY[k.toLowerCase()] = saved[k];
+});
+}
+} catch (_) {}
+}
+
+async function loadCustomScenesFromRepo(url) {
+try {
+const target = url || "data/custom-scenes.json";
+const res = await fetch(`${target}?v=${Date.now()}`, { cache: "no-store" });
+if (!res.ok) return 0;
+const data = await res.json();
+let cnt = 0;
+if (data && typeof data === "object") {
+const map = data.scenes && typeof data.scenes === "object" ? data.scenes : data;
+Object.keys(map).forEach(k => {
+if (map[k] && typeof map[k] === "object") {
+CUSTOM_SCENE_REGISTRY[k.toLowerCase()] = map[k];
+cnt++;
+}
+});
+}
+return cnt;
+} catch (_) {
+return 0;
+}
+}
+
+function autoRenderRealWorldFromText(rawText, isSolutionMode) {
+if (!rawText || typeof rawText !== "string") return "";
+const clean = rawText.replace(/<[^>]+>/g, " ").replace(/\$/g, " ");
+const sol = Boolean(isSolutionMode);
+// 1. Auto-detect 3D Oxyz coordinates in real-world problem
+const pts3d = [];
+const rgx3 = /\b([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)/g;
+let m3;
+while ((m3 = rgx3.exec(clean)) !== null && pts3d.length < 4) {
+const x = parseFloat(m3[2].replace(",", "."));
+const y = parseFloat(m3[3].replace(",", "."));
+const z = parseFloat(m3[4].replace(",", "."));
+if (!isNaN(x) && !isNaN(y) && !isNaN(z) && !pts3d.some(q => q.name === m3[1])) {
+pts3d.push({ name: m3[1], x, y, z, label: `${m3[1]}(${m3[2]}; ${m3[3]}; ${m3[4]})` });
+}
+}
+if (pts3d.length >= 2) {
+if (pts3d.length === 2) {
+return renderDualModeRealWorldSvg("drone_xyz", { A: [pts3d[0].x, pts3d[0].y, pts3d[0].z], B: [pts3d[1].x, pts3d[1].y, pts3d[1].z] }, sol);
+}
+return renderDualModeRealWorldSvg("tarp_triangle", { A: [pts3d[0].x, pts3d[0].y, pts3d[0].z], B: [pts3d[1].x, pts3d[1].y, pts3d[1].z], C: [pts3d[2].x, pts3d[2].y, pts3d[2].z] }, sol);
+}
+// 2. Auto-detect elevation/height/distance surveying real-world problem
+const hasSurvey = /(?:chiều cao|độ cao|tháp|cột cờ|tòa nhà|ngọn núi|bờ sông|góc nâng|góc hạ|khoảng cách)/i.test(clean);
+if (hasSurvey) {
+const mAng = clean.match(/(\d+(?:[.,]\d+)?)\s*(?:°|độ|\^\?circ)/i);
+const mDist = clean.match(/(\d+(?:[.,]\d+)?)\s*(m|km|cm)\b/i);
+const A = [108, 42], B = [108, 178], C = [328, 178];
+let body = `<line x1="44" y1="178" x2="380" y2="178" stroke="#475569" stroke-width="1.8"/>`;
+if (sol) {
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="#eff6ff" fill-opacity="0.7"/>`;
+body += txt(B[0] - 18, (A[1] + B[1]) / 2 + 5, "h", { size: 15, italic: true, bold: true, fill: "#dc2626" });
+}
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#0f172a" stroke-width="2.6"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1d4ed8" stroke-width="2.1" stroke-dasharray="5,4"/>`;
+body += rightAngleMark(B[0], B[1], 1, 0, 0, -1, 11, "#334155");
+body += `<path d="M ${C[0]-42} ${C[1]} A 42 42 0 0 1 ${C[0]-35} ${C[1]-22}" fill="none" stroke="#d97706" stroke-width="1.9"/>`;
+body += txt(C[0] - 58, C[1] - 10, mAng ? `${mAng[1]}°` : "α", { size: 13.5, bold: true, italic: !mAng, fill: "#d97706" });
+if (mDist) body += txt((B[0] + C[0]) / 2, B[1] + 20, `${mDist[1]} ${mDist[2]}`, { size: 13.5, bold: true, fill: "#1e3a8a", anchor: "middle" });
+body += dot(A[0], A[1], "#dc2626", 4) + txt(A[0], A[1] - 10, "A", { size: 14, italic: true, bold: true, anchor: "middle" });
+body += txt(B[0] - 12, B[1] + 16, "B", { size: 14, italic: true, bold: true });
+body += dot(C[0], C[1], "#1d4ed8", 4) + txt(C[0] + 8, C[1] + 16, "C", { size: 14, italic: true, bold: true });
+return svgWrap(420, 212, body);
+}
+// 3. Auto-detect revenue / profit / economic optimization real-world problem
+if (/(?:doanh thu|lợi nhuận|chi phí|giá bán|sản phẩm|tối ưu|lớn nhất|nhỏ nhất)/i.test(clean)) {
+return renderDualModeRealWorldSvg(/doanh thu/i.test(clean) ? "travel_revenue" : "textile_factory", {}, sol);
+}
+return "";
+}
+
+hydrateCustomScenesFromStorage();
 
 function renderWebModelForExam(spec, isSolutionMode) {
 if (!spec || typeof spec !== "object") return "";
@@ -6213,12 +6834,16 @@ return {
 chapterModels,
 polygons2D: ["triangle", "right_triangle", "trapezoid", "parallelogram", "rectangle", "regular_hexagon", "circle_chord"],
 solids3D: ["cone", "cylinder", "sphere", "pyramid_SA_perp"],
-realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "chandelier_force", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel"]
+realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "chandelier_force", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel", "open_tank", "cardboard_box", "drone_xyz", "drone_sphere", "tarp_triangle", "vehicle_motion", "travel_revenue", "textile_factory", ...Object.keys(CUSTOM_SCENE_REGISTRY)]
 };
 }
 
 global.MATH_SVG_ENGINE = {
-version: "8.2-chuyen-de-svg-fixed",
+version: "9.2-cd-isolated-fix",
+palette: EXAM_PALETTE,
+registerCustomScene: registerCustomScene,
+loadCustomScenesFromRepo: loadCustomScenesFromRepo,
+autoRenderRealWorldFromText: autoRenderRealWorldFromText,
 listPresets: function () { return Object.keys(PRESETS); },
 listChapterMaps: function () { return Object.keys(CHAPTER_MAPS); },
 hasPreset: function (input) { return Boolean(resolvePresetKey(input)); },
