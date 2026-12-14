@@ -1755,7 +1755,7 @@ function populateAllClassSelects() {
   }).join("");
   ["student-class", "gmail-class-select"].forEach(id => {
     const el = document.getElementById(id);
-    if (el && el.children.length <= 2) {
+    if (el && el.querySelectorAll("option[value]").length === 0) {
       el.insertAdjacentHTML("beforeend", html);
     }
   });
@@ -8731,7 +8731,7 @@ ${createdCodes.map(c => `
     function onGmailClassChange() {
         const cls = document.getElementById('gmail-class-select').value || "10A1";
         const sel = document.getElementById('gmail-student-select');
-        const _rosterMap = (typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
+        const _rosterMap = (typeof window.STUDENT_ROSTER !== 'undefined' && window.STUDENT_ROSTER) ? window.STUDENT_ROSTER : ((typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : {});
         const list = _rosterMap[cls] || [];
         sel.innerHTML = '<option value="">-- Chọn họ và tên từ danh sách lớp --</option>' +
             list.map((st, idx) => `<option value="${st}" translate="no">${idx + 1}. ${st}</option>`).join('');
@@ -8833,7 +8833,7 @@ ${createdCodes.map(c => `
         const selectName = document.getElementById('student-name-select');
         if (!clsEl || !selectName) return;
         const cls = (clsEl.value || "").trim().toUpperCase();
-        const _rosterMap = (typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
+        const _rosterMap = (typeof window.STUDENT_ROSTER !== 'undefined' && window.STUDENT_ROSTER) ? window.STUDENT_ROSTER : ((typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : {});
         const students = _rosterMap[cls] || [];
         if (cls && students.length > 0) {
             if (_lastPopulatedClass === cls && selectName.options.length > 1) return;
@@ -8850,7 +8850,7 @@ ${createdCodes.map(c => `
         const selectName = document.getElementById('student-name-select');
         if (!clsEl || !selectName) return;
         const cls = (clsEl.value || "").trim().toUpperCase();
-        const _rosterMap = (typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : (window.STUDENT_ROSTER || {});
+        const _rosterMap = (typeof window.STUDENT_ROSTER !== 'undefined' && window.STUDENT_ROSTER) ? window.STUDENT_ROSTER : ((typeof STUDENT_ROSTER !== 'undefined' && STUDENT_ROSTER) ? STUDENT_ROSTER : {});
         if (cls && _rosterMap[cls] && selectName.options.length <= 1) {
             _lastPopulatedClass = "";
             onClassChange();
@@ -8900,10 +8900,11 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
                 return;
             }
             currentUser = { name, cls, grade: cls.substring(0, 2), role: "student", email: "" };
-            document.getElementById('portal-user-label').innerText = `${name} – Lớp ${cls}`;
-            applyRolePermissions();
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('portal-screen').classList.remove('hidden');
+            const uLbl = document.getElementById('portal-user-label');
+            if (uLbl) uLbl.innerText = `${name} – Lớp ${cls}`;
+            if (typeof applyRolePermissions === 'function') applyRolePermissions();
+            document.getElementById('login-screen')?.classList.add('hidden');
+            document.getElementById('portal-screen')?.classList.remove('hidden');
             showRootFolders();
             window.scrollTo(0, 0);
         } catch (err) {
@@ -8928,7 +8929,7 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
                     return;
                 }
                 currentUser = { name: aName, cls: "Quản trị", grade: "10", role: "admin", email: "" };
-                document.getElementById('portal-user-label').innerText = aName;
+                const _al = document.getElementById('portal-user-label'); if (_al) _al.innerText = aName;
                 persistSavedPassword('admin', aPass, true);
             } else {
                 const tName = (document.getElementById('teacher-name-input')?.value || "").trim() || "Giáo viên";
@@ -8938,7 +8939,7 @@ const _stBtnTop = document.getElementById('btn-top-storage'); if (_stBtnTop) _st
                     return;
                 }
                 currentUser = { name: tName, cls: "Tổ Toán", grade: "10", role: "teacher", email: "" };
-                document.getElementById('portal-user-label').innerText = tName;
+                const _tl = document.getElementById('portal-user-label'); if (_tl) _tl.innerText = tName;
                 persistSavedPassword('teacher', tPass, true);
             }
             applyRolePermissions();
