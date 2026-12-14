@@ -1,32 +1,30 @@
 {
   "chapter_id": "T10_C9",
   "title": "Chương 9. Tính xác suất theo định nghĩa cổ điển",
-  "summary": "Hệ thống kiến thức toàn diện về phép thử ngẫu nhiên, không gian mẫu, biến cố, biến cố đối và phương pháp tính xác suất theo định nghĩa cổ điển.",
+  "summary": "Hệ thống kiến thức chuẩn hóa về phép thử ngẫu nhiên, không gian mẫu, biến cố, biến cố đối và phương pháp tính xác suất theo định nghĩa cổ điển theo chương trình Toán 10 GDPT 2018 - Kết nối tri thức.",
   "summary_theory": [
     {
       "topic": "1. Không gian mẫu, Biến cố & Định nghĩa cổ điển (Bài 26)",
-      "content": "- Không gian mẫu $\\Omega$: Tập hợp tất cả các kết quả có thể xảy ra của phép thử.\n- Biến cố $A$: Là một tập con của $\\Omega$.\n- Biến cố đối $\\overline{A}$: Là tập hợp các kết quả không thuộc $A$, kí hiệu $\\overline{A} = \\Omega \\setminus A$.\n- Định nghĩa cổ điển: $P(A) = \\frac{n(A)}{n(\\Omega)}$ với $0 \\le P(A) \\le 1$, $P(\\emptyset) = 0$, $P(\\Omega) = 1$."
+      "content": "(1) Không gian mẫu $\\Omega$ là tập hợp tất cả các kết quả có thể xảy ra của phép thử ngẫu nhiên.\n(2) Mỗi biến cố $A$ là một tập con của không gian mẫu $\\Omega$, biến cố đối $\\overline{A} = \\Omega \\setminus A$.\n(3) Xác suất của biến cố $A$ được xác định bởi công thức $P(A) = \\frac{n(A)}{n(\\Omega)}$ với $0 \\le P(A) \\le 1$."
     },
     {
       "topic": "2. Thực hành tính xác suất & Phương pháp biến cố đối (Bài 27)",
-      "content": "- Bước 1: Xác định không gian mẫu $\\Omega$ và tính $n(\\Omega)$.\n- Bước 2: Mô tả biến cố $A$ và dùng quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp để tính $n(A)$.\n- Bước 3: Tính xác suất $P(A) = \\frac{n(A)}{n(\\Omega)}$ hoặc dùng biến cố đối $P(A) = 1 - P(\\overline{A})$.\n- Chú ý: Dùng biến cố đối khi đề bài có cụm từ “ít nhất một”, “không quá”."
+      "content": "(1) Bước 1: Xác định không gian mẫu $\\Omega$ và tính $n(\\Omega)$ bằng quy tắc đếm hoặc tổ hợp.\n(2) Bước 2: Xác định số kết quả thuận lợi cho biến cố $A$ là $n(A)$ hoặc tính qua biến cố đối $n(\\overline{A})$.\n(3) Bước 3: Áp dụng công thức tính xác suất để đưa ra kết quả cuối cùng."
     }
   ],
   "practical_models": [
     {
       "model_name": "Mô hình 1: Xác suất chọn ngẫu nhiên & Phương pháp biến cố đối",
       "formulas": [
-        "Bước 1: Xác định tổng số cách chọn $n(\\Omega) = C_N^k$ (chọn đồng thời) hoặc $n^k$ (có hoàn lại/gieo xúc xắc).",
-        "Bước 2: Phân tích biến cố $A$ hoặc biến cố đối $\\overline{A}$ (khi có từ khóa 'ít nhất một', 'không quá').",
-        "Bước 3: Tính $P(A) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$."
+        "Bước 1: Đếm số phần tử không gian mẫu $n(\\Omega) = C_N^k$ (chọn đồng thời) hoặc $n^k$ (gieo xúc xắc/đồng xu).",
+        "Bước 2: Sử dụng quy tắc biến cố đối $P(A) = 1 - P(\\overline{A}) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$ khi gặp từ khóa 'ít nhất một'."
       ]
     },
     {
-      "model_name": "Mô hình 2: Xác suất sắp xếp vị trí & Bốc thăm",
+      "model_name": "Mô hình 2: Phương pháp đếm nâng cao kết hợp chỉnh hợp và tổ hợp",
       "formulas": [
-        "Bước 1: Tính số cách sắp xếp toàn bộ phần tử vào vị trí $n(\\Omega) = P_n$ hoặc $A_n^k$.",
-        "Bước 2: Dùng quy tắc nhân và tổ hợp để tính số kết quả thuận lợi $n(A)$ cho các phần tử thỏa mãn điều kiện.",
-        "Bước 3: Tính xác suất $P(A) = \\frac{n(A)}{n(\\Omega)}$."
+        "Bước 1: Phân biệt rõ bài toán có sắp xếp thứ tự (dùng chỉnh hợp $A_n^k$) hay không có thứ tự (dùng tổ hợp $C_n^k$).",
+        "Bước 2: Áp dụng quy tắc nhân và quy tắc cộng để tính chính xác số phần tử của tập hợp $n(A)$."
       ]
     }
   ],
@@ -35,14 +33,13 @@
       "lesson_id": "T10_C9_B26",
       "lesson_title": "Bài 26. Biến cố và định nghĩa cổ điển của xác suất",
       "theory": [
-        "Phép thử ngẫu nhiên là hoạt động mà ta không đoán trước được kết quả, nhưng biết tập hợp tất cả các kết quả có thể xảy ra gọi là không gian mẫu $\\Omega$.\n(1) Mỗi kết quả có thể xảy ra được gọi là một kết quả thuận lợi.\n(2) Không gian mẫu $\\Omega$ của phép thử là tập hợp tất cả các kết quả có thể xảy ra.\n(3) Mỗi biến cố $A$ là một tập con của không gian mẫu $\\Omega$.",
-        "Biến cố đối của biến cố $A$, kí hiệu là $\\overline{A}$, là tập hợp các kết quả thuộc $\\Omega$ nhưng không thuộc $A$.\n(1) Biến cố đối $\\overline{A}$ xảy ra khi và chỉ khi $A$ không xảy ra.\n(2) Kí hiệu: $\\overline{A} = \\Omega \\setminus A$.\n(3) Tổng xác suất của $A$ và biến cố đối luôn bằng $1$: $P(A) + P(\\overline{A}) = 1$.",
-        "Định nghĩa cổ điển của xác suất:\n(1) Giả sử phép thử có không gian mẫu $\\Omega$ gồm hữu hạn các kết quả có khả năng xuất hiện như nhau (đồng khả năng).\n(2) Nếu $A$ là một biến cố thì xác suất của $A$ là $P(A) = \\frac{n(A)}{n(\\Omega)}$.\n(3) Tính chất cơ bản: $0 \\le P(A) \\le 1$, $P(\\emptyset) = 0$, $P(\\Omega) = 1$."
+        "Phép thử ngẫu nhiên và Không gian mẫu ($\\Omega$):\n(1) Phép thử ngẫu nhiên là hoạt động mà ta không đoán trước được kết quả duy nhất nhưng biết tập hợp tất cả các kết quả có thể xảy ra.\n(2) Tập hợp tất cả các kết quả có thể xảy ra của phép thử gọi là không gian mẫu, kí hiệu là $\\Omega$.",
+        "Biến cố ($A$) và Biến cố đối ($\\overline{A}$):\n(1) Mỗi biến cố $A$ là một tập con của không gian mẫu $\\Omega$, nghĩa là $A \\subset \\Omega$.\n(2) Biến cố “$A$ không xảy ra” là biến cố đối của $A$, kí hiệu là $\\overline{A}$ và $\\overline{A} = \\Omega \\setminus A$.",
+        "Định nghĩa cổ điển của xác suất:\n(1) Giả sử phép thử có không gian mẫu $\\Omega$ gồm hữu hạn các kết quả có khả năng xuất hiện như nhau (đồng khả năng).\n(2) Xác suất của biến cố $A$ là tỉ số giữa số kết quả thuận lợi cho $A$ và số kết quả có thể xảy ra của phép thử."
       ],
       "formulas": [
         "Công thức cổ điển: $P(A) = \\frac{n(A)}{n(\\Omega)}$",
-        "Tính chất xác suất: $0 \\le P(A) \\le 1$; $P(\\emptyset) = 0$; $P(\\Omega) = 1$",
-        "Quan hệ với biến cố đối: $P(\\overline{A}) = 1 - P(A)$"
+        "Tính chất cơ bản: $0 \\le P(A) \\le 1$; $\\quad$ $P(\\emptyset) = 0$; $\\quad$ $P(\\Omega) = 1$; $\\quad$ $P(\\overline{A}) = 1 - P(A)$"
       ],
       "svg_title": "Không gian mẫu Omega, Biến cố A và Biến cố đối",
       "svg_preset": "T10_C9_B26"
@@ -51,29 +48,27 @@
       "lesson_id": "T10_C9_B27",
       "lesson_title": "Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển",
       "theory": [
-        "Quy trình 3 bước tính xác suất trực tiếp:\n(1) Bước 1: Xác định không gian mẫu $\\Omega$ và tính số phần tử $n(\\Omega)$.\n(2) Bước 2: Mô tả biến cố $A$ và sử dụng quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp để tính số kết quả thuận lợi $n(A)$.\n(3) Bước 3: Áp dụng công thức tính xác suất $P(A) = \\frac{n(A)}{n(\\Omega)}$.",
-        "Phương pháp biến cố đối:\n(1) Nhận biết bài toán: Thường có các từ khóa như “ít nhất một”, “không quá”, “mọi”,...\n(2) Xác định biến cố đối $\\overline{A}$ và tính số phần tử $n(\\overline{A})$.\n(3) Tính xác suất $P(A) = 1 - P(\\overline{A}) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$."
+        "Quy trình 3 bước tính xác suất trực tiếp:\n(1) Bước 1: Xác định không gian mẫu $\\Omega$ và tính số phần tử $n(\\Omega)$.\n(2) Bước 2: Mô tả biến cố $A$ và sử dụng các phương pháp đếm (quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp) để tính số phần tử $n(A)$.\n(3) Bước 3: Tính xác suất của biến cố $A$ theo công thức $P(A) = \\frac{n(A)}{n(\\Omega)}$.",
+        "Phương pháp biến cố đối:\n(1) Bước 1: Nhận diện bài toán có chứa các cụm từ phủ định như “ít nhất một”, “không quá”, “hầu hết”.\n(2) Bước 2: Xác định biến cố đối $\\overline{A}$ và tính xác suất $P(\\overline{A}) = \\frac{n(\\overline{A})}{n(\\Omega)}$.\n(3) Bước 3: Suy ra xác suất cần tìm bằng công thức $P(A) = 1 - P(\\overline{A})$."
       ],
       "formulas": [
-        "Quy tắc đếm kết hợp tổ hợp: $n(\\Omega) = C_N^k$, $n(A) = C_{N_1}^{k_1} \\cdot C_{N_2}^{k_2}$",
+        "Công thức tổng quát: $P(A) = \\frac{n(A)}{n(\\Omega)}$",
         "Công thức biến cố đối: $P(A) = 1 - P(\\overline{A}) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$"
       ],
-      "svg_title": "Quy trình 3 bước tính xác suất cổ điển & Phương pháp biến cố đối",
+      "svg_title": "Quy trình 3 bước tính xác suất cổ điển và Biến cố đối",
       "svg_preset": "T10_C9_B27"
     },
     {
       "lesson_id": "T10_C9_BT",
       "lesson_title": "Bài tập cuối chương IX",
       "theory": [
-        "Hệ thống tổng hợp kiến thức chương IX:\n(1) Phân biệt rõ việc chọn có thứ tự (dùng chỉnh hợp $A_n^k$, hoán vị $P_n$) và chọn không có thứ tự (dùng tổ hợp $C_n^k$).\n(2) Vận dụng linh hoạt quy tắc cộng và quy tắc nhân trong các bài toán đếm phần tử của không gian mẫu và biến cố.\n(3) Sử dụng thành thạo phương pháp biến cố đối đối với các bài toán có từ khóa phủ định hoặc giới hạn biên ('ít nhất', 'không quá')."
+        "Tổng hợp phương pháp giải toán Chương IX:\n(1) Kết hợp nhuần nhuyễn quy tắc cộng, quy tắc nhân, hoán vị $P_n$, chỉnh hợp $A_n^k$, tổ hợp $C_n^k$.\n(2) Phân biệt rõ việc chọn có thứ tự hay không có thứ tự để tính chính xác không gian mẫu $\\Omega$ và biến cố $A$.\n(3) Sử dụng thành thạo biến cố đối trong các bài toán phức tạp đòi hỏi nhiều trường hợp nhỏ."
       ],
       "formulas": [
-        "Hoán vị: $P_n = n!$",
-        "Chỉnh hợp chập $k$ của $n$: $A_n^k = \\frac{n!}{(n-k)!}$",
-        "Tổ hợp chập $k$ của $n$: $C_n^k = \\frac{n!}{k!(n-k)!}$",
-        "Xác suất biến cố đối: $P(A) = 1 - \\frac{n(\\overline{A})}{n(\\Omega)}$"
+        "Công thức cơ bản: $P(A) = \\frac{n(A)}{n(\\Omega)}$",
+        "Công thức biến cố đối: $n(\\overline{A}) = n(\\Omega) - n(A)$ và $P(\\overline{A}) = 1 - P(A)$"
       ],
-      "svg_title": "Tổng hợp Chương IX: Sơ đồ giải toán xác suất cổ điển",
+      "svg_title": "Sơ đồ tổng hợp giải toán xác suất cổ điển",
       "svg_preset": "T10_C9_BT"
     }
   ]
