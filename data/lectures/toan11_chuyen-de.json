@@ -1,0 +1,90 @@
+{
+  "chapter_id": "T11_CD",
+  "title": "Chuyên đề học tập Toán 11",
+  "summary": "Nghiên cứu về các phép biến hình, phép dời hình trong mặt phẳng, các khái niệm cơ bản của lí thuyết đồ thị, đường đi Euler, Hamilton và các nguyên tắc hình chiếu vuông góc, trục đo, bản vẽ kĩ thuật trong không gian ba chiều theo chương trình GDPT 2018 - Kết nối tri thức.",
+  "summary_theory": [
+    {
+      "topic": "Chuyên đề 1: Phép biến hình, tịnh tiến, đối xứng, quay, dời hình, vị tự, đồng dạng",
+      "content": "Phép dời hình và phép đồng dạng bảo toàn tính chất hình học, khoảng cách hoặc tỉ lệ.\n(1) Định nghĩa phép dời hình và các phép cơ bản (tịnh tiến, đối xứng, quay).\n(2) Khái niệm phép dời hình và tính chất bảo toàn khoảng cách.\n(3) Định nghĩa phép vị tự và phép đồng dạng tỉ số k."
+    },
+    {
+      "topic": "Chuyên đề 2: Khái niệm lý thuyết đồ thị, Euler, Hamilton, đường đi tối ưu",
+      "content": "Khái niệm mạng lưới đồ thị và ứng dụng giải quyết các bài toán tối ưu.\n(1) Khái niệm lý thuyết đồ thị, đồ thị vô hướng, có hướng, bậc của đỉnh.\n(2) Chu trình và đường đi Euler, Hamilton.\n(3) Bài toán tìm đường đi ngắn nhất trong mạng giao thông."
+    },
+    {
+      "topic": "Chuyên đề 3: Hình chiếu vuông góc, trục đo & Bản vẽ kĩ thuật",
+      "content": "Phương pháp biểu diễn vật thể 3 chiều lên mặt phẳng và đọc bản vẽ kĩ thuật.\n(1) Bài 11: Hình chiếu vuông góc (mặt đứng, mặt bằng, mặt cạnh).\n(2) Bài 12: Hình chiếu trục đo vuông góc đều và xiên góc cân.\n(3) Bản vẽ kĩ thuật: Đọc và vẽ phác các bản vẽ kĩ thuật đơn giản của vật thể."
+    }
+  ],
+  "practical_models": [
+    {
+      "model_name": "Chủ đề 1: Ứng dụng thiết kế hoa văn đối xứng & Phép biến hình",
+      "formulas": [
+        "Bước 1: Xác định tâm quay hoặc trục đối xứng của họa tiết gốc trong mặt phẳng.",
+        "Bước 2: Áp dụng công thức phép quay hoặc phép đối xứng trục để nhân bản hoa văn.",
+        "Bước 3: Sử dụng biểu thức tọa độ của phép dời hình để tính toán vị trí mới của các điểm."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 2: Tối ưu mạng lưới giao thông & Lí thuyết đồ thị",
+      "formulas": [
+        "Bước 1: Xây dựng mô hình đồ thị biểu diễn các trạm giao thông và tuyến đường nối.",
+        "Bước 2: Kiểm tra điều kiện tồn tại chu trình Euler hoặc đường đi Hamilton cho lộ trình kiểm tra.",
+        "Bước 3: Sử dụng thuật toán tìm đường đi ngắn nhất để tối ưu hóa chi phí vận chuyển."
+      ]
+    },
+    {
+      "model_name": "Chủ đề 3: Bản vẽ kĩ thuật & Hình chiếu không gian",
+      "formulas": [
+        "Bước 1: Xác định hệ thống ba mặt phẳng hình chiếu vuông góc cơ bản.",
+        "Bước 2: Chiếu vuông góc các đỉnh của vật thể 3 chiều lên mặt đứng, mặt bằng và mặt cạnh.",
+        "Bước 3: Đọc và vẽ phác các bản vẽ kĩ thuật đơn giản của vật thể."
+      ]
+    }
+  ],
+  "lesson_details": [
+    {
+      "lesson_id": "T11_CD1_B1_7",
+      "lesson_title": "CĐ 1 – Bài 1–7. Phép biến hình, tịnh tiến, đối xứng, quay, dời hình, vị tự, đồng dạng",
+      "theory": [
+        "Phép biến hình và các phép cơ bản:\n(1) Phép tịnh tiến theo vectơ biến điểm M thành M' sao cho vectơ MM' bằng vectơ u.\n(2) Phép đối xứng trục và phép đối xứng tâm, phép quay tâm O góc quay phi.\n(3) Phép dời hình là phép biến hình bảo toàn khoảng cách giữa hai điểm bất kì.",
+        "Phép vị tự và phép đồng dạng:\n(1) Phép vị tự tỉ số k tâm O biến M thành M' sao cho vectơ OM' bằng k nhân vectơ OM.\n(2) Phép đồng dạng tỉ số k biến hai điểm M, N bất kì thành M', N' sao cho khoảng cách M'N' bằng k nhân MN.\n(3) Tính chất hình học và ứng dụng giải toán tọa độ mặt phẳng."
+      ],
+      "formulas": [
+        "Biểu thức tọa độ phép tịnh tiến: x' = x + a và y' = y + b với vectơ u(a; b)",
+        "Biểu thức tọa độ phép vị tự tâm O: x' = kx và y' = ky"
+      ],
+      "svg_title": "Minh họa các phép biến hình và phép dời hình trong mặt phẳng",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', serif; font-size: 14px; fill: #000; }</style><line x1=\"50\" y1=\"150\" x2=\"350\" y2=\"150\" stroke=\"black\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"180\" x2=\"100\" y2=\"30\" stroke=\"black\" stroke-width=\"1.5\"/><polygon points=\"350,150 340,145 340,155\" fill=\"black\"/><polygon points=\"100,30 95,40 105,40\" fill=\"black\"/><circle cx=\"150\" cy=\"100\" r=\"4\" fill=\"black\"/><circle cx=\"250\" cy=\"70\" r=\"4\" fill=\"black\"/><line x1=\"150\" y1=\"100\" x2=\"250\" y2=\"70\" stroke=\"blue\" stroke-dasharray=\"4\" stroke-width=\"1.5\"/><text x=\"135\" y=\"115\">M(x; y)</text><text x=\"255\" y=\"65\">M'(x'; y')</text><text x=\"355\" y=\"155\">x</text><text x=\"80\" y=\"35\">y</text></svg>"
+    },
+    {
+      "lesson_id": "T11_CD2_B8_10",
+      "lesson_title": "CĐ 2 – Bài 8–10. Khái niệm lý thuyết đồ thị, Euler, Hamilton, đường đi tối ưu",
+      "theory": [
+        "Khái niệm lý thuyết đồ thị:\n(1) Đồ thị G gồm tập các đỉnh V và tập các cạnh E nối các đỉnh.\n(2) Bậc của đỉnh v là số cạnh liên thuộc với v.\n(3) Đồ thị vô hướng và đồ thị có hướng trong mô hình toán học.",
+        "Đường đi đặc biệt và tối ưu:\n(1) Chu trình Euler là đường đi đi qua mỗi cạnh của đồ thị đúng một lần và quay về đỉnh xuất phát.\n(2) Đường đi Hamilton là đường đi qua mỗi đỉnh của đồ thị đúng một lần.\n(3) Bài toán đường đi ngắn nhất tìm lộ trình tối ưu."
+      ],
+      "formulas": [
+        "Định lí bắt tay: tổng các bậc của các đỉnh bằng hai lần số cạnh",
+        "Điều kiện tồn tại chu trình Euler: Đồ thị liên thông và mọi đỉnh đều có bậc chẵn."
+      ],
+      "svg_title": "Minh họa khái niệm lý thuyết đồ thị và chu trình Euler",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', serif; font-size: 14px; fill: #000; }</style><circle cx=\"100\" cy=\"100\" r=\"20\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"50\" r=\"20\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"150\" r=\"20\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"120\" y1=\"90\" x2=\"230\" y2=\"60\" stroke=\"black\" stroke-width=\"1.5\"/><line x1=\"120\" y1=\"110\" x2=\"230\" y2=\"140\" stroke=\"black\" stroke-width=\"1.5\"/><line x1=\"250\" y1=\"70\" x2=\"250\" y2=\"130\" stroke=\"black\" stroke-width=\"1.5\"/><text x=\"95\" y=\"105\">A</text><text x=\"245\" y=\"55\">B</text><text x=\"245\" y=\"155\">C</text></svg>"
+    },
+    {
+      "lesson_id": "T11_CD3_B11_12",
+      "lesson_title": "CĐ 3 – Bài 11–12. Hình chiếu vuông góc, trục đo & Bản vẽ kĩ thuật",
+      "theory": [
+        "Bài 11: Hình chiếu vuông góc:\n(1) Sử dụng ba mặt phẳng hình chiếu vuông góc vuông góc với nhau từng đôi một.\n(2) Hình chiếu đứng, hình chiếu bằng, hình chiếu cạnh.\n(3) Biểu diễn chính xác kích thước và hình dáng vật thể 3 chiều trên mặt phẳng 2 chiều.",
+        "Bài 12: Hình chiếu trục đo & Bản vẽ kĩ thuật:\n(1) Hình chiếu trục đo là hình biểu diễn không gian 3 chiều của vật thể trên một mặt phẳng duy nhất.\n(2) Hình chiếu trục đo vuông góc đều và xiên góc cân.\n(3) Đọc và vẽ phác các bản vẽ kĩ thuật đơn giản của vật thể."
+      ],
+      "formulas": [
+        "Hệ thống 3 hình chiếu cơ bản: Hình chiếu đứng, Hình chiếu bằng, Hình chiếu cạnh.",
+        "Bản vẽ kĩ thuật: Đọc và vẽ phác các bản vẽ kĩ thuật đơn giản theo tiêu chuẩn."
+      ],
+      "svg_title": "Minh họa Bài 11 hình chiếu vuông góc, Bài 12 hình chiếu trục đo và Bản vẽ kĩ thuật",
+      "svg_code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"200\" viewBox=\"0 0 400 200\"><style>text { font-family: 'Times New Roman', serif; font-size: 14px; fill: #000; }</style><line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"180\" stroke=\"black\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"100\" x2=\"350\" y2=\"100\" stroke=\"black\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"40\" width=\"80\" height=\"50\" fill=\"none\" stroke=\"black\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"120\" width=\"80\" height=\"50\" fill=\"none\" stroke=\"black\" stroke-width=\"1.5\"/><text x=\"100\" y=\"70\">Đứng</text><text x=\"100\" y=\"150\">Bằng</text><text x=\"240\" y=\"70\">Cạnh & Bản vẽ</text></svg>"
+    }
+  ],
+  "_updatedAt": 1797220434919
+}
