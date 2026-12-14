@@ -1,36 +1,32 @@
 {
   "chapter_id": "T10_C5",
   "title": "Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm",
-  "summary": "Hệ thống kiến thức về số gần đúng, sai số, các số đặc trưng đo xu thế trung tâm và các số đặc trưng đo độ phân tán của mẫu số liệu không ghép nhóm theo chương trình GDPT 2018.",
+  "summary": "Hệ thống kiến thức toàn diện về số gần đúng, sai số, các số đặc trưng đo xu thế trung tâm và độ phân tán của mẫu số liệu không ghép nhóm theo chương trình GDPT 2018.",
   "summary_theory": [
     {
-      "topic": "1. Số gần đúng và sai số (Bài 12)",
-      "content": "- **Sai số tuyệt đối:** $\\Delta_a = |\\overline{a} - a| \\le d$. Viết số đúng $\\overline{a} = a \\pm d$.\n- **Sai số tương đối:** $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$.\n- **Quy tròn:** Dựa vào độ chính xác $d$ để xác định hàng quy tròn."
+      "topic": "1. Số gần đúng, sai số & Các số đặc trưng đo xu thế trung tâm (Bài 12, 13)",
+      "content": "- **Sai số:** \n(1) Sai số tuyệt đối $\\Delta_a = |\\overline{a} - a| \\le d$ (viết $\\overline{a} = a \\pm d$). \n(2) Sai số tương đối $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$.\n- **Xu thế trung tâm:** \n(1) Số trung bình $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^n x_i$. \n(2) Trung vị $M_e = Q_2$ và tứ phân vị $Q_1, Q_2, Q_3$ chia mẫu đã sắp xếp thành 4 phần bằng nhau. \n(3) Mốt $M_o$ là giá trị có tần số lớn nhất."
     },
     {
-      "topic": "2. Các số đặc trưng đo xu thế trung tâm (Bài 13)",
-      "content": "- **Số trung bình:** $\\overline{x} = \\frac{1}{n} \\sum_{i=1}^k n_i x_i$.\n- **Trung vị ($M_e$):** Giá trị ở vị trí chính giữa của mẫu số liệu đã sắp xếp.\n- **Tứ phân vị:** $Q_1, Q_2, Q_3$ chia mẫu số liệu thành 4 phần có số lượng giá trị bằng nhau.\n- **Mốt ($M_o$):** Giá trị có tần số lớn nhất."
-    },
-    {
-      "topic": "3. Các số đặc trưng đo độ phân tán (Bài 14)",
-      "content": "- **Khoảng biến thiên:** $R = x_{\\max} - x_{\\min}$.\n- **Khoảng tứ phân vị:** $\\Delta_Q = Q_3 - Q_1$.\n- **Phương sai ($s^2$) và Độ lệch chuẩn ($s$):** Đo mức độ lệch của các số liệu so với số trung bình."
+      "topic": "2. Các số đặc trưng đo độ phân tán & Giá trị ngoại lệ (Bài 14)",
+      "content": "- **Đo độ phân tán:** \n(1) Khoảng biến thiên $R = x_{\\max} - x_{\\min}$. \n(2) Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$. \n(3) Phương sai $s^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^n x_i^2 - \\overline{x}^2$ và độ lệch chuẩn $s = \\sqrt{s^2}$.\n- **Giá trị bất thường (ngoại lệ):** \n(1) $x > Q_3 + 1,5\\Delta_Q$ \n(2) $x < Q_1 - 1,5\\Delta_Q$."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Mô hình 1: Đánh giá độ ổn định và đồng đều của dữ liệu",
+      "model_name": "Mô hình 1: So sánh mức độ đồng đều, ổn định giữa hai mẫu số liệu",
       "formulas": [
-        "Bước 1: Tính số trung bình $\\overline{x}$ để xem xét mức độ đại diện chung.",
-        "Bước 2: Tính độ lệch chuẩn $s$ (hoặc phương sai $s^2$, hoặc khoảng tứ phân vị $\\Delta_Q$).",
-        "Bước 3: So sánh: Mẫu số liệu nào có độ lệch chuẩn (hoặc khoảng tứ phân vị) nhỏ hơn thì mẫu đó có dữ liệu tập trung hơn, ổn định và đồng đều hơn."
+        "Bước 1: Tính số trung bình $\\overline{x}$ của hai mẫu số liệu để so sánh giá trị trung tâm.",
+        "Bước 2: Tính độ lệch chuẩn $s$ (hoặc khoảng tứ phân vị $\\Delta_Q$) của mỗi mẫu.",
+        "Bước 3: Kết luận mẫu nào có $s$ (hoặc $\\Delta_Q$) nhỏ hơn thì dữ liệu tập trung hơn, ổn định và đồng đều hơn."
       ]
     },
     {
-      "model_name": "Mô hình 2: Nhận diện giá trị bất thường (Outliers)",
+      "model_name": "Mô hình 2: Phát hiện số liệu bất thường bằng quy tắc 1,5\\Delta_Q",
       "formulas": [
-        "Bước 1: Tìm các tứ phân vị $Q_1, Q_3$ và tính khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$.",
-        "Bước 2: Tính ngưỡng dưới $L = Q_1 - 1,5\\Delta_Q$ và ngưỡng trên $U = Q_3 + 1,5\\Delta_Q$.",
-        "Bước 3: Giá trị $x$ được gọi là giá trị bất thường nếu $x < L$ hoặc $x > U$."
+        "Bước 1: Sắp xếp mẫu số liệu không giảm và tìm các tứ phân vị $Q_1, Q_3$.",
+        "Bước 2: Tính khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ và xác định ngưỡng ngoại lệ $[Q_1 - 1,5\\Delta_Q; Q_3 + 1,5\\Delta_Q]$.",
+        "Bước 3: Kiểm tra các giá trị trong mẫu nằm ngoài đoạn trên và kết luận đó là các giá trị ngoại lệ."
       ]
     }
   ],
@@ -39,92 +35,63 @@
       "lesson_id": "T10_C5_B12",
       "lesson_title": "Bài 12. Số gần đúng và sai số",
       "theory": [
-        "**1. Số gần đúng và sai số tuyệt đối:**",
-        "(1) Số $a$ đại diện cho giá trị thực $\\overline{a}$ gọi là số gần đúng.",
-        "(2) Sai số tuyệt đối: $\\Delta_a = |\\overline{a} - a$.",
-        "(3) Độ chính xác $d$: Nếu $\\Delta_a \\le d$ thì ta viết $\\overline{a} = a \\pm d$. Khi đó $\\overline{a}$ nằm trong đoạn $[a - d; a + d]$.",
-        "**2. Sai số tương đối:**",
-        "(1) Công thức: $\\delta_a = \\frac{\\Delta_a}{|a|}$.",
-        "(2) Ý nghĩa: Sai số tương đối càng nhỏ thì phép đo càng chính xác.",
-        "**3. Quy tròn số gần đúng:**",
-        "(1) Nếu độ chính xác $d$ đến hàng nào thì ta quy tròn số gần đúng $a$ đến hàng cao hơn một bậc.",
-        "(2) Ví dụ: Nếu $d = 0,05$ (hàng phần trăm) thì quy tròn đến hàng phần mười."
+        "**Số gần đúng & Sai số tuyệt đối:** \n(1) Nếu $a$ là số gần đúng của số đúng $\\overline{a}$ thì $\\Delta_a = |\\overline{a} - a|$ là sai số tuyệt đối. \n(2) Nếu $\\Delta_a \\le d$ thì $d$ là độ chính xác của số gần đúng, viết $\\overline{a} = a \\pm d$ (tức $\\overline{a} \\in [a - d; a + d]$).",
+        "**Sai số tương đối:** \n(1) $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$. \n(2) Sai số tương đối càng nhỏ thì chất lượng phép đo đạc hoặc tính toán càng cao.",
+        "**Quy tròn số gần đúng:** \n(1) Xác định hàng của độ chính xác $d$ cho trước. \n(2) Quy tròn số gần đúng $a$ đến hàng cao hơn một bậc so với hàng của độ chính xác $d$."
       ],
       "formulas": [
-        "Sai số tuyệt đối: $\\Delta_a = |\\overline{a} - a| \\le d$",
-        "Sai số tương đối: $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$",
-        "Số đúng: $\\overline{a} \\in [a - d; a + d]$"
+        "Sai số tuyệt đối: $\\Delta_a = |\\overline{a} - a| \\le d$.",
+        "Sai số tương đối: $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$.",
+        "Phương pháp quy tròn: Xét chữ số đầu tiên bên phải hàng quy tròn; nếu nhỏ hơn 5 thì giữ nguyên, nếu lớn hơn hoặc bằng 5 thì cộng thêm 1 đơn vị vào hàng quy tròn."
       ],
-      "svg_title": "Biểu diễn số đúng trong khoảng sai số cho phép",
+      "svg_title": "Biểu diễn Số gần đúng a, Số đúng và Độ chính xác d trên trục số",
       "svg_preset": "T10_C5_B12"
     },
     {
       "lesson_id": "T10_C5_B13",
       "lesson_title": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
       "theory": [
-        "**1. Số trung bình (Mean):**",
-        "(1) Công thức: $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$.",
-        "(2) Với bảng tần số: $\\overline{x} = \\frac{n_1x_1 + n_2x_2 + \\dots + n_kx_k}{n}$.",
-        "**2. Trung vị ($M_e$):**",
-        "Bước 1: Sắp xếp mẫu số liệu theo thứ tự không giảm.",
-        "Bước 2: Nếu $n$ lẻ ($n=2k+1$), $M_e = x_{k+1}$. Nếu $n$ chẵn ($n=2k$), $M_e = \\frac{x_k + x_{k+1}}{2}$.",
-        "**3. Tứ phân vị ($Q_1, Q_2, Q_3$):**",
-        "(1) $Q_2$ là trung vị $M_e$.",
-        "(2) $Q_1$ là trung vị của nửa bên trái $Q_2$ (không bao gồm $Q_2$ nếu $n$ lẻ).",
-        "(3) $Q_3$ là trung vị của nửa bên phải $Q_2$ (không bao gồm $Q_2$ nếu $n$ lẻ).",
-        "**4. Mốt ($M_o$):**",
-        "(1) Là giá trị có tần số lớn nhất trong mẫu số liệu."
+        "**Số trung bình cộng (\\overline{x}):** \n(1) Công thức: $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$. \n(2) Ý nghĩa: Đại diện cho mức độ trung bình của mẫu, tuy nhiên rất nhạy cảm với các giá trị bất thường quá lớn hoặc quá nhỏ.",
+        "**Trung vị (M_e):** \n(1) Sắp xếp mẫu số liệu theo thứ tự không giảm $x_1 \\le x_2 \\le \\dots \\le x_n$. \n(2) Nếu $n = 2k + 1$ (lẻ) thì $M_e = x_{k+1}$; nếu $n = 2k$ (chẵn) thì $M_e = \\frac{x_k + x_{k+1}}{2}.",
+        "**Tứ phân vị (Q_1, Q_2, Q_3):** \n(1) Chia mẫu số liệu đã sắp xếp thành 4 phần đều nhau với $Q_2 = M_e$. \n(2) $Q_1$ là trung vị của nửa số liệu bên trái $Q_2$ và $Q_3$ là trung vị của nửa số liệu bên phải $Q_2$.",
+        "**Mốt (M_o):** \n(1) Là giá trị có tần số xuất hiện lớn nhất trong mẫu số liệu. \n(2) Một mẫu số liệu có thể có nhiều mốt hoặc không có mốt."
       ],
       "formulas": [
-        "$\\overline{x} = \\frac{1}{n} \\sum_{i=1}^k n_i x_i$",
-        "$Q_2 = M_e$",
-        "$M_o = \\arg\\max(n_i)$"
+        "Số trung bình: $\\overline{x} = \\frac{1}{n}\\sum_{i=1}^n x_i = \\frac{n_1x_1 + n_2x_2 + \\dots + n_kx_k}{n}.",
+        "Trung vị: $Q_2 = M_e$.",
+        "Mốt $M_o$: giá trị có tần số xuất hiện cao nhất."
       ],
-      "svg_title": "Phân chia mẫu số liệu bằng các tứ phân vị",
+      "svg_title": "Tứ phân vị Q₁, Q₂ (Trung vị Me), Q₃ chia mẫu số liệu thành 4 phần bằng nhau",
       "svg_preset": "T10_C5_B13"
     },
     {
       "lesson_id": "T10_C5_B14",
       "lesson_title": "Bài 14. Các số đặc trưng đo độ phân tán",
       "theory": [
-        "**1. Khoảng biến thiên và Khoảng tứ phân vị:**",
-        "(1) Khoảng biến thiên: $R = x_{\\max} - x_{\\min}$.",
-        "(2) Khoảng tứ phân vị: $\\Delta_Q = Q_3 - Q_1$.",
-        "**2. Phương sai và Độ lệch chuẩn:**",
-        "Bước 1: Tính số trung bình $\\overline{x}$.",
-        "Bước 2: Tính phương sai $s^2 = \\frac{1}{n} \\sum_{i=1}^n (x_i - \\overline{x})^2$.",
-        "Bước 3: Tính độ lệch chuẩn $s = \\sqrt{s^2}$.",
-        "**3. Giá trị bất thường:**",
-        "(1) Là các giá trị quá lớn hoặc quá nhỏ so với đa số dữ liệu.",
-        "(2) Quy tắc $1,5\\Delta_Q$: $x$ là giá trị bất thường nếu $x < Q_1 - 1,5\\Delta_Q$ hoặc $x > Q_3 + 1,5\\Delta_Q$."
+        "**Khoảng biến thiên (R):** \n(1) Công thức: $R = x_{\\max} - x_{\\min}$. \n(2) Ý nghĩa: Đo độ trải rộng của toàn bộ mẫu số liệu nhưng dễ bị ảnh hưởng bởi giá trị ngoại lệ.",
+        "**Khoảng tứ phân vị (\\Delta_Q):** \n(1) Công thức: $\\Delta_Q = Q_3 - Q_1$. \n(2) Ý nghĩa: Đo độ phân tán của $50\\%$ số liệu nằm ở chính giữa mẫu, không bị ảnh hưởng bởi giá trị ngoại lệ.",
+        "**Phương sai (s^2) & Độ lệch chuẩn (s):** \n(1) Đo mức độ phân tán của các số liệu quanh số trung bình $\\overline{x}$. \n(2) Độ lệch chuẩn $s$ có cùng đơn vị đo với mẫu số liệu; $s$ càng nhỏ thì dữ liệu càng đồng đều, ổn định."
       ],
       "formulas": [
-        "$R = x_{\\max} - x_{\\min}$",
-        "$\\Delta_Q = Q_3 - Q_1$",
-        "$s^2 = \\frac{1}{n} [n_1(x_1 - \\overline{x})^2 + n_2(x_2 - \\overline{x})^2 + \\dots + n_k(x_k - \\overline{x})^2]$",
-        "$s = \\sqrt{s^2}$"
+        "Khoảng biến thiên & Khoảng tứ phân vị: $R = x_{\\max} - x_{\\min}$; $\\quad \\Delta_Q = Q_3 - Q_1$.",
+        "Phương sai & Độ lệch chuẩn: $s^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\overline{x})^2 = \\frac{1}{n}\\sum_{i=1}^n x_i^2 - \\overline{x}^2$; $\\quad s = \\sqrt{s^2}$.",
+        "Quy tắc giá trị bất thường (ngoại lệ): $x > Q_3 + 1,5\\Delta_Q$ hoặc $x < Q_1 - 1,5\\Delta_Q$."
       ],
-      "svg_title": "Minh họa khoảng tứ phân vị và ngưỡng giá trị bất thường",
+      "svg_title": "Khoảng biến thiên R, Khoảng tứ phân vị ΔQ và Quy tắc phát hiện giá trị ngoại lệ",
       "svg_preset": "T10_C5_B14"
     },
     {
       "lesson_id": "T10_C5_BT",
       "lesson_title": "Bài tập cuối chương V",
       "theory": [
-        "**1. Kỹ năng sử dụng máy tính cầm tay (Casio fx-580VN X):**",
-        "(1) Nhập dữ liệu: [MENU] [6] [1].",
-        "(2) Nhập giá trị và tần số (nếu có).",
-        "(3) Xem kết quả: [OPTN] [2].",
-        "**2. Tổng kết lựa chọn số đặc trưng:**",
-        "(1) Dùng $\\overline{x}$ khi dữ liệu không có giá trị bất thường.",
-        "(2) Dùng $M_e$ hoặc $\\Delta_Q$ khi dữ liệu có giá trị bất thường.",
-        "(3) Dùng $M_o$ khi quan tâm đến giá trị xuất hiện nhiều nhất (thị hiếu, cỡ giày...)."
+        "**Tổng hợp Chương V:** \n(1) Thành thạo việc tính toán thủ công các số đặc trưng đo xu thế trung tâm và độ phân tán. \n(2) Sử dụng thành thạo máy tính cầm tay (Casio fx-580VN X / 880BTG) để tìm nhanh các số đặc trưng. \n(3) Vận dụng linh hoạt để so sánh mức độ đồng đều giữa hai nhóm đối tượng trong thực tiễn."
       ],
       "formulas": [
-        "Hệ số biến thiên (bổ sung): $V = \\frac{s}{\\overline{x}} \\cdot 100\\%$",
-        "Công thức tính nhanh phương sai: $s^2 = \\frac{1}{n} \\sum x_i^2 - (\\overline{x})^2$"
+        "Bước 1: Nhập dữ liệu thống kê vào máy tính cầm tay (Bật chế độ thống kê STAT: Menu -> 6 -> 1).",
+        "Bước 2: Đọc các giá trị số trung bình $\\overline{x}$, độ lệch chuẩn mẫu $s$ từ màn hình kết quả.",
+        "Bước 3: Áp dụng tính chất biến đổi dữ liệu $y_i = kx_i + c$: $\\overline{y} = k\\overline{x} + c$; $s_y = |k|\\cdot s_x$; $s_y^2 = k^2 \\cdot s_x^2$ (cộng hằng số $c$ không làm thay đổi các số đo độ phân tán $R, \\Delta_Q, s^2, s$)."
       ],
-      "svg_title": "Sơ đồ tư duy các số đặc trưng mẫu số liệu",
+      "svg_title": "Hướng dẫn bấm máy tính Casio tính nhanh số trung bình, phương sai, độ lệch chuẩn",
       "svg_preset": "T10_C5_BT"
     }
   ]
