@@ -5,26 +5,28 @@
   "summary_theory": [
     {
       "topic": "1. Các phép toán trên biến cố & Tính độc lập (Bài 28)",
-      "content": "(1) Biến cố hợp ($A \\cup B$): Xảy ra khi có ít nhất một trong hai biến cố $A, B$ xảy ra.\n(2) Biến cố giao ($A \\cap B$ hay $AB$): Xảy ra khi cả $A$ và $B$ đồng thời xảy ra.\n(3) Xung khắc và độc lập: Xung khắc nghĩa là $A \\cap B = \\emptyset$; Độc lập nghĩa là việc xảy ra hay không của $A$ không ảnh hưởng tới xác suất của $B$."
+      "content": "(1) Biến cố hợp ($A \\cup B$): Xảy ra khi có ít nhất một trong hai biến cố $A, B$ xảy ra.\n(2) Biến cố giao ($A \\cap B$ hay $AB$): Xảy ra khi cả $A$ và $B$ đồng thời xảy ra.\n(3) Xung khắc và Độc lập: Xung khắc nghĩa là $A \\cap B = \\emptyset$; Độc lập nghĩa là việc xảy ra hay không của $A$ không ảnh hưởng tới xác suất của $B$."
     },
     {
       "topic": "2. Công thức cộng & Công thức nhân xác suất (Bài 29, 30)",
-      "content": "(1) Công thức cộng tổng quát: $P(A \\cup B) = P(A) + P(B) - P(AB)$. Nếu $A, B$ xung khắc thì $P(A \\cup B) = P(A) + P(B)$.\n(2) Công thức nhân (khi $A, B$ độc lập): $P(AB) = P(A) \\cdot P(B)$.\n(3) Tính chất mở rộng: Các cặp $(\\overline{A}, B)$, $(A, \\overline{B})$, $(\\overline{A}, \\overline{B})$ cũng độc lập khi $A, B$ độc lập."
+      "content": "(1) Công thức cộng tổng quát: $P(A \\cup B) = P(A) + P(B) - P(AB)$. Nếu $A, B$ xung khắc thì $P(A \\cup B) = P(A) + P(B)$.\n(2) Công thức nhân (khi $A, B$ độc lập): $P(AB) = P(A) \\cdot P(B)$.\n(3) Tính chất mở rộng: Các cặp $(A, \\overline{B})$, $(\\overline{A}, B)$, $(\\overline{A}, \\overline{B})$ cũng độc lập khi $A, B$ độc lập."
     }
   ],
   "practical_models": [
     {
       "model_name": "Mô hình 1: Xác suất hệ thống mạch điện / thiết bị hoạt động nối tiếp & song song",
       "formulas": [
-        "Mắc nối tiếp (cả 2 cùng hoạt động): $P = P(A) \\cdot P(B)$.",
-        "Mắc song song (ít nhất 1 hoạt động): $P = P(A \\cup B) = 1 - P(\\overline{A})P(\\overline{B})$."
+        "Bước 1: Gọi $A, B$ lần lượt là biến cố thiết bị 1, thiết bị 2 hoạt động bình thường.",
+        "Bước 2: Hệ thống mắc nối tiếp (cả 2 cùng hoạt động): $P = P(A) \\cdot P(B)$.",
+        "Bước 3: Hệ thống mắc song song (ít nhất 1 hoạt động): $P = P(A \\cup B) = 1 - P(\\overline{A})P(\\overline{B})$."
       ]
     },
     {
       "model_name": "Mô hình 2: Bài toán hai xạ thủ bắn bia & Chọn học sinh đạt ít nhất 1 môn giỏi",
       "formulas": [
-        "Ít nhất một người bắn trúng: $P(A \\cup B) = 1 - P(\\overline{A})P(\\overline{B})$.",
-        "Đúng một người bắn trúng: $P = P(A)P(\\overline{B}) + P(\\overline{A})P(B)$."
+        "Bước 1: Xác định biến cố đối của từng xạ thủ hoặc môn học (ví dụ $\\overline{A}, \\overline{B}$).",
+        "Bước 2: Ít nhất một người bắn trúng: $P(A \\cup B) = 1 - P(\\overline{A})P(\\overline{B})$.",
+        "Bước 3: Đúng một người bắn trúng: $P = P(A)P(\\overline{B}) + P(\\overline{A})P(B)$."
       ]
     }
   ],
@@ -33,11 +35,14 @@
       "lesson_id": "T11_C8_B28",
       "lesson_title": "Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập",
       "theory": [
-        "(1) Biến cố hợp ($A \\cup B$): Xảy ra khi có ít nhất một trong hai biến cố $A$ hoặc $B$ xảy ra.\n(2) Biến cố giao ($A \\cap B$ hay $AB$): Xảy ra khi cả $A$ và $B$ đồng thời xảy ra. Hai biến cố $A, B$ gọi là xung khắc nếu $A \\cap B = \\emptyset$.\n(3) Hai biến cố độc lập: $A$ và $B$ độc lập nếu việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng tới xác suất xảy ra của biến cố kia."
+        "(1) Biến cố hợp ($A \\cup B$): Xảy ra khi có ít nhất một trong hai biến cố $A$ hoặc $B$ xảy ra.",
+        "(2) Biến cố giao ($A \\cap B$ hay $AB$): Xảy ra khi cả $A$ và $B$ đồng thời xảy ra. Hai biến cố $A, B$ gọi là xung khắc nếu $A \\cap B = \\emptyset$.",
+        "(3) Hai biến cố độc lập: $A$ và $B$ độc lập nếu việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng tới xác suất xảy ra của biến cố kia."
       ],
       "formulas": [
-        "Tính chất của cặp biến cố độc lập: Nếu $A, B$ độc lập thì các cặp $(A, \\overline{B})$, $(\\overline{A}, B)$ và $(\\overline{A}, \\overline{B})$ cũng độc lập với nhau.",
-        "Phân biệt nhanh: Hai biến cố xung khắc (có xác suất dương) thì KHÔNG độc lập vì biến cố này xảy ra buộc biến cố kia không xảy ra."
+        "Bước 1: Nhận diện phép toán trên biến cố qua từ ngữ đề bài (hoặc/ít nhất một $\\to$ hợp; và/đồng thời $\\to$ giao).",
+        "Bước 2: Sử dụng tính chất của cặp biến cố độc lập: Nếu $A, B$ độc lập thì các cặp $(A, \\overline{B})$, $(\\overline{A}, B)$ và $(\\overline{A}, \\overline{B})$ cũng độc lập.",
+        "Bước 3: Lưu ý hai biến cố xung khắc (có xác suất dương) thì KHÔNG độc lập vì biến cố này xảy ra buộc biến cố kia không xảy ra."
       ],
       "svg_title": "Biểu đồ Venn minh họa Biến cố hợp (A ∪ B), Biến cố giao (AB) và Xung khắc",
       "svg_preset": "T11_C8_B28"
@@ -46,12 +51,13 @@
       "lesson_id": "T11_C8_B29",
       "lesson_title": "Bài 29. Công thức cộng",
       "theory": [
-        "(1) Công thức cộng tổng quát: Với hai biến cố $A, B$ bất kì, xác suất của biến cố hợp bằng tổng hai xác suất trừ đi phần giao đã bị tính hai lần.\n(2) Trường hợp đặc biệt (Xung khắc): Nếu $A$ và $B$ xung khắc ($AB = \\emptyset$) thì $P(AB) = 0$, nên xác suất của biến cố hợp đúng bằng tổng xác suất hai biến cố."
+        "(1) Công thức cộng tổng quát: Với hai biến cố $A, B$ bất kì, xác suất của biến cố hợp bằng tổng hai xác suất trừ đi phần giao đã bị tính hai lần.",
+        "(2) Trường hợp đặc biệt (Xung khắc): Nếu $A$ và $B$ xung khắc ($AB = \\emptyset$) thì $P(AB) = 0$, nên xác suất của biến cố hợp đúng bằng tổng xác suất hai biến cố."
       ],
       "formulas": [
-        "Hai biến cố bất kì: $P(A \\cup B) = P(A) + P(B) - P(AB)$.",
-        "Hai biến cố xung khắc ($AB = \\emptyset$): $P(A \\cup B) = P(A) + P(B)$.",
-        "Suy ngược phần giao: $P(AB) = P(A) + P(B) - P(A \\cup B)$."
+        "Bước 1 (Trường hợp tổng quát): $P(A \\cup B) = P(A) + P(B) - P(AB)$.",
+        "Bước 2 (Trường hợp xung khắc): $P(A \\cup B) = P(A) + P(B)$.",
+        "Bước 3 (Suy ngược phần giao): $P(AB) = P(A) + P(B) - P(A \\cup B)$."
       ],
       "svg_title": "Minh họa Công thức cộng xác suất cho hai biến cố bất kì và xung khắc",
       "svg_preset": "T11_C8_B29"
@@ -60,12 +66,13 @@
       "lesson_id": "T11_C8_B30",
       "lesson_title": "Bài 30. Công thức nhân cho hai biến cố độc lập",
       "theory": [
-        "(1) Công thức nhân xác suất: Nếu hai biến cố $A$ và $B$ độc lập với nhau thì xác suất để cả hai cùng xảy ra bằng tích các xác suất của chúng.\n(2) Dấu hiệu kiểm tra tính độc lập: Nếu $P(AB) \\ne P(A) \\cdot P(B)$ thì khẳng định ngay $A$ và $B$ không độc lập."
+        "(1) Công thức nhân xác suất: Nếu hai biến cố $A$ và $B$ độc lập với nhau thì xác suất để cả hai cùng xảy ra bằng tích các xác suất của chúng.",
+        "(2) Dấu hiệu kiểm tra tính độc lập: Nếu $P(AB) \\neq P(A) \\cdot P(B)$ thì khẳng định ngay $A$ và $B$ không độc lập."
       ],
       "formulas": [
-        "Khi $A, B$ độc lập: $P(AB) = P(A) \\cdot P(B)$.",
-        "Ít nhất một biến cố xảy ra: $P(A \\cup B) = 1 - P(\\overline{A}) \\cdot P(\\overline{B})$.",
-        "Đúng một trong hai biến cố xảy ra: $P(A\\overline{B} \\cup \\overline{A}B) = P(A) \\cdot P(\\overline{B}) + P(\\overline{A}) \\cdot P(B)$."
+        "Bước 1 (Khi $A, B$ độc lập): $P(AB) = P(A) \\cdot P(B)$.",
+        "Bước 2 (Ít nhất một biến cố xảy ra): $P(A \\cup B) = 1 - P(\\overline{A}) \\cdot P(\\overline{B})$.",
+        "Bước 3 (Đúng một trong hai biến cố xảy ra): $P = P(A) \\cdot P(\\overline{B}) + P(\\overline{A}) \\cdot P(B)$."
       ],
       "svg_title": "Sơ đồ nhánh minh họa Công thức nhân xác suất hai biến cố độc lập",
       "svg_preset": "T11_C8_B30"
@@ -74,11 +81,14 @@
       "lesson_id": "T11_C8_BT",
       "lesson_title": "Bài tập cuối chương VIII",
       "theory": [
-        "Bước 1: Phân tích cấu trúc bài toán và gọi tên các biến cố sơ cấp $A, B, C$.\nBước 2: Biểu diễn biến cố cần tính thông qua các phép toán tập hợp $\\cup, \\cap$ và biến cố đối.\nBước 3: Kiểm tra tính xung khắc hoặc độc lập của các biến cố thành phần trước khi áp dụng công thức tính xác suất tương ứng."
+        "(1) Quy trình phân tích biến cố phức hợp: Bước 1. Gọi tên các biến cố thành phần sơ cấp $A, B, C$.",
+        "(2) Bước 2. Biểu diễn biến cố cần tính qua các phép toán $\\cup, \\cap$, biến cố đối.",
+        "(3) Bước 3. Kiểm tra xung khắc (dùng quy tắc cộng) và độc lập (dùng quy tắc nhân) trước khi thay số."
       ],
       "formulas": [
-        "Mẹo dịch ngôn ngữ xác suất: 'và / đồng thời / cả hai' $\\to$ giao ($AB$); 'hoặc / ít nhất một' $\\to$ hợp ($A \\cup B$); 'không có... nào' $\\to$ biến cố đối ($\\overline{A}\\overline{B}$).",
-        "Công thức biến cố đối: $P(\\overline{A}) = 1 - P(A)$."
+        "Bước 1 (Dịch ngôn ngữ xác suất): “và / đồng thời / cả hai” $\\to$ giao ($AB$).",
+        "Bước 2 (Dịch ngôn ngữ xác suất): “hoặc / ít nhất một” $\\to$ hợp ($A \\cup B$).",
+        "Bước 3 (Dịch ngôn ngữ xác suất): “không có... nào” $\\to$ biến cố đối ($\\overline{A}\\overline{B}$)."
       ],
       "svg_title": "Sơ đồ quyết định chọn Quy tắc cộng – Quy tắc nhân – Biến cố đối",
       "svg_preset": "T11_C8_BT"
