@@ -9997,10 +9997,19 @@ return `
         const g = String(grade || selectedFolderGrade || "12");
         const ch = (CURRICULUM_TREE[g]?.chapters || []).find(c => c.id === chId);
         const ls = ch ? (ch.lessons || []).find(l => l.id === lessonId) : null;
-        const chData = (window.LECTURE_CHAPTER_STORE || {})[chId];
-        const detail = (ls && chData) ? findLessonDetailInChapterData(ls, chData) : null;
+        let chData = (window.LECTURE_CHAPTER_STORE || {})[chId];
+        if (ch && !chData) {
+            chData = { grade: g, chapter_id: ch.id, title: ch.title, summary: ch.title, summary_theory: [], practical_models: [], lesson_details: [] };
+            window.LECTURE_CHAPTER_STORE[chId] = chData;
+        }
+        let detail = (ls && chData) ? findLessonDetailInChapterData(ls, chData) : null;
+        if (!detail && ls && chData) {
+            detail = { lesson_id: ls.id, lesson_title: ls.title, theory: [], formulas: [], svg_title: `Hình minh họa: ${ls.title}` };
+            chData.lesson_details = Array.isArray(chData.lesson_details) ? chData.lesson_details : [];
+            chData.lesson_details.push(detail);
+        }
         if (!detail) {
-            alert("Bài học này chưa có dữ liệu JSON để sửa. Thầy hãy dùng Hội đồng AI bổ sung trước.");
+            alert("Không tìm thấy bài học hợp lệ để mở khung sửa.");
             return;
         }
         ensureCoreLectureFormulas(detail);
@@ -10034,6 +10043,9 @@ return `
         detail.theory = splitBlocks(document.getElementById('elm-theory')?.value || "");
         detail.formulas = splitBlocks(document.getElementById('elm-formulas')?.value || "");
         detail.svg_title = (document.getElementById('elm-svg-title')?.value || "").trim();
+        chData._updatedAt = Date.now();
+        chData._localUpdatedAt = chData._updatedAt;
+        delete chData._pushedAt;
         window._dirtyLectureChapterIds.add(chId);
         otapWriteJson('CUSTOM_LECTURE_' + chId, chData);
         closeEditLectureModal();
@@ -13953,19 +13965,23 @@ ${bodyHTML}
     function resolveChapterIdFromLecturePayload(dataObj, fallbackGrade) {
         if (!dataObj || typeof dataObj !== "object") return "";
         const rawCid = String(dataObj.chapter_id || "").trim();
-        // 1. Dạng chuẩn T10_C1 / T11_C2 / T12_C4 / T10_CD / T11_CD
+        // 1. Dạng chuẩn T10_C1 / T11_C2 / T12_C4 / T10_CD / T11_CD / T12_CD
         if (/^T(10|11|12)_(?:C\d+|CD)$/i.test(rawCid)) {
             return rawCid.toUpperCase();
         }
-        // 2. Dạng toan10_chuong-1 / toan12_chuong-4
+        // 2. Dạng toan10_chuyen-de / toan10_chuong-1 / toan12_chuong-4
+        const mCd = rawCid.match(/toan(10|11|12)[_-]?chuyen[_-]?de/i);
+        if (mCd) {
+            return `T${mCd[1]}_CD`;
+        }
         const mFull = rawCid.match(/toan(10|11|12)[_-]?chuong[_-]?(\d+)/i);
         if (mFull) {
             return `T${mFull[1]}_C${mFull[2]}`;
         }
-        // 3. Dạng chuong-1 .. chuong-6 (mặc định gán vào khối 12 hoặc suy từ lesson_id)
+        // 3. Dạng chuong-1 .. chuong-6 hoặc suy trực tiếp từ lesson_id (gồm cả T10_CD_B1...)
         if (Array.isArray(dataObj.lesson_details)) {
             for (const item of dataObj.lesson_details) {
-                const lm = String(item?.lesson_id || "").match(/^(T(?:10|11|12)_C\d+)_/i);
+                const lm = String(item?.lesson_id || "").match(/^(T(?:10|11|12)_(?:C\d+|CD))_/i);
                 if (lm) return lm[1].toUpperCase();
             }
         }
@@ -13976,37 +13992,30 @@ ${bodyHTML}
         }
         return "";
     }
-    function getCandidatePathsForChapter(grade, chId) {
+    function getCandidatePathsForChapter(grade, chId, onlyChapterOverride) {
         const g = String(grade || "12");
+        const isCd = /_CD$/i.test(String(chId || "")) || /chuyen.?de/i.test(String(chId || ""));
         const mNum = String(chId || "").match(/_C(\d+)$/i);
         const num = mNum ? mNum[1] : "";
         const paths = [];
         if (window._lectureManifestCache && typeof window._lectureManifestCache === "object") {
-            const mapped = window._lectureManifestCache[chId] || window._lectureManifestCache[`toan${g}_chuong-${num}`] || (g === "12" ? window._lectureManifestCache[`chuong-${num}`] : "");
+            const mapped = window._lectureManifestCache[chId]
+                || (isCd ? window._lectureManifestCache[`toan${g}_chuyen-de`] : window._lectureManifestCache[`toan${g}_chuong-${num}`])
+                || (g === "12" && num ? window._lectureManifestCache[`chuong-${num}`] : "");
             if (mapped) {
                 paths.push(mapped.startsWith('./') || mapped.startsWith('http') ? mapped : `./data/lectures/${mapped}`);
             }
         }
-        if (g === "10") {
-            paths.push(
-                "./data/lectures/t10_bai_giang.json",
-                "./data/lectures/khoi-10/t10_bai_giang.json",
-                "./t10_bai_giang.json"
-            );
-        } else if (g === "11") {
-            paths.push(
-                "./data/lectures/t11_bai_giang.json",
-                "./data/lectures/khoi-11/t11_bai_giang.json",
-                "./t11_bai_giang.json"
-            );
-        } else if (g === "12") {
-            paths.push(
-                "./data/lectures/t12_bai_giang.json",
-                "./data/lectures/khoi-12/t12_bai_giang.json",
-                "./t12_bai_giang.json"
-            );
+        // Luôn đặt đúng đường dẫn đích mà nút 'Đẩy thẳng lên GitHub' ghi vào lên đầu tiên
+        const primaryOverride = `./${getLectureGithubTargetPath(g, chId)}`;
+        if (onlyChapterOverride) {
+            paths.push(primaryOverride);
+            return [...new Set(paths)];
         }
-        if (num) {
+        paths.push(primaryOverride);
+        if (isCd) {
+            paths.push(`./data/lectures/toan${g}_chuyen-de.json`, `./data/lectures/${chId}.json`);
+        } else if (num) {
             if (g === "12") {
                 paths.push(
                     `./data/lectures/chuong-${num}.json`,
@@ -14021,7 +14030,30 @@ ${bodyHTML}
                 );
             }
         }
+        if (g === "10" || g === "11" || g === "12") {
+            paths.push(
+                `./data/lectures/t${g}_bai_giang.json`,
+                `./data/lectures/khoi-${g}/t${g}_bai_giang.json`,
+                `./t${g}_bai_giang.json`
+            );
+        }
         return [...new Set(paths)];
+    }
+    function shouldKeepLocalChapterCache(localObj, serverObj) {
+        if (!localObj || typeof localObj !== "object") return false;
+        const localCount = Array.isArray(localObj.lesson_details) ? localObj.lesson_details.length : 0;
+        if (localCount === 0) return false;
+        const serverCount = (serverObj && Array.isArray(serverObj.lesson_details)) ? serverObj.lesson_details.length : 0;
+        const localTs = Number(localObj._localUpdatedAt || localObj._updatedAt || 0);
+        const serverTs = Number((serverObj && serverObj._updatedAt) || 0);
+        // Nếu người dùng vừa chỉnh sửa / AI bổ sung cục bộ mà chưa đẩy GitHub -> luôn giữ bản cục bộ
+        if (!localObj._pushedAt) return true;
+        // Nếu vừa đẩy GitHub trong vòng 5 phút và GitHub Pages chưa build xong bản mới -> tạm giữ bản cục bộ
+        const pushedRecently = (Date.now() - Number(localObj._pushedAt || 0)) < 300000;
+        if (pushedRecently && (serverTs < localTs || serverCount < localCount)) {
+            return true;
+        }
+        return false;
     }
     function restoreLocalCachedLecturesForGrade(grade) {
         try {
@@ -14048,7 +14080,7 @@ ${bodyHTML}
         } catch (_) {}
         return window._lectureManifestCache;
     }
-    function assignGradeBundleToChapters(grade, bundleObj) {
+    function assignGradeBundleToChapters(grade, bundleObj, respectLocalCache) {
         const g = String(grade || (bundleObj && bundleObj.grade) || "10");
         if (!bundleObj || typeof bundleObj !== "object") return false;
         if (g === "10") window.CURRENT_TOAN10_DATA = bundleObj;
@@ -14075,16 +14107,22 @@ ${bodyHTML}
                 summary: (ownCh && ownCh.summary) || ch.title,
                 summary_theory: (ownCh && Array.isArray(ownCh.summary_theory)) ? ownCh.summary_theory : [],
                 practical_models: (ownCh && Array.isArray(ownCh.practical_models)) ? ownCh.practical_models : [],
-                lesson_details: matchedLessons
+                lesson_details: matchedLessons,
+                _updatedAt: Number((ownCh && ownCh._updatedAt) || bundleObj._updatedAt || 0)
             };
+            const existing = window.LECTURE_CHAPTER_STORE[ch.id];
+            if (respectLocalCache && shouldKeepLocalChapterCache(existing, chPayload)) {
+                assignedAny = true;
+                return;
+            }
             window.LECTURE_CHAPTER_STORE[ch.id] = chPayload;
             assignedAny = true;
         });
         return assignedAny;
     }
-    async function loadSingleChapterLecture(grade, ch) {
+    async function loadSingleChapterLecture(grade, ch, onlyChapterOverride, respectLocalCache) {
         const g = String(grade || "12");
-        const candidates = getCandidatePathsForChapter(g, ch.id);
+        const candidates = getCandidatePathsForChapter(g, ch.id, Boolean(onlyChapterOverride));
         for (const p of candidates) {
             try {
                 const resp = await fetch(p + '?v=' + Date.now(), { cache: 'no-store' });
@@ -14092,14 +14130,28 @@ ${bodyHTML}
                     const data = await resp.json();
                     if (data && (Array.isArray(data.summary_theory) || Array.isArray(data.lesson_details) || (data.chapters && typeof data.chapters === "object"))) {
                         if (/t10_bai_giang\.json/i.test(p) || (g === "10" && data.chapters && typeof data.chapters === "object")) {
-                            assignGradeBundleToChapters("10", data);
+                            assignGradeBundleToChapters("10", data, Boolean(respectLocalCache));
                         } else if (/t11_bai_giang\.json/i.test(p) || (g === "11" && data.chapters && typeof data.chapters === "object")) {
-                            assignGradeBundleToChapters("11", data);
+                            assignGradeBundleToChapters("11", data, Boolean(respectLocalCache));
                         } else if (/t12_bai_giang\.json/i.test(p) || (g === "12" && data.chapters && typeof data.chapters === "object")) {
-                            assignGradeBundleToChapters("12", data);
+                            assignGradeBundleToChapters("12", data, Boolean(respectLocalCache));
                         } else {
                             if (Array.isArray(data.lesson_details)) data.lesson_details.forEach(ensureCoreLectureFormulas);
-                            window.LECTURE_CHAPTER_STORE[ch.id] = data;
+                            const existing = window.LECTURE_CHAPTER_STORE[ch.id];
+                            if (respectLocalCache && shouldKeepLocalChapterCache(existing, data)) {
+                                return true;
+                            }
+                            const hasRealContent = (Array.isArray(data.lesson_details) && data.lesson_details.length > 0)
+                                || (Array.isArray(data.summary_theory) && data.summary_theory.length > 0);
+                            if (hasRealContent) {
+                                window.LECTURE_CHAPTER_STORE[ch.id] = data;
+                                // Nếu GitHub Pages đã phát bản mới khớp timestamp, dọn cache tạm _pushedAt
+                                const cached = otapReadJson('CUSTOM_LECTURE_' + ch.id, null);
+                                if (cached && cached._pushedAt && Number(data._updatedAt || 0) >= Number(cached._localUpdatedAt || 0)) {
+                                    otapRemoveKey('CUSTOM_LECTURE_' + ch.id);
+                                }
+                                return true;
+                            }
                         }
                         return true;
                     }
@@ -14136,7 +14188,9 @@ ${bodyHTML}
                     if (br.ok) {
                         const bData = await br.json();
                         if (bData && (bData.chapters || Array.isArray(bData.lesson_details))) {
-                            assignGradeBundleToChapters(g, bData);
+                            window._gradeBundlePathCache = window._gradeBundlePathCache || {};
+                            window._gradeBundlePathCache[g] = bp.replace(/^\.\//, "");
+                            assignGradeBundleToChapters(g, bData, !forceReload);
                             bundleLoaded = true;
                             break;
                         }
@@ -14144,8 +14198,12 @@ ${bodyHTML}
                 } catch (_) {}
             }
         }
-        const results = bundleLoaded ? [true] : await Promise.all(chapters.map(ch => loadSingleChapterLecture(g, ch)));
-        if (results.some(Boolean) && String(selectedFolderGrade) === g) {
+        // QUAN TRỌNG: Luôn kiểm tra và nạp đè các tệp chương lẻ (toan10_chuyen-de.json, toan10_chuong-X.json...)
+        // do Hội đồng AI / nút '3. Đẩy thẳng lên GitHub' vừa cập nhật — KHÔNG bị tệp gộp cũ chặn!
+        const overrideResults = await Promise.all(
+            chapters.map(ch => loadSingleChapterLecture(g, ch, bundleLoaded, !forceReload))
+        );
+        if ((bundleLoaded || overrideResults.some(Boolean)) && String(selectedFolderGrade) === g) {
             const panelLec = document.getElementById('panel-lectures');
             if (panelLec && !panelLec.classList.contains('hidden')) {
                 renderLecturesTreePanel(true);
@@ -14734,9 +14792,10 @@ ${a.issues.length > 0 ? `
     }
     function sanitizeLectureObjectPostAi(rawObj, grade, ch) {
         if (!rawObj || typeof rawObj !== "object") return null;
+        const isCd = /_CD$/i.test(String(ch.id || ""));
         const mNum = String(ch.id || "").match(/_C(\d+)$/i);
         const num = mNum ? mNum[1] : "1";
-        const stdChapterId = String(grade) === "12" ? `chuong-${num}` : ch.id;
+        const stdChapterId = isCd ? ch.id : (String(grade) === "12" ? `chuong-${num}` : ch.id);
         const cleanStr = (str) => String(str || "")
             .replace(/\\int([^$]{0,60}[^\\]),\s*(?:\\mathrm\{d\}|d)([a-zA-Z])/g, "\\int$1\\,\\mathrm{d}$2")
             .replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2")
@@ -14893,7 +14952,7 @@ ${issuesText}
 ${existingSlim ? `DỮ LIỆU HIỆN CÓ CỦA CHƯƠNG (giữ lại các nội dung đúng chuẩn và BỔ SUNG ĐỦ mọi phần còn thiếu, tuyệt đối không cắt gọt):\n${JSON.stringify(existingSlim)}` : "Hiện chương này chưa có dữ liệu — hãy biên soạn trọn bộ từ đầu."}
 QUY ĐỊNH ĐẦU RA JSON (BẮT BUỘC TRẢ VỀ ĐÚNG 1 OBJECT JSON DUY NHẤT, KHÔNG VIẾT CHỮ NGOÀI JSON):
 {
-"chapter_id": "${String(g) === '12' ? 'chuong-' + (ch.id.match(/_C(\d+)/)?.[1] || '1') : ch.id}",
+"chapter_id": "${/_CD$/i.test(ch.id) ? ch.id : (String(g) === '12' ? 'chuong-' + (ch.id.match(/_C(\d+)/)?.[1] || '1') : ch.id)}",
 "title": "${ch.title}",
 "summary": "Tóm tắt ngắn gọn 1 câu toàn chương",
 "summary_theory": [
@@ -14956,6 +15015,9 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                     sanitized = sanitized3;
                 }
             } catch (_) {}
+            sanitized._updatedAt = Date.now();
+            sanitized._localUpdatedAt = sanitized._updatedAt;
+            delete sanitized._pushedAt;
             window.LECTURE_CHAPTER_STORE[ch.id] = sanitized;
             window._dirtyLectureChapterIds.add(ch.id);
             otapWriteJson('CUSTOM_LECTURE_' + ch.id, sanitized);
@@ -15012,6 +15074,79 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
             if (btnAll) btnAll.disabled = false;
         }
     }
+    async function pushMergedGradeBundleToGitHub(grade, repo, token) {
+        const g = String(grade || "12");
+        if (!["10", "11", "12"].includes(g)) return false;
+        const chapters = CURRICULUM_TREE[g]?.chapters || [];
+        const chaptersObj = {};
+        const allLessonDetails = [];
+        const seenLessonIds = new Set();
+        const nowTs = Date.now();
+        chapters.forEach(ch => {
+            const chData = (window.LECTURE_CHAPTER_STORE || {})[ch.id];
+            if (!chData) return;
+            chaptersObj[ch.id] = {
+                chapter_id: ch.id,
+                title: chData.title || ch.title,
+                summary: chData.summary || ch.title,
+                summary_theory: Array.isArray(chData.summary_theory) ? chData.summary_theory : [],
+                practical_models: Array.isArray(chData.practical_models) ? chData.practical_models : [],
+                _updatedAt: Number(chData._updatedAt || nowTs)
+            };
+            (Array.isArray(chData.lesson_details) ? chData.lesson_details : []).forEach(ld => {
+                if (!ld || !ld.lesson_id || seenLessonIds.has(ld.lesson_id)) return;
+                seenLessonIds.add(ld.lesson_id);
+                allLessonDetails.push(ld);
+            });
+        });
+        if (allLessonDetails.length === 0) return false;
+        const bundlePayload = {
+            grade: g,
+            updated_at: new Date(nowTs).toISOString(),
+            _updatedAt: nowTs,
+            chapters: chaptersObj,
+            lesson_details: allLessonDetails
+        };
+        const candidateBundlePaths = [
+            (window._gradeBundlePathCache && window._gradeBundlePathCache[g]) || "",
+            `data/lectures/t${g}_bai_giang.json`,
+            `data/lectures/khoi-${g}/t${g}_bai_giang.json`,
+            `t${g}_bai_giang.json`
+        ].filter(Boolean);
+        let targetPath = `data/lectures/t${g}_bai_giang.json`;
+        let sha = undefined;
+        for (const p of [...new Set(candidateBundlePaths)]) {
+            try {
+                const gr = await fetch(`https://api.github.com/repos/${repo}/contents/${p}`, {
+                    headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+                });
+                if (gr.ok) {
+                    const ex = await gr.json();
+                    targetPath = p;
+                    sha = ex.sha;
+                    break;
+                }
+            } catch (_) {}
+        }
+        try {
+            const putResp = await fetch(`https://api.github.com/repos/${repo}/contents/${targetPath}`, {
+                method: "PUT",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: `Dong bo tep gop bai giang Khoi ${g} (${targetPath}) - ${new Date().toLocaleString('vi-VN')}`,
+                    content: utf8ToBase64(JSON.stringify(bundlePayload, null, 2)),
+                    sha
+                })
+            });
+            return putResp.ok;
+        } catch (_) {
+            return false;
+        }
+    }
     async function pushSingleLectureChapterToGitHub(grade, chId, silentMode) {
         const g = String(grade || selectedFolderGrade || "12");
         const chData = (window.LECTURE_CHAPTER_STORE || {})[chId];
@@ -15028,6 +15163,10 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
             if (!silentMode) alert("Để đẩy thẳng bài giảng lên GitHub 1 chạm mà không cần úp thủ công từng chương, thầy dán GitHub Token vào ô ⚙️ Key AI / GitHub ngay phía trên (hoặc dùng nút ⬇️ Tải .json).");
             return false;
         }
+        const pushTs = Date.now();
+        const cleanPayload = { ...chData, _updatedAt: pushTs };
+        delete cleanPayload._localUpdatedAt;
+        delete cleanPayload._pushedAt;
         const filePath = getLectureGithubTargetPath(g, chId);
         const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
         try {
@@ -15048,7 +15187,7 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                 },
                 body: JSON.stringify({
                     message: `Hoi dong phan bien cap nhat bai giang ${filePath} (${new Date().toLocaleString('vi-VN')})`,
-                    content: utf8ToBase64(JSON.stringify(chData, null, 2)),
+                    content: utf8ToBase64(JSON.stringify(cleanPayload, null, 2)),
                     sha
                 })
             });
@@ -15057,11 +15196,14 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                 throw new Error(`GitHub HTTP ${putResp.status}: ${errTxt.slice(0, 140)}`);
             }
             window._dirtyLectureChapterIds.delete(chId);
-            otapRemoveKey('CUSTOM_LECTURE_' + chId);
+            const cachedWithGrace = { ...cleanPayload, _localUpdatedAt: pushTs, _pushedAt: pushTs };
+            window.LECTURE_CHAPTER_STORE[chId] = cachedWithGrace;
+            otapWriteJson('CUSTOM_LECTURE_' + chId, cachedWithGrace);
             if (!silentMode) {
+                await pushMergedGradeBundleToGitHub(g, repo, token);
                 await runLectureDeepCouncilAudit(g);
                 renderLecturesTreePanel(true);
-                alert(`✅ Đã đẩy thẳng ${filePath} lên GitHub (${repo}) thành công!\nSau ~30–45 giây, mọi học sinh mở web sẽ thấy ngay bài giảng mới.`);
+                alert(`✅ Đã đẩy thẳng ${filePath} (kèm đồng bộ tệp gộp Khối ${g}) lên GitHub (${repo}) thành công!\nSau ~30–45 giây, mọi học sinh mở web sẽ thấy ngay bài giảng mới.`);
             }
             return true;
         } catch (err) {
@@ -15072,6 +15214,7 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
     async function pushUpdatedLecturesToGitHub(grade) {
         const g = String(grade || selectedFolderGrade || "12");
         const cfgSaved = (() => { try { return JSON.parse(localStorage.getItem('GH_SYNC_CFG') || '{}'); } catch (e) { return {}; } })();
+        const repo = (document.getElementById('lec-council-gh-repo')?.value || cfgSaved.repo || "TinhHoa2026/on-tap-toan-an-phu").trim();
         const token = (document.getElementById('lec-council-gh-token')?.value || cfgSaved.token || "").trim();
         if (!token) {
             toggleCollapsibleSection('lec-council-keys-box', 'lec-council-keys-chev', true);
@@ -15093,7 +15236,7 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
             for (let i = 0; i < targetList.length; i++) {
                 const ch = targetList[i];
                 updateLectureCouncilProgress(
-                    Math.round(((i + 0.3) / targetList.length) * 100),
+                    Math.round(((i + 0.3) / (targetList.length + 1)) * 100),
                     `🚀 Đang đẩy (${i + 1}/${targetList.length}): ${getLectureGithubTargetPath(g, ch.id)} lên GitHub...`,
                     "Đang đồng bộ trực tiếp vào thư mục data/lectures/..."
                 );
@@ -15101,8 +15244,14 @@ LƯU Ý CỰC KỲ QUAN TRỌNG (HỘI ĐỒNG PHẢN BIỆN KHÓA CHẶT):
                 if (ok) okCnt++;
             }
             updateLectureCouncilProgress(
+                92,
+                `📦 Đang đồng bộ tệp gộp t${g}_bai_giang.json trên GitHub...`,
+                "Đảm bảo mọi trình duyệt tải lại đều thấy đủ 100% chương và Chuyên đề vừa bổ sung."
+            );
+            const bundleOk = await pushMergedGradeBundleToGitHub(g, repo, token);
+            updateLectureCouncilProgress(
                 100,
-                `✅ Đã đẩy thành công ${okCnt}/${targetList.length} chương Toán ${g} lên GitHub!`,
+                `✅ Đã đẩy thành công ${okCnt}/${targetList.length} chương Toán ${g}${bundleOk ? ` & đồng bộ tệp gộp t${g}_bai_giang.json` : ''} lên GitHub!`,
                 "Chờ ~45 giây để GitHub Pages cập nhật — mọi máy tính & điện thoại học sinh sẽ tự động hiển thị đủ 100%."
             );
             await runLectureDeepCouncilAudit(g);
