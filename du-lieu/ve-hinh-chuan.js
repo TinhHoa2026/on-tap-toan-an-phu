@@ -5949,7 +5949,7 @@ body += dot(B[0], B[1], "#059669", 4.5) + txt(B[0], B[1] + 20, "B", { size: 15, 
 body += txt(210, 42, p.titleLabel || "Sơ đồ đi dây cáp qua sông tối ưu chi phí", { size: 13, bold: true, fill: "#1e3a8a", anchor: "middle" });
 return svgWrap(420, 206, body);
 }
-if (sc === "sun_shadow" || sc === "ladder_wall") {
+if (sc === "sun_shadow") {
 const A = [104, 46], B = [104, 182], C = [322, 182];
 let body = `<line x1="46" y1="182" x2="378" y2="182" stroke="#475569" stroke-width="2"/>`;
 if (sol) {
@@ -5958,12 +5958,43 @@ body += `<path d="M ${C[0]-36} ${C[1]} A 36 36 0 0 1 ${C[0]-31} ${C[1]-19}" fill
 body += txt(C[0] - 54, C[1] - 10, p.angleLabel || "α", { size: 14, italic: true, bold: true, fill: "#dc2626" });
 }
 body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#0f172a" stroke-width="3"/>`;
-body += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1d4ed8" stroke-width="2.4" stroke-dasharray="${sc === 'sun_shadow' ? '6,4' : ''}"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1d4ed8" stroke-width="2.4" stroke-dasharray="6,4"/>`;
 body += `<polyline points="${B[0]},${B[1]-12} ${B[0]+12},${B[1]-12} ${B[0]+12},${B[1]}" fill="none" stroke="#334155" stroke-width="1.35"/>`;
 body += txt(A[0] - 12, A[1] - 6, "A", { size: 14.5, italic: true, bold: true });
 body += txt(B[0] - 14, B[1] + 16, "B", { size: 14.5, italic: true, bold: true });
 body += txt(C[0] + 8, C[1] + 16, "C", { size: 14.5, italic: true, bold: true });
 return svgWrap(420, 212, body);
+}
+if (sc === "ladder_wall") {
+const A = [118, 44], B = [118, 184], C = [312, 184];
+let body = `<rect x="74" y="28" width="44" height="156" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>`;
+for (let hy = 40; hy <= 176; hy += 16) {
+body += `<line x1="78" y1="${hy}" x2="114" y2="${hy - 10}" stroke="#94a3b8" stroke-width="1"/>`;
+}
+body += `<line x1="56" y1="184" x2="378" y2="184" stroke="#475569" stroke-width="2.2"/>`;
+if (sol) {
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="#dbeafe" fill-opacity="0.52"/>`;
+body += `<path d="M ${C[0]-36} ${C[1]} A 36 36 0 0 1 ${C[0]-29} ${C[1]-21}" fill="none" stroke="#dc2626" stroke-width="2"/>`;
+body += txt(C[0] - 54, C[1] - 10, p.angleLabel || "α", { size: 14, italic: true, bold: true, fill: "#dc2626" });
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>`;
+}
+const dx = C[0] - A[0], dy = C[1] - A[1], L = Math.hypot(dx, dy);
+const nx = -dy / L * 5.5, ny = dx / L * 5.5;
+body += `<line x1="${r2(A[0]-nx)}" y1="${r2(A[1]-ny)}" x2="${r2(C[0]-nx)}" y2="${r2(C[1]-ny)}" stroke="#b45309" stroke-width="2.5"/>`;
+body += `<line x1="${r2(A[0]+nx)}" y1="${r2(A[1]+ny)}" x2="${r2(C[0]+nx)}" y2="${r2(C[1]+ny)}" stroke="#b45309" stroke-width="2.5"/>`;
+for (let k = 1; k <= 7; k++) {
+const t = k / 8, rx = A[0] + dx * t, ry = A[1] + dy * t;
+body += `<line x1="${r2(rx-nx)}" y1="${r2(ry-ny)}" x2="${r2(rx+nx)}" y2="${r2(ry+ny)}" stroke="#92400e" stroke-width="1.6"/>`;
+}
+body += `<polyline points="${B[0]},${B[1]-12} ${B[0]+12},${B[1]-12} ${B[0]+12},${B[1]}" fill="none" stroke="#334155" stroke-width="1.35"/>`;
+body += dot(A[0], A[1], "#dc2626", 3.6) + dot(B[0], B[1], "#0f172a", 3.4) + dot(C[0], C[1], "#1d4ed8", 3.6);
+body += txt(A[0] + 10, A[1] - 6, "A", { size: 14.5, italic: true, bold: true });
+body += txt(B[0] - 12, B[1] + 17, "B", { size: 14.5, italic: true, bold: true });
+body += txt(C[0] + 10, C[1] + 17, "C", { size: 14.5, italic: true, bold: true });
+if (p.lengthLabel) body += txt((A[0] + C[0]) / 2 + 16, (A[1] + C[1]) / 2 - 12, p.lengthLabel, { size: 13, bold: true, fill: "#92400e" });
+if (p.heightLabel) body += txt(A[0] - 10, (A[1] + B[1]) / 2 + 4, p.heightLabel, { size: 13, bold: true, fill: "#1e3a8a", anchor: "end" });
+if (p.baseLabel) body += txt((B[0] + C[0]) / 2, B[1] + 18, p.baseLabel, { size: 13, bold: true, fill: "#059669", anchor: "middle" });
+return svgWrap(420, 214, body);
 }
 if (sc === "park_lake_square") {
 const curveLbl = escAmp(p.curveLabel || "y = (2x + 1)/(x - 1)");
@@ -6307,8 +6338,9 @@ z: parseFloat(m[4].replace(",", ".")),
 label: `${m[1]}(${m[2]}; ${m[3]}; ${m[4]})`
 });
 }
-const pA = found[0] || { name: "A", x: 1, y: 2, z: 1, label: "A(1; 2; 1)" };
-const pB = found[1] || { name: "B", x: 4, y: 6, z: 13, label: "B(4; 6; 13)" };
+const fmtPt = (nm, arr) => ({ name: nm, x: Number(arr[0]), y: Number(arr[1]), z: Number(arr[2]), label: `${nm}(${arr[0]}; ${arr[1]}; ${arr[2]})` });
+const pA = (Array.isArray(p.A) && p.A.length >= 3) ? fmtPt("A", p.A) : (found[0] || { name: "A", x: 1, y: 2, z: 1, label: "A(1; 2; 1)" });
+const pB = (Array.isArray(p.B) && p.B.length >= 3) ? fmtPt("B", p.B) : (found[1] || { name: "B", x: 4, y: 6, z: 13, label: "B(4; 6; 13)" });
 const maxC = Math.max(4, Math.abs(pA.x), Math.abs(pA.y), Math.abs(pA.z), Math.abs(pB.x), Math.abs(pB.y), Math.abs(pB.z)) * 1.25;
 const rawP = (x, y, z) => ({ u: -0.44 * x + y, v: 0.38 * x - z });
 const samples = [
@@ -6338,14 +6370,23 @@ body += txt(O[0] + 6, O[1] + 15, "O", { size: 12.5, italic: true });
 body += txt(X[0] - 10, X[1] + 12, "x", { size: 13, italic: true });
 body += txt(Y[0] + 6, Y[1] + 4, "y", { size: 13, italic: true });
 body += txt(Z[0] + 7, Z[1] + 4, "z", { size: 13, italic: true });
-body += `<line x1="${A[0]}" y1="${A[1]}" x2="${A0[0]}" y2="${A0[1]}" stroke="#94a3b8" stroke-dasharray="4,3"/>`;
-body += `<line x1="${B[0]}" y1="${B[1]}" x2="${B0[0]}" y2="${B0[1]}" stroke="#94a3b8" stroke-dasharray="4,3"/>`;
-body += arrowLine(A[0], A[1], B[0], B[1], "#c2410c", 2.5);
+if (sol) {
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${B0[0]},${B0[1]} ${A0[0]},${A0[1]}" fill="#fed7aa" fill-opacity="0.34"/>`;
+body += `<line x1="${A0[0]}" y1="${A0[1]}" x2="${B0[0]}" y2="${B0[1]}" stroke="#059669" stroke-width="1.7" stroke-dasharray="5,3"/>`;
+body += dot(A0[0], A0[1], "#059669", 3.2) + dot(B0[0], B0[1], "#059669", 3.2);
+body += txt(A0[0] - 6, A0[1] + 14, "A'", { size: 11.5, italic: true, fill: "#059669", anchor: "end" });
+body += txt(B0[0] + 6, B0[1] + 14, "B'", { size: 11.5, italic: true, fill: "#059669" });
+}
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${A0[0]}" y2="${A0[1]}" stroke="${sol ? '#2563eb' : '#94a3b8'}" stroke-width="${sol ? '1.6' : '1.2'}" stroke-dasharray="4,3"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${B0[0]}" y2="${B0[1]}" stroke="${sol ? '#dc2626' : '#94a3b8'}" stroke-width="${sol ? '1.6' : '1.2'}" stroke-dasharray="4,3"/>`;
+body += arrowLine(A[0], A[1], B[0], B[1], sol ? "#dc2626" : "#c2410c", sol ? 2.8 : 2.5);
 body += dot(A[0], A[1], "#1d4ed8", 4.0) + dot(B[0], B[1], "#dc2626", 4.0);
 body += `<g transform="translate(${r2(B[0] + 22)},${r2(B[1] - 18)})"><path d="M -4,8 C -15,-2 -15,-21 0,-21 C 15,-21 15,-2 4,8 Z" fill="#f59e0b" stroke="#9a3412" stroke-width="1.2"/><path d="M 0,-21 C -5,-9 -4,0 -2,8 M 0,-21 C 5,-9 4,0 2,8" fill="none" stroke="#dc2626" stroke-width="1.1"/><rect x="-4" y="11" width="8" height="5" fill="#78350f"/></g>`;
 body += txt(A[0] - 6, A[1] - 9, pA.label, { size: 12, bold: true, fill: "#1e3a8a", anchor: "end" });
 body += txt(B[0] - 8, B[1] - 8, pB.label, { size: 12, bold: true, fill: "#991b1b", anchor: "end" });
-if (tM) body += txt((A[0] + B[0]) / 2 - 12, (A[1] + B[1]) / 2 - 6, `t = ${tM[1]} ${tM[2]}`, { size: 11.5, fill: "#c2410c", anchor: "end" });
+const timeLbl = p.timeText || (tM ? `t = ${tM[1]} ${tM[2]}` : "");
+if (timeLbl) body += txt((A[0] + B[0]) / 2 - 12, (A[1] + B[1]) / 2 - 6, timeLbl, { size: 11.5, bold: sol, fill: "#c2410c", anchor: "end" });
+if (sol) body += svgVec((A[0] + B[0]) / 2 + 12, (A[1] + B[1]) / 2 + 10, "AB", "", { size: 12.5, fill: "#dc2626" });
 return svgWrap(W, H, body);
 }
 if (sc === "two_objects_xyz") {
@@ -6898,7 +6939,7 @@ realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", 
 }
 
 global.MATH_SVG_ENGINE = {
-version: "9.2-cd-isolated-fix",
+version: "9.3-realworld-v3",
 palette: EXAM_PALETTE,
 registerCustomScene: registerCustomScene,
 loadCustomScenesFromRepo: loadCustomScenesFromRepo,
