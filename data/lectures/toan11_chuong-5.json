@@ -5,11 +5,11 @@
   "summary_theory": [
     {
       "topic": "1. Giới hạn của dãy số & Cấp số nhân lùi vô hạn (Bài 15)",
-      "content": "- **Giới hạn cơ bản:** $\\lim \\frac{c}{n^k} = 0$ ($k \\in \\mathbb{N}^*$); $\\lim q^n = 0$ (nếu $|q| < 1$).\n(1) Dạng phân thức: Chia tử và mẫu cho lũy thừa bậc cao nhất của $n$.\n(2) Dạng chứa căn: Nhân liên hợp khi gặp dạng $\\infty - \\infty$.\n(3) Tổng cấp số nhân lùi vô hạn ($|q| < 1$): $S = \\frac{u_1}{1 - q}$."
+      "content": "Giới hạn cơ bản: $\\lim \\frac{c}{n^k} = 0$ ($k \\in \\mathbb{N}^*$); $\\lim q^n = 0$ (nếu $|q| < 1$).\n(1) Dạng phân thức: Chia tử và mẫu cho lũy thừa bậc cao nhất của $n$.\n(2) Dạng chứa căn: Nhân lượng liên hợp khi gặp dạng $\\infty - \\infty$.\n(3) Tổng cấp số nhân lùi vô hạn ($|q| < 1$): $S = \\frac{u_1}{1 - q}$."
     },
     {
       "topic": "2. Giới hạn hàm số & Hàm số liên tục (Bài 16, 17)",
-      "content": "- **Giới hạn tại điểm & một bên:** $\\lim_{x \\to x_0} f(x) = L \\Leftrightarrow \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$.\n(1) Liên tục tại $x_0$: Hàm số liên tục tại $x_0 \\in D \\Leftrightarrow \\lim_{x \\to x_0} f(x) = f(x_0)$.\n(2) Chứng minh có nghiệm: Nếu $f(x)$ liên tục trên $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có ít nhất một nghiệm $c \\in (a; b)$."
+      "content": "Giới hạn tại điểm & một bên: $\\lim_{x \\to x_0} f(x) = L \\Leftrightarrow \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$.\n(1) Khử dạng vô định $\\frac{0}{0}$: Phân tích nhân tử hoặc nhân lượng liên hợp.\n(2) Liên tục tại $x_0$: Hàm số liên tục tại $x_0 \\in D \\Leftrightarrow \\lim_{x \\to x_0} f(x) = f(x_0)$.\n(3) Chứng minh có nghiệm: Nếu $f(x)$ liên tục trên $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có ít nhất một nghiệm $c \\in (a; b)$."
     }
   ],
   "practical_models": [
@@ -17,14 +17,14 @@
       "model_name": "Mô hình 1: Tổng diện tích hình vuông/tam giác lồng nhau & Quả bóng nảy vô hạn",
       "formulas": [
         "Quả bóng rơi từ độ cao $h_0$ và nảy lại tỉ lệ $q < 1$: tổng quãng đường $S = h_0 + 2\\frac{h_0 q}{1-q} = h_0\\frac{1+q}{1-q}$.",
-        "Đổi số thập phân vô hạn tuần hoàn sang phân số bằng công thức $S = \\frac{u_1}{1-q}$."
+        "Đổi số thập phân vô hạn tuần hoàn sang phân số bằng công thức tổng cấp số nhân lùi vô hạn $S = \\frac{u_1}{1-q}$."
       ]
     },
     {
       "model_name": "Mô hình 2: Ngưỡng ổn định lâu dài & Hàm giá cước bậc thang",
       "formulas": [
         "Xét trạng thái bão hòa khi $t \\to +\\infty$: tính $\\lim_{t \\to +\\infty} f(t)$ (ví dụ nồng độ thuốc, nhiệt độ vật nguội dần).",
-        "Kiểm tra tính liên tục tại các điểm chuyển bậc của hàm cước điện, nước, taxi."
+        "Kiểm tra tính liên tục tại các điểm chuyển bậc của hàm cước điện; nước; taxi để đảm bảo không bị gián đoạn chi phí."
       ]
     }
   ],
@@ -38,12 +38,12 @@
         "**Giới hạn vô cực:** $\\lim n^k = +\\infty$ ($k \\in \\mathbb{N}^*$); $\\lim q^n = +\\infty$ ($q > 1$). Quy tắc: nếu $\\lim u_n = a \\ne 0$ và $\\lim v_n = \\pm\\infty$ thì $\\lim \\frac{u_n}{v_n} = 0$."
       ],
       "formulas": [
-        "Bước 1: Phân thức bậc $P(n)/Q(n)$ (chia tử và mẫu cho $n^k$ bậc cao nhất): Bậc tử $=$ bậc mẫu $\\Rightarrow$ tỉ số 2 hệ số bậc cao nhất.",
-        "Bước 2: Bậc tử $<$ bậc mẫu $\\Rightarrow \\lim = 0$; $\\quad$ Bậc tử $>$ bậc mẫu $\\Rightarrow \\lim = \\pm\\infty$.",
-        "Bước 3: Dạng chứa lũy thừa $a^n, b^n$: Chia cả tử và mẫu cho cơ số có trị tuyệt đối lớn nhất.",
-        "Bước 4: Dạng vô định $\\infty - \\infty$ chứa căn: Nhân và chia với biểu thức liên hợp $\\left(\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}}\\right)$."
+        "Bước 1: Phân thức bậc $P(n)/Q(n)$ (chia tử và mẫu cho $n^k$ bậc cao nhất): Bậc tử $=$ bậc mẫu $\\Rightarrow$ tỉ số 2 hệ số bậc cao nhất; Bậc tử $<$ bậc mẫu $\\Rightarrow \\lim = 0$; Bậc tử $>$ bậc mẫu $\\Rightarrow \\lim = \\pm\\infty$.",
+        "Bước 2: Dạng chứa lũy thừa $a^n, b^n$: Chia cả tử và mẫu cho cơ số có trị tuyệt đối lớn nhất.",
+        "Bước 3: Dạng vô định $\\infty - \\infty$ chứa căn: Nhân và chia với biểu thức liên hợp $\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}}$.",
+        "Bước 4: Tổng cấp số nhân lùi vô hạn ($|q| < 1$): $S = \\frac{u_1}{1 - q}$."
       ],
-      "svg_title": "Giới hạn hữu hạn – Vô cực của dãy số & Tổng cấp số nhân lùi vô hạn",
+      "svg_title": "Đồ thị dãy số hội tụ và mô phỏng tổng cấp số nhân lùi vô hạn",
       "svg_preset": "T11_C5_B15"
     },
     {
@@ -55,11 +55,11 @@
         "**Giới hạn tại vô cực & Chú ý dấu căn bậc chẵn:** Khi đưa $x$ ra khỏi $\\sqrt{x^2}$ luôn nhớ $\\sqrt{x^2} = |x| = x$ khi $x \\to +\\infty$, và $\\sqrt{x^2} = -x$ khi $x \\to -\\infty$."
       ],
       "formulas": [
-        "Bước 1: Dạng vô định $\\frac{0}{0}$ (đa thức / căn): Phân tích tử và mẫu để rút nhân tử chung $(x - x_0)$ (hoặc nhân lượng liên hợp nếu có căn).",
+        "Bước 1: Dạng vô định $\\frac{0}{0}$ (đa thức / căn): Phân tích tử và mẫu để rút nhân tử chung $(x - x_0)$ hoặc nhân lượng liên hợp nếu có căn.",
         "Bước 2: Dạng vô định $\\frac{\\infty}{\\infty}$ khi $x \\to \\pm\\infty$: Chia tử và mẫu cho $x^k$ bậc cao nhất (cẩn thận dấu âm khi $x \\to -\\infty$ đưa vào/ra căn bậc hai).",
         "Bước 3: Dạng $\\frac{L}{0}$ ($L \\ne 0$): Kết quả là $+\\infty$ hoặc $-\\infty$ tùy theo dấu của tử $L$ và dấu của mẫu khi $x \\to x_0^+$ hoặc $x \\to x_0^-$."
       ],
-      "svg_title": "Giới hạn tại điểm, Giới hạn một bên (x → x₀⁺, x → x₀⁻) và Khử dạng vô định",
+      "svg_title": "Giới hạn tại điểm, giới hạn một bên và tiệm cận đứng/ngang",
       "svg_preset": "T11_C5_B16"
     },
     {
@@ -68,26 +68,26 @@
       "theory": [
         "**Liên tục tại một điểm:** Hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ chứa $x_0$ gọi là liên tục tại $x_0$ nếu $\\lim_{x \\to x_0} f(x) = f(x_0)$ (tức là $\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$).",
         "**Liên tục trên khoảng / đoạn:** Hàm đa thức liên tục trên $\\mathbb{R}$; hàm phân thức hữu tỉ, hàm lượng giác, hàm căn thức liên tục trên từng khoảng của tập xác định.",
-        "**Định lí giá trị trung gian (chứng minh phương trình có nghiệm):** Nếu $f(x)$ liên tục trên đoạn $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì tồn tại ít nhất một số $c \\in (a; b)$ sao cho $f(c) = 0$."
+        "**Định lí giá trị trung gian:** Nếu $f(x)$ liên tục trên đoạn $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì tồn tại ít nhất một số $c \\in (a; b)$ sao cho $f(c) = 0$."
       ],
       "formulas": [
-        "Bước 1: Điều kiện liên tục tại điểm ghép nhánh $x_0$: $\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$.",
-        "Bước 2: Chứng minh $f(x) = 0$ có ít nhất $k$ nghiệm: Tìm $k$ khoảng rời nhau $(a_i; b_i)$ sao cho $f(a_i) \\cdot f(b_i) < 0$ trên mỗi khoảng."
+        "Bước 1: Điều kiện liên tục tại điểm ghép nhánh $x_0$: $\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$. Nếu một trong các giá trị này khác nhau hoặc không tồn tại thì hàm số gián đoạn tại $x_0$.",
+        "Bước 2: Chứng minh $f(x) = 0$ có ít nhất $k$ nghiệm: Tìm $k$ khoảng rời nhau $(a_i; b_i)$ sao cho $f(a_i) \\cdot f(b_i) < 0$ trên mỗi khoảng và $f(x)$ liên tục trên $[a_i; b_i]$."
       ],
-      "svg_title": "Đồ thị hàm số liên tục vs gián đoạn tại x₀ & Định lí giá trị trung gian",
+      "svg_title": "Đồ thị hàm số liên tục, gián đoạn và minh họa định lí giá trị trung gian",
       "svg_preset": "T11_C5_B17"
     },
     {
       "lesson_id": "T11_C5_BT",
       "lesson_title": "Bài tập cuối chương V",
       "theory": [
-        "**4 bẫy kinh điển cần tránh:**\n(1) Nhầm $\\sqrt{x^2} = x$ khi $x \\to -\\infty$ (phải bằng $-x$).\n(2) Quên xét 2 giới hạn một bên với hàm số cho bởi nhiều công thức tại điểm chuyển nhánh $x_0$.\n(3) Áp dụng $S = \\frac{u_1}{1-q}$ khi $|q| \\ge 1$.\n(4) Quên kiểm tra hàm số có xác định tại $x_0$ hay không trước khi kết luận liên tục."
+        "**4 bẫy kinh điển cần tránh:**\n(1) Nhầm $\\sqrt{x^2} = x$ khi $x \\to -\\infty$ (phải bằng $-x$).\n(2) Quên xét 2 giới hạn một bên với hàm số cho bởi nhiều công thức tại điểm chuyển nhánh.\n(3) Áp dụng $S = \\frac{u_1}{1-q}$ khi $|q| \\ge 1$.\n(4) Quên kiểm tra hàm số có xác định tại $x_0$ hay không trước khi kết luận liên tục."
       ],
       "formulas": [
-        "Bước 1: Kiểm tra nhanh bằng Casio: Nhập biểu thức rồi bấm CALC với $x = x_0 + 10^{-7}$ (giới hạn phải).",
-        "Bước 2: Bấm CALC với $x = x_0 - 10^{-7}$ (giới hạn trái), $10^7$ ($+\\infty$) hoặc $-10^7$ ($-\\infty$)."
+        "Bước 1: Kiểm tra nhanh bằng máy tính cầm tay: Nhập biểu thức rồi bấm CALC với $x = x_0 + 10^{-7}$ (giới hạn phải), $x_0 - 10^{-7}$ (giới hạn trái), $10^7$ ($+\\infty$) hoặc $-10^7$ ($-\\infty$).",
+        "Bước 2: Phương pháp tự luận chuẩn hóa: Tách rõ các bước biến đổi đại số, trục căn thức, chia hệ số bậc cao nhất trước khi kết luận."
       ],
-      "svg_title": "Bảng nhận diện nhanh 4 dạng vô định & Bẫy hay sai Chương 5",
+      "svg_title": "Bảng tổng hợp các dạng vô định và sơ đồ tư duy chương Giới hạn",
       "svg_preset": "T11_C5_BT"
     }
   ]
