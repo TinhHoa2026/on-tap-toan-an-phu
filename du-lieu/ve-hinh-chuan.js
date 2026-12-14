@@ -11,7 +11,8 @@ function fmtMT(latexText) {
 const raw = String(latexText || "");
 if (typeof global.formatLectureMathType === "function") {
 return global.formatLectureMathType(raw, false)
-.replace(/(<span class="mt-lcgreek">σ<\/span>)\s+(?=\()/g, "$1");
+.replace(/(<span class="mt-lcgreek">σ<\/span>)\s+(?=\()/g, "$1")
+.replace(/\\(max|min|lim|sup|inf|deg)(?![a-zA-Z])/g, '<span class="mt-func">$1</span> ');
 }
 return raw;
 }
@@ -1486,7 +1487,7 @@ box.clipDef
 );
 return figureWithFormulas(svg, [
 { label: "Miền nghiệm của hệ:", formula: "Là phần giao các miền nghiệm của từng BPT<br>(phần không bị gạch bỏ trên mặt phẳng $Oxy$)", tone: "blue" },
-{ label: "Định lí tối ưu tuyến tính:", formula: "$F(x; y) = mx + ny$ trên miền đa giác lồi<br>đạt $\\max$ và $\\min$ tại các ĐỈNH của đa giác", tone: "green" }
+{ label: "Định lí tối ưu tuyến tính:", formula: "Hàm $F(x; y) = mx + ny$ trên miền đa giác lồi<br>đạt GTLN ($\\max$) và GTNN ($\\min$) tại các đỉnh", tone: "green" }
 ], 740);
 },
 T10_C2_BT: function () {
@@ -4710,7 +4711,7 @@ items: [
 title: "2. Hệ BPT & Tối ưu (Bài 4)", color: "#059669", bg: "#ecfdf5", keyCol: "#b91c1c", keyBg: "#fef2f2",
 items: [
 { text: "Miền nghiệm của hệ là giao các miền nghiệm từng BPT" },
-{ key: true, text: "$F(x; y) = mx + ny$ trên đa giác lồi đạt $\\max, \\min$ tại các ĐỈNH" }
+{ key: true, text: "$F(x; y) = mx + ny$ trên đa giác lồi đạt GTLN ($\\max$) và GTNN ($\\min$) tại các đỉnh" }
 ]
 }
 ]
@@ -5144,7 +5145,7 @@ items: [
 title: "2. Quy hoạch tuyến tính (QHTT)", color: "#059669", bg: "#ecfdf5", keyCol: "#065f46", keyBg: "#ecfdf5",
 items: [
 { text: "Biểu diễn miền chấp nhận $\\Omega$ (đa giác lồi) từ hệ BPT bậc nhất hai ẩn" },
-{ key: true, text: "Hàm mục tiêu $F(x; y) = ax + by$ đạt $\\max, \\min$ tại các ĐỈNH của miền $\\Omega$" }
+{ key: true, text: "Hàm mục tiêu $F(x; y) = ax + by$ đạt GTLN ($\\max$) và GTNN ($\\min$) tại các đỉnh của miền $\\Omega$" }
 ]
 },
 {
@@ -5327,6 +5328,7 @@ const st = document.createElement("style");
 st.id = "mt-vec-abs-strict-css";
 st.textContent = `
                 /* Phân cấp kí hiệu đầu dòng bằng Flexbox (KHÔNG dùng text-indent âm nên tuyệt đối không làm lệch công thức inline-block) */
+                .mt-step-row{display:flex;align-items:baseline;gap:6px;margin:4px 0 4px 12px;line-height:1.68;font-style:normal;}.mt-step-row>.mt-step-lbl{flex:0 0 auto;font-weight:700;color:#1e3a8a;white-space:nowrap;font-style:normal;}.mt-step-row>.mt-step-body{flex:1 1 auto;min-width:0;font-style:normal;font-weight:400;}
                 .mt-sub-item {
                     display: flex;
                     align-items: baseline;
