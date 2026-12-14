@@ -6290,6 +6290,62 @@ body += arrowLine(roofOutX, 134, wallX, 134, "#1e293b", 1.2);
 body += `<rect x="174" y="124" width="36" height="18" rx="3" fill="#e2e8f0"/><text x="192" y="137" font-size="12" font-weight="700" text-anchor="middle">${wLbl}</text>`;
 return svgWrap(420, 236, body);
 }
+if (sc === "single_balloon_xyz") {
+const raw = String(p.contextText || (global._otapActiveQuestionCtx && global._otapActiveQuestionCtx.q) || "");
+const clean = raw.replace(/<[^>]+>/g, " ").replace(/\$/g, "");
+const found = [];
+const rePt = /\b([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)/g;
+let m;
+while ((m = rePt.exec(clean)) !== null && found.length < 2) {
+found.push({
+name: m[1],
+x: parseFloat(m[2].replace(",", ".")),
+y: parseFloat(m[3].replace(",", ".")),
+z: parseFloat(m[4].replace(",", ".")),
+label: `${m[1]}(${m[2]}; ${m[3]}; ${m[4]})`
+});
+}
+const pA = found[0] || { name: "A", x: 1, y: 2, z: 1, label: "A(1; 2; 1)" };
+const pB = found[1] || { name: "B", x: 4, y: 6, z: 13, label: "B(4; 6; 13)" };
+const maxC = Math.max(4, Math.abs(pA.x), Math.abs(pA.y), Math.abs(pA.z), Math.abs(pB.x), Math.abs(pB.y), Math.abs(pB.z)) * 1.25;
+const rawP = (x, y, z) => ({ u: -0.44 * x + y, v: 0.38 * x - z });
+const samples = [
+rawP(0, 0, 0), rawP(maxC, 0, 0), rawP(0, maxC, 0), rawP(0, 0, maxC),
+rawP(pA.x, pA.y, pA.z), rawP(pB.x, pB.y, pB.z),
+rawP(pA.x, pA.y, 0), rawP(pB.x, pB.y, 0)
+];
+const minU = Math.min(...samples.map(s => s.u)), maxU = Math.max(...samples.map(s => s.u));
+const minV = Math.min(...samples.map(s => s.v)), maxV = Math.max(...samples.map(s => s.v));
+const W = 420, H = 248, pad = 42;
+const scale = Math.min((W - 2 * pad) / Math.max(1e-3, maxU - minU), (H - 2 * pad) / Math.max(1e-3, maxV - minV));
+const ox = pad + (W - 2 * pad - (maxU - minU) * scale) / 2 - minU * scale;
+const oy = pad + (H - 2 * pad - (maxV - minV) * scale) / 2 - minV * scale;
+const pr = (x, y, z) => {
+const q = rawP(x, y, z);
+return [r2(ox + q.u * scale), r2(oy + q.v * scale)];
+};
+const O = pr(0, 0, 0), X = pr(maxC, 0, 0), Y = pr(0, maxC, 0), Z = pr(0, 0, maxC);
+const A = pr(pA.x, pA.y, pA.z), A0 = pr(pA.x, pA.y, 0);
+const B = pr(pB.x, pB.y, pB.z), B0 = pr(pB.x, pB.y, 0);
+const tM = clean.match(/(\d+(?:[.,]\d+)?)\s*(giây|phút|giờ)/i);
+let body = "";
+body += arrowLine(O[0], O[1], X[0], X[1], "#334155", 1.5);
+body += arrowLine(O[0], O[1], Y[0], Y[1], "#334155", 1.5);
+body += arrowLine(O[0], O[1], Z[0], Z[1], "#334155", 1.5);
+body += txt(O[0] + 6, O[1] + 15, "O", { size: 12.5, italic: true });
+body += txt(X[0] - 10, X[1] + 12, "x", { size: 13, italic: true });
+body += txt(Y[0] + 6, Y[1] + 4, "y", { size: 13, italic: true });
+body += txt(Z[0] + 7, Z[1] + 4, "z", { size: 13, italic: true });
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${A0[0]}" y2="${A0[1]}" stroke="#94a3b8" stroke-dasharray="4,3"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${B0[0]}" y2="${B0[1]}" stroke="#94a3b8" stroke-dasharray="4,3"/>`;
+body += arrowLine(A[0], A[1], B[0], B[1], "#c2410c", 2.5);
+body += dot(A[0], A[1], "#1d4ed8", 4.0) + dot(B[0], B[1], "#dc2626", 4.0);
+body += `<g transform="translate(${r2(B[0] + 22)},${r2(B[1] - 18)})"><path d="M -4,8 C -15,-2 -15,-21 0,-21 C 15,-21 15,-2 4,8 Z" fill="#f59e0b" stroke="#9a3412" stroke-width="1.2"/><path d="M 0,-21 C -5,-9 -4,0 -2,8 M 0,-21 C 5,-9 4,0 2,8" fill="none" stroke="#dc2626" stroke-width="1.1"/><rect x="-4" y="11" width="8" height="5" fill="#78350f"/></g>`;
+body += txt(A[0] - 6, A[1] - 9, pA.label, { size: 12, bold: true, fill: "#1e3a8a", anchor: "end" });
+body += txt(B[0] - 8, B[1] - 8, pB.label, { size: 12, bold: true, fill: "#991b1b", anchor: "end" });
+if (tM) body += txt((A[0] + B[0]) / 2 - 12, (A[1] + B[1]) / 2 - 6, `t = ${tM[1]} ${tM[2]}`, { size: 11.5, fill: "#c2410c", anchor: "end" });
+return svgWrap(W, H, body);
+}
 if (sc === "two_objects_xyz") {
 const aLbl = escAmp(p.aLabel || "A(1; 2; 1)");
 const bLbl = escAmp(p.bLabel || "B(21; 17; 11)");
@@ -6748,6 +6804,7 @@ return 0;
 }
 
 function autoRenderRealWorldFromText(rawText, isSolutionMode) {
+if (isSolutionMode) return "";
 if (!rawText || typeof rawText !== "string") return "";
 const clean = rawText.replace(/<[^>]+>/g, " ").replace(/\$/g, " ");
 const sol = Boolean(isSolutionMode);
@@ -6834,7 +6891,7 @@ return {
 chapterModels,
 polygons2D: ["triangle", "right_triangle", "trapezoid", "parallelogram", "rectangle", "regular_hexagon", "circle_chord"],
 solids3D: ["cone", "cylinder", "sphere", "pyramid_SA_perp"],
-realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "chandelier_force", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel", "open_tank", "cardboard_box", "drone_xyz", "drone_sphere", "tarp_triangle", "vehicle_motion", "travel_revenue", "textile_factory", ...Object.keys(CUSTOM_SCENE_REGISTRY)]
+realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "single_balloon_xyz", "two_objects_xyz", "chandelier_force", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel", "open_tank", "cardboard_box", "drone_xyz", "drone_sphere", "tarp_triangle", "vehicle_motion", "travel_revenue", "textile_factory", ...Object.keys(CUSTOM_SCENE_REGISTRY)]
 };
 }
 
@@ -6883,31 +6940,3 @@ renderWebModelForExam: renderWebModelForExam,
 listWebModelsCatalog: listWebModelsCatalog
 };
 })(window);
-
-// [V14_COUNCIL_GUARD] Khóa hình vẽ lời giải khớp đúng chủ thể câu hỏi gốc
-(function (g) {
-  if (!g || !g.MATH_SVG_ENGINE || g.MATH_SVG_ENGINE._v14Guarded) return;
-  var eng = g.MATH_SVG_ENGINE;
-  var origAuto = eng.autoRenderRealWorldFromText;
-  if (typeof origAuto === "function") {
-    eng.autoRenderRealWorldFromText = function (text, isSolutionMode, qContextText) {
-      var ref = String(qContextText || text || "");
-      var isSolid = /hình\s*trụ|khối\s*trụ|hộp\s*hình\s*trụ|hình\s*nón|khối\s*nón|mặt\s*cầu|khối\s*cầu|hình\s*hộp|lăng\s*trụ|hình\s*chóp|tứ\s*diện/i.test(ref);
-      var isAnalytic = /tiệm\s*cận|đơn\s*điệu|cực\s*trị|đạo\s*hàm|hàm\s*số|nguyên\s*hàm|tích\s*phân|Oxyz|vectơ/i.test(ref);
-      if (isSolid || isAnalytic) {
-        if (/hình\s*trụ|khối\s*trụ|hộp\s*hình\s*trụ/i.test(ref) && typeof eng.renderDualModeSolid3D === "function") {
-          return eng.renderDualModeSolid3D({ shape: "cylinder" }, Boolean(isSolutionMode));
-        }
-        if (/hình\s*nón|khối\s*nón/i.test(ref) && typeof eng.renderDualModeSolid3D === "function") {
-          return eng.renderDualModeSolid3D({ shape: "cone" }, Boolean(isSolutionMode));
-        }
-        if (/mặt\s*cầu|khối\s*cầu/i.test(ref) && typeof eng.renderDualModeSolid3D === "function") {
-          return eng.renderDualModeSolid3D({ shape: "sphere" }, Boolean(isSolutionMode));
-        }
-        return "";
-      }
-      return origAuto.call(eng, text, isSolutionMode);
-    };
-  }
-  eng._v14Guarded = true;
-})(typeof window !== "undefined" ? window : globalThis);
