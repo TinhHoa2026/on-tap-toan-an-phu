@@ -6883,3 +6883,31 @@ renderWebModelForExam: renderWebModelForExam,
 listWebModelsCatalog: listWebModelsCatalog
 };
 })(window);
+
+// [V14_COUNCIL_GUARD] Khóa hình vẽ lời giải khớp đúng chủ thể câu hỏi gốc
+(function (g) {
+  if (!g || !g.MATH_SVG_ENGINE || g.MATH_SVG_ENGINE._v14Guarded) return;
+  var eng = g.MATH_SVG_ENGINE;
+  var origAuto = eng.autoRenderRealWorldFromText;
+  if (typeof origAuto === "function") {
+    eng.autoRenderRealWorldFromText = function (text, isSolutionMode, qContextText) {
+      var ref = String(qContextText || text || "");
+      var isSolid = /hình\s*trụ|khối\s*trụ|hộp\s*hình\s*trụ|hình\s*nón|khối\s*nón|mặt\s*cầu|khối\s*cầu|hình\s*hộp|lăng\s*trụ|hình\s*chóp|tứ\s*diện/i.test(ref);
+      var isAnalytic = /tiệm\s*cận|đơn\s*điệu|cực\s*trị|đạo\s*hàm|hàm\s*số|nguyên\s*hàm|tích\s*phân|Oxyz|vectơ/i.test(ref);
+      if (isSolid || isAnalytic) {
+        if (/hình\s*trụ|khối\s*trụ|hộp\s*hình\s*trụ/i.test(ref) && typeof eng.renderDualModeSolid3D === "function") {
+          return eng.renderDualModeSolid3D({ shape: "cylinder" }, Boolean(isSolutionMode));
+        }
+        if (/hình\s*nón|khối\s*nón/i.test(ref) && typeof eng.renderDualModeSolid3D === "function") {
+          return eng.renderDualModeSolid3D({ shape: "cone" }, Boolean(isSolutionMode));
+        }
+        if (/mặt\s*cầu|khối\s*cầu/i.test(ref) && typeof eng.renderDualModeSolid3D === "function") {
+          return eng.renderDualModeSolid3D({ shape: "sphere" }, Boolean(isSolutionMode));
+        }
+        return "";
+      }
+      return origAuto.call(eng, text, isSolutionMode);
+    };
+  }
+  eng._v14Guarded = true;
+})(typeof window !== "undefined" ? window : globalThis);
