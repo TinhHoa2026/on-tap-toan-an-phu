@@ -1072,7 +1072,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261214v17"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261214v18"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
 (function(){
@@ -4172,7 +4172,12 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
      + Tấm bìa cắt 4 góc gấp hộp (chỉ dùng tối đa 1 lần trong 4 đề): [DIAGRAM:{"diagramType":"realworld","scene":"cardboard_box"}]
      + Xe chuyển động tăng tốc / doanh thu tour / hộ sản xuất: scene="vehicle_motion" | "travel_revenue" | "textile_factory".
 
-4. TRUNG THỰC CHUYÊN MÔN: Không tự đánh dấu đạt khi chưa kiểm chứng lại toàn bộ phép tính, điều kiện xác định và đối chiếu đáp án với lời giải.`;
+4. QUY TẮC BÀI TOÁN THỰC TẾ HAY – NGẮN GỌN – KHÓA KHỚP HÌNH VẼ (V3 – HỘI ĐỒNG 25 CHUYÊN GIA):
+   - HỌC HỎI TINH HOA & SÁNG TẠO MỚI 100%: Tham khảo chiều sâu tư duy mô hình hóa từ quy tắc web, đề TN THPT 2018–2026 và các hệ sinh thái đề hay (mathvn, diendantoanhoc, olm, mathx, hocmai, toanmath, thpt.math, dethitoanmath) nhưng sáng tạo mới 100% bối cảnh, số liệu, hình vẽ; TUYỆT ĐỐI KHÔNG chép nguyên văn hay trích tên miền vào đề.
+   - NGẮN GỌN CHUẨN MỰC: Phần dẫn bài toán thực tế gọn trong 55–85 từ (tối đa 110 từ nếu có bảng/Oxyz), 1 cách hiểu duy nhất, mỗi dữ kiện chỉ nêu 1 lần.
+   - KHÓA CHỐNG TRÙNG CÙNG KHỐI: Mọi câu thực tế BẮT BUỘC gắn thêm trường "realworld_archetype" (mã nhánh dạng theo 24 chương KNTT) và "realworld_scene"; CẤM trùng nhánh đã dùng trong kho đề CÙNG KHỐI khi chương còn nhánh mới; giới hạn motif cardboard_box và fence_wall tối đa 1 lần/khối.
+   - 6 LUẬT CỨNG KHÓA KHỚP GIẢ THUYẾT ↔ HÌNH VẼ: (1) Đúng chủ thể & số lượng vật (đề 3 dây -> cables:3; khinh khí cầu -> single_balloon_xyz); (2) Truyền đúng số liệu, góc, tọa độ qua JSON tham số; (3) Hình ở "q" là BẢN THÔ đúng giả thuyết (không đường phụ, tâm O, ẩn x/h chưa đặt); (4) Hình ở "solution" là BẢN TÔ MÀU đầy đủ; (5) Chuẩn nét liền/đứt, font Times New Roman; (6) Kiến trúc 3 tầng: Tầng 1 Web SVG/Canvas -> Tầng 2 SVG vector sạch -> Tầng 3 Nano Banana 3 (CHỈ dùng dự phòng bối cảnh đời sống, CẤM dùng cho đồ thị/BBT/bảng tần số/Oxy/Oxyz/3D).
+   - TRUNG THỰC CHUYÊN MÔN: Tự giải độc lập kiểm tra ĐKXĐ, miền thực tế, đơn vị, quy tắc làm tròn và khớp đáp án 100% trước khi xuất JSON.`;
 const AI_LECTURE_STRICT_RULES = `QUY TẮC BẮT BUỘC KHI BIÊN SOẠN BÀI GIẢNG (TOÁN 10–11–12 GDPT 2018 – KNTT):
 1. ĐỦ KIẾN THỨC – ĐỦ DẠNG – ĐỦ HÌNH: Không tự ý cắt gọt bất kỳ dạng bài/dạng hàm/định lí trọng tâm nào của SGK; viết tinh gọn, tách từng bước (1), (2), (3) và Bước 1, Bước 2, Bước 3 trên các dòng riêng biệt.
 2. CHUẨN KÝ HIỆU SGK & MATHTYPE: Tích phân viết $\\int f(x)\,\\mathrm{d}x$ (không có dấu phẩy trước dx), khoảng/tọa độ dùng dấu chấm phẩy (;), không dùng hàm trùng phương ở Toán 12.
@@ -4208,6 +4213,70 @@ const CURRICULUM_SUBTOPIC_TAXONOMY = {
     "T12_C6": ["B18_XAC_SUAT_CO_DIEU_KIEN", "B19_XAC_SUAT_TOAN_PHAN", "B19_CONG_THUC_BAYES_THUC_TE"]
 };
 
+const REALWORLD_ARCHETYPE_CATALOG = {
+    "T10_C1": ["T10_C1_VENN_2_3", "T10_C1_LOGIC"],
+    "T10_C2": ["T10_C2_LP_PROFIT", "T10_C2_LP_INT"],
+    "T10_C3": ["T10_C3_SURVEY", "T10_C3_LIGHTHOUSE", "T10_C3_BEARING"],
+    "T10_C4": ["T10_C4_FORCE", "T10_C4_VELOCITY", "T10_C4_WORK"],
+    "T10_C5": ["T10_C5_ERROR", "T10_C5_OUTLIER"],
+    "T10_C6": ["T10_C6_PARABOLA", "T10_C6_TIER_PRICE", "T10_C6_QUAD_OPT"],
+    "T10_C7": ["T10_C7_COVERAGE", "T10_C7_CONIC_REFLECT", "T10_C7_SHORTEST"],
+    "T10_C8": ["T10_C8_SEATING", "T10_C8_CODE", "T10_C8_GEOM_COUNT"],
+    "T10_C9": ["T10_C9_ATLEAST1", "T10_C9_DIV_GEOM"],
+    "T11_C1": ["T11_C1_FERRIS", "T11_C1_TIDE", "T11_C1_THRESHOLD"],
+    "T11_C2": ["T11_C2_AP", "T11_C2_GP_FIN", "T11_C2_DILUTION"],
+    "T11_C3": ["T11_C3_MEAN_MED", "T11_C3_MODE_ADJ"],
+    "T11_C4": ["T11_C4_SECTION", "T11_C4_SHADOW", "T11_C4_WATER"],
+    "T11_C5": ["T11_C5_LIMIT_INF", "T11_C5_INF_GP", "T11_C5_STEP_FEE"],
+    "T11_C6": ["T11_C6_INTEREST", "T11_C6_DECAY_COOL", "T11_C6_LOG_SCALE"],
+    "T11_C7": ["T11_C7_DIHEDRAL", "T11_C7_FRUSTUM", "T11_C7_DIST_VOL"],
+    "T11_C8": ["T11_C8_CIRCUIT", "T11_C8_INDEP", "T11_C8_ADD"],
+    "T11_C9": ["T11_C9_KINEMATICS", "T11_C9_MARGINAL", "T11_C9_SLOPE"],
+    "T12_C1": ["T12_C1_OPT_PATH", "T12_C1_OPT_ECON", "T12_C1_OPT_GEOM", "T12_C1_RATE", "T12_C1_ASYM"],
+    "T12_C2": ["T12_C2_FORCE3D", "T12_C2_DRONE", "T12_C2_TWO_OBJ", "T12_C2_TARP"],
+    "T12_C3": ["T12_C3_STABILITY", "T12_C3_OUTLIER_GRP"],
+    "T12_C4": ["T12_C4_MOTION", "T12_C4_FLOW", "T12_C4_AREA_ARCH", "T12_C4_VOL_SX"],
+    "T12_C5": ["T12_C5_SPHERE_COV", "T12_C5_FLIGHT_LINE", "T12_C5_PLANE_REFLECT"],
+    "T12_C6": ["T12_C6_MEDICAL", "T12_C6_FACTORY", "T12_C6_SPAM_FILTER", "T12_C6_NO_REPLACE"],
+    "T10_CD": ["CD10_GAUSS_CONIC"],
+    "T11_CD": ["CD11_GRAPH_PROJ"],
+    "T12_CD": ["CD12_BINOM_LP_FIN"]
+};
+function otapInferRealworldArchetype(qObj, rawText, sceneName) {
+    if (qObj && qObj.realworld_archetype && String(qObj.realworld_archetype).trim()) {
+        return String(qObj.realworld_archetype).trim().toUpperCase();
+    }
+    const ch = String((qObj && (qObj.chapterId || (qObj.lessonId && String(qObj.lessonId).split("_").slice(0, 2).join("_")))) || "").toUpperCase();
+    const sc = String(sceneName || (qObj && qObj.realworld_scene) || "").toLowerCase();
+    const t = String(rawText || "").toLowerCase();
+    const isRw = Boolean(sc) || /(thực tế|chi phí|doanh thu|lợi nhuận|hải đăng|cọc tiêu|bờ sông|flycam|drone|khinh khí cầu|trực thăng|đèn chùm|tấm bạt|radar|cứu hỏa|mái nhà|bể chứa|bể nước|tấm bìa|hàng rào|vòng quay|thủy triều|lãi kép|bán rã|xét nghiệm|phân xưởng|mạch điện|bóng đổ|cổng chào|cầu vòm)/i.test(t);
+    if (!isRw) return "";
+    if (sc === "chandelier_force" || /đèn chùm|lực căng|hợp lực/i.test(t)) return ch === "T10_C4" ? "T10_C4_FORCE" : "T12_C2_FORCE3D";
+    if (sc === "drone_sphere" || (/mặt cầu|phủ sóng/i.test(t) && /oxyz/i.test(t))) return "T12_C5_SPHERE_COV";
+    if (sc === "two_objects_xyz" || (/trực thăng/i.test(t) && /khinh khí cầu/i.test(t))) return "T12_C2_TWO_OBJ";
+    if (sc === "drone_xyz" || sc === "single_balloon_xyz" || /flycam|drone|khinh khí cầu/i.test(t)) return ch === "T12_C5" ? "T12_C5_FLIGHT_LINE" : "T12_C2_DRONE";
+    if (sc === "tarp_triangle" || /tấm bạt/i.test(t)) return "T12_C2_TARP";
+    if (sc === "river_survey_ab" || /cọc tiêu|bờ sông/i.test(t)) return "T10_C3_SURVEY";
+    if (sc === "lighthouse_ships" || /hải đăng/i.test(t)) return "T10_C3_LIGHTHOUSE";
+    if (sc === "ferris_wheel" || /vòng quay|đu quay/i.test(t)) return "T11_C1_FERRIS";
+    if (sc === "tidal_wave" || /thủy triều/i.test(t)) return "T11_C1_TIDE";
+    if (sc === "solar_panel" || /mái nghiêng|tấm pin/i.test(t)) return ch === "T12_C5" ? "T12_C5_PLANE_REFLECT" : "T11_C7_DIHEDRAL";
+    if (sc === "sun_shadow" || /bóng nắng|bóng đổ/i.test(t)) return "T11_C4_SHADOW";
+    if (sc === "parabolic_bridge" || /cầu vòm|cổng chào/i.test(t)) return ch === "T12_C4" ? "T12_C4_AREA_ARCH" : "T10_C6_PARABOLA";
+    if (sc === "river_cable" || sc === "fire_truck_ladder" || sc === "park_lake_square") return "T12_C1_OPT_PATH";
+    if (sc === "radar_airplane") return ch === "T11_C9" ? "T11_C9_KINEMATICS" : "T12_C1_RATE";
+    if (sc === "travel_revenue" || sc === "textile_factory" || /doanh thu|lợi nhuận|chi phí/i.test(t)) return ch === "T10_C2" ? "T10_C2_LP_PROFIT" : (ch === "T10_C6" ? "T10_C6_QUAD_OPT" : "T12_C1_OPT_ECON");
+    if (sc === "open_tank" || sc === "cardboard_box" || sc === "fence_wall") return "T12_C1_OPT_GEOM";
+    if (/xét nghiệm|dương tính/i.test(t)) return "T12_C6_MEDICAL";
+    if (/phân xưởng|máy 1|phế phẩm/i.test(t)) return "T12_C6_FACTORY";
+    if (/thư rác|lọc lỗi/i.test(t)) return "T12_C6_SPAM_FILTER";
+    if (/mạch điện|nối tiếp|song song/i.test(t)) return "T11_C8_CIRCUIT";
+    if (/lãi kép|gửi tiết kiệm/i.test(t)) return "T11_C6_INTEREST";
+    if (/bán rã|phóng xạ|làm nguội/i.test(t)) return "T11_C6_DECAY_COOL";
+    if (/ngoại lệ/i.test(t)) return ch === "T10_C5" ? "T10_C5_OUTLIER" : "T12_C3_OUTLIER_GRP";
+    const pool = REALWORLD_ARCHETYPE_CATALOG[ch];
+    return Array.isArray(pool) && pool.length > 0 ? pool[0] : (ch ? `${ch}_RW` : "");
+}
 const OTAP_ALL_REALWORLD_SCENES = [
     "park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump",
     "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "river_cable",
@@ -4318,9 +4387,11 @@ function otapExtractQuestionSignature(qObj) {
     const rawQ = String((qObj && qObj._rawSource && qObj._rawSource.q) || (qObj && qObj.q) || "");
     let visualSig = qObj && qObj.visual_signature ? String(qObj.visual_signature).trim() : "";
     let realworldScene = qObj && qObj.realworld_scene ? String(qObj.realworld_scene).trim().toLowerCase() : "";
+    const diagramSpecs = [];
     replaceDiagramTagsBalanced(rawQ, function(_, jsonStr) {
         try {
             const sp = JSON.parse(jsonStr);
+            diagramSpecs.push(sp);
             if (!visualSig) {
                 if (sp.diagramType === "graph") visualSig = `graph|${sp.kind}|${sp.a ?? ""}|${sp.b ?? ""}|${sp.c ?? ""}|${sp.d ?? ""}|${sp.va ?? ""}|${sp.ha ?? ""}|${sp.k ?? ""}`;
                 else if (sp.diagramType === "variation") visualSig = `variation|${(sp.x || []).join(",")}|${(sp.yp || []).join(",")}`;
@@ -4337,6 +4408,7 @@ function otapExtractQuestionSignature(qObj) {
     replaceWebModelTagsBalanced(rawQ, function(_, jsonStr) {
         try {
             const sp = JSON.parse(jsonStr);
+            diagramSpecs.push(sp);
             if (!visualSig) visualSig = `webmodel|${sp.chapter || ""}|${sp.index ?? ""}|${sp.scene || sp.polygon || sp.solid || sp.preset || ""}`;
             if (sp.scene && !realworldScene) realworldScene = String(sp.scene).toLowerCase();
         } catch (_) {}
@@ -4346,6 +4418,8 @@ function otapExtractQuestionSignature(qObj) {
         subtopicTag: otapInferSubtopicTag(qObj),
         visualSig: visualSig || "",
         realworldScene: realworldScene || "",
+        realworldArchetype: otapInferRealworldArchetype(qObj, rawQ, realworldScene),
+        diagramSpecs,
         stemShingles: otapNormalizeTokensForJaccard(rawQ)
     };
 }
@@ -4354,20 +4428,26 @@ function otapBuildPublishedRegistry(grade, extraExamBatches) {
     const g = String(grade || "12");
     const subtopicSet = new Set();
     const visualSet = new Set();
+    const archetypeSet = new Set();
+    const archetypeByChapter = {};
+    const motifUsageCount = { cardboard_box: 0, fence_wall: 0 };
     const recentScenes = [];
     const stemList = [];
     const examSources = [];
+    const seenExamIds = new Set();
     const pubExams = (window.PUBLISHED_EXAMS || []).filter(e => e && String(e.grade) === g);
     const pubPools = window.PUBLISHED_EXAM_POOLS || {};
     pubExams.forEach(ex => {
         if (Array.isArray(pubPools[ex.id]) && pubPools[ex.id].length > 0) {
+            seenExamIds.add(ex.id);
             examSources.push({ title: ex.title || ex.id, questions: pubPools[ex.id] });
         }
     });
     const localEx = otapReadJson("CUSTOM_MATRIX_EXAMS", []).filter(e => e && String(e.grade) === g);
     const localPools = otapReadJson("AI_CLONED_EXAM_POOLS", {});
     localEx.forEach(ex => {
-        if (Array.isArray(localPools[ex.id]) && localPools[ex.id].length > 0 && !pubPools[ex.id]) {
+        if (!seenExamIds.has(ex.id) && Array.isArray(localPools[ex.id]) && localPools[ex.id].length > 0) {
+            seenExamIds.add(ex.id);
             examSources.push({ title: ex.title || ex.id, questions: localPools[ex.id] });
         }
     });
@@ -4382,9 +4462,19 @@ function otapBuildPublishedRegistry(grade, extraExamBatches) {
     examSources.forEach(src => {
         src.questions.forEach(q => {
             const sig = otapExtractQuestionSignature(q);
+            const ch = String((q && (q.chapterId || (q.lessonId && String(q.lessonId).split("_").slice(0, 2).join("_")))) || "").toUpperCase();
             if (sig.subtopicTag) subtopicSet.add(sig.subtopicTag);
             if (sig.visualSig) visualSet.add(sig.visualSig);
-            if (sig.stemShingles.size > 0) stemList.push({ title: src.title, shingles: sig.stemShingles, subtopicTag: sig.subtopicTag });
+            if (sig.realworldArchetype) {
+                archetypeSet.add(sig.realworldArchetype);
+                if (ch) {
+                    if (!archetypeByChapter[ch]) archetypeByChapter[ch] = new Set();
+                    archetypeByChapter[ch].add(sig.realworldArchetype);
+                }
+            }
+            if (sig.realworldScene === "cardboard_box") motifUsageCount.cardboard_box++;
+            if (sig.realworldScene === "fence_wall") motifUsageCount.fence_wall++;
+            if (sig.stemShingles.size > 0) stemList.push({ title: src.title, shingles: sig.stemShingles, subtopicTag: sig.subtopicTag, realworldArchetype: sig.realworldArchetype });
         });
     });
     recent3.forEach(src => {
@@ -4395,11 +4485,19 @@ function otapBuildPublishedRegistry(grade, extraExamBatches) {
             }
         });
     });
-    const availableFreshScenes = OTAP_ALL_REALWORLD_SCENES.filter(sc => !recentScenes.includes(sc));
+    const availableFreshScenes = OTAP_ALL_REALWORLD_SCENES.filter(sc => {
+        if (recentScenes.includes(sc)) return false;
+        if (sc === "cardboard_box" && motifUsageCount.cardboard_box >= 1) return false;
+        if (sc === "fence_wall" && motifUsageCount.fence_wall >= 1) return false;
+        return true;
+    });
     return {
         examCount: examSources.length,
         subtopicSet,
         visualSet,
+        archetypeSet,
+        archetypeByChapter,
+        motifUsageCount,
         recentScenes,
         availableFreshScenes: availableFreshScenes.length > 0 ? availableFreshScenes : OTAP_ALL_REALWORLD_SCENES,
         stemList
@@ -4500,11 +4598,25 @@ function otapBuildSlotContractDirectives(aiObj, registry, examIdx) {
         const chosenTag = tagPool[(idx + examShift * 2) % tagPool.length];
         usedSubtopics.add(chosenTag);
         let assignedScene = "";
+        let assignedArchetype = "";
         if (sl.type === "short" || sl.level === "VD") {
-            const chScenes = CHAPTER_REALWORLD_SCENE_POOL[ch] || OTAP_ALL_REALWORLD_SCENES;
+            const chArchetypes = REALWORLD_ARCHETYPE_CATALOG[ch] || [];
+            const usedArch = (registry && registry.archetypeByChapter && registry.archetypeByChapter[ch]) || new Set();
+            const freshArch = chArchetypes.filter(a => !usedArch.has(a) && !usedSubtopics.has(a));
+            const archPool = freshArch.length > 0 ? freshArch : chArchetypes;
+            if (archPool.length > 0) {
+                assignedArchetype = archPool[(idx + examShift) % archPool.length];
+                usedSubtopics.add(assignedArchetype);
+            }
+            const motifCaps = (registry && registry.motifUsageCount) || {};
+            const chScenes = (CHAPTER_REALWORLD_SCENE_POOL[ch] || OTAP_ALL_REALWORLD_SCENES).filter(sc =>
+                !(sc === "cardboard_box" && motifCaps.cardboard_box >= 1) &&
+                !(sc === "fence_wall" && motifCaps.fence_wall >= 1)
+            );
             const freshSc = chScenes.filter(sc => !usedScenes.has(sc));
-            const scPool = freshSc.length > 0 ? freshSc : OTAP_ALL_REALWORLD_SCENES.filter(sc => !usedScenes.has(sc));
-            assignedScene = (scPool.length > 0 ? scPool : chScenes)[(idx + examShift) % (scPool.length > 0 ? scPool.length : chScenes.length)];
+            const scPool = freshSc.length > 0 ? freshSc : OTAP_ALL_REALWORLD_SCENES.filter(sc => !usedScenes.has(sc) && sc !== "cardboard_box" && sc !== "fence_wall");
+            const fallbackPool = chScenes.length > 0 ? chScenes : OTAP_ALL_REALWORLD_SCENES;
+            assignedScene = (scPool.length > 0 ? scPool : fallbackPool)[(idx + examShift) % (scPool.length > 0 ? scPool.length : fallbackPool.length)];
             if (assignedScene) usedScenes.add(assignedScene);
         }
         return {
@@ -4515,6 +4627,7 @@ function otapBuildSlotContractDirectives(aiObj, registry, examIdx) {
             type: sl.type,
             level: sl.type === "tf" ? "" : (sl.level || "NB"),
             subtopic_tag: chosenTag,
+            realworld_archetype: assignedArchetype,
             realworld_scene: assignedScene
         };
     });
@@ -4646,19 +4759,77 @@ if (/tiếp tuyến.*hệ số góc|phương trình tiếp tuyến tại điểm
         }
         intraStems.push(sig.stemShingles);
 
-        // Tiêu chí 5 & 6: Kiểm định xuyên đề với kho đề đã xuất bản
+        // Chốt 2b: Kiểm soát độ dài gọn cho câu thực tế (tránh lan man)
+        const stemWords = plainQ.split(/\s+/).filter(Boolean).length;
+        if (sig.realworldArchetype && stemWords > 145) {
+            addReject(idx, `Câu thực tế quá dài (${stemWords} từ > 145 từ), cần viết gọn sắc nét theo chuẩn 55–85 từ`);
+        }
+        // Chốt 5: Khóa khớp Giả thuyết <-> Tham số hình vẽ (chống vẽ sai hình tuyệt đối)
+        (sig.diagramSpecs || []).forEach(sp => {
+            if (!sp || typeof sp !== "object") return;
+            const scLow = String(sp.scene || "").toLowerCase();
+            if (scLow === "chandelier_force") {
+                const cNum = Number(sp.cables || sp.cableCount || 4);
+                if (/(?:3|ba)\s*(?:dây|sợi|xích)/i.test(plainQ) && cNum !== 3) {
+                    addReject(idx, `Sai khớp hình: đề cho 3 dây treo nhưng hình chandelier_force vẽ ${cNum} dây`);
+                } else if (/(?:4|bốn)\s*(?:dây|sợi|xích)/i.test(plainQ) && cNum !== 4) {
+                    addReject(idx, `Sai khớp hình: đề cho 4 dây treo nhưng hình chandelier_force vẽ ${cNum} dây`);
+                }
+            }
+            if (scLow === "drone_xyz" && /khinh khí cầu/i.test(plainQ) && !/flycam|drone|máy bay không người lái/i.test(plainQ)) {
+                addReject(idx, "Sai chủ thể hình: đề nói khinh khí cầu nhưng gọi scene drone_xyz (phải dùng single_balloon_xyz hoặc two_objects_xyz)");
+            }
+            if (scLow === "cardboard_box" && /rào|lưới thép|bức tường/i.test(plainQ) && !/tấm bìa|cắt.*4 góc|gấp.*hộp/i.test(plainQ)) {
+                addReject(idx, "Sai chủ thể hình: đề bài rào vườn nhưng gọi cardboard_box");
+            }
+            if (scLow === "fence_wall" && /tấm bìa|cắt.*4 góc|gấp.*hộp/i.test(plainQ) && !/rào|lưới thép|bức tường/i.test(plainQ)) {
+                addReject(idx, "Sai chủ thể hình: đề bài cắt bìa gấp hộp nhưng gọi fence_wall");
+            }
+            if (sp.diagramType === "freq_table") {
+                const gLen = Array.isArray(sp.groups) ? sp.groups.length : 0;
+                const fArr = Array.isArray(sp.freqs) ? sp.freqs : [];
+                if (gLen < 2 || gLen !== fArr.length) {
+                    addReject(idx, `Sai bảng tần số: số nhóm (${gLen}) không khớp số tần số (${fArr.length})`);
+                } else {
+                    const sumF = fArr.reduce((acc, v) => acc + (parseInt(v, 10) || 0), 0);
+                    const mN = plainQ.match(/(?:cỡ mẫu\s*n\s*=|gồm|của)\s*(\d{2,4})\s*(?:học sinh|người|công nhân|sản phẩm|em|thí sinh|mẫu|ngày)?/i);
+                    if (mN) {
+                        const expectedN = parseInt(mN[1], 10);
+                        if (expectedN >= 10 && sumF > 0 && Math.abs(sumF - expectedN) > 0) {
+                            addReject(idx, `Sai khớp số liệu bảng tần số: tổng tần số = ${sumF} khác cỡ mẫu đề cho (${expectedN})`);
+                        }
+                    }
+                }
+            }
+        });
+
+        // Tiêu chí 5 & 6 (Chốt 4 V3): Kiểm định xuyên đề CÙNG KHỐI với kho đề web
         if (enforceCrossExam) {
             if (sig.visualSig && registry.visualSet.has(sig.visualSig)) {
                 visualCollisions++;
-                addReject(idx, `Trùng hình ảnh (${sig.visualSig}) với đề đã xuất bản trước`);
+                addReject(idx, `Trùng hình ảnh (${sig.visualSig}) với đề đã xuất bản cùng khối`);
             }
             if (sig.realworldScene && registry.recentScenes.includes(sig.realworldScene)) {
                 sceneCollisions++;
                 addReject(idx, `Trùng bối cảnh thực tế (${sig.realworldScene}) với 3 đề gần nhất`);
             }
+            if ((sig.realworldScene === "cardboard_box" && (registry.motifUsageCount?.cardboard_box || 0) >= 1) ||
+                (sig.realworldScene === "fence_wall" && (registry.motifUsageCount?.fence_wall || 0) >= 1)) {
+                sceneCollisions++;
+                addReject(idx, `Vượt hạn mức motif mòn (${sig.realworldScene} tối đa 1 lần/khối), hãy đổi sang mô hình thực tế khác`);
+            }
+            if (sig.realworldArchetype && qCh) {
+                const chCatalog = REALWORLD_ARCHETYPE_CATALOG[qCh] || [];
+                const usedArchInCh = (registry.archetypeByChapter && registry.archetypeByChapter[qCh]) || new Set();
+                const hasUnusedBranch = chCatalog.some(a => !usedArchInCh.has(a));
+                if (hasUnusedBranch && usedArchInCh.has(sig.realworldArchetype)) {
+                    addReject(idx, `Trùng nhánh bài toán thực tế (${sig.realworldArchetype}) với đề cùng khối trong khi ${qCh} vẫn còn nhánh mới chưa dùng`);
+                }
+            }
+            const jaccardLimit = sig.realworldArchetype ? 0.35 : 0.45;
             for (let k = 0; k < registry.stemList.length; k++) {
-                if (otapJaccardSim(sig.stemShingles, registry.stemList[k].shingles) >= 0.45) {
-                    addReject(idx, `Trùng nội dung câu hỏi với đề trước (${registry.stemList[k].title})`);
+                if (otapJaccardSim(sig.stemShingles, registry.stemList[k].shingles) >= jaccardLimit) {
+                    addReject(idx, `Trùng nội dung câu hỏi với đề cùng khối (${registry.stemList[k].title})`);
                     break;
                 }
             }
@@ -4788,6 +4959,7 @@ ${JSON.stringify(targetSpecs)}`;
                 level: sp.type === "tf" ? "" : (cand.level || sp.level || "NB"),
                 points: sp.points,
                 subtopic_tag: cand.subtopic_tag || "",
+                realworld_archetype: cand.realworld_archetype || "",
                 realworld_scene: cand.realworld_scene || "",
                 q: cand.q || "",
                 options: Array.isArray(cand.options) ? [...cand.options] : undefined,
@@ -4828,11 +5000,18 @@ function otapBuildCouncilPromptDirective(aiObj, registry, options) {
     const fallbackFresh = (registry?.availableFreshScenes || OTAP_ALL_REALWORLD_SCENES).filter(sc => !priorityFresh.includes(sc));
     const freshScenes = [...priorityFresh, ...fallbackFresh].slice(0, 12).join(", ");
     const recentSubtopics = registry && registry.subtopicSet.size > 0 ? [...registry.subtopicSet].slice(-16).join(", ") : "Chưa có";
+    const usedArchList = registry && registry.archetypeSet && registry.archetypeSet.size > 0 ? [...registry.archetypeSet].join(", ") : "Chưa có";
+    const freshArchLines = usedCh.map(ch => {
+        const allA = REALWORLD_ARCHETYPE_CATALOG[ch] || [];
+        const usedA = (registry && registry.archetypeByChapter && registry.archetypeByChapter[ch]) || new Set();
+        const availA = allA.filter(a => !usedA.has(a));
+        return allA.length ? `- ${ch}: ưu tiên nhánh MỚI [${(availA.length ? availA : allA).join(", ")}]` : "";
+    }).filter(Boolean).join("\n");
     const webCatalog = (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.listWebModelsCatalog === "function")
         ? window.MATH_SVG_ENGINE.listWebModelsCatalog()
         : { polygons2D: ["triangle", "trapezoid", "parallelogram", "regular_hexagon", "circle_chord"], solids3D: ["cone", "cylinder", "sphere"], realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "two_objects_xyz", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "solar_panel", "fence_wall"] };
     const overlapRule = (registry && registry.examCount > 0)
-        ? `- LUẬT CHỐNG LẶP XUYÊN ĐỀ (${registry.examCount} đề đã có trước): Tỷ lệ trùng mã dạng toán (subtopic_tag) tối đa <= ${opts.maxOverlapPct || 30}% (dù cùng dạng PHẢI khác hoàn toàn câu hỏi, số liệu và hình ảnh). CẤM TUYỆT ĐỐI lặp lại hình ảnh (${bannedVis}) và CẤM lặp bối cảnh thực tế 3 đề gần nhất (${bannedScenes}).\n- ƯU TIÊN dùng các bối cảnh thực tế MỚI chưa xuất hiện: ${freshScenes}.\n- Các dạng đã xuất hiện ở đề trước (hạn chế <= 30%): ${recentSubtopics}.`
+        ? `- LUẬT CHỐNG LẶP XUYÊN ĐỀ (${registry.examCount} đề đã có trước): Tỷ lệ trùng mã dạng toán (subtopic_tag) tối đa <= ${opts.maxOverlapPct || 30}% (dù cùng dạng PHẢI khác hoàn toàn câu hỏi, số liệu và hình ảnh). CẤM TUYỆT ĐỐI lặp lại hình ảnh (${bannedVis}) và CẤM lặp bối cảnh thực tế 3 đề gần nhất (${bannedScenes}).\n- ƯU TIÊN dùng các bối cảnh thực tế MỚI chưa xuất hiện: ${freshScenes}.\n- Các dạng đã xuất hiện ở đề trước (hạn chế <= 30%): ${recentSubtopics}.\n- CẤM trùng nhánh thực tế cùng khối khi còn nhánh mới (đã dùng: ${usedArchList}):\n${freshArchLines}`
         : `- ĐỀ ĐẦU TIÊN CỦA CHỦ ĐỀ: Bắt buộc đa dạng tối đa các nhánh dạng toán của từng bài học, mỗi câu chọn một subtopic_tag khác nhau trong danh mục bên dưới.`;
     return `
 --- QUY TRÌNH HỘI ĐỒNG 10 CHUYÊN GIA (CHIA 2 NHÓM) & 5 TRỤ CỘT ---
@@ -5281,7 +5460,7 @@ const slotContracts = Array.isArray(pOpts.slotDirectives) && pOpts.slotDirective
 : otapBuildSlotContractDirectives(aiObj, regPreview, pOpts.examIndex || 0);
 const slotLockTable = slotContracts.length > 0
 ? `\n--- HỢP ĐỒNG KHÓA CỨNG TỪNG CÂU (BẮT BUỘC TRẢ ĐÚNG slot_index, chapterId, lessonId, type, level, subtopic_tag) ---\n` +
-slotContracts.map(s => `  • slot_index=${s.slot_index} | ${s.chapterId}/${s.lessonId} | type="${s.type}" | level="${s.level}" | subtopic_tag="${s.subtopic_tag}"${s.realworld_scene ? ` | realworld_scene="${s.realworld_scene}"` : ""}`).join("\n")
+slotContracts.map(s => `  • slot_index=${s.slot_index} | ${s.chapterId}/${s.lessonId} | type="${s.type}" | level="${s.level}" | subtopic_tag="${s.subtopic_tag}"${s.realworld_archetype ? ` | realworld_archetype="${s.realworld_archetype}"` : ""}${s.realworld_scene ? ` | realworld_scene="${s.realworld_scene}"` : ""}`).join("\n")
 : "";
 return `${AI_STRICT_PROMPT_RULES}
 ${councilBlock}
@@ -5432,7 +5611,7 @@ QUY TẮC BẮT BUỘC:
 Cấu trúc phần tử:
 1) Trắc nghiệm 4 PA: {"chapterId":"T12_C1","lessonId":"T12_C1_B1","type":"mcq","level":"NB","points":0.25,"q":"Đề bài","options":["PA A","PA B","PA C","PA D"],"answer":0,"solution":"Lời giải chi tiết"}
 2) Đúng / Sai (đủ 4 ý theo đúng mức a) NB, b) NB, c) TH, d) VD tính toán nhiều bước cơ bản – không mô hình hóa): {"chapterId":"T12_C3","lessonId":"T12_C3_B9","type":"tf","level":"","points":1.0,"q":"Giả thuyết (kèm [DIAGRAM:...] nếu là câu thống kê ghép nhóm hoặc hàm số có đồ thị)","statements":[{"text":"[NB] Ý a","correct":true},{"text":"[NB] Ý b","correct":false},{"text":"[TH] Ý c","correct":true},{"text":"[VD] Ý d (tính toán nhiều bước cơ bản, không mô hình hóa)","correct":false}],"solution":"Giải thích chi tiết"}
-3) Trả lời ngắn: {"chapterId":"T12_C2","lessonId":"T12_C2_B8","type":"short","level":"VD","points":0.5,"q":"Đề bài thực tế / vận dụng","answer":"Đáp số","solution":"Lời giải chi tiết"}
+3) Trả lời ngắn: {"chapterId":"T12_C2","lessonId":"T12_C2_B8","type":"short","level":"VD","points":0.5,"realworld_archetype":"T12_C2_DRONE","realworld_scene":"drone_xyz","q":"Đề bài thực tế ngắn gọn 55–85 từ (kèm [DIAGRAM:{...}] ở cuối)","answer":"Đáp số","solution":"Lời giải chi tiết"}
 4) Tự luận (CHỈ sinh khi ma trận có > 0 câu tự luận): {"chapterId":"T12_C1","lessonId":"T12_C1_B5","type":"essay","level":"VD","points":1.0,"q":"Đề bài","answer":"Đáp số","solution":"Lời giải chi tiết"}`;
         let models = [
             "gemini-2.5-flash",
@@ -5960,6 +6139,7 @@ Bắt buộc tuân thủ 100% bảng HỢP ĐỒNG KHÓA CỨNG TỪNG CÂU (đ�
                             level: cleanLvl,
                             points: Number(q.points) > 0 ? Number(q.points) : defaultPts,
                             subtopic_tag: q.subtopic_tag || "",
+                            realworld_archetype: q.realworld_archetype || "",
                             realworld_scene: q.realworld_scene || "",
                             q: q.q || "",
                             options: Array.isArray(q.options) ? [...q.options] : undefined,
@@ -6163,6 +6343,7 @@ ${repairLines}`;
                         if (!item || typeof item.q !== "string") return false;
                         if (/<svg\b|<img\b/i.test(item.q)) return false;
                         const plain = item.q.replace(/<[^>]+>/g, " ");
+                        if (/đồ thị|bảng biến thiên|bảng tần số|mẫu số liệu ghép nhóm|hệ trục tọa độ|Oxyz|Oxy|hình chóp|lăng trụ|tứ diện/i.test(plain)) return false;
                         const isRealWorldOpt = /bể chứa|bể nước|dệt vải|vải lụa|tấm bìa|hộp không nắp|hộp quà|đèn chùm|hàng rào|rào|khu đất|tường|xe máy điện|ô tô|du lịch|tour|doanh thu|sản xuất|linh kiện|chi phí|lợi nhuận|thùng|bể bơi|thực tế/i.test(plain);
                         return isRealWorldOpt;
                     }).slice(0, 2);
