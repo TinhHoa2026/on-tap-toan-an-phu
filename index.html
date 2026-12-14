@@ -996,6 +996,27 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 </div>
 <div style="font-weight:800; color:#1e3a8a; font-size:0.9rem; margin-bottom:6px;">📋 Danh sách phòng thi đang mở:</div>
+
+<div id="erm-multi-room-box" style="margin-top:10px; padding:10px 12px; border-radius:9px; background:#eff6ff; border:1px solid #93c5fd;">
+  <div style="font-weight:800; color:#1e3a8a; font-size:0.86rem; margin-bottom:6px;">🗂️ Phân loại khu vực đề &amp; Tạo nhiều phòng con (mỗi đề 1 mật khẩu riêng)</div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+    <select id="erm-region-filter" style="flex:1 1 200px; padding:6px 8px; font-size:0.84rem;" onchange="if(typeof refreshErmRegionOptions==='function') refreshErmRegionOptions()">
+      <option value="ALL">-- Tất cả khu vực đề --</option>
+      <option value="Ôn luyện theo bài">Ôn luyện theo bài</option>
+      <option value="Kiểm tra Thường xuyên">Kiểm tra Thường xuyên</option>
+      <option value="Kiểm tra Giữa kì">Kiểm tra Giữa kì</option>
+      <option value="Kiểm tra Cuối kì 1">Kiểm tra Cuối kì 1</option>
+      <option value="Kiểm tra Cuối kì 2">Kiểm tra Cuối kì 2</option>
+      <option value="Ôn thi TN THPT">Ôn thi TN THPT</option>
+      <option value="Đề AI / Nhân bản">Đề AI / Nhân bản</option>
+      <option value="Kho đề trường / Sở">Kho đề trường / Sở</option>
+    </select>
+    <button type="button" class="btn btn-outline btn-sm" onclick="if(typeof addSubRoomDraftRow==='function') addSubRoomDraftRow()">➕ Thêm phòng con</button>
+    <button type="button" class="btn btn-success btn-sm" onclick="if(typeof saveAllSubRoomDrafts==='function') saveAllSubRoomDrafts()">💾 Lưu tất cả phòng &amp; Đồng bộ mật khẩu đề</button>
+  </div>
+  <div id="erm-subrooms-draft-list" style="display:grid; gap:6px;"></div>
+</div>
+
 <div id="erm-rooms-list" style="max-height:240px; overflow-y:auto;"></div>
 </div>
 </div>
@@ -15696,5 +15717,192 @@ Thầy/cô gửi link này vào nhóm Zalo lớp để học sinh vào thẳng p
         bootstrapAnPhuPortal();
     }
 </script>
+
+<script id="otap-council-v14-module">
+(function () {
+  "use strict";
+
+  // 1. Khôi phục lệnh LaTeX bị rơi dấu gạch chéo ngược do JSON/JS escape (\f, \t, \r, \b)
+  window.repairBrokenLatexEscapes = function (raw) {
+    if (!raw || typeof raw !== "string") return raw || "";
+    var s = raw;
+    // Khôi phục ký tự điều khiển nếu còn sót
+    s = s.replace(/\x0c/g, "\\f").replace(/\x09/g, "\\t").replace(/\x0d/g, "\\r").replace(/\x08/g, "\\b");
+    // Khôi phục \left( ... \right) bị biến thành pileft( / left( / ight)
+    s = s.replace(/(\d)\s*pi\s*left\s*\(/gi, "$1\\pi\\left(");
+    s = s.replace(/(^|[^\\a-zA-Z])left\s*([(\[|])/g, "$1\\left$2");
+    s = s.replace(/(^|[^\\a-zA-Z])ight\s*([)\]|])/g, "$1\\right$2");
+    // Khôi phục \text{...} bị biến thành ext ...
+    s = s.replace(/(^|[^\\a-zA-Z])ext\s*\{([^}]*)\}/g, "$1\\text{$2}");
+    s = s.replace(/(^|[^\\a-zA-Z])ext\s+(dm|cm|mm|km|m|kg|g|s|lít|giây|phút|giờ)(\^\{?\d+\}?|\d+)?\b/g, function (_, p, u, pw) {
+      var unit = pw ? (u + (String(pw).startsWith("^") ? pw : "^" + pw)) : u;
+      return p + "\\text{ " + unit + "}";
+    });
+    // Khôi phục \pi đứng sau số hoặc trước toán tử
+    s = s.replace(/(\d)\s*pi(?![a-zA-Z])/g, "$1\\pi");
+    // Khôi phục \frac bị mất '\f' còn 'rac'
+    s = s.replace(/(^|[^\\a-zA-Z])rac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, "$1\\frac{$2}{$3}");
+    s = s.replace(/(^|[^\\a-zA-Z])rac\s*(\d+x\s*[+-]\s*\d+)\s*(x\s*[+-]\s*\d+)/g, "$1\\frac{$2}{$3}");
+    s = s.replace(/(^|[^\\a-zA-Z])rac\s*(-?\d+)\s*([a-zA-Z](?:\^\{?\d+\}?)?)/g, "$1\\frac{$2}{$3}");
+    s = s.replace(/(^|[^\\a-zA-Z])rac\s*(-?\d+)\s*(\([^()]+\)(?:\^\{?\d+\}?)?)/g, "$1\\frac{$2}{$3}");
+    // Khôi phục mũi tên suy luận bị mất '\'
+    s = s.replace(/(^|[^\\])Leftrightarrow\b/g, "$1\\Leftrightarrow");
+    s = s.replace(/(^|[^\\])Rightarrow\b/g, "$1\\Rightarrow");
+    return s;
+  };
+
+  // Bọc lại convertLatexToMathTypeFormat để luôn làm sạch trước khi dựng MathType
+  if (typeof window.convertLatexToMathTypeFormat === "function" && !window.convertLatexToMathTypeFormat._v14Wrapped) {
+    var _origMt = window.convertLatexToMathTypeFormat;
+    window.convertLatexToMathTypeFormat = function (inputStr, isSolutionMode, qObj) {
+      var fixed = window.repairBrokenLatexEscapes(inputStr);
+      // Khi vẽ lời giải, dùng ngữ cảnh đề bài gốc để tránh regex bắt nhầm từ "chiều cao"
+      var safeQ = qObj || null;
+      if (isSolutionMode && safeQ && safeQ.q && /hình\s*trụ|khối\s*trụ|hộp\s*hình\s*trụ/i.test(safeQ.q)) {
+        fixed = fixed.replace(/<img[^>]*alt="Hình minh họa bài toán thực tế"[^>]*>/gi, "");
+      }
+      return _origMt.call(this, fixed, isSolutionMode, safeQ);
+    };
+    window.convertLatexToMathTypeFormat._v14Wrapped = true;
+  }
+
+  // 2. Khóa chương trình: KHÔNG đưa khối tròn xoay (hình trụ, hình nón, mặt cầu cổ điển) vào Cuối kì 1 Toán 12
+  window.isForbiddenInGrade12Term1Final = function (qObj, examMeta) {
+    var grade = String((examMeta && examMeta.grade) || (qObj && qObj.grade) || "");
+    var title = String((examMeta && examMeta.title) || "");
+    if (grade !== "12" || !/cuối\s*k[ìỳ]\s*1/i.test(title)) return false;
+    var text = String((qObj && (qObj._rawSource && qObj._rawSource.q || qObj.q)) || "") + " " + String((qObj && qObj.solution) || "");
+    return /khối\s*tròn\s*xoay|hình\s*trụ|khối\s*trụ|hộp\s*hình\s*trụ|hình\s*nón|khối\s*nón|thể\s*tích\s*khối\s*cầu|diện\s*tích\s*mặt\s*cầu/i.test(text);
+  };
+
+  // 3. Đối chiếu đáp án trả lời ngắn (short) với kết luận cuối của lời giải (khắc phục 1,2 vs 1,1)
+  window.reconcileShortAnswerWithSolution = function (qObj) {
+    if (!qObj || qObj.type !== "short") return { changed: false };
+    var solPlain = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\$/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!solPlain) return { changed: false };
+    // Ưu tiên con số ở câu kết luận làm tròn cuối cùng
+    var mRound = solPlain.match(/làm\s*tròn[^0-9-]{0,35}(-?\d+(?:[.,]\d+)?)/i);
+    var mApprox = [...solPlain.matchAll(/≈\s*(-?\d+(?:[.,]\d+)?)/g)];
+    var candidate = mRound ? mRound[1] : (mApprox.length ? mApprox[mApprox.length - 1][1] : "");
+    if (!candidate) return { changed: false };
+    var cNum = parseFloat(candidate.replace(",", "."));
+    var aStr = String(qObj.answer || "").replace(/<[^>]+>/g, "").trim();
+    var aNum = parseFloat(aStr.replace(",", "."));
+    if (!isNaN(cNum) && !isNaN(aNum) && Math.abs(cNum - aNum) >= 0.05) {
+      var normalized = candidate.replace(".", ",");
+      qObj._prevAnswerBeforeAudit = aStr;
+      qObj.answer = normalized;
+      if (qObj._rawSource) qObj._rawSource.answer = normalized;
+      return { changed: true, oldAnswer: aStr, newAnswer: normalized };
+    }
+    return { changed: false };
+  };
+
+  // 4. Phân loại khu vực đề rõ ràng khi giáo viên chọn đề tạo phòng thi
+  window.classifyExamRegion = function (ex) {
+    if (!ex) return "Kho đề khác";
+    if (ex.region && String(ex.region).trim()) return String(ex.region).trim();
+    var t = String(ex.title || "");
+    if (/tốt\s*nghiệp|THPT/i.test(t)) return "Ôn thi TN THPT";
+    if (/cuối\s*k[ìỳ]\s*2/i.test(t)) return "Kiểm tra Cuối kì 2";
+    if (/cuối\s*k[ìỳ]\s*1/i.test(t)) return "Kiểm tra Cuối kì 1";
+    if (/giữa\s*k[ìỳ]/i.test(t)) return "Kiểm tra Giữa kì";
+    if (/thường\s*xuyên/i.test(t)) return "Kiểm tra Thường xuyên";
+    if (/ôn\s*luyện|theo\s*bài/i.test(t)) return "Ôn luyện theo bài";
+    if (/nhân\s*bản|clone|AI/i.test(t + " " + (ex.id || ""))) return "Đề AI / Nhân bản";
+    return "Kho đề trường / Sở";
+  };
+
+  // 5. Chuẩn hóa mật khẩu đồng nhất 100% giữa điện thoại & máy tính (trim + NFC + uppercase-safe)
+  window.normalizeRoomPassword = function (pw) {
+    return String(pw == null ? "" : pw).normalize("NFC").replace(/\u200B/g, "").trim();
+  };
+
+  window.getExamRoomsRegistry = function () {
+    try {
+      var raw = localStorage.getItem("OTAP_EXAM_ROOMS_V14");
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  };
+
+  window.saveExamRoomsRegistry = function (rooms) {
+    var list = Array.isArray(rooms) ? rooms : [];
+    try { localStorage.setItem("OTAP_EXAM_ROOMS_V14", JSON.stringify(list)); } catch (_) {}
+    // Áp ngược mật khẩu phòng vào chính đề thi tương ứng trong web
+    try {
+      var customExams = (typeof otapReadJson === "function") ? otapReadJson("CUSTOM_MATRIX_EXAMS", []) : [];
+      var byId = new Map();
+      if (Array.isArray(customExams)) customExams.forEach(function (e) { if (e && e.id) byId.set(e.id, e); });
+      list.forEach(function (rm) {
+        if (!rm || !rm.examId) return;
+        var pw = window.normalizeRoomPassword(rm.password);
+        if (typeof window.PUBLISHED_EXAMS !== "undefined" && Array.isArray(window.PUBLISHED_EXAMS)) {
+          window.PUBLISHED_EXAMS.forEach(function (pe) {
+            if (pe && pe.id === rm.examId) pe.password = pw;
+          });
+        }
+        if (typeof MATRIX_EXAMS !== "undefined" && Array.isArray(MATRIX_EXAMS)) {
+          MATRIX_EXAMS.forEach(function (me) {
+            if (me && me.id === rm.examId) me.password = pw;
+          });
+        }
+        var existing = byId.get(rm.examId);
+        if (existing) {
+          existing.password = pw;
+          existing.region = rm.region || window.classifyExamRegion(existing);
+        }
+      });
+      if (typeof otapWriteJson === "function" && byId.size > 0) {
+        otapWriteJson("CUSTOM_MATRIX_EXAMS", Array.from(byId.values()));
+      }
+    } catch (_) {}
+    return list;
+  };
+
+  // Kiểm tra mật khẩu bắt buộc trên CẢ ĐIỆN THOẠI VÀ MÁY TÍNH khi vào phòng thi
+  window.verifyExamRoomAccessUnified = function (roomObj, inputPw) {
+    if (!roomObj) return { ok: false, reason: "Không tìm thấy phòng thi." };
+    var expected = window.normalizeRoomPassword(roomObj.password);
+    if (!expected) return { ok: true };
+    var provided = window.normalizeRoomPassword(inputPw);
+    if (!provided) return { ok: false, needPassword: true, reason: "Phòng thi này yêu cầu nhập mật khẩu." };
+    if (provided !== expected) return { ok: false, needPassword: true, reason: "Mật khẩu phòng thi không chính xác." };
+    return { ok: true };
+  };
+
+  // Tạo nhiều phòng thi con (mỗi đề 1 mã phòng + 1 mật khẩu riêng + đồng bộ mật khẩu đề trên web)
+  window.createBatchExamRooms = function (entries) {
+    if (!Array.isArray(entries) || entries.length === 0) return [];
+    var current = window.getExamRoomsRegistry().filter(function (r) { return r && r.code; });
+    var byCode = new Map(current.map(function (r) { return [String(r.code).toUpperCase(), r]; }));
+    entries.forEach(function (item) {
+      var code = String(item.code || "").trim().toUpperCase();
+      if (!code || !item.examId) return;
+      var rec = {
+        code: code,
+        examId: String(item.examId),
+        examTitle: String(item.examTitle || ""),
+        region: String(item.region || "Kho đề trường / Sở"),
+        password: window.normalizeRoomPassword(item.password),
+        maxTabSwitches: Number(item.maxTabSwitches || 2),
+        strictMode: Boolean(item.strictMode !== false),
+        updatedAt: new Date().toISOString()
+      };
+      byCode.set(code, rec);
+    });
+    var merged = Array.from(byCode.values());
+    window.saveExamRoomsRegistry(merged);
+    return merged;
+  };
+})();
+</script>
+
 </body>
 </html>
