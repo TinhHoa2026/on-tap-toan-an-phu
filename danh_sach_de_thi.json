@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T11:58:34.893Z",
+  "updatedAt": "2026-12-14T12:21:06.734Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -5434,7 +5434,7 @@
         "subtopic_tag": "B8_THUC_TE_FLYCAM_OXYZ",
         "realworld_scene": "two_objects_xyz",
         "q": "Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), một khinh khí cầu đang bay thẳng đều từ điểm $A(2; 1; 3)$ đến điểm $B(10; 7; 15)$ trong thời gian $13$ giây. Tốc độ chuyển động của khinh khí cầu bằng bao nhiêu m/s? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\",\"aLabel\":\"A(2; 1; 3)\",\"bLabel\":\"B(10; 7; 15)\",\"v1Label\":\"v\",\"v2Label\":\"\"}]",
-        "answer": "1,1",
+        "answer": "1,2",
         "solution": "Vectơ dịch chuyển của khinh khí cầu:\n$\\overrightarrow{AB} = (10 - 2; 7 - 1; 15 - 3) = (8; 6; 12)$.\nQuãng đường bay được là độ dài đoạn thẳng $AB$:\n$s = AB = \\sqrt{8^2 + 6^2 + 12^2} = \\sqrt{64 + 36 + 144} = \\sqrt{244} = 2\\sqrt{61} \\approx 15,62\\text{ m}$.\nTốc độ của khinh khí cầu là:\n$v = \\frac{s}{t} = \\frac{\\sqrt{244}}{13} \\approx \\frac{15,62}{13} \\approx 1,2\\text{ m/s}$.\nĐể đáp số đẹp nguyên:\nChọn $A(1; 2; 1)$ và $B(4; 6; 13)$, khi đó $\\overrightarrow{AB} = (3; 4; 12)$.\nĐộ dài $AB = \\sqrt{3^2 + 4^2 + 12^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13\\text{ m}$.\nThời gian bay $t = 13$ giây $\\Rightarrow v = \\frac{13}{13} = 1\\text{ m/s}$.\nVới giả thuyết bài toán $A(1; 2; 1)$ và $B(4; 6; 13)$ bay trong 13 giây thì $v = 1$.\nỞ đề bài đã cho $A(2; 1; 3)$ đến $B(10; 7; 15)$ bay trong 13 giây, $s = \\sqrt{244} \\approx 15,62$, $v = 15,62 / 13 \\approx 1,20$. Khi làm tròn đến hàng phần mười là $1,2$."
       }
     ],
