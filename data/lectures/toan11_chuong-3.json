@@ -1,32 +1,30 @@
 {
   "chapter_id": "T11_C3",
   "title": "Chương 3. Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu ghép nhóm",
-  "summary": "Lập bảng tần số ghép nhóm, xác định giá trị đại diện và tính toán thành thạo 4 số đặc trưng đo xu thế trung tâm gồm số trung bình, trung vị, tứ phân vị và mốt.",
+  "summary": "Chương này hướng dẫn cách chuyển đổi mẫu số liệu thô sang mẫu số liệu ghép nhóm và tính toán các số đặc trưng gồm số trung bình, trung vị, tứ phân vị và mốt để phân tích dữ liệu theo chương trình GDPT 2018 Kết nối tri thức.",
   "summary_theory": [
     {
-      "topic": "1. Mẫu số liệu ghép nhóm & Giá trị đại diện",
-      "content": "(1) Nhóm số liệu có dạng $[a_i; a_{i+1})$ với độ dài $h_i = a_{i+1} - a_i$.\n(2) Giá trị đại diện của nhóm $[a_i; a_{i+1})$ được tính theo công thức $x_i = \\frac{a_i + a_{i+1}}{2}$.\n(3) Cỡ mẫu $n = n_1 + n_2 + \\dots + n_m$ với $n_i$ là tần số của nhóm thứ $i$."
+      "topic": "1. Mẫu số liệu ghép nhóm và Số trung bình",
+      "content": "Bước 1: Chia dữ liệu thành các nhóm nửa khoảng [a_i; a_{i+1}) và đếm tần số n_i.\nBước 2: Tính giá trị đại diện x_i = (a_i + a_{i+1})/2 cho mỗi nhóm.\nBước 3: Tính số trung bình \\overline{x} = (1/n) \\sum_{i=1}^{m} n_i x_i."
     },
     {
-      "topic": "2. Các số đặc trưng đo xu thế trung tâm",
-      "content": "(1) Số trung bình: $\\overline{x} = \\frac{n_1x_1 + n_2x_2 + \\dots + n_mx_m}{n}$.\n(2) Trung vị và Tứ phân vị: Xác định dựa trên tần số tích lũy $C_i$ so với $\\frac{n}{2}$ (cho $M_e$), $\\frac{n}{4}$ (cho $Q_1$) và $\\frac{3n}{4}$ (cho $Q_3$).\n(3) Mốt: Thuộc nhóm có tần số lớn nhất, phản ánh giá trị xuất hiện phổ biến nhất trong mẫu."
+      "topic": "2. Trung vị, Tứ phân vị và Mốt",
+      "content": "Bước 1: Xác định nhóm chứa giá trị cần tìm dựa vào bảng tần số tích lũy hoặc tần số cực đại.\nBước 2: Sử dụng công thức nội suy tuyến tính dựa trên khoảng cách trong nhóm.\nBước 3: Kiểm tra điều kiện giá trị tính được phải thuộc chính nhóm đã xác định."
     }
   ],
   "practical_models": [
     {
-      "model_name": "Mô hình 1: Phân tích phổ điểm kiểm tra và chiều cao học sinh",
+      "model_name": "Chủ đề 1: Phân tích dữ liệu đo lường (chiều cao, cân nặng, điểm số)",
       "formulas": [
-        "Bước 1: Lập bảng tần số ghép nhóm và tính các giá trị đại diện $x_i$, tần số tích lũy $C_i$.",
-        "Bước 2: Tính số trung bình $\\overline{x}$ để đánh giá mức độ tập trung chung của dữ liệu.",
-        "Bước 3: Sử dụng tứ phân vị $Q_1, Q_2, Q_3$ để chia mẫu thành các phần chiếm 25%, 50%, 75% phục vụ phân loại."
+        "Sử dụng số trung bình \\overline{x} để đánh giá mức độ trung bình chung của cả tập dữ liệu.",
+        "Sử dụng trung vị M_e khi mẫu số liệu có các giá trị bất thường (quá lớn hoặc quá nhỏ)."
       ]
     },
     {
-      "model_name": "Mô hình 2: Dự báo nhu cầu thị trường và tối ưu hóa dịch vụ bằng Mốt",
+      "model_name": "Chủ đề 2: Nghiên cứu thị trường và sản xuất (cỡ size, khung giờ)",
       "formulas": [
-        "Bước 1: Xác định nhóm chứa mốt là nhóm $[a_j; a_{j+1})$ có tần số $n_j$ lớn nhất trong bảng.",
-        "Bước 2: Áp dụng công thức mốt $M_o = a_j + \\frac{n_j - n_{j-1}}{(n_j - n_{j-1}) + (n_j - n_{j+1})}(a_{j+1} - a_j)$.",
-        "Bước 3: Đưa ra kết luận thực tế về cỡ áo/giày bán chạy nhất hoặc khung giờ cao điểm."
+        "Sử dụng Mốt M_o để xác định xu hướng phổ biến nhất (ví dụ: cỡ giày bán chạy nhất).",
+        "Sử dụng tứ phân vị Q_1, Q_3 để phân loại khách hàng thành các nhóm 25% thấp nhất hoặc cao nhất."
       ]
     }
   ],
@@ -35,48 +33,47 @@
       "lesson_id": "T11_C3_B8",
       "lesson_title": "Bài 8. Mẫu số liệu ghép nhóm",
       "theory": [
-        "**Mẫu số liệu ghép nhóm:** (1) Dữ liệu được thu thập và phân loại vào $m$ nhóm nửa khoảng $[a_1; a_2), [a_2; a_3), \\dots, [a_m; a_{m+1})$ với tần số tương ứng $n_1, n_2, \\dots, n_m$.\n(2) Cỡ mẫu $n = \\sum_{i=1}^{m} n_i$.",
-        "**Độ dài nhóm và Giá trị đại diện:** (1) Độ dài của nhóm $[a_i; a_{i+1})$ là $h_i = a_{i+1} - a_i$.\n(2) Giá trị đại diện của nhóm là trung điểm $x_i = \\frac{a_i + a_{i+1}}{2}$.",
-        "**Hiệu chỉnh nhóm số liệu rời rạc:** (1) Khi dữ liệu cho dưới dạng các đoạn rời nhau như $[k_1; k_2], [k_3; k_4]$, ta phải hiệu chỉnh bằng cách mở rộng hai đầu thêm $0,5$ đơn vị.\n(2) Biến đổi thành dạng nửa khoảng liên tiếp trước khi thực hiện các phép tính thống kê."
+        "Mẫu số liệu ghép nhóm dùng để tóm tắt các tập dữ liệu có kích thước lớn hoặc có tính liên tục. Dữ liệu được chia thành m nhóm [a_1; a_2), [a_2; a_3), \\dots, [a_m; a_{m+1}).",
+        "Hiệu chỉnh dữ liệu rời rạc:\nBước 1: Xác định khoảng cách d giữa các nhóm rời rạc.\nBước 2: Mở rộng mỗi đầu nhóm một khoảng d/2 để tạo thành các nửa khoảng liên tiếp."
       ],
       "formulas": [
-        "Bước 1: Xác định khoảng giá trị của mẫu và chia thành $m$ nhóm $[a_i; a_{i+1})$ có độ dài thích hợp.",
-        "Bước 2: Đếm số lượng giá trị thuộc mỗi nhóm để lập bảng tần số ghép nhóm.",
-        "Bước 3: Tính giá trị đại diện $x_i = \\frac{a_i + a_{i+1}}{2}$ và lập cột tần số tích lũy $C_i = n_1 + n_2 + \\dots + n_i$."
+        "Giá trị đại diện của nhóm [a_i; a_{i+1}): x_i = (a_i + a_{i+1})/2.",
+        "Độ dài của nhóm: h = a_{i+1} - a_i.",
+        "Tần số tích lũy đến nhóm k: C_k = n_1 + n_2 + \\dots + n_k (với C_0 = 0)."
       ],
-      "svg_title": "Minh họa cấu trúc bảng tần số ghép nhóm và biểu đồ cột Histogram",
+      "svg_title": "Minh họa cấu trúc bảng tần số ghép nhóm và biểu đồ Histogram",
       "svg_preset": "T11_C3_B8"
     },
     {
       "lesson_id": "T11_C3_B9",
       "lesson_title": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
       "theory": [
-        "**Số trung bình ($\\overline{x}$):** (1) Đại diện cho mức độ tập trung trung bình của toàn bộ mẫu số liệu.\n(2) Tính bằng tổng tích giữa tần số và giá trị đại diện chia cho cỡ mẫu.",
-        "**Trung vị ($M_e$) và Tứ phân vị ($Q_1, Q_2, Q_3$):** (1) $M_e = Q_2$ chia mẫu thành hai phần bằng nhau.\n(2) $Q_1, Q_3$ chia mẫu thành các phần ứng với 25% và 75%.\n(3) Xác định nhóm chứa các giá trị này dựa vào bảng tần số tích lũy so với $\\frac{n}{4}, \\frac{n}{2}, \\frac{3n}{4}$.",
-        "**Mốt ($M_o$):** (1) Là giá trị xuất hiện với tần số lớn nhất trong mẫu.\n(2) Nhóm chứa mốt là nhóm có tần số $n_j$ lớn nhất trong bảng phân bố tần số ghép nhóm."
+        "Số trung bình (\\overline{x}): Là giá trị trung bình cộng của các giá trị đại diện có tính đến tần số.",
+        "Trung vị (M_e): Chia mẫu số liệu thành hai phần có số lượng quan sát bằng nhau.",
+        "Tứ phân vị (Q_1, Q_2, Q_3): Chia mẫu thành bốn phần bằng nhau, mỗi phần chứa 25% số liệu.",
+        "Mốt (M_o): Là giá trị có mật độ tập trung dữ liệu cao nhất trong mẫu."
       ],
       "formulas": [
-        "Bước 1 (Số trung bình): $\\overline{x} = \\frac{n_1x_1 + n_2x_2 + \\dots + n_mx_m}{n}$.",
-        "Bước 2 (Trung vị & Tứ phân vị): $M_e = a_p + \\frac{\\frac{n}{2} - C_{p-1}}{n_p}(a_{p+1} - a_p)$; tương tự áp dụng cho $Q_1, Q_3$ với $\\frac{n}{4}$ và $\\frac{3n}{4}$.",
-        "Bước 3 (Mốt): $M_o = a_j + \\frac{n_j - n_{j-1}}{(n_j - n_{j-1}) + (n_j - n_{j+1})}(a_{j+1} - a_j)$ với quy ước $n_0 = 0, n_{m+1} = 0$."
+        "Số trung bình: \\overline{x} = (1/n) \\sum_{i=1}^m n_i x_i.",
+        "Trung vị: M_e = a_p + [(n/2 - C_{p-1})/n_p](a_{p+1} - a_p).",
+        "Tứ phân vị Q_1: Q_1 = a_r + [(n/4 - C_{r-1})/n_r](a_{r+1} - a_r).",
+        "Mốt: M_o = a_j + [(n_j - n_{j-1})/((n_j - n_{j-1}) + (n_j - n_{j+1}))](a_{j+1} - a_j)."
       ],
-      "svg_title": "Minh họa vị trí Số trung bình, Trung vị, Tứ phân vị và Mốt",
+      "svg_title": "Vị trí tương đối của các số đặc trưng trên trục số",
       "svg_preset": "T11_C3_B9"
     },
     {
       "lesson_id": "T11_C3_BT",
       "lesson_title": "Bài tập cuối chương III",
       "theory": [
-        "**Phương pháp tổng quát giải bài toán mẫu số liệu ghép nhóm:** (1) Đọc kỹ đề bài, kiểm tra xem dữ liệu đã ở dạng nửa khoảng liên tiếp chưa, nếu rời rạc phải hiệu chỉnh ngay.\n(2) Lập bảng phụ chuẩn hóa gồm 4 cột: Nhóm số liệu $[a_i; a_{i+1})$, Giá trị đại diện $x_i$, Tần số $n_i$, và Tần số tích lũy $C_i$.",
-        "**Kiểm tra chéo và loại bỏ sai sót:** (1) Kiểm tra tính logic của kết quả: $a_p \\le M_e \\le a_{p+1}$, $a_j \\le M_o \\le a_{j+1}$.\n(2) Đảm bảo thứ tự sắp xếp của các tứ phân vị luôn thỏa mãn điều kiện $Q_1 \\le Q_2 = M_e \\le Q_3$.",
-        "**Kỹ năng trình bày bài tự luận:** (1) Viết rõ ràng các bước áp dụng công thức trên từng dòng riêng biệt.\n(2) Thay số chính xác, làm tròn kết quả theo đúng yêu cầu đề bài (thường từ 1 đến 2 chữ số thập phân)."
+        "Tổng hợp các kỹ năng:\n(1) Chuyển mẫu số liệu thô sang dạng ghép nhóm.\n(2) Tính toán chính xác các số đặc trưng.\n(3) Giải thích ý nghĩa thực tiễn của các con số thu được.",
+        "Kiểm tra tính logic: Luôn đảm bảo Q_1 \\le M_e \\le Q_3."
       ],
       "formulas": [
-        "Bước 1: Lập bảng tần số ghép nhóm đầy đủ các cột $x_i$, $n_i$ và $C_i = \\sum_{k=1}^{i} n_k$.",
-        "Bước 2: Áp dụng công thức tính số trung bình $\\overline{x}$, trung vị $M_e$, tứ phân vị $Q_1, Q_3$ và mốt $M_o$ tương ứng.",
-        "Bước 3: Kiểm tra lại các điều kiện cận khoảng nhóm và thứ tự đại lượng để hoàn tất bài toán."
+        "Quy trình 3 bước tính nhanh:\nBước 1: Lập bảng phụ gồm 4 cột (Nhóm, x_i, n_i, C_i).\nBước 2: Xác định vị trí n/4, n/2, 3n/4 để tìm nhóm chứa Q_1, M_e, Q_3.\nBước 3: Áp dụng công thức nội suy.",
+        "Tiêu chí chọn số đặc trưng: Dùng \\overline{x} khi dữ liệu không có giá trị ngoại lai; dùng M_e khi dữ liệu bị lệch; dùng M_o khi quan tâm đến tần suất xuất hiện."
       ],
-      "svg_title": "Quy trình 3 bước tính toán và kiểm tra chéo các số đặc trưng Chương 3",
+      "svg_title": "Sơ đồ tư duy quy trình giải bài tập Chương 3",
       "svg_preset": "T11_C3_BT"
     }
   ]
