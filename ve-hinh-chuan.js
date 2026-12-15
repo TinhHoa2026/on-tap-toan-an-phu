@@ -5781,7 +5781,7 @@ return svgWrap(420, 224, body);
 
 function renderDualModeSolid3D(spec, isSolutionMode) {
 const s = spec || {};
-const shape = String(s.shape || s.solid || "cone").toLowerCase();
+const shape = String(s.shape || s.solid || "").toLowerCase().trim();
 const sol = Boolean(isSolutionMode);
 if (shape === "cone") {
 const S = [210, 34], O = [210, 184], rx = 86, ry = 23;
@@ -5846,7 +5846,162 @@ body += `<path d="M ${cx - R} ${cy} A ${R} 24 0 0 0 ${cx + R} ${cy}" fill="none"
 body += dot(cx, cy, "#0f172a", 3.5) + txt(cx - 16, cy + 14, "I", { size: 15, italic: true, bold: true });
 return svgWrap(420, 228, body);
 }
-// Default fallback: pyramid with SA perpendicular to ABCD
+if (shape === "cube" || shape === "box" || shape === "parallelepiped" || shape === "rectangular_prism" || shape === "hinh_hop") {
+const A = [148, 152], B = [88, 198], C = [278, 198], D = [338, 152];
+const isOblique = shape === "parallelepiped" || shape === "hinh_hop";
+const dxTop = isOblique ? 14 : 0, h = 104;
+const A1 = [A[0] + dxTop, A[1] - h], B1 = [B[0] + dxTop, B[1] - h], C1 = [C[0] + dxTop, C[1] - h], D1 = [D[0] + dxTop, D[1] - h];
+let body = "";
+if (sol) {
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#dbeafe" fill-opacity="0.32"/>`;
+body += `<polygon points="${A[0]},${A[1]} ${C[0]},${C[1]} ${C1[0]},${C1[1]} ${A1[0]},${A1[1]}" fill="#dcfce7" fill-opacity="0.48"/>`;
+body += arrowLine(A[0], A[1], B[0], B[1], "#059669", 2.1, "5,4", false, 8.5);
+body += arrowLine(A[0], A[1], D[0], D[1], "#059669", 2.1, "5,4", false, 8.5);
+body += arrowLine(A[0], A[1], A1[0], A1[1], "#2563eb", 2.1, "5,4", false, 8.5);
+body += arrowLine(A[0], A[1], C1[0], C1[1], "#dc2626", 2.6, null, false, 9.5);
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+body += svgVec((A[0] + C1[0]) / 2 + 12, (A[1] + C1[1]) / 2 - 4, "AC'", "", { size: 13, fill: "#dc2626" });
+} else {
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+}
+body += `<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="none" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<polygon points="${A1[0]},${A1[1]} ${B1[0]},${B1[1]} ${C1[0]},${C1[1]} ${D1[0]},${D1[1]}" fill="#eff6ff" fill-opacity="0.28" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${C[0]}" y1="${C[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${D[0]}" y1="${D[1]}" x2="${D1[0]}" y2="${D1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += txt(A[0] - 13, A[1] - 4, "A", { size: 14.5, italic: true, bold: true });
+body += txt(B[0] - 14, B[1] + 10, "B", { size: 14.5, italic: true, bold: true });
+body += txt(C[0] + 8, C[1] + 10, "C", { size: 14.5, italic: true, bold: true });
+body += txt(D[0] + 8, D[1] + 4, "D", { size: 14.5, italic: true, bold: true });
+body += txt(A1[0] - 15, A1[1] - 6, "A'", { size: 14.5, italic: true, bold: true });
+body += txt(B1[0] - 16, B1[1] - 2, "B'", { size: 14.5, italic: true, bold: true });
+body += txt(C1[0] + 8, C1[1] + 4, "C'", { size: 14.5, italic: true, bold: true, fill: sol ? "#dc2626" : "#0f172a" });
+body += txt(D1[0] + 8, D1[1] - 6, "D'", { size: 14.5, italic: true, bold: true });
+return svgWrap(420, 224, body);
+}
+if (shape === "prism_tri" || shape === "prism") {
+const A = [108, 166], B = [212, 200], C = [322, 158];
+const h = 104;
+const A1 = [A[0], A[1] - h], B1 = [B[0], B[1] - h], C1 = [C[0], C[1] - h];
+let body = "";
+if (sol) {
+body += `<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="#dbeafe" fill-opacity="0.45"/>`;
+body += `<polygon points="${A1[0]},${A1[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="#dcfce7" fill-opacity="0.52"/>`;
+body += `<line x1="${A1[0]}" y1="${A1[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#dc2626" stroke-width="2.1"/>`;
+body += `<line x1="${A1[0]}" y1="${A1[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="5,4"/>`;
+}
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<polyline points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="none" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<polygon points="${A1[0]},${A1[1]} ${B1[0]},${B1[1]} ${C1[0]},${C1[1]}" fill="#eff6ff" fill-opacity="0.32" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${C[0]}" y1="${C[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += txt(A[0] - 14, A[1] + 6, "A", { size: 14.5, italic: true, bold: true });
+body += txt(B[0], B[1] + 17, "B", { size: 14.5, italic: true, bold: true, anchor: "middle" });
+body += txt(C[0] + 10, C[1] + 6, "C", { size: 14.5, italic: true, bold: true });
+body += txt(A1[0] - 16, A1[1] - 4, "A'", { size: 14.5, italic: true, bold: true });
+body += txt(B1[0], B1[1] + 15, "B'", { size: 14.5, italic: true, bold: true, anchor: "middle" });
+body += txt(C1[0] + 10, C1[1] - 4, "C'", { size: 14.5, italic: true, bold: true });
+return svgWrap(420, 226, body);
+}
+if (shape === "tetrahedron" || shape === "pyramid_tri") {
+const S = [196, 36], A = [88, 162], B = [204, 202], C = [334, 152];
+const M = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2];
+const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+const lbls = Array.isArray(s.labels) && s.labels.length >= 4 ? s.labels : ["S", "A", "B", "C"];
+let body = "";
+if (sol) {
+body += `<polygon points="${S[0]},${S[1]} ${B[0]},${B[1]} ${M[0]},${M[1]}" fill="#dcfce7" fill-opacity="0.52"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+body += `<line x1="${S[0]}" y1="${S[1]}" x2="${G[0]}" y2="${G[1]}" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="5,3"/>`;
+body += dot(G[0], G[1], "#dc2626", 3.5) + txt(G[0] + 8, G[1] + 12, "G", { size: 13.5, italic: true, bold: true, fill: "#dc2626" });
+}
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<polyline points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="none" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${S[0]}" y1="${S[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${S[0]}" y1="${S[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${S[0]}" y1="${S[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += txt(S[0], S[1] - 10, lbls[0], { size: 15, italic: true, bold: true, anchor: "middle" });
+body += txt(A[0] - 14, A[1] + 6, lbls[1], { size: 14.5, italic: true, bold: true });
+body += txt(B[0], B[1] + 16, lbls[2], { size: 14.5, italic: true, bold: true, anchor: "middle" });
+body += txt(C[0] + 10, C[1] + 6, lbls[3], { size: 14.5, italic: true, bold: true });
+return svgWrap(420, 226, body);
+}
+if (shape === "regular_pyramid") {
+const A = [134, 152], B = [84, 198], C = [286, 198], D = [336, 152];
+const O = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2];
+const S = [O[0], 34];
+let body = "";
+if (sol) {
+body += `<polygon points="${S[0]},${S[1]} ${O[0]},${O[1]} ${C[0]},${C[1]}" fill="#dcfce7" fill-opacity="0.56"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+body += `<line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+body += `<line x1="${S[0]}" y1="${S[1]}" x2="${O[0]}" y2="${O[1]}" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/>`;
+body += `<polyline points="${O[0]},${O[1]-10} ${O[0]+10},${O[1]-10} ${O[0]+10},${O[1]}" fill="none" stroke="#dc2626" stroke-width="1.3"/>`;
+body += dot(O[0], O[1], "#dc2626", 3.5) + txt(O[0] - 12, O[1] + 15, "O", { size: 13.5, italic: true, bold: true, fill: "#dc2626" });
+}
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<line x1="${S[0]}" y1="${S[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body += `<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]} ${S[0]},${S[1]} ${B[0]},${B[1]}" fill="none" stroke="#0f172a" stroke-width="2.0"/>`;
+body += `<line x1="${S[0]}" y1="${S[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body += txt(S[0], S[1] - 10, "S", { size: 15, italic: true, bold: true, anchor: "middle" });
+body += txt(A[0] - 14, A[1] - 4, "A", { size: 14.5, italic: true, bold: true });
+body += txt(B[0] - 14, B[1] + 10, "B", { size: 14.5, italic: true, bold: true });
+body += txt(C[0] + 8, C[1] + 10, "C", { size: 14.5, italic: true, bold: true });
+body += txt(D[0] + 8, D[1] + 4, "D", { size: 14.5, italic: true, bold: true });
+return svgWrap(420, 224, body);
+}
+if (shape === "oxyz_points") {
+const raw = String(s.contextText || "");
+const found = [];
+if (Array.isArray(s.points) && s.points.length > 0) {
+s.points.forEach(pt => {
+if (pt && pt.name) found.push({ name: String(pt.name), x: Number(pt.x || 0), y: Number(pt.y || 0), z: Number(pt.z || 0), label: `${pt.name}(${pt.x}; ${pt.y}; ${pt.z})` });
+});
+} else {
+const rePt = /([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)/g;
+let m;
+while ((m = rePt.exec(raw.replace(/<[^>]+>/g, " ").replace(/\$/g, ""))) !== null && found.length < 4) {
+found.push({ name: m[1], x: parseFloat(m[2].replace(",", ".")), y: parseFloat(m[3].replace(",", ".")), z: parseFloat(m[4].replace(",", ".")), label: `${m[1]}(${m[2]}; ${m[3]}; ${m[4]})` });
+}
+}
+const pts = found.length > 0 ? found : [{ name: "A", x: 1, y: 0, z: 0, label: "A(1; 0; 0)" }, { name: "B", x: 0, y: 2, z: 0, label: "B(0; 2; 0)" }, { name: "C", x: 0, y: 0, z: 3, label: "C(0; 0; 3)" }];
+const maxC = Math.max(3, ...pts.map(p => Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)))) * 1.3;
+const rawP = (x, y, z) => ({ u: -0.46 * x + y, v: 0.40 * x - z });
+const samples = [rawP(0, 0, 0), rawP(maxC, 0, 0), rawP(0, maxC, 0), rawP(0, 0, maxC), ...pts.map(p => rawP(p.x, p.y, p.z))];
+const minU = Math.min(...samples.map(k => k.u)), maxU = Math.max(...samples.map(k => k.u));
+const minV = Math.min(...samples.map(k => k.v)), maxV = Math.max(...samples.map(k => k.v));
+const W = 420, H = 236, pad = 42;
+const sc = Math.min((W - 2 * pad) / Math.max(1e-3, maxU - minU), (H - 2 * pad) / Math.max(1e-3, maxV - minV));
+const ox = pad + (W - 2 * pad - (maxU - minU) * sc) / 2 - minU * sc;
+const oy = pad + (H - 2 * pad - (maxV - minV) * sc) / 2 - minV * sc;
+const pr = (x, y, z) => { const q = rawP(x, y, z); return [r2(ox + q.u * sc), r2(oy + q.v * sc)]; };
+const O = pr(0, 0, 0), X = pr(maxC, 0, 0), Y = pr(0, maxC, 0), Z = pr(0, 0, maxC);
+let body = arrowLine(O[0], O[1], X[0], X[1], "#334155", 1.5) + arrowLine(O[0], O[1], Y[0], Y[1], "#334155", 1.5) + arrowLine(O[0], O[1], Z[0], Z[1], "#334155", 1.5);
+body += txt(O[0] - 12, O[1] - 4, "O", { size: 13.5, italic: true, bold: true });
+body += txt(X[0] - 10, X[1] + 13, "x", { size: 14, italic: true });
+body += txt(Y[0] + 6, Y[1] + 5, "y", { size: 14, italic: true });
+body += txt(Z[0] + 8, Z[1] + 4, "z", { size: 14, italic: true });
+const p2d = pts.map(p => ({ ...p, xy: pr(p.x, p.y, p.z) }));
+if (p2d.length >= 3) {
+body += `<polygon points="${p2d.slice(0, 3).map(k => k.xy.join(",")).join(" ")}" fill="${sol ? '#dbeafe' : '#eff6ff'}" fill-opacity="${sol ? '0.52' : '0.22'}" stroke="#1d4ed8" stroke-width="1.8"/>`;
+if (sol) {
+const cxG = r2((p2d[0].xy[0] + p2d[1].xy[0] + p2d[2].xy[0]) / 3);
+const cyG = r2((p2d[0].xy[1] + p2d[1].xy[1] + p2d[2].xy[1]) / 3);
+body += `<line x1="${O[0]}" y1="${O[1]}" x2="${cxG}" y2="${cyG}" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="4,3"/>`;
+body += dot(cxG, cyG, "#dc2626", 3.6) + txt(cxG + 8, cyG + 4, "G", { size: 13, italic: true, bold: true, fill: "#dc2626" });
+}
+}
+p2d.forEach(p => {
+body += dot(p.xy[0], p.xy[1], "#dc2626", 4.0);
+body += txt(p.xy[0] + 8, p.xy[1] - 6, p.label, { size: 12.5, italic: true, bold: true, fill: "#1e3a8a" });
+});
+return svgWrap(W, H, body);
+}
+if (shape === "pyramid_sa_perp" || shape === "pyramid") {
 const A = [126, 152], B = [84, 198], C = [286, 198], D = [332, 152], S = [126, 36];
 let body = "";
 if (sol) {
@@ -5867,7 +6022,8 @@ body += txt(C[0] + 8, C[1] + 10, "C", { size: 14.5, italic: true, bold: true });
 body += txt(D[0] + 8, D[1] + 4, "D", { size: 14.5, italic: true, bold: true });
 return svgWrap(420, 224, body);
 }
-
+return "";
+}
 function renderDualModeRealWorldSvg(scene, params, isSolutionMode) {
 const sc = String(scene || "").toLowerCase();
 const p = params || {};
@@ -6461,7 +6617,10 @@ body += txt(210, 198, totalLbl, { size: 13, bold: true, fill: "#1e3a8a", anchor:
 return svgWrap(420, 214, body);
 }
 if (sc === "chandelier_force") {
-const nCables = Number(p.cables || p.cableCount) === 3 ? 3 : 4;
+const rawChCtx = String(p.contextText || "");
+const explicitCables = Number(p.cables || p.cableCount);
+const nCables = explicitCables === 3 ? 3 : (explicitCables === 4 ? 4 : (/(?:3|ba)\s*(?:dây|sợi|xích|cáp)/i.test(rawChCtx) ? 3 : 4));
+const forceBase = escAmp(p.forceBase || (/\bF_?1\b/.test(rawChCtx) && !/\bT_?1\b/.test(rawChCtx) ? "F" : "T"));
 const angLbl = escAmp(p.angleLabel || (p.angle ? `${p.angle}°` : ""));
 const massLbl = escAmp(p.massLabel || (p.mass ? `m = ${p.mass} kg` : ""));
 const weightLbl = escAmp(p.weightLabel || (p.weight ? `P = ${p.weight} N` : ""));
@@ -6530,7 +6689,7 @@ const ey = r2(pt.y + (sy - pt.y) * tFrac);
 body += arrowLine(pt.x, pt.y, ex, ey, "#dc2626", 2.3, null, false, 8);
 const oxLbl = pt.x < cx ? -16 : (pt.x > cx ? 16 : 15);
 const oyLbl = pt.front ? -4 : -8;
-body += svgVec((pt.x + ex) / 2 + oxLbl, (pt.y + ey) / 2 + oyLbl, "T", String(idx + 1), { size: 12.5, fill: "#dc2626" });
+body += svgVec((pt.x + ex) / 2 + oxLbl, (pt.y + ey) / 2 + oyLbl, forceBase, String(idx + 1), { size: 12.5, fill: "#dc2626" });
 });
 // Gravity vector P straight down from O
 body += arrowLine(cx, oy + 4, cx, oy + 66, "#059669", 2.6, null, false, 9);
@@ -6933,13 +7092,13 @@ chapterModels[ch] = Array.isArray(PRACTICAL_MODELS[ch]) ? PRACTICAL_MODELS[ch].l
 return {
 chapterModels,
 polygons2D: ["triangle", "right_triangle", "trapezoid", "parallelogram", "rectangle", "regular_hexagon", "circle_chord"],
-solids3D: ["cone", "cylinder", "sphere", "pyramid_SA_perp"],
+solids3D: ["cone", "cylinder", "sphere", "cube", "box", "prism_tri", "tetrahedron", "regular_pyramid", "pyramid_SA_perp", "oxyz_points"],
 realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "single_balloon_xyz", "two_objects_xyz", "chandelier_force", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel", "open_tank", "cardboard_box", "drone_xyz", "drone_sphere", "tarp_triangle", "vehicle_motion", "travel_revenue", "textile_factory", ...Object.keys(CUSTOM_SCENE_REGISTRY)]
 };
 }
 
 global.MATH_SVG_ENGINE = {
-version: "9.3-realworld-v3",
+version: "9.4-council-v3-fix",
 palette: EXAM_PALETTE,
 registerCustomScene: registerCustomScene,
 loadCustomScenesFromRepo: loadCustomScenesFromRepo,

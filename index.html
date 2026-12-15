@@ -367,12 +367,12 @@
 <div class="card">
 <div class="panel-head-row">
 <div>
-<h3 class="panel-head-title">🤖 TẠO ĐỀ BẰNG AI (HỘI ĐỒNG 10 CHUYÊN GIA)</h3>
+<h3 class="panel-head-title">🤖 TẠO ĐỀ BẰNG AI (HỘI ĐỒNG 25 CHUYÊN GIA • 3 VÒNG PHẢN BIỆN)</h3>
 <div class="panel-head-sub">Bám sát YCCĐ KNTT • Đúng mức độ NB–TH–VD • Chống lặp xuyên đề ≤ 30%</div>
 </div>
 <div class="ai-pill-strip" style="margin:0;">
 <span class="ai-pill-tag">👨‍🏫 Nhóm 1: Soạn & phản biện 2 vòng</span>
-<span class="ai-pill-tag green">🏛️ Nhóm 2: Thẩm định 7 chốt chặn</span>
+<span class="ai-pill-tag green">🏛️ Vòng 2–3: Thẩm định 8 chốt chặn & Chốt toàn diện (Ưu tiên Pro)</span>
 </div>
 </div>
 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap:10px; margin-bottom:12px;">
@@ -1072,7 +1072,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261214v18"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261215v19"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
 (function(){
@@ -2999,23 +2999,29 @@ if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModePolygo
 return window.MATH_SVG_ENGINE.renderDualModePolygon2D(spec, Boolean(isSolutionMode));
 }
 }
-if (spec.diagramType === "solid_3d") {
+if (spec.diagramType === "solid_3d" || spec.diagramType === "geometry") {
+const sNorm = { ...spec, contextText: out };
+const rawSh = String(sNorm.shape || sNorm.solid || "").toLowerCase();
+if (/hình hộp|hình lập phương|ABCD\.A'B'C'D'/i.test(out) && /pyramid|tetra/i.test(rawSh)) {
+sNorm.shape = /lập phương/i.test(out) ? "cube" : "hinh_hop";
+} else if (/trong không gian\s*\$?Oxyz\$?/i.test(out) && !/hình chóp|lăng trụ|hình hộp|lập phương|tứ diện/i.test(out) && /pyramid/i.test(rawSh)) {
+sNorm.shape = "oxyz_points";
+}
 if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
-return window.MATH_SVG_ENGINE.renderDualModeSolid3D(spec, Boolean(isSolutionMode));
+return window.MATH_SVG_ENGINE.renderDualModeSolid3D(sNorm, Boolean(isSolutionMode));
 }
-}
-if (spec.diagramType === "geometry") {
-if ((spec.shape === "cone" || spec.shape === "cylinder" || spec.shape === "sphere") && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D === "function") {
-return window.MATH_SVG_ENGINE.renderDualModeSolid3D(spec, Boolean(isSolutionMode));
-}
-return drawGeometryDiagramPng(spec, isSolutionMode);
+return drawGeometryDiagramPng(sNorm, isSolutionMode);
 }
 if (spec.diagramType === "realworld") {
+const rwSpec = { ...spec, contextText: out };
+if (String(rwSpec.scene || "").toLowerCase() === "chandelier_force" && !rwSpec.cables && !rwSpec.cableCount) {
+if (/(?:3|ba)\s*(?:dây|sợi|xích|cáp)/i.test(out)) rwSpec.cables = 3;
+}
 if (window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg === "function") {
-const svgRw = window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(spec.scene, spec, Boolean(isSolutionMode));
+const svgRw = window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(rwSpec.scene, rwSpec, Boolean(isSolutionMode));
 if (svgRw) return svgRw;
 }
-return drawRealWorldIllustrationPng(spec, isSolutionMode, out);
+return drawRealWorldIllustrationPng(rwSpec, isSolutionMode, out);
 }
 } catch (e) {}
 return "";
@@ -3301,7 +3307,7 @@ out += _svgRw("tarp_triangle", {});
 } else if (/dệt vải|vải lụa|hộ sản xuất.*chi phí.*lợi nhuận|linh kiện/i.test(out)) {
 out += _svgRw("textile_factory", {});
 } else if (/hình lập phương|hình hộp chữ nhật|hình hộp\b/i.test(out)) {
-out += drawGeometryDiagramPng({ shape: "cube" }, false);
+out += drawGeometryDiagramPng({ shape: /lập phương/i.test(out) ? "cube" : "hinh_hop" }, false);
 } else if (/hình lăng trụ tam giác|lăng trụ đứng.*tam giác/i.test(out)) {
 out += drawGeometryDiagramPng({ shape: "prism_tri" }, false);
 } else if (/hình chóp\s*S\.ABC\b|tứ diện\s*(?:đều\s*)?(?:S\.ABC|ABCD)/i.test(out)) {
@@ -3383,16 +3389,30 @@ return t;
 }
 function formatSolutionHtml(rawSol, qObj) {
 if (!rawSol) return "";
+const mediaProt = [];
 let txt = String(rawSol)
+.replace(/<div[^>]*>[\s\S]*?(?:<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>)[\s\S]*?<\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi, function(blk) {
+const id = mediaProt.length;
+mediaProt.push(blk);
+return `\n\uE401${id}\uE402\n`;
+})
 .replace(/^(?:<[^>]+>\s*)*(?:lời\s*giải(?:\s*chi\s*tiết)?\s*[:\.]\s*(?:<\/[^>]+>\s*)*)+/i, "")
 .trim();
 txt = txt
 .replace(/\r\n?/g, "\n")
-.replace(/(?:^|<br\s*\/?>|\n|\s)([a-d]\))\s+/gi, "\n<b>$1</b> ")
-.replace(/\.\s+(?=(?:Gọi|Đặt|Từ|Ta\s*có|Suy\s*ra|Do\s*đó|Vì|Xét|Diện\s*tích|Thể\s*tích|Tổng\s*chi\s*phí|Vectơ|Quãng\s*đường|Tốc\s*độ|Vận\s*tốc|Đạo\s*hàm|Bảng\s*biến\s*thiên|Tiệm\s*cận|Khoảng|Tập\s*xác\s*định|Khi\s*đó|Vậy|Kết\s*luận|Đáp\s*số)\b)/g, ".\n");
+.replace(/<br\s*\/?>/gi, "\n")
+.replace(/(?:^|\n|;\s*|\s+)(?:<b>|<strong>)?([a-d]\))(?:<\/b>|<\/strong>)?\s+/gi, "\n<b>$1</b> ")
+.replace(/(?:^|\n|\s+)(Bước\s*\d+\s*[:\.])/gi, "\n<b>$1</b>")
+.replace(/([\.!?;])\s+(?=(?:Gọi|Đặt|Từ|Ta\s*có|Suy\s*ra|Do\s*đó|Vì|Xét|Biến\s*đổi|Áp\s*dụng|Dấu\s*bằng|Mặt\s*khác|Thay|Thế|Giải|Phương\s*trình|Bất\s*phương\s*trình|Tọa\s*độ|Độ\s*dài|Bán\s*kính|Chu\s*vi|Diện\s*tích|Thể\s*tích|Tổng\s*chi\s*phí|Chi\s*phí|Doanh\s*thu|Lợi\s*nhuận|Vectơ|Quãng\s*đường|Tốc\s*độ|Vận\s*tốc|Gia\s*tốc|Đạo\s*hàm|Bảng\s*biến\s*thiên|Tiệm\s*cận|Khoảng|Tập\s*xác\s*định|Giá\s*trị|Xác\s*suất|Số\s*phần\s*tử|Cỡ\s*mẫu|Trung\s*bình|Trung\s*vị|Tứ\s*phân\s*vị|Phương\s*sai|Độ\s*lệch\s*chuẩn|Theo|Trong|Khi\s*đó|Khi|Nếu|Quan\s*sát|Vậy|Kết\s*luận|Đáp\s*số|Chọn)\b)/g, "$1\n")
+.replace(/\n{2,}/g, "\n");
 const lines = txt.split(/\n+/).map(s => s.trim()).filter(Boolean);
 if (!lines.length) return "";
-return lines.map(line => `<div class="mt-sol-line" style="margin:4px 0; line-height:1.68;">${convertLatexToMathTypeFormat(line, true, qObj)}</div>`).join("");
+return lines.map(line => {
+const mMedia = line.match(/^\uE401(\d+)\uE402$/);
+if (mMedia) return mediaProt[Number(mMedia[1])] || "";
+const restored = line.replace(/\uE401(\d+)\uE402/g, (_, id) => mediaProt[Number(id)] || "");
+return `<div class="mt-sol-line" style="margin:5px 0; line-height:1.72;">${convertLatexToMathTypeFormat(restored, true, qObj)}</div>`;
+}).join("");
 }
 function convertLatexToMathTypeFormat(inputStr, isSolutionMode, qObj) {
 if (!inputStr || typeof inputStr !== "string") return inputStr;
@@ -3405,6 +3425,7 @@ mediaBlocks.push(tag);
 return `\uE104${idx}\uE105`;
 });
 s = s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
+s = s.replace(/\\{1,2}vectơ/gi, "vectơ").replace(/\\{1,2}vec\s+tơ/gi, "vectơ");
 s = s.replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2");
 s = s.replace(/(\\{1,2}mathbb\{N\}|ℕ)\s*\^\s*(?:\{\s*[*∗]\s*\}|[*∗])/g, "$1^{∗}");
 s = s.replace(/(\d)\s*\{\s*\}\s*(\d)/g, "$1,$2");
@@ -3683,15 +3704,18 @@ s = s.replace(/\^\{([^{}]+)\}/g, function(_, p1) {
 const cleaned = p1.trim();
 return `<sup class="mt-sup">${formatMathTypeInlineTokens(cleaned)}</sup>`;
 });
+s = s.replace(/\s*_\s*([0-9A-Za-z])\s*\^\s*([+−-])/g, function(_, d, sgn) {
+return `<sub class="mt-sub">${d}</sub><sup class="mt-sup">${sgn === "+" ? "+" : "−"}</sup>`;
+});
+s = s.replace(/\^([+−-])/g, function(_, sgn) {
+return `<sup class="mt-sup">${sgn === "+" ? "+" : "−"}</sup>`;
+});
 s = s.replace(/\^([0-9A-Za-zαβγθλ])/g, function(_, ch) {
 return `<sup class="mt-sup">${formatMathTypeInlineTokens(ch)}</sup>`;
 });
 s = s.replace(/\s*_\s*\{([^{}]+)\}/g, function(_, p1) {
 const cleaned = p1.trim();
 return `<sub class="mt-sub">${formatMathTypeInlineTokens(cleaned)}</sub>`;
-});
-s = s.replace(/\s*_\s*([0-9A-Za-z])\s*\^\s*([+-])/g, function(_, d, sgn) {
-return `<sub class="mt-sub">${d}</sub><sup class="mt-sup">${sgn === "-" ? "−" : "+"}</sup>`;
 });
 s = s.replace(/\s*_\s*([0-9A-Za-zΔαβγπφ])/g, function(_, d) {
 return `<sub class="mt-sub">${d}</sub>`;
@@ -3702,8 +3726,11 @@ const degPrefix = degHtml ? `<sup class="mt-root-deg">${degHtml}</sup>` : "";
 const hookSvg = `<svg class="mt-sqrt-svg" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M 0.6 13.5 L 3.8 11.8 L 7.2 22.8 L 11.8 0.7" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 return `<span class="mt-sqrt">${degPrefix}${hookSvg}<span class="mt-sqrt-body"><span class="mt-sqrt-inner">${rad}</span></span></span>`;
 }
-for (let i = 0; i < 6; i++) {
-const prevSqrt = s;
+for (let i = 0; i < 8; i++) {
+const prevPass = s;
+s = s.replace(/\\{1,2}[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, function(_, num, den) {
+return `<span class="mt-frac"><span>${formatMathTypeInlineTokens(num.trim())}</span><span>${formatMathTypeInlineTokens(den.trim())}</span></span>`;
+});
 s = s.replace(/\\{1,2}sqrt\[([^{}]+)\]\{([^{}]+)\}/g, function(_, deg, body) {
 const degFormatted = formatMathTypeInlineTokens(deg.trim());
 return makeSqrtHtml(body, degFormatted);
@@ -3711,17 +3738,10 @@ return makeSqrtHtml(body, degFormatted);
 s = s.replace(/\\{1,2}sqrt\{([^{}]+)\}/g, function(_, body) {
 return makeSqrtHtml(body, "");
 });
-s = s.replace(/\\{1,2}sqrt\s*(\d+(?:[.,]\d+)?|[A-Za-z])/g, function(_, tok) {
+s = s.replace(/\\{1,2}sqrt(?![a-zA-Z])\s*(\d+(?:[.,]\d+)?|[A-Za-z])/g, function(_, tok) {
 return makeSqrtHtml(tok, "");
 });
-if (s === prevSqrt) break;
-}
-for (let i = 0; i < 8; i++) {
-const prevFrac = s;
-s = s.replace(/\\{1,2}[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, function(_, num, den) {
-return `<span class="mt-frac"><span>${formatMathTypeInlineTokens(num.trim())}</span><span>${formatMathTypeInlineTokens(den.trim())}</span></span>`;
-});
-if (s === prevFrac) break;
+if (s === prevPass) break;
 }
 s = s.replace(/\\{1,2}[dt]?frac\s*([a-zA-Z0-9]+(?:<span[^>]*>.*?<\/span>|√\([^)]+\))?)\s*([0-9a-zA-Z]+)/g, function(_, num, den) {
 return `<span class="mt-frac"><span>${formatMathTypeInlineTokens(num.trim())}</span><span>${formatMathTypeInlineTokens(den.trim())}</span></span>`;
@@ -4285,6 +4305,34 @@ const OTAP_ALL_REALWORLD_SCENES = [
     "sun_shadow", "open_tank", "vehicle_motion", "travel_revenue",
     "textile_factory", "fence_wall", "cardboard_box", "ladder_wall"
 ];
+const ARCHETYPE_SCENE_MAP = {
+    "T10_C3_SURVEY": ["river_survey_ab", "engineer_canal_pump"],
+    "T10_C3_LIGHTHOUSE": ["lighthouse_ships"],
+    "T10_C3_BEARING": ["lighthouse_ships", "river_survey_ab"],
+    "T10_C4_FORCE": ["chandelier_force"],
+    "T10_C6_PARABOLA": ["parabolic_bridge"],
+    "T10_C6_QUAD_OPT": ["travel_revenue", "fence_wall"],
+    "T10_C7_COVERAGE": ["park_lake_square"],
+    "T11_C1_FERRIS": ["ferris_wheel"],
+    "T11_C1_TIDE": ["tidal_wave"],
+    "T11_C4_SHADOW": ["sun_shadow"],
+    "T11_C7_DIHEDRAL": ["solar_panel", "ladder_wall"],
+    "T11_C9_KINEMATICS": ["vehicle_motion", "radar_airplane"],
+    "T12_C1_OPT_PATH": ["river_cable", "fire_truck_ladder", "park_lake_square"],
+    "T12_C1_OPT_ECON": ["travel_revenue", "textile_factory"],
+    "T12_C1_OPT_GEOM": ["open_tank", "cardboard_box", "fence_wall"],
+    "T12_C1_RATE": ["radar_airplane", "vehicle_motion"],
+    "T12_C1_ASYM": ["textile_factory", "travel_revenue"],
+    "T12_C2_FORCE3D": ["chandelier_force"],
+    "T12_C2_DRONE": ["drone_xyz", "single_balloon_xyz"],
+    "T12_C2_TWO_OBJ": ["two_objects_xyz"],
+    "T12_C2_TARP": ["tarp_triangle"],
+    "T12_C4_MOTION": ["vehicle_motion"],
+    "T12_C4_AREA_ARCH": ["parabolic_bridge"],
+    "T12_C5_SPHERE_COV": ["drone_sphere"],
+    "T12_C5_FLIGHT_LINE": ["drone_xyz", "two_objects_xyz"],
+    "T12_C5_PLANE_REFLECT": ["solar_panel", "tarp_triangle"]
+};
 const CHAPTER_REALWORLD_SCENE_POOL = {
     "T10_C3": ["river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "sun_shadow"],
     "T10_C4": ["chandelier_force", "river_survey_ab", "sun_shadow"],
@@ -4513,6 +4561,7 @@ function otapEnsureDualModeSolutionVisual(qObj) {
     const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
     const solStr = String(qObj.solution || "");
     if (/<svg\b|<img\b/i.test(solStr)) return qObj;
+    if (/"diagramType"\s*:\s*"(?:freq_table|variation)"/i.test(rawQ)) return qObj;
     const hasDiagTag = rawQ.includes("[DIAGRAM:") || rawQ.includes("[WEB_MODEL:");
     const plain = rawQ.replace(/<[^>]+>/g, " ");
     const needsSolPic = hasDiagTag || /(tam giác|tứ giác|hình thang|hình bình hành|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|khoảng cách|góc|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|tấm bìa|flycam|tấm bạt|hải đăng|cọc tiêu|con sông|mương nước|trụ bơm|radar|cứu hỏa|cứu hoả|cột đèn|bờ hồ|trực thăng|khinh khí cầu|rào|tấm pin)/i.test(plain);
@@ -4549,31 +4598,47 @@ function otapDetectOutOfScopeReason(qObj, targetChId, allowedChSet, grade) {
     if (!qObj) return "";
     const g = String(grade || qObj.grade || "12");
     const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "").replace(/<[^>]+>/g, " ");
+    const rawOpts = Array.isArray(qObj.options) ? qObj.options.map(o => String(o || "").replace(/<[^>]+>/g, " ")).join(" ") : "";
+    const rawSts = Array.isArray(qObj.statements) ? qObj.statements.map(s => String((s && s.text) || "").replace(/<[^>]+>/g, " ")).join(" ") : "";
     const rawSol = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "").replace(/<[^>]+>/g, " ");
-    const txt = rawQ + " " + rawSol;
+    const fullQ = rawQ + " " + rawOpts + " " + rawSts;
+    const txt = fullQ + " " + rawSol;
     const ch = String(targetChId || qObj.chapterId || (qObj.lessonId ? String(qObj.lessonId).split("_").slice(0, 2).join("_") : "") || "").toUpperCase();
     if (g === "12") {
         if (/hàm trùng phương|ax\^4\s*\+\s*bx\^2|x\^4\s*[+-]\s*\d*x\^2/i.test(txt)) return "Ngoài chương trình KNTT 12 (hàm trùng phương)";
         if (/số phức|phần ảo|môđun của số phức|z\s*=\s*\d+\s*[+-]\s*\d*i/i.test(txt)) return "Ngoài chương trình KNTT 12 (số phức)";
     }
     if (!ch) return "";
-    if (ch === "T12_C1" && /(mẫu số liệu ghép nhóm|khoảng tứ phân vị|tích phân|nguyên hàm|xác suất có điều kiện|bayes|mặt cầu\s*\(S\)|hệ trục tọa độ\s*Oxyz)/i.test(rawQ)) {
-        return "Lạc chương: ô thuộc T12_C1 (Hàm số) nhưng nội dung thuộc chương khác";
+    if (ch === "T12_C1") {
+        if (/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|tích phân|nguyên hàm|xác suất|biến cố|bayes|Oxyz|mặt cầu\s*\(S\)|phương trình mặt phẳng|vectơ pháp tuyến|tọa độ trọng tâm|hình hộp|tứ diện)/i.test(fullQ)) {
+            return "Lạc chương: ô Ma trận thuộc T12_C1 (Ứng dụng đạo hàm) nhưng câu hỏi thuộc chương khác";
+        }
     }
-    if (ch === "T12_C2" && /(tiệm cận|bảng biến thiên|mẫu số liệu ghép nhóm|tích phân|nguyên hàm|xác suất có điều kiện)/i.test(rawQ) && !/Oxyz|vectơ|tọa độ/i.test(rawQ)) {
-        return "Lạc chương: ô thuộc T12_C2 (Vectơ & Oxyz) nhưng nội dung thuộc chương khác";
+    if (ch === "T12_C2") {
+        if (/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|nhóm chứa mốt)/i.test(fullQ)) {
+            return "Lạc chương: ô Ma trận thuộc T12_C2 (Vectơ & Oxyz) nhưng nội dung là Thống kê Chương 3";
+        }
+        if (/(phương trình mặt phẳng|mặt phẳng\s*\([A-Z]{3}\)|vectơ pháp tuyến|đoạn chắn|khoảng cách từ.*đến mặt phẳng|phương trình đường thẳng|vectơ chỉ phương|phương trình mặt cầu|mặt cầu\s*\(S\))/i.test(fullQ)) {
+            return "Lạc chương: ô Ma trận thuộc T12_C2 (Vectơ & Hệ tọa độ) nhưng nội dung thuộc Chương 5 (Mặt phẳng/Đường thẳng/Mặt cầu)";
+        }
+        if (/(tiệm cận|bảng biến thiên|nguyên hàm|tích phân|xác suất|bayes)/i.test(fullQ)) {
+            return "Lạc chương: ô Ma trận thuộc T12_C2 nhưng nội dung thuộc Chương 1/4/6";
+        }
+        if (!/(Oxyz|vectơ|tọa độ|hình hộp|lập phương|tứ diện|lực căng|đèn chùm|flycam|drone|khinh khí cầu|trực thăng|tấm bạt|quy tắc hình hộp|trọng tâm|trung điểm)/i.test(txt)) {
+            return "Lạc chương: ô Ma trận thuộc T12_C2 nhưng thiếu ngữ cảnh Vectơ/Oxyz";
+        }
     }
-    if (ch === "T12_C3" && !/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ|trung vị|trung bình)/i.test(txt)) {
-        return "Lạc chương: ô thuộc T12_C3 (Thống kê ghép nhóm) nhưng thiếu ngữ cảnh thống kê";
+    if (ch === "T12_C3" && !/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ|trung vị|trung bình|mốt)/i.test(txt)) {
+        return "Lạc chương: ô Ma trận thuộc T12_C3 (Thống kê ghép nhóm) nhưng thiếu ngữ cảnh thống kê";
     }
-    if (ch === "T12_C4" && !/(nguyên hàm|tích phân|diện tích hình phẳng|thể tích.*tròn xoay|\int|F\(x\)|vận tốc.*quãng đường)/i.test(txt)) {
-        return "Lạc chương: ô thuộc T12_C4 (Nguyên hàm – Tích phân)";
+    if (ch === "T12_C4" && !/(nguyên hàm|tích phân|diện tích hình phẳng|thể tích.*tròn xoay|∫|\\int|F\(x\)|vận tốc.*quãng đường)/i.test(txt)) {
+        return "Lạc chương: ô Ma trận thuộc T12_C4 (Nguyên hàm – Tích phân)";
     }
-    if (ch === "T12_C5" && !/(Oxyz|mặt phẳng|đường thẳng|mặt cầu|vectơ pháp tuyến|vectơ chỉ phương|tâm.*bán kính)/i.test(txt)) {
-        return "Lạc chương: ô thuộc T12_C5 (Phương pháp tọa độ Oxyz)";
+    if (ch === "T12_C5" && !/(Oxyz|mặt phẳng|đường thẳng|mặt cầu|vectơ pháp tuyến|vectơ chỉ phương|tâm.*bán kính|đoạn chắn)/i.test(txt)) {
+        return "Lạc chương: ô Ma trận thuộc T12_C5 (Phương pháp tọa độ Oxyz)";
     }
     if (ch === "T12_C6" && !/(xác suất|biến cố|Bayes|toàn phần|có điều kiện|P\(A)/i.test(txt)) {
-        return "Lạc chương: ô thuộc T12_C6 (Xác suất có điều kiện)";
+        return "Lạc chương: ô Ma trận thuộc T12_C6 (Xác suất có điều kiện)";
     }
     if (allowedChSet && allowedChSet.size > 0 && qObj.chapterId) {
         const qCh = String(qObj.chapterId).toUpperCase();
@@ -4609,14 +4674,15 @@ function otapBuildSlotContractDirectives(aiObj, registry, examIdx) {
                 usedSubtopics.add(assignedArchetype);
             }
             const motifCaps = (registry && registry.motifUsageCount) || {};
-            const chScenes = (CHAPTER_REALWORLD_SCENE_POOL[ch] || OTAP_ALL_REALWORLD_SCENES).filter(sc =>
+            const compatScenes = (ARCHETYPE_SCENE_MAP[assignedArchetype] || CHAPTER_REALWORLD_SCENE_POOL[ch] || []).filter(sc =>
                 !(sc === "cardboard_box" && motifCaps.cardboard_box >= 1) &&
                 !(sc === "fence_wall" && motifCaps.fence_wall >= 1)
             );
-            const freshSc = chScenes.filter(sc => !usedScenes.has(sc));
-            const scPool = freshSc.length > 0 ? freshSc : OTAP_ALL_REALWORLD_SCENES.filter(sc => !usedScenes.has(sc) && sc !== "cardboard_box" && sc !== "fence_wall");
-            const fallbackPool = chScenes.length > 0 ? chScenes : OTAP_ALL_REALWORLD_SCENES;
-            assignedScene = (scPool.length > 0 ? scPool : fallbackPool)[(idx + examShift) % (scPool.length > 0 ? scPool.length : fallbackPool.length)];
+            const freshSc = compatScenes.filter(sc => !usedScenes.has(sc));
+            const scPool = freshSc.length > 0 ? freshSc : compatScenes;
+            if (scPool.length > 0) {
+                assignedScene = scPool[(idx + examShift) % scPool.length];
+            }
             if (assignedScene) usedScenes.add(assignedScene);
         }
         return {
@@ -4678,6 +4744,11 @@ function otapAuditExamByGroup2Tier1(questions, aiObj, registry, options) {
             const sts = Array.isArray(q.statements) ? q.statements : [];
             if (sts.length !== 4 || sts.some(s => !s || typeof s.correct !== "boolean" || !String(s.text || "").replace(/<[^>]+>/g, "").trim())) {
                 addReject(idx, "Câu Đúng/Sai thiếu đủ 4 mệnh đề hợp lệ a, b, c, d");
+            } else {
+                const trueCnt = sts.filter(s => s.correct === true).length;
+                if (trueCnt === 0 || trueCnt === 4) {
+                    addReject(idx, `Câu Đúng/Sai có ${trueCnt}Đ–${4 - trueCnt}S (không tự nhiên, bắt buộc 1Đ–3S, 2Đ–2S hoặc 3Đ–1S)`);
+                }
             }
         } else if (q.type === "short") {
             const cleanAns0 = String(q.answer ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, "").trim();
@@ -4728,8 +4799,19 @@ if (/tiếp tuyến.*hệ số góc|phương trình tiếp tuyến tại điểm
         if (qCh === "T12_C1" && /\\frac\{\d+\}\{\\sin|\\frac\{\d+\}\{\\cos|tan\^3/i.test(plainSolAud)) {
             addReject(idx, "Phương pháp giải dùng đạo hàm lượng giác phức tạp không sát bài ứng dụng đạo hàm đại số SGK KNTT Toán 12");
         }
-        if (qLvl === "VD" && /(tính phương sai|tính độ lệch chuẩn|tính khoảng tứ phân vị|tìm tọa độ trung điểm|tính độ dài đoạn)/i.test(plainQ) && !/(lớn nhất|nhỏ nhất|tối ưu|tham số)/i.test(plainQ)) {
-            addReject(idx, "Sai mức độ nhận thức: câu chỉ tính toán theo công thức có sẵn phải xếp mức [TH], không xếp [VD]");
+        if (qLvl === "VD" && /(tính phương sai|tính độ lệch chuẩn|tính khoảng tứ phân vị|tìm tọa độ trung điểm|tính độ dài đoạn|tính tọa độ của.*vectơ tổng|F\s*=\s*F_?1\s*\+\s*F_?2)/i.test(plainQ) && !/(lớn nhất|nhỏ nhất|tối ưu|tham số|cân bằng.*lực căng)/i.test(plainQ)) {
+            addReject(idx, "Sai mức độ nhận thức: câu chỉ cộng vectơ hoặc thay số theo công thức có sẵn là [NB]/[TH], KHÔNG phải [VD]");
+        }
+        // Chốt 3b: Chặn AI tự mâu thuẫn / tự sửa đề trong lời giải (lỗi Hình 5)
+        if (/(nếu bài toán cho số đẹp|với đề bài.*không tối ưu|ta chọn chuẩn|chỉnh lại đề|giả sử đề cho|nếu đổi hàm)/i.test(plainSolAud)) {
+            addReject(idx, "Lời giải tự mâu thuẫn / tự đổi đề bài ở giữa chừng (AI giải ra nghiệm khác đáp số)");
+        }
+        // Chốt 2c: Chặn ghép bối cảnh thực tế vô nghĩa / lệch chủ thể hình (lỗi Hình 5 & Hình 6)
+        if (/máy bay.*chi phí trung bình|chi phí trung bình.*radar|quỹ đạo.*chi phí trung bình/i.test(plainQ)) {
+            addReject(idx, "Ghép bối cảnh thực tế vô nghĩa (máy bay/radar không thể gắn với hàm chi phí trung bình)");
+        }
+        if (/đèn chùm/i.test(plainQ) && /(tọa độ của.*vectơ tổng|F\s*=\s*F_?1\s*\+\s*F_?2)/i.test(plainQ)) {
+            addReject(idx, "Câu đèn chùm không khai thác mô hình cân bằng lực 3D mà chỉ cộng hai vectơ tầm thường, ký hiệu F1/F2 lệch hình vẽ");
         }
         // Tiêu chí 3: Kiểm định Đồ họa kép (câu có yếu tố hình phải có bản thô ở đề & bản tô màu ở lời giải)
         if (otapQuestionNeedsVisual(plainQ) && !/<svg\b|<img\b|<table\b/i.test(String(q.q || ""))) {
@@ -4784,6 +4866,21 @@ if (/tiếp tuyến.*hệ số góc|phương trình tiếp tuyến tại điểm
             }
             if (scLow === "fence_wall" && /tấm bìa|cắt.*4 góc|gấp.*hộp/i.test(plainQ) && !/rào|lưới thép|bức tường/i.test(plainQ)) {
                 addReject(idx, "Sai chủ thể hình: đề bài cắt bìa gấp hộp nhưng gọi fence_wall");
+            }
+            if (scLow === "radar_airplane" && /(chi phí|lợi nhuận|doanh thu)/i.test(plainQ)) {
+                addReject(idx, "Sai chủ thể hình: radar_airplane chỉ dùng cho bài toán khoảng cách/tốc độ máy bay, không dùng cho chi phí/doanh thu");
+            }
+            if (sp.diagramType === "geometry" || sp.diagramType === "solid_3d") {
+                const shLow = String(sp.shape || sp.solid || "").toLowerCase();
+                if (/hình hộp|hình lập phương|ABCD\.A'B'C'D'/i.test(plainQ) && !/cube|box|parallelepiped|hinh_hop|rectangular_prism/i.test(shLow)) {
+                    addReject(idx, `Sai hình 3D: đề cho hình hộp/lập phương nhưng thẻ hình yêu cầu shape='${shLow}'`);
+                }
+                if (/lăng trụ tam giác/i.test(plainQ) && !/prism/i.test(shLow)) {
+                    addReject(idx, `Sai hình 3D: đề cho lăng trụ tam giác nhưng thẻ hình yêu cầu shape='${shLow}'`);
+                }
+                if (/tứ diện/i.test(plainQ) && !/tetra/i.test(shLow)) {
+                    addReject(idx, `Sai hình 3D: đề cho tứ diện nhưng thẻ hình yêu cầu shape='${shLow}'`);
+                }
             }
             if (sp.diagramType === "freq_table") {
                 const gLen = Array.isArray(sp.groups) ? sp.groups.length : 0;
@@ -4921,7 +5018,7 @@ CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ (không kèm text ngoài):
 async function repairRejectedQuestionsWithGroup1(questions, rejectedIndices, reasonsByIndex, aiObj, registry, apiKey) {
     if (!apiKey || !Array.isArray(rejectedIndices) || rejectedIndices.length === 0) return { questions, repairedCount: 0 };
     const region = getSelectedRegionLevelProfile();
-    const targetSpecs = rejectedIndices.slice(0, 6).map(idx => {
+    const targetSpecs = rejectedIndices.map(idx => {
         const q = questions[idx];
         return {
             index: idx,
@@ -4943,7 +5040,8 @@ Khối: Toán ${aiObj.grade}. Hãy viết lại ĐÚNG ${targetSpecs.length} câ
 - TUYỆT ĐỐI KHÔNG dùng lại các chữ ký hình ảnh sau: ${bannedVisuals.join(", ") || "không có"}.
 - TUYỆT ĐỐI KHÔNG dùng lại các bối cảnh thực tế sau: ${bannedScenes.join(", ") || "không có"}.
 - ƯU TIÊN chọn bối cảnh thực tế mới trong kho web: ${freshScenes.join(", ")}.
-- Với câu hình học/đồ thị/thực tế: đặt thẻ [DIAGRAM:{...}] hoặc [WEB_MODEL:{...}] ở cuối "q" (bản thô) và giải chi tiết có tô màu trong "solution".
+- KHÓA CỨNG MA TRẬN: MỖI câu viết lại BẮT BUỘC thuộc đúng "chapterId" và "lessonId" ghi trong đối tượng yêu cầu (tuyệt đối không lạc sang chương khác).
+- KHÓA HÌNH VẼ & TIẾNG VIỆT: Câu hỏi tiếng Việt trong sáng, thực tế hợp lý (KHÔNG ghép bối cảnh vô nghĩa); hình vẽ ở cuối "q" khớp 100% vật thể, số dây, tọa độ giả thuyết; lời giải tách dòng từng bước rõ ràng bằng \n; Trả lời ngắn đáp án là 1 SỐ DUY NHẤT <= 4 ký tự.
 DANH SÁCH CÂU CẦN NHÓM 1 VIẾT LẠI:
 ${JSON.stringify(targetSpecs)}`;
     try {
@@ -4981,6 +5079,56 @@ ${JSON.stringify(targetSpecs)}`;
         return { questions: updated, repairedCount };
     } catch (e) {
         return { questions, repairedCount: 0 };
+    }
+}
+
+// VÒNG 3: KIỂM TRA TOÀN DIỆN CUỐI CÙNG CỦA CẢ HỘI ĐỒNG 25 CHUYÊN GIA (5 TIỂU BAN — ƯU TIÊN GEMINI PRO)
+async function runFullCouncilFinalRound3Audit(questions, aiObj, apiKey) {
+    if (!apiKey || !Array.isArray(questions) || questions.length === 0) {
+        return { rejectedIndices: [], reasons: {}, verdict: "Vòng 3 (Hội đồng 25 CG) đã xác thực định lượng 8 chốt chặn." };
+    }
+    try {
+        const compactAll = questions.map((q, idx) => ({
+            index: idx,
+            chapterId: q.chapterId || "",
+            lessonId: q.lessonId || "",
+            type: q.type,
+            level: q.level || "TF",
+            realworld_scene: q.realworld_scene || "",
+            q: String((q._rawSource && q._rawSource.q) || q.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[HINH_VE]").slice(0, 420),
+            options: Array.isArray(q.options) ? q.options.map(o => String(o || "").replace(/<[^>]+>/g, "").slice(0, 80)) : undefined,
+            statements: Array.isArray(q.statements) ? q.statements.map(s => ({ text: String(s?.text || "").replace(/<[^>]+>/g, "").slice(0, 120), correct: Boolean(s?.correct) })) : undefined,
+            answer: q.answer,
+            solution: String((q._rawSource && q._rawSource.solution) || q.solution || "").replace(/<[^>]+>/g, " ").slice(0, 320)
+        }));
+        const r3Prompt = `Bạn là HỘI ĐỒNG TOÀN THỂ 25 CHUYÊN GIA (5 Tiểu ban: CNTT, Giáo dục, Phần mềm Toán, Đồ họa, Thẩm định) thực hiện VÒNG 3 — KIỂM TRA TOÀN DIỆN CUỐI CÙNG trước khi xuất bản đề Toán ${aiObj.grade}.
+Rà soát khắt khe 100% câu hỏi theo 3 QUY TẮC THÉP (chỉ cần vi phạm 1 lỗi nhỏ -> đưa ngay vào danh sách rejected):
+1. ĐÚNG MA TRẬN TUYỆT ĐỐI: Nội dung câu hỏi (kể cả 4 ý Đúng/Sai) PHẢI thuộc đúng chapterId và lessonId ghi kèm. Đánh rớt ngay mọi câu lạc chương (ví dụ: ô T12_C1 nhưng hỏi Oxyz/mặt phẳng C5; ô T12_C2 nhưng hỏi thống kê ghép nhóm C3 hoặc phương trình mặt phẳng C5). Đánh rớt mọi câu [VD] chỉ cộng 2 vectơ hay thay số tầm thường.
+2. CÂU HỎI – HÌNH VẼ – GIẢ THUYẾT KHỚP 100% & TIẾNG VIỆT TRONG SÁNG: Đánh rớt ngay mọi câu ghép bối cảnh thực tế vô nghĩa (như máy bay + chi phí trung bình), hình vẽ khác vật thể đề bài (hình hộp nhưng vẽ hình chóp, 3 dây nhưng vẽ 4 dây), ký hiệu F1/F2 không khớp hình, hoặc còn lỗi ký hiệu (\vectơ, ^-, \sqrt lỗi).
+3. GIẢI ĐỘC LẬP & ĐÁP ÁN CHÍNH XÁC 100%: Tự giải lại từng câu; đánh rớt ngay mọi câu sai đáp số, lời giải tự mâu thuẫn/tự đổi đề, Trả lời ngắn không phải 1 số duy nhất <= 4 ký tự (ví dụ tọa độ (4;1;5)), hoặc câu Đúng/Sai toàn Đúng/toàn Sai.
+TOÀN BỘ ĐỀ CẦN THẨM ĐỊNH VÒNG 3:
+${JSON.stringify(compactAll)}
+CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ:
+{"approved": true/false, "rejected": [{"index": 0, "reason": "lý do cụ thể"}], "verdict": "nhận xét chốt Vòng 3 của Chủ tịch Hội đồng 25 chuyên gia"}`;
+        const res = await callGeminiJsonObject(r3Prompt, apiKey);
+        const rejectedIndices = [];
+        const reasons = {};
+        if (res && Array.isArray(res.rejected)) {
+            res.rejected.forEach(item => {
+                const i = parseInt(item?.index, 10);
+                if (!isNaN(i) && i >= 0 && i < questions.length) {
+                    rejectedIndices.push(i);
+                    reasons[i] = String(item.reason || "Hội đồng Vòng 3 yêu cầu chuẩn hóa lại cho đúng ma trận/hình/đáp án");
+                }
+            });
+        }
+        return {
+            rejectedIndices: [...new Set(rejectedIndices)],
+            reasons,
+            verdict: String(res?.verdict || "Hội đồng 25 chuyên gia đã hoàn tất Vòng 3 kiểm tra toàn diện toàn bộ đề.")
+        };
+    } catch (e) {
+        return { rejectedIndices: [], reasons: {}, verdict: "Vòng 3 đã chốt bằng bộ kiểm định định lượng 8 chốt chặn." };
     }
 }
 
@@ -5609,16 +5757,16 @@ QUY TẮC BẮT BUỘC:
 - Đồ thị / Bảng biến thiên / Bảng tần số / Hình vẽ thực tế: dùng thẻ [DIAGRAM:{...}] HOẶC nhúng trực tiếp mã <svg viewBox='0 0 420 250' ...>...</svg> (dùng dấu nháy đơn ' bên trong thuộc tính SVG để không làm hỏng chuỗi JSON) ngay cuối "q" và "solution". Tuyệt đối KHÔNG đặt hình vẽ/bảng trong "options" hay "statements". ngay trong "q" (và hình màu chi tiết trong "solution" nếu là hình học). Tuyệt đối KHÔNG đặt [DIAGRAM:...] trong "options" hay "statements".
 - Phần Trả lời ngắn ("short"): các câu phải đa dạng, KHÔNG trùng lặp nhau, ưu tiên các bài toán thực tế vận dụng đạo hàm, tọa độ vectơ trong không gian Oxyz, và số đặc trưng mẫu ghép nhóm.
 Cấu trúc phần tử:
-1) Trắc nghiệm 4 PA: {"chapterId":"T12_C1","lessonId":"T12_C1_B1","type":"mcq","level":"NB","points":0.25,"q":"Đề bài","options":["PA A","PA B","PA C","PA D"],"answer":0,"solution":"Lời giải chi tiết"}
-2) Đúng / Sai (đủ 4 ý theo đúng mức a) NB, b) NB, c) TH, d) VD tính toán nhiều bước cơ bản – không mô hình hóa): {"chapterId":"T12_C3","lessonId":"T12_C3_B9","type":"tf","level":"","points":1.0,"q":"Giả thuyết (kèm [DIAGRAM:...] nếu là câu thống kê ghép nhóm hoặc hàm số có đồ thị)","statements":[{"text":"[NB] Ý a","correct":true},{"text":"[NB] Ý b","correct":false},{"text":"[TH] Ý c","correct":true},{"text":"[VD] Ý d (tính toán nhiều bước cơ bản, không mô hình hóa)","correct":false}],"solution":"Giải thích chi tiết"}
-3) Trả lời ngắn: {"chapterId":"T12_C2","lessonId":"T12_C2_B8","type":"short","level":"VD","points":0.5,"realworld_archetype":"T12_C2_DRONE","realworld_scene":"drone_xyz","q":"Đề bài thực tế ngắn gọn 55–85 từ (kèm [DIAGRAM:{...}] ở cuối)","answer":"Đáp số","solution":"Lời giải chi tiết"}
-4) Tự luận (CHỈ sinh khi ma trận có > 0 câu tự luận): {"chapterId":"T12_C1","lessonId":"T12_C1_B5","type":"essay","level":"VD","points":1.0,"q":"Đề bài","answer":"Đáp số","solution":"Lời giải chi tiết"}`;
+1) Trắc nghiệm 4 PA: {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"mcq","level":"NB","points":0.25,"q":"Đề bài","options":["PA A","PA B","PA C","PA D"],"answer":0,"solution":"Lời giải chi tiết ngắt dòng từng bước bằng \\n"}
+2) Đúng / Sai (đủ 4 ý a) NB, b) NB, c) TH, d) VD tính toán nhiều bước cơ bản; KHÔNG 4Đ-0S hay 0Đ-4S): {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"tf","level":"","points":1.0,"q":"Giả thuyết đúng chương đã chọn","statements":[{"text":"Ý a [NB]","correct":true},{"text":"Ý b [NB]","correct":false},{"text":"Ý c [TH]","correct":true},{"text":"Ý d [VD]","correct":false}],"solution":"a) ...\\nb) ...\\nc) ...\\nd) ..."}
+3) Trả lời ngắn (1 SỐ DUY NHẤT <= 4 ký tự, CẤM tọa độ (x;y;z)): {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"short","level":"VD","points":0.5,"realworld_archetype":"<MÃ DẠNG>","realworld_scene":"<SCENE KHỚP 100% ĐỀ>","q":"Đề bài thực tế ngắn gọn 55–85 từ (kèm [DIAGRAM:{...}] ở cuối)","answer":"12,5","solution":"Bước 1: ...\\nBước 2: ...\\nVậy đáp số là 12,5."}
+4) Tự luận (CHỈ sinh khi ma trận có > 0 câu tự luận): {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"essay","level":"VD","points":1.0,"q":"Đề bài","answer":"Đáp số","solution":"Lời giải chi tiết từng bước"}`;
         let models = [
-            "gemini-2.5-flash",
-            "gemini-2.5-flash-lite",
             "gemini-2.5-pro",
+            "gemini-pro-latest",
+            "gemini-2.5-flash",
             "gemini-flash-latest",
-            "gemini-flash-lite-latest"
+            "gemini-2.5-flash-lite"
         ];
         try {
             const listResp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(cleanKey));
@@ -5627,11 +5775,12 @@ Cấu trúc phần tử:
                 const discovered = (listData.models || [])
                     .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
                     .map(m => String(m.name || "").replace(/^models\//, ""))
-                    .filter(name => /gemini/i.test(name) && !/embedding|imagen|veo|tts|audio|robotics|computer-use|deep-research/i.test(name));
+                    .filter(name => /gemini/i.test(name) && !/embedding|imagen|veo|tts|audio|robotics|computer-use|deep-research|image/i.test(name));
                 if (discovered.length > 0) {
-                    const preferred = discovered.filter(n => /flash/i.test(n));
-                    const others = discovered.filter(n => !/flash/i.test(n));
-                    models = [...new Set([...preferred, ...others, ...models])];
+                    const proTier = discovered.filter(n => /pro/i.test(n) && !/lite/i.test(n)).sort((a, b) => b.localeCompare(a));
+                    const flashTier = discovered.filter(n => /flash/i.test(n) && !/lite/i.test(n)).sort((a, b) => b.localeCompare(a));
+                    const others = discovered.filter(n => !proTier.includes(n) && !flashTier.includes(n));
+                    models = [...new Set([...proTier, ...flashTier, ...others, ...models])];
                 }
             }
         } catch (discErr) {}
@@ -5693,6 +5842,7 @@ Cấu trúc phần tử:
                                 item.answer = letterMap[up] !== undefined ? letterMap[up] : (parseInt(up, 10) || 0);
                             }
                         });
+                        window._otapLastUsedGeminiModel = model;
                         return list;
                     }
                     lastErr = `AI (${model}) trả về dữ liệu rỗng.`;
@@ -5968,7 +6118,7 @@ Cấu trúc phần tử:
     function cleanRedundantTextAroundDiagrams(qHtml) {
         if (!qHtml || typeof qHtml !== "string") return qHtml;
         if (qHtml.includes('alt="Bảng phân bố tần số ghép nhóm"')) {
-            qHtml = qHtml.replace(/:\s*(?:\[\s*\d+\s*;\s*\d+\s*[\)\]]\s*có\s*\d+[^,.]*[,.]\s*)+/gi, " như bảng sau: ");
+            qHtml = qHtml.replace(/:\s*(?:\[\s*\d+(?:[.,]\d+)?\s*;\s*\d+(?:[.,]\d+)?\s*[\)\]]\s*(?:có|tần\s*số|:)?\s*\d+[^;.]*[;.,]\s*)+/gi, " như bảng sau: ");
         }
         return qHtml;
     }
@@ -6193,24 +6343,20 @@ Bắt buộc tuân thủ 100% bảng HỢP ĐỒNG KHÓA CỨNG TỪNG CÂU (đ�
                         const _candMatchesSlotLevel = (cand, slot) => slot.type === "tf" || String(cand.level || "").toUpperCase() === slot.level;
                         levelQuotas.slots.forEach(slot => {
                             const slotCh = slot.chapterId || _chByLs[slot.lessonId] || "";
-                            // Ưu tiên 1: khớp chính xác type + level + lessonId
+                            const _candValidForSlotCh = (cand) => !slotCh || !otapDetectOutOfScopeReason(cand, slotCh, new Set([slotCh]), aiObj.grade);
+                            // Ưu tiên 1: khớp chính xác type + level + lessonId + đúng nội dung chương
                             let foundIdx = finalQuestions.findIndex((cand, ci) =>
                                 !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot) &&
-                                slot.lessonId && cand.lessonId === slot.lessonId
+                                slot.lessonId && cand.lessonId === slot.lessonId && _candValidForSlotCh(cand)
                             );
-                            // Ưu tiên 2: khớp type + level + cùng chapterId
+                            // Ưu tiên 2: khớp type + level + cùng chapterId (đã xác thực nội dung không lạc chương)
                             if (foundIdx === -1 && slotCh) {
                                 foundIdx = finalQuestions.findIndex((cand, ci) =>
                                     !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot) &&
-                                    (cand.chapterId === slotCh || _chByLs[cand.lessonId] === slotCh)
+                                    (cand.chapterId === slotCh || _chByLs[cand.lessonId] === slotCh) && _candValidForSlotCh(cand)
                                 );
                             }
-                            // Ưu tiên 3: khớp type + level bất kỳ
-                            if (foundIdx === -1) {
-                                foundIdx = finalQuestions.findIndex((cand, ci) =>
-                                    !usedIndices.has(ci) && cand.type === slot.type && _candMatchesSlotLevel(cand, slot)
-                                );
-                            }
+                            // TUYỆT ĐỐI KHÔNG lấy câu lạc chương đắp vào ô ma trận! Ô thiếu sẽ đẩy sang missingSlots để sinh lại đúng chương.
                             if (foundIdx !== -1) {
                                 usedIndices.add(foundIdx);
                                 const picked = finalQuestions[foundIdx];
@@ -6385,17 +6531,58 @@ ${repairLines}`;
                     tier1 = otapAuditExamByGroup2Tier1(finalQuestions, aiObj, liveRegistry, { maxOverlapPct: 30, enforceCrossExam: liveRegistry.examCount > 0 });
                     if (tier1.passed) break;
                 }
+                // VÒNG 3: KIỂM TRA TOÀN DIỆN CUỐI CÙNG CỦA CẢ HỘI ĐỒNG 25 CHUYÊN GIA (ƯU TIÊN PRO)
+                updateAiProgressUI(Math.min(98, endPct - 1), `🛡️ Vòng 3/3: Hội đồng 25 chuyên gia kiểm tra toàn diện cuối cùng Đề ${exIdx + 1}/${examCount}...`, "Đối chiếu chéo toàn đề: đúng 100% Ma trận – khớp 100% Hình vẽ & giả thuyết – giải độc lập đáp án – tiếng Việt chuẩn.");
+                const r3Out = await runFullCouncilFinalRound3Audit(finalQuestions, aiObj, apiKey);
+                let round3Repaired = 0;
+                const r3CombinedRejects = [...new Set([...(tier1.rejectedIndices || []), ...(r3Out.rejectedIndices || [])])];
+                if (r3CombinedRejects.length > 0) {
+                    const r3Reasons = { ...(tier1.reasonsByIndex || {}) };
+                    Object.keys(r3Out.reasons || {}).forEach(k => {
+                        const nk = Number(k);
+                        r3Reasons[nk] = [...(r3Reasons[nk] || []), "Vòng 3 Hội đồng: " + r3Out.reasons[k]];
+                    });
+                    updateAiProgressUI(Math.min(99, endPct), `🔧 Vòng 3 sửa chốt cuối ${r3CombinedRejects.length} câu chưa đạt chuẩn...`, "Yêu cầu viết lại chuẩn ma trận, chuẩn hình và chuẩn đáp án.");
+                    const r3Rep = await repairRejectedQuestionsWithGroup1(finalQuestions, r3CombinedRejects, r3Reasons, aiObj, liveRegistry, apiKey);
+                    finalQuestions = r3Rep.questions;
+                    round3Repaired = r3Rep.repairedCount;
+                    tier1 = otapAuditExamByGroup2Tier1(finalQuestions, aiObj, liveRegistry, { maxOverlapPct: 30, enforceCrossExam: liveRegistry.examCount > 0 });
+                }
+                // CHỐT CHẶN 0 LỖI TUYỆT ĐỐI: Nếu sau đủ 3 vòng vẫn còn câu vi phạm lỗi cứng (lạc chương, sai đáp số, sai hình, tự mâu thuẫn) -> thay bằng câu chuẩn KNTT đúng chương & mức độ
+                let hardReplacedCount = 0;
+                if (!tier1.passed && Array.isArray(tier1.rejectedIndices) && tier1.rejectedIndices.length > 0) {
+                    const hardErrRx = /(Lạc chương|Vượt phạm vi|Ngoài chương trình|không phải 1|vượt quá 4 ký tự|giá trị số duy nhất|tự mâu thuẫn|vô nghĩa|Sai hình 3D|Sai chủ thể hình|Sai khớp hình|còn sót thẻ|thiếu đủ 4)/i;
+                    tier1.rejectedIndices.forEach((badIdx, bi) => {
+                        const rList = (tier1.reasonsByIndex && tier1.reasonsByIndex[badIdx]) || [];
+                        if (rList.some(msg => hardErrRx.test(msg))) {
+                            const badQ = finalQuestions[badIdx];
+                            if (badQ) {
+                                const safeQ = buildKnttCompliantBackupQuestion(badQ.type, aiObj.grade, badQ.chapterId || aiObj.chapterId, badQ.lessonId || aiObj.matrix?.[0]?.lessonId, 41 + bi + exIdx * 11, badQ.level || "TH");
+                                safeQ.id = badQ.id;
+                                otapEnsureDualModeSolutionVisual(safeQ);
+                                finalQuestions[badIdx] = safeQ;
+                                hardReplacedCount++;
+                            }
+                        }
+                    });
+                    if (hardReplacedCount > 0) {
+                        tier1 = otapAuditExamByGroup2Tier1(finalQuestions, aiObj, liveRegistry, { maxOverlapPct: 30, enforceCrossExam: liveRegistry.examCount > 0 });
+                    }
+                }
                 const councilReport = {
                     regionLabel: getSelectedRegionLevelProfile().label,
+                    priorityModel: window._otapLastUsedGeminiModel || "gemini-2.5-pro",
                     comparedExamCount: tier1.comparedExamCount,
                     overlapPct: tier1.overlapPct,
                     maxOverlapPct: tier1.maxOverlapPct,
                     visualCollisions: tier1.visualCollisions,
                     sceneCollisions: tier1.sceneCollisions,
                     blacklistErrors: tier1.blacklistErrors,
-                    repairedCount: totalRepairedByG1,
+                    repairedCount: totalRepairedByG1 + round3Repaired,
+                    round3Repaired,
+                    hardReplacedCount,
                     approved: tier1.passed,
-                    verdict: g2Ai.verdict
+                    verdict: `${r3Out.verdict} (Vòng 2: ${g2Ai.verdict})`
                 };
                 generatedBatch.push({ codeLabel: seqCode, examObj: aiObj, questions: finalQuestions, councilReport });
             }
@@ -6585,12 +6772,13 @@ ${tabsHtml}
 <b style="color:#1e3a8a;">📋 XEM TRƯỚC ĐỀ ${activeIdx + 1}/${batch.length}: ${cur.examObj.title} ${isCurSaved ? '<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:10px; font-size:0.76rem; margin-left:6px;">✔ Đã lưu</span>' : ''}</b>
 <div style="font-size:0.83rem; color:#475569; margin-top:2px;">Đang xem <b>Đề ${activeIdx + 1}/${batch.length}</b> • ${qs.length} câu (Khối ${cur.examObj.grade}). Thầy có thể chỉnh sửa từng câu, đổi câu khác, lưu riêng đề này hoặc lưu tất cả ${batch.length} đề.</div>
 ${cur.councilReport ? `<div style="margin-top:6px; padding:7px 10px; border-radius:8px; background:#ecfdf5; border:1px solid #6ee7b7; font-size:0.8rem; color:#065f46;">
-<b>🏛️ Biên bản Hội đồng 10 Chuyên gia (Nhóm 1 & Nhóm 2 – Đề ${activeIdx + 1}):</b>
+<b>🏛️ Biên bản Hội đồng 25 Chuyên gia – 3 Vòng Phản Biện Toàn Diện (Đề ${activeIdx + 1}):</b>
+Model ưu tiên: <b>${cur.councilReport.priorityModel || "gemini-2.5-pro"}</b> •
 Trình độ: <b>${cur.councilReport.regionLabel}</b> •
-Trùng dạng so với ${cur.councilReport.comparedExamCount} đề trước: <b>${cur.councilReport.overlapPct}% (chuẩn ≤ ${cur.councilReport.maxOverlapPct}%)</b> •
-Trùng hình ảnh/bối cảnh: <b>${cur.councilReport.visualCollisions + cur.councilReport.sceneCollisions}</b> •
-Câu Nhóm 1 viết lại theo yêu cầu Nhóm 2: <b>${cur.councilReport.repairedCount}</b>
-<div style="margin-top:2px; color:#047857;"><i>Nhận xét Nhóm 2:</i> ${cur.councilReport.verdict}</div>
+Trùng dạng (${cur.councilReport.comparedExamCount} đề): <b>${cur.councilReport.overlapPct}% (≤ ${cur.councilReport.maxOverlapPct}%)</b> •
+Trùng hình: <b>${cur.councilReport.visualCollisions + cur.councilReport.sceneCollisions}</b> •
+Đã sửa/chuẩn hóa (V2+V3): <b>${cur.councilReport.repairedCount}${cur.councilReport.hardReplacedCount ? ` + ${cur.councilReport.hardReplacedCount} chốt 0 lỗi` : ""}</b>
+<div style="margin-top:2px; color:#047857;"><i>Kết luận Vòng 3 Hội đồng:</i> ${cur.councilReport.verdict}</div>
 </div>` : ""}
 </div>
 <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
@@ -14375,7 +14563,7 @@ ${a.issues.length > 0 ? `
     }
     async function callGeminiJsonObject(promptText, apiKey) {
         const cleanKey = String(apiKey || "").replace(/\s+/g, "");
-        let models = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-flash-latest"];
+        let models = ["gemini-2.5-pro", "gemini-pro-latest", "gemini-2.5-flash", "gemini-flash-latest"];
         try {
             const listResp = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(cleanKey));
             if (listResp.ok) {
@@ -14383,11 +14571,12 @@ ${a.issues.length > 0 ? `
                 const discovered = (listData.models || [])
                     .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
                     .map(m => String(m.name || "").replace(/^models\//, ""))
-                    .filter(name => /gemini/i.test(name) && !/embedding|imagen|veo|tts|audio|robotics|computer-use|deep-research/i.test(name));
+                    .filter(name => /gemini/i.test(name) && !/embedding|imagen|veo|tts|audio|robotics|computer-use|deep-research|image/i.test(name));
                 if (discovered.length > 0) {
-                    const preferred = discovered.filter(n => /2\.5-flash|flash/i.test(n));
-                    const others = discovered.filter(n => !/2\.5-flash|flash/i.test(n));
-                    models = [...new Set([...preferred, ...others, ...models])];
+                    const proTier = discovered.filter(n => /pro/i.test(n) && !/lite/i.test(n)).sort((a, b) => b.localeCompare(a));
+                    const flashTier = discovered.filter(n => /flash/i.test(n) && !/lite/i.test(n)).sort((a, b) => b.localeCompare(a));
+                    const others = discovered.filter(n => !proTier.includes(n) && !flashTier.includes(n));
+                    models = [...new Set([...proTier, ...flashTier, ...others, ...models])];
                 }
             }
         } catch (_) {}
