@@ -867,6 +867,7 @@
 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
 <b style="color:#1e3a8a;" id="eem-q-count-label">Danh sách câu hỏi trong đề:</b>
 <div style="display:flex; gap:6px; flex-wrap:wrap;">
+<button type="button" class="btn btn-sm" style="background:#7c3aed;" onclick="openExamAuditModal(document.getElementById('eem-exam-id').value)">🔎 Rà soát đề</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="downloadExamToWordDocx(document.getElementById('eem-exam-id').value)">📥 Tải Word (.docx)</button>
 <button type="button" class="btn btn-success btn-sm" onclick="saveExamMetadataAndRefresh()">💾 Lưu thông tin đề</button>
 </div>
@@ -881,6 +882,61 @@
 <div style="display:flex; justify-content:flex-end;">
 <button type="button" class="btn btn-outline" onclick="closePreviewQuestionModal()">Đóng</button>
 </div>
+</div>
+</div>
+<div id="bank-dedup-modal" class="modal-backdrop hidden">
+<div class="modal-box" style="max-width:780px; max-height:92vh; overflow-y:auto;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+<h3 style="margin:0; color:#6d28d9;">🔍 RÀ SOÁT &amp; XÓA CÂU HỎI TRÙNG LẶP TRONG NGÂN HÀNG</h3>
+<button type="button" class="btn btn-outline btn-sm" onclick="closeBankDedupModal()">✖ Đóng</button>
+</div>
+<div style="background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:10px; padding:11px 14px; margin-bottom:12px;">
+<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:end;">
+<div>
+<label for="bdm-threshold" style="font-size:0.83rem; margin-bottom:4px;">Ngưỡng % giống nhau:</label>
+<div style="display:flex; align-items:center; gap:6px;">
+<input type="number" id="bdm-threshold" value="75" min="40" max="100" step="5" style="width:74px; padding:6px 8px; text-align:center; font-weight:800; color:#5b21b6;">
+<span style="display:inline-flex; gap:4px;">
+<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:0.75rem;" onclick="setBankDedupPct(60)">60%</button>
+<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:0.75rem;" onclick="setBankDedupPct(75)">75%</button>
+<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:0.75rem;" onclick="setBankDedupPct(85)">85%</button>
+<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:0.75rem;" onclick="setBankDedupPct(95)">95%</button>
+</span>
+</div>
+</div>
+<div>
+<label for="bdm-scope" style="font-size:0.83rem; margin-bottom:4px;">Phạm vi quét:</label>
+<select id="bdm-scope" style="font-size:0.84rem; padding:7px 10px; min-width:170px;">
+<option value="grade">Khối đang mở</option>
+<option value="ALL">Toàn bộ ngân hàng (10–11–12)</option>
+</select>
+</div>
+<button type="button" class="btn btn-sm" style="background:#7c3aed;" onclick="runBankDuplicateScan()">🔍 Quét ngay (0 tốn API)</button>
+</div>
+<div id="bdm-summary" style="font-size:0.83rem; font-weight:700; color:#4c1d95; margin-top:8px;"></div>
+</div>
+<div id="bdm-toolbar" class="hidden" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+<span style="font-size:0.82rem; color:#475569;">Hệ thống tự chọn giữ bản đầy đủ nhất và đánh dấu sẵn các bản trùng dư thừa:</span>
+<button type="button" class="btn btn-danger btn-sm" id="btn-bdm-delete" onclick="deleteSelectedDuplicateBankQuestions()">🗑️ Xóa các câu trùng đã chọn</button>
+</div>
+<div id="bdm-results" style="max-height:50vh; overflow-y:auto;"></div>
+</div>
+</div>
+<div id="exam-audit-modal" class="modal-backdrop hidden">
+<div class="modal-box" style="max-width:780px; max-height:92vh; overflow-y:auto;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+<h3 style="margin:0; color:#6d28d9;" id="eam-title">🔎 RÀ SOÁT TÍNH ĐÚNG / SAI CỦA ĐỀ</h3>
+<button type="button" class="btn btn-outline btn-sm" onclick="closeExamAuditModal()">✖ Đóng</button>
+</div>
+<input type="hidden" id="eam-exam-id">
+<div id="eam-summary-box" style="padding:10px 14px; border-radius:9px; background:#eff6ff; border:1.5px solid #93c5fd; font-size:0.86rem; margin-bottom:10px;"></div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+<button type="button" class="btn btn-sm" style="background:#7c3aed;" id="btn-eam-ai-solve" onclick="runAiIndependentExamAudit()">🧠 AI Giải độc lập kiểm tra Đúng/Sai</button>
+<button type="button" class="btn btn-outline btn-sm hidden" id="btn-eam-balance-mcq" onclick="balanceCurrentAuditedExamMcq()">🎲 Trộn đều đáp án A/B/C/D</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="openExamAuditModal(document.getElementById('eam-exam-id').value)">🔄 Quét lại</button>
+<span id="eam-ai-status" style="font-size:0.82rem; font-weight:700; color:#5b21b6;"></span>
+</div>
+<div id="eam-results" style="max-height:52vh; overflow-y:auto;"></div>
 </div>
 </div>
 <div id="sync-center-modal" class="modal-backdrop hidden">
@@ -1110,7 +1166,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261215v20"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261215v21"></script>
 <script>
 if (!window.MATH_SVG_ENGINE) {
 (function(){
@@ -1260,6 +1316,7 @@ const autoAltRe = /<img\b[^>]*src=["']data:image\/png;base64,[^"']+["'][^>]*alt=
 const autoAltRe2 = /<img\b[^>]*alt=["'](?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*src=["']data:image\/png;base64,[^"']+["'][^>]*>/gi;
 sOut = sOut.replace(autoAltRe, "").replace(autoAltRe2, "");
 }
+sOut = sOut.replace(/<div class="otap-sol-vis-wrap"[^>]*>[\s\S]*?<\/div><\/div>/gi, "");
 if ((sOut.indexOf("[DIAGRAM:") !== -1 || sOut.indexOf("[WEB_MODEL:") !== -1) && sOut.indexOf("<svg") !== -1) {
 sOut = sOut.replace(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>/gi, "");
 }
@@ -2228,13 +2285,16 @@ ctx.restore();
 function drawFunctionGraphPng(spec) {
 try {
 if (typeof document === "undefined" || !document.createElement) return "";
+const dpr = Number(window._otapDocxExportDpr) || 1.25;
+const logW = 500, logH = 390;
 const canvas = document.createElement("canvas");
-canvas.width = 500;
-canvas.height = 390;
+canvas.width = Math.round(logW * dpr);
+canvas.height = Math.round(logH * dpr);
 const ctx = canvas.getContext("2d");
 if (!ctx) return "";
+ctx.scale(dpr, dpr);
 ctx.fillStyle = "#ffffff";
-ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.fillRect(0, 0, logW, logH);
 const kind = (spec && spec.kind) || "cubic_pos";
 let cx = 250, cy = 200, scale = 38;
 const padL = 26, padR = 474, padT = 24, padB = 366;
@@ -2445,7 +2505,7 @@ drawRoundText(ctx, yStr, cx + (xv > 0 ? -20 : 18), py + 6, 17, { align: "center"
 });
 }
 const dataUrl = canvas.toDataURL("image/png");
-return `<img src="${dataUrl}" alt="Đồ thị hàm số" style="display:block;max-width:100%;width:440px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.06);">`;
+return `<img src="${dataUrl}" data-w="${logW}" data-h="${logH}" alt="Đồ thị hàm số" style="display:block;max-width:100%;width:440px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.06);">`;
 } catch (e) {
 return "";
 }
@@ -2453,22 +2513,25 @@ return "";
 function drawVariationTablePng(spec) {
 try {
 if (typeof document === "undefined" || !document.createElement) return "";
+const dpr = Number(window._otapDocxExportDpr) || 1.25;
+const logW = 820, logH = 290;
 const canvas = document.createElement("canvas");
-canvas.width = 820;
-canvas.height = 290;
+canvas.width = Math.round(logW * dpr);
+canvas.height = Math.round(logH * dpr);
 const ctx = canvas.getContext("2d");
 if (!ctx) return "";
+ctx.scale(dpr, dpr);
 ctx.fillStyle = "#ffffff";
-ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.fillRect(0, 0, logW, logH);
 ctx.strokeStyle = "#1e293b";
 ctx.lineWidth = 2.0;
-ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+ctx.strokeRect(12, 12, logW - 24, logH - 24);
 ctx.fillStyle = "#f8fafc";
 ctx.fillRect(13, 13, 94, 264);
 ctx.strokeStyle = "#334155";
 ctx.lineWidth = 1.5;
 [78, 144].forEach(y => {
-ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(canvas.width - 12, y); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(logW - 12, y); ctx.stroke();
 });
 ctx.beginPath(); ctx.moveTo(107, 12); ctx.lineTo(107, 278); ctx.stroke();
 const hdrLabelY = (spec && spec.yLabel) || "f(x)";
@@ -2598,7 +2661,7 @@ const ey = yEnd - uy * pad;
 drawCanvasArrow(ctx, sx, sy, ex, ey, 11, "#1d4ed8", 2.4);
 }
 const dataUrl = canvas.toDataURL("image/png");
-return `<img src="${dataUrl}" alt="Bảng biến thiên" style="display:block;max-width:100%;width:680px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.06);">`;
+return `<img src="${dataUrl}" data-w="${logW}" data-h="${logH}" alt="Bảng biến thiên" style="display:block;max-width:100%;width:680px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.06);">`;
 } catch (e) {
 return "";
 }
@@ -2649,15 +2712,19 @@ freqs = freqs.map(v => (v === null || v === undefined || String(v).trim() === ""
 const row1Label = (spec && spec.row1Label) || "Nhóm số liệu";
 const row2Label = (spec && spec.row2Label) || "Tần số (n)";
 const k = groups.length;
+const dpr = Number(window._otapDocxExportDpr) || 1.25;
 const firstColW = 195;
 const dataColW = 138;
+const logW = firstColW + k * dataColW + 24;
+const logH = 156;
 const canvas = document.createElement("canvas");
-canvas.width = firstColW + k * dataColW + 24;
-canvas.height = 156;
+canvas.width = Math.round(logW * dpr);
+canvas.height = Math.round(logH * dpr);
 const ctx = canvas.getContext("2d");
 if (!ctx) return "";
+ctx.scale(dpr, dpr);
 ctx.fillStyle = "#ffffff";
-ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.fillRect(0, 0, logW, logH);
 const x0 = 12, y0 = 12, w = firstColW + k * dataColW, h = 132;
 ctx.strokeStyle = "#1e3a8a";
 ctx.lineWidth = 2.2;
@@ -2679,7 +2746,7 @@ drawRoundText(ctx, String(groups[i]), cx, y0 + h * 0.25, 18, { weight: "700", al
 drawRoundText(ctx, String(freqs[i]), cx, y0 + h * 0.75, 19, { weight: "800", align: "center", baseline: "middle", halo: false });
 }
 const dataUrl = canvas.toDataURL("image/png");
-return `<img src="${dataUrl}" alt="Bảng phân bố tần số ghép nhóm" style="display:block;max-width:100%;width:${Math.min(700, canvas.width)}px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.06);">`;
+return `<img src="${dataUrl}" data-w="${logW}" data-h="${logH}" alt="Bảng phân bố tần số ghép nhóm" style="display:block;max-width:100%;width:${Math.min(700, logW)}px;margin:10px auto;border:1px solid #cbd5e1;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,0.06);">`;
 } catch (e) {
 return "";
 }
@@ -4172,7 +4239,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 3. QUY TẮC VẼ HÌNH GỌN–NHẸ–ĐẸP–CHÍNH XÁC 100% (0 TỐN DUNG LƯỢNG INDEXEDDB):
    - NGUYÊN TẮC VÀNG: "AI chỉ xuất THẺ THÔNG SỐ TOÁN HỌC (~100 byte) – Web tự dựng Vector SVG sắc nét bằng thuật toán". TUYỆT ĐỐI KHÔNG chèn ảnh Base64 và HẠN CHẾ TỐI ĐA tự viết tọa độ SVG thô dễ lệch trục.
    - Đặt thẻ [DIAGRAM:{...}] ở CUỐI chuỗi "q" (KHÔNG cắt ngang câu văn). Câu nhắc "hình vẽ bên / bảng biến thiên / bảng sau" BẮT BUỘC phải có thẻ hình khớp 100% số liệu giả thuyết.
-   - ĐỒ HỌA KÉP 2 CHẾ ĐỘ: Ở Đề bài ("q") Web tự vẽ BẢN THÔ đúng giả thuyết (không ghi thêm ẩn phụ h, x, tâm O chưa cho); ở Lời giải ("solution") Web tự vẽ BẢN TRỰC QUAN kèm đường phụ, góc, thiết diện & tô màu nổi bật.
+   - ĐỒ HỌA KÉP 2 CHẾ ĐỘ & HÌNH TRỰC QUAN LỜI GIẢI: Ở Đề bài ("q") Web tự vẽ BẢN THÔ đúng giả thuyết (không ghi thêm ẩn phụ h, x, tâm O chưa cho); ở Lời giải ("solution") Web tự vẽ BẢN TRỰC QUAN đầy đủ yếu tố phụ (đường cao, hình chiếu, góc, thiết diện, tô màu nổi bật). ĐẶC BIỆT: nếu lời giải dùng Bảng biến thiên (BBT) mà đề bài chưa có BBT, BẮT BUỘC chèn thêm thẻ [DIAGRAM:{"diagramType":"variation",...}] khớp 100% số liệu ngay trong "solution"!
    - (A) Đồ thị hàm số:
      + Phân thức 1/1: [DIAGRAM:{"diagramType":"graph","kind":"rational","va":1,"ha":2,"k":-1}]
      + Phân thức 2/1 (tiệm cận xiên): [DIAGRAM:{"diagramType":"graph","kind":"oblique_rational","va":1,"m":1,"n":1,"k":1}]
@@ -4576,27 +4643,153 @@ stemList
 function otapQuestionNeedsVisual(plainText) {
 return /(hình vẽ|đồ thị|bảng biến thiên|bảng tần số|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|mặt cầu|tam giác|hình thang|hình bình hành|lục giác|đường tròn|parabol|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|bể nước|tấm bìa|rào|flycam|drone|đèn chùm|tấm bạt)/i.test(plainText || "");
 }
+function otapSynthesizeVariationTableForSolution(qObj) {
+try {
+const rawQ = String((qObj?._rawSource && qObj._rawSource.q) || qObj?.q || "").replace(/<[^>]+>/g, " ").replace(/\$/g, "");
+const rawSol = String((qObj?._rawSource && qObj._rawSource.solution) || qObj?.solution || "").replace(/<[^>]+>/g, " ").replace(/\$/g, "");
+const comb = rawQ + " " + rawSol;
+const roots = [];
+const rRx = /\bx\s*=\s*(-?\d+(?:[.,]\d+)?)/g;
+let m;
+while ((m = rRx.exec(rawSol)) !== null) {
+const v = parseFloat(m[1].replace(",", "."));
+if (!isNaN(v) && Math.abs(v) <= 50 && !roots.includes(v)) roots.push(v);
+}
+roots.sort((a, b) => a - b);
+const segM = rawQ.match(/\[\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\]/);
+const hasVaM = rawSol.match(/(?:tiệm cận đứng|không xác định tại|x\s*≠|x\s*\\ne)\s*x?\s*=?\s*(-?\d+(?:[.,]\d+)?)/i);
+const vaVal = hasVaM ? parseFloat(hasVaM[1].replace(",", ".")) : null;
+const isMaxLead = /cực đại|giá trị lớn nhất|lớn nhất|đạt max/i.test(comb) && !/cực tiểu|giá trị nhỏ nhất|nhỏ nhất|đạt min/i.test(rawQ);
+const isMinLead = /cực tiểu|giá trị nhỏ nhất|nhỏ nhất|đạt min/i.test(comb) && !isMaxLead;
+if (vaVal !== null && !isNaN(vaVal) && roots.length === 0) {
+const vaStr = String(vaVal).replace(".", ",");
+const negSlope = /y'\s*<\s*0|nghịch biến/i.test(rawSol);
+return drawVariationTablePng({
+x: ["-∞", vaStr, "+∞"],
+yp: negSlope ? ["-", "||", "-"] : ["+", "||", "+"],
+y: negSlope ? ["y₀", "-∞|+∞", "y₀"] : ["y₀", "+∞|-∞", "y₀"],
+yLabel: "y", ypLabel: "y'"
+});
+}
+if (roots.length === 1) {
+const x0 = String(roots[0]).replace(".", ",");
+const leftB = segM ? segM[1].replace(".", ",") : "-∞";
+const rightB = segM ? segM[2].replace(".", ",") : "+∞";
+const peak = isMaxLead ? true : (isMinLead ? false : /y'\s*>\s*0.*<\s*0|\+\s*0\s*-/i.test(rawSol));
+return drawVariationTablePng({
+x: [leftB, x0, rightB],
+yp: peak ? ["+", "0", "-"] : ["-", "0", "+"],
+y: peak ? ["", "CĐ", ""] : ["", "CT", ""],
+yLabel: "f(x)", ypLabel: "f'(x)"
+});
+}
+if (roots.length >= 2) {
+const x1 = String(roots[0]).replace(".", ",");
+const x2 = String(roots[1]).replace(".", ",");
+const aNeg = /y\s*=\s*-\s*\d*x\^3|f\(x\)\s*=\s*-\s*\d*x\^3|a\s*<\s*0/i.test(comb);
+return drawVariationTablePng({
+x: ["-∞", x1, x2, "+∞"],
+yp: aNeg ? ["-", "0", "+", "0", "-"] : ["+", "0", "-", "0", "+"],
+y: aNeg ? ["+∞", "y(x₁)", "y(x₂)", "-∞"] : ["-∞", "y(x₁)", "y(x₂)", "+∞"],
+yLabel: "f(x)", ypLabel: "f'(x)"
+});
+}
+return synthesizeVariationTableFromQuestion(comb, qObj);
+} catch (_) {
+return "";
+}
+}
 function otapEnsureDualModeSolutionVisual(qObj) {
 if (!qObj || !qObj.solution) return qObj;
 const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
-const solStr = String(qObj.solution || "");
-if (/<svg\b|<img\b/i.test(solStr)) return qObj;
-if (/"diagramType"\s*:\s*"(?:freq_table|variation)"/i.test(rawQ)) return qObj;
-const hasDiagTag = rawQ.includes("[DIAGRAM:") || rawQ.includes("[WEB_MODEL:");
-const plain = rawQ.replace(/<[^>]+>/g, " ");
-const needsSolPic = hasDiagTag || /(tam giác|tứ giác|hình thang|hình bình hành|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|khoảng cách|góc|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|tấm bìa|flycam|tấm bạt|hải đăng|cọc tiêu|con sông|mương nước|trụ bơm|radar|cứu hỏa|cứu hoả|cột đèn|bờ hồ|trực thăng|khinh khí cầu|rào|tấm pin)/i.test(plain);
-if (!needsSolPic) return qObj;
-let renderedSol = "";
-if (hasDiagTag) {
-renderedSol = renderDiagramTagInText(rawQ, true, qObj);
-} else {
-renderedSol = ensureVisualConsistency(rawQ, true, qObj);
+const rawSol = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "");
+let solStr = String(qObj.solution || "");
+if (solStr.indexOf("otap-sol-vis-wrap") !== -1) return qObj;
+const solPlain = rawSol.replace(/<[^>]+>/g, " ");
+const qPlain = rawQ.replace(/<[^>]+>/g, " ");
+const blocks = [];
+const qHasBbt = /"diagramType"\s*:\s*"variation"|alt="Bảng biến thiên"/i.test(rawQ + " " + String(qObj.q || ""));
+const solHasMedia = /<svg\b|<img\b/i.test(solStr);
+if (!qHasBbt && !/alt="Bảng biến thiên"/i.test(solStr) && /(bảng biến thiên|lập\s*BBT|xét dấu\s*(?:y'|f'\(x\)|đạo hàm))/i.test(solPlain)) {
+const bbtHtml = otapSynthesizeVariationTableForSolution(qObj);
+if (bbtHtml) {
+blocks.push(`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#1d4ed8;margin-bottom:3px;">📊 Bảng biến thiên minh họa lời giải:</div>${bbtHtml}</div>`);
 }
-const svgMatch = renderedSol.match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
-if (svgMatch) {
-qObj.solution = `<div style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (đầy đủ đường phụ & tô màu trực quan):</div>${svgMatch[0]}</div>` + qObj.solution;
+}
+if (!solHasMedia && !/"diagramType"\s*:\s*"(?:freq_table|variation)"/i.test(rawQ)) {
+const hasDiagTag = rawQ.includes("[DIAGRAM:") || rawQ.includes("[WEB_MODEL:");
+const needsGeomFromQ = hasDiagTag || /(tam giác|tứ giác|hình thang|hình bình hành|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|khoảng cách|góc|cầu vòm|vòng quay|thủy triều|dây cáp|bể chứa|tấm bìa|flycam|tấm bạt|hải đăng|cọc tiêu|con sông|mương nước|trụ bơm|radar|cứu hỏa|cứu hoả|cột đèn|bờ hồ|trực thăng|khinh khí cầu|rào|tấm pin)/i.test(qPlain);
+const hasAuxInSol = /(kẻ\s+[A-Z]{2}|gọi\s+[A-Z]\s+là|hình chiếu|đường cao|trung điểm|trọng tâm|thiết diện|góc nhị diện|vuông góc với mặt|hệ trục\s*Oxyz|tâm\s*[OI]\b|bán kính\s*[Rr]\b)/i.test(solPlain);
+let visualHtml = "";
+if (hasDiagTag) {
+const renderedSol = renderDiagramTagInText(rawQ, true, qObj);
+const mSvg = renderedSol.match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
+if (mSvg) visualHtml = mSvg[0];
+} else if (needsGeomFromQ) {
+const renderedSol = ensureVisualConsistency(rawQ, true, qObj);
+const mSvg = renderedSol.match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
+if (mSvg) visualHtml = mSvg[0];
+} else if (hasAuxInSol && window.MATH_SVG_ENGINE && typeof window.MATH_SVG_ENGINE.renderSolutionAuxDiagramFromText === "function") {
+visualHtml = window.MATH_SVG_ENGINE.renderSolutionAuxDiagramFromText(solPlain, qPlain) || "";
+}
+if (visualHtml) {
+blocks.push(`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (bổ sung đường phụ & tô màu trực quan):</div>${visualHtml}</div>`);
+}
+}
+if (blocks.length > 0) {
+qObj.solution = blocks.join("") + qObj.solution;
 }
 return qObj;
+}
+function otapBalanceMcqAnswerDistribution(questions, forceRebalance) {
+if (!Array.isArray(questions)) return { questions, rebalanced: 0 };
+const mcqIndices = [];
+const counts = [0, 0, 0, 0];
+questions.forEach((q, i) => {
+if (q && q.type === "mcq" && Array.isArray(q.options) && q.options.length === 4 && typeof q.answer === "number" && q.answer >= 0 && q.answer <= 3) {
+mcqIndices.push(i);
+counts[q.answer]++;
+}
+});
+if (mcqIndices.length < 4) return { questions, rebalanced: 0 };
+const maxShare = Math.max(...counts) / mcqIndices.length;
+if (!forceRebalance && maxShare < 0.55) return { questions, rebalanced: 0 };
+const targets = [];
+for (let k = 0; k < mcqIndices.length; k++) targets.push(k % 4);
+for (let i = targets.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+const tmp = targets[i]; targets[i] = targets[j]; targets[j] = tmp;
+}
+const letters = ["A", "B", "C", "D"];
+let rebalanced = 0;
+mcqIndices.forEach((qIdx, k) => {
+const q = questions[qIdx];
+const oldAns = q.answer;
+const newAns = targets[k];
+if (oldAns === newAns) return;
+const newOpts = [...q.options];
+const tmpOpt = newOpts[oldAns];
+newOpts[oldAns] = newOpts[newAns];
+newOpts[newAns] = tmpOpt;
+q.options = newOpts;
+q.answer = newAns;
+const oldL = letters[oldAns], newL = letters[newAns];
+const fixChoiceText = (s) => typeof s === "string"
+? s.replace(new RegExp(`((?:Chọn|Đáp án(?:\\s*đúng)?(?:\\s*là)?)\\s*[:\\s]*(?:<[^>]+>)*)\\b${oldL}\\b`, "gi"), `$1${newL}`)
+: s;
+q.solution = fixChoiceText(q.solution);
+if (q._rawSource && Array.isArray(q._rawSource.options) && q._rawSource.options.length === 4) {
+const rawOpts = [...q._rawSource.options];
+const tmpR = rawOpts[oldAns];
+rawOpts[oldAns] = rawOpts[newAns];
+rawOpts[newAns] = tmpR;
+q._rawSource.options = rawOpts;
+q._rawSource.answer = newAns;
+q._rawSource.solution = fixChoiceText(q._rawSource.solution);
+}
+rebalanced++;
+});
+return { questions, rebalanced };
 }
 function otapGetAllowedChaptersSet(aiObj) {
 const set = new Set();
@@ -4772,7 +4965,7 @@ errs.push(`Lệch đáp án MCQ: trường answer=${"ABCD"[idx]} nhưng lời gi
 const sts = Array.isArray(q.statements) ? q.statements : [];
 if (sts.length === 4 && solRaw) {
 ["a", "b", "c", "d"].forEach((ltr, i) => {
-const rePart = new RegExp(`(?:^|[\s.;])(?:${ltr}\)|Ý\s*${ltr})[\s\S]{0,180}?\b(Đúng|Sai)\b`, "i");
+const rePart = new RegExp(`(?:^|[\\s.;])(?:${ltr}\\)|Ý\\s*${ltr})[\\s\\S]{0,180}?\\b(Đúng|Sai)\\b`, "i");
 const mTf = solRaw.match(rePart);
 if (mTf) {
 const solBool = /đúng/i.test(mTf[1]);
@@ -4814,7 +5007,7 @@ const fields = [
 if (Array.isArray(q.options)) q.options.forEach((o, i) => fields.push([`PA ${"ABCD"[i]}`, stripMedia(o)]));
 if (Array.isArray(q.statements)) q.statements.forEach((st, i) => fields.push([`Ý ${"abcd"[i]})`, stripMedia(st?.text)]));
 const badLatexRx = /\\(?:frac|dfrac|tfrac|sqrt|overrightarrow|vec|vectơ|mathbb|int|sum|lim|le|leq|ge|geq|neq|cdot|times|infty|left|right|alpha|beta|pi|Delta|in|notin|subset|cup|cap|Rightarrow|Leftrightarrow|overline|widehat)\b/i;
-const badRawTokRx = /(?:\d\{\s*,\s*\}\d|\^[+−-](?!<\/)|\[(?:DIAGRAM|WEB_MODEL)\s*:|\\s*vectơ|\sqrt\s*[0-9a-zA-Z])/i;
+const badRawTokRx = /(?:\d\{\s*,\s*\}\d|\^[+−-](?!<\/)|\[(?:DIAGRAM|WEB_MODEL)\s*:|\\\s*vectơ|\\sqrt\s*[0-9a-zA-Z])/i;
 fields.forEach(([lbl, htmlVal]) => {
 if (!htmlVal) return;
 const textOnly = htmlVal.replace(/<[^>]+>/g, " ");
@@ -4831,9 +5024,9 @@ const healStr = (s) => {
 if (typeof s !== "string") return s;
 let t = s
 .replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g, "$1,$2")
-.replace(/\{1,2}vectơ/gi, "vectơ")
-.replace(/\{1,2}vec\s+tơ/gi, "vectơ")
-.replace(/\{1,2}sqrt\s*\(([^()]+)\)/g, "\sqrt{$1}")
+.replace(/\\{1,2}vectơ/gi, "vectơ")
+.replace(/\\{1,2}vec\s+tơ/gi, "vectơ")
+.replace(/\\{1,2}sqrt\s*\(([^()]+)\)/g, "\\sqrt{$1}")
 .replace(/([0-9a-zA-Z])\s*\^\s*([+−-])(?![0-9a-zA-Z{])/g, "$1^{$2}");
 const dc = (t.match(/\$/g) || []).length;
 if (dc % 2 === 1) t = t.replace(/\$([^$]*)$/, "$1");
@@ -6870,7 +7063,8 @@ tier1 = otapAuditExamByGroup2Tier1(finalQuestions, aiObj, liveRegistry, { maxOve
 }
 updateAiProgressUI(99, `📐 Kiểm soát công thức MathType 0 lỗi Đề ${exIdx + 1}/${examCount}...`, "Quét toàn bộ câu hỏi, phương án, mệnh đề Đúng/Sai và lời giải để chỉnh sạch mọi lỗi LaTeX/MathType.");
 const mtLoopRes = await otapAuditAndFixMathTypeLoop(finalQuestions, apiKey, 2);
-finalQuestions = mtLoopRes.questions.map(q => otapStripMetaDebateFromQuestion(q));
+finalQuestions = mtLoopRes.questions.map(q => otapEnsureDualModeSolutionVisual(otapStripMetaDebateFromQuestion(q)));
+otapBalanceMcqAnswerDistribution(finalQuestions, false);
 const councilReport = {
 dedupModeLabel: dedupCfg.dedupMode === "none" ? "Tự sinh theo Ma trận (không rà trùng)" : `Chống trùng ≥ ${dedupCfg.minUniquePct}% (${dedupCfg.scope === "selected" ? dedupCfg.selectedExamIds.size + " đề đã chọn" : "toàn khối"})`,
 mathTypeFixedCount: mtLoopRes.fixedCount,
@@ -7111,6 +7305,7 @@ return `
 ${locLabel ? `<span style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:8px; padding:1px 7px; font-size:0.74rem; font-weight:600;">📂 ${locLabel}</span>` : ''}
 </div>
 <div style="display:flex; gap:5px; flex-wrap:wrap;">
+<button type="button" class="btn ${window._aiLastSwappedQIdx === idx ? 'btn-success' : 'btn-outline'} btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openAiPreviewQuestionModal(${idx}, ${activeIdx})">${window._aiLastSwappedQIdx === idx ? '👁️ Xem thử câu vừa đổi' : '👁️ Xem thử'}</button>
 <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openAiPreviewQuestionEditor(${idx}, ${activeIdx})">✏️ Sửa câu</button>
 <button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 9px; font-size:0.78rem;" onclick="replaceSingleAiQuestion(${idx}, ${activeIdx})">🔄 Đổi câu khác</button>
 </div>
@@ -10235,7 +10430,7 @@ const safeExId = otapEscapeHtmlAttr(ex.id);
 return `
                                     <span style="display:inline-flex; align-items:center; border:1.5px solid ${pal.border}; background:${pal.bg}; border-radius:7px; overflow:hidden;">
                                         <button type="button" style="border:none; background:transparent; color:${pal.text}; padding:4px 9px; font-size:0.78rem; font-weight:800; cursor:pointer;" title="${otapEscapeHtmlAttr(shortTitle)}" data-exam-id="${safeExId}" onclick="startSpecificExamById(this.dataset.examId)">Đề ${codeNo}</button>
-                                        ${canStaffEdit ? `<button type="button" title="Tải Word (.docx)" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#047857; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" data-exam-id="${safeExId}" onclick="downloadExamToWordDocx(this.dataset.examId)">📥</button><button type="button" title="Xóa Đề ${codeNo}" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#dc2626; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" data-exam-id="${safeExId}" onclick="deleteSingleExamByStaff(this.dataset.examId)">✕</button>` : ''}
+                                        ${canStaffEdit ? `<button type="button" title="Rà soát tính đúng/sai của đề" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#7c3aed; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" data-exam-id="${safeExId}" onclick="openExamAuditModal(this.dataset.examId)">🔎</button><button type="button" title="Tải Word (.docx)" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#047857; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" data-exam-id="${safeExId}" onclick="downloadExamToWordDocx(this.dataset.examId)">📥</button><button type="button" title="Xóa Đề ${codeNo}" style="border:none; border-left:1px solid ${pal.border}; background:transparent; color:#dc2626; padding:4px 6px; font-size:0.74rem; font-weight:800; cursor:pointer;" data-exam-id="${safeExId}" onclick="deleteSingleExamByStaff(this.dataset.examId)">✕</button>` : ''}
                                     </span>
                                 `;
 }).join('');
@@ -10370,6 +10565,7 @@ ${lsQs.length > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick
 ${autoRes && (autoRes.movedLesson > 0 || autoRes.updatedLevel > 0) ? `<div style="margin-top:5px; font-size:0.8rem; color:#059669; font-weight:600;">✅ Đã tự phân loại ${autoRes.movedLesson} câu & chuẩn hóa ${autoRes.updatedLevel} mức độ.</div>` : ""}
 </div>
 <div class="panel-actions">
+<button type="button" class="btn btn-sm" style="background:#7c3aed;" onclick="openBankDedupModal('${selectedFolderGrade}')">🔍 Rà soát trùng</button>
 <button type="button" class="btn btn-sm" style="background:#0d9488;" onclick="reclassifyQuestionBankForGrade('${selectedFolderGrade}', false)">🧭 Phân loại</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup('panel-bank', '.bank-ch-body', this)">📂 Mở tất cả</button>
 </div>
@@ -10742,12 +10938,15 @@ return `
                     const ext = rawFmt === "png" ? "png" : ((rawFmt === "jpeg" || rawFmt === "jpg") ? "jpeg" : "png");
                     const b64 = mData[2].replace(/\s+/g, "");
                     const idx = mediaList.length;
+                    const dw = parseInt(node.getAttribute("data-w"), 10) || parseInt(node.getAttribute("width"), 10) || node.naturalWidth || 0;
+                    const dh = parseInt(node.getAttribute("data-h"), 10) || parseInt(node.getAttribute("height"), 10) || node.naturalHeight || 0;
                     mediaList.push({
                         ext,
                         b64,
-                        rawDataUrl: (rawFmt === "webp" || rawFmt === "svg+xml") ? imgSrc : "",
-                        w: node.naturalWidth || parseInt(node.getAttribute("width"), 10) || 460,
-                        h: node.naturalHeight || parseInt(node.getAttribute("height"), 10) || 320
+                        rawDataUrl: imgSrc,
+                        needsRaster: (rawFmt === "webp" || rawFmt === "svg+xml"),
+                        w: dw,
+                        h: dh
                     });
                     return `\n[[DOCX_IMG:${idx}]]\n`;
                 }
@@ -10885,60 +11084,90 @@ return `
         return res;
     }
     function rasterizeMediaItemToPngBase64(item) {
-        return new Promise((resolve) => {
-            try {
-                if (!item || (!item.rawDataUrl && !item.svgMarkup)) {
-                    resolve(item);
-                    return;
-                }
-                const img = new Image();
-                let objUrl = "";
-                const done = (ok) => {
-                    if (objUrl) { try { URL.revokeObjectURL(objUrl); } catch (_) {} }
-                    resolve(ok ? item : null);
-                };
-                img.onload = function() {
-                    try {
-                        const scale = item.svgMarkup ? 2 : 1;
-                        const w = Math.max(10, Math.round((img.naturalWidth || item.w || 460) * scale));
-                        const h = Math.max(10, Math.round((img.naturalHeight || item.h || 320) * scale));
-                        const canvas = document.createElement("canvas");
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext("2d");
-                        if (!ctx) { done(false); return; }
-                        ctx.fillStyle = "#ffffff";
-                        ctx.fillRect(0, 0, w, h);
-                        ctx.drawImage(img, 0, 0, w, h);
-                        const pngUrl = canvas.toDataURL("image/png");
-                        const m = pngUrl.match(/^data:image\/png;base64,(.+)$/i);
-                        if (m) {
-                            item.ext = "png";
-                            item.b64 = m[1];
-                            item.w = Math.round(w / scale);
-                            item.h = Math.round(h / scale);
-                            done(true);
-                        } else {
-                            done(false);
+    return new Promise((resolve) => {
+        try {
+            if (!item || (!item.rawDataUrl && !item.svgMarkup)) {
+                resolve(item);
+                return;
+            }
+            const img = new Image();
+            let objUrl = "";
+            const done = (ok) => {
+                if (objUrl) { try { URL.revokeObjectURL(objUrl); } catch (_) {} }
+                resolve(ok ? item : null);
+            };
+            img.onload = function() {
+                try {
+                    const natW = img.naturalWidth || item.w || 460;
+                    const natH = img.naturalHeight || item.h || 320;
+                    // Nếu đã là PNG/JPEG hợp lệ và không cần rasterize lại: chỉ đọc đúng tỉ lệ gốc (không làm phình bộ nhớ!)
+                    if (!item.svgMarkup && !item.needsRaster && item.b64) {
+                        if (!item.w || !item.h) {
+                            item.w = natW;
+                            item.h = natH;
+                        } else if (natW > 0 && natH > 0) {
+                            const natRatio = natH / natW;
+                            const curRatio = item.h / item.w;
+                            if (Math.abs(natRatio - curRatio) > 0.05) {
+                                item.w = natW;
+                                item.h = natH;
+                            }
                         }
-                    } catch (_) {
+                        done(true);
+                        return;
+                    }
+                    // Chỉ chuyển SVG -> PNG 3x (~300 DPI) TẠM THỜI trong bộ nhớ khi xuất file Word (.docx)
+                    const scale = item.svgMarkup ? 3 : 1;
+                    const baseW = item.svgMarkup ? (item.w || natW || 440) : natW;
+                    const baseH = item.svgMarkup ? (item.h || natH || 260) : natH;
+                    const w = Math.max(10, Math.round(baseW * scale));
+                    const h = Math.max(10, Math.round(baseH * scale));
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) { done(false); return; }
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = "high";
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const pngUrl = canvas.toDataURL("image/png");
+                    const m = pngUrl.match(/^data:image\/png;base64,(.+)$/i);
+                    if (m) {
+                        item.ext = "png";
+                        item.b64 = m[1];
+                        item.w = baseW;
+                        item.h = baseH;
+                        done(true);
+                    } else {
                         done(false);
                     }
-                };
-                img.onerror = function() { done(false); };
-                if (item.svgMarkup) {
-                    const blob = new Blob([item.svgMarkup], { type: "image/svg+xml;charset=utf-8" });
-                    objUrl = URL.createObjectURL(blob);
-                    img.src = objUrl;
-                } else {
-                    img.src = item.rawDataUrl;
+                } catch (_) {
+                    done(false);
                 }
-            } catch (_) {
-                resolve(null);
+            };
+            img.onerror = function() { done(item.b64 ? true : false); };
+            if (item.svgMarkup) {
+                let svgStr = item.svgMarkup;
+                if (item.w && item.h && !/\bwidth\s*=\s*["']\d/.test(svgStr.slice(0, 260))) {
+                    svgStr = svgStr.replace(/<svg\b([^>]*)>/i, (all, attrs) => {
+                        const cleanAttrs = attrs.replace(/\s+width="[^"]*"/gi, "").replace(/\s+height="[^"]*"/gi, "");
+                        return `<svg${cleanAttrs} width="${item.w}" height="${item.h}">`;
+                    });
+                }
+                const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+                objUrl = URL.createObjectURL(blob);
+                img.src = objUrl;
+            } else {
+                img.src = item.rawDataUrl;
             }
-        });
-    }
-    function xmlEscapeDocx(str) {
+        } catch (_) {
+            resolve(item && item.b64 ? item : null);
+        }
+    });
+}
+function xmlEscapeDocx(str) {
         return String(str || "")
             .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, "")
             .replace(/&/g, "&amp;")
@@ -10970,10 +11199,22 @@ return `
         return `<w:p><w:pPr><w:spacing w:before="${spBefore}" w:after="${spAfter}" w:line="276" w:lineRule="auto"/>${indent}${align}</w:pPr>${runsXml}</w:p>`;
     }
     function buildDocxImageParagraphXml(rId, imgIdx, widthPx, heightPx, ext) {
-        const maxCmW = 13.5;
         const emuPerCm = 360000;
-        const ratio = (widthPx > 0 && heightPx > 0) ? (heightPx / widthPx) : 0.68;
-        const targetCmW = Math.min(maxCmW, Math.max(6.0, (widthPx || 440) / 38));
+        const safeW = (widthPx > 0) ? widthPx : 440;
+        const safeH = (heightPx > 0) ? heightPx : 280;
+        const ratio = safeH / safeW;
+        let targetCmW;
+        if (ratio < 0.45) {
+            // Bảng tần số / Bảng biến thiên nằm ngang -> trải đều trang A4, giữ nguyên tỉ lệ gốc
+            targetCmW = Math.min(14.5, Math.max(11.5, safeW / 54));
+        } else {
+            // Đồ thị, hình học, bài toán thực tế -> vừa vặn, không quá to/nhỏ
+            targetCmW = Math.min(10.5, Math.max(6.8, safeW / 46));
+            const maxCmH = 7.8;
+            if (targetCmW * ratio > maxCmH) {
+                targetCmW = maxCmH / ratio;
+            }
+        }
         const cx = Math.round(targetCmW * emuPerCm);
         const cy = Math.round(targetCmW * ratio * emuPerCm);
         const docPrId = 1 + imgIdx;
@@ -11024,6 +11265,20 @@ return `
         const essayQs = qs.filter(q => q.type === "essay");
         const mediaList = [];
         const pList = [];
+        window._otapDocxExportDpr = 2.5;
+        const getBestQSrc = (q) => {
+            if (!q) return "";
+            if (q._rawSource && q._rawSource.q) return q._rawSource.q;
+            return q.q || "";
+        };
+        const getBestSolSrc = (q) => {
+            if (!q) return "";
+            const base = (q._rawSource && q._rawSource.solution) ? q._rawSource.solution : (q.solution || "");
+            if (base && /<svg\b|<img\b/i.test(q.solution || "") && !/<svg\b|<img\b|\[(?:DIAGRAM|WEB_MODEL):/i.test(base)) {
+                return q.solution || base;
+            }
+            return base;
+        };
         pList.push(buildDocxParagraphXml("SỞ GIÁO DỤC VÀ ĐÀO TẠO AN GIANG — TRƯỜNG THPT AN PHÚ (TỔ TOÁN)", { align: "center", bold: true, sizePt: 12, color: "1E3A8A", spaceBefore: 0, spaceAfter: 40 }));
         pList.push(buildDocxParagraphXml(String(ex.title || "ĐỀ KIỂM TRA MÔN TOÁN").toUpperCase(), { align: "center", bold: true, sizePt: 14, color: "0F172A", spaceBefore: 40, spaceAfter: 40 }));
         pList.push(buildDocxParagraphXml(`Môn: Toán ${ex.grade || selectedFolderGrade || ""}  |  Thời gian làm bài: ${ex.durationMinutes || 15} phút  |  Tổng số câu: ${qs.length}`, { align: "center", italic: true, sizePt: 12, color: "334155", spaceBefore: 0, spaceAfter: 60 }));
@@ -11032,40 +11287,62 @@ return `
         const tfLabels = ["a", "b", "c", "d"];
         const answerSummary = [];
         const orderedWithLabels = [];
+        const mcqAnsSummary = [];
+        const otherAnsSummary = [];
+        const emitQuestionBlockToDocx = (q, section, num, highlightCorrect) => {
+            const lvlTag = (q.type !== "tf" && q.level) ? ` [${q.level}]` : "";
+            const qLatex = htmlMathTypeToLatexForWord(getBestQSrc(q), mediaList, false, q);
+            appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}${lvlTag}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
+            if (q.type === "mcq") {
+                const opts = Array.isArray(q.options) ? q.options : [];
+                opts.forEach((opt, oi) => {
+                    const isRight = highlightCorrect && (oi === Number(q.answer));
+                    const optLatex = htmlMathTypeToLatexForWord(cleanOptionDuplicatePrefix(opt || ""), mediaList, false, q);
+                    appendRichLatexLinesToDocx(pList, optLatex, mediaList, `${optLabels[oi] || String(oi + 1)}. `, {
+                        sizePt: 13,
+                        indentLeft: 360,
+                        spaceBefore: 20,
+                        spaceAfter: 30,
+                        bold: isRight,
+                        color: isRight ? "065F46" : undefined
+                    });
+                });
+            } else if (q.type === "tf") {
+                const stmts = Array.isArray(q.statements) ? q.statements : [];
+                stmts.forEach((st, si) => {
+                    const ch = tfLabels[si] || String(si + 1);
+                    const stLatex = htmlMathTypeToLatexForWord(st.text || "", mediaList, false, q);
+                    const tagSuffix = highlightCorrect ? `  [${st.correct ? "Đúng" : "Sai"}]` : "";
+                    appendRichLatexLinesToDocx(pList, stLatex + tagSuffix, mediaList, `${ch}) `, {
+                        sizePt: 13,
+                        indentLeft: 360,
+                        spaceBefore: 20,
+                        spaceAfter: 30,
+                        color: highlightCorrect ? (st.correct ? "065F46" : "991B1B") : undefined
+                    });
+                });
+            }
+        };
         if (mcqQs.length > 0) {
             pList.push(buildDocxParagraphXml("PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 120, spaceAfter: 80 }));
             mcqQs.forEach((q, idx) => {
                 const num = idx + 1;
                 const lvlTag = q.level ? ` [${q.level}]` : "";
-                const qLatex = htmlMathTypeToLatexForWord(q.q || "", mediaList, false, q);
-                appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}${lvlTag}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
-                const opts = Array.isArray(q.options) ? q.options : [];
-                opts.forEach((opt, oi) => {
-                    const optLatex = htmlMathTypeToLatexForWord(cleanOptionDuplicatePrefix(opt || ""), mediaList, false, q);
-                    appendRichLatexLinesToDocx(pList, optLatex, mediaList, `${optLabels[oi] || String(oi + 1)}. `, { sizePt: 13, indentLeft: 360, spaceBefore: 20, spaceAfter: 30 });
-                });
+                emitQuestionBlockToDocx(q, "PHẦN I", num, false);
                 const ansChar = optLabels[Number(q.answer)] || "A";
-                answerSummary.push(`Phần I - Câu ${num}: ${ansChar}`);
-                orderedWithLabels.push({ section: "PHẦN I", label: `Câu ${num}${lvlTag}`, ansText: `Chọn ${ansChar}`, q });
+                mcqAnsSummary.push(`Câu ${num}: ${ansChar}`);
+                orderedWithLabels.push({ section: "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn", num, label: `Câu ${num}${lvlTag}`, ansText: `Chọn ${ansChar}`, q });
             });
         }
         if (tfQs.length > 0) {
             pList.push(buildDocxParagraphXml("PHẦN II. Câu trắc nghiệm đúng sai", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 140, spaceAfter: 80 }));
             tfQs.forEach((q, idx) => {
                 const num = idx + 1;
-                const qLatex = htmlMathTypeToLatexForWord(q.q || "", mediaList, false, q);
-                appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
+                emitQuestionBlockToDocx(q, "PHẦN II", num, false);
                 const stmts = Array.isArray(q.statements) ? q.statements : [];
-                const ansParts = [];
-                stmts.forEach((st, si) => {
-                    const stLatex = htmlMathTypeToLatexForWord(st.text || "", mediaList, false, q);
-                    const ch = tfLabels[si] || String(si + 1);
-                    appendRichLatexLinesToDocx(pList, stLatex, mediaList, `${ch}) `, { sizePt: 13, indentLeft: 360, spaceBefore: 20, spaceAfter: 30 });
-                    ansParts.push(`${ch}) ${st.correct ? "Đúng" : "Sai"}`);
-                });
-                const ansStr = ansParts.join("; ");
-                answerSummary.push(`Phần II - Câu ${num}: ${ansStr}`);
-                orderedWithLabels.push({ section: "PHẦN II", label: `Câu ${num}`, ansText: ansStr, q });
+                const ansStr = stmts.map((st, si) => `${tfLabels[si] || String(si + 1)}) ${st.correct ? "Đúng" : "Sai"}`).join("; ");
+                otherAnsSummary.push(`Phần II – Câu ${num}: ${ansStr}`);
+                orderedWithLabels.push({ section: "PHẦN II. Câu trắc nghiệm đúng sai", num, label: `Câu ${num}`, ansText: ansStr, q });
             });
         }
         if (shortQs.length > 0) {
@@ -11073,11 +11350,10 @@ return `
             shortQs.forEach((q, idx) => {
                 const num = idx + 1;
                 const lvlTag = q.level ? ` [${q.level}]` : "";
-                const qLatex = htmlMathTypeToLatexForWord(q.q || "", mediaList, false, q);
-                appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}${lvlTag}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
+                emitQuestionBlockToDocx(q, "PHẦN III", num, false);
                 const ansStr = htmlMathTypeToLatexForWord(String(q.answer ?? ""), mediaList, false, q);
-                answerSummary.push(`Phần III - Câu ${num}: ${ansStr}`);
-                orderedWithLabels.push({ section: "PHẦN III", label: `Câu ${num}${lvlTag}`, ansText: `Đáp số: ${ansStr}`, q });
+                otherAnsSummary.push(`Phần III – Câu ${num}: ${ansStr}`);
+                orderedWithLabels.push({ section: "PHẦN III. Câu trắc nghiệm trả lời ngắn", num, label: `Câu ${num}${lvlTag}`, ansText: `Đáp số: ${ansStr}`, q });
             });
         }
         if (essayQs.length > 0) {
@@ -11085,30 +11361,39 @@ return `
             essayQs.forEach((q, idx) => {
                 const num = idx + 1;
                 const lvlTag = q.level ? ` [${q.level}]` : "";
-                const qLatex = htmlMathTypeToLatexForWord(q.q || "", mediaList, false, q);
-                appendRichLatexLinesToDocx(pList, qLatex, mediaList, `Câu ${num}${lvlTag}: `, { sizePt: 13, spaceBefore: 80, spaceAfter: 40 });
-                orderedWithLabels.push({ section: "PHẦN IV", label: `Câu ${num}${lvlTag}`, ansText: "Xem lời giải chi tiết", q });
+                emitQuestionBlockToDocx(q, "PHẦN IV", num, false);
+                orderedWithLabels.push({ section: "PHẦN IV. Tự luận", num, label: `Câu ${num}${lvlTag}`, ansText: "Xem hướng dẫn giải chi tiết", q });
             });
         }
         pList.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
         pList.push(buildDocxParagraphXml("ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI CHI TIẾT", { align: "center", bold: true, sizePt: 14, color: "065F46", spaceBefore: 40, spaceAfter: 100 }));
-        if (answerSummary.length > 0) {
+        if (mcqAnsSummary.length > 0 || otherAnsSummary.length > 0) {
             pList.push(buildDocxParagraphXml("I. Bảng đáp án nhanh:", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 60, spaceAfter: 60 }));
-            answerSummary.forEach(line => {
-                pList.push(buildDocxParagraphXml(line, { sizePt: 12.5, indentLeft: 300, spaceBefore: 20, spaceAfter: 30 }));
+            if (mcqAnsSummary.length > 0) {
+                pList.push(buildDocxParagraphXml("Phần I (Trắc nghiệm 4 phương án):", { bold: true, sizePt: 12.5, color: "065F46", indentLeft: 240, spaceBefore: 30, spaceAfter: 30 }));
+                for (let k = 0; k < mcqAnsSummary.length; k += 4) {
+                    const rowTxt = mcqAnsSummary.slice(k, k + 4).join("    |    ");
+                    pList.push(buildDocxParagraphXml(rowTxt, { sizePt: 12.5, indentLeft: 360, spaceBefore: 15, spaceAfter: 25 }));
+                }
+            }
+            otherAnsSummary.forEach(line => {
+                pList.push(buildDocxParagraphXml(line, { sizePt: 12.5, indentLeft: 240, spaceBefore: 20, spaceAfter: 25 }));
             });
         }
-        pList.push(buildDocxParagraphXml("II. Lời giải chi tiết:", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 120, spaceAfter: 60 }));
+        pList.push(buildDocxParagraphXml("II. Lời giải chi tiết (Đề bài kèm hướng dẫn giải từng câu):", { bold: true, sizePt: 13, color: "1E3A8A", spaceBefore: 140, spaceAfter: 60 }));
         let lastSec = "";
         orderedWithLabels.forEach(item => {
             if (item.section !== lastSec) {
-                pList.push(buildDocxParagraphXml(item.section, { bold: true, sizePt: 12.5, color: "065F46", spaceBefore: 100, spaceAfter: 40 }));
+                pList.push(buildDocxParagraphXml(item.section, { bold: true, sizePt: 12.5, color: "065F46", spaceBefore: 120, spaceAfter: 50 }));
                 lastSec = item.section;
             }
-            pList.push(buildDocxParagraphXml(item.ansText, { prefixBold: `${item.label}: `, bold: false, sizePt: 13, color: "B91C1C", spaceBefore: 60, spaceAfter: 30 }));
-            const solRaw = item.q.solution || "Đang cập nhật lời giải chi tiết.";
+            // Trình bày lại đầy đủ câu hỏi (kèm hình đề bài và các phương án/mệnh đề) trước lời giải chi tiết
+            emitQuestionBlockToDocx(item.q, item.section, item.num, true);
+            pList.push(buildDocxParagraphXml(item.ansText, { prefixBold: "Đáp án: ", bold: true, sizePt: 13, color: "B91C1C", indentLeft: 240, spaceBefore: 40, spaceAfter: 30 }));
+            const qWithSolVis = otapEnsureDualModeSolutionVisual({ ...item.q });
+            const solRaw = qWithSolVis.solution || getBestSolSrc(item.q) || "Đang cập nhật lời giải chi tiết.";
             const solLatex = htmlMathTypeToLatexForWord(solRaw, mediaList, true, item.q);
-            appendRichLatexLinesToDocx(pList, solLatex, mediaList, "Lời giải: ", { sizePt: 13, indentLeft: 280, spaceBefore: 20, spaceAfter: 60 });
+            appendRichLatexLinesToDocx(pList, solLatex, mediaList, "Lời giải: ", { sizePt: 13, indentLeft: 240, spaceBefore: 20, spaceAfter: 100 });
         });
         const safeFileName = ("De_LoiGiai_" + String(ex.title || ex.id || "Toan"))
             .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -11135,8 +11420,13 @@ return `
             let docRelsItems = `  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>\n  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>`;
             let hasPng = false;
             let hasJpeg = false;
+            const b64Cache = new Map();
             mediaList.forEach((m, origIdx) => {
                 if (!m || !m.b64) return;
+                if (b64Cache.has(m.b64)) {
+                    validMediaMap.set(origIdx, b64Cache.get(m.b64));
+                    return;
+                }
                 imgSeq++;
                 const rId = `rId${nextRelNum++}`;
                 const ext = m.ext === "jpeg" ? "jpeg" : "png";
@@ -11144,7 +11434,9 @@ return `
                 const fname = `media/image${imgSeq}.${ext}`;
                 docRelsItems += `\n  <Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${fname}"/>`;
                 zip.file(`word/${fname}`, m.b64, { base64: true });
-                validMediaMap.set(origIdx, { rId, imgIdx: imgSeq - 1, w: m.w, h: m.h, ext });
+                const entryInfo = { rId, imgIdx: imgSeq - 1, w: m.w, h: m.h, ext };
+                b64Cache.set(m.b64, entryInfo);
+                validMediaMap.set(origIdx, entryInfo);
             });
             const resolvedParagraphs = pList.map(entry => {
                 if (entry && typeof entry === "object" && entry.__docxImgIdx !== undefined) {
@@ -11253,10 +11545,12 @@ ${resolvedParagraphs.join("\n    ")}
             setTimeout(() => URL.revokeObjectURL(url), 1500);
         } catch (err) {
             alert("Lỗi khi tạo file Word (.docx): " + err.message);
+        } finally {
+            window._otapDocxExportDpr = 0;
         }
     }
-    function openExamEditorModal(examId) {
-        const ex = getAllExamsList().find(item => item.id === examId);
+    function openExamEditorModal(examId, highlightIdx) {
+        const ex = getAllExamsList(true).find(item => item.id === examId);
         if (!ex) return;
         document.getElementById('eem-exam-id').value = ex.id;
         document.getElementById('eem-title').value = ex.title || "";
@@ -11270,16 +11564,21 @@ ${resolvedParagraphs.join("\n    ")}
             listEl.innerHTML = `<div style="padding:12px; color:var(--muted); font-size:0.9rem;">Đề này sinh động theo cấu hình ma trận hoặc chưa có danh sách câu hỏi cố định. Thầy có thể chỉnh sửa tên, thời gian, mật khẩu ở phía trên.</div>`;
         } else {
             listEl.innerHTML = qs.map((qItem, qIdx) => {
-                const plainQ = String(qItem.q || "").replace(/<img[^>]*>/gi, "[Hình vẽ/Bảng]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+                const isNew = (typeof highlightIdx === "number" && highlightIdx === qIdx);
+                const plainQ = String(qItem.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[Hình vẽ/Bảng]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
                 const typeBadge = (qItem.type || "mcq").toUpperCase();
                 const lvlBadge = qItem.level ? ` – ${qItem.level}` : "";
                 return `
-<div class="q-item-row" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+<div id="eem-row-${qIdx}" class="q-item-row" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; ${isNew ? 'border:2px solid #10b981; background:#ecfdf5;' : ''}">
 <div style="flex:1; min-width:0;">
-<div style="font-size:0.82rem; font-weight:700; color:#1e3a8a;">Câu ${qIdx + 1} [${typeBadge}${lvlBadge}]</div>
+<div style="font-size:0.82rem; font-weight:700; color:#1e3a8a; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+<span>Câu ${qIdx + 1} [${typeBadge}${lvlBadge}]</span>
+${isNew ? `<span style="background:#059669; color:#fff; padding:1px 7px; border-radius:999px; font-size:0.72rem;">✨ Vừa đổi mới</span>` : ""}
+</div>
 <div style="font-size:0.88rem; color:#0f172a; margin-top:3px;">${plainQ.slice(0, 180)}${plainQ.length > 180 ? "..." : ""}</div>
 </div>
 <div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
+<button type="button" class="btn ${isNew ? 'btn-success' : 'btn-outline'} btn-sm" onclick="openExamQuestionPreviewByIndex('${ex.id}', ${qIdx})">${isNew ? '👁️ Xem thử câu mới' : '👁️ Xem thử'}</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionByIndex('${ex.id}', ${qIdx})">✏️ Sửa câu</button>
 <button type="button" class="btn btn-sm" id="btn-eem-swap-${qIdx}" style="background:#0f766e;" onclick="replaceExamEditorQuestionWithAi('${ex.id}', ${qIdx})">🔄 Đổi câu khác</button>
 </div>
@@ -11288,6 +11587,10 @@ ${resolvedParagraphs.join("\n    ")}
             }).join("");
         }
         document.getElementById('edit-exam-modal').classList.remove('hidden');
+        if (typeof highlightIdx === "number") {
+            const hlEl = document.getElementById('eem-row-' + highlightIdx);
+            if (hlEl) setTimeout(() => hlEl.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+        }
         if (typeof renderMath === "function") renderMath();
     }
     function openExamQuestionByIndex(examId, qIndex) {
@@ -11416,7 +11719,8 @@ ${resolvedParagraphs.join("\n    ")}
                     pools[batch[eIdx].examObj.id] = batch[eIdx].questions;
                     otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
                 } catch (e) {}
-                renderAiGeneratedReviewBox(batch, eIdx);
+                window._aiLastSwappedQIdx = qIndex;
+        renderAiGeneratedReviewBox(batch, eIdx);
             }
         }
         if (ctx && ctx.source === "exam_editor" && ctx.examId && typeof ctx.qIndex === "number") {
@@ -11481,11 +11785,15 @@ ${resolvedParagraphs.join("\n    ")}
             wuFile.click();
         }
     }
-    function openPreviewQuestionModal(qId) {
-        const qObj = window.ALL_QUESTIONS.find(item => item.id === qId);
+    function openPreviewQuestionModal(qIdOrObj, customHeading) {
+        const qObj = (qIdOrObj && typeof qIdOrObj === "object")
+            ? qIdOrObj
+            : window.ALL_QUESTIONS.find(item => item.id === qIdOrObj);
         if (!qObj) return;
-        applyMathTypeConversionToQuestion(qObj);
-        const copyQ = { ...qObj };
+        const copyQ = applyMathTypeConversionToQuestion({ ...qObj });
+        otapEnsureDualModeSolutionVisual(copyQ);
+        const hdr = document.querySelector('#preview-question-modal h3');
+        if (hdr) hdr.innerText = customHeading || "👁️ XEM THỬ CÂU HỎI XUẤT TRONG ĐỀ (CHUẨN MATHTYPE)";
         const letters = ["A", "B", "C", "D"];
         const subLetters = ["a)", "b)", "c)", "d)"];
         let bodyHtml = `<div class="q-title">${copyQ.type === 'tf' ? '<span class="badge" style="background:#dcfce7; color:#166534;">ĐÚNG / SAI</span>' : `<span class="badge">${(copyQ.type || 'mcq').toUpperCase()}</span>`} ${copyQ.type !== 'tf' && copyQ.level ? `<b>[${copyQ.level}]</b> ` : ''}${copyQ.q}</div>`;
@@ -11512,6 +11820,273 @@ ${resolvedParagraphs.join("\n    ")}
     function closePreviewQuestionModal() {
         document.getElementById('preview-question-modal').classList.add('hidden');
     }
+    function openExamQuestionPreviewByIndex(examId, qIndex) {
+        const ex = getAllExamsList(true).find(item => item.id === examId);
+        if (!ex) return;
+        const qs = getQuestionsForExamEditor(ex);
+        if (!Array.isArray(qs) || !qs[qIndex]) return;
+        openPreviewQuestionModal(qs[qIndex], `👁️ XEM THỬ CÂU ${qIndex + 1} – ${ex.title || ex.id}`);
+    }
+    function openAiPreviewQuestionModal(qIndex, examIdx) {
+        const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
+            ? window._lastAiGeneratedBatch
+            : (window._lastAiGeneratedExam ? [{ codeLabel: "01", examObj: window._lastAiGeneratedExam.examObj, questions: window._lastAiGeneratedExam.questions }] : null);
+        const eIdx = Math.max(0, Math.min((batch ? batch.length : 1) - 1, typeof examIdx === "number" ? examIdx : (window._aiPreviewActiveIdx || 0)));
+        const qObj = batch && batch[eIdx] && batch[eIdx].questions && batch[eIdx].questions[qIndex];
+        if (!qObj) return;
+        openPreviewQuestionModal(qObj, `👁️ XEM THỬ CÂU ${qIndex + 1} (ĐỀ ${batch[eIdx].codeLabel || "01"})`);
+    }
+    // ===== RÀ SOÁT TRÙNG LẶP NGÂN HÀNG ĐỀ (0 TỐN API, THAM SỐ %) =====
+    function setBankDedupPct(val) {
+        const inp = document.getElementById('bdm-threshold');
+        if (inp) inp.value = String(val);
+        runBankDuplicateScan();
+    }
+    function openBankDedupModal(grade) {
+        const scopeSel = document.getElementById('bdm-scope');
+        if (scopeSel && grade) {
+            scopeSel.options[0].text = `Khối ${grade} đang mở`;
+            scopeSel.value = "grade";
+        }
+        document.getElementById('bank-dedup-modal').classList.remove('hidden');
+        runBankDuplicateScan();
+    }
+    function closeBankDedupModal() {
+        document.getElementById('bank-dedup-modal').classList.add('hidden');
+    }
+    function runBankDuplicateScan() {
+        const pct = Math.max(40, Math.min(100, parseInt(document.getElementById('bdm-threshold')?.value, 10) || 75));
+        const threshold = pct / 100;
+        const scope = document.getElementById('bdm-scope')?.value || "grade";
+        const pool = (window.ALL_QUESTIONS || []).filter(q => q && q.id && (scope === "ALL" || String(q.grade) === String(selectedFolderGrade)));
+        const n = pool.length;
+        const sumEl = document.getElementById('bdm-summary');
+        const resEl = document.getElementById('bdm-results');
+        const tbEl = document.getElementById('bdm-toolbar');
+        if (n < 2) {
+            if (sumEl) sumEl.innerText = `Đã quét ${n} câu hỏi — chưa đủ dữ liệu để so trùng.`;
+            if (resEl) resEl.innerHTML = "";
+            if (tbEl) tbEl.classList.add('hidden');
+            return;
+        }
+        const sigs = pool.map(q => {
+            const rawText = [
+                (q._rawSource && q._rawSource.q) || q.q || "",
+                Array.isArray(q.options) ? q.options.join(" ") : "",
+                Array.isArray(q.statements) ? q.statements.map(s => s?.text || "").join(" ") : ""
+            ].join(" ");
+            return otapNormalizeTokensForJaccard(rawText);
+        });
+        const parent = Array.from({ length: n }, (_, i) => i);
+        const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+        const union = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent[rb] = ra; };
+        const maxSimByIdx = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+            const sA = sigs[i];
+            if (sA.size < 3) continue;
+            for (let j = i + 1; j < n; j++) {
+                if (pool[i].type !== pool[j].type) continue;
+                const sB = sigs[j];
+                if (sB.size < 3) continue;
+                const minSz = Math.min(sA.size, sB.size), maxSz = Math.max(sA.size, sB.size);
+                if (minSz / maxSz < threshold * 0.75) continue;
+                const sim = otapJaccardSim(sA, sB);
+                if (sim >= threshold) {
+                    union(i, j);
+                    if (sim > maxSimByIdx[i]) maxSimByIdx[i] = sim;
+                    if (sim > maxSimByIdx[j]) maxSimByIdx[j] = sim;
+                }
+            }
+        }
+        const groups = new Map();
+        for (let i = 0; i < n; i++) {
+            const r = find(i);
+            if (!groups.has(r)) groups.set(r, []);
+            groups.get(r).push(i);
+        }
+        const dupClusters = [...groups.values()].filter(arr => arr.length >= 2);
+        const totalDupExtras = dupClusters.reduce((acc, g) => acc + g.length - 1, 0);
+        if (sumEl) {
+            sumEl.innerText = `Đã quét ${n} câu (ngưỡng ≥ ${pct}%): phát hiện ${dupClusters.length} nhóm trùng lặp (${totalDupExtras} câu trùng dư thừa).`;
+        }
+        if (dupClusters.length === 0) {
+            if (tbEl) tbEl.classList.add('hidden');
+            if (resEl) resEl.innerHTML = `<div style="padding:16px; text-align:center; background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:10px; color:#065f46; font-weight:700;">✅ Tuyệt vời! Không phát hiện câu nào trùng lặp ở ngưỡng ≥ ${pct}%.</div>`;
+            return;
+        }
+        if (tbEl) tbEl.classList.remove('hidden');
+        resEl.innerHTML = dupClusters.map((idxs, gIdx) => {
+            // Chọn câu có lời giải/hình vẽ đầy đủ nhất để khuyên giữ lại
+            let bestPos = 0, bestScore = -1;
+            idxs.forEach((pIdx, k) => {
+                const q = pool[pIdx];
+                const sc = (q.solution ? q.solution.length : 0) + (/<svg|<img/i.test(q.q || "") ? 300 : 0) + (q.q ? q.q.length : 0);
+                if (sc > bestScore) { bestScore = sc; bestPos = k; }
+            });
+            const rowsHtml = idxs.map((pIdx, k) => {
+                const q = pool[pIdx];
+                const isKeep = k === bestPos;
+                const plain = String(q.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[Hình]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+                const simPct = Math.round((maxSimByIdx[pIdx] || threshold) * 100);
+                const safeId = otapEscapeHtmlAttr(q.id);
+                return `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding:8px 10px; border-top:1px dashed #e2e8f0; background:${isKeep ? '#f0fdf4' : '#fff'};">
+<label style="display:flex; align-items:flex-start; gap:8px; margin:0; flex:1; cursor:pointer; font-weight:400;">
+<input type="checkbox" class="bdm-del-chk" value="${safeId}" ${isKeep ? "" : "checked"} style="width:auto; margin-top:3px; transform:scale(1.15);">
+<div style="min-width:0;">
+<div style="font-size:0.78rem; font-weight:700; color:#1e3a8a; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+<span>[${(q.type || "mcq").toUpperCase()}${q.level ? " – " + q.level : ""}] ${q.lessonId || ""}</span>
+<span style="background:#fef3c7; color:#92400e; padding:0 6px; border-radius:8px;">Trùng ${simPct}%</span>
+${isKeep ? `<span style="background:#059669; color:#fff; padding:0 6px; border-radius:8px;">✅ Khuyên giữ</span>` : `<span style="background:#fee2e2; color:#991b1b; padding:0 6px; border-radius:8px;">Bản trùng</span>`}
+</div>
+<div style="font-size:0.84rem; color:#0f172a; margin-top:2px;">${plain.slice(0, 175)}${plain.length > 175 ? "..." : ""}</div>
+</div>
+</label>
+<button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0; padding:4px 8px; font-size:0.76rem;" onclick="openPreviewQuestionModal('${safeId}')">👁️ Xem</button>
+</div>`;
+            }).join("");
+            return `<div style="border:1.5px solid #cbd5e1; border-radius:10px; margin-bottom:10px; overflow:hidden; background:#fff;">
+<div style="background:#f8fafc; padding:7px 11px; font-size:0.82rem; font-weight:800; color:#5b21b6;">Nhóm trùng #${gIdx + 1} (${idxs.length} câu giống nhau ≥ ${pct}%)</div>
+${rowsHtml}
+</div>`;
+        }).join("");
+    }
+    function deleteSelectedDuplicateBankQuestions() {
+        const ids = [...document.querySelectorAll('.bdm-del-chk:checked')].map(c => c.value).filter(Boolean);
+        if (ids.length === 0) {
+            alert("Thầy chưa tích chọn câu trùng nào để xóa.");
+            return;
+        }
+        if (!confirm(`Xác nhận xóa ${ids.length} câu hỏi trùng lặp đã chọn khỏi Ngân hàng đề?`)) return;
+        const delSet = new Set(ids);
+        window.ALL_QUESTIONS = (window.ALL_QUESTIONS || []).filter(q => q && !delSet.has(q.id));
+        try {
+            const saved = otapReadJson('CUSTOM_WORD_QUESTIONS', []);
+            otapWriteJson('CUSTOM_WORD_QUESTIONS', saved.filter(q => q && !delSet.has(q.id)));
+        } catch (_) {}
+        runBankDuplicateScan();
+        if (typeof renderQuestionBankTreePanel === "function") renderQuestionBankTreePanel();
+        alert(`✅ Đã xóa sạch ${ids.length} câu trùng lặp khỏi Ngân hàng đề!`);
+    }
+
+    // ===== RÀ SOÁT TÍNH ĐÚNG / SAI CỦA ĐỀ TRÊN WEB (2 TẦNG: TỨC THÌ + AI GIẢI ĐỘC LẬP) =====
+    window._lastExamAuditAiFindings = {};
+    function openExamAuditModal(examId) {
+        const ex = getAllExamsList(true).find(item => item.id === examId);
+        if (!ex) { alert("Không tìm thấy đề cần rà soát."); return; }
+        document.getElementById('eam-exam-id').value = ex.id;
+        const titleEl = document.getElementById('eam-title');
+        if (titleEl) titleEl.innerText = `🔎 RÀ SOÁT ĐỀ: ${ex.title || ex.id}`;
+        const aiStatus = document.getElementById('eam-ai-status');
+        if (aiStatus) aiStatus.innerText = "";
+        document.getElementById('exam-audit-modal').classList.remove('hidden');
+        renderExamAuditReport(ex, window._lastExamAuditAiFindings[ex.id] || null);
+    }
+    function closeExamAuditModal() {
+        document.getElementById('exam-audit-modal').classList.add('hidden');
+    }
+    function renderExamAuditReport(ex, aiFindingsMap) {
+        const qs = getQuestionsForExamEditor(ex);
+        const sumBox = document.getElementById('eam-summary-box');
+        const resBox = document.getElementById('eam-results');
+        const balBtn = document.getElementById('btn-eam-balance-mcq');
+        if (!Array.isArray(qs) || qs.length === 0) {
+            if (sumBox) sumBox.innerHTML = "Đề này sinh ngẫu nhiên theo ma trận (chưa có danh sách câu cố định để rà soát).";
+            if (resBox) resBox.innerHTML = "";
+            if (balBtn) balBtn.classList.add('hidden');
+            return;
+        }
+        const tier1 = otapAuditExamByGroup2Tier1(qs, ex, null, { enforceCrossExam: false });
+        // Kiểm tra phân bố đáp án MCQ A/B/C/D
+        const mcqCounts = [0, 0, 0, 0];
+        let mcqTot = 0;
+        qs.forEach(q => {
+            if (q && q.type === "mcq" && typeof q.answer === "number" && q.answer >= 0 && q.answer <= 3) {
+                mcqCounts[q.answer]++; mcqTot++;
+            }
+        });
+        const maxMcqCnt = Math.max(...mcqCounts);
+        const isSkewedMcq = mcqTot >= 4 && (maxMcqCnt / mcqTot >= 0.55);
+        if (balBtn) balBtn.classList.toggle('hidden', !isSkewedMcq);
+        const mergedErrs = {};
+        Object.keys(tier1.reasonsByIndex || {}).forEach(k => {
+            mergedErrs[Number(k)] = [...(tier1.reasonsByIndex[k] || [])];
+        });
+        if (aiFindingsMap && typeof aiFindingsMap === "object") {
+            Object.keys(aiFindingsMap).forEach(k => {
+                const idx = Number(k);
+                mergedErrs[idx] = [...(mergedErrs[idx] || []), `🧠 AI Giải độc lập: ${aiFindingsMap[k]}`];
+            });
+        }
+        const badIndices = Object.keys(mergedErrs).map(Number).sort((a, b) => a - b);
+        if (sumBox) {
+            const distTxt = mcqTot > 0 ? ` • Phân bố đáp án TN: A(${mcqCounts[0]}) B(${mcqCounts[1]}) C(${mcqCounts[2]}) D(${mcqCounts[3]})${isSkewedMcq ? ' <b style="color:#dc2626;">⚠ Bị dồn đáp án!</b>' : ''}` : "";
+            sumBox.style.background = badIndices.length === 0 && !isSkewedMcq ? "#ecfdf5" : "#fef2f2";
+            sumBox.style.borderColor = badIndices.length === 0 && !isSkewedMcq ? "#6ee7b7" : "#fca5a5";
+            sumBox.innerHTML = `<b>Tổng số câu: ${qs.length}</b> • Phát hiện <b style="color:${badIndices.length === 0 ? '#059669' : '#dc2626'};">${badIndices.length} câu cần kiểm tra/sửa</b>${distTxt}`;
+        }
+        if (badIndices.length === 0) {
+            resBox.innerHTML = `<div style="padding:16px; text-align:center; background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:10px; color:#065f46; font-weight:700;">✅ Không phát hiện lỗi hình thức, đáp án hay MathType nào trong ${qs.length} câu! Thầy có thể bấm <b>🧠 AI Giải độc lập</b> ở trên để kiểm chứng sâu toán học từng câu.</div>`;
+            return;
+        }
+        resBox.innerHTML = badIndices.map(qIdx => {
+            const q = qs[qIdx];
+            const plain = String(q.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[Hình]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+            const reasonsHtml = (mergedErrs[qIdx] || []).map(r => `<li>${r}</li>`).join("");
+            return `<div class="q-item-row" style="border:1.5px solid #fca5a5; background:#fff; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+<div style="flex:1; min-width:0;">
+<div style="font-size:0.84rem; font-weight:800; color:#b91c1c;">⚠ Câu ${qIdx + 1} [${(q.type || "mcq").toUpperCase()}${q.level ? " – " + q.level : ""}]</div>
+<div style="font-size:0.85rem; color:#0f172a; margin-top:2px;">${plain.slice(0, 170)}${plain.length > 170 ? "..." : ""}</div>
+<ul style="margin:5px 0 0 18px; padding:0; font-size:0.81rem; color:#991b1b; line-height:1.45;">${reasonsHtml}</ul>
+</div>
+<div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
+<button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionPreviewByIndex('${ex.id}', ${qIdx})">👁️ Xem thử</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionByIndex('${ex.id}', ${qIdx})">✏️ Sửa câu</button>
+<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="replaceExamEditorQuestionWithAi('${ex.id}', ${qIdx})">🔄 Đổi câu khác</button>
+</div>
+</div>`;
+        }).join("");
+    }
+    function balanceCurrentAuditedExamMcq() {
+        const examId = document.getElementById('eam-exam-id')?.value;
+        const ex = getAllExamsList(true).find(item => item.id === examId);
+        if (!ex) return;
+        const qs = getQuestionsForExamEditor(ex).map(q => ({ ...q }));
+        const res = otapBalanceMcqAnswerDistribution(qs, true);
+        const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
+        pools[ex.id] = qs;
+        otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
+        if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[ex.id])) {
+            window.PUBLISHED_EXAM_POOLS[ex.id] = qs;
+        }
+        renderExamAuditReport(ex, window._lastExamAuditAiFindings[ex.id] || null);
+        alert(`✅ Đã trộn đều đáp án A/B/C/D cho ${res.rebalanced} câu trắc nghiệm và đồng bộ chữ 'Chọn A/B/C/D' trong lời giải!`);
+    }
+    async function runAiIndependentExamAudit() {
+        const examId = document.getElementById('eam-exam-id')?.value;
+        const ex = getAllExamsList(true).find(item => item.id === examId);
+        if (!ex) return;
+        const apiKey = (document.getElementById('ai-gemini-key')?.value || localStorage.getItem('GEMINI_API_KEY_CFG') || "").trim();
+        if (!apiKey) {
+            alert("Thầy vui lòng nhập & lưu Gemini API Key trong mục 🤖 Tạo đề AI trước khi dùng tính năng AI Giải độc lập.");
+            return;
+        }
+        const btn = document.getElementById('btn-eam-ai-solve');
+        const stEl = document.getElementById('eam-ai-status');
+        if (btn) btn.disabled = true;
+        if (stEl) stEl.innerText = "⏳ AI đang giải độc lập toàn bộ đề (1 lượt gọi tối ưu)...";
+        try {
+            const qs = getQuestionsForExamEditor(ex);
+            const r3 = await runFullCouncilFinalRound3Audit(qs, ex, apiKey);
+            window._lastExamAuditAiFindings[ex.id] = r3.reasons || {};
+            if (stEl) stEl.innerText = `✔ Hoàn tất (${(r3.rejectedIndices || []).length} câu AI phát hiện lỗi).`;
+            renderExamAuditReport(ex, r3.reasons || {});
+        } catch (err) {
+            if (stEl) stEl.innerText = "❌ Lỗi: " + err.message;
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
+
     function ommlNodeToLatex(node) {
         if (!node) return "";
         if (node.nodeType === Node.TEXT_NODE) {
@@ -12580,6 +13155,7 @@ ${canStaffEdit ? (onCloud
 <div class="exam-tile-actions">
 <button type="button" class="btn btn-sm" style="background:${btnBg}; flex:1;" data-exam-id="${safeIdAttr}" onclick="launchMatrixExamById(this.dataset.examId)">${btnTxt}</button>
 ${canStaffEdit ? `<button type="button" class="btn btn-success btn-sm btn-icon" title="Tải Word (.docx)" data-exam-id="${safeIdAttr}" onclick="downloadExamToWordDocx(this.dataset.examId)">📥</button>` : ''}
+${canStaffEdit ? `<button type="button" class="btn btn-sm btn-icon" style="background:#7c3aed;" title="Rà soát tính đúng/sai của đề" data-exam-id="${safeIdAttr}" onclick="openExamAuditModal(this.dataset.examId)">🔎</button>` : ''}
 ${canStaffEdit ? `<button type="button" class="btn btn-outline btn-sm btn-icon" title="Sửa đề" data-exam-id="${safeIdAttr}" onclick="openExamEditorModal(this.dataset.examId)">✏️</button>` : ''}
 ${canStaffEdit ? `<button type="button" class="btn btn-danger btn-sm btn-icon" title="Xóa đề" data-exam-id="${safeIdAttr}" onclick="deleteSingleExamByStaff(this.dataset.examId)">🗑️</button>` : ''}
 </div>

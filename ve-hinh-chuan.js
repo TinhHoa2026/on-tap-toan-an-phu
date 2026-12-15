@@ -5807,7 +5807,7 @@ s.points.forEach(pt => {
 if (pt && pt.name) found.push({ name: String(pt.name), x: Number(pt.x || 0), y: Number(pt.y || 0), z: Number(pt.z || 0), label: `${pt.name}(${pt.x}; ${pt.y}; ${pt.z})` });
 });
 } else {
-const rePt = /([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)/g;
+const rePt = /\b([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)/g;
 let m;
 while ((m = rePt.exec(raw.replace(/<[^>]+>/g, " ").replace(/\$/g, ""))) !== null && found.length < 4) {
 found.push({ name: m[1], x: parseFloat(m[2].replace(",", ".")), y: parseFloat(m[3].replace(",", ".")), z: parseFloat(m[4].replace(",", ".")), label: `${m[1]}(${m[2]}; ${m[3]}; ${m[4]})` });
@@ -6869,8 +6869,34 @@ solids3D: ["cone", "cylinder", "sphere", "cube", "box", "prism_tri", "tetrahedro
 realWorldSvgScenes: ["park_lake_square", "river_survey_ab", "lighthouse_ships", "engineer_canal_pump", "radar_airplane", "fire_truck_ladder", "single_balloon_xyz", "two_objects_xyz", "chandelier_force", "fence_wall", "parabolic_bridge", "ferris_wheel", "tidal_wave", "river_cable", "sun_shadow", "ladder_wall", "solar_panel", "open_tank", "cardboard_box", "drone_xyz", "drone_sphere", "tarp_triangle", "vehicle_motion", "travel_revenue", "textile_factory", ...Object.keys(CUSTOM_SCENE_REGISTRY)]
 };
 }
+function renderSolutionAuxDiagramFromText(solText, qText) {
+const s = String(solText || "").replace(/<[^>]+>/g, " ");
+const q = String(qText || "").replace(/<[^>]+>/g, " ");
+const all = q + " " + s;
+if (!all.trim()) return "";
+if (/hình nón|khối nón/i.test(all)) return renderDualModeSolid3D({ shape: "cone" }, true);
+if (/hình trụ|khối trụ/i.test(all)) return renderDualModeSolid3D({ shape: "cylinder" }, true);
+if (/mặt cầu|khối cầu/i.test(all) && !/flycam|drone/i.test(all)) return renderDualModeSolid3D({ shape: "sphere" }, true);
+if (/hình lập phương/i.test(all)) return renderDualModeSolid3D({ shape: "cube" }, true);
+if (/hình hộp/i.test(all)) return renderDualModeSolid3D({ shape: "hinh_hop" }, true);
+if (/lăng trụ tam giác|lăng trụ đứng/i.test(all)) return renderDualModeSolid3D({ shape: "prism_tri" }, true);
+if (/tứ diện|chóp\s*S\.ABC\b/i.test(all)) return renderDualModeSolid3D({ shape: "tetrahedron" }, true);
+if (/chóp tứ giác đều|chóp đều/i.test(all)) return renderDualModeSolid3D({ shape: "regular_pyramid" }, true);
+if (/hình chóp|SA\s*⊥|SH\s*⊥|góc nhị diện|chân đường cao|thiết diện/i.test(all)) return renderDualModeSolid3D({ shape: "pyramid_SA_perp" }, true);
+if (/lục giác đều/i.test(all)) return renderDualModePolygon2D({ shape: "regular_hexagon" }, true);
+if (/hình thang/i.test(all)) return renderDualModePolygon2D({ shape: "trapezoid" }, true);
+if (/hình bình hành/i.test(all)) return renderDualModePolygon2D({ shape: "parallelogram" }, true);
+if (/hình chữ nhật/i.test(all) && /đường chéo|tâm\s*O|vectơ/i.test(s)) return renderDualModePolygon2D({ shape: "rectangle" }, true);
+if (/đường tròn|dây cung|tiếp tuyến.*đường tròn/i.test(all) && /tâm|bán kính|khoảng cách/i.test(s)) return renderDualModePolygon2D({ shape: "circle_chord" }, true);
+if (/tam giác vuông/i.test(all) && /đường cao|trung tuyến|cạnh huyền|Pythagore/i.test(s)) return renderDualModePolygon2D({ shape: "right_triangle" }, true);
+if (/tam giác/i.test(all) && /đường cao|chân đường cao|hình chiếu|trung tuyến|trọng tâm/i.test(s)) return renderDualModePolygon2D({ shape: "triangle" }, true);
+if (/Oxyz/i.test(all) && /hình chiếu|tọa độ|trọng tâm|trung điểm|vectơ|khoảng cách/i.test(s)) return renderDualModeSolid3D({ shape: "oxyz_points", contextText: all }, true);
+const rwSvg = autoRenderRealWorldFromText(all, true);
+if (rwSvg) return rwSvg;
+return "";
+}
 global.MATH_SVG_ENGINE = {
-version: "9.5-council-v4-opt",
+version: "9.6-council-v5-pro",
 palette: EXAM_PALETTE,
 registerCustomScene: registerCustomScene,
 loadCustomScenesFromRepo: loadCustomScenesFromRepo,
@@ -6911,6 +6937,7 @@ renderDualModePolygon2D: renderDualModePolygon2D,
 renderDualModeSolid3D: renderDualModeSolid3D,
 renderDualModeRealWorldSvg: renderDualModeRealWorldSvg,
 renderWebModelForExam: renderWebModelForExam,
+renderSolutionAuxDiagramFromText: renderSolutionAuxDiagramFromText,
 listWebModelsCatalog: listWebModelsCatalog
 };
 })(window);
