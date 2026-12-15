@@ -668,7 +668,7 @@
 </div>
 </div>
 </div>
-<div id="edit-question-modal" class="modal-backdrop hidden">
+<div id="edit-question-modal" class="modal-backdrop hidden" style="z-index:1200;">
 <div class="modal-box" style="max-width:640px; max-height:90vh; overflow-y:auto;">
 <h3 style="margin-top:0; color:var(--primary);">✏️ CHỈNH SỬA CÂU HỎI (CHUẨN MATHTYPE)</h3>
 <input type="hidden" id="eq-id">
@@ -875,7 +875,7 @@
 <div id="eem-questions-list" style="max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
 </div>
 </div>
-<div id="preview-question-modal" class="modal-backdrop hidden">
+<div id="preview-question-modal" class="modal-backdrop hidden" style="z-index:1300;">
 <div class="modal-box" style="max-width:680px; max-height:90vh; overflow-y:auto;">
 <h3 style="margin-top:0; color:var(--primary);">👁️ XEM THỬ CÂU HỎI XUẤT TRONG ĐỀ (CHUẨN MATHTYPE)</h3>
 <div id="preview-question-body" class="question-card" style="margin-bottom:14px;"></div>
@@ -5012,7 +5012,7 @@ fields.forEach(([lbl, htmlVal]) => {
 if (!htmlVal) return;
 const textOnly = htmlVal.replace(/<[^>]+>/g, " ");
 if (badLatexRx.test(textOnly)) defects.push(`${lbl} còn lệnh LaTeX thô chưa chuyển MathType`);
-if (badRawTokRx.test(textOnly)) defects.push(`${lbl} còn ký hiệu lỗi (^-, {,}, \vectơ, \sqrt hoặc thẻ hình sót)`);
+if (badRawTokRx.test(textOnly)) defects.push(`${lbl} còn ký hiệu lỗi (^-, {,}, \\vectơ, \\sqrt hoặc thẻ hình sót)`);
 const dollarCnt = (textOnly.match(/\$/g) || []).length;
 if (dollarCnt > 0) defects.push(`${lbl} còn sót dấu $ chưa đóng/chưa render (${dollarCnt})`);
 });
@@ -7566,6 +7566,7 @@ const pools = otapReadJson('AI_CLONED_EXAM_POOLS', {});
 pools[first.examObj.id] = first.questions;
 otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
 } catch (_) {}
+window._aiLastSwappedQIdx = qIndex;
 renderAiGeneratedReviewBox(batch, eIdx);
 } catch (err) {
 alert("❌ Không thể đổi câu hỏi: " + err.message);
@@ -7582,9 +7583,9 @@ if (!apiKey) {
 alert("Thầy vui lòng nhập & lưu Gemini API Key trong mục 🤖 Tạo đề AI trước khi dùng nút Đổi câu khác.");
 return;
 }
-const btn = document.getElementById('btn-eem-swap-' + qIndex);
-const origTxt = btn ? btn.innerText : "";
-if (btn) { btn.disabled = true; btn.innerText = "⏳ Đang đổi..."; }
+const btns = [document.getElementById('btn-eem-swap-' + qIndex), document.getElementById('btn-eam-swap-' + qIndex)].filter(Boolean);
+const origTxts = btns.map(b => b.innerText);
+btns.forEach(b => { b.disabled = true; b.innerText = "⏳ Đang đổi..."; });
 try {
 const newQ = await otapGenerateVerifiedReplacementQuestion(qs[qIndex], ex, qIndex, qs, apiKey);
 const updatedQs = [...qs];
@@ -7595,10 +7596,25 @@ otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
 if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[ex.id])) {
 window.PUBLISHED_EXAM_POOLS[ex.id] = updatedQs;
 }
-openExamEditorModal(ex.id);
+if (window._lastExamAuditAiFindings && window._lastExamAuditAiFindings[ex.id]) {
+delete window._lastExamAuditAiFindings[ex.id][qIndex];
+}
+const eemEl = document.getElementById('edit-exam-modal');
+if (eemEl && !eemEl.classList.contains('hidden')) {
+openExamEditorModal(ex.id, qIndex);
+}
+const eamEl = document.getElementById('exam-audit-modal');
+if (eamEl && !eamEl.classList.contains('hidden')) {
+renderExamAuditReport(ex, (window._lastExamAuditAiFindings && window._lastExamAuditAiFindings[ex.id]) || null);
+const stEl = document.getElementById('eam-ai-status');
+if (stEl) {
+const safeExId = otapEscapeHtmlAttr(ex.id);
+stEl.innerHTML = `✅ Đã đổi Câu ${qIndex + 1} mới! <button type="button" class="btn btn-success btn-sm" style="padding:2px 8px;font-size:0.76rem;margin-left:4px;" onclick="openExamQuestionPreviewByIndex('${safeExId}', ${qIndex})">👁️ Xem thử câu mới</button>`;
+}
+}
 } catch (err) {
 alert("❌ Không thể đổi câu khác: " + err.message);
-if (btn) { btn.disabled = false; btn.innerText = origTxt || "🔄 Đổi câu khác"; }
+btns.forEach((b, i) => { b.disabled = false; b.innerText = origTxts[i] || "🔄 Đổi câu khác"; });
 }
 }
 function otapStripHtmlKeepMathText(rawHtml) {
@@ -10750,7 +10766,7 @@ return `
             document.getElementById('eq-tf-' + ltr + '-ans').value = st.correct ? "true" : "false";
         });
         toggleEditQuestionFieldsByType();
-        document.getElementById('edit-question-modal').classList.remove('hidden');
+        const _eqm = document.getElementById('edit-question-modal'); if (_eqm) { _eqm.classList.remove('hidden'); otapBringModalToFront(_eqm, 1200); }
     }
     function openAiPreviewQuestionEditor(qIndex, examIdx) {
         const batch = Array.isArray(window._lastAiGeneratedBatch) && window._lastAiGeneratedBatch.length > 0
@@ -11565,7 +11581,7 @@ ${resolvedParagraphs.join("\n    ")}
         } else {
             listEl.innerHTML = qs.map((qItem, qIdx) => {
                 const isNew = (typeof highlightIdx === "number" && highlightIdx === qIdx);
-                const plainQ = String(qItem.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[Hình vẽ/Bảng]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+                const plainQ = replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(String(qItem.q || ""), () => " [Hình vẽ/Bảng] "), () => " [Hình vẽ/Bảng] ").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, " [Hình vẽ/Bảng] ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
                 const typeBadge = (qItem.type || "mcq").toUpperCase();
                 const lvlBadge = qItem.level ? ` – ${qItem.level}` : "";
                 return `
@@ -11586,7 +11602,7 @@ ${isNew ? `<span style="background:#059669; color:#fff; padding:1px 7px; border-
 `;
             }).join("");
         }
-        document.getElementById('edit-exam-modal').classList.remove('hidden');
+        const _eem = document.getElementById('edit-exam-modal'); if (_eem) { _eem.classList.remove('hidden'); otapBringModalToFront(_eem, 1080); }
         if (typeof highlightIdx === "number") {
             const hlEl = document.getElementById('eem-row-' + highlightIdx);
             if (hlEl) setTimeout(() => hlEl.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
@@ -11594,7 +11610,7 @@ ${isNew ? `<span style="background:#059669; color:#fff; padding:1px 7px; border-
         if (typeof renderMath === "function") renderMath();
     }
     function openExamQuestionByIndex(examId, qIndex) {
-        const ex = getAllExamsList().find(item => item.id === examId);
+        const ex = getAllExamsList(true).find(item => item.id === examId);
         if (!ex) return;
         const qs = getQuestionsForExamEditor(ex);
         const qObj = qs[qIndex];
@@ -11719,8 +11735,8 @@ ${isNew ? `<span style="background:#059669; color:#fff; padding:1px 7px; border-
                     pools[batch[eIdx].examObj.id] = batch[eIdx].questions;
                     otapWriteJson('AI_CLONED_EXAM_POOLS', pools);
                 } catch (e) {}
-                window._aiLastSwappedQIdx = qIndex;
-        renderAiGeneratedReviewBox(batch, eIdx);
+                window._aiLastSwappedQIdx = ctx.qIndex;
+                renderAiGeneratedReviewBox(batch, eIdx);
             }
         }
         if (ctx && ctx.source === "exam_editor" && ctx.examId && typeof ctx.qIndex === "number") {
@@ -11734,7 +11750,18 @@ ${isNew ? `<span style="background:#059669; color:#fff; padding:1px 7px; border-
                     window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex] = updated;
                 }
             } catch (e) {}
-            openExamEditorModal(ctx.examId);
+            const eemEl = document.getElementById('edit-exam-modal');
+            if (eemEl && !eemEl.classList.contains('hidden')) {
+                openExamEditorModal(ctx.examId, ctx.qIndex);
+            }
+            const eamEl = document.getElementById('exam-audit-modal');
+            if (eamEl && !eamEl.classList.contains('hidden')) {
+                if (window._lastExamAuditAiFindings && window._lastExamAuditAiFindings[ctx.examId]) {
+                    delete window._lastExamAuditAiFindings[ctx.examId][ctx.qIndex];
+                }
+                const exObj = getAllExamsList(true).find(item => item.id === ctx.examId);
+                if (exObj) renderExamAuditReport(exObj, (window._lastExamAuditAiFindings && window._lastExamAuditAiFindings[ctx.examId]) || null);
+            }
         }
         window._editingQuestionContext = null;
         closeEditQuestionModal();
@@ -11785,7 +11812,14 @@ ${isNew ? `<span style="background:#059669; color:#fff; padding:1px 7px; border-
             wuFile.click();
         }
     }
-    function openPreviewQuestionModal(qIdOrObj, customHeading) {
+        window._otapTopModalZ = 1150;
+    function otapBringModalToFront(modalId, minZ) {
+        const el = typeof modalId === "string" ? document.getElementById(modalId) : modalId;
+        if (!el) return;
+        window._otapTopModalZ = Math.max(window._otapTopModalZ + 10, minZ || 1160);
+        el.style.zIndex = String(window._otapTopModalZ);
+    }
+function openPreviewQuestionModal(qIdOrObj, customHeading) {
         const qObj = (qIdOrObj && typeof qIdOrObj === "object")
             ? qIdOrObj
             : window.ALL_QUESTIONS.find(item => item.id === qIdOrObj);
@@ -11814,7 +11848,7 @@ ${isNew ? `<span style="background:#059669; color:#fff; padding:1px 7px; border-
             bodyHtml += `<div class="solution-box"><strong>Lời giải chi tiết:</strong> ${cleanSol}</div>`;
         }
         document.getElementById('preview-question-body').innerHTML = bodyHtml;
-        document.getElementById('preview-question-modal').classList.remove('hidden');
+        const _pm = document.getElementById('preview-question-modal'); if (_pm) { _pm.classList.remove('hidden'); otapBringModalToFront(_pm, 1300); }
         renderMath();
     }
     function closePreviewQuestionModal() {
@@ -11848,7 +11882,7 @@ ${isNew ? `<span style="background:#059669; color:#fff; padding:1px 7px; border-
             scopeSel.options[0].text = `Khối ${grade} đang mở`;
             scopeSel.value = "grade";
         }
-        document.getElementById('bank-dedup-modal').classList.remove('hidden');
+        const _bdm = document.getElementById('bank-dedup-modal'); if (_bdm) { _bdm.classList.remove('hidden'); otapBringModalToFront(_bdm, 1080); }
         runBankDuplicateScan();
     }
     function closeBankDedupModal() {
@@ -11978,23 +12012,30 @@ ${rowsHtml}
         if (titleEl) titleEl.innerText = `🔎 RÀ SOÁT ĐỀ: ${ex.title || ex.id}`;
         const aiStatus = document.getElementById('eam-ai-status');
         if (aiStatus) aiStatus.innerText = "";
-        document.getElementById('exam-audit-modal').classList.remove('hidden');
+        const _eam = document.getElementById('exam-audit-modal'); if (_eam) { _eam.classList.remove('hidden'); otapBringModalToFront(_eam, 1080); }
         renderExamAuditReport(ex, window._lastExamAuditAiFindings[ex.id] || null);
     }
     function closeExamAuditModal() {
         document.getElementById('exam-audit-modal').classList.add('hidden');
     }
     function renderExamAuditReport(ex, aiFindingsMap) {
-        const qs = getQuestionsForExamEditor(ex);
+        const rawQs = getQuestionsForExamEditor(ex);
         const sumBox = document.getElementById('eam-summary-box');
         const resBox = document.getElementById('eam-results');
         const balBtn = document.getElementById('btn-eam-balance-mcq');
-        if (!Array.isArray(qs) || qs.length === 0) {
+        if (!Array.isArray(rawQs) || rawQs.length === 0) {
             if (sumBox) sumBox.innerHTML = "Đề này sinh ngẫu nhiên theo ma trận (chưa có danh sách câu cố định để rà soát).";
             if (resBox) resBox.innerHTML = "";
             if (balBtn) balBtn.classList.add('hidden');
             return;
         }
+        // Dựng bản hiển thị chuẩn MathType + Hình SVG/Canvas trên bản sao trước khi kiểm định (tránh báo lỗi giả do dữ liệu lưu gọn dạng LaTeX/[DIAGRAM])
+        const qs = rawQs.map(q => {
+            const copy = { ...q };
+            if (Array.isArray(q.options)) copy.options = [...q.options];
+            if (Array.isArray(q.statements)) copy.statements = q.statements.map(st => ({ ...(st || {}) }));
+            return applyMathTypeConversionToQuestion(copy, false);
+        });
         const tier1 = otapAuditExamByGroup2Tier1(qs, ex, null, { enforceCrossExam: false });
         // Kiểm tra phân bố đáp án MCQ A/B/C/D
         const mcqCounts = [0, 0, 0, 0];
@@ -12028,9 +12069,14 @@ ${rowsHtml}
             resBox.innerHTML = `<div style="padding:16px; text-align:center; background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:10px; color:#065f46; font-weight:700;">✅ Không phát hiện lỗi hình thức, đáp án hay MathType nào trong ${qs.length} câu! Thầy có thể bấm <b>🧠 AI Giải độc lập</b> ở trên để kiểm chứng sâu toán học từng câu.</div>`;
             return;
         }
+        const safeExId = otapEscapeHtmlAttr(ex.id);
         resBox.innerHTML = badIndices.map(qIdx => {
             const q = qs[qIdx];
-            const plain = String(q.q || "").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, "[Hình]").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+            const plain = String(q.q || "")
+                .replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi, " [Hình/Bảng] ")
+                .replace(/<[^>]+>/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
             const reasonsHtml = (mergedErrs[qIdx] || []).map(r => `<li>${r}</li>`).join("");
             return `<div class="q-item-row" style="border:1.5px solid #fca5a5; background:#fff; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
 <div style="flex:1; min-width:0;">
@@ -12039,9 +12085,9 @@ ${rowsHtml}
 <ul style="margin:5px 0 0 18px; padding:0; font-size:0.81rem; color:#991b1b; line-height:1.45;">${reasonsHtml}</ul>
 </div>
 <div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
-<button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionPreviewByIndex('${ex.id}', ${qIdx})">👁️ Xem thử</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionByIndex('${ex.id}', ${qIdx})">✏️ Sửa câu</button>
-<button type="button" class="btn btn-sm" style="background:#0f766e;" onclick="replaceExamEditorQuestionWithAi('${ex.id}', ${qIdx})">🔄 Đổi câu khác</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionPreviewByIndex('${safeExId}', ${qIdx})">👁️ Xem thử</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionByIndex('${safeExId}', ${qIdx})">✏️ Sửa câu</button>
+<button type="button" class="btn btn-sm" id="btn-eam-swap-${qIdx}" style="background:#0f766e;" onclick="replaceExamEditorQuestionWithAi('${safeExId}', ${qIdx})">🔄 Đổi câu khác</button>
 </div>
 </div>`;
         }).join("");
