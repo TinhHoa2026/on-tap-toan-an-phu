@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:19:08.125Z",
+  "updatedAt": "2026-12-15T18:54:14.294Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -2669,7 +2669,7 @@
       "id": "AI_DE_12_51125_D08_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 08",
+      "title": "Đề 01-CKI K12",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -9010,5 +9010,20 @@
   "lockedRoomExamIds": [
     "AI_DE_12_51125_D08_0"
   ],
-  "examRooms": []
+  "examRooms": [
+    {
+      "code": "APSGFM",
+      "examId": "AI_DE_12_03086",
+      "examTitle": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng)",
+      "grade": "12",
+      "password": "2026",
+      "strictMode": true,
+      "maxTabSwitches": 2,
+      "active": true,
+      "updatedTs": 1797360854292,
+      "_syncedCloud": false,
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "01:54:14 16/12/2026"
+    }
+  ]
 }
