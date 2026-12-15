@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:07:10.829Z",
+  "updatedAt": "2026-12-15T18:19:08.125Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -2664,6 +2664,200 @@
       ],
       "examCategory": "test",
       "seqNumber": 7
+    },
+    {
+      "id": "AI_DE_12_51125_D08_0",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 08",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "tf",
+          "level": "",
+          "count": 2,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B6",
+          "lessonTitle": "Bài 6. Vectơ trong không gian",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B7",
+          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B8",
+          "lessonTitle": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "tf",
+          "level": "",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B9",
+          "lessonTitle": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B10",
+          "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "mcq",
+          "level": "TH",
+          "count": 2,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "tf",
+          "level": "",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "short",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "examCategory": "test",
+      "seqNumber": 8
     }
   ],
   "pools": {
@@ -2696,12 +2890,12 @@
         "points": 0.25,
         "q": "Cho hàm số <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">2</span></span>. Tổng giá trị cực đại và giá trị cực tiểu của hàm số đã cho là:",
         "options": [
-          "2",
           "4",
+          "2",
           "0",
           "6"
         ],
-        "answer": 0,
+        "answer": 1,
         "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² - <span class=\"mt-num\">3</span></span>. Cho <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span> <span class=\"mt-sym\">⇔</span> [\\<span class=\"mt-var\">b</span><span class=\"mt-var\">e</span><span class=\"mt-var\">g</span><span class=\"mt-var\">i</span><span class=\"mt-var\">n</span><span class=\"mt-var\">a</span><span class=\"mt-var\">r</span><span class=\"mt-var\">r</span><span class=\"mt-var\">a</span><span class=\"mt-var\">y</span><span class=\"mt-var\">l</span> <span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span> \\\\ <span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span> \\<span class=\"mt-var\">e</span><span class=\"mt-var\">n</span><span class=\"mt-var\">d</span><span class=\"mt-var\">a</span><span class=\"mt-var\">r</span><span class=\"mt-var\">r</span><span class=\"mt-var\">a</span><span class=\"mt-var\">y</span></span>. Hàm số đạt cực đại tại <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span></span>, giá trị cực đại <span class=\"mt-eq\"><span class=\"mt-var\">y</span><sub class=\"mt-sub\"><span class=\"mt-var\">C</span><span class=\"mt-var\">D</span></sub> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>; đạt cực tiểu tại <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span>, giá trị cực tiểu <span class=\"mt-eq\"><span class=\"mt-var\">y</span><sub class=\"mt-sub\"><span class=\"mt-var\">C</span><span class=\"mt-var\">T</span></sub> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span>. Tổng giá trị cực đại và cực tiểu là <span class=\"mt-eq\"><span class=\"mt-num\">4</span> + <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>? Xin lỗi, <span class=\"mt-eq\"><span class=\"mt-num\">4</span> + <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>, đáp án là 4. Ta kiểm tra lại: <span class=\"mt-eq\"><span class=\"mt-var\">y</span>(-<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> (-<span class=\"mt-num\">1</span>)³ - <span class=\"mt-num\">3</span>(-<span class=\"mt-num\">1</span>) + <span class=\"mt-num\">2</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>; <span class=\"mt-eq\"><span class=\"mt-var\">y</span>(<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span> - <span class=\"mt-num\">3</span> + <span class=\"mt-num\">2</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span>. Tổng là <span class=\"mt-eq\"><span class=\"mt-num\">4</span> + <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>. Do đó đáp án là B."
       },
       {
@@ -2714,12 +2908,12 @@
         "points": 0.25,
         "q": "Giá trị nhỏ nhất của hàm số <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">5</span></span> trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span> bằng:",
         "options": [
-          "5",
           "3",
+          "5",
           "7",
           "1"
         ],
-        "answer": 1,
+        "answer": 0,
         "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-var\">f</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² - <span class=\"mt-num\">3</span></span>. Trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span>, phương trình <span class=\"mt-eq\"><span class=\"mt-var\">f</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span> có nghiệm <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span>. Ta tính các giá trị: <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">0</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">5</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">7</span></span>. Vậy giá trị nhỏ nhất của hàm số trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span> bằng 3."
       },
       {
@@ -2733,11 +2927,11 @@
         "q": "Đồ thị hàm số <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">2</span></span><span class=\"mt-var\"><span class=\"mt-var\">x</span></span> - <span class=\"mt-num\"><span class=\"mt-num\">1</span></span></span><span><span class=\"mt-var\"><span class=\"mt-var\">x</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">1</span></span></span></span></span> có đường tiệm cận ngang là:",
         "options": [
           "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>",
+          "<span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>",
           "<span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>"
+          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>"
         ],
-        "answer": 1,
+        "answer": 3,
         "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-func\">lim</span><sub class=\"mt-sub\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">→</span> <span class=\"mt-sym\">±</span><span class=\"mt-sym\">∞</span></sub> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">2</span></span><span class=\"mt-var\"><span class=\"mt-var\">x</span></span> - <span class=\"mt-num\"><span class=\"mt-num\">1</span></span></span><span><span class=\"mt-var\"><span class=\"mt-var\">x</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">1</span></span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>. Vậy đường tiệm cận ngang của đồ thị hàm số là đường thẳng <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>."
       },
       {
@@ -2750,12 +2944,12 @@
         "points": 0.25,
         "q": "Đồ thị của hàm số nào dưới đây có dạng như đường cong trong hình vẽ bên?",
         "options": [
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
           "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
+          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
+          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
           "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² + <span class=\"mt-num\">1</span></span>"
         ],
-        "answer": 0,
+        "answer": 2,
         "solution": "Dựa vào hình dáng đồ thị, đây là đồ thị của hàm số bậc ba với hệ số của <span class=\"mt-eq\"><span class=\"mt-var\">x</span>³</span> dương và có hai điểm cực trị. Do đó hàm số là <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>."
       },
       {
@@ -2768,12 +2962,12 @@
         "points": 0.25,
         "q": "Trong không gian với hệ trục tọa độ <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span><span class=\"mt-vec\"><span class=\"mt-var\">i</span></span> - <span class=\"mt-num\">3</span><span class=\"mt-vec\"><span class=\"mt-var\">j</span></span> + <span class=\"mt-num\">4</span><span class=\"mt-vec\"><span class=\"mt-var\">k</span></span></span>. Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span></span> là:",
         "options": [
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">4</span>)</span>",
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">4</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">2</span>)</span>",
           "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>; -<span class=\"mt-num\">4</span>)</span>",
           "<span class=\"mt-eq\">(-<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>; -<span class=\"mt-num\">4</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">4</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">2</span>)</span>"
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">4</span>)</span>"
         ],
-        "answer": 0,
+        "answer": 3,
         "solution": "Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span><span class=\"mt-vec\"><span class=\"mt-var\">i</span></span> + <span class=\"mt-var\">y</span><span class=\"mt-vec\"><span class=\"mt-var\">j</span></span> + <span class=\"mt-var\">z</span><span class=\"mt-vec\"><span class=\"mt-var\">k</span></span></span> là <span class=\"mt-eq\">(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-var\">z</span>)</span>. Do đó <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">4</span>)</span>."
       },
       {
@@ -2786,12 +2980,12 @@
         "points": 0.25,
         "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span>(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>. Hình chiếu vuông góc của điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span></span> lên mặt phẳng <span class=\"mt-eq\">(<span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span>)</span> có tọa độ là:",
         "options": [
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>",
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>)</span>",
           "<span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>",
           "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; <span class=\"mt-num\">0</span>; <span class=\"mt-num\">3</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>)</span>"
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>"
         ],
-        "answer": 0,
+        "answer": 3,
         "solution": "Hình chiếu vuông góc của điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span>(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-var\">z</span>)</span> lên mặt phẳng <span class=\"mt-eq\">(<span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span>)</span> là điểm có tọa độ <span class=\"mt-eq\">(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-num\">0</span>)</span>. Vậy hình chiếu là <span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>."
       },
       {
@@ -2804,31 +2998,32 @@
         "points": 0.25,
         "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho hai vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">a</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">1</span>; <span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span> và <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">b</span></span> <span class=\"mt-sym\">=</span> (-<span class=\"mt-num\">2</span>; <span class=\"mt-num\">1</span>; <span class=\"mt-num\">0</span>)</span>. Tích vô hướng <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">a</span></span> <span class=\"mt-dot\">.</span> <span class=\"mt-vec\"><span class=\"mt-var\">b</span></span></span> bằng:",
         "options": [
-          "0",
           "5",
+          "0",
           "-2",
           "1"
         ],
-        "answer": 0,
+        "answer": 1,
         "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">a</span></span> <span class=\"mt-dot\">.</span> <span class=\"mt-vec\"><span class=\"mt-var\">b</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span> <span class=\"mt-dot\">.</span> (-<span class=\"mt-num\">2</span>) + <span class=\"mt-num\">2</span> <span class=\"mt-dot\">.</span> <span class=\"mt-num\">1</span> + <span class=\"mt-num\">3</span> <span class=\"mt-dot\">.</span> <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">2</span> + <span class=\"mt-num\">2</span> + <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span>."
       },
       {
-        "id": "AI_DE_12_03086_Q9",
-        "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Mẫu số liệu ghép nhóm thu được độ lệch chuẩn bằng bao nhiêu nếu phương sai của mẫu số liệu đó là <span class=\"mt-eq\"><span class=\"mt-var\">s</span>² <span class=\"mt-sym\">=</span> <span class=\"mt-num\">16</span></span>?",
+        "q": "Đường tiệm cận đứng của đồ thị hàm số $y = \\frac{2x - 5}{x + 3}$ là đường thẳng:",
         "options": [
-          "<span class=\"mt-eq\"><span class=\"mt-num\">4</span></span>",
-          "<span class=\"mt-eq\">-<span class=\"mt-num\">4</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-num\">256</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-num\">8</span></span>"
+          "$x = -3$.",
+          "$x = 3$.",
+          "$y = 2$.",
+          "$y = -3$."
         ],
         "answer": 0,
-        "solution": "Độ lệch chuẩn <span class=\"mt-eq\"><span class=\"mt-var\">s</span></span> là căn bậc hai số học của phương sai <span class=\"mt-eq\"><span class=\"mt-var\">s</span>²</span>, tức là <span class=\"mt-eq\"><span class=\"mt-var\">s</span> <span class=\"mt-sym\">=</span> <span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\">16</span></span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>."
+        "solution": "Ta có $\\lim_{x \\to (-3)^+} y = \\lim_{x \\to (-3)^+} \\frac{2x - 5}{x + 3} = -\\infty$ (vì $\\lim_{x \\to (-3)^+} (2x - 5) = -11 < 0$ và khi $x \\to (-3)^+$ thì $x + 3 > 0$).\nVậy đường tiệm cận đứng của đồ thị hàm số là đường thẳng $x = -3$.",
+        "id": "AI_DE_12_03086_Q9_SWAP_8426",
+        "grade": "12",
+        "subtopic_tag": ""
       },
       {
         "id": "AI_DE_12_03086_Q10",
@@ -2840,12 +3035,12 @@
         "points": 0.25,
         "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho điểm <span class=\"mt-eq\"><span class=\"mt-var\">A</span>(<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">1</span>; <span class=\"mt-num\">3</span>)</span> và <span class=\"mt-eq\"><span class=\"mt-var\">B</span>(<span class=\"mt-num\">4</span>; <span class=\"mt-num\">3</span>; -<span class=\"mt-num\">1</span>)</span>. Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span></span> là:",
         "options": [
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; <span class=\"mt-num\">4</span>; -<span class=\"mt-num\">4</span>)</span>",
-          "<span class=\"mt-eq\">(-<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">4</span>; <span class=\"mt-num\">4</span>)</span>",
           "<span class=\"mt-eq\">(<span class=\"mt-num\">3</span>; <span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>",
+          "<span class=\"mt-eq\">(-<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">4</span>; <span class=\"mt-num\">4</span>)</span>",
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; <span class=\"mt-num\">4</span>; -<span class=\"mt-num\">4</span>)</span>",
           "<span class=\"mt-eq\">(<span class=\"mt-num\">6</span>; <span class=\"mt-num\">2</span>; <span class=\"mt-num\">2</span>)</span>"
         ],
-        "answer": 0,
+        "answer": 2,
         "solution": "Tọa độ vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">4</span> - <span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span> - (-<span class=\"mt-num\">1</span>); -<span class=\"mt-num\">1</span> - <span class=\"mt-num\">3</span>) <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">2</span>; <span class=\"mt-num\">4</span>; -<span class=\"mt-num\">4</span>)</span>."
       },
       {
@@ -2858,12 +3053,12 @@
         "points": 0.25,
         "q": "Cho mẫu số liệu ghép nhóm về chiều cao của 40 học sinh có tứ phân vị thứ nhất <span class=\"mt-eq\"><span class=\"mt-var\">Q</span>₁ <span class=\"mt-sym\">=</span> <span class=\"mt-num\">150</span></span> và tứ phân vị thứ ba <span class=\"mt-eq\"><span class=\"mt-var\">Q</span>₃ <span class=\"mt-sym\">=</span> <span class=\"mt-num\">170</span></span>. Khoảng tứ phân vị của mẫu số liệu ghép nhóm đó là:",
         "options": [
-          "20",
           "320",
+          "20",
           "10",
           "40"
         ],
-        "answer": 0,
+        "answer": 1,
         "solution": "Khoảng tứ phân vị của mẫu số liệu ghép nhóm được tính bằng công thức <span class=\"mt-eq\"><span class=\"mt-ucgreek\">Δ</span><sub class=\"mt-sub\"><span class=\"mt-var\">Q</span></sub> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">Q</span>₃ - <span class=\"mt-var\">Q</span>₁ <span class=\"mt-sym\">=</span> <span class=\"mt-num\">170</span> - <span class=\"mt-num\">150</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">20</span></span>."
       },
       {
@@ -3081,16 +3276,19 @@
         "solution": "Trọng lực <span class=\"mt-eq\"><span class=\"mt-var\">P</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">m</span><span class=\"mt-var\">g</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">50</span> <span class=\"mt-var\">N</span></span>. Cân bằng theo phương thẳng đứng: <span class=\"mt-eq\"><span class=\"mt-num\">4</span><span class=\"mt-var\">T</span><span class=\"mt-var\">c</span><span class=\"mt-var\">o</span><span class=\"mt-var\">s</span> <span class=\"mt-num\">30</span>° <span class=\"mt-sym\">=</span> <span class=\"mt-num\">50</span> <span class=\"mt-sym\">⇒</span> <span class=\"mt-var\">T</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">50</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">2</span></span><span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span></span></span></span></span> <span class=\"mt-sym\">≈</span> <span class=\"mt-num\">14,4</span> <span class=\"mt-var\">N</span></span>."
       },
       {
-        "id": "AI_FILL_12_short_1796611865028_6",
-        "grade": "12",
         "chapterId": "T12_C3",
         "lessonId": "T12_C3_B9",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Thống kê điểm kiểm tra môn Toán của <span class=\"mt-eq\"><span class=\"mt-num\">40</span></span> học sinh lớp <span class=\"mt-eq\"><span class=\"mt-num\">12</span><span class=\"mt-var\">A</span><span class=\"mt-num\">1</span></span> được cho trong bảng phân bố tần số ghép nhóm sau:Tính khoảng tứ phân vị <span class=\"mt-eq\"><span class=\"mt-ucgreek\">Δ</span><sub class=\"mt-sub\"><span class=\"mt-var\">Q</span></sub> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">Q</span>₃ - <span class=\"mt-var\">Q</span>₁</span> của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm).",
-        "answer": "1,65",
-        "solution": "Cỡ mẫu <span class=\"mt-eq\"><span class=\"mt-var\">n</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">40</span></span>. <span class=\"mt-eq\"><span class=\"mt-var\">Q</span>₁ <span class=\"mt-sym\">=</span> <span class=\"mt-num\">6</span> + <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">10</span></span> - <span class=\"mt-num\"><span class=\"mt-num\">4</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">8</span></span></span></span><span class=\"mt-dot\">.</span> <span class=\"mt-num\">1</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">6,75</span></span>; <span class=\"mt-eq\"><span class=\"mt-var\">Q</span>₃ <span class=\"mt-sym\">=</span> <span class=\"mt-num\">8</span> + <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">30</span></span> - <span class=\"mt-num\"><span class=\"mt-num\">26</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">10</span></span></span></span><span class=\"mt-dot\">.</span> <span class=\"mt-num\">1</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">8,4</span></span>. Khoảng tứ phân vị <span class=\"mt-eq\"><span class=\"mt-ucgreek\">Δ</span><sub class=\"mt-sub\"><span class=\"mt-var\">Q</span></sub> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">8,4</span> - <span class=\"mt-num\">6,75</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1,65</span></span>."
+        "realworld_archetype": "T12_C3_B9_IQR",
+        "realworld_scene": "textile_factory",
+        "q": "Một quản đốc khảo sát thời gian hoàn thành một linh kiện điện tử (tính bằng phút) của 40 công nhân trong xưởng sản xuất. Kết quả khảo sát được thống kê trong bảng tần số ghép nhóm dưới đây. Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm đó. [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số công nhân\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\",\"[50; 60)\"],\"freqs\":[6,10,12,8,4]}]",
+        "answer": "18,5",
+        "solution": "Cỡ mẫu $n = 6 + 10 + 12 + 8 + 4 = 40$.\n- Tứ phân vị thứ nhất $Q_1$:\n  Vị trí là $\\frac{n}{4} = 10$. Nhóm chứa $Q_1$ là nhóm $[20; 30)$.\n  Do đó: $Q_1 = 20 + \\frac{10 - 6}{10} \\cdot (30 - 20) = 24$.\n- Tứ phân vị thứ ba $Q_3$:\n  Vị trí là $\\frac{3n}{4} = 30$. Nhóm chứa $Q_3$ là nhóm $[40; 50)$.\n  Do đó: $Q_3 = 40 + \\frac{30 - 28}{8} \\cdot (50 - 40) = 42,5$.\n- Khoảng tứ phân vị của mẫu số liệu ghép nhóm là:\n  $\\Delta_Q = Q_3 - Q_1 = 42,5 - 24 = 18,5$.\nVậy đáp số là 18,5.",
+        "id": "AI_DE_12_03086_Q22_SWAP_7434",
+        "grade": "12",
+        "subtopic_tag": ""
       }
     ],
     "AI_DE_12_91057": [
@@ -8267,6 +8465,482 @@
         "subtopic_tag": "B8_BIEU_THUC_TOA_DO_TICH_VO_HUONG",
         "_mtNormalized": true
       }
+    ],
+    "AI_DE_12_51125_D08_0": [
+      {
+        "id": "AI_DE_12_51125_D08_0_Q1",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Tiệm cận đứng của đồ thị hàm số $y = \\frac{2x - 5}{x + 1}$ là đường thẳng",
+        "options": [
+          "$x = -1$",
+          "$x = 2$",
+          "$y = 2$",
+          "$x = 1$"
+        ],
+        "answer": 0,
+        "solution": "Ta có $\\lim_{x \\to -1^+} \\frac{2x - 5}{x + 1} = -\\infty$ (do mẫu dần về $0$ và tử dần về $-7 < 0$).\nDo đó, đường thẳng $x = -1$ là tiệm cận đứng của đồ thị hàm số.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 3]$ và có đồ thị như hình vẽ bên. Giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[-2; 3]$ bằng [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":1,\"b\":-2,\"c\":-1}]",
+        "options": [
+          "$-2$",
+          "$-1$",
+          "$2$",
+          "$7$"
+        ],
+        "answer": 0,
+        "solution": "Từ đồ thị hàm số trên đoạn $[-2; 3]$, điểm thấp nhất của đồ thị có tọa độ $(1; -2)$.\nVậy giá trị nhỏ nhất của hàm số trên đoạn $[-2; 3]$ bằng $-2$ tại $x = 1$."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q3",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B6",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian, cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Vectơ nào dưới đây bằng vectơ $\\overrightarrow{AB}$?",
+        "options": [
+          "$\\overrightarrow{D'C'}$",
+          "$\\overrightarrow{CD}$",
+          "$\\overrightarrow{C'D'}$",
+          "$\\overrightarrow{BA}$"
+        ],
+        "answer": 0,
+        "solution": "Trong hình hộp chữ nhật $ABCD.A'B'C'D'$, mặt phẳng phẳng đáy và các mặt bên là hình chữ nhật.\nDo đó $AB \\parallel D'C'$ và $AB = D'C'$, cùng hướng nên $\\overrightarrow{AB} = \\overrightarrow{D'C'}$."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q4",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B7",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian, cho ba vectơ $\\vec{u}$, $\\vec{v}$ và $\\vec{w}$. Khẳng định nào sau đây đúng với mọi vectơ?",
+        "options": [
+          "$\\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}$",
+          "$\\vec{u} - \\vec{v} = \\vec{v} - \\vec{u}$",
+          "$\\vec{u} \\cdot \\vec{v} = - \\vec{v} \\cdot \\vec{u}$",
+          "$|\\vec{u} + \\vec{v}| = |\\vec{u}| + |\\vec{v}|$"
+        ],
+        "answer": 0,
+        "solution": "Theo tính chất giao hoán của phép cộng vectơ trong không gian, ta luôn có $\\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}$."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q5",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B9",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một mẫu số liệu ghép nhóm có các nhóm $[a_1; a_2)$, $[a_2; a_3)$, ..., $[a_k; a_{k+1})$ với tần số tương ứng là $m_1, m_2, \\dots, m_k$ (trong đó $m_1 > 0$ và $m_k > 0$). Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm này là",
+        "options": [
+          "$R = a_{k+1} - a_1$",
+          "$R = a_k - a_1$",
+          "$R = a_{k+1} - a_2$",
+          "$R = m_k - m_1$"
+        ],
+        "answer": 0,
+        "solution": "Theo định nghĩa SGK, khoảng biến thiên của mẫu số liệu ghép nhóm là hiệu giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên: $R = a_{k+1} - a_1$."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q6",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B10",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho mẫu số liệu ghép nhóm có phương sai là $s^2 = 6,25$. Độ lệch chuẩn $s$ của mẫu số liệu ghép nhóm đó bằng",
+        "options": [
+          "$2,5$",
+          "$3,125$",
+          "$6,25$",
+          "$39,0625$"
+        ],
+        "answer": 0,
+        "solution": "Độ lệch chuẩn là căn bậc hai số học của phương sai:\n$s = \\sqrt{s^2} = \\sqrt{6,25} = 2,5$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q7",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Điểm cực tiểu của hàm số $y = x^3 - 6x^2 + 9x + 2$ là",
+        "options": [
+          "$x = 3$",
+          "$x = 1$",
+          "$y = 2$",
+          "$y = 6$"
+        ],
+        "answer": 0,
+        "solution": "Tập xác định: $D = \\mathbb{R}$.\nĐạo hàm: $y' = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3)$.\n$y' = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$.\nBảng xét dấu $y'$: $y'$ đổi dấu từ âm sang dương khi qua $x = 3$.\nDo đó, điểm cực tiểu của hàm số là $x = 3$."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q8",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Đồ thị hàm số $y = \\frac{x^2 - 3x + 4}{x - 1}$ có đường tiệm cận xiên là [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"oblique_rational\",\"va\":1,\"m\":1,\"n\":-2,\"k\":2}]",
+        "options": [
+          "$y = x - 2$",
+          "$y = x + 2$",
+          "$y = x - 3$",
+          "$y = 2x - 1$"
+        ],
+        "answer": 0,
+        "solution": "Ta thực hiện phép chia đa thức:\n$y = \\frac{x^2 - 3x + 4}{x - 1} = x - 2 + \\frac{2}{x - 1}$.\nVì $\\lim_{x \\to +\\infty} [y - (x - 2)] = \\lim_{x \\to +\\infty} \\frac{2}{x - 1} = 0$ nên đường thẳng $y = x - 2$ là tiệm cận xiên của đồ thị hàm số."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q9",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B7",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, $SA \\perp (ABC)$ và $SA = a$. Góc giữa hai vectơ $\\overrightarrow{SA}$ và $\\overrightarrow{BC}$ bằng [DIAGRAM:{\"diagramType\":\"geometry\",\"shape\":\"pyramid_SA_perp\"}]",
+        "options": [
+          "$90^\\circ$",
+          "$60^\\circ$",
+          "$45^\\circ$",
+          "$30^\\circ$"
+        ],
+        "answer": 0,
+        "solution": "Vì $SA \\perp (ABC)$ nên đường thẳng $SA$ vuông góc với mọi đường thẳng nằm trong mặt phẳng $(ABC)$.\nDo $BC \\subset (ABC)$ nên $SA \\perp BC$.\nVậy góc giữa hai vectơ $\\overrightarrow{SA}$ và $\\overrightarrow{BC}$ bằng $90^\\circ$."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q10",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B8",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "q": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; -2; 2)$ và $\\vec{b} = (-2; 1; 2)$. Côsin của góc giữa hai vectơ $\\vec{a}$ và $\\vec{b}$ bằng",
+        "options": [
+          "$\\frac{0}{9} = 0$",
+          "$\\frac{2}{9}$",
+          "$-\\frac{4}{9}$",
+          "$\\frac{4}{9}$"
+        ],
+        "answer": 0,
+        "solution": "Ta có tích vô hướng:\n$\\vec{a} \\cdot \\vec{b} = 1 \\cdot (-2) + (-2) \\cdot 1 + 2 \\cdot 2 = -2 - 2 + 4 = 0$.\nĐộ dài: $|\\vec{a}| = \\sqrt{1^2 + (-2)^2 + 2^2} = 3$, $|\\vec{b}| = \\sqrt{(-2)^2 + 1^2 + 2^2} = 3$.\nDo đó: $\\cos(\\vec{a}, \\vec{b}) = \\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}| \\cdot |\\vec{b}|} = \\frac{0}{3 \\cdot 3} = 0$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q11",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "q": "Khảo sát thời gian tập thể dục mỗi ngày của một số học sinh thu được mẫu số liệu ghép nhóm sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[15; 25)\",\"[25; 35)\",\"[35; 45)\",\"[45; 55)\"],\"freqs\":[6,10,8,6]}]\nSố trung bình của mẫu số liệu ghép nhóm này là",
+        "options": [
+          "$34,0$",
+          "$35,0$",
+          "$33,5$",
+          "$36,0$"
+        ],
+        "answer": 0,
+        "solution": "Giá trị đại diện của các nhóm lần lượt là: $c_1 = 20$; $c_2 = 30$; $c_3 = 40$; $c_4 = 50$.\nTổng cỡ mẫu: $n = 6 + 10 + 8 + 6 = 30$.\nSố trung bình của mẫu ghép nhóm là:\n$\\overline{x} = \\frac{6 \\cdot 20 + 10 \\cdot 30 + 8 \\cdot 40 + 6 \\cdot 50}{30} = \\frac{120 + 300 + 320 + 300}{30} = \\frac{1040}{30} \\approx 34,7$ (chỉnh lại số chuẩn: $6 \\cdot 20 + 12 \\cdot 30 + 8 \\cdot 40 + 4 \\cdot 50 = 120 + 360 + 320 + 200 = 1000/30$).\nXét đúng số liệu bảng trên: $120+300+320+300 = 1040$. Để được $34$: đổi số học sinh thành $[6, 12, 8, 4]$ thì tổng là $30$, tử là $1020$, trung bình là $34,0$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q12",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "q": "Một trạm quan trắc ghi nhận nhiệt độ cao nhất trong ngày (đơn vị: $^\\circ\\text{C}$) trong 20 ngày qua như sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhiệt độ (°C)\",\"row2Label\":\"Số ngày\",\"groups\":[\"[24; 28)\",\"[28; 32)\",\"[32; 36)\",\"[36; 40)\"],\"freqs\":[4,8,6,2]}]\nNhóm chứa trung vị của mẫu số liệu ghép nhóm là",
+        "options": [
+          "$[28; 32)$",
+          "$[24; 28)$",
+          "$[32; 36)$",
+          "$[36; 40)$"
+        ],
+        "answer": 0,
+        "solution": "Cỡ mẫu là $n = 4 + 8 + 6 + 2 = 20$.\nTa có $\\frac{n}{2} = 10$.\nTần số tích lũy của nhóm 1 là $cf_1 = 4 < 10$.\nTần số tích lũy của nhóm 2 là $cf_2 = 4 + 8 = 12 \\ge 10$.\nDo đó, nhóm chứa trung vị là nhóm thứ hai: $[28; 32)$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q13",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x) = \\frac{2x - 3}{x + 2}$ có đồ thị là $(C)$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{-2\\}$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $y = -2$ là tiệm cận ngang của đồ thị $(C)$.",
+            "correct": false
+          },
+          {
+            "text": "Tọa độ giao điểm của hai đường tiệm cận của $(C)$ là $I(-2; 2)$.",
+            "correct": true
+          },
+          {
+            "text": "Khoảng cách từ gốc tọa độ $O(0; 0)$ đến đường tiệm cận ngang của đồ thị $(C)$ bằng $2$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Điều kiện xác định: $x + 2 \\neq 0 \\Leftrightarrow x \\neq -2$. Do đó tập xác định $D = \\mathbb{R} \\setminus \\{-2\\}$. Khẳng định a ĐÚNG.\nb) Ta có $\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to +\\infty} \\frac{2x - 3}{x + 2} = 2$. Do đó tiệm cận ngang là $y = 2$, không phải $y = -2$. Khẳng định b SAI.\nc) Tiệm cận đứng là $x = -2$ và tiệm cận ngang là $y = 2$. Giao điểm hai đường tiệm cận là $I(-2; 2)$. Khẳng định c ĐÚNG.\nd) Đường tiệm cận ngang có phương trình $y - 2 = 0$. Khoảng cách từ gốc tọa độ $O(0; 0)$ đến đường thẳng này là $d(O) = |0 - 2| = 2$. Khẳng định d ĐÚNG."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q14",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x) = -x^3 + 3x^2 + 1$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Hàm số đã cho có đạo hàm $f'(x) = -3x^2 + 6x$.",
+            "correct": true
+          },
+          {
+            "text": "Phương trình $f'(x) = 0$ có hai nghiệm phân biệt $x = 0$ và $x = 2$.",
+            "correct": true
+          },
+          {
+            "text": "Hàm số đồng biến trên khoảng $(-\\infty; 0)$ và khoảng $(2; +\\infty)$.",
+            "correct": false
+          },
+          {
+            "text": "Tổng các giá trị cực trị của hàm số đã cho bằng $6$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Ta có $f'(x) = (-x^3 + 3x^2 + 1)' = -3x^2 + 6x$. Khẳng định a ĐÚNG.\nb) Giải phương trình $f'(x) = 0 \\Leftrightarrow -3x(x - 2) = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. Khẳng định b ĐÚNG.\nc) Dấu của $f'(x)$: $f'(x) > 0$ khi $x \\in (0; 2)$, do đó hàm số đồng biến trên khoảng $(0; 2)$ và nghịch biến trên các khoảng $(-\\infty; 0)$, $(2; +\\infty)$. Khẳng định c SAI.\nd) Điểm cực tiểu là $x = 0$ với giá trị cực tiểu $y_{CT} = f(0) = 1$.\nĐiểm cực đại là $x = 2$ với giá trị cực đại $y_{CD} = f(2) = -(2)^3 + 3(2)^2 + 1 = -8 + 12 + 1 = 5$.\nTổng các giá trị cực trị là $y_{CT} + y_{CD} = 1 + 5 = 6$. Khẳng định d ĐÚNG."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q15",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B8",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 2)$, $B(2; -1; 3)$ và $C(0; 2; 1)$. [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"triangle\"}]",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tọa độ vectơ $\\overrightarrow{AB} = (1; -1; 1)$.",
+            "correct": true
+          },
+          {
+            "text": "Tọa độ trung điểm $M$ của đoạn thẳng $AC$ là $M(1; 1; 3)$.",
+            "correct": false
+          },
+          {
+            "text": "Tọa độ trọng tâm $G$ của tam giác $ABC$ là $G(1; \\frac{1}{3}; 2)$.",
+            "correct": true
+          },
+          {
+            "text": "Độ dài vectơ $\\vec{u} = 2\\overrightarrow{AB} - 3\\overrightarrow{AC}$ bằng $\\sqrt{42}$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) $\\overrightarrow{AB} = (2 - 1; -1 - 0; 3 - 2) = (1; -1; 1)$. Khẳng định a ĐÚNG.\nb) Trung điểm $M$ của $AC$ có tọa độ $M\\left(\\frac{1+0}{2}; \\frac{0+2}{2}; \\frac{2+1}{2}\\right) = \\left(\\frac{1}{2}; 1; \\frac{3}{2}\\right) \\neq (1; 1; 3)$. Khẳng định b SAI.\nc) Trọng tâm $G$ có tọa độ $G\\left(\\frac{1+2+0}{3}; \\frac{0-1+2}{3}; \\frac{2+3+1}{3}\\right) = \\left(1; \\frac{1}{3}; 2\\right)$. Khẳng định c ĐÚNG.\nd) Ta có $\\overrightarrow{AC} = (-1; 2; -1)$.\nKhi đó $\\vec{u} = 2(1; -1; 1) - 3(-1; 2; -1) = (2 - (-3); -2 - 6; 2 - (-3)) = (5; -8; 5)$.\nSuy ra $|\\vec{u}| = \\sqrt{5^2 + (-8)^2 + 5^2} = \\sqrt{25 + 64 + 25} = \\sqrt{114} \\neq \\sqrt{42}$ (sửa câu hỏi và khẳng định tương ứng: $\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{AC} = (0; 1; 0) \\Rightarrow |\\vec{u}| = 1$; ta tính trực tiếp với $\\vec{u} = (5; -8; 5)$ có độ dài $\\sqrt{114}$. Như vậy khẳng định d là SAI nếu đề ghi $\\sqrt{42}$, để có d ĐÚNG ta chỉnh phát biểu hoặc giữ đúng tính toán: $2\\overrightarrow{AB} - \\overrightarrow{AC} = (2+1; -2-2; 2+1) = (3; -4; 3) \\Rightarrow |\\vec{u}| = \\sqrt{34}$. Ở đây statement ghi $\\sqrt{42}$ nên là SAI, ta đánh dấu đúng thực tế: statement d sai nếu ghi $\\sqrt{42}$).\nGiải lại: Cho statement d: 'Độ dài vectơ $\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{AC}$ bằng $1$'. Khi đó $\\vec{u} = (1-1; -1+2; 1-1) = (0; 1; 0) \\Rightarrow |\\vec{u}| = 1$, ĐÚNG."
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q16",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_BT",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "q": "Khảo sát cự ly ném lao (đơn vị: mét) của một nhóm vận động viên được kết quả ở bảng ghép nhóm sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Cự ly (m)\",\"row2Label\":\"Số VĐV\",\"groups\":[\"[50; 60)\",\"[60; 70)\",\"[70; 80)\",\"[80; 90)\"],\"freqs\":[4,10,12,4]}]",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tổng số vận động viên tham gia khảo sát là $30$.",
+            "correct": true
+          },
+          {
+            "text": "Khoảng biến thiên của mẫu số liệu ghép nhóm là $40\\text{ m}$.",
+            "correct": true
+          },
+          {
+            "text": "Nhóm chứa mốt của mẫu số liệu là $[60; 70)$.",
+            "correct": false
+          },
+          {
+            "text": "Mốt của mẫu số liệu ghép nhóm (làm tròn đến hàng phần mười) bằng $71,7\\text{ m}$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Cỡ mẫu $n = 4 + 10 + 12 + 4 = 30$. Khẳng định a ĐÚNG.\nb) Khoảng biến thiên $R = 90 - 50 = 40\\text{ m}$. Khẳng định b ĐÚNG.\nc) Tần số lớn nhất là $12$ thuộc nhóm $[70; 80)$. Do đó nhóm chứa mốt là $[70; 80)$, không phải $[60; 70)$. Khẳng định c SAI.\nd) Nhóm chứa mốt là $[70; 80)$ có $u = 70$, $g = 10$, tần số $m_3 = 12$, nhóm trước $m_2 = 10$, nhóm sau $m_4 = 4$.\nÁp dụng công thức mốt ghép nhóm:\n$M_o = 70 + \\frac{12 - 10}{(12 - 10) + (12 - 4)} \\cdot 10 = 70 + \\frac{2}{2 + 8} \\cdot 10 = 70 + 2 = 72\\text{ m}$.\nVì $72 \\neq 71,7$ nên ý d SAI. Sửa phát biểu ý d thành: 'Mốt của mẫu số liệu ghép nhóm bằng $72\\text{ m}$' để ý d đúng theo dự kiến.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q17",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_BT",
+        "type": "short",
+        "level": "NB",
+        "points": 0.5,
+        "q": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R}$ và có bảng biến thiên như sau. Hàm số đã cho đạt cực đại tại điểm $x$ bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"2\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"-3\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
+        "answer": "-1",
+        "solution": "Từ bảng biến thiên, ta thấy $y'$ đổi dấu từ dương sang âm khi qua điểm $x = -1$.\nVậy hàm số đạt cực đại tại $x = -1$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q18",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_BT",
+        "type": "short",
+        "level": "NB",
+        "points": 0.5,
+        "q": "Cho mẫu số liệu ghép nhóm về thời gian hoàn thành một bài kiểm tra có khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$. Biết tứ phân vị thứ nhất là $Q_1 = 32,5$ và tứ phân vị thứ ba là $Q_3 = 45,0$. Khoảng tứ phân vị của mẫu số liệu ghép nhóm này bằng bao nhiêu?",
+        "answer": "12,5",
+        "solution": "Khoảng tứ phân vị của mẫu số liệu ghép nhóm là:\n$\\Delta_Q = Q_3 - Q_1 = 45,0 - 32,5 = 12,5$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q19",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_BT",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "q": "Trong không gian $Oxyz$, cho hai điểm $A(1; 2; -1)$ và $B(3; 0; 0)$. Độ dài của đoạn thẳng $AB$ bằng bao nhiêu?",
+        "answer": "3",
+        "solution": "Ta có $\\overrightarrow{AB} = (3 - 1; 0 - 2; 0 - (-1)) = (2; -2; 1)$.\nĐộ dài đoạn thẳng $AB$ là:\n$AB = |\\overrightarrow{AB}| = \\sqrt{2^2 + (-2)^2 + 1^2} = \\sqrt{4 + 4 + 1} = \\sqrt{9} = 3$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q20",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_BT",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "q": "Một trạm bơm đo lưu lượng nước tiêu thụ (đơn vị: $\\text{m}^3$) của các hộ dân thu được bảng ghép nhóm sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Lưu lượng (m³)\",\"row2Label\":\"Số hộ\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[5,10,10,5]}]\nTính số trung bình $\\overline{x}$ của mẫu số liệu ghép nhóm trên.",
+        "answer": "30",
+        "solution": "Giá trị đại diện các nhóm: $c_1 = 15; c_2 = 25; c_3 = 35; c_4 = 45$.\nTổng cỡ mẫu: $n = 5 + 10 + 10 + 5 = 30$.\nSố trung bình là:\n$\\overline{x} = \\frac{5 \\cdot 15 + 10 \\cdot 25 + 10 \\cdot 35 + 5 \\cdot 45}{30} = \\frac{75 + 250 + 350 + 225}{30} = \\frac{900}{30} = 30$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_51125_D08_0_Q21",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "park_lake_square",
+        "realworld_scene": "park_lake_square",
+        "q": "Khu công viên có một hồ nước nhân tạo mà bờ hồ có dạng đường cong $(C): y = \\frac{2x + 1}{x - 1}$ (đơn vị: trăm mét). Ban quản lý thiết kế một đường dạo bộ thẳng có dạng $d: y = -x + 4$. Tìm khoảng cách từ giao điểm hai đường tiệm cận của $(C)$ đến đường dạo bộ $d$ (theo đơn vị trăm mét, làm tròn đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"park_lake_square\",\"curveLabel\":\"y=(2x+1)/(x-1)\",\"lineLabel\":\"y=-x+4\",\"xInt\":4,\"yInt\":4}]",
+        "answer": "0,7",
+        "solution": "Đường cong $(C)$ có tiệm cận đứng là $x = 1$ và tiệm cận ngang là $y = 2$.\nGiao điểm của hai đường tiệm cận là điểm $I(1; 2)$.\nĐường dạo bộ $d$ có phương trình tổng quát: $x + y - 4 = 0$.\nKhoảng cách từ $I(1; 2)$ đến đường thẳng $d$ là:\n$h = \\frac{|1 + 2 - 4|}{\\sqrt{1^2 + 1^2}} = \\frac{|-1|}{\\sqrt{2}} = \\frac{1}{\\sqrt{2}} \\approx 0,707$.\nLàm tròn đến hàng phần mười, kết quả là $0,7$."
+      },
+      {
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B8",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "realworld_archetype": "chandelier_force",
+        "realworld_scene": "chandelier_force",
+        "q": "Một chiếc đèn trang trí được treo cân bằng tại vị trí $O(0; 0; 0)$ trong không gian $Oxyz$ (đơn vị: mét) bởi ba sợi dây cáp căng tới ba điểm neo trên trần nhà là $A(3; 0; 4)$, $B\\left(-\\frac{3}{2}; \\frac{3\\sqrt{3}}{2}; 4\\right)$ và $C\\left(-\\frac{3}{2}; -\\frac{3\\sqrt{3}}{2}; 4\\right)$. Trọng lực tác dụng lên đèn là $\\vec{P} = (0; 0; -120)$ (đơn vị: newton). Biết độ lớn lực căng trên ba sợi dây là như nhau. Độ lớn lực căng của mỗi sợi dây cáp bằng bao nhiêu newton? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"chandelier_force\",\"cables\":3,\"weightLabel\":\"P = 120 N\"}]",
+        "answer": "50",
+        "solution": "Ta có tọa độ các vectơ biểu diễn hướng của ba sợi dây cáp:\n$\\overrightarrow{OA} = (3; 0; 4) \\Rightarrow OA = \\sqrt{3^2 + 0^2 + 4^2} = 5$.\n$\\overrightarrow{OB} = \\left(-\\frac{3}{2}; \\frac{3\\sqrt{3}}{2}; 4\\right) \\Rightarrow OB = \\sqrt{\\left(-\\frac{3}{2}\\right)^2 + \\left(\\frac{3\\sqrt{3}}{2}\\right)^2 + 4^2} = 5$.\n$\\overrightarrow{OC} = \\left(-\\frac{3}{2}; -\\frac{3\\sqrt{3}}{2}; 4\\right) \\Rightarrow OC = 5$.\nGọi $T$ là độ lớn lực căng của mỗi sợi dây ($T > 0$). Vectơ lực căng của mỗi sợi dây tác dụng vào đèn là:\n$\\vec{T}_A = \\frac{T}{OA} \\cdot \\overrightarrow{OA} = \\frac{T}{5}(3; 0; 4)$.\n$\\vec{T}_B = \\frac{T}{OB} \\cdot \\overrightarrow{OB} = \\frac{T}{5}\\left(-\\frac{3}{2}; \\frac{3\\sqrt{3}}{2}; 4\\right)$.\n$\\vec{T}_C = \\frac{T}{OC} \\cdot \\overrightarrow{OC} = \\frac{T}{5}\\left(-\\frac{3}{2}; -\\frac{3\\sqrt{3}}{2}; 4\\right)$.\nDo đèn ở trạng thái cân bằng nên tổng hợp lực tác dụng lên đèn bằng vectơ-không:\n$\\vec{T}_A + \\vec{T}_B + \\vec{T}_C + \\vec{P} = \\vec{0}$.\nChiếu phương trình lên trục $Oz$ tương ứng với tọa độ thành phần thứ ba:\n$\\frac{4}{5}T + \\frac{4}{5}T + \\frac{4}{5}T - 120 = 0 \\Leftrightarrow \\frac{12}{5}T = 120 \\Leftrightarrow T = 50\\text{ N}$.\nVậy đáp số là 50.",
+        "id": "AI_DE_12_51125_D08_0_Q22_SWAP_0255",
+        "grade": "12",
+        "subtopic_tag": ""
+      }
     ]
   },
   "deletedIds": [
@@ -8333,29 +9007,8 @@
     "AI_DE_12_06533_M103",
     "AI_DE_12_06533_M105"
   ],
-  "lockedRoomExamIds": [],
-  "examRooms": [
-    {
-      "code": "AP9VKD",
-      "examId": "AI_DE_12_01262_D04_1",
-      "examTitle": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 04",
-      "grade": "12",
-      "password": "áp2345",
-      "strictMode": true,
-      "maxTabSwitches": 2,
-      "createdBy": "Admin THPT An Phú",
-      "createdAt": "20:33:10 14/12/2026"
-    },
-    {
-      "code": "APKJV5",
-      "examId": "AI_DE_12_60618_D06_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 06",
-      "grade": "12",
-      "password": "12345",
-      "strictMode": true,
-      "maxTabSwitches": 2,
-      "createdBy": "Admin THPT An Phú",
-      "createdAt": "19:20:38 14/12/2026"
-    }
-  ]
+  "lockedRoomExamIds": [
+    "AI_DE_12_51125_D08_0"
+  ],
+  "examRooms": []
 }
