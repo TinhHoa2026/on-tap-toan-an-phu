@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T10:52:26.511Z",
+  "updatedAt": "2026-12-17T11:08:20.985Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -3078,6 +3078,19 @@
       "matrix": [],
       "examCategory": "test",
       "seqNumber": 2
+    },
+    {
+      "id": "AI_DE_12_77339_D09_0",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "title": "Đề kiểm tra cuối kì 1 – Đề 09 – Toán 12 – Đề AI (17 câu)",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [],
+      "examCategory": "test",
+      "seqNumber": 9
     }
   ],
   "pools": {
@@ -10260,6 +10273,403 @@
         ],
         "solution": "a) $\\overrightarrow{AB} = (4-1; 7-3) = (3; 4)$ (Đúng).\nb) $AB = \\sqrt{3^2 + 4^2} = 5$ (Đúng).\nc) $x_M = \\frac{1+4}{2} = 2.5 \\ne 3$ (Sai).\nd) $\\overrightarrow{n}\\cdot\\overrightarrow{AB} = 4\\cdot 3 - 3\\cdot 4 = 0$ (Đúng)."
       }
+    ],
+    "AI_DE_12_77339_D09_0": [
+      {
+        "id": "AI_DE_12_77339_D09_0_Q1",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đồ thị là đường cong parabol như hình vẽ dưới đây trên đoạn $[0; 4]$. Giá trị lớn nhất của hàm số $f(x)$ trên đoạn $[0; 4]$ bằng bao nhiêu?\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":-1,\"b\":4,\"c\":1}]",
+        "options": [
+          "$1$",
+          "$5$",
+          "$4$",
+          "$2$"
+        ],
+        "answer": 1,
+        "solution": "Quan sát đồ thị hàm số trên đoạn $[0; 4]$, điểm cao nhất của đồ thị có tọa độ $(2; 5)$.\nDo đó, giá trị lớn nhất của hàm số trên đoạn $[0; 4]$ bằng $5$ tại $x = 2$."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên đoạn $[-1; 3]$ có bảng biến thiên như sau:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-1\",\"0\",\"2\",\"3\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-2\",\"3\",\"-1\",\"4\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]\nGiá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[-1; 3]$ bằng:",
+        "options": [
+          "$4$",
+          "$3$",
+          "$-1$",
+          "$-2$"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào bảng biến thiên của hàm số trên đoạn $[-1; 3]$, ta thấy giá trị lớn nhất của hàm số đạt được là $\\max_{[-1; 3]} f(x) = 4$ tại $x = 3$.\nChọn A."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q3",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên trên khoảng $(0; +\\infty)$ như sau. Khẳng định nào sau đây là đúng? [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"1\",\"+\\infty\"],\"yp\":[\"+\",\"0\",\"-\"],\"y\":[\"-\\infty\",\"5\",\"-\\infty\"],\"yPos\":[\"low\",\"high\",\"low\"]}]",
+        "options": [
+          "Giá trị lớn nhất của hàm số là 1",
+          "Giá trị nhỏ nhất của hàm số là 5",
+          "Giá trị lớn nhất của hàm số là 5",
+          "Hàm số không có giá trị lớn nhất"
+        ],
+        "answer": 2,
+        "solution": "Dựa vào bảng biến thiên, ta thấy trên khoảng $(0; +\\infty)$, hàm số đạt cực đại tại $x = 1$ và $f(1) = 5$.\nVì hàm số tăng từ $-\\infty$ lên 5 rồi giảm về $-\\infty$ nên giá trị lớn nhất của hàm số là 5."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q4",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B6",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình hộp $ABCD.A'B'C'D'$. Vectơ $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$ bằng vectơ nào sau đây?",
+        "options": [
+          "$\\overrightarrow{AC}$",
+          "$\\overrightarrow{AC'}$",
+          "$\\overrightarrow{BD'}$",
+          "$\\overrightarrow{CA'}$"
+        ],
+        "answer": 1,
+        "solution": "Theo quy tắc hình hộp, trong hình hộp $ABCD.A'B'C'D'$ tổng của ba vectơ cùng xuất phát từ đỉnh $A$ là:\n$\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$.\nChọn B."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q5",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B8",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{u} = (1; -2; 3)$ và $\\vec{v} = (3; 0; -1)$. Tọa độ của vectơ $\\vec{u} + \\vec{v}$ là:",
+        "options": [
+          "$(-2; -2; 4)$",
+          "$(4; -2; 4)$",
+          "$(4; -2; 2)$",
+          "$(2; -2; 2)$"
+        ],
+        "answer": 2,
+        "solution": "Áp dụng công thức cộng hai vectơ theo tọa độ:\n$\\vec{u} + \\vec{v} = (1 + 3; -2 + 0; 3 + (-1)) = (4; -2; 2)$.\nChọn C."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q6",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B7",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho điểm $M(2; -3; 5)$. Hình chiếu vuông góc của điểm $M$ trên mặt phẳng $(Oxy)$ có tọa độ là:",
+        "options": [
+          "$(0; 0; 5)$",
+          "$(2; 0; 5)$",
+          "$(0; -3; 5)$",
+          "$(2; -3; 0)$"
+        ],
+        "answer": 3,
+        "solution": "Hình chiếu vuông góc của điểm $M(x_0; y_0; z_0)$ lên mặt phẳng $(Oxy)$ có tọa độ là $(x_0; y_0; 0)$.\nDo đó hình chiếu của điểm $M(2; -3; 5)$ lên mặt phẳng $(Oxy)$ là điểm có tọa độ $(2; -3; 0)$.\nChọn D."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q7",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B9",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm về chiều cao của 20 học sinh lớp 12A:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Chiều cao (cm)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[145; 150)\",\"[150; 155)\",\"[155; 160)\",\"[160; 165)\"],\"freqs\":[4,8,5,3]}]\nKhoảng biến thiên của mẫu số liệu ghép nhóm này là:",
+        "options": [
+          "$20\\text{ cm}$",
+          "$15\\text{ cm}$",
+          "$10\\text{ cm}$",
+          "$25\\text{ cm}$"
+        ],
+        "answer": 0,
+        "solution": "Khoảng biến thiên của mẫu số liệu ghép nhóm là hiệu số giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên:\n$R = 165 - 145 = 20\\text{ cm}$.\nChọn A."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q8",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = \\frac{x - 3}{x + 1}$. Khẳng định nào sau đây là đúng?",
+        "options": [
+          "Hàm số nghịch biến trên $\\mathbb{R} \\setminus \\{-1\\}$.",
+          "Hàm số nghịch biến trên các khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$.",
+          "Hàm số đồng biến trên $\\mathbb{R} \\setminus \\{-1\\}$.",
+          "Hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$."
+        ],
+        "answer": 3,
+        "solution": "Tập xác định của hàm số $D = \\mathbb{R} \\setminus \\{-1\\}$.\nĐạo hàm $y' = \\frac{1 \\cdot 1 - (-3) \\cdot 1}{(x + 1)^2} = \\frac{4}{(x + 1)^2} > 0$ với mọi $x \\ne -1$.\nDo $y' > 0$ trên từng khoảng xác định nên hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$.\nChọn D."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q9",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = x^3 - 3x^2 + 2$. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+        "options": [
+          "$(2; +\\infty)$",
+          "$(-\\infty; 0)$",
+          "$(0; 2)$",
+          "$(-\\infty; 2)$"
+        ],
+        "answer": 2,
+        "solution": "Tập xác định $D = \\mathbb{R}$.\nĐạo hàm $y' = 3x^2 - 6x = 3x(x - 2)$.\nCho $y' = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$.\nTa thấy $y' < 0$ khi $x \\in (0; 2)$.\nDo đó hàm số nghịch biến trên khoảng $(0; 2)$.\nChọn C."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q10",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B9",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Khảo sát thời gian tự học mỗi ngày (tính bằng giờ) của 40 học sinh lớp 12 thu được bảng số liệu ghép nhóm:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (giờ)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[0; 1)\",\"[1; 2)\",\"[2; 3)\",\"[3; 4)\"],\"freqs\":[5,15,12,8]}]\nTứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm này thuộc khoảng nào sau đây?",
+        "options": [
+          "$[0; 1)$",
+          "$[1; 2)$",
+          "$[2; 3)$",
+          "$[3; 4)$"
+        ],
+        "answer": 1,
+        "solution": "Tổng số học sinh $n = 40$.\nVị trí của $Q_1$ là $\\frac{n}{4} = 10$.\nTần số tích lũy của nhóm $[0; 1)$ là $5$, nhóm $[1; 2)$ là $5 + 15 = 20$.\nDo $5 < 10 \\le 20$ nên nhóm chứa tứ phân vị thứ nhất $Q_1$ là nhóm $[1; 2)$.\nChọn B."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q11",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B10",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho bảng tần số ghép nhóm về điểm kiểm tra môn Toán của 30 học sinh:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Điểm\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[4; 6)\",\"[6; 8)\",\"[8; 10]\"],\"freqs\":[6,18,6]}]\nGiá trị trung bình $\\overline{x}$ của mẫu số liệu ghép nhóm này bằng:",
+        "options": [
+          "$7,0$",
+          "$6,8$",
+          "$7,2$",
+          "$7,5$"
+        ],
+        "answer": 0,
+        "solution": "Giá trị đại diện của các nhóm lần lượt là $x_1 = 5$, $x_2 = 7$, $x_3 = 9$.\nSố trung bình của mẫu số liệu ghép nhóm là:\n$\\overline{x} = \\frac{5 \\cdot 6 + 7 \\cdot 18 + 9 \\cdot 6}{30} = \\frac{30 + 126 + 54}{30} = \\frac{210}{30} = 7,0$.\nChọn A."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q12",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B9",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho bảng tần số ghép nhóm đo nhiệt độ trung bình ngày (tính theo $^\\circ\\text{C}$) tại một địa phương:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhiệt độ (°C)\",\"row2Label\":\"Số ngày\",\"groups\":[\"[40; 50)\",\"[50; 60)\",\"[60; 70)\",\"[70; 80)\"],\"freqs\":[5,10,10,5]}]\nKhoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ của mẫu số liệu ghép nhóm này bằng:",
+        "options": [
+          "$18$",
+          "$12$",
+          "$10$",
+          "$15$"
+        ],
+        "answer": 3,
+        "solution": "Tổng số ngày $n = 30$.\n- Vị trí tính $Q_1$ là $\\frac{n}{4} = 7,5$. Nhóm chứa $Q_1$ là $[50; 60)$.\n$Q_1 = 50 + \\frac{7,5 - 5}{10} \\cdot (60 - 50) = 52,5$.\n- Vị trí tính $Q_3$ là $\\frac{3n}{4} = 22,5$. Nhóm chứa $Q_3$ là $[60; 70)$.\n$Q_3 = 60 + \\frac{22,5 - 15}{10} \\cdot (70 - 60) = 67,5$.\nKhoảng tứ phân vị là $\\Delta_Q = Q_3 - Q_1 = 67,5 - 52,5 = 15$.\nChọn D."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q13",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x) = \\frac{x - 1}{x + 1}$. Các mệnh đề sau đây đúng hay sai?",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{-1\\}$.",
+            "correct": true
+          },
+          {
+            "text": "Đạo hàm của hàm số là $y' = \\frac{2}{(x + 1)^2}$ với mọi $x \\ne -1$.",
+            "correct": true
+          },
+          {
+            "text": "Hàm số nghịch biến trên khoảng $(-\\infty; -1)$.",
+            "correct": false
+          },
+          {
+            "text": "Trên khoảng $(0; +\\infty)$, giá trị của $f(x)$ luôn nhỏ hơn $1$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Biểu thức xác định khi $x + 1 \\ne 0 \\Leftrightarrow x \\ne -1$. Vậy $D = \\mathbb{R} \\setminus \\{-1\\}$. Mệnh đề a) ĐÚNG.\nb) Ta có $y' = \\frac{1 \\cdot 1 - (-1) \\cdot 1}{(x + 1)^2} = \\frac{2}{(x + 1)^2} > 0$ với mọi $x \\ne -1$. Mệnh đề b) ĐÚNG.\nc) Vì $y' > 0$ với mọi $x \\ne -1$ nên hàm số đồng biến trên khoảng $(-\\infty; -1)$. Mệnh đề c) SAI.\nd) Với mọi $x > 0$, ta có $f(x) = \\frac{x - 1}{x + 1} = 1 - \\frac{2}{x + 1}$. Do $x > 0 \\Rightarrow x + 1 > 1 \\Rightarrow \\frac{2}{x + 1} > 0 \\Rightarrow f(x) < 1$. Mệnh đề d) ĐÚNG."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q14",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B5",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một hộ gia đình kinh doanh du lịch ước tính lợi nhuận mỗi tháng $P(x)$ (triệu đồng) phụ thuộc vào giá tour $x$ (trăm nghìn đồng) theo công thức $P(x) = -10x^2 + 50x + 3000$ với $x > 0$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Nếu giá tour là 1 triệu đồng ($x=10$) thì lợi nhuận là 2500 triệu đồng.",
+            "correct": true
+          },
+          {
+            "text": "Hàm số đạo hàm của lợi nhuận là $P'(x) = -20x + 50$.",
+            "correct": true
+          },
+          {
+            "text": "Lợi nhuận đạt cực đại khi giá tour $x = 5$ (trăm nghìn đồng).",
+            "correct": false
+          },
+          {
+            "text": "Lợi nhuận lớn nhất mà hộ gia đình có thể đạt được là 3062,5 triệu đồng.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Đúng. $P(10) = -10(100) + 50(10) + 3000 = -1000 + 500 + 3000 = 2500$.\nb) Đúng. $P'(x) = -20x + 50$.\nc) Sai. $P'(x) = 0 \\Leftrightarrow -20x + 50 = 0 \\Leftrightarrow x = 2,5$.\nd) Đúng. $P(2,5) = -10(6,25) + 50(2,5) + 3000 = -62,5 + 125 + 3000 = 3062,5$."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q15",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B8",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 1; 0)$ và $\\vec{b} = (0; 1; 1)$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tọa độ vectơ tổng $\\vec{a} + \\vec{b} = (1; 2; 1)$.",
+            "correct": true
+          },
+          {
+            "text": "Tích vô hướng $\\vec{a} \\cdot \\vec{b} = 1$.",
+            "correct": true
+          },
+          {
+            "text": "Độ dài của vectơ $\\vec{a}$ bằng 2.",
+            "correct": false
+          },
+          {
+            "text": "Góc giữa hai vectơ $\\vec{a}$ và $\\vec{b}$ bằng $60^\\circ$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Đúng. $\\vec{a} + \\vec{b} = (1+0; 1+1; 0+1) = (1; 2; 1)$.\nb) Đúng. $\\vec{a} \\cdot \\vec{b} = 1 \\cdot 0 + 1 \\cdot 1 + 0 \\cdot 1 = 1$.\nc) Sai. $|\\vec{a}| = \\sqrt{1^2 + 1^2 + 0^2} = \\sqrt{2}$.\nd) Đúng. $\\cos(\\vec{a}, \\vec{b}) = \\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}| \\cdot |\\vec{b}|} = \\frac{1}{\\sqrt{2} \\cdot \\sqrt{2}} = \\frac{1}{2} \\Rightarrow$ góc bằng $60^\\circ$."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q16",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B10",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "q": "Cho mẫu số liệu ghép nhóm về thời gian hoàn thành bài tập (phút) như bảng sau:[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[\"6\",\"15\",\"16\",\"8\"]}]Xét tính đúng sai:",
+        "statements": [
+          {
+            "text": "Cỡ mẫu của mẫu số liệu là $n = 45$.",
+            "correct": true
+          },
+          {
+            "text": "Khoảng biến thiên của mẫu số liệu ghép nhóm là $40$ phút.",
+            "correct": true
+          },
+          {
+            "text": "Giá trị đại diện của nhóm $[20; 30)$ là $25$.",
+            "correct": true
+          },
+          {
+            "text": "Độ lệch chuẩn của mẫu số liệu có thể nhận giá trị âm.",
+            "correct": false
+          }
+        ],
+        "solution": "a) $n = 6+15+16+8 = 45$ (Đúng).\nb) $R = 50 - 10 = 40$ (Đúng).\nc) Trung điểm nhóm $[20; 30)$ là $25$ (Đúng).\nd) Độ lệch chuẩn $s \\ge 0$ luôn không âm (Sai)."
+      },
+      {
+        "id": "AI_DE_12_77339_D09_0_Q17",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B5",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T12_C1_B5",
+        "realworld_scene": "ferris_wheel",
+        "q": "Một vòng quay mặt trời có bán kính $R = 10$ m, tâm của vòng quay ở độ cao $12$ m so với mặt đất. Một cabin xuất phát từ điểm thấp nhất của vòng quay. Sau $t$ giây, độ cao $h$ (mét) của cabin được tính bởi công thức $h(t) = 12 - 10\\cos\\left(\\frac{\\pi}{30}t\\right)$. Hỏi sau bao nhiêu giây thì cabin đạt độ cao lớn nhất lần đầu tiên? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"ferris_wheel\",\"radiusLabel\":\"10 m\"}]",
+        "answer": "30",
+        "solution": "Bước 1: Độ cao $h(t)$ đạt giá trị lớn nhất khi $\\cos\\left(\\frac{\\pi}{30}t\\right)$ đạt giá trị nhỏ nhất.\nBước 2: Giá trị nhỏ nhất của hàm cosin là $-1$.\nBước 3: Giải phương trình $\\cos\\left(\\frac{\\pi}{30}t\\right) = -1 \\Leftrightarrow \\frac{\\pi}{30}t = \\pi + k2\\pi$.\nBước 4: Với lần đầu tiên ($k=0$), ta có $\\frac{\\pi}{30}t = \\pi \\Rightarrow t = 30$.\nVậy sau 30 giây cabin đạt độ cao lớn nhất."
+      }
     ]
   },
   "deletedIds": [
@@ -10342,7 +10752,7 @@
       "maxTabSwitches": 2,
       "active": true,
       "updatedTs": 1797504708627,
-      "_syncedCloud": false,
+      "_syncedCloud": true,
       "createdBy": "Admin THPT An Phú",
       "createdAt": "17:51:48 17/12/2026"
     },
