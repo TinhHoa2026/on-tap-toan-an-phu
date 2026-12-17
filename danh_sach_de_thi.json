@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:13:18.318Z",
+  "updatedAt": "2026-12-17T11:13:42.040Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -11559,6 +11559,20 @@
   ],
   "examRooms": [
     {
+      "code": "AP67MS",
+      "examId": "AI_DE_11_57721_D01_0",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 11 – Đề AI (21 câu) – Đề 01 – Toán 11 – Đề AI (21 câu) – Đề 01",
+      "grade": "11",
+      "password": "2026",
+      "strictMode": true,
+      "maxTabSwitches": 2,
+      "active": true,
+      "updatedTs": 1797506022039,
+      "_syncedCloud": false,
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "18:13:42 17/12/2026"
+    },
+    {
       "code": "AP8DSL",
       "examId": "AI_DE_12_77339_D09_0",
       "examTitle": "Đề kiểm tra cuối kì 1 – Đề 09 – Toán 12 – Đề AI (17 câu)",
@@ -11571,20 +11585,6 @@
       "_syncedCloud": true,
       "createdBy": "Admin THPT An Phú",
       "createdAt": "18:08:50 17/12/2026"
-    },
-    {
-      "code": "AP67MS",
-      "examId": "AI_DE_10_65146_D01_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 10 – Đề AI (17 câu) – Đề 01",
-      "grade": "10",
-      "password": "2026",
-      "strictMode": true,
-      "maxTabSwitches": 2,
-      "active": true,
-      "updatedTs": 1797504708627,
-      "_syncedCloud": true,
-      "createdBy": "Admin THPT An Phú",
-      "createdAt": "17:51:48 17/12/2026"
     },
     {
       "code": "APSGFM",
