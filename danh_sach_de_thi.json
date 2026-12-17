@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:08:50.339Z",
+  "updatedAt": "2026-12-17T11:08:56.624Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -10752,7 +10752,7 @@
       "maxTabSwitches": 2,
       "active": true,
       "updatedTs": 1797505730338,
-      "_syncedCloud": false,
+      "_syncedCloud": true,
       "createdBy": "Admin THPT An Phú",
       "createdAt": "18:08:50 17/12/2026"
     },
