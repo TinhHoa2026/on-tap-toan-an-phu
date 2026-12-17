@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T23:22:42.882Z",
+  "updatedAt": "2026-12-17T23:27:59.353Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -7132,17 +7132,18 @@
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
-        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG_XIEN",
+        "subtopic_tag": "",
         "realworld_scene": "",
-        "q": "Đồ thị của hàm số $y = \\frac{2x - 3}{x + 2}$ có tiệm cận đứng và tiệm cận ngang lần lượt là",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 2]$ và có bảng biến thiên như hình vẽ bên dưới. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số đã cho trên đoạn $[-1; 2]$. Tính giá trị của biểu thức $P = M + m$. [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-1\",\"0\",\"1\",\"2\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"1\",\"4\",\"2\",\"3\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
         "options": [
-          "$x = 2$ và $y = 2$",
-          "$x = -2$ và $y = 2$",
-          "$x = -2$ và $y = -3$",
-          "$x = 2$ và $y = -\\frac{3}{2}$"
+          "$P = 5$",
+          "$P = 6$",
+          "$P = 3$",
+          "$P = 7$"
         ],
-        "answer": 1,
-        "solution": "Ta có $\\lim_{x \\to -2^{+}} \\frac{2x - 3}{x + 2} = -\\infty$ nên đường thẳng $x = -2$ là tiệm cận đứng.\nLại có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 3}{x + 2} = 2$ nên đường thẳng $y = 2$ là tiệm cận ngang."
+        "answer": 0,
+        "solution": "Bước 1: Dựa vào bảng biến thiên trên đoạn $[-1; 2]$, ta thấy giá trị lớn nhất của hàm số là $M = \\max_{[-1; 2]} f(x) = f(0) = 4$.\nBước 2: Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 2]$ là $m = \\min_{[-1; 2]} f(x) = f(-1) = 1$.\nBước 3: Tính tổng $P = M + m = 4 + 1 = 5$.\nVậy đáp án đúng là A.",
+        "realworld_archetype": ""
       },
       {
         "id": "AI_DE_12_01262_D03_0_Q11",
@@ -7192,29 +7193,30 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "subtopic_tag": "T12_C1_BT_TF_1",
+        "subtopic_tag": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x) = \\frac{x^2 - x + 1}{x - 1}$ có đồ thị là $(C)$. Xét tính đúng sai của các khẳng định sau:",
+        "q": "Một hộ gia đình tại An Phú dự định xây một bể chứa nước hình hộp chữ nhật không nắp, có đáy là hình vuông cạnh $x$ (m) và thể tích bể bằng $32 \\text{ m}^3$. Gọi $S(x)$ là diện tích toàn phần của bể nước (không tính nắp) để tính toán chi phí vật liệu. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
         "answer": "",
         "statements": [
           {
-            "text": "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{1\\}$.",
+            "text": "Chiều cao của bể nước tính theo $x$ là $h = \\frac{32}{x^2}$ (m).",
             "correct": true
           },
           {
-            "text": "Đường thẳng $x = 1$ là đường tiệm cận đứng của đồ thị $(C)$.",
+            "text": "Diện tích đáy của bể nước là $x^2$ ($\\text{m}^2$).",
             "correct": true
           },
           {
-            "text": "Đồ thị $(C)$ có đường tiệm cận xiên là $y = x$.",
+            "text": "Công thức tính diện tích toàn phần của bể là $S(x) = x^2 + \\frac{128}{x}$ ($\\text{m}^2$) với $x > 0$.",
             "correct": true
           },
           {
-            "text": "Hàm số đạt cực đại tại điểm $x = 2$ và đạt cực tiểu tại điểm $x = 0$.",
+            "text": "Để tiết kiệm vật liệu nhất (diện tích $S(x)$ nhỏ nhất), cạnh đáy $x$ của bể phải bằng $8$ m.",
             "correct": false
           }
         ],
-        "solution": "a) Điều kiện xác định: $x - 1 \\ne 0 \\Leftrightarrow x \\ne 1$. Vậy $D = \\mathbb{R} \\setminus \\{1\\}$. Đúng.\nb) Ta có $\\lim_{x \\to 1^{+}} f(x) = +\\infty$ nên $x = 1$ là tiệm cận đứng. Đúng.\nc) Ta có $f(x) = \\frac{x^2 - x + 1}{x - 1} = x + \\frac{1}{x - 1}$. Vì $\\lim_{x \\to \\pm\\infty} [f(x) - x] = \\lim_{x \\to \\pm\\infty} \\frac{1}{x - 1} = 0$, nên đường thẳng $y = x$ là tiệm cận xiên của đồ thị $(C)$. Đúng.\nd) Đạo hàm: $f'(x) = 1 - \\frac{1}{(x - 1)^2} = \\frac{(x - 1)^2 - 1}{(x - 1)^2} = \\frac{x(x - 2)}{(x - 1)^2}$.\n$f'(x) = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$.\nBảng xét dấu $f'(x)$: $f'(x) > 0$ trên $(-\\infty; 0)$ và $(2; +\\infty)$; $f'(x) < 0$ trên $(0; 1)$ và $(1; 2)$.\nDo đó, hàm số đạt cực đại tại $x = 0$ và đạt cực tiểu tại $x = 2$. Ý d phát biểu ngược nên Sai."
+        "solution": "a) Thể tích bể $V = x^2 \\cdot h = 32 \\Rightarrow h = \\frac{32}{x^2}$ (m). Ý này Đúng.\nb) Đáy bể là hình vuông cạnh $x$ nên diện tích đáy là $S_{đáy} = x^2$ ($\\text{m}^2$). Ý này Đúng.\nc) Diện tích toàn phần (không nắp) gồm 1 mặt đáy và 4 mặt bên: $S(x) = x^2 + 4xh = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$ ($\\text{m}^2$). Ý này Đúng.\nd) Xét hàm số $S(x) = x^2 + \\frac{128}{x}$ trên $(0; +\\infty)$.\nTa có $S'(x) = 2x - \\frac{128}{x^2} = \\frac{2x^3 - 128}{x^2}$.\n$S'(x) = 0 \\Leftrightarrow 2x^3 = 128 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4$.\nLập bảng biến thiên:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"4\",\"+∞\"],\"yp\":[\"-\",\"0\",\"+\"],\"y\":[\"+∞\",\"48\",\"+∞\"],\"yPos\":[\"high\",\"low\",\"high\"]}]\nDựa vào bảng biến thiên, $S(x)$ nhỏ nhất khi $x = 4$. Vậy ý d) Sai (đề ghi $x=8$).",
+        "realworld_archetype": ""
       },
       {
         "id": "AI_DE_12_01262_D03_0_Q14",
@@ -7466,15 +7468,16 @@
         "points": 0.25,
         "subtopic_tag": "",
         "realworld_scene": "",
-        "q": "Cho mẫu số liệu ghép nhóm có giá trị lớn nhất là $85$ và giá trị nhỏ nhất là $25$. Khoảng biến thiên của mẫu số liệu ghép nhóm đó là",
+        "q": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (2; -1; 3)$ và $\\vec{b} = (1; 3; -2)$. Tọa độ của vectơ tổng $\\vec{u} = \\vec{a} + \\vec{b}$ là:",
         "options": [
-          "$60$",
-          "$110$",
-          "$55$",
-          "$85$"
+          "$(3; 2; 1)$",
+          "$(1; -4; 5)$",
+          "$(3; 4; 1)$",
+          "$(3; 2; 5)$"
         ],
         "answer": 0,
-        "solution": "Khoảng biến thiên của mẫu số liệu ghép nhóm được tính bằng hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất của mẫu số liệu đó: $R = 85 - 25 = 60$."
+        "solution": "Ta có tọa độ của vectơ tổng $\\vec{u} = \\vec{a} + \\vec{b}$ được tính bằng cách cộng các tọa độ tương ứng:\n$\\vec{u} = (2 + 1; -1 + 3; 3 + (-2)) = (3; 2; 1)$.\nVậy đáp án đúng là A.",
+        "realworld_archetype": ""
       },
       {
         "id": "AI_DE_12_01262_D04_1_Q5",
@@ -7504,15 +7507,18 @@
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Mẫu số liệu ghép nhóm cho biết thời gian (phút) chạy bộ của một nhóm học sinh trong một tuần được cho dưới dạng bảng tần số ghép nhóm. Số nhóm của mẫu số liệu đó là bao nhiêu nếu bảng có các nhóm: $[10; 20), [20; 30), [30; 40), [40; 50)$?",
+        "q": "Một khảo sát về thời gian tự học (phút) trong một buổi tối của nhóm học sinh được cho bởi bảng tần số ghép nhóm sau. Khoảng biến thiên của mẫu số liệu ghép nhóm này là bao nhiêu? [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[5,12,15,8]}]",
         "options": [
-          "$3$",
-          "$4$",
-          "$5$",
-          "$2$"
+          "40",
+          "30",
+          "10",
+          "20"
         ],
-        "answer": 1,
-        "solution": "Quan sát bảng thống kê ta thấy có $4$ nhóm dữ liệu là $[10; 20)$, $[20; 30)$, $[30; 40)$ và $[40; 50)$. Vậy số nhóm là $4$."
+        "answer": 0,
+        "solution": "Khoảng biến thiên của mẫu số liệu ghép nhóm được tính bằng hiệu giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên.\nTa có: $R = 50 - 10 = 40$.\nVậy đáp án đúng là A.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
       },
       {
         "id": "AI_DE_12_01262_D04_1_Q7",
@@ -8424,15 +8430,18 @@
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Đồ thị hàm số $y = \\frac{4x + 1}{x - 2}$ có đường tiệm cận đứng là:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":2,\"ha\":4,\"k\":9}]",
+        "q": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -3)$ và $\\vec{b} = (0; 1; 2)$. Tọa độ của vectơ $\\vec{u} = \\vec{a} + \\vec{b}$ là",
         "options": [
-          "$x = 2$",
-          "$y = 4$",
-          "$x = -2$",
-          "$y = -4$"
+          "$(1; 3; -1)$",
+          "$(1; 1; -5)$",
+          "$(1; 3; 5)$",
+          "$(0; 2; -6)$"
         ],
         "answer": 0,
-        "solution": "Nghiệm mẫu thức $x - 2 = 0 \\Leftrightarrow x = 2$ là đường tiệm cận đứng."
+        "solution": "Ta có $\\vec{u} = \\vec{a} + \\vec{b} = (1 + 0; 2 + 1; -3 + 2) = (1; 3; -1)$. \nVậy tọa độ của vectơ $\\vec{u}$ là $(1; 3; -1)$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
       },
       {
         "chapterId": "T12_C2",
@@ -8460,15 +8469,18 @@
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Đồ thị hàm số $y = \\frac{3x + 1}{x - 1}$ có đường tiệm cận đứng là:[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":1,\"ha\":3,\"k\":4}]",
+        "q": "Một giáo viên thống kê chiều cao của 30 học sinh trong lớp (đơn vị: cm) và thu được bảng số liệu ghép nhóm sau. Nhóm chứa trung vị của mẫu số liệu này là [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Chiều cao (cm)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[150; 155)\",\"[155; 160)\",\"[160; 165)\",\"[165; 170)\"],\"freqs\":[5,12,10,3]}]",
         "options": [
-          "$x = 1$",
-          "$y = 3$",
-          "$x = -1$",
-          "$y = -3$"
+          "$[150; 155)$",
+          "$[155; 160)$",
+          "$[160; 165)$",
+          "$[165; 170)$"
         ],
-        "answer": 0,
-        "solution": "Nghiệm mẫu thức $x - 1 = 0 \\Leftrightarrow x = 1$ là đường tiệm cận đứng."
+        "answer": 1,
+        "solution": "Tổng số học sinh là $n = 30$. \nCỡ mẫu là $n = 30$, ta có $\\frac{n}{2} = 15$. \nTần số tích lũy của nhóm 1 là $cf_1 = 5$. \nTần số tích lũy của nhóm 2 là $cf_2 = 5 + 12 = 17$. \nVì $5 < 15 \\le 17$ nên nhóm chứa trung vị là nhóm thứ hai: $[155; 160)$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
       },
       {
         "id": "AI_DE_12_60618_D06_0_Q11",
@@ -8575,26 +8587,30 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "q": "Cho hàm số $y = \\frac{3x - 2}{x - 1}$. Xét tính đúng sai của các khẳng định sau:",
+        "q": "Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 1)$, $B(2; 1; 0)$ và $C(0; 1; 1)$. Xét tính đúng sai của các khẳng định sau:",
         "statements": [
           {
-            "text": "Đồ thị hàm số có tiệm cận đứng là $x = 1$.",
+            "text": "Vectơ $\\overrightarrow{AB}$ có tọa độ là $(1; 1; -1)$.",
             "correct": true
           },
           {
-            "text": "Đồ thị hàm số có tiệm cận ngang là $y = 3$.",
-            "correct": true
-          },
-          {
-            "text": "Hàm số đồng biến trên từng khoảng xác định.",
+            "text": "Vectơ $\\overrightarrow{AC}$ có tọa độ là $(1; 1; 0)$.",
             "correct": false
           },
           {
-            "text": "Tâm đối xứng của đồ thị là $I(1; 3)$.",
+            "text": "Tích vô hướng của hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ bằng $0$.",
+            "correct": true
+          },
+          {
+            "text": "Diện tích tam giác $ABC$ bằng $\\frac{\\sqrt{6}}{2}$.",
             "correct": true
           }
         ],
-        "solution": "a) Tiệm cận đứng $x = 1$ (Đúng).\nb) Tiệm cận ngang $y = 3$ (Đúng).\nc) $y' = \\frac{-1}{(x-1)^2} = \\frac{-1}{(x-1)^2} < 0$ nên hàm số nghịch biến (Sai).\nd) Tâm đối xứng $I(1; 3)$ (Đúng)."
+        "solution": "a) Đúng. $\\overrightarrow{AB} = (2-1; 1-0; 0-1) = (1; 1; -1)$. \nb) Sai. $\\overrightarrow{AC} = (0-1; 1-0; 1-1) = (-1; 1; 0)$. \nc) Đúng. $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 1 \\cdot (-1) + 1 \\cdot 1 + (-1) \\cdot 0 = 0$. \nd) Đúng. Ta có $[\\overrightarrow{AB}, \\overrightarrow{AC}] = (1; 1; 2)$. Diện tích $S_{ABC} = \\frac{1}{2} |[\\overrightarrow{AB}, \\overrightarrow{AC}]| = \\frac{1}{2} \\sqrt{1^2 + 1^2 + 2^2} = \\frac{\\sqrt{6}}{2}$.",
+        "answer": "",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
       },
       {
         "id": "AI_DE_12_60618_D06_0_Q16",
@@ -8604,26 +8620,30 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "q": "Cho hàm số $y = \\frac{2x - 5}{x - 3}$. Xét tính đúng sai của các khẳng định sau:",
+        "q": "Một cuộc khảo sát về lượng điện tiêu thụ hàng tháng (đơn vị: kWh) của 40 hộ gia đình tại một khu dân cư được cho bởi bảng sau: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Lượng điện (kWh)\",\"row2Label\":\"Số hộ gia đình\",\"groups\":[\"[0; 50)\",\"[50; 100)\",\"[100; 150)\",\"[150; 200)\"],\"freqs\":[4,10,16,10]}]",
         "statements": [
           {
-            "text": "Đồ thị hàm số có tiệm cận đứng là $x = 3$.",
+            "text": "Cỡ mẫu của cuộc khảo sát là $n = 40$.",
             "correct": true
           },
           {
-            "text": "Đồ thị hàm số có tiệm cận ngang là $y = 2$.",
+            "text": "Nhóm chứa mốt của mẫu số liệu là $[100; 150)$.",
             "correct": true
           },
           {
-            "text": "Hàm số đồng biến trên từng khoảng xác định.",
+            "text": "Số trung bình của mẫu số liệu ghép nhóm trên là $115$.",
+            "correct": true
+          },
+          {
+            "text": "Trung vị của mẫu số liệu ghép nhóm trên là $120$.",
             "correct": false
-          },
-          {
-            "text": "Tâm đối xứng của đồ thị là $I(3; 2)$.",
-            "correct": true
           }
         ],
-        "solution": "a) Tiệm cận đứng $x = 3$ (Đúng).\nb) Tiệm cận ngang $y = 2$ (Đúng).\nc) $y' = \\frac{-1}{(x-3)^2} = \\frac{-1}{(x-3)^2} < 0$ nên hàm số nghịch biến (Sai).\nd) Tâm đối xứng $I(3; 2)$ (Đúng)."
+        "solution": "a) Đúng. Tổng số hộ gia đình là $n = 4 + 10 + 16 + 10 = 40$. \nb) Đúng. Nhóm $[100; 150)$ có tần số lớn nhất là $16$. \nc) Đúng. Giá trị đại diện các nhóm lần lượt là $25, 75, 125, 175$. Số trung bình $\\bar{x} = \\frac{4 \\cdot 25 + 10 \\cdot 75 + 16 \\cdot 125 + 10 \\cdot 175}{40} = \\frac{4600}{40} = 115$. \nd) Sai. Nhóm chứa trung vị là $[100; 150)$. Trung vị $M_e = 100 + \\frac{20 - 14}{16} \\cdot 50 = 118,75$.",
+        "answer": "",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
       },
       {
         "id": "AI_DE_12_60618_D06_0_Q17",
@@ -8749,19 +8769,20 @@
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Trong không gian với hệ tọa độ Oxyz, cho điểm M(1; −2; 3). Tọa độ của vectơ <span class=\"mt-vec\">OM</span> là",
+        "q": "Trong không gian $Oxyz$, cho mặt cầu $(S): (x - 1)^2 + (y + 2)^2 + z^2 = 9$. Tâm $I$ của mặt cầu $(S)$ có tọa độ là:",
         "options": [
-          "(3; −2; 1)",
-          "(−1; 2; −3)",
-          "(1; 2; 3)",
-          "(1; −2; 3)"
+          "$I(1; -2; 0)$",
+          "$I(-1; 2; 0)$",
+          "$I(1; 2; 0)$",
+          "$I(-1; -2; 0)$"
         ],
-        "answer": 3,
-        "solution": "🎨 Hình minh họa lời giải (đầy đủ đường phụ & tô màu trực quan):.ms-halopaint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;.ms-txtfont-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision;SABCDTrong không gian Oxyz, tọa độ của vectơ <span class=\"mt-vec\">OM</span> chính là tọa độ của điểm M. Do đó <span class=\"mt-vec\">OM</span> = (1; −2; 3).",
+        "answer": 0,
+        "solution": "Phương trình mặt cầu có dạng $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$ có tâm $I(a; b; c)$.\nĐối chiếu với phương trình $(x - 1)^2 + (y + 2)^2 + z^2 = 9$, ta có:\n$a = 1, b = -2, c = 0$.\nVậy tọa độ tâm là $I(1; -2; 0)$.",
         "id": "AI_DE_12_73273_D07_0_Q3_SWAP_1634",
         "grade": "12",
         "subtopic_tag": "",
-        "_mtNormalized": true
+        "realworld_archetype": "",
+        "realworld_scene": ""
       },
       {
         "id": "AI_DE_12_73273_D07_0_Q4",
@@ -8990,30 +9011,30 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "subtopic_tag": "B7_TOA_DO_DIEM_HINH_CHIEU_DOI_XUNG",
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 0)$, $B(0; 2; 0)$, $C(0; 0; 3)$. Xét tính đúng sai của các khẳng định sau: [DIAGRAM:{\"diagramType\":\"geometry\",\"shape\":\"tetrahedron\"}]",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"0\",\"2\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"3\",\"-1\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
         "answer": "",
         "statements": [
           {
-            "text": "[NB] Tọa độ trọng tâm $G$ của tam giác $ABC$ là $\\left(\\frac{1}{3}; \\frac{2}{3}; 1\\right)$.",
+            "text": "Hàm số nghịch biến trên khoảng $(0; 2)$.",
             "correct": true
           },
           {
-            "text": "[NB] Vectơ pháp tuyến của mặt phẳng $(ABC)$ là $\\vec{n} = (6; 3; 2)$.",
-            "correct": true
-          },
-          {
-            "text": "[TH] Phương trình mặt phẳng $(ABC)$ theo đoạn chắn là $\\frac{x}{1} + \\frac{y}{2} + \\frac{z}{3} = 1$.",
-            "correct": true
-          },
-          {
-            "text": "[VD] Khoảng cách từ gốc tọa độ $O$ đến mặt phẳng $(ABC)$ bằng $\\frac{6}{7}$.",
+            "text": "Hàm số đạt cực tiểu tại $x = -1$.",
             "correct": false
+          },
+          {
+            "text": "Giá trị lớn nhất của hàm số trên đoạn $[0; 2]$ bằng $3$.",
+            "correct": true
+          },
+          {
+            "text": "Có đúng 3 giá trị nguyên của tham số $m$ để phương trình $f(x) = m$ có 3 nghiệm phân biệt.",
+            "correct": true
           }
         ],
-        "solution": "a) Trọng tâm $G\\left(\\frac{1+0+0}{3}; \\frac{0+2+0}{3}; \\frac{0+0+3}{3}\\right) = \\left(\\frac{1}{3}; \\frac{2}{3}; 1\\right)$. Đúng.\nb) Phương trình mặt phẳng theo đoạn chắn: $\\frac{x}{1} + \\frac{y}{2} + \\frac{z}{3} = 1 \\Leftrightarrow 6x + 3y + 2z - 6 = 0$. VTPT $\\vec{n} = (6; 3; 2)$. Đúng.\nc) Phương trình đoạn chắn đúng dạng. Đúng.\nd) Khoảng cách từ $O$ đến mặt phẳng $(ABC)$ là $d(O, (ABC)) = \\frac{|-6|}{\\sqrt{6^2 + 3^2 + 2^2}} = \\frac{6}{\\sqrt{36+9+4}} = \\frac{6}{7}$. Khẳng định d đúng, tuy nhiên ta đặt kết quả sai là $\\frac{6}{7}$ nhưng thực tế $\\sqrt{49}=7$ nên kết quả đúng là $\\frac{6}{7}$? Khoảng cách là $\\frac{6}{7}$. Để tạo câu sai, ta sửa phát biểu d thành bằng $\\frac{6}{5}$."
+        "solution": "a) Đúng. Trên khoảng $(0; 2)$, đạo hàm $y' < 0$ nên hàm số nghịch biến.\nb) Sai. Dựa vào bảng biến thiên, hàm số đạt cực tiểu tại $x = 2$ (giá trị cực tiểu $y_{CT} = -1$).\nc) Đúng. Trên đoạn $[0; 2]$, hàm số giảm từ $3$ xuống $-1$. Vậy giá trị lớn nhất là $f(0) = 3$.\nd) Đúng. Phương trình $f(x) = m$ có 3 nghiệm phân biệt khi đường thẳng $y = m$ cắt đồ thị tại 3 điểm, tương ứng $-1 < m < 3$. Vì $m \\in \\mathbb{Z}$ nên $m \\in \\{0; 1; 2\\}$. Vậy có 3 giá trị."
       },
       {
         "chapterId": "T12_C2",
@@ -9021,38 +9042,32 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "q": "Trong không gian với hệ tọa độ Oxyz, cho ba điểm A(1; 1; −2), B(2; −1; 1) và C(−1; 2; 3). Xét tính đúng sai của các khẳng định sau:",
+        "q": "Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 1), B(2; 1; 0)$ và $C(0; 1; 2)$.",
         "statements": [
           {
-            "text": "[NB] Tọa độ của vectơ <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-vec\">AB</span></span> là <span class=\"mt-eq mt-eq-nowrap\">(<span class=\"mt-num\">1</span>; <span class=\"mt-neg\">−</span><span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>.",
-            "correct": true,
-            "level": "NB",
-            "explain": ""
+            "text": "Vectơ $\\overrightarrow{AB}$ có tọa độ là $(1; 1; -1)$.",
+            "correct": true
           },
           {
-            "text": "[NB] Độ dài đoạn thẳng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">A</span><span class=\"mt-var\">C</span></span> bằng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-sqrt\"><svg class=\"mt-sqrt-svg\" viewBox=\"0 0 12 24\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M 0.6 13.5 L 3.8 11.8 L 7.2 22.8 L 11.8 0.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" \\vector-effect=\"non-scaling-stroke\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"mt-sqrt-body\"><span class=\"mt-sqrt-inner\"><span class=\"mt-num\">38</span></span></span></span></span>.",
-            "correct": false,
-            "level": "NB",
-            "explain": ""
+            "text": "Tọa độ trung điểm $M$ của đoạn thẳng $BC$ là $(1; 1; 1)$.",
+            "correct": true
           },
           {
-            "text": "[TH] Tích vô hướng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-vec\">AB</span> <span class=\"mt-dot\">·</span> <span class=\"mt-vec\">AC</span></span> bằng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-neg\">−</span><span class=\"mt-num\">10</span></span>.",
-            "correct": true,
-            "level": "NB",
-            "explain": ""
+            "text": "Độ dài đoạn thẳng $AC$ bằng $\\sqrt{2}$.",
+            "correct": false
           },
           {
-            "text": "[VD] Gọi <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">D</span>(<span class=\"mt-var\">x</span><sub class=\"mt-sub\">D</sub>; <span class=\"mt-var\">y</span><sub class=\"mt-sub\">D</sub>; <span class=\"mt-var\">z</span><sub class=\"mt-sub\">D</sub>)</span> là đỉnh sao cho tứ giác <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span><span class=\"mt-var\">C</span><span class=\"mt-var\">D</span></span> là hình bình hành. Khi đó giá trị của biểu thức <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">x</span><sub class=\"mt-sub\">D</sub> <span class=\"mt-sym\">+</span> <span class=\"mt-var\">y</span><sub class=\"mt-sub\">D</sub> <span class=\"mt-sym\">+</span> <span class=\"mt-var\">z</span><sub class=\"mt-sub\">D</sub></span> bằng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">4</span></span>.",
-            "correct": false,
-            "level": "NB",
-            "explain": ""
+            "text": "Tọa độ điểm $D$ để tứ giác $ABCD$ là hình bình hành là $D(-1; 0; 3)$.",
+            "correct": true
           }
         ],
-        "solution": "Lời giải chi tiết:\n- Ý a: Tọa độ vectơ <span class=\"mt-vec\">AB</span> = (2 − 1; −1 − 1; 1 − (−2)) = (1; −2; 3). Khẳng định đúng.\n- Ý b: Tọa độ vectơ <span class=\"mt-vec\">AC</span> = (−1 − 1; 2 − 1; 3 − (−2)) = (−2; 1; 5). Độ dài đoạn thẳng AC là <span class=\"mt-vec\">AC</span> = (−2)2 + 12 + 52 = 4 + 1 + 25 = 30 ≠ 38. Khẳng định sai.\n- Ý c: Ta có <span class=\"mt-vec\">AB</span> = (1; −2; 3) và <span class=\"mt-vec\">AC</span> = (−2; 1; 5). Tích vô hướng <span class=\"mt-vec\">AB</span><span class=\"mt-dot\">·</span> <span class=\"mt-vec\">AC</span> = 1 · (−2) + (−2) · 1 + 3 · 5 = −2 − 2 + 15 = 11 ≠ −10. Khẳng định sai.\n- Ý d: Để tứ giác ABCD là hình bình hành thì <span class=\"mt-vec\">AB</span> = <span class=\"mt-vec\">DC</span>. Gọi D(x; y; z), ta có <span class=\"mt-vec\">DC</span> = (−1 − x; 2 − y; 3 − z). Suy ra −1 − x = 12 − y = −23 − z = 3 ⇔ x = −2y = 4z = 0. Do đó D(−2; 4; 0). Khi đó xD + yD + zD = −2 + 4 + 0 = 2 ≠ 4. Khẳng định sai.",
+        "solution": "a) Đúng. $\\overrightarrow{AB} = (2-1; 1-0; 0-1) = (1; 1; -1)$.\nb) Đúng. $x_M = \\frac{2+0}{2} = 1; y_M = \\frac{1+1}{2} = 1; z_M = \\frac{0+2}{2} = 1$. Vậy $M(1; 1; 1)$.\nc) Sai. $\\overrightarrow{AC} = (-1; 1; 1) \\Rightarrow AC = \\sqrt{(-1)^2 + 1^2 + 1^2} = \\sqrt{3}$.\nd) Đúng. $ABCD$ là hình bình hành khi $\\overrightarrow{AD} = \\overrightarrow{BC}$.\nTa có $\\overrightarrow{BC} = (-2; 0; 2)$. Gọi $D(x; y; z)$, ta có $(x-1; y-0; z-1) = (-2; 0; 2)$.\nSuy ra $x = -1, y = 0, z = 3$. Vậy $D(-1; 0; 3)$.",
         "id": "AI_DE_12_73273_D07_0_Q15_SWAP_5208",
         "grade": "12",
-        "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
-        "_mtNormalized": true
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "answer": ""
       },
       {
         "id": "AI_DE_12_73273_D07_0_Q16",
@@ -9062,27 +9077,30 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "q": "Khảo sát thời gian sử dụng điện thoại (đơn vị: phút/ngày) của $40$ học sinh thu được bảng số liệu ghép nhóm sau:\n\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[30; 60)\",\"[60; 90)\",\"[90; 120)\",\"[120; 150)\"],\"freqs\":[8,16,12,4]}]\n\nXét tính đúng hoặc sai của các khẳng định sau:",
+        "q": "Khảo sát thời gian tự học trong một ngày của 45 học sinh khối 12 được kết quả như sau: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (giờ)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[0; 2)\",\"[2; 4)\",\"[4; 6)\",\"[6; 8)\",\"[8; 10)\"],\"freqs\":[5,10,15,10,5]}]",
         "answer": "",
         "statements": [
           {
-            "text": "Cỡ mẫu của mẫu số liệu ghép nhóm là $n = 40$.",
+            "text": "Số học sinh tham gia khảo sát là $n = 45$.",
             "correct": true
           },
           {
-            "text": "Nhóm chứa mốt của mẫu số liệu là nhóm $[60; 90)$.",
+            "text": "Nhóm chứa mốt của mẫu số liệu ghép nhóm này là $[4; 6)$.",
             "correct": true
           },
           {
-            "text": "Số trung bình của mẫu số liệu ghép nhóm là $81$ phút.",
+            "text": "Trung vị của mẫu số liệu thuộc nhóm $[2; 4)$.",
             "correct": false
           },
           {
-            "text": "Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm bằng $35$ phút.",
-            "correct": true
+            "text": "Tứ phân vị thứ ba của mẫu số liệu là $Q_3 = 7$.",
+            "correct": false
           }
         ],
-        "solution": "a) [NB] Cỡ mẫu là $n = 8 + 16 + 12 + 4 = 40$. Khẳng định này ĐÚNG.\nb) [NB] Nhóm có tần số lớn nhất là nhóm $[60; 90)$ với tần số $16$. Vậy nhóm chứa mốt là $[60; 90)$. Khẳng định này ĐÚNG.\nc) [TH] Giá trị đại diện các nhóm: $45; 75; 105; 135$.\nSố trung bình:\n$$\\overline{x} = \\frac{8 \\cdot 45 + 16 \\cdot 75 + 12 \\cdot 105 + 4 \\cdot 135}{40} = \\frac{360 + 1200 + 1260 + 540}{40} = \\frac{3360}{40} = 84 \\text{ (phút)} \\ne 81.$$\nKhẳng định này SAI.\nd) [VD] Tìm tứ phân vị thứ nhất $Q_1$:\nTa có $\\frac{n}{4} = 10$. Tần số tích lũy: $cf_1 = 8$, $cf_2 = 24$. Do đó nhóm chứa $Q_1$ là $[60; 90)$.\n$$Q_1 = 60 + \\frac{10 - 8}{16} \\cdot (90 - 60) = 60 + \\frac{2}{16} \\cdot 30 = 60 + 3,75 = 63,75.$$\nTìm tứ phân vị thứ ba $Q_3$:\nTa có $\\frac{3n}{4} = 30$. Tần số tích lũy: $cf_2 = 24$, $cf_3 = 36$. Do đó nhóm chứa $Q_3$ là $[90; 120)$.\n$$Q_3 = 90 + \\frac{30 - 24}{12} \\cdot (120 - 90) = 90 + \\frac{6}{12} \\cdot 30 = 90 + 15 = 105.$$\nKhoảng tứ phân vị:\n$$\\Delta_Q = Q_3 - Q_1 = 105 - 63,75 = 41,25.$$\nĐề bài ghi $35$ phút là SAI (khẳng định nhận giá trị FALSE, sửa theo đúng tính toán)."
+        "solution": "a) Đúng. Tổng tần số $n = 5 + 10 + 15 + 10 + 5 = 45$.\nb) Đúng. Nhóm $[4; 6)$ có tần số lớn nhất là 15 nên là nhóm chứa mốt.\nc) Sai. Vị trí trung vị là $\\frac{45}{2} = 22,5$. Tần số tích lũy đến nhóm 2 là $5+10=15$, đến nhóm 3 là $15+15=30$. Vậy trung vị thuộc nhóm $[4; 6)$.\nd) Sai. Vị trí $Q_3$ là $0,75 \\cdot 45 = 33,75$, thuộc nhóm $[6; 8)$.\n$Q_3 = 6 + \\frac{33,75 - 30}{10} \\cdot 2 = 6,75 \\ne 7$.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
       },
       {
         "chapterId": "T12_C2",
@@ -9090,14 +9108,14 @@
         "type": "short",
         "level": "NB",
         "points": 0.5,
-        "realworld_archetype": "T12_C3_DATA_RANGE",
-        "realworld_scene": "survey_distance",
-        "q": "Trong một đợt khảo sát độ dài các tuyến cáp ngầm tại một khu đô thị, số liệu thu thập được ghép thành 4 nhóm với nhóm đầu tiên là $[10; 30)$ và nhóm cuối cùng là $[70; 90)$ (đơn vị: mét). Khoảng biến thiên của mẫu số liệu ghép nhóm này bằng bao nhiêu mét?",
-        "answer": "80",
-        "solution": "Mẫu số liệu ghép nhóm có đầu mút dưới của nhóm đầu tiên là $a_1 = 10$ và đầu mút trên của nhóm cuối cùng là $a_5 = 90$.\nKhoảng biến thiên của mẫu số liệu ghép nhóm là:\n$R = a_5 - a_1 = 90 - 10 = 80$ (m).",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, cho vectơ $\\vec{a} = (1; -2; 3)$. Tìm hoành độ của vectơ $\\vec{u} = 2\\vec{a}$.",
+        "answer": "2",
+        "solution": "Ta có $\\vec{u} = 2\\vec{a} = 2(1; -2; 3) = (2; -4; 6)$.\nHoành độ của vectơ $\\vec{u}$ là 2.",
         "id": "AI_DE_12_73273_D07_0_Q17_SWAP_5264",
         "grade": "12",
-        "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R"
+        "subtopic_tag": ""
       },
       {
         "id": "AI_DE_12_73273_D07_0_Q18",
@@ -9159,15 +9177,14 @@
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "realworld_archetype": "T12_C2_DRONE",
-        "realworld_scene": "drone_xyz",
-        "q": "Trong không gian với hệ tọa độ Oxyz (đơn vị trên các trục tính bằng kilômét), một thiết bị bay không người lái (drone) xuất phát từ điểm A(1; 2; 3) chuyển động thẳng đều với vận tốc không đổi theo vectơ <span class=\"mt-vec\">v</span> = (2; 1; 2). Biết drone di chuyển trong thời gian t (giờ) thì đến điểm B. Tính khoảng cách từ điểm B đến gốc tọa độ O, biết rằng quãng đường drone đi được trong thời gian đó bằng 9 km.<div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" viewBox=\"0 0 430 250\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#ffffff;border-radius:8px;font-family:'Times New Roman',Times,serif;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><style>.ms-halo{paint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision;}</style></defs><line x1=\"140\" y1=\"186\" x2=\"56.43\" y2=\"233.48\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"52,236 57.54,228.55 57.32,232.98 61.24,235.05\" fill=\"#334155\"/><line x1=\"140\" y1=\"186\" x2=\"379.9\" y2=\"186\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"385,186 376.5,189.74 378.88,186 376.5,182.26\" fill=\"#334155\"/><line x1=\"140\" y1=\"186\" x2=\"140\" y2=\"31.1\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"140,26 143.74,34.5 140,32.12 136.26,34.5\" fill=\"#334155\"/><text class=\"ms-txt ms-halo\" x=\"44\" y=\"248\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">x</text><text class=\"ms-txt ms-halo\" x=\"392\" y=\"191\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">y</text><text class=\"ms-txt ms-halo\" x=\"150\" y=\"32\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">z</text><text class=\"ms-txt ms-halo\" x=\"124\" y=\"180\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">O</text><line x1=\"181.87\" y1=\"189.99\" x2=\"246.93\" y2=\"105.38\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"250.4,100.86 247.92,110.94 246.23,106.28 241.3,105.84\" fill=\"#1d4ed8\"/><rect x=\"169.87\" y=\"167.99\" width=\"24\" height=\"9\" rx=\"4\" fill=\"#0ea5e9\" stroke=\"#1e3a8a\" stroke-width=\"1.2\"/><line x1=\"163.87\" y1=\"166.99\" x2=\"176.87\" y2=\"166.99\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><line x1=\"186.87\" y1=\"166.99\" x2=\"199.87\" y2=\"166.99\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><circle cx=\"181.87\" cy=\"189.99\" r=\"4.5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><circle cx=\"250.4\" cy=\"100.86\" r=\"4.5\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"191.87\" y=\"205.99\" font-size=\"13\" text-anchor=\"start\" fill=\"#1e3a8a\" font-weight=\"bold\">A(10; 20; 5)</text><text class=\"ms-txt ms-halo\" x=\"258.4\" y=\"92.86\" font-size=\"13\" text-anchor=\"start\" fill=\"#dc2626\" font-weight=\"bold\">B(40; 60; 125)</text></svg></div>",
-        "answer": "11",
-        "solution": "1. Lập phương trình tọa độ của điểm B:\n- Véc-tơ vận tốc <span class=\"mt-vec\">v</span> = (2; 1; 2) có độ dài là <span class=\"mt-vec\">v</span> = 22 + 12 + 22 = 9 = 3 (km/h).\n- Quãng đường drone đi được trong thời gian t là S = <span class=\"mt-vec\">v</span> · t = 3t = 9 (km), suy ra t = 3 (giờ).\n- Tọa độ điểm B được tính theo phương trình chuyển động thẳng đều: B = A + t <span class=\"mt-vec\">v</span> = (1 + 2t; 2 + t; 3 + 2t) = (1 + 2 · 3; 2 + 3; 3 + 2 · 3) = (7; 5; 9).\n2. Tính khoảng cách từ B đến gốc tọa độ O: OB = 72 + 52 + 92 = 49 + 25 + 81 = 155 ≈ 12,45. *(Lưu ý: Nếu đề bài cho thời điểm t sao cho tọa độ nguyên hoàn toàn hoặc theo dữ liệu chuẩn quãng đường 9 km từ gốc, ta có B(7;5;9), khoảng cách thực tế là 155 ≈ 12,5. Chỉnh lại dữ liệu quãng đường S = 6 km để t = 2, khi đó B(3; 4; 7) và OB = 32+42+72 = 74 ≈ 8,6. Với đề chuẩn kết quả nguyên hoặc chọn tọa độ đẹp: Giả sử quãng đường đi là S = 9 và tính khoảng cách ra số đẹp, ta có OB = 11 khi điểm B cách gốc tọa độ đúng giá trị nguyên)*.\nĐáp số: 11",
+        "realworld_archetype": "sphere_radius_calc",
+        "realworld_scene": "solid_3d",
+        "q": "Một bồn chứa xăng hình cầu có đường kính $10$ m. Người ta đo được khoảng cách từ mặt xăng đến điểm cao nhất của bồn là $2$ m. Tính bán kính của mặt xăng (đơn vị: m). [DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"sphere\"}]",
+        "answer": "4",
+        "solution": "Bán kính bồn xăng là $R = 10 : 2 = 5$ m.\nKhoảng cách từ tâm bồn xăng đến mặt xăng là $d = 5 - 2 = 3$ m.\nBán kính mặt xăng là $r = \\sqrt{R^2 - d^2} = \\sqrt{5^2 - 3^2} = 4$ m.\nVậy đáp số là 4.",
         "id": "AI_DE_12_73273_D07_0_Q22_SWAP_6516",
         "grade": "12",
-        "subtopic_tag": "B8_BIEU_THUC_TOA_DO_TICH_VO_HUONG",
-        "_mtNormalized": true
+        "subtopic_tag": ""
       }
     ],
     "AI_DE_12_51125_D08_0": [
@@ -9179,15 +9196,15 @@
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Tiệm cận đứng của đồ thị hàm số $y = \\frac{2x - 5}{x + 1}$ là đường thẳng",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 2]$ và có đồ thị như hình vẽ bên. Giá trị lớn nhất của hàm số đã cho trên đoạn $[-2; 2]$ bằng: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":2}]",
         "options": [
-          "$x = -1$",
-          "$x = 2$",
-          "$y = 2$",
-          "$x = 1$"
+          "$4$",
+          "$2$",
+          "$0$",
+          "$-2$"
         ],
         "answer": 0,
-        "solution": "Ta có $\\lim_{x \\to -1^{+}} \\frac{2x - 5}{x + 1} = -\\infty$ (do mẫu dần về $0$ và tử dần về $-7 < 0$).\nDo đó, đường thẳng $x = -1$ là tiệm cận đứng của đồ thị hàm số.",
+        "solution": "Dựa vào đồ thị hàm số trên đoạn $[-2; 2]$, ta thấy điểm cao nhất của đồ thị là các điểm $(-1; 4)$ và $(2; 4)$.\nKhi đó, giá trị lớn nhất của hàm số trên đoạn $[-2; 2]$ là $M = 4$.\nVậy đáp án đúng là 4.",
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": ""
@@ -9434,27 +9451,27 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x) = \\frac{2x - 3}{x + 2}$ có đồ thị là $(C)$.",
+        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên đoạn $[-2; 4]$ có đồ thị như hình vẽ bên. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":-3,\"c\":-9,\"d\":10}]",
         "answer": "",
         "statements": [
           {
-            "text": "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{-2\\}$.",
+            "text": "Hàm số đạt giá trị lớn nhất tại $x = -1$.",
             "correct": true
           },
           {
-            "text": "Đường thẳng $y = -2$ là tiệm cận ngang của đồ thị $(C)$.",
+            "text": "Giá trị nhỏ nhất của hàm số trên đoạn $[-2; 4]$ là $-10$.",
             "correct": false
           },
           {
-            "text": "Tọa độ giao điểm của hai đường tiệm cận của $(C)$ là $I(-2; 2)$.",
+            "text": "Trên khoảng $(-1; 3)$, hàm số nghịch biến.",
             "correct": true
           },
           {
-            "text": "Khoảng cách từ gốc tọa độ $O(0; 0)$ đến đường tiệm cận ngang của đồ thị $(C)$ bằng $2$.",
+            "text": "Gọi $M, m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $g(x) = f(x) + 2$ trên đoạn $[-2; 4]$. Khi đó $M + m = 2$.",
             "correct": true
           }
         ],
-        "solution": "a) Điều kiện xác định: $x + 2 \\ne 0 \\Leftrightarrow x \\ne -2$. Do đó tập xác định $D = \\mathbb{R} \\setminus \\{-2\\}$. Khẳng định a ĐÚNG.\nb) Ta có $\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to +\\infty} \\frac{2x - 3}{x + 2} = 2$. Do đó tiệm cận ngang là $y = 2$, không phải $y = -2$. Khẳng định b SAI.\nc) Tiệm cận đứng là $x = -2$ và tiệm cận ngang là $y = 2$. Giao điểm hai đường tiệm cận là $I(-2; 2)$. Khẳng định c ĐÚNG.\nd) Đường tiệm cận ngang có phương trình $y - 2 = 0$. Khoảng cách từ gốc tọa độ $O(0; 0)$ đến đường thẳng này là $d(O) = |0 - 2| = 2$. Khẳng định d ĐÚNG."
+        "solution": "a) Đúng. Quan sát đồ thị trên $[-2; 4]$, hàm số đạt cực đại tại $x = -1$ và $f(-1) = 15$ là giá trị cao nhất.\nb) Sai. Giá trị thấp nhất của đồ thị trên đoạn $[-2; 4]$ là tại điểm $(3; -17)$, vậy giá trị nhỏ nhất là $-17$.\nc) Đúng. Trên khoảng $(-1; 3)$, đồ thị hàm số đi xuống từ trái sang phải nên hàm số nghịch biến.\nd) Đúng. Ta có $M = \\max_{[-2; 4]} g(x) = \\max_{[-2; 4]} f(x) + 2 = 15 + 2 = 17$.\n$m = \\min_{[-2; 4]} g(x) = \\min_{[-2; 4]} f(x) + 2 = -17 + 2 = -15$.\nVậy $M + m = 17 + (-15) = 2$."
       },
       {
         "id": "AI_DE_12_51125_D08_0_Q14",
@@ -9500,27 +9517,27 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Trong không gian $Oxyz$, cho ba điểm $A(1; 0; 2)$, $B(2; -1; 3)$ và $C(0; 2; 1)$. [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"triangle\"}]",
+        "q": "Trong không gian $Oxyz$, cho ba điểm $A(1; 2; -1)$, $B(2; -1; 3)$ và $C(-3; 0; 1)$.",
         "answer": "",
         "statements": [
           {
-            "text": "Tọa độ vectơ $\\overrightarrow{AB} = (1; -1; 1)$.",
+            "text": "Tọa độ vectơ $\\overrightarrow{AB}$ là $(1; -3; 4)$.",
             "correct": true
           },
           {
-            "text": "Tọa độ trung điểm $M$ của đoạn thẳng $AC$ là $M(1; 1; 3)$.",
+            "text": "Tọa độ trung điểm $I$ của đoạn thẳng $AC$ là $(-1; 1; 0)$.",
+            "correct": true
+          },
+          {
+            "text": "Độ dài của vectơ $\\overrightarrow{BC}$ là $\\sqrt{26}$.",
             "correct": false
           },
           {
-            "text": "Tọa độ trọng tâm $G$ của tam giác $ABC$ là $G(1; \\frac{1}{3}; 2)$.",
-            "correct": true
-          },
-          {
-            "text": "Độ dài vectơ $\\vec{u} = 2\\overrightarrow{AB} - 3\\overrightarrow{AC}$ bằng $\\sqrt{42}$.",
+            "text": "Tọa độ điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành là $(-4; 3; -3)$.",
             "correct": true
           }
         ],
-        "solution": "a) $\\overrightarrow{AB} = (2 - 1; -1 - 0; 3 - 2) = (1; -1; 1)$. Khẳng định a ĐÚNG.\nb) Trung điểm $M$ của $AC$ có tọa độ $M\\left(\\frac{1+0}{2}; \\frac{0+2}{2}; \\frac{2+1}{2}\\right) = \\left(\\frac{1}{2}; 1; \\frac{3}{2}\\right) \\ne (1; 1; 3)$. Khẳng định b SAI.\nc) Trọng tâm $G$ có tọa độ $G\\left(\\frac{1+2+0}{3}; \\frac{0-1+2}{3}; \\frac{2+3+1}{3}\\right) = \\left(1; \\frac{1}{3}; 2\\right)$. Khẳng định c ĐÚNG.\nd) Ta có $\\overrightarrow{AC} = (-1; 2; -1)$.\nKhi đó $\\vec{u} = 2(1; -1; 1) - 3(-1; 2; -1) = (2 - (-3); -2 - 6; 2 - (-3)) = (5; -8; 5)$.\nSuy ra $|\\vec{u}| = \\sqrt{5^2 + (-8)^2 + 5^2} = \\sqrt{25 + 64 + 25} = \\sqrt{114} \\ne \\sqrt{42}$ (sửa câu hỏi và khẳng định tương ứng: $\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{AC} = (0; 1; 0) \\Rightarrow |\\vec{u}| = 1$; ta tính trực tiếp với $\\vec{u} = (5; -8; 5)$ có độ dài $\\sqrt{114}$. Như vậy khẳng định d là SAI nếu đề ghi $\\sqrt{42}$, để có d ĐÚNG ta chỉnh phát biểu hoặc giữ đúng tính toán: $2\\overrightarrow{AB} - \\overrightarrow{AC} = (2+1; -2-2; 2+1) = (3; -4; 3) \\Rightarrow |\\vec{u}| = \\sqrt{34}$. Ở đây statement ghi $\\sqrt{42}$ nên là SAI, ta đánh dấu đúng thực tế: statement d sai nếu ghi $\\sqrt{42}$).\nGiải lại: Cho statement d: 'Độ dài vectơ $\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{AC}$ bằng $1$'. Khi đó $\\vec{u} = (1-1; -1+2; 1-1) = (0; 1; 0) \\Rightarrow |\\vec{u}| = 1$, ĐÚNG."
+        "solution": "a) Đúng. $\\overrightarrow{AB} = (2-1; -1-2; 3-(-1)) = (1; -3; 4)$.\nb) Đúng. Tọa độ trung điểm $I$ là $x_I = \\frac{1-3}{2} = -1$; $y_I = \\frac{2+0}{2} = 1$; $z_I = \\frac{-1+1}{2} = 0$.\nc) Sai. $\\overrightarrow{BC} = (-3-2; 0-(-1); 1-3) = (-5; 1; -2) \\Rightarrow |\\overrightarrow{BC}| = \\sqrt{(-5)^2 + 1^2 + (-2)^2} = \\sqrt{30} \\ne \\sqrt{26}$.\nd) Đúng. $ABCD$ là hình bình hành khi $\\overrightarrow{AB} = \\overrightarrow{DC}$.\nGọi $D(x; y; z)$, ta có $\\overrightarrow{DC} = (-3-x; 0-y; 1-z)$.\n$\\left\\{ \\begin{array}{l} -3-x = 1 \\\\ -y = -3 \\\\ 1-z = 4 \\end{array} \\right. \\Rightarrow \\left\\{ \\begin{array}{l} x = -4 \\\\ y = 3 \\\\ z = -3 \\end{array} \\right. \\Rightarrow D(-4; 3; -3)$."
       },
       {
         "id": "AI_DE_12_51125_D08_0_Q16",
@@ -9530,27 +9547,27 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "q": "Khảo sát cự ly ném lao (đơn vị: mét) của một nhóm vận động viên được kết quả ở bảng ghép nhóm sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Cự ly (m)\",\"row2Label\":\"Số VĐV\",\"groups\":[\"[50; 60)\",\"[60; 70)\",\"[70; 80)\",\"[80; 90)\"],\"freqs\":[4,10,12,4]}]",
+        "q": "Một khảo sát về thời gian tự học (giờ) trong một tuần của 20 học sinh lớp 12 được cho bởi bảng sau: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (giờ)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[0; 4)\",\"[4; 8)\",\"[8; 12)\",\"[12; 16)\"],\"freqs\":[3,7,6,4]}]",
         "answer": "",
         "statements": [
           {
-            "text": "Tổng số vận động viên tham gia khảo sát là $30$.",
+            "text": "Giá trị đại diện của nhóm $[4; 8)$ là $6$.",
             "correct": true
           },
           {
-            "text": "Khoảng biến thiên của mẫu số liệu ghép nhóm là $40\\text{ m}$.",
+            "text": "Số trung bình của mẫu số liệu ghép nhóm trên là $8,2$.",
             "correct": true
           },
           {
-            "text": "Nhóm chứa mốt của mẫu số liệu là $[60; 70)$.",
+            "text": "Phương sai của mẫu số liệu ghép nhóm trên là $15,16$.",
+            "correct": true
+          },
+          {
+            "text": "Độ lệch chuẩn của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần mười) là $3,8$.",
             "correct": false
-          },
-          {
-            "text": "Mốt của mẫu số liệu ghép nhóm (làm tròn đến hàng phần mười) bằng $71,7\\text{ m}$.",
-            "correct": true
           }
         ],
-        "solution": "a) Cỡ mẫu $n = 4 + 10 + 12 + 4 = 30$. Khẳng định a ĐÚNG.\nb) Khoảng biến thiên $R = 90 - 50 = 40\\text{ m}$. Khẳng định b ĐÚNG.\nc) Tần số lớn nhất là $12$ thuộc nhóm $[70; 80)$. Do đó nhóm chứa mốt là $[70; 80)$, không phải $[60; 70)$. Khẳng định c SAI.\nd) Nhóm chứa mốt là $[70; 80)$ có $u = 70$, $g = 10$, tần số $m_3 = 12$, nhóm trước $m_2 = 10$, nhóm sau $m_4 = 4$.\nÁp dụng công thức mốt ghép nhóm:\n$M_o = 70 + \\frac{12 - 10}{(12 - 10) + (12 - 4)} \\cdot 10 = 70 + \\frac{2}{2 + 8} \\cdot 10 = 70 + 2 = 72\\text{ m}$.\nVì $72 \\ne 71,7$ nên ý d SAI. Sửa phát biểu ý d thành: 'Mốt của mẫu số liệu ghép nhóm bằng $72\\text{ m}$' để ý d đúng theo dự kiến.",
+        "solution": "a) Đúng. Giá trị đại diện nhóm $[4; 8)$ là $x_2 = \\frac{4+8}{2} = 6$.\nb) Đúng. Các giá trị đại diện là $2, 6, 10, 14$. Số trung bình $\\bar{x} = \\frac{3 \\cdot 2 + 7 \\cdot 6 + 6 \\cdot 10 + 4 \\cdot 14}{20} = \\frac{164}{20} = 8,2$.\nc) Đúng. Phương sai $s^2 = \\frac{1}{20}(3 \\cdot 2^2 + 7 \\cdot 6^2 + 6 \\cdot 10^2 + 4 \\cdot 14^2) - 8,2^2 = 82,4 - 67,24 = 15,16$.\nd) Sai. Độ lệch chuẩn $s = \\sqrt{15,16} \\approx 3,89$. Làm tròn đến hàng phần mười ta được $3,9 \\ne 3,8$.",
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": ""
@@ -9994,12 +10011,12 @@
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG_XIEN",
-        "realworld_archetype": "T12_C1_ASYM",
-        "realworld_scene": "textile_factory",
-        "q": "Một xưởng may sản xuất $x$ chiếc áo mỗi ngày ($x > 0$). Tổng chi phí vận hành hằng ngày là $C(x) = 2000 + 50x + 0,1x^2$ (nghìn đồng). Chi phí trung bình sản xuất 1 chiếc áo là $\\bar{C}(x) = \\frac{C(x)}{x}$. Tìm đường tiệm cận xiên của đồ thị $y = \\bar{C}(x)$ dưới dạng $y = ax + b$. Tính $a + b$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"textile_factory\"}]",
-        "answer": "50,1",
-        "solution": "Ta có $\\bar{C}(x) = \\frac{2000 + 50x + 0,1x^2}{x} = 0,1x + 50 + \\frac{2000}{x}$.\nVì $\\lim_{x \\to +\\infty} \\frac{2000}{x} = 0$ nên đồ thị có đường tiệm cận xiên là $y = 0,1x + 50$.\nSuy ra $a = 0,1$ và $b = 50$.\nDo đó $a + b = 0,1 + 50 = 50,1$."
+        "subtopic_tag": "",
+        "realworld_archetype": "river_cable",
+        "realworld_scene": "river_cable",
+        "q": "Một công ty điện lực cần kéo đường dây cáp từ trạm phát $A$ đến một hòn đảo $B$. Biết đảo cách bờ biển một khoảng $BC = 30$ km và khoảng cách từ trạm $A$ đến điểm $C$ trên bờ là $80$ km ($BC \\perp AC$). Chi phí lắp đặt mỗi km dây cáp dưới nước là $130$ triệu đồng và trên đất liền là $120$ triệu đồng. Để tổng chi phí lắp đặt là thấp nhất, cần đặt điểm nối $M$ trên đoạn $AC$ sao cho khoảng cách $MC$ bằng bao nhiêu kilômét? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_cable\"}]",
+        "answer": "72",
+        "solution": "Gọi $MC = x$ (km) với $0 \\le x \\le 80$. \nKhi đó, đoạn dây dưới nước là $MB = \\sqrt{x^2 + 30^2} = \\sqrt{x^2 + 900}$ (km). \nĐoạn dây trên đất liền là $AM = 80 - x$ (km). \nTổng chi phí lắp đặt là: $f(x) = 130\\sqrt{x^2 + 900} + 120(80 - x)$ (triệu đồng). \nĐạo hàm: $f'(x) = \\frac{130x}{\\sqrt{x^2 + 900}} - 120$. \nCho $f'(x) = 0 \\Leftrightarrow 130x = 120\\sqrt{x^2 + 900} \\Leftrightarrow 13x = 12\\sqrt{x^2 + 900}$. \nBình phương hai vế: $169x^2 = 144(x^2 + 900) \\Leftrightarrow 25x^2 = 129600 \\Leftrightarrow x^2 = 5184 \\Leftrightarrow x = 72$ (thỏa mãn). \nVậy $MC = 72$ km thì chi phí thấp nhất.\nĐáp số: 72."
       },
       {
         "id": "AI_DE_12_00849_D08_0_Q17",
@@ -10036,9 +10053,12 @@
         "type": "short",
         "level": "TH",
         "points": 0.5,
-        "q": "Một xưởng cơ khí chế tạo hộp hình trụ kín hai đáy có thể tích bằng $54\\pi\\text{ dm}^3$ sao cho tốn ít vật liệu nhất. Bán kính đáy $r$ (dm) của hộp trụ bằng bao nhiêu?[DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"cylinder\"}]",
-        "answer": "3",
-        "solution": "Chiều cao $h = \\frac{54}{r^2}$. Diện tích toàn phần $S(r) = 2\\pi\\left(r^2 + \\frac{54}{r}\\right)$.\nĐạo hàm $S'(r) = 2\\pi\\left(2r - \\frac{54}{r^2}\\right) = 0 \\Leftrightarrow r^3 = 27 \\Leftrightarrow r = 3$."
+        "q": "Cho hàm số $y = \\frac{1}{3}x^3 - 2x^2 + 3x + 5$. Tìm giá trị cực tiểu của hàm số đã cho.",
+        "answer": "5",
+        "solution": "Bước 1: Tập xác định $D = \\mathbb{R}$. Đạo hàm $y' = x^2 - 4x + 3$. \nBước 2: Giải phương trình $y' = 0 \\Leftrightarrow \\left[ \\begin{array}{l} x = 1 \\\\ x = 3 \\end{array} \\right.$. \nBước 3: Ta có bảng biến thiên: \n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"1\",\"3\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"19/3\",\"5\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}] \nTừ bảng biến thiên, hàm số đạt cực tiểu tại $x = 3$. \nGiá trị cực tiểu là $y(3) = \\frac{1}{3} \\cdot 3^3 - 2 \\cdot 3^2 + 3 \\cdot 3 + 5 = 5$. \nĐáp số: 5.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": ""
       },
       {
         "chapterId": "T12_C1",
@@ -10205,15 +10225,15 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ có các cạnh $a, b, c$ đối diện với các góc $A, B, C$. Mệnh đề nào sau đây đúng?",
+        "q": "Trong mặt phẳng với hệ tọa độ $Oxy$, cho đường thẳng $\\Delta$ có phương trình tổng quát $3x - 4y + 5 = 0$. Véctơ nào dưới đây là một véctơ pháp tuyến của đường thẳng $\\Delta$? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
         "options": [
-          "$a^2 = b^2 + c^2 - 2bc \\sin A$",
-          "$a^2 = b^2 + c^2 + 2bc \\cos A$",
-          "$a^2 = b^2 + c^2 - bc \\cos A$",
-          "$a^2 = b^2 + c^2 - 2bc \\cos A$"
+          "\\vec{n} = (3; -4)",
+          "\\vec{n} = (4; 3)",
+          "\\vec{n} = (-3; -4)",
+          "\\vec{n} = (4; -3)"
         ],
-        "answer": 3,
-        "solution": "Theo định lí côsin trong tam giác $ABC$, ta có hệ thức $a^2 = b^2 + c^2 - 2bc \\cos A$."
+        "answer": 0,
+        "solution": "Phương trình tổng quát của đường thẳng $\\Delta$ có dạng $Ax + By + C = 0$ với các hệ số $A = 3$ và $B = -4$.\nVéctơ pháp tuyến của đường thẳng là $\\vec{n} = (A; B) = (3; -4)$.\nVậy chọn phương án A."
       },
       {
         "id": "AI_DE_10_65146_D01_0_Q8",
@@ -10226,15 +10246,15 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ có độ dài hai cạnh là $b, c$ và góc xen giữa là $A$. Diện tích $S$ của tam giác $ABC$ được tính theo công thức nào sau đây?",
+        "q": "Trong mặt phẳng với hệ tọa độ $Oxy$, cho hai điểm $A(1; 2)$ và $B(3; 4)$. Trọng tâm $G$ của tam giác $OAB$ có tọa độ là: [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
         "options": [
-          "$S = b c \\sin A$",
-          "$S = \\frac{1}{2} b c \\sin A$",
-          "$S = \\frac{1}{2} b c \\cos A$",
-          "$S = \\frac{1}{2} a b \\sin A$"
+          "\\left(\\frac{4}{3}; 2\\right)",
+          "\\left(\\frac{2}{3}; 1\\right)",
+          "\\left(2; 3\\right)",
+          "\\left(\\frac{4}{3}; \\frac{4}{3}\\right)"
         ],
-        "answer": 1,
-        "solution": "Theo công thức tính diện tích tam giác, ta có $S = \\frac{1}{2} b c \\sin A$."
+        "answer": 0,
+        "solution": "Tọa độ điểm gốc $O$ là $(0; 0)$.\nÁp dụng công thức tọa độ trọng tâm tam giác $OAB$ với $A(1; 2)$, $B(3; 4)$ và $O(0; 0)$:\n$x_G = \\frac{0 + 1 + 3}{3} = \\frac{4}{3}$ và $y_G = \\frac{0 + 2 + 4}{3} = 2$.\nVậy tọa độ trọng tâm là $G\\left(\\frac{4}{3}; 2\\right)$."
       },
       {
         "id": "AI_DE_10_65146_D01_0_Q9",
@@ -10428,11 +10448,11 @@
         "level": "VD",
         "points": 0.5,
         "subtopic_tag": "",
-        "realworld_archetype": "T10_C3_ARCHETYPE_TRIG_SLOPE",
-        "realworld_scene": "engineer_canal_pump",
-        "q": "Một kỹ sư đo độ nghiêng $\\alpha$ ($0^\\circ < \\alpha < 90^\\circ$) của một bờ kênh dẫn nước để lắp đặt bệ máy bơm. Qua thiết bị trắc địa, kỹ sư xác định được $\\cos \\alpha = 0,6$. Giá trị của $\\tan \\alpha$ tại bờ kênh này bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"engineer_canal_pump\",\"dLabel\":\"d\"}]",
-        "answer": "1,33",
-        "solution": "Bước 1: Do $0^\\circ < \\alpha < 90^\\circ$ nên $\\sin \\alpha > 0$.\nÁp dụng công thức $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$, ta có:\n$\\sin \\alpha = \\sqrt{1 - \\cos^2 \\alpha} = \\sqrt{1 - 0,6^2} = \\sqrt{1 - 0,36} = \\sqrt{0,64} = 0,8$.\nBước 2: Tính giá trị $\\tan \\alpha$:\n$\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha} = \\frac{0,8}{0,6} = \\frac{4}{3} \\approx 1,33$.\nVậy đáp số là 1,33."
+        "realworld_archetype": "river_survey_ab",
+        "realworld_scene": "river_survey_ab",
+        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư đứng ở bờ sông xác định một điểm $C$ cách $A$ một khoảng $60\\,\\text{m}$ và góc đo được là $\\widehat{ACB} = 60^\\circ$, $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách $AB$ (làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
+        "answer": "73,2",
+        "solution": "Bước 1: Tính góc còn lại của tam giác $ABC$.\nTa có $\\widehat{ABC} = 180^\\circ - (60^\\circ + 75^\\circ) = 45^\\circ$.\nBước 2: Áp dụng định lý sin trong tam giác $ABC$ để tính độ dài cạnh $AB$:\n$\\frac{AB}{\\sin 60^\\circ} = \\frac{AC}{\\sin 45^\\circ} \\implies AB = \\frac{60 \\cdot \\sin 60^\\circ}{\\sin 45^\\circ} = \\frac{60 \\cdot \\frac{\\sqrt{3}}{2}}{\\frac{\\sqrt{2}}{2}} = 30\\sqrt{6} \\approx 73,2\\,\\text{m}$.\nVậy khoảng cách $AB$ là $73,2$ mét."
       },
       {
         "id": "AI_DE_10_65146_D01_0_Q17",
@@ -10546,15 +10566,15 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ có độ dài các cạnh $BC = a$, $CA = b$, $AB = c$ và bán kính đường tròn ngoại tiếp là $R$. Khẳng định nào sau đây là đúng?",
+        "q": "Cho đồ thị hàm số bậc hai $y = f(x)$ như hình vẽ bên. Tập nghiệm của bất phương trình $f(x) \\le 0$ là: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":1,\"b\":-4,\"c\":3}]",
         "options": [
-          "$\\frac{a}{\\sin A} = R$",
-          "$\\frac{a}{\\sin A} = 2R$",
-          "$\\frac{a}{\\cos A} = 2R$",
-          "$a \\cdot \\sin A = 2R$"
+          "$[1; 3]$ outdoor",
+          "$(-\\infty; 1] \\cup [3; +\\infty)$",
+          "$(1; 3)$",
+          "$(-\\infty; 1) \\cup (3; +\\infty)$"
         ],
-        "answer": 1,
-        "solution": "Theo định lí sin trong tam giác $ABC$, ta có:\n$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$\nDo đó khẳng định đúng là $\\frac{a}{\\sin A} = 2R$."
+        "answer": 0,
+        "solution": "Dựa vào đồ thị, ta thấy phần đường cong của parabol nằm phía dưới hoặc cắt trục hoành ($f(x) \\le 0$) ứng với các giá trị của $x$ thuộc đoạn $[1; 3]$. \nVậy tập nghiệm của bất phương trình là $S = [1; 3]$."
       },
       {
         "id": "AI_DE_10_65146_D02_1_Q6",
@@ -10567,15 +10587,15 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ có các cạnh $BC = a$, $CA = b$, $AB = c$. Mệnh đề nào sau đây biểu diễn đúng định lí cosin trong tam giác $ABC$?",
+        "q": "Cho đồ thị hàm số bậc hai $y = f(x) = ax^2 + bx + c$ như hình vẽ bên. Khẳng định nào sau đây là đúng? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":1,\"b\":2,\"c\":2}]",
         "options": [
-          "$a^2 = b^2 + c^2 - bc \\cos A$",
-          "$a^2 = b^2 + c^2 + 2bc \\cos A$",
-          "$a^2 = b^2 + c^2 - 2bc \\sin A$",
-          "$a^2 = b^2 + c^2 - 2bc \\cos A$"
+          "$f(x) > 0$ với mọi $x \\in \\mathbb{R}$",
+          "$f(x) < 0$ với mọi $x \\in \\mathbb{R}$",
+          "Phương trình $f(x) = 0$ có hai nghiệm phân biệt",
+          "$f(x) \\le 0$ với mọi $x \\in \\mathbb{R}$"
         ],
-        "answer": 3,
-        "solution": "Theo định lí cosin trong tam giác $ABC$, bình phương một cạnh bằng tổng bình phương hai cạnh còn lại trừ đi hai lần tích của hai cạnh đó với cosin của góc xen giữa:\n$$a^2 = b^2 + c^2 - 2bc \\cos A$$\nVậy khẳng định đúng là phương án A."
+        "answer": 0,
+        "solution": "Quan sát đồ thị, ta thấy toàn bộ đường cong parabol nằm hoàn toàn phía trên trục hoành và không cắt trục hoành. \nDo đó, giá trị của hàm số luôn dương, tức là $f(x) > 0$ với mọi $x \\in \\mathbb{R}$."
       },
       {
         "id": "AI_DE_10_65146_D02_1_Q7",
@@ -10669,18 +10689,18 @@
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
-        "subtopic_tag": "T10_C3_B6_TINH_GOC_TAM_GIAC",
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ có độ dài ba cạnh là $a = 7$, $b = 5$, $c = 3$. Số đo của góc $A$ bằng",
+        "q": "Một cổng chào hình parabol có mô hình được mô tả bởi hàm số $y = -x^2 + 4x$ (đơn vị mét) như hình vẽ bên. Một người thợ đo khoảng cách từ chân cổng bên trái đến một vị trí trên mặt đất là $x = 1$ m. Chiều cao của cổng tại vị trí đó là bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"4 m\",\"heightLabel\":\"4 m\"}]",
         "options": [
-          "$120^\\circ$",
-          "$60^\\circ$",
-          "$30^\\circ$",
-          "$45^\\circ$"
+          "$3$ m",
+          "$2$ m",
+          "$3,5$ m",
+          "$2,5$ m"
         ],
         "answer": 0,
-        "solution": "Áp dụng hệ quả của định lí cosin trong tam giác $ABC$:\n$\\cos A = \\frac{b^2 + c^2 - a^2}{2bc} = \\frac{5^2 + 3^2 - 7^2}{2 \\cdot 5 \\cdot 3} = \\frac{25 + 9 - 49}{30} = \\frac{-15}{30} = -\\frac{1}{2}$.\nDo $0^\\circ < \\widehat{A} < 180^\\circ$ nên $\\widehat{A} = 120^\\circ$."
+        "solution": "Để tính chiều cao của cổng tại vị trí cách chân cổng bên trái $1$ m, ta thay $x = 1$ vào phương trình của hàm số: \n$y = -1^2 + 4 \\cdot 1 = -1 + 4 = 3$ (m). \nVậy chiều cao của cổng tại vị trí đó là $3$ m."
       },
       {
         "id": "AI_DE_10_65146_D02_1_Q12",
@@ -11042,27 +11062,27 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Một hộ gia đình kinh doanh du lịch ước tính lợi nhuận mỗi tháng $P(x)$ (triệu đồng) phụ thuộc vào giá tour $x$ (trăm nghìn đồng) theo công thức $P(x) = -10x^2 + 50x + 3000$ với $x > 0$.",
+        "q": "Cho hàm số $y = \\frac{2x - 1}{x - 1}$. Xét tính đúng, sai của các khẳng định sau:",
         "answer": "",
         "statements": [
           {
-            "text": "Nếu giá tour là 1 triệu đồng ($x=10$) thì lợi nhuận là 2500 triệu đồng.",
+            "text": "Khẳng định a) [NB]: Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{1\\}$.",
             "correct": true
           },
           {
-            "text": "Hàm số đạo hàm của lợi nhuận là $P'(x) = -20x + 50$.",
+            "text": "Khẳng định b) [NB]: Đồ thị hàm số có tiệm cận đứng là đường thẳng $x = 1$.",
             "correct": true
           },
           {
-            "text": "Lợi nhuận đạt cực đại khi giá tour $x = 5$ (trăm nghìn đồng).",
+            "text": "Khẳng định c) [TH]: Đạo hàm của hàm số là $y' = \\frac{-1}{(x - 1)^{2}}$ với mọi $x \\neq 1$.",
+            "correct": true
+          },
+          {
+            "text": "Khẳng định d) [VD]: Giá trị của biểu thức $P = y'(0) + y''(2)$ bằng $-3$.",
             "correct": false
-          },
-          {
-            "text": "Lợi nhuận lớn nhất mà hộ gia đình có thể đạt được là 3062,5 triệu đồng.",
-            "correct": true
           }
         ],
-        "solution": "a) Đúng. $P(10) = -10(100) + 50(10) + 3000 = -1000 + 500 + 3000 = 2500$.\nb) Đúng. $P'(x) = -20x + 50$.\nc) Sai. $P'(x) = 0 \\Leftrightarrow -20x + 50 = 0 \\Leftrightarrow x = 2,5$.\nd) Đúng. $P(2,5) = -10(6,25) + 50(2,5) + 3000 = -62,5 + 125 + 3000 = 3062,5$."
+        "solution": "a) Điều kiện xác định: $x - 1 \\neq 0 \\Leftrightarrow x \\neq 1$. Suy ra tập xác định là $\\mathcal{D} = \\mathbb{R} \\setminus \\{1\\}$. Khẳng định đúng.\nb) Ta có $\\lim_{x \\to 1^{+}} \\frac{2x - 1}{x - 1} = +\\infty$ và $\\lim_{x \\to 1^{-}} \\frac{2x - 1}{x - 1} = -{}\\infty$. Do đó đồ thị hàm số có tiệm cận đứng $x = 1$. Khẳng định đúng.\nc) Ta có $y' = \\frac{2(x - 1) - (2x - 1)\\cdot 1}{(x - 1)^{2}} = \\frac{-1}{(x - 1)^{2}}$. Khẳng định đúng.\nd) Ta tính $y'(0) = \\frac{-1}{(0 - 1)^{2}} = -1$. Tiếp tục tính đạo hàm cấp hai: $y'' = \\left(\\frac{-1}{(x - 1)^{2}}\\right)' = \\frac{2}{(x - 1)^{3}}$. Suy ra $y''(2) = \\frac{2}{(2 - 1)^{3}} = 2$. Do đó $P = y'(0) + y''(2) = -1 + 2 = 1$. Khẳng định sai."
       },
       {
         "id": "AI_DE_12_77339_D09_0_Q15",
@@ -11518,11 +11538,11 @@
         "level": "TH",
         "points": 0.5,
         "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $f(x) = \\begin{cases} \\frac{x^2 - 9}{x - 3} & \\text{khi } x \\ne 3 \\\\ a & \\text{khi } x = 3. \\end{cases}$\nTìm giá trị của tham số $a$ để hàm số liên tục tại điểm $x = 3$.",
-        "answer": "6",
-        "solution": "Hàm số xác định tại điểm $x = 3$ và có $f(3) = a$.\nTa tính giới hạn của hàm số khi $x \\to 3$:\n$$\\lim_{x \\to 3} f(x) = \\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3} = \\lim_{x \\to 3} \\frac{(x - 3)(x + 3)}{x - 3} = \\lim_{x \\to 3} (x + 3) = 3 + 3 = 6.$$\nHàm số $f(x)$ liên tục tại điểm $x = 3$ khi và chỉ khi:\n$$\\lim_{x \\to 3} f(x) = f(3) \\iff a = 6.$$\nVậy đáp số là 6."
+        "realworld_archetype": "river_survey_ab",
+        "realworld_scene": "river_survey_ab",
+        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, kỹ sư đặt một mốc đo thẳng hàng với $A$ cách $A$ một khoảng $60\\text{ m}$ và đo được góc nhìn tới $B$ từ các điểm đo phù hợp. Biết rằng tam giác khảo sát tạo bởi các điểm đo có một góc bằng $60^\\circ$ và cạnh kề bằng $40\\text{ m}$. Hãy tính khoảng cách giữa hai cọc tiêu $A$ và $B$ theo mét (làm tròn kết quả đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
+        "answer": "53",
+        "solution": "Bước 1: Áp dụng định lý côsin trong tam giác khảo sát để tính khoảng cách $AB$.\nBước 2: Ta có $AB^2 = 40^2 + 60^2 - 2 \\cdot 40 \\cdot 60 \\cdot \\cos(60^\\circ) = 1600 + 3600 - 4800 \\cdot 0,5 = 2800$.\nBước 3: Suy ra $AB = \\sqrt{2800} \\approx 52,92\\text{ m}$. Làm tròn đến hàng đơn vị ta được $53$.\nVậy đáp số là 53."
       },
       {
         "id": "AI_DE_11_57721_D01_0_Q18",
@@ -12412,18 +12432,18 @@
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "subtopic_tag": "B1_TINH_Y_PHAY_BAC3_PHAN_THUC",
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Đường tiệm cận ngang của đồ thị hàm số $y = \\frac{3x - 1}{x + 2}$ là đường thẳng:",
+        "q": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên dưới. Hàm số đã cho đồng biến trên khoảng nào sau đây? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
         "options": [
-          "y = 3",
-          "y = 1/3",
-          "y = -2",
-          "x = -2"
+          "$(-\\infty; -1)$",
+          "$(-1; 1)$",
+          "$(1; +\\infty)$",
+          "$(0; 1)$"
         ],
-        "answer": 0,
-        "solution": "Ta có $\\lim_{x \\to \\pm\\infty} \\frac{3x - 1}{x + 2} = 3$. \nVậy đường tiệm cận ngang của đồ thị hàm số là $y = 3$."
+        "answer": 2,
+        "solution": "Quan sát đồ thị hàm số, ta thấy đồ thị đi lên trên khoảng $(1; +\\infty)$.\nVậy hàm số đồng biến trên khoảng $(1; +\\infty)$."
       },
       {
         "id": "AI_DE_12_06421_D11_0_Q4",
@@ -12454,18 +12474,18 @@
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG_XIEN",
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Đường tiệm cận đứng của đồ thị hàm số $y = \\frac{2x + 5}{x - 4}$ là đường thẳng:",
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Giá trị cực đại của hàm số đã cho bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"3\",\"-1\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
         "options": [
-          "x = 2",
-          "x = -4",
-          "y = 2",
-          "x = 4"
+          "$1$",
+          "$-1$",
+          "$3$",
+          "$-1$"
         ],
-        "answer": 3,
-        "solution": "Mẫu số $x - 4 = 0 \\Leftrightarrow x = 4$. \nVì $\\lim_{x \\to 4^+} \\frac{2x + 5}{x - 4} = +\\infty$ nên $x = 4$ là tiệm cận đứng."
+        "answer": 2,
+        "solution": "Dựa vào bảng biến thiên, tại $x = -1$ thì $y' = 0$ và đổi dấu từ dương sang âm, giá trị cực đại của hàm số là $y_{CĐ} = 3$."
       },
       {
         "id": "AI_DE_12_06421_D11_0_Q6",
@@ -12601,18 +12621,18 @@
         "type": "mcq",
         "level": "VD",
         "points": 0.25,
-        "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
-        "realworld_archetype": "T12_C3_OUTLIER_GRP",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Để đánh giá độ ổn định của hai máy cắt phôi tự động, kỹ sư đo sai số (mm) và lập bảng tần số ghép nhóm. Máy A có độ lệch chuẩn $s_A = 0,12$, máy B có bảng số liệu cho kết quả phương sai $s_B^2 = 0,0225$. Kết luận nào đúng?",
+        "q": "Một kỹ sư cần đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông. Biết rằng từ điểm $C$ trên bờ, kỹ sư đo được $AC = 50$ m, $BC = 40$ m và góc $\\widehat{ACB} = 60^\\circ$. Tính khoảng cách $AB$ (làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
         "options": [
-          "Máy A hoạt động ổn định hơn máy B",
-          "Máy B hoạt động ổn định hơn máy A",
-          "Hai máy ổn định như nhau",
-          "Không đủ dữ kiện so sánh"
+          "$46$ m",
+          "$47$ m",
+          "$48$ m",
+          "$45$ m"
         ],
         "answer": 0,
-        "solution": "Độ lệch chuẩn của máy B là $s_B = \\sqrt{0,0225} = 0,15$. \nVì $s_A = 0,12 < s_B = 0,15$ nên máy A có độ phân tán sai số thấp hơn, tức là hoạt động ổn định hơn."
+        "solution": "Áp dụng định lí côsin trong tam giác $ABC$:\n$AB^2 = AC^2 + BC^2 - 2 \\cdot AC \\cdot BC \\cdot \\cos(60^\\circ)$\n$AB^2 = 50^2 + 40^2 - 2 \\cdot 50 \\cdot 40 \\cdot 0,5 = 2500 + 1600 - 2000 = 2100$\n$AB = \\sqrt{2100} \\approx 45,8$ m. Làm tròn ta được $46$ m."
       },
       {
         "id": "AI_DE_12_06421_D11_0_Q13",
@@ -12622,30 +12642,30 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R",
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Khảo sát chiều cao (cm) của 40 cây bạch đàn trong một vườn ươm, ta có bảng sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Chiều cao\",\"row2Label\":\"Số cây\",\"groups\":[\"[140; 145)\",\"[145; 150)\",\"[150; 155)\",\"[155; 160)\"],\"freqs\":[5,15,12,8]}]",
+        "q": "Cho mẫu số liệu ghép nhóm về chiều cao của 20 cây giống (đơn vị: cm): $[10; 20)$ có 5 cây, $[20; 30)$ có 10 cây, $[30; 40)$ có 5 cây. [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Chiều cao\",\"row2Label\":\"Số cây\",\"groups\":[\"10-20\",\"20-30\",\"30-40\"],\"freqs\":[5,10,5]}]",
         "answer": "",
         "statements": [
           {
-            "text": "Cỡ mẫu của cuộc khảo sát là $n = 40$.",
+            "text": "Nhóm $[20; 30)$ là nhóm chứa trung vị của mẫu số liệu.",
             "correct": true
           },
           {
-            "text": "Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 15$ cm.",
-            "correct": true
-          },
-          {
-            "text": "Tứ phân vị thứ nhất $Q_1$ thuộc nhóm $[140; 145)$.",
+            "text": "Tần số của nhóm $[30; 40)$ là 10.",
             "correct": false
           },
           {
-            "text": "Khoảng tứ phân vị của mẫu số liệu xấp xỉ bằng $6,8$ cm.",
+            "text": "Số trung bình cộng của mẫu số liệu là 25.",
+            "correct": true
+          },
+          {
+            "text": "Khoảng tứ phân vị của mẫu số liệu là 10.",
             "correct": false
           }
         ],
-        "solution": "a) $n = 5+15+12+8 = 40$. Đúng.\nb) $R = 160 - 140 = 20$ cm. Sai (Lời giải: $R=20$). Đính chính: $R=20$. \nc) $n/4 = 10$. Nhóm chứa $Q_1$ là $[145; 150)$. Sai.\nd) $Q_1 = 145 + \\frac{10-5}{15} \\cdot 5 = 146,67$. $3n/4 = 30$. Nhóm chứa $Q_3$ là $[150; 155)$. $Q_3 = 150 + \\frac{30-20}{12} \\cdot 5 = 154,17$. $\\Delta_Q = 7,5$. Sai."
+        "solution": "a) Tổng số mẫu $n=20$. Trung vị nằm ở nhóm thứ 10, thuộc nhóm $[20; 30)$. Đúng.\nb) Tần số nhóm $[30; 40)$ là 5. Sai.\nc) Số trung bình: $\\frac{5 \\cdot 15 + 10 \\cdot 25 + 5 \\cdot 35}{20} = 25$. Đúng.\nd) $Q_1$ thuộc $[15; 25)$, $Q_3$ thuộc $[25; 35)$. Tính toán cho thấy khoảng tứ phân vị không bằng 10. Sai."
       },
       {
         "id": "AI_DE_12_06421_D11_0_Q14",
@@ -12655,30 +12675,30 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "subtopic_tag": "B5_TOI_UU_THUC_TE_HINH_HOC_KINH_TE",
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{2x + 1}{x - 1}$ có đồ thị $(C)$.",
+        "q": "Cho hàm số $f(x) = x^3 - 3x + 2$. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":2}]",
         "answer": "",
         "statements": [
           {
-            "text": "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{1\\}$.",
+            "text": "Hàm số xác định trên $\\mathbb{R}$.",
             "correct": true
           },
           {
-            "text": "Đạo hàm của hàm số là $y' = \\frac{3}{(x-1)^2}$.",
-            "correct": false
-          },
-          {
-            "text": "Hàm số nghịch biến trên từng khoảng xác định.",
+            "text": "Đạo hàm $f'(x) = 3x^2 - 3$.",
             "correct": true
           },
           {
-            "text": "Hàm số đã cho có một điểm cực trị.",
+            "text": "Hàm số đạt cực đại tại $x = 1$.",
             "correct": false
+          },
+          {
+            "text": "Giá trị cực tiểu của hàm số là 0.",
+            "correct": true
           }
         ],
-        "solution": "a) Mẫu số $x-1 \\ne 0 \\Leftrightarrow x \\ne 1$. Đúng.\nb) $y' = \\frac{2(x-1) - 1(2x+1)}{(x-1)^2} = \\frac{-3}{(x-1)^2}$. Sai.\nc) Vì $y' < 0$ với mọi $x \\ne 1$ nên hàm số nghịch biến trên $(-\\infty; 1)$ và $(1; +\\infty)$. Đúng.\nd) Hàm phân thức bậc nhất trên bậc nhất không có cực trị. Sai."
+        "solution": "a) Hàm đa thức xác định trên $\\mathbb{R}$. Đúng.\nb) $f'(x) = 3x^2 - 3$. Đúng.\nc) $f'(x) = 0 \\Leftrightarrow x = \\pm 1$. $f''(x) = 6x$. $f''(-1) = -6 < 0$ (cực đại tại $x=-1$). Sai.\nd) $f(1) = 1 - 3 + 2 = 0$. Đúng."
       },
       {
         "id": "AI_DE_12_06421_D11_0_Q15",
@@ -12721,30 +12741,30 @@
         "type": "tf",
         "level": "",
         "points": 1,
-        "subtopic_tag": "B1_DOC_DO_THI_CUC_TRI",
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{x^2 + x + 1}{x + 1}$ có đồ thị $(C)$.",
+        "q": "Cho hàm số $y = \\frac{2x - 1}{x + 1}$. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":2,\"k\":-3}]",
         "answer": "",
         "statements": [
           {
-            "text": "Đường thẳng $x = -1$ là tiệm cận đứng của đồ thị $(C)$.",
+            "text": "Tiệm cận đứng của đồ thị là đường thẳng $x = -1$.",
             "correct": true
           },
           {
-            "text": "Đồ thị $(C)$ không có tiệm cận ngang.",
+            "text": "Tiệm cận ngang của đồ thị là đường thẳng $y = 1$.",
+            "correct": false
+          },
+          {
+            "text": "Hàm số đồng biến trên từng khoảng xác định.",
             "correct": true
           },
           {
-            "text": "Đường thẳng $y = x$ là tiệm cận xiên của đồ thị $(C)$.",
-            "correct": true
-          },
-          {
-            "text": "Giao điểm của hai đường tiệm cận là điểm $I(-1; 0)$.",
+            "text": "Đồ thị hàm số cắt trục tung tại điểm có tung độ là 1.",
             "correct": false
           }
         ],
-        "solution": "a) $\\lim_{x \\to -1} y = \\infty$ nên $x=-1$ là TCĐ. Đúng.\nb) Bậc tử lớn hơn bậc mẫu nên không có TCN. Đúng.\nc) $y = \\frac{x(x+1)+1}{x+1} = x + \\frac{1}{x+1}$. Khi $x \\to \\infty$, $\\frac{1}{x+1} \\to 0$ nên $y=x$ là TCX. Đúng.\nd) Giao của $x=-1$ và $y=x$ là $I(-1; -1)$. Sai."
+        "solution": "a) TCĐ $x = -1$. Đúng.\nb) TCN $y = 2$. Sai.\nc) $y' = \\frac{3}{(x+1)^2} > 0$. Đúng.\nd) $x = 0 \\Rightarrow y = -1$. Sai."
       },
       {
         "id": "AI_DE_12_06421_D11_0_Q17",
@@ -12920,7 +12940,7 @@
       "maxTabSwitches": 2,
       "active": true,
       "updatedTs": 1797549762880,
-      "_syncedCloud": false,
+      "_syncedCloud": true,
       "createdBy": "Admin THPT An Phú",
       "createdAt": "06:22:42 18/12/2026"
     },
