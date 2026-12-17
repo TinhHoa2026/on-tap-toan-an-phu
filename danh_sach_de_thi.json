@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T10:37:39.009Z",
+  "updatedAt": "2026-12-17T10:37:48.814Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -10334,17 +10334,17 @@
   "examRooms": [
     {
       "code": "AP67MS",
-      "examId": "AI_DE_10_65146_D01_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 10 – Đề AI (17 câu) – Đề 01",
+      "examId": "AI_DE_10_65146_D02_1",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 10 – Đề AI (17 câu) – Đề 02",
       "grade": "10",
       "password": "2026",
       "strictMode": true,
       "maxTabSwitches": 2,
       "active": true,
-      "updatedTs": 1797503852343,
-      "_syncedCloud": true,
+      "updatedTs": 1797503868808,
+      "_syncedCloud": false,
       "createdBy": "Admin THPT An Phú",
-      "createdAt": "17:37:32 17/12/2026"
+      "createdAt": "17:37:48 17/12/2026"
     },
     {
       "code": "APSGFM",
