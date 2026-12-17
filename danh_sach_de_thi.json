@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:08:20.985Z",
+  "updatedAt": "2026-12-17T11:08:50.339Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -10742,6 +10742,20 @@
     "AI_DE_12_51125_D08_0"
   ],
   "examRooms": [
+    {
+      "code": "AP8DSL",
+      "examId": "AI_DE_12_77339_D09_0",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 09 – Toán 12 – Đề AI (17 câu)",
+      "grade": "12",
+      "password": "2026",
+      "strictMode": true,
+      "maxTabSwitches": 2,
+      "active": true,
+      "updatedTs": 1797505730338,
+      "_syncedCloud": false,
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "18:08:50 17/12/2026"
+    },
     {
       "code": "AP67MS",
       "examId": "AI_DE_10_65146_D01_0",
