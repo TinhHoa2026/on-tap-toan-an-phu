@@ -17,7 +17,7 @@
 <textarea id="ai-exam-preview-text" rows="8"></textarea>
 </div></div></div></div></div><div id="view-ai-task-hub" class="hidden"><div class="nav-crumb-bar"><div class="nav-crumb-left"><button type="button" class="btn btn-ghost btn-sm" onclick="goBackPreviousFolder()">⬅ Quay lại</button><div class="breadcrumb"><span class="link" onclick="showRootFolders()">🏠 Trang chủ</span><span>/</span><span style="color:#0f172a">⚡ Trung tâm Giao việc cho AI</span></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-outline btn-sm" onclick="athToggleAllTasks(true)">☑️ Chọn tất cả</button><button type="button" class="btn btn-ghost btn-sm" onclick="athToggleAllTasks(false)">⬜ Bỏ chọn</button></div></div><div class="card"><div class="panel-head-row"><div><h3 class="panel-head-title" style="color:#5b21b6">⚡ GIAO VIỆC TỰ ĐỘNG CHO AI (ĐA NHIỆM • 2 CHẾ ĐỘ AN TOÀN)</h3><div class="panel-head-sub">Tích chọn 1 hoặc nhiều công việc giáo viên cùng lúc — AI thực thi tuần tự theo dây chuyền &amp; xuất báo cáo chuẩn xác</div></div><div class="ai-pill-strip" style="margin:0"><span class="ai-pill-tag">🔗 Nối dây chuyền tự động</span><span class="ai-pill-tag green">🛡️ Khóa an toàn 2 chế độ</span></div></div><div class="ath-mode-switch" role="radiogroup" aria-label="Chế độ thực thi giao việc AI"><button type="button" class="ath-mode-card active-report" id="ath-mode-btn-report" onclick="athSetExecutionMode('report')"><span style="font-size:1.4rem;line-height:1">📋</span><div><div style="font-weight:800;color:#1e3a8a;font-size:0.95rem">CHẾ ĐỘ 1: CHỈ BÁO CÁO &amp; ĐỀ XUẤT (AN TOÀN)</div><div style="font-size:0.8rem;color:#475569;margin-top:2px">AI kiểm tra, lập phương án hoặc soạn bản nháp để thầy duyệt trước. <b>Không tự xóa, không tự ghi đè, không tự phát hành</b> (có nút Áp dụng 1 chạm sau khi xem).</div></div></button><button type="button" class="ath-mode-card" id="ath-mode-btn-apply" onclick="athSetExecutionMode('apply')"><span style="font-size:1.4rem;line-height:1">⚡</span><div><div style="font-weight:800;color:#065f46;font-size:0.95rem">CHẾ ĐỘ 2: CHỈNH SỬA &amp; THỰC THI LUÔN</div><div style="font-size:0.8rem;color:#475569;margin-top:2px">AI tự động soạn đề, lưu kho, đẩy lên web/học sinh, mở phòng thi, xóa câu trùng ngân hàng, vá lỗi MathType &amp; tối ưu bộ nhớ trọn gói.</div></div></button></div><div class="ath-preset-bar"><span style="font-size:0.81rem;font-weight:800;color:#1e3a8a">⚡ Mẫu giao việc nhanh:</span><button type="button" class="btn btn-outline btn-sm" onclick="athApplyPreset('exam_and_publish')">📝 Soạn đề &amp; Úp Web</button><button type="button" class="btn btn-success btn-sm" onclick="athApplyPreset('full_room_pipeline')">🚀 Trọn gói Thi ngay (Đề → Phòng → Zalo)</button><button type="button" class="btn btn-outline btn-sm" onclick="athApplyPreset('clean_warehouse')">🧹 Tổng vệ sinh Kho (Trùng NH + Đề + Bộ nhớ)</button><button type="button" class="btn btn-ghost btn-sm" onclick="athApplyPreset('full_audit_report')">📋 Kiểm toán 4 hạng mục (Chỉ báo cáo, 0 API)</button><button type="button" class="btn btn-sm" style="background:#b45309" onclick="athApplyPreset('self_heal_2files')">🛠️ Kiểm soát lỗi &amp; Sửa 2 file (20 vòng = 0 lỗi)</button></div><div class="ath-cred-strip"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span id="ath-cred-gemini-badge" class="ath-badge amber">🔑 Gemini Key: Đang kiểm tra...</span><span id="ath-cred-gh-badge" class="ath-badge amber">☁️ GitHub Token: Đang kiểm tra...</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-outline btn-sm" onclick="athPromptQuickGeminiKey()">🔑 Nhập / Đổi Gemini Key</button><button type="button" class="btn btn-outline btn-sm" onclick="openSyncCenterModal()">☁️ Cấu hình GitHub Token</button></div></div><div class="ath-task-grid"><div class="ath-task-card selected" id="ath-card-gen_exam"><div class="ath-task-head" onclick="athToggleTaskCard('gen_exam', event)"><input type="checkbox" id="ath-chk-gen_exam" checked onchange="athOnTaskCheckboxChange('gen_exam')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">1. 🤖 Tự soạn đề AI &amp; Úp lên Web / Học sinh</div><div style="font-size:0.78rem;color:#64748b">Thường xuyên • Giữa kì • Cuối kì • TN THPT — Theo file đính kèm, chọn ma trận hoặc AI tự sinh</div></div><span class="ath-badge blue">Cần Gemini Key</span></div><div class="ath-task-body"><div class="ath-mini-grid"><div><label for="ath-t1-grade">Khối lớp:</label><select id="ath-t1-grade" onchange="athOnTask1GradeOrTypeChange()"><option value="10">Toán 10</option><option value="11">Toán 11</option><option value="12" selected>Toán 12</option></select></div><div><label for="ath-t1-type">Loại đề:</label><select id="ath-t1-type" onchange="athOnTask1GradeOrTypeChange()"><option value="Đề kiểm tra thường xuyên">📌 Thường xuyên (15p)</option><option value="Đề kiểm tra giữa kì">📘 Giữa kì (90p)</option><option value="Đề kiểm tra cuối kì 1" selected>📕 Cuối kì 1 (90p)</option><option value="Đề kiểm tra cuối kì 2">📙 Cuối kì 2 (90p)</option><option value="Đề ôn thi tốt nghiệp THPT">🎓 Ôn thi TN THPT (90p)</option><option value="Đề ôn luyện theo bài">✍️ Ôn luyện theo bài (15p)</option></select></div><div><label for="ath-t1-count">Số lượng đề (1–10):</label><input type="number" id="ath-t1-count" value="1" min="1" max="10"></div><div><label for="ath-t1-duration">Thời gian (phút):</label><input type="number" id="ath-t1-duration" value="90" min="5" max="180"></div></div><div><label for="ath-t1-matrix-mode">Nguồn Ma trận đề:</label><select id="ath-t1-matrix-mode" onchange="athOnTask1MatrixModeChange(true)"><option value="auto_ai" selected>✨ Chế độ AI tự sinh thông minh (chuẩn GDPT 2018)</option><option value="pick_matrix">⚙️ Tự chọn Ma trận chi tiết (Bảng lớn theo Chương – Bài)</option><option value="file_spec">📎 Đính kèm file Ma trận / Bản đặc tả (.docx, .txt, .xlsx)</option></select></div><div id="ath-t1-auto-box"><label for="ath-t1-scope-chapter">Phạm vi chương (AI tự chia câu theo đúng YCCĐ):</label><select id="ath-t1-scope-chapter"></select></div><div id="ath-t1-pick-box" class="hidden" style="background:#f8fafc;border:1.5px solid #93c5fd;border-radius:9px;padding:10px 11px"><div id="ath-t1-pick-summary" style="font-size:0.81rem;line-height:1.5;color:#1e3a8a;margin-bottom:8px"></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-sm" style="flex:1 1 155px;background:#1d4ed8" onclick="openAthMatrixModal()">📊 Mở bảng Ma trận lớn</button><button type="button" class="btn btn-outline btn-sm" onclick="athApplyPresetToSharedMatrix(false)" title="Tự điền ma trận mẫu theo Khối & Loại đề vào bảng lớn">⚡ Gợi ý nhanh theo Loại đề</button></div></div><div id="ath-t1-file-box" class="hidden" style="background:#f8fafc;border:1px dashed #93c5fd;border-radius:8px;padding:8px"><label for="ath-t1-spec-file">Chọn file Ma trận / Bản đặc tả (.docx, .txt, .xlsx):</label><div style="display:flex;gap:6px;align-items:center"><input type="file" id="ath-t1-spec-file" accept=".docx,.txt,.xlsx,.csv" onchange="athHandleSpecFileUpload(event)" style="font-size:0.8rem;padding:4px"><button type="button" class="btn btn-ghost btn-sm" onclick="athClearSpecFile()">✖</button></div><div id="ath-t1-file-status" style="font-size:0.78rem;font-weight:600;color:#059669;margin-top:4px">Chưa chọn file đính kèm.</div></div><div class="ath-mini-grid"><div><label for="ath-t1-dedup">Chế độ chống trùng:</label><select id="ath-t1-dedup"><option value="strict">🛡️ Chống trùng ≥ 70% với kho</option><option value="none">⚡ Tự sinh mới nhanh</option></select></div><div><label for="ath-t1-strict">Chế độ thi của đề:</label><select id="ath-t1-strict"><option value="false">Thi thử tự do</option><option value="true">Thi nghiêm túc</option></select></div></div><div style="display:flex;flex-direction:column;gap:4px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:7px 9px"><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#065f46"><input type="checkbox" id="ath-t1-auto-publish" checked style="width:auto"><span>☁️ Tự úp đề lên Web &amp; máy Học sinh (GitHub / Sheets)</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:600;color:#1e3a8a"><input type="checkbox" id="ath-t1-auto-bank" checked style="width:auto"><span>🗂️ Tự động nạp câu hỏi mới vào Ngân hàng đề</span></label></div></div></div><div class="ath-task-card" id="ath-card-open_room"><div class="ath-task-head" onclick="athToggleTaskCard('open_room', event)"><input type="checkbox" id="ath-chk-open_room" onchange="athOnTaskCheckboxChange('open_room')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">2. 🚪 Mở Phòng thi &amp; Úp đề vào Phòng thi</div><div style="font-size:0.78rem;color:#64748b">Tự tạo mã phòng, đặt mật khẩu, khóa kho ẩn HS &amp; xuất sẵn Link gửi Zalo</div></div><span class="ath-badge green">0 tốn API</span></div><div class="ath-task-body"><div><label for="ath-t2-source">Đề thi đưa vào phòng:</label><select id="ath-t2-source" onchange="athOnTask2SourceChange()"><option value="from_task1">✨ Tự động lấy đề vừa soạn ở Tác vụ 1</option><option value="existing_exam">📑 Chọn đề có sẵn trên Web</option></select></div><div id="ath-t2-existing-wrap" class="hidden"><label for="ath-t2-exam-select">Chọn đề có sẵn:</label><select id="ath-t2-exam-select"></select></div><div class="ath-mini-grid"><div><label for="ath-t2-code">Mã phòng (trống = tự sinh):</label><input type="text" id="ath-t2-code" placeholder="VD: AP12CK1" style="text-transform:uppercase;font-weight:700"></div><div><label for="ath-t2-pw">Mật khẩu phòng (tùy chọn):</label><input type="text" id="ath-t2-pw" placeholder="VD: 2026"></div><div><label for="ath-t2-tabs">Giới hạn chuyển tab:</label><input type="number" id="ath-t2-tabs" value="2" min="1" max="10"></div><div><label for="ath-t2-strict">Giám sát phòng thi:</label><select id="ath-t2-strict"><option value="true" selected>🔒 Thi nghiêm túc</option><option value="false">✍️ Thi thử tự do</option></select></div></div><div style="display:flex;flex-direction:column;gap:4px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:7px 9px"><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#1e3a8a"><input type="checkbox" id="ath-t2-lock-vault" checked style="width:auto"><span>🔒 Khóa đề vào Kho phòng thi (Ẩn khỏi danh sách chung HS)</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:600;color:#065f46"><input type="checkbox" id="ath-t2-sync-cloud" checked style="width:auto"><span>🚀 Đồng bộ phòng thi ngay lên máy Học sinh (GitHub)</span></label></div></div></div><div class="ath-task-card" id="ath-card-dedup_bank"><div class="ath-task-head" onclick="athToggleTaskCard('dedup_bank', event)"><input type="checkbox" id="ath-chk-dedup_bank" onchange="athOnTaskCheckboxChange('dedup_bank')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">3. 🔍 Rà soát Ngân hàng câu hỏi bị trùng</div><div style="font-size:0.78rem;color:#64748b">Quét toàn kho theo ngưỡng % giống nhau, giữ bản đầy đủ nhất &amp; dọn bản trùng</div></div><span class="ath-badge green">0 tốn API</span></div><div class="ath-task-body"><div class="ath-mini-grid"><div><label for="ath-t3-scope">Phạm vi quét:</label><select id="ath-t3-scope"><option value="ALL" selected>Toàn bộ 3 khối (10–11–12)</option><option value="10">Chỉ Toán 10</option><option value="11">Chỉ Toán 11</option><option value="12">Chỉ Toán 12</option></select></div><div><label for="ath-t3-pct">Ngưỡng % giống nhau:</label><select id="ath-t3-pct"><option value="60">60% (Quét rộng)</option><option value="75" selected>75% (Khuyên dùng)</option><option value="85">85% (Gần như y hệt)</option><option value="95">95% (Trùng tuyệt đối)</option></select></div></div><div style="font-size:0.78rem;color:#475569;background:#f8fafc;border-radius:7px;padding:6px 8px">
 💡 Ở chế độ <b>Chỉnh sửa luôn</b>, hệ thống tự giữ lại câu có lời giải/hình vẽ đầy đủ nhất và lưu dự phòng để thầy có thể bấm <b>↩ Hoàn tác</b> nếu cần.
-</div></div></div><div class="ath-task-card" id="ath-card-audit_exams"><div class="ath-task-head" onclick="athToggleTaskCard('audit_exams', event)"><input type="checkbox" id="ath-chk-audit_exams" onchange="athOnTaskCheckboxChange('audit_exams')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">4. 🔎 Rà soát &amp; Chuẩn hóa Đề kiểm tra trên Web</div><div style="font-size:0.78rem;color:#64748b">Kiểm tra lệch đáp án, lỗi MathType, thiếu hình, trộn đều A/B/C/D &amp; AI tự sửa câu lỗi</div></div><span class="ath-badge green">Tier-1: 0 API</span></div><div class="ath-task-body"><div class="ath-mini-grid"><div><label for="ath-t4-grade">Khối cần quét:</label><select id="ath-t4-grade" onchange="athRefreshTask4ExamSelect()"><option value="ALL">Tất cả khối (10–11–12)</option><option value="10">Toán 10</option><option value="11">Toán 11</option><option value="12" selected>Toán 12</option></select></div><div><label for="ath-t4-target">Đề mục tiêu:</label><select id="ath-t4-target"><option value="ALL">Tất cả đề trong khối</option></select></div></div><div style="display:flex;flex-direction:column;gap:4px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:7px 9px"><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:600;color:#4c1d95"><input type="checkbox" id="ath-t4-fix-mt-bal" checked style="width:auto"><span>📐 Vá lỗi MathType + bổ sung hình lời giải + cân bằng A/B/C/D</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:600;color:#6d28d9"><input type="checkbox" id="ath-t4-ai-repair" style="width:auto"><span>🧠 Gọi AI viết lại câu sai nặng (cần Gemini Key, áp dụng khi Chỉnh sửa luôn)</span></label></div></div></div><div class="ath-task-card" id="ath-card-audit_lectures"><div class="ath-task-head" onclick="athToggleTaskCard('audit_lectures', event)"><input type="checkbox" id="ath-chk-audit_lectures" onchange="athOnTaskCheckboxChange('audit_lectures')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">5. 📖 Rà soát &amp; Bổ sung Bài giảng thiếu nội dung</div><div style="font-size:0.78rem;color:#64748b">Đối chiếu 4 lớp kiểm định bài giảng, phát hiện thiếu lý thuyết/công thức/SVG</div></div><span class="ath-badge blue">Sửa: cần Key</span></div><div class="ath-task-body"><div class="ath-mini-grid"><div><label for="ath-t5-grade">Khối bài giảng:</label><select id="ath-t5-grade"><option value="10">Toán 10</option><option value="11">Toán 11</option><option value="12" selected>Toán 12</option></select></div><div><label for="ath-t5-max-ch">Số chương bổ sung tối đa/đợt:</label><input type="number" id="ath-t5-max-ch" value="2" min="1" max="10"></div></div><div style="font-size:0.78rem;color:#475569">Ở chế độ <b>Báo cáo</b>: quét 0 tốn API. Ở chế độ <b>Chỉnh sửa luôn</b>: gọi Hội đồng AI tự bổ sung các chương còn thiếu.</div></div></div><div class="ath-task-card" id="ath-card-optimize_storage"><div class="ath-task-head" onclick="athToggleTaskCard('optimize_storage', event)"><input type="checkbox" id="ath-chk-optimize_storage" onchange="athOnTaskCheckboxChange('optimize_storage')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">6. 💾 Tối ưu Bộ nhớ &amp; Đồng bộ Đám mây</div><div style="font-size:0.78rem;color:#64748b">Kiểm kê localStorage/IndexedDB, nén ảnh thừa &amp; đẩy đồng bộ các đề/phòng chờ</div></div><span class="ath-badge green">0 tốn API</span></div><div class="ath-task-body"><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:600;color:#065f46"><input type="checkbox" id="ath-t6-push-gh" checked style="width:auto"><span>☁️ Tự động đẩy bản cập nhật đề &amp; phòng thi lên GitHub (nếu đã lưu Token)</span></label><div style="font-size:0.78rem;color:#475569">An toàn tuyệt đối: không xóa đề chưa phát hành, chỉ nén ảnh tái tạo được và chuyển dữ liệu nặng sang IndexedDB.</div></div></div><div class="ath-task-card" id="ath-card-self_heal_files" style="grid-column:1 / -1;border-color:#f59e0b"><div class="ath-task-head" onclick="athToggleTaskCard('self_heal_files', event)"><input type="checkbox" id="ath-chk-self_heal_files" onchange="athOnTaskCheckboxChange('self_heal_files')"><div style="flex:1"><div style="font-weight:800;color:#92400e;font-size:0.95rem">7. 🛠️ AI Tự kiểm soát lỗi &amp; Sửa mã nguồn (<code>index.html</code> / <code>ve-hinh-chuan.js</code>)</div><div style="font-size:0.79rem;color:#64748b">Thu thập mọi lỗi MathType, Hình vẽ chuẩn SVG &amp; Runtime gặp phải trong phiên giao việc → tự sinh mã vá an toàn → <b>chạy vòng lặp kiểm định khắc khe 20/20 vòng = 0 lỗi mới cho ngừng (cấm dừng khi file lỗi)</b></div></div><span class="ath-badge amber" id="ath-t7-telemetry-badge">🛡️ 20 vòng kiểm định</span></div><div class="ath-task-body"><div class="ath-mini-grid"><div><label for="ath-t7-target">Chọn file mục tiêu AI sửa / kiểm định:</label><select id="ath-t7-target" onchange="athUpdateSelectionSummary()"><option value="both" selected>🔧 Cả 2 file (index.html + ve-hinh-chuan.js)</option><option value="index">📄 Chỉ file index.html (MathType, phòng thi, logic web)</option><option value="vehinh">🎨 Chỉ file ve-hinh-chuan.js (Đồ họa chuẩn SVG 2D/3D/Thực tế)</option></select></div><div><label for="ath-t7-mode-hint">Chế độ áp dụng (đồng bộ công tắc 2 chế độ phía trên):</label><input type="text" id="ath-t7-mode-hint" value="📋 Chế độ 1: Chỉ Báo cáo & Đề xuất (không ghi đè)" readonly style="background:#eff6ff;color:#1e3a8a;font-weight:700;cursor:default"></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 10px"><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#92400e"><input type="checkbox" id="ath-t7-check-mt" checked style="width:auto"><span>📐 Kiểm soát &amp; tự vá toàn bộ lỗi MathType</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#065f46"><input type="checkbox" id="ath-t7-check-svg" checked style="width:auto"><span>🎨 Kiểm soát &amp; tự vá toàn bộ lỗi Hình vẽ chuẩn SVG</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#1e3a8a"><input type="checkbox" id="ath-t7-push-gh" checked style="width:auto"><span>☁️ Đẩy file đạt 20/20 vòng = 0 lỗi lên GitHub (nếu có Token)</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#6d28d9"><input type="checkbox" id="ath-t7-optimize" checked style="width:auto"><span>⚡ Chạy 6 vòng tối ưu nén siêu nhẹ (kiểm định 20/20 = 0 lỗi sau mỗi vòng)</span></label></div><div><label for="ath-t7-custom-req">Mô tả lỗi cần vá hoặc đoạn mã bổ sung riêng (không bắt buộc — AI tự quét lỗi phiên nếu để trống):</label><input type="text" id="ath-t7-custom-req" placeholder="VD: Bổ sung xử lý ký hiệu LaTeX mới vào MathType hoặc bổ sung hình SVG mới vào ve-hinh-chuan.js..."></div><div style="font-size:0.78rem;color:#78350f;background:#fef3c7;border-radius:7px;padding:6px 9px;line-height:1.45">
+</div></div></div><div class="ath-task-card" id="ath-card-audit_exams"><div class="ath-task-head" onclick="athToggleTaskCard('audit_exams', event)"><input type="checkbox" id="ath-chk-audit_exams" onchange="athOnTaskCheckboxChange('audit_exams')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">4. 🔎 Rà soát &amp; Chuẩn hóa Đề kiểm tra trên Web</div><div style="font-size:0.78rem;color:#64748b">Kiểm tra lệch đáp án, lỗi MathType, thiếu hình, trộn đều A/B/C/D &amp; AI tự sửa câu lỗi</div></div><span class="ath-badge green">Tier-1: 0 API</span></div><div class="ath-task-body"><div class="ath-mini-grid"><div><label for="ath-t4-grade">Khối cần quét:</label><select id="ath-t4-grade" onchange="athRefreshTask4ExamSelect()"><option value="ALL">Tất cả khối (10–11–12)</option><option value="10">Toán 10</option><option value="11">Toán 11</option><option value="12" selected>Toán 12</option></select></div><div><label for="ath-t4-target">Đề mục tiêu:</label><select id="ath-t4-target"><option value="ALL">Tất cả đề trong khối</option></select></div></div><div style="display:flex;flex-direction:column;gap:4px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:7px 9px"><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:600;color:#4c1d95"><input type="checkbox" id="ath-t4-fix-mt-bal" checked style="width:auto"><span>📐 Vá lỗi MathType + bổ sung hình lời giải + cân bằng A/B/C/D</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:600;color:#6d28d9"><input type="checkbox" id="ath-t4-ai-repair" checked onchange="window._athUserToggledT4AiRepair=true" style="width:auto"><span>🧠 Gọi AI viết lại toàn bộ câu sai &amp; tự bổ sung câu còn thiếu theo chuẩn Ma trận (Chế độ 2)</span></label></div></div></div><div class="ath-task-card" id="ath-card-audit_lectures"><div class="ath-task-head" onclick="athToggleTaskCard('audit_lectures', event)"><input type="checkbox" id="ath-chk-audit_lectures" onchange="athOnTaskCheckboxChange('audit_lectures')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">5. 📖 Rà soát &amp; Bổ sung Bài giảng thiếu nội dung</div><div style="font-size:0.78rem;color:#64748b">Đối chiếu 4 lớp kiểm định bài giảng, phát hiện thiếu lý thuyết/công thức/SVG</div></div><span class="ath-badge blue">Sửa: cần Key</span></div><div class="ath-task-body"><div class="ath-mini-grid"><div><label for="ath-t5-grade">Khối bài giảng:</label><select id="ath-t5-grade"><option value="10">Toán 10</option><option value="11">Toán 11</option><option value="12" selected>Toán 12</option></select></div><div><label for="ath-t5-max-ch">Số chương bổ sung tối đa/đợt:</label><input type="number" id="ath-t5-max-ch" value="2" min="1" max="10"></div></div><div style="font-size:0.78rem;color:#475569">Ở chế độ <b>Báo cáo</b>: quét 0 tốn API. Ở chế độ <b>Chỉnh sửa luôn</b>: gọi Hội đồng AI tự bổ sung các chương còn thiếu.</div></div></div><div class="ath-task-card" id="ath-card-optimize_storage"><div class="ath-task-head" onclick="athToggleTaskCard('optimize_storage', event)"><input type="checkbox" id="ath-chk-optimize_storage" onchange="athOnTaskCheckboxChange('optimize_storage')"><div style="flex:1"><div style="font-weight:800;color:#1e3a8a;font-size:0.93rem">6. 💾 Tối ưu Bộ nhớ &amp; Đồng bộ Đám mây</div><div style="font-size:0.78rem;color:#64748b">Kiểm kê localStorage/IndexedDB, nén ảnh thừa &amp; đẩy đồng bộ các đề/phòng chờ</div></div><span class="ath-badge green">0 tốn API</span></div><div class="ath-task-body"><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:600;color:#065f46"><input type="checkbox" id="ath-t6-push-gh" checked style="width:auto"><span>☁️ Tự động đẩy bản cập nhật đề &amp; phòng thi lên GitHub (nếu đã lưu Token)</span></label><div style="font-size:0.78rem;color:#475569">An toàn tuyệt đối: không xóa đề chưa phát hành, chỉ nén ảnh tái tạo được và chuyển dữ liệu nặng sang IndexedDB.</div></div></div><div class="ath-task-card" id="ath-card-self_heal_files" style="grid-column:1 / -1;border-color:#f59e0b"><div class="ath-task-head" onclick="athToggleTaskCard('self_heal_files', event)"><input type="checkbox" id="ath-chk-self_heal_files" onchange="athOnTaskCheckboxChange('self_heal_files')"><div style="flex:1"><div style="font-weight:800;color:#92400e;font-size:0.95rem">7. 🛠️ AI Tự kiểm soát lỗi &amp; Sửa mã nguồn (<code>index.html</code> / <code>ve-hinh-chuan.js</code>)</div><div style="font-size:0.79rem;color:#64748b">Thu thập mọi lỗi MathType, Hình vẽ chuẩn SVG &amp; Runtime gặp phải trong phiên giao việc → tự sinh mã vá an toàn → <b>chạy vòng lặp kiểm định khắc khe 20/20 vòng = 0 lỗi mới cho ngừng (cấm dừng khi file lỗi)</b></div></div><span class="ath-badge amber" id="ath-t7-telemetry-badge">🛡️ 20 vòng kiểm định</span></div><div class="ath-task-body"><div class="ath-mini-grid"><div><label for="ath-t7-target">Chọn file mục tiêu AI sửa / kiểm định:</label><select id="ath-t7-target" onchange="athUpdateSelectionSummary()"><option value="both" selected>🔧 Cả 2 file (index.html + ve-hinh-chuan.js)</option><option value="index">📄 Chỉ file index.html (MathType, phòng thi, logic web)</option><option value="vehinh">🎨 Chỉ file ve-hinh-chuan.js (Đồ họa chuẩn SVG 2D/3D/Thực tế)</option></select></div><div><label for="ath-t7-mode-hint">Chế độ áp dụng (đồng bộ công tắc 2 chế độ phía trên):</label><input type="text" id="ath-t7-mode-hint" value="📋 Chế độ 1: Chỉ Báo cáo & Đề xuất (không ghi đè)" readonly style="background:#eff6ff;color:#1e3a8a;font-weight:700;cursor:default"></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 10px"><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#92400e"><input type="checkbox" id="ath-t7-check-mt" checked style="width:auto"><span>📐 Kiểm soát &amp; tự vá toàn bộ lỗi MathType</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#065f46"><input type="checkbox" id="ath-t7-check-svg" checked style="width:auto"><span>🎨 Kiểm soát &amp; tự vá toàn bộ lỗi Hình vẽ chuẩn SVG</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#1e3a8a"><input type="checkbox" id="ath-t7-push-gh" checked style="width:auto"><span>☁️ Đẩy file đạt 20/20 vòng = 0 lỗi lên GitHub (nếu có Token)</span></label><label style="display:flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:700;color:#6d28d9"><input type="checkbox" id="ath-t7-optimize" checked style="width:auto"><span>⚡ Chạy 6 vòng tối ưu nén siêu nhẹ (kiểm định 20/20 = 0 lỗi sau mỗi vòng)</span></label></div><div><label for="ath-t7-custom-req">Mô tả lỗi cần vá hoặc đoạn mã bổ sung riêng (không bắt buộc — AI tự quét lỗi phiên nếu để trống):</label><input type="text" id="ath-t7-custom-req" placeholder="VD: Bổ sung xử lý ký hiệu LaTeX mới vào MathType hoặc bổ sung hình SVG mới vào ve-hinh-chuan.js..."></div><div style="font-size:0.78rem;color:#78350f;background:#fef3c7;border-radius:7px;padding:6px 9px;line-height:1.45">
 🔒 <b>Nguyên tắc thép không hỏng bản cập nhật sau:</b> Mọi mã vá chỉ chèn vào Khe Vá Khóa Mốc An Toàn (<code>OTAP_AI_PATCH_SLOT</code>) trên bản sao cách ly, kiểm thử biên dịch cú pháp thật + chạy thử Sandbox đủ <b>20/20 vòng = 0 lỗi</b>, tự động bổ sung vòng lặp nếu còn lỗi và <b>tuyệt đối cấm xuất/đẩy file lỗi</b>.
 </div></div></div></div><div class="sticky-builder-bar" style="border-color:#a78bfa;background:rgba(255,255,255,0.98)"><div id="ath-selection-summary" style="font-size:0.84rem;font-weight:800;color:#4c1d95">📋 Đã chọn 1 tác vụ • Chế độ: Chỉ Báo cáo</div><div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-sm" id="btn-ath-run" style="background:linear-gradient(135deg,#7c3aed,#2563eb)" onclick="runAiTaskHubExecution()">🚀 GIAO VIỆC CHO AI THỰC THI</button><button type="button" class="btn btn-danger btn-sm hidden" id="btn-ath-abort" onclick="abortAiTaskHubExecution()">⏹ Dừng khẩn cấp</button><button type="button" class="btn btn-ghost btn-sm" onclick="clearAiTaskHubReport()">🧹 Xóa báo cáo</button></div></div><div id="ath-progress-panel" class="ai-progress-panel hidden"><div class="ai-progress-header"><span class="ai-progress-stage" id="ath-progress-stage">⏳ Đang khởi tạo dây chuyền giao việc AI...</span><div style="display:flex;align-items:center;gap:8px"><span id="ath-progress-elapsed" style="font-size:0.83rem;color:var(--muted);font-weight:600">0s</span><span class="ai-progress-pct" id="ath-progress-pct">0%</span></div></div><div class="ai-progress-track"><div class="ai-progress-fill" id="ath-progress-fill"></div></div><div id="ath-progress-subnote" style="font-size:0.81rem;color:#475569;margin-top:5px"></div></div><div id="ath-report-area" class="hidden" style="margin-top:16px"></div></div></div><div id="view-stats-dashboard" class="hidden"><div class="nav-crumb-bar"><div class="nav-crumb-left"><button type="button" class="btn btn-ghost btn-sm" onclick="goBackPreviousFolder()">⬅ Quay lại</button><div class="breadcrumb"><span class="link" onclick="showRootFolders()">🏠 Trang chủ</span><span>/</span><span style="color:#0f172a">📊 Thống kê</span></div></div></div><div class="card" style="padding:16px 20px;margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div style="flex:1;min-width:260px"><label style="margin-bottom:4px;font-size:0.88rem;color:var(--muted)">Chọn Đề kiểm tra / Bài luyện tập:</label><select id="stat-exam-filter" onchange="refreshStatsDashboard()"></select></div><div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><button type="button" class="btn btn-outline btn-sm" onclick="syncFromGoogleSheets()" id="btn-sync-sheets">🔄 Tải từ Google Sheets</button><button type="button" class="btn btn-success btn-sm" onclick="exportCurrentViewToExcel()">📥 Xuất Excel</button><button type="button" class="btn btn-danger btn-sm" onclick="clearOldExamDataModal()">🗑️ Dọn dữ liệu cũ</button></div></div><div id="sheets-sync-msg" style="font-size:0.84rem;color:var(--muted);margin-top:8px"></div></div><h3 style="margin:0 0 10px;color:#0f172a">Tổng quan</h3><div class="kpi-grid"><div class="kpi-card"><div class="kpi-icon" style="background:#dbeafe;color:#1d4ed8">📄</div><div><div class="kpi-val" id="kpi-sessions">0</div><div class="kpi-lbl">lần sử dụng</div></div></div><div class="kpi-card"><div class="kpi-icon" style="background:#ccfbf1;color:#0f766e">👤</div><div><div class="kpi-val" id="kpi-students">0</div><div class="kpi-lbl">người trả lời</div></div></div><div class="kpi-card"><div class="kpi-icon" style="background:#e0e7ff;color:#4338ca">📋</div><div><div class="kpi-val" id="kpi-submissions">0</div><div class="kpi-lbl">lượt trả lời</div></div></div><div class="kpi-card"><div class="kpi-icon" style="background:#dcfce7;color:#15803d">✔</div><div><div class="kpi-val" id="kpi-accuracy">0%</div><div class="kpi-lbl">trả lời đúng</div></div></div><div class="kpi-card"><div class="kpi-icon" style="background:#fef3c7;color:#b45309">🏆</div><div><div class="kpi-val" id="kpi-avg-score">0.00</div><div class="kpi-lbl">điểm trung bình</div></div></div></div><div class="card" style="padding:18px 20px"><div class="stat-nav"><div class="stat-nav-item active" id="snav-students" onclick="switchStatTab('students')">Danh sách học sinh</div><div class="stat-nav-item" id="snav-doing" onclick="switchStatTab('doing')">Bài thi đang làm</div><div class="stat-nav-item" id="snav-violations" onclick="switchStatTab('violations')">Cảnh báo vi phạm</div><div class="stat-nav-item" id="snav-scores" onclick="switchStatTab('scores')">Bảng điểm</div><div class="stat-nav-item" id="snav-distribution" onclick="switchStatTab('distribution')">Phổ điểm</div><div class="stat-nav-item" id="snav-ranking" onclick="switchStatTab('ranking')">Xếp loại</div></div><div class="filter-bar" id="stat-filter-bar"><div class="filter-controls"><select id="stat-class-filter" onchange="renderStatTabContent()"></select><select id="stat-status-filter" onchange="renderStatTabContent()"><option value="ALL">-- Tất cả trạng thái --</option><option value="DONE">Đã làm</option><option value="DOING">Đang làm</option><option value="NONE">Chưa làm</option></select><input type="text" id="stat-search-name" placeholder="🔍 Tìm họ tên học sinh..." oninput="renderStatTabContent()"></div><div class="legend-dots"><span><i class="dot" style="background:var(--success)"></i>Đã làm</span><span><i class="dot" style="background:var(--warning)"></i>Đang làm</span><span><i class="dot" style="background:var(--danger)"></i>Chưa làm</span></div></div><div id="stat-tab-body" style="overflow-x:auto"></div></div></div></div></div><div id="edit-question-modal" class="modal-backdrop hidden" style="z-index:1200"><div class="modal-box" style="max-width:680px;max-height:92vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0;color:var(--primary)">✏️ CHỈNH SỬA &amp; AI BỔ SUNG CÂU HỎI</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeEditQuestionModal()">✖ Đóng</button></div><div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:10px 12px;margin-bottom:12px"><label for="eq-ai-note" style="font-size:0.83rem;color:#065f46;margin-bottom:5px">✨ AI tự sửa &amp; bổ sung toàn câu hỏi (Đề bài + Hình vẽ bản thô + Đáp án + Lời giải + Hình giải/BBT):</label><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input type="text" id="eq-ai-note" placeholder="VD: Bổ sung hình vẽ bản thô [DIAGRAM] đúng giả thuyết, chuẩn hóa đáp án & lời giải..." style="flex:1 1 260px;font-size:0.85rem;padding:7px 10px"><button type="button" class="btn btn-success btn-sm" id="btn-eq-ai-fix" onclick="aiAutoFixQuestionInEditModal()">✨ AI tự sửa &amp; bổ sung</button></div><div id="eq-ai-status" style="font-size:0.81rem;font-weight:700;color:#047857;margin-top:5px"></div></div><input type="hidden" id="eq-id"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px"><div><label>Dạng câu hỏi:</label><select id="eq-type" onchange="toggleEditQuestionFieldsByType()"><option value="mcq">Trắc nghiệm (mcq)</option><option value="tf">Đúng / Sai (tf)</option><option value="short">Trả lời ngắn (short)</option><option value="essay">Tự luận (essay)</option></select></div><div><label>Mức độ:</label><select id="eq-level"><option value="NB">NB – Nhận biết</option><option value="TH">TH – Thông hiểu</option><option value="VD">VD – Vận dụng</option></select></div><div><label>Đáp án đúng (MCQ: 0..3 / Short):</label><input type="text" id="eq-answer" placeholder="0,1,2,3 hoặc đáp số"></div></div><div class="form-group" style="margin-bottom:12px"><label for="eq-lesson">Thuộc Chương – Bài học:</label><select id="eq-lesson"></select></div><div class="form-group"><label>Nội dung câu hỏi (hỗ trợ LaTeX / MathType):</label>
 <textarea id="eq-q" rows="3"></textarea>
@@ -34,7 +34,7 @@
 2) <b>Đối chiếu chéo Hình SVG ↔ Mục II Công thức</b> &amp; <b>Tên bài ↔ Lý thuyết/Công thức</b>.<br>
 3) <b>Chuẩn GDPT 2018 &amp; MathType</b>: Đủ lý thuyết/công thức/SVG, sạch lỗi LaTeX.<br>
 4) <b>Quy tắc động bên dưới</b> lưu thẳng vào <code>data/lectures/audit_rules.json</code> trên GitHub — thêm/sửa bất kỳ lúc nào mà <b>không cần cập nhật lại index.html</b>.
-</div><div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;margin-bottom:12px"><div style="font-weight:700;color:#0f172a;font-size:0.86rem;margin-bottom:8px">➕ Thêm quy tắc bắt buộc mới cho bất kỳ bài học nào:</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px"><div><label style="font-size:0.8rem;margin-bottom:3px">Khối:</label><select id="lrm-grade" onchange="populateLectureRulesLessonSelect()" style="font-size:0.84rem;padding:6px 8px"><option value="10">Toán 10</option><option value="11">Toán 11</option><option value="12" selected>Toán 12</option></select></div><div style="grid-column:span 2"><label style="font-size:0.8rem;margin-bottom:3px">Bài học áp dụng:</label><select id="lrm-lesson" style="font-size:0.84rem;padding:6px 8px"></select></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px"><div><label style="font-size:0.8rem;margin-bottom:3px">Phạm vi kiểm tra:</label><select id="lrm-scope" style="font-size:0.84rem;padding:6px 8px"><option value="formulas">Mục II – Công thức & PP giải</option><option value="content">Mục I & II (Lý thuyết + Công thức)</option><option value="theory">Mục I – Lý thuyết trọng tâm</option><option value="svg">Hình vẽ Vector SVG</option></select></div><div><label style="font-size:0.8rem;margin-bottom:3px">Tên tiêu chí bắt buộc:</label><input type="text" id="lrm-label" placeholder="VD: Công thức nhận diện hàm bậc 2/bậc 1" style="font-size:0.84rem;padding:6px 8px"></div><div><label style="font-size:0.8rem;margin-bottom:3px">Từ khóa khớp (ngăn cách bởi |):</label><input type="text" id="lrm-pattern" placeholder="VD: bậc 2/bậc 1|tiệm cận xiên|TCX" style="font-size:0.84rem;padding:6px 8px"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-success btn-sm" onclick="addCustomLectureAuditRule()">➕ Thêm quy tắc</button><button type="button" class="btn btn-sm" style="background:#0f766e" onclick="pushLectureAuditRulesToGitHub()">🚀 Lưu quy tắc lên GitHub</button><span id="lrm-status" style="font-size:0.82rem;font-weight:700;color:#047857"></span></div></div><div style="font-weight:700;color:#1e3a8a;font-size:0.86rem;margin-bottom:6px">Danh sách quy tắc động đã lưu (áp dụng ngay khi bấm Dò quét):</div><div id="lrm-rules-list" style="max-height:240px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:8px;padding:8px;background:#fff;font-size:0.83rem"></div></div></div><div id="edit-exam-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:760px;max-height:92vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><h3 style="margin:0;color:var(--primary)">✏️ CHỈNH SỬA ĐỀ & TỪNG CÂU HỎI</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeExamEditorModal()">✖ Đóng</button></div><input type="hidden" id="eem-exam-id"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:14px"><div style="grid-column:1 / -1"><label>Tên đề kiểm tra:</label><input type="text" id="eem-title"></div><div><label>Thời gian (phút):</label><input type="number" id="eem-duration" min="5" max="180"></div><div><label>Chế độ:</label><select id="eem-strict"><option value="false">Ôn luyện tự do</option><option value="true">Thi nghiêm túc</option></select></div><div><label>Mật khẩu đề (trống = tự do):</label><input type="text" id="eem-password" placeholder="Không đặt mật khẩu"></div></div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><b style="color:#1e3a8a" id="eem-q-count-label">Danh sách câu hỏi trong đề:</b><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-sm" style="background:#7c3aed" onclick="openExamAuditModal(document.getElementById('eem-exam-id').value)">🔎 Rà soát đề</button><button type="button" class="btn btn-outline btn-sm" onclick="downloadExamToWordDocx(document.getElementById('eem-exam-id').value)">📥 Tải Word (.docx)</button><button type="button" class="btn btn-success btn-sm" onclick="saveExamMetadataAndRefresh()">💾 Lưu thông tin đề</button></div></div><div id="eem-questions-list" style="max-height:46vh;overflow-y:auto;padding-right:4px"></div></div></div><div id="preview-question-modal" class="modal-backdrop hidden" style="z-index:1300"><div class="modal-box" style="max-width:680px;max-height:90vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0;color:var(--primary)">👁️ XEM THỬ CÂU HỎI (CHUẨN MATHTYPE)</h3><button type="button" class="btn btn-outline btn-sm" onclick="closePreviewQuestionModal()" title="Phím tắt: Esc">✖ Đóng</button></div><div id="preview-question-body" class="question-card" style="margin-bottom:4px"></div></div></div><div id="bank-dedup-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:780px;max-height:92vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0;color:#6d28d9">🔍 RÀ SOÁT &amp; XÓA CÂU HỎI TRÙNG LẶP TRONG NGÂN HÀNG</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeBankDedupModal()">✖ Đóng</button></div><div style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:10px;padding:11px 14px;margin-bottom:12px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><div><label for="bdm-threshold" style="font-size:0.83rem;margin-bottom:4px">Ngưỡng % giống nhau:</label><div style="display:flex;align-items:center;gap:6px"><input type="number" id="bdm-threshold" value="75" min="40" max="100" step="5" style="width:74px;padding:6px 8px;text-align:center;font-weight:800;color:#5b21b6"><span style="display:inline-flex;gap:4px"><button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:0.75rem" onclick="setBankDedupPct(60)">60%</button><button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:0.75rem" onclick="setBankDedupPct(75)">75%</button><button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:0.75rem" onclick="setBankDedupPct(85)">85%</button><button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:0.75rem" onclick="setBankDedupPct(95)">95%</button></span></div></div><div><label for="bdm-scope" style="font-size:0.83rem;margin-bottom:4px">Phạm vi quét:</label><select id="bdm-scope" style="font-size:0.84rem;padding:7px 10px;min-width:170px"><option value="grade">Khối đang mở</option><option value="ALL">Toàn bộ ngân hàng (10–11–12)</option></select></div><button type="button" class="btn btn-sm" style="background:#7c3aed" onclick="runBankDuplicateScan()">🔍 Quét ngay (0 tốn API)</button></div><div id="bdm-summary" style="font-size:0.83rem;font-weight:700;color:#4c1d95;margin-top:8px"></div></div><div id="bdm-toolbar" class="hidden" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><span style="font-size:0.82rem;color:#475569">Hệ thống tự chọn giữ bản đầy đủ nhất và đánh dấu sẵn các bản trùng dư thừa:</span><button type="button" class="btn btn-danger btn-sm" id="btn-bdm-delete" onclick="deleteSelectedDuplicateBankQuestions()">🗑️ Xóa các câu trùng đã chọn</button></div><div id="bdm-results" style="max-height:50vh;overflow-y:auto"></div></div></div><div id="exam-audit-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:780px;max-height:92vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0;color:#6d28d9" id="eam-title">🔎 RÀ SOÁT TÍNH ĐÚNG / SAI CỦA ĐỀ</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeExamAuditModal()">✖ Đóng</button></div><input type="hidden" id="eam-exam-id"><div id="eam-summary-box" style="padding:10px 14px;border-radius:9px;background:#eff6ff;border:1.5px solid #93c5fd;font-size:0.86rem;margin-bottom:10px"></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><button type="button" class="btn btn-sm" style="background:#7c3aed" id="btn-eam-ai-solve" onclick="runAiIndependentExamAudit()">🧠 AI Giải độc lập kiểm tra Đúng/Sai</button><button type="button" class="btn btn-outline btn-sm hidden" id="btn-eam-balance-mcq" onclick="balanceCurrentAuditedExamMcq()">🎲 Trộn đều đáp án A/B/C/D</button><button type="button" class="btn btn-outline btn-sm" onclick="openExamAuditModal(document.getElementById('eam-exam-id').value)">🔄 Quét lại</button><span id="eam-ai-status" style="font-size:0.82rem;font-weight:700;color:#5b21b6"></span></div><div id="eam-results" style="max-height:52vh;overflow-y:auto"></div></div></div><div id="sync-center-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:680px;max-height:90vh;overflow-y:auto"><h3 style="margin-top:0;color:var(--primary)">☁️ TRUNG TÂM PHÁT HÀNH ĐỀ THI SANG ĐIỆN THOẠI HỌC SINH</h3><div id="sync-center-diag" style="padding:10px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font-size:0.86rem;margin-bottom:14px"></div><div style="border:1.5px solid #0d9488;background:#f0fdfa;border-radius:10px;padding:12px 14px;margin-bottom:14px"><div style="font-weight:800;color:#115e59;margin-bottom:4px">🚀 CÁCH 1 (TỰ ĐỘNG 1 CHẠM — KHUYÊN DÙNG): Đẩy trực tiếp lên GitHub từ trình duyệt</div><div style="font-size:0.84rem;color:#134e4a;margin-bottom:8px">
+</div><div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;margin-bottom:12px"><div style="font-weight:700;color:#0f172a;font-size:0.86rem;margin-bottom:8px">➕ Thêm quy tắc bắt buộc mới cho bất kỳ bài học nào:</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px"><div><label style="font-size:0.8rem;margin-bottom:3px">Khối:</label><select id="lrm-grade" onchange="populateLectureRulesLessonSelect()" style="font-size:0.84rem;padding:6px 8px"><option value="10">Toán 10</option><option value="11">Toán 11</option><option value="12" selected>Toán 12</option></select></div><div style="grid-column:span 2"><label style="font-size:0.8rem;margin-bottom:3px">Bài học áp dụng:</label><select id="lrm-lesson" style="font-size:0.84rem;padding:6px 8px"></select></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px"><div><label style="font-size:0.8rem;margin-bottom:3px">Phạm vi kiểm tra:</label><select id="lrm-scope" style="font-size:0.84rem;padding:6px 8px"><option value="formulas">Mục II – Công thức & PP giải</option><option value="content">Mục I & II (Lý thuyết + Công thức)</option><option value="theory">Mục I – Lý thuyết trọng tâm</option><option value="svg">Hình vẽ Vector SVG</option></select></div><div><label style="font-size:0.8rem;margin-bottom:3px">Tên tiêu chí bắt buộc:</label><input type="text" id="lrm-label" placeholder="VD: Công thức nhận diện hàm bậc 2/bậc 1" style="font-size:0.84rem;padding:6px 8px"></div><div><label style="font-size:0.8rem;margin-bottom:3px">Từ khóa khớp (ngăn cách bởi |):</label><input type="text" id="lrm-pattern" placeholder="VD: bậc 2/bậc 1|tiệm cận xiên|TCX" style="font-size:0.84rem;padding:6px 8px"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-success btn-sm" onclick="addCustomLectureAuditRule()">➕ Thêm quy tắc</button><button type="button" class="btn btn-sm" style="background:#0f766e" onclick="pushLectureAuditRulesToGitHub()">🚀 Lưu quy tắc lên GitHub</button><span id="lrm-status" style="font-size:0.82rem;font-weight:700;color:#047857"></span></div></div><div style="font-weight:700;color:#1e3a8a;font-size:0.86rem;margin-bottom:6px">Danh sách quy tắc động đã lưu (áp dụng ngay khi bấm Dò quét):</div><div id="lrm-rules-list" style="max-height:240px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:8px;padding:8px;background:#fff;font-size:0.83rem"></div></div></div><div id="edit-exam-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:760px;max-height:92vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><h3 style="margin:0;color:var(--primary)">✏️ CHỈNH SỬA ĐỀ & TỪNG CÂU HỎI</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeExamEditorModal()">✖ Đóng</button></div><input type="hidden" id="eem-exam-id"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:14px"><div style="grid-column:1 / -1"><label>Tên đề kiểm tra:</label><input type="text" id="eem-title"></div><div><label>Thời gian (phút):</label><input type="number" id="eem-duration" min="5" max="180"></div><div><label>Chế độ:</label><select id="eem-strict"><option value="false">Ôn luyện tự do</option><option value="true">Thi nghiêm túc</option></select></div><div><label>Mật khẩu đề (trống = tự do):</label><input type="text" id="eem-password" placeholder="Không đặt mật khẩu"></div></div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><b style="color:#1e3a8a" id="eem-q-count-label">Danh sách câu hỏi trong đề:</b><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-sm" style="background:#7c3aed" onclick="openExamAuditModal(document.getElementById('eem-exam-id').value)">🔎 Rà soát đề</button><button type="button" class="btn btn-outline btn-sm" onclick="downloadExamToWordDocx(document.getElementById('eem-exam-id').value)">📥 Tải Word (.docx)</button><button type="button" class="btn btn-success btn-sm" onclick="saveExamMetadataAndRefresh()">💾 Lưu thông tin đề</button></div></div><div id="eem-questions-list" style="max-height:46vh;overflow-y:auto;padding-right:4px"></div></div></div><div id="preview-question-modal" class="modal-backdrop hidden" style="z-index:1300"><div class="modal-box" style="max-width:680px;max-height:90vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0;color:var(--primary)">👁️ XEM THỬ CÂU HỎI (CHUẨN MATHTYPE)</h3><button type="button" class="btn btn-outline btn-sm" onclick="closePreviewQuestionModal()" title="Phím tắt: Esc">✖ Đóng</button></div><div id="preview-question-body" class="question-card" style="margin-bottom:4px"></div></div></div><div id="bank-dedup-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:780px;max-height:92vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0;color:#6d28d9">🔍 RÀ SOÁT &amp; XÓA CÂU HỎI TRÙNG LẶP TRONG NGÂN HÀNG</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeBankDedupModal()">✖ Đóng</button></div><div style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:10px;padding:11px 14px;margin-bottom:12px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><div><label for="bdm-threshold" style="font-size:0.83rem;margin-bottom:4px">Ngưỡng % giống nhau:</label><div style="display:flex;align-items:center;gap:6px"><input type="number" id="bdm-threshold" value="75" min="40" max="100" step="5" style="width:74px;padding:6px 8px;text-align:center;font-weight:800;color:#5b21b6"><span style="display:inline-flex;gap:4px"><button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:0.75rem" onclick="setBankDedupPct(60)">60%</button><button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:0.75rem" onclick="setBankDedupPct(75)">75%</button><button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:0.75rem" onclick="setBankDedupPct(85)">85%</button><button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:0.75rem" onclick="setBankDedupPct(95)">95%</button></span></div></div><div><label for="bdm-scope" style="font-size:0.83rem;margin-bottom:4px">Phạm vi quét:</label><select id="bdm-scope" style="font-size:0.84rem;padding:7px 10px;min-width:170px"><option value="grade">Khối đang mở</option><option value="ALL">Toàn bộ ngân hàng (10–11–12)</option></select></div><button type="button" class="btn btn-sm" style="background:#7c3aed" onclick="runBankDuplicateScan()">🔍 Quét ngay (0 tốn API)</button></div><div id="bdm-summary" style="font-size:0.83rem;font-weight:700;color:#4c1d95;margin-top:8px"></div></div><div id="bdm-toolbar" class="hidden" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><span style="font-size:0.82rem;color:#475569">Hệ thống tự chọn giữ bản đầy đủ nhất và đánh dấu sẵn các bản trùng dư thừa:</span><button type="button" class="btn btn-danger btn-sm" id="btn-bdm-delete" onclick="deleteSelectedDuplicateBankQuestions()">🗑️ Xóa các câu trùng đã chọn</button></div><div id="bdm-results" style="max-height:50vh;overflow-y:auto"></div></div></div><div id="exam-audit-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:780px;max-height:92vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0;color:#6d28d9" id="eam-title">🔎 RÀ SOÁT TÍNH ĐÚNG / SAI CỦA ĐỀ</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeExamAuditModal()">✖ Đóng</button></div><input type="hidden" id="eam-exam-id"><div id="eam-summary-box" style="padding:10px 14px;border-radius:9px;background:#eff6ff;border:1.5px solid #93c5fd;font-size:0.86rem;margin-bottom:10px"></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><button type="button" class="btn btn-success btn-sm" id="btn-eam-auto-fix-all" onclick="otapAutoFixAndSupplementExamFromAuditModal()">⚡ AI tự sửa hết lỗi &amp; bổ sung câu thiếu (→ 0 lỗi)</button><button type="button" class="btn btn-sm" style="background:#7c3aed" id="btn-eam-ai-solve" onclick="runAiIndependentExamAudit()">🧠 AI Giải độc lập kiểm tra Đúng/Sai</button><button type="button" class="btn btn-outline btn-sm hidden" id="btn-eam-balance-mcq" onclick="balanceCurrentAuditedExamMcq()">🎲 Trộn đều đáp án A/B/C/D</button><button type="button" class="btn btn-outline btn-sm" onclick="openExamAuditModal(document.getElementById('eam-exam-id').value)">🔄 Quét lại</button><span id="eam-ai-status" style="font-size:0.82rem;font-weight:700;color:#5b21b6"></span></div><div id="eam-results" style="max-height:52vh;overflow-y:auto"></div></div></div><div id="sync-center-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:680px;max-height:90vh;overflow-y:auto"><h3 style="margin-top:0;color:var(--primary)">☁️ TRUNG TÂM PHÁT HÀNH ĐỀ THI SANG ĐIỆN THOẠI HỌC SINH</h3><div id="sync-center-diag" style="padding:10px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font-size:0.86rem;margin-bottom:14px"></div><div style="border:1.5px solid #0d9488;background:#f0fdfa;border-radius:10px;padding:12px 14px;margin-bottom:14px"><div style="font-weight:800;color:#115e59;margin-bottom:4px">🚀 CÁCH 1 (TỰ ĐỘNG 1 CHẠM — KHUYÊN DÙNG): Đẩy trực tiếp lên GitHub từ trình duyệt</div><div style="font-size:0.84rem;color:#134e4a;margin-bottom:8px">
 Nhập <b>GitHub Personal Access Token</b> 1 lần duy nhất (lưu trên máy tính của thầy). Từ đó về sau mỗi lần bấm <b>🚀 Phát hành lên GitHub</b>, hệ thống tự đẩy file <code>danh_sach_de_thi.json</code> + <code>danh_sach_de_thi.js</code> lên kho <code>TinhHoa2026/on-tap-toan-an-phu</code> để <b>100% điện thoại Zalo/Chrome thấy đủ đề sau 30 giây</b> mà không cần tải file thủ công!
 </div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><input type="text" id="gh-sync-repo" placeholder="owner/repo (mặc định: TinhHoa2026/on-tap-toan-an-phu)" style="font-size:0.86rem;padding:8px 10px"><input type="password" id="gh-sync-token" placeholder="Dán GitHub Token (ghp_... hoặc github_pat_...)" style="font-size:0.86rem;padding:8px 10px"></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-sm" style="background:#0f766e" id="btn-gh-direct-push" onclick="publishExamsDirectlyToGitHub()">🚀 PHÁT HÀNH NGAY LÊN GITHUB</button><button type="button" class="btn btn-outline btn-sm" onclick="saveGitHubSyncSettings()">💾 Lưu Token</button><span id="gh-sync-status" style="font-size:0.82rem;font-weight:700;color:#115e59"></span></div></div><div style="border:1.5px solid #10b981;background:#ecfdf5;border-radius:10px;padding:12px 14px;margin-bottom:14px"><div style="font-weight:800;color:#065f46;margin-bottom:4px">📦 CÁCH 2 (KHÔNG CẦN TOKEN — ỔN ĐỊNH 100%): Tải file lên GitHub thủ công</div><div style="font-size:0.84rem;color:#047857;margin-bottom:10px">
 Bấm tải file <b>danh_sach_de_thi.js</b> (hoặc <b>danh_sach_de_thi.json</b>) bên dưới, rồi vào kho GitHub <code>TinhHoa2026/on-tap-toan-an-phu</code> → <b>Add file → Upload files</b> → thả file vào thư mục gốc cạnh <code>index.html</code> → <b>Commit changes</b>.
@@ -47,7 +47,7 @@ Giữ nguyên <b>100% đề thi & câu hỏi</b>, tự động rút gọn ảnh 
 </div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-success btn-sm" id="btn-sm-oneclick-opt" onclick="runOneClickStorageOptimization()">⚡ TỐI ƯU & CHUYỂN SANG INDEXEDDB NGAY</button><button type="button" class="btn btn-outline btn-sm" onclick="downloadPublishedExamsJsonFile()">💾 Sao lưu toàn bộ Đề (.json)</button><button type="button" class="btn btn-outline btn-sm" onclick="downloadGradeQuestionBankJsFile(selectedFolderGrade || '12')">📦 Sao lưu Ngân hàng Khối đang chọn (.js)</button></div><div id="sm-opt-result" style="font-size:0.84rem;font-weight:700;color:#065f46;margin-top:6px"></div></div><div style="border:1.5px solid #93c5fd;background:#f8fafc;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px"><div style="font-weight:800;color:#1e3a8a">🔍 BƯỚC 2: Bảng kiểm kê dung lượng từng khóa (không cần mở F12 Console)</div><button type="button" class="btn btn-outline btn-sm" onclick="renderStorageManagerModalContent()">🔄 Quét lại</button></div><div id="sm-keys-table-wrap" style="max-height:210px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff"></div></div><div style="border:1.5px solid #fcd34d;background:#fffbeb;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="font-weight:800;color:#92400e;margin-bottom:6px">🧹 BƯỚC 3: Dọn bộ nhớ có chọn lọc an toàn (không làm mất đề chưa phát hành)</div><div style="display:grid;gap:6px;font-size:0.86rem;color:#1e293b"><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;margin:0"><input type="checkbox" id="sm-chk-lectures" checked style="width:auto;transform:scale(1.15)"><span>Dọn bộ nhớ đệm bài giảng cũ (<code>CUSTOM_LECTURE_*</code>) — <b>An toàn 100%</b> (web nạp trực tiếp từ GitHub) <b id="sm-lbl-lec-kb" style="color:#0369a1"></b></span></label><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;margin:0"><input type="checkbox" id="sm-chk-cloud-exams" checked style="width:auto;transform:scale(1.15)"><span>Dọn bản nháp đề thi <b>đã phát hành lên GitHub</b> (tự động giữ lại đề chưa phát hành) <b id="sm-lbl-cloud-cnt" style="color:#059669"></b></span></label><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;margin:0"><input type="checkbox" id="sm-chk-records" style="width:auto;transform:scale(1.15)"><span>Dọn lịch sử lượt làm bài lưu tạm trên máy này (<code>AN_PHU_EXAM_RECORDS</code>) <b id="sm-lbl-rec-kb" style="color:#b45309"></b></span></label><label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;margin:0"><input type="checkbox" id="sm-chk-bank" style="width:auto;transform:scale(1.15)"><span>Dọn Ngân hàng câu hỏi Word tạm (<code>CUSTOM_WORD_QUESTIONS</code> — chỉ chọn sau khi đã xuất file .js lên GitHub) <b id="sm-lbl-bank-kb" style="color:#dc2626"></b></span></label></div><div id="sm-other-apps-box" class="hidden" style="margin-top:10px;padding:10px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5"><div style="font-weight:700;color:#991b1b;font-size:0.84rem;margin-bottom:6px">⚠️ Phát hiện dữ liệu của WEB KHÁC dùng chung tên miền <code>tinhhoa2026.github.io</code> (tích chọn nếu bạn muốn dọn):</div><div id="sm-other-apps-list" style="display:grid;gap:4px;font-size:0.82rem"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn btn-danger btn-sm" onclick="executeSelectiveStorageCleanup()">🧹 THỰC HIỆN DỌN CÁC MỤC ĐÃ CHỌN</button><button type="button" class="btn btn-outline btn-sm" onclick="closeStorageManagerModal()">Đóng</button></div></div></div></div><div id="exam-room-modal" class="modal-backdrop hidden"><div class="modal-box" style="max-width:660px;max-height:90vh;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 style="margin:0;color:var(--primary)" id="erm-title">🚪 PHÒNG THI TRỰC TUYẾN</h3><button type="button" class="btn btn-outline btn-sm" onclick="closeExamRoomModal()">✖ Đóng</button></div><div id="erm-student-panel" class="hidden"><p style="font-size:0.9rem;color:var(--muted);margin-top:0">Nhập <b>Mã phòng thi</b> (hoặc dán nguyên <b>Link phòng thi</b> thầy/cô gửi) để vào làm bài ngay:</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><input type="text" id="erm-join-code" placeholder="Nhập mã phòng (VD: APFW4G) hoặc dán link..." autocapitalize="characters" autocorrect="off" spellcheck="false" style="flex:1 1 210px;font-weight:700" onkeyup="if(event.key==='Enter') joinExamRoomByCode()"><button type="button" class="btn btn-success" id="btn-erm-join-go" onclick="joinExamRoomByCode()">🚀 VÀO PHÒNG THI</button></div><div id="erm-join-msg" style="font-size:0.85rem;font-weight:600;color:#dc2626;min-height:20px"></div><div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px dashed #cbd5e1;padding-top:8px"><span style="font-size:0.78rem;color:var(--muted)">Thầy/cô vừa mới mở phòng?</span><button type="button" class="btn btn-outline btn-sm" id="btn-erm-stu-sync" onclick="refreshExamRoomsForStudent()">🔄 Tải danh sách phòng mới nhất</button></div></div><div id="erm-staff-panel" class="hidden"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="exam-cat-pill active" id="erm-tab-rooms" onclick="switchErmStaffTab('rooms')">🚪 Phòng thi</button><button type="button" class="exam-cat-pill" id="erm-tab-vault" onclick="switchErmStaffTab('vault')">🗂️ Kho đề phòng thi (Ẩn HS) <span class="exam-cat-count" id="erm-vault-count">0</span></button></div><div id="erm-grade-bar" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span style="font-size:0.8rem;font-weight:700;color:var(--muted)">Khối:</span><button type="button" class="exam-cat-pill active" data-erm-grade="ALL" onclick="setErmGradeFilter('ALL')">Tất cả</button><button type="button" class="exam-cat-pill" data-erm-grade="10" onclick="setErmGradeFilter('10')">Khối 10</button><button type="button" class="exam-cat-pill" data-erm-grade="11" onclick="setErmGradeFilter('11')">Khối 11</button><button type="button" class="exam-cat-pill" data-erm-grade="12" onclick="setErmGradeFilter('12')">Khối 12</button></div><div id="erm-pane-rooms"><div id="erm-cat-bar" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"></div><div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px"><div style="grid-column:1 / -1"><label for="erm-exam-select" style="font-size:0.84rem">1. Chọn đề phát trong phòng:</label><select id="erm-exam-select"></select></div><div><label for="erm-room-code" style="font-size:0.84rem">2. Mã phòng thi:</label><input type="text" id="erm-room-code" placeholder="VD: AP2026" style="text-transform:uppercase;font-weight:700"></div><div><label for="erm-room-pw" style="font-size:0.84rem">3. Mật khẩu (tùy chọn):</label><input type="text" id="erm-room-pw" placeholder="Để trống nếu không khóa"></div><div><label for="erm-max-tabs" style="font-size:0.84rem">4. Giới hạn chuyển tab:</label><input type="number" id="erm-max-tabs" value="2" min="1" max="10"></div><div><label for="erm-strict" style="font-size:0.84rem">5. Chế độ giám sát:</label><select id="erm-strict"><option value="true">Thi nghiêm túc (khóa chống gian lận)</option><option value="false">Thi thử tự do</option></select></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-success btn-sm" id="btn-erm-open-save" onclick="createOrUpdateExamRoom()">💾 Mở phòng &amp; Đồng bộ</button><button type="button" class="btn btn-outline btn-sm" onclick="generateRandomExamRoomCode()">🎲 Mã ngẫu nhiên</button><button type="button" class="btn btn-sm" style="background:#0f766e" id="btn-erm-sync-cloud" onclick="syncExamRoomsNowToCloud(false)">🚀 Đồng bộ lên máy HS</button></div><div id="erm-staff-msg" style="font-size:0.83rem;font-weight:700;color:#059669;margin-top:7px"></div></div><div style="font-weight:800;color:#1e3a8a;font-size:0.9rem;margin-bottom:6px">📋 Danh sách phòng thi đang mở:</div><div id="erm-rooms-list" style="max-height:240px;overflow-y:auto"></div></div><div id="erm-pane-vault" class="hidden"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" class="exam-cat-pill active" id="erm-vault-mode-unlocked" onclick="setErmVaultViewMode('unlocked')">Kho chung (HS đang thấy)</button><button type="button" class="exam-cat-pill" id="erm-vault-mode-locked" onclick="setErmVaultViewMode('locked')">🔒 Kho phòng thi (Ẩn HS)</button><input type="text" id="erm-vault-search" placeholder="🔍 Lọc tên đề..." oninput="renderErmVaultPanel()" style="flex:1 1 160px;padding:6px 10px;font-size:0.84rem"></div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;margin-bottom:8px"><label style="display:inline-flex;align-items:center;gap:7px;margin:0;font-size:0.84rem;font-weight:700;color:#1e3a8a;cursor:pointer"><input type="checkbox" id="erm-vault-check-all" onchange="toggleAllVisibleVaultExams(this.checked)" style="width:auto;transform:scale(1.15)"><span>Chọn tất cả đang lọc (<span id="erm-vault-selected-count">0</span>)</span></label><button type="button" class="btn btn-success btn-sm" id="erm-vault-batch-btn" onclick="applyBatchVaultTransfer()" disabled>🔒 Chuyển vào kho phòng thi (0)</button></div><div id="erm-vault-list" style="max-height:270px;overflow-y:auto;display:grid;gap:6px"></div></div></div></div></div><div id="ath-matrix-modal" class="modal-backdrop hidden" style="z-index:1150" onclick="if(event.target===this) closeAthMatrixModal()"><div class="modal-box" style="max-width:1120px;width:96vw;max-height:92vh;display:flex;flex-direction:column;padding:18px 20px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0;color:var(--primary);font-size:1.05rem">📊 THIẾT LẬP MA TRẬN CHI TIẾT THEO CHƯƠNG – BÀI</h3><span id="ath-mm-meta-badge" class="q-badge">Toán 12 • Cuối kì 1</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-outline btn-sm" onclick="athApplyPresetToSharedMatrix(true)">⚡ Điền mẫu theo Loại đề</button><button type="button" class="btn btn-ghost btn-sm" onclick="athClearSharedMatrixCounts()">🧹 Đặt lại 0</button><button type="button" class="btn btn-outline btn-sm" onclick="closeAthMatrixModal()" title="Phím tắt: Esc">✖ Đóng</button></div></div><div id="ath-matrix-modal-slot" style="flex:1 1 auto;overflow:auto;min-height:240px;padding:2px"></div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0"><span style="font-size:0.81rem;color:#475569;font-weight:600">🔗 Dùng chung &amp; đồng bộ tức thì 2 chiều với bảng Ma trận của mục <b>🤖 Tạo đề AI</b></span><button type="button" class="btn btn-success btn-sm" onclick="closeAthMatrixModal()">✔ Xác nhận &amp; Dùng Ma trận này</button></div></div></div><div id="password-modal" class="modal-backdrop hidden"><div class="modal-box"><h3 style="margin-top:0;color:var(--primary)">🔑 ĐỀ KIỂM TRA CÓ MẬT KHẨU</h3><p id="pw-exam-title" style="font-weight:600;font-size:0.95rem;margin-bottom:10px"></p><div class="form-group"><input type="text" id="pw-input" placeholder="Nhập mật khẩu mở đề..." onkeyup="if(event.key==='Enter') confirmExamPassword()"><div id="pw-error" style="color:var(--danger);font-size:0.85rem;font-weight:600;margin-top:6px" class="hidden">❌ Mật khẩu không chính xác.</div></div><div style="display:flex;gap:10px"><button type="button" class="btn btn-full" onclick="confirmExamPassword()">MỞ ĐỀ THI</button><button type="button" class="btn btn-outline" onclick="closePasswordModal()">Hủy</button></div></div></div><div id="exam-screen" class="hidden"><div class="exam-bar"><div><strong id="display-student" class="notranslate" translate="no"></strong> | <span id="display-class" class="notranslate" translate="no"></span></div><div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn btn-outline btn-sm" onclick="goBackPreviousFolder()">⬅ Trở về thư mục trước</button><span class="violate-badge" id="violation-display">Chuyển tab: 0/2</span><div class="timer" id="timer-display">15:00</div></div></div><div class="container" style="max-width:880px"><div id="questions-container"></div><button type="button" class="btn btn-success btn-full" id="submit-btn" onclick="confirmSubmit()">NỘP BÀI & XEM KẾT QUẢ</button></div></div><div class="container hidden" id="result-screen" style="max-width:880px"><div class="score-banner"><h2 style="margin:0;color:#065f46">HOÀN THÀNH BÀI LÀM</h2><p id="result-info" style="margin:6px 0"></p><div class="score-big" id="score-text">0.00 / 10 điểm</div><p id="correct-count" style="font-weight:600;margin:0"></p><p id="sync-status" style="font-size:0.85rem;color:#047857;margin-top:10px"></p></div><h3 style="color:var(--primary)">Chi tiết bài làm & Lời giải tham khảo:</h3><div id="review-container"></div><div style="display:flex;justify-content:center"><button type="button" class="btn btn-full" onclick="backToPortalAfterExam()">⬅ Quay về thư mục</button></div></div>
 <script src="du-lieu/danh-sach-hoc-sinh.js"></script>
 <script src="du-lieu/chuong-trinh-toan.js"></script>
-<script src="du-lieu/ve-hinh-chuan.js?v=20261218v40"></script>
+<script src="du-lieu/ve-hinh-chuan.js?v=20261218v50"></script>
 <script>if(!window.MATH_SVG_ENGINE){(function(){var s=document.createElement('script');s.src='ve-hinh-chuan.js?v='+Date.now();s.onload=function(){try{if(typeof renderLecturesTreePanel==='function')renderLecturesTreePanel(true);}catch(e){}};document.head.appendChild(s);})();}</script>
 <script>const OTAP_DB_NAME="OTAP_AnPhuToanDB_v1";const OTAP_DB_STORE="kv";const OTAP_HEAVY_EXACT_KEYS=new Set(["AI_CLONED_EXAM_POOLS","CUSTOM_WORD_QUESTIONS","CUSTOM_MATRIX_EXAMS","AN_PHU_EXAM_RECORDS"]);const OTAP_LIGHT_EXACT_KEYS=new Set(["GEMINI_API_KEY_CFG","GH_SYNC_CFG","SAVED_LOGIN_PASSWORDS","TEACHER_PERMISSIONS_CFG","SITE_CONFIG_CFG","DELETED_EXAM_IDS","DAILY_LECTURE_AUTO_STOPPED","DAILY_LECTURE_LAST_RUN_DAY","OTAP_MIGRATION_V1"]);window._otapIdbMirror=window._otapIdbMirror||{};window._otapIdbByteMap=window._otapIdbByteMap||{};window._otapIdbReady=false;window._otapIdbSupported=(typeof indexedDB!=="undefined");window._otapQuotaAlertShown=false;window._otapLastMigrationInfo=null;function otapIsHeavyKey(key){if(!key)return false;return OTAP_HEAVY_EXACT_KEYS.has(key)||String(key).startsWith("CUSTOM_LECTURE_");}
 function otapIsOwnAppKey(key){if(!key)return false;const k=String(key);return otapIsHeavyKey(k)
@@ -603,10 +603,204 @@ function otapAlignQuestionsToMatrixSlots(questions,aiObj,strictScope){
   return{slots,aligned,missingSlots,unmatchedQuestions,slotErrorsByIndex};
 }
 
+
+function otapInferStandardExamBlueprint(aiObj,currentQuestions){
+  const explicitSlots=otapBuildExpectedMatrixSlots(aiObj);
+  const qs=Array.isArray(currentQuestions)?currentQuestions.filter(Boolean):[];
+  const grade=String((aiObj&&aiObj.grade)||"12");
+  const title=String((aiObj&&aiObj.title)||"");
+  const isMajorExam=/giữa\s*k[ìỳ]|cuối\s*k[ìỳ]|tốt\s*nghiệp|\bhk\s*[12]\b|\bck\s*(?:ii?|1|2)\b|\bgk\s*(?:ii?|1|2)\b/i.test(title);
+  const isShortExam=/thường\s*xuyên|15\s*phút/i.test(title);
+  const standardCount=isMajorExam?22:(isShortExam?10:0);
+
+  const shouldUseExplicit=explicitSlots.length>0&&(
+    standardCount===0||
+    explicitSlots.length>=standardCount-4||
+    (qs.length<=5&&explicitSlots.length===qs.length)||
+    explicitSlots.some(s=>s.type==="essay")
+  );
+  if(shouldUseExplicit){
+    return{
+      slots:explicitSlots,
+      targetCount:explicitSlots.length,
+      isInferred:false,
+      sourceLabel:`Ma trận đề (${explicitSlots.length} câu)`
+    };
+  }
+  if(standardCount===0||(standardCount===22&&qs.length>0&&qs.length<10&&explicitSlots.length>0)){
+    return{
+      slots:explicitSlots,
+      targetCount:explicitSlots.length,
+      isInferred:false,
+      sourceLabel:explicitSlots.length>0?`Ma trận đề (${explicitSlots.length} câu)`:"Không ràng buộc ma trận"
+    };
+  }
+
+  const scopeChs=(typeof athSelectChaptersForExamScope==="function")?athSelectChaptersForExamScope(grade,title,"AUTO"):[];
+  const flatLessons=[];
+  scopeChs.forEach(ch=>{(ch.lessons||[]).forEach(ls=>{flatLessons.push({chapterId:ch.id,lessonId:ls.id,lessonTitle:ls.title});});});
+  if(flatLessons.length===0){
+    const fallbackCh=`T${grade}_C1`;
+    flatLessons.push({chapterId:fallbackCh,lessonId:`${fallbackCh}_B1`,lessonTitle:`Toán ${grade}`});
+  }
+  const counts=standardCount===22
+    ?{mcqNb:6,mcqTh:4,mcqVd:2,tf:4,shNb:0,shTh:2,shVd:4,esVd:0}
+    :{mcqNb:3,mcqTh:2,mcqVd:1,tf:2,shNb:0,shTh:1,shVd:1,esVd:0};
+  const slots=[];
+  let cursor=0;
+  const pushType=(type,level,cnt)=>{
+    for(let i=0;i<cnt;i++){
+      const ls=flatLessons[cursor%flatLessons.length];
+      cursor++;
+      slots.push({
+        slotIndex:slots.length,
+        type,
+        level:type==="tf"?"":level,
+        chapterId:String(ls.chapterId||"").toUpperCase(),
+        lessonId:ls.lessonId||"",
+        lessonTitle:ls.lessonTitle||`Toán ${grade}`
+      });
+    }
+  };
+  pushType("mcq","NB",counts.mcqNb);
+  pushType("mcq","TH",counts.mcqTh);
+  pushType("mcq","VD",counts.mcqVd);
+  pushType("tf","",counts.tf);
+  pushType("short","NB",counts.shNb);
+  pushType("short","TH",counts.shTh);
+  pushType("short","VD",counts.shVd);
+  pushType("essay","VD",counts.esVd);
+  return{
+    slots,
+    targetCount:slots.length,
+    isInferred:true,
+    sourceLabel:`Chuẩn GDPT 2018 (${slots.length} câu)`
+  };
+}
+
+function otapDetectMissingExamSlots(questions,aiObj){
+  const qs=Array.isArray(questions)?questions.filter(Boolean):[];
+  const bp=otapInferStandardExamBlueprint(aiObj,qs);
+  if(!bp.slots||bp.slots.length===0){
+    return{missingSlots:[],targetCount:qs.length,actualCount:qs.length,blueprint:bp,deficitSummary:""};
+  }
+  const grade=String((aiObj&&aiObj.grade)||"12");
+  const title=String((aiObj&&aiObj.title)||"");
+  const scopeChs=(typeof athSelectChaptersForExamScope==="function")?athSelectChaptersForExamScope(grade,title,"AUTO"):[];
+  const flatLessons=[];
+  scopeChs.forEach(ch=>{(ch.lessons||[]).forEach(ls=>{flatLessons.push({chapterId:String(ch.id||"").toUpperCase(),lessonId:ls.id,lessonTitle:ls.title});});});
+  const chCountMap={};
+  const lsCountMap={};
+  qs.forEach(q=>{
+    const ch=String(q.chapterId||(q.lessonId?String(q.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase();
+    if(ch)chCountMap[ch]=(chCountMap[ch]||0)+1;
+    if(q.lessonId)lsCountMap[q.lessonId]=(lsCountMap[q.lessonId]||0)+1;
+  });
+
+  const pickLeastCoveredLesson=(fallbackSlot)=>{
+    if(fallbackSlot&&!bp.isInferred&&fallbackSlot.lessonId){
+      return{chapterId:fallbackSlot.chapterId,lessonId:fallbackSlot.lessonId,lessonTitle:fallbackSlot.lessonTitle};
+    }
+    if(flatLessons.length>0){
+      const sorted=[...flatLessons].sort((a,b)=>{
+        const dc=(chCountMap[a.chapterId]||0)-(chCountMap[b.chapterId]||0);
+        if(dc!==0)return dc;
+        return (lsCountMap[a.lessonId]||0)-(lsCountMap[b.lessonId]||0);
+      });
+      const chosen=sorted[0];
+      chCountMap[chosen.chapterId]=(chCountMap[chosen.chapterId]||0)+1;
+      lsCountMap[chosen.lessonId]=(lsCountMap[chosen.lessonId]||0)+1;
+      return chosen;
+    }
+    return{
+      chapterId:(fallbackSlot&&fallbackSlot.chapterId)||`T${grade}_C1`,
+      lessonId:(fallbackSlot&&fallbackSlot.lessonId)||`T${grade}_C1_B1`,
+      lessonTitle:(fallbackSlot&&fallbackSlot.lessonTitle)||`Toán ${grade}`
+    };
+  };
+
+  // Count by type and level
+  const needByType={mcq:0,tf:0,short:0,essay:0};
+  const gotByType={mcq:0,tf:0,short:0,essay:0};
+  const needByTypeLvl={mcq:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0}};
+  const gotByTypeLvl={mcq:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0}};
+  bp.slots.forEach(s=>{
+    if(needByType[s.type]!==undefined)needByType[s.type]++;
+    if(needByTypeLvl[s.type]&&needByTypeLvl[s.type][s.level]!==undefined)needByTypeLvl[s.type][s.level]++;
+  });
+  qs.forEach(q=>{
+    const t=q.type||"mcq";
+    if(gotByType[t]!==undefined)gotByType[t]++;
+    const lv=String(q.level||"").toUpperCase();
+    if(gotByTypeLvl[t]){
+      const normL=(lv==="NB"||lv==="TH"||lv==="VD")?lv:"TH";
+      gotByTypeLvl[t][normL]++;
+    }
+  });
+
+  // Also grab unmatched explicit slots if available
+  const alignedExplicit=!bp.isInferred?otapAlignQuestionsToMatrixSlots(qs,aiObj,false):null;
+  const unusedExplicitByKey={};
+  if(alignedExplicit&&Array.isArray(alignedExplicit.missingSlots)){
+    alignedExplicit.missingSlots.forEach(sl=>{
+      const k=`${sl.type}|${sl.level||""}`;
+      if(!unusedExplicitByKey[k])unusedExplicitByKey[k]=[];
+      unusedExplicitByKey[k].push(sl);
+    });
+  }
+
+  const missingSlots=[];
+  ["mcq","tf","short","essay"].forEach(t=>{
+    let typeDeficit=Math.max(0,(needByType[t]||0)-(gotByType[t]||0));
+    if(typeDeficit<=0)return;
+    if(t==="tf"){
+      for(let k=0;k<typeDeficit;k++){
+        const exSl=(unusedExplicitByKey["tf|"]||[]).shift();
+        const loc=pickLeastCoveredLesson(exSl);
+        missingSlots.push({type:"tf",level:"",...loc,targetSlotIndex:qs.length+missingSlots.length});
+      }
+      return;
+    }
+    // Allocate deficit to the levels that are currently under target
+    const lvlOrder=["NB","TH","VD"];
+    const lvlDeficits={NB:0,TH:0,VD:0};
+    lvlOrder.forEach(lv=>{
+      lvlDeficits[lv]=Math.max(0,(needByTypeLvl[t][lv]||0)-(gotByTypeLvl[t][lv]||0));
+    });
+    while(typeDeficit>0){
+      let pickedLvl=lvlOrder.find(lv=>lvlDeficits[lv]>0);
+      if(!pickedLvl)pickedLvl=(t==="short"||t==="essay")?"VD":"TH";
+      else lvlDeficits[pickedLvl]--;
+      const exSl=(unusedExplicitByKey[`${t}|${pickedLvl}`]||[]).shift();
+      const loc=pickLeastCoveredLesson(exSl);
+      missingSlots.push({type:t,level:pickedLvl,...loc,targetSlotIndex:qs.length+missingSlots.length});
+      typeDeficit--;
+    }
+  });
+
+  const summaryParts=[];
+  const grouped={};
+  missingSlots.forEach(ms=>{
+    const lbl=ms.type==="tf"?"Đúng/Sai":`${ms.type.toUpperCase()}–${ms.level}`;
+    grouped[lbl]=(grouped[lbl]||0)+1;
+  });
+  Object.keys(grouped).forEach(k=>summaryParts.push(`${grouped[k]} ${k}`));
+
+  return{
+    missingSlots,
+    targetCount:bp.targetCount,
+    actualCount:qs.length,
+    blueprint:bp,
+    deficitSummary:summaryParts.join(", ")
+  };
+}
+
 function otapAuditExamFullIntegrity(questions,aiObj,registry,options){
   const opts=options||{};
   const qList=Array.isArray(questions)?questions.filter(Boolean):[];
-  const slots=otapBuildExpectedMatrixSlots(aiObj);
+  const useBlueprint=Boolean(opts.inferStandardBlueprint||opts.existingExamAudit);
+  const bp=useBlueprint?otapInferStandardExamBlueprint(aiObj,qList):{slots:otapBuildExpectedMatrixSlots(aiObj),targetCount:otapBuildExpectedMatrixSlots(aiObj).length,isInferred:false,sourceLabel:"Ma trận đề"};
+  const slots=bp.slots||[];
   const enforceMatrix=opts.enforceMatrix!==false&&slots.length>0;
   const tier1=otapAuditExamByGroup2Tier1(qList,aiObj,registry,opts);
   const reasonsMap=new Map();
@@ -629,58 +823,75 @@ function otapAuditExamFullIntegrity(questions,aiObj,registry,options){
   const matrixErrors=[];
   let missingSlots=[];
   const extraIndices=[];
+  let deficitSummary="";
+
   if(enforceMatrix){
-    if(qList.length<slots.length){
-      matrixErrors.push(`Thiếu ${slots.length-qList.length} câu so với Ma trận (${qList.length}/${slots.length} câu)`);
-    }else if(qList.length>slots.length){
-      matrixErrors.push(`Dư ${qList.length-slots.length} câu so với Ma trận (${qList.length}/${slots.length} câu)`);
-      for(let ei=slots.length;ei<qList.length;ei++)extraIndices.push(ei);
-    }
-    const alignCheck=otapAlignQuestionsToMatrixSlots(qList,aiObj,true);
-    missingSlots=alignCheck.missingSlots;
-    if(missingSlots.length>0){
-      const byDesc=missingSlots.slice(0,5).map(ms=>`${ms.type.toUpperCase()}${ms.level?"-"+ms.level:""}(${ms.lessonId||ms.chapterId})`).join(", ");
-      matrixErrors.push(`Còn ${missingSlots.length} ô Ma trận chưa khớp đúng bài/dạng/mức độ: ${byDesc}${missingSlots.length>5?"...":""}`);
-    }
-    const needCounts={mcq:0,tf:0,short:0,essay:0};
-    const gotCounts={mcq:0,tf:0,short:0,essay:0};
-    const needLvl={mcq:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0}};
-    const gotLvl={mcq:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0}};
-    slots.forEach(s=>{
-      if(needCounts[s.type]!==undefined)needCounts[s.type]++;
-      if(needLvl[s.type]&&needLvl[s.type][s.level]!==undefined)needLvl[s.type][s.level]++;
-    });
-    qList.forEach((q,idx)=>{
-      const t=q.type||"mcq";
-      if(gotCounts[t]!==undefined)gotCounts[t]++;
-      const l=String(q.level||"").toUpperCase();
-      if(gotLvl[t]&&gotLvl[t][l]!==undefined)gotLvl[t][l]++;
-      if(idx<slots.length){
-        const sl=slots[idx];
-        if(q.type!==sl.type){
-          addErr(idx,`Sai cấu trúc phần tại Câu ${idx+1}: ma trận yêu cầu [${sl.type.toUpperCase()}] nhưng câu là [${String(q.type||"").toUpperCase()}]`);
-        }else if(sl.type!=="tf"&&String(q.level||"").toUpperCase()!==sl.level){
-          addErr(idx,`Sai mức độ tại Câu ${idx+1}: ma trận yêu cầu [${sl.level}] nhưng câu mang mức [${q.level||"trống"}]`);
-        }
-        const slCh=String(sl.chapterId||"").toUpperCase();
-        const qCh=String(q.chapterId||(q.lessonId?String(q.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase();
-        if(slCh&&qCh&&slCh!==qCh&&!opts.existingExamAudit){
-          addErr(idx,`Sai chương tại Câu ${idx+1}: ma trận yêu cầu ${slCh} nhưng câu thuộc ${qCh}`);
-        }
+    if(opts.existingExamAudit){
+      const missRes=otapDetectMissingExamSlots(qList,aiObj);
+      missingSlots=missRes.missingSlots;
+      deficitSummary=missRes.deficitSummary;
+      if(missingSlots.length>0){
+        matrixErrors.push(`Thiếu ${missingSlots.length} câu so với ${bp.sourceLabel} (${qList.length}/${bp.targetCount} câu): cần bổ sung ${deficitSummary}`);
+      }else if(qList.length<bp.targetCount){
+        matrixErrors.push(`Thiếu ${bp.targetCount-qList.length} câu so với ${bp.sourceLabel} (${qList.length}/${bp.targetCount} câu)`);
+      }else if(qList.length>bp.targetCount){
+        matrixErrors.push(`Dư ${qList.length-bp.targetCount} câu so với ${bp.sourceLabel} (${qList.length}/${bp.targetCount} câu)`);
+        for(let ei=bp.targetCount;ei<qList.length;ei++)extraIndices.push(ei);
       }
-    });
-    ["mcq","tf","short","essay"].forEach(t=>{
-      if(needCounts[t]!==gotCounts[t]){
-        matrixErrors.push(`Sai số câu phần ${t.toUpperCase()}: cần ${needCounts[t]}, hiện có ${gotCounts[t]}`);
+    }else{
+      if(qList.length<slots.length){
+        matrixErrors.push(`Thiếu ${slots.length-qList.length} câu so với Ma trận (${qList.length}/${slots.length} câu)`);
+      }else if(qList.length>slots.length){
+        matrixErrors.push(`Dư ${qList.length-slots.length} câu so với Ma trận (${qList.length}/${slots.length} câu)`);
+        for(let ei=slots.length;ei<qList.length;ei++)extraIndices.push(ei);
       }
-      if(needLvl[t]){
-        ["NB","TH","VD"].forEach(lv=>{
-          if(needLvl[t][lv]!==gotLvl[t][lv]){
-            matrixErrors.push(`Sai phân bố mức độ ${t.toUpperCase()}-${lv}: cần ${needLvl[t][lv]}, hiện có ${gotLvl[t][lv]}`);
+      const alignCheck=otapAlignQuestionsToMatrixSlots(qList,aiObj,true);
+      missingSlots=alignCheck.missingSlots;
+      if(missingSlots.length>0){
+        const byDesc=missingSlots.slice(0,5).map(ms=>`${ms.type.toUpperCase()}${ms.level?"-"+ms.level:""}(${ms.lessonId||ms.chapterId})`).join(", ");
+        deficitSummary=byDesc;
+        matrixErrors.push(`Còn ${missingSlots.length} ô Ma trận chưa khớp đúng bài/dạng/mức độ: ${byDesc}${missingSlots.length>5?"...":""}`);
+      }
+      const needCounts={mcq:0,tf:0,short:0,essay:0};
+      const gotCounts={mcq:0,tf:0,short:0,essay:0};
+      const needLvl={mcq:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0}};
+      const gotLvl={mcq:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0}};
+      slots.forEach(s=>{
+        if(needCounts[s.type]!==undefined)needCounts[s.type]++;
+        if(needLvl[s.type]&&needLvl[s.type][s.level]!==undefined)needLvl[s.type][s.level]++;
+      });
+      qList.forEach((q,idx)=>{
+        const t=q.type||"mcq";
+        if(gotCounts[t]!==undefined)gotCounts[t]++;
+        const l=String(q.level||"").toUpperCase();
+        if(gotLvl[t]&&gotLvl[t][l]!==undefined)gotLvl[t][l]++;
+        if(idx<slots.length){
+          const sl=slots[idx];
+          if(q.type!==sl.type){
+            addErr(idx,`Sai cấu trúc phần tại Câu ${idx+1}: ma trận yêu cầu [${sl.type.toUpperCase()}] nhưng câu là [${String(q.type||"").toUpperCase()}]`);
+          }else if(sl.type!=="tf"&&String(q.level||"").toUpperCase()!==sl.level){
+            addErr(idx,`Sai mức độ tại Câu ${idx+1}: ma trận yêu cầu [${sl.level}] nhưng câu mang mức [${q.level||"trống"}]`);
           }
-        });
-      }
-    });
+          const slCh=String(sl.chapterId||"").toUpperCase();
+          const qCh=String(q.chapterId||(q.lessonId?String(q.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase();
+          if(slCh&&qCh&&slCh!==qCh){
+            addErr(idx,`Sai chương tại Câu ${idx+1}: ma trận yêu cầu ${slCh} nhưng câu thuộc ${qCh}`);
+          }
+        }
+      });
+      ["mcq","tf","short","essay"].forEach(t=>{
+        if(needCounts[t]!==gotCounts[t]){
+          matrixErrors.push(`Sai số câu phần ${t.toUpperCase()}: cần ${needCounts[t]}, hiện có ${gotCounts[t]}`);
+        }
+        if(needLvl[t]){
+          ["NB","TH","VD"].forEach(lv=>{
+            if(needLvl[t][lv]!==gotLvl[t][lv]){
+              matrixErrors.push(`Sai phân bố mức độ ${t.toUpperCase()}-${lv}: cần ${needLvl[t][lv]}, hiện có ${gotLvl[t][lv]}`);
+            }
+          });
+        }
+      });
+    }
   }
   const rejectedIndices=[...reasonsMap.keys()].sort((a,b)=>a-b);
   const reasonsByIndex={};
@@ -690,9 +901,11 @@ function otapAuditExamFullIntegrity(questions,aiObj,registry,options){
   return{
     passed,
     totalErrors,
-    totalTarget:slots.length||qList.length,
+    totalTarget:bp.targetCount||qList.length,
     actualCount:qList.length,
+    blueprint:bp,
     missingSlots,
+    deficitSummary,
     extraIndices,
     matrixErrors,
     mathTypeErrors,
@@ -700,8 +913,8 @@ function otapAuditExamFullIntegrity(questions,aiObj,registry,options){
     reasonsByIndex,
     tier1,
     summaryText:passed
-      ?`ĐẠT CHUẨN 0 LỖI (${qList.length}/${slots.length||qList.length} câu khớp 100% Ma trận, YCCĐ, Hình vẽ & MathType)`
-      :`Còn ${totalErrors} lỗi (${rejectedIndices.length} câu lỗi, ${missingSlots.length} ô thiếu, ${matrixErrors.length} lệch ma trận, ${mathTypeErrors} lỗi MathType)`
+      ?`ĐẠT CHUẨN 0 LỖI (${qList.length}/${bp.targetCount||qList.length} câu khớp 100% Ma trận, YCCĐ, Hình vẽ & MathType)`
+      :`Còn ${totalErrors} lỗi (${rejectedIndices.length} câu lỗi, ${missingSlots.length} câu thiếu, ${matrixErrors.length} lệch ma trận, ${mathTypeErrors} lỗi MathType)`
   };
 }
 async function runGroup2IndependentAiAudit(questions,aiObj,tier1Report,apiKey){if(!apiKey||!Array.isArray(questions)||questions.length===0){return{aiRejectedIndices:[],aiReasons:{},verdict:"Đã thẩm định định lượng Tầng 1 bởi Nhóm 2 (5 chuyên gia)."};}
@@ -2498,11 +2711,189 @@ if(!window._otapEscModalBound){window._otapEscModalBound=true;try{if(typeof Muta
 window.addEventListener("keydown",function(ev){const isEsc=ev.key==="Escape"||ev.key==="Esc"||ev.code==="Escape"||ev.keyCode===27||ev.which===27;if(!isEsc)return;const openModals=Array.from(document.querySelectorAll(".modal-backdrop:not(.hidden)")).filter(m=>{try{return window.getComputedStyle(m).display!=="none";}catch(_){return true;}});if(openModals.length>0){let topModal=openModals[openModals.length-1];let bestZ=-1;let bestSeq=-1;openModals.forEach(m=>{const zVal=parseInt(m.style.zIndex||window.getComputedStyle(m).zIndex,10)||999;const seqVal=parseInt(m.dataset.otapOpenSeq||"0",10)||0;if(zVal>bestZ||(zVal===bestZ&&seqVal>=bestSeq)){bestZ=zVal;bestSeq=seqVal;topModal=m;}});if(topModal){ev.preventDefault();ev.stopPropagation();otapCloseModalById(topModal.id);return;}}
 const examScr=document.getElementById("exam-screen");if(examScr&&!examScr.classList.contains("hidden"))return;const actTag=(document.activeElement&&document.activeElement.tagName||"").toUpperCase();if(actTag==="INPUT"||actTag==="TEXTAREA"||actTag==="SELECT")return;const subViews=["view-ai-task-hub","view-ai-exam-generator","view-matrix-builder","view-stats-dashboard","view-admin-panel","view-grade-detail"];const activeSub=subViews.find(vId=>{const vEl=document.getElementById(vId);return vEl&&!vEl.classList.contains("hidden");});if(activeSub&&typeof goBackPreviousFolder==="function"){ev.preventDefault();goBackPreviousFolder();}},true);}
 function otapCenterOperatorSubscriptsInDom(rootEl){try{const scope=rootEl||document;scope.querySelectorAll("span.mt-func").forEach(fnEl=>{const txt=(fnEl.textContent||"").trim();if(!/^(?:lim|max|min)$/i.test(txt))return;if(fnEl.closest(".mt-op-under"))return;let nxt=fnEl.nextSibling;while(nxt&&nxt.nodeType===3&&!nxt.nodeValue.trim())nxt=nxt.nextSibling;if(nxt&&nxt.nodeType===1&&nxt.tagName==="SUB"&&nxt.classList.contains("mt-sub")){const wrap=document.createElement("span");wrap.className="mt-op-under";const mainSp=document.createElement("span");mainSp.className="mt-op-main";mainSp.textContent=txt;const subSp=document.createElement("span");subSp.className="mt-op-sub";subSp.innerHTML=nxt.innerHTML;wrap.appendChild(mainSp);wrap.appendChild(subSp);fnEl.replaceWith(wrap);nxt.remove();}});}catch(_){}}
-function renderExamAuditReport(ex,aiFindingsMap){const rawQs=getQuestionsForExamEditor(ex);const sumBox=document.getElementById('eam-summary-box');const resBox=document.getElementById('eam-results');const balBtn=document.getElementById('btn-eam-balance-mcq');if(!Array.isArray(rawQs)||rawQs.length===0){if(sumBox)sumBox.innerHTML="Đề này sinh ngẫu nhiên theo ma trận (chưa có danh sách câu cố định để rà soát).";if(resBox)resBox.innerHTML="";if(balBtn)balBtn.classList.add('hidden');return;}
-const qs=rawQs.map(q=>{if(!q||typeof q!=="object")return q;const copy={...q};if(Array.isArray(q.options))copy.options=[...q.options];if(Array.isArray(q.statements))copy.statements=q.statements.map(st=>({...(st||{})}));try{return applyMathTypeConversionToQuestion(copy,false);}catch(_){return copy;}});const tier1=otapAuditExamByGroup2Tier1(qs,ex,null,{enforceCrossExam:false,existingExamAudit:true});const mcqCounts=[0,0,0,0];let mcqTot=0;qs.forEach(q=>{if(q&&q.type==="mcq"&&typeof q.answer==="number"&&q.answer>=0&&q.answer<=3){mcqCounts[q.answer]++;mcqTot++;}});const maxMcqCnt=Math.max(...mcqCounts);const isSkewedMcq=mcqTot>=4&&(maxMcqCnt/mcqTot>=0.55);if(balBtn)balBtn.classList.toggle('hidden',!isSkewedMcq);const mergedErrs={};Object.keys(tier1.reasonsByIndex||{}).forEach(k=>{mergedErrs[Number(k)]=[...(tier1.reasonsByIndex[k]||[])];});if(aiFindingsMap&&typeof aiFindingsMap==="object"){Object.keys(aiFindingsMap).forEach(k=>{const idx=Number(k);mergedErrs[idx]=[...(mergedErrs[idx]||[]),`🧠 AI Giải độc lập: ${aiFindingsMap[k]}`];});}
-const badIndices=Object.keys(mergedErrs).map(Number).sort((a,b)=>a-b);if(sumBox){const distTxt=mcqTot>0?` • Phân bố đáp án TN: A(${mcqCounts[0]}) B(${mcqCounts[1]}) C(${mcqCounts[2]}) D(${mcqCounts[3]})${isSkewedMcq?' <b style="color:#dc2626;">⚠ Bị dồn đáp án!</b>':''}`:"";sumBox.style.background=badIndices.length===0&&!isSkewedMcq?"#ecfdf5":"#fef2f2";sumBox.style.borderColor=badIndices.length===0&&!isSkewedMcq?"#6ee7b7":"#fca5a5";sumBox.innerHTML=`<b>Tổng số câu: ${qs.length}</b> • Phát hiện <b style="color:${badIndices.length===0?'#059669':'#dc2626'};">${badIndices.length} câu cần kiểm tra/sửa</b>${distTxt}`;}
-if(badIndices.length===0){resBox.innerHTML=`<div style="padding:16px; text-align:center; background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:10px; color:#065f46; font-weight:700;">✅ Không phát hiện lỗi hình thức, đáp án hay MathType nào trong ${qs.length} câu! Thầy có thể bấm <b>🧠 AI Giải độc lập</b> ở trên để kiểm chứng sâu toán học từng câu.</div>`;return;}
-const safeExId=otapEscapeHtmlAttr(ex.id);resBox.innerHTML=badIndices.map(qIdx=>{const q=qs[qIdx];const plain=String(q.q||"").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi," [Hình/Bảng] ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();const reasonsHtml=(mergedErrs[qIdx]||[]).map(r=>`<li>${r}</li>`).join("");return`<div class="q-item-row" style="border:1.5px solid #fca5a5; background:#fff; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;"><div style="flex:1; min-width:0;"><div style="font-size:0.84rem; font-weight:800; color:#b91c1c;">⚠ Câu ${qIdx+1} [${(q.type||"mcq").toUpperCase()}${q.level?" – "+q.level:""}]</div><div style="font-size:0.85rem; color:#0f172a; margin-top:2px;">${plain.slice(0,170)}${plain.length>170?"...":""}</div><ul style="margin:5px 0 0 18px; padding:0; font-size:0.81rem; color:#991b1b; line-height:1.45;">${reasonsHtml}</ul></div><div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;"><button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionPreviewByIndex('${safeExId}', ${qIdx})">👁️ Xem thử</button><button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionByIndex('${safeExId}', ${qIdx}, ${otapEscapeHtmlAttr(JSON.stringify((mergedErrs[qIdx]||[]).join('; ')))})">✨ Sửa / AI sửa</button><button type="button" class="btn btn-sm" id="btn-eam-swap-${qIdx}" style="background:#0f766e;" onclick="replaceExamEditorQuestionWithAi('${safeExId}', ${qIdx})">🔄 Đổi câu khác</button></div></div>`;}).join("");}
+function renderExamAuditReport(ex,aiFindingsMap){
+  const rawQs=getQuestionsForExamEditor(ex);
+  const sumBox=document.getElementById('eam-summary-box');
+  const resBox=document.getElementById('eam-results');
+  const balBtn=document.getElementById('btn-eam-balance-mcq');
+  const fixAllBtn=document.getElementById('btn-eam-auto-fix-all');
+  if(!Array.isArray(rawQs)||rawQs.length===0){
+    if(sumBox)sumBox.innerHTML="Đề này sinh ngẫu nhiên theo ma trận (chưa có danh sách câu cố định để rà soát).";
+    if(resBox)resBox.innerHTML="";
+    if(balBtn)balBtn.classList.add('hidden');
+    if(fixAllBtn)fixAllBtn.classList.add('hidden');
+    return;
+  }
+  const qs=rawQs.map(q=>{
+    if(!q||typeof q!=="object")return q;
+    const copy={...q};
+    if(Array.isArray(q.options))copy.options=[...q.options];
+    if(Array.isArray(q.statements))copy.statements=q.statements.map(st=>({...(st||{})}));
+    try{return applyMathTypeConversionToQuestion(copy,false);}catch(_){return copy;}
+  });
+  const integrity=otapAuditExamFullIntegrity(qs,ex,null,{enforceCrossExam:false,existingExamAudit:true,enforceMatrix:true,inferStandardBlueprint:true});
+  const mcqCounts=[0,0,0,0];let mcqTot=0;
+  qs.forEach(q=>{if(q&&q.type==="mcq"&&typeof q.answer==="number"&&q.answer>=0&&q.answer<=3){mcqCounts[q.answer]++;mcqTot++;}});
+  const maxMcqCnt=Math.max(...mcqCounts);
+  const isSkewedMcq=mcqTot>=4&&(maxMcqCnt/mcqTot>=0.55);
+  if(balBtn)balBtn.classList.toggle('hidden',!isSkewedMcq);
+
+  const mergedErrs={};
+  Object.keys(integrity.reasonsByIndex||{}).forEach(k=>{mergedErrs[Number(k)]=[...(integrity.reasonsByIndex[k]||[])];});
+  if(aiFindingsMap&&typeof aiFindingsMap==="object"){
+    Object.keys(aiFindingsMap).forEach(k=>{
+      const idx=Number(k);
+      mergedErrs[idx]=[...(mergedErrs[idx]||[]),`🧠 AI Giải độc lập: ${aiFindingsMap[k]}`];
+    });
+  }
+  const badIndices=Object.keys(mergedErrs).map(Number).sort((a,b)=>a-b);
+  const missingSlots=Array.isArray(integrity.missingSlots)?integrity.missingSlots:[];
+  const hasAnyIssue=badIndices.length>0||missingSlots.length>0||isSkewedMcq;
+  if(fixAllBtn){
+    fixAllBtn.classList.toggle('hidden',!hasAnyIssue);
+    fixAllBtn.innerText=missingSlots.length>0
+      ?`⚡ AI tự sửa ${badIndices.length} câu lỗi & bổ sung +${missingSlots.length} câu thiếu (→ 0 lỗi)`
+      :`⚡ AI tự sửa sạch ${badIndices.length} câu lỗi (→ 0 lỗi)`;
+  }
+
+  if(sumBox){
+    const countPart=integrity.totalTarget&&integrity.totalTarget!==qs.length
+      ?`<b>Tổng số câu: <span style="color:#dc2626;">${qs.length}/${integrity.totalTarget}</span></b> <span style="background:#fee2e2;color:#991b1b;padding:1px 7px;border-radius:8px;font-weight:700;font-size:0.8rem;">⚠ Thiếu ${missingSlots.length||Math.max(0,integrity.totalTarget-qs.length)} câu${integrity.deficitSummary?": "+integrity.deficitSummary:""}</span>`
+      :`<b>Tổng số câu: ${qs.length}${integrity.totalTarget?"/"+integrity.totalTarget:""}</b>`;
+    const distTxt=mcqTot>0?` • Phân bố đáp án TN: A(${mcqCounts[0]}) B(${mcqCounts[1]}) C(${mcqCounts[2]}) D(${mcqCounts[3]})${isSkewedMcq?' <b style="color:#dc2626;">⚠ Bị dồn đáp án!</b>':''}`:"";
+    sumBox.style.background=!hasAnyIssue?"#ecfdf5":"#fef2f2";
+    sumBox.style.borderColor=!hasAnyIssue?"#6ee7b7":"#fca5a5";
+    sumBox.innerHTML=`${countPart} • Phát hiện <b style="color:${badIndices.length===0?'#059669':'#dc2626'};">${badIndices.length} câu cần kiểm tra/sửa</b>${distTxt}`;
+  }
+  if(!hasAnyIssue){
+    resBox.innerHTML=`<div style="padding:16px; text-align:center; background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:10px; color:#065f46; font-weight:700;">✅ ĐẠT CHUẨN 0 LỖI &amp; ĐỦ ${qs.length}/${integrity.totalTarget||qs.length} CÂU! Không phát hiện lỗi ma trận, thiếu câu, trùng lặp, đáp án hay MathType. Thầy có thể bấm <b>🧠 AI Giải độc lập</b> để kiểm chứng sâu toán học từng câu.</div>`;
+    return;
+  }
+  const safeExId=otapEscapeHtmlAttr(ex.id);
+  const missingCardHtml=missingSlots.length>0
+    ?`<div class="q-item-row" style="border:2px solid #f59e0b; background:#fffbeb; margin-bottom:10px;"><div style="font-size:0.88rem; font-weight:800; color:#92400e;">➕ PHÁT HIỆN THIẾU ${missingSlots.length} CÂU SO VỚI ${otapEscapeHtmlAttr(integrity.blueprint?.sourceLabel||"MA TRẬN CHUẨN")} (${qs.length}/${integrity.totalTarget} câu)</div><ul style="margin:6px 0 6px 18px; padding:0; font-size:0.82rem; color:#78350f; line-height:1.5;">${missingSlots.map((sl,si)=>`<li>Ô thiếu #${si+1}: <b>${sl.type==="tf"?"Đúng/Sai (4 ý)":`${sl.type.toUpperCase()} – mức [${sl.level}]`}</b> • ${otapEscapeHtmlAttr(sl.lessonTitle||sl.chapterId||"")}</li>`).join("")}</ul><div style="font-size:0.8rem; color:#92400e;">👉 Bấm nút xanh <b>⚡ AI tự sửa lỗi &amp; bổ sung câu thiếu</b> ở trên để AI tự động sửa toàn bộ câu sai và sinh bổ sung đúng ${missingSlots.length} câu còn thiếu (0% trùng lặp với ${qs.length} câu hiện có).</div></div>`
+    :"";
+  const badCardsHtml=badIndices.map(qIdx=>{
+    const q=qs[qIdx];
+    const plain=String(q.q||"").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi," [Hình/Bảng] ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+    const reasonsHtml=(mergedErrs[qIdx]||[]).map(r=>`<li>${r}</li>`).join("");
+    return`<div class="q-item-row" style="border:1.5px solid #fca5a5; background:#fff; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;"><div style="flex:1; min-width:0;"><div style="font-size:0.84rem; font-weight:800; color:#b91c1c;">⚠ Câu ${qIdx+1} [${(q.type||"mcq").toUpperCase()}${q.level?" – "+q.level:""}]</div><div style="font-size:0.85rem; color:#0f172a; margin-top:2px;">${plain.slice(0,170)}${plain.length>170?"...":""}</div><ul style="margin:5px 0 0 18px; padding:0; font-size:0.81rem; color:#991b1b; line-height:1.45;">${reasonsHtml}</ul></div><div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;"><button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionPreviewByIndex('${safeExId}', ${qIdx})">👁️ Xem thử</button><button type="button" class="btn btn-outline btn-sm" onclick="openExamQuestionByIndex('${safeExId}', ${qIdx}, ${otapEscapeHtmlAttr(JSON.stringify((mergedErrs[qIdx]||[]).join('; ')))})">✨ Sửa / AI sửa</button><button type="button" class="btn btn-sm" id="btn-eam-swap-${qIdx}" style="background:#0f766e;" onclick="replaceExamEditorQuestionWithAi('${safeExId}', ${qIdx})">🔄 Đổi câu khác</button></div></div>`;
+  }).join("");
+  resBox.innerHTML=missingCardHtml+badCardsHtml;
+}
+
+async function otapAutoFixAndSupplementExamFromAuditModal(){
+  const examId=document.getElementById('eam-exam-id')?.value;
+  const ex=getAllExamsList(true).find(item=>item.id===examId);
+  if(!ex)return;
+  const rawQs=getQuestionsForExamEditor(ex);
+  if(!Array.isArray(rawQs)||rawQs.length===0){alert("Đề chưa có danh sách câu hỏi cố định để sửa.");return;}
+  const apiKey=(typeof athGetGeminiApiKey==="function"?athGetGeminiApiKey():"")||(document.getElementById('ai-gemini-key')?.value||localStorage.getItem('GEMINI_API_KEY_CFG')||"").trim();
+  if(!apiKey){alert("Thầy vui lòng nhập & lưu Gemini API Key (trong 🤖 Tạo đề AI hoặc ⚡ Giao việc AI) để AI tự viết lại câu lỗi và bổ sung câu còn thiếu.");return;}
+
+  const btn=document.getElementById('btn-eam-auto-fix-all');
+  const stEl=document.getElementById('eam-ai-status');
+  const origTxt=btn?btn.innerText:"";
+  if(btn){btn.disabled=true;btn.innerText="⏳ Đang chạy vòng lặp sửa & bổ sung..."; }
+  const setSt=(msg)=>{if(stEl)stEl.innerText=msg;};
+
+  try{
+    const auditOpts={enforceCrossExam:false,existingExamAudit:true,enforceMatrix:true,inferStandardBlueprint:true};
+    const checkSkew=(arr)=>{
+      const cnt=[0,0,0,0];let tot=0;
+      arr.forEach(q=>{if(q&&q.type==="mcq"&&typeof q.answer==="number"&&q.answer>=0&&q.answer<=3){cnt[q.answer]++;tot++;}});
+      return tot>=4&&(Math.max(...cnt)/tot)>=0.55;
+    };
+    let qsWork=rawQs.map(q=>{const c=athCloneQuestion(q);try{return applyMathTypeConversionToQuestion(c,false);}catch(_){return c;}});
+    let totalRepaired=0;
+    let totalSupp=0;
+    let curAudit=otapAuditExamFullIntegrity(qsWork,ex,null,auditOpts);
+    const prevAiFindings=(window._lastExamAuditAiFindings&&window._lastExamAuditAiFindings[ex.id])||{};
+
+    for(let cycle=1;cycle<=4;cycle++){
+      setSt(`🔄 Chu kỳ ${cycle}/4: Chuẩn hóa MathType & đối chiếu đáp án...`);
+      qsWork=qsWork.map(q=>{
+        let w=q;
+        if(typeof otapPromoteOptimalProposalAndStripMeta==="function")w=otapPromoteOptimalProposalAndStripMeta(w);
+        if(typeof window.reconcileQuestionAnswerWithSolution==="function")window.reconcileQuestionAnswerWithSolution(w);
+        w=otapAutoHealQuestionMathType(applyMathTypeConversionToQuestion(w,false));
+        if(typeof w.q==="string"&&!/<svg\b|<img\b|<table\b/i.test(w.q)&&otapQuestionNeedsVisual(w.q.replace(/<[^>]+>/g," "))){
+          w.q=ensureVisualConsistency(w.q,false,w);
+        }
+        return otapEnsureDualModeSolutionVisual(otapStripMetaDebateFromQuestion(w));
+      });
+
+      curAudit=otapAuditExamFullIntegrity(qsWork,ex,null,auditOpts);
+      const rejectSet=new Set(curAudit.rejectedIndices||[]);
+      const reasonsMap={};
+      Object.keys(curAudit.reasonsByIndex||{}).forEach(k=>{reasonsMap[Number(k)]=[...curAudit.reasonsByIndex[k]];});
+      if(cycle===1){
+        Object.keys(prevAiFindings).forEach(k=>{
+          const i=Number(k);
+          if(i>=0&&i<qsWork.length){
+            rejectSet.add(i);
+            reasonsMap[i]=[...(reasonsMap[i]||[]),"AI Giải độc lập: "+prevAiFindings[k]];
+          }
+        });
+      }
+      const rejectArr=[...rejectSet].sort((a,b)=>a-b);
+
+      if(rejectArr.length>0){
+        setSt(`🔧 Chu kỳ ${cycle}/4: AI đang viết lại ${rejectArr.length} câu lỗi (chia lô 5 câu)...`);
+        const rep=await repairRejectedQuestionsWithGroup1(qsWork,rejectArr,reasonsMap,ex,null,apiKey,(msg)=>{
+          setSt(`Chu kỳ ${cycle}/4: ${msg}`);
+        });
+        if(rep.repairedCount>0){
+          qsWork=rep.questions;
+          totalRepaired+=rep.repairedCount;
+        }
+      }
+
+      curAudit=otapAuditExamFullIntegrity(qsWork,ex,null,auditOpts);
+      if(curAudit.missingSlots.length>0){
+        setSt(`➕ Chu kỳ ${cycle}/4: AI đang sinh bổ sung +${curAudit.missingSlots.length} câu còn thiếu (${curAudit.deficitSummary})...`);
+        const supRes=await otapGenerateMissingSlotQuestionsBatched(curAudit.missingSlots,qsWork,ex,null,apiKey,(msg)=>{
+          setSt(`Chu kỳ ${cycle}/4: ${msg}`);
+        });
+        if(supRes.length>0){
+          supRes.forEach(s=>{if(s&&s.question){qsWork.push(s.question);totalSupp++;}});
+          qsWork=sortQuestionsEasyToHardBySection(qsWork,false).map((q,qi)=>({...q,id:`${ex.id}_Q${qi+1}`}));
+        }
+      }
+
+      const mtRes=await otapAuditAndFixMathTypeLoop(qsWork,apiKey,2);
+      qsWork=mtRes.questions.map(q=>otapEnsureDualModeSolutionVisual(otapStripMetaDebateFromQuestion(q)));
+      if(checkSkew(qsWork))otapBalanceMcqAnswerDistribution(qsWork,true);
+      qsWork=sortQuestionsEasyToHardBySection(qsWork,false).map((q,qi)=>({...q,id:`${ex.id}_Q${qi+1}`}));
+
+      curAudit=otapAuditExamFullIntegrity(qsWork,ex,null,auditOpts);
+      if(curAudit.passed&&curAudit.missingSlots.length===0&&!checkSkew(qsWork)){
+        break;
+      }
+    }
+
+    const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});
+    pools[ex.id]=qsWork;
+    otapWriteJson('AI_CLONED_EXAM_POOLS',pools);
+    if(window.PUBLISHED_EXAM_POOLS&&window.PUBLISHED_EXAM_POOLS[ex.id]){
+      window.PUBLISHED_EXAM_POOLS[ex.id]=qsWork;
+    }
+    if(window._lastExamAuditAiFindings)delete window._lastExamAuditAiFindings[ex.id];
+    renderExamAuditReport(ex,null);
+    if(typeof renderExamsPanel==="function"){
+      const p=document.getElementById('panel-exams');
+      if(p&&!p.classList.contains('hidden'))renderExamsPanel();
+    }
+    const doneMsg=curAudit.passed&&curAudit.missingSlots.length===0
+      ?`✅ HOÀN TẤT 0 LỖI • ĐỦ ${qsWork.length}/${curAudit.totalTarget} CÂU (AI sửa ${totalRepaired} câu, bổ sung +${totalSupp} câu thiếu)! Hãy bấm "🚀 Phát hành lên GitHub" để cập nhật cho HS.`
+      :`⚠️ Đã sửa ${totalRepaired} câu & bổ sung +${totalSupp} câu (còn ${curAudit.totalErrors} lỗi) — thầy có thể bấm chạy thêm 1 lượt nữa!`;
+    setSt(doneMsg);
+  }catch(err){
+    setSt("❌ Lỗi khi AI sửa & bổ sung đề: "+(err&&err.message?err.message:String(err)));
+  }finally{
+    if(btn){btn.disabled=false;if(origTxt)btn.innerText=origTxt;}
+  }
+}
 function balanceCurrentAuditedExamMcq(){const examId=document.getElementById('eam-exam-id')?.value;const ex=getAllExamsList(true).find(item=>item.id===examId);if(!ex)return;const qs=getQuestionsForExamEditor(ex).map(q=>({...q}));const res=otapBalanceMcqAnswerDistribution(qs,true);const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});pools[ex.id]=qs;otapWriteJson('AI_CLONED_EXAM_POOLS',pools);if(window.PUBLISHED_EXAM_POOLS&&Array.isArray(window.PUBLISHED_EXAM_POOLS[ex.id])){window.PUBLISHED_EXAM_POOLS[ex.id]=qs;}
 renderExamAuditReport(ex,window._lastExamAuditAiFindings[ex.id]||null);alert(`✅ Đã trộn đều đáp án A/B/C/D cho ${res.rebalanced} câu trắc nghiệm và đồng bộ chữ 'Chọn A/B/C/D' trong lời giải!`);}
 async function runAiIndependentExamAudit(){const examId=document.getElementById('eam-exam-id')?.value;const ex=getAllExamsList(true).find(item=>item.id===examId);if(!ex)return;const apiKey=(document.getElementById('ai-gemini-key')?.value||localStorage.getItem('GEMINI_API_KEY_CFG')||"").trim();if(!apiKey){alert("Thầy vui lòng nhập & lưu Gemini API Key trong mục 🤖 Tạo đề AI trước khi dùng tính năng AI Giải độc lập.");return;}
@@ -3182,7 +3573,7 @@ if(hEl){hEl.className="ath-badge "+(hasGh?"green":"amber");hEl.textContent=hasGh
 function athPromptQuickGeminiKey(){const cur=athGetGeminiApiKey();const entered=prompt("Dán Gemini API Key (bắt đầu bằng AIza..., lấy miễn phí tại aistudio.google.com/apikey):",cur);if(entered===null)return;const clean=entered.trim();if(!clean){alert("Chưa nhập mã API Key.");return;}
 safeLocalSet("GEMINI_API_KEY_CFG",clean);const aiInp=document.getElementById("ai-gemini-key");if(aiInp)aiInp.value=clean;if(typeof loadGeminiApiKeyToInput==="function")loadGeminiApiKeyToInput();athRefreshCredentialsStatus();alert("✅ Đã lưu Gemini API Key sẵn sàng cho AI thực thi!");}
 function openAiTaskHubView(){if(currentUser.role==="student")return;otapPushNavSnapshot();hideAllPortalViews();const v=document.getElementById("view-ai-task-hub");if(v)v.classList.remove("hidden");const _preSnap=typeof athReadSharedAiMatrixSnapshot==="function"?athReadSharedAiMatrixSnapshot():null;const _t1g=document.getElementById("ath-t1-grade");if(_preSnap&&_preSnap.totalQ>0&&_t1g&&_preSnap.grade){_t1g.value=String(_preSnap.grade);}athRefreshCredentialsStatus();athOnTask1GradeOrTypeChange();athOnTask1MatrixModeChange(false);athOnTask2SourceChange();athRefreshTask2ExamSelect();athRefreshTask4ExamSelect();athUpdateSelectionSummary();window.scrollTo(0,0);}
-function athSetExecutionMode(mode){const m=mode==="apply"?"apply":"report";window._athState.mode=m;const bRep=document.getElementById("ath-mode-btn-report");const bApp=document.getElementById("ath-mode-btn-apply");if(bRep)bRep.className="ath-mode-card"+(m==="report"?" active-report":"");if(bApp)bApp.className="ath-mode-card"+(m==="apply"?" active-apply":"");athUpdateSelectionSummary();}
+function athSetExecutionMode(mode){const m=mode==="apply"?"apply":"report";window._athState.mode=m;const bRep=document.getElementById("ath-mode-btn-report");const bApp=document.getElementById("ath-mode-btn-apply");if(bRep)bRep.className="ath-mode-card"+(m==="report"?" active-report":"");if(bApp)bApp.className="ath-mode-card"+(m==="apply"?" active-apply":"");if(m==="apply"&&!window._athUserToggledT4AiRepair){const t4AiChk=document.getElementById("ath-t4-ai-repair");if(t4AiChk&&typeof athGetGeminiApiKey==="function"&&athGetGeminiApiKey()){t4AiChk.checked=true;}}athUpdateSelectionSummary();}
 function athToggleTaskCard(taskKey,ev){if(ev&&ev.target&&ev.target.tagName==="INPUT")return;const chk=document.getElementById("ath-chk-"+taskKey);if(!chk)return;chk.checked=!chk.checked;athOnTaskCheckboxChange(taskKey);}
 function athOnTaskCheckboxChange(taskKey){const chk=document.getElementById("ath-chk-"+taskKey);const card=document.getElementById("ath-card-"+taskKey);if(card&&chk)card.classList.toggle("selected",Boolean(chk.checked));athUpdateSelectionSummary();}
 function athToggleAllTasks(checked){["gen_exam","open_room","dedup_bank","audit_exams","audit_lectures","optimize_storage","self_heal_files"].forEach(k=>{const chk=document.getElementById("ath-chk-"+k);if(chk){chk.checked=Boolean(checked);athOnTaskCheckboxChange(k);}});}
@@ -3193,7 +3584,7 @@ const t7ModeInp=document.getElementById("ath-t7-mode-hint");if(t7ModeInp){t7Mode
 const t7Badge=document.getElementById("ath-t7-telemetry-badge");if(t7Badge){const errCnt=(window._athErrorTelemetry||[]).length;t7Badge.textContent=errCnt>0?`⚠️ ${errCnt} lỗi phiên • 20 vòng`:"🛡️ 20 vòng = 0 lỗi";}
 athUpdatePickMatrixSummary();}
 function athApplyPreset(presetName){athToggleAllTasks(false);const pick=(k)=>{const c=document.getElementById("ath-chk-"+k);if(c){c.checked=true;athOnTaskCheckboxChange(k);}};if(presetName==="exam_and_publish"){athSetExecutionMode("apply");pick("gen_exam");const pub=document.getElementById("ath-t1-auto-publish");if(pub)pub.checked=true;}else if(presetName==="full_room_pipeline"){athSetExecutionMode("apply");pick("gen_exam");pick("open_room");const src=document.getElementById("ath-t2-source");if(src){src.value="from_task1";athOnTask2SourceChange();}
-const lk=document.getElementById("ath-t2-lock-vault");if(lk)lk.checked=true;const sc=document.getElementById("ath-t2-sync-cloud");if(sc)sc.checked=true;}else if(presetName==="clean_warehouse"){athSetExecutionMode("apply");pick("dedup_bank");pick("audit_exams");pick("optimize_storage");}else if(presetName==="full_audit_report"){athSetExecutionMode("report");pick("dedup_bank");pick("audit_exams");pick("audit_lectures");pick("optimize_storage");pick("self_heal_files");}else if(presetName==="self_heal_2files"){athSetExecutionMode("apply");pick("audit_exams");pick("self_heal_files");const tg=document.getElementById("ath-t7-target");if(tg)tg.value="both";}
+const lk=document.getElementById("ath-t2-lock-vault");if(lk)lk.checked=true;const sc=document.getElementById("ath-t2-sync-cloud");if(sc)sc.checked=true;}else if(presetName==="clean_warehouse"){athSetExecutionMode("apply");pick("dedup_bank");pick("audit_exams");pick("optimize_storage");const t4c=document.getElementById("ath-t4-ai-repair");if(t4c)t4c.checked=Boolean(athGetGeminiApiKey());}else if(presetName==="full_audit_report"){athSetExecutionMode("report");pick("dedup_bank");pick("audit_exams");pick("audit_lectures");pick("optimize_storage");pick("self_heal_files");}else if(presetName==="self_heal_2files"){athSetExecutionMode("apply");pick("audit_exams");pick("self_heal_files");const tg=document.getElementById("ath-t7-target");if(tg)tg.value="both";const t4c=document.getElementById("ath-t4-ai-repair");if(t4c)t4c.checked=Boolean(athGetGeminiApiKey());}
 athUpdateSelectionSummary();}
 function athRestoreSharedAiMatrixHome(){const wrap=document.getElementById("ai-matrix-table-wrap");const home=document.getElementById("ai-matrix-home-anchor");if(wrap&&home&&wrap.parentElement!==home){home.appendChild(wrap);}}
 function athEnsureSharedAiMatrixForGrade(grade){const g=String(grade||document.getElementById("ath-t1-grade")?.value||"12");const aiGradeEl=document.getElementById("ai-grade");if(aiGradeEl&&String(aiGradeEl.value)!==g){aiGradeEl.value=g;}
@@ -3221,8 +3612,8 @@ function athOnTask2SourceChange(){const src=document.getElementById("ath-t2-sour
 function athRefreshTask2ExamSelect(){const sel=document.getElementById("ath-t2-exam-select");if(!sel)return;const exams=getAllExamsList(true);const locked=typeof getLockedRoomExamIdsSet==="function"?getLockedRoomExamIdsSet():new Set();sel.innerHTML=exams.length>0?exams.map(ex=>{const isCloud=(window._cloudConfirmedExamIds&&window._cloudConfirmedExamIds.has(ex.id))||MATRIX_EXAMS.some(m=>m.id===ex.id);return`<option value="${otapEscapeHtmlAttr(ex.id)}">${locked.has(ex.id)?"🔒 ":""}[Toán ${ex.grade||"12"}] ${otapEscapeHtmlAttr(ex.title)} (${isCloud?"☁️":"⚠️ Chưa lên web"})</option>`;}).join(""):'<option value="">-- Chưa có đề nào --</option>';}
 function athRefreshTask4ExamSelect(){const sel=document.getElementById("ath-t4-target");if(!sel)return;const g=document.getElementById("ath-t4-grade")?.value||"12";const exams=getAllExamsList(true).filter(e=>e&&(g==="ALL"||String(e.grade)===String(g)));sel.innerHTML=`<option value="ALL">Tất cả đề (${exams.length} đề)</option>`+exams.map(ex=>`<option value="${otapEscapeHtmlAttr(ex.id)}">[Toán ${ex.grade||"12"}] ${otapEscapeHtmlAttr(ex.title)}</option>`).join("");}
 function athSelectChaptersForExamScope(grade,examType,chapterChoice){const allChs=(CURRICULUM_TREE&&CURRICULUM_TREE[String(grade)]&&CURRICULUM_TREE[String(grade)].chapters)||[];if(allChs.length===0)return[];if(chapterChoice&&chapterChoice!=="AUTO"){const one=allChs.find(c=>c.id===chapterChoice);if(one)return[one];}
-const g=String(grade);const hk1Count=g==="12"?Math.min(3,allChs.length):Math.min(5,allChs.length);const gk1Count=g==="12"?Math.min(2,allChs.length):Math.min(3,allChs.length);if(/cuối kì\s*1/i.test(examType))return allChs.slice(0,hk1Count);if(/cuối kì\s*2/i.test(examType)){const hk2=allChs.slice(hk1Count);return hk2.length>0?hk2:allChs;}
-if(/giữa kì/i.test(examType))return allChs.slice(0,gk1Count);if(/thường xuyên|ôn luyện/i.test(examType))return allChs.slice(0,1);return allChs;}
+const g=String(grade);const hk1Count=g==="12"?Math.min(3,allChs.length):Math.min(5,allChs.length);const gk1Count=g==="12"?Math.min(2,allChs.length):Math.min(3,allChs.length);if(/cuối\s*k[ìỳ]\s*1|\bhk\s*1\b|\bck\s*(?:1|i)\b/i.test(examType))return allChs.slice(0,hk1Count);if(/cuối\s*k[ìỳ]\s*2|\bhk\s*2\b|\bck\s*(?:2|ii)\b/i.test(examType)){const hk2=allChs.slice(hk1Count);return hk2.length>0?hk2:allChs;}
+if(/giữa\s*k[ìỳ]|\bgk\s*(?:1|i)\b/i.test(examType))return allChs.slice(0,gk1Count);if(/thường xuyên|ôn luyện/i.test(examType))return allChs.slice(0,1);return allChs;}
 function athBuildAutoMatrixForConfig(grade,examType,matrixMode,chapterChoice,customCounts,specText){const g=String(grade||"12");const selectedChapters=athSelectChaptersForExamScope(g,examType,chapterChoice);const flatLessons=[];selectedChapters.forEach(ch=>{(ch.lessons||[]).forEach(ls=>{flatLessons.push({chapterId:ch.id,lessonId:ls.id,lessonTitle:ls.title});});});if(flatLessons.length===0){flatLessons.push({chapterId:`T${g}_C1`,lessonId:`T${g}_C1_B1`,lessonTitle:`Bài 1 (Toán ${g})`});}
 if(matrixMode==="pick_matrix"){const snap=athReadSharedAiMatrixSnapshot();if(snap.matrixRows&&snap.matrixRows.length>0){return{matrix:snap.matrixRows,firstChapterId:snap.firstChapterId||flatLessons[0].chapterId,counts:snap.counts};}}
 const isShortExam=/thường xuyên|ôn luyện/i.test(examType);let counts;if(matrixMode==="pick_matrix"&&customCounts){counts=customCounts;}else if(matrixMode==="file_spec"&&specText){const mMcq=specText.match(/(\d{1,2})\s*(?:câu\s*)?(?:trắc\s*nghiệm|nhiều\s*lựa\s*chọn|TN\b)/i);const mTf=specText.match(/(\d{1,2})\s*(?:câu\s*)?(?:đúng\s*[\/-]?\s*sai|ĐS\b)/i);const mSh=specText.match(/(\d{1,2})\s*(?:câu\s*)?(?:trả\s*lời\s*ngắn|TLN\b)/i);const mEs=specText.match(/(\d{1,2})\s*(?:câu\s*)?(?:tự\s*luận|TL\b)/i);const totMcq=mMcq?Math.min(24,Math.max(0,parseInt(mMcq[1],10))):(isShortExam?6:12);const totTf=mTf?Math.min(8,Math.max(0,parseInt(mTf[1],10))):(isShortExam?2:4);const totSh=mSh?Math.min(12,Math.max(0,parseInt(mSh[1],10))):(isShortExam?2:6);const totEs=mEs?Math.min(6,Math.max(0,parseInt(mEs[1],10))):0;const mcqNb=Math.ceil(totMcq*0.5);const mcqTh=Math.floor(totMcq*0.34);const mcqVd=Math.max(0,totMcq-mcqNb-mcqTh);const shTh=Math.floor(totSh*0.34);const shVd=Math.max(0,totSh-shTh);counts={mcqNb,mcqTh,mcqVd,tf:totTf,shNb:0,shTh,shVd,esVd:totEs};}else if(isShortExam){counts={mcqNb:3,mcqTh:2,mcqVd:1,tf:2,shNb:0,shTh:1,shVd:1,esVd:0};}else{counts={mcqNb:6,mcqTh:4,mcqVd:2,tf:4,shNb:0,shTh:2,shVd:4,esVd:0};}
@@ -3353,13 +3744,71 @@ return{code,examId:ex.id,examTitle:ex.title,grade:ex.grade||"12",password:t2.pas
 if(t2.syncCloud||report.ctx.needsGitHubPush){const ghRes=await publishExamsDirectlyToGitHub({silent:true});if(ghRes&&ghRes.ok){report.ctx.needsGitHubPush=false;details.push(`☁️ Đã đồng bộ ngay ${ghRes.roomCount} phòng thi & ${ghRes.examCount} đề lên GitHub — điện thoại HS vào được ngay!`);}else{details.push("⚠️ Phòng đã lưu trên máy GV nhưng chưa đồng bộ GitHub (chưa có GitHub Token). Hãy mở '☁️ Cấu hình GitHub Token' hoặc tải file JSON lên GitHub.");}}
 if(typeof renderSavedExamRoomsList==="function")renderSavedExamRoomsList();}else{details.push("📋 Chế độ Chỉ Báo cáo: Đã dựng trước cấu hình phòng thi & link mẫu (chưa mở phòng thật).");}
 plannedRooms.forEach(pr=>{details.push(`🚪 Phòng ${pr.code} → [${pr.examTitle}] | MK: ${pr.password||"Không"} | ${pr.strictMode?"Thi nghiêm túc":"Thi thử"} | Tab: ${pr.maxTabSwitches}`);});report.results.push({key:"open_room",title:`2. 🚪 Mở Phòng thi (${plannedRooms.length} phòng)`,status:"ok",summary:isApply?`Đã mở thành công ${plannedRooms.length} phòng thi và gắn đề sẵn sàng gửi link Zalo.`:`Đã lên phương án mở ${plannedRooms.length} phòng thi — bấm Áp dụng để mở thật.`,details
-});}catch(err2){report.results.push({key:"open_room",title:"2. 🚪 Mở Phòng thi",status:"err",summary:"Lỗi mở phòng: "+err2.message,details:[]});}}else if(taskKey==="dedup_bank"){try{const t3=cfg.t3;athSetProgress(basePct,`🔍 [${tIdx+1}/${totalTasks}] Đang quét câu hỏi trùng trong Ngân hàng (ngưỡng ≥ ${t3.pct}%)...`,"Phân cụm Jaccard shingles + chấm điểm giữ bản chất lượng nhất (0 tốn API).");if(t3.scope==="ALL"){await Promise.all(["10","11","12"].map(g=>loadQuestionBankForGrade(g,false)));}else{await loadQuestionBankForGrade(t3.scope,false);}
-const scan=athAnalyzeBankDuplicatesCore(t3.scope,t3.pct);report.ctx.pendingDedupIds=scan.duplicateIds;const details=scan.groups.slice(0,12).map((grp,gi)=>{const keepPlain=String(grp.keep.q||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,85);const dupSummary=grp.duplicates.map(d=>`${d.q.id} (${d.simPct}%)`).join(", ");return`Nhóm ${gi+1}: Giữ [${grp.keep.id}] "${keepPlain}..." → Trùng dư: ${dupSummary}`;});if(scan.groups.length>12)details.push(`... và còn ${scan.groups.length-12} nhóm trùng khác.`);if(isApply&&scan.duplicateIds.length>0){const delSet=new Set(scan.duplicateIds);window._athState.undoDeletedBankQuestions=(window.ALL_QUESTIONS||[]).filter(q=>q&&delSet.has(q.id)).map(athCloneQuestion);window.ALL_QUESTIONS=(window.ALL_QUESTIONS||[]).filter(q=>q&&!delSet.has(q.id));try{const saved=otapReadJson("CUSTOM_WORD_QUESTIONS",[]);otapWriteJson("CUSTOM_WORD_QUESTIONS",saved.filter(q=>q&&!delSet.has(q.id)));}catch(_){}
-if(typeof renderQuestionBankTreePanel==="function")renderQuestionBankTreePanel();details.unshift(`🗑️ Đã tự động xóa sạch ${scan.duplicateIds.length} câu trùng dư thừa (đã lưu bản dự phòng để Hoàn tác nếu cần).`);}
-report.results.push({key:"dedup_bank",title:`3. 🔍 Rà soát trùng Ngân hàng (≥ ${t3.pct}%)`,status:scan.duplicateIds.length===0?"ok":(isApply?"ok":"warn"),summary:scan.duplicateIds.length===0?`Đã quét ${scan.scanned} câu hỏi — Ngân hàng SẠCH 100%, không có câu trùng ≥ ${t3.pct}%.`:(isApply?`Đã quét ${scan.scanned} câu → phát hiện ${scan.groups.length} cụm trùng và TỰ ĐỘNG XÓA ${scan.duplicateIds.length} câu dư thừa.`:`Đã quét ${scan.scanned} câu → phát hiện ${scan.groups.length} cụm trùng (${scan.duplicateIds.length} câu nên xóa). Đang ở chế độ Báo cáo nên chưa xóa.`),details
-});}catch(err3){report.results.push({key:"dedup_bank",title:"3. 🔍 Rà soát trùng Ngân hàng",status:"err",summary:"Lỗi quét ngân hàng: "+err3.message,details:[]});}}else if(taskKey==="audit_exams"){try{
+});}catch(err2){report.results.push({key:"open_room",title:"2. 🚪 Mở Phòng thi",status:"err",summary:"Lỗi mở phòng: "+err2.message,details:[]});}}else if(taskKey==="dedup_bank"){try{
+  const t3=cfg.t3;
+  athSetProgress(basePct,`🔍 [${tIdx+1}/${totalTasks}] Đang quét câu trùng & lỗi ký hiệu MathType (\\vectơ) trong Ngân hàng (≥ ${t3.pct}%)...`,"Phân cụm Jaccard shingles + chấm điểm giữ bản chất lượng nhất (0 tốn API).");
+  if(t3.scope==="ALL"){await Promise.all(["10","11","12"].map(g=>loadQuestionBankForGrade(g,false)));}else{await loadQuestionBankForGrade(t3.scope,false);}
+  const scan=athAnalyzeBankDuplicatesCore(t3.scope,t3.pct);
+  report.ctx.pendingDedupIds=scan.duplicateIds;
+  const details=scan.groups.slice(0,12).map((grp,gi)=>{
+    const keepPlain=String(grp.keep.q||"").replace(/\\{1,2}vectơ/gi,"vectơ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,85);
+    const dupSummary=grp.duplicates.map(d=>`${d.q.id} (${d.simPct}%)`).join(", ");
+    return`Nhóm ${gi+1}: Giữ [${grp.keep.id}] "${keepPlain}..." → Trùng dư: ${dupSummary}`;
+  });
+  if(scan.groups.length>12)details.push(`... và còn ${scan.groups.length-12} nhóm trùng khác.`);
+
+  let mtHealedBankCnt=0;
+  if(isApply){
+    if(scan.duplicateIds.length>0){
+      const delSet=new Set(scan.duplicateIds);
+      window._athState.undoDeletedBankQuestions=(window.ALL_QUESTIONS||[]).filter(q=>q&&delSet.has(q.id)).map(athCloneQuestion);
+      window.ALL_QUESTIONS=(window.ALL_QUESTIONS||[]).filter(q=>q&&!delSet.has(q.id));
+      details.unshift(`🗑️ Đã tự động xóa sạch ${scan.duplicateIds.length} câu trùng dư thừa (đã lưu bản dự phòng để Hoàn tác nếu cần).`);
+    }
+    const delSetAll=new Set(scan.duplicateIds||[]);
+    const inScope=(q)=>q&&(t3.scope==="ALL"||String(q.grade)===String(t3.scope));
+    window.ALL_QUESTIONS=(window.ALL_QUESTIONS||[]).map(q=>{
+      if(!inScope(q))return q;
+      const rawBundle=JSON.stringify(q._rawSource||{q:q.q,options:q.options,statements:q.statements,solution:q.solution});
+      if(/\\{1,2}vectơ|\\{1,2}vec\s+tơ|\d\{\s*,\s*\}\d/i.test(rawBundle)||otapFindMathTypeDefectsInQuestion(q).length>0){
+        mtHealedBankCnt++;
+        return otapAutoHealQuestionMathType(q);
+      }
+      return q;
+    });
+    try{
+      let saved=otapReadJson("CUSTOM_WORD_QUESTIONS",[]).filter(q=>q&&!delSetAll.has(q.id));
+      saved=saved.map(q=>{
+        if(!inScope(q))return q;
+        const rawBundle=JSON.stringify(q._rawSource||{q:q.q,options:q.options,statements:q.statements,solution:q.solution});
+        if(/\\{1,2}vectơ|\\{1,2}vec\s+tơ|\d\{\s*,\s*\}\d/i.test(rawBundle)||otapFindMathTypeDefectsInQuestion(q).length>0){
+          return otapAutoHealQuestionMathType(q);
+        }
+        return q;
+      });
+      otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
+    }catch(_){}
+    if(mtHealedBankCnt>0){
+      details.unshift(`📐 Đã tự động làm sạch ${mtHealedBankCnt} câu Ngân hàng lỗi ký hiệu (\\vectơ / LaTeX / MathType).`);
+    }
+    if(typeof renderQuestionBankTreePanel==="function")renderQuestionBankTreePanel();
+  }
+  report.results.push({
+    key:"dedup_bank",
+    title:`3. 🔍 Rà soát trùng & Chuẩn hóa Ngân hàng (≥ ${t3.pct}%)`,
+    status:scan.duplicateIds.length===0?"ok":(isApply?"ok":"warn"),
+    summary:scan.duplicateIds.length===0
+      ?`Đã quét ${scan.scanned} câu hỏi — Ngân hàng SẠCH 100%, không có câu trùng ≥ ${t3.pct}%${mtHealedBankCnt>0?` (đã làm sạch ${mtHealedBankCnt} lỗi \\vectơ/MathType)`:""}.`
+      :(isApply
+        ?`Đã quét ${scan.scanned} câu → phát hiện ${scan.groups.length} cụm trùng, TỰ ĐỘNG XÓA ${scan.duplicateIds.length} câu dư thừa${mtHealedBankCnt>0?` & sửa ${mtHealedBankCnt} lỗi \\vectơ/MathType`:""}.`
+        :`Đã quét ${scan.scanned} câu → phát hiện ${scan.groups.length} cụm trùng (${scan.duplicateIds.length} câu nên xóa). Đang ở chế độ Báo cáo nên chưa xóa.`),
+    details
+  });
+}catch(err3){
+  report.results.push({key:"dedup_bank",title:"3. 🔍 Rà soát trùng Ngân hàng",status:"err",summary:"Lỗi quét ngân hàng: "+err3.message,details:[]});
+}}else if(taskKey==="audit_exams"){try{
   const t4=cfg.t4;
-  athSetProgress(basePct,`🔎 [${tIdx+1}/${totalTasks}] Đang rà soát & sửa khép kín Đề kiểm tra trên Web...`,"Kiểm định 9 chốt chặn: Ma trận đủ câu, mức độ, chống trùng nội đề, đáp án ↔ lời giải, MathType & hình vẽ.");
+  athSetProgress(basePct,`🔎 [${tIdx+1}/${totalTasks}] Đang rà soát & sửa khép kín Đề kiểm tra trên Web...`,"Kiểm định 9 chốt chặn: Đủ câu theo Ma trận/Chuẩn 22 câu, mức độ, chống trùng, đáp án ↔ lời giải, MathType & hình vẽ.");
   const targetExams=getAllExamsList(true).filter(ex=>{
     if(!ex||!ex.id)return false;
     if(t4.targetExamId!=="ALL")return ex.id===t4.targetExamId;
@@ -3382,8 +3831,7 @@ report.results.push({key:"dedup_bank",title:`3. 🔍 Rà soát trùng Ngân hàn
     const rawQs=getQuestionsForExamEditor(ex);
     if(!Array.isArray(rawQs)||rawQs.length===0)continue;
     totalExamsChecked++;
-    const hasMatrix=Array.isArray(ex.matrix)&&ex.matrix.length>0;
-    const auditOpts={enforceCrossExam:false,existingExamAudit:true,enforceMatrix:hasMatrix};
+    const auditOpts={enforceCrossExam:false,existingExamAudit:true,enforceMatrix:true,inferStandardBlueprint:true};
     let qsWork=rawQs.map(q=>{const c=athCloneQuestion(q);try{return applyMathTypeConversionToQuestion(c,false);}catch(_){return c;}});
     const beforeAudit=otapAuditExamFullIntegrity(qsWork,ex,null,auditOpts);
     const checkSkew=(arr)=>{
@@ -3400,21 +3848,15 @@ report.results.push({key:"dedup_bank",title:`3. 🔍 Rà soát trùng Ngân hàn
       let curAudit=beforeAudit;
       let examRepaired=0;
       let examSupp=0;
-      const maxFixCycles=(t4.aiRepair&&apiKey)?4:1;
+      const aiActive=Boolean(t4.aiRepair&&apiKey);
+      const maxFixCycles=aiActive?4:1;
 
       for(let fc=1;fc<=maxFixCycles;fc++){
         if(window._athState.abortRequested)break;
         const subP=basePct+Math.round(((ei+(fc/maxFixCycles))/Math.max(1,targetExams.length))*spanPct);
-        athSetProgress(Math.min(95,subP),`🔧 [${tIdx+1}/${totalTasks}] Sửa khép kín "${ex.title}" (Chu kỳ ${fc}/${maxFixCycles})...`,`Còn ${curAudit.rejectedIndices.length} câu lỗi, ${curAudit.missingSlots.length} câu thiếu so với ma trận.`);
+        athSetProgress(Math.min(95,subP),`🔧 [${tIdx+1}/${totalTasks}] Sửa khép kín "${ex.title}" (Đề ${ei+1}/${targetExams.length} • Chu kỳ ${fc}/${maxFixCycles})...`,`Hiện có ${qsWork.length}/${curAudit.totalTarget} câu • ${curAudit.rejectedIndices.length} câu lỗi • ${curAudit.missingSlots.length} câu thiếu.`);
 
-        if(t4.aiRepair&&apiKey&&hasMatrix&&curAudit.missingSlots.length>0){
-          const supRes=await otapGenerateMissingSlotQuestionsBatched(curAudit.missingSlots,qsWork,ex,null,apiKey);
-          if(supRes.length>0){
-            supRes.forEach(s=>{if(s&&s.question){qsWork.push(s.question);examSupp++;totalAiSupplemented++;modified=true;}});
-            qsWork=sortQuestionsEasyToHardBySection(qsWork,false).map((q,qi)=>({...q,id:`${ex.id}_Q${qi+1}`}));
-          }
-        }
-
+        // Phase 1: Deterministic MathType heal + visual consistency + answer reconciliation + MCQ balance
         if(t4.fixMtAndBalance){
           qsWork=qsWork.map(q=>{
             let w=q;
@@ -3432,7 +3874,8 @@ report.results.push({key:"dedup_bank",title:`3. 🔍 Rà soát trùng Ngân hàn
 
         curAudit=otapAuditExamFullIntegrity(qsWork,ex,null,auditOpts);
 
-        if(t4.aiRepair&&apiKey){
+        // Phase 2: Chunked AI repair of ALL rejected questions (NO cap!)
+        if(aiActive){
           let aiRejectSet=new Set(curAudit.rejectedIndices||[]);
           const aiReasons={};
           Object.keys(curAudit.reasonsByIndex||{}).forEach(k=>{aiReasons[Number(k)]=[...curAudit.reasonsByIndex[k]];});
@@ -3453,22 +3896,35 @@ report.results.push({key:"dedup_bank",title:`3. 🔍 Rà soát trùng Ngân hàn
               modified=true;
             }
           }
+
+          // Phase 3: Supplement ALL missing questions (e.g. 21/22 -> +1 missing MCQ/TF/Short) using full ban list
+          curAudit=otapAuditExamFullIntegrity(qsWork,ex,null,auditOpts);
+          if(curAudit.missingSlots.length>0){
+            athSetProgress(Math.min(96,subP+1),`➕ [${tIdx+1}/${totalTasks}] Bổ sung +${curAudit.missingSlots.length} câu thiếu cho "${ex.title}" (${curAudit.deficitSummary})...`,`Chống trùng 100% với ${qsWork.length} câu hiện có.`);
+            const supRes=await otapGenerateMissingSlotQuestionsBatched(curAudit.missingSlots,qsWork,ex,null,apiKey);
+            if(supRes.length>0){
+              supRes.forEach(s=>{if(s&&s.question){qsWork.push(s.question);examSupp++;totalAiSupplemented++;modified=true;}});
+              qsWork=sortQuestionsEasyToHardBySection(qsWork,false).map((q,qi)=>({...q,id:`${ex.id}_Q${qi+1}`}));
+            }
+          }
+
           const mtFix=await otapAuditAndFixMathTypeLoop(qsWork,apiKey,2);
           qsWork=mtFix.questions.map(q=>otapEnsureDualModeSolutionVisual(otapStripMetaDebateFromQuestion(q)));
         }
 
         if(checkSkew(qsWork))otapBalanceMcqAnswerDistribution(qsWork,true);
+        qsWork=sortQuestionsEasyToHardBySection(qsWork,false).map((q,qi)=>({...q,id:`${ex.id}_Q${qi+1}`}));
         curAudit=otapAuditExamFullIntegrity(qsWork,ex,null,auditOpts);
-        if(curAudit.passed&&!checkSkew(qsWork))break;
+        if(curAudit.passed&&curAudit.missingSlots.length===0&&!checkSkew(qsWork))break;
       }
 
       const finalErrAfter=curAudit.totalErrors+(checkSkew(qsWork)?1:0);
       totalIssuesAfter+=finalErrAfter;
-      if(modified&&(finalErrAfter===0||finalErrAfter<errBefore)){
+      if(modified&&(finalErrAfter===0||finalErrAfter<errBefore||examSupp>0)){
         localPools[ex.id]=qsWork;
         if(window.PUBLISHED_EXAM_POOLS&&window.PUBLISHED_EXAM_POOLS[ex.id]){window.PUBLISHED_EXAM_POOLS[ex.id]=qsWork;}
         poolsDirty=true;
-        if(finalErrAfter===0){
+        if(finalErrAfter===0&&curAudit.missingSlots.length===0){
           totalCleanFixedExams++;
           report.ctx.needsGitHubPush=true;
         }else{
@@ -3477,7 +3933,8 @@ report.results.push({key:"dedup_bank",title:`3. 🔍 Rà soát trùng Ngân hàn
       }else if(finalErrAfter>0){
         totalPartialExams++;
       }
-      details.push(`${finalErrAfter===0?"✅":"⚠️"} "${ex.title}": Lỗi ${errBefore} → ${finalErrAfter} (${qsWork.length} câu${examSupp>0?` • bổ sung +${examSupp}`:""}${examRepaired>0?` • AI sửa ${examRepaired} câu`:""}${skewedBefore?" • Đã cân bằng A/B/C/D":""})${finalErrAfter>0?" — Còn lỗi chưa sạch 100%, chưa đẩy GitHub tự động":""}`);
+      const noAiNote=!aiActive&&finalErrAfter>0?" — Chưa bật AI sửa (tích ô 🧠 Gọi AI viết lại câu sai & bổ sung câu thiếu)":"";
+      details.push(`${finalErrAfter===0?"✅":"⚠️"} "${ex.title}": Lỗi ${errBefore} → ${finalErrAfter} (${qsWork.length}/${curAudit.totalTarget} câu${examSupp>0?` • bổ sung +${examSupp}`:""}${examRepaired>0?` • AI sửa ${examRepaired} câu`:""}${skewedBefore?" • Đã cân bằng A/B/C/D":""})${noAiNote}`);
     }else if(errBefore>0){
       totalIssuesAfter+=errBefore;
       beforeAudit.rejectedIndices.forEach(qIdx=>{(beforeAudit.reasonsByIndex[qIdx]||[]).forEach(rs=>{
@@ -3486,7 +3943,7 @@ report.results.push({key:"dedup_bank",title:`3. 🔍 Rà soát trùng Ngân hàn
         report.ctx.telemetryErrors.push({category:cat,source:ex.title||ex.id,message:`Câu ${qIdx+1}: ${rs}`,sample:String(qsWork[qIdx]?.q||"").slice(0,140)});
       });});
       const sampleReasons=beforeAudit.rejectedIndices.slice(0,3).map(idx=>`Câu ${idx+1}: ${(beforeAudit.reasonsByIndex[idx]||[])[0]||"cần rà lại"}`).join(" | ");
-      details.push(`⚠️ "${ex.title}": ${beforeAudit.rejectedIndices.length} câu lỗi${beforeAudit.missingSlots.length>0?` + thiếu ${beforeAudit.missingSlots.length} câu`:""}${skewedBefore?" + lệch A/B/C/D":""}${sampleReasons?" ("+sampleReasons+")":""}`);
+      details.push(`⚠️ "${ex.title}" (${qsWork.length}/${beforeAudit.totalTarget} câu): ${beforeAudit.rejectedIndices.length} câu lỗi${beforeAudit.missingSlots.length>0?` + thiếu ${beforeAudit.missingSlots.length} câu (${beforeAudit.deficitSummary})`:""}${skewedBefore?" + lệch A/B/C/D":""}${sampleReasons?" ("+sampleReasons+")":""}`);
     }
   }
   if(isApply&&poolsDirty){otapWriteJson("AI_CLONED_EXAM_POOLS",localPools);}
@@ -3495,7 +3952,7 @@ report.results.push({key:"dedup_bank",title:`3. 🔍 Rà soát trùng Ngân hàn
     title:`4. 🔎 Rà soát & Sửa khép kín Đề kiểm tra (${totalExamsChecked} đề)`,
     status:totalIssuesAfter===0?"ok":"warn",
     summary:totalIssuesBefore===0
-      ?`✅ Đã kiểm định ${totalExamsChecked} đề — 100% đạt chuẩn 0 lỗi!`
+      ?`✅ Đã kiểm định ${totalExamsChecked} đề — 100% đạt chuẩn 0 lỗi & đủ câu!`
       :(isApply
         ?`Đã rà soát ${totalExamsChecked} đề (phát hiện ${totalIssuesBefore} lỗi) → Sửa sạch 0 lỗi ${totalCleanFixedExams} đề${totalPartialExams>0?`, còn ${totalPartialExams} đề chưa về 0 lỗi (tổng lỗi còn ${totalIssuesAfter})`:""}${totalAiRepaired>0?` • AI sửa ${totalAiRepaired} câu`:""}${totalAiSupplemented>0?` • Bổ sung +${totalAiSupplemented} câu thiếu`:""}.`
         :`Đã rà soát ${totalExamsChecked} đề → phát hiện ${totalIssuesBefore} lỗi (chưa sửa vì đang ở chế độ Báo cáo).`),
