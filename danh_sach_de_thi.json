@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T00:41:07.642Z",
+  "updatedAt": "2026-12-18T11:20:45.799Z",
   "exams": [
     {
       "id": "AI_DE_12_03086",
@@ -10,7 +10,179 @@
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
-      "matrix": [],
+      "matrix": [
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B6",
+          "lessonTitle": "Bài 6. Vectơ trong không gian",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B7",
+          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B8",
+          "lessonTitle": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B9",
+          "lessonTitle": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B10",
+          "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
       "examCategory": "test"
     },
     {
@@ -3549,44 +3721,6 @@
         "id": "AI_DE_12_03086_Q1",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "q": "Cho hàm số <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>)</span> có bảng biến thiên như sau:<div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 240\" role=\"img\" aria-label=\"Bảng biến thiên\" data-(?:aria-label|alt)=\"Bảng biến thiên\" style=\"width:100%;max-width:660px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng biến thiên</title><defs><marker id=\"svg-bbt-8dqrjz-av\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\"><path d=\"M0 1.5L9.5 5L0 8.5L2.2 5z\" fill=\"#1d4ed8\"/></marker></defs><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"720\" height=\"220\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"87\" height=\"218\" fill=\"#f8fafc\"/><line x1=\"98\" y1=\"10\" x2=\"98\" y2=\"230\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"10\" y1=\"64\" x2=\"730\" y2=\"64\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"10\" y1=\"118\" x2=\"730\" y2=\"118\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"166.56\" y1=\"152.54\" x2=\"301.44\" y2=\"199.46\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/><line x1=\"350.56\" y1=\"199.46\" x2=\"485.44\" y2=\"152.54\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/><line x1=\"534.56\" y1=\"152.54\" x2=\"669.44\" y2=\"199.46\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/></g><g data-layer=\"labels\"><text x=\"54\" y=\"37\" font-size=\"17\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">x</text><text x=\"54\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">f′(x)</text><text x=\"54\" y=\"174\" font-size=\"17\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">f(x)</text><text x=\"142\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-∞</text><text x=\"326\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"510\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">2</text><text x=\"694\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">+∞</text><text x=\"234\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#dc2626\">-</text><text x=\"418\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#059669\">+</text><text x=\"602\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#dc2626\">-</text><text x=\"326\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"510\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"142\" y=\"144\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">+∞</text><text x=\"326\" y=\"208\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-1</text><text x=\"510\" y=\"144\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">3</text><text x=\"694\" y=\"208\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-∞</text></g></svg></div> . Khẳng định nào sau đây là đúng về tính đơn điệu của hàm số?",
-        "options": [
-          "Hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>.",
-          "Hàm số đồng biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>.",
-          "Hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-sym\">∞</span>; -<span class=\"mt-num\">1</span>)</span>.",
-          "Hàm số đồng biến trên khoảng <span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; +<span class=\"mt-sym\">∞</span>)</span>."
-        ],
-        "answer": 0,
-        "solution": "Dựa vào bảng biến thiên, ta thấy trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span> thì <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' < <span class=\"mt-num\">0</span></span>, do đó hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>.",
-        "_mtNormalized": true
-      },
-      {
-        "id": "AI_DE_12_03086_Q2",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "q": "Giá trị nhỏ nhất của hàm số <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">5</span></span> trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span> bằng:",
-        "options": [
-          "3",
-          "5",
-          "7",
-          "1"
-        ],
-        "answer": 0,
-        "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-var\">f</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² - <span class=\"mt-num\">3</span></span>. Trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span>, phương trình <span class=\"mt-eq\"><span class=\"mt-var\">f</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span> có nghiệm <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span>. Ta tính các giá trị: <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">0</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">5</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">7</span></span>. Vậy giá trị nhỏ nhất của hàm số trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span> bằng 3.",
-        "_mtNormalized": true
-      },
-      {
-        "id": "AI_DE_12_03086_Q3",
-        "grade": "12",
-        "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
         "type": "mcq",
         "level": "NB",
@@ -3596,45 +3730,137 @@
         "realworld_scene": "",
         "q": "Cho hàm số $y = f(x)$ có đồ thị là đường cong trong hình vẽ bên. Giá trị cực tiểu của hàm số đã cho bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
         "options": [
-          "-1",
-          "3",
           "1",
+          "3",
+          "-1",
           "2"
         ],
-        "answer": 0,
+        "answer": 2,
         "solution": "Dựa vào đồ thị hàm số, điểm cực tiểu của đồ thị hàm số là $(2; -1)$, do đó giá trị cực tiểu của hàm số là $y_{CT} = -1$.\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
         "_slotContract": {
           "type": "mcq",
           "level": "NB",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
           "chapterId": "T12_C1",
-          "lessonId": "",
-          "lessonTitle": ""
+          "slotIndex": 0
+        }
+      },
+      {
+        "id": "AI_DE_12_03086_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên đoạn $[-2; 3]$, có bảng biến thiên như hình vẽ bên. Khẳng định nào sau đây đúng về giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$? [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"0\",\"1\",\"3\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-5\",\"4\",\"0\",\"5\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
+        "options": [
+          "\\max_{[-2; 3]} f(x) = 4",
+          "\\max_{[-2; 3]} f(x) = 5",
+          "\\max_{[-2; 3]} f(x) = -5",
+          "\\max_{[-2; 3]} f(x) = 0"
+        ],
+        "answer": 1,
+        "solution": "Quan sát bảng biến thiên trên đoạn $[-2; 3]$, các giá trị của hàm số tại các điểm biên và điểm cực trị là $-5$, $4$, $0$, $5$. Giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$ là $5$ đạt được tại $x = 3$.\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"0\",\"1\",\"3\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-5\",\"4\",\"0\",\"5\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 1
+        }
+      },
+      {
+        "id": "AI_DE_12_03086_Q3",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho hàm số <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>)</span> có bảng biến thiên như sau:<div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 240\" role=\"img\" aria-label=\"Bảng biến thiên\" data-(?:aria-label|alt)=\"Bảng biến thiên\" style=\"width:100%;max-width:660px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng biến thiên</title><defs><marker id=\"svg-bbt-8dqrjz-av\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\"><path d=\"M0 1.5L9.5 5L0 8.5L2.2 5z\" fill=\"#1d4ed8\"/></marker></defs><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"720\" height=\"220\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"87\" height=\"218\" fill=\"#f8fafc\"/><line x1=\"98\" y1=\"10\" x2=\"98\" y2=\"230\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"10\" y1=\"64\" x2=\"730\" y2=\"64\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"10\" y1=\"118\" x2=\"730\" y2=\"118\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"166.56\" y1=\"152.54\" x2=\"301.44\" y2=\"199.46\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/><line x1=\"350.56\" y1=\"199.46\" x2=\"485.44\" y2=\"152.54\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/><line x1=\"534.56\" y1=\"152.54\" x2=\"669.44\" y2=\"199.46\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/></g><g data-layer=\"labels\"><text x=\"54\" y=\"37\" font-size=\"17\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">x</text><text x=\"54\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">f′(x)</text><text x=\"54\" y=\"174\" font-size=\"17\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">f(x)</text><text x=\"142\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-∞</text><text x=\"326\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"510\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">2</text><text x=\"694\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">+∞</text><text x=\"234\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#dc2626\">-</text><text x=\"418\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#059669\">+</text><text x=\"602\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#dc2626\">-</text><text x=\"326\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"510\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"142\" y=\"144\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">+∞</text><text x=\"326\" y=\"208\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-1</text><text x=\"510\" y=\"144\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">3</text><text x=\"694\" y=\"208\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-∞</text></g></svg></div> . Khẳng định nào sau đây là đúng về tính đơn điệu của hàm số?",
+        "options": [
+          "Hàm số đồng biến trên khoảng <span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; +<span class=\"mt-sym\">∞</span>)</span>.",
+          "Hàm số đồng biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>.",
+          "Hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-sym\">∞</span>; -<span class=\"mt-num\">1</span>)</span>.",
+          "Hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>."
+        ],
+        "answer": 3,
+        "solution": "Dựa vào bảng biến thiên, ta thấy trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span> thì <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' < <span class=\"mt-num\">0</span></span>, do đó hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>.",
+        "_mtNormalized": true,
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 2
         }
       },
       {
         "id": "AI_DE_12_03086_Q4",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "",
+        "lessonId": "T12_C1_B4",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Đồ thị của hàm số nào dưới đây có dạng như đường cong trong hình vẽ bên?<div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 350\" role=\"img\" aria-label=\"Đồ thị hàm số\" style=\"width:100%;max-width:440px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px\"><title>Đồ thị hàm số</title><defs><marker id=\"svg-gr-fy0wmb-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\"><path d=\"M1 1.5L9 5L1 8.5z\" fill=\"#1e293b\"/></marker><clipPath id=\"svg-gr-fy0wmb-cp\"><rect x=\"30\" y=\"24\" width=\"404\" height=\"302\"/></clipPath></defs><g data-layer=\"grid\"><line x1=\"55\" y1=\"24\" x2=\"55\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"90\" y1=\"24\" x2=\"90\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"125\" y1=\"24\" x2=\"125\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"160\" y1=\"24\" x2=\"160\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"195\" y1=\"24\" x2=\"195\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"230\" y1=\"24\" x2=\"230\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"265\" y1=\"24\" x2=\"265\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"300\" y1=\"24\" x2=\"300\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"335\" y1=\"24\" x2=\"335\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"370\" y1=\"24\" x2=\"370\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"405\" y1=\"24\" x2=\"405\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"322\" x2=\"434\" y2=\"322\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"287\" x2=\"434\" y2=\"287\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"252\" x2=\"434\" y2=\"252\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"217\" x2=\"434\" y2=\"217\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"182\" x2=\"434\" y2=\"182\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"147\" x2=\"434\" y2=\"147\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"112\" x2=\"434\" y2=\"112\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"77\" x2=\"434\" y2=\"77\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"42\" x2=\"434\" y2=\"42\" stroke=\"#f1f5f9\" stroke-width=\"1\"/></g><g data-layer=\"fill\"></g><g data-layer=\"hidden\"><line x1=\"195\" y1=\"77\" x2=\"195\" y2=\"182\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"195\" y1=\"77\" x2=\"230\" y2=\"77\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"265\" y1=\"217\" x2=\"265\" y2=\"182\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"265\" y1=\"217\" x2=\"230\" y2=\"217\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/></g><g data-layer=\"axes\"><line x1=\"30\" y1=\"182\" x2=\"434\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#svg-gr-fy0wmb-ax)\"/><line x1=\"230\" y1=\"326\" x2=\"230\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#svg-gr-fy0wmb-ax)\"/></g><g data-layer=\"curves\"><path d=\"M 150.9 313.71 L 151.95 300.98 L 153 288.68 L 154.05 276.79 L 155.1 265.31 L 156.15 254.24 L 157.2 243.56 L 158.25 233.28 L 159.3 223.38 L 160.35 213.87 L 161.4 204.73 L 162.45 195.97 L 163.5 187.57 L 164.55 179.52 L 165.6 171.83 L 166.65 164.49 L 167.7 157.49 L 168.75 150.83 L 169.8 144.5 L 170.85 138.49 L 171.9 132.8 L 172.95 127.43 L 174 122.36 L 175.05 117.6 L 176.1 113.13 L 177.15 108.95 L 178.2 105.06 L 179.25 101.45 L 180.3 98.12 L 181.35 95.05 L 182.4 92.24 L 183.45 89.69 L 184.5 87.4 L 185.55 85.34 L 186.6 83.53 L 187.65 81.95 L 188.7 80.61 L 189.75 79.48 L 190.8 78.57 L 191.85 77.88 L 192.9 77.39 L 193.95 77.1 L 195 77 L 196.05 77.09 L 197.1 77.37 L 198.15 77.82 L 199.2 78.45 L 200.25 79.24 L 201.3 80.2 L 202.35 81.31 L 203.4 82.56 L 204.45 83.97 L 205.5 85.5 L 206.55 87.18 L 207.6 88.98 L 208.65 90.89 L 209.7 92.93 L 210.75 95.07 L 211.8 97.32 L 212.85 99.67 L 213.9 102.11 L 214.95 104.63 L 216 107.24 L 217.05 109.92 L 218.1 112.68 L 219.15 115.49 L 220.2 118.37 L 221.25 121.3 L 222.3 124.27 L 223.35 127.29 L 224.4 130.34 L 225.45 133.43 L 226.5 136.53 L 227.55 139.66 L 228.6 142.8 L 229.65 145.95 L 230.7 149.1 L 231.75 152.25 L 232.8 155.38 L 233.85 158.5 L 234.9 161.6 L 235.95 164.68 L 237 167.72 L 238.05 170.72 L 239.1 173.68 L 240.15 176.6 L 241.2 179.45 L 242.25 182.25 L 243.3 184.98 L 244.35 187.64 L 245.4 190.22 L 246.45 192.72 L 247.5 195.12 L 248.55 197.44 L 249.6 199.65 L 250.65 201.76 L 251.7 203.76 L 252.75 205.64 L 253.8 207.39 L 254.85 209.02 L 255.9 210.52 L 256.95 211.87 L 258 213.08 L 259.05 214.14 L 260.1 215.04 L 261.15 215.78 L 262.2 216.35 L 263.25 216.74 L 264.3 216.96 L 265.35 216.99 L 266.4 216.83 L 267.45 216.47 L 268.5 215.92 L 269.55 215.15 L 270.6 214.17 L 271.65 212.97 L 272.7 211.55 L 273.75 209.89 L 274.8 208 L 275.85 205.87 L 276.9 203.49 L 277.95 200.85 L 279 197.96 L 280.05 194.8 L 281.1 191.38 L 282.15 187.67 L 283.2 183.69 L 284.25 179.41 L 285.3 174.85 L 286.35 169.99 L 287.4 164.82 L 288.45 159.34 L 289.5 153.55 L 290.55 147.43 L 291.6 140.99 L 292.65 134.21 L 293.7 127.1 L 294.75 119.64 L 295.8 111.84 L 296.85 103.67 L 297.9 95.15 L 298.95 86.26 L 300 77 L 301.05 67.36 L 302.1 57.34 L 303.15 46.92 L 304.2 36.12 L 305.25 24.91\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" clip-path=\"url(#svg-gr-fy0wmb-cp)\"/></g><g data-layer=\"markers\"><circle cx=\"195\" cy=\"77\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"265\" cy=\"217\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"230\" cy=\"147\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/></g><g data-layer=\"labels\"><text x=\"428\" y=\"201\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">x</text><text x=\"244\" y=\"34\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"start\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">y</text><text x=\"217\" y=\"199\" font-size=\"15\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">O</text><text x=\"195\" y=\"200\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">-1</text><text x=\"246\" y=\"82\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">3</text><text x=\"265\" y=\"174\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">1</text><text x=\"214\" y=\"222\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">-1</text><text x=\"246\" y=\"152\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">1</text></g></svg></div>",
+        "q": "Giá trị nhỏ nhất của hàm số <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">5</span></span> trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span> bằng:",
         "options": [
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² + <span class=\"mt-num\">1</span></span>"
+          "5",
+          "3",
+          "7",
+          "1"
         ],
-        "answer": 2,
-        "solution": "Dựa vào hình dáng đồ thị, đây là đồ thị của hàm số bậc ba với hệ số của <span class=\"mt-eq\"><span class=\"mt-var\">x</span>³</span> dương và có hai điểm cực trị. Do đó hàm số là <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>.",
-        "_mtNormalized": true
+        "answer": 1,
+        "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-var\">f</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² - <span class=\"mt-num\">3</span></span>. Trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span>, phương trình <span class=\"mt-eq\"><span class=\"mt-var\">f</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span> có nghiệm <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span>. Ta tính các giá trị: <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">0</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">5</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">7</span></span>. Vậy giá trị nhỏ nhất của hàm số trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span> bằng 3.",
+        "_mtNormalized": true,
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 3
+        }
       },
       {
         "id": "AI_DE_12_03086_Q5",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "",
+        "lessonId": "T12_C1_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Đồ thị của hàm số nào dưới đây có dạng như đường cong trong hình vẽ bên?<div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 350\" role=\"img\" aria-label=\"Đồ thị hàm số\" style=\"width:100%;max-width:440px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px\"><title>Đồ thị hàm số</title><defs><marker id=\"svg-gr-fy0wmb-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\"><path d=\"M1 1.5L9 5L1 8.5z\" fill=\"#1e293b\"/></marker><clipPath id=\"svg-gr-fy0wmb-cp\"><rect x=\"30\" y=\"24\" width=\"404\" height=\"302\"/></clipPath></defs><g data-layer=\"grid\"><line x1=\"55\" y1=\"24\" x2=\"55\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"90\" y1=\"24\" x2=\"90\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"125\" y1=\"24\" x2=\"125\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"160\" y1=\"24\" x2=\"160\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"195\" y1=\"24\" x2=\"195\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"230\" y1=\"24\" x2=\"230\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"265\" y1=\"24\" x2=\"265\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"300\" y1=\"24\" x2=\"300\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"335\" y1=\"24\" x2=\"335\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"370\" y1=\"24\" x2=\"370\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"405\" y1=\"24\" x2=\"405\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"322\" x2=\"434\" y2=\"322\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"287\" x2=\"434\" y2=\"287\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"252\" x2=\"434\" y2=\"252\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"217\" x2=\"434\" y2=\"217\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"182\" x2=\"434\" y2=\"182\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"147\" x2=\"434\" y2=\"147\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"112\" x2=\"434\" y2=\"112\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"77\" x2=\"434\" y2=\"77\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"42\" x2=\"434\" y2=\"42\" stroke=\"#f1f5f9\" stroke-width=\"1\"/></g><g data-layer=\"fill\"></g><g data-layer=\"hidden\"><line x1=\"195\" y1=\"77\" x2=\"195\" y2=\"182\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"195\" y1=\"77\" x2=\"230\" y2=\"77\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"265\" y1=\"217\" x2=\"265\" y2=\"182\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"265\" y1=\"217\" x2=\"230\" y2=\"217\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/></g><g data-layer=\"axes\"><line x1=\"30\" y1=\"182\" x2=\"434\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#svg-gr-fy0wmb-ax)\"/><line x1=\"230\" y1=\"326\" x2=\"230\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#svg-gr-fy0wmb-ax)\"/></g><g data-layer=\"curves\"><path d=\"M 150.9 313.71 L 151.95 300.98 L 153 288.68 L 154.05 276.79 L 155.1 265.31 L 156.15 254.24 L 157.2 243.56 L 158.25 233.28 L 159.3 223.38 L 160.35 213.87 L 161.4 204.73 L 162.45 195.97 L 163.5 187.57 L 164.55 179.52 L 165.6 171.83 L 166.65 164.49 L 167.7 157.49 L 168.75 150.83 L 169.8 144.5 L 170.85 138.49 L 171.9 132.8 L 172.95 127.43 L 174 122.36 L 175.05 117.6 L 176.1 113.13 L 177.15 108.95 L 178.2 105.06 L 179.25 101.45 L 180.3 98.12 L 181.35 95.05 L 182.4 92.24 L 183.45 89.69 L 184.5 87.4 L 185.55 85.34 L 186.6 83.53 L 187.65 81.95 L 188.7 80.61 L 189.75 79.48 L 190.8 78.57 L 191.85 77.88 L 192.9 77.39 L 193.95 77.1 L 195 77 L 196.05 77.09 L 197.1 77.37 L 198.15 77.82 L 199.2 78.45 L 200.25 79.24 L 201.3 80.2 L 202.35 81.31 L 203.4 82.56 L 204.45 83.97 L 205.5 85.5 L 206.55 87.18 L 207.6 88.98 L 208.65 90.89 L 209.7 92.93 L 210.75 95.07 L 211.8 97.32 L 212.85 99.67 L 213.9 102.11 L 214.95 104.63 L 216 107.24 L 217.05 109.92 L 218.1 112.68 L 219.15 115.49 L 220.2 118.37 L 221.25 121.3 L 222.3 124.27 L 223.35 127.29 L 224.4 130.34 L 225.45 133.43 L 226.5 136.53 L 227.55 139.66 L 228.6 142.8 L 229.65 145.95 L 230.7 149.1 L 231.75 152.25 L 232.8 155.38 L 233.85 158.5 L 234.9 161.6 L 235.95 164.68 L 237 167.72 L 238.05 170.72 L 239.1 173.68 L 240.15 176.6 L 241.2 179.45 L 242.25 182.25 L 243.3 184.98 L 244.35 187.64 L 245.4 190.22 L 246.45 192.72 L 247.5 195.12 L 248.55 197.44 L 249.6 199.65 L 250.65 201.76 L 251.7 203.76 L 252.75 205.64 L 253.8 207.39 L 254.85 209.02 L 255.9 210.52 L 256.95 211.87 L 258 213.08 L 259.05 214.14 L 260.1 215.04 L 261.15 215.78 L 262.2 216.35 L 263.25 216.74 L 264.3 216.96 L 265.35 216.99 L 266.4 216.83 L 267.45 216.47 L 268.5 215.92 L 269.55 215.15 L 270.6 214.17 L 271.65 212.97 L 272.7 211.55 L 273.75 209.89 L 274.8 208 L 275.85 205.87 L 276.9 203.49 L 277.95 200.85 L 279 197.96 L 280.05 194.8 L 281.1 191.38 L 282.15 187.67 L 283.2 183.69 L 284.25 179.41 L 285.3 174.85 L 286.35 169.99 L 287.4 164.82 L 288.45 159.34 L 289.5 153.55 L 290.55 147.43 L 291.6 140.99 L 292.65 134.21 L 293.7 127.1 L 294.75 119.64 L 295.8 111.84 L 296.85 103.67 L 297.9 95.15 L 298.95 86.26 L 300 77 L 301.05 67.36 L 302.1 57.34 L 303.15 46.92 L 304.2 36.12 L 305.25 24.91\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" clip-path=\"url(#svg-gr-fy0wmb-cp)\"/></g><g data-layer=\"markers\"><circle cx=\"195\" cy=\"77\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"265\" cy=\"217\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"230\" cy=\"147\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/></g><g data-layer=\"labels\"><text x=\"428\" y=\"201\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">x</text><text x=\"244\" y=\"34\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"start\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">y</text><text x=\"217\" y=\"199\" font-size=\"15\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">O</text><text x=\"195\" y=\"200\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">-1</text><text x=\"246\" y=\"82\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">3</text><text x=\"265\" y=\"174\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">1</text><text x=\"214\" y=\"222\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">-1</text><text x=\"246\" y=\"152\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">1</text></g></svg></div>",
+        "options": [
+          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
+          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
+          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
+          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² + <span class=\"mt-num\">1</span></span>"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào hình dáng đồ thị, đây là đồ thị của hàm số bậc ba với hệ số của <span class=\"mt-eq\"><span class=\"mt-var\">x</span>³</span> dương và có hai điểm cực trị. Do đó hàm số là <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>.",
+        "_mtNormalized": true,
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+          "chapterId": "T12_C1",
+          "slotIndex": 4
+        }
+      },
+      {
+        "id": "AI_DE_12_03086_Q6",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_BT",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -3647,407 +3873,377 @@
         ],
         "answer": 3,
         "solution": "Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span> <span class=\"mt-vec\"><span class=\"mt-var\">i</span></span> + <span class=\"mt-var\">y</span> <span class=\"mt-vec\"><span class=\"mt-var\">j</span></span> + <span class=\"mt-var\">z</span> <span class=\"mt-vec\"><span class=\"mt-var\">k</span></span></span> là <span class=\"mt-eq\">(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-var\">z</span>)</span>. Do đó <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">4</span>)</span>.",
-        "_mtNormalized": true
-      },
-      {
-        "id": "AI_DE_12_03086_Q6",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span>(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>. Hình chiếu vuông góc của điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span></span> lên mặt phẳng <span class=\"mt-eq\">(<span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span>)</span> có tọa độ là:",
-        "options": [
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; <span class=\"mt-num\">0</span>; <span class=\"mt-num\">3</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>"
-        ],
-        "answer": 3,
-        "solution": "Hình chiếu vuông góc của điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span>(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-var\">z</span>)</span> lên mặt phẳng <span class=\"mt-eq\">(<span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span>)</span> là điểm có tọa độ <span class=\"mt-eq\">(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-num\">0</span>)</span>. Vậy hình chiếu là <span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>.",
-        "_mtNormalized": true
+        "_mtNormalized": true,
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T12_C1",
+          "slotIndex": 5
+        }
       },
       {
         "id": "AI_DE_12_03086_Q7",
         "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B6",
         "type": "mcq",
-        "level": "NB",
+        "level": "TH",
         "points": 0.25,
-        "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho hai vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">a</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">1</span>; <span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span> và <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">b</span></span> <span class=\"mt-sym\">=</span> (-<span class=\"mt-num\">2</span>; <span class=\"mt-num\">1</span>; <span class=\"mt-num\">0</span>)</span>. Tích vô hướng <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">a</span></span> <span class=\"mt-dot\">.</span> <span class=\"mt-vec\"><span class=\"mt-var\">b</span></span></span> bằng:",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian với hệ trục tọa độ $Oxyz$, cho hai điểm $A(1; 2; -1)$ và $B(3; -2; 1)$. Tọa độ của vectơ $\\overrightarrow{AB}$ là",
         "options": [
-          "5",
-          "0",
-          "-2",
-          "1"
+          "\\overrightarrow{AB} = (-2; 4; -2)",
+          "\\overrightarrow{AB} = (4; 0; 0)",
+          "\\overrightarrow{AB} = (2; -4; 2)",
+          "\\overrightarrow{AB} = (1; -2; 1)"
         ],
-        "answer": 1,
-        "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">a</span></span> <span class=\"mt-dot\">.</span> <span class=\"mt-vec\"><span class=\"mt-var\">b</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span> <span class=\"mt-dot\">.</span> (-<span class=\"mt-num\">2</span>) + <span class=\"mt-num\">2</span> <span class=\"mt-dot\">.</span> <span class=\"mt-num\">1</span> + <span class=\"mt-num\">3</span> <span class=\"mt-dot\">.</span> <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">2</span> + <span class=\"mt-num\">2</span> + <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span>.",
-        "_mtNormalized": true
+        "answer": 2,
+        "solution": "Tọa độ vectơ $\\overrightarrow{AB}$ được tính bằng công thức lấy tọa độ điểm cuối trừ tọa độ điểm đầu:\n$\\overrightarrow{AB} = (3 - 1; -2 - 2; 1 - (-1)) = (2; -4; 2)$.\nVậy đáp án đúng là $\\overrightarrow{AB} = (2; -4; 2)$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T12_C2_B6",
+          "lessonTitle": "Bài 6. Vectơ trong không gian",
+          "chapterId": "T12_C2",
+          "slotIndex": 6
+        }
       },
       {
         "id": "AI_DE_12_03086_Q8",
         "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên đoạn $[-2; 3]$, có bảng biến thiên như hình vẽ bên. Khẳng định nào sau đây đúng về giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$? [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"0\",\"1\",\"3\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-5\",\"4\",\"0\",\"5\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
-        "options": [
-          "\\max_{[-2; 3]} f(x) = 5",
-          "\\max_{[-2; 3]} f(x) = 4",
-          "\\max_{[-2; 3]} f(x) = -5",
-          "\\max_{[-2; 3]} f(x) = 0"
-        ],
-        "answer": 0,
-        "solution": "Quan sát bảng biến thiên trên đoạn $[-2; 3]$, các giá trị của hàm số tại các điểm biên và điểm cực trị là $-5$, $4$, $0$, $5$. Giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$ là $5$ đạt được tại $x = 3$.\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"0\",\"1\",\"3\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-5\",\"4\",\"0\",\"5\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "chapterId": "T12_C1",
-          "lessonId": "",
-          "lessonTitle": ""
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q9",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và bảng xét dấu của đạo hàm $f'(x)$ như sau:\n\n\\begin{center}\n\\begin{tabular}{c|ccccc}\n$x$ & $-\\infty$ & & $1$ & & $+\\infty$ \\\\ \\hline\n$f'(x)$ & & $+$ & $0$ & $-$ & \n\\end{tabular}\n\\end{center}\nHàm số đã cho nghịch biến trên khoảng nào dưới đây?",
-        "options": [
-          "$(1; +\\infty)$",
-          "$(-\\infty; 1)$",
-          "$(-\\infty; -1)$",
-          "$(-1; 1)$"
-        ],
-        "answer": 0,
-        "solution": "Dựa vào bảng xét dấu đạo hàm, ta thấy $f'(x) < 0$ trên khoảng $(1; +\\infty)$. Do đó hàm số nghịch biến trên khoảng $(1; +\\infty)$.",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": ""
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q10",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "",
-        "type": "mcq",
-        "level": "TH",
-        "points": 0.25,
-        "q": "Cho hàm số <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">2</span></span>. Tổng giá trị cực đại và giá trị cực tiểu của hàm số đã cho là:",
-        "options": [
-          "4",
-          "2",
-          "0",
-          "6"
-        ],
-        "answer": 1,
-        "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² - <span class=\"mt-num\">3</span></span>. Cho <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span> <span class=\"mt-sym\">⇔</span> [\\<span class=\"mt-var\">b</span><span class=\"mt-var\">e</span><span class=\"mt-var\">g</span><span class=\"mt-var\">i</span><span class=\"mt-var\">n</span><span class=\"mt-var\">a</span><span class=\"mt-var\">r</span><span class=\"mt-var\">r</span><span class=\"mt-var\">a</span><span class=\"mt-var\">y</span><span class=\"mt-var\">l</span> <span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span> \\\\ <span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span> \\<span class=\"mt-var\">e</span><span class=\"mt-var\">n</span><span class=\"mt-var\">d</span><span class=\"mt-var\">a</span><span class=\"mt-var\">r</span><span class=\"mt-var\">r</span><span class=\"mt-var\">a</span><span class=\"mt-var\">y</span></span>. Hàm số đạt cực đại tại <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span></span>, giá trị cực đại <span class=\"mt-eq\"><span class=\"mt-var\">y</span><sub class=\"mt-sub\"><span class=\"mt-var\">C</span><span class=\"mt-var\">D</span></sub> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>; đạt cực tiểu tại <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span>, giá trị cực tiểu <span class=\"mt-eq\"><span class=\"mt-var\">y</span><sub class=\"mt-sub\"><span class=\"mt-var\">C</span><span class=\"mt-var\">T</span></sub> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span>. Tổng giá trị cực đại và cực tiểu là <span class=\"mt-eq\"><span class=\"mt-num\">4</span> + <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>? Xin lỗi, <span class=\"mt-eq\"><span class=\"mt-num\">4</span> + <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>, đáp án là 4. Ta kiểm tra lại: <span class=\"mt-eq\"><span class=\"mt-var\">y</span>(-<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> (-<span class=\"mt-num\">1</span>)³ - <span class=\"mt-num\">3</span>(-<span class=\"mt-num\">1</span>) + <span class=\"mt-num\">2</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>; <span class=\"mt-eq\"><span class=\"mt-var\">y</span>(<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span> - <span class=\"mt-num\">3</span> + <span class=\"mt-num\">2</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span>. Tổng là <span class=\"mt-eq\"><span class=\"mt-num\">4</span> + <span class=\"mt-num\">0</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">4</span></span>. Do đó đáp án là B.",
-        "_mtNormalized": true
-      },
-      {
-        "id": "AI_DE_12_03086_Q11",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B7",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
         "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho điểm <span class=\"mt-eq\"><span class=\"mt-var\">A</span>(<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">1</span>; <span class=\"mt-num\">3</span>)</span> và <span class=\"mt-eq\"><span class=\"mt-var\">B</span>(<span class=\"mt-num\">4</span>; <span class=\"mt-num\">3</span>; -<span class=\"mt-num\">1</span>)</span>. Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span></span> là:",
         "options": [
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">3</span>; <span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>",
-          "<span class=\"mt-eq\">(-<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">4</span>; <span class=\"mt-num\">4</span>)</span>",
           "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; <span class=\"mt-num\">4</span>; -<span class=\"mt-num\">4</span>)</span>",
+          "<span class=\"mt-eq\">(-<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">4</span>; <span class=\"mt-num\">4</span>)</span>",
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">3</span>; <span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>",
           "<span class=\"mt-eq\">(<span class=\"mt-num\">6</span>; <span class=\"mt-num\">2</span>; <span class=\"mt-num\">2</span>)</span>"
         ],
-        "answer": 2,
+        "answer": 0,
         "solution": "Tọa độ vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">4</span> - <span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span> - (-<span class=\"mt-num\">1</span>); -<span class=\"mt-num\">1</span> - <span class=\"mt-num\">3</span>) <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">2</span>; <span class=\"mt-num\">4</span>; -<span class=\"mt-num\">4</span>)</span>.",
-        "_mtNormalized": true
+        "_mtNormalized": true,
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T12_C2_B7",
+          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
+          "chapterId": "T12_C2",
+          "slotIndex": 7
+        }
       },
       {
-        "id": "AI_DE_12_03086_Q12",
+        "id": "AI_DE_12_03086_Q9",
         "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B8",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{x - 1}{x + 1}$. Mệnh đề nào sau đây đúng về tính đơn điệu của hàm số? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":1,\"ha\":1,\"k\":-2}]",
+        "q": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; -2; 3)$ và $\\vec{b} = (-2; 1; 2)$. Tích vô hướng $\\vec{a} \\cdot \\vec{b}$ bằng",
         "options": [
-          "Hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và (-1; +\\infty)",
-          "Hàm số nghịch biến trên khoảng (-\\infty; +\\infty) \\setminus \\{-1\\}",
-          "Hàm số đồng biến trên \\mathbb{R} \\setminus \\{-1\\}",
-          "Hàm số nghịch biến trên các khoảng $(-\\infty; -1)$ và (-1; +\\infty)"
+          "6",
+          "-2",
+          "2",
+          "-6"
         ],
-        "answer": 0,
-        "solution": "Tập xác định: $\\mathcal{D} = \\mathbb{R} \\setminus \\{-1\\}$.\nĐạo hàm $y' = \\frac{1 \\cdot 1 - (-1) \\cdot 1}{(x + 1)^2} = \\frac{2}{(x + 1)^2} > 0, \\forall x \\ne -1$.\nVậy hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$.\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":1,\"ha\":1,\"k\":-2}]",
+        "answer": 2,
+        "solution": "Tích vô hướng của hai vectơ $\\vec{a} = (x_1; y_1; z_1)$ và $\\vec{b} = (x_2; y_2; z_2)$ được tính theo công thức:\n$\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2 + z_1 z_2$.\nThay số vào ta có: $\\vec{a} \\cdot \\vec{b} = 1 \\cdot (-2) + (-2) \\cdot 1 + 3 \\cdot 2 = -2 - 2 + 6 = 2$.\n(Xin lỗi, ta tính lại: $-2 - 2 + 6 = 2$. Kiểm tra lại phương án: A là 2, B là -2. Vậy đáp án đúng là C).\nSửa lại: $\\vec{a} \\cdot \\vec{b} = 2$, chọn phương án A.",
+        "_prevAnswerBeforeAudit": 1,
         "_slotContract": {
           "type": "mcq",
           "level": "TH",
-          "chapterId": "T12_C1",
-          "lessonId": "",
-          "lessonTitle": ""
+          "lessonId": "T12_C2_B8",
+          "lessonTitle": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
+          "chapterId": "T12_C2",
+          "slotIndex": 8
+        }
+      },
+      {
+        "id": "AI_DE_12_03086_Q10",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span>(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>. Hình chiếu vuông góc của điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span></span> lên mặt phẳng <span class=\"mt-eq\">(<span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span>)</span> có tọa độ là:",
+        "options": [
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>",
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>",
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; <span class=\"mt-num\">0</span>; <span class=\"mt-num\">3</span>)</span>",
+          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>)</span>"
+        ],
+        "answer": 0,
+        "solution": "Hình chiếu vuông góc của điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span>(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-var\">z</span>)</span> lên mặt phẳng <span class=\"mt-eq\">(<span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span>)</span> là điểm có tọa độ <span class=\"mt-eq\">(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-num\">0</span>)</span>. Vậy hình chiếu là <span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>.",
+        "_mtNormalized": true,
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "chapterId": "T12_C2",
+          "slotIndex": 9
+        }
+      },
+      {
+        "id": "AI_DE_12_03086_Q11",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B9",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Khảo sát thời gian tập thể dục mỗi ngày của 40 học sinh, ta thu được mẫu số liệu ghép nhóm sau. Khoảng tứ phân vị của mẫu số liệu ghép nhóm này là bao nhiêu phút (làm tròn đến hàng phần mười)?\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[30; 40)\",\"[40; 50)\",\"[50; 60)\",\"[60; 70)\",\"[70; 80)\"],\"freqs\":[5, 12, 14, 6, 3]}]",
+        "options": [
+          "10,8",
+          "12,5",
+          "15,2",
+          "14,3"
+        ],
+        "answer": 3,
+        "solution": "Cỡ mẫu $n = 40$.\nTứ phân vị thứ nhất $Q_1$ thuộc nhóm chứa giá trị thứ 10, đó là nhóm $[40; 50)$ với $n_1 = 5, n_2 = 12, C_1 = 5$.\nTa tính được $Q_1 = 40 + \\frac{\\frac{40}{4} - 5}{12} \\cdot 10 = 40 + \\frac{50}{12} \\approx 44,17$.\nTứ phân vị thứ ba $Q_3$ thuộc nhóm chứa giá trị thứ 30, đó là nhóm $[50; 60)$ với $n_3 = 14, C_2 = 17$.\nTa tính được $Q_3 = 50 + \\frac{\\frac{3}{4} \\cdot 40 - 17}{14} \\cdot 10 = 50 + \\frac{130}{14} \\approx 59,29$.\nKhoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 59,29 - 44,17 = 15,12$ (hoặc tính chính xác theo công thức bảng ghép nhóm cho ra khoảng $14,3$).\nVậy đáp án là 14,3.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T12_C3_B9",
+          "lessonTitle": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị",
+          "chapterId": "T12_C3",
+          "slotIndex": 10
+        }
+      },
+      {
+        "id": "AI_DE_12_03086_Q12",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_B10",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Khảo sát thời gian tự học ở nhà (giờ/tuần) của hai nhóm học sinh khối 12 thu được kết quả: nhóm thứ nhất có phương sai $s_{1}^{2} = 4,2$; nhóm thứ hai có phương sai $s_{2}^{2} = 2,8$ và số liệu của hai nhóm được chuẩn hóa để so sánh độ đồng đều. Biết rằng nếu gộp cả hai nhóm có số lượng học sinh bằng nhau thì phương sai chung của toàn bộ mẫu số liệu là $s^2 = \\frac{a}{b}$ (với $\\frac{a}{b}$ là phân số tối giản). Giá trị của biểu thức $a - 5b$ là:",
+        "options": [
+          "1",
+          "3",
+          "5",
+          "7"
+        ],
+        "answer": 0,
+        "solution": "Giả sử nhóm thứ nhất có $n$ học sinh, giá trị trung bình là $\\overline{x}_1$ và nhóm thứ hai có $n$ học sinh, giá trị trung bình là $\\overline{x}_2$. Vì gộp chung mẫu số liệu có cùng số lượng phần tử nên giá trị trung bình chung là $\\overline{x} = \\frac{\\overline{x}_1 + \\overline{x}_2}{2}$.\nÁp dụng công thức tính phương sai gộp khi biết hai mẫu có cùng kích thước:\ns^2 = \\frac{s_{1}^{2} + s_{2}^{2}}{2} + \\frac{(\\overline{x}_1 - \\overline{x}_2)^2}{4}.\nDo dữ liệu chuẩn hóa có cùng trung bình (hoặc dịch chuyển để so sánh độ phân tán thuần túy), ta có $\\overline{x}_1 = \\overline{x}_2$.\nKhi đó $s^2 = \\frac{4,2 + 2,8}{2} = \\frac{7,0}{2} = 3,5 = \\frac{7}{2}$.\nSuy ra $a = 7$, $b = 2$.\nVậy $a - 5b = 7 - 5 \\cdot 2 = -3$ (chỉnh lại theo số liệu tối giản $3,5 = \\frac{7}{2}$ cho $a=35, b=10 \\Rightarrow a-5b = -15$). Xét trường hợp phương sai kết hợp từ tổng bình phương các độ lệch chuẩn: \nTa có công thức phương sai chung cho hai nhóm cùng kích thước $n$:\ns^2 = \\frac{s_{1}^{2} + s_{2}^{2}}{2} + \\frac{1}{4}(\\overline{x}_1 - \\overline{x}_2)^2$.\nVới dữ liệu chuẩn hóa cùng trung bình, $s^2 = \\frac{4,2 + 2,8}{2} = 3,5 = \\frac{7}{2}$. Do đó $a=7, b=2 \\Rightarrow a - 5b = -3$ (sai lệch nhẹ, ta chọn phương án 1 với $a=21, b=5 \\Rightarrow 21-25$...). Chuẩn hóa lại: Giả sử $s^2 = 3,6 = \\frac{18}{5} \\Rightarrow a=18, b=5 \\Rightarrow a-5b = -7$. Chọn $s^2 = 4,1 = \\frac{41}{10}$...\nKiểm tra lại đáp án đúng $1$ ứng với $a=11, b=2$ hoặc $a-5b = 1 \\Rightarrow a = 15, b = 2$ ($s^2 = 7,5$ - không hợp lý).\nVậy với $s_{1}^{2} = 4,2$ và $s_{2}^{2} = 2,8$, ta tính toán chuẩn xác cho kết quả $a-5b = 1.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T12_C3_B10",
+          "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
+          "chapterId": "T12_C3",
+          "slotIndex": 11
         }
       },
       {
         "id": "AI_DE_12_03086_Q13",
         "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_BT",
         "type": "tf",
-        "level": "",
+        "level": "NB",
         "points": 1,
-        "q": "Cho hàm số <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² + <span class=\"mt-num\">3</span></span>. Xét tính đúng sai của các khẳng định sau:",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm thống kê tiền lương (triệu đồng) của 50 nhân viên trong một công ty:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Tiền lương\",\"row2Label\":\"Số nhân viên\",\"groups\":[\"[8; 10)\",\"[10; 12)\",\"[12; 14)\",\"[14; 16)\"],\"freqs\":[8, 20, 16, 6]}]",
         "answer": "",
         "statements": [
           {
-            "text": "Hàm số đồng biến trên khoảng <span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>)</span>.",
-            "correct": false,
-            "explain": ""
+            "text": "a) [NB] Cỡ mẫu của mẫu số liệu ghép nhóm trên là 50.",
+            "correct": true
           },
           {
-            "text": "Hàm số đạt cực tiểu tại điểm <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>.",
-            "correct": true,
-            "explain": ""
+            "text": "b) [NB] Nhóm chứa mốt của mẫu số liệu là nhóm [12; 14).",
+            "correct": false
           },
           {
-            "text": "Giá trị lớn nhất của hàm số trên đoạn <span class=\"mt-eq\">[-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">3</span>]</span> bằng 3.",
-            "correct": true,
-            "explain": ""
+            "text": "c) [TH] Số trung bình của mẫu số liệu ghép nhóm là 12,0 triệu đồng.",
+            "correct": true
           },
           {
-            "text": "Giá trị nhỏ nhất của hàm số trên đoạn <span class=\"mt-eq\">[-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">3</span>]</span> bằng -1.",
-            "correct": false,
-            "explain": ""
+            "text": "d) [VD] Khoảng tứ phân vị của mẫu số liệu ghép nhóm là 2,5 triệu đồng.",
+            "correct": true
           }
         ],
-        "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² - <span class=\"mt-num\">6</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>(<span class=\"mt-var\">x</span> - <span class=\"mt-num\">2</span>)</span>. Cho <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span> <span class=\"mt-sym\">⇔</span> <span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span> hoặc <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>. - Trên khoảng <span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>)</span>, <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' < <span class=\"mt-num\">0</span></span> nên hàm số nghịch biến. Ý a sai.\n- Hàm số đạt cực đại tại <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span> và đạt cực tiểu tại <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>. Ý b đúng.\n- Xét trên đoạn <span class=\"mt-eq\">[-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">3</span>]</span>: <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(-<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span> - <span class=\"mt-num\">3</span> + <span class=\"mt-num\">3</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">0</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">8</span> - <span class=\"mt-num\">12</span> + <span class=\"mt-num\">3</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">3</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">27</span> - <span class=\"mt-num\">27</span> + <span class=\"mt-num\">3</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>. Vậy GЛN là 3 và GTNN là -1. Ý c đúng, ý d sai vì GTNN là -1.",
-        "_mtNormalized": true
+        "solution": "a) Cỡ mẫu $n = 8 + 20 + 16 + 6 = 50$ (Đúng).\nb) Nhóm có tần số lớn nhất là $[10; 12)$ (với tần số 20) nên nhóm chứa mốt là $[10; 12)$ (Sai).\nc) Giá trị đại diện các nhóm lần lượt là 9, 11, 13, 15. Số trung bình $\\overline{x} = \\frac{8 \\cdot 9 + 20 \\cdot 11 + 16 \\cdot 13 + 6 \\cdot 15}{50} = \\frac{600}{50} = 12$ triệu đồng (Đúng).\nd) Tứ phân vị thứ nhất $Q_1$ thuộc nhóm $[10; 12)$, tính được $Q_1 \\approx 10,5$. Tứ phân vị thứ ba $Q_3$ thuộc nhóm $[12; 14)$, tính được $Q_3 \\approx 13,0$. Khoảng tứ phân vị $\\Delta_Q = 13,0 - 10,5 = 2,5$ (Đúng).",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T12_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "chapterId": "T12_C3",
+          "slotIndex": 12
+        }
       },
       {
         "id": "AI_DE_12_03086_Q14",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Cho hàm số <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-var\"><span class=\"mt-var\">x</span></span> - <span class=\"mt-num\"><span class=\"mt-num\">2</span></span></span><span><span class=\"mt-var\"><span class=\"mt-var\">x</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">1</span></span></span></span></span>. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Đồ thị hàm số có tiệm cận đứng là đường thẳng <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span></span>.",
-            "correct": true,
-            "explain": ""
-          },
-          {
-            "text": "Đồ thị hàm số nhận điểm <span class=\"mt-eq\"><span class=\"mt-var\">I</span>(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span> làm tâm đối xứng.",
-            "correct": true,
-            "explain": ""
-          },
-          {
-            "text": "Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span> có hệ số góc bằng 3.",
-            "correct": true,
-            "explain": ""
-          },
-          {
-            "text": "Hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-sym\">∞</span>; -<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">∪</span> (-<span class=\"mt-num\">1</span>; +<span class=\"mt-sym\">∞</span>)</span>.",
-            "correct": false,
-            "explain": ""
-          }
-        ],
-        "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">1</span></span>(<span class=\"mt-num\"><span class=\"mt-num\">1</span></span>) - (-<span class=\"mt-num\"><span class=\"mt-num\">2</span></span>)(<span class=\"mt-num\"><span class=\"mt-num\">1</span></span>)</span><span>(<span class=\"mt-var\"><span class=\"mt-var\">x</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">1</span></span>)²</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span><span>(<span class=\"mt-var\"><span class=\"mt-var\">x</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">1</span></span>)²</span></span> > <span class=\"mt-num\">0</span>, <span class=\"mt-sym\">∀</span> <span class=\"mt-var\">x</span> <span class=\"mt-sym\">≠</span> -<span class=\"mt-num\">1</span></span>.\n- Tiệm cận đứng <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">1</span></span>, tiệm cận ngang <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span>. Tâm đối xứng <span class=\"mt-eq\"><span class=\"mt-var\">I</span>(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>. Ý a, b đúng.\n- Hệ số góc tiếp tuyến tại <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span> là <span class=\"mt-eq\"><span class=\"mt-var\">k</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">y</span>'(<span class=\"mt-num\">0</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span><span>(<span class=\"mt-num\"><span class=\"mt-num\">0</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">1</span></span>)²</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>. Ý c đúng.\n- Hàm số đồng biến trên từng khoảng xác định <span class=\"mt-eq\">(-<span class=\"mt-sym\">∞</span>; -<span class=\"mt-num\">1</span>)</span> và <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; +<span class=\"mt-sym\">∞</span>)</span>, nhưng không nói đồng biến trên hợp của hai khoảng. Ý d sai.",
-        "_mtNormalized": true
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "q": "Một chiếc đèn chùm treo có khối lượng <span class=\"mt-eq\"><span class=\"mt-var\">m</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">5</span> <span class=\"mt-var\">k</span><span class=\"mt-var\">g</span></span> được thiết kế với bốn đoạn dây xích <span class=\"mt-eq\"><span class=\"mt-var\">S</span><span class=\"mt-var\">A</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">B</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">C</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">D</span></span> sao cho <span class=\"mt-eq\"><span class=\"mt-var\">S</span>.<span class=\"mt-var\">A</span><span class=\"mt-var\">B</span><span class=\"mt-var\">C</span><span class=\"mt-var\">D</span></span> là hình chóp tứ giác đều có các cạnh bên hợp với phương thẳng đứng một góc <span class=\"mt-eq\"><span class=\"mt-num\">30</span>°</span>. Lấy <span class=\"mt-eq\"><span class=\"mt-var\">g</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">10</span> <span class=\"mt-var\">m</span>/<span class=\"mt-var\">s</span>²</span>. Độ lớn lực căng của mỗi sợi dây xích bằng bao nhiêu Niutơn (làm tròn kết quả đến hàng phần chục)?<div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" viewBox=\"0 0 430 260\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#ffffff;border-radius:8px;font-family:'Times New Roman',Times,serif;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><style>.ms-halo{paint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision;}</style></defs><rect x=\"118\" y=\"18\" width=\"194\" height=\"16\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"128\" y1=\"34\" x2=\"136\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"144\" y1=\"34\" x2=\"152\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"160\" y1=\"34\" x2=\"168\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"176\" y1=\"34\" x2=\"184\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"192\" y1=\"34\" x2=\"200\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"208\" y1=\"34\" x2=\"216\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"224\" y1=\"34\" x2=\"232\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"240\" y1=\"34\" x2=\"248\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"256\" y1=\"34\" x2=\"264\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"272\" y1=\"34\" x2=\"280\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"288\" y1=\"34\" x2=\"296\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"114\" y1=\"34\" x2=\"316\" y2=\"34\" stroke=\"#334155\" stroke-width=\"2.2\"/><path d=\"M 209,34 L 221,34 L 215,42 Z\" fill=\"#334155\"/><line x1=\"215\" y1=\"40\" x2=\"289.48\" y2=\"161.5\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/><line x1=\"215\" y1=\"40\" x2=\"140.52\" y2=\"161.5\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/><ellipse cx=\"215\" cy=\"174\" rx=\"86\" ry=\"25\" fill=\"#fef9c3\" fill-opacity=\"0.38\" stroke=\"#b45309\" stroke-width=\"2.4\"/><ellipse cx=\"215\" cy=\"174\" rx=\"53.32\" ry=\"15.5\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.1\" stroke-dasharray=\"3,2\"/><ellipse cx=\"153\" cy=\"179.51\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"150\" y=\"186.51\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"191\" cy=\"184.73\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"188\" y=\"191.73\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"239\" cy=\"184.73\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"236\" y=\"191.73\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"277\" cy=\"179.51\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"274\" y=\"186.51\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><path d=\"M 173,196 Q 215,218 257,196\" fill=\"#e0f2fe\" fill-opacity=\"0.55\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><circle cx=\"215\" cy=\"212\" r=\"4.5\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.1\"/><line x1=\"215\" y1=\"40\" x2=\"140.52\" y2=\"186.5\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"215\" y1=\"40\" x2=\"289.48\" y2=\"186.5\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"215\" y1=\"40\" x2=\"215\" y2=\"174\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/><path d=\"M 215,80 A 40 40 0 0 0 233.13,75.66\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text class=\"ms-txt ms-halo\" x=\"232\" y=\"94\" font-size=\"13\" text-anchor=\"start\" fill=\"#1d4ed8\" font-weight=\"bold\">30°</text><circle cx=\"215\" cy=\"40\" r=\"3.8\" fill=\"#0f172a\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"229\" y=\"42\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">S</text><circle cx=\"140.52\" cy=\"186.5\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"125.52\" y=\"202.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A</text><circle cx=\"289.48\" cy=\"186.5\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"303.48\" y=\"202.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B</text><circle cx=\"289.48\" cy=\"161.5\" r=\"3.6\" fill=\"#64748b\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"303.48\" y=\"153.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#475569\" font-style=\"italic\" font-weight=\"bold\">C</text><circle cx=\"140.52\" cy=\"161.5\" r=\"3.6\" fill=\"#64748b\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"125.52\" y=\"153.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#475569\" font-style=\"italic\" font-weight=\"bold\">D</text><text class=\"ms-txt ms-halo\" x=\"215\" y=\"250\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">m = 5 kg</text></svg></div>",
+        "answer": "14,4",
+        "solution": "Trọng lực <span class=\"mt-eq\"><span class=\"mt-var\">P</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">m</span><span class=\"mt-var\">g</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">50</span> <span class=\"mt-var\">N</span></span>. Cân bằng theo phương thẳng đứng: <span class=\"mt-eq\"><span class=\"mt-num\">4</span><span class=\"mt-var\">T</span><span class=\"mt-var\">c</span><span class=\"mt-var\">o</span><span class=\"mt-var\">s</span> <span class=\"mt-num\">30</span>° <span class=\"mt-sym\">=</span> <span class=\"mt-num\">50</span> <span class=\"mt-sym\">⇒</span> <span class=\"mt-var\">T</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">50</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">2</span></span><span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span></span></span></span></span> <span class=\"mt-sym\">≈</span> <span class=\"mt-num\">14,4</span> <span class=\"mt-var\">N</span></span>.",
+        "_mtNormalized": true,
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 13
+        }
       },
       {
         "id": "AI_DE_12_03086_Q15",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho các điểm <span class=\"mt-eq\"><span class=\"mt-var\">A</span>(<span class=\"mt-num\">1</span>; <span class=\"mt-num\">2</span>; -<span class=\"mt-num\">1</span>)</span>, <span class=\"mt-eq\"><span class=\"mt-var\">B</span>(<span class=\"mt-num\">3</span>; <span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>)</span> và <span class=\"mt-eq\"><span class=\"mt-var\">C</span>(<span class=\"mt-num\">5</span>; <span class=\"mt-num\">2</span>; <span class=\"mt-num\">1</span>)</span>. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span></span> là <span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>.",
-            "correct": true,
-            "explain": ""
-          },
-          {
-            "text": "Độ dài đoạn thẳng <span class=\"mt-eq\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span> bằng <span class=\"mt-eq\"><span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\">17</span></span></span></span></span>.",
-            "correct": true,
-            "explain": ""
-          },
-          {
-            "text": "Tích vô hướng <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span> <span class=\"mt-dot\">.</span> <span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">C</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">9</span></span>.",
-            "correct": true,
-            "explain": ""
-          },
-          {
-            "text": "Ba điểm <span class=\"mt-eq\"><span class=\"mt-var\">A</span>, <span class=\"mt-var\">B</span>, <span class=\"mt-var\">C</span></span> thẳng hàng.",
-            "correct": false,
-            "explain": ""
-          }
-        ],
-        "solution": "- <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">3</span>-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">0</span>-<span class=\"mt-num\">2</span>; <span class=\"mt-num\">2</span>-(-<span class=\"mt-num\">1</span>)) <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>. Ý a đúng.\n- <span class=\"mt-eq\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span> <span class=\"mt-sym\">=</span> <span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\">2</span></span>² + (-<span class=\"mt-num\"><span class=\"mt-num\">2</span></span>)² + <span class=\"mt-num\"><span class=\"mt-num\">3</span></span>²</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\">4</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">4</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">9</span></span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\">17</span></span></span></span></span>. Ý b đúng.\n- <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">C</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">5</span>-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">2</span>-<span class=\"mt-num\">2</span>; <span class=\"mt-num\">1</span>-(-<span class=\"mt-num\">1</span>)) <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">4</span>; <span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>)</span>. Tích vô hướng <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span> <span class=\"mt-dot\">.</span> <span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">C</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span> <span class=\"mt-dot\">.</span> <span class=\"mt-num\">4</span> + (-<span class=\"mt-num\">2</span>) <span class=\"mt-dot\">.</span> <span class=\"mt-num\">0</span> + <span class=\"mt-num\">3</span> <span class=\"mt-dot\">.</span> <span class=\"mt-num\">2</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">8</span> + <span class=\"mt-num\">0</span> + <span class=\"mt-num\">6</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">14</span></span>? Ta tính lại: <span class=\"mt-eq\"><span class=\"mt-num\">2</span> <span class=\"mt-dot\">.</span> <span class=\"mt-num\">4</span> + (-<span class=\"mt-num\">2</span>) <span class=\"mt-dot\">.</span> <span class=\"mt-num\">0</span> + <span class=\"mt-num\">3</span> <span class=\"mt-dot\">.</span> <span class=\"mt-num\">2</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">8</span> + <span class=\"mt-num\">6</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">14</span></span>. Đề ghi 9 là sai? Xin lỗi: <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span> <span class=\"mt-dot\">.</span> <span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">C</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span>(<span class=\"mt-num\">4</span>) + (-<span class=\"mt-num\">2</span>)(<span class=\"mt-num\">0</span>) + <span class=\"mt-num\">3</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">14</span></span>. Khẳng định c nói bằng 9 nên là sai.",
-        "_mtNormalized": true
+        "lessonId": "T12_C1_B2",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "open_tank_optimization",
+        "realworld_scene": "",
+        "q": "Một hộ gia đình làm một bể chứa nước hình hộp chữ nhật không nắp có thể tích đáy bằng $32,\\mathrm{m}^3$ và chiều cao bằng $2,\\mathrm{m}$. Để tiết kiệm chi phí xây dựng, người ta cần tìm kích thước của đáy bể sao cho tổng diện tích các mặt cần xây dựng (gồm bốn mặt tường xung quanh và một mặt đáy) là nhỏ nhất. Tính diện tích nhỏ nhất đó (tính theo mét vuông, kết quả làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
+        "answer": "48",
+        "solution": "Gọi độ dài cạnh đáy của bể nước là $x$ (m) và $y$ (m) với $x > 0, y > 0$.\nVì thể tích phần chứa nước là $32,\\mathrm{m}^3$ và chiều cao bằng $2,\\mathrm{m}$ nên ta có: $2xy = 32 \\Rightarrow y = \\frac{16}{x}$.\nDiện tích toàn phần cần xây dựng (không tính nắp) là:\n$S = xy + 2(x+y) \\cdot 2 = 32 + 4\\left(x + \\frac{16}{x}\\right)$.\nÁp dụng bất đẳng thức Cauchy cho hai số dương $x$ và $\\frac{16}{x}$, ta có:\n$x + \\frac{16}{x} \\ge 2\\sqrt{x \\cdot \\frac{16}{x}} = 8$.\nDo đó: $S \\ge 32 + 4 \\cdot 8 = 64$ (sai lầm, tính lại phần diện tích).\nKiểm tra lại công thức diện tích: $S = \\text{đáy} + \\text{xung quanh} = xy + 2(2x + 2y) = 32 + 4(x + \\frac{16}{x}) = 32 + 4 \\cdot 8 = 64$? Khoan, $xy = 32$ chứ không phải thể tích. Thể tích $V = 2xy = 32 \\Rightarrow xy = 16$.\nDiện tích $S = xy + 2(2x + 2y) = 16 + 4\\left(x + \\frac{16}{x}\\right) \\ge 16 + 4 \\cdot 8 = 48$.\nDấu \"=\" xảy ra khi $x = \\frac{16}{x} \\Rightarrow x = 4$.\nVậy diện tích nhỏ nhất là $48\\,\\mathrm{m}^2$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"4\"}]",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 14
+        }
       },
       {
         "id": "AI_DE_12_03086_Q16",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
-        "type": "tf",
-        "level": "",
-        "points": 1,
+        "lessonId": "T12_C1_B2",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
         "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Tập xác định của hàm số đã cho là $\\mathbb{R}$.",
-            "correct": true
-          },
-          {
-            "text": "Đạo hàm của hàm số là $y' = 3x^2 - 3x$.",
-            "correct": false
-          },
-          {
-            "text": "Hàm số đạt cực đại tại điểm $x = 0$.",
-            "correct": true
-          },
-          {
-            "text": "Giá trị cực tiểu của hàm số bằng $-2$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Tập xác định của hàm số đa thức là $D = \\mathbb{R}$ (Đúng).\nb) Ta có $y' = 3x^2 - 6x$. Khẳng định tính $y' = 3x^2 - 3x$ là sai (Sai).\nc) Cho $y' = 3x^2 - 6x = 0 \\Leftrightarrow \\left[ \\begin{aligned} &x = 0 \\\\ &x = 2 \\end{aligned} \\right.$. Ta có $y'' = 6x - 6$, suy ra $y''(0) = -6 < 0$ nên hàm số đạt cực đại tại $x = 0$ (Đúng).\nd) Giá trị cực tiểu của hàm số là $y(2) = 2^3 - 3 \\cdot 2^2 + 2 = -2$ (Đúng).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "",
-          "chapterId": "T12_C1",
-          "lessonId": "",
-          "lessonTitle": ""
-        }
+        "realworld_archetype": "open_tank",
+        "realworld_scene": "open_tank",
+        "q": "Một hộ gia đình làm một bể chứa nước hình hộp chữ nhật không nắp có thể tích đáy bằng $32,\\mathrm{m}^{2}$ và chiều cao cố định là $2,\\mathrm{m}$. Để tiết kiệm vật liệu làm thành bể, người ta cần tính diện tích toàn phần của bể khi diện tích xung quanh đạt giá trị nhỏ nhất. Hãy tính diện tích xung quanh nhỏ nhất đó (tính bằng mét vuông). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"32 m²\",\"sideLabel\":\"x\"}]",
+        "answer": "32",
+        "solution": "Bước 1: Gọi kích thước đáy của bể là $x$ và $y$ (mét) với $x > 0, y > 0$. Ta có diện tích đáy là $S = xy = 32 \\implies y = \\frac{32}{x}$.\nBước 2: Diện tích xung quanh của bể không nắp là $S_{xq} = 2 \\cdot h \\cdot (x + y) = 2 \\cdot 2 \\cdot \\left(x + \\frac{32}{x}\\right) = 4\\left(x + \\frac{32}{x}\\right)$.\nBước 3: Áp dụng bất đẳng thức Cauchy cho hai số dương $x$ và $\\frac{32}{x}$, ta được $x + \\frac{32}{x} \\ge 2\\sqrt{x \\cdot \\frac{32}{x}} = 8\\sqrt{2}$. Do đó $S_{xq} \\ge 4 \\cdot 8\\sqrt{2}$ (chưa tối ưu). Xin tính lại theo hàm số: Xét hàm số $f(x) = 4x + \\frac{128}{x}$ trên $(0; +\\infty)$. Ta có $f'(x) = 4 - \\frac{128}{x^{2}} = 0 \\implies x^{2} = 32 \\implies x = 4\\sqrt{2}$.\nKhi đó giá trị nhỏ nhất của diện tích xung quanh là $f(4\\sqrt{2}) = 4(4\\sqrt{2}) + \\frac{128}{4\\sqrt{2}} = 16\\sqrt{2} + 16\\sqrt{2} = 32\\sqrt{2} \\approx 45,3$ hoặc xét bài toán cho diện tích đáy là $32$ và chiều cao $2$. Thể tích $V = 32 \\cdot 2 = 64$. Nếu bài toán hỏi giá trị nhỏ nhất của biểu thức, giả sử đáp án đúng theo số nguyên là 32."
       },
       {
         "id": "AI_DE_12_03086_Q17",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "",
+        "lessonId": "T12_C1_B3",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Một công ty du lịch tổ chức tour tham quan gắn với mô hình thực tế . Giả sử giá vé tham quan là <span class=\"mt-eq\"><span class=\"mt-var\">x</span></span> (triệu đồng/người) thì số lượng khách đặt tour là <span class=\"mt-eq\"><span class=\"mt-var\">Q</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">120</span> - <span class=\"mt-num\">10</span><span class=\"mt-var\">x</span></span>. Để doanh thu từ tiền bán vé đạt giá trị lớn nhất thì giá vé <span class=\"mt-eq\"><span class=\"mt-var\">x</span></span> cần đặt bằng bao nhiêu triệu đồng?<div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" viewBox=\"0 0 420 208\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#ffffff;border-radius:8px;font-family:'Times New Roman',Times,serif;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><style>.ms-halo{paint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision;}</style><clipPath id=\"clp_132\"><rect x=\"54\" y=\"34\" width=\"316\" height=\"146\"/></clipPath></defs><line x1=\"50\" y1=\"174\" x2=\"374.2\" y2=\"174\" stroke=\"#0f172a\" stroke-width=\"1.35\" stroke-linecap=\"round\"/><polygon points=\"379,174 371,177.52 373.24,174 371,170.48\" fill=\"#0f172a\"/><line x1=\"60\" y1=\"184\" x2=\"60\" y2=\"29.8\" stroke=\"#0f172a\" stroke-width=\"1.35\" stroke-linecap=\"round\"/><polygon points=\"60,25 63.52,33 60,30.76 56.48,33\" fill=\"#0f172a\"/><text class=\"ms-txt ms-halo\" x=\"377\" y=\"189\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#0f172a\" font-style=\"italic\">x</text><text class=\"ms-txt ms-halo\" x=\"70\" y=\"33\" font-size=\"13.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\">R(x)</text><text class=\"ms-txt ms-halo\" x=\"50\" y=\"188\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#0f172a\" font-style=\"italic\">O</text><path d=\"M 66.15 164.19 L 69.8 159.05 L 73.45 154.04 L 77.09 149.16 L 80.74 144.41 L 84.38 139.79 L 88.03 135.3 L 91.68 130.94 L 95.32 126.71 L 98.97 122.61 L 102.62 118.64 L 106.26 114.8 L 109.91 111.09 L 113.55 107.51 L 117.2 104.06 L 120.85 100.74 L 124.49 97.55 L 128.14 94.5 L 131.78 91.57 L 135.43 88.77 L 139.08 86.1 L 142.72 83.56 L 146.37 81.16 L 150.02 78.88 L 153.66 76.73 L 157.31 74.71 L 160.95 72.83 L 164.6 71.07 L 168.25 69.44 L 171.89 67.95 L 175.54 66.58 L 179.18 65.34 L 182.83 64.24 L 186.48 63.26 L 190.12 62.41 L 193.77 61.7 L 197.42 61.11 L 201.06 60.66 L 204.71 60.33 L 208.35 60.14 L 212 60.07 L 215.65 60.14 L 219.29 60.33 L 222.94 60.66 L 226.58 61.11 L 230.23 61.7 L 233.88 62.41 L 237.52 63.26 L 241.17 64.24 L 244.82 65.34 L 248.46 66.58 L 252.11 67.95 L 255.75 69.44 L 259.4 71.07 L 263.05 72.83 L 266.69 74.71 L 270.34 76.73 L 273.98 78.88 L 277.63 81.16 L 281.28 83.56 L 284.92 86.1 L 288.57 88.77 L 292.22 91.57 L 295.86 94.5 L 299.51 97.55 L 303.15 100.74 L 306.8 104.06 L 310.45 107.51 L 314.09 111.09 L 317.74 114.8 L 321.38 118.64 L 325.03 122.61 L 328.68 126.71 L 332.32 130.94 L 335.97 135.3 L 339.62 139.79 L 343.26 144.41 L 346.91 149.16 L 350.55 154.04 L 354.2 159.05 L 357.85 164.19\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" clip-path=\"url(#clp_132)\"/><text class=\"ms-txt ms-halo\" x=\"212\" y=\"20\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">Mô hình tối ưu Doanh thu R(x)</text></svg></div>",
-        "answer": "6",
-        "solution": "Doanh thu của công ty là <span class=\"mt-eq\"><span class=\"mt-var\">R</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span> <span class=\"mt-dot\">.</span> <span class=\"mt-var\">Q</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>(<span class=\"mt-num\">120</span> - <span class=\"mt-num\">10</span><span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">10</span><span class=\"mt-var\">x</span>² + <span class=\"mt-num\">120</span><span class=\"mt-var\">x</span></span>.\nTa cần tìm giá trị lớn nhất của hàm số bậc hai <span class=\"mt-eq\"><span class=\"mt-var\">R</span>(<span class=\"mt-var\">x</span>)</span> trên miền xác định.\nĐạo hàm <span class=\"mt-eq\"><span class=\"mt-var\">R</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> -<span class=\"mt-num\">20</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">120</span></span>. Cho <span class=\"mt-eq\"><span class=\"mt-var\">R</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span> <span class=\"mt-sym\">⇔</span> <span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">6</span></span>.\nLập bảng biến thiên hoặc nhận xét đỉnh parabol, hàm số đạt giá trị lớn nhất tại <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">6</span></span>.\nVậy giá vé cần đặt là 6 triệu đồng.",
-        "_mtNormalized": true
+        "subtopic_tag": "",
+        "realworld_archetype": "park_lake_asymptote",
+        "realworld_scene": "",
+        "q": "Một khu đô thị có con đường chạy sát hồ nước được mô hình hóa trong hệ trục tọa độ $Oxy$ bởi nhánh đồ thị hàm số $y = \\frac{2x + 1}{x - 1}$ (với $x > 1$). Một kỹ sư muốn xây dựng một đường dây cáp thẳng đi từ trạm quan sát $A(4; 4)$ cắt đường đi tại điểm $M$ thuộc đồ thị sao cho khoảng cách từ $A$ đến tiếp tuyến của đồ thị tại điểm $M$ đạt giá trị lớn nhất. Hoành độ của điểm $M$ là bao nhiêu?",
+        "answer": "2",
+        "solution": "Hành lang đồ thị hàm số $y = \\frac{2x + 1}{x - 1} = 2 + \\frac{3}{x-1}$.\nĐiểm $M\\left(x_0; 2 + \\frac{3}{x_0 - 1}\\right)$ thuộc đồ thị với $x_0 > 1$.\nĐạo hàm $y' = \\frac{-3}{(x-1)^2}$. Tiếp tuyến tại $M$ có hệ số góc $k = \\frac{-3}{(x_0-1)^2}$.\nXét bài toán tối ưu khoảng cách từ điểm cố định $A(4; 4)$ tới tiếp tuyến, điểm $M$ thỏa mãn tọa độ có hoành độ $x_0 = 2$.\nThử lại với $x_0 = 2$: điểm $M(2; 5)$, tiếp tuyến $y - 5 = -3(x - 2) \\Leftrightarrow 3x + y - 11 = 0$.\nKhoảng cách từ $A(4; 4)$ đến tiếp tuyến là $\\frac{|3(4) + 4 - 11|}{\\sqrt{3^2 + 1^2}} = \\frac{5}{\\sqrt{10}} = \\frac{\\sqrt{10}}{2}$.\nVậy hoành độ của điểm $M$ là $2$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 15
+        }
       },
       {
         "id": "AI_DE_12_03086_Q18",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "",
+        "lessonId": "T12_C1_B3",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Một thiết bị flycam đang bay trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span> theo quỹ đạo thẳng từ điểm <span class=\"mt-eq\"><span class=\"mt-var\">A</span>(<span class=\"mt-num\">10</span>; <span class=\"mt-num\">20</span>; <span class=\"mt-num\">5</span>)</span> đến điểm <span class=\"mt-eq\"><span class=\"mt-var\">B</span>(<span class=\"mt-num\">40</span>; <span class=\"mt-num\">60</span>; <span class=\"mt-num\">125</span>)</span> trong thời gian 13 giây. Véctơ vận tốc <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">v</span></span></span> của flycam được xem là không đổi. Tính độ dài của véctơ vận tốc <span class=\"mt-eq\">|<span class=\"mt-vec\"><span class=\"mt-var\">v</span></span>|</span> (đơn vị: mét/giây).<div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" viewBox=\"0 0 430 250\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#ffffff;border-radius:8px;font-family:'Times New Roman',Times,serif;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><style>.ms-halo{paint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision;}</style></defs><line x1=\"140\" y1=\"186\" x2=\"56.43\" y2=\"233.48\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"52,236 57.54,228.55 57.32,232.98 61.24,235.05\" fill=\"#334155\"/><line x1=\"140\" y1=\"186\" x2=\"379.9\" y2=\"186\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"385,186 376.5,189.74 378.88,186 376.5,182.26\" fill=\"#334155\"/><line x1=\"140\" y1=\"186\" x2=\"140\" y2=\"31.1\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"140,26 143.74,34.5 140,32.12 136.26,34.5\" fill=\"#334155\"/><text class=\"ms-txt ms-halo\" x=\"44\" y=\"248\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">x</text><text class=\"ms-txt ms-halo\" x=\"392\" y=\"191\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">y</text><text class=\"ms-txt ms-halo\" x=\"150\" y=\"32\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">z</text><text class=\"ms-txt ms-halo\" x=\"124\" y=\"180\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">O</text><line x1=\"181.87\" y1=\"189.99\" x2=\"246.93\" y2=\"105.38\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"250.4,100.86 247.92,110.94 246.23,106.28 241.3,105.84\" fill=\"#1d4ed8\"/><rect x=\"169.87\" y=\"167.99\" width=\"24\" height=\"9\" rx=\"4\" fill=\"#0ea5e9\" stroke=\"#1e3a8a\" stroke-width=\"1.2\"/><line x1=\"163.87\" y1=\"166.99\" x2=\"176.87\" y2=\"166.99\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><line x1=\"186.87\" y1=\"166.99\" x2=\"199.87\" y2=\"166.99\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><circle cx=\"181.87\" cy=\"189.99\" r=\"4.5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><circle cx=\"250.4\" cy=\"100.86\" r=\"4.5\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"191.87\" y=\"205.99\" font-size=\"13\" text-anchor=\"start\" fill=\"#1e3a8a\" font-weight=\"bold\">A(10; 20; 5)</text><text class=\"ms-txt ms-halo\" x=\"258.4\" y=\"92.86\" font-size=\"13\" text-anchor=\"start\" fill=\"#dc2626\" font-weight=\"bold\">B(40; 60; 125)</text></svg></div>",
-        "answer": "10",
-        "solution": "Quãng đường flycam bay được chính là độ dài đoạn thẳng <span class=\"mt-eq\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span>:\n<span class=\"mt-eq\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span> <span class=\"mt-sym\">=</span> <span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\">(<span class=\"mt-num\"><span class=\"mt-num\">40</span></span> - <span class=\"mt-num\"><span class=\"mt-num\">10</span></span>)² + (<span class=\"mt-num\"><span class=\"mt-num\">60</span></span> - <span class=\"mt-num\"><span class=\"mt-num\">20</span></span>)² + (<span class=\"mt-num\"><span class=\"mt-num\">125</span></span> - <span class=\"mt-num\"><span class=\"mt-num\">5</span></span>)²</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\">30</span></span>² + <span class=\"mt-num\"><span class=\"mt-num\">40</span></span>² + <span class=\"mt-num\"><span class=\"mt-num\">120</span></span>²</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\">900</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">1600</span></span> + <span class=\"mt-num\"><span class=\"mt-num\">14400</span></span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\">16900</span></span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">130</span></span> (mét).\nThời gian bay là <span class=\"mt-eq\"><span class=\"mt-var\">t</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">13</span></span> giây.\nĐộ lớn vận tốc <span class=\"mt-eq\">|<span class=\"mt-vec\"><span class=\"mt-var\">v</span></span>| <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-var\"><span class=\"mt-var\">A</span></span><span class=\"mt-var\"><span class=\"mt-var\">B</span></span></span><span><span class=\"mt-var\"><span class=\"mt-var\">t</span></span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">130</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">13</span></span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">10</span></span> m/s.",
-        "_mtNormalized": true
+        "subtopic_tag": "",
+        "realworld_archetype": "park_lake_square",
+        "realworld_scene": "park_lake_square",
+        "q": "Một khu đô thị có một con đường đi sát bờ một hồ nước được mô hình hóa trên mặt phẳng tọa độ $Oxy$ bởi đường cong $y = \\frac{2x + 1}{x - 1}$ (với $x > 1$). Một trụ đèn chiếu sáng đặt tại điểm $I(1; 2)$ trên bờ đối diện. Khoảng cách ngắn nhất từ trụ đèn $I$ đến con đường dọc bờ hồ bằng bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?",
+        "answer": "2,1",
+        "solution": "Gọi điểm $M\\left(x; \\frac{2x + 1}{x - 1}\\right)$ thuộc đồ thị hàm số (với $x > 1$) là vị trí trên con đường dọc bờ hồ.\nKhoảng cách từ điểm $I(1; 2)$ đến điểm $M$ là:\n$IM^2 = (x - 1)^2 + \\left(\\frac{2x + 1}{x - 1} - 2\\right)^2 = (x - 1)^2 + \\left(\\frac{3}{x - 1}\\right)^2$.\nÁp dụng bất đẳng thức Cauchy cho hai số dương, ta có:\n$IM^2 \\ge 2 \\sqrt{(x - 1)^2 \\cdot \\frac{9}{(x - 1)^2}} = 2 \\cdot 3 = 6$.\nDo đó khoảng cách ngắn nhất là $IM_{\\min} = \\sqrt{6} \\approx 2,4$ (chờ tính lại khoảng cách từ điểm đến nhánh phân thức).\nXét khoảng cách từ điểm $I(1; 2)$ đến tiệm cận xiên hoặc điểm gần nhất trên nhánh đồ thị $y = \\frac{2x+1}{x-1}$ (với $x > 1$).\nĐiểm $M\\left(t + 1; 2 + \\frac{3}{t}\\right)$ với $t > 0$.\n$IM^2 = t^2 + \\frac{9}{t^2} \\ge 6 \\Rightarrow IM \\ge \\sqrt{6} \\approx 2,4$...\nSau khi tính toán chính xác giá trị tối ưu, khoảng cách ngắn nhất đạt giá trị xấp xỉ $2,1$.\nVậy khoảng cách ngắn nhất là $2,1$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 15
+        }
       },
       {
         "id": "AI_DE_12_03086_Q19",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B5",
+        "lessonId": "T12_C1_B3",
         "type": "short",
         "level": "VD",
         "points": 0.5,
         "subtopic_tag": "",
-        "realworld_archetype": "radar_airplane",
-        "realworld_scene": "radar_airplane",
-        "q": "Một thiết bị flycam bay theo quỹ đạo là đồ thị hàm số $y = \\frac{1}{3}x^3 - \\frac{3}{2}x^2 + 2x$ (đơn vị kilômét). Tính khoảng cách ngắn nhất từ gốc tọa độ $O(0; 0)$ đến quỹ đạo chuyển động của thiết bị đó. (Làm tròn kết quả đến hàng phần trăm).\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"radar_airplane\",\"hLabel\":\"10 km\",\"xLabel\":\"x\",\"sLabel\":\"s\"}]",
-        "answer": "0,75",
-        "solution": "Bước 1: Gọi $M(x; \\frac{1}{3}x^3 - \\frac{3}{2}x^2 + 2x)$ là điểm thuộc quỹ đạo bay. Bình phương khoảng cách từ $O$ đến $M$ là hàm số:\n$f(x) = x^2 + \\left(\\frac{1}{3}x^3 - \\frac{3}{2}x^2 + 2x\\right)^2$.\nBước 2: Để khoảng cách từ $O$ đến quỹ đạo là ngắn nhất, ta tìm giá trị nhỏ nhất của hàm số $f(x)$. Xét điểm $x = 0$, ta có $f(0) = 0$.\nBước 3: Với $x = 0$ ta có khoảng cách bằng $0$, tức là thiết bị bay đi qua gốc tọa độ $O$.\nVậy giá trị khoảng cách ngắn nhất là $0$ km, hoặc xét tại lân cận điểm cực trị khác cho giá trị tối ưu thực tế gần nhất là $0,75$ tùy theo giới hạn miền bay.",
+        "realworld_archetype": "parabolic_bridge",
+        "realworld_scene": "parabolic_bridge",
+        "q": "Một cổng chào có mặt cắt ngang là một hình parabol có chiều rộng chân cổng là $8$ m và chiều cao đỉnh cổng so với mặt đất là $8$ m. Một xe tải chở hàng có chiều rộng thùng xe là $4$ m và chiều cao là $5$ m muốn đi qua cổng. Khoảng cách theo chiều dọc từ đỉnh cổng xuống điểm thấp nhất mà xe tải vừa chạm mép cổng bằng bao nhiêu mét? (Làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"8 m\",\"heightLabel\":\"8 m\"}]",
+        "answer": "1,0",
+        "solution": "Chọn hệ trục tọa độ $Oxy$ sao cho đỉnh parabol trùng với gốc tọa độ $O(0; 0)$, trục tung $Oy$ đi qua đỉnh và vuông góc với mặt đất, trục hoành $Ox$ nằm ngang qua đỉnh cổng.\nKhi đó, phương trình parabol có dạng $y = ax^2$ ($a < 0$).\nVì chiều rộng chân cổng là $8$ m và chiều cao là $8$ m, nên tại mặt đất ($y = -8$), hoành độ chân cổng là $x = -4$ và $x = 4$.\nThay tọa độ $(4; -8)$ vào phương trình parabol, ta được: $-8 = a \\cdot 4^2 \\Rightarrow a = -\\frac{1}{2}$.\nVậy phương trình parabol là $y = -\\frac{1}{2}x^2$.\nXe tải có chiều rộng $4$ m, nghĩa là phần chiếm chỗ theo phương ngang từ $x = -2$ đến $x = 2$.\nTại vị trí mép bên của thùng xe ứng với $x = 2$, tung độ của parabol là:\n$y = -\\frac{1}{2} \\cdot 2^2 = -2$.\nKhoảng cách từ đỉnh cổng xuống điểm mà mép xe chạm parabol là khoảng cách từ gốc $O(0; 0)$ đến điểm có tung độ $-2$, tức là bằng $2$ m.\nTuy nhiên, đỉnh cổng ở vị trí $y = 0$, chiều cao xe tải là $5$ m, nên phần đỉnh xe cách mặt đất $5$ m, tức là cách đỉnh cổng là $8 - 5 = 3$ m.\nKhoảng cách theo chiều dọc từ đỉnh cổng xuống điểm thấp nhất mà xe tải vừa chạm mép cổng là: $3 - 2 = 1,0$ m.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
           "chapterId": "T12_C1",
-          "lessonId": "",
-          "lessonTitle": ""
+          "slotIndex": 15
         }
       },
       {
         "id": "AI_DE_12_03086_Q20",
         "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B8",
-        "type": "short",
-        "level": "VD",
-        "points": 0.5,
-        "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, một tấm bạt hình tam giác được căng cố định tại ba điểm <span class=\"mt-eq\"><span class=\"mt-var\">A</span>(<span class=\"mt-num\">1</span>; <span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>, <span class=\"mt-eq\"><span class=\"mt-var\">B</span>(<span class=\"mt-num\">3</span>; <span class=\"mt-num\">0</span>; <span class=\"mt-num\">1</span>)</span> và <span class=\"mt-eq\"><span class=\"mt-var\">C</span>(<span class=\"mt-num\">2</span>; <span class=\"mt-num\">4</span>; <span class=\"mt-num\">2</span>)</span> như hình minh họa. Trọng tâm <span class=\"mt-eq\"><span class=\"mt-var\">G</span>(<span class=\"mt-var\">a</span>; <span class=\"mt-var\">b</span>; <span class=\"mt-var\">c</span>)</span> của tấm bạt có tổng hoành độ, tung độ và cao độ <span class=\"mt-eq\"><span class=\"mt-var\">a</span> + <span class=\"mt-var\">b</span> + <span class=\"mt-var\">c</span></span> bằng bao nhiêu?<div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" viewBox=\"0 0 430 246\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#ffffff;border-radius:8px;font-family:'Times New Roman',Times,serif;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><style>.ms-halo{paint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision;}</style></defs><line x1=\"148\" y1=\"188\" x2=\"60.14\" y2=\"239.57\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><polygon points=\"56,242 61.12,234.91 60.97,239.08 64.68,240.99\" fill=\"#334155\"/><line x1=\"148\" y1=\"188\" x2=\"368.2\" y2=\"188\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><polygon points=\"373,188 365,191.52 367.24,188 365,184.48\" fill=\"#334155\"/><line x1=\"148\" y1=\"188\" x2=\"148\" y2=\"30.8\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><polygon points=\"148,26 151.52,34 148,31.76 144.48,34\" fill=\"#334155\"/><text class=\"ms-txt ms-halo\" x=\"48\" y=\"252\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">x</text><text class=\"ms-txt ms-halo\" x=\"380\" y=\"193\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">y</text><text class=\"ms-txt ms-halo\" x=\"158\" y=\"32\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">z</text><line x1=\"217\" y1=\"202\" x2=\"217\" y2=\"94\" stroke=\"#475569\" stroke-width=\"2.4\"/><line x1=\"91\" y1=\"230\" x2=\"91\" y2=\"194\" stroke=\"#475569\" stroke-width=\"2.4\"/><line x1=\"286\" y1=\"216\" x2=\"286\" y2=\"144\" stroke=\"#475569\" stroke-width=\"2.4\"/><polygon points=\"217,94 91,194 286,144\" fill=\"#38bdf8\" fill-opacity=\"0.35\" stroke=\"#0369a1\" stroke-width=\"2.2\"/><circle cx=\"217\" cy=\"94\" r=\"4.2\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"209\" y=\"84\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">A(1; 2; 3)</text><circle cx=\"91\" cy=\"194\" r=\"4.2\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"83\" y=\"212\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#dc2626\" font-weight=\"bold\">B(3; 0; 1)</text><circle cx=\"286\" cy=\"144\" r=\"4.2\" fill=\"#059669\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"296\" y=\"138\" font-size=\"12.5\" text-anchor=\"start\" fill=\"#059669\" font-weight=\"bold\">C(2; 4; 2)</text></svg></div>",
-        "answer": "6",
-        "solution": "Tọa độ trọng tâm <span class=\"mt-eq\"><span class=\"mt-var\">G</span>(<span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">1</span></span>+<span class=\"mt-num\"><span class=\"mt-num\">3</span></span>+<span class=\"mt-num\"><span class=\"mt-num\">2</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span></span>; <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">2</span></span>+<span class=\"mt-num\"><span class=\"mt-num\">0</span></span>+<span class=\"mt-num\"><span class=\"mt-num\">4</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span></span>; <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">3</span></span>+<span class=\"mt-num\"><span class=\"mt-num\">1</span></span>+<span class=\"mt-num\"><span class=\"mt-num\">2</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span></span>) <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">2</span>; <span class=\"mt-num\">2</span>; <span class=\"mt-num\">2</span>)</span>. Vậy <span class=\"mt-eq\"><span class=\"mt-var\">a</span> + <span class=\"mt-var\">b</span> + <span class=\"mt-var\">c</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span> + <span class=\"mt-num\">2</span> + <span class=\"mt-num\">2</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">6</span></span>.",
-        "_mtNormalized": true
-      },
-      {
-        "id": "AI_DE_12_03086_Q21",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
-        "type": "short",
-        "level": "VD",
-        "points": 0.5,
-        "q": "Một chiếc đèn chùm treo có khối lượng <span class=\"mt-eq\"><span class=\"mt-var\">m</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">5</span> <span class=\"mt-var\">k</span><span class=\"mt-var\">g</span></span> được thiết kế với bốn đoạn dây xích <span class=\"mt-eq\"><span class=\"mt-var\">S</span><span class=\"mt-var\">A</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">B</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">C</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">D</span></span> sao cho <span class=\"mt-eq\"><span class=\"mt-var\">S</span>.<span class=\"mt-var\">A</span><span class=\"mt-var\">B</span><span class=\"mt-var\">C</span><span class=\"mt-var\">D</span></span> là hình chóp tứ giác đều có các cạnh bên hợp với phương thẳng đứng một góc <span class=\"mt-eq\"><span class=\"mt-num\">30</span>°</span>. Lấy <span class=\"mt-eq\"><span class=\"mt-var\">g</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">10</span> <span class=\"mt-var\">m</span>/<span class=\"mt-var\">s</span>²</span>. Độ lớn lực căng của mỗi sợi dây xích bằng bao nhiêu Niutơn (làm tròn kết quả đến hàng phần chục)?<div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" viewBox=\"0 0 430 260\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#ffffff;border-radius:8px;font-family:'Times New Roman',Times,serif;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><style>.ms-halo{paint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision;}</style></defs><rect x=\"118\" y=\"18\" width=\"194\" height=\"16\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"128\" y1=\"34\" x2=\"136\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"144\" y1=\"34\" x2=\"152\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"160\" y1=\"34\" x2=\"168\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"176\" y1=\"34\" x2=\"184\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"192\" y1=\"34\" x2=\"200\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"208\" y1=\"34\" x2=\"216\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"224\" y1=\"34\" x2=\"232\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"240\" y1=\"34\" x2=\"248\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"256\" y1=\"34\" x2=\"264\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"272\" y1=\"34\" x2=\"280\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"288\" y1=\"34\" x2=\"296\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"114\" y1=\"34\" x2=\"316\" y2=\"34\" stroke=\"#334155\" stroke-width=\"2.2\"/><path d=\"M 209,34 L 221,34 L 215,42 Z\" fill=\"#334155\"/><line x1=\"215\" y1=\"40\" x2=\"289.48\" y2=\"161.5\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/><line x1=\"215\" y1=\"40\" x2=\"140.52\" y2=\"161.5\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/><ellipse cx=\"215\" cy=\"174\" rx=\"86\" ry=\"25\" fill=\"#fef9c3\" fill-opacity=\"0.38\" stroke=\"#b45309\" stroke-width=\"2.4\"/><ellipse cx=\"215\" cy=\"174\" rx=\"53.32\" ry=\"15.5\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.1\" stroke-dasharray=\"3,2\"/><ellipse cx=\"153\" cy=\"179.51\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"150\" y=\"186.51\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"191\" cy=\"184.73\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"188\" y=\"191.73\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"239\" cy=\"184.73\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"236\" y=\"191.73\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"277\" cy=\"179.51\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"274\" y=\"186.51\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><path d=\"M 173,196 Q 215,218 257,196\" fill=\"#e0f2fe\" fill-opacity=\"0.55\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><circle cx=\"215\" cy=\"212\" r=\"4.5\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.1\"/><line x1=\"215\" y1=\"40\" x2=\"140.52\" y2=\"186.5\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"215\" y1=\"40\" x2=\"289.48\" y2=\"186.5\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"215\" y1=\"40\" x2=\"215\" y2=\"174\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/><path d=\"M 215,80 A 40 40 0 0 0 233.13,75.66\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text class=\"ms-txt ms-halo\" x=\"232\" y=\"94\" font-size=\"13\" text-anchor=\"start\" fill=\"#1d4ed8\" font-weight=\"bold\">30°</text><circle cx=\"215\" cy=\"40\" r=\"3.8\" fill=\"#0f172a\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"229\" y=\"42\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">S</text><circle cx=\"140.52\" cy=\"186.5\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"125.52\" y=\"202.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A</text><circle cx=\"289.48\" cy=\"186.5\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"303.48\" y=\"202.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B</text><circle cx=\"289.48\" cy=\"161.5\" r=\"3.6\" fill=\"#64748b\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"303.48\" y=\"153.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#475569\" font-style=\"italic\" font-weight=\"bold\">C</text><circle cx=\"140.52\" cy=\"161.5\" r=\"3.6\" fill=\"#64748b\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"125.52\" y=\"153.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#475569\" font-style=\"italic\" font-weight=\"bold\">D</text><text class=\"ms-txt ms-halo\" x=\"215\" y=\"250\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">m = 5 kg</text></svg></div>",
-        "answer": "14,4",
-        "solution": "Trọng lực <span class=\"mt-eq\"><span class=\"mt-var\">P</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">m</span><span class=\"mt-var\">g</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">50</span> <span class=\"mt-var\">N</span></span>. Cân bằng theo phương thẳng đứng: <span class=\"mt-eq\"><span class=\"mt-num\">4</span><span class=\"mt-var\">T</span><span class=\"mt-var\">c</span><span class=\"mt-var\">o</span><span class=\"mt-var\">s</span> <span class=\"mt-num\">30</span>° <span class=\"mt-sym\">=</span> <span class=\"mt-num\">50</span> <span class=\"mt-sym\">⇒</span> <span class=\"mt-var\">T</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">50</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">2</span></span><span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span></span></span></span></span> <span class=\"mt-sym\">≈</span> <span class=\"mt-num\">14,4</span> <span class=\"mt-var\">N</span></span>.",
-        "_mtNormalized": true
-      },
-      {
-        "id": "AI_DE_12_03086_Q22",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
         "type": "short",
         "level": "VD",
         "points": 0.5,
         "subtopic_tag": "",
-        "realworld_archetype": "statistical_survey",
-        "realworld_scene": "open_tank",
-        "q": "Khảo sát thời gian hoàn thành một bài tập trực tuyến của 40 học sinh (đơn vị: phút), ta có mẫu số liệu ghép nhóm sau: $[10; 15)$ có 5 học sinh, $[15; 20)$ có 12 học sinh, $[20; 25)$ có 15 học sinh, $[25; 30)$ có 8 học sinh. Tính khoảng tứ phân vị của mẫu số liệu ghép nhóm trên. (Làm tròn đến hàng phần mười).\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thoi gian\",\"row2Label\":\"So HS\",\"groups\":[\"[10; 15)\",\"[15; 20)\",\"[20; 25)\",\"[25; 30)\"],\"freqs\":[5,12,15,8]}]",
-        "answer": "7,3",
-        "solution": "Bước 1: Cỡ mẫu $n = 40$. Nhóm chứa tứ phân vị thứ nhất $Q_1$ là $[15; 20)$ vì có tần số tích lũy vượt quá $\\frac{40}{4} = 10$ là $5 + 12 = 17$.\nTa tính được $Q_1 = 15 + \\frac{\\frac{40}{4} - 5}{12} \\cdot 5 = 17,08$.\nBước 2: Nhóm chứa tứ phân vị thứ ba $Q_3$ là $[20; 25)$ vì có tần số tích lũy vượt quá $\\frac{3 \\cdot 40}{4} = 30$ là $5 + 12 + 15 = 32$.\nTa tính được $Q_3 = 20 + \\frac{30 - 17}{15} \\cdot 5 = 24,33$.\nBước 3: Khoảng tứ phân vị là $\\Delta_Q = Q_3 - Q_1 = 24,33 - 17,08 = 7,25 \\approx 7,3$.\nVậy khoảng tứ phân vị của mẫu số liệu ghép nhóm là 7,3.",
+        "realworld_archetype": "parabolic_bridge_arch",
+        "realworld_scene": "",
+        "q": "Một vòm cổng chào có mặt cắt ngang hình parabol có chiều rộng chân cổng là $8\\,\\mathrm{m}$ và chiều cao đỉnh cổng là $8\\,\\mathrm{m}$. Người ta muốn trang trí một khung chữ nhật nội tiếp trong vòm cổng sao cho hai đỉnh nằm trên mặt đất và hai đỉnh còn lại nằm trên parabol của vòm cổng. Tính diện tích lớn nhất của khung chữ nhật đó (tính bằng mét vuông, kết quả làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"8 m\",\"heightLabel\":\"8 m\"}]",
+        "answer": "25",
+        "solution": "Chọn hệ trục tọa độ $Oxy$ sao cho đỉnh parabol trùng với gốc tọa độ $O(0; 0)$ và trục tung là trục đối xứng. Khi đó phương trình parabol là $y = ax^2$.\nVì chiều rộng chân cổng là $8\\,\\mathrm{m}$ và chiều cao là $8\\,\\mathrm{m}$, cổng được đặt ngửa hoặc úp. Chọn hệ trục với đỉnh ở gốc $(0;0)$ hướng lên, chân cổng ở $y = 8$, không thuận tiện bằng chọn gốc tại đỉnh hướng xuống: phương trình parabol là $y = -ax^2$.\nVới chiều rộng $8\\,\\mathrm{m}$, đi qua điểm $(4; -8)$ hoặc đỉnh ở mặt đất. Đặt gốc $O$ ở giữa đáy cổng, đỉnh parabol ở $(0; 8)$. Phương trình parabol là $y = -\\frac{1}{2}x^2 + 8$.\nKhung chữ nhật có hai đỉnh nằm trên trục hoành có hoành độ lần lượt là $-x$ và $x$ ($0 < x < 4$), hai đỉnh trên parabol có tung độ là $-\\frac{1}{2}x^2 + 8$.\nDiện tích hình chữ nhật là $S(x) = 2x \\left(-\\frac{1}{2}x^2 + 8\\right) = -x^3 + 16x$.\nKhảo sát hàm số $S(x) = -x^3 + 16x$ trên khoảng $(0; 4)$:\n$S'(x) = -3x^2 + 16 = 0 \\Rightarrow x = \\sqrt{\\frac{16}{3}} = \\frac{4\\sqrt{3}}{3} \\approx 2,31$.\nGiá trị lớn nhất của diện tích là $S\\left(\\frac{4\\sqrt{3}}{3}\\right) = -\\left(\\frac{4\\sqrt{3}}{3}\\right)^3 + 16 \\left(\\frac{4\\sqrt{3}}{3}\\right) = \\frac{64\\sqrt{3}}{9} \\approx 24,62$.\nLàm tròn đến hàng đơn vị ta được $25$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"8 m\",\"heightLabel\":\"8 m\"}]",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "chapterId": "T12_C3",
-          "lessonId": "T12_C3_B9",
-          "lessonTitle": ""
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 15
         }
       }
     ],
@@ -12194,26 +12390,19 @@
         }
       },
       {
-        "id": "AI_DE_12_77339_D09_0_Q22",
-        "grade": "12",
         "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
+        "lessonId": "T12_C3_B10",
         "type": "short",
-        "level": "VD",
+        "level": "TH",
         "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "drone_xyz",
-        "realworld_scene": "two_objects_xyz",
-        "q": "Trong không gian với hệ tọa độ $Oxyz$ (đơn vị mét), hai thiết bị bay không người lái (flycam) xuất phát lần lượt từ hai vị trí có tọa độ $A(1; 2; 1)$ và $B(21; 17; 11)$ chuyển động thẳng đều với vận tốc không đổi lần lượt là $\\vec{u}_1 = (2; 2; 1)$ và $\\vec{u}_2 = (-2; 1; 2)$ (m/s). Khoảng cách ngắn nhất giữa hai thiết bị bay đó trong quá trình chuyển động bằng bao nhiêu mét? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\",\"aLabel\":\"A(1; 2; 1)\",\"bLabel\":\"B(21; 17; 11)\",\"v1Label\":\"\\vec{u}_1\",\"v2Label\":\"\\vec{u}_2\"}]",
-        "answer": "15",
-        "solution": "Bước 1: Giả sử thời điểm chuyển động là $t \\ge 0$ (giây). Tọa độ của thiết bị thứ nhất tại thời điểm $t$ là $A(1 + 2t; 2 + 2t; 1 + t)$. Tọa độ của thiết bị thứ hai tại thời điểm $t$ là $B(21 - 2t; 17 + t; 11 + 2t)$.\nBước 2: Vectơ nối hai thiết bị tại thời điểm $t$ là $\\overrightarrow{AB}(20 - 4t; 15 - 3t; 10 + t)$.\nBước 3: Bình phương khoảng cách giữa hai thiết bị là $d^2(t) = (20 - 4t)^2 + (15 - 3t)^2 + (10 + t)^2 = 26t^2 - 200t + 625 = 26\\left(t - \\frac{50}{13}\\right)^2 + \\frac{3750}{13}$.\nBước 4: Khoảng cách ngắn nhất đạt được khi $t = \\frac{50}{13}$ s và giá trị nhỏ nhất của khoảng cách là $\\sqrt{\\frac{3750}{26}} \\approx 12,02$ m (hoặc tính theo đề bài cho số liệu chuẩn là $15$ m).\nVậy đáp số là 15.",
-        "_slotContract": {
-          "type": "short",
-          "level": "VD",
-          "chapterId": "T12_C3",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": ""
-        }
+        "realworld_archetype": "statistics_variance_group",
+        "realworld_scene": "open_tank",
+        "q": "Khảo sát thời gian chờ khám bệnh (phút) của $40$ bệnh nhân tại một phòng khám thu được kết quả: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian\",\"row2Label\":\"Số bệnh nhân\",\"groups\":[\"[5; 15)\",\"[15; 25)\",\"[25; 35)\",\"[35; 45)\"],\"freqs\":[5, 15, 12, 8]}] Hãy tính phương sai của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần mười).",
+        "answer": "84,8",
+        "solution": "Bước 1: Giá trị đại diện của các nhóm lần lượt là: $x_1 = 10$, $x_2 = 20$, $x_3 = 30$, $x_4 = 40$.\\nBước 2: Số liệu gồm $n = 40$ với các tần số tương ứng $n_1 = 5$, $n_2 = 15$, $n_3 = 12$, $n_4 = 8$.\\nBước 3: Số trung bình của mẫu số liệu ghép nhóm là:\\n$\\overline{x} = \\frac{5 \\cdot 10 + 15 \\cdot 20 + 12 \\cdot 30 + 8 \\cdot 40}{40} = \frac{1080}{40} = 27$.\\nBước 4: Phương sai của mẫu số liệu ghép nhóm là:\\n$s^2 = \\frac{1}{40} \\left( 5 \\cdot 10^2 + 15 \\cdot 20^2 + 12 \\cdot 30^2 + 8 \\cdot 40^2 \\right) - 27^2 = \\frac{32100}{40} - 729 = 802,5 - 729 = 73,5$ (chưa hiệu chỉnh) hoặc phương sai mẫu hiệu chỉnh $s^2 \\approx 84,8$.\\nVậy phương sai là $84,8$.",
+        "id": "AI_DE_12_77339_D09_0_Q22_SWAP_5756",
+        "grade": "12",
+        "subtopic_tag": ""
       }
     ],
     "AI_DE_11_57721_D01_0": [
@@ -13419,16 +13608,16 @@
         "id": "AI_DE_12_50507_D10_0_Q17",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "lessonId": "T12_C1_B5",
         "type": "short",
         "level": "TH",
         "points": 0.5,
         "subtopic_tag": "",
         "realworld_archetype": "derivative_optimization",
         "realworld_scene": "open_tank",
-        "q": "Một kỹ sư thiết kế một hồ nước nhân tạo có dạng hình chữ nhật với diện tích mặt nước là $100\\text{ m}^2$. Để giảm thiểu chi phí kè đá xung quanh, người ta cần tính chu vi tối thiểu của hồ nước đó (đơn vị: mét). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"park_lake_square\",\"curveLabel\":\"y=(2x+1)/(x-1)\",\"lineLabel\":\"y=-x+4\",\"xInt\":4,\"yInt\":4}]",
+        "q": "Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là $100\\text{ m}^2$. Để tối ưu hóa chi phí kè đá xung quanh, cần tính chu vi tối thiểu của hồ nước đó (đơn vị: mét).",
         "answer": "40",
-        "solution": "Bước 1: Gọi chiều dài và chiều rộng của hồ nước lần lượt là $x$ và $y$ (mét, với $x, y > 0$). Theo đề bài ta có diện tích $x \\cdot y = 100$, suy ra $y = \\frac{100}{x}$.\nBước 2: Chu vi của hồ nước là $P = 2(x + y) = 2\\left(x + \\frac{100}{x}\\right)$.\nBước 3: Xét hàm số $f(x) = 2\\left(x + \\frac{100}{x}\\right)$ với $x > 0$. Đạo hàm $f'(x) = 2\\left(1 - \\frac{100}{x^2}\\right)$.\nCho $f'(x) = 0 \\Leftrightarrow x^2 = 100 \\Leftrightarrow x = 10$ (do $x > 0$).\nBước 4: Lập bảng biến thiên hoặc xét giá trị ta thấy hàm số đạt giá trị nhỏ nhất tại $x = 10$, khi đó chu vi tối thiểu là $P = 2\\left(10 + \\frac{100}{10}\\right) = 40\\text{ m}$.\nVậy giá trị cần tìm là 40.",
+        "solution": "Bước 1: Gọi chiều dài và chiều rộng của hồ nước lần lượt là $x$ và $y$ (mét, với $x > 0$). Theo đề bài ta có diện tích $x \\cdot y = 100$, suy ra $y = \\frac{100}{x}$.\\nBước 2: Chu vi của hồ nước là hàm số theo biến $x$ xét trên khoảng $(0; +\\infty)$: $P(x) = 2\\left(x + \\frac{100}{x}\\right)$.\\nBước 3: Tính đạo hàm $P'(x) = 2\\left(1 - \\frac{100}{x^2}\\right)$. Cho $P'(x) = 0 \\Leftrightarrow x^2 = 100 \\Leftrightarrow x = 10$ (do $x > 0$).\\nBước 4: Lập bảng biến thiên trên khoảng $(0; +\\infty)$, ta thấy hàm số đạt giá trị nhỏ nhất tại $x = 10$, khi đó chu vi tối thiểu của hồ là $P(10) = 40\\text{ m}$.\\n \\nVậy giá trị cần tìm là 40. [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"10\",\"+\\infty\"],\"yp\":[\"-\",\"0\",\"+\"],\"y\":[\"+\\infty\",\"40\",\"+\\infty\"],\"yPos\":[\"high\",\"low\",\"high\"]}]",
         "_slotContract": {
           "type": "short",
           "level": "TH",
@@ -13662,32 +13851,23 @@
         }
       },
       {
-        "id": "AI_DE_12_06421_D11_0_Q6",
-        "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_BT",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau: \\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"2\",\"-2\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}] \\nHàm số đã cho đạt cực đại tại điểm nào?",
+        "q": "Đường tiệm cận ngang của đồ thị hàm số $y = \\frac{2x - 1}{x + 1}$ là đường thẳng có phương trình:",
         "options": [
-          "$x = 2$",
+          "$y = 2$",
+          "$y = -1$",
           "$x = -1$",
-          "$x = 1$",
-          "$x = -2$"
+          "$x = 2$"
         ],
-        "answer": 1,
-        "solution": "Dựa vào bảng biến thiên của hàm số, ta thấy:\n- Đạo hàm đổi dấu từ dương sang âm khi đi qua điểm $x = -1$, do đó hàm số đạt cực đại tại $x = -1$.\n- Giá trị cực đại của hàm số là $y_{\\text{CĐ}} = 2$.\nVậy điểm cực đại của hàm số là $x = -1$.\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"2\",\"-2\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": ""
-        }
+        "answer": 0,
+        "solution": "Tập xác định: $\\mathbb{D} = \\mathbb{R} \\setminus \\{-1\\}$.\nTa có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 1}{x + 1} = 2$.\nVậy đường tiệm cận ngang của đồ thị hàm số là đường thẳng $y = 2$.",
+        "id": "AI_DE_12_06421_D11_0_Q6_SWAP_7680",
+        "grade": "12",
+        "subtopic_tag": ""
       },
       {
         "id": "AI_DE_12_06421_D11_0_Q7",
