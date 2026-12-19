@@ -1,13 +1,126 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T00:00:00.000Z",
-  "acceptedRules": [],
+  "updatedAt": "2026-12-19T08:21:16.075Z",
+  "acceptedRules": [
+    {
+      "id": "ACC_mxswip0g_4l0",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là 100 text m ^2 để giảm thiểu chi",
+      "reasonKey": "Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\vectơ, \\sqrt, ký tự ẩn hoặc",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\ve): \"Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có d...\"",
+      "createdAt": "18/12/2026"
+    },
+    {
+      "id": "ACC_mxswip0g_nll",
+      "code": "VISUAL_MATCH_OK",
+      "generalize": false,
+      "qFp": "một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là 100 text m ^2 để giảm thiểu chi",
+      "reasonKey": "Hình vẽ không khớp ngữ cảnh đề bài: gắn scene 'open_tank' nhưng đề không chứa đú",
+      "label": "GV chấp nhận câu (Hình vẽ không khớp ngữ cảnh đề bài: gắn scene 'open_tan): \"Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có d...\"",
+      "createdAt": "18/12/2026"
+    },
+    {
+      "id": "ACC_mxswocom_npm",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qua hàm số vận tốc v t = -t^3 + 6t^2 + 15t + 10 t ge 0",
+      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qu...\"",
+      "createdAt": "18/12/2026"
+    },
+    {
+      "id": "ACC_mxswocon_3ov",
+      "code": "VISUAL_MATCH_OK",
+      "generalize": false,
+      "qFp": "một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qua hàm số vận tốc v t = -t^3 + 6t^2 + 15t + 10 t ge 0",
+      "reasonKey": "Hình vẽ không khớp ngữ cảnh đề bài: gắn scene 'radar_airplane' nhưng đề không ch",
+      "label": "GV chấp nhận câu (Hình vẽ không khớp ngữ cảnh đề bài: gắn scene 'radar_ai): \"Một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qu...\"",
+      "createdAt": "18/12/2026"
+    },
+    {
+      "id": "ACC_mxswx9qb_usj",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r setminus 1 có bảng biến thiên như sau",
+      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R...\"",
+      "createdAt": "18/12/2026"
+    },
+    {
+      "id": "ACC_mxswx9qc_ll8",
+      "code": "NO_VISUAL_NEEDED",
+      "generalize": true,
+      "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r setminus 1 có bảng biến thiên như sau",
+      "reasonKey": "Thiếu hình vẽ bản thô giả thuyết (đề bài nhắc trực tiếp tới hình vẽ/bảng nhưng c",
+      "label": "Câu hỏi đã cho sẵn công thức tường minh (không nhắc 'như hình vẽ/hình vẽ bên') KHÔNG bắt buộc vẽ hình thô.",
+      "createdAt": "18/12/2026"
+    },
+    {
+      "id": "ACC_mxswxl79_77t",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho hàm số y = frac 1 3 x^3 - 2x^2 + 3x + 5 tìm giá trị cực tiểu của hàm số đã cho",
+      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hàm số $y = \\frac{1}{3}x^3 - 2x^2 + 3x + 5$. Tìm giá t...\"",
+      "createdAt": "18/12/2026"
+    }
+  ],
   "errorRules": [
     {
       "id": "ERR_MATRIX_LOCK",
       "code": "ERR_MATRIX_LOCK",
       "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
       "count": 1,
+      "updatedAt": "19/12/2026"
+    },
+    {
+      "id": "ERR_ERR_INTRA_DUP",
+      "code": "ERR_INTRA_DUP",
+      "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
+      "count": 20,
+      "updatedAt": "19/12/2026"
+    },
+    {
+      "id": "ERR_ERR_VISUAL_MISMATCH",
+      "code": "ERR_VISUAL_MISMATCH",
+      "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
+      "count": 45,
+      "updatedAt": "19/12/2026"
+    },
+    {
+      "id": "ERR_ERR_OUT_OF_SCOPE",
+      "code": "ERR_OUT_OF_SCOPE",
+      "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
+      "count": 175,
+      "updatedAt": "19/12/2026"
+    },
+    {
+      "id": "ERR_ERR_LEVEL_DRIFT",
+      "code": "ERR_LEVEL_DRIFT",
+      "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
+      "count": 123,
+      "updatedAt": "19/12/2026"
+    },
+    {
+      "id": "ERR_ERR_SHORT_LEN",
+      "code": "ERR_SHORT_LEN",
+      "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
+      "count": 12,
+      "updatedAt": "19/12/2026"
+    },
+    {
+      "id": "ERR_ERR_ANSWER_MISMATCH",
+      "code": "ERR_ANSWER_MISMATCH",
+      "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
+      "count": 13,
+      "updatedAt": "19/12/2026"
+    },
+    {
+      "id": "ERR_ERR_MATHTYPE",
+      "code": "ERR_MATHTYPE",
+      "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
+      "count": 148,
       "updatedAt": "19/12/2026"
     }
   ]
