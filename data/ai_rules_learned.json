@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T15:12:10.605Z",
+  "updatedAt": "2026-12-19T16:06:04.930Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswocon_3ov",
@@ -241,7 +241,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 17,
+      "count": 23,
       "updatedAt": "19/12/2026"
     },
     {
