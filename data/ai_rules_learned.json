@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T16:19:56.975Z",
+  "updatedAt": "2026-12-19T16:20:26.591Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswocon_3ov",
@@ -198,6 +198,15 @@
       "qFp": "một thiết bị bay flycam bay thẳng đều từ điểm a 10 20 5 đến điểm b 40 60 125 trong không gian oxyz đơn vị tọa ",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Một thiết bị bay flycam bay thẳng đều từ điểm $A(10; 20; 5)$ đến điể...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxumifbp",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là 100 text m ^2 để giảm thiểu chi",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích m...\"",
       "createdAt": "19/12/2026"
     }
   ],
