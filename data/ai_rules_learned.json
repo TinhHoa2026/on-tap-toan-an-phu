@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T11:07:53.718Z",
+  "updatedAt": "2026-12-19T11:07:57.712Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -173,14 +173,14 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 201,
+      "count": 202,
       "updatedAt": "19/12/2026"
     },
     {
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 149,
+      "count": 150,
       "updatedAt": "19/12/2026"
     },
     {
@@ -194,14 +194,14 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 51,
+      "count": 52,
       "updatedAt": "19/12/2026"
     },
     {
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 149,
+      "count": 150,
       "updatedAt": "19/12/2026"
     }
   ]
