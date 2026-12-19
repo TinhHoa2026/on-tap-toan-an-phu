@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T10:14:48.838Z",
+  "updatedAt": "2026-12-19T10:24:19.238Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -99,7 +99,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 128,
+      "count": 129,
       "updatedAt": "19/12/2026"
     },
     {
@@ -113,7 +113,7 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 28,
+      "count": 29,
       "updatedAt": "19/12/2026"
     },
     {
