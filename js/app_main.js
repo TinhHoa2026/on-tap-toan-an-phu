@@ -5604,3 +5604,123 @@ async function otapLoadLearnedRulesFromGitHub() {
     else otapLoadLearnedRulesFromGitHub();
   }
 })();
+
+
+// =========================================================================
+// RÀ SOÁT & BỔ SUNG HÌNH VẼ CÒN THIẾU TRONG ĐỀ BÀI & LỜI GIẢI
+// =========================================================================
+async function otapAuditAndSupplementMissingDiagrams(examId) {
+  const btn = document.getElementById("btn-eem-supplement-diagrams");
+  const statusEl = document.getElementById("eem-docx-transfer-status");
+  if (!examId) {
+    alert("Không tìm thấy mã đề thi cần rà soát hình vẽ.");
+    return;
+  }
+  const ex = getAllExamsList(true).find(item => item.id === examId);
+  if (!ex) {
+    alert("Không tìm thấy đề thi tương ứng.");
+    return;
+  }
+  const qs = getQuestionsForExamEditor(ex);
+  if (!Array.isArray(qs) || qs.length === 0) {
+    alert("Đề thi này chưa có câu hỏi cố định nào để rà soát hình vẽ.");
+    return;
+  }
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = "⏳ Đang rà soát hình...";
+  }
+  try {
+    let fixedStemCount = 0;
+    let fixedSolCount = 0;
+    const fixedDetails = [];
+
+    const hasVisualTag = (s) => /<svg\b|<img\b|<table\b/i.test(String(s || ""));
+    const updatedQs = qs.map((qObj, idx) => {
+      if (!qObj || typeof qObj !== "object") return qObj;
+      let w = { ...qObj };
+      const qBefore = String(w.q || "");
+      const solBefore = String(w.solution || "");
+      const qPlain = qBefore
+        .replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>|\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      let addedStem = false;
+      let addedSol = false;
+
+      // 1) Render thẻ [DIAGRAM:...] / [WEB_MODEL:...] bị sót hoặc bổ sung hình thô giả thuyết ở ĐỀ BÀI
+      if (/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qBefore) || (!hasVisualTag(qBefore) && typeof otapQuestionNeedsVisual === "function" && otapQuestionNeedsVisual(qPlain))) {
+        const renderedQ = typeof ensureVisualConsistency === "function" ? ensureVisualConsistency(qBefore, false, w) : qBefore;
+        if (renderedQ && renderedQ !== qBefore && hasVisualTag(renderedQ)) {
+          w.q = renderedQ;
+          addedStem = true;
+        }
+      } else if (!hasVisualTag(qBefore) && /(?:con sông|bờ sông|cọc tiêu|hải đăng|mương|kênh|radar|ra-?đa|máy bay|cứu hỏa|đèn chùm|flycam|drone|khinh khí cầu|tấm bạt|bể chứa|bể nước|cắt.*4\s*góc|rào.*tường|cầu vòm|vòng quay|đu quay|thủy triều|tấm pin|bóng nắng|bóng đổ|thang tựa tường|đồng hồ|kim phút|song song.*đường thẳng)/i.test(qPlain)) {
+        const renderedQ = typeof ensureVisualConsistency === "function" ? ensureVisualConsistency(qBefore, false, w) : qBefore;
+        if (renderedQ && renderedQ !== qBefore && hasVisualTag(renderedQ)) {
+          w.q = renderedQ;
+          addedStem = true;
+        }
+      }
+
+      // 2) Bổ sung hình minh họa tô màu / đường phụ / Bảng biến thiên ở LỜI GIẢI
+      if (w.solution && !hasVisualTag(w.solution)) {
+        if (typeof otapEnsureDualModeSolutionVisual === "function") {
+          otapEnsureDualModeSolutionVisual(w);
+        }
+        if (!hasVisualTag(w.solution) && typeof ensureVisualConsistency === "function") {
+          const solPlain = String(w.solution || "").replace(/<[^>]+>/g, " ");
+          const needsSolAux = /(tam giác|tứ giác|hình thang|hình bình hành|hình chữ nhật|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|song song.*đường thẳng|con sông|cọc tiêu|hải đăng|radar|flycam|drone|đèn chùm|tấm bạt|bể nước|hàng rào|bảng biến thiên)/i.test(qPlain + " " + solPlain);
+          if (needsSolAux) {
+            const rawSrcQ = (w._rawSource && w._rawSource.q) || w.q || qBefore;
+            const renderedSol = ensureVisualConsistency(rawSrcQ, true, w);
+            const mSvg = String(renderedSol || "").match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
+            if (mSvg) {
+              w.solution = `<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (bổ sung đường phụ &amp; tô màu trực quan):</div>${mSvg[0]}</div>` + w.solution;
+            }
+          }
+        }
+        if (String(w.solution || "") !== solBefore && hasVisualTag(w.solution)) {
+          addedSol = true;
+        }
+      }
+
+      if (addedStem) fixedStemCount++;
+      if (addedSol) fixedSolCount++;
+      if (addedStem || addedSol) {
+        const parts = [];
+        if (addedStem) parts.push("đề bài");
+        if (addedSol) parts.push("lời giải");
+        fixedDetails.push(`• Câu ${idx + 1}: đã bổ sung hình (${parts.join(" + ")})`);
+      }
+      return w;
+    });
+
+    if (fixedStemCount + fixedSolCount > 0) {
+      let pools = otapReadJson("AI_CLONED_EXAM_POOLS", {});
+      pools[ex.id] = updatedQs;
+      otapWriteJson("AI_CLONED_EXAM_POOLS", pools);
+      if (window.PUBLISHED_EXAM_POOLS && Array.isArray(window.PUBLISHED_EXAM_POOLS[ex.id])) {
+        window.PUBLISHED_EXAM_POOLS[ex.id] = updatedQs;
+      }
+      if (typeof openExamEditorModal === "function") {
+        openExamEditorModal(ex.id);
+      }
+      const msg = `✅ Đã rà soát ${qs.length} câu: bổ sung ${fixedStemCount} hình trong đề bài và ${fixedSolCount} hình/BBT trong lời giải.`;
+      if (statusEl) statusEl.innerText = msg;
+      alert(`${msg}\n\n${fixedDetails.slice(0, 12).join("\n")}${fixedDetails.length > 12 ? "\n..." : ""}`);
+    } else {
+      const msg = `✅ Đã rà soát ${qs.length} câu: tất cả câu cần hình vẽ đã đầy đủ hình trong đề bài và lời giải!`;
+      if (statusEl) statusEl.innerText = msg;
+      alert(msg);
+    }
+  } catch (err) {
+    alert("❌ Lỗi khi rà soát bổ sung hình vẽ: " + (err && err.message ? err.message : String(err)));
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = "🎨 Rà soát & bổ sung hình vẽ";
+    }
+  }
+}
