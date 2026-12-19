@@ -1,34 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T12:22:46.262Z",
+  "updatedAt": "2026-12-19T12:22:52.584Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxswip0g_4l0",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là 100 text m ^2 để giảm thiểu chi",
-      "reasonKey": "Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\vectơ, \\sqrt, ký tự ẩn hoặc",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\ve): \"Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có d...\"",
-      "createdAt": "18/12/2026"
-    },
-    {
-      "id": "ACC_mxswip0g_nll",
-      "code": "VISUAL_MATCH_OK",
-      "generalize": false,
-      "qFp": "một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là 100 text m ^2 để giảm thiểu chi",
-      "reasonKey": "Hình vẽ không khớp ngữ cảnh đề bài: gắn scene 'open_tank' nhưng đề không chứa đú",
-      "label": "GV chấp nhận câu (Hình vẽ không khớp ngữ cảnh đề bài: gắn scene 'open_tan): \"Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có d...\"",
-      "createdAt": "18/12/2026"
-    },
-    {
-      "id": "ACC_mxswocom_npm",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qua hàm số vận tốc v t = -t^3 + 6t^2 + 15t + 10 t ge 0",
-      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qu...\"",
-      "createdAt": "18/12/2026"
-    },
     {
       "id": "ACC_mxswocon_3ov",
       "code": "VISUAL_MATCH_OK",
@@ -189,6 +162,159 @@
       "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r có đạo hàm f' x khi hàm số đạt cực trị tại điểm x_0 phát",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$, có đạo...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5d",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "đường cong trong hình vẽ dưới đây là đồ thị của hàm số nào trong các hàm số sau",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Đường cong trong hình vẽ dưới đây là đồ thị của hàm số nào trong các...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5d",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình hộp abcd a'b'c'd' vectơ vec u = overrightarrow ab + overrightarrow ad + overrightarrow aa' bằng vectơ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình hộp $ABCD.A'B'C'D'$. Vectơ $\\vec{u} = \\overrightarrow{AB} +...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5d",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong không gian với hệ tọa độ oxyz cho điểm m 1 -2 3 hình chiếu vuông góc của điểm m lên mặt phẳng oxy có tọa",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong không gian với hệ tọa độ $Oxyz$, cho điểm $M(1; -2; 3)$. Hình ...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5d",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong không gian với hệ tọa độ oxyz cho hai vectơ vec a = 1 2 -1 và b = 2 -1 3 tích vô hướng vec a cdot vec b ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{a} = (1; ...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5e",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong không gian với hệ tọa độ oxyz cho điểm a 1 2 3 và mặt phẳng oyz tọa độ điểm đối xứng của a qua mặt phẳng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong không gian với hệ tọa độ $Oxyz$, cho điểm $A(1; 2; 3)$ và mặt ...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5e",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho mẫu số liệu ghép nhóm về thời gian tập thể dục buổi sáng của 40 học sinh phút [20 30 [30 40 [40 50 [50 60 ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho mẫu số liệu ghép nhóm về thời gian tập thể dục buổi sáng của 40 ...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5e",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "khảo sát thời gian tự học ở nhà giờ/tuần của 40 học sinh lớp 12 thu được kết quả sau [6 8 có 4 học sinh [8 10 ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Khảo sát thời gian tự học ở nhà (giờ/tuần) của 40 học sinh lớp 12 th...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5e",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho mẫu số liệu ghép nhóm về chiều cao của 40 cây trồng tại vườn ươm đơn vị cm [100 120 có 5 cây [120 140 có 1",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho mẫu số liệu ghép nhóm về chiều cao của 40 cây trồng tại vườn ươm...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5e",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r có đạo hàm f' x = x - 1 x - 2 ^ 2 xét tính đơn điệu và c",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$, có đạo...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5f",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số f x = x^ 3 - 3x + 2 trên đoạn [0 2]",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $f(x) = x^{3} - 3x + 2$ trên đoạn $[0; 2]$....\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5f",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = frac 2x^ 2 - x + 1 x - 1 xét các tính chất của đồ thị hàm số này",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = \\frac{2x^{2} - x + 1}{x - 1}$. Xét các tính chất của...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5f",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một xưởng sản xuất tính toán doanh thu triệu đồng khi bán x sản phẩm được cho bởi hàm số r x = -x^ 3 + 12x^ 2 ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất tính toán doanh thu (triệu đồng) khi bán $x$ sản ...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5f",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một hộ gia đình làm hàng thủ công tính chi phí sản xuất c x = x^ 3 - 6x^ 2 + 15x với x là số sản phẩm tính bằn",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một hộ gia đình làm hàng thủ công tính chi phí sản xuất $C(x) = x^{3...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5g",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một công ty du lịch địa phương thống kê rằng nếu bán vé một tour tham quan với giá 500 nghìn đồng thì trung bì",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một công ty du lịch địa phương thống kê rằng, nếu bán vé một tour th...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5g",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong không gian với hệ tọa độ oxyz cho ba đỉnh của một tấm bạt tam giác căng trên sân trường lần lượt là a 1 ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong không gian với hệ tọa độ $Oxyz$, cho ba đỉnh của một tấm bạt t...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5g",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong không gian với hệ tọa độ oxyz một máy bay trực thăng cất cánh từ vị trí a 1 2 1 chuyển động thẳng đều th",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong không gian với hệ tọa độ $Oxyz$, một máy bay trực thăng cất cá...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0x5g",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một thiết bị bay flycam bay thẳng đều từ điểm a 10 20 5 đến điểm b 40 60 125 trong không gian oxyz đơn vị tọa ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một thiết bị bay flycam bay thẳng đều từ điểm $A(10; 20; 5)$ đến điể...\"",
       "createdAt": "19/12/2026"
     }
   ],
