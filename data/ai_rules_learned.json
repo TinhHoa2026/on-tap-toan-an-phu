@@ -1,106 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T17:40:07.944Z",
+  "updatedAt": "2026-12-19T17:40:35.390Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxswocon_3ov",
-      "code": "VISUAL_MATCH_OK",
-      "generalize": false,
-      "qFp": "một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qua hàm số vận tốc v t = -t^3 + 6t^2 + 15t + 10 t ge 0",
-      "reasonKey": "Hình vẽ không khớp ngữ cảnh đề bài: gắn scene 'radar_airplane' nhưng đề không ch",
-      "label": "GV chấp nhận câu (Hình vẽ không khớp ngữ cảnh đề bài: gắn scene 'radar_ai): \"Một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qu...\"",
-      "createdAt": "18/12/2026"
-    },
-    {
-      "id": "ACC_mxswx9qb_usj",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r setminus 1 có bảng biến thiên như sau",
-      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R...\"",
-      "createdAt": "18/12/2026"
-    },
-    {
-      "id": "ACC_mxswx9qc_ll8",
-      "code": "NO_VISUAL_NEEDED",
-      "generalize": true,
-      "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r setminus 1 có bảng biến thiên như sau",
-      "reasonKey": "Thiếu hình vẽ bản thô giả thuyết (đề bài nhắc trực tiếp tới hình vẽ/bảng nhưng c",
-      "label": "Câu hỏi đã cho sẵn công thức tường minh (không nhắc 'như hình vẽ/hình vẽ bên') KHÔNG bắt buộc vẽ hình thô.",
-      "createdAt": "18/12/2026"
-    },
-    {
-      "id": "ACC_mxswxl79_77t",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho hàm số y = frac 1 3 x^3 - 2x^2 + 3x + 5 tìm giá trị cực tiểu của hàm số đã cho",
-      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hàm số $y = \\frac{1}{3}x^3 - 2x^2 + 3x + 5$. Tìm giá t...\"",
-      "createdAt": "18/12/2026"
-    },
-    {
-      "id": "ACC_mxuagjcs",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "đổi số đo của góc 150^ circ sang ra-đian",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Đổi số đo của góc $150^\\circ$ sang ra-đian....\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxuagzcl",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "tập giá trị của hàm số y = sin x là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Tập giá trị của hàm số $y = \\sin x$ là...\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxuai2cb",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "chiều cao h mét của mực nước ở một cảng biển tính theo thời gian t giờ trong một ngày được cho bởi công thức h",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Chiều cao $h$ (mét) của mực nước ở một cảng biển tính theo thời gian...\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxuaifec",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "phương trình sin x = 0 có tập nghiệm là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Phương trình $\\sin x = 0$ có tập nghiệm là...\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxuaipjg",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "với mọi góc lượng giác a và b mệnh đề nào dưới đây đúng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Với mọi góc lượng giác $a$ và $b$, mệnh đề nào dưới đây đúng?...\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxuaj32s",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho cấp số cộng u_n có số hạng đầu u_1 = 3 và công sai d = 2 số hạng thứ năm u_5 của cấp số cộng là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 3$ và công sai $d = 2$...\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxuajric",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho dãy số u_n với số hạng tổng quát u_n = frac 2n + 1 n + 1 khẳng định nào sau đây đúng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho dãy số $(u_n)$ với số hạng tổng quát $u_n = \\frac{2n + 1}{n + 1}...\"",
-      "createdAt": "19/12/2026"
-    },
     {
       "id": "ACC_mxuaksmv",
       "code": "ALL_OK",
@@ -216,6 +117,204 @@
       "qFp": "trong không gian với hệ tọa độ oxyz một chiếc khinh khí cầu a đang ở vị trí a 1 2 3 và một trực thăng b đang ở",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Trong không gian với hệ tọa độ $Oxyz$, một chiếc khinh khí cầu $A$ đ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehq",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong các phát biểu sau phát biểu nào là một mệnh đề toán học",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong các phát biểu sau, phát biểu nào là một mệnh đề toán học?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehr",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "biểu đồ ven nào dưới đây thể hiện phần tô đậm là hợp của hai tập hợp a và b",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Biểu đồ Ven nào dưới đây thể hiện phần tô đậm là hợp của hai tập hợp...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehr",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong các câu sau câu nào là một mệnh đề toán học",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong các câu sau, câu nào là một mệnh đề toán học?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehr",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "bất phương trình nào dưới đây là bất phương trình bậc nhất hai ẩn",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Bất phương trình nào dưới đây là bất phương trình bậc nhất hai ẩn?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehr",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cặp số nào dưới đây là nghiệm của hệ bất phương trình left begin array l x + y le 3 2x - y > 1 end array right",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cặp số nào dưới đây là nghiệm của hệ bất phương trình \\left\\{ \\begin...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehs",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "miền nghiệm của hệ bất phương trình bậc nhất hai ẩn là phần mặt phẳng chứa tọa độ các điểm thỏa mãn điều kiện ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Miền nghiệm của hệ bất phương trình bậc nhất hai ẩn là phần mặt phẳn...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehs",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong mặt phẳng oxy tọa độ trung điểm của đoạn thẳng nối a 4 2 và b 8 4 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong mặt phẳng $Oxy$, tọa độ trung điểm của đoạn thẳng nối $A(4; 2)...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehs",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong mặt phẳng oxy tọa độ trung điểm của đoạn thẳng nối a 6 2 và b 10 8 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong mặt phẳng $Oxy$, tọa độ trung điểm của đoạn thẳng nối $A(6; 2)...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehs",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong mặt phẳng oxy tọa độ trung điểm của đoạn thẳng nối a 2 2 và b 6 2 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong mặt phẳng $Oxy$, tọa độ trung điểm của đoạn thẳng nối $A(2; 2)...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehs",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho ba điểm phân biệt m n p tổng của hai vectơ overrightarrow mn + overrightarrow np bằng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho ba điểm phân biệt $M, N, P$. Tổng của hai vectơ $\\overrightarrow...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdeht",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho tam giác abc có trọng tâm g gọi m là trung điểm cạnh bc và i là điểm thỏa mãn hệ thức 2 overrightarrow ia ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho tam giác $ABC$ có trọng tâm $G$. Gọi $M$ là trung điểm cạnh $BC$...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdeht",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "hai lực vec f _1 vec f _2 cùng tác động vào một vật tại điểm o tạo với nhau một góc 60^ circ biết cường độ lực",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Hai lực $\\vec{F}_1, \\vec{F}_2$ cùng tác động vào một vật tại điểm $O...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdeht",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong mặt phẳng tọa độ oxy cho hai điểm a 1 2 và b 4 6 xét tính đúng sai của các khẳng định sau",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1; 2)$ và $B(4; 6)$. X...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdeht",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chữ nhật abcd có tâm o và có độ dài các cạnh ab = 3a ad = 4a xét tính đúng sai của các mệnh đề sau",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chữ nhật $ABCD$ có tâm $O$ và có độ dài các cạnh $AB = 3a$,...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho số gần đúng a = 15324 với độ chính xác d = 50 xét tính đúng sai của các khẳng định sau",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho số gần đúng $a = 15324$ với độ chính xác $d = 50$. Xét tính đúng...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "bảng sau ghi lại thời gian phút chạy bộ trong một tuần của một nhóm học sinh [5 10 4 học sinh [10 15 8 học sin",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Bảng sau ghi lại thời gian (phút) chạy bộ trong một tuần của một nhó...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho mẫu số liệu về thời gian làm bài kiểm tra phút của một nhóm học sinh 4 6 8 10 12 phương sai của mẫu số liệ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho mẫu số liệu về thời gian làm bài kiểm tra (phút) của một nhóm họ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "điểm kiểm tra môn toán của 5 học sinh lần lượt là 5 7 8 6 9 số trung vị của mẫu số liệu trên bằng bao nhiêu",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Điểm kiểm tra môn Toán của 5 học sinh lần lượt là $5, 7, 8, 6, 9$. S...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong một đợt hội khỏe phù đổng lớp 10a có 20 học sinh thi đấu môn cầu lông 15 học sinh thi đấu môn bóng bàn c",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong một đợt hội khỏe phù đổng, lớp 10A có 20 học sinh thi đấu môn ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong một đợt khảo sát lớp 10a có 25 học sinh thích học toán 20 học sinh thích học văn và 10 học sinh thích họ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong một đợt khảo sát, lớp 10A có $25$ học sinh thích học Toán, $20...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho tập hợp x = x in mathbb n mid x le 10 và y = x in mathbb n mid x text chia hết cho 2 số phần tử của tập hợ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho tập hợp $X = \\{x \\in \\mathbb{N} \\mid x \\le 10\\}$ và $Y = \\{x \\in...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxupdehv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một xưởng sản xuất bàn và ghế mỗi chiếc bàn cần 2 giờ làm việc và mỗi chiếc ghế cần 1 giờ làm việc xưởng có tố",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất bàn và ghế. Mỗi chiếc bàn cần $2$ giờ làm việc và...\"",
       "createdAt": "20/12/2026"
     }
   ],
