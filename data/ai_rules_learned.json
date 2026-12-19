@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T12:22:32.474Z",
+  "updatedAt": "2026-12-19T12:22:42.229Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -172,6 +172,15 @@
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Đồ thị hàm số $y = \\frac{2x - 1}{x + 1}$ có đường tiệm cận đứng là p...\"",
       "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0p5y",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "đồ thị trong hình vẽ bên là của hàm số nào dưới đây",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Đồ thị trong hình vẽ bên là của hàm số nào dưới đây? [DIAGRAM:{\"diag...\"",
+      "createdAt": "19/12/2026"
     }
   ],
   "errorRules": [
@@ -207,7 +216,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 175,
+      "count": 176,
       "updatedAt": "19/12/2026"
     },
     {
