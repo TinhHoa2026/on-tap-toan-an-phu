@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T23:36:29.154Z",
+  "updatedAt": "2026-12-19T23:40:09.215Z",
   "acceptedRules": [
     {
       "id": "ACC_mxuaksmv",
@@ -172,6 +172,15 @@
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất bàn và ghế. Mỗi chiếc bàn cần $2$ giờ làm việc và...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv27wdl",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong các câu sau câu nào là mệnh đề toán học",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong các câu sau, câu nào là mệnh đề toán học?...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -207,7 +216,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 207,
+      "count": 208,
       "updatedAt": "20/12/2026"
     },
     {
