@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T12:22:42.229Z",
+  "updatedAt": "2026-12-19T12:22:46.262Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -181,6 +181,15 @@
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Đồ thị trong hình vẽ bên là của hàm số nào dưới đây? [DIAGRAM:{\"diag...\"",
       "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue0sa6",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r có đạo hàm f' x khi hàm số đạt cực trị tại điểm x_0 phát",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$, có đạo...\"",
+      "createdAt": "19/12/2026"
     }
   ],
   "errorRules": [
@@ -216,7 +225,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 176,
+      "count": 177,
       "updatedAt": "19/12/2026"
     },
     {
