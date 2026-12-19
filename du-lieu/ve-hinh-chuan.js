@@ -333,11 +333,28 @@ if(sc==="feasible_region_2d"){
     ${vertSvg}
   </svg></div>`;
 }
+if(sc==="parallel_lines_3d"){
+  const W=380,H=200;
+  return`<div class="ms-svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Minh họa hai đường thẳng cùng song song đường thẳng thứ ba" style="width:100%;max-width:380px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px">
+    <polygon points="32,168 310,168 352,112 74,112" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+    <line x1="72" y1="54" x2="312" y2="54" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="56" y1="100" x2="296" y2="100" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="88" y1="146" x2="328" y2="146" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="322" y="59" font-family="Times New Roman,serif" font-size="16" font-weight="700" font-style="italic" fill="#1d4ed8">a</text>
+    <text x="306" y="105" font-family="Times New Roman,serif" font-size="16" font-weight="700" font-style="italic" fill="#059669">b</text>
+    <text x="338" y="151" font-family="Times New Roman,serif" font-size="16" font-weight="700" font-style="italic" fill="#dc2626">c</text>
+    <text x="190" y="190" font-family="Times New Roman,serif" font-size="13.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">a ∥ c và b ∥ c  ⇒  a ∥ b</text>
+  </svg></div>`;
+}
 if(sc==="park_lake_square"){
   return /(phân thức|hypebol|y\s*=|f\s*\(\s*x\s*\)\s*=)/i.test(raw)&&/(cột đèn|hình vuông)/i.test(raw)&&/(đường thẳng|con đường|Oxy)/i.test(raw);
 }
 if(sc==="river_survey_ab"){
+  if(/(dây cáp|kéo dây|chi phí kéo|đường dây)/i.test(raw))return false;
   return /(sông|cọc tiêu)/i.test(raw)&&/(?:\bD\b|CD\s*=|hai điểm\s*C\s*(?:và|,)\s*D)/i.test(raw);
+}
+if(sc==="parallel_lines_3d"){
+  return /(song song)/i.test(raw)&&/(đường thẳng)/i.test(raw);
 }
 if(sc==="river_survey_abc"){
   return /(sông|cọc tiêu)/i.test(raw)&&/\bA\b/.test(raw)&&/\bB\b/.test(raw)&&/\bC\b/.test(raw);
@@ -510,6 +527,7 @@ if(isPureCalculus&&!hasGeomObj)return"";
 if(/miền nghiệm/i.test(all)&&/hệ bất phương trình|bất phương trình bậc nhất hai ẩn/i.test(all)){return renderDualModeRealWorldSvg("feasible_region_2d",{contextText:all},true);}
 if(/(đồng hồ|kim phút|kim giờ)/i.test(q)&&/(cung|quay|rad|phút)/i.test(all)){return renderDualModeRealWorldSvg("clock_arc",{contextText:all},true);}
 if(/(sông|cọc tiêu)/i.test(q)&&/\bA\b/.test(q)&&/\bB\b/.test(q)&&/\bC\b/.test(q)){return renderDualModeRealWorldSvg("river_survey_abc",{contextText:all},true);}
+if(/(?:hai đường thẳng|đường thẳng.*a.*b)/i.test(q)&&/song song/i.test(all)&&/\bc\b|thứ ba/i.test(all)){return renderDualModeRealWorldSvg("parallel_lines_3d",{contextText:all},true);}
 if(!hasGeomObj)return"";
 if(/hình nón|khối nón/i.test(q))return renderDualModeSolid3D({shape:"cone"},true);
 if(/hình trụ|khối trụ/i.test(q))return renderDualModeSolid3D({shape:"cylinder"},true);
