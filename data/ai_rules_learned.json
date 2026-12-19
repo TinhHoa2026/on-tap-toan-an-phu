@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T12:33:18.676Z",
+  "updatedAt": "2026-12-19T12:33:21.835Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswocon_3ov",
@@ -213,14 +213,14 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 38,
+      "count": 40,
       "updatedAt": "19/12/2026"
     },
     {
       "id": "ERR_ERR_VISUAL_MISMATCH",
       "code": "ERR_VISUAL_MISMATCH",
       "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 121,
+      "count": 127,
       "updatedAt": "19/12/2026"
     },
     {
