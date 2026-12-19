@@ -1,0 +1,14 @@
+{
+  "version": "2.0",
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "acceptedRules": [],
+  "errorRules": [
+    {
+      "id": "ERR_MATRIX_LOCK",
+      "code": "ERR_MATRIX_LOCK",
+      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
+      "count": 1,
+      "updatedAt": "19/12/2026"
+    }
+  ]
+}
