@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T08:21:16.075Z",
+  "updatedAt": "2026-12-19T08:21:20.589Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -78,28 +78,28 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 20,
+      "count": 26,
       "updatedAt": "19/12/2026"
     },
     {
       "id": "ERR_ERR_VISUAL_MISMATCH",
       "code": "ERR_VISUAL_MISMATCH",
       "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 45,
+      "count": 47,
       "updatedAt": "19/12/2026"
     },
     {
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 175,
+      "count": 177,
       "updatedAt": "19/12/2026"
     },
     {
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 123,
+      "count": 125,
       "updatedAt": "19/12/2026"
     },
     {
