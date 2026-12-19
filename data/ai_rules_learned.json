@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T17:46:40.011Z",
+  "updatedAt": "2026-12-19T18:47:14.238Z",
   "acceptedRules": [
     {
       "id": "ACC_mxuaksmv",
@@ -132,72 +132,9 @@
       "id": "ACC_mxupdehr",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "biểu đồ ven nào dưới đây thể hiện phần tô đậm là hợp của hai tập hợp a và b",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Biểu đồ Ven nào dưới đây thể hiện phần tô đậm là hợp của hai tập hợp...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehr",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong các câu sau câu nào là một mệnh đề toán học",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong các câu sau, câu nào là một mệnh đề toán học?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehr",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "bất phương trình nào dưới đây là bất phương trình bậc nhất hai ẩn",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Bất phương trình nào dưới đây là bất phương trình bậc nhất hai ẩn?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehr",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "cặp số nào dưới đây là nghiệm của hệ bất phương trình left begin array l x + y le 3 2x - y > 1 end array right",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cặp số nào dưới đây là nghiệm của hệ bất phương trình \\left\\{ \\begin...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehs",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "miền nghiệm của hệ bất phương trình bậc nhất hai ẩn là phần mặt phẳng chứa tọa độ các điểm thỏa mãn điều kiện ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Miền nghiệm của hệ bất phương trình bậc nhất hai ẩn là phần mặt phẳn...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehs",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong mặt phẳng oxy tọa độ trung điểm của đoạn thẳng nối a 4 2 và b 8 4 là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong mặt phẳng $Oxy$, tọa độ trung điểm của đoạn thẳng nối $A(4; 2)...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehs",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong mặt phẳng oxy tọa độ trung điểm của đoạn thẳng nối a 6 2 và b 10 8 là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong mặt phẳng $Oxy$, tọa độ trung điểm của đoạn thẳng nối $A(6; 2)...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehs",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong mặt phẳng oxy tọa độ trung điểm của đoạn thẳng nối a 2 2 và b 6 2 là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong mặt phẳng $Oxy$, tọa độ trung điểm của đoạn thẳng nối $A(2; 2)...\"",
       "createdAt": "20/12/2026"
     },
     {
@@ -213,33 +150,6 @@
       "id": "ACC_mxupdeht",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "cho tam giác abc có trọng tâm g gọi m là trung điểm cạnh bc và i là điểm thỏa mãn hệ thức 2 overrightarrow ia ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho tam giác $ABC$ có trọng tâm $G$. Gọi $M$ là trung điểm cạnh $BC$...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdeht",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "hai lực vec f _1 vec f _2 cùng tác động vào một vật tại điểm o tạo với nhau một góc 60^ circ biết cường độ lực",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Hai lực $\\vec{F}_1, \\vec{F}_2$ cùng tác động vào một vật tại điểm $O...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdeht",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong mặt phẳng tọa độ oxy cho hai điểm a 1 2 và b 4 6 xét tính đúng sai của các khẳng định sau",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(1; 2)$ và $B(4; 6)$. X...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdeht",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "cho hình chữ nhật abcd có tâm o và có độ dài các cạnh ab = 3a ad = 4a xét tính đúng sai của các mệnh đề sau",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho hình chữ nhật $ABCD$ có tâm $O$ và có độ dài các cạnh $AB = 3a$,...\"",
@@ -249,63 +159,9 @@
       "id": "ACC_mxupdehu",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "cho số gần đúng a = 15324 với độ chính xác d = 50 xét tính đúng sai của các khẳng định sau",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho số gần đúng $a = 15324$ với độ chính xác $d = 50$. Xét tính đúng...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehu",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "bảng sau ghi lại thời gian phút chạy bộ trong một tuần của một nhóm học sinh [5 10 4 học sinh [10 15 8 học sin",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Bảng sau ghi lại thời gian (phút) chạy bộ trong một tuần của một nhó...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehu",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho mẫu số liệu về thời gian làm bài kiểm tra phút của một nhóm học sinh 4 6 8 10 12 phương sai của mẫu số liệ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho mẫu số liệu về thời gian làm bài kiểm tra (phút) của một nhóm họ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehu",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "điểm kiểm tra môn toán của 5 học sinh lần lượt là 5 7 8 6 9 số trung vị của mẫu số liệu trên bằng bao nhiêu",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Điểm kiểm tra môn Toán của 5 học sinh lần lượt là $5, 7, 8, 6, 9$. S...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong một đợt hội khỏe phù đổng lớp 10a có 20 học sinh thi đấu môn cầu lông 15 học sinh thi đấu môn bóng bàn c",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong một đợt hội khỏe phù đổng, lớp 10A có 20 học sinh thi đấu môn ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong một đợt khảo sát lớp 10a có 25 học sinh thích học toán 20 học sinh thích học văn và 10 học sinh thích họ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong một đợt khảo sát, lớp 10A có $25$ học sinh thích học Toán, $20...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho tập hợp x = x in mathbb n mid x le 10 và y = x in mathbb n mid x text chia hết cho 2 số phần tử của tập hợ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho tập hợp $X = \\{x \\in \\mathbb{N} \\mid x \\le 10\\}$ và $Y = \\{x \\in...\"",
       "createdAt": "20/12/2026"
     },
     {
@@ -330,7 +186,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 54,
+      "count": 56,
       "updatedAt": "20/12/2026"
     },
     {
