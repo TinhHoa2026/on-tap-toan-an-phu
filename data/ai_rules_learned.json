@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T10:36:29.583Z",
+  "updatedAt": "2026-12-19T10:36:34.321Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -78,7 +78,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 31,
+      "count": 32,
       "updatedAt": "19/12/2026"
     },
     {
@@ -113,7 +113,7 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 41,
+      "count": 42,
       "updatedAt": "19/12/2026"
     },
     {
