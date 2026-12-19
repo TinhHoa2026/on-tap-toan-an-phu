@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T08:21:20.589Z",
+  "updatedAt": "2026-12-19T09:00:36.528Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -99,7 +99,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 125,
+      "count": 126,
       "updatedAt": "19/12/2026"
     },
     {
