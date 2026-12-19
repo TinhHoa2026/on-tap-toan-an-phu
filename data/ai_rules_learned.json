@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T10:36:34.321Z",
+  "updatedAt": "2026-12-19T11:04:07.537Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -64,6 +64,87 @@
       "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu",
       "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hàm số $y = \\frac{1}{3}x^3 - 2x^2 + 3x + 5$. Tìm giá t...\"",
       "createdAt": "18/12/2026"
+    },
+    {
+      "id": "ACC_mxuagjcs",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "đổi số đo của góc 150^ circ sang ra-đian",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Đổi số đo của góc $150^\\circ$ sang ra-đian....\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxuagzcl",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "tập giá trị của hàm số y = sin x là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Tập giá trị của hàm số $y = \\sin x$ là...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxuai2cb",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "chiều cao h mét của mực nước ở một cảng biển tính theo thời gian t giờ trong một ngày được cho bởi công thức h",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Chiều cao $h$ (mét) của mực nước ở một cảng biển tính theo thời gian...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxuaifec",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "phương trình sin x = 0 có tập nghiệm là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Phương trình $\\sin x = 0$ có tập nghiệm là...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxuaipjg",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "với mọi góc lượng giác a và b mệnh đề nào dưới đây đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Với mọi góc lượng giác $a$ và $b$, mệnh đề nào dưới đây đúng?...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxuaj32s",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có số hạng đầu u_1 = 3 và công sai d = 2 số hạng thứ năm u_5 của cấp số cộng là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 3$ và công sai $d = 2$...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxuajric",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho dãy số u_n với số hạng tổng quát u_n = frac 2n + 1 n + 1 khẳng định nào sau đây đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho dãy số $(u_n)$ với số hạng tổng quát $u_n = \\frac{2n + 1}{n + 1}...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxuaksmv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một người gửi tiết kiệm số tiền 50 triệu đồng với lãi suất kép là 6 % / năm lãi suất được nhập vào vốn hàng nă",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một người gửi tiết kiệm số tiền $50$ triệu đồng với lãi suất kép là ...\"",
+      "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxual5vh",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho góc lượng giác alpha thỏa mãn cos alpha = - frac 3 5 và pi < alpha < frac 3 pi 2 giá trị của sin alpha là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho góc lượng giác $\\alpha$ thỏa mãn $\\cos \\alpha = -\\frac{3}{5}$ và...\"",
+      "createdAt": "19/12/2026"
     }
   ],
   "errorRules": [
@@ -85,7 +166,7 @@
       "id": "ERR_ERR_VISUAL_MISMATCH",
       "code": "ERR_VISUAL_MISMATCH",
       "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 93,
+      "count": 98,
       "updatedAt": "19/12/2026"
     },
     {
