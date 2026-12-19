@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T12:22:07.954Z",
+  "updatedAt": "2026-12-19T12:22:17.124Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswip0g_4l0",
@@ -145,6 +145,15 @@
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho góc lượng giác $\\alpha$ thỏa mãn $\\cos \\alpha = -\\frac{3}{5}$ và...\"",
       "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxue05sd",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x có bảng biến thiên như hình bên hàm số đã cho nghịch biến trên khoảng nào dưới đây",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ có bảng biến thiên như hình bên. Hàm số đã cho...\"",
+      "createdAt": "19/12/2026"
     }
   ],
   "errorRules": [
@@ -180,7 +189,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 172,
+      "count": 173,
       "updatedAt": "19/12/2026"
     },
     {
