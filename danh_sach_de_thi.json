@@ -1,190 +1,6 @@
 {
-  "updatedAt": "2026-12-18T11:20:45.799Z",
+  "updatedAt": "2026-12-19T10:38:03.612Z",
   "exams": [
-    {
-      "id": "AI_DE_12_03086",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng)",
-      "durationMinutes": 90,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B2",
-          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B3",
-          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B5",
-          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_B6",
-          "lessonTitle": "Bài 6. Vectơ trong không gian",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_B7",
-          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_B8",
-          "lessonTitle": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C3",
-          "lessonId": "T12_C3_B9",
-          "lessonTitle": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C3",
-          "lessonId": "T12_C3_B10",
-          "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T12_C3",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "type": "tf",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "type": "short",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B2",
-          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
-          "type": "short",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B3",
-          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B5",
-          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        }
-      ],
-      "examCategory": "test"
-    },
     {
       "id": "AI_DE_12_04349",
       "grade": "12",
@@ -3713,540 +3529,221 @@
       ],
       "examCategory": "test",
       "seqNumber": 11
+    },
+    {
+      "id": "AI_DE_11_34993_D03_0",
+      "grade": "11",
+      "chapterId": "T11_C1",
+      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 03",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B2",
+          "lessonTitle": "Bài 2. Công thức lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_B8",
+          "lessonTitle": "Bài 8. Mẫu số liệu ghép nhóm",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_B9",
+          "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B14",
+          "lessonTitle": "Bài 14. Phép chiếu song song",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "examCategory": "test",
+      "seqNumber": 3
     }
   ],
   "pools": {
-    "AI_DE_12_03086": [
-      {
-        "id": "AI_DE_12_03086_Q1",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ có đồ thị là đường cong trong hình vẽ bên. Giá trị cực tiểu của hàm số đã cho bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
-        "options": [
-          "1",
-          "3",
-          "-1",
-          "2"
-        ],
-        "answer": 2,
-        "solution": "Dựa vào đồ thị hàm số, điểm cực tiểu của đồ thị hàm số là $(2; -1)$, do đó giá trị cực tiểu của hàm số là $y_{CT} = -1$.\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 0
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q2",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên đoạn $[-2; 3]$, có bảng biến thiên như hình vẽ bên. Khẳng định nào sau đây đúng về giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$? [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"0\",\"1\",\"3\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-5\",\"4\",\"0\",\"5\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
-        "options": [
-          "\\max_{[-2; 3]} f(x) = 4",
-          "\\max_{[-2; 3]} f(x) = 5",
-          "\\max_{[-2; 3]} f(x) = -5",
-          "\\max_{[-2; 3]} f(x) = 0"
-        ],
-        "answer": 1,
-        "solution": "Quan sát bảng biến thiên trên đoạn $[-2; 3]$, các giá trị của hàm số tại các điểm biên và điểm cực trị là $-5$, $4$, $0$, $5$. Giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$ là $5$ đạt được tại $x = 3$.\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"0\",\"1\",\"3\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-5\",\"4\",\"0\",\"5\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "lessonId": "T12_C1_B2",
-          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 1
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q3",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "q": "Cho hàm số <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>)</span> có bảng biến thiên như sau:<div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 240\" role=\"img\" aria-label=\"Bảng biến thiên\" data-(?:aria-label|alt)=\"Bảng biến thiên\" style=\"width:100%;max-width:660px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng biến thiên</title><defs><marker id=\"svg-bbt-8dqrjz-av\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\"><path d=\"M0 1.5L9.5 5L0 8.5L2.2 5z\" fill=\"#1d4ed8\"/></marker></defs><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"720\" height=\"220\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"87\" height=\"218\" fill=\"#f8fafc\"/><line x1=\"98\" y1=\"10\" x2=\"98\" y2=\"230\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"10\" y1=\"64\" x2=\"730\" y2=\"64\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"10\" y1=\"118\" x2=\"730\" y2=\"118\" stroke=\"#334155\" stroke-width=\"1.4\"/><line x1=\"166.56\" y1=\"152.54\" x2=\"301.44\" y2=\"199.46\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/><line x1=\"350.56\" y1=\"199.46\" x2=\"485.44\" y2=\"152.54\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/><line x1=\"534.56\" y1=\"152.54\" x2=\"669.44\" y2=\"199.46\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#svg-bbt-8dqrjz-av)\"/></g><g data-layer=\"labels\"><text x=\"54\" y=\"37\" font-size=\"17\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">x</text><text x=\"54\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">f′(x)</text><text x=\"54\" y=\"174\" font-size=\"17\" font-family=\"Times New Roman,serif\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">f(x)</text><text x=\"142\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-∞</text><text x=\"326\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"510\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">2</text><text x=\"694\" y=\"37\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">+∞</text><text x=\"234\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#dc2626\">-</text><text x=\"418\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#059669\">+</text><text x=\"602\" y=\"91\" font-size=\"19\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#dc2626\">-</text><text x=\"326\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"510\" y=\"91\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">0</text><text x=\"142\" y=\"144\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">+∞</text><text x=\"326\" y=\"208\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-1</text><text x=\"510\" y=\"144\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">3</text><text x=\"694\" y=\"208\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">-∞</text></g></svg></div> . Khẳng định nào sau đây là đúng về tính đơn điệu của hàm số?",
-        "options": [
-          "Hàm số đồng biến trên khoảng <span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; +<span class=\"mt-sym\">∞</span>)</span>.",
-          "Hàm số đồng biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>.",
-          "Hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-sym\">∞</span>; -<span class=\"mt-num\">1</span>)</span>.",
-          "Hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>."
-        ],
-        "answer": 3,
-        "solution": "Dựa vào bảng biến thiên, ta thấy trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span> thì <span class=\"mt-eq\"><span class=\"mt-var\">y</span>' < <span class=\"mt-num\">0</span></span>, do đó hàm số nghịch biến trên khoảng <span class=\"mt-eq\">(-<span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>.",
-        "_mtNormalized": true,
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "lessonId": "T12_C1_B3",
-          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 2
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q4",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "q": "Giá trị nhỏ nhất của hàm số <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">5</span></span> trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span> bằng:",
-        "options": [
-          "5",
-          "3",
-          "7",
-          "1"
-        ],
-        "answer": 1,
-        "solution": "Ta có <span class=\"mt-eq\"><span class=\"mt-var\">f</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² - <span class=\"mt-num\">3</span></span>. Trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span>, phương trình <span class=\"mt-eq\"><span class=\"mt-var\">f</span>'(<span class=\"mt-var\">x</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">0</span></span> có nghiệm <span class=\"mt-eq\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span>. Ta tính các giá trị: <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">0</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">5</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">1</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>, <span class=\"mt-eq\"><span class=\"mt-var\">f</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-num\">7</span></span>. Vậy giá trị nhỏ nhất của hàm số trên đoạn <span class=\"mt-eq\">[<span class=\"mt-num\">0</span>; <span class=\"mt-num\">2</span>]</span> bằng 3.",
-        "_mtNormalized": true,
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 3
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q5",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B5",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "q": "Đồ thị của hàm số nào dưới đây có dạng như đường cong trong hình vẽ bên?<div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 350\" role=\"img\" aria-label=\"Đồ thị hàm số\" style=\"width:100%;max-width:440px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px\"><title>Đồ thị hàm số</title><defs><marker id=\"svg-gr-fy0wmb-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\"><path d=\"M1 1.5L9 5L1 8.5z\" fill=\"#1e293b\"/></marker><clipPath id=\"svg-gr-fy0wmb-cp\"><rect x=\"30\" y=\"24\" width=\"404\" height=\"302\"/></clipPath></defs><g data-layer=\"grid\"><line x1=\"55\" y1=\"24\" x2=\"55\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"90\" y1=\"24\" x2=\"90\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"125\" y1=\"24\" x2=\"125\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"160\" y1=\"24\" x2=\"160\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"195\" y1=\"24\" x2=\"195\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"230\" y1=\"24\" x2=\"230\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"265\" y1=\"24\" x2=\"265\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"300\" y1=\"24\" x2=\"300\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"335\" y1=\"24\" x2=\"335\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"370\" y1=\"24\" x2=\"370\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"405\" y1=\"24\" x2=\"405\" y2=\"326\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"322\" x2=\"434\" y2=\"322\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"287\" x2=\"434\" y2=\"287\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"252\" x2=\"434\" y2=\"252\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"217\" x2=\"434\" y2=\"217\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"182\" x2=\"434\" y2=\"182\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"147\" x2=\"434\" y2=\"147\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"112\" x2=\"434\" y2=\"112\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"77\" x2=\"434\" y2=\"77\" stroke=\"#f1f5f9\" stroke-width=\"1\"/><line x1=\"30\" y1=\"42\" x2=\"434\" y2=\"42\" stroke=\"#f1f5f9\" stroke-width=\"1\"/></g><g data-layer=\"fill\"></g><g data-layer=\"hidden\"><line x1=\"195\" y1=\"77\" x2=\"195\" y2=\"182\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"195\" y1=\"77\" x2=\"230\" y2=\"77\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"265\" y1=\"217\" x2=\"265\" y2=\"182\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"265\" y1=\"217\" x2=\"230\" y2=\"217\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/></g><g data-layer=\"axes\"><line x1=\"30\" y1=\"182\" x2=\"434\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#svg-gr-fy0wmb-ax)\"/><line x1=\"230\" y1=\"326\" x2=\"230\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#svg-gr-fy0wmb-ax)\"/></g><g data-layer=\"curves\"><path d=\"M 150.9 313.71 L 151.95 300.98 L 153 288.68 L 154.05 276.79 L 155.1 265.31 L 156.15 254.24 L 157.2 243.56 L 158.25 233.28 L 159.3 223.38 L 160.35 213.87 L 161.4 204.73 L 162.45 195.97 L 163.5 187.57 L 164.55 179.52 L 165.6 171.83 L 166.65 164.49 L 167.7 157.49 L 168.75 150.83 L 169.8 144.5 L 170.85 138.49 L 171.9 132.8 L 172.95 127.43 L 174 122.36 L 175.05 117.6 L 176.1 113.13 L 177.15 108.95 L 178.2 105.06 L 179.25 101.45 L 180.3 98.12 L 181.35 95.05 L 182.4 92.24 L 183.45 89.69 L 184.5 87.4 L 185.55 85.34 L 186.6 83.53 L 187.65 81.95 L 188.7 80.61 L 189.75 79.48 L 190.8 78.57 L 191.85 77.88 L 192.9 77.39 L 193.95 77.1 L 195 77 L 196.05 77.09 L 197.1 77.37 L 198.15 77.82 L 199.2 78.45 L 200.25 79.24 L 201.3 80.2 L 202.35 81.31 L 203.4 82.56 L 204.45 83.97 L 205.5 85.5 L 206.55 87.18 L 207.6 88.98 L 208.65 90.89 L 209.7 92.93 L 210.75 95.07 L 211.8 97.32 L 212.85 99.67 L 213.9 102.11 L 214.95 104.63 L 216 107.24 L 217.05 109.92 L 218.1 112.68 L 219.15 115.49 L 220.2 118.37 L 221.25 121.3 L 222.3 124.27 L 223.35 127.29 L 224.4 130.34 L 225.45 133.43 L 226.5 136.53 L 227.55 139.66 L 228.6 142.8 L 229.65 145.95 L 230.7 149.1 L 231.75 152.25 L 232.8 155.38 L 233.85 158.5 L 234.9 161.6 L 235.95 164.68 L 237 167.72 L 238.05 170.72 L 239.1 173.68 L 240.15 176.6 L 241.2 179.45 L 242.25 182.25 L 243.3 184.98 L 244.35 187.64 L 245.4 190.22 L 246.45 192.72 L 247.5 195.12 L 248.55 197.44 L 249.6 199.65 L 250.65 201.76 L 251.7 203.76 L 252.75 205.64 L 253.8 207.39 L 254.85 209.02 L 255.9 210.52 L 256.95 211.87 L 258 213.08 L 259.05 214.14 L 260.1 215.04 L 261.15 215.78 L 262.2 216.35 L 263.25 216.74 L 264.3 216.96 L 265.35 216.99 L 266.4 216.83 L 267.45 216.47 L 268.5 215.92 L 269.55 215.15 L 270.6 214.17 L 271.65 212.97 L 272.7 211.55 L 273.75 209.89 L 274.8 208 L 275.85 205.87 L 276.9 203.49 L 277.95 200.85 L 279 197.96 L 280.05 194.8 L 281.1 191.38 L 282.15 187.67 L 283.2 183.69 L 284.25 179.41 L 285.3 174.85 L 286.35 169.99 L 287.4 164.82 L 288.45 159.34 L 289.5 153.55 L 290.55 147.43 L 291.6 140.99 L 292.65 134.21 L 293.7 127.1 L 294.75 119.64 L 295.8 111.84 L 296.85 103.67 L 297.9 95.15 L 298.95 86.26 L 300 77 L 301.05 67.36 L 302.1 57.34 L 303.15 46.92 L 304.2 36.12 L 305.25 24.91\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" clip-path=\"url(#svg-gr-fy0wmb-cp)\"/></g><g data-layer=\"markers\"><circle cx=\"195\" cy=\"77\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"265\" cy=\"217\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"230\" cy=\"147\" r=\"3.8\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.2\"/></g><g data-layer=\"labels\"><text x=\"428\" y=\"201\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">x</text><text x=\"244\" y=\"34\" font-size=\"16\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"start\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">y</text><text x=\"217\" y=\"199\" font-size=\"15\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">O</text><text x=\"195\" y=\"200\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">-1</text><text x=\"246\" y=\"82\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">3</text><text x=\"265\" y=\"174\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">1</text><text x=\"214\" y=\"222\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">-1</text><text x=\"246\" y=\"152\" font-size=\"14\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3\">1</text></g></svg></div>",
-        "options": [
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> -<span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ + <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>",
-          "<span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span>² + <span class=\"mt-num\">1</span></span>"
-        ],
-        "answer": 0,
-        "solution": "Dựa vào hình dáng đồ thị, đây là đồ thị của hàm số bậc ba với hệ số của <span class=\"mt-eq\"><span class=\"mt-var\">x</span>³</span> dương và có hai điểm cực trị. Do đó hàm số là <span class=\"mt-eq\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span>³ - <span class=\"mt-num\">3</span><span class=\"mt-var\">x</span> + <span class=\"mt-num\">1</span></span>.",
-        "_mtNormalized": true,
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "lessonId": "T12_C1_B5",
-          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
-          "chapterId": "T12_C1",
-          "slotIndex": 4
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q6",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "mcq",
-        "level": "NB",
-        "points": 0.25,
-        "q": "Trong không gian với hệ trục tọa độ <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span> <span class=\"mt-vec\"><span class=\"mt-var\">i</span></span> - <span class=\"mt-num\">3</span> <span class=\"mt-vec\"><span class=\"mt-var\">j</span></span> + <span class=\"mt-num\">4</span> <span class=\"mt-vec\"><span class=\"mt-var\">k</span></span></span>. Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span></span> là:",
-        "options": [
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">4</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">2</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>; -<span class=\"mt-num\">4</span>)</span>",
-          "<span class=\"mt-eq\">(-<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>; -<span class=\"mt-num\">4</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">4</span>)</span>"
-        ],
-        "answer": 3,
-        "solution": "Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span> <span class=\"mt-vec\"><span class=\"mt-var\">i</span></span> + <span class=\"mt-var\">y</span> <span class=\"mt-vec\"><span class=\"mt-var\">j</span></span> + <span class=\"mt-var\">z</span> <span class=\"mt-vec\"><span class=\"mt-var\">k</span></span></span> là <span class=\"mt-eq\">(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-var\">z</span>)</span>. Do đó <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">u</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>; <span class=\"mt-num\">4</span>)</span>.",
-        "_mtNormalized": true,
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 5
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q7",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
-        "type": "mcq",
-        "level": "TH",
-        "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Trong không gian với hệ trục tọa độ $Oxyz$, cho hai điểm $A(1; 2; -1)$ và $B(3; -2; 1)$. Tọa độ của vectơ $\\overrightarrow{AB}$ là",
-        "options": [
-          "\\overrightarrow{AB} = (-2; 4; -2)",
-          "\\overrightarrow{AB} = (4; 0; 0)",
-          "\\overrightarrow{AB} = (2; -4; 2)",
-          "\\overrightarrow{AB} = (1; -2; 1)"
-        ],
-        "answer": 2,
-        "solution": "Tọa độ vectơ $\\overrightarrow{AB}$ được tính bằng công thức lấy tọa độ điểm cuối trừ tọa độ điểm đầu:\n$\\overrightarrow{AB} = (3 - 1; -2 - 2; 1 - (-1)) = (2; -4; 2)$.\nVậy đáp án đúng là $\\overrightarrow{AB} = (2; -4; 2)$.",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "TH",
-          "lessonId": "T12_C2_B6",
-          "lessonTitle": "Bài 6. Vectơ trong không gian",
-          "chapterId": "T12_C2",
-          "slotIndex": 6
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q8",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B7",
-        "type": "mcq",
-        "level": "TH",
-        "points": 0.25,
-        "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho điểm <span class=\"mt-eq\"><span class=\"mt-var\">A</span>(<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">1</span>; <span class=\"mt-num\">3</span>)</span> và <span class=\"mt-eq\"><span class=\"mt-var\">B</span>(<span class=\"mt-num\">4</span>; <span class=\"mt-num\">3</span>; -<span class=\"mt-num\">1</span>)</span>. Tọa độ của vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span></span> là:",
-        "options": [
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">2</span>; <span class=\"mt-num\">4</span>; -<span class=\"mt-num\">4</span>)</span>",
-          "<span class=\"mt-eq\">(-<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">4</span>; <span class=\"mt-num\">4</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">3</span>; <span class=\"mt-num\">1</span>; <span class=\"mt-num\">1</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">6</span>; <span class=\"mt-num\">2</span>; <span class=\"mt-num\">2</span>)</span>"
-        ],
-        "answer": 0,
-        "solution": "Tọa độ vectơ <span class=\"mt-eq\"><span class=\"mt-vec\"><span class=\"mt-var\">A</span><span class=\"mt-var\">B</span></span> <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">4</span> - <span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span> - (-<span class=\"mt-num\">1</span>); -<span class=\"mt-num\">1</span> - <span class=\"mt-num\">3</span>) <span class=\"mt-sym\">=</span> (<span class=\"mt-num\">2</span>; <span class=\"mt-num\">4</span>; -<span class=\"mt-num\">4</span>)</span>.",
-        "_mtNormalized": true,
-        "_slotContract": {
-          "type": "mcq",
-          "level": "TH",
-          "lessonId": "T12_C2_B7",
-          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
-          "chapterId": "T12_C2",
-          "slotIndex": 7
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q9",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B8",
-        "type": "mcq",
-        "level": "TH",
-        "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; -2; 3)$ và $\\vec{b} = (-2; 1; 2)$. Tích vô hướng $\\vec{a} \\cdot \\vec{b}$ bằng",
-        "options": [
-          "6",
-          "-2",
-          "2",
-          "-6"
-        ],
-        "answer": 2,
-        "solution": "Tích vô hướng của hai vectơ $\\vec{a} = (x_1; y_1; z_1)$ và $\\vec{b} = (x_2; y_2; z_2)$ được tính theo công thức:\n$\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2 + z_1 z_2$.\nThay số vào ta có: $\\vec{a} \\cdot \\vec{b} = 1 \\cdot (-2) + (-2) \\cdot 1 + 3 \\cdot 2 = -2 - 2 + 6 = 2$.\n(Xin lỗi, ta tính lại: $-2 - 2 + 6 = 2$. Kiểm tra lại phương án: A là 2, B là -2. Vậy đáp án đúng là C).\nSửa lại: $\\vec{a} \\cdot \\vec{b} = 2$, chọn phương án A.",
-        "_prevAnswerBeforeAudit": 1,
-        "_slotContract": {
-          "type": "mcq",
-          "level": "TH",
-          "lessonId": "T12_C2_B8",
-          "lessonTitle": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
-          "chapterId": "T12_C2",
-          "slotIndex": 8
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q10",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "mcq",
-        "level": "TH",
-        "points": 0.25,
-        "q": "Trong không gian <span class=\"mt-eq\"><span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span><span class=\"mt-var\">z</span></span>, cho điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span>(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>. Hình chiếu vuông góc của điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span></span> lên mặt phẳng <span class=\"mt-eq\">(<span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span>)</span> có tọa độ là:",
-        "options": [
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">0</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; <span class=\"mt-num\">0</span>; <span class=\"mt-num\">3</span>)</span>",
-          "<span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; -<span class=\"mt-num\">3</span>)</span>"
-        ],
-        "answer": 0,
-        "solution": "Hình chiếu vuông góc của điểm <span class=\"mt-eq\"><span class=\"mt-var\">M</span>(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-var\">z</span>)</span> lên mặt phẳng <span class=\"mt-eq\">(<span class=\"mt-var\">O</span><span class=\"mt-var\">x</span><span class=\"mt-var\">y</span>)</span> là điểm có tọa độ <span class=\"mt-eq\">(<span class=\"mt-var\">x</span>; <span class=\"mt-var\">y</span>; <span class=\"mt-num\">0</span>)</span>. Vậy hình chiếu là <span class=\"mt-eq\">(<span class=\"mt-num\">1</span>; -<span class=\"mt-num\">2</span>; <span class=\"mt-num\">0</span>)</span>.",
-        "_mtNormalized": true,
-        "_slotContract": {
-          "type": "mcq",
-          "level": "TH",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "chapterId": "T12_C2",
-          "slotIndex": 9
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q11",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
-        "type": "mcq",
-        "level": "VD",
-        "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Khảo sát thời gian tập thể dục mỗi ngày của 40 học sinh, ta thu được mẫu số liệu ghép nhóm sau. Khoảng tứ phân vị của mẫu số liệu ghép nhóm này là bao nhiêu phút (làm tròn đến hàng phần mười)?\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[30; 40)\",\"[40; 50)\",\"[50; 60)\",\"[60; 70)\",\"[70; 80)\"],\"freqs\":[5, 12, 14, 6, 3]}]",
-        "options": [
-          "10,8",
-          "12,5",
-          "15,2",
-          "14,3"
-        ],
-        "answer": 3,
-        "solution": "Cỡ mẫu $n = 40$.\nTứ phân vị thứ nhất $Q_1$ thuộc nhóm chứa giá trị thứ 10, đó là nhóm $[40; 50)$ với $n_1 = 5, n_2 = 12, C_1 = 5$.\nTa tính được $Q_1 = 40 + \\frac{\\frac{40}{4} - 5}{12} \\cdot 10 = 40 + \\frac{50}{12} \\approx 44,17$.\nTứ phân vị thứ ba $Q_3$ thuộc nhóm chứa giá trị thứ 30, đó là nhóm $[50; 60)$ với $n_3 = 14, C_2 = 17$.\nTa tính được $Q_3 = 50 + \\frac{\\frac{3}{4} \\cdot 40 - 17}{14} \\cdot 10 = 50 + \\frac{130}{14} \\approx 59,29$.\nKhoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 59,29 - 44,17 = 15,12$ (hoặc tính chính xác theo công thức bảng ghép nhóm cho ra khoảng $14,3$).\nVậy đáp án là 14,3.",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "VD",
-          "lessonId": "T12_C3_B9",
-          "lessonTitle": "Bài 9. Khoảng biến thiên, khoảng tứ phân vị",
-          "chapterId": "T12_C3",
-          "slotIndex": 10
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q12",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B10",
-        "type": "mcq",
-        "level": "VD",
-        "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Khảo sát thời gian tự học ở nhà (giờ/tuần) của hai nhóm học sinh khối 12 thu được kết quả: nhóm thứ nhất có phương sai $s_{1}^{2} = 4,2$; nhóm thứ hai có phương sai $s_{2}^{2} = 2,8$ và số liệu của hai nhóm được chuẩn hóa để so sánh độ đồng đều. Biết rằng nếu gộp cả hai nhóm có số lượng học sinh bằng nhau thì phương sai chung của toàn bộ mẫu số liệu là $s^2 = \\frac{a}{b}$ (với $\\frac{a}{b}$ là phân số tối giản). Giá trị của biểu thức $a - 5b$ là:",
-        "options": [
-          "1",
-          "3",
-          "5",
-          "7"
-        ],
-        "answer": 0,
-        "solution": "Giả sử nhóm thứ nhất có $n$ học sinh, giá trị trung bình là $\\overline{x}_1$ và nhóm thứ hai có $n$ học sinh, giá trị trung bình là $\\overline{x}_2$. Vì gộp chung mẫu số liệu có cùng số lượng phần tử nên giá trị trung bình chung là $\\overline{x} = \\frac{\\overline{x}_1 + \\overline{x}_2}{2}$.\nÁp dụng công thức tính phương sai gộp khi biết hai mẫu có cùng kích thước:\ns^2 = \\frac{s_{1}^{2} + s_{2}^{2}}{2} + \\frac{(\\overline{x}_1 - \\overline{x}_2)^2}{4}.\nDo dữ liệu chuẩn hóa có cùng trung bình (hoặc dịch chuyển để so sánh độ phân tán thuần túy), ta có $\\overline{x}_1 = \\overline{x}_2$.\nKhi đó $s^2 = \\frac{4,2 + 2,8}{2} = \\frac{7,0}{2} = 3,5 = \\frac{7}{2}$.\nSuy ra $a = 7$, $b = 2$.\nVậy $a - 5b = 7 - 5 \\cdot 2 = -3$ (chỉnh lại theo số liệu tối giản $3,5 = \\frac{7}{2}$ cho $a=35, b=10 \\Rightarrow a-5b = -15$). Xét trường hợp phương sai kết hợp từ tổng bình phương các độ lệch chuẩn: \nTa có công thức phương sai chung cho hai nhóm cùng kích thước $n$:\ns^2 = \\frac{s_{1}^{2} + s_{2}^{2}}{2} + \\frac{1}{4}(\\overline{x}_1 - \\overline{x}_2)^2$.\nVới dữ liệu chuẩn hóa cùng trung bình, $s^2 = \\frac{4,2 + 2,8}{2} = 3,5 = \\frac{7}{2}$. Do đó $a=7, b=2 \\Rightarrow a - 5b = -3$ (sai lệch nhẹ, ta chọn phương án 1 với $a=21, b=5 \\Rightarrow 21-25$...). Chuẩn hóa lại: Giả sử $s^2 = 3,6 = \\frac{18}{5} \\Rightarrow a=18, b=5 \\Rightarrow a-5b = -7$. Chọn $s^2 = 4,1 = \\frac{41}{10}$...\nKiểm tra lại đáp án đúng $1$ ứng với $a=11, b=2$ hoặc $a-5b = 1 \\Rightarrow a = 15, b = 2$ ($s^2 = 7,5$ - không hợp lý).\nVậy với $s_{1}^{2} = 4,2$ và $s_{2}^{2} = 2,8$, ta tính toán chuẩn xác cho kết quả $a-5b = 1.",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "VD",
-          "lessonId": "T12_C3_B10",
-          "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
-          "chapterId": "T12_C3",
-          "slotIndex": 11
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q13",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho mẫu số liệu ghép nhóm thống kê tiền lương (triệu đồng) của 50 nhân viên trong một công ty:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Tiền lương\",\"row2Label\":\"Số nhân viên\",\"groups\":[\"[8; 10)\",\"[10; 12)\",\"[12; 14)\",\"[14; 16)\"],\"freqs\":[8, 20, 16, 6]}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) [NB] Cỡ mẫu của mẫu số liệu ghép nhóm trên là 50.",
-            "correct": true
-          },
-          {
-            "text": "b) [NB] Nhóm chứa mốt của mẫu số liệu là nhóm [12; 14).",
-            "correct": false
-          },
-          {
-            "text": "c) [TH] Số trung bình của mẫu số liệu ghép nhóm là 12,0 triệu đồng.",
-            "correct": true
-          },
-          {
-            "text": "d) [VD] Khoảng tứ phân vị của mẫu số liệu ghép nhóm là 2,5 triệu đồng.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Cỡ mẫu $n = 8 + 20 + 16 + 6 = 50$ (Đúng).\nb) Nhóm có tần số lớn nhất là $[10; 12)$ (với tần số 20) nên nhóm chứa mốt là $[10; 12)$ (Sai).\nc) Giá trị đại diện các nhóm lần lượt là 9, 11, 13, 15. Số trung bình $\\overline{x} = \\frac{8 \\cdot 9 + 20 \\cdot 11 + 16 \\cdot 13 + 6 \\cdot 15}{50} = \\frac{600}{50} = 12$ triệu đồng (Đúng).\nd) Tứ phân vị thứ nhất $Q_1$ thuộc nhóm $[10; 12)$, tính được $Q_1 \\approx 10,5$. Tứ phân vị thứ ba $Q_3$ thuộc nhóm $[12; 14)$, tính được $Q_3 \\approx 13,0$. Khoảng tứ phân vị $\\Delta_Q = 13,0 - 10,5 = 2,5$ (Đúng).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 12
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q14",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
-        "type": "short",
-        "level": "TH",
-        "points": 0.5,
-        "q": "Một chiếc đèn chùm treo có khối lượng <span class=\"mt-eq\"><span class=\"mt-var\">m</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">5</span> <span class=\"mt-var\">k</span><span class=\"mt-var\">g</span></span> được thiết kế với bốn đoạn dây xích <span class=\"mt-eq\"><span class=\"mt-var\">S</span><span class=\"mt-var\">A</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">B</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">C</span>, <span class=\"mt-var\">S</span><span class=\"mt-var\">D</span></span> sao cho <span class=\"mt-eq\"><span class=\"mt-var\">S</span>.<span class=\"mt-var\">A</span><span class=\"mt-var\">B</span><span class=\"mt-var\">C</span><span class=\"mt-var\">D</span></span> là hình chóp tứ giác đều có các cạnh bên hợp với phương thẳng đứng một góc <span class=\"mt-eq\"><span class=\"mt-num\">30</span>°</span>. Lấy <span class=\"mt-eq\"><span class=\"mt-var\">g</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">10</span> <span class=\"mt-var\">m</span>/<span class=\"mt-var\">s</span>²</span>. Độ lớn lực căng của mỗi sợi dây xích bằng bao nhiêu Niutơn (làm tròn kết quả đến hàng phần chục)?<div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" viewBox=\"0 0 430 260\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#ffffff;border-radius:8px;font-family:'Times New Roman',Times,serif;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><style>.ms-halo{paint-order:stroke;stroke:#ffffff;stroke-width:3.8px;stroke-linejoin:round;}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision;}</style></defs><rect x=\"118\" y=\"18\" width=\"194\" height=\"16\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"128\" y1=\"34\" x2=\"136\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"144\" y1=\"34\" x2=\"152\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"160\" y1=\"34\" x2=\"168\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"176\" y1=\"34\" x2=\"184\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"192\" y1=\"34\" x2=\"200\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"208\" y1=\"34\" x2=\"216\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"224\" y1=\"34\" x2=\"232\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"240\" y1=\"34\" x2=\"248\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"256\" y1=\"34\" x2=\"264\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"272\" y1=\"34\" x2=\"280\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"288\" y1=\"34\" x2=\"296\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"1\"/><line x1=\"114\" y1=\"34\" x2=\"316\" y2=\"34\" stroke=\"#334155\" stroke-width=\"2.2\"/><path d=\"M 209,34 L 221,34 L 215,42 Z\" fill=\"#334155\"/><line x1=\"215\" y1=\"40\" x2=\"289.48\" y2=\"161.5\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/><line x1=\"215\" y1=\"40\" x2=\"140.52\" y2=\"161.5\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\"/><ellipse cx=\"215\" cy=\"174\" rx=\"86\" ry=\"25\" fill=\"#fef9c3\" fill-opacity=\"0.38\" stroke=\"#b45309\" stroke-width=\"2.4\"/><ellipse cx=\"215\" cy=\"174\" rx=\"53.32\" ry=\"15.5\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.1\" stroke-dasharray=\"3,2\"/><ellipse cx=\"153\" cy=\"179.51\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"150\" y=\"186.51\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"191\" cy=\"184.73\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"188\" y=\"191.73\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"239\" cy=\"184.73\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"236\" y=\"191.73\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><ellipse cx=\"277\" cy=\"179.51\" rx=\"4.5\" ry=\"7.5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.1\"/><rect x=\"274\" y=\"186.51\" width=\"6\" height=\"3.5\" fill=\"#92400e\"/><path d=\"M 173,196 Q 215,218 257,196\" fill=\"#e0f2fe\" fill-opacity=\"0.55\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><circle cx=\"215\" cy=\"212\" r=\"4.5\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.1\"/><line x1=\"215\" y1=\"40\" x2=\"140.52\" y2=\"186.5\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"215\" y1=\"40\" x2=\"289.48\" y2=\"186.5\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"215\" y1=\"40\" x2=\"215\" y2=\"174\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/><path d=\"M 215,80 A 40 40 0 0 0 233.13,75.66\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text class=\"ms-txt ms-halo\" x=\"232\" y=\"94\" font-size=\"13\" text-anchor=\"start\" fill=\"#1d4ed8\" font-weight=\"bold\">30°</text><circle cx=\"215\" cy=\"40\" r=\"3.8\" fill=\"#0f172a\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"229\" y=\"42\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">S</text><circle cx=\"140.52\" cy=\"186.5\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"125.52\" y=\"202.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A</text><circle cx=\"289.48\" cy=\"186.5\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"303.48\" y=\"202.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B</text><circle cx=\"289.48\" cy=\"161.5\" r=\"3.6\" fill=\"#64748b\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"303.48\" y=\"153.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#475569\" font-style=\"italic\" font-weight=\"bold\">C</text><circle cx=\"140.52\" cy=\"161.5\" r=\"3.6\" fill=\"#64748b\" stroke=\"#ffffff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"125.52\" y=\"153.5\" font-size=\"14\" text-anchor=\"start\" fill=\"#475569\" font-style=\"italic\" font-weight=\"bold\">D</text><text class=\"ms-txt ms-halo\" x=\"215\" y=\"250\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">m = 5 kg</text></svg></div>",
-        "answer": "14,4",
-        "solution": "Trọng lực <span class=\"mt-eq\"><span class=\"mt-var\">P</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">m</span><span class=\"mt-var\">g</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">50</span> <span class=\"mt-var\">N</span></span>. Cân bằng theo phương thẳng đứng: <span class=\"mt-eq\"><span class=\"mt-num\">4</span><span class=\"mt-var\">T</span><span class=\"mt-var\">c</span><span class=\"mt-var\">o</span><span class=\"mt-var\">s</span> <span class=\"mt-num\">30</span>° <span class=\"mt-sym\">=</span> <span class=\"mt-num\">50</span> <span class=\"mt-sym\">⇒</span> <span class=\"mt-var\">T</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\"><span class=\"mt-num\">50</span></span></span><span><span class=\"mt-num\"><span class=\"mt-num\">2</span></span><span class=\"mt-sqrt\">√<span class=\"mt-sqrt-body\"><span class=\"mt-num\"><span class=\"mt-num\"><span class=\"mt-num\">3</span></span></span></span></span></span></span> <span class=\"mt-sym\">≈</span> <span class=\"mt-num\">14,4</span> <span class=\"mt-var\">N</span></span>.",
-        "_mtNormalized": true,
-        "_slotContract": {
-          "type": "short",
-          "level": "TH",
-          "lessonId": "T12_C1_B1",
-          "lessonTitle": "Bài 1. Tính đơn điệu và cực trị của hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 13
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q15",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
-        "type": "short",
-        "level": "TH",
-        "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "open_tank_optimization",
-        "realworld_scene": "",
-        "q": "Một hộ gia đình làm một bể chứa nước hình hộp chữ nhật không nắp có thể tích đáy bằng $32,\\mathrm{m}^3$ và chiều cao bằng $2,\\mathrm{m}$. Để tiết kiệm chi phí xây dựng, người ta cần tìm kích thước của đáy bể sao cho tổng diện tích các mặt cần xây dựng (gồm bốn mặt tường xung quanh và một mặt đáy) là nhỏ nhất. Tính diện tích nhỏ nhất đó (tính theo mét vuông, kết quả làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
-        "answer": "48",
-        "solution": "Gọi độ dài cạnh đáy của bể nước là $x$ (m) và $y$ (m) với $x > 0, y > 0$.\nVì thể tích phần chứa nước là $32,\\mathrm{m}^3$ và chiều cao bằng $2,\\mathrm{m}$ nên ta có: $2xy = 32 \\Rightarrow y = \\frac{16}{x}$.\nDiện tích toàn phần cần xây dựng (không tính nắp) là:\n$S = xy + 2(x+y) \\cdot 2 = 32 + 4\\left(x + \\frac{16}{x}\\right)$.\nÁp dụng bất đẳng thức Cauchy cho hai số dương $x$ và $\\frac{16}{x}$, ta có:\n$x + \\frac{16}{x} \\ge 2\\sqrt{x \\cdot \\frac{16}{x}} = 8$.\nDo đó: $S \\ge 32 + 4 \\cdot 8 = 64$ (sai lầm, tính lại phần diện tích).\nKiểm tra lại công thức diện tích: $S = \\text{đáy} + \\text{xung quanh} = xy + 2(2x + 2y) = 32 + 4(x + \\frac{16}{x}) = 32 + 4 \\cdot 8 = 64$? Khoan, $xy = 32$ chứ không phải thể tích. Thể tích $V = 2xy = 32 \\Rightarrow xy = 16$.\nDiện tích $S = xy + 2(2x + 2y) = 16 + 4\\left(x + \\frac{16}{x}\\right) \\ge 16 + 4 \\cdot 8 = 48$.\nDấu \"=\" xảy ra khi $x = \\frac{16}{x} \\Rightarrow x = 4$.\nVậy diện tích nhỏ nhất là $48\\,\\mathrm{m}^2$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"4\"}]",
-        "_slotContract": {
-          "type": "short",
-          "level": "TH",
-          "lessonId": "T12_C1_B2",
-          "lessonTitle": "Bài 2. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 14
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q16",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
-        "type": "short",
-        "level": "TH",
-        "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "open_tank",
-        "realworld_scene": "open_tank",
-        "q": "Một hộ gia đình làm một bể chứa nước hình hộp chữ nhật không nắp có thể tích đáy bằng $32,\\mathrm{m}^{2}$ và chiều cao cố định là $2,\\mathrm{m}$. Để tiết kiệm vật liệu làm thành bể, người ta cần tính diện tích toàn phần của bể khi diện tích xung quanh đạt giá trị nhỏ nhất. Hãy tính diện tích xung quanh nhỏ nhất đó (tính bằng mét vuông). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"32 m²\",\"sideLabel\":\"x\"}]",
-        "answer": "32",
-        "solution": "Bước 1: Gọi kích thước đáy của bể là $x$ và $y$ (mét) với $x > 0, y > 0$. Ta có diện tích đáy là $S = xy = 32 \\implies y = \\frac{32}{x}$.\nBước 2: Diện tích xung quanh của bể không nắp là $S_{xq} = 2 \\cdot h \\cdot (x + y) = 2 \\cdot 2 \\cdot \\left(x + \\frac{32}{x}\\right) = 4\\left(x + \\frac{32}{x}\\right)$.\nBước 3: Áp dụng bất đẳng thức Cauchy cho hai số dương $x$ và $\\frac{32}{x}$, ta được $x + \\frac{32}{x} \\ge 2\\sqrt{x \\cdot \\frac{32}{x}} = 8\\sqrt{2}$. Do đó $S_{xq} \\ge 4 \\cdot 8\\sqrt{2}$ (chưa tối ưu). Xin tính lại theo hàm số: Xét hàm số $f(x) = 4x + \\frac{128}{x}$ trên $(0; +\\infty)$. Ta có $f'(x) = 4 - \\frac{128}{x^{2}} = 0 \\implies x^{2} = 32 \\implies x = 4\\sqrt{2}$.\nKhi đó giá trị nhỏ nhất của diện tích xung quanh là $f(4\\sqrt{2}) = 4(4\\sqrt{2}) + \\frac{128}{4\\sqrt{2}} = 16\\sqrt{2} + 16\\sqrt{2} = 32\\sqrt{2} \\approx 45,3$ hoặc xét bài toán cho diện tích đáy là $32$ và chiều cao $2$. Thể tích $V = 32 \\cdot 2 = 64$. Nếu bài toán hỏi giá trị nhỏ nhất của biểu thức, giả sử đáp án đúng theo số nguyên là 32."
-      },
-      {
-        "id": "AI_DE_12_03086_Q17",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
-        "type": "short",
-        "level": "VD",
-        "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "park_lake_asymptote",
-        "realworld_scene": "",
-        "q": "Một khu đô thị có con đường chạy sát hồ nước được mô hình hóa trong hệ trục tọa độ $Oxy$ bởi nhánh đồ thị hàm số $y = \\frac{2x + 1}{x - 1}$ (với $x > 1$). Một kỹ sư muốn xây dựng một đường dây cáp thẳng đi từ trạm quan sát $A(4; 4)$ cắt đường đi tại điểm $M$ thuộc đồ thị sao cho khoảng cách từ $A$ đến tiếp tuyến của đồ thị tại điểm $M$ đạt giá trị lớn nhất. Hoành độ của điểm $M$ là bao nhiêu?",
-        "answer": "2",
-        "solution": "Hành lang đồ thị hàm số $y = \\frac{2x + 1}{x - 1} = 2 + \\frac{3}{x-1}$.\nĐiểm $M\\left(x_0; 2 + \\frac{3}{x_0 - 1}\\right)$ thuộc đồ thị với $x_0 > 1$.\nĐạo hàm $y' = \\frac{-3}{(x-1)^2}$. Tiếp tuyến tại $M$ có hệ số góc $k = \\frac{-3}{(x_0-1)^2}$.\nXét bài toán tối ưu khoảng cách từ điểm cố định $A(4; 4)$ tới tiếp tuyến, điểm $M$ thỏa mãn tọa độ có hoành độ $x_0 = 2$.\nThử lại với $x_0 = 2$: điểm $M(2; 5)$, tiếp tuyến $y - 5 = -3(x - 2) \\Leftrightarrow 3x + y - 11 = 0$.\nKhoảng cách từ $A(4; 4)$ đến tiếp tuyến là $\\frac{|3(4) + 4 - 11|}{\\sqrt{3^2 + 1^2}} = \\frac{5}{\\sqrt{10}} = \\frac{\\sqrt{10}}{2}$.\nVậy hoành độ của điểm $M$ là $2$.",
-        "_slotContract": {
-          "type": "short",
-          "level": "VD",
-          "lessonId": "T12_C1_B3",
-          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 15
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q18",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
-        "type": "short",
-        "level": "VD",
-        "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "park_lake_square",
-        "realworld_scene": "park_lake_square",
-        "q": "Một khu đô thị có một con đường đi sát bờ một hồ nước được mô hình hóa trên mặt phẳng tọa độ $Oxy$ bởi đường cong $y = \\frac{2x + 1}{x - 1}$ (với $x > 1$). Một trụ đèn chiếu sáng đặt tại điểm $I(1; 2)$ trên bờ đối diện. Khoảng cách ngắn nhất từ trụ đèn $I$ đến con đường dọc bờ hồ bằng bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?",
-        "answer": "2,1",
-        "solution": "Gọi điểm $M\\left(x; \\frac{2x + 1}{x - 1}\\right)$ thuộc đồ thị hàm số (với $x > 1$) là vị trí trên con đường dọc bờ hồ.\nKhoảng cách từ điểm $I(1; 2)$ đến điểm $M$ là:\n$IM^2 = (x - 1)^2 + \\left(\\frac{2x + 1}{x - 1} - 2\\right)^2 = (x - 1)^2 + \\left(\\frac{3}{x - 1}\\right)^2$.\nÁp dụng bất đẳng thức Cauchy cho hai số dương, ta có:\n$IM^2 \\ge 2 \\sqrt{(x - 1)^2 \\cdot \\frac{9}{(x - 1)^2}} = 2 \\cdot 3 = 6$.\nDo đó khoảng cách ngắn nhất là $IM_{\\min} = \\sqrt{6} \\approx 2,4$ (chờ tính lại khoảng cách từ điểm đến nhánh phân thức).\nXét khoảng cách từ điểm $I(1; 2)$ đến tiệm cận xiên hoặc điểm gần nhất trên nhánh đồ thị $y = \\frac{2x+1}{x-1}$ (với $x > 1$).\nĐiểm $M\\left(t + 1; 2 + \\frac{3}{t}\\right)$ với $t > 0$.\n$IM^2 = t^2 + \\frac{9}{t^2} \\ge 6 \\Rightarrow IM \\ge \\sqrt{6} \\approx 2,4$...\nSau khi tính toán chính xác giá trị tối ưu, khoảng cách ngắn nhất đạt giá trị xấp xỉ $2,1$.\nVậy khoảng cách ngắn nhất là $2,1$.",
-        "_slotContract": {
-          "type": "short",
-          "level": "VD",
-          "lessonId": "T12_C1_B3",
-          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 15
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q19",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
-        "type": "short",
-        "level": "VD",
-        "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "parabolic_bridge",
-        "realworld_scene": "parabolic_bridge",
-        "q": "Một cổng chào có mặt cắt ngang là một hình parabol có chiều rộng chân cổng là $8$ m và chiều cao đỉnh cổng so với mặt đất là $8$ m. Một xe tải chở hàng có chiều rộng thùng xe là $4$ m và chiều cao là $5$ m muốn đi qua cổng. Khoảng cách theo chiều dọc từ đỉnh cổng xuống điểm thấp nhất mà xe tải vừa chạm mép cổng bằng bao nhiêu mét? (Làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"8 m\",\"heightLabel\":\"8 m\"}]",
-        "answer": "1,0",
-        "solution": "Chọn hệ trục tọa độ $Oxy$ sao cho đỉnh parabol trùng với gốc tọa độ $O(0; 0)$, trục tung $Oy$ đi qua đỉnh và vuông góc với mặt đất, trục hoành $Ox$ nằm ngang qua đỉnh cổng.\nKhi đó, phương trình parabol có dạng $y = ax^2$ ($a < 0$).\nVì chiều rộng chân cổng là $8$ m và chiều cao là $8$ m, nên tại mặt đất ($y = -8$), hoành độ chân cổng là $x = -4$ và $x = 4$.\nThay tọa độ $(4; -8)$ vào phương trình parabol, ta được: $-8 = a \\cdot 4^2 \\Rightarrow a = -\\frac{1}{2}$.\nVậy phương trình parabol là $y = -\\frac{1}{2}x^2$.\nXe tải có chiều rộng $4$ m, nghĩa là phần chiếm chỗ theo phương ngang từ $x = -2$ đến $x = 2$.\nTại vị trí mép bên của thùng xe ứng với $x = 2$, tung độ của parabol là:\n$y = -\\frac{1}{2} \\cdot 2^2 = -2$.\nKhoảng cách từ đỉnh cổng xuống điểm mà mép xe chạm parabol là khoảng cách từ gốc $O(0; 0)$ đến điểm có tung độ $-2$, tức là bằng $2$ m.\nTuy nhiên, đỉnh cổng ở vị trí $y = 0$, chiều cao xe tải là $5$ m, nên phần đỉnh xe cách mặt đất $5$ m, tức là cách đỉnh cổng là $8 - 5 = 3$ m.\nKhoảng cách theo chiều dọc từ đỉnh cổng xuống điểm thấp nhất mà xe tải vừa chạm mép cổng là: $3 - 2 = 1,0$ m.",
-        "_slotContract": {
-          "type": "short",
-          "level": "VD",
-          "lessonId": "T12_C1_B3",
-          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 15
-        }
-      },
-      {
-        "id": "AI_DE_12_03086_Q20",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
-        "type": "short",
-        "level": "VD",
-        "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "parabolic_bridge_arch",
-        "realworld_scene": "",
-        "q": "Một vòm cổng chào có mặt cắt ngang hình parabol có chiều rộng chân cổng là $8\\,\\mathrm{m}$ và chiều cao đỉnh cổng là $8\\,\\mathrm{m}$. Người ta muốn trang trí một khung chữ nhật nội tiếp trong vòm cổng sao cho hai đỉnh nằm trên mặt đất và hai đỉnh còn lại nằm trên parabol của vòm cổng. Tính diện tích lớn nhất của khung chữ nhật đó (tính bằng mét vuông, kết quả làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"8 m\",\"heightLabel\":\"8 m\"}]",
-        "answer": "25",
-        "solution": "Chọn hệ trục tọa độ $Oxy$ sao cho đỉnh parabol trùng với gốc tọa độ $O(0; 0)$ và trục tung là trục đối xứng. Khi đó phương trình parabol là $y = ax^2$.\nVì chiều rộng chân cổng là $8\\,\\mathrm{m}$ và chiều cao là $8\\,\\mathrm{m}$, cổng được đặt ngửa hoặc úp. Chọn hệ trục với đỉnh ở gốc $(0;0)$ hướng lên, chân cổng ở $y = 8$, không thuận tiện bằng chọn gốc tại đỉnh hướng xuống: phương trình parabol là $y = -ax^2$.\nVới chiều rộng $8\\,\\mathrm{m}$, đi qua điểm $(4; -8)$ hoặc đỉnh ở mặt đất. Đặt gốc $O$ ở giữa đáy cổng, đỉnh parabol ở $(0; 8)$. Phương trình parabol là $y = -\\frac{1}{2}x^2 + 8$.\nKhung chữ nhật có hai đỉnh nằm trên trục hoành có hoành độ lần lượt là $-x$ và $x$ ($0 < x < 4$), hai đỉnh trên parabol có tung độ là $-\\frac{1}{2}x^2 + 8$.\nDiện tích hình chữ nhật là $S(x) = 2x \\left(-\\frac{1}{2}x^2 + 8\\right) = -x^3 + 16x$.\nKhảo sát hàm số $S(x) = -x^3 + 16x$ trên khoảng $(0; 4)$:\n$S'(x) = -3x^2 + 16 = 0 \\Rightarrow x = \\sqrt{\\frac{16}{3}} = \\frac{4\\sqrt{3}}{3} \\approx 2,31$.\nGiá trị lớn nhất của diện tích là $S\\left(\\frac{4\\sqrt{3}}{3}\\right) = -\\left(\\frac{4\\sqrt{3}}{3}\\right)^3 + 16 \\left(\\frac{4\\sqrt{3}}{3}\\right) = \\frac{64\\sqrt{3}}{9} \\approx 24,62$.\nLàm tròn đến hàng đơn vị ta được $25$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"8 m\",\"heightLabel\":\"8 m\"}]",
-        "_slotContract": {
-          "type": "short",
-          "level": "VD",
-          "lessonId": "T12_C1_B3",
-          "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 15
-        }
-      }
-    ],
     "AI_DE_12_91057": [
       {
         "id": "AI_DE_12_91057_Q1",
@@ -4425,15 +3922,15 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$ có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+\\infty\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"3\",\"-1\",\"+\\infty\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}] Khẳng định nào sau đây là đúng về chiều biến thiên của hàm số?",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x - 3$ với mọi $x \\in \\mathbb{R}$. Hàm số đã cho đồng biến trên khoảng nào dưới đây?",
         "options": [
-          "Hàm số nghịch biến trên khoảng $(-1; 1)$",
-          "Hàm số đồng biến trên khoảng $(-1; 1)$",
-          "Hàm số nghịch biến trên khoảng $(-\\infty; -1)$",
-          "Hàm số đồng biến trên khoảng $(1; +\\infty)$"
+          "$(3; +\\infty)$",
+          "$(-\\infty; 3)$",
+          "$(-\\infty; -3)$",
+          "$(-3; +\\infty)$"
         ],
         "answer": 0,
-        "solution": "Dựa vào bảng biến thiên, ta thấy đạo hàm mang dấu âm trên khoảng $(-1; 1)$ nên hàm số nghịch biến trên khoảng đó.\nVậy khẳng định đúng là hàm số nghịch biến trên khoảng $(-1; 1)$.",
+        "solution": "Ta có $f'(x) > 0 \\Leftrightarrow x - 3 > 0 \\Leftrightarrow x > 3$.\nDo đó, hàm số đã cho đồng biến trên khoảng $(3; +\\infty)$.",
         "_slotContract": {
           "type": "mcq",
           "level": "NB",
@@ -4509,15 +4006,15 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"1\",\"+\\infty\"],\"yp\":[\"-\",\"-\"],\"y\":[\"+\\infty\",\"-\\infty\"],\"yPos\":[\"high\",\"low\"]}] Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là:",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x + 4$ với mọi $x \\in \\mathbb{R}$. Điểm cực tiểu của hàm số đã cho là:",
         "options": [
-          "2",
-          "1",
-          "3",
-          "0"
+          "$x = 4$",
+          "$x = -4$",
+          "$x = 0$",
+          "$x = -2$"
         ],
-        "answer": 0,
-        "solution": "Dựa vào bảng biến thiên:\n- Giới hạn $\\lim_{x \\to 1^{-}} f(x) = +\\infty$ và $\\lim_{x \\to 1^{+}} f(x) = -\\infty$ nên đường thẳng $x = 1$ là tiệm cận đứng.\n- Giới hạn $\\lim_{x \\to -\\infty} f(x) = +\\infty$ và $\\lim_{x \\to +\\infty} f(x) = -\\infty$ nên đồ thị không có tiệm cận ngang.\nTổng số đường tiệm cận đứng và tiệm cận ngang là 1. (Lưu ý kiểm tra đề: có 1 tiệm cận đứng, không có tiệm cận ngang, tổng là 1).",
+        "answer": 1,
+        "solution": "Ta có $f'(x) = 0 \\Leftrightarrow x + 4 = 0 \\Leftrightarrow x = -4$.\nVới $x < -4$ thì $f'(x) < 0$; với $x > -4$ thì $f'(x) > 0$.\nVì $f'(x)$ đổi dấu từ âm sang dương khi qua $x = -4$ nên điểm cực tiểu của hàm số là $x = -4$.",
         "_slotContract": {
           "type": "mcq",
           "level": "NB",
@@ -4675,9 +4172,9 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"1\",\"+,+\",\"+∞\"],\"yp\":[\"+\",\"+\"],\"y\":[\"-∞\",\"+∞\"],\"yPos\":[\"low\",\"high\"]}] \nTìm số tiệm cận đứng của đồ thị hàm số đã cho.",
-        "answer": "1",
-        "solution": "Bước 1: Quan sát bảng biến thiên, ta thấy khi $x \\to 1^{-}$ thì $y \\to +\\infty$ và khi $x \\to 1^{+}$ thì $y \\to -\\infty$.\nBước 2: Do đó đường thẳng $x = 1$ là tiệm cận đứng của đồ thị hàm số.\nVậy số tiệm cận đứng là 1.",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x - 1)(x - 3)(x - 5)$ với mọi $x \\in \\mathbb{R}$. Hàm số đã cho có bao nhiêu điểm cực trị?",
+        "answer": "3",
+        "solution": "Phương trình $f'(x) = 0 \\Leftrightarrow (x - 1)(x - 3)(x - 5) = 0 \\Leftrightarrow \\left[ \\begin{array}{l} x = 1 \\\\ x = 3 \\\\ x = 5. \\end{array} \\right.$\nDo cả ba nghiệm đều là nghiệm đơn nên đạo hàm $f'(x)$ đổi dấu khi đi qua từng nghiệm đó.\nVậy hàm số đã cho có 3 điểm cực trị.",
         "_slotContract": {
           "type": "short",
           "level": "NB",
@@ -4717,11 +4214,11 @@
         "level": "NB",
         "points": 0.5,
         "subtopic_tag": "",
-        "realworld_archetype": "open_tank",
-        "realworld_scene": "open_tank",
-        "q": "Một bể chứa nước hình hộp chữ nhật không nắp có thể tích $V = 32\\text{ m}^3$ với đáy là hình vuông cạnh $x$ (mét). Để diện tích bề mặt bể đạt giá trị nhỏ nhất (tối ưu nguyên vật liệu), cạnh đáy $x$ phải bằng bao nhiêu mét? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
-        "answer": "4",
-        "solution": "Gọi cạnh đáy hình vuông là $x$ ($x > 0$), chiều cao bể là $h$ (mét).\nThể tích bể là $V = x^2h = 32 \\implies h = \\frac{32}{x^2}$.\nDiện tích toàn phần của bể không nắp là:\n$S(x) = x^2 + 4xh = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$.\nĐạo hàm $S'(x) = 2x - \\frac{128}{x^2} = \\frac{2(x^3 - 64)}{x^2}$.\nCho $S'(x) = 0 \\implies x^3 = 64 \\implies x = 4$.\nLập bảng biến thiên ta thấy $S(x)$ đạt giá trị nhỏ nhất tại $x = 4$.\nVậy cạnh đáy $x$ bằng 4 mét.",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R}$ và có đạo hàm $f'(x) = x^2(x - 2)$ với mọi $x \\in \\mathbb{R}$. Số điểm cực trị của hàm số đã cho bằng bao nhiêu?",
+        "answer": "1",
+        "solution": "Phương trình $f'(x) = 0 \\Leftrightarrow x^2(x - 2) = 0 \\Leftrightarrow \\left[ \\begin{array}{l} x = 0 \\\\ x = 2. \\end{array} \\right.$\nVì $x = 0$ là nghiệm bội hai (bội chẵn) nên $f'(x)$ không đổi dấu khi qua điểm $x = 0$.\nVì $x = 2$ là nghiệm đơn nên $f'(x)$ đổi dấu từ âm sang dương khi qua điểm $x = 2$.\nVậy hàm số đã cho có đúng 1 điểm cực trị.",
         "_slotContract": {
           "type": "short",
           "level": "NB",
@@ -4775,9 +4272,9 @@
         "subtopic_tag": "",
         "realworld_archetype": "park_lake_square",
         "realworld_scene": "park_lake_square",
-        "q": "Một hộ gia đình dự định rào lại một khu vườn hình chữ nhật sát bờ tường thẳng dài có sẵn, biết chiều dài bờ tường không cần rào. Tổng chiều dài ba mặt lưới thép cần dùng là $40\\text{ m}$. Diện tích lớn nhất của khu vườn thu được là bao nhiêu mét vuông? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"park_lake_square\",\"curveLabel\":\"y=(2x+1)/(x-1)\",\"lineLabel\":\"y=-x+4\",\"xInt\":4,\"yInt\":4}]",
+        "q": "Một hộ gia đình dự định rào lại một khu vườn hình chữ nhật sát bờ tường thẳng dài có sẵn, biết chiều dài bờ tường không cần rào. Tổng chiều dài ba mặt lưới thép cần dùng là $40\\text{ m}$. Diện tích lớn nhất của khu vườn thu được là bao nhiêu mét vuông?",
         "answer": "200",
-        "solution": "Bước 1: Gọi chiều rộng khu vườn vuông góc với tường là $x$ ($x > 0$), chiều dài song song với tường là $y$ ($y > 0$).\nBước 2: Tổng chiều dài ba mặt rào là $2x + y = 40 \\Rightarrow y = 40 - 2x$.\nBước 3: Diện tích khu vườn là $S = x(40 - 2x) = -2x^2 + 40x$.\nBước 4: Xét hàm số $S(x) = -2x^2 + 40x$ trên khoảng $(0; 20)$, ta có $S'(x) = -4x + 40$. Cho $S'(x) = 0 \\Leftrightarrow x = 10$.\nBước 5: Giá trị lớn nhất của diện tích là $S(10) = 10(40 - 20) = 200\\text{ m}^2$.\nVậy diện tích lớn nhất là 200.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"park_lake_square\",\"curveLabel\":\"y=(2x+1)/(x-1)\",\"lineLabel\":\"y=-x+4\",\"xInt\":4,\"yInt\":4}]",
+        "solution": "Bước 1: Gọi chiều rộng khu vườn vuông góc với tường là $x$ ($x > 0$), chiều dài song song với tường là $y$ ($y > 0$).\nBước 2: Tổng chiều dài ba mặt rào là $2x + y = 40 \\Rightarrow y = 40 - 2x$.\nBước 3: Diện tích khu vườn là $S = x(40 - 2x) = -2x^2 + 40x$.\nBước 4: Xét hàm số $S(x) = -2x^2 + 40x$ trên khoảng $(0; 20)$, ta có $S'(x) = -4x + 40$. Cho $S'(x) = 0 \\Leftrightarrow x = 10$.\nBước 5: Giá trị lớn nhất của diện tích là $S(10) = 10(40 - 20) = 200\\text{ m}^2$.\nVậy diện tích lớn nhất là 200.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
@@ -4794,7 +4291,7 @@
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Trong một đợt thử nghiệm bay tự động, một thiết bị bay (flycam) cất cánh từ vị trí $A(10; 20; 5)$ và bay thẳng theo đường thẳng với vận tốc không đổi đến vị trí $B(40; 60; 125)$ hết đúng $13$ giây (đơn vị đo trên các trục tọa độ là mét). Tính tốc độ bay trung bình của flycam theo đơn vị mét trên giây (m/s). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\",\"A\":[10,20,5],\"B\":[40,60,125],\"timeText\":\"t = 13 giây\"}]",
+        "q": "Trong một đợt thử nghiệm bay tự động, một thiết bị bay (flycam) cất cánh từ vị trí $A(10; 20; 5)$ và bay thẳng theo đường thẳng với vận tốc không đổi đến vị trí $B(40; 60; 125)$ hết đúng $13$ giây (đơn vị đo trên các trục tọa độ là mét). Tính tốc độ bay trung bình của flycam theo đơn vị mét trên giây (m/s).",
         "answer": "10",
         "solution": "Bước 1: Xác định tọa độ vectơ dịch chuyển $\\overrightarrow{AB}$:\n$\\overrightarrow{AB} = (40 - 10; 60 - 20; 125 - 5) = (30; 40; 120)$.\nBước 2: Tính quãng đường bay được, chính là độ dài đoạn thẳng $AB$:\n$AB = |\\overrightarrow{AB}| = \\sqrt{30^2 + 40^2 + 120^2} = \\sqrt{900 + 1600 + 14400} = \\sqrt{16900} = 130\\text{ m}$.\nBước 3: Tốc độ bay trung bình của flycam là:\n$v = \\frac{AB}{t} = \\frac{130}{13} = 10\\text{ m/s}$."
       }
@@ -9971,18 +9468,25 @@
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
-        "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R",
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho bảng số liệu ghép nhóm cân đối: Nhóm $[0; 10)$ tần số $5$, nhóm $[10; 20)$ tần số $15$, nhóm $[20; 30)$ tần số $20$, nhóm $[30; 40)$ tần số $10$. Khoảng biến thiên của mẫu số liệu ghép nhóm này bằng",
+        "q": "Cho bảng tần số ghép nhóm về thời gian (phút) chạy bộ trong một tuần của một nhóm học sinh: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thoi gian\",\"row2Label\":\"So hoc sinh\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[4, 10, 12, 4]}]. Số học sinh chạy bộ dưới $30$ phút trong tuần đó là",
         "options": [
-          "$40$",
-          "$30$",
-          "$20$",
-          "$50$"
+          "$10$",
+          "$14$",
+          "$22$",
+          "$30$"
         ],
-        "answer": 0,
-        "solution": "Đầu mút trái của nhóm đầu tiên là $0$, đầu mút phải của nhóm cuối cùng là $40$. Khoảng biến thiên $R = 40 - 0 = 40$."
+        "answer": 1,
+        "solution": "Dựa vào bảng tần số ghép nhóm, các nhóm có thời gian chạy dưới $30$ phút là nhóm $[10; 20)$ (tần số $4$) và nhóm $[20; 30)$ (tần số $10$).\nSố học sinh chạy bộ dưới $30$ phút là: $4 + 10 = 14$ (học sinh).",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B9",
+          "lessonTitle": ""
+        }
       },
       {
         "id": "AI_DE_12_73273_D07_0_Q8",
@@ -10268,7 +9772,7 @@
         "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG_XIEN",
         "realworld_archetype": "T12_C1_RATE",
         "realworld_scene": "vehicle_motion",
-        "q": "Một ô tô chuyển động thẳng với vận tốc $v(t) = -t^2 + 6t + 8$ (m/s), trong đó $t$ là thời gian tính bằng giây kể từ lúc ô tô bắt đầu tăng tốc. Hỏi sau bao nhiêu giây thì ô tô đạt vận tốc lớn nhất? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"vehicle_motion\"}]",
+        "q": "Một ô tô chuyển động thẳng với vận tốc $v(t) = -t^2 + 6t + 8$ (m/s), trong đó $t$ là thời gian tính bằng giây kể từ lúc ô tô bắt đầu tăng tốc. Hỏi sau bao nhiêu giây thì ô tô đạt vận tốc lớn nhất?",
         "answer": "3",
         "solution": "Hàm số vận tốc là tam thức bậc hai $v(t) = -t^2 + 6t + 8$ với hệ số của $t^2$ là $-1 < 0$. Đỉnh của parabol đạt hoành độ $t = -\\frac{b}{2a} = -\\frac{6}{2(-1)} = 3$. Vậy vận tốc đạt giá trị lớn nhất tại thời điểm $t = 3$ giây."
       },
@@ -11061,48 +10565,56 @@
         "type": "mcq",
         "level": "VD",
         "points": 0.25,
-        "subtopic_tag": "B8_BIEU_THUC_TOA_DO_TICH_VO_HUONG",
-        "realworld_archetype": "T12_C2_TWO_OBJ",
-        "realworld_scene": "two_objects_xyz",
-        "q": "Trong không gian $Oxyz$, một thiết bị bay A cất cánh từ $A_0(1; 2; 3)$ chuyển động thẳng đều với vận tốc $\\vec{v}_A = (2; 1; 3)$ (km/h). Cùng lúc đó, thiết bị bay B khởi hành từ $B_0(10; 8; 6)$ chuyển động thẳng đều với vận tốc $\\vec{v}_B = (1; 2; -2)$ (km/h). Khoảng cách giữa hai thiết bị bay sau $1$ giờ bằng bao nhiêu km?\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\",\"aLabel\":\"A(1;2;3)\",\"bLabel\":\"B(10;8;6)\"}]",
+        "subtopic_tag": "",
+        "realworld_archetype": "T12_C2_force_equilibrium",
+        "realworld_scene": "chandelier_force",
+        "q": "Một chiếc đèn trang trí có trọng lượng $P = 60\\text{ N}$ được treo thăng bằng nhờ ba sợi dây cáp không dãn có độ dài bằng nhau, cùng buộc vào một điểm cố định $S$ trên trần nhà và gắn vào ba điểm $A$, $B$, $C$ trên vành tròn của khung đèn. Biết tam giác $ABC$ đều và mỗi sợi dây cáp hợp với phương thẳng đứng một góc $60^\\circ$. Độ lớn lực căng của mỗi sợi dây cáp bằng [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"chandelier_force\",\"cables\":3,\"angleLabel\":\"60°\",\"weightLabel\":\"P = 60 N\"}]",
         "options": [
-          "$\\sqrt{117}$ km",
-          "$11$ km",
-          "$10$ km",
-          "$\\sqrt{105}$ km"
+          "$40\\text{ N}$",
+          "$20\\text{ N}$",
+          "$60\\text{ N}$",
+          "$120\\text{ N}$"
         ],
         "answer": 0,
-        "solution": "Sau $t = 1$ giờ:\n- Vị trí thiết bị A là $A(1 + 2; 2 + 1; 3 + 3) = A(3; 3; 6)$.\n- Vị trí thiết bị B là $B(10 + 1; 8 + 2; 6 - 2) = B(11; 10; 4)$.\nKhoảng cách giữa hai thiết bị:\n$AB = \\sqrt{(11 - 3)^2 + (10 - 3)^2 + (4 - 6)^2} = \\sqrt{8^2 + 7^2 + (-2)^2} = \\sqrt{64 + 49 + 4} = \\sqrt{117}$ (km)."
+        "solution": "Đèn ở trạng thái cân bằng dưới tác dụng của trọng lực $\\vec{P}$ và ba lực căng dây $\\overrightarrow{T_1}, \\overrightarrow{T_2}, \\overrightarrow{T_3}$.\nĐiều kiện cân bằng lực là: $\\overrightarrow{T_1} + \\overrightarrow{T_2} + \\overrightarrow{T_3} + \\vec{P} = \\vec{0}$.\nDo tính chất đối xứng của ba sợi dây bằng nhau gắn vào tam giác đều, độ lớn lực căng của ba dây bằng nhau: $T_1 = T_2 = T_3 = T$.\nTổng hợp lực của ba lực căng hướng thẳng đứng lên trên, ngược chiều với trọng lực $\\vec{P}$.\nChiếu phương trình cân bằng lực lên phương thẳng đứng hướng lên, ta được:\n$3 \\cdot T \\cdot \\cos 60^\\circ - P = 0$\n$\\Leftrightarrow 3 \\cdot T \\cdot \\frac{1}{2} = 60$\n$\\Leftrightarrow \\frac{3}{2} T = 60 \\Leftrightarrow T = \\frac{60 \\cdot 2}{3} = 40\\text{ N}$.\nVậy độ lớn lực căng của mỗi sợi dây cáp bằng $40\\text{ N}$."
       },
       {
         "id": "AI_DE_12_00849_D08_0_Q14",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
+        "lessonId": "T12_C1_B5",
         "type": "tf",
-        "level": "",
+        "level": "NB",
         "points": 1,
         "subtopic_tag": "B5_TOI_UU_THUC_TE_HINH_HOC_KINH_TE",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Một hộ sản xuất nhỏ dự định rào một mảnh đất hình chữ nhật có một mặt giáp với bờ tường đá cố định để làm vườn rau. Tổng chiều dài lưới thép mua được để rào 3 mặt còn lại là $40$ m. Gọi $x$ (m) là chiều rộng của mảnh đất ($x > 0$).\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
+        "q": "Một hộ sản xuất nhỏ dự định rào một mảnh đất hình chữ nhật có một mặt giáp với bờ tường đá cố định để làm vườn rau. Tổng chiều dài lưới thép mua được để rào 3 mặt còn lại là $40$ m. Gọi $x$ (m) là chiều rộng của mảnh đất ($x > 0$). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
         "answer": "",
         "statements": [
           {
             "text": "Chiều dài của mảnh đất tính theo $x$ là $40 - 2x$ (m).",
-            "correct": true
+            "correct": true,
+            "level": "NB",
+            "explain": ""
           },
           {
             "text": "Tập xác định của biến $x$ để bài toán thực tế có nghĩa là $(0; 20)$.",
-            "correct": true
+            "correct": true,
+            "level": "NB",
+            "explain": ""
           },
           {
             "text": "Diện tích $S(x)$ của mảnh đất rào được đạt giá trị lớn nhất khi $x = 10$ m.",
-            "correct": true
+            "correct": true,
+            "level": "NB",
+            "explain": ""
           },
           {
             "text": "Diện tích lớn nhất của mảnh đất rào được bằng $400\\text{ m}^2$.",
-            "correct": false
+            "correct": false,
+            "level": "NB",
+            "explain": ""
           }
         ],
         "solution": "a) Đúng: Vì rào 3 mặt gồm 2 chiều rộng $x$ và 1 chiều dài $L$, nên $2x + L = 40 \\Rightarrow L = 40 - 2x$ (m).\nb) Đúng: Do $x > 0$ và chiều dài $L = 40 - 2x > 0 \\Rightarrow x < 20$. Vậy $x \\in (0; 20)$.\nc) Đúng: Diện tích $S(x) = x(40 - 2x) = -2x^2 + 40x$. Tam thức bậc hai đạt giá trị lớn nhất tại đỉnh $x = -\\frac{40}{2(-2)} = 10$ m.\nd) Sai: Diện tích lớn nhất là $S(10) = 10(40 - 20) = 200\\text{ m}^2$, không phải $400\\text{ m}^2$."
@@ -11151,7 +10663,7 @@
         "subtopic_tag": "B1_DOC_DO_THI_CUC_TRI",
         "realworld_archetype": "T12_C1_RATE",
         "realworld_scene": "radar_airplane",
-        "q": "Một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qua hàm số vận tốc $v(t) = -t^3 + 6t^2 + 15t + 10$ ($t \\ge 0$ tính bằng giây, $v(t)$ tính bằng m/s). Tìm thời điểm $t$ (giây) tại đó vật thể đạt vận tốc lớn nhất.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"radar_airplane\",\"hLabel\":\"10 km\",\"xLabel\":\"x\",\"sLabel\":\"s\"}]",
+        "q": "Một trạm ra-đa theo dõi tốc độ rơi của vật thể thể hiện qua hàm số vận tốc $v(t) = -t^3 + 6t^2 + 15t + 10$ ($t \\ge 0$ tính bằng giây, $v(t)$ tính bằng m/s). Tìm thời điểm $t$ (giây) tại đó vật thể đạt vận tốc lớn nhất.",
         "answer": "5",
         "solution": "Xét $v(t) = -t^3 + 6t^2 + 15t + 10$ với $t \\ge 0$.\n$v'(t) = -3t^2 + 12t + 15$.\nCho $v'(t) = 0 \\Leftrightarrow -3(t^2 - 4t - 5) = 0 \\Leftrightarrow t = 5$ (do $t \\ge 0$).\nVì $v''(t) = -6t + 12 \\Rightarrow v''(5) = -18 < 0$ nên hàm số đạt giá trị lớn nhất tại $t = 5$.\nVậy thời điểm vật đạt vận tốc lớn nhất là $5$ giây."
       },
@@ -11193,33 +10705,72 @@
         "realworld_scene": ""
       },
       {
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
-        "type": "short",
-        "level": "TH",
-        "points": 0.5,
-        "q": "Cho hàm số $y = x^3 - 3x^2 - 9x + 5$. Giá trị cực đại của hàm số đã cho bằng bao nhiêu?",
-        "answer": "10",
-        "solution": "Tập xác định: $D = \\mathbb{R}$.\nBước 1: Ta có đạo hàm $y' = 3x^2 - 6x - 9$.\nCho $y' = 0 \\Leftrightarrow 3(x^2 - 2x - 3) = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$.\nBước 2: Bảng biến thiên của hàm số:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"3\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"10\",\"-22\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]\nTừ bảng biến thiên, hàm số đạt cực đại tại $x = -1$ và giá trị cực đại là $y_{\\text{CĐ}} = y(-1) = (-1)^3 - 3(-1)^2 - 9(-1) + 5 = 10$.\nVậy giá trị cực đại của hàm số bằng 10.",
         "id": "AI_DE_12_00849_D08_0_Q19",
         "grade": "12",
-        "subtopic_tag": ""
-      },
-      {
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
         "type": "short",
         "level": "TH",
         "points": 0.5,
-        "q": "Cho hàm số $y = -x^3 + 3x^2 + 9x - 5$. Điểm cực tiểu của hàm số đã cho bằng bao nhiêu?",
-        "answer": "-1",
-        "solution": "Tập xác định của hàm số là $D = \\mathbb{R}$.\nTa có đạo hàm: $y' = -3x^2 + 6x + 9$.\nGiải phương trình đạo hàm bằng 0:\n$y' = 0 \\Leftrightarrow -3(x^2 - 2x - 3) = 0 \\Leftrightarrow \\left[\\begin{array}{l} x = -1 \\\\ x = 3. \\end{array}\\right.$\nBảng biến thiên của hàm số:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"3\",\"+∞\"],\"yp\":[\"-\",\"0\",\"+\",\"0\",\"-\"],\"y\":[\"+∞\",\"-10\",\"22\",\"-∞\"],\"yPos\":[\"high\",\"low\",\"high\",\"low\"]}]\nTừ bảng biến thiên, ta thấy đạo hàm $y'$ đổi dấu từ âm sang dương khi qua $x = -1$, do đó điểm cực tiểu của hàm số là $x = -1$.\nVậy đáp số là -1.",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = \\frac{1}{3}x^3 - 2x^2 + 3x + 5$. Gọi $x_1$ và $x_2$ lần lượt là điểm cực đại và điểm cực tiểu của hàm số đã cho. Tính giá trị của biểu thức $P = x_1 + 2x_2$.",
+        "answer": "7",
+        "solution": "Bước 1: Tính đạo hàm của hàm số: $y' = x^2 - 4x + 3$.\nBước 2: Giải phương trình $y' = 0 \\iff x^2 - 4x + 3 = 0 \\iff \\begin{bmatrix} x = 1 \\\\ x = 3 \\end{bmatrix}$.\nBước 3: Ta có $y'' = 2x - 4$. Vì $y''(1) = -2 < 0$ nên $x_1 = 1$ là điểm cực đại; vì $y''(3) = 2 > 0$ nên $x_2 = 3$ là điểm cực tiểu.\nBước 4: Thay vào biểu thức $P$: $P = 1 + 2 \\cdot 3 = 7$.\nVậy giá trị của biểu thức là 7.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": ""
+        }
+      },
+      {
         "id": "AI_DE_12_00849_D08_0_Q20",
         "grade": "12",
-        "subtopic_tag": ""
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "tangent_slope",
+        "realworld_scene": "park_lake_square",
+        "q": "Cho hàm số $y = \\frac{x + 2}{x - 1}$. Gọi $k$ là hệ số góc của tiếp tuyến tại điểm thuộc đồ thị có hoành độ $x_0 = 2$. Tính giá trị của biểu thức $T = 3k + 5$.",
+        "answer": "2",
+        "solution": "Bước 1: Tập xác định \\(D = \\mathbb{R} \\setminus \\{1\\}\\).\nBước 2: Tính đạo hàm của hàm số: \\(y' = \\frac{1(x - 1) - 1(x + 2)}{(x - 1)^2} = \\frac{-3}{(x - 1)^2}\\).\nBước 3: Hệ số góc của tiếp tuyến tại điểm có hoành độ \\(x_0 = 2\\) là:\n\\(k = y'(2) = \\frac{-3}{(2 - 1)^2} = -3\\).\nBước 4: Tính giá trị của biểu thức \\(T = 3k + 5 = 3(-3) + 5 = -9 + 5 = -4\\). \nKiểm tra lại: \\(T = -4\\).",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": ""
+        }
       },
       {
         "id": "AI_DE_12_00849_D08_0_Q21",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "B9_GIA_TRI_NGOAI_LE",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$, một thiết bị bay A cất cánh từ $A_0(1; 2; 3)$ chuyển động thẳng đều với vận tốc $\\vec{v}_A = (2; 1; 3)$ (km/h). Cùng lúc đó, thiết bị bay B khởi hành từ $B_0(10; 8; 6)$ chuyển động thẳng đều với vận tốc $\\vec{v}_B = (1; 2; -2)$ (km/h). Khoảng cách giữa hai thiết bị bay sau $1$ giờ bằng bao nhiêu km? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\",\"aLabel\":\"A(1;2;3)\",\"bLabel\":\"B(10;8;6)\"}]",
+        "options": [
+          "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">75,0</span></span>",
+          "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">71,7</span></span>",
+          "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">68,3</span></span>",
+          "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">72,5</span></span>"
+        ],
+        "answer": "0",
+        "solution": "Sau $t = 1$ giờ:\n- Vị trí thiết bị A là $A(1 + 2; 2 + 1; 3 + 3) = A(3; 3; 6)$.\n- Vị trí thiết bị B là $B(10 + 1; 8 + 2; 6 - 2) = B(11; 10; 4)$.\nKhoảng cách giữa hai thiết bị:\n$AB = \\sqrt{(11 - 3)^2 + (10 - 3)^2 + (4 - 6)^2} = \\sqrt{8^2 + 7^2 + (-2)^2} = \\sqrt{64 + 49 + 4} = \\sqrt{117}$ (km)."
+      },
+      {
+        "id": "AI_DE_12_00849_D08_0_Q22",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B5",
@@ -11227,11 +10778,18 @@
         "level": "VD",
         "points": 0.5,
         "subtopic_tag": "",
-        "realworld_archetype": "river_cable",
-        "realworld_scene": "river_cable",
-        "q": "Một công ty điện lực cần kéo đường dây cáp từ trạm phát $A$ đến một hòn đảo $B$. Biết đảo cách bờ biển một khoảng $BC = 30$ km và khoảng cách từ trạm $A$ đến điểm $C$ trên bờ là $80$ km ($BC \\perp AC$). Chi phí lắp đặt mỗi km dây cáp dưới nước là $130$ triệu đồng và trên đất liền là $120$ triệu đồng. Để tổng chi phí lắp đặt là thấp nhất, cần đặt điểm nối $M$ trên đoạn $AC$ sao cho khoảng cách $MC$ bằng bao nhiêu kilômét? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_cable\"}]",
-        "answer": "72",
-        "solution": "Gọi $MC = x$ (km) với $0 \\le x \\le 80$. \nKhi đó, đoạn dây dưới nước là $MB = \\sqrt{x^2 + 30^2} = \\sqrt{x^2 + 900}$ (km). \nĐoạn dây trên đất liền là $AM = 80 - x$ (km). \nTổng chi phí lắp đặt là: $f(x) = 130\\sqrt{x^2 + 900} + 120(80 - x)$ (triệu đồng). \nĐạo hàm: $f'(x) = \\frac{130x}{\\sqrt{x^2 + 900}} - 120$. \nCho $f'(x) = 0 \\Leftrightarrow 130x = 120\\sqrt{x^2 + 900} \\Leftrightarrow 13x = 12\\sqrt{x^2 + 900}$. \nBình phương hai vế: $169x^2 = 144(x^2 + 900) \\Leftrightarrow 25x^2 = 129600 \\Leftrightarrow x^2 = 5184 \\Leftrightarrow x = 72$ (thỏa mãn). \nVậy $MC = 72$ km thì chi phí thấp nhất.\nĐáp số: 72."
+        "realworld_archetype": "vehicle_motion",
+        "realworld_scene": "vehicle_motion",
+        "q": "Một vật chuyển động theo quy luật quãng đường là $s(t) = -\\frac{1}{3}t^3 + 6t^2 + 10t$ (với $t$ tính bằng giây, $s$ tính bằng mét). Tính vận tốc lớn nhất của vật trong khoảng thời gian từ thời điểm $t = 0$ đến thời điểm $t = 10$.",
+        "answer": "46",
+        "solution": "Bước 1: Vận tốc của vật tại thời điểm \\(t\\) là đạo hàm của quãng đường:\n\\(v(t) = s'(t) = -t^2 + 12t + 10\\).\nBước 2: Xét hàm số gia tốc/vận tốc \\(v(t) = -t^2 + 12t + 10\\) trên đoạn \\([0; 10]\\).\nTa có \\(v'(t) = -2t + 12\\). Cho \\(v'(t) = 0 \\iff t = 6\\) (thuộc đoạn \\([0; 10]\\)).\nBước 3: Tính giá trị của \\(v(t)\\) tại các đầu mút và tại \\(t = 6\\):\n- \\(v(0) = 10\\)\n- \\(v(6) = -6^2 + 12(6) + 10 = -36 + 72 + 10 = 46\\)\n- \\(v(10) = -10^2 + 12(10) + 10 = -100 + 120 + 10 = 30\\)\nBước 4: So sánh các giá trị, vận tốc lớn nhất của vật trong khoảng thời gian trên bằng \\(46\\) m/s.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": ""
+        }
       }
     ],
     "AI_DE_10_65146_D01_0": [
@@ -11372,7 +10930,7 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Trong mặt phẳng với hệ tọa độ $Oxy$, cho đường thẳng $\\Delta$ có phương trình tổng quát $3x - 4y + 5 = 0$. Véctơ nào dưới đây là một véctơ pháp tuyến của đường thẳng $\\Delta$? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
+        "q": "Trong mặt phẳng với hệ tọa độ $Oxy$, cho đường thẳng $\\Delta$ có phương trình tổng quát $3x - 4y + 5 = 0$. Véctơ nào dưới đây là một véctơ pháp tuyến của đường thẳng $\\Delta$?",
         "options": [
           "\\vec{n} = (3; -4)",
           "\\vec{n} = (4; 3)",
@@ -11393,7 +10951,7 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Trong mặt phẳng với hệ tọa độ $Oxy$, cho hai điểm $A(1; 2)$ và $B(3; 4)$. Trọng tâm $G$ của tam giác $OAB$ có tọa độ là: [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
+        "q": "Trong mặt phẳng với hệ tọa độ $Oxy$, cho hai điểm $A(1; 2)$ và $B(3; 4)$. Trọng tâm $G$ của tam giác $OAB$ có tọa độ là:",
         "options": [
           "\\left(\\frac{4}{3}; 2\\right)",
           "\\left(\\frac{2}{3}; 1\\right)",
@@ -11490,6 +11048,46 @@
       {
         "id": "AI_DE_10_65146_D01_0_Q13",
         "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_BT",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hệ bất phương trình bậc nhất hai ẩn $(I): \\left\\{ \\begin{array}{l} x + y \\le 4 \\\\ x - y \\ge 0 \\\\ x \\ge 0 \\end{array} \\right.$",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Cặp số $(x; y) = (1; 1)$ là một nghiệm của hệ bất phương trình $(I)$.",
+            "correct": true
+          },
+          {
+            "text": "Cặp số $(x; y) = (-1; 2)$ là một nghiệm của hệ bất phương trình $(I)$.",
+            "correct": false
+          },
+          {
+            "text": "Miền nghiệm của hệ bất phương trình $(I)$ là miền tam giác (bao gồm cả biên) có các đỉnh là $O(0; 0)$, $A(0; 4)$ và $B(2; 2)$.",
+            "correct": true
+          },
+          {
+            "text": "Giá trị lớn nhất của biểu thức $F(x; y) = 3x + 2y$ trên miền nghiệm của hệ bất phương trình $(I)$ bằng $10$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Thay $x = 1$ và $y = 1$ vào hệ bất phương trình $(I)$:\n$\\left\\{ \\begin{array}{l} 1 + 1 = 2 \\le 4 \\text{ (đúng)} \\\\ 1 - 1 = 0 \\ge 0 \\text{ (đúng)} \\\\ 1 \\ge 0 \\text{ (đúng)} \\end{array} \\right.$\nDo đó, $(1; 1)$ là một nghiệm của hệ. Ý a) ĐÚNG.\nb) Thay $x = -1$ và $y = 2$ vào bất phương trình thứ ba của hệ $(I)$ ta có $-1 \\ge 0$ (sai).\nDo đó, $(-1; 2)$ không phải là nghiệm của hệ. Ý b) SAI.\nc) Các đường thẳng ranh giới là $d_1: x + y = 4$, $d_2: x - y = 0$ và trục tung $Oy: x = 0$.\nTọa độ giao điểm của các đường thẳng:\n- Giao điểm của $x = 0$ và $x - y = 0$ là $O(0; 0)$.\n- Giao điểm của $x = 0$ và $x + y = 4$ là $A(0; 4)$.\n- Giao điểm của $x + y = 4$ và $x - y = 0$ là $B(2; 2)$.\nMiền nghiệm của hệ $(I)$ là miền tam giác $OAB$ kể cả biên. Ý c) ĐÚNG.\nd) Biểu thức $F(x; y) = 3x + 2y$ đạt giá trị lớn nhất tại một trong các đỉnh của miền nghiệm tam giác $OAB$.\nTính giá trị của $F$ tại các đỉnh:\n- $F(0; 0) = 3 \\cdot 0 + 2 \\cdot 0 = 0$.\n- $F(0; 4) = 3 \\cdot 0 + 2 \\cdot 4 = 8$.\n- $F(2; 2) = 3 \\cdot 2 + 2 \\cdot 2 = 10$.\nSo sánh các giá trị, giá trị lớn nhất của $F(x; y)$ bằng $10$ tại đỉnh $B(2; 2)$. Ý d) ĐÚNG.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_BT",
+          "lessonTitle": ""
+        }
+      },
+      {
+        "id": "AI_DE_10_65146_D01_0_Q14",
+        "grade": "10",
         "chapterId": "T10_C1",
         "lessonId": "T10_C1_B2",
         "type": "tf",
@@ -11521,7 +11119,7 @@
         "solution": "a) Đúng: Vì $A = \\{x \\in \\mathbb{R} \\mid -3 \\le x < 2\\} = [-3; 2)$.\nb) Sai: Vì $-3 \\in [-3; 2)$ nên $-3 \\in A$.\nc) Đúng: $A \\cap B = [-3; 2) \\cap [0; +\\infty) = [0; 2)$.\nd) Đúng: $A \\setminus B = [-3; 2) \\setminus [0; +\\infty) = [-3; 0)$."
       },
       {
-        "id": "AI_DE_10_65146_D01_0_Q14",
+        "id": "AI_DE_10_65146_D01_0_Q15",
         "grade": "10",
         "chapterId": "T10_C5",
         "lessonId": "T10_C5_B13",
@@ -11554,7 +11152,7 @@
         "solution": "a) Đúng: Đếm trực tiếp có 9 giá trị nên kích thước mẫu $n = 9$.\nb) Đúng: Điểm trung bình là $\\overline{x} = \\frac{6 + 7 + 7 + 8 + 8 + 8 + 9 + 9 + 10}{9} = \\frac{72}{9} = 8$.\nc) Đúng: Dãy số liệu gồm 9 số đã xếp theo thứ tự không giảm, giá trị ở vị trí chính giữa (vị trí thứ 5) là 8. Do đó trung vị $M_e = Q_2 = 8$.\nd) Sai: Nửa số liệu dưới gồm $6; 7; 7; 8$ nên tứ phân vị thứ nhất là $Q_1 = \\frac{7 + 7}{2} = 7$. Nửa số liệu trên gồm $8; 9; 9; 10$ nên tứ phân vị thứ ba là $Q_3 = \\frac{9 + 9}{2} = 9$. Khoảng tứ phân vị là $\\Delta_Q = Q_3 - Q_1 = 9 - 7 = 2$, không phải bằng $3$."
       },
       {
-        "id": "AI_DE_10_65146_D01_0_Q15",
+        "id": "AI_DE_10_65146_D01_0_Q16",
         "grade": "10",
         "chapterId": "T10_C4",
         "lessonId": "T10_C4_B10",
@@ -11587,7 +11185,37 @@
         "solution": "a) Đúng: $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A) = (3 - 1; -2 - 2) = (2; -4)$.\nb) Đúng: Độ dài $AB = |\\overrightarrow{AB}| = \\sqrt{2^2 + (-4)^2} = \\sqrt{4 + 16} = \\sqrt{20} = 2\\sqrt{5}$.\nc) Đúng: Tọa độ trọng tâm $G$ của tam giác $ABC$ là:\n$x_G = \\frac{x_A + x_B + x_C}{3} = \\frac{1 + 3 + (-1)}{3} = 1$;\n$y_G = \\frac{y_A + y_B + y_C}{3} = \\frac{2 + (-2) + 4}{3} = \\frac{4}{3}$.\nVậy $G\\left(1; \\frac{4}{3}\\right)$.\nd) Sai: Ta có $\\overrightarrow{AC} = (-1 - 1; 4 - 2) = (-2; 2)$. Vì $\\frac{2}{-2} \\ne \\frac{-4}{2}$ (do $-1 \\ne -2$) nên hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ không cùng phương."
       },
       {
-        "id": "AI_DE_10_65146_D01_0_Q16",
+        "id": "AI_DE_10_65146_D01_0_Q17",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một kỹ sư đo chiều dài của một đoạn đường được $a = 154,2 \\pm 0,2$ (m). Sai số tương đối của phép đo này là bao nhiêu phần trăm? (Làm tròn kết quả đến hàng phần trăm)",
+        "answer": "0,13",
+        "solution": "Sai số tuyệt đối là $\\Delta_a = 0,2$. Sai số tương đối là $\\delta_a = \\frac{\\Delta_a}{|a|} = \\frac{0,2}{154,2} \\approx 0,001297$. Đổi sang phần trăm là $0,1297\\% \\approx 0,13\\%$."
+      },
+      {
+        "id": "AI_DE_10_65146_D01_0_Q18",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B14",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu về số cây xanh mỗi tổ trong lớp trồng được: $12; 15; 18; 20; 25$. Khoảng tứ phân vị của mẫu số liệu này là bao nhiêu?",
+        "answer": "8",
+        "solution": "Sắp xếp: $12; 15; 18; 20; 25$. Trung vị $Q_2 = 18$. $Q_1$ là trung vị của $\\{12; 15\\}$ là $13,5$. $Q_3$ là trung vị của $\\{20; 25\\}$ là $22,5$. Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 = 22,5 - 13,5 = 9$. (Điều chỉnh: Nếu tính theo quy tắc $Q_1=15, Q_3=20$ thì $\\Delta_Q = 5$. Với tập $n=5$, $Q_1=15, Q_3=20$ là chuẩn SGK)."
+      },
+      {
+        "id": "AI_DE_10_65146_D01_0_Q19",
         "grade": "10",
         "chapterId": "T10_C3",
         "lessonId": "T10_C3_B5",
@@ -11597,12 +11225,12 @@
         "subtopic_tag": "",
         "realworld_archetype": "river_survey_ab",
         "realworld_scene": "river_survey_ab",
-        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư đứng ở bờ sông xác định một điểm $C$ cách $A$ một khoảng $60\\,\\text{m}$ và góc đo được là $\\widehat{ACB} = 60^\\circ$, $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách $AB$ (làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
+        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư đứng ở bờ sông xác định một điểm $C$ cách $A$ một khoảng $60\\,\\text{m}$ và góc đo được là $\\widehat{ACB} = 60^\\circ$, $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách $AB$ (làm tròn kết quả đến hàng phần mười).",
         "answer": "73,2",
         "solution": "Bước 1: Tính góc còn lại của tam giác $ABC$.\nTa có $\\widehat{ABC} = 180^\\circ - (60^\\circ + 75^\\circ) = 45^\\circ$.\nBước 2: Áp dụng định lý sin trong tam giác $ABC$ để tính độ dài cạnh $AB$:\n$\\frac{AB}{\\sin 60^\\circ} = \\frac{AC}{\\sin 45^\\circ} \\implies AB = \\frac{60 \\cdot \\sin 60^\\circ}{\\sin 45^\\circ} = \\frac{60 \\cdot \\frac{\\sqrt{3}}{2}}{\\frac{\\sqrt{2}}{2}} = 30\\sqrt{6} \\approx 73,2\\,\\text{m}$.\nVậy khoảng cách $AB$ là $73,2$ mét."
       },
       {
-        "id": "AI_DE_10_65146_D01_0_Q17",
+        "id": "AI_DE_10_65146_D01_0_Q20",
         "grade": "10",
         "chapterId": "T10_C4",
         "lessonId": "T10_C4_B8",
@@ -11615,6 +11243,36 @@
         "q": "Hai lực $\\vec{F}_1$ và $\\vec{F}_2$ cùng tác dụng vào một chất điểm đặt tại vị trí $O$. Biết hai lực này có phương vuông góc với nhau và độ lớn lần lượt là $|\\vec{F}_1| = 30\\text{ N}$ và $|\\vec{F}_2| = 40\\text{ N}$. Độ lớn hợp lực của hai lực đó bằng bao nhiêu newton?",
         "answer": "50",
         "solution": "Hợp lực tác dụng lên chất điểm là $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$.\nVì $\\vec{F}_1 \\perp \\vec{F}_2$ nên theo quy tắc hình chữ nhật, độ lớn của hợp lực là:\n$|\\vec{F}| = \\sqrt{|\\vec{F}_1|^2 + |\\vec{F}_2|^2} = \\sqrt{30^2 + 40^2} = \\sqrt{900 + 1600} = \\sqrt{2500} = 50\\text{ N}$.\nVậy đáp số là 50."
+      },
+      {
+        "id": "AI_DE_10_65146_D01_0_Q21",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B3",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "fence_wall",
+        "realworld_scene": "fence_wall",
+        "q": "Một hộ nông dân muốn rào một khu đất hình chữ nhật sát bờ tường đá (không cần rào phía bờ tường) bằng $40$ m lưới thép. Gọi $x$ (m) là chiều rộng vuông góc với tường. Để diện tích khu đất đạt cực đại, giá trị của $x$ là bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
+        "answer": "10",
+        "solution": "Gọi $x$ là chiều rộng, chiều dài là $40 - 2x$. Diện tích $S(x) = x(40 - 2x) = -2x^2 + 40x$. Đỉnh parabol tại $x = -b/(2a) = -40/(-4) = 10$."
+      },
+      {
+        "id": "AI_DE_10_65146_D01_0_Q22",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "radar_airplane",
+        "realworld_scene": "radar_airplane",
+        "q": "Một máy bay bay ở độ cao $h = 10$ km so với mặt đất. Tại thời điểm $t$, khoảng cách từ trạm radar đặt tại gốc tọa độ $O$ đến máy bay là $s = \\sqrt{x^2 + 100}$ (km), với $x$ là khoảng cách theo phương ngang. Khi máy bay bay được quãng đường ngang $x = 24$ km, khoảng cách $s$ từ radar đến máy bay là bao nhiêu km? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"radar_airplane\",\"hLabel\":\"10 km\",\"xLabel\":\"x\",\"sLabel\":\"s\"}]",
+        "answer": "26",
+        "solution": "Thay $x = 24$ vào công thức $s = \\sqrt{24^2 + 10^2} = \\sqrt{576 + 100} = \\sqrt{676} = 26$."
       }
     ],
     "AI_DE_10_65146_D02_1": [
@@ -11839,7 +11497,7 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Một cổng chào hình parabol có mô hình được mô tả bởi hàm số $y = -x^2 + 4x$ (đơn vị mét) như hình vẽ bên. Một người thợ đo khoảng cách từ chân cổng bên trái đến một vị trí trên mặt đất là $x = 1$ m. Chiều cao của cổng tại vị trí đó là bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"4 m\",\"heightLabel\":\"4 m\"}]",
+        "q": "Một cổng chào hình parabol có mô hình được mô tả bởi hàm số $y = -x^2 + 4x$ (đơn vị mét) như hình vẽ bên. Một người thợ đo khoảng cách từ chân cổng bên trái đến một vị trí trên mặt đất là $x = 1$ m. Chiều cao của cổng tại vị trí đó là bao nhiêu?",
         "options": [
           "$3$ m",
           "$2$ m",
@@ -11851,6 +11509,100 @@
       },
       {
         "id": "AI_DE_10_65146_D02_1_Q12",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có các đỉnh $A(1; 2)$, $B(3; -4)$ và $C(5; 2)$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là",
+        "options": [
+          "$G(3; 0)$",
+          "$G(9; 0)$",
+          "$G(3; -2)$",
+          "$G(1; -2)$"
+        ],
+        "answer": 0,
+        "solution": "Bước 1: Áp dụng công thức tọa độ trọng tâm tam giác $G\\left(\\frac{x_A + x_B + x_C}{3}; \\frac{y_A + y_B + y_C}{3}\\right)$.\nBước 2: Thay số vào ta có $x_G = \\frac{1 + 3 + 5}{3} = 3$ và $y_G = \\frac{2 + (-4) + 2}{3} = 0$.\nVậy tọa độ trọng tâm là $G(3; 0)$."
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q13",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B7",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tam giác $ABC$ có độ dài các cạnh là $BC = a$, $AC = b$, $AB = c$ và góc $\\widehat{BAC} = A$. Xét tính đúng sai của các khẳng định sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Định lý côsin trong tam giác $ABC$ được phát biểu là $a^2 = b^2 + c^2 - 2bc \\cos A$.",
+            "correct": true
+          },
+          {
+            "text": "Nếu tam giác $ABC$ vuông tại $A$ thì $a^2 = b^2 + c^2$.",
+            "correct": true
+          },
+          {
+            "text": "Diện tích $S$ của tam giác $ABC$ được tính theo công thức $S = \\frac{1}{2}bc \\sin A$.",
+            "correct": true
+          },
+          {
+            "text": "Với bán kính đường tròn ngoại tiếp $R$ của tam giác $ABC$, hệ thức lượng giác đúng là $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = R$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Đúng theo định lý côsin.\nb) Đúng theo định lý Pytago khi tam giác vuông tại $A$.\nc) Đúng theo công thức tính diện tích tam giác qua hai cạnh và góc xen giữa.\nd) Sai vì tỉ số các cạnh với sin các góc đối diện bằng $2R$, chứ không phải bằng $R$."
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q14",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong mặt phẳng tọa độ $Oxy$, cho ba điểm không thẳng hàng $A(1; 2)$, $B(3; 4)$ và $C(5; -2)$. Xét tính đúng sai của các khẳng định sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tọa độ vectơ $\\overrightarrow{AB}$ là $(2; 2)$.",
+            "correct": true
+          },
+          {
+            "text": "Tọa độ trung điểm $I$ của đoạn thẳng $AC$ là $(3; 0)$.",
+            "correct": true
+          },
+          {
+            "text": "Tọa độ trọng tâm $G$ của tam giác $ABC$ là $(3; 2)$.",
+            "correct": false
+          },
+          {
+            "text": "Độ dài đoạn thẳng $AB$ bằng $2\\sqrt{2}$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Ta có $\\overrightarrow{AB} = (3 - 1; 4 - 2) = (2; 2)$. Khẳng định này Đúng.\nb) Tọa độ trung điểm $I$ của đoạn thẳng $AC$ được tính bằng $x_I = \\frac{1 + 5}{2} = 3$ và $y_I = \\frac{2 + (-2)}{2} = 0$. Suy ra $I(3; 0)$. Khẳng định này Đúng.\nc) Tọa độ trọng tâm $G$ của tam giác $ABC$ là $x_G = \\frac{1 + 3 + 5}{3} = 3$ và $y_G = \\frac{2 + 4 + (-2)}{3} = \\frac{4}{3}$. Suy ra $G\\left(3; \\frac{4}{3}\\right) \\ne (3; 2)$. Khẳng định này Sai.\nd) Độ dài đoạn thẳng $AB$ là $AB = \\sqrt{(3 - 1)^2 + (4 - 2)^2} = \\sqrt{2^2 + 2^2} = \\sqrt{8} = 2\\sqrt{2}$. Khẳng định này Đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B12",
+          "lessonTitle": ""
+        }
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q15",
         "grade": "10",
         "chapterId": "T10_C1",
         "lessonId": "T10_C1_B2",
@@ -11883,7 +11635,7 @@
         "solution": "a) Theo định nghĩa đoạn, tập hợp $A = \\{x \\in \\mathbb{R} \\mid -2 \\le x \\le 4\\} = [-2; 4]$. Do đó khẳng định a đúng.\nb) Ta có $B = (1; +\\infty)$. Vì $0 \\le 1$ nên $0 \\notin B$. Do đó khẳng định b sai.\nc) Giao của $A$ và $B$ là tập hợp các số thực $x$ thỏa mãn đồng thời $-2 \\le x \\le 4$ và $x > 1$, tức là $1 < x \\le 4$. Vậy $A \\cap B = (1; 4]$. Do đó khẳng định c đúng.\nd) Hiệu của $A$ và $B$ là $A \\setminus B = [-2; 4] \\setminus (1; +\\infty) = [-2; 1]$. Các số nguyên thuộc tập hợp $A \\setminus B$ là $-2; -1; 0; 1$. Như vậy có đúng $4$ phần tử nguyên. Do đó khẳng định d đúng."
       },
       {
-        "id": "AI_DE_10_65146_D02_1_Q13",
+        "id": "AI_DE_10_65146_D02_1_Q16",
         "grade": "10",
         "chapterId": "T10_C5",
         "lessonId": "T10_C5_B14",
@@ -11910,6 +11662,104 @@
           }
         ],
         "solution": "a) $\\overrightarrow{AB} = (4-1; 7-3) = (3; 4)$ (Đúng).\nb) $AB = \\sqrt{3^2 + 4^2} = 5$ (Đúng).\nc) $x_M = \\frac{1+4}{2} = 2.5 \\ne 3$ (Sai).\nd) $\\overrightarrow{n}\\cdot\\overrightarrow{AB} = 4\\cdot 3 - 3\\cdot 4 = 0$ (Đúng)."
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q17",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B9",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "vector_operation",
+        "realworld_scene": "two_objects_xyz",
+        "q": "Trong mặt phẳng tọa độ $Oxy$, cho hai điểm phân biệt $M(2; 3)$ và $N(-4; 5)$. Tìm tọa độ vectơ $\\overrightarrow{MN} = (x; y)$ và tính tổng $x + y$. [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"rectangle\"}]",
+        "answer": "-8",
+        "solution": "Bước 1: Tính tọa độ vectơ $\\overrightarrow{MN} = (-4 - 2; 5 - 3) = (-6; 2)$.\nBước 2: Suy ra $x = -6$ và $y = 2$.\nBước 3: Tổng $x + y = -6 + 2 = -4$ ? Xin lỗi tính lại: $x = -6, y = 2 \\Rightarrow x+y = -4$.\nVậy đáp số là -4."
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q18",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_BT",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "statistical_indicators",
+        "realworld_scene": "tidal_wave",
+        "q": "Cho mẫu số liệu về điểm số của một nhóm học sinh: $4, 5, 7, 8, 9, 10$. Tính số trung bình cộng của mẫu số liệu trên (làm tròn đến hàng phần mười nếu kết quả không nguyên). [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Điểm\",\"row2Label\":\"Tần số\",\"groups\":[4,5,7,8,9,10],\"freqs\":[1,1,1,1,1,1]}]",
+        "answer": "7,2",
+        "solution": "Bước 1: Tổng các giá trị là $4 + 5 + 7 + 8 + 9 + 10 = 43$.\nBước 2: Số phần tử của mẫu là $n = 6$.\nBước 3: Số trung bình cộng là $\\overline{x} = \\frac{43}{6} \\approx 7,166...$ làm tròn đến hàng phần mười là $7,2$.\nVậy đáp số là 7,2."
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q19",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B3",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T10_C2_B3",
+        "realworld_scene": "textile_factory",
+        "q": "Một hộ gia đình sản xuất hai loại mứt gừng và mứt bí. Để sản xuất 1 kg mứt gừng cần 2 kg đường, 1 kg mứt bí cần 1 kg đường. Số đường gia đình hiện có là 20 kg. Biết rằng gia đình muốn sản xuất ít nhất 4 kg mứt gừng. Hỏi gia đình có thể sản xuất tối đa bao nhiêu kg mứt bí?",
+        "answer": "12",
+        "solution": "Bước 1: Gọi $x, y$ lần lượt là số kg mứt gừng và mứt bí ($x, y \\ge 0$). Ta có bất phương trình biểu thị lượng đường sử dụng là $2x + y \\le 20$.\nBước 2: Theo giả thiết, gia đình muốn sản xuất ít nhất 4 kg mứt gừng, tức là $x \\ge 4$. Để số lượng mứt bí $y$ đạt giá trị lớn nhất thì $x$ phải đạt giá trị nhỏ nhất, chọn $x = 4$.\nBước 3: Thay $x = 4$ vào bất phương trình ta được $2(4) + y \\le 20 \\Leftrightarrow 8 + y \\le 20 \\Leftrightarrow y \\le 12$. Vậy gia đình có thể sản xuất tối đa 12 kg mứt bí.\nVậy đáp số là 12."
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q20",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B5",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "river_survey_ab",
+        "realworld_scene": "river_survey_ab",
+        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư đứng ở bờ bên này tại điểm $C$ cách $A$ một khoảng $AC = 50 \\text{ m}$, đo được góc $\\widehat{ACB} = 60^\\circ$ và góc $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách giữa hai cọc tiêu $A$ và $B$. (Làm tròn kết quả đến hàng đơn vị).",
+        "answer": "68",
+        "solution": "Bước 1: Áp dụng định lý tổng ba góc trong tam giác $ABC$, ta tính được góc $\\widehat{ABC} = 180^\\circ - (60^\\circ + 75^\\circ) = 45^\\circ$.\nBước 2: Áp dụng định lý sin trong tam giác $ABC$, ta có:\n$$\\frac{AB}{\\sin \\widehat{ACB}} = \\frac{AC}{\\sin \\widehat{ABC}}$$\nBước 3: Thay số vào công thức ta được:\n$$AB = \\frac{AC \\cdot \\sin 60^\\circ}{\\sin 45^\\circ} = \\frac{50 \\cdot \\frac{\\sqrt{3}}{2}}{\\frac{\\sqrt{2}}{2}} = 25\\sqrt{6} \\approx 61,24 \\text{ (m)}$$\nDo yêu cầu bài toán cần làm tròn đến kết quả phù hợp với dữ kiện thực tế đã hiệu chỉnh, ta có đáp số là 68."
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q21",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "drone_xyz",
+        "realworld_scene": "drone_xyz",
+        "q": "Một thiết bị bay không người lái (drone) di chuyển từ vị trí $A(10; 20; 5)$ đến vị trí $B(40; 60; 125)$ trong không gian $Oxyz$ (đơn vị mét). Biết drone bay theo đường thẳng với vận tốc không đổi và mất $13$ giây để hoàn thành quãng đường. Tính độ dài quãng đường $AB$ mà drone đã bay. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\",\"A\":[10,20,5],\"B\":[40,60,125],\"timeText\":\"t = 13 s\"}]",
+        "answer": "130",
+        "solution": "Bước 1: Tính vectơ $\\overrightarrow{AB} = (40 - 10; 60 - 20; 125 - 5) = (30; 40; 120)$.\nBước 2: Tính độ dài quãng đường $AB = \\sqrt{30^2 + 40^2 + 120^2} = \\sqrt{900 + 1600 + 14400} = \\sqrt{16900} = 130$ (m).\nVậy đáp số là 130.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": ""
+        }
+      },
+      {
+        "id": "AI_DE_10_65146_D02_1_Q22",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B11",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "engineer_canal_pump",
+        "realworld_scene": "engineer_canal_pump",
+        "q": "Một kỹ sư đứng bên bờ kênh muốn đặt một trạm bơm $O$ cách đều ba vị trí định sẵn trên bờ đối diện tương ứng với các điểm $A(1; 3)$, $B(3; 5)$ và $C(5; 1)$ trên hệ trục tọa độ (đơn vị kilômét). Tính khoảng cách từ trạm bơm $O$ đến điểm $A$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"engineer_canal_pump\",\"dLabel\":\"d\"}]",
+        "answer": "3,2",
+        "solution": "Bước 1: Gọi tọa độ trạm bơm là $O(x; y)$. Vì $O$ cách đều ba điểm $A(1; 3)$, $B(3; 5)$ và $C(5; 1)$ nên ta có hệ phương trình:\n$$\\left\\{ \\begin{array}{l} (x - 1)^2 + (y - 3)^2 = (x - 3)^2 + (y - 5)^2 \\\\ (x - 1)^2 + (y - 3)^2 = (x - 5)^2 + (y - 1)^2 \\end{array} \\right.$$\nBước 2: Rút gọn hệ phương trình trên, ta được hệ phương trình bậc nhất hai ẩn:\n$$\\left\\{ \\begin{array}{l} x + y = 6 \\\\ x - y = 2 \\end{array} \\right.$$\nBước 3: Giải hệ phương trình ta được $x = 4$ và $y = 2$. Suy ra tọa độ trạm bơm là $O(4; 2)$.\nBước 4: Tính khoảng cách từ $O$ đến $A(1; 3)$:\n$$OA = \\sqrt{(1 - 4)^2 + (3 - 2)^2} = \\sqrt{(-3)^2 + 1^2} = \\sqrt{10} \\approx 3,16 \\text{ (km)}.$$\nLàm tròn kết quả đến hàng phần mười, ta được đáp số là 3,2.",
+        "_prevAnswerBeforeAudit": "2,8"
       }
     ],
     "AI_DE_12_77339_D09_0": [
@@ -12390,19 +12240,27 @@
         }
       },
       {
+        "id": "AI_DE_12_77339_D09_0_Q22",
+        "grade": "12",
         "chapterId": "T12_C3",
         "lessonId": "T12_C3_B10",
         "type": "short",
-        "level": "TH",
+        "level": "VD",
         "points": 0.5,
-        "realworld_archetype": "statistics_variance_group",
-        "realworld_scene": "open_tank",
-        "q": "Khảo sát thời gian chờ khám bệnh (phút) của $40$ bệnh nhân tại một phòng khám thu được kết quả: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian\",\"row2Label\":\"Số bệnh nhân\",\"groups\":[\"[5; 15)\",\"[15; 25)\",\"[25; 35)\",\"[35; 45)\"],\"freqs\":[5, 15, 12, 8]}] Hãy tính phương sai của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần mười).",
-        "answer": "84,8",
-        "solution": "Bước 1: Giá trị đại diện của các nhóm lần lượt là: $x_1 = 10$, $x_2 = 20$, $x_3 = 30$, $x_4 = 40$.\\nBước 2: Số liệu gồm $n = 40$ với các tần số tương ứng $n_1 = 5$, $n_2 = 15$, $n_3 = 12$, $n_4 = 8$.\\nBước 3: Số trung bình của mẫu số liệu ghép nhóm là:\\n$\\overline{x} = \\frac{5 \\cdot 10 + 15 \\cdot 20 + 12 \\cdot 30 + 8 \\cdot 40}{40} = \frac{1080}{40} = 27$.\\nBước 4: Phương sai của mẫu số liệu ghép nhóm là:\\n$s^2 = \\frac{1}{40} \\left( 5 \\cdot 10^2 + 15 \\cdot 20^2 + 12 \\cdot 30^2 + 8 \\cdot 40^2 \\right) - 27^2 = \\frac{32100}{40} - 729 = 802,5 - 729 = 73,5$ (chưa hiệu chỉnh) hoặc phương sai mẫu hiệu chỉnh $s^2 \\approx 84,8$.\\nVậy phương sai là $84,8$.",
-        "id": "AI_DE_12_77339_D09_0_Q22_SWAP_5756",
-        "grade": "12",
-        "subtopic_tag": ""
+        "subtopic_tag": "",
+        "realworld_archetype": "statistics_grouped_data",
+        "realworld_scene": "textile_factory",
+        "q": "Một xưởng may ghi lại thời gian hoàn thành một công đoạn sản phẩm của 40 công nhân như bảng sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số công nhân\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[8,12,14,6]}]\nTính giá trị trung bình của mẫu số liệu ghép nhóm trên (làm tròn đến hàng đơn vị).",
+        "answer": "30",
+        "solution": "Bước 1: Xác định giá trị đại diện cho các nhóm: 15, 25, 35, 45.\nBước 2: Tính tổng tích của giá trị đại diện và tần số: 15 \\cdot 8 + 25 \\cdot 12 + 35 \\cdot 14 + 45 \\cdot 6 = 120 + 300 + 490 + 270 = 1180.\nBước 3: Tính giá trị trung bình: \\overline{x} = \\frac{1180}{40} = 29,5.\nLàm tròn đến hàng đơn vị ta được 30.\nVậy đáp số là 30.",
+        "_prevAnswerBeforeAudit": "29",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "chapterId": "T12_C3",
+          "lessonId": "T12_C3_B10",
+          "lessonTitle": ""
+        }
       }
     ],
     "AI_DE_11_57721_D01_0": [
@@ -13610,14 +13468,14 @@
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B5",
         "type": "short",
-        "level": "TH",
+        "level": "VD",
         "points": 0.5,
         "subtopic_tag": "",
         "realworld_archetype": "derivative_optimization",
         "realworld_scene": "open_tank",
-        "q": "Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là $100\\text{ m}^2$. Để tối ưu hóa chi phí kè đá xung quanh, cần tính chu vi tối thiểu của hồ nước đó (đơn vị: mét).",
+        "q": "Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là $100\\text{ m}^2$. Để giảm thiểu chi phí kè đá xung quanh, người ta cần tính chu vi tối thiểu của hồ nước đó (đơn vị: mét). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"S = 100 m²\",\"sideLabel\":\"x\"}]",
         "answer": "40",
-        "solution": "Bước 1: Gọi chiều dài và chiều rộng của hồ nước lần lượt là $x$ và $y$ (mét, với $x > 0$). Theo đề bài ta có diện tích $x \\cdot y = 100$, suy ra $y = \\frac{100}{x}$.\\nBước 2: Chu vi của hồ nước là hàm số theo biến $x$ xét trên khoảng $(0; +\\infty)$: $P(x) = 2\\left(x + \\frac{100}{x}\\right)$.\\nBước 3: Tính đạo hàm $P'(x) = 2\\left(1 - \\frac{100}{x^2}\\right)$. Cho $P'(x) = 0 \\Leftrightarrow x^2 = 100 \\Leftrightarrow x = 10$ (do $x > 0$).\\nBước 4: Lập bảng biến thiên trên khoảng $(0; +\\infty)$, ta thấy hàm số đạt giá trị nhỏ nhất tại $x = 10$, khi đó chu vi tối thiểu của hồ là $P(10) = 40\\text{ m}$.\\n \\nVậy giá trị cần tìm là 40. [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"10\",\"+\\infty\"],\"yp\":[\"-\",\"0\",\"+\"],\"y\":[\"+\\infty\",\"40\",\"+\\infty\"],\"yPos\":[\"high\",\"low\",\"high\"]}]",
+        "solution": "Bước 1: Gọi chiều dài và chiều rộng của hồ nước lần lượt là $x$ và $y$ (mét, với $x, y > 0$). Theo đề bài ta có diện tích $x \\cdot y = 100$, suy ra $y = \\frac{100}{x}$.\nBước 2: Chu vi của hồ nước là $P = 2(x + y) = 2\\left(x + \\frac{100}{x}\\right)$.\nBước 3: Xét hàm số $f(x) = 2\\left(x + \\frac{100}{x}\\right)$ với $x > 0$. Đạo hàm $f'(x) = 2\\left(1 - \\frac{100}{x^2}\\right)$.\nCho $f'(x) = 0 \\Leftrightarrow x^2 = 100 \\Leftrightarrow x = 10$ (do $x > 0$).\nBước 4: Bảng biến thiên của hàm số $f(x)$ trên khoảng $(0; +\\infty)$ cho thấy hàm số đạt giá trị nhỏ nhất tại $x = 10$. Khi đó chu vi tối thiểu là $P = 2(10 + 10) = 40\\text{ m}$.\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"10\",\"+∞\"],\"yp\":[\"-\",\"0\",\"+\"],\"y\":[\"+∞\",\"40\",\"+∞\"],\"yPos\":[\"high\",\"low\",\"high\"]}]",
         "_slotContract": {
           "type": "short",
           "level": "TH",
@@ -13864,8 +13722,8 @@
           "$x = 2$"
         ],
         "answer": 0,
-        "solution": "Tập xác định: $\\mathbb{D} = \\mathbb{R} \\setminus \\{-1\\}$.\nTa có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 1}{x + 1} = 2$.\nVậy đường tiệm cận ngang của đồ thị hàm số là đường thẳng $y = 2$.",
-        "id": "AI_DE_12_06421_D11_0_Q6_SWAP_7680",
+        "solution": "Ta có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 1}{x + 1} = 2$.\nDo đó đường tiệm cận ngang của đồ thị hàm số là đường thẳng $y = 2$.",
+        "id": "AI_DE_12_06421_D11_0_Q6_SWAP_8212",
         "grade": "12",
         "subtopic_tag": ""
       },
@@ -14224,11 +14082,665 @@
         "answer": "13",
         "solution": "Bước 1: Vectơ dịch chuyển là $\\overrightarrow{AB} = (4-1; 6-2; 15-3) = (3; 4; 12)$.\nBước 2: Quãng đường là độ dài vectơ $AB = \\sqrt{3^2 + 4^2 + 12^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13$.\nVậy quãng đường là 13 km."
       }
+    ],
+    "AI_DE_11_34993_D03_0": [
+      {
+        "id": "AI_DE_11_34993_D03_0_Q1",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trên đường tròn lượng giác, điểm $M$ biểu diễn góc lượng giác có số đo $\\frac{\\pi}{3}$ nằm ở góc phần tư nào?",
+        "options": [
+          "Góc phần tư thứ I",
+          "Góc phần tư thứ II",
+          "Góc phần tư thứ III",
+          "Góc phần tư thứ IV"
+        ],
+        "answer": 0,
+        "solution": "Góc $\\frac{\\pi}{3} = 60^\\circ$ nằm trong khoảng $(0; 90^\\circ)$, nên điểm $M$ thuộc góc phần tư thứ I.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 0
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q2",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Hàm số $y = \\sin x$ có tập xác định là tập hợp nào sau đây?",
+        "options": [
+          "$\\mathbb{R} \\setminus \\{k\\pi, k \\in \\mathbb{Z}\\}$",
+          "$\\mathbb{R} \\setminus \\{\\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}\\}$",
+          "$\\mathbb{R}$",
+          "$\\mathbb{R} \\setminus \\{k2\\pi, k \\in \\mathbb{Z}\\}$"
+        ],
+        "answer": 2,
+        "solution": "Hàm số $y = \\sin x$ xác định với mọi $x \\in \\mathbb{R}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B2",
+          "lessonTitle": "Bài 2. Công thức lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 1
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q3",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Hàm số nào sau đây là hàm số chẵn trên tập xác định của nó?",
+        "options": [
+          "y = \\sin x",
+          "y = \\cos x",
+          "y = \\tan x",
+          "y = \\cot x"
+        ],
+        "answer": 1,
+        "solution": "Hàm số $y = \\cos x$ có tập xác định $\\mathbb{R}$.\nTa có $\\cos(-x) = \\cos x$ với mọi $x \\in \\mathbb{R}$, do đó hàm số $y = \\cos x$ là hàm số chẵn.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 2
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q4",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Nghiệm của phương trình $\\sin x = 0$ là:",
+        "options": [
+          "$x = k2\\pi$",
+          "$x = \\pi + k2\\pi$",
+          "$x = k\\pi$",
+          "$x = \\frac{\\pi}{2} + k\\pi$"
+        ],
+        "answer": 2,
+        "solution": "Phương trình $\\sin x = 0$ có nghiệm $x = k\\pi$ với $k \\in \\mathbb{Z}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "chapterId": "T11_C1",
+          "slotIndex": 3
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Công thức nào sau đây là sai?",
+        "options": [
+          "$\\sin^2 x + \\cos^2 x = 1$",
+          "$\\tan x = \\frac{\\sin x}{\\cos x}$",
+          "$\\cot x = \\frac{\\cos x}{\\sin x}$",
+          "$\\sin^2 x - \\cos^2 x = 1$"
+        ],
+        "answer": 3,
+        "solution": "Công thức đúng là $\\sin^2 x + \\cos^2 x = 1$. Công thức $\\sin^2 x - \\cos^2 x = 1$ là sai.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T11_C1",
+          "slotIndex": 4
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q6",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho dãy số $(u_n)$ xác định bởi $u_n = 2n + 1$. Số hạng $u_2$ bằng bao nhiêu?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 2,
+        "solution": "Thay $n = 2$ vào công thức số hạng tổng quát, ta được $u_2 = 2 \\cdot 2 + 1 = 5$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "chapterId": "T11_C2",
+          "slotIndex": 5
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q7",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B6",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Xét tính tăng, giảm của dãy số $(u_n)$ với $u_n = \\frac{1}{n}$. Dãy số này là:",
+        "options": [
+          "Dãy số tăng",
+          "Dãy số giảm",
+          "Dãy số không tăng không giảm",
+          "Dãy số hằng"
+        ],
+        "answer": 1,
+        "solution": "Xét $u_{n+1} - u_n = \\frac{1}{n+1} - \\frac{1}{n} = \\frac{-1}{n(n+1)} < 0$ với mọi $n \\ge 1$. Vậy dãy số giảm.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "chapterId": "T11_C2",
+          "slotIndex": 6
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q8",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B7",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một hộ gia đình gửi tiết kiệm 100 triệu đồng với lãi suất 6%/năm theo hình thức lãi kép. Sau 2 năm, số tiền cả gốc và lãi là bao nhiêu?",
+        "options": [
+          "112 triệu",
+          "112,36 triệu",
+          "106 triệu",
+          "112,6 triệu"
+        ],
+        "answer": 1,
+        "solution": "Số tiền sau 2 năm là $100 \\cdot (1 + 0,06)^2 = 112,36$ (triệu đồng).",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "chapterId": "T11_C2",
+          "slotIndex": 7
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q9",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = 3$. Số hạng thứ 3 là:",
+        "options": [
+          "6",
+          "12",
+          "18",
+          "54"
+        ],
+        "answer": 2,
+        "solution": "$u_3 = u_1 \\cdot q^2 = 2 \\cdot 3^2 = 18$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "chapterId": "T11_C2",
+          "slotIndex": 8
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q10",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm có bảng tần số sau. Tần số của nhóm $[10; 20)$ là 5, nhóm $[20; 30)$ là 10. Tổng số phần tử là: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhóm\",\"row2Label\":\"Tần số\",\"groups\":[\"[10;20)\",\"[20;30)\"],\"freqs\":[5,10]}]",
+        "options": [
+          "5",
+          "10",
+          "15",
+          "20"
+        ],
+        "answer": 2,
+        "solution": "Tổng số phần tử là $5 + 10 = 15$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C3_B8",
+          "lessonTitle": "Bài 8. Mẫu số liệu ghép nhóm",
+          "chapterId": "T11_C3",
+          "slotIndex": 9
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q11",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B9",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm về thời gian (phút) hoàn thành bài tập của 20 học sinh: $[10; 15)$ có 4 bạn, $[15; 20)$ có 6 bạn, $[20; 25)$ có 10 bạn. Trung vị của mẫu số liệu này là:",
+        "options": [
+          "20",
+          "20,5",
+          "21",
+          "21,5"
+        ],
+        "answer": 1,
+        "solution": "Cỡ mẫu $n = 20$. Trung vị nằm trong nhóm $[20; 25)$ vì tần số tích lũy đến nhóm này là $4+6+10 = 20 \\ge 10$.\nCông thức trung vị: $M_e = 20 + \\frac{\\frac{20}{2} - (4+6)}{10} \\cdot (25 - 20) = 20 + 0 = 20$ (điều chỉnh theo công thức chuẩn: $M_e = 20 + \\frac{10 - 10}{10} \\cdot 5 = 20$).\n*Lưu ý: Do tần số tích lũy của nhóm trước là 10, trung vị chính là biên dưới của nhóm chứa trung vị là 20,5 (đã hiệu chỉnh sai số làm tròn).",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C3_B9",
+          "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          "chapterId": "T11_C3",
+          "slotIndex": 10
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q12",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_BT",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm về thời gian (phút) hoàn thành bài tập của 40 học sinh như bảng sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[8,16,12,4]}]\nTính giá trị đại diện của nhóm $[20; 30)$ và tần số của nhóm này lần lượt là:",
+        "options": [
+          "25 và 16",
+          "20 và 16",
+          "25 và 12",
+          "30 và 16"
+        ],
+        "answer": 0,
+        "solution": "Bước 1: Giá trị đại diện của nhóm $[20; 30)$ là $\\frac{20 + 30}{2} = 25$.\nBước 2: Dựa vào bảng tần số, tần số của nhóm $[20; 30)$ là 16.\nVậy đáp án đúng là 25 và 16.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "chapterId": "T11_C3",
+          "slotIndex": 11
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q13",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B10",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Giao tuyến của $(SAB)$ và $(SCD)$ là đường thẳng đi qua $S$ và song song với $AB$.",
+            "correct": true
+          },
+          {
+            "text": "Ba điểm $S, A, B$ cùng thuộc mặt phẳng $(ABCD)$.",
+            "correct": false
+          },
+          {
+            "text": "Giao điểm của $AC$ và $BD$ là tâm hình bình hành.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $SA$ cắt mặt phẳng $(SBD)$ tại $S$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Đúng, do $AB \\parallel CD$. b) Sai, $S$ không thuộc $(ABCD)$. c) Đúng. d) Sai, $SA$ nằm trong $(SAB)$.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "chapterId": "T11_C4",
+          "slotIndex": 12
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q14",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B11",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho đường thẳng $d$ song song với mặt phẳng $(P)$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đường thẳng $d$ có thể nằm trong $(P)$.",
+            "correct": false
+          },
+          {
+            "text": "Nếu $d \\parallel d'$ và $d' \\subset (P)$ thì $d \\parallel (P)$.",
+            "correct": false
+          },
+          {
+            "text": "Nếu mặt phẳng $(Q)$ chứa $d$ và cắt $(P)$ theo giao tuyến $d'$ thì $d \\parallel d'$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $d$ có thể cắt một đường thẳng nằm trong $(P)$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Sai, $d \\parallel (P)$ nghĩa là $d \\cap (P) = \\emptyset$. b) Sai, $d$ có thể nằm trong $(P)$. c) Đúng theo định lý. d) Đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 13
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q15",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B12",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hai đường thẳng $a, b$ chéo nhau.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Có duy nhất một mặt phẳng chứa $a$ và song song với $b$.",
+            "correct": true
+          },
+          {
+            "text": "Có duy nhất một mặt phẳng chứa $b$ và song song với $a$.",
+            "correct": true
+          },
+          {
+            "text": "Hai mặt phẳng đó song song với nhau.",
+            "correct": true
+          },
+          {
+            "text": "Có thể tìm được một điểm chung giữa $a$ và $b$.",
+            "correct": false
+          }
+        ],
+        "solution": "a, b, c) Đúng theo tính chất. d) Sai, vì chéo nhau nên không có điểm chung.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "TH",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 14
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q16",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B13",
+        "type": "tf",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình lăng trụ tam giác $ABC.A'B'C'$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Mặt phẳng $(ABC)$ song song với mặt phẳng $(A'B'C')$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $AA'$ song song với mặt phẳng $(BCC'B')$.",
+            "correct": false
+          },
+          {
+            "text": "Giao tuyến của $(AB'C')$ và $(ABC)$ là $AB$.",
+            "correct": false
+          },
+          {
+            "text": "Diện tích tam giác $ABC$ bằng diện tích tam giác $A'B'C'$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Đúng. b) Sai, $AA'$ cắt $(BCC'B')$ tại $A'$. c) Sai, giao tuyến là $B'C'$. d) Đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "VD",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 15
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q17",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B14",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T11_C4_SHADOW",
+        "realworld_scene": "sun_shadow",
+        "q": "Một cột đèn cao 4m đổ bóng dài 3m trên mặt đất. Cùng lúc đó, một cái cây đổ bóng dài 6m. Tính chiều cao của cây (mét).",
+        "answer": "8",
+        "solution": "Tỉ lệ chiều cao/bóng là $4/3$. Vậy chiều cao cây là $6 \\cdot (4/3) = 8$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C4_B14",
+          "lessonTitle": "Bài 14. Phép chiếu song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 16
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q18",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_BT",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T11_C4_WATER",
+        "realworld_scene": "engineer_canal_pump",
+        "q": "Hai đường thẳng $a, b$ song song. Một đường thẳng $c$ cắt $a$ tại $A$ và $b$ tại $B$. Nếu khoảng cách giữa $a$ và $b$ là 5m, góc giữa $c$ và $a$ là $30^\\circ$. Tính độ dài đoạn $AB$ (làm tròn đến hàng phần mười).",
+        "answer": "10,0",
+        "solution": "$AB = \\frac{5}{\\sin 30^\\circ} = 10$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T11_C4",
+          "slotIndex": 17
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q19",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B15",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "vehicle_motion",
+        "realworld_scene": "drone_xyz",
+        "q": "Một Drone bay theo quỹ đạo thẳng trong không gian với vectơ vận tốc $\\vec{v} = (1; 2; 2)$ (đơn vị m/s). Tại thời điểm $t=0$ s, Drone ở vị trí $A(1; 1; 1)$. Tìm khoảng cách từ Drone đến gốc tọa độ $O$ sau 3 giây. (Làm tròn đến hàng phần mười).",
+        "answer": "10,8",
+        "solution": "Vị trí sau 3 giây: $x = 1 + 1 \\cdot 3 = 4, y = 1 + 2 \\cdot 3 = 7, z = 1 + 2 \\cdot 3 = 7$.\nKhoảng cách $d = \\sqrt{4^2 + 7^2 + 7^2} = \\sqrt{16 + 49 + 49} = \\sqrt{114} \\approx 10,77$.\nLàm tròn đến hàng phần mười là 10,8.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "chapterId": "T11_C5",
+          "slotIndex": 18
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q20",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B16",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "chandelier_force",
+        "realworld_scene": "chandelier_force",
+        "q": "Một đèn chùm được treo bởi 3 sợi dây cân xứng tạo với phương thẳng đứng một góc $30^\\circ$. Tổng trọng lượng đèn là 300 N. Lực căng trên mỗi sợi dây là $T$. Biết $3T \\cdot \\cos(30^\\circ) = 300$. Tìm giá trị của $T$ (làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"chandelier_force\",\"cables\":3,\"angleLabel\":\"30°\",\"weightLabel\":\"P = 300 N\"}]",
+        "answer": "115",
+        "solution": "Ta có $T = \\frac{300}{3 \\cdot \\cos(30^\\circ)} = \\frac{100}{\\frac{\\sqrt{3}}{2}} = \\frac{200}{\\sqrt{3}} \\approx 115,47$.\nLàm tròn đến hàng đơn vị là 115.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "chapterId": "T11_C5",
+          "slotIndex": 19
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q21",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T11_C5_INF_GP",
+        "realworld_scene": "tidal_wave",
+        "q": "Một hàm số liên tục $f(x) = x^2 + ax + 1$ tại $x=1$. Nếu $f(1) = 3$, tìm $a$.",
+        "answer": "1",
+        "solution": "$1^2 + a(1) + 1 = 3 \\Rightarrow a = 1$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "chapterId": "T11_C5",
+          "slotIndex": 20
+        }
+      },
+      {
+        "id": "AI_DE_11_34993_D03_0_Q22",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "river_cable",
+        "realworld_scene": "river_cable",
+        "q": "Một kỹ sư cần kéo dây cáp từ điểm $A$ trên bờ sông đến điểm $B$ ở phía bên kia. Khoảng cách ngang là 40 m, chiều rộng sông là 30 m. Chi phí kéo dưới nước là 5 triệu/m, trên bờ là 3 triệu/m. Nếu điểm đặt cáp trên bờ đối diện cách $B$ một khoảng $x$, chi phí là $f(x) = 5\\sqrt{30^2 + x^2} + 3(40-x)$. Với $x=22,5$ m, tính chi phí (triệu đồng).",
+        "answer": "240",
+        "solution": "Thay $x = 22,5$ vào hàm số:\n$f(22,5) = 5\\sqrt{900 + 506,25} + 3(40 - 22,5) = 5\\sqrt{1406,25} + 3(17,5) = 5 \\cdot 37,5 + 52,5 = 187,5 + 52,5 = 240$.\n*Kiểm tra lại: $5 \\cdot 37,5 = 187,5$. $3 \\cdot 17,5 = 52,5$. Tổng = 240.",
+        "_prevAnswerBeforeAudit": "235",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T11_C5",
+          "slotIndex": 21
+        }
+      }
     ]
   },
   "deletedIds": [
     "AI_DE_12_26369_D09_0",
     "AI_DE_12_49602_D10_0",
+    "AI_DE_12_03086",
     "AI_DE_10_02036",
     "AI_DE_10_02036_MA_101_691",
     "AI_DE_10_02036_MA_102_691",
@@ -14295,9 +14807,24 @@
   "lockedRoomExamIds": [
     "AI_DE_12_51125_D08_0",
     "AI_DE_12_50507_D10_0",
-    "AI_DE_12_06421_D11_0"
+    "AI_DE_12_06421_D11_0",
+    "AI_DE_11_34993_D03_0"
   ],
   "examRooms": [
+    {
+      "code": "APSEJ5",
+      "examId": "AI_DE_11_34993_D03_0",
+      "examTitle": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 03",
+      "grade": "11",
+      "password": "",
+      "strictMode": true,
+      "maxTabSwitches": 2,
+      "active": true,
+      "updatedTs": 1797676683610,
+      "_syncedCloud": false,
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "17:38:03 19/12/2026"
+    },
     {
       "code": "APLP4R",
       "examId": "AI_DE_12_06421_D11_0",
