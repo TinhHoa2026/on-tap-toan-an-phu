@@ -1599,8 +1599,12 @@ ${JSON.stringify(targetSpecs)}`;
           const oldQ=updated[sp.index];
           const norm=otapNormalizeAiRawQuestionForSlot(cand,{type:sp.type,level:sp.level,chapterId:sp.chapterId,lessonId:sp.lessonId,lessonTitle:sp.lessonTitle},aiObj,oldQ.id);
           norm._slotContract=oldQ._slotContract||{type:sp.type,level:sp.level,chapterId:sp.chapterId,lessonId:sp.lessonId,lessonTitle:sp.lessonTitle};
-          updated[sp.index]=norm;
-          totalRepaired++;
+          const oldErrCnt=(otapVerifyQuestionAnswerAlignment(oldQ).length+otapFindMathTypeDefectsInQuestion(oldQ).length);
+          const newErrCnt=(otapVerifyQuestionAnswerAlignment(norm).length+otapFindMathTypeDefectsInQuestion(norm).length);
+          if(newErrCnt<=oldErrCnt||oldErrCnt===0){
+            updated[sp.index]=norm;
+            totalRepaired++;
+          }
         });
       }
     }catch(_){}
@@ -1627,7 +1631,7 @@ function otapIsBatchItemZeroError(item){
 
 async function otapRunClosedLoopExamPipeline(baseAiObj,exIdx,examCount,dedupCfg,apiKey,options){
   const opts=options||{};
-  const maxCycles=Math.max(1,Math.min(3,Number(opts.maxCycles)||2));
+  const maxCycles=Math.max(1,Math.min(8,Number(opts.maxCycles)||6));
   const onProgress=typeof opts.onProgress==="function"?opts.onProgress:function(){};
   const priorBatch=Array.isArray(opts.priorBatch)?opts.priorBatch:[];
   const specTextExtra=String(opts.specTextExtra||"");
@@ -1803,7 +1807,7 @@ Bắt buộc sinh ĐỦ CHÍNH XÁC ${totalTarget} câu theo đúng 100% bảng 
     Object.keys(lastIntegrity.reasonsByIndex||{}).forEach(k=>{combinedReasons[Number(k)]=[...lastIntegrity.reasonsByIndex[k]];});
     lastAiRejectedCount=0;
 
-    const shouldRunAiAudits=Boolean(apiKey)&&curQuestions.length>0&&(lastIntegrity.rejectedIndices.length===0||cycle===1||cycle===maxCycles);
+    const shouldRunAiAudits=Boolean(apiKey)&&curQuestions.length>0&&cycle===1&&lastIntegrity.rejectedIndices.length===0;
     if(shouldRunAiAudits){
       onProgress(baseCyclePct+11,`🧠 [Chu kỳ ${cycle}/${maxCycles}] Nhóm 2 (5 CG) giải độc lập kiểm tra Đúng/Sai & Mức độ...`,`Đối chiếu độc lập từng câu hỏi, lời giải và đáp án.`);
       const g2=await runGroup2IndependentAiAudit(curQuestions,aiObj,lastIntegrity.tier1,apiKey);
@@ -1875,6 +1879,12 @@ Bắt buộc sinh ĐỦ CHÍNH XÁC ${totalTarget} câu theo đúng 100% bảng 
     let w={...q};
     if(typeof window.reconcileQuestionAnswerWithSolution==="function")window.reconcileQuestionAnswerWithSolution(w);
     w=otapAutoHealQuestionMathType(w);
+    const hardErrs=otapVerifyQuestionAnswerAlignment(w).length+otapFindMathTypeDefectsInQuestion(w).length;
+    if(hardErrs>0&&expectedSlots[idx]){
+      const sl=expectedSlots[idx];
+      const bk=buildKnttCompliantBackupQuestion(sl.type,aiObj.grade,sl.chapterId,sl.lessonId,idx+1,sl.level);
+      if(bk){bk._slotContract=sl;w=bk;totalRepaired++;}
+    }
     return{...otapEnsureDualModeSolutionVisual(otapStripMetaDebateFromQuestion(w)),id:`${aiObj.id}_Q${idx+1}`};
   });
   otapBalanceMcqAnswerDistribution(finalQuestions,false);
@@ -2360,7 +2370,7 @@ async function runAiGeneratedExamNow(runOptions){
       const spanPct=Math.max(8,Math.round(90/examCount));
       startAiProgressCreep(Math.min(95,startPct+Math.round(spanPct*0.6)),`👨‍🏫 Đang vận hành vòng lặp khép kín 0 lỗi cho Đề ${exIdx+1}/${examCount}...`);
       const item=await otapRunClosedLoopExamPipeline(baseAiObj,exIdx,examCount,dedupCfg,apiKey,{
-        maxCycles:5,
+        maxCycles:6,
         priorBatch:dedupCfg.enforceCrossExam?generatedBatch:[],
         specTextExtra:uploadedAiSpecText||"",
         useNanoBanana,
