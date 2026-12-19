@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T12:36:42.856Z",
+  "updatedAt": "2026-12-19T12:36:48.767Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswocon_3ov",
@@ -248,7 +248,7 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 91,
+      "count": 94,
       "updatedAt": "19/12/2026"
     },
     {
