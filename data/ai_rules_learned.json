@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T12:36:09.631Z",
+  "updatedAt": "2026-12-19T12:36:20.854Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswocon_3ov",
@@ -213,7 +213,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 40,
+      "count": 43,
       "updatedAt": "19/12/2026"
     },
     {
@@ -227,7 +227,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 332,
+      "count": 335,
       "updatedAt": "19/12/2026"
     },
     {
