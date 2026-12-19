@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-19T17:20:42.291Z",
+  "updatedAt": "2026-12-19T17:27:56.215Z",
   "acceptedRules": [
     {
       "id": "ACC_mxswocon_3ov",
@@ -208,6 +208,15 @@
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích m...\"",
       "createdAt": "19/12/2026"
+    },
+    {
+      "id": "ACC_mxuox8c2",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "trong không gian với hệ tọa độ oxyz một chiếc khinh khí cầu a đang ở vị trí a 1 2 3 và một trực thăng b đang ở",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Trong không gian với hệ tọa độ $Oxyz$, một chiếc khinh khí cầu $A$ đ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
