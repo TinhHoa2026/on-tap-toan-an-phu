@@ -1,16 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:12:57.290Z",
+  "updatedAt": "2026-12-20T03:13:02.877Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxumifbp",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích mặt nước là 100 text m ^2 để giảm thiểu chi",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một kỹ sư thiết kế một hồ nước nhân tạo hình chữ nhật có diện tích m...\"",
-      "createdAt": "19/12/2026"
-    },
     {
       "id": "ACC_mxuox8c2",
       "code": "ALL_OK",
@@ -315,6 +306,15 @@
       "qFp": "cho hàm số y = f x xác định và liên tục trên khoảng - infty ++ infty có bảng biến thiên như sau hàm số đã cho ",
       "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cho hàm số $y = f(x)$ xác định và liên tục trên khoảng $(-...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9tosz_2ds",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "số gần đúng của sqrt 2 với độ chính xác d = 0 005 là",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Số gần đúng của $\\sqrt{2}$ với độ chính xác $d = 0,005$ là...\"",
       "createdAt": "20/12/2026"
     }
   ],
