@@ -1,16 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:12:04.619Z",
+  "updatedAt": "2026-12-20T03:12:08.362Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxuaksmv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một người gửi tiết kiệm số tiền 50 triệu đồng với lãi suất kép là 6 % / năm lãi suất được nhập vào vốn hàng nă",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một người gửi tiết kiệm số tiền $50$ triệu đồng với lãi suất kép là ...\"",
-      "createdAt": "19/12/2026"
-    },
     {
       "id": "ACC_mxual5vh",
       "code": "ALL_OK",
@@ -316,6 +307,15 @@
       "reasonKey": "Vượt phạm vi ma trận (T10_C4 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C4 không nằm trong các chương): \"Cho góc $\\alpha$ thỏa mãn $90^\\circ < \\alpha < 180^\\circ$....\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9siqj_6nb",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "đồ thị của hàm số nào dưới đây có đường tiệm cận đứng là đường thẳng x = 1",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Đồ thị của hàm số nào dưới đây có đường tiệm cận đứng là đ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -351,7 +351,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 254,
+      "count": 258,
       "updatedAt": "20/12/2026"
     },
     {
