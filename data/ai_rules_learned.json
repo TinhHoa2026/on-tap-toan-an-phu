@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-20T15:11:04.119Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-20T15:14:14.266Z",
   "acceptedRules": [
     {
       "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
@@ -453,6 +453,73 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "20/12/2026"
+    }
+  ],
+  "learnedPatterns": [
+    {
+      "id": "PAT_mxvyw0hw",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "levelTier": "chuan",
+      "subtopic_tag": "UNG_DUNG_DAO_HAM_TIM_MIN_MAX_THUC_TE",
+      "title": "Bài toán tối ưu hóa thực tế dùng đạo hàm",
+      "methodSummary": "1. Chọn ẩn $x$ và xác định miền giá trị.\n2. Lập hàm số biểu diễn đại lượng cần tối ưu theo $x$.\n3. Tính đạo hàm, tìm nghiệm và lập bảng biến thiên để kết luận giá trị lớn nhất hoặc nhỏ nhất.",
+      "sampleStemLatex": "Co hai cay cot, mot cay cao $12~\\text{m}$ va mot cay cao $28~\\text{m}$ dung cach nhau $30~\\text{m}$. Chung duoc giu bang hai soi day, gan vao mot coc duy nhat noi tu mat dat den dinh moi cot. Goi $x$ la khoang cach tu cot cao $12~\\text{m}$ den coc. Tim $x$ de tong do dai hai soi day la ngan nhat.",
+      "commonTraps": "Xác định sai điều kiện của biến $x$ hoặc lập hàm số sai về khoảng cách hình học.",
+      "sceneKey": "cot_dien_va_day_cap",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "PAT_mxvyycbt",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "levelTier": "chuan",
+      "subtopic_tag": "UNG_DUNG_DAO_HAM_KHAO_SAT_HAM_SO_THUC_TE",
+      "title": "Ứng dụng đạo hàm khảo sát hàm số vào bài toán thực tế khinh khí cầu",
+      "methodSummary": "1. Xác định hàm số $f(x) = \\frac{ax^2+bx+c}{x+d}$ dựa vào các điều kiện đi qua gốc tọa độ, điểm giao trục hoành và điểm cực đại.\n2. Giải hệ phương trình tìm các hệ số $a, b, c, d$.\n3. Sử dụng điều kiện tung độ bằng $2.5$ (tương ứng $2500$ mét) để tìm hoành độ tương ứng trong quá trình hạ cánh.",
+      "sampleStemLatex": "Cho hàm số $f(x) = \\frac{ax^2+bx+c}{x+d}$ có đồ thị đi qua gốc tọa độ $O(0;0)$, điểm thứ hai cắt trục hoành là $(8;0)$ và đạt cực đại tại $(6;4)$. Tính khoảng cách từ hình chiếu của khinh khí cầu xuống trục hoành khi độ cao là $2.5$ km.",
+      "commonTraps": "Nhầm lẫn giữa đơn vị mét và kilômét, hoặc lấy nhầm nhánh đi lên thay vì nhánh hạ cánh.",
+      "sceneKey": "khinh_khi_cau_do_thi_phuong_trinh_bac_hai",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "PAT_mxvzc0e1",
+      "grade": "12",
+      "chapterId": "T12_C4",
+      "levelTier": "chuan",
+      "subtopic_tag": "TINH_THE_TICH_VAT_THE_TRON_XOAY_THIET_DIEN",
+      "title": "Tính thể tích vật thể bằng tích phân thiết diện",
+      "methodSummary": "1. Chọn hệ trục tọa độ sao cho mặt đáy nằm trên mặt phẳng Oxy. 2. Xác định hàm số của đường cong biên theo biến x. 3. Tính diện tích thiết diện S(x) vuông góc với trục Ox. 4. Tính thể tích V = tích phân từ a đến b của S(x)dx.",
+      "sampleStemLatex": "Cho vật thể có đáy là hình thang vuông tại A và C với AC=20, AF=10, CD=5. Thiết diện vuông góc với AC là một hình phẳng giới hạn bởi parabol có đỉnh S, SH=2EH. Tính thể tích vật thể.",
+      "commonTraps": "Xác định sai hàm số parabol do chọn hệ trục không phù hợp; nhầm lẫn giữa chiều cao vật thể và chiều cao parabol; sai sót trong việc thiết lập cận tích phân.",
+      "sceneKey": "tunnel_cross_section",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "PAT_mxvzfttn",
+      "grade": "12",
+      "chapterId": "T12_C4",
+      "levelTier": "chuan",
+      "subtopic_tag": "UNG_DUNG_TICH_PHAN_TINH_THE_TICH_VAT_THE",
+      "title": "Tính thể tích vật thể bằng tích phân",
+      "methodSummary": "1. Chọn hệ trục tọa độ phù hợp để viết phương trình các đường biên của mặt cắt.\n2. Tính diện tích thiết diện $S(x)$ khi cắt vật thể bởi mặt phẳng vuông góc với trục tọa độ.\n3. Tính thể tích theo công thức $V = \\int_{a}^{b} S(x) \\mathrm{d}x$.",
+      "sampleStemLatex": "Tính thể tích vòm của hầm chui được đổ bê tông với các kích thước $BC = 8\\text{ m}$, $IH = 5\\text{ m}$, $IK = 0,6\\text{ m}$, $AB = CD = 0,5\\text{ m}$, $HT = 10\\text{ m}$.",
+      "commonTraps": "Nhầm lẫn giữa diện tích mặt cắt ngoài và mặt cắt trong, hoặc xác định sai hàm số mô tả parabol.",
+      "sceneKey": "the_tich_vom_ham_chui",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "PAT_mxvzhl4g",
+      "grade": "12",
+      "chapterId": "T12_C4",
+      "levelTier": "chuan",
+      "subtopic_tag": "UNG_DUNG_TICH_PHAN_TINH_DIEN_TICH_HINH_HINH_HOC",
+      "title": "Ứng dụng tích phân tính diện tích hình phẳng logo hình vuông",
+      "methodSummary": "1. Thiết lập hệ trục tọa độ phù hợp gắn với hình vuông và đường chéo.\n2. Xác định phương trình đường cong bậc ba dựa vào giả thiết đi qua các điểm đặc biệt.\n3. Sử dụng công thức tích phân xác định diện tích hình phẳng để tính diện tích phần tô màu và phần không tô màu.",
+      "sampleStemLatex": "Một công ty có ý định thiết kế một logo hình vuông có độ dài nửa đường chéo bằng $4$. Biểu tượng $4$ chiếc lá được tạo thành bởi các đường cong đối xứng nhau qua tâm hình vuông. Một trong số các đường cong ở nửa bên phải là một phần của đồ thị hàm số $y = ax^3 + bx^2 - x$ với $a < 0$. Biết tỉ số diện tích được tô màu so với phần không được tô màu bằng $\\frac{2}{3}$. Tính $2a + 2b$.",
+      "commonTraps": "Nhầm lẫn cận tích phân hoặc thiết lập sai tỉ số diện tích giữa phần tô màu và phần không tô màu.",
+      "sceneKey": "logo_hinh_vuong_tich_phan",
+      "createdAt": "20/12/2026"
     }
   ]
 }
