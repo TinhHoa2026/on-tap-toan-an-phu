@@ -32,3 +32,18 @@
 .exam-staff-strip button.del-btn{color:#dc2626}
 .exam-staff-strip button.del-btn:hover{background:#fee2e2;color:#b91c1c}
 .folder-card.folder-locked:hover{transform:none!important;box-shadow:none!important;border-color:var(--border)!important}
+/* === V7 LEVEL 1-2-3 EXAM FOLDERS & 1-CLICK AI SELF-HEAL DRAWER === */
+.exam-lv-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 10px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0}
+.exam-lv-pill{padding:5px 11px;border-radius:18px;border:1.4px solid #cbd5e1;background:#fff;color:#334155;font-size:0.8rem;font-weight:700;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:5px}
+.exam-lv-pill:hover{border-color:#2563eb;background:#eff6ff}
+.exam-lv-pill.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.exam-lv-pill.active .exam-cat-count{background:rgba(255,255,255,0.22);color:#fff}
+.exam-level-folder{border:1.4px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#fff}
+.exam-level-folder-head{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.87rem}
+.exam-lv-body{padding:6px 8px 8px;background:#fff;border-top:1px solid #e2e8f0}
+.otap-heal-drawer{position:fixed;right:16px;bottom:16px;z-index:1450;width:min(430px,calc(100vw - 24px));background:#fff;border:2px solid #7c3aed;border-radius:13px;box-shadow:0 12px 32px rgba(91,33,182,0.24);overflow:hidden;animation:otapFadeUp .2s ease}
+@keyframes otapFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.otap-heal-head{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:linear-gradient(135deg,#5b21b6,#1d4ed8);color:#fff;font-size:0.84rem}
+.otap-heal-close{border:none;background:rgba(255,255,255,0.18);color:#fff;border-radius:6px;padding:2px 7px;cursor:pointer;font-weight:700}
+.otap-heal-body{padding:10px 13px;font-size:0.82rem;line-height:1.48;color:#1e293b}
+.otap-heal-actions{display:flex;justify-content:flex-end;gap:7px;padding:8px 13px 11px;background:#f8fafc;border-top:1px solid #e2e8f0}
