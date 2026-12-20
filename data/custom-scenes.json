@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:14:16.245Z",
+  "updatedAt": "2026-12-20T15:18:00.337Z",
   "scenes": {
     "mai_vom_bao_tang_giao_hai_tru": {
       "sceneKey": "mai_vom_bao_tang_giao_hai_tru",
@@ -939,6 +939,139 @@
           "italic": true,
           "bold": true,
           "anchor": "start"
+        }
+      ]
+    },
+    "parabol_nem_bong_oxyz": {
+      "sceneKey": "parabol_nem_bong_oxyz",
+      "title": "Mo hinh nem bong oxyz",
+      "width": 420,
+      "height": 230,
+      "defaults": {
+        "lbl1": "O",
+        "lbl2": "A"
+      },
+      "elements": [
+        {
+          "type": "arrow",
+          "x1": 180,
+          "y1": 180,
+          "x2": 80,
+          "y2": 210,
+          "stroke": "#0f172a",
+          "sw": 2
+        },
+        {
+          "type": "arrow",
+          "x1": 180,
+          "y1": 180,
+          "x2": 340,
+          "y2": 160,
+          "stroke": "#0f172a",
+          "sw": 2
+        },
+        {
+          "type": "arrow",
+          "x1": 180,
+          "y1": 180,
+          "x2": 180,
+          "y2": 50,
+          "stroke": "#0f172a",
+          "sw": 2
+        },
+        {
+          "type": "text",
+          "x1": 165,
+          "y1": 190,
+          "text": "O",
+          "size": 12,
+          "fill": "#0f172a",
+          "italic": true,
+          "bold": false,
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x1": 75,
+          "y1": 215,
+          "text": "x",
+          "size": 12,
+          "fill": "#0f172a",
+          "italic": true,
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x1": 345,
+          "y1": 155,
+          "text": "y",
+          "size": 12,
+          "fill": "#0f172a",
+          "italic": true,
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x1": 190,
+          "y1": 45,
+          "text": "z",
+          "size": 12,
+          "fill": "#0f172a",
+          "italic": true,
+          "anchor": "middle"
+        },
+        {
+          "type": "path",
+          "d": "M 180 130 Q 230 70 280 170",
+          "fill": "none",
+          "stroke": "#2563eb",
+          "sw": 2
+        },
+        {
+          "type": "dot",
+          "x1": 180,
+          "y1": 130,
+          "fill": "#dc2626",
+          "r": 3
+        },
+        {
+          "type": "dot",
+          "x1": 280,
+          "y1": 170,
+          "fill": "#dc2626",
+          "r": 3
+        },
+        {
+          "type": "text",
+          "x1": 290,
+          "y1": 175,
+          "text": "A",
+          "size": 12,
+          "fill": "#0f172a",
+          "italic": true,
+          "anchor": "start"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "line",
+          "x1": 280,
+          "y1": 170,
+          "x2": 260,
+          "y2": 120,
+          "stroke": "#dc2626",
+          "sw": 1.5,
+          "dash": "4,4"
+        },
+        {
+          "type": "line",
+          "x1": 180,
+          "y1": 130,
+          "x2": 230,
+          "y2": 95,
+          "stroke": "#16a34a",
+          "sw": 1.5,
+          "dash": "4,4"
         }
       ]
     }
