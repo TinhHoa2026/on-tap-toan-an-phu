@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T06:35:25.180Z",
+  "updatedAt": "2026-12-20T06:37:55.604Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -125,6 +125,15 @@
       "qFp": "từ đỉnh k của một ngọn hải đăng cao 60 m chân h nằm trên mực nước biển kh vuông góc với mặt biển người ta quan",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Từ đỉnh $K$ của một ngọn hải đăng cao $60$ m (chân $H$ nằm trên mực ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvh55xq",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "hai lực vec f _1 và vec f _2 cùng tác dụng vào một chất điểm tại vị trí o biết hai lực này có phương vuông góc",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Hai lực $\\vec{F}_1$ và $\\vec{F}_2$ cùng tác dụng vào một chất điểm t...\"",
       "createdAt": "20/12/2026"
     }
   ],
