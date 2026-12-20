@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T20:01:39.853Z",
+  "updatedAt": "2026-12-20T20:01:44.621Z",
   "acceptedRules": [
     {
       "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
@@ -387,7 +387,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 7563,
+      "count": 7564,
       "updatedAt": "21/12/2026"
     },
     {
