@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T13:07:13.094Z",
+  "updatedAt": "2026-12-20T13:08:01.682Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -267,6 +267,15 @@
       "qFp": "một vận động viên tham gia tập luyện môn đua xe đạp trong 12 ngày biết rằng quãng đường vận động viên đi được ",
       "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
       "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một vận động viên tham gia tập luyện môn đua xe đạp trong ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvv2u6h_1ay",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một vận động viên tham gia cuộc thi chạy bền đã lên kế hoạch tập luyện trong 10 ngày ngày đầu tiên ngày 1 vận ",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một vận động viên tham gia cuộc thi chạy bền đã lên kế hoạ...\"",
       "createdAt": "20/12/2026"
     }
   ],
