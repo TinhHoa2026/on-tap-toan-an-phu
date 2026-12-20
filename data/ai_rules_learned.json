@@ -1,11 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T14:28:15.150Z",
+  "updatedAt": "2026-12-20T14:28:23.525Z",
   "acceptedRules": [
-    {
-      "id": "ACC_DRAFT_TWO_TIER",
-      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
-    },
     {
       "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
       "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
@@ -331,6 +327,15 @@
       "reasonKey": "Sai mức độ tại Câu 22: ma trận yêu cầu [TH] nhưng câu mang mức [trống]",
       "label": "GV đã duyệt mức độ [ĐS] cho dạng câu: \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai của các khẳ...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvxy5rf_3vq",
+      "code": "LEVEL_OK",
+      "generalize": false,
+      "qFp": "cho mẫu số liệu ghép nhóm về thời gian hoàn thành bài tập phút như bảng sau xét tính đúng sai",
+      "reasonKey": "Sai mức độ tại Câu 28: ma trận yêu cầu [VD] nhưng câu mang mức [trống]",
+      "label": "GV đã duyệt mức độ [ĐS] cho dạng câu: \"Cho mẫu số liệu ghép nhóm về thời gian hoàn thành bài tập (phút) như...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -387,7 +392,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1134,
+      "count": 1140,
       "updatedAt": "20/12/2026"
     },
     {
@@ -415,7 +420,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6315,
+      "count": 6327,
       "updatedAt": "20/12/2026"
     },
     {
