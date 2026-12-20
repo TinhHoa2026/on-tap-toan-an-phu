@@ -1,25 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:12:36.384Z",
+  "updatedAt": "2026-12-20T03:12:41.025Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxue0sa6",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r có đạo hàm f' x khi hàm số đạt cực trị tại điểm x_0 phát",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$, có đạo...\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxue0x5d",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong không gian với hệ tọa độ oxyz cho hai vectơ vec a = 1 2 -1 và b = 2 -1 3 tích vô hướng vec a cdot vec b ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{a} = (1; ...\"",
-      "createdAt": "19/12/2026"
-    },
     {
       "id": "ACC_mxue0x5e",
       "code": "ALL_OK",
@@ -315,6 +297,24 @@
       "qFp": "trong tam giác abc bất kỳ với bc = a ac = b ab = c và r là bán kính đường tròn ngoại tiếp tam giác hệ thức nào",
       "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Trong tam giác $ABC$ bất kỳ với $BC = a, AC = b, AB = c$ v...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9t6p8_ca0",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x có bảng biến thiên như sau khẳng định nào sau đây đúng về chiều biến thiên của hàm số",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C4 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C4 không nằm trong các chương): \"Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Khẳng đị...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9t7y4_zh6",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "trong các đại lượng sau đại lượng nào là vectơ",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Trong các đại lượng sau, đại lượng nào là vectơ?...\"",
       "createdAt": "20/12/2026"
     }
   ],
