@@ -1,71 +1,195 @@
 {
-  "version": "12.0",
-  "updatedAt": "2026-12-20T15:15:00.000Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-20T08:34:04.935Z",
   "acceptedRules": [
     {
-      "id": "ACC_DRAFT_TWO_TIER",
-      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
+      "id": "ACC_mxvjsr2s",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m một đường thẳng song song với cạnh 3m cắt hai cạn",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m. Một đư...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
-      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
+      "id": "ACC_mxvjsr2t",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 6 và công sai d = 4 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 6$ và công sai $d = 4$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
-      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
+      "id": "ACC_mxvjsr2u",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 2 và công sai d = 5 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 5$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
-      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
+      "id": "ACC_mxvjsvct",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "công thức nhân đôi nào sau đây đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Công thức nhân đôi nào sau đây đúng?...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
-      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
+      "id": "ACC_mxvjsvcu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số nhân u_n có u_1 = 2 và công bội q = -3 giá trị của u_4 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = -3$. Giá trị c...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_LEVEL_TIER_FOLDERS_123",
-      "directive": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level."
+      "id": "ACC_mxvjsvcv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "thời gian tự học mỗi ngày của 20 học sinh được ghi lại nhóm [0 1 có 4 em [1 2 có 12 em [2 3 có 4 em tứ phân vị",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Thời gian tự học mỗi ngày của 20 học sinh được ghi lại: nhóm $[0; 1)...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
-      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
+      "id": "ACC_mxvjsvcw",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s abcd có đáy là hình thang abcd ab parallel cd gọi i j lần lượt là trung điểm của ad và bc",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ có đáy là hình thang $ABCD$ ($AB \\parallel CD...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
-      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
+      "id": "ACC_mxvjsvcx",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 3 và công sai d = 5 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 5$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
-      "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán."
+      "id": "ACC_mxvjsvcy",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một trạm phát sóng đặt tại đỉnh ngọn hải đăng cao h = 60 m so với mặt nước biển tín hiệu truyền theo đường thẳ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một trạm phát sóng đặt tại đỉnh ngọn hải đăng cao $h = 60$ m so với ...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
-      "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
+      "id": "ACC_mxvjsvcz",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 3 và công sai d = 2 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 2$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_MT_INLINE_SVG_SEPARATION_AND_RIVER_ABC_V12",
-      "directive": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định)."
+      "id": "ACC_mxvjsx3l",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "hàm số nào sau đây là hàm số chẵn",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Hàm số nào sau đây là hàm số chẵn?...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_REPAIR_AND_SWAP_CONVERGENCE_V13",
-      "directive": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'."
+      "id": "ACC_mxvjsx3m",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho dãy số u_n xác định bởi u_n = 2n + 1 số hạng u_1 bằng bao nhiêu",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho dãy số $(u_n)$ xác định bởi $u_n = 2n + 1$. Số hạng $u_1$ bằng b...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_GRADE11_SPATIAL_DUAL_MODE_V14",
-      "directive": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian."
+      "id": "ACC_mxvjsx3n",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số nhân u_n có u_1 = 3 và công bội q = 2 số hạng u_3 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = 2$. Số hạng $u...\"",
+      "createdAt": "20/12/2026"
     },
     {
-      "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
-      "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ."
+      "id": "ACC_mxvjsx3o",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "tổng của 10 số hạng đầu tiên của cấp số cộng có u_1 = 1 và d = 2 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Tổng của 10 số hạng đầu tiên của cấp số cộng có $u_1 = 1$ và $d = 2$...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3p",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một xưởng sản xuất ghi lại năng suất sản phẩm/giờ của 20 công nhân nhóm [10 20 có 4 người [20 30 có 10 người [",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất ghi lại năng suất (sản phẩm/giờ) của 20 công nhân...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3q",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s abcd với đáy abcd là hình thang ab parallel cd",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ với đáy $ABCD$ là hình thang ($AB \\parallel C...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3r",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một bể nước có mặt nước là hình chữ nhật abcd với ab=3 m bc=4 m một đường thẳng d song song với cạnh ab cắt ha",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một bể nước có mặt nước là hình chữ nhật $ABCD$ với $AB=3$ m, $BC=4$...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3s",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình lăng trụ tam giác có các cạnh bên song song một mặt phẳng cắt các cạnh bên tại a' b' c' nếu a'b' = 5 ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác có các cạnh bên song song. Một mặt phẳng ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjvcrs_gvm",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "đổi số đo của góc alpha = 120^ circ sang đơn vị rađian ta được kết quả là",
+      "reasonKey": "Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng giác)",
+      "label": "GV chấp nhận câu (Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng g): \"Đổi số đo của góc $\\alpha = 120^\\circ$ sang đơn vị rađian ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjvcrs_gvt",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "đổi số đo của góc alpha = 120^ circ sang đơn vị rađian ta được kết quả là",
+      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Đổi số đo của góc $\\alpha = 120^\\circ$ sang đơn vị rađian ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
     {
       "id": "ERR_MATRIX_LOCK",
       "code": "ERR_MATRIX_LOCK",
-      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Khối (10/11/12), Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
-      "count": 3,
-      "updatedAt": "20/12/2026"
+      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
+      "count": 1,
+      "updatedAt": "19/12/2026"
     },
     {
       "id": "ERR_GRADE_FIREWALL",
@@ -108,7 +232,77 @@
       "directive": "Toán 10 tuyệt đối CẤM dùng không gian Oxyz, tọa độ 3D (x; y; z) và các mô hình drone_xyz / two_objects_xyz / drone_sphere (thuộc Toán 12).",
       "count": 1,
       "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_INTRA_DUP",
+      "code": "ERR_INTRA_DUP",
+      "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
+      "count": 376,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_VISUAL_MISMATCH",
+      "code": "ERR_VISUAL_MISMATCH",
+      "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
+      "count": 294,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_OUT_OF_SCOPE",
+      "code": "ERR_OUT_OF_SCOPE",
+      "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
+      "count": 3149,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_LEVEL_DRIFT",
+      "code": "ERR_LEVEL_DRIFT",
+      "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
+      "count": 281,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_SHORT_LEN",
+      "code": "ERR_SHORT_LEN",
+      "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
+      "count": 2453,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_ANSWER_MISMATCH",
+      "code": "ERR_ANSWER_MISMATCH",
+      "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
+      "count": 374,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_MATHTYPE",
+      "code": "ERR_MATHTYPE",
+      "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
+      "count": 225,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "PIPE_mxvi43u7",
+      "code": "PIPE_HEAL",
+      "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
+      "count": 1,
+      "updatedAt": "20/12/2026"
     }
   ],
-  "learnedPatterns": []
+  "learnedPatterns": [
+    {
+      "id": "PAT_mxvkupi3",
+      "grade": "12",
+      "chapterId": "T12_C4",
+      "levelTier": "chuan",
+      "subtopic_tag": "UNG_DUNG_TICH_PHAN_THE_TICH_THIET_DIEN",
+      "title": "Ứng dụng tích phân tính thể tích vật thể bằng thiết diện",
+      "methodSummary": "1. Xác định mặt cắt vuông góc trục $Oz$ tại độ cao $z$: thiết diện là hình vuông cạnh $2\\sqrt{R^2 - z^2} \\Rightarrow S(z) = 4(R^2 - z^2)$.\\n2. Tính thể tích phần vòm dưới: $V_1 = \\int_{0}^{z_0} S(z)\\,\\mathrm{d}z$.\\n3. Tính thể tích khối chóp trên: $V_2 = \\frac{1}{3} S(z_0) \\cdot h_{chóp}$ rồi cộng tổng $V = V_1 + V_2$.",
+      "sampleStemLatex": "Một mái vòm sảnh bảo tàng trong không gian $Oxyz$ gồm hai phần ghép khít: phần dưới ($0 \\le z \\le 2$) là giao của hai khối trụ $x^2 + z^2 \\le 9$ và $y^2 + z^2 \\le 9$; phần trên là chóp tứ giác đều có đáy là thiết diện tại $z = 2$, đỉnh $S(0; 0; 3{,}5)$. Tính tổng thể tích không gian bên trong mái vòm (làm tròn đến hàng phần mười).",
+      "commonTraps": "Xác định nhầm cạnh thiết diện là $\\sqrt{9 - z^2}$ thay vì $2\\sqrt{9 - z^2}$, dẫn đến diện tích thiết diện bị giảm 4 lần; hoặc lấy sai chiều cao chóp là $3{,}5$ thay vì $3{,}5 - 2 = 1{,}5$.",
+      "sceneKey": "mai_vom_bao_tang_giao_hai_tru",
+      "createdAt": "20/12/2026"
+    }
+  ]
 }
