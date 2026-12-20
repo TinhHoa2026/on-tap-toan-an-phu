@@ -1,16 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:12:08.362Z",
+  "updatedAt": "2026-12-20T03:12:14.022Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxual5vh",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho góc lượng giác alpha thỏa mãn cos alpha = - frac 3 5 và pi < alpha < frac 3 pi 2 giá trị của sin alpha là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho góc lượng giác $\\alpha$ thỏa mãn $\\cos \\alpha = -\\frac{3}{5}$ và...\"",
-      "createdAt": "19/12/2026"
-    },
     {
       "id": "ACC_mxue05sd",
       "code": "ALL_OK",
@@ -316,6 +307,15 @@
       "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Đồ thị của hàm số nào dưới đây có đường tiệm cận đứng là đ...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9sn3p_q30",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = x^3 - 3x^2 + 2 xét tính đúng sai của các khẳng định sau",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -351,7 +351,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 258,
+      "count": 262,
       "updatedAt": "20/12/2026"
     },
     {
