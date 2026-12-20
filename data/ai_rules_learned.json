@@ -1,378 +1,50 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-20T03:13:12.602Z",
+  "version": "4.0",
+  "updatedAt": "2026-12-20T09:55:00.000Z",
   "acceptedRules": [
     {
-      "id": "ACC_mxupdehs",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho ba điểm phân biệt m n p tổng của hai vectơ overrightarrow mn + overrightarrow np bằng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho ba điểm phân biệt $M, N, P$. Tổng của hai vectơ $\\overrightarrow...\"",
-      "createdAt": "20/12/2026"
+      "id": "ACC_DRAFT_TWO_TIER",
+      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
     },
     {
-      "id": "ACC_mxupdeht",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình chữ nhật abcd có tâm o và có độ dài các cạnh ab = 3a ad = 4a xét tính đúng sai của các mệnh đề sau",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình chữ nhật $ABCD$ có tâm $O$ và có độ dài các cạnh $AB = 3a$,...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehu",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "điểm kiểm tra môn toán của 5 học sinh lần lượt là 5 7 8 6 9 số trung vị của mẫu số liệu trên bằng bao nhiêu",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Điểm kiểm tra môn Toán của 5 học sinh lần lượt là $5, 7, 8, 6, 9$. S...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một xưởng sản xuất bàn và ghế mỗi chiếc bàn cần 2 giờ làm việc và mỗi chiếc ghế cần 1 giờ làm việc xưởng có tố",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất bàn và ghế. Mỗi chiếc bàn cần $2$ giờ làm việc và...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv27wdl",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong các câu sau câu nào là mệnh đề toán học",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong các câu sau, câu nào là mệnh đề toán học?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv696td",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một ngọn hải đăng có chiều cao mh = 30 m với h là hình chiếu vuông góc của m trên mặt nước từ vị trí hai con t",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một ngọn hải đăng có chiều cao $MH = 30$ m (với $H$ là hình chiếu vu...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv6dt0q",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của parabol là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của parabol là [D...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv6ikxr",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của đồ thị hàm số đã cho là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của đồ thị hàm số...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9r0y7_k2l",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "một trạm hải đăng đặt tại vị trí o quan sát hai con tàu a và b trên biển theo hai hướng vuông góc với nhau kho",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Một trạm hải đăng đặt tại vị trí $O$, quan sát hai con tàu...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9r6h7_ylr",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = frac x + 2 x - 1 xét tính đúng hoặc sai của các khẳng định sau",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho hàm số $y = \\frac{x + 2}{x - 1}$. Xét tính đúng hoặc s...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9r8ul_fqx",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho mệnh đề p \"mọi số nguyên tố đều là số lẻ\" mệnh đề phủ định của p là",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Cho mệnh đề $P$: \"Mọi số nguyên tố đều là số lẻ\". Mệnh đề ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9rd4u_vac",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho góc alpha tù khẳng định nào sau đây đúng",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C4 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C4 không nằm trong các chương): \"Cho góc $\\alpha$ tù. Khẳng định nào sau đây đúng?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9re6m_txm",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "số gần đúng của sqrt 3 với độ chính xác d = 0 005 là",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Số gần đúng của $\\sqrt{3}$ với độ chính xác $d = 0,005$ là...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9rgxw_k8n",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có đạo hàm f' x = x^2 - 3x + 2 điểm cực đại của hàm số đã cho là",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 3x + 2$. Đ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9rvf4_5m2",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9rxpw_bnw",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho tam giác abc có độ dài các cạnh là ab = 5 ac = 8 và góc widehat bac = 60^ circ tính độ dài cạnh bc",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho tam giác $ABC$ có độ dài các cạnh là $AB = 5$, $AC = 8...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9rysh_f0s",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho tam giác abc có độ dài các cạnh ab = 5 ac = 8 và góc widehat bac = 60^ circ giá trị của tích vô hướng over",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C4 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C4 không nằm trong các chương): \"Cho tam giác $ABC$ có độ dài các cạnh $AB = 5$, $AC = 8$ v...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9sbvj_abn",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "điểm nào sau đây thuộc miền nghiệm của bất phương trình x + y - 2 > 0",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Điểm nào sau đây thuộc miền nghiệm của bất phương trình $x...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9sep2_lok",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "trong các số sau đâu là số gần đúng",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Trong các số sau, đâu là số gần đúng?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9sfuf_3tj",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho góc alpha thỏa mãn 90^ circ < alpha < 180^ circ khẳng định nào sau đây đúng",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C4 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C4 không nằm trong các chương): \"Cho góc $\\alpha$ thỏa mãn $90^\\circ < \\alpha < 180^\\circ$....\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9siqj_6nb",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "đồ thị của hàm số nào dưới đây có đường tiệm cận đứng là đường thẳng x = 1",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Đồ thị của hàm số nào dưới đây có đường tiệm cận đứng là đ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9sn3p_q30",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = x^3 - 3x^2 + 2 xét tính đúng sai của các khẳng định sau",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9spy5_pio",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "một vận động viên chạy bền thực hiện buổi tập chạy trên đường thẳng và ghi lại thời gian chạy các quãng đường ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Một vận động viên chạy bền thực hiện buổi tập chạy trên đư...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9spy5_g1d",
-      "code": "LEVEL_OK",
-      "generalize": false,
-      "qFp": "một vận động viên chạy bền thực hiện buổi tập chạy trên đường thẳng và ghi lại thời gian chạy các quãng đường ",
-      "reasonKey": "Sai mức độ nhận thức: câu chỉ cộng vectơ hoặc thay số theo công thức có sẵn là [",
-      "label": "GV đã duyệt mức độ [VD] cho dạng câu: \"Một vận động viên chạy bền thực hiện buổi tập chạy trên đường thẳng ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9t3jh_raz",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cặp số 1 2 là nghiệm của bất phương trình nào sau đây",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cặp số $(1; 2)$ là nghiệm của bất phương trình nào sau đây...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9t4cx_iyc",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "trong tam giác abc bất kỳ với bc = a ac = b ab = c và r là bán kính đường tròn ngoại tiếp tam giác hệ thức nào",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Trong tam giác $ABC$ bất kỳ với $BC = a, AC = b, AB = c$ v...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9t6p8_ca0",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có bảng biến thiên như sau khẳng định nào sau đây đúng về chiều biến thiên của hàm số",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C4 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C4 không nằm trong các chương): \"Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Khẳng đị...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9t7y4_zh6",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "trong các đại lượng sau đại lượng nào là vectơ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Trong các đại lượng sau, đại lượng nào là vectơ?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9taw9_8kq",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho mẫu số liệu 2 4 5 7 8 9 12",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho mẫu số liệu: $2, 4, 5, 7, 8, 9, 12$....\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tbyp_x4o",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "một hộ gia đình muốn rào một khu đất hình chữ nhật sát một bức tường đá có sẵn không cần rào phía tường họ có ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Một hộ gia đình muốn rào một khu đất hình chữ nhật sát một...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tkhx_vqp",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x xác định và liên tục trên khoảng - infty ++ infty có bảng biến thiên như sau hàm số đã cho ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cho hàm số $y = f(x)$ xác định và liên tục trên khoảng $(-...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tosz_2ds",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "số gần đúng của sqrt 2 với độ chính xác d = 0 005 là",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Số gần đúng của $\\sqrt{2}$ với độ chính xác $d = 0,005$ là...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tqv3_1be",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "số quy tròn của số gần đúng a = 15 247 với độ chính xác d = 0 05 là",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Số quy tròn của số gần đúng $a = 15,247$ với độ chính xác ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tti1_elk",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho góc lượng giác alpha thỏa mãn 90^ circ < alpha < 180^ circ xét tính đúng sai của các giá trị lượng giác củ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho góc lượng giác $\\alpha$ thỏa mãn $90^\\circ < \\alpha < ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9twb9_5bf",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "một xưởng thủ công sản xuất hai loại sản phẩm a và b mỗi kg sản phẩm a cần 2 kg nguyên liệu và đem lại lợi nhu",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Một xưởng thủ công sản xuất hai loại sản phẩm $A$ và $B$. ...\"",
-      "createdAt": "20/12/2026"
+      "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
+      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
     }
   ],
   "errorRules": [
     {
       "id": "ERR_MATRIX_LOCK",
       "code": "ERR_MATRIX_LOCK",
-      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
-      "count": 1,
-      "updatedAt": "19/12/2026"
-    },
-    {
-      "id": "ERR_ERR_INTRA_DUP",
-      "code": "ERR_INTRA_DUP",
-      "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 66,
+      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Khối (10/11/12), Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
+      "count": 3,
       "updatedAt": "20/12/2026"
     },
     {
-      "id": "ERR_ERR_VISUAL_MISMATCH",
-      "code": "ERR_VISUAL_MISMATCH",
-      "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 162,
+      "id": "ERR_GRADE_FIREWALL",
+      "code": "ERR_GRADE_FIREWALL",
+      "directive": "TUYỆT ĐỐI KHÔNG đem kiến thức vượt hoặc ngoài chương trình vào câu hỏi (Toán 10 cấm đạo hàm, cực trị, tiệm cận, hàm bậc ba, Oxyz, tích phân, lôgarit, mẫu ghép nhóm; Toán 11 cấm Oxyz, tích phân, tiệm cận, Bayes; Toán 12 cấm hàm trùng phương, số phức).",
+      "count": 2,
       "updatedAt": "20/12/2026"
     },
     {
-      "id": "ERR_ERR_OUT_OF_SCOPE",
-      "code": "ERR_OUT_OF_SCOPE",
-      "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 371,
+      "id": "ERR_VD_REALWORLD_DUAL_VISUAL",
+      "code": "ERR_VD_REALWORLD_DUAL_VISUAL",
+      "directive": "Mọi câu Vận dụng [VD] của Trả lời ngắn (short) và Tự luận (essay) bắt buộc tập trung vào bài toán thực tế đúng chương/bài của khối, kèm hình vẽ thô giả thuyết ở đề bài (không lộ đáp án) và hình vẽ chi tiết tô màu ở lời giải.",
+      "count": 2,
       "updatedAt": "20/12/2026"
     },
     {
-      "id": "ERR_ERR_LEVEL_DRIFT",
-      "code": "ERR_LEVEL_DRIFT",
-      "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 263,
+      "id": "ERR_SWAP_MATRIX_LOCK",
+      "code": "ERR_SWAP_MATRIX_LOCK",
+      "directive": "Khi thực hiện Đổi câu, BẮT BUỘC khóa cứng phạm vi Chương/Bài nằm trong Ma trận đã chọn (otapGetAllowedChaptersSet), bỏ qua nhãn chương sai của câu cũ nếu câu cũ đang vượt phạm vi, và hậu kiểm ngược ngữ nghĩa Chương/Bài trước khi trả câu mới.",
+      "count": 2,
       "updatedAt": "20/12/2026"
     },
     {
-      "id": "ERR_ERR_SHORT_LEN",
-      "code": "ERR_SHORT_LEN",
-      "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 26,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_ANSWER_MISMATCH",
-      "code": "ERR_ANSWER_MISMATCH",
-      "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 202,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_MATHTYPE",
-      "code": "ERR_MATHTYPE",
-      "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 179,
+      "id": "ERR_SOLUTION_VISUAL_RELEVANCE",
+      "code": "ERR_SOLUTION_VISUAL_RELEVANCE",
+      "directive": "Hình vẽ lời giải chỉ sinh và chỉ vẽ đường phụ (đường cao AH, trung tuyến AM, trọng tâm G, tâm O...) khi văn bản lời giải thực sự dựng hoặc sử dụng các yếu tố đó; không sinh hình vẽ thừa không liên quan khi lời giải chỉ thay số trực tiếp vào công thức.",
+      "count": 2,
       "updatedAt": "20/12/2026"
     }
   ]
