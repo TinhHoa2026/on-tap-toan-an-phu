@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:11:59.475Z",
+  "updatedAt": "2026-12-20T03:12:04.619Z",
   "acceptedRules": [
     {
       "id": "ACC_mxuaksmv",
@@ -298,6 +298,24 @@
       "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Điểm nào sau đây thuộc miền nghiệm của bất phương trình $x...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9sep2_lok",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "trong các số sau đâu là số gần đúng",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Trong các số sau, đâu là số gần đúng?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9sfuf_3tj",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "cho góc alpha thỏa mãn 90^ circ < alpha < 180^ circ khẳng định nào sau đây đúng",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C4 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C4 không nằm trong các chương): \"Cho góc $\\alpha$ thỏa mãn $90^\\circ < \\alpha < 180^\\circ$....\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -333,7 +351,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 246,
+      "count": 254,
       "updatedAt": "20/12/2026"
     },
     {
