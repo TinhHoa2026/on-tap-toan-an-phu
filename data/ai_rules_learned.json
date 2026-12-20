@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T20:39:52.236Z",
+  "updatedAt": "2026-12-20T20:40:05.410Z",
   "acceptedRules": [
     {
       "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
@@ -408,7 +408,7 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4629,
+      "count": 4630,
       "updatedAt": "21/12/2026"
     },
     {
