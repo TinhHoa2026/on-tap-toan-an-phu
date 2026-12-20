@@ -1,25 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T17:59:59.893Z",
+  "updatedAt": "2026-12-20T18:01:41.278Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxvjsr2s",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m một đường thẳng song song với cạnh 3m cắt hai cạn",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m. Một đư...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2t",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho cấp số cộng u_n có u_1 = 6 và công sai d = 4 tính giá trị số hạng u_5",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 6$ và công sai $d = 4$. Tính giá t...\"",
-      "createdAt": "20/12/2026"
-    },
     {
       "id": "ACC_mxvjsr2u",
       "code": "ALL_OK",
@@ -385,6 +367,24 @@
       "qFp": "một công ty sản xuất thùng chứa nước hình trụ không nắp với thể tích cố định là v = 32 pi m ^3 để tiết kiệm ch",
       "reasonKey": "Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hình trụ/nón/cầu thuộc chươ",
       "label": "GV chấp nhận câu (Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hì): \"Một công ty sản xuất thùng chứa nước hình trụ không nắp vớ...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw5kgec_coh",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "trong không gian oxyz đơn vị mét một thiết bị bay không người lái drone xuất phát từ điểm a 2 3 5 và bay thẳng",
+      "reasonKey": "Lời giải chứa phân tích tự chỉnh sửa đề/đáp án — không chọn phương án tối ưu nga",
+      "label": "GV chấp nhận câu (Lời giải chứa phân tích tự chỉnh sửa đề/đáp án — không ): \"Trong không gian Oxyz (đơn vị mét), một thiết bị bay không...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw5khjq_5xi",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một doanh nghiệp có hàm lợi nhuận theo sản lượng x nghìn sản phẩm là p x = -x^2 + 50x - 100 triệu đồng sản lượ",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng $x$ (nghì...\"",
       "createdAt": "21/12/2026"
     }
   ],
