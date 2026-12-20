@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:52:12.017Z",
+  "updatedAt": "2026-12-20T03:53:04.134Z",
   "acceptedRules": [
     {
       "id": "ACC_mxupdehs",
@@ -306,15 +306,6 @@
       "qFp": "cho góc lượng giác alpha thỏa mãn 90^ circ < alpha < 180^ circ xét tính đúng sai của các giá trị lượng giác củ",
       "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho góc lượng giác $\\alpha$ thỏa mãn $90^\\circ < \\alpha < ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9twb9_5bf",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "một xưởng thủ công sản xuất hai loại sản phẩm a và b mỗi kg sản phẩm a cần 2 kg nguyên liệu và đem lại lợi nhu",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Một xưởng thủ công sản xuất hai loại sản phẩm $A$ và $B$. ...\"",
       "createdAt": "20/12/2026"
     }
   ],
