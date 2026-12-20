@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T16:40:58.617Z",
+  "updatedAt": "2026-12-20T16:41:08.709Z",
   "acceptedRules": [
     {
       "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
@@ -407,7 +407,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1243,
+      "count": 1248,
       "updatedAt": "20/12/2026"
     },
     {
@@ -421,7 +421,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 7193,
+      "count": 7194,
       "updatedAt": "20/12/2026"
     },
     {
@@ -435,7 +435,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6430,
+      "count": 6434,
       "updatedAt": "20/12/2026"
     },
     {
@@ -449,7 +449,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 333,
+      "count": 338,
       "updatedAt": "20/12/2026"
     },
     {
