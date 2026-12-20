@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:11:32.088Z",
+  "updatedAt": "2026-12-20T03:11:38.146Z",
   "acceptedRules": [
     {
       "id": "ACC_mxuaksmv",
@@ -262,6 +262,15 @@
       "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 3x + 2$. Đ...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9rvf4_5m2",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -297,7 +306,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 236,
+      "count": 237,
       "updatedAt": "20/12/2026"
     },
     {
