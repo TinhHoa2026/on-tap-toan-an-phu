@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T13:06:57.942Z",
+  "updatedAt": "2026-12-20T13:07:06.784Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -259,6 +259,15 @@
       "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
       "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một vận động viên tham gia thi đấu xe đạp đường dài. Trong...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvv1nqy_qb5",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một vận động viên tham gia tập luyện môn đua xe đạp trong 12 ngày biết rằng quãng đường vận động viên đi được ",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một vận động viên tham gia tập luyện môn đua xe đạp trong ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -315,7 +324,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 753,
+      "count": 754,
       "updatedAt": "20/12/2026"
     },
     {
@@ -343,7 +352,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 5669,
+      "count": 5670,
       "updatedAt": "20/12/2026"
     },
     {
