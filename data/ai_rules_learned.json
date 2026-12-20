@@ -1,11 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T17:37:57.797Z",
+  "updatedAt": "2026-12-20T17:39:39.816Z",
   "acceptedRules": [
-    {
-      "id": "ACC_GRADE11_SPATIAL_DUAL_MODE_V14",
-      "directive": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian."
-    },
     {
       "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
       "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ."
@@ -370,6 +366,15 @@
       "qFp": "một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khác",
       "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
       "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty du lịch tổ chức tour tham quan với giá vé hiện...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw4s5w9_011",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một thiết bị bay không người lái drone được điều khiển trong không gian oxyz đơn vị mét để kiểm tra các cột đi",
+      "reasonKey": "Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn",
+      "label": "GV chấp nhận câu (Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn): \"Một thiết bị bay không người lái (drone) được điều khiển t...\"",
       "createdAt": "21/12/2026"
     }
   ],
