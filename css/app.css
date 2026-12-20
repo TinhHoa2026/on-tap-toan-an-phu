@@ -47,3 +47,7 @@
 .otap-heal-close{border:none;background:rgba(255,255,255,0.18);color:#fff;border-radius:6px;padding:2px 7px;cursor:pointer;font-weight:700}
 .otap-heal-body{padding:10px 13px;font-size:0.82rem;line-height:1.48;color:#1e293b}
 .otap-heal-actions{display:flex;justify-content:flex-end;gap:7px;padding:8px 13px 11px;background:#f8fafc;border-top:1px solid #e2e8f0}
+/* === V14 UNIFORM SOLUTION TYPOGRAPHY & VISUAL WRAP === */
+.solution-box .mt-sol-line{font-family:'Times New Roman',Times,Georgia,serif!important;font-size:1.05rem!important;line-height:1.74;color:#0f172a;margin:5px 0}
+.solution-box .mt-sol-line b:first-child,.solution-box .mt-sol-line strong:first-child{font-family:'Times New Roman',Times,Georgia,serif!important;font-size:1.05rem!important;color:#0f172a}
+.otap-sol-vis-wrap{margin:6px 0 10px;padding:4px 0}

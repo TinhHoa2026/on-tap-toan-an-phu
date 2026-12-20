@@ -175,8 +175,72 @@ function renderDualModeSolid3D(spec,isSolutionMode){const s=spec||{};const shape
 body+=`<ellipse cx="${cx}" cy="${topY}" rx="${rx}" ry="${ry}" fill="#f8fafc" fill-opacity="0.5" stroke="#0f172a" stroke-width="2.1"/>`;body+=`<path d="M ${cx-rx} ${botY} A ${rx} ${ry} 0 0 1 ${cx+rx} ${botY}" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;body+=`<path d="M ${cx-rx} ${botY} A ${rx} ${ry} 0 0 0 ${cx+rx} ${botY}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`;body+=`<line x1="${cx-rx}" y1="${topY}" x2="${cx-rx}" y2="${botY}" stroke="#0f172a" stroke-width="2.1"/>`;body+=`<line x1="${cx+rx}" y1="${topY}" x2="${cx+rx}" y2="${botY}" stroke="#0f172a" stroke-width="2.1"/>`;return svgWrap(420,228,body);}
 if(shape==="sphere"){const cx=210,cy=114,R=82;let body="";if(sol){body+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#e0f2fe" fill-opacity="0.55"/>`;body+=`<ellipse cx="${cx}" cy="${cy-34}" rx="74" ry="18" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="1.7"/>`;body+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-34}" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>`;body+=`<line x1="${cx}" y1="${cy}" x2="${cx+74}" y2="${cy-34}" stroke="#2563eb" stroke-width="2"/>`;body+=`<line x1="${cx}" y1="${cy-34}" x2="${cx+74}" y2="${cy-34}" stroke="#059669" stroke-width="1.9"/>`;body+=dot(cx,cy-34,"#d97706",3.4)+txt(cx-14,cy-38,"H",{size:13.5,italic:true,bold:true,fill:"#b45309"});body+=txt(cx+42,cy-10,"R",{size:14,italic:true,bold:true,fill:"#2563eb"});body+=txt(cx+36,cy-40,"r",{size:13.5,italic:true,bold:true,fill:"#059669"});body+=txt(cx-12,cy-16,"d",{size:13.5,italic:true,bold:true,fill:"#dc2626"});}
 body+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`;body+=`<path d="M ${cx-R} ${cy} A ${R} 24 0 0 1 ${cx+R} ${cy}" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;body+=`<path d="M ${cx-R} ${cy} A ${R} 24 0 0 0 ${cx+R} ${cy}" fill="none" stroke="#0f172a" stroke-width="1.8"/>`;body+=dot(cx,cy,"#0f172a",3.5)+txt(cx-16,cy+14,"I",{size:15,italic:true,bold:true});return svgWrap(420,228,body);}
-if(shape==="cube"||shape==="box"||shape==="parallelepiped"||shape==="rectangular_prism"||shape==="hinh_hop"){const A=[148,152],B=[88,198],C=[278,198],D=[338,152];const isOblique=shape==="parallelepiped"||shape==="hinh_hop";const dxTop=isOblique?14:0,h=104;const A1=[A[0]+dxTop,A[1]-h],B1=[B[0]+dxTop,B[1]-h],C1=[C[0]+dxTop,C[1]-h],D1=[D[0]+dxTop,D[1]-h];let body="";if(sol){body+=`<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#dbeafe" fill-opacity="0.32"/>`;body+=`<polygon points="${A[0]},${A[1]} ${C[0]},${C[1]} ${C1[0]},${C1[1]} ${A1[0]},${A1[1]}" fill="#dcfce7" fill-opacity="0.48"/>`;body+=arrowLine(A[0],A[1],B[0],B[1],"#059669",2.1,"5,4",false,8.5);body+=arrowLine(A[0],A[1],D[0],D[1],"#059669",2.1,"5,4",false,8.5);body+=arrowLine(A[0],A[1],A1[0],A1[1],"#2563eb",2.1,"5,4",false,8.5);body+=arrowLine(A[0],A[1],C1[0],C1[1],"#dc2626",2.6,null,false,9.5);body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>`;body+=svgVec((A[0]+C1[0])/2+12,(A[1]+C1[1])/2-4,"AC'","",{size:13,fill:"#dc2626"});}else{body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;}
-body+=`<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="none" stroke="#0f172a" stroke-width="2.0"/>`;body+=`<polygon points="${A1[0]},${A1[1]} ${B1[0]},${B1[1]} ${C1[0]},${C1[1]} ${D1[0]},${D1[1]}" fill="#eff6ff" fill-opacity="0.28" stroke="#0f172a" stroke-width="2.0"/>`;body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;body+=`<line x1="${C[0]}" y1="${C[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;body+=`<line x1="${D[0]}" y1="${D[1]}" x2="${D1[0]}" y2="${D1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;body+=txt(A[0]-13,A[1]-4,"A",{size:14.5,italic:true,bold:true});body+=txt(B[0]-14,B[1]+10,"B",{size:14.5,italic:true,bold:true});body+=txt(C[0]+8,C[1]+10,"C",{size:14.5,italic:true,bold:true});body+=txt(D[0]+8,D[1]+4,"D",{size:14.5,italic:true,bold:true});body+=txt(A1[0]-15,A1[1]-6,"A'",{size:14.5,italic:true,bold:true});body+=txt(B1[0]-16,B1[1]-2,"B'",{size:14.5,italic:true,bold:true});body+=txt(C1[0]+8,C1[1]+4,"C'",{size:14.5,italic:true,bold:true,fill:sol?"#dc2626":"#0f172a"});body+=txt(D1[0]+8,D1[1]-6,"D'",{size:14.5,italic:true,bold:true});return svgWrap(420,224,body);}
+if(shape==="cube"||shape==="box"||shape==="parallelepiped"||shape==="rectangular_prism"||shape==="hinh_hop"){
+const A=[148,154],B=[86,198],C=[278,198],D=[340,154];
+const ctxBox=String((s.contextText||"")+" "+(s.solutionText||"")).replace(/<[^>]+>/g," ");
+const isOblique=(shape==="parallelepiped"||shape==="hinh_hop")&&!/lập phương|hình hộp chữ nhật/i.test(ctxBox);
+const dxTop=isOblique?16:0,h=104;
+const A1=[A[0]+dxTop,A[1]-h],B1=[B[0]+dxTop,B[1]-h],C1=[C[0]+dxTop,C[1]-h],D1=[D[0]+dxTop,D[1]-h];
+const isVectorBox=/quy\s*tắc\s*hình\s*hộp|vectơ|overrightarrow|\\vec|Oxyz/i.test(ctxBox);
+const hasMidMN=/trung\s*điểm.*AA['′].*CC['′]|M\s*,\s*N.*AA['′].*CC['′]/i.test(ctxBox);
+const hasMidM_AA=/\bM\b.*trung\s*điểm.*AA['′]|trung\s*điểm.*AA['′]/i.test(ctxBox);
+const hasMidN_CC=/\bN\b.*trung\s*điểm.*CC['′]|trung\s*điểm.*CC['′]/i.test(ctxBox);
+const M=[(A[0]+A1[0])/2,(A[1]+A1[1])/2];
+const N=[(C[0]+C1[0])/2,(C[1]+C1[1])/2];
+const O=[(A[0]+C1[0])/2,(A[1]+C1[1])/2];
+const showM=hasMidMN||hasMidM_AA;
+const showN=hasMidMN||hasMidN_CC;
+const hasDiagPlane=/BMD['′]D|BDD['′]B['′]|mặt\s*phẳng\s*chéo|tâm\s*hình\s*hộp/i.test(ctxBox);
+const hasPlaneBMN=/\(BMN\)/i.test(ctxBox);
+let body="";
+if(sol){
+  if(isVectorBox){
+    body+=`<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#dbeafe" fill-opacity="0.32"/>`;
+    body+=`<polygon points="${A[0]},${A[1]} ${C[0]},${C[1]} ${C1[0]},${C1[1]} ${A1[0]},${A1[1]}" fill="#dcfce7" fill-opacity="0.48"/>`;
+    body+=arrowLine(A[0],A[1],B[0],B[1],"#059669",2.1,"5,4",false,8.5);
+    body+=arrowLine(A[0],A[1],D[0],D[1],"#059669",2.1,"5,4",false,8.5);
+    body+=arrowLine(A[0],A[1],A1[0],A1[1],"#2563eb",2.1,"5,4",false,8.5);
+    body+=arrowLine(A[0],A[1],C1[0],C1[1],"#dc2626",2.6,null,false,9.5);
+    body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+    body+=svgVec((A[0]+C1[0])/2+12,(A[1]+C1[1])/2-4,"AC'","",{size:13,fill:"#dc2626"});
+  }else{
+    body+=`<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#eff6ff" fill-opacity="0.42"/>`;
+    if(showM&&showN){
+      body+=`<polygon points="${A[0]},${A[1]} ${C[0]},${C[1]} ${N[0]},${N[1]} ${M[0]},${M[1]}" fill="#dcfce7" fill-opacity="0.52"/>`;
+      if(hasPlaneBMN){
+        body+=`<polygon points="${B[0]},${B[1]} ${M[0]},${M[1]} ${N[0]},${N[1]}" fill="#fef3c7" fill-opacity="0.45"/>`;
+        body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>`;
+        body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#d97706" stroke-width="2.0"/>`;
+      }
+      body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1d4ed8" stroke-width="2.0" stroke-dasharray="5,3"/>`;
+      body+=`<line x1="${M[0]}" y1="${M[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,3"/>`;
+      body+=txt((M[0]+N[0])/2+6,(M[1]+N[1])/2-8,"MN ∥ AC",{size:12,bold:true,fill:"#dc2626"});
+    }
+    if(hasDiagPlane||/AC['′]|tâm/i.test(ctxBox)){
+      body+=`<polygon points="${B[0]},${B[1]} ${D[0]},${D[1]} ${D1[0]},${D1[1]} ${B1[0]},${B1[1]}" fill="#e0e7ff" fill-opacity="0.34"/>`;
+      body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      body+=`<line x1="${B1[0]}" y1="${B1[1]}" x2="${D1[0]}" y2="${D1[1]}" stroke="#6366f1" stroke-width="1.5"/>`;
+      body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,4"/>`;
+      body+=dot(O[0],O[1],"#dc2626",4.0)+txt(O[0]+8,O[1]-5,"O",{size:13.5,italic:true,bold:true,fill:"#dc2626"});
+    }
+    body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+    body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+    body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+  }
+}else{
+  body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+  body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+  body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+}
+body+=`<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="none" stroke="#0f172a" stroke-width="2.0"/>`;
+body+=`<polygon points="${A1[0]},${A1[1]} ${B1[0]},${B1[1]} ${C1[0]},${C1[1]} ${D1[0]},${D1[1]}" fill="#eff6ff" fill-opacity="0.22" stroke="#0f172a" stroke-width="2.0"/>`;
+body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body+=`<line x1="${C[0]}" y1="${C[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+body+=`<line x1="${D[0]}" y1="${D[1]}" x2="${D1[0]}" y2="${D1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;
+if(showM){body+=dot(M[0],M[1],sol?"#dc2626":"#0f172a",3.8)+txt(M[0]-15,M[1]+4,"M",{size:14,italic:true,bold:true,fill:sol?"#dc2626":"#0f172a"});}
+if(showN){body+=dot(N[0],N[1],sol?"#dc2626":"#0f172a",3.8)+txt(N[0]+9,N[1]+4,"N",{size:14,italic:true,bold:true,fill:sol?"#dc2626":"#0f172a"});}
+body+=txt(A[0]-13,A[1]-4,"A",{size:14.5,italic:true,bold:true});body+=txt(B[0]-14,B[1]+10,"B",{size:14.5,italic:true,bold:true});body+=txt(C[0]+8,C[1]+10,"C",{size:14.5,italic:true,bold:true});body+=txt(D[0]+8,D[1]+4,"D",{size:14.5,italic:true,bold:true});body+=txt(A1[0]-15,A1[1]-6,"A'",{size:14.5,italic:true,bold:true});body+=txt(B1[0]-16,B1[1]-2,"B'",{size:14.5,italic:true,bold:true});body+=txt(C1[0]+8,C1[1]+4,"C'",{size:14.5,italic:true,bold:true,fill:sol&&isVectorBox?"#dc2626":"#0f172a"});body+=txt(D1[0]+8,D1[1]-6,"D'",{size:14.5,italic:true,bold:true});
+return svgWrap(420,228,body,"","Hình hộp ABCD.A'B'C'D'");}
 if(shape==="prism_tri"||shape==="prism"){const A=[108,166],B=[212,200],C=[322,158];const h=104;const A1=[A[0],A[1]-h],B1=[B[0],B[1]-h],C1=[C[0],C[1]-h];let body="";if(sol){body+=`<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="#dbeafe" fill-opacity="0.45"/>`;body+=`<polygon points="${A1[0]},${A1[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="#dcfce7" fill-opacity="0.52"/>`;body+=`<line x1="${A1[0]}" y1="${A1[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#dc2626" stroke-width="2.1"/>`;body+=`<line x1="${A1[0]}" y1="${A1[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="5,4"/>`;}
 body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;body+=`<polyline points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="none" stroke="#0f172a" stroke-width="2.0"/>`;body+=`<polygon points="${A1[0]},${A1[1]} ${B1[0]},${B1[1]} ${C1[0]},${C1[1]}" fill="#eff6ff" fill-opacity="0.32" stroke="#0f172a" stroke-width="2.0"/>`;body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;body+=`<line x1="${C[0]}" y1="${C[1]}" x2="${C1[0]}" y2="${C1[1]}" stroke="#0f172a" stroke-width="2.0"/>`;body+=txt(A[0]-14,A[1]+6,"A",{size:14.5,italic:true,bold:true});body+=txt(B[0],B[1]+17,"B",{size:14.5,italic:true,bold:true,anchor:"middle"});body+=txt(C[0]+10,C[1]+6,"C",{size:14.5,italic:true,bold:true});body+=txt(A1[0]-16,A1[1]-4,"A'",{size:14.5,italic:true,bold:true});body+=txt(B1[0],B1[1]+15,"B'",{size:14.5,italic:true,bold:true,anchor:"middle"});body+=txt(C1[0]+10,C1[1]-4,"C'",{size:14.5,italic:true,bold:true});return svgWrap(420,226,body);}
 if(shape==="tetrahedron"||shape==="pyramid_tri"){const S=[196,36],A=[88,162],B=[204,202],C=[334,152];const M=[(A[0]+C[0])/2,(A[1]+C[1])/2];const G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];const lbls=Array.isArray(s.labels)&&s.labels.length>=4?s.labels:["S","A","B","C"];const solCtx3=String(s.solutionText||s.solContext||"").replace(/<[^>]+>/g," ");const hasSolCtx3=solCtx3.trim().length>0;let body="";if(sol&&(!hasSolCtx3||/(trọng tâm|trung tuyến|trung điểm|đường cao|chân đường cao|hình chiếu|\bG\b|\bM\b)/i.test(solCtx3))){body+=`<polygon points="${S[0]},${S[1]} ${B[0]},${B[1]} ${M[0]},${M[1]}" fill="#dcfce7" fill-opacity="0.52"/>`;body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3"/>`;body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${G[0]}" y2="${G[1]}" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="5,3"/>`;body+=dot(G[0],G[1],"#dc2626",3.5)+txt(G[0]+8,G[1]+12,"G",{size:13.5,italic:true,bold:true,fill:"#dc2626"});}
@@ -186,8 +250,96 @@ body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#64748b
 if(shape==="oxyz_points"){const raw=String(s.contextText||"");const found=[];if(Array.isArray(s.points)&&s.points.length>0){s.points.forEach(pt=>{if(pt&&pt.name)found.push({name:String(pt.name),x:Number(pt.x||0),y:Number(pt.y||0),z:Number(pt.z||0),label:`${pt.name}(${pt.x}; ${pt.y}; ${pt.z})`});});}else{const rePt=/\b([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)/g;let m;while((m=rePt.exec(raw.replace(/<[^>]+>/g," ").replace(/\$/g,"")))!==null&&found.length<4){found.push({name:m[1],x:parseFloat(m[2].replace(",",".")),y:parseFloat(m[3].replace(",",".")),z:parseFloat(m[4].replace(",",".")),label:`${m[1]}(${m[2]}; ${m[3]}; ${m[4]})`});}}
 const pts=found.length>0?found:[{name:"A",x:1,y:0,z:0,label:"A(1; 0; 0)"},{name:"B",x:0,y:2,z:0,label:"B(0; 2; 0)"},{name:"C",x:0,y:0,z:3,label:"C(0; 0; 3)"}];const maxC=Math.max(3,...pts.map(p=>Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))))*1.3;const rawP=(x,y,z)=>({u:-0.46*x+y,v:0.40*x-z});const samples=[rawP(0,0,0),rawP(maxC,0,0),rawP(0,maxC,0),rawP(0,0,maxC),...pts.map(p=>rawP(p.x,p.y,p.z))];const minU=Math.min(...samples.map(k=>k.u)),maxU=Math.max(...samples.map(k=>k.u));const minV=Math.min(...samples.map(k=>k.v)),maxV=Math.max(...samples.map(k=>k.v));const W=420,H=236,pad=42;const sc=Math.min((W-2*pad)/Math.max(1e-3,maxU-minU),(H-2*pad)/Math.max(1e-3,maxV-minV));const ox=pad+(W-2*pad-(maxU-minU)*sc)/2-minU*sc;const oy=pad+(H-2*pad-(maxV-minV)*sc)/2-minV*sc;const pr=(x,y,z)=>{const q=rawP(x,y,z);return[r2(ox+q.u*sc),r2(oy+q.v*sc)];};const O=pr(0,0,0),X=pr(maxC,0,0),Y=pr(0,maxC,0),Z=pr(0,0,maxC);let body=arrowLine(O[0],O[1],X[0],X[1],"#334155",1.5)+arrowLine(O[0],O[1],Y[0],Y[1],"#334155",1.5)+arrowLine(O[0],O[1],Z[0],Z[1],"#334155",1.5);body+=txt(O[0]-12,O[1]-4,"O",{size:13.5,italic:true,bold:true});body+=txt(X[0]-10,X[1]+13,"x",{size:14,italic:true});body+=txt(Y[0]+6,Y[1]+5,"y",{size:14,italic:true});body+=txt(Z[0]+8,Z[1]+4,"z",{size:14,italic:true});const p2d=pts.map(p=>({...p,xy:pr(p.x,p.y,p.z)}));if(p2d.length>=3){const solCtxO=String(s.solutionText||s.solContext||"").replace(/<[^>]+>/g," ");const hasSolCtxO=solCtxO.trim().length>0;body+=`<polygon points="${p2d.slice(0,3).map(k=>k.xy.join(",")).join(" ")}" fill="${sol?'#dbeafe':'#eff6ff'}" fill-opacity="${sol?'0.52':'0.22'}" stroke="#1d4ed8" stroke-width="1.8"/>`;if(sol&&(!hasSolCtxO||/(trọng tâm|\bG\b)/i.test(solCtxO))){const cxG=r2((p2d[0].xy[0]+p2d[1].xy[0]+p2d[2].xy[0])/3);const cyG=r2((p2d[0].xy[1]+p2d[1].xy[1]+p2d[2].xy[1])/3);body+=`<line x1="${O[0]}" y1="${O[1]}" x2="${cxG}" y2="${cyG}" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="4,3"/>`;body+=dot(cxG,cyG,"#dc2626",3.6)+txt(cxG+8,cyG+4,"G",{size:13,italic:true,bold:true,fill:"#dc2626"});}}
 p2d.forEach(p=>{body+=dot(p.xy[0],p.xy[1],"#dc2626",4.0);body+=txt(p.xy[0]+8,p.xy[1]-6,p.label,{size:12.5,italic:true,bold:true,fill:"#1e3a8a"});});return svgWrap(W,H,body);}
-if(shape==="pyramid_sa_perp"||shape==="pyramid"){const A=[126,152],B=[84,198],C=[286,198],D=[332,152],S=[126,36];let body="";if(sol){body+=`<polygon points="${S[0]},${S[1]} ${A[0]},${A[1]} ${C[0]},${C[1]}" fill="#dcfce7" fill-opacity="0.58"/>`;body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="5,4"/>`;body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#dc2626" stroke-width="2.4"/>`;}
-body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${A[0]}" y2="${A[1]}" stroke="${sol?'#dc2626':'#64748b'}" stroke-width="${sol?'2.1':'1.6'}" stroke-dasharray="5,4"/>`;body+=rightAngle3D(A,S,D,11,"#334155")+rightAngle3D(A,S,B,10,"#334155");body+=`<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]} ${S[0]},${S[1]} ${B[0]},${B[1]}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`;if(!sol)body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#0f172a" stroke-width="2.1"/>`;body+=txt(S[0],S[1]-10,"S",{size:15,italic:true,bold:true,anchor:"middle"});body+=txt(A[0]-14,A[1]-4,"A",{size:14.5,italic:true,bold:true});body+=txt(B[0]-14,B[1]+10,"B",{size:14.5,italic:true,bold:true});body+=txt(C[0]+8,C[1]+10,"C",{size:14.5,italic:true,bold:true});body+=txt(D[0]+8,D[1]+4,"D",{size:14.5,italic:true,bold:true});return svgWrap(420,224,body);}
+if(shape==="lines_3d_relations"){
+let body="";
+const card=(x,y,w,h,title,inner)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>${txt(x+8,y+16,title,{size:11.5,bold:true,fill:"#1e3a8a"})}${inner}`;
+const c1=`<polygon points="18,98 62,64 196,64 152,98" fill="#dbeafe" fill-opacity="0.45" stroke="#93c5fd" stroke-width="1"/>`
+  +`<line x1="28" y1="36" x2="188" y2="36" stroke="#dc2626" stroke-width="2.2"/>`+txt(191,40,"a",{size:12.5,italic:true,bold:true,fill:"#dc2626"})
+  +`<line x1="28" y1="60" x2="188" y2="60" stroke="#1d4ed8" stroke-width="2.2"/>`+txt(191,64,"b",{size:12.5,italic:true,bold:true,fill:"#1d4ed8"})
+  +`<line x1="28" y1="84" x2="188" y2="84" stroke="#059669" stroke-width="2.2"/>`+txt(191,88,"c",{size:12.5,italic:true,bold:true,fill:"#059669"});
+const c2=`<polygon points="228,100 264,58 408,58 372,100" fill="#fef3c7" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.1"/>`
+  +`<line x1="246" y1="86" x2="366" y2="86" stroke="#1d4ed8" stroke-width="2.2"/>`+txt(370,90,"a",{size:12.5,italic:true,bold:true,fill:"#1d4ed8"})
+  +`<line x1="312" y1="26" x2="328" y2="70" stroke="#dc2626" stroke-width="2.2"/>`
+  +`<line x1="328" y1="70" x2="338" y2="96" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>`
+  +dot(328,70,"#dc2626",3.2)+txt(318,34,"b",{size:12.5,italic:true,bold:true,fill:"#dc2626"})+txt(238,96,"(P)",{size:10.5,fill:"#92400e"});
+const c3=`<polygon points="18,214 54,174 198,174 162,214" fill="#dcfce7" fill-opacity="0.55" stroke="#22c55e" stroke-width="1.1"/>`
+  +`<line x1="38" y1="200" x2="160" y2="196" stroke="#059669" stroke-width="2.2"/>`+txt(164,200,"a",{size:12.5,italic:true,bold:true,fill:"#059669"})
+  +`<line x1="76" y1="142" x2="178" y2="158" stroke="#7c3aed" stroke-width="2.2"/>`+txt(182,162,"b",{size:12.5,italic:true,bold:true,fill:"#7c3aed"})
+  +txt(28,210,"(P)",{size:10.5,fill:"#166534"})+txt(116,138,"Không đồng phẳng",{size:10.5,fill:"#6d28d9",anchor:"middle"});
+const c4=`<polygon points="228,214 262,166 408,166 374,214" fill="#eff6ff" fill-opacity="0.55" stroke="#60a5fa" stroke-width="1.1"/>`
+  +`<line x1="252" y1="176" x2="394" y2="176" stroke="#1d4ed8" stroke-width="2.2"/>`+txt(397,180,"a",{size:12.5,italic:true,bold:true,fill:"#1d4ed8"})
+  +`<line x1="238" y1="202" x2="380" y2="202" stroke="#059669" stroke-width="2.2"/>`+txt(384,206,"c",{size:12.5,italic:true,bold:true,fill:"#059669"})
+  +`<line x1="296" y1="156" x2="338" y2="216" stroke="#dc2626" stroke-width="2.1"/>`+txt(342,215,"b",{size:12.5,italic:true,bold:true,fill:"#dc2626"})
+  +dot(310,176,"#dc2626",3)+dot(328,202,"#dc2626",3)+txt(270,192,"a ∥ c",{size:11,bold:true,fill:"#1e3a8a"});
+body+=card(6,6,204,104,"a) Bắc cầu: a ∥ b, b ∥ c ⇒ a ∥ c",c1);
+body+=card(216,6,204,104,"b) Không điểm chung: có thể chéo",c2);
+body+=card(6,118,204,104,"c) Chéo nhau: không cùng mp nào",c3);
+body+=card(216,118,204,104,"d) a cắt b, b cắt c: a có thể ∥ c",c4);
+return svgWrap(426,228,body,"","Minh họa vị trí tương đối các đường thẳng trong không gian");}
+if(shape==="pyramid_sa_perp"||shape==="pyramid"||shape==="pyramid_quad"){
+const ctxP=String((s.contextText||"")+" "+(s.solutionText||"")).replace(/<[^>]+>/g," ");
+const explicitPerp=shape==="pyramid_sa_perp"||/SA\s*(?:⊥|\\perp|vuông\s*góc)/i.test(ctxP)||/cạnh\s*bên\s*SA\s*vuông\s*góc/i.test(ctxP);
+const isPerp=(shape==="pyramid_sa_perp"&&!/đáy\s*ABCD\s*là\s*hình\s*bình\s*hành/i.test(ctxP))||/SA\s*(?:⊥|\\perp|vuông\s*góc)/i.test(ctxP);
+const A=[134,152],B=[82,198],C=[286,198],D=[338,152];
+const S=isPerp?[134,34]:[166,34];
+const midOf=(P,Q)=>[(P[0]+Q[0])/2,(P[1]+Q[1])/2];
+const hasM_SA=/\bM\b.*trung\s*điểm.*SA|M\s*,\s*N.*trung\s*điểm.*SA/i.test(ctxP);
+const hasN_SB=/\bN\b.*trung\s*điểm.*SB|M\s*,\s*N.*SA.*SB/i.test(ctxP);
+const hasN_SC=/\bN\b.*trung\s*điểm.*SC|M\s*,\s*N.*SA.*SC/i.test(ctxP);
+const hasN_SD=/\bN\b.*trung\s*điểm.*SD|M\s*,\s*N.*SA.*SD/i.test(ctxP);
+const hasO_Base=/tâm\s*O|giao\s*điểm\s*O|O\s*là\s*giao/i.test(ctxP);
+const M=hasM_SA?midOf(S,A):null;
+const N=hasN_SB?midOf(S,B):(hasN_SC?midOf(S,C):(hasN_SD?midOf(S,D):null));
+const O=[(A[0]+C[0])/2,(A[1]+C[1])/2];
+let body="";
+if(sol){
+  if(M&&N){
+    if(hasN_SB){
+      body+=`<polygon points="${S[0]},${S[1]} ${A[0]},${A[1]} ${B[0]},${B[1]}" fill="#dcfce7" fill-opacity="0.52"/>`;
+      body+=`<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#eff6ff" fill-opacity="0.45"/>`;
+      body+=`<line x1="${M[0]}" y1="${M[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#dc2626" stroke-width="2.5"/>`;
+      body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#1d4ed8" stroke-width="2.1" stroke-dasharray="5,3"/>`;
+      body+=`<line x1="${C[0]}" y1="${C[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#1d4ed8" stroke-width="2.3"/>`;
+      body+=txt(M[0]-10,(M[1]+N[1])/2-8,"MN ∥ AB ∥ CD",{size:12,bold:true,fill:"#dc2626",anchor:"end"});
+    }else if(hasN_SC){
+      body+=`<polygon points="${S[0]},${S[1]} ${A[0]},${A[1]} ${C[0]},${C[1]}" fill="#dcfce7" fill-opacity="0.52"/>`;
+      body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1d4ed8" stroke-width="2.0" stroke-dasharray="5,3"/>`;
+      body+=`<line x1="${M[0]}" y1="${M[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>`;
+      body+=txt((M[0]+N[0])/2+8,(M[1]+N[1])/2-6,"MN ∥ AC",{size:12,bold:true,fill:"#dc2626"});
+    }else if(hasN_SD){
+      body+=`<polygon points="${S[0]},${S[1]} ${A[0]},${A[1]} ${D[0]},${D[1]}" fill="#dcfce7" fill-opacity="0.52"/>`;
+      body+=`<line x1="${M[0]}" y1="${M[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>`;
+      body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#1d4ed8" stroke-width="2.1" stroke-dasharray="5,3"/>`;
+      body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1d4ed8" stroke-width="2.3"/>`;
+      body+=txt((M[0]+N[0])/2+8,(M[1]+N[1])/2-6,"MN ∥ AD ∥ BC",{size:12,bold:true,fill:"#dc2626"});
+    }
+  }else if(isPerp){
+    body+=`<polygon points="${S[0]},${S[1]} ${A[0]},${A[1]} ${C[0]},${C[1]}" fill="#dcfce7" fill-opacity="0.56"/>`;
+    body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="5,4"/>`;
+    body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#dc2626" stroke-width="2.4"/>`;
+  }else{
+    body+=`<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}" fill="#eff6ff" fill-opacity="0.48"/>`;
+    body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+    body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+    body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${O[0]}" y2="${O[1]}" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,3"/>`;
+    body+=dot(O[0],O[1],"#dc2626",3.6)+txt(O[0]+8,O[1]+13,"O",{size:13.5,italic:true,bold:true,fill:"#dc2626"});
+  }
+  if(hasO_Base&&M&&N){
+    body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>`;
+    body+=`<line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>`;
+    body+=dot(O[0],O[1],"#2563eb",3.4)+txt(O[0]+8,O[1]+12,"O",{size:13,italic:true,bold:true,fill:"#2563eb"});
+  }
+}
+body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${sol&&M&&N&&hasN_SB?'#1d4ed8':'#64748b'}" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="${sol&&M&&N&&hasN_SD?'#1d4ed8':'#64748b'}" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${A[0]}" y2="${A[1]}" stroke="${sol&&isPerp?'#dc2626':'#64748b'}" stroke-width="${sol&&isPerp?'2.1':'1.6'}" stroke-dasharray="5,4"/>`;
+if(isPerp){body+=rightAngle3D(A,S,D,11,"#334155");}
+body+=`<polyline points="${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]} ${S[0]},${S[1]} ${B[0]},${B[1]}" fill="none" stroke="#0f172a" stroke-width="2.1"/>`;
+if(!(sol&&isPerp&&!(M&&N)))body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#0f172a" stroke-width="2.1"/>`;
+if(M){body+=dot(M[0],M[1],sol?"#dc2626":"#0f172a",3.8)+txt(M[0]+9,M[1]-2,"M",{size:14,italic:true,bold:true,fill:sol?"#dc2626":"#0f172a"});}
+if(N){body+=dot(N[0],N[1],sol?"#dc2626":"#0f172a",3.8)+txt(N[0]-15,N[1]+2,"N",{size:14,italic:true,bold:true,fill:sol?"#dc2626":"#0f172a"});}
+body+=txt(S[0],S[1]-10,"S",{size:15,italic:true,bold:true,anchor:"middle"});body+=txt(A[0]-14,A[1]-4,"A",{size:14.5,italic:true,bold:true});body+=txt(B[0]-14,B[1]+10,"B",{size:14.5,italic:true,bold:true});body+=txt(C[0]+8,C[1]+10,"C",{size:14.5,italic:true,bold:true});body+=txt(D[0]+8,D[1]+4,"D",{size:14.5,italic:true,bold:true});
+return svgWrap(420,226,body,"","Hình chóp S.ABCD");}
 return"";}
 function isRealWorldSceneCompatible(sceneName,contextText,params){
 const sc=String(sceneName||"").toLowerCase().trim();
@@ -516,17 +668,19 @@ if(isForce2D){return renderDualModeRealWorldSvg("force_vectors_2d",{contextText:
 const qNoRule=q.replace(/quy\s*tắc\s*hình\s*(?:bình\s*hành|chữ\s*nhật)/gi," ");
 const hasGeomObj=/(hình nón|khối nón|hình trụ|khối trụ|mặt cầu|khối cầu|hình lập phương|hình hộp|lăng trụ|tứ diện|hình chóp|lục giác đều|hình thang|hình bình hành|hình chữ nhật|đường tròn|tam giác|Oxyz)/i.test(qNoRule);
 const isPureCalculus=/(?:v\s*\(\s*t\s*\)|s\s*\(\s*t\s*\)|h\s*\(\s*t\s*\)|f\s*\(\s*x\s*\)|g\s*\(\s*x\s*\)|P\s*\(\s*x\s*\)|C\s*\(\s*x\s*\)|R\s*\(\s*x\s*\)|y)\s*=/i.test(q);
+if(/trong\s*không\s*gian.*(?:ba\s*đường\s*thẳng|hai\s*đường\s*thẳng)/i.test(q)&&!/Oxyz/i.test(q))return renderDualModeSolid3D({shape:"lines_3d_relations",contextText:q,solutionText:s},true);
 if(isPureCalculus&&!hasGeomObj)return"";
 if(!hasGeomObj)return"";
 if(/hình nón|khối nón/i.test(q))return renderDualModeSolid3D({shape:"cone"},true);
 if(/hình trụ|khối trụ/i.test(q))return renderDualModeSolid3D({shape:"cylinder"},true);
 if(/mặt cầu|khối cầu/i.test(q)&&!/flycam|drone|Oxyz/i.test(q))return renderDualModeSolid3D({shape:"sphere"},true);
-if(/hình lập phương/i.test(q))return renderDualModeSolid3D({shape:"cube"},true);
-if(/hình hộp/i.test(q)&&!/không nắp|tấm bìa/i.test(q))return renderDualModeSolid3D({shape:"hinh_hop"},true);
-if(/lăng trụ tam giác|lăng trụ đứng/i.test(q))return renderDualModeSolid3D({shape:"prism_tri"},true);
-if(/tứ diện|chóp\s*S\.ABC\b/i.test(q))return renderDualModeSolid3D({shape:"tetrahedron"},true);
-if(/chóp tứ giác đều|chóp đều/i.test(q))return renderDualModeSolid3D({shape:"regular_pyramid"},true);
-if(/hình chóp/i.test(q))return renderDualModeSolid3D({shape:"pyramid_SA_perp"},true);
+if(/trong\s*không\s*gian.*(?:ba\s*đường\s*thẳng|hai\s*đường\s*thẳng)|(?:chéo\s*nhau|song\s*song).*đường\s*thẳng\s*[a-d]\s*,/i.test(all)&&!/hình chóp|hình hộp|lăng trụ|tứ diện|Oxyz/i.test(q))return renderDualModeSolid3D({shape:"lines_3d_relations",contextText:q,solutionText:s},true);
+if(/hình lập phương/i.test(q))return renderDualModeSolid3D({shape:"cube",contextText:q,solutionText:s},true);
+if(/hình hộp/i.test(q)&&!/không nắp|tấm bìa/i.test(q))return renderDualModeSolid3D({shape:"hinh_hop",contextText:q,solutionText:s},true);
+if(/lăng trụ tam giác|lăng trụ đứng/i.test(q))return renderDualModeSolid3D({shape:"prism_tri",contextText:q,solutionText:s},true);
+if(/tứ diện|chóp\s*S\.ABC\b/i.test(q))return renderDualModeSolid3D({shape:"tetrahedron",contextText:q,solutionText:s},true);
+if(/chóp tứ giác đều|chóp đều/i.test(q))return renderDualModeSolid3D({shape:"regular_pyramid",contextText:q,solutionText:s},true);
+if(/hình chóp/i.test(q)){const pSh=/SA\s*(?:⊥|\\perp|vuông\s*góc)/i.test(all)?"pyramid_sa_perp":"pyramid_quad";return renderDualModeSolid3D({shape:pSh,contextText:q,solutionText:s},true);}
 if(/lục giác đều/i.test(q)&&/tâm\s*O|bán kính|đường chéo|tam giác đều/i.test(s))return renderDualModePolygon2D({shape:"regular_hexagon",solutionText:s},true);
 if(/hình thang/i.test(q)&&/đường cao|chân đường cao|hình chiếu|diện tích|\bh\s*=/i.test(s))return renderDualModePolygon2D({shape:"trapezoid",solutionText:s},true);
 if(/hình bình hành/i.test(q)&&/đường chéo|tâm\s*O|giao điểm|quy tắc hình bình hành/i.test(s))return renderDualModePolygon2D({shape:"parallelogram",solutionText:s},true);
@@ -537,7 +691,7 @@ if(/tam giác/i.test(q)&&/đường cao|chân đường cao|hình chiếu|trung 
 if(/Oxyz/i.test(q)&&/\b[A-Z]\s*\(\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*\)/.test(q)&&/hình chiếu|trọng tâm|trung điểm|khoảng cách/i.test(s))return renderDualModeSolid3D({shape:"oxyz_points",contextText:q},true);
 return"";
 }
-global.MATH_SVG_ENGINE={version:"14.0-v12-strict-scene-guard",isRealWorldSceneCompatible:isRealWorldSceneCompatible,palette:EXAM_PALETTE,registerCustomScene:registerCustomScene,loadCustomScenesFromRepo:loadCustomScenesFromRepo,autoRenderRealWorldFromText:autoRenderRealWorldFromText,listPresets:function(){return Object.keys(PRESETS);},listChapterMaps:function(){return Object.keys(CHAPTER_MAPS);},hasPreset:function(input){return Boolean(resolvePresetKey(input));},hasChapterMap:function(input){const key=resolveChapterKey(input);return Boolean(key&&CHAPTER_MAPS[`${key}_MAP`]);},render:function(input){const key=resolvePresetKey(input);if(key&&typeof PRESETS[key]==="function")return PRESETS[key]();if(input&&typeof input==="object"&&input.svg_spec)return renderFromParamSpec(input.svg_spec);return"";},renderTheory:function(input){if(!input)return"";const explicit=(typeof input==="object"&&input.theory_svg_preset)?String(input.theory_svg_preset).trim():"";if(explicit&&typeof PRESETS[explicit]==="function")return PRESETS[explicit]();const key=resolvePresetKey(input);if(key&&typeof PRESETS[`${key}_THEORY`]==="function")return PRESETS[`${key}_THEORY`]();return"";},renderChapterMap:function(input){const key=resolveChapterKey(input);const fn=key?CHAPTER_MAPS[`${key}_MAP`]:null;return typeof fn==="function"?fn():"";},renderPracticalModel:function(input,modelIdx){const key=resolveChapterKey(input);const arr=key?PRACTICAL_MODELS[key]:null;if(!Array.isArray(arr)||typeof arr[modelIdx]!=="function")return"";return arr[modelIdx]();},renderDualModePolygon2D:renderDualModePolygon2D,renderDualModeSolid3D:renderDualModeSolid3D,renderDualModeRealWorldSvg:renderDualModeRealWorldSvg,renderWebModelForExam:renderWebModelForExam,renderSolutionAuxDiagramFromText:renderSolutionAuxDiagramFromText,listWebModelsCatalog:listWebModelsCatalog,_postRenderHooks:[],rightAngle3D:rightAngle3D,autoFitUniform:autoFitUniform,sanitizeSvgOutput:function(svgHtml){if(!svgHtml||typeof svgHtml!=="string")return"";var out=svgHtml.replace(/<script\b[\s\S]*?<\/script>/gi,"").replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/javascript\s*:/gi,"").replace(/\bNaN\b/g,"0").replace(/\bInfinity\b/g,"100").replace(/\bundefined\b/g,"");if(Array.isArray(global.MATH_SVG_ENGINE&&global.MATH_SVG_ENGINE._postRenderHooks)){global.MATH_SVG_ENGINE._postRenderHooks.forEach(function(fn){try{if(typeof fn==="function"){var res=fn(out);if(typeof res==="string"&&res)out=res;}}catch(_){}});}return out;},validateSvgSpec:function(svgHtml){var errs=[];if(!svgHtml||svgHtml.indexOf("<svg")===-1||svgHtml.indexOf("</svg>")===-1)errs.push("L1-XML: Thiếu <svg>");if(!/viewBox\s*=\s*["'][^"']+["']/i.test(svgHtml))errs.push("L1-WEB: Thiếu viewBox");if(!/role\s*=\s*["']img["']/i.test(svgHtml))errs.push("L1-A11Y: Thiếu role='img'");if(/<script|\son[a-z]+\s*=|javascript:/i.test(svgHtml))errs.push("L1-SEC: Mã không an toàn");if(/\b(?:NaN|Infinity|undefined)\b/.test(svgHtml))errs.push("L3-MATH: Tọa độ NaN/Infinity/undefined");return{ok:errs.length===0,errors:errs};}};
+global.MATH_SVG_ENGINE={version:"15.0-v14-g11-spatial-pro",isRealWorldSceneCompatible:isRealWorldSceneCompatible,palette:EXAM_PALETTE,registerCustomScene:registerCustomScene,loadCustomScenesFromRepo:loadCustomScenesFromRepo,autoRenderRealWorldFromText:autoRenderRealWorldFromText,listPresets:function(){return Object.keys(PRESETS);},listChapterMaps:function(){return Object.keys(CHAPTER_MAPS);},hasPreset:function(input){return Boolean(resolvePresetKey(input));},hasChapterMap:function(input){const key=resolveChapterKey(input);return Boolean(key&&CHAPTER_MAPS[`${key}_MAP`]);},render:function(input){const key=resolvePresetKey(input);if(key&&typeof PRESETS[key]==="function")return PRESETS[key]();if(input&&typeof input==="object"&&input.svg_spec)return renderFromParamSpec(input.svg_spec);return"";},renderTheory:function(input){if(!input)return"";const explicit=(typeof input==="object"&&input.theory_svg_preset)?String(input.theory_svg_preset).trim():"";if(explicit&&typeof PRESETS[explicit]==="function")return PRESETS[explicit]();const key=resolvePresetKey(input);if(key&&typeof PRESETS[`${key}_THEORY`]==="function")return PRESETS[`${key}_THEORY`]();return"";},renderChapterMap:function(input){const key=resolveChapterKey(input);const fn=key?CHAPTER_MAPS[`${key}_MAP`]:null;return typeof fn==="function"?fn():"";},renderPracticalModel:function(input,modelIdx){const key=resolveChapterKey(input);const arr=key?PRACTICAL_MODELS[key]:null;if(!Array.isArray(arr)||typeof arr[modelIdx]!=="function")return"";return arr[modelIdx]();},renderDualModePolygon2D:renderDualModePolygon2D,renderDualModeSolid3D:renderDualModeSolid3D,renderDualModeRealWorldSvg:renderDualModeRealWorldSvg,renderWebModelForExam:renderWebModelForExam,renderSolutionAuxDiagramFromText:renderSolutionAuxDiagramFromText,listWebModelsCatalog:listWebModelsCatalog,_postRenderHooks:[],rightAngle3D:rightAngle3D,autoFitUniform:autoFitUniform,sanitizeSvgOutput:function(svgHtml){if(!svgHtml||typeof svgHtml!=="string")return"";var out=svgHtml.replace(/<script\b[\s\S]*?<\/script>/gi,"").replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/javascript\s*:/gi,"").replace(/\bNaN\b/g,"0").replace(/\bInfinity\b/g,"100").replace(/\bundefined\b/g,"");if(Array.isArray(global.MATH_SVG_ENGINE&&global.MATH_SVG_ENGINE._postRenderHooks)){global.MATH_SVG_ENGINE._postRenderHooks.forEach(function(fn){try{if(typeof fn==="function"){var res=fn(out);if(typeof res==="string"&&res)out=res;}}catch(_){}});}return out;},validateSvgSpec:function(svgHtml){var errs=[];if(!svgHtml||svgHtml.indexOf("<svg")===-1||svgHtml.indexOf("</svg>")===-1)errs.push("L1-XML: Thiếu <svg>");if(!/viewBox\s*=\s*["'][^"']+["']/i.test(svgHtml))errs.push("L1-WEB: Thiếu viewBox");if(!/role\s*=\s*["']img["']/i.test(svgHtml))errs.push("L1-A11Y: Thiếu role='img'");if(/<script|\son[a-z]+\s*=|javascript:/i.test(svgHtml))errs.push("L1-SEC: Mã không an toàn");if(/\b(?:NaN|Infinity|undefined)\b/.test(svgHtml))errs.push("L3-MATH: Tọa độ NaN/Infinity/undefined");return{ok:errs.length===0,errors:errs};}};
 /* === OTAP_AI_PATCH_SLOT_VEHINH_START === */
 (function(){"use strict";if(!global.MATH_SVG_ENGINE)return;global.MATH_SVG_ENGINE._appliedPatches=global.MATH_SVG_ENGINE._appliedPatches||[];
 /* === OTAP_AI_PATCH_SLOT_VEHINH_BODY === */
