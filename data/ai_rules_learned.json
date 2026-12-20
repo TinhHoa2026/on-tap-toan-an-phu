@@ -1,6 +1,6 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-20T14:55:03.937Z",
+  "updatedAt": "2026-12-20T14:56:44.689Z",
   "acceptedRules": [
     {
       "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
@@ -467,6 +467,19 @@
       "sampleStemLatex": "Co hai cay cot, mot cay cao $12~\\text{m}$ va mot cay cao $28~\\text{m}$ dung cach nhau $30~\\text{m}$. Chung duoc giu bang hai soi day, gan vao mot coc duy nhat noi tu mat dat den dinh moi cot. Goi $x$ la khoang cach tu cot cao $12~\\text{m}$ den coc. Tim $x$ de tong do dai hai soi day la ngan nhat.",
       "commonTraps": "Xác định sai điều kiện của biến $x$ hoặc lập hàm số sai về khoảng cách hình học.",
       "sceneKey": "cot_dien_va_day_cap",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "PAT_mxvyycbt",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "levelTier": "chuan",
+      "subtopic_tag": "UNG_DUNG_DAO_HAM_KHAO_SAT_HAM_SO_THUC_TE",
+      "title": "Ứng dụng đạo hàm khảo sát hàm số vào bài toán thực tế khinh khí cầu",
+      "methodSummary": "1. Xác định hàm số $f(x) = \\frac{ax^2+bx+c}{x+d}$ dựa vào các điều kiện đi qua gốc tọa độ, điểm giao trục hoành và điểm cực đại.\n2. Giải hệ phương trình tìm các hệ số $a, b, c, d$.\n3. Sử dụng điều kiện tung độ bằng $2.5$ (tương ứng $2500$ mét) để tìm hoành độ tương ứng trong quá trình hạ cánh.",
+      "sampleStemLatex": "Cho hàm số $f(x) = \\frac{ax^2+bx+c}{x+d}$ có đồ thị đi qua gốc tọa độ $O(0;0)$, điểm thứ hai cắt trục hoành là $(8;0)$ và đạt cực đại tại $(6;4)$. Tính khoảng cách từ hình chiếu của khinh khí cầu xuống trục hoành khi độ cao là $2.5$ km.",
+      "commonTraps": "Nhầm lẫn giữa đơn vị mét và kilômét, hoặc lấy nhầm nhánh đi lên thay vì nhánh hạ cánh.",
+      "sceneKey": "khinh_khi_cau_do_thi_phuong_trinh_bac_hai",
       "createdAt": "20/12/2026"
     }
   ]
