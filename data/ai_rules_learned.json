@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T14:14:22.739Z",
+  "updatedAt": "2026-12-20T14:15:01.229Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -342,7 +342,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1066,
+      "count": 1070,
       "updatedAt": "20/12/2026"
     },
     {
@@ -370,7 +370,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6250,
+      "count": 6251,
       "updatedAt": "20/12/2026"
     },
     {
