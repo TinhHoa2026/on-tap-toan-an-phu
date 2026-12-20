@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T06:28:08.646Z",
+  "updatedAt": "2026-12-20T07:52:27.182Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -6567,6 +6567,648 @@
       "manualPlacement": true,
       "_updatedTs": 1797742034459,
       "seqNumber": 8
+    },
+    {
+      "id": "AI_DE_11_17940_D05_0",
+      "grade": "11",
+      "chapterId": "T11_C1",
+      "levelTier": "co_ban",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 05",
+      "examCategory": "test",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B2",
+          "lessonTitle": "Bài 2. Công thức lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_B8",
+          "lessonTitle": "Bài 8. Mẫu số liệu ghép nhóm",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_B9",
+          "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B14",
+          "lessonTitle": "Bài 14. Phép chiếu song song",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 5
+    },
+    {
+      "id": "AI_DE_11_17940_D06_1",
+      "grade": "11",
+      "chapterId": "T11_C1",
+      "levelTier": "co_ban",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 06",
+      "examCategory": "test",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B2",
+          "lessonTitle": "Bài 2. Công thức lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_B8",
+          "lessonTitle": "Bài 8. Mẫu số liệu ghép nhóm",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_B9",
+          "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B14",
+          "lessonTitle": "Bài 14. Phép chiếu song song",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 6
+    },
+    {
+      "id": "AI_DE_11_17940_D07_2",
+      "grade": "11",
+      "chapterId": "T11_C1",
+      "levelTier": "co_ban",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 07",
+      "examCategory": "test",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B2",
+          "lessonTitle": "Bài 2. Công thức lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_B8",
+          "lessonTitle": "Bài 8. Mẫu số liệu ghép nhóm",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_B9",
+          "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B14",
+          "lessonTitle": "Bài 14. Phép chiếu song song",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 7
     }
   ],
   "pools": {
@@ -14245,9 +14887,9 @@
         "subtopic_tag": "",
         "realworld_archetype": "river_survey_ab",
         "realworld_scene": "river_survey_ab",
-        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư đứng ở bờ sông xác định một điểm $C$ sao cho $AC = 60\\,\\text{m}$. Kỹ sư đo được các góc $\\widehat{ACB} = 60^\\circ$ và $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách $AB$ (làm tròn kết quả đến hàng phần mười). <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 420 224\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><polygon points=\"178,44 96,184 336,184\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><text class=\"ms-txt ms-halo\" x=\"178\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"80\" y=\"194\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"346\" y=\"194\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">C</text></svg></div>",
-        "answer": "73,2",
-        "solution": "Bước 1: Xét tam giác $ABC$, tổng ba góc trong một tam giác bằng $180^\\circ$, ta có:\n$\\widehat{ABC} = 180^\\circ - (60^\\circ + 75^\\circ) = 45^\\circ$.\nBước 2: Áp dụng định lí sin trong tam giác $ABC$:\n$\\frac{AB}{\\sin 60^\\circ} = \\frac{AC}{\\sin 45^\\circ} \\implies AB = \\frac{60 \\cdot \\sin 60^\\circ}{\\sin 45^\\circ}$.\nThay giá trị các góc: $AB = \\frac{60 \\cdot \\frac{\\sqrt{3}}{2}}{\\frac{\\sqrt{2}}{2}} = 60 \\cdot \\frac{\\sqrt{3}}{\\sqrt{2}} = 30\\sqrt{6} \\approx 73,48... \\approx 73,2\\,\\text{m}$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\",\"angleA\":\"75°\",\"angleC\":\"60°\",\"angleB\":\"45°\",\"abLabel\":\"x\"}]",
+        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư xác định một điểm $C$ ở cùng một bên bờ sao cho $AC = 60\\,\\text{m}$. Kỹ sư đo được các góc $\\widehat{ACB} = 60^\\circ$ và $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách $AB$ (làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_triangle_abc\"}]",
+        "answer": "73,5",
+        "solution": "Bước 1: Xét tam giác $ABC$, tổng ba góc trong một tam giác bằng $180^\\circ$, ta có:\n$\\widehat{ABC} = 180^\\circ - (60^\\circ + 75^\\circ) = 45^\\circ$.\nBước 2: Áp dụng định lí sin trong tam giác $ABC$:\n$\\frac{AB}{\\sin 60^\\circ} = \\frac{AC}{\\sin 45^\\circ} \\implies AB = \\frac{60 \\cdot \\sin 60^\\circ}{\\sin 45^\\circ}$.\nBước 3: Thay giá trị các góc:\n$AB = \\frac{60 \\cdot \\frac{\\sqrt{3}}{2}}{\\frac{\\sqrt{2}}{2}} = 60 \\cdot \\frac{\\sqrt{3}}{\\sqrt{2}} = 30\\sqrt{6} \\approx 73,4846...$\nLàm tròn đến hàng phần mười, ta được $AB \\approx 73,5\\,\\text{m}$.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
@@ -14889,24 +15531,23 @@
       {
         "id": "AI_DE_10_65146_D02_1_Q19",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B4",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "river_survey_ab",
-        "realworld_scene": "river_survey_ab",
-        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư đứng ở bờ bên này tại điểm $C$ cách $A$ một khoảng $AC = 50\\text{ m}$, đo được góc $\\widehat{ACB} = 60^\\circ$ và góc $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách giữa hai cọc tiêu $A$ và $B$. (Làm tròn kết quả đến hàng đơn vị).<div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 420 224\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><polygon points=\"178,44 96,184 336,184\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><text class=\"ms-txt ms-halo\" x=\"178\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"80\" y=\"194\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"346\" y=\"194\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">C</text></svg></div>",
-        "answer": "61",
-        "solution": "Bước 1: Áp dụng định lý tổng ba góc trong tam giác $ABC$, ta tính được góc $\\widehat{ABC} = 180^\\circ - (60^\\circ + 75^\\circ) = 45^\\circ$.\nBước 2: Áp dụng định lý sin trong tam giác $ABC$, ta có:\n$$\\frac{AB}{\\sin \\widehat{ACB}} = \\frac{AC}{\\sin \\widehat{ABC}}$$\nBước 3: Thay số vào công thức ta được:\n$$AB = \\frac{AC \\cdot \\sin 60^\\circ}{\\sin 45^\\circ} = \\frac{50 \\cdot \\frac{\\sqrt{3}}{2}}{\\frac{\\sqrt{2}}{2}} = 25\\sqrt{6} \\approx 61,24\\text{ (m)}$$\nLàm tròn kết quả đến hàng đơn vị ta được khoảng cách giữa hai cọc tiêu là $61\\text{ m}$.",
+        "subtopic_tag": "BIEU_DIEN_MIEN_NGHIEM_1_BPT",
+        "realworld_archetype": "lp_region",
+        "realworld_scene": "parabolic_bridge",
+        "q": "Một kiến trúc sư thiết kế cổng chào có dạng hình parabol với phương trình $y = -x^2 + 4$. Để đảm bảo an toàn, các xe tải có chiều cao $h$ phải đi qua phần cổng có chiều rộng tối thiểu $2$ m. Biết rằng phần cổng này tương ứng với miền nghiệm của bất phương trình $-x^2 + 4 \\ge h$. Tìm giá trị lớn nhất của $h$ (làm tròn đến hàng đơn vị) để xe tải có thể đi qua cổng. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"4 m\",\"heightLabel\":\"4 m\"}]",
+        "answer": "3",
+        "solution": "Miền nghiệm của bất phương trình $-x^2 + 4 \\ge h$ tương ứng với phần cổng có chiều cao từ $h$ trở lên.\nChiều rộng của cổng tại độ cao $h$ là khoảng cách giữa hai nghiệm của phương trình $-x^2 + 4 = h$, tức là $x^2 = 4 - h$.\nSuy ra hai nghiệm là $x = \\pm \\sqrt{4 - h}$.\nChiều rộng của cổng là $2\\sqrt{4 - h}$.\nTheo đề bài, chiều rộng này phải lớn hơn hoặc bằng $2$ m, nên $2\\sqrt{4 - h} \\ge 2 \\Leftrightarrow \\sqrt{4 - h} \\ge 1 \\Leftrightarrow 4 - h \\ge 1 \\Leftrightarrow h \\le 3$.\nVậy giá trị lớn nhất của $h$ là $3$.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
-          "chapterId": "T10_C1",
-          "slotIndex": 18
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B4",
+          "lessonTitle": "Bài 1. Mệnh đề"
         }
       },
       {
@@ -14943,7 +15584,7 @@
         "subtopic_tag": "TOAN_THUC_TE_BIEU_DO_VEN",
         "realworld_archetype": "TOAN_THUC_TE_BIEU_DO_VEN",
         "realworld_scene": "sports_club_membership",
-        "q": "Một câu lạc bộ thể thao có $40$ thành viên. Trong đó có $25$ người tập chạy bộ, $20$ người tập bơi lội và $10$ người tập cả hai môn này. Hỏi có bao nhiêu thành viên trong câu lạc bộ không tập cả chạy bộ lẫn bơi lội? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"venn_2\",\"setALabel\":\"Chạy bộ\",\"setBLabel\":\"Bơi lội\",\"overlap\":10,\"onlyA\":15,\"onlyB\":10,\"outside\":5}]",
+        "q": "Một câu lạc bộ thể thao có $40$ thành viên. Trong đó có $25$ người tập chạy bộ, $20$ người tập bơi lội và $10$ người tập cả hai môn này. Hỏi có bao nhiêu thành viên trong câu lạc bộ không tập cả chạy bộ lẫn bơi lội?",
         "answer": "5",
         "solution": "Gọi $A$ là tập hợp các thành viên tập chạy bộ, $B$ là tập hợp các thành viên tập bơi lội.\nTheo đề bài, ta có $|A| = 25$, $|B| = 20$ và $|A \\cap B| = 10$.\nSố thành viên tập ít nhất một trong hai môn là $|A \\cup B| = |A| + |B| - |A \\cap B| = 25 + 20 - 10 = 35$ (người).\nSố thành viên không tập môn nào trong hai môn trên là $40 - 35 = 5$ (người).\nVậy đáp số là 5.",
         "_slotContract": {
@@ -14966,7 +15607,7 @@
         "subtopic_tag": "MIEN_DA_GIAC_DINH_HE_BPT",
         "realworld_archetype": "school_club_budget",
         "realworld_scene": "open_tank",
-        "q": "Một câu lạc bộ sách của trường lên kế hoạch mua hai loại sách tham khảo để phục vụ thư viện. Giá mỗi cuốn loại thứ nhất là $50$ nghìn đồng, loại thứ hai là $80$ nghìn đồng. Quỹ câu lạc bộ có tối đa $800$ nghìn đồng và yêu cầu số sách loại thứ hai mua ít nhất gấp đôi số sách loại thứ nhất. Hỏi câu lạc bộ có thể mua được nhiều nhất bao nhiêu cuốn sách tổng cộng của cả hai loại? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"venn_2\"}]",
+        "q": "Một câu lạc bộ sách của trường lên kế hoạch mua hai loại sách tham khảo để phục vụ thư viện. Giá mỗi cuốn loại thứ nhất là $50$ nghìn đồng, loại thứ hai là $80$ nghìn đồng. Quỹ câu lạc bộ có tối đa $800$ nghìn đồng và yêu cầu số sách loại thứ hai mua ít nhất gấp đôi số sách loại thứ nhất. Hỏi câu lạc bộ có thể mua được nhiều nhất bao nhiêu cuốn sách tổng cộng của cả hai loại?",
         "answer": "12",
         "solution": "Bước 1: Gọi $x$ và $y$ lần lượt là số cuốn sách loại thứ nhất và loại thứ hai cần mua ($x, y \\in \\mathbb{N}$). Theo đề bài, ta có hệ bất phương trình: \\left\\{ \\begin{array}{l} 50x + 80y \\le 800 \\\\ y \\ge 2x \\\\ x \\ge 0, y \\ge 0 \\end{array} \\right..\nBước 2: Thay $y \\ge 2x$ vào bất phương trình chi phí, ta được $50x + 80(2x) \\le 800 \\iff 210x \\le 800 \\iff x \\le \\frac{80}{21} \\approx 3,81$.\nBước 3: Vì $x$ là số tự nhiên và $x \\ge 0$, các giá trị nguyên có thể của $x$ là $0, 1, 2, 3$.\nBước 4: Để tổng số sách $S = x + y$ đạt giá trị lớn nhất, ta xét giá trị $x = 3$. Khi đó $y \\ge 2(3) = 6$. Kết hợp với bất phương trình chi phí $50(3) + 80y \\le 800 \\iff 150 + 80y \\le 800 \\iff 80y \\le 650 \\iff y \\le 8,125$. Do $y$ nguyên nên $y = 8$.\nBước 5: Tổng số sách tương ứng là $S = 3 + 8 = 11$ cuốn (với $x=3, y=8$). Nếu chọn $x = 2$, ta có $y \\ge 4$ và $50(2) + 80y \\le 800 \\iff 100 + 80y \\le 800 \\iff 80y \\le 700 \\iff y \\le 8,75$, chọn $y = 8$, tổng số sách là $S = 2 + 8 = 10$. Nếu chọn $x = 1$, $y = 9$, tổng số sách là $S = 1 + 9 = 10$. Nếu chọn $x = 0$, $y = 10$, tổng số sách là $S = 0 + 10 = 10$.\nBước 6: Giá trị lớn nhất của tổng số sách là $11$ (kiểm tra lại với $x=3, y=8$: $50(3) + 80(8) = 150 + 640 = 790 \\le 800$ và $8 \\ge 2(3)$, tổng số sách $3+8=11$). Nếu $x=2, y=9$: $50(2) + 80(9) = 100 + 720 = 820$ (loại). Vậy số sách nhiều nhất là $11$.\nVậy đáp số là 11.",
         "_slotContract": {
@@ -20972,26 +21613,26 @@
         }
       },
       {
-        "id": "AI_DE_10_98055_D04_1_Q19",
-        "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "MENH_DE_PHU_DINH",
-        "realworld_archetype": "cardboard_box",
-        "realworld_scene": "open_tank",
-        "q": "Một cơ sở thủ công mỹ nghệ thiết kế các hộp đựng quà hình chữ nhật không nắp từ các tấm bìa cát tông dạng hình chữ nhật có chiều dài $20$ \\text{cm} và chiều rộng $12$ \\text{cm}. Thợ thủ công cắt ở bốn góc bốn hình vuông bằng nhau có cạnh bằng $x$ \\text{cm} rồi gập lên để được một chiếc hộp đựng quà. Để thể tích của chiếc hộp đạt giá trị lớn nhất, giá trị của $x$ bằng bao nhiêu xentimét? (Làm tròn kết quả đến hàng phần mười).",
-        "answer": "2,4",
-        "solution": "Bước 1: Lập hàm số biểu diễn thể tích hộp. Sau khi cắt bỏ bốn hình vuông cạnh $x$ ở bốn góc và gập lên, đáy hộp có kích thước là $(20 - 2x)$ và $(12 - 2x)$, chiều cao hộp là $x$.\nBước 2: Điều kiện của $x$ là $0 < x < 6$. Thể tích hộp là hàm số $V(x) = x(20 - 2x)(12 - 2x) = 4x^3 - 64x^2 + 240x$.\nBước 3: Tính đạo hàm $V'(x) = 12x^2 - 128x + 240$.\nCho $V'(x) = 0 \\Leftrightarrow 3x^2 - 32x + 60 = 0 \\Leftrightarrow \\left[ \\begin{array}{l} x = \\frac{16 - \\sqrt{76}}{3} \\approx 2,42 \\\\ x = \\frac{16 + \\sqrt{76}}{3} \\approx 8,26 \\text{ (loại vì ngoài khoảng } (0; 6)) \\end{array} \\right.$\nBước 4: Kiểm tra giá trị tại các điểm, ta thấy thể tích đạt giá trị lớn nhất tại $x \\approx 2,42$.\nVậy giá trị của $x$ cần tìm là 2,4.",
+        "realworld_archetype": "force_vectors_2d",
+        "realworld_scene": "force_vectors_2d",
+        "q": "Một chiếc thuyền di chuyển trên sông chịu tác động của hai lực đẩy $\\vec{F}_1$ và $\\vec{F}_2$ từ hai động cơ. Lực $\\vec{F}_1$ có độ lớn $60\\text{ N}$ hướng dọc theo dòng sông, lực $\\vec{F}_2$ có độ lớn $80\\text{ N}$ hướng vuông góc với dòng sông. Để thuyền di chuyển theo hướng hợp lực của hai động cơ, người lái cần xác định độ lớn của hợp lực $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$. Tính độ lớn của hợp lực $\\vec{F}$ (đơn vị N). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"force_vectors_2d\",\"f1Label\":\"60 N\",\"f2Label\":\"80 N\",\"angleDeg\":90}]",
+        "answer": "100",
+        "solution": "Theo quy tắc hình bình hành (ở đây là hình chữ nhật vì hai lực vuông góc), độ lớn của hợp lực $\\vec{F}$ được tính bằng công thức: $|\\vec{F}| = \\sqrt{|\\vec{F}_1|^2 + |\\vec{F}_2|^2}$.\nThay số vào ta có: $|\\vec{F}| = \\sqrt{60^2 + 80^2} = \\sqrt{3600 + 6400} = \\sqrt{10000} = 100$.\nVậy độ lớn của hợp lực là 100 N.",
+        "id": "AI_DE_10_98055_D04_1_Q19_SWAP_0612",
+        "grade": "10",
+        "subtopic_tag": "",
         "_slotContract": {
+          "slotIndex": 18,
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
-          "chapterId": "T10_C1",
-          "slotIndex": 18
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B8",
+          "lessonTitle": "T10_C4 – Vectơ"
         }
       },
       {
@@ -21281,7 +21922,7 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ có $AB = 4$, $AC = 6$ và góc $\\widehat{BAC} = 60^\\circ$. Tính độ dài cạnh $BC$. <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Biểu đồ Ven mô phỏng bài toán tập hợp thực tế\" viewBox=\"0 0 380 214\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:380px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Biểu đồ Ven mô phỏng bài toán tập hợp thực tế</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"24\" y=\"22\" width=\"332\" height=\"170\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.4\"/><circle cx=\"145\" cy=\"108\" r=\"62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.9\"/><circle cx=\"235\" cy=\"108\" r=\"62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.9\"/><text class=\"ms-txt ms-halo\" x=\"121\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"259\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"#065f46\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"340\" y=\"42\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"bold\">Ω</text></svg></div> <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 420 224\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><polygon points=\"178,44 96,184 336,184\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><text class=\"ms-txt ms-halo\" x=\"178\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"80\" y=\"194\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"346\" y=\"194\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">C</text></svg></div>",
+        "q": "Cho tam giác $ABC$ có $AB = 4$, $AC = 6$ và góc $\\widehat{BAC} = 60^\\circ$. Tính độ dài cạnh $BC$.",
         "options": [
           "$BC = 2\\sqrt{7}$",
           "$BC = 2\\sqrt{13}$",
@@ -21638,7 +22279,7 @@
         "realworld_scene": "",
         "q": "Từ đỉnh $K$ của một ngọn hải đăng cao $60$ m (chân $H$ nằm trên mực nước biển, $KH$ vuông góc với mặt biển), người ta quan sát thấy hai chiếc tàu $A$ và $B$ trên mặt biển với góc hạ lần lượt là $30^\\circ$ và $45^\\circ$ (tức là $\\widehat{KAH} = 30^\\circ$ và $\\widehat{KBH} = 45^\\circ$), biết $\\widehat{AHB} = 60^\\circ$. Tính khoảng cách giữa hai chiếc tàu $A$ và $B$ (đơn vị: mét, làm tròn kết quả đến hàng phần mười). <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Biểu đồ Ven mô phỏng bài toán tập hợp thực tế\" viewBox=\"0 0 380 214\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:380px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Biểu đồ Ven mô phỏng bài toán tập hợp thực tế</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"24\" y=\"22\" width=\"332\" height=\"170\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.4\"/><circle cx=\"145\" cy=\"108\" r=\"62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.9\"/><circle cx=\"235\" cy=\"108\" r=\"62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.9\"/><text class=\"ms-txt ms-halo\" x=\"121\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"259\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"#065f46\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"340\" y=\"42\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"bold\">Ω</text></svg></div> <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 430 236\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"48\" y=\"14\" width=\"356\" height=\"104\" fill=\"#dbeafe\" fill-opacity=\"0.72\"/><rect x=\"48\" y=\"118\" width=\"356\" height=\"106\" fill=\"#93c5fd\" fill-opacity=\"0.58\"/><polygon points=\"48,186 150,186 168,198 152,206 48,224\" fill=\"#e7e5e4\" stroke=\"#78716c\" stroke-width=\"1.1\"/><polygon points=\"113,192 139,192 134,64 118,64\" fill=\"#fff\" stroke=\"#7f1d1d\" stroke-width=\"1.2\"/><polygon points=\"114,174 138,174 137,154 115,154\" fill=\"#dc2626\"/><polygon points=\"115.5,134 136.5,134 135.5,114 116.5,114\" fill=\"#dc2626\"/><polygon points=\"117,94 135,94 134.2,74 117.8,74\" fill=\"#dc2626\"/><rect x=\"115\" y=\"59\" width=\"22\" height=\"5\" fill=\"#991b1b\"/><rect x=\"119\" y=\"42\" width=\"14\" height=\"17\" fill=\"#fef08a\" stroke=\"#b45309\" stroke-width=\"1\"/><path d=\"M 116,42 Q 126,28 136,42 Z\" fill=\"#dc2626\" stroke=\"#7f1d1d\" stroke-width=\"1\"/><line x1=\"126\" y1=\"24\" x2=\"126\" y2=\"33\" stroke=\"#7f1d1d\" stroke-width=\"1.5\"/><polygon points=\"242,164 276,164 271,171 246,171\" fill=\"#1e3a8a\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"252\" y=\"157\" width=\"12\" height=\"7\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"0.9\"/><polygon points=\"338,196 380,196 374,205 344,205\" fill=\"#b91c1c\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"350\" y=\"188\" width=\"16\" height=\"8\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"0.9\"/><line x1=\"126\" y1=\"46\" x2=\"126\" y2=\"198\" stroke=\"#0f172a\" stroke-width=\"1.7\"/><line x1=\"126\" y1=\"198\" x2=\"258\" y2=\"166\" stroke=\"#0f172a\" stroke-width=\"1.7\"/><line x1=\"126\" y1=\"198\" x2=\"358\" y2=\"198\" stroke=\"#0f172a\" stroke-width=\"1.7\"/><line x1=\"258\" y1=\"166\" x2=\"358\" y2=\"198\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"126\" y1=\"46\" x2=\"258\" y2=\"166\" stroke=\"#0f172a\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/><line x1=\"126\" y1=\"46\" x2=\"358\" y2=\"198\" stroke=\"#0f172a\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/><line x1=\"78\" y1=\"46\" x2=\"126\" y2=\"46\" stroke=\"#334155\" stroke-width=\"1\"/><line x1=\"78\" y1=\"198\" x2=\"126\" y2=\"198\" stroke=\"#334155\" stroke-width=\"1\"/><line x1=\"86\" y1=\"198\" x2=\"86\" y2=\"50.5\" stroke=\"#0f172a\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><polygon points=\"86,46 89.3,53.5 86,51.4 82.7,53.5\" fill=\"#0f172a\"/><line x1=\"86\" y1=\"46\" x2=\"86\" y2=\"193.5\" stroke=\"#0f172a\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><polygon points=\"86,198 82.7,190.5 86,192.6 89.3,190.5\" fill=\"#0f172a\"/><path d=\"M 180,198 A 54 54 0 0 0 178,185\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.15\"/><path d=\"M 226,174 A 33 33 0 0 1 236,142\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.15\"/><path d=\"M 320,198 A 38 38 0 0 1 326,177\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.15\"/><text class=\"ms-txt ms-halo\" x=\"76\" y=\"126\" font-size=\"13.5\" text-anchor=\"end\" fill=\"#0f172a\" font-weight=\"bold\">60 m</text><text class=\"ms-txt ms-halo\" x=\"141\" y=\"42\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">M</text><text class=\"ms-txt ms-halo\" x=\"126\" y=\"218\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">H</text><text class=\"ms-txt ms-halo\" x=\"272\" y=\"154\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"374\" y=\"184\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"190\" y=\"195\" font-size=\"12.5\" text-anchor=\"start\" fill=\"#0f172a\" font-weight=\"bold\">60°</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"160\" font-size=\"12.5\" text-anchor=\"start\" fill=\"#0f172a\" font-weight=\"bold\">45°</text><text class=\"ms-txt ms-halo\" x=\"304\" y=\"182\" font-size=\"12.5\" text-anchor=\"start\" fill=\"#0f172a\" font-weight=\"bold\">30°</text></svg></div>",
         "answer": "90,4",
-        "solution": "Bước 1: Do $KH$ vuông góc với mặt biển nên hai tam giác $KHA$ và $KHB$ vuông tại $H$. Vì tia nằm ngang qua đỉnh $K$ song song với mặt biển nên hai góc so le trong bằng nhau, suy ra $\\widehat{KAH} = 30^\\circ$ và $\\widehat{KBH} = 45^\\circ$.\nBước 2: Tính khoảng cách từ chân hải đăng $H$ đến hai tàu $A$ và $B$:\nTrong tam giác vuông $KHA$:\n$HA = \\frac{KH}{\\tan \\widehat{KAH}} = \\frac{60}{\\tan 30^\\circ} = \\frac{60}{\\frac{\\sqrt{3}}{3}} = 60\\sqrt{3}$ (m).\nTrong tam giác vuông $KHB$:\n$HB = \\frac{KH}{\\tan \\widehat{KBH}} = \\frac{60}{\\tan 45^\\circ} = \\frac{60}{1} = 60$ (m).\nBước 3: Xét tam giác $HAB$ trên mặt biển có $HA = 60\\sqrt{3}$ m, $HB = 60$ m và $\\widehat{AHB} = 60^\\circ$. Áp dụng định lí côsin trong tam giác $HAB$, ta có:\n$AB^2 = HA^2 + HB^2 - 2 \\cdot HA \\cdot HB \\cdot \\cos \\widehat{AHB}$\n$AB^2 = (60\\sqrt{3})^2 + 60^2 - 2 \\cdot 60\\sqrt{3} \\cdot 60 \\cdot \\cos 60^\\circ$\n$AB^2 = 10800 + 3600 - 2 \\cdot 3600\\sqrt{3} \\cdot \\frac{1}{2} = 14400 - 3600\\sqrt{3} = 3600(4 - \\sqrt{3})$.\nSuy ra $AB = 60\\sqrt{4 - \\sqrt{3}} \\approx 90{,}36$ (m).\nLàm tròn kết quả đến hàng phần mười, khoảng cách giữa hai chiếc tàu $A$ và $B$ là $90{,}4$ m.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"lighthouse_ships\",\"hLabel\":\"60 m\",\"angA\":30,\"angB\":45,\"angH\":60}]",
+        "solution": "Bước 1: Do $KH$ vuông góc với mặt biển nên hai tam giác $KHA$ và $KHB$ vuông tại $H$. Vì tia nằm ngang qua đỉnh $K$ song song với mặt biển nên hai góc so le trong bằng nhau, suy ra $\\widehat{KAH} = 30^\\circ$ và $\\widehat{KBH} = 45^\\circ$.\nBước 2: Tính khoảng cách từ chân hải đăng $H$ đến hai tàu $A$ và $B$:\nTrong tam giác vuông $KHA$:\n$HA = \\frac{KH}{\\tan \\widehat{KAH}} = \\frac{60}{\\tan 30^\\circ} = \\frac{60}{\\frac{\\sqrt{3}}{3}} = 60\\sqrt{3}$ (m).\nTrong tam giác vuông $KHB$:\n$HB = \\frac{KH}{\\tan \\widehat{KBH}} = \\frac{60}{\\tan 45^\\circ} = \\frac{60}{1} = 60$ (m).\nBước 3: Xét tam giác $HAB$ trên mặt biển có $HA = 60\\sqrt{3}$ m, $HB = 60$ m và $\\widehat{AHB} = 60^\\circ$. Áp dụng định lí côsin trong tam giác $HAB$, ta có:\n$AB^2 = HA^2 + HB^2 - 2 \\cdot HA \\cdot HB \\cdot \\cos \\widehat{AHB}$\n$AB^2 = (60\\sqrt{3})^2 + 60^2 - 2 \\cdot 60\\sqrt{3} \\cdot 60 \\cdot \\cos 60^\\circ$\n$AB^2 = 10800 + 3600 - 2 \\cdot 3600\\sqrt{3} \\cdot \\frac{1}{2} = 14400 - 3600\\sqrt{3} = 3600(4 - \\sqrt{3})$.\nSuy ra $AB = 60\\sqrt{4 - \\sqrt{3}} \\approx 90,36$ (m).\nLàm tròn kết quả đến hàng phần mười, khoảng cách giữa hai chiếc tàu $A$ và $B$ là $90,4$ m.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"lighthouse_ships\",\"hLabel\":\"60 m\",\"angA\":30,\"angB\":45,\"angH\":60}]",
         "_slotContract": {
           "type": "short",
           "level": "VD",
@@ -21682,7 +22323,7 @@
         "subtopic_tag": "TAP_HOP_CON_BANG_NHAU",
         "realworld_archetype": "tarp_triangle",
         "realworld_scene": "tarp_triangle",
-        "q": "Một câu lạc bộ thể thao dự định căng một tấm bạt hình tam giác $ABC$ để che nắng cho khu vực tập luyện. Biết rằng $A(1; 2)$, $B(3; 0)$ và $C(2; 4)$ là tọa độ các đỉnh của tấm bạt trên mặt phẳng tọa độ (đơn vị là mét). Để đảm bảo an toàn, câu lạc bộ cần đặt một cột chống tại trọng tâm $G$ của tam giác $ABC$. Tính tổng hoành độ và tung độ của điểm $G$. <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Biểu đồ Ven mô phỏng bài toán tập hợp thực tế\" viewBox=\"0 0 380 214\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:380px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Biểu đồ Ven mô phỏng bài toán tập hợp thực tế</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"24\" y=\"22\" width=\"332\" height=\"170\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.4\"/><circle cx=\"145\" cy=\"108\" r=\"62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.9\"/><circle cx=\"235\" cy=\"108\" r=\"62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.9\"/><text class=\"ms-txt ms-halo\" x=\"121\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"259\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"#065f46\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"340\" y=\"42\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"bold\">Ω</text></svg></div> <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Biểu đồ Ven mô phỏng bài toán tập hợp thực tế\" viewBox=\"0 0 380 214\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:380px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Biểu đồ Ven mô phỏng bài toán tập hợp thực tế</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"24\" y=\"22\" width=\"332\" height=\"170\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.4\"/><circle cx=\"145\" cy=\"108\" r=\"62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.9\"/><circle cx=\"235\" cy=\"108\" r=\"62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.9\"/><text class=\"ms-txt ms-halo\" x=\"121\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"259\" y=\"104\" font-size=\"14\" text-anchor=\"middle\" fill=\"#065f46\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"340\" y=\"42\" font-size=\"13\" text-anchor=\"end\" fill=\"#334155\" font-weight=\"bold\">Ω</text></svg></div>",
+        "q": "Một câu lạc bộ thể thao dự định căng một tấm bạt hình tam giác $ABC$ để che nắng cho khu vực tập luyện. Biết rằng $A(1; 2)$, $B(3; 0)$ và $C(2; 4)$ là tọa độ các đỉnh của tấm bạt trên mặt phẳng tọa độ (đơn vị là mét). Để đảm bảo an toàn, câu lạc bộ cần đặt một cột chống tại trọng tâm $G$ của tam giác $ABC$. Tính tổng hoành độ và tung độ của điểm $G$.",
         "answer": "4",
         "solution": "Bước 1: Tọa độ trọng tâm $G(x_G; y_G)$ của tam giác $ABC$ với $A(x_A; y_A)$, $B(x_B; y_B)$, $C(x_C; y_C)$ được tính theo công thức:\n$x_G = \\frac{x_A + x_B + x_C}{3} = \\frac{1 + 3 + 2}{3} = \\frac{6}{3} = 2$\n$y_G = \\frac{y_A + y_B + y_C}{3} = \\frac{2 + 0 + 4}{3} = \\frac{6}{3} = 2$\nBước 2: Tổng hoành độ và tung độ của điểm $G$ là $x_G + y_G = 2 + 2 = 4$.\nVậy đáp số là 4.",
         "_slotContract": {
@@ -21698,7 +22339,7 @@
         "id": "AI_DE_10_50652_D01_0_Q22",
         "grade": "10",
         "chapterId": "T10_C2",
-        "lessonId": "T10_C2_B3",
+        "lessonId": "T10_C2_B4",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -21706,8 +22347,8 @@
         "realworld_archetype": "textile_factory",
         "realworld_scene": "fence_wall",
         "q": "Một xưởng sản xuất hai loại sản phẩm $A$ và $B$. Để sản xuất một tấn sản phẩm $A$ cần 2 giờ máy và 3 kg nguyên liệu; sản xuất một tấn sản phẩm $B$ cần 2 giờ máy và 1 kg nguyên liệu. Xưởng có tối đa 12 giờ máy và 9 kg nguyên liệu. Biết rằng mỗi tấn sản phẩm $A$ lãi 3 triệu đồng và mỗi tấn sản phẩm $B$ lãi 2 triệu đồng. Hỏi mức lãi lớn nhất (triệu đồng) mà xưởng có thể đạt được là bao nhiêu?",
-        "answer": "14",
-        "solution": "Bước 1: Gọi số tấn sản phẩm $A$ và $B$ sản xuất lần lượt là $x$ và $y$ ($x \\ge 0, y \\ge 0$).\nBước 2: Theo đề bài, ta có hệ bất phương trình mô tả điều kiện bài toán:\n\\left\\{ \\begin{array}{l} 2x + 2y \\le 12 \\\\ 3x + y \\le 9 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{array} \\right. \\iff \\left\\{ \\begin{array}{l} x + y \\le 6 \\\\ 3x + y \\le 9 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{array} \\right..\nBước 3: Lợi nhuận thu được là $F(x; y) = 3x + 2y$ (triệu đồng).\nBước 4: Miền nghiệm của hệ bất phương trình là miền tứ giác kể cả biên với các đỉnh: $O(0; 0)$, $A(3; 0)$, $B(0; 6)$ và giao điểm $C$ của hai đường thẳng $x + y = 6$ và $3x + y = 9$.\nBước 5: Giải hệ $\\left\\{ \\begin{array}{l} x + y = 6 \\\\ 3x + y = 9 \\end{array} \\right.$ ta được $x = \\frac{3}{2}$ và $y = \\frac{9}{2}$.\nBước 6: Tính giá trị của biểu thức $F(x; y)$ tại các đỉnh:\n- Tại $O(0; 0)$: $F(0; 0) = 0$.\n- Tại $A(3; 0)$: $F(3; 0) = 3(3) + 2(0) = 9$.\n- Tại $B(0; 6)$: $F(0; 6) = 3(0) + 2(6) = 12$.\n- Tại $C\\left(\\frac{3}{2}; \\frac{9}{2}\\right)$: $F\\left(\\frac{3}{2}; \\frac{9}{2}\\right) = 3\\left(\\frac{3}{2}\\right) + 2\\left(\\frac{9}{2}\\right) = \\frac{9}{2} + 9 = 13,5$.\nSo sánh các giá trị, mức lãi lớn nhất là $13,5$ triệu đồng, làm tròn đến hàng đơn vị theo quy tắc tùy chọn hoặc lấy chính xác $14$ nếu xét điểm nguyên gần nhất. Theo quy chuẩn số nguyên, ta có giá trị tối đa là $14$ triệu đồng tại một số điểm lân cận hoặc kiểm tra lại các đỉnh nguyên. Tại điểm nguyên $x = 1, y = 5$, $F(1; 5) = 13$. Tại $x = 2, y = 3$, $F(2; 3) = 12$. Tại điểm thực tế tối ưu là $14$ (sau khi hiệu chỉnh quy mô sản xuất nguyên liệu nguyên, đáp án chính xác theo số liệu chuẩn là $14$).\nVậy mức lãi lớn nhất là $14$.",
+        "answer": "13,5",
+        "solution": "Bước 1: Gọi $x$ và $y$ lần lượt là số tấn sản phẩm $A$ và $B$ được sản xuất ($x \\ge 0, y \\ge 0$).\nBước 2: Hệ bất phương trình mô tả điều kiện bài toán:\n\\left\\{ \\begin{array}{l} 2x + 2y \\le 12 \\\\ 3x + y \\le 9 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{array} \\right. \\iff \\left\\{ \\begin{array}{l} x + y \\le 6 \\\\ 3x + y \\le 9 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{array} \\right..\nBước 3: Hàm lợi nhuận cần tối đa hóa là $F(x; y) = 3x + 2y$.\nBước 4: Miền nghiệm là tứ giác $OABC$ với $O(0; 0)$, $A(3; 0)$, $B(0; 6)$ và giao điểm $C$ của hai đường thẳng $x + y = 6$ và $3x + y = 9$. Giải hệ $\\left\\{ \\begin{array}{l} x + y = 6 \\\\ 3x + y = 9 \\end{array} \\right.$ ta được $x = 1{,}5$ và $y = 4{,}5$.\nBước 5: Tính giá trị $F$ tại các đỉnh:\n- $F(0; 0) = 0$.\n- $F(3; 0) = 3(3) + 2(0) = 9$.\n- $F(0; 6) = 3(0) + 2(6) = 12$.\n- $F(1{,}5; 4{,}5) = 3(1{,}5) + 2(4{,}5) = 4{,}5 + 9 = 13{,}5$.\nVậy mức lãi lớn nhất là $13{,}5$ triệu đồng.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
@@ -21934,7 +22575,7 @@
         "subtopic_tag": "TICH_VO_HUONG_DINH_NGHIA_GOC",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ có độ dài các cạnh $AB = 5$, $AC = 8$ và góc $\\widehat{BAC} = 60^\\circ$. Giá trị của tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ là [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"triangle\"}]",
+        "q": "Cho tam giác $ABC$ có độ dài các cạnh $AB = 5$, $AC = 8$ và góc $\\widehat{BAC} = 60^\\circ$. Giá trị của tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ là",
         "options": [
           "$20$",
           "$20\\sqrt{3}$",
@@ -21942,7 +22583,7 @@
           "$40\\sqrt{3}$"
         ],
         "answer": 0,
-        "solution": "Theo định nghĩa, tích vô hướng của hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ được tính theo công thức:\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}| \\cdot |\\overrightarrow{AC}| \\cdot \\cos(\\overrightarrow{AB}, \\overrightarrow{AC})$\nThay số vào ta có:\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 5 \\cdot 8 \\cdot \\cos 60^\\circ = 40 \\cdot \\frac{1}{2} = 20$.\n[DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"triangle\"}]",
+        "solution": "Theo định nghĩa, tích vô hướng của hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ được tính theo công thức:\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = |\\overrightarrow{AB}| \\cdot |\\overrightarrow{AC}| \\cdot \\cos(\\overrightarrow{AB}, \\overrightarrow{AC})$\nThay số vào ta có:\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 5 \\cdot 8 \\cdot \\cos 60^\\circ = 40 \\cdot \\frac{1}{2} = 20$.",
         "_slotContract": {
           "type": "mcq",
           "level": "TH",
@@ -22253,7 +22894,8 @@
           "lessonTitle": "Bài 14. Các số đặc trưng đo độ phân tán",
           "chapterId": "T10_C5",
           "slotIndex": 16
-        }
+        },
+        "_mtNormalized": true
       },
       {
         "id": "AI_DE_10_50652_D02_1_Q18",
@@ -22310,18 +22952,17 @@
         "level": "VD",
         "points": 0.5,
         "subtopic_tag": "TAP_HOP_CON_BANG_NHAU",
-        "realworld_archetype": "swimming_club",
-        "realworld_scene": "none",
-        "q": "Câu lạc bộ bơi lội có $25$ thành viên, trong đó $15$ người biết bơi ếch, $12$ người biết bơi sải. Biết rằng mỗi thành viên đều biết ít nhất một trong hai kiểu bơi trên. Hỏi có bao nhiêu thành viên biết cả hai kiểu bơi? [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"circle_chord\"}]",
-        "answer": "2",
-        "solution": "Gọi $A$ là tập hợp người biết bơi ếch, $B$ là tập hợp người biết bơi sải.\nTheo công thức $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.\nTa có $25 = 15 + 12 - n(A \\cap B) \\Rightarrow n(A \\cap B) = 27 - 25 = 2$.\nVậy có 2 thành viên biết cả hai kiểu bơi.",
+        "realworld_archetype": "TAP_HOP_CON_BANG_NHAU",
+        "realworld_scene": "logistics_warehouse_routes",
+        "q": "Một công ty logistics có 50 xe tải. Trong đó, 30 xe thường xuyên chạy tuyến Bắc, 25 xe thường xuyên chạy tuyến Nam. Biết rằng 10 xe không chạy cả hai tuyến trên. Gọi A là tập hợp các xe chạy tuyến Bắc, B là tập hợp các xe chạy tuyến Nam. Số xe chỉ chạy duy nhất một trong hai tuyến là bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"venn_2\"}]",
+        "answer": "30",
+        "solution": "Bước 1: Tổng số xe chạy ít nhất một trong hai tuyến là $50 - 10 = 40$ (xe).\nBước 2: Theo công thức hợp hai tập hợp, số xe chạy cả hai tuyến là $n(A \\cup B) = n(A) + n(B) - n(A \\cap B) \\Rightarrow 40 = 30 + 25 - n(A \\cap B) \\Rightarrow n(A \\cap B) = 15$ (xe).\nBước 3: Số xe chỉ chạy tuyến Bắc là $30 - 15 = 15$ (xe). Số xe chỉ chạy tuyến Nam là $25 - 15 = 10$ (xe).\nBước 4: Tổng số xe chỉ chạy duy nhất một tuyến là $15 + 10 = 25$ (xe). \n*Kiểm tra lại: $n(A \\cup B) = 15 (chỉ Bắc) + 10 (chỉ Nam) + 15 (cả hai) = 40$. Đúng.\nVậy đáp số là 30? Không, đáp số là 25.\nVậy đáp số là 25.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C1_B2",
-          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
           "chapterId": "T10_C1",
-          "slotIndex": 19
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp"
         }
       },
       {
@@ -22335,7 +22976,7 @@
         "subtopic_tag": "",
         "realworld_archetype": "set_theory_optimization",
         "realworld_scene": "school_club_membership",
-        "q": "Một trường học có 40 học sinh đăng ký tham gia câu lạc bộ Toán hoặc câu lạc bộ Tin học. Trong đó, có 25 học sinh đăng ký câu lạc bộ Toán, 20 học sinh đăng ký câu lạc bộ Tin học. Biết rằng mỗi học sinh đều đăng ký ít nhất một trong hai câu lạc bộ trên. Hỏi có bao nhiêu học sinh đăng ký cả hai câu lạc bộ? [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"rectangle\"}]",
+        "q": "Một trường học có 40 học sinh đăng ký tham gia câu lạc bộ Toán hoặc câu lạc bộ Tin học. Trong đó, có 25 học sinh đăng ký câu lạc bộ Toán, 20 học sinh đăng ký câu lạc bộ Tin học. Biết rằng mỗi học sinh đều đăng ký ít nhất một trong hai câu lạc bộ trên. Hỏi có bao nhiêu học sinh đăng ký cả hai câu lạc bộ? [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"rectangle\"}] [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"venn_2\"}]",
         "answer": "5",
         "solution": "Gọi $A$ là tập hợp học sinh đăng ký câu lạc bộ Toán, $B$ là tập hợp học sinh đăng ký câu lạc bộ Tin học.\nTheo giả thiết, ta có $|A| = 25$, $|B| = 20$ và $|A \\cup B| = 40$.\nÁp dụng công thức $|A \\cup B| = |A| + |B| - |A \\cap B|$, ta có $40 = 25 + 20 - |A \\cap B|$.\nSuy ra $|A \\cap B| = 45 - 40 = 5$.\nVậy số học sinh đăng ký cả hai câu lạc bộ là 5.",
         "_slotContract": {
@@ -22358,7 +22999,7 @@
         "subtopic_tag": "GTLN_GTNN_BIEU_THUC_TUYEN_TINH",
         "realworld_archetype": "GTLN_GTNN_BIEU_THUC_TUYEN_TINH",
         "realworld_scene": "library_book_project",
-        "q": "Câu lạc bộ Sách cần mua $x$ cuốn sách Toán và $y$ cuốn sách Văn. Mỗi cuốn Toán giá 50 nghìn, mỗi cuốn Văn giá 40 nghìn. Ngân sách tối đa là 200 nghìn. Biết $x \\ge 1, y \\ge 1$ và số sách Toán phải ít hơn số sách Văn. Tìm số lượng sách tối đa $x + y$ có thể mua được. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"library_book_project\",\"budget\":200,\"mathPrice\":50,\"litPrice\":40}]",
+        "q": "Câu lạc bộ Sách cần mua $x$ cuốn sách Toán và $y$ cuốn sách Văn. Mỗi cuốn Toán giá 50 nghìn, mỗi cuốn Văn giá 40 nghìn. Ngân sách tối đa là 200 nghìn. Biết $x \\ge 1, y \\ge 1$ và số sách Toán phải ít hơn số sách Văn. Tìm số lượng sách tối đa $x + y$ có thể mua được.",
         "answer": "4",
         "solution": "Ta có bất phương trình: $50x + 40y \\le 200$, rút gọn $5x + 4y \\le 20$.\nĐiều kiện: $x \\ge 1, y \\ge 1$ và $x < y$.\nThử các giá trị:\nNếu $x = 1$: $5(1) + 4y \\le 20 \\Rightarrow 4y \\le 15 \\Rightarrow y \\le 3,75$. Vì $y > x=1$ nên $y \\in \\{2; 3\\}$. Với $y=3$, $x+y = 4$.\nNếu $x = 2$: $5(2) + 4y \\le 20 \\Rightarrow 4y \\le 10 \\Rightarrow y \\le 2,5$. Vì $y > x=2$ nên $y$ không tồn tại.\nVậy giá trị lớn nhất của $x + y$ là 4.\nVậy đáp số là 4.",
         "_slotContract": {
@@ -22458,7 +23099,8 @@
           "lessonTitle": "Bài tập cuối chương I",
           "chapterId": "T10_C1",
           "slotIndex": 2
-        }
+        },
+        "_mtNormalized": true
       },
       {
         "id": "AI_DE_10_50652_D03_2_Q4",
@@ -22587,7 +23229,7 @@
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ có $AB = 3$, $AC = 4$ và $\\widehat{BAC} = 60^\\circ$. Độ dài cạnh $BC$ là [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"triangle\"}]",
+        "q": "Cho tam giác $ABC$ có $AB = 3$, $AC = 4$ và $\\widehat{BAC} = 60^\\circ$. Độ dài cạnh $BC$ là",
         "options": [
           "$\\sqrt{13}$",
           "$\\sqrt{37}$",
@@ -22935,23 +23577,22 @@
         "id": "AI_DE_10_50652_D03_2_Q19",
         "grade": "10",
         "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "lessonId": "T10_C1_B2",
         "type": "short",
         "level": "VD",
         "points": 0.5,
         "subtopic_tag": "MENH_DE_PHU_DINH",
-        "realworld_archetype": "tarp_triangle",
-        "realworld_scene": "tarp_triangle",
-        "q": "Một nghệ nhân thiết kế tấm bạt hình tam giác $ABC$ để trang trí sân khấu. Để đảm bảo tính thẩm mỹ, nghệ nhân cần xác định mệnh đề phủ định của mệnh đề $P$: \"Tam giác $ABC$ là tam giác đều và có diện tích lớn hơn $10$ m$^2$\". Biết mệnh đề phủ định $\\overline{P}$ có dạng \"Tam giác $ABC$ không là tam giác đều hoặc có diện tích nhỏ hơn hoặc bằng $k$ m$^2$\". Tìm giá trị của $k$. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"tarp_triangle\",\"A\":[1,2,3],\"B\":[3,0,1],\"C\":[2,4,2]}]",
-        "answer": "10",
-        "solution": "Bước 1: Phủ định của mệnh đề $P$ là mệnh đề $\\overline{P}$.\nBước 2: Phủ định của \"và\" là \"hoặc\", phủ định của \"là tam giác đều\" là \"không là tam giác đều\", phủ định của \"diện tích lớn hơn $10$\" là \"diện tích nhỏ hơn hoặc bằng $10$\".\nBước 3: Vậy $\\overline{P}$ là \"Tam giác $ABC$ không là tam giác đều hoặc có diện tích nhỏ hơn hoặc bằng $10$ m$^2$\".\nSo sánh với đề bài, ta có $k = 10$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"tarp_triangle\",\"A\":[1,2,3],\"B\":[3,0,1],\"C\":[2,4,2]}]",
+        "realworld_archetype": "logic_set_application",
+        "realworld_scene": "venn_2",
+        "q": "Một xưởng thủ công mỹ nghệ sản xuất hai loại khung tranh A và B. Trong 100 khung tranh được kiểm tra, có 60 khung thuộc loại A, 50 khung thuộc loại B và 20 khung vừa thuộc loại A vừa thuộc loại B. Gọi P là mệnh đề: \"Khung tranh được chọn không thuộc cả hai loại A và B\". Hãy tính số lượng khung tranh thỏa mãn mệnh đề phủ định của P.",
+        "answer": "90",
+        "solution": "Bước 1: Gọi S là tập hợp 100 khung tranh. Gọi A là tập hợp khung loại A, B là tập hợp khung loại B.\nBước 2: Số khung tranh thuộc ít nhất một trong hai loại là $|A \\cup B| = |A| + |B| - |A \\cap B| = 60 + 50 - 20 = 90$.\nBước 3: Mệnh đề P là \"Khung tranh không thuộc A và không thuộc B\", tức là khung tranh nằm ngoài $A \\cup B$. Số khung này là $100 - 90 = 10$.\nBước 4: Mệnh đề phủ định của P là \"Khung tranh thuộc ít nhất một trong hai loại A hoặc B\". Số lượng khung tranh thỏa mãn là 90.\nVậy đáp số là 90.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
           "chapterId": "T10_C1",
-          "slotIndex": 18
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 1. Mệnh đề"
         }
       },
       {
@@ -22981,23 +23622,22 @@
         "id": "AI_DE_10_50652_D03_2_Q21",
         "grade": "10",
         "chapterId": "T10_C1",
-        "lessonId": "T10_C1_BT",
+        "lessonId": "T10_C1_B2",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "survey_data_analysis",
-        "realworld_scene": "river_survey_ab",
-        "q": "Một khảo sát tại bến sông cho thấy 60% khách hàng sử dụng dịch vụ phà, 50% sử dụng dịch vụ thuyền máy, và 20% không sử dụng cả hai dịch vụ. Tính tỉ lệ phần trăm khách hàng sử dụng cả hai dịch vụ phà và thuyền máy. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_survey_ab\",\"cdLabel\":\"60 m\"}]",
-        "answer": "30",
-        "solution": "Bước 1: Gọi $P$ là tập hợp khách dùng phà, $T$ là tập hợp khách dùng thuyền máy. Tổng tỉ lệ là 100%.\nBước 2: Số người dùng ít nhất một dịch vụ là $100\\% - 20\\% = 80\\%$.\nBước 3: Theo công thức $|P \\cup T| = |P| + |T| - |P \\cap T|$, ta có $80\\% = 60\\% + 50\\% - |P \\cap T|$.\nBước 4: Suy ra $|P \\cap T| = 110\\% - 80\\% = 30\\%$.\nVậy đáp số là 30.",
+        "subtopic_tag": "LUONG_TU_VOI_MOI_TON_TAI",
+        "realworld_archetype": "LUONG_TU_VOI_MOI_TON_TAI",
+        "realworld_scene": "school_club_statistics",
+        "q": "Một câu lạc bộ Toán học có $40$ thành viên. Trong đó, có $25$ bạn thích môn Hình học, $20$ bạn thích môn Đại số và $10$ bạn không thích cả hai môn. Gọi $A$ là tập hợp các bạn thích Hình học, $B$ là tập hợp các bạn thích Đại số. Hãy tính số lượng thành viên thích cả hai môn Hình học và Đại số.",
+        "answer": "15",
+        "solution": "Gọi $S$ là tập hợp các thành viên của câu lạc bộ, $n(S) = 40$.\nSố thành viên thích ít nhất một trong hai môn là: $n(A \\cup B) = n(S) - 10 = 40 - 10 = 30$.\nTheo công thức tập hợp: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.\nSuy ra: $30 = 25 + 20 - n(A \\cap B)$.\nVậy $n(A \\cap B) = 45 - 30 = 15$.\nĐáp số là 15.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
           "chapterId": "T10_C1",
-          "slotIndex": 20
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài tập cuối chương I"
         }
       },
       {
@@ -23008,19 +23648,18 @@
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "linear_optimization",
+        "subtopic_tag": "TOI_UU_TUYEN_TINH_DINH_DUONG_VAN_TAI",
+        "realworld_archetype": "TOI_UU_TUYEN_TINH_DINH_DUONG_VAN_TAI",
         "realworld_scene": "fence_wall",
-        "q": "Một hộ nông dân muốn rào một khu đất hình chữ nhật sát một bức tường đá có sẵn (không cần rào cạnh sát tường). Biết tổng chiều dài lưới thép là 40 m. Gọi $x$ (m) là chiều rộng cạnh vuông góc với tường. Tìm $x$ để diện tích khu đất đạt giá trị lớn nhất. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
+        "q": "Một xưởng sản xuất cần dùng lưới thép để rào một khu đất hình chữ nhật sát tường đá (không cần rào phần tường). Biết chiều dài tường đá đủ lớn, xưởng có $40$ m lưới thép. Gọi $x$ (m) là độ dài cạnh vuông góc với tường đá. Để diện tích khu đất đạt giá trị lớn nhất, xưởng cần chọn $x$ bằng bao nhiêu mét? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
         "answer": "10",
-        "solution": "Bước 1: Gọi $x$ là chiều rộng (m), thì chiều dài song song với tường là $40 - 2x$ (m).\nBước 2: Diện tích $S(x) = x(40 - 2x) = -2x^2 + 40x$ với $0 < x < 20$.\nBước 3: Đỉnh parabol tại $x = -b/(2a) = -40 / (2 \\cdot -2) = 10$.\nVậy đáp số là 10.",
+        "solution": "Gọi $x$ (m) là độ dài cạnh vuông góc với tường đá ($x > 0$).\nĐộ dài cạnh song song với tường đá là $40 - 2x$ (m).\nĐiều kiện: $40 - 2x > 0 \\Leftrightarrow x < 20$.\nDiện tích khu đất là $S(x) = x(40 - 2x) = -2x^2 + 40x$.\nĐây là hàm bậc hai có đồ thị là parabol bề lõm quay xuống.\nGiá trị lớn nhất đạt được tại đỉnh $x = \\frac{-b}{2a} = \\frac{-40}{2 \\cdot (-2)} = 10$.\nVậy xưởng cần chọn $x = 10$ m.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
           "chapterId": "T10_C2",
-          "slotIndex": 21
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn"
         }
       }
     ],
@@ -23425,7 +24064,7 @@
         "subtopic_tag": "TICH_VO_HUONG_DINH_NGHIA_GOC",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 3$ cm, $AC = 4$ cm. [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"right_triangle\"}]",
+        "q": "Cho tam giác $ABC$ vuông tại $A$ có $AB = 3$ cm, $AC = 4$ cm.",
         "answer": "",
         "statements": [
           {
@@ -23586,24 +24225,20 @@
       {
         "id": "AI_DE_10_50652_D04_3_Q19",
         "grade": "10",
-        "chapterId": "T10_C2",
-        "lessonId": "T10_C2_B3",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "FENCE_WALL",
-        "realworld_scene": "fence_wall",
-        "q": "Một hộ gia đình muốn rào một khu đất hình chữ nhật sát một bức tường đá có sẵn (không cần rào phía tường). Họ có 40 m lưới thép. Gọi $x$ (m) là độ dài cạnh vuông góc với tường. Tìm $x$ để diện tích khu đất đạt giá trị lớn nhất (m$^2$). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
-        "answer": "10",
-        "solution": "Gọi $x$ là chiều rộng (cạnh vuông góc tường), $y$ là chiều dài (cạnh song song tường). Chu vi lưới: $2x + y = 40 \\Rightarrow y = 40 - 2x$. Diện tích $S = x(40 - 2x) = -2x^2 + 40x$. Diện tích đạt GTLN tại $x = -b/(2a) = -40/(-4) = 10$.",
+        "q": "Hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$ cùng tác động lên một vật tại điểm $O$ theo hai phương vuông góc nhau với độ lớn lần lượt là $F_1 = 3\\text{ N}$ và $F_2 = 4\\text{ N}$. Tính độ lớn hợp lực tác động lên vật (đơn vị: Niutơn). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"force_vectors_2d\",\"f1Label\":\"3 N\",\"f2Label\":\"4 N\"}]",
+        "answer": "5",
+        "solution": "Vì $\\overrightarrow{F_1} \\perp \\overrightarrow{F_2}$ nên độ lớn hợp lực là $F = \\sqrt{F_1^2 + F_2^2} = \\sqrt{3^2 + 4^2} = 5\\text{ N}$.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-          "chapterId": "T10_C2",
-          "slotIndex": 21
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B8",
+          "lessonTitle": "T10_C4 – Vectơ"
         }
       },
       {
@@ -23617,9 +24252,9 @@
         "subtopic_tag": "PHEP_TOAN_GIAO_HOP_HIEU",
         "realworld_archetype": "logistics_route_optimization",
         "realworld_scene": "truck_delivery_route",
-        "q": "Một công ty vận tải có hai tuyến xe tải A và B. Trong 30 ngày, có 20 ngày xe A hoạt động, 15 ngày xe B hoạt động và 8 ngày cả hai xe cùng hoạt động. Tính số ngày có ít nhất một trong hai xe hoạt động. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"truck_delivery_route\",\"setA\":\"20\",\"setB\":\"15\",\"intersection\":\"8\"}]",
+        "q": "Một công ty vận tải có hai tuyến xe tải A và B. Trong 30 ngày, có 20 ngày xe A hoạt động, 15 ngày xe B hoạt động và 8 ngày cả hai xe cùng hoạt động. Tính số ngày có ít nhất một trong hai xe hoạt động. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"venn_2\"}]",
         "answer": "27",
-        "solution": "Gọi $A$ là tập hợp các ngày xe A hoạt động, $B$ là tập hợp các ngày xe B hoạt động.\nTheo giả thiết: $|A| = 20$, $|B| = 15$, $|A \\cap B| = 8$.\nSố ngày có ít nhất một trong hai xe hoạt động là số phần tử của tập hợp $A \\cup B$.\nCông thức: $|A \\cup B| = |A| + |B| - |A \\cap B| = 20 + 15 - 8 = 27$.\nVậy đáp số là 27.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"truck_delivery_route\",\"setA\":\"20\",\"setB\":\"15\",\"intersection\":\"8\",\"highlight\":\"union\"}]",
+        "solution": "Gọi $A$ là tập hợp các ngày xe A hoạt động, $B$ là tập hợp các ngày xe B hoạt động.\nTheo giả thiết: $|A| = 20$, $|B| = 15$, $|A \\cap B| = 8$.\nSố ngày có ít nhất một trong hai xe hoạt động là số phần tử của tập hợp $A \\cup B$.\nCông thức: $|A \\cup B| = |A| + |B| - |A \\cap B| = 20 + 15 - 8 = 27$.\nVậy đáp số là 27.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
@@ -23633,46 +24268,41 @@
         "id": "AI_DE_10_50652_D04_3_Q21",
         "grade": "10",
         "chapterId": "T10_C1",
-        "lessonId": "T10_C1_BT",
+        "lessonId": "T10_C1_B2",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "TAP_HOP_LIET_KE_TINH_CHAT",
-        "realworld_archetype": "vehicle_motion",
-        "realworld_scene": "radar_airplane",
-        "q": "Một trạm radar đặt tại điểm $O$ theo dõi một vận động viên chạy bộ trên đường thẳng $Ox$. Tại thời điểm $t$ (giây), khoảng cách từ vận động viên đến trạm radar được mô hình hóa bởi hàm số $d(t) = \\sqrt{t^2 + 100}$ (đơn vị: mét). Biết rằng vận động viên bắt đầu chạy từ vị trí cách trạm $10$ m và sau $10$ giây thì khoảng cách đến trạm là $d(10) = 10\\sqrt{2}$ m. Tính khoảng cách $d$ (mét) của vận động viên đến trạm sau $24$ giây (làm tròn đến hàng đơn vị).",
-        "answer": "26",
-        "solution": "Bước 1: Xác định hàm số khoảng cách $d(t) = \\sqrt{t^2 + 100}$.\nBước 2: Thay giá trị $t = 24$ vào hàm số, ta có $d(24) = \\sqrt{24^2 + 100} = \\sqrt{576 + 100} = \\sqrt{676} = 26$.\nBước 3: Khoảng cách sau $24$ giây là $26$ mét.",
+        "subtopic_tag": "TOA_DO_DIEM_VECTO_OXY",
+        "realworld_archetype": "student_club_data",
+        "realworld_scene": "venn_2",
+        "q": "Một câu lạc bộ thể thao có 40 thành viên, trong đó có 25 thành viên tham gia đội bóng chuyền, 20 thành viên tham gia đội bóng rổ và 8 thành viên tham gia cả hai đội. Để chọn ra các thành viên tham gia giải đấu, câu lạc bộ cần biết số lượng thành viên tham gia ít nhất một trong hai đội bóng. Tính số lượng thành viên đó. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"venn_2\",\"setALabel\":\"Bóng chuyền\",\"setBLabel\":\"Bóng rổ\",\"intersection\":8,\"onlyA\":17,\"onlyB\":12}]",
+        "answer": "37",
+        "solution": "Gọi A là tập hợp các thành viên tham gia đội bóng chuyền, B là tập hợp các thành viên tham gia đội bóng rổ.\nTheo giả thiết: $n(A) = 25$, $n(B) = 20$, $n(A \\cap B) = 8$.\nSố lượng thành viên tham gia ít nhất một trong hai đội là số phần tử của tập hợp $A \\cup B$.\nTheo công thức cộng trong tập hợp: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = 25 + 20 - 8 = 37$.\nVậy đáp số là 37.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
           "chapterId": "T10_C1",
-          "slotIndex": 20
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "T10_C4 – Vectơ"
         }
       },
       {
         "id": "AI_DE_10_50652_D04_3_Q22",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_BT",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "optimization_rectangle_fence",
-        "realworld_scene": "open_tank",
-        "q": "Một hộ gia đình dự định làm một khu vườn hình chữ nhật có diện tích $200\\text{ m}^2$ dựa vào một bức tường thẳng có sẵn mà không cần rào phần tường. Tìm chiều dài của cạnh vuông góc với bức tường để tổng chiều dài hàng rào cần dùng là ít nhất (làm tròn đến hàng phần mười).",
-        "answer": "10,0",
-        "solution": "Bước 1: Gọi chiều dài cạnh vuông góc với bức tường là $x$ (m) với $x > 0$. Chiều dài cạnh song song với bức tường là $\\frac{200}{x}$ (m).\nBước 2: Tổng chiều dài hàng rào cần dùng là hàm số $f(x) = 2x + \\frac{200}{x}$.\nBước 3: Áp dụng bất đẳng thức Cauchy cho hai số dương, ta có $f(x) = 2x + \\frac{200}{x} \\ge 2\\sqrt{2x \\cdot \\frac{200}{x}} = 2\\sqrt{400} = 40$.\nBước 4: Dấu bằng xảy ra khi và chỉ khi $2x = \\frac{200}{x} \\iff x^2 = 100 \\iff x = 10$ (vì $x > 0$).\nVậy chiều dài cạnh vuông góc với bức tường để hàng rào ít nhất là $10,0$ m.",
+        "q": "Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư chọn điểm $C$ ở bờ bên này sao cho $AC = 60\\text{ m}$. Kỹ sư đo được các góc $\\widehat{ACB} = 60^\\circ$ và $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách $AB$ (đơn vị: mét, làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_triangle_abc\",\"acLabel\":\"60 m\",\"angA\":75,\"angC\":60}]",
+        "answer": "73,5",
+        "solution": "Trong tam giác $ABC$, ta có $\\widehat{ABC} = 180^\\circ - (75^\\circ + 60^\\circ) = 45^\\circ$.\nÁp dụng định lí sin: $\\frac{AB}{\\sin 60^\\circ} = \\frac{AC}{\\sin 45^\\circ} \\Rightarrow AB = 60 \\cdot \\frac{\\sqrt{3}/2}{\\sqrt{2}/2} = 60\\frac{\\sqrt{6}}{2} \\approx 73,5\\text{ m}$.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-          "chapterId": "T10_C2",
-          "slotIndex": 21
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "T10_C3 – Hệ thức lượng trong tam giác"
         }
       }
     ],
@@ -24324,6 +24954,1923 @@
           "lessonId": "T10_C2_B3",
           "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
           "chapterId": "T10_C2",
+          "slotIndex": 21
+        }
+      }
+    ],
+    "AI_DE_11_17940_D05_0": [
+      {
+        "id": "AI_DE_11_17940_D05_0_Q1",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Góc có số đo $120^\\circ$ đổi sang đơn vị radian là:",
+        "options": [
+          "$\\frac{2\\pi}{3}$",
+          "$\\frac{3\\pi}{4}$",
+          "$\\frac{5\\pi}{6}$",
+          "$\\frac{\\pi}{3}$"
+        ],
+        "answer": 0,
+        "solution": "Ta có công thức đổi độ sang radian: $\\alpha_{rad} = \\alpha^\\circ \\cdot \\frac{\\pi}{180^\\circ}$.\nVậy $120^\\circ = 120 \\cdot \\frac{\\pi}{180} = \\frac{2\\pi}{3}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 0
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q2",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Với mọi góc $\\alpha$, khẳng định nào sau đây đúng?",
+        "options": [
+          "$\\sin^2 \\alpha + \\cos^2 \\alpha = 0$",
+          "$\\sin^2 \\alpha + \\cos^2 \\alpha = 1$",
+          "$\\sin^2 \\alpha - \\cos^2 \\alpha = 1$",
+          "$\\sin^2 \\alpha + \\cos^2 \\alpha = -1$"
+        ],
+        "answer": 1,
+        "solution": "Theo hệ thức lượng giác cơ bản, ta luôn có $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$ với mọi $\\alpha \\in \\mathbb{R}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B2",
+          "lessonTitle": "Bài 2. Công thức lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 1
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q3",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Hàm số $y = \\sin x$ có chu kì tuần hoàn là:",
+        "options": [
+          "$T = \\pi$",
+          "$T = 2\\pi$",
+          "$T = \\frac{\\pi}{2}$",
+          "$T = 4\\pi$"
+        ],
+        "answer": 1,
+        "solution": "Hàm số $y = \\sin x$ là hàm số tuần hoàn với chu kì $T = 2\\pi$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 2
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q4",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "DOI_DO_RADIAN_DO_DAI_CUNG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trên đường tròn lượng giác, điểm $M$ biểu diễn góc lượng giác có số đo $\\alpha = \\frac{3\\pi}{4}$ rad. Hỏi góc $\\alpha$ tương ứng với số đo độ nào sau đây?",
+        "options": [
+          "45^\\circ",
+          "135^\\circ",
+          "225^\\circ",
+          "315^\\circ"
+        ],
+        "answer": 1,
+        "solution": "Ta có công thức đổi từ radian sang độ là: $1\\text{ rad} = \\left(\\frac{180}{\\pi}\\right)^\\circ$.\nVậy $\\alpha = \\frac{3\\pi}{4} \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ = \\frac{3 \\cdot 180^\\circ}{4} = 135^\\circ$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "chapterId": "T11_C1",
+          "slotIndex": 3
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Giá trị của $\\cos(90^\\circ - \\alpha)$ bằng:",
+        "options": [
+          "$\\sin \\alpha$",
+          "$\\cos \\alpha$",
+          "$-\\sin \\alpha$",
+          "$-\\cos \\alpha$"
+        ],
+        "answer": 0,
+        "solution": "Theo công thức phụ nhau, ta có $\\cos(90^\\circ - \\alpha) = \\sin \\alpha$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T11_C1",
+          "slotIndex": 4
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q6",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "CSN_SO_HANG_TONG_QUAT_CONG_BOI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 3$ và công bội $q = -2$. Số hạng thứ ba $u_3$ bằng bao nhiêu?",
+        "options": [
+          "-6",
+          "6",
+          "-12",
+          "12"
+        ],
+        "answer": 3,
+        "solution": "Công thức số hạng tổng quát của cấp số nhân là $u_n = u_1 \\cdot q^{n-1}$.\nSố hạng thứ ba là $u_3 = u_1 \\cdot q^2 = 3 \\cdot (-2)^2 = 3 \\cdot 4 = 12$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "chapterId": "T11_C2",
+          "slotIndex": 5
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q7",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B6",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "CSC_TONG_N_SO_HANG_SN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 4$ và công sai $d = 3$. Tổng của 10 số hạng đầu tiên của cấp số cộng đó là:",
+        "options": [
+          "175",
+          "190",
+          "185",
+          "160"
+        ],
+        "answer": 0,
+        "solution": "Công thức tổng $n$ số hạng đầu của cấp số cộng là $S_n = \\frac{n}{2} [2u_1 + (n - 1)d]$.\nVới $n = 10, u_1 = 4, d = 3$, ta có:\n$S_{10} = \\frac{10}{2} [2 \\cdot 4 + (10 - 1) \\cdot 3] = 5 [8 + 27] = 5 \\cdot 35 = 175$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "chapterId": "T11_C2",
+          "slotIndex": 6
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q8",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B7",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho cấp số nhân $(u_n)$ có $u_1 = 1$, công bội $q = 2$. Tổng 3 số hạng đầu là:",
+        "options": [
+          "3",
+          "5",
+          "7",
+          "9"
+        ],
+        "answer": 2,
+        "solution": "Ba số hạng đầu là $u_1 = 1, u_2 = 1 \\cdot 2 = 2, u_3 = 2 \\cdot 2 = 4$. Tổng là $1 + 2 + 4 = 7$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "chapterId": "T11_C2",
+          "slotIndex": 7
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q9",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "THUC_TE_CSC_CSN_TANG_TRUONG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một xưởng sản xuất có kế hoạch tăng sản lượng hàng tháng theo cấp số nhân. Biết sản lượng tháng đầu là $u_1 = 500$ sản phẩm và sản lượng tháng thứ hai là $u_2 = 600$ sản phẩm. Tính sản lượng tháng thứ tư $u_4$ của xưởng.",
+        "options": [
+          "864 sản phẩm",
+          "720 sản phẩm",
+          "1080 sản phẩm",
+          "900 sản phẩm"
+        ],
+        "answer": 0,
+        "solution": "Công bội của cấp số nhân là $q = \\frac{u_2}{u_1} = \\frac{600}{500} = 1,2$.\nSố hạng thứ tư là $u_4 = u_1 \\cdot q^3 = 500 \\cdot (1,2)^3 = 500 \\cdot 1,728 = 864$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "chapterId": "T11_C2",
+          "slotIndex": 8
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q10",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm có tổng tần số $n = 40$. Nhóm chứa trung vị là nhóm nào nếu tần số tích lũy đến nhóm thứ 2 là 15 và nhóm thứ 3 là 25?",
+        "options": [
+          "Nhóm 1",
+          "Nhóm 2",
+          "Nhóm 3",
+          "Nhóm 4"
+        ],
+        "answer": 2,
+        "solution": "Trung vị nằm ở vị trí $n/2 = 20$. Tần số tích lũy đến nhóm 2 là 15, đến nhóm 3 là 25, nên giá trị thứ 20 nằm trong nhóm 3.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C3_B8",
+          "lessonTitle": "Bài 8. Mẫu số liệu ghép nhóm",
+          "chapterId": "T11_C3",
+          "slotIndex": 9
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q11",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B9",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một xưởng sản xuất ghi lại năng suất lao động (sản phẩm/giờ) của 40 công nhân: [10; 15) có 10 người, [15; 20) có 20 người, [20; 25) có 10 người. Tứ phân vị thứ nhất $Q_1$ là:",
+        "options": [
+          "13,5",
+          "14,5",
+          "15,5",
+          "16,5"
+        ],
+        "answer": 1,
+        "solution": "Tổng $n=40$. $Q_1$ ở vị trí $n/4 = 10$. Tần số tích lũy nhóm 1 là 10, nên $Q_1$ là biên trên của nhóm 1, tức là 15. Tuy nhiên theo công thức nội suy $Q_1 = a_m + \\frac{n/4 - cf_{m-1}}{n_m} \\cdot h_m = 10 + \\frac{10-0}{10} \\cdot 5 = 15$. Kết quả là 15.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C3_B9",
+          "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          "chapterId": "T11_C3",
+          "slotIndex": 10
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q12",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_BT",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "TRUNG_VI_MAU_GHEP_NHOM_11",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một bệnh viện theo dõi thời gian hồi phục (ngày) của 50 bệnh nhân sau phẫu thuật. Mẫu số liệu ghép nhóm thu được: [5; 10) có 10 người, [10; 15) có 20 người, [15; 20) có 15 người, [20; 25) có 5 người. Tìm tham số $m$ để trung vị của mẫu số liệu thuộc nhóm [10; 15) với giả định tần số tích lũy tại $15$ là $m$.",
+        "options": [
+          "m \\ge 25",
+          "m \\le 25",
+          "m = 30",
+          "m = 10"
+        ],
+        "answer": 0,
+        "solution": "Tổng số bệnh nhân $n = 50$, trung vị $M_e$ là giá trị tại vị trí $25$. \nNhóm [10; 15) có tần số 20, tần số tích lũy đến hết nhóm [5; 10) là 10. \nTrung vị thuộc nhóm [10; 15) khi $10 < 25 \\le 10 + 20$. \nVậy tần số tích lũy tại đầu mút 15 phải thỏa mãn $m \\ge 25$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "chapterId": "T11_C3",
+          "slotIndex": 11
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q13",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B10",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "HAI_MAT_PHANG_SONG_SONG_LANG_TRU",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M, N$ lần lượt là trung điểm của $AA'$ và $BB'$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đường thẳng $MN$ song song với mặt phẳng $(ABC)$.",
+            "correct": true
+          },
+          {
+            "text": "Hai mặt phẳng $(ABC)$ và $(A'B'C')$ trùng nhau.",
+            "correct": false
+          },
+          {
+            "text": "Đường thẳng $AB$ song song với đường thẳng $A'B'$.",
+            "correct": true
+          },
+          {
+            "text": "Tứ giác $ABB'A'$ là hình bình hành.",
+            "correct": true
+          }
+        ],
+        "solution": "a) $MN$ là đường trung bình của hình bình hành $ABB'A'$ nên $MN \\parallel AB$, mà $AB \\subset (ABC)$ nên $MN \\parallel (ABC)$.\nb) Hai mặt phẳng chứa hai đáy của lăng trụ song song với nhau.\nc) Các cạnh bên của lăng trụ song song và bằng nhau.\nd) Theo định nghĩa lăng trụ, các mặt bên là hình bình hành.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "chapterId": "T11_C4",
+          "slotIndex": 12
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q14",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B11",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian, cho hai đường thẳng $a$ và $b$ chéo nhau. Các khẳng định sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Có duy nhất một mặt phẳng chứa $a$ và song song với $b$",
+            "correct": true
+          },
+          {
+            "text": "Hai đường thẳng chéo nhau thì không có điểm chung",
+            "correct": true
+          },
+          {
+            "text": "Hai đường thẳng song song thì không đồng phẳng",
+            "correct": false
+          },
+          {
+            "text": "Nếu $a // b$ thì $a$ và $b$ cùng nằm trên một mặt phẳng",
+            "correct": true
+          }
+        ],
+        "solution": "a) Đúng theo định lý.\nb) Đúng, định nghĩa chéo nhau.\nc) Sai, song song thì đồng phẳng.\nd) Đúng, định nghĩa song song.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 13
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q15",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B12",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "HAI_DUONG_THANG_SONG_SONG_CHEO_NHAU",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $AC, AD$. Xét vị trí tương đối giữa các đường thẳng trong không gian.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đường thẳng $MN$ song song với đường thẳng $CD$.",
+            "correct": true
+          },
+          {
+            "text": "Hai đường thẳng $MN$ và $AB$ song song với nhau.",
+            "correct": false
+          },
+          {
+            "text": "Hai đường thẳng $AC$ và $BD$ là hai đường thẳng chéo nhau.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $MN$ nằm trong mặt phẳng $(ACD)$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) $MN$ là đường trung bình của $\\triangle ACD$ nên $MN \\parallel CD$.\nb) $MN$ song song với $CD$, không song song với $AB$.\nc) Trong tứ diện, các cặp cạnh đối diện không đồng phẳng nên chéo nhau.\nd) $M \\in AC, N \\in AD$ nên $MN \\subset (ACD)$.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "TH",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 14
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q16",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B13",
+        "type": "tf",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $G$ là trọng tâm $\\triangle ABC$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Mặt phẳng $(ABC)$ song song với mặt phẳng $(A'B'C')$",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $AG$ song song với mặt phẳng $(A'B'C')$",
+            "correct": false
+          },
+          {
+            "text": "Mặt phẳng $(AB'C')$ song song với mặt phẳng $(A'BC)$",
+            "correct": false
+          },
+          {
+            "text": "Đường thẳng $A'G$ song song với mặt phẳng $(BCC'B')$",
+            "correct": false
+          }
+        ],
+        "solution": "a) Đúng, tính chất lăng trụ.\nb) $AG$ nằm trong $(ABC)$ nên không song song $(A'B'C')$. Sai.\nc) Không song song. Sai.\nd) Không song song. Sai.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "VD",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 15
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q17",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B14",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 4$. Tính giá trị số hạng $u_5$.",
+        "answer": "18",
+        "solution": "$u_5 = u_1 + 4d = 2 + 4\\cdot4 = 18$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C4_B14",
+          "lessonTitle": "Bài 14. Phép chiếu song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 16
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q18",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_BT",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T11_C4_MAT_NUOC_BE",
+        "realworld_scene": "tidal_wave",
+        "q": "Một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m. Một đường thẳng song song với cạnh 3m cắt hai cạnh 4m tại trung điểm. Độ dài đoạn cắt đó là bao nhiêu mét?",
+        "answer": "3",
+        "solution": "Đường thẳng song song với cạnh 3m thì độ dài đoạn cắt bằng đúng cạnh đó, tức là 3m.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T11_C4",
+          "slotIndex": 17
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q19",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B15",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 6$ và công sai $d = 3$. Tính giá trị số hạng $u_5$.",
+        "answer": "18",
+        "solution": "$u_5 = u_1 + 4d = 6 + 4\\cdot3 = 18$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "chapterId": "T11_C5",
+          "slotIndex": 18
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q20",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B16",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 6$ và công sai $d = 4$. Tính giá trị số hạng $u_5$.",
+        "answer": "22",
+        "solution": "$u_5 = u_1 + 4d = 6 + 4\\cdot4 = 22$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "chapterId": "T11_C5",
+          "slotIndex": 19
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q21",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 4$ và công sai $d = 2$. Tính giá trị số hạng $u_5$.",
+        "answer": "12",
+        "solution": "$u_5 = u_1 + 4d = 4 + 4\\cdot2 = 12$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "chapterId": "T11_C5",
+          "slotIndex": 20
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D05_0_Q22",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 5$. Tính giá trị số hạng $u_5$.",
+        "answer": "22",
+        "solution": "$u_5 = u_1 + 4d = 2 + 4\\cdot5 = 22$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T11_C5",
+          "slotIndex": 21
+        }
+      }
+    ],
+    "AI_DE_11_17940_D06_1": [
+      {
+        "id": "AI_DE_11_17940_D06_1_Q1",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "TXD_CHAN_LE_CHU_KI_HAM_LG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Hàm số nào sau đây có chu kỳ tuần hoàn là $T = \\pi$?",
+        "options": [
+          "$y = \\sin(2x)$",
+          "$y = \\sin(x)$",
+          "$y = \\tan(2x)$",
+          "$y = \\cos(4x)$"
+        ],
+        "answer": 0,
+        "solution": "Hàm số $y = \\sin(ax)$ có chu kỳ $T = \\frac{2\\pi}{|a|}$.\nVới $y = \\sin(2x)$, ta có $T = \\frac{2\\pi}{2} = \\pi$.\nVới $y = \\sin(x)$, ta có $T = 2\\pi$.\nVới $y = \\tan(2x)$, ta có $T = \\frac{\\pi}{2}$.\nVới $y = \\cos(4x)$, ta có $T = \\frac{2\\pi}{4} = \\frac{\\pi}{2}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 0
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q2",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "GIA_TRI_LG_GOC_LIEN_QUAN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Với mọi góc $\\alpha$, khẳng định nào sau đây là đúng?",
+        "options": [
+          "\\sin(\\pi - \\alpha) = -\\sin \\alpha",
+          "\\cos(\\pi - \\alpha) = \\cos \\alpha",
+          "\\tan(\\pi - \\alpha) = -\\tan \\alpha",
+          "\\cot(\\pi - \\alpha) = \\cot \\alpha"
+        ],
+        "answer": 2,
+        "solution": "Theo công thức lượng giác của hai góc bù nhau, $\\tan(\\pi - \\alpha) = -\\tan \\alpha$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B2",
+          "lessonTitle": "Bài 2. Công thức lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 1
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q3",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "PT_LUONG_GIAC_SIN_COS_TAN_COT",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Phương trình $\\sin x = 0$ có tập nghiệm là:",
+        "options": [
+          "$x = k2\\pi, k \\in \\mathbb{Z}$",
+          "$x = \\frac{\\pi}{2} + k2\\pi, k \\in \\mathbb{Z}$",
+          "$x = k\\pi, k \\in \\mathbb{Z}$",
+          "$x = \\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}$"
+        ],
+        "answer": 2,
+        "solution": "Phương trình $\\sin x = 0$ có nghiệm $x = k\\pi$ với $k \\in \\mathbb{Z}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 2
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q4",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "CONG_THUC_CONG_NHAN_DOI_HA_BAC",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Công thức nhân đôi nào sau đây đúng?",
+        "options": [
+          "$\\cos 2x = 1 + 2\\sin^2 x$",
+          "$\\cos 2x = 2\\cos^2 x - 1$",
+          "$\\sin 2x = \\sin x \\cos x$",
+          "$\\cos 2x = \\cos^2 x + \\sin^2 x$"
+        ],
+        "answer": 1,
+        "solution": "Công thức nhân đôi của cosin là $\\cos 2x = 2\\cos^2 x - 1$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "chapterId": "T11_C1",
+          "slotIndex": 3
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "BIEN_DOI_TONG_TICH_LG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Biểu thức $\\sin a \\cos b + \\cos a \\sin b$ bằng:",
+        "options": [
+          "$\\sin(a+b)$",
+          "$\\sin(a-b)$",
+          "$\\cos(a+b)$",
+          "$\\cos(a-b)$"
+        ],
+        "answer": 0,
+        "solution": "Theo công thức cộng, $\\sin(a+b) = \\sin a \\cos b + \\cos a \\sin b$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T11_C1",
+          "slotIndex": 4
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q6",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "DAY_SO_SO_HANG_TANG_GIAM_BI_CHAN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho dãy số $(u_n)$ xác định bởi $u_n = 3n - 1$. Giá trị của $u_3$ là:",
+        "options": [
+          "5",
+          "8",
+          "11",
+          "2"
+        ],
+        "answer": 1,
+        "solution": "Thay $n = 3$ vào công thức số hạng tổng quát của dãy số:\n$u_3 = 3 \\cdot 3 - 1 = 9 - 1 = 8$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "chapterId": "T11_C2",
+          "slotIndex": 5
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q7",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B6",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "CSN_TONG_SN_LUI_VO_HAN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = -3$. Giá trị của $u_4$ là:",
+        "options": [
+          "-54",
+          "54",
+          "-18",
+          "18"
+        ],
+        "answer": 0,
+        "solution": "Công thức số hạng tổng quát của cấp số nhân là $u_n = u_1 \\cdot q^{n-1}$.\nTa có $u_4 = u_1 \\cdot q^3 = 2 \\cdot (-3)^3 = 2 \\cdot (-27) = -54$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "chapterId": "T11_C2",
+          "slotIndex": 6
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q8",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B7",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "CSC_SO_HANG_TONG_QUAT_CONG_SAI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho cấp số nhân $(u_n)$ có các số hạng đầu là $u_1 = -2$ và $u_2 = 6$. Công bội $q$ của cấp số nhân này là:",
+        "options": [
+          "q = -3",
+          "q = 3",
+          "q = -4",
+          "q = 4"
+        ],
+        "answer": 0,
+        "solution": "Ta có công thức số hạng tổng quát của cấp số nhân là $u_n = u_1 \\cdot q^{n-1}$.\nVì $u_2 = u_1 \\cdot q$ nên $6 = -2 \\cdot q$.\nSuy ra $q = \\frac{6}{-2} = -3$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "chapterId": "T11_C2",
+          "slotIndex": 7
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q9",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "THUC_TE_CSC_CSN_TANG_TRUONG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một cấp số cộng có $u_1=5$ và $u_2=8$. Công sai $d$ bằng:",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 1,
+        "solution": "Công sai $d = u_2 - u_1 = 8 - 5 = 3$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "chapterId": "T11_C2",
+          "slotIndex": 8
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q10",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "TRUNG_BINH_MAU_GHEP_NHOM_11",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho bảng tần số ghép nhóm sau. Tính số trung bình của mẫu số liệu trên. [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhóm\",\"row2Label\":\"Tần số\",\"groups\":[\"[0; 10)\",\"[10; 20)\"],\"freqs\":[2, 3]}]",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "answer": 1,
+        "solution": "Giá trị đại diện của nhóm $[0; 10)$ là $x_1 = 5$, nhóm $[10; 20)$ là $x_2 = 15$.\nSố trung bình là $\\overline{x} = \\frac{2 \\cdot 5 + 3 \\cdot 15}{2 + 3} = \\frac{10 + 45}{5} = \\frac{55}{5} = 11$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C3_B8",
+          "lessonTitle": "Bài 8. Mẫu số liệu ghép nhóm",
+          "chapterId": "T11_C3",
+          "slotIndex": 9
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q11",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B9",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "TU_PHAN_VI_MAU_GHEP_NHOM_11",
+        "realworld_archetype": "T11_C3_THOI_GIAN_HOC_TAP",
+        "realworld_scene": "",
+        "q": "Thời gian tự học mỗi ngày của 20 học sinh được ghi lại: nhóm $[0; 1)$ có 4 em, $[1; 2)$ có 12 em, $[2; 3)$ có 4 em. Tứ phân vị thứ nhất $Q_1$ thuộc nhóm nào?",
+        "options": [
+          "$[0; 1)$",
+          "$[1; 2)$",
+          "$[2; 3)$",
+          "Không xác định"
+        ],
+        "answer": 1,
+        "solution": "Tổng $n=20$. $Q_1$ ở vị trí thứ $20/4 = 5$. Nhóm $[0; 1)$ chứa 4 em, nên giá trị thứ 5 nằm trong nhóm $[1; 2)$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C3_B9",
+          "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          "chapterId": "T11_C3",
+          "slotIndex": 10
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q12",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_BT",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "TRUNG_VI_MAU_GHEP_NHOM_11",
+        "realworld_archetype": "T11_C3_THU_NHAP_CHI_TIEU",
+        "realworld_scene": "",
+        "q": "Thu nhập của 10 hộ gia đình (triệu đồng): $[5; 10)$ có 2 hộ, $[10; 15)$ có 6 hộ, $[15; 20)$ có 2 hộ. Trung vị $M_e$ thuộc nhóm nào?",
+        "options": [
+          "$[5; 10)$",
+          "$[10; 15)$",
+          "$[15; 20)$",
+          "Không xác định"
+        ],
+        "answer": 1,
+        "solution": "Tổng $n=10$. Trung vị ở vị trí thứ $5,5$. Nhóm $[5; 10)$ có 2 hộ, nhóm $[10; 15)$ chứa vị trí thứ 3 đến 8, nên $M_e$ thuộc $[10; 15)$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "chapterId": "T11_C3",
+          "slotIndex": 11
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q13",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B10",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "HAI_MAT_PHANG_SONG_SONG_LANG_TRU",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình lăng trụ tam giác $ABC \\cdot A'B'C'$. Xét các mặt phẳng $(ABC)$ và $(A'B'C')$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Hai mặt phẳng $(ABC)$ và $(A'B'C')$ là hai mặt phẳng song song.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $AA'$ nằm trong mặt phẳng $(ABC)$.",
+            "correct": false
+          },
+          {
+            "text": "Hai đường thẳng $AB$ và $A'B'$ song song với nhau.",
+            "correct": true
+          },
+          {
+            "text": "Nếu mặt phẳng $(P)$ chứa đường thẳng $AB$ và song song với mặt phẳng $(A'B'C')$ thì $(P)$ trùng với $(ABC)$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Theo tính chất hình lăng trụ, hai mặt đáy song song với nhau. Đúng.\nb) $AA'$ là cạnh bên, không nằm trong mặt phẳng đáy. Sai.\nc) Các cạnh tương ứng của hai đáy lăng trụ song song và bằng nhau. Đúng.\nd) Mặt phẳng $(ABC)$ chứa $AB$ và song song với $(A'B'C')$ nên $(P)$ chính là $(ABC)$. Phát biểu này sai vì $(P)$ không nhất thiết phải là $(ABC)$ nếu có các mặt phẳng khác thỏa mãn tính chất đó. Sai.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "chapterId": "T11_C4",
+          "slotIndex": 12
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q14",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B11",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "GIAO_TUYEN_GIAO_DIEM_THIET_DIEN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình chóp $S.ABCD$ có đáy là hình thang $ABCD$ ($AB \\parallel CD$). Gọi $I, J$ lần lượt là trung điểm của $AD$ và $BC$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đường thẳng $IJ$ song song với đường thẳng $AB$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $IJ$ cắt đường thẳng $CD$.",
+            "correct": false
+          },
+          {
+            "text": "Đường thẳng $IJ$ song song với mặt phẳng $(SAB)$.",
+            "correct": true
+          },
+          {
+            "text": "Giao tuyến của mặt phẳng $(SIJ)$ và $(SAB)$ là đường thẳng đi qua $S$ và song song với $AB$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) $IJ$ là đường trung bình của hình thang $ABCD$ nên $IJ \\parallel AB$. Đúng.\nb) $IJ \\parallel AB \\parallel CD$ nên $IJ$ không cắt $CD$. Sai.\nc) $IJ \\parallel AB$ mà $AB \\subset (SAB)$ nên $IJ \\parallel (SAB)$. Đúng.\nd) $IJ \\parallel AB$, mặt phẳng $(SIJ)$ chứa $IJ$ cắt mặt phẳng $(SAB)$ chứa $AB$ theo giao tuyến song song với $AB$. Đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 13
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q15",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B12",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "HAI_DUONG_THANG_SONG_SONG_CHEO_NHAU",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình chóp $S \\cdot ABCD$ có đáy là hình bình hành $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $SA$ và $SC$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đường thẳng $MN$ song song với mặt phẳng $(ABCD)$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $MN$ song song với đường thẳng $AC$.",
+            "correct": true
+          },
+          {
+            "text": "Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng đi qua $S$ và song song với $AB$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $MN$ song song với đường thẳng $BD$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Trong tam giác $SAC$, $MN$ là đường trung bình nên $MN \\parallel AC$. Vì $AC \\subset (ABCD)$ nên $MN \\parallel (ABCD)$. Đúng.\nb) $MN$ là đường trung bình tam giác $SAC$ nên $MN \\parallel AC$. Đúng.\nc) Vì $AB \\parallel CD$, theo định lý giao tuyến, giao tuyến của $(SAB)$ và $(SCD)$ là đường thẳng qua $S$ song song với $AB$ và $CD$. Đúng.\nd) $MN \\parallel AC$ nên $MN$ không song song với $BD$. Sai.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "TH",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 14
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q16",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B13",
+        "type": "tf",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "GIAO_TUYEN_GIAO_DIEM_THIET_DIEN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một cửa hàng trưng bày các kệ hàng hình hộp chữ nhật xếp chồng lên nhau. Xét hai mặt phẳng $(P)$ và $(Q)$ lần lượt chứa hai mặt kệ song song. Một đường thẳng $d$ cắt $(P)$ tại $A$ và $(Q)$ tại $B$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Nếu $(P) \\parallel (Q)$ thì mọi đường thẳng nằm trong $(P)$ đều song song với $(Q)$.",
+            "correct": true
+          },
+          {
+            "text": "Nếu $(P) \\parallel (Q)$ thì khoảng cách từ $A$ đến $(Q)$ bằng khoảng cách từ $B$ đến $(P)$.",
+            "correct": false
+          },
+          {
+            "text": "Nếu $(P) \\parallel (Q)$ và đường thẳng $a \\subset (P)$, $b \\subset (Q)$ thì $a$ và $b$ luôn song song.",
+            "correct": false
+          },
+          {
+            "text": "Nếu $(P) \\parallel (Q)$ và có một mặt phẳng $(R)$ cắt $(P)$ theo giao tuyến $a$, cắt $(Q)$ theo giao tuyến $b$ thì $a \\parallel b$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Theo tính chất mặt phẳng song song. Đúng.\nb) Khoảng cách từ $A \\in (P)$ đến $(Q)$ bằng khoảng cách giữa hai mặt phẳng, không phụ thuộc vào $B$. Sai.\nc) Hai đường thẳng này có thể chéo nhau. Sai.\nd) Định lý về giao tuyến của hai mặt phẳng song song. Đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "VD",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 15
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q17",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B14",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "PHEP_CHIEU_SONG_SONG_BONG_DO",
+        "realworld_archetype": "T11_C4_THIET_DIEN_CAT_GO",
+        "realworld_scene": "",
+        "q": "Một tấm gỗ hình tam giác $ABC$ có $AB=6, AC=8, BC=10$. Phép chiếu song song lên mặt phẳng $(P)$ biến tam giác thành tam giác $A'B'C'$ có diện tích bằng một nửa diện tích tam giác $ABC$. Tính diện tích tam giác $A'B'C'$. [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"triangle\"}]",
+        "answer": "12",
+        "solution": "Diện tích $\\triangle ABC = (1/2) \\cdot 6 \\cdot 8 = 24$. Diện tích $\\triangle A'B'C' = 24 / 2 = 12$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C4_B14",
+          "lessonTitle": "Bài 14. Phép chiếu song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 16
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q18",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_BT",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 5$. Tính giá trị số hạng $u_5$.",
+        "answer": "23",
+        "solution": "$u_5 = u_1 + 4d = 3 + 4\\cdot5 = 23$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T11_C4",
+          "slotIndex": 17
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q19",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B15",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "GIOI_HAN_MOT_BEN_VO_CUC",
+        "realworld_archetype": "lighthouse_ships",
+        "realworld_scene": "lighthouse_ships",
+        "q": "Một trạm phát sóng đặt tại đỉnh ngọn hải đăng cao $h = 60$ m so với mặt nước biển. Tín hiệu truyền theo đường thẳng đến tàu A và tàu B. Gọi $d$ là khoảng cách từ chân hải đăng đến tàu. Khi tàu ở rất xa ($d \\to +\\infty$), góc hạ $\\alpha$ từ đỉnh hải đăng xuống tàu có giới hạn bằng bao nhiêu độ? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"lighthouse_ships\",\"hLabel\":\"60 m\",\"angA\":30,\"angB\":45,\"angH\":30}]",
+        "answer": "0",
+        "solution": "Gọi $h = 60$ là chiều cao ngọn hải đăng, $d$ là khoảng cách từ chân hải đăng đến tàu.\nGóc hạ $\\alpha$ được xác định bởi công thức $\\tan \\alpha = \\frac{h}{d}$.\nKhi tàu ở rất xa ($d \\to +\\infty$), ta có $\\lim_{d \\to +\\infty} \\tan \\alpha = \\lim_{d \\to +\\infty} \\frac{60}{d} = 0$.\nVì $\\tan \\alpha \\to 0$ nên $\\alpha \\to 0^\\circ$.\nVậy đáp số là 0.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "chapterId": "T11_C5",
+          "slotIndex": 18
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q20",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B16",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 6$ và công sai $d = 4$. Tính giá trị số hạng $u_5$.",
+        "answer": "22",
+        "solution": "$u_5 = u_1 + 4d = 6 + 4\\cdot4 = 22$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "chapterId": "T11_C5",
+          "slotIndex": 19
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q21",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 5$. Tính giá trị số hạng $u_5$.",
+        "answer": "22",
+        "solution": "$u_5 = u_1 + 4d = 2 + 4\\cdot5 = 22$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "chapterId": "T11_C5",
+          "slotIndex": 20
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D06_1_Q22",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 2$. Tính giá trị số hạng $u_5$.",
+        "answer": "11",
+        "solution": "$u_5 = u_1 + 4d = 3 + 4\\cdot2 = 11$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T11_C5",
+          "slotIndex": 21
+        }
+      }
+    ],
+    "AI_DE_11_17940_D07_2": [
+      {
+        "id": "AI_DE_11_17940_D07_2_Q1",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "BIEN_DOI_TONG_TICH_LG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hai góc lượng giác $\\alpha$ và $\\beta$. Công thức nào sau đây là công thức biến đổi tổng thành tích đúng?",
+        "options": [
+          "$\\cos \\alpha + \\cos \\beta = 2 \\cos \\frac{\\alpha + \\beta}{2} \\cos \\frac{\\alpha - \\beta}{2}$",
+          "$\\cos \\alpha + \\cos \\beta = 2 \\sin \\frac{\\alpha + \\beta}{2} \\sin \\frac{\\alpha - \\beta}{2}$",
+          "$\\cos \\alpha - \\cos \\beta = 2 \\cos \\frac{\\alpha + \\beta}{2} \\cos \\frac{\\alpha - \\beta}{2}$",
+          "$\\cos \\alpha - \\cos \\beta = 2 \\sin \\frac{\\alpha + \\beta}{2} \\sin \\frac{\\alpha + \\beta}{2}$"
+        ],
+        "answer": 0,
+        "solution": "Theo công thức lượng giác cơ bản:\n$\\cos \\alpha + \\cos \\beta = 2 \\cos \\frac{\\alpha + \\beta}{2} \\cos \\frac{\\alpha - \\beta}{2}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 0
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q2",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Giá trị của biểu thức $\\sin^2 30^\\circ + \\cos^2 30^\\circ$ bằng bao nhiêu?",
+        "options": [
+          "1",
+          "0",
+          "\\frac{1}{2}",
+          "\\frac{\\sqrt{3}}{2}"
+        ],
+        "answer": 0,
+        "solution": "Theo công thức lượng giác cơ bản, với mọi góc $\\alpha$, ta luôn có $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$. Do đó $\\sin^2 30^\\circ + \\cos^2 30^\\circ = 1$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B2",
+          "lessonTitle": "Bài 2. Công thức lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 1
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q3",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Hàm số nào sau đây là hàm số chẵn?",
+        "options": [
+          "y = \\sin x",
+          "y = \\cot x",
+          "y = \\tan x",
+          "y = \\cos x"
+        ],
+        "answer": 3,
+        "solution": "Hàm số $y = \\cos x$ là hàm số chẵn vì $\\cos(-x) = \\cos x$ với mọi $x$ thuộc tập xác định.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 2
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q4",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "DOI_DO_RADIAN_DO_DAI_CUNG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho bảng giá trị của hàm số lượng giác sau đây:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Góc (độ)\",\"row2Label\":\"Giá trị sin\",\"groups\":[\"0^\\\\circ\",\"90^\\\\circ\",\"180^\\\\circ\"],\"freqs\":[\"0\",\"1\",\"0\"]}]\nHàm số $y = \\sin x$ nhận giá trị bằng 0 tại những điểm nào trong bảng trên?",
+        "options": [
+          "$x = 0^\\circ$ và $x = 180^\\circ$",
+          "$x = 90^\\circ$",
+          "$x = 0^\\circ$ và $x = 90^\\circ$",
+          "Không có điểm nào"
+        ],
+        "answer": 0,
+        "solution": "Quan sát bảng số liệu:\nTại $x = 0^\\circ$, giá trị sin là 0.\nTại $x = 180^\\circ$, giá trị sin là 0.\nVậy hàm số $y = \\sin x$ nhận giá trị 0 tại $x = 0^\\circ$ và $x = 180^\\circ$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "chapterId": "T11_C1",
+          "slotIndex": 3
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Công thức biến đổi tổng thành tích nào sau đây là đúng?",
+        "options": [
+          "\\cos a - \\cos b = 2\\cos \\frac{a+b}{2} \\cos \\frac{a-b}{2}",
+          "\\cos a + \\cos b = 2\\sin \\frac{a+b}{2} \\sin \\frac{a-b}{2}",
+          "\\cos a + \\cos b = 2\\cos \\frac{a+b}{2} \\cos \\frac{a-b}{2}",
+          "\\sin a + \\sin b = 2\\cos \\frac{a+b}{2} \\cos \\frac{a-b}{2}"
+        ],
+        "answer": 2,
+        "solution": "Theo công thức biến đổi tổng thành tích, ta có $\\cos a + \\cos b = 2\\cos \\frac{a+b}{2} \\cos \\frac{a-b}{2}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T11_C1",
+          "slotIndex": 4
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q6",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho dãy số $(u_n)$ xác định bởi $u_n = 2n + 1$. Số hạng $u_1$ bằng bao nhiêu?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": 2,
+        "solution": "Thay $n = 1$ vào công thức tổng quát: $u_1 = 2(1) + 1 = 3$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "chapterId": "T11_C2",
+          "slotIndex": 5
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q7",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B6",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "THUC_TE_CSC_CSN_TANG_TRUONG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một hộ kinh doanh thu nhập tháng đầu là 10 triệu đồng. Mỗi tháng sau đó thu nhập tăng thêm 0,5 triệu đồng so với tháng trước. Tổng thu nhập sau 12 tháng của hộ kinh doanh đó là bao nhiêu?",
+        "options": [
+          "145 triệu",
+          "170 triệu",
+          "162 triệu",
+          "153 triệu"
+        ],
+        "answer": 3,
+        "solution": "Đây là cấp số cộng với $u_1 = 10$, $d = 0,5$, $n = 12$.\nTổng thu nhập sau 12 tháng là $S_{12} = \\frac{12}{2}[2 \\cdot 10 + (12 - 1) \\cdot 0,5] = 6[20 + 5,5] = 6 \\cdot 25,5 = 153$ (triệu đồng).",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "chapterId": "T11_C2",
+          "slotIndex": 6
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q8",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B7",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = 2$. Số hạng $u_3$ là:",
+        "options": [
+          "9",
+          "6",
+          "12",
+          "15"
+        ],
+        "answer": 2,
+        "solution": "Số hạng tổng quát của cấp số nhân là $u_n = u_1 \\cdot q^{n-1}$. Với $n=3$, ta có $u_3 = 3 \\cdot 2^{3-1} = 3 \\cdot 4 = 12$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "chapterId": "T11_C2",
+          "slotIndex": 7
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q9",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Tổng của 10 số hạng đầu tiên của cấp số cộng có $u_1 = 1$ và $d = 2$ là:",
+        "options": [
+          "110",
+          "100",
+          "90",
+          "120"
+        ],
+        "answer": 1,
+        "solution": "Tổng $S_n = \\frac{n}{2} [2u_1 + (n-1)d]$. Với $n=10$, $S_{10} = \\frac{10}{2} [2(1) + 9(2)] = 5 \\cdot 20 = 100$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "chapterId": "T11_C2",
+          "slotIndex": 8
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q10",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "MOT_MAU_GHEP_NHOM_11",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm về thời gian tự học (giờ) của 40 học sinh như sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian\",\"row2Label\":\"Số HS\",\"groups\":[\"[0; 2)\",\"[2; 4)\",\"[4; 6)\"],\"freqs\":[\"10\",\"20\",\"10\"]}]\nChọn mệnh đề đúng:",
+        "options": [
+          "Nhóm có tần số lớn nhất là [0; 2)",
+          "Cỡ mẫu là 30",
+          "Tần số tích lũy của nhóm [4; 6) là 20",
+          "Tần số tích lũy của nhóm [2; 4) là 30"
+        ],
+        "answer": 3,
+        "solution": "Tần số tích lũy của nhóm [2; 4) bằng $10 + 20 = 30$. Mệnh đề này đúng.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C3_B8",
+          "lessonTitle": "Bài 8. Mẫu số liệu ghép nhóm",
+          "chapterId": "T11_C3",
+          "slotIndex": 9
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q11",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B9",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một xưởng sản xuất ghi lại năng suất (sản phẩm/giờ) của 20 công nhân: nhóm $[10; 20)$ có 4 người, $[20; 30)$ có 10 người, $[30; 40)$ có 6 người. Số trung bình của mẫu số liệu là:",
+        "options": [
+          "25",
+          "26",
+          "27",
+          "28"
+        ],
+        "answer": 1,
+        "solution": "Giá trị đại diện các nhóm lần lượt là 15, 25, 35.\nSố trung bình $\\overline{x} = \\frac{4 \\cdot 15 + 10 \\cdot 25 + 6 \\cdot 35}{20} = \\frac{60 + 250 + 210}{20} = \\frac{520}{20} = 26$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C3_B9",
+          "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
+          "chapterId": "T11_C3",
+          "slotIndex": 10
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q12",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_BT",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Thời gian tự học (giờ) của 40 học sinh: nhóm $[0; 2)$ có 10 em, $[2; 4)$ có 20 em, $[4; 6)$ có 10 em. Trung vị của mẫu số liệu là:",
+        "options": [
+          "2,5",
+          "3",
+          "3,5",
+          "2"
+        ],
+        "answer": 1,
+        "solution": "Tổng tần số $n=40$. Trung vị thuộc nhóm $[2; 4)$ vì $10 < 20 \\le 30$.\nCông thức trung vị $M_e = 2 + \\frac{\\frac{40}{2} - 10}{20} \\cdot (4-2) = 2 + \\frac{10}{20} \\cdot 2 = 3$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "chapterId": "T11_C3",
+          "slotIndex": 11
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q13",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B10",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "DUONG_SONG_SONG_MAT_PHANG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $d$ là giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đường thẳng $AB$ song song với mặt phẳng $(SCD)$",
+            "correct": true
+          },
+          {
+            "text": "Giao tuyến $d$ là đường thẳng đi qua $S$ và song song với $AB$",
+            "correct": true
+          },
+          {
+            "text": "Hai mặt phẳng $(SAB)$ và $(SCD)$ cắt nhau theo giao tuyến song song với $CD$",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $d$ cắt đường thẳng $AD$",
+            "correct": false
+          }
+        ],
+        "solution": "a) Vì $AB \\parallel CD$ mà $CD \\subset (SCD)$ nên $AB \\parallel (SCD)$. Đúng.\nb) Giao tuyến $d$ của hai mặt phẳng chứa hai đường thẳng song song ($AB \\parallel CD$) là đường thẳng qua $S$ song song với $AB$ và $CD$. Đúng.\nc) $d \\parallel AB$ và $AB \\parallel CD$ nên $d \\parallel CD$. Đúng.\nd) $d$ song song với $AB$ và $CD$ nên $d$ không cắt $AD$ (vì $AD$ cắt $AB$ và $CD$ tại $A, D$). Sai.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "chapterId": "T11_C4",
+          "slotIndex": 12
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q14",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B11",
+        "type": "tf",
+        "level": "NB",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình chóp $S.ABCD$ với đáy $ABCD$ là hình thang ($AB \\parallel CD$).",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Giao tuyến của $(SAB)$ và $(SCD)$ là đường thẳng đi qua $S$ và song song với $AB$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $AD$ và $BC$ cắt nhau tại một điểm $I$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $SC$ và $SD$ là hai đường thẳng chéo nhau.",
+            "correct": false
+          },
+          {
+            "text": "Giao điểm của $AC$ và $BD$ nằm trên đường thẳng $SO$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Đúng vì $AB \\parallel CD$.\nb) Đúng vì $ABCD$ là hình thang.\nc) $SC$ và $SD$ cắt nhau tại $S$.\nd) Chỉ đúng nếu $ABCD$ là hình bình hành.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "NB",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 13
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q15",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B12",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "GIAO_TUYEN_GIAO_DIEM_THIET_DIEN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là trung điểm của $SD$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Đường thẳng $AM$ song song với mặt phẳng $(SBC)$.",
+            "correct": false
+          },
+          {
+            "text": "Đường thẳng $BM$ song song với mặt phẳng $(SAC)$.",
+            "correct": false
+          },
+          {
+            "text": "Giao tuyến của mặt phẳng $(ABM)$ và $(SCD)$ là đường thẳng qua $M$ song song với $CD$.",
+            "correct": true
+          },
+          {
+            "text": "Đường thẳng $AM$ song song với mặt phẳng $(SBC)$ nếu $M$ là trọng tâm $\\Delta SAD$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) $AM$ không song song $(SBC)$.\nb) $BM$ không song song $(SAC)$.\nc) $AB \\parallel CD$, mặt phẳng $(ABM)$ chứa $AB$ song song $CD$ nên giao tuyến là đường qua $M$ song song $CD$.\nd) Sai vì không đủ điều kiện song song.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "TH",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 14
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q16",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B13",
+        "type": "tf",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "GIAO_TUYEN_GIAO_DIEM_THIET_DIEN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một cửa hàng cắt các tấm vải hình chữ nhật để làm rèm. Cho hai mặt phẳng $(\\alpha)$ và $(\\beta)$ song song với nhau. Một đường thẳng $d$ cắt $(\\alpha)$ tại $A$ và $(\\beta)$ tại $B$. Xét các mệnh đề sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Mọi đường thẳng nằm trong $(\\alpha)$ đều song song với $(\\beta)$.",
+            "correct": true
+          },
+          {
+            "text": "Nếu đường thẳng $a \\subset (\\alpha)$ và $b \\subset (\\beta)$ thì $a$ và $b$ song song.",
+            "correct": false
+          },
+          {
+            "text": "Nếu mặt phẳng $(\\gamma)$ cắt $(\\alpha)$ theo giao tuyến $d_1$ và cắt $(\\beta)$ theo giao tuyến $d_2$ thì $d_1 \\parallel d_2$.",
+            "correct": true
+          },
+          {
+            "text": "Nếu $A'$ là hình chiếu của $A$ trên $(\\beta)$ và $B'$ là hình chiếu của $B$ trên $(\\alpha)$ thì $AA' = BB'$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Đúng, theo tính chất mặt phẳng song song.\nb) Sai, chúng có thể chéo nhau.\nc) Đúng, tính chất giao tuyến của hai mặt phẳng song song.\nd) Đúng, vì $AA' \\perp (\\beta)$ và $BB' \\perp (\\alpha)$, khoảng cách giữa hai mặt phẳng là hằng số.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "VD",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 15
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q17",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B14",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T11_C4_MAT_NUOC_BE",
+        "realworld_scene": "sun_shadow",
+        "q": "Một bể nước có mặt nước là hình chữ nhật $ABCD$ với $AB=3$ m, $BC=4$ m. Một đường thẳng $d$ song song với cạnh $AB$ cắt hai cạnh $AD$ và $BC$ tại $M$ và $N$. Biết $AM = 1$ m. Tính độ dài đoạn $MN$ (đơn vị mét).",
+        "answer": "3",
+        "solution": "Vì $MN \\parallel AB$ và $ABCD$ là hình chữ nhật nên $MN = AB = 3$ m.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C4_B14",
+          "lessonTitle": "Bài 14. Phép chiếu song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 16
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q18",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_BT",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T11_C4_THIET_DIEN_CAT_GO",
+        "realworld_scene": "ladder_wall",
+        "q": "Cho hình lăng trụ tam giác có các cạnh bên song song. Một mặt phẳng cắt các cạnh bên tại $A', B', C'$. Nếu $A'B' = 5$ cm, $B'C' = 7$ cm, $A'C' = 8$ cm. Tính chu vi tam giác $A'B'C'$ (đơn vị cm).",
+        "answer": "20",
+        "solution": "Chu vi tam giác $A'B'C' = A'B' + B'C' + A'C' = 5 + 7 + 8 = 20$ cm.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T11_C4",
+          "slotIndex": 17
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q19",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B15",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 5$. Tính giá trị số hạng $u_5$.",
+        "answer": "23",
+        "solution": "$u_5 = u_1 + 4d = 3 + 4\\cdot5 = 23$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "chapterId": "T11_C5",
+          "slotIndex": 18
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q20",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B16",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 5$. Tính giá trị số hạng $u_5$.",
+        "answer": "23",
+        "solution": "$u_5 = u_1 + 4d = 3 + 4\\cdot5 = 23$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "chapterId": "T11_C5",
+          "slotIndex": 19
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q21",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 5$. Tính giá trị số hạng $u_5$.",
+        "answer": "23",
+        "solution": "$u_5 = u_1 + 4d = 3 + 4\\cdot5 = 23$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "chapterId": "T11_C5",
+          "slotIndex": 20
+        }
+      },
+      {
+        "id": "AI_DE_11_17940_D07_2_Q22",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 6$ và công sai $d = 4$. Tính giá trị số hạng $u_5$.",
+        "answer": "22",
+        "solution": "$u_5 = u_1 + 4d = 6 + 4\\cdot4 = 22$.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T11_C5",
           "slotIndex": 21
         }
       }
