@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-20T14:36:56.073Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-20T14:55:03.937Z",
   "acceptedRules": [
     {
       "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
@@ -453,6 +453,21 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "20/12/2026"
+    }
+  ],
+  "learnedPatterns": [
+    {
+      "id": "PAT_mxvyw0hw",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "levelTier": "chuan",
+      "subtopic_tag": "UNG_DUNG_DAO_HAM_TIM_MIN_MAX_THUC_TE",
+      "title": "Bài toán tối ưu hóa thực tế dùng đạo hàm",
+      "methodSummary": "1. Chọn ẩn $x$ và xác định miền giá trị.\n2. Lập hàm số biểu diễn đại lượng cần tối ưu theo $x$.\n3. Tính đạo hàm, tìm nghiệm và lập bảng biến thiên để kết luận giá trị lớn nhất hoặc nhỏ nhất.",
+      "sampleStemLatex": "Co hai cay cot, mot cay cao $12~\\text{m}$ va mot cay cao $28~\\text{m}$ dung cach nhau $30~\\text{m}$. Chung duoc giu bang hai soi day, gan vao mot coc duy nhat noi tu mat dat den dinh moi cot. Goi $x$ la khoang cach tu cot cao $12~\\text{m}$ den coc. Tim $x$ de tong do dai hai soi day la ngan nhat.",
+      "commonTraps": "Xác định sai điều kiện của biến $x$ hoặc lập hàm số sai về khoảng cách hình học.",
+      "sceneKey": "cot_dien_va_day_cap",
+      "createdAt": "20/12/2026"
     }
   ]
 }
