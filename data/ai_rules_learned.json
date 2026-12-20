@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-20T20:08:27.065Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-20T20:10:07.901Z",
   "acceptedRules": [
     {
       "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
@@ -424,6 +424,14 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "AUTO_HEAL_5PY4",
+      "code": "AUTO_HEAL_5PY4",
+      "directive": "Bắt buộc xuất JSON sạch chuẩn RFC, escape kép mọi lệnh LaTeX và không kèm chữ thừa ngoài mảng JSON.",
+      "count": 1,
+      "updatedAt": "21/12/2026"
     }
-  ]
+  ],
+  "learnedPatterns": []
 }
