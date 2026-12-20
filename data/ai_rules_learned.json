@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T07:54:39.672Z",
+  "updatedAt": "2026-12-20T08:30:40.732Z",
   "acceptedRules": [
     {
       "id": "ACC_mxvjsr2s",
@@ -9,15 +9,6 @@
       "qFp": "một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m một đường thẳng song song với cạnh 3m cắt hai cạn",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m. Một đư...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2t",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho cấp số cộng u_n có u_1 = 6 và công sai d = 3 tính giá trị số hạng u_5",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 6$ và công sai $d = 3$. Tính giá t...\"",
       "createdAt": "20/12/2026"
     },
     {
@@ -33,45 +24,9 @@
       "id": "ACC_mxvjsr2u",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "cho cấp số cộng u_n có u_1 = 4 và công sai d = 2 tính giá trị số hạng u_5",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 4$ và công sai $d = 2$. Tính giá t...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2u",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "cho cấp số cộng u_n có u_1 = 2 và công sai d = 5 tính giá trị số hạng u_5",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 5$. Tính giá t...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvct",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "hàm số nào sau đây có chu kỳ tuần hoàn là t = pi",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Hàm số nào sau đây có chu kỳ tuần hoàn là $T = \\pi$?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvct",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "với mọi góc alpha khẳng định nào sau đây là đúng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Với mọi góc $\\alpha$, khẳng định nào sau đây là đúng?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvct",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "phương trình sin x = 0 có tập nghiệm là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Phương trình $\\sin x = 0$ có tập nghiệm là:...\"",
       "createdAt": "20/12/2026"
     },
     {
@@ -87,54 +42,9 @@
       "id": "ACC_mxvjsvcu",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "biểu thức sin a cos b + cos a sin b bằng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Biểu thức $\\sin a \\cos b + \\cos a \\sin b$ bằng:...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcu",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho dãy số u_n xác định bởi u_n = 3n - 1 giá trị của u_3 là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho dãy số $(u_n)$ xác định bởi $u_n = 3n - 1$. Giá trị của $u_3$ là...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcu",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "cho cấp số nhân u_n có u_1 = 2 và công bội q = -3 giá trị của u_4 là",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = -3$. Giá trị c...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho cấp số nhân u_n có các số hạng đầu là u_1 = -2 và u_2 = 6 công bội q của cấp số nhân này là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có các số hạng đầu là $u_1 = -2$ và $u_2 = 6...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một cấp số cộng có u_1=5 và u_2=8 công sai d bằng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một cấp số cộng có $u_1=5$ và $u_2=8$. Công sai $d$ bằng:...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho bảng tần số ghép nhóm sau tính số trung bình của mẫu số liệu trên",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho bảng tần số ghép nhóm sau. Tính số trung bình của mẫu số liệu tr...\"",
       "createdAt": "20/12/2026"
     },
     {
@@ -150,54 +60,9 @@
       "id": "ACC_mxvjsvcw",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "thu nhập của 10 hộ gia đình triệu đồng [5 10 có 2 hộ [10 15 có 6 hộ [15 20 có 2 hộ trung vị m_e thuộc nhóm nào",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Thu nhập của 10 hộ gia đình (triệu đồng): $[5; 10)$ có 2 hộ, $[10; 1...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcw",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình lăng trụ tam giác abc cdot a'b'c' xét các mặt phẳng abc và a'b'c'",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác $ABC \\cdot A'B'C'$. Xét các mặt phẳng $(A...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcw",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "cho hình chóp s abcd có đáy là hình thang abcd ab parallel cd gọi i j lần lượt là trung điểm của ad và bc",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ có đáy là hình thang $ABCD$ ($AB \\parallel CD...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcx",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình chóp s cdot abcd có đáy là hình bình hành abcd gọi m n lần lượt là trung điểm của sa và sc",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S \\cdot ABCD$ có đáy là hình bình hành $ABCD$. Gọi $M...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcx",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một cửa hàng trưng bày các kệ hàng hình hộp chữ nhật xếp chồng lên nhau xét hai mặt phẳng p và q lần lượt chứa",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một cửa hàng trưng bày các kệ hàng hình hộp chữ nhật xếp chồng lên n...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsvcx",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một tấm gỗ hình tam giác abc có ab=6 ac=8 bc=10 phép chiếu song song lên mặt phẳng p biến tam giác thành tam g",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một tấm gỗ hình tam giác $ABC$ có $AB=6, AC=8, BC=10$. Phép chiếu so...\"",
       "createdAt": "20/12/2026"
     },
     {
@@ -231,24 +96,6 @@
       "id": "ACC_mxvjsx3l",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "cho hai góc lượng giác alpha và beta công thức nào sau đây là công thức biến đổi tổng thành tích đúng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hai góc lượng giác $\\alpha$ và $\\beta$. Công thức nào sau đây là...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3l",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "giá trị của biểu thức sin^2 30^ circ + cos^2 30^ circ bằng bao nhiêu",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Giá trị của biểu thức $\\sin^2 30^\\circ + \\cos^2 30^\\circ$ bằng bao n...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3l",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "hàm số nào sau đây là hàm số chẵn",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Hàm số nào sau đây là hàm số chẵn?...\"",
@@ -258,36 +105,9 @@
       "id": "ACC_mxvjsx3m",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "cho bảng giá trị của hàm số lượng giác sau đây hàm số y = sin x nhận giá trị bằng 0 tại những điểm nào trong b",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho bảng giá trị của hàm số lượng giác sau đây: [DIAGRAM:{\"diagramTy...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3m",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "công thức biến đổi tổng thành tích nào sau đây là đúng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Công thức biến đổi tổng thành tích nào sau đây là đúng?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3m",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "cho dãy số u_n xác định bởi u_n = 2n + 1 số hạng u_1 bằng bao nhiêu",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho dãy số $(u_n)$ xác định bởi $u_n = 2n + 1$. Số hạng $u_1$ bằng b...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3n",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một hộ kinh doanh thu nhập tháng đầu là 10 triệu đồng mỗi tháng sau đó thu nhập tăng thêm 0 5 triệu đồng so vớ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một hộ kinh doanh thu nhập tháng đầu là 10 triệu đồng. Mỗi tháng sau...\"",
       "createdAt": "20/12/2026"
     },
     {
@@ -312,15 +132,6 @@
       "id": "ACC_mxvjsx3p",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "cho mẫu số liệu ghép nhóm về thời gian tự học giờ của 40 học sinh như sau chọn mệnh đề đúng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho mẫu số liệu ghép nhóm về thời gian tự học (giờ) của 40 học sinh ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3p",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "một xưởng sản xuất ghi lại năng suất sản phẩm/giờ của 20 công nhân nhóm [10 20 có 4 người [20 30 có 10 người [",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất ghi lại năng suất (sản phẩm/giờ) của 20 công nhân...\"",
@@ -330,45 +141,9 @@
       "id": "ACC_mxvjsx3q",
       "code": "ALL_OK",
       "generalize": false,
-      "qFp": "thời gian tự học giờ của 40 học sinh nhóm [0 2 có 10 em [2 4 có 20 em [4 6 có 10 em trung vị của mẫu số liệu l",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Thời gian tự học (giờ) của 40 học sinh: nhóm $[0; 2)$ có 10 em, $[2;...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3q",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình chóp s abcd có đáy abcd là hình bình hành gọi d là giao tuyến của hai mặt phẳng sab và scd",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $d$ là g...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3q",
-      "code": "ALL_OK",
-      "generalize": false,
       "qFp": "cho hình chóp s abcd với đáy abcd là hình thang ab parallel cd",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ với đáy $ABCD$ là hình thang ($AB \\parallel C...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3r",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình chóp s abcd có đáy abcd là hình bình hành gọi m là trung điểm của sd",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là t...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsx3r",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một cửa hàng cắt các tấm vải hình chữ nhật để làm rèm cho hai mặt phẳng alpha và beta song song với nhau một đ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một cửa hàng cắt các tấm vải hình chữ nhật để làm rèm. Cho hai mặt p...\"",
       "createdAt": "20/12/2026"
     },
     {
