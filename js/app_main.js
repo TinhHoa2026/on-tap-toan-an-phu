@@ -106,7 +106,7 @@ if(poolsObj&&typeof poolsObj==='object'){Object.keys(poolsObj).forEach(k=>{if(Ar
 window._publishedExamsLoadedCount=(window.PUBLISHED_EXAMS||[]).length;window._repoBundleStatus={checked:true,found:window._publishedExamsLoadedCount>0,count:window._publishedExamsLoadedCount,source:"GitHub"
 };if(typeof renderExamsPanel==="function"){const p=document.getElementById('panel-exams');if(p&&!p.classList.contains('hidden'))renderExamsPanel();}
 if(typeof renderPracticePanel==="function"){const p2=document.getElementById('panel-practice');if(p2&&!p2.classList.contains('hidden'))renderPracticePanel();}}catch(e){}};function getAllExamsList(includeRoomLocked){let localCreated=[];try{localCreated=otapReadJson('CUSTOM_MATRIX_EXAMS',[]);}catch(e){}
-const delSet=new Set([...(typeof getDeletedExamIdsSet==="function"?[...getDeletedExamIdsSet()]:[]),...(window.PUBLISHED_DELETED_IDS||[])]);const hideLocked=currentUser.role==="student"&&!includeRoomLocked;const lockedSet=hideLocked&&typeof getLockedRoomExamIdsSet==="function"?getLockedRoomExamIdsSet():null;const mergedMap=new Map();[...MATRIX_EXAMS,...(window.PUBLISHED_EXAMS||[]),...localCreated].forEach(rawEx=>{const ex=normalizeSingleExamRecord(rawEx);if(ex&&ex.id&&!delSet.has(ex.id)&&(!lockedSet||!lockedSet.has(ex.id))){mergedMap.set(ex.id,ex);}});return[...mergedMap.values()];}
+const delSet=new Set([...(typeof getDeletedExamIdsSet==="function"?[...getDeletedExamIdsSet()]:[]),...(window.PUBLISHED_DELETED_IDS||[])]);const hideLocked=currentUser.role==="student"&&!includeRoomLocked;const lockedSet=hideLocked&&typeof getLockedRoomExamIdsSet==="function"?getLockedRoomExamIdsSet():null;const mergedMap=new Map();[...MATRIX_EXAMS,...(window.PUBLISHED_EXAMS||[]),...localCreated].forEach(rawEx=>{const ex=normalizeSingleExamRecord(rawEx);if(ex&&ex.id&&!delSet.has(ex.id)&&(!lockedSet||!lockedSet.has(ex.id))&&!(currentUser.role==="student"&&ex.isDraft)){mergedMap.set(ex.id,ex);}});return[...mergedMap.values()];}
 function loadOptionalExternalScript(path,onLoaded,onError){const s=document.createElement('script');s.src=path+'?v='+Date.now();s.onload=function(){if(typeof onLoaded==='function')onLoaded();};s.onerror=function(){if(typeof onError==='function')onError();};document.body.appendChild(s);}
 window._otapPublishedLoadPromise=null;function otapGetRawGitHubBundleUrl(){let repo="TinhHoa2026/on-tap-toan-an-phu";try{const cfg=JSON.parse(localStorage.getItem("GH_SYNC_CFG")||"{}");if(cfg&&cfg.repo&&/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(cfg.repo.trim())){repo=cfg.repo.trim();}}catch(_){}
 return`https://raw.githubusercontent.com/${repo}/main/danh_sach_de_thi.json`;}
@@ -294,13 +294,16 @@ function drawFunctionGraphPng(spec){try{
   }else if(kind==="parabola"){
     const a=Number(spec.a??1)||1,b=Number(spec.b??-2),c=Number(spec.c??-3),xv=-b/(2*a),yv=a*xv*xv+b*xv+c;
     const vPx=toX(xv),vPy=toY(yv);
-    if(vPx>=padL&&vPx<=padR)gHid+=`<line x1="${r2(vPx)}" y1="${padT+4}" x2="${r2(vPx)}" y2="${padB-4}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,4"/>`;
-    if(vPy>=padT&&vPy<=padB&&xv!==0&&yv!==0)gHid+=`<line x1="${r2(vPx)}" y1="${r2(vPy)}" x2="${r2(xAtAxis)}" y2="${r2(vPy)}" stroke="#64748b" stroke-width="1.25" stroke-dasharray="4,3"/>`;
+    const hideVert=Boolean(spec.hideVertexCoords);
     plotSeg(x=>a*x*x+b*x+c,xMin,xMax,220,0);
-    if(vPx>=padL&&vPx<=padR&&vPy>=padT&&vPy<=padB){
-      gMk+=`<circle cx="${r2(vPx)}" cy="${r2(vPy)}" r="3.8" fill="#1d4ed8" stroke="#fff" stroke-width="1.2"/>`;
-      if(xv!==0)gLbl+=sTxt(vPx,yAtAxis+(yv>0?17:-8),fmtTick(xv),{sz:13.5});
-      if(yv!==0)gLbl+=sTxt(xAtAxis+(xv>0?-15:15),vPy+4,fmtTick(yv),{sz:13.5});
+    if(!hideVert){
+      if(vPx>=padL&&vPx<=padR)gHid+=`<line x1="${r2(vPx)}" y1="${padT+4}" x2="${r2(vPx)}" y2="${padB-4}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,4"/>`;
+      if(vPy>=padT&&vPy<=padB&&xv!==0&&yv!==0)gHid+=`<line x1="${r2(vPx)}" y1="${r2(vPy)}" x2="${r2(xAtAxis)}" y2="${r2(vPy)}" stroke="#64748b" stroke-width="1.25" stroke-dasharray="4,3"/>`;
+      if(vPx>=padL&&vPx<=padR&&vPy>=padT&&vPy<=padB){
+        gMk+=`<circle cx="${r2(vPx)}" cy="${r2(vPy)}" r="3.8" fill="#1d4ed8" stroke="#fff" stroke-width="1.2"/>`;
+        if(xv!==0)gLbl+=sTxt(vPx,yAtAxis+(yv>0?17:-8),fmtTick(xv),{sz:13.5});
+        if(yv!==0)gLbl+=sTxt(xAtAxis+(xv>0?-15:15),vPy+4,fmtTick(yv),{sz:13.5});
+      }
     }
   }else{
     const a=Number(spec.a??1),b=Number(spec.b??0),c=Number(spec.c??-3),d=Number(spec.d??1);
@@ -615,12 +618,13 @@ function otapStripMismatchedRealworldVisual(qObj){
   return qObj;
 }
 
-function renderDiagramTagInText(rawStr,isSolutionMode,qObj){if(!rawStr||typeof rawStr!=="string")return rawStr;const ctxForCompat=String((qObj&&((qObj._rawSource&&qObj._rawSource.q)||qObj.q))||rawStr);const isGraphRecognitionQ=!isSolutionMode&&/đồ thị của hàm số nào|đường cong trong hình|đồ thị như hình/i.test(rawStr);const inferredFromAnswer=isGraphRecognitionQ?inferFunctionGraphSpecFromCorrectOption(qObj):null;let out=replaceWebModelTagsBalanced(rawStr,function(_,jsonStr){try{const spec=JSON.parse(jsonStr);if(spec.scene&&!otapIsRealworldSceneCompatible(spec.scene,ctxForCompat,spec)){return"";}if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderWebModelForExam==="function"){const renderedSvg=window.MATH_SVG_ENGINE.renderWebModelForExam({...spec,contextText:ctxForCompat},Boolean(isSolutionMode));if(renderedSvg)return renderedSvg;}
-if(spec.scene)return drawRealWorldIllustrationPng({...spec,contextText:ctxForCompat},Boolean(isSolutionMode),ctxForCompat);}catch(e){}
+function renderDiagramTagInText(rawStr,isSolutionMode,qObj){if(!rawStr||typeof rawStr!=="string")return rawStr;const ctxForCompat=String((qObj&&((qObj._rawSource&&qObj._rawSource.q)||qObj.q))||rawStr);const solForCompat=String((qObj&&((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution))||"");const isGraphRecognitionQ=!isSolutionMode&&/đồ thị của hàm số nào|đường cong trong hình|đồ thị như hình/i.test(rawStr);const inferredFromAnswer=isGraphRecognitionQ?inferFunctionGraphSpecFromCorrectOption(qObj):null;let out=replaceWebModelTagsBalanced(rawStr,function(_,jsonStr){try{const spec=JSON.parse(jsonStr);if(spec.scene&&!otapIsRealworldSceneCompatible(spec.scene,ctxForCompat,spec)){return"";}if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderWebModelForExam==="function"){const renderedSvg=window.MATH_SVG_ENGINE.renderWebModelForExam({...spec,contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode));if(renderedSvg)return renderedSvg;}
+if(spec.scene)return drawRealWorldIllustrationPng({...spec,contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode),ctxForCompat);}catch(e){}
 return"";});out=replaceDiagramTagsBalanced(out,function(_,jsonStr){try{const spec=JSON.parse(jsonStr);if(spec.diagramType==="graph"){if(inferredFromAnswer){return drawFunctionGraphPng(inferredFromAnswer);}
-return drawFunctionGraphPng(spec);}
-if(spec.diagramType==="variation")return drawVariationTablePng(spec);if(spec.diagramType==="freq_table")return drawGroupedFrequencyTablePng(spec,out);if(spec.diagramType==="polygon_2d"){const _isPureOxy=/mặt phẳng tọa độ|Oxy/i.test(ctxForCompat)&&!/(tam giác|tứ giác|hình chữ nhật|hình vuông|hình thang|hình bình hành|lục giác|đường tròn)/i.test(ctxForCompat);if(_isPureOxy)return"";if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D==="function"){return window.MATH_SVG_ENGINE.renderDualModePolygon2D(spec,Boolean(isSolutionMode));}}
-if(spec.diagramType==="solid_3d"||spec.diagramType==="geometry"){const sNorm={...spec,contextText:ctxForCompat};const rawSh=String(sNorm.shape||sNorm.solid||"").toLowerCase();if(/hình hộp|hình lập phương|ABCD\.A'B'C'D'/i.test(ctxForCompat)&&/pyramid|tetra/i.test(rawSh)){sNorm.shape=/lập phương/i.test(ctxForCompat)?"cube":"hinh_hop";}else if(/trong không gian\s*\$?Oxyz\$?/i.test(ctxForCompat)&&!/hình chóp|lăng trụ|hình hộp|lập phương|tứ diện/i.test(ctxForCompat)&&/pyramid/i.test(rawSh)){sNorm.shape="oxyz_points";}
+const gSpec={...spec};if(!isSolutionMode&&gSpec.kind==="parabola"&&/(tọa độ đỉnh|hoành độ đỉnh|tung độ đỉnh|trục đối xứng|giá trị nhỏ nhất|giá trị lớn nhất)/i.test(ctxForCompat)&&!/(hình vẽ bên|đồ thị như hình|quan sát đồ thị)/i.test(ctxForCompat)){gSpec.hideVertexCoords=true;}
+return drawFunctionGraphPng(gSpec);}
+if(spec.diagramType==="variation")return drawVariationTablePng(spec);if(spec.diagramType==="freq_table")return drawGroupedFrequencyTablePng(spec,out);if(spec.diagramType==="polygon_2d"){const _isPureOxy=/mặt phẳng tọa độ|Oxy/i.test(ctxForCompat)&&!/(tam giác|tứ giác|hình chữ nhật|hình vuông|hình thang|hình bình hành|lục giác|đường tròn)/i.test(ctxForCompat);if(_isPureOxy)return"";if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D==="function"){return window.MATH_SVG_ENGINE.renderDualModePolygon2D({...spec,contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode));}}
+if(spec.diagramType==="solid_3d"||spec.diagramType==="geometry"){const sNorm={...spec,contextText:ctxForCompat,solutionText:solForCompat};const rawSh=String(sNorm.shape||sNorm.solid||"").toLowerCase();if(/hình hộp|hình lập phương|ABCD\.A'B'C'D'/i.test(ctxForCompat)&&/pyramid|tetra/i.test(rawSh)){sNorm.shape=/lập phương/i.test(ctxForCompat)?"cube":"hinh_hop";}else if(/trong không gian\s*\$?Oxyz\$?/i.test(ctxForCompat)&&!/hình chóp|lăng trụ|hình hộp|lập phương|tứ diện/i.test(ctxForCompat)&&/pyramid/i.test(rawSh)){sNorm.shape="oxyz_points";}
 if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D==="function"){return window.MATH_SVG_ENGINE.renderDualModeSolid3D(sNorm,Boolean(isSolutionMode));}
 return drawGeometryDiagramPng(sNorm,isSolutionMode);}
 if(spec.diagramType==="realworld"){if(spec.scene&&!otapIsRealworldSceneCompatible(spec.scene,ctxForCompat,spec)){return"";}const rwSpec={...spec,contextText:ctxForCompat};if(String(rwSpec.scene||"").toLowerCase()==="chandelier_force"&&!rwSpec.cables&&!rwSpec.cableCount){if(/(?:3|ba)\s*(?:dây|sợi|xích|cáp)/i.test(ctxForCompat))rwSpec.cables=3;}
@@ -843,7 +847,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 2. CHUẨN KÝ HIỆU SGK & MATHTYPE–WEB (10–11–12): Bọc $...$/$$...$$ cân đối không dấu cách sát $; cấm Unicode toán & tiếng Việt trong $; dùng \\frac, \\le, \\ge, \\ne, \\tan, \\cot, ^\\circ, C_{n}^{k}, \\mathbb{N}^{\\ast}, \\int f(x)\\,\\mathrm{d}x, thập phân 1,6 trực tiếp, chấm phẩy (;) cho khoảng/tọa độ, có dấu cách quanh < >; cấm hàm trùng phương Toán 12.
 3. HÌNH MINH HỌA SVG ĐẦY ĐỦ: Mỗi bài có hình vẽ vector SVG sắc nét (font Times New Roman) minh họa ĐỦ các dạng chính trong bài (ví dụ: Bài 4 Toán 12 có đủ đồ thị hàm bậc 3, hàm bậc 1/bậc 1 và hàm bậc 2/bậc 1 không cắt đường tiệm cận). Tuân thủ SPEC-SVG-MATH-VN-2026-v3.0 (viewBox responsive, Scoped ID, role="img", ngắt nhánh tiệm cận đứng, góc vuông chiếu 3D, tiếp tuyến nón giải tích, 0 NaN/XSS).`;const CURRICULUM_SUBTOPIC_TAXONOMY={"T10_C1":["MENH_DE_NHAN_DIEN_DUNG_SAI","MENH_DE_PHU_DINH","MENH_DE_KEO_THEO_DAO","MENH_DE_TUONG_DUONG_DK_CAN_DU","LUONG_TU_VOI_MOI_TON_TAI","TAP_HOP_LIET_KE_TINH_CHAT","TAP_HOP_CON_BANG_NHAU","PHEP_TOAN_GIAO_HOP_HIEU","PHAN_BU_TAP_SO_THUC_KHOANG","TOAN_THUC_TE_BIEU_DO_VEN"],"T10_C2":["BPT_BAC_NHAT_2_AN_NGHIEM","BIEU_DIEN_MIEN_NGHIEM_1_BPT","HE_BPT_BAC_NHAT_2_AN_NGHIEM","MIEN_DA_GIAC_DINH_HE_BPT","GTLN_GTNN_BIEU_THUC_TUYEN_TINH","TOI_UU_TUYEN_TINH_SAN_XUAT","TOI_UU_TUYEN_TINH_DINH_DUONG_VAN_TAI"],"T10_C3":["GIA_TRI_LUONG_GIAC_GOC_TU_BU","HE_THUC_LUONG_GIAC_CO_BAN","DINH_LI_COSIN_TINH_CANH","DINH_LI_COSIN_TINH_GOC","DINH_LI_SIN_BAN_KINH_R","DIEN_TICH_TAM_GIAC_HERON","GIAI_TAM_GIAC_TONG_HOP","DO_DAC_CHIEU_CAO_KHOANG_CACH"],"T10_C4":["KHAI_NIEM_VECTO_CUNG_PHUONG_DO_DAI","TONG_HIEU_QUY_TAC_3_DIEM_HBH","TICH_VECTO_VOI_SO_THANG_HANG","TRUNG_DIEM_TRONG_TAM_VECTO","TOA_DO_DIEM_VECTO_OXY","PHEP_TOAN_TOA_DO_CUNG_PHUONG","TICH_VO_HUONG_DINH_NGHIA_GOC","TICH_VO_HUONG_TOA_DO_VUONG_GOC","UNG_DUNG_VECTO_HOP_LUC_CONG"],"T10_C5":["SO_GAN_DUNG_LAM_TRON","SAI_SO_TUYET_DOI_TUONG_DOI","SO_TRUNG_BINH_TRUNG_VI","MOT_MAU_SO_LIEU","TU_PHAN_VI_Q1_Q2_Q3","KHOANG_BIEN_THIEN_KHOANG_TU_PHAN_VI","GIA_TRI_NGOAI_LE_KHONG_GHEP","PHUONG_SAI_DO_LECH_CHUAN_K10"],"T10_C6":["TAP_XAC_DINH_HAM_SO","DON_DIEU_DOC_DO_THI_K10","HAM_BAC_HAI_DINH_TRUC_DOI_XUNG","LAP_PHUONG_TRINH_PARABOL","DAU_TAM_THUC_BAC_HAI","BPT_BAC_HAI_MOT_AN","PT_CAN_CHUA_CAN_BAC_HAI","THUC_TE_PARABOL_QUY_DAO_KINH_TE"],"T10_C7":["VTPT_VTCP_PT_DUONG_THANG","VI_TRI_TUONG_DOI_2_DUONG_THANG","GOC_VA_KHOANG_CACH_OXY","PT_DUONG_TRON_TAM_BAN_KINH","TIEP_TUYEN_DUONG_TRON","ELIP_CHINH_TAC_TIEU_DIEM","HYPEBOL_PARABOL_CHINH_TAC"],"T10_C8":["QUY_TAC_CONG_QUY_TAC_NHAN","HOAN_VI_XEP_CHO","CHINH_HOP_CHON_CO_THU_TU","TO_HOP_CHON_KHONG_THU_TU","DEM_HINH_HOC_SO_TU_NHIEN","NHI_THUC_NEWTON_KHAI_TRIEN_HE_SO"],"T10_C9":["KHONG_GIAN_MAU_BIEN_CO_DOI","XAC_SUAT_CO_DIEN_GIEO_XUC_XAC","XAC_SUAT_CO_DIEN_RUT_BI_THE","XAC_SUAT_IT_NHAT_MOT_CHIA_HET"],"T11_C1":["DOI_DO_RADIAN_DO_DAI_CUNG","GIA_TRI_LG_GOC_LIEN_QUAN","CONG_THUC_CONG_NHAN_DOI_HA_BAC","BIEN_DOI_TONG_TICH_LG","TXD_CHAN_LE_CHU_KI_HAM_LG","PT_LUONG_GIAC_SIN_COS_TAN_COT","THUC_TE_VONG_QUAY_THUY_TRIEU"],"T11_C2":["DAY_SO_SO_HANG_TANG_GIAM_BI_CHAN","CSC_SO_HANG_TONG_QUAT_CONG_SAI","CSC_TONG_N_SO_HANG_SN","CSN_SO_HANG_TONG_QUAT_CONG_BOI","CSN_TONG_SN_LUI_VO_HAN","THUC_TE_CSC_CSN_TANG_TRUONG"],"T11_C3":["TRUNG_BINH_MAU_GHEP_NHOM_11","TRUNG_VI_MAU_GHEP_NHOM_11","TU_PHAN_VI_MAU_GHEP_NHOM_11","MOT_MAU_GHEP_NHOM_11"],"T11_C4":["GIAO_TUYEN_GIAO_DIEM_THIET_DIEN","HAI_DUONG_THANG_SONG_SONG_CHEO_NHAU","DUONG_SONG_SONG_MAT_PHANG","HAI_MAT_PHANG_SONG_SONG_LANG_TRU","PHEP_CHIEU_SONG_SONG_BONG_DO"],"T11_C5":["GIOI_HAN_DAY_SO_PHAN_THUC_CAN","GIOI_HAN_HAM_SO_VO_DINH","GIOI_HAN_MOT_BEN_VO_CUC","HAM_SO_LIEN_TUC_TAI_DIEM_KHOANG"],"T11_C6":["LUY_THUA_SO_MU_HUU_TI_THUC","BIEN_DOI_LOGARIT_DOI_CO_SO","HAM_MU_LOGARIT_TXD_DO_THI","PT_MU_LOGARIT_CO_BAN","BPT_MU_LOGARIT_CO_BAN","THUC_TE_LAI_KEP_BAN_RA_PHONG_XA"],"T11_C7":["GOC_HAI_DUONG_VUONG_GOC_3D","DUONG_VUONG_GOC_MAT_PHANG","GOC_DUONG_MAT_NHI_DIEN","KHOANG_CACH_DIEM_MAT_CHEO_NHAU","THE_TICH_CHOP_LANG_TRU_CHOP_CUT"],"T11_C8":["BIEN_CO_HOP_GIAO_XUNG_KHAC_DOC_LAP","QUY_TAC_CONG_XAC_SUAT","QUY_TAC_NHAN_XAC_SUAT_MACH_DIEN"],"T11_C9":["QUY_TAC_DAO_HAM_DA_THUC_PHAN_THUC","DAO_HAM_LUONG_GIAC_MU_LOGARIT","PHUONG_TRINH_TIEP_TUYEN_11","DAO_HAM_CAP_HAI_VAN_TOC_GIA_TOC"],"T12_C1":["B1_DOC_BBT_DON_DIEU","B1_DOC_DO_THI_CUC_TRI","B1_TINH_Y_PHAY_BAC3_PHAN_THUC","B2_GTLN_GTNN_TREN_DOAN","B3_TIEM_CAN_DUNG_NGANG","B3_TIEM_CAN_XIEN","B4_NHAN_DANG_DO_THI_3_HO","B5_TOI_UU_THUC_TE_HINH_HOC","B5_TOI_UU_THUC_TE_KINH_TE"],"T12_C2":["B6_QUY_TAC_HINH_HOP_VECTO_3D","B6_LUC_CANG_DAY_HOP_LUC_3D","B7_TOA_DO_DIEM_HINH_CHIEU_DOI_XUNG","B8_BIEU_THUC_TOA_DO_TICH_VO_HUONG","B8_GOC_DO_DAI_OXYZ","B8_THUC_TE_CHUYEN_DONG_OXYZ"],"T12_C3":["B9_KHOANG_BIEN_THIEN_R","B9_KHOANG_TU_PHAN_VI_DELTA_Q","B9_GIA_TRI_NGOAI_LE","B10_PHUONG_SAI_DO_LECH_CHUAN","B10_SO_SANH_DO_ON_DINH_2_MAU"],"T12_C4":["B11_NGUYEN_HAM_CO_BAN","B12_TICH_PHAN_NEWTON_LEIBNIZ","B13_DIEN_TICH_HINH_PHANG","B13_THE_TICH_KHOI_TRON_XOAY","B13_THUC_TE_QUANG_DUONG_LUU_LUONG"],"T12_C5":["B14_PT_MAT_PHANG_KHOANG_CACH","B15_PT_DUONG_THANG_OXYZ","B16_GOC_DUONG_MAT_OXYZ","B17_PT_MAT_CAU_RADAR_OXYZ"],"T12_C6":["B18_XAC_SUAT_CO_DIEU_KIEN","B19_XAC_SUAT_TOAN_PHAN","B19_CONG_THUC_BAYES_THUC_TE"]};const OTAP_REPRESENTATION_MODES=["Biểu thức đại số/công thức tường minh","Bảng số liệu / Bảng giá trị / Bảng biến thiên","Hình vẽ / Đồ thị / Sơ đồ hình học","Bài toán ngược (cho kết quả tìm tham số/điều kiện)","Phát biểu mệnh đề / Kiểm chứng tính chất"];const OTAP_TASK_ANGLES=["Tính trực tiếp giá trị đại lượng","Xác định điều kiện / tìm tham số thỏa tính chất","So sánh, phân loại hoặc chọn khẳng định đúng/sai","Mô hình hóa bài toán thực tế ngắn gọn"];const OTAP_REALWORLD_DOMAINS_12=["Nông nghiệp & Thủy lợi (vườn cây, kênh mương, năng suất lúa)","Giao thông & Logistics (xe tải, tuyến đường, bến bãi)","Xây dựng & Kiến trúc (mái nhà, cầu vòm, sân thể thao)","Kinh doanh & Bán lẻ (cửa hàng, đơn hàng, chi phí – doanh thu)","Thể thao & Rèn luyện (bóng đá, chạy bộ, bắn cung, bơi lội)","Y tế & Dinh dưỡng (khẩu phần ăn, nồng độ thuốc, chỉ số sức khỏe)","Năng lượng & Môi trường (pin mặt trời, lượng nước, điện tiêu thụ)","Viễn thông & Công nghệ (trạm phát sóng, cảm biến, mạng nội bộ)","Giáo dục & Thống kê học đường (CLB, điểm kiểm tra, thư viện)","Hàng hải & Hàng không (tàu thuyền, hải đăng, thiết bị bay)","Thiết kế & Thủ công mỹ nghệ (khung tranh, bao bì, hoa văn)","Tài chính cá nhân & Sản xuất nhỏ (tiết kiệm, xưởng thủ công)"];const REALWORLD_ARCHETYPE_CATALOG={"T10_C1":["T10_C1_VENN_2_TAP","T10_C1_VENN_3_TAP","T10_C1_LOGIC_SUY_LUAN","T10_C1_PHAN_LOAI_DU_LIEU"],"T10_C2":["T10_C2_LP_SAN_XUAT","T10_C2_LP_DINH_DUONG","T10_C2_LP_VAN_TAI","T10_C2_LP_QUANG_CAO"],"T10_C3":["T10_C3_DO_SONG_COC_TIEU","T10_C3_HAI_DANG_TAU_BIEN","T10_C3_CHIEU_CAO_THAP_CAY","T10_C3_HANG_HAI_PHUONG_VI"],"T10_C4":["T10_C4_HOP_LUC_2D","T10_C4_VAN_TOC_DONG_NUOC_GIO","T10_C4_CONG_CO_HOC","T10_C4_DINH_VI_BAN_DO_OXY"],"T10_C5":["T10_C5_SAI_SO_DO_DAC","T10_C5_PHAN_TICH_NANG_SUAT","T10_C5_NGOAI_LE_DU_LIEU","T10_C5_ON_DINH_CHAT_LUONG"],"T10_C6":["T10_C6_PARABOL_CONG_CAU","T10_C6_QUY_DAO_NEM_BONG","T10_C6_DOANH_THU_GIA_VE","T10_C6_RAO_VUON_HINH_HOC"],"T10_C7":["T10_C7_PHU_SONG_TRAM_PHAT","T10_C7_QUY_DAO_CONIC","T10_C7_KHOANG_CACH_DUONG_DI"],"T10_C8":["T10_C8_XEP_LICH_CHO_NGOI","T10_C8_MA_HOA_BIEN_SO","T10_C8_CHON_DOI_TUYEN"],"T10_C9":["T10_C9_KIEM_TRA_SAN_PHAM","T10_C9_RUT_THAM_TRO_CHOI","T10_C9_PHAN_CONG_NGAU_NHIEN"],"T11_C1":["T11_C1_VONG_QUAY","T11_C1_THUY_TRIEU","T11_C1_DAO_DONG_CON_LAC","T11_C1_NHIET_DO_MUA"],"T11_C2":["T11_C2_CSC_XEP_GHE_TANG","T11_C2_CSN_TAI_CHINH","T11_C2_SINH_TRUONG_VI_KHUAN"],"T11_C3":["T11_C3_THOI_GIAN_HOC_TAP","T11_C3_NANG_SUAT_LAO_DONG","T11_C3_THU_NHAP_CHI_TIEU"],"T11_C4":["T11_C4_THIET_DIEN_CAT_GO","T11_C4_BONG_NANG","T11_C4_MAT_NUOC_BE"],"T11_C5":["T11_C5_CHI_PHI_DAI_HAN","T11_C5_TONG_QUANG_DUONG_NAY","T11_C5_GIA_DIEN_BAC_THANG"],"T11_C6":["T11_C6_LAI_KEP_NGAN_HANG","T11_C6_BAN_RA_LAM_NGUOI","T11_C6_THANG_DO_LOGARIT"],"T11_C7":["T11_C7_MAI_NGHIENG_NHI_DIEN","T11_C7_CHOP_CUT_XAY_DUNG","T11_C7_THE_TICH_CONG_TRINH"],"T11_C8":["T11_C8_MACH_DIEN","T11_C8_BAN_TRUNG_BIA","T11_C8_HE_THONG_DU_PHONG"],"T11_C9":["T11_C9_CHUYEN_DONG_GIA_TOC","T11_C9_CHI_PHI_CAN_BIEN","T11_C9_DO_DOC_DUONG_CONG"],"T12_C1":["T12_C1_OPT_PATH","T12_C1_OPT_ECON","T12_C1_OPT_GEOM","T12_C1_RATE","T12_C1_ASYM"],"T12_C2":["T12_C2_FORCE3D","T12_C2_DRONE","T12_C2_TWO_OBJ","T12_C2_TARP"],"T12_C3":["T12_C3_STABILITY","T12_C3_OUTLIER_GRP","T12_C3_COMPARE_2_GROUPS"],"T12_C4":["T12_C4_MOTION","T12_C4_FLOW","T12_C4_AREA_ARCH","T12_C4_VOL_SX"],"T12_C5":["T12_C5_SPHERE_COV","T12_C5_FLIGHT_LINE","T12_C5_PLANE_REFLECT"],"T12_C6":["T12_C6_MEDICAL","T12_C6_FACTORY","T12_C6_SPAM_FILTER","T12_C6_NO_REPLACE"],"T10_CD":["CD10_GAUSS_CONIC"],"T11_CD":["CD11_GRAPH_PROJ"],"T12_CD":["CD12_BINOM_LP_FIN"]};function otapInferRealworldArchetype(qObj,rawText,sceneName){if(qObj&&qObj.realworld_archetype&&String(qObj.realworld_archetype).trim()){return String(qObj.realworld_archetype).trim().toUpperCase();}
 const ch=String((qObj&&(qObj.chapterId||(qObj.lessonId&&String(qObj.lessonId).split("_").slice(0,2).join("_"))))||"").toUpperCase();const sc=String(sceneName||(qObj&&qObj.realworld_scene)||"").toLowerCase();const t=String(rawText||"").toLowerCase();const isRw=Boolean(sc)||/(thực tế|chi phí|doanh thu|lợi nhuận|hải đăng|cọc tiêu|bờ sông|flycam|drone|khinh khí cầu|trực thăng|đèn chùm|tấm bạt|radar|cứu hỏa|mái nhà|bể chứa|bể nước|tấm bìa|hàng rào|vòng quay|thủy triều|lãi kép|bán rã|xét nghiệm|phân xưởng|mạch điện|bóng đổ|cổng chào|cầu vòm)/i.test(t);if(!isRw)return"";if(sc==="chandelier_force"||/đèn chùm|lực căng|hợp lực/i.test(t))return ch==="T10_C4"?"T10_C4_FORCE":"T12_C2_FORCE3D";if(sc==="drone_sphere"||(/mặt cầu|phủ sóng/i.test(t)&&/oxyz/i.test(t)))return"T12_C5_SPHERE_COV";if(sc==="two_objects_xyz"||(/trực thăng/i.test(t)&&/khinh khí cầu/i.test(t)))return"T12_C2_TWO_OBJ";if(sc==="drone_xyz"||sc==="single_balloon_xyz"||/flycam|drone|khinh khí cầu/i.test(t))return ch==="T12_C5"?"T12_C5_FLIGHT_LINE":"T12_C2_DRONE";if(sc==="tarp_triangle"||/tấm bạt/i.test(t))return"T12_C2_TARP";if(sc==="river_survey_ab"||/cọc tiêu|bờ sông/i.test(t))return"T10_C3_SURVEY";if(sc==="lighthouse_ships"||/hải đăng/i.test(t))return"T10_C3_LIGHTHOUSE";if(sc==="ferris_wheel"||/vòng quay|đu quay/i.test(t))return"T11_C1_FERRIS";if(sc==="tidal_wave"||/thủy triều/i.test(t))return"T11_C1_TIDE";if(sc==="solar_panel"||/mái nghiêng|tấm pin/i.test(t))return ch==="T12_C5"?"T12_C5_PLANE_REFLECT":"T11_C7_DIHEDRAL";if(sc==="sun_shadow"||/bóng nắng|bóng đổ/i.test(t))return"T11_C4_SHADOW";if(sc==="parabolic_bridge"||/cầu vòm|cổng chào/i.test(t))return ch==="T12_C4"?"T12_C4_AREA_ARCH":"T10_C6_PARABOLA";if(sc==="river_cable"||sc==="fire_truck_ladder"||sc==="park_lake_square")return"T12_C1_OPT_PATH";if(sc==="radar_airplane")return ch==="T11_C9"?"T11_C9_KINEMATICS":"T12_C1_RATE";if(sc==="travel_revenue"||sc==="textile_factory"||/doanh thu|lợi nhuận|chi phí/i.test(t))return ch==="T10_C2"?"T10_C2_LP_PROFIT":(ch==="T10_C6"?"T10_C6_QUAD_OPT":"T12_C1_OPT_ECON");if(sc==="open_tank"||sc==="cardboard_box"||sc==="fence_wall")return"T12_C1_OPT_GEOM";if(/xét nghiệm|dương tính/i.test(t))return"T12_C6_MEDICAL";if(/phân xưởng|máy 1|phế phẩm/i.test(t))return"T12_C6_FACTORY";if(/thư rác|lọc lỗi/i.test(t))return"T12_C6_SPAM_FILTER";if(/mạch điện|nối tiếp|song song/i.test(t))return"T11_C8_CIRCUIT";if(/lãi kép|gửi tiết kiệm/i.test(t))return"T11_C6_INTEREST";if(/bán rã|phóng xạ|làm nguội/i.test(t))return"T11_C6_DECAY_COOL";if(/ngoại lệ/i.test(t))return ch==="T10_C5"?"T10_C5_OUTLIER":"T12_C3_OUTLIER_GRP";const pool=REALWORLD_ARCHETYPE_CATALOG[ch];return Array.isArray(pool)&&pool.length>0?pool[0]:(ch?`${ch}_RW`:"");}
-const OTAP_ALL_REALWORLD_SCENES=["park_lake_square","river_survey_ab","lighthouse_ships","engineer_canal_pump","radar_airplane","fire_truck_ladder","single_balloon_xyz","two_objects_xyz","river_cable","drone_xyz","drone_sphere","tarp_triangle","chandelier_force","parabolic_bridge","ferris_wheel","tidal_wave","solar_panel","sun_shadow","open_tank","vehicle_motion","travel_revenue","textile_factory","fence_wall","cardboard_box","ladder_wall","force_vectors_2d"];const ARCHETYPE_SCENE_MAP={"T10_C3_SURVEY":["river_survey_ab","engineer_canal_pump"],"T10_C3_LIGHTHOUSE":["lighthouse_ships"],"T10_C3_BEARING":["lighthouse_ships","river_survey_ab"],"T10_C4_FORCE":["force_vectors_2d","chandelier_force"],"T10_C6_PARABOLA":["parabolic_bridge"],"T10_C6_QUAD_OPT":["travel_revenue","fence_wall"],"T10_C7_COVERAGE":["park_lake_square"],"T11_C1_FERRIS":["ferris_wheel"],"T11_C1_TIDE":["tidal_wave"],"T11_C4_SHADOW":["sun_shadow"],"T11_C7_DIHEDRAL":["solar_panel","ladder_wall"],"T11_C9_KINEMATICS":["vehicle_motion","radar_airplane"],"T12_C1_OPT_PATH":["river_cable","fire_truck_ladder","park_lake_square"],"T12_C1_OPT_ECON":["travel_revenue","textile_factory"],"T12_C1_OPT_GEOM":["open_tank","cardboard_box","fence_wall"],"T12_C1_RATE":["radar_airplane","vehicle_motion"],"T12_C1_ASYM":["textile_factory","travel_revenue"],"T12_C2_FORCE3D":["chandelier_force"],"T12_C2_DRONE":["drone_xyz","single_balloon_xyz"],"T12_C2_TWO_OBJ":["two_objects_xyz"],"T12_C2_TARP":["tarp_triangle"],"T12_C4_MOTION":["vehicle_motion"],"T12_C4_AREA_ARCH":["parabolic_bridge"],"T12_C5_SPHERE_COV":["drone_sphere"],"T12_C5_FLIGHT_LINE":["drone_xyz","two_objects_xyz","single_balloon_xyz"],"T12_C5_PLANE_REFLECT":["solar_panel","tarp_triangle"]};const CHAPTER_REALWORLD_SCENE_POOL={"T10_C3":["river_survey_ab","lighthouse_ships","engineer_canal_pump","sun_shadow"],"T10_C4":["force_vectors_2d","chandelier_force","river_survey_ab","sun_shadow"],"T10_C6":["parabolic_bridge","fence_wall","travel_revenue"],"T10_C7":["park_lake_square","engineer_canal_pump","radar_airplane"],"T11_C1":["ferris_wheel","tidal_wave","sun_shadow"],"T11_C7":["solar_panel","lighthouse_ships","sun_shadow","ladder_wall"],"T11_C9":["radar_airplane","vehicle_motion","fire_truck_ladder"],"T12_C1":["park_lake_square","fire_truck_ladder","radar_airplane","river_cable","open_tank","travel_revenue","textile_factory","vehicle_motion","parabolic_bridge","fence_wall","cardboard_box"],"T12_C2":["two_objects_xyz","drone_xyz","single_balloon_xyz","chandelier_force","tarp_triangle","solar_panel"],"T12_C4":["parabolic_bridge","vehicle_motion","open_tank","park_lake_square"],"T12_C5":["drone_sphere","two_objects_xyz","drone_xyz","single_balloon_xyz","tarp_triangle","radar_airplane","solar_panel"]};function getSelectedRegionLevelProfile(){const val=(document.getElementById("ai-region-level")?.value||"co_ban").trim();if(val==="kha_gioi"){return{code:"kha_gioi",label:"Khá – Giỏi (Bồi dưỡng / Ôn điểm 9+)",promptRule:"TRÌNH ĐỘ VÙNG MIỀN – KHÁ GIỎI (9+): Tăng chiều sâu tư duy ở các câu [TH]/[VD] và ý c), d) của câu Đúng/Sai; kết hợp đọc đồ thị/bảng biến thiên với bài toán tối ưu thực tiễn có ràng buộc 2 điều kiện, số liệu vẫn tính gọn đẹp."
+const OTAP_ALL_REALWORLD_SCENES=["park_lake_square","river_survey_ab","lighthouse_ships","engineer_canal_pump","radar_airplane","fire_truck_ladder","single_balloon_xyz","two_objects_xyz","river_cable","drone_xyz","drone_sphere","tarp_triangle","chandelier_force","parabolic_bridge","ferris_wheel","tidal_wave","solar_panel","sun_shadow","open_tank","vehicle_motion","travel_revenue","textile_factory","fence_wall","cardboard_box","ladder_wall","force_vectors_2d"];const ARCHETYPE_SCENE_MAP={"T10_C3_SURVEY":["river_survey_ab","engineer_canal_pump"],"T10_C3_LIGHTHOUSE":["lighthouse_ships"],"T10_C3_BEARING":["lighthouse_ships","river_survey_ab"],"T10_C4_FORCE":["force_vectors_2d","chandelier_force"],"T10_C6_PARABOLA":["parabolic_bridge"],"T10_C6_QUAD_OPT":["travel_revenue","fence_wall"],"T10_C7_COVERAGE":["park_lake_square"],"T11_C1_FERRIS":["ferris_wheel"],"T11_C1_TIDE":["tidal_wave"],"T11_C4_SHADOW":["sun_shadow"],"T11_C7_DIHEDRAL":["solar_panel","ladder_wall"],"T11_C9_KINEMATICS":["vehicle_motion","radar_airplane"],"T12_C1_OPT_PATH":["river_cable","fire_truck_ladder","park_lake_square"],"T12_C1_OPT_ECON":["travel_revenue","textile_factory"],"T12_C1_OPT_GEOM":["open_tank","cardboard_box","fence_wall"],"T12_C1_RATE":["radar_airplane","vehicle_motion"],"T12_C1_ASYM":["textile_factory","travel_revenue"],"T12_C2_FORCE3D":["chandelier_force"],"T12_C2_DRONE":["drone_xyz","single_balloon_xyz"],"T12_C2_TWO_OBJ":["two_objects_xyz"],"T12_C2_TARP":["tarp_triangle"],"T12_C4_MOTION":["vehicle_motion"],"T12_C4_AREA_ARCH":["parabolic_bridge"],"T12_C5_SPHERE_COV":["drone_sphere"],"T12_C5_FLIGHT_LINE":["drone_xyz","two_objects_xyz","single_balloon_xyz"],"T12_C5_PLANE_REFLECT":["solar_panel","tarp_triangle"]};const CHAPTER_REALWORLD_SCENE_POOL={"T10_C1":["venn_2"],"T10_C2":["lp_region","textile_factory","travel_revenue"],"T10_C3":["river_survey_ab","lighthouse_ships","engineer_canal_pump","sun_shadow"],"T10_C4":["force_vectors_2d","chandelier_force","river_survey_ab","sun_shadow"],"T10_C5":["travel_revenue","textile_factory"],"T10_C6":["parabolic_bridge","fence_wall","travel_revenue"],"T10_C7":["circle_coverage","engineer_canal_pump","parabolic_bridge"],"T10_C8":["venn_2","travel_revenue"],"T10_C9":["venn_2","textile_factory"],"T11_C1":["ferris_wheel","tidal_wave","sun_shadow"],"T11_C2":["travel_revenue","textile_factory"],"T11_C4":["sun_shadow","ladder_wall"],"T11_C6":["travel_revenue","textile_factory"],"T11_C7":["solar_panel","lighthouse_ships","sun_shadow","ladder_wall"],"T11_C8":["venn_2","textile_factory"],"T11_C9":["radar_airplane","vehicle_motion","fire_truck_ladder"],"T12_C1":["park_lake_square","fire_truck_ladder","radar_airplane","river_cable","open_tank","travel_revenue","textile_factory","vehicle_motion","parabolic_bridge","fence_wall","cardboard_box"],"T12_C2":["two_objects_xyz","drone_xyz","single_balloon_xyz","chandelier_force","tarp_triangle","solar_panel"],"T12_C4":["parabolic_bridge","vehicle_motion","open_tank","park_lake_square"],"T12_C5":["drone_sphere","two_objects_xyz","drone_xyz","single_balloon_xyz","tarp_triangle","radar_airplane","solar_panel"]};function getSelectedRegionLevelProfile(){const val=(document.getElementById("ai-region-level")?.value||"co_ban").trim();if(val==="kha_gioi"){return{code:"kha_gioi",label:"Khá – Giỏi (Bồi dưỡng / Ôn điểm 9+)",promptRule:"TRÌNH ĐỘ VÙNG MIỀN – KHÁ GIỎI (9+): Tăng chiều sâu tư duy ở các câu [TH]/[VD] và ý c), d) của câu Đúng/Sai; kết hợp đọc đồ thị/bảng biến thiên với bài toán tối ưu thực tiễn có ràng buộc 2 điều kiện, số liệu vẫn tính gọn đẹp."
 };}
 if(val==="chuan"){return{code:"chuan",label:"Chuẩn (Phân hóa Tốt nghiệp THPT)",promptRule:"TRÌNH ĐỘ VÙNG MIỀN – CHUẨN PHÂN HÓA TN THPT: Bám sát chuẩn đề minh họa TN THPT, phân hóa rõ ràng từ dễ đến khó (NB 1 bước -> TH 2 bước -> VD 3 bước), câu Đúng/Sai phân bố đúng a) NB, b) NB, c) TH, d) VD (tính toán nhiều bước cơ bản, không mô hình hóa); câu Trả lời ngắn [VD] mới dùng mô hình hóa thực tiễn."
 };}
@@ -1000,16 +1004,28 @@ if(roots.length===1){const x0=String(roots[0]).replace(".",",");const leftB=segM
 if(roots.length>=2){const x1=String(roots[0]).replace(".",",");const x2=String(roots[1]).replace(".",",");const aNeg=/y\s*=\s*-\s*\d*x\^3|f\(x\)\s*=\s*-\s*\d*x\^3|a\s*<\s*0/i.test(comb);return drawVariationTablePng({x:["-∞",x1,x2,"+∞"],yp:aNeg?["-","0","+","0","-"]:["+","0","-","0","+"],y:aNeg?["+∞","y(x₁)","y(x₂)","-∞"]:["-∞","y(x₁)","y(x₂)","+∞"],yLabel:"f(x)",ypLabel:"f'(x)"
 });}
 return synthesizeVariationTableFromQuestion(comb,qObj);}catch(_){return"";}}
+function otapSolutionNeedsAuxFigure(qObj,rawQ,solPlain,qPlain){
+  const isRealworldTag=/"diagramType"\s*:\s*"realworld"|\[WEB_MODEL:[\s\S]*?"scene"/i.test(rawQ);
+  if(isRealworldTag)return true;
+  const isPureGraphOrTable=/"diagramType"\s*:\s*"(?:freq_table|variation|graph)"/i.test(rawQ);
+  if(isPureGraphOrTable)return false;
+  const hasRealAuxInSol=/(kẻ\s+[A-Z]{2}|dựng\s+[A-Z]{2}|gọi\s+[A-Z]\s+là|hình chiếu|đường cao|chân đường cao|trung tuyến|trung điểm|trọng tâm|thiết diện|góc nhị diện|đường chéo|tâm\s*[OI]\b|bán kính\s*[Rr]\b|dây cung|vuông góc với mặt|khoảng cách từ.*đến|góc giữa đường thẳng.*mặt phẳng|góc giữa hai mặt phẳng|lập hệ trục|gắn hệ trục|hệ trục\s*Oxy|hệ trục\s*Oxyz|miền nghiệm|đỉnh của miền|tiếp tuyến|đường tiệm cận|diện tích hình phẳng|thể tích.*tròn xoay)/i.test(solPlain);
+  if(hasRealAuxInSol)return true;
+  const qAlreadyHasVisual=/<svg\b|<img\b/i.test(String((qObj&&qObj.q)||""));
+  if(qAlreadyHasVisual)return false;
+  return false;
+}
 function otapEnsureDualModeSolutionVisual(qObj){
 if(!qObj||!qObj.solution)return qObj;
 const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
 const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
 let solStr=String(qObj.solution||"");
-const solPlain=rawSol.replace(/<[^>]+>/g," ");
+const solPlain=rawSol.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>/gi," ").replace(/\s+/g," ").trim();
 const qPlain=rawQ.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>|\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ").replace(/\s+/g," ").trim();
 const hasGeomObj=/(tam giác|tứ giác|hình thang|hình bình hành|hình chữ nhật|lục giác đều|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|Oxyz)/i.test(qPlain);
 const isPure1VarCalc=/(?:v\s*\(\s*t\s*\)|s\s*\(\s*t\s*\)|h\s*\(\s*t\s*\)|f\s*\(\s*x\s*\)|g\s*\(\s*x\s*\)|P\s*\(\s*x\s*\)|C\s*\(\s*x\s*\)|R\s*\(\s*x\s*\)|y)\s*=/i.test(qPlain)&&!hasGeomObj;
-if(isPure1VarCalc&&solStr.indexOf("otap-sol-vis-wrap")!==-1){
+const needSolAux=otapSolutionNeedsAuxFigure(qObj,rawQ,solPlain,qPlain);
+if((isPure1VarCalc||!needSolAux)&&solStr.indexOf("otap-sol-vis-wrap")!==-1){
   solStr=solStr.replace(/<div class="otap-sol-vis-wrap"[^>]*>[\s\S]*?<\/svg><\/div><\/div>/gi,blk=>/(?:Bảng biến thiên|Đồ thị hàm số)/i.test(blk)?blk:"");
   qObj.solution=solStr;
 }
@@ -1019,11 +1035,10 @@ const qHasBbt=/"diagramType"\s*:\s*"variation"|(?:aria-label|alt)="Bảng biến
 const solHasMedia=/<svg\b|<img\b/i.test(solStr);
 if(!qHasBbt&&!/(?:aria-label|alt)="Bảng biến thiên"/i.test(solStr)&&/(bảng biến thiên|lập\s*BBT|xét dấu\s*(?:y'|f'\(x\)|v'\(t\)|đạo hàm))/i.test(solPlain)){
   const bbtHtml=otapSynthesizeVariationTableForSolution(qObj);
-  if(bbtHtml){blocks.push(`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#1d4ed8;margin-bottom:3px;">📊 Bảng biến thiên minh họa lời giải:</div>${bbtHtml}</div>`);}
+  if(bbtHtml){blocks.push(`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.84rem;font-weight:700;color:#1d4ed8;margin-bottom:3px;">📊 Bảng biến thiên minh họa lời giải:</div>${bbtHtml}</div>`);}
 }
-if(!solHasMedia&&!isPure1VarCalc&&!/"diagramType"\s*:\s*"(?:freq_table|variation|graph)"/i.test(rawQ)){
+if(!solHasMedia&&!isPure1VarCalc&&needSolAux&&!/"diagramType"\s*:\s*"(?:freq_table|variation)"/i.test(rawQ)){
   const hasDiagTag=rawQ.includes("[DIAGRAM:")||rawQ.includes("[WEB_MODEL:");
-  const hasAuxInSol=/(kẻ\s+[A-Z]{2}|gọi\s+[A-Z]\s+là|hình chiếu|đường cao|trung điểm|trọng tâm|thiết diện|góc nhị diện|vuông góc với mặt|hệ trục\s*Oxyz|tâm\s*[OI]\b|bán kính\s*[Rr]\b|miền nghiệm|đồng hồ|kim phút|con sông|cọc tiêu|hai đường thẳng.*song song|song song với.*đường thẳng)/i.test(qPlain+" "+solPlain);
   let visualHtml="";
   if(hasDiagTag){
     const renderedSol=renderDiagramTagInText(rawQ,true,qObj);
@@ -1033,10 +1048,10 @@ if(!solHasMedia&&!isPure1VarCalc&&!/"diagramType"\s*:\s*"(?:freq_table|variation
     const renderedSol=ensureVisualConsistency(rawQ,true,qObj);
     const mSvg=renderedSol.match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
     if(mSvg)visualHtml=mSvg[0];
-  }else if(hasAuxInSol&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderSolutionAuxDiagramFromText==="function"){
+  }else if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderSolutionAuxDiagramFromText==="function"){
     visualHtml=window.MATH_SVG_ENGINE.renderSolutionAuxDiagramFromText(solPlain,qPlain)||"";
   }
-  if(visualHtml){blocks.push(`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (bổ sung đường phụ &amp; tô màu trực quan):</div>${visualHtml}</div>`);}
+  if(visualHtml){blocks.push(`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.84rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (bổ sung đường phụ &amp; tô màu trực quan):</div>${visualHtml}</div>`);}
 }
 if(blocks.length>0){qObj.solution=blocks.join("")+qObj.solution;}
 return qObj;
@@ -1047,19 +1062,155 @@ rebalanced++;});return{questions,rebalanced};}
 function otapGetAllowedChaptersSet(aiObj){const set=new Set();const matrixRows=(aiObj&&Array.isArray(aiObj.matrix))?aiObj.matrix:[];matrixRows.forEach(r=>{const ch=r.chapterId||(r.lessonId?String(r.lessonId).split("_").slice(0,2).join("_"):"");if(ch)set.add(String(ch).toUpperCase());});const titleStr=String((aiObj&&aiObj.title)||"").toLowerCase();const gradeStr=String((aiObj&&aiObj.grade)||"12");const isMultiChapterTitle=/(giữa kì|cuối kì|tốt nghiệp|tổng hợp|học kì|ôn thi)/i.test(titleStr);if(set.size<=1&&isMultiChapterTitle){const allGradeChs=((CURRICULUM_TREE[gradeStr]&&CURRICULUM_TREE[gradeStr].chapters)||[]).map(c=>String(c.id||"").toUpperCase()).filter(Boolean);if(/cuối kì\s*1|học kì\s*1|hk1/i.test(titleStr)){const hk1Limit=gradeStr==="12"?3:5;allGradeChs.slice(0,hk1Limit).forEach(c=>set.add(c));}else if(/giữa kì\s*1|gk1/i.test(titleStr)){const gk1Limit=gradeStr==="12"?2:3;allGradeChs.slice(0,gk1Limit).forEach(c=>set.add(c));}else{allGradeChs.forEach(c=>set.add(c));}}
 if(set.size===0&&aiObj&&aiObj.chapterId&&!isMultiChapterTitle){set.add(String(aiObj.chapterId).toUpperCase());}
 return set;}
-function otapDetectOutOfScopeReason(qObj,targetChId,allowedChSet,grade){if(!qObj)return"";const g=String(grade||qObj.grade||"12");const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"").replace(/<[^>]+>/g," ");const rawOpts=Array.isArray(qObj.options)?qObj.options.map(o=>String(o||"").replace(/<[^>]+>/g," ")).join(" "):"";const rawSts=Array.isArray(qObj.statements)?qObj.statements.map(s=>String((s&&s.text)||"").replace(/<[^>]+>/g," ")).join(" "):"";const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"").replace(/<[^>]+>/g," ");const fullQ=rawQ+" "+rawOpts+" "+rawSts;const txt=fullQ+" "+rawSol;const ch=String(targetChId||qObj.chapterId||(qObj.lessonId?String(qObj.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase();if(g==="12"){if(/hàm trùng phương|ax\^4\s*\+\s*bx\^2|x\^4\s*[+-]\s*\d*x\^2/i.test(txt))return"Ngoài chương trình KNTT 12 (hàm trùng phương)";if(/số phức|phần ảo|môđun của số phức|z\s*=\s*\d+\s*[+-]\s*\d*i/i.test(txt))return"Ngoài chương trình KNTT 12 (số phức)";}
-if(!ch)return"";if(ch==="T12_C1"){if(/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|tích phân|nguyên hàm|xác suất|biến cố|bayes|Oxyz|mặt cầu\s*\(S\)|phương trình mặt phẳng|vectơ pháp tuyến|tọa độ trọng tâm|hình hộp|tứ diện)/i.test(fullQ)){return"Lạc chương: ô Ma trận thuộc T12_C1 (Ứng dụng đạo hàm) nhưng câu hỏi thuộc chương khác";}}
-if(ch==="T12_C2"){if(/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|nhóm chứa mốt)/i.test(fullQ)){return"Lạc chương: ô Ma trận thuộc T12_C2 (Vectơ & Oxyz) nhưng nội dung là Thống kê Chương 3";}
-if(/(phương trình mặt phẳng|mặt phẳng\s*\([A-Z]{3}\)|vectơ pháp tuyến|đoạn chắn|khoảng cách từ.*đến mặt phẳng|phương trình đường thẳng|vectơ chỉ phương|phương trình mặt cầu|mặt cầu\s*\(S\))/i.test(fullQ)){return"Lạc chương: ô Ma trận thuộc T12_C2 (Vectơ & Hệ tọa độ) nhưng nội dung thuộc Chương 5 (Mặt phẳng/Đường thẳng/Mặt cầu)";}
-if(/(tiệm cận|bảng biến thiên|nguyên hàm|tích phân|xác suất|bayes)/i.test(fullQ)){return"Lạc chương: ô Ma trận thuộc T12_C2 nhưng nội dung thuộc Chương 1/4/6";}
-if(!/(Oxyz|vectơ|tọa độ|hình hộp|lập phương|tứ diện|lực căng|đèn chùm|flycam|drone|khinh khí cầu|trực thăng|tấm bạt|quy tắc hình hộp|trọng tâm|trung điểm)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C2 nhưng thiếu ngữ cảnh Vectơ/Oxyz";}}
-if(ch==="T12_C3"&&!/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ|trung vị|trung bình|mốt)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C3 (Thống kê ghép nhóm) nhưng thiếu ngữ cảnh thống kê";}
-if(ch==="T12_C4"&&!/(nguyên hàm|tích phân|diện tích hình phẳng|thể tích.*tròn xoay|∫|\\int|F\(x\)|vận tốc.*quãng đường)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C4 (Nguyên hàm – Tích phân)";}
-if(ch==="T12_C5"&&!/(Oxyz|mặt phẳng|đường thẳng|mặt cầu|vectơ pháp tuyến|vectơ chỉ phương|tâm.*bán kính|đoạn chắn)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C5 (Phương pháp tọa độ Oxyz)";}
-if(ch==="T12_C6"&&!/(xác suất|biến cố|Bayes|toàn phần|có điều kiện|P\(A)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C6 (Xác suất có điều kiện)";}
-if(allowedChSet&&allowedChSet.size>0&&qObj.chapterId){const qCh=String(qObj.chapterId).toUpperCase();if(qCh&&!allowedChSet.has(qCh)){return`Vượt phạm vi ma trận (${qCh} không nằm trong các chương đã chọn)`;}}
-return"";}
-function otapBuildSlotContractDirectives(aiObj,registry,examIdx){const quotas=typeof extractMatrixLevelQuotas==="function"?extractMatrixLevelQuotas(aiObj):{slots:[]};const slots=Array.isArray(quotas.slots)?quotas.slots:[];const usedSubtopics=new Set([...(registry?.subtopicSet||[])]);const usedScenes=new Set([...(registry?.recentScenes||[])]);const usedDomains=new Set();const examShift=Math.max(0,Number(examIdx)||0);return slots.map((sl,idx)=>{const ch=String(sl.chapterId||(sl.lessonId?String(sl.lessonId).split("_").slice(0,2).join("_"):"")||aiObj.chapterId||"").toUpperCase();const chTags=CURRICULUM_SUBTOPIC_TAXONOMY[ch]||[`${sl.lessonId||ch||"TOPIC"}_V1`,`${sl.lessonId||ch||"TOPIC"}_V2`];const freshTags=chTags.filter(t=>!usedSubtopics.has(t));const tagPool=freshTags.length>0?freshTags:chTags;const chosenTag=tagPool[(idx+examShift*3)%tagPool.length];usedSubtopics.add(chosenTag);const repMode=OTAP_REPRESENTATION_MODES[(idx+examShift*2)%OTAP_REPRESENTATION_MODES.length];const taskAngle=OTAP_TASK_ANGLES[(idx+examShift+(sl.level==="VD"?3:(sl.level==="TH"?1:0)))%OTAP_TASK_ANGLES.length];let assignedScene="";let assignedArchetype="";let assignedDomain="";if(sl.type==="short"||sl.level==="VD"){const chArchetypes=REALWORLD_ARCHETYPE_CATALOG[ch]||[];const usedArch=(registry&&registry.archetypeByChapter&&registry.archetypeByChapter[ch])||new Set();const freshArch=chArchetypes.filter(a=>!usedArch.has(a)&&!usedSubtopics.has(a));const archPool=freshArch.length>0?freshArch:chArchetypes;if(archPool.length>0){assignedArchetype=archPool[(idx+examShift*2)%archPool.length];usedSubtopics.add(assignedArchetype);}
+function otapBuildGradeFirewallDirective(grade){
+  const g=String(grade||"12");
+  if(g==="10"){
+    return `
+--- TƯỜNG LỬA KHÓA CỨNG CHƯƠNG TRÌNH TOÁN 10 (GDPT 2018 – KNTT) ---
+• PHẠM VI HỢP LỆ DUY NHẤT (9 chương Toán 10): T10_C1 (Mệnh đề & Tập hợp), T10_C2 (BPT & Hệ BPT bậc nhất 2 ẩn), T10_C3 (Hệ thức lượng trong tam giác, góc 0°..180°), T10_C4 (Vectơ trong mặt phẳng), T10_C5 (Thống kê mẫu số liệu KHÔNG ghép nhóm), T10_C6 (Hàm số, hàm bậc hai parabol, tam thức bậc hai), T10_C7 (Phương pháp tọa độ Oxy: đường thẳng, đường tròn, 3 đường conic), T10_C8 (Đại số tổ hợp, nhị thức Newton n<=5), T10_C9 (Xác suất cổ điển).
+• CẤM TUYỆT ĐỐI KIẾN THỨC VƯỢT/NGOÀI CHƯƠNG TRÌNH TOÁN 10: KHÔNG được xuất hiện đạo hàm (f'(x), y'), cực đại/cực tiểu dùng đạo hàm, bảng biến thiên có dòng y'/f'(x), hàm bậc ba, hàm phân thức/tiệm cận, giới hạn lim, lũy thừa số mũ thực, hàm mũ/lôgarit, cấp số cộng/cấp số nhân, hình học không gian 3D (hình chóp, lăng trụ, góc nhị diện), hệ tọa độ Oxyz, nguyên hàm/tích phân, mẫu số liệu GHÉP NHÓM, xác suất có điều kiện/Bayes, số phức.
+• Bài toán tối ưu [VD] Toán 10 chỉ giải bằng ĐỈNH MIỀN NGHIỆM (T10_C2) hoặc ĐỈNH PARABOL x = -b/(2a) (T10_C6) hoặc ĐỊNH LÍ CÔSIN/SIN (T10_C3) — TUYỆT ĐỐI KHÔNG dùng đạo hàm.`;
+  }
+  if(g==="11"){
+    return `
+--- TƯỜNG LỬA KHÓA CỨNG CHƯƠNG TRÌNH TOÁN 11 (GDPT 2018 – KNTT) ---
+• PHẠM VI HỢP LỆ DUY NHẤT (9 chương Toán 11): T11_C1 (Hàm số & PT lượng giác), T11_C2 (Dãy số, CSC, CSN), T11_C3 (Mẫu số liệu ghép nhóm: trung bình, trung vị, tứ phân vị, mốt), T11_C4 (Quan hệ song song trong không gian), T11_C5 (Giới hạn & Hàm số liên tục), T11_C6 (Mũ & Lôgarit), T11_C7 (Quan hệ vuông góc, góc nhị diện, khoảng cách, thể tích chóp/lăng trụ), T11_C8 (Quy tắc cộng/nhân xác suất), T11_C9 (Đạo hàm cơ bản & tiếp tuyến).
+• CẤM TUYỆT ĐỐI KIẾN THỨC VƯỢT/NGOÀI CHƯƠNG TRÌNH TOÁN 11: KHÔNG khảo sát cực trị/tiệm cận hàm bậc ba & phân thức Toán 12, KHÔNG hệ tọa độ Oxyz (vectơ 3D, PT mặt phẳng/đường thẳng/mặt cầu), KHÔNG nguyên hàm – tích phân, KHÔNG phương sai/độ lệch chuẩn mẫu ghép nhóm (Toán 12), KHÔNG xác suất có điều kiện/Bayes, KHÔNG hàm trùng phương, KHÔNG số phức.`;
+  }
+  return `
+--- TƯỜNG LỬA KHÓA CỨNG CHƯƠNG TRÌNH TOÁN 12 (GDPT 2018 – KNTT) ---
+• PHẠM VI HỢP LỆ (6 chương Toán 12): T12_C1 (Ứng dụng đạo hàm khảo sát hàm số), T12_C2 (Vectơ & Hệ tọa độ Oxyz), T12_C3 (Các số đặc trưng đo độ phân tán mẫu ghép nhóm), T12_C4 (Nguyên hàm & Tích phân), T12_C5 (PT mặt phẳng, đường thẳng, mặt cầu Oxyz), T12_C6 (Xác suất có điều kiện & Bayes).
+• CẤM TUYỆT ĐỐI: hàm trùng phương ax^4+bx^2+c, số phức, vi phân ẩn bậc đại học dx/dt, dy/dt; nếu đề HK1 cấm tuyệt đối kiến thức HK2 (Chương 4/5/6).`;
+}
+const OTAP_CHAPTER_TITLE_FALLBACK={
+  "T10_C1":"Mệnh đề và tập hợp","T10_C2":"BPT và hệ BPT bậc nhất hai ẩn","T10_C3":"Hệ thức lượng trong tam giác","T10_C4":"Vectơ","T10_C5":"Số đặc trưng mẫu không ghép nhóm","T10_C6":"Hàm số, đồ thị và ứng dụng","T10_C7":"Phương pháp tọa độ trong mặt phẳng","T10_C8":"Đại số tổ hợp","T10_C9":"Tính xác suất theo định nghĩa cổ điển","T10_CD":"Chuyên đề học tập Toán 10",
+  "T11_C1":"Hàm số lượng giác và PT lượng giác","T11_C2":"Dãy số. Cấp số cộng và cấp số nhân","T11_C3":"Số đặc trưng đo xu thế trung tâm","T11_C4":"Quan hệ song song trong không gian","T11_C5":"Giới hạn. Hàm số liên tục","T11_C6":"Hàm số mũ và hàm số lôgarit","T11_C7":"Quan hệ vuông góc trong không gian","T11_C8":"Các quy tắc tính xác suất","T11_C9":"Đạo hàm","T11_CD":"Chuyên đề học tập Toán 11",
+  "T12_C1":"Ứng dụng đạo hàm khảo sát hàm số","T12_C2":"Vectơ và hệ tọa độ trong không gian","T12_C3":"Số đặc trưng đo mức độ phân tán","T12_C4":"Nguyên hàm và tích phân","T12_C5":"Phương trình mặt phẳng, đường thẳng, mặt cầu","T12_C6":"Xác suất có điều kiện","T12_CD":"Chuyên đề học tập Toán 12"
+};
+function otapGetChapterTitle(chapterId,gradeHint){
+  const raw=String(chapterId||"").trim().toUpperCase();
+  if(!raw)return"";
+  const chKey=(raw.match(/^(T(?:10|11|12)_(?:C\d+|CD))/)||[])[1]||raw;
+  const gHint=String(gradeHint||(chKey.match(/^T(10|11|12)_/)||[])[1]||"");
+  try{
+    if(typeof CURRICULUM_TREE!=="undefined"&&CURRICULUM_TREE){
+      const gradesToCheck=gHint?[gHint,"10","11","12"]:["10","11","12"];
+      for(const gk of gradesToCheck){
+        const chs=(CURRICULUM_TREE[gk]&&CURRICULUM_TREE[gk].chapters)||[];
+        const found=chs.find(c=>String(c.id||"").toUpperCase()===chKey);
+        if(found&&found.title){
+          return String(found.title).replace(/^Chương\s*(?:[IVX]+|\d+)\s*[\.:\-–]?\s*/i,"").trim();
+        }
+      }
+    }
+  }catch(_){}
+  return OTAP_CHAPTER_TITLE_FALLBACK[chKey]||"";
+}
+function otapFormatChapterWithTitle(chapterId,gradeHint){
+  const raw=String(chapterId||"").trim().toUpperCase();
+  if(!raw)return"";
+  const title=otapGetChapterTitle(raw,gradeHint);
+  return title?`${raw} – ${title}`:raw;
+}
+function otapDetectOutOfScopeReason(qObj,targetChId,allowedChSet,grade){
+  if(!qObj)return"";
+  const g=String(grade||qObj.grade||"12");
+  const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"").replace(/<[^>]+>/g," ");
+  const rawOpts=Array.isArray(qObj.options)?qObj.options.map(o=>String(o||"").replace(/<[^>]+>/g," ")).join(" "):"";
+  const rawSts=Array.isArray(qObj.statements)?qObj.statements.map(s=>String((s&&s.text)||"").replace(/<[^>]+>/g," ")).join(" "):"";
+  const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"").replace(/<[^>]+>/g," ");
+  const fullQ=rawQ+" "+rawOpts+" "+rawSts;
+  const txt=fullQ+" "+rawSol;
+  const ch=String(targetChId||qObj.chapterId||(qObj.lessonId?String(qObj.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase();
+  if(qObj.chapterId&&!String(qObj.chapterId).toUpperCase().startsWith("T"+g+"_")&&!/^CD/.test(String(qObj.chapterId).toUpperCase())){
+    return `Sai khối lớp: đề Toán ${g} nhưng câu mang mã chương ${otapFormatChapterWithTitle(qObj.chapterId,g)}`;
+  }
+  if(g==="10"){
+    if(/(đạo hàm|f'\s*\(|y'\s*=|g'\s*\(|điểm cực đại|điểm cực tiểu|giá trị cực đại|giá trị cực tiểu|tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|hàm số bậc ba|x\^3\s*[+-]|ax\^3|nguyên hàm|tích phân|\\int\b|∫|Oxyz|không gian\s*Oxyz|mặt cầu\s*\(S\)|mặt phẳng\s*\([A-Z]{3}\)|hình chóp|lăng trụ|tứ diện|góc nhị diện|cấp số cộng|cấp số nhân|giới hạn|\\lim\b|lôgarit|\\log|\\ln\b|mẫu số liệu ghép nhóm|xác suất có điều kiện|công thức bayes|số phức|hàm trùng phương)/i.test(txt)){
+      return "Vượt chương trình Toán 10 KNTT: chứa kiến thức lớp 11/12 (đạo hàm, cực trị, tiệm cận, hàm bậc ba, giới hạn, mũ-log, CSC/CSN, hình học không gian/Oxyz, nguyên hàm-tích phân hoặc mẫu ghép nhóm)";
+    }
+    if(ch==="T10_C1"&&!/(mệnh đề|phủ định|tập hợp|tập con|giao|hợp|hiệu|phần bù|∀|∃|\\forall|\\exists|\\cap|\\cup|\\subset|biểu đồ ven|học sinh.*thích|câu lạc bộ)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C1 – Mệnh đề và tập hợp nhưng thiếu nội dung mệnh đề/tập hợp";
+    }
+    const qLsU=String(qObj.lessonId||"").toUpperCase();
+    if(ch==="T10_C1"&&qLsU==="T10_C1_B2"&&/mệnh đề toán học|phát biểu nào.*mệnh đề|câu nào.*mệnh đề|phủ định của mệnh đề/i.test(fullQ)&&!/(tập hợp|tập con|giao|hợp|hiệu|phần bù|\\cap|\\cup|\\subset|khoảng|đoạn|nửa khoảng|biểu đồ ven)/i.test(fullQ)){
+      return "Lệch bài trong T10_C1 – Mệnh đề và tập hợp: ô Ma trận yêu cầu Bài 2 (Tập hợp) nhưng câu hỏi lại thuộc Bài 1 (Mệnh đề)";
+    }
+    if(ch==="T10_C2"&&!/(bất phương trình|miền nghiệm|bậc nhất hai ẩn|nửa mặt phẳng|biểu thức\s*[FP]\s*\(\s*x\s*;\s*y\s*\)|lợi nhuận|chi phí|dinh dưỡng|sản xuất|x\s*≥\s*0|x\s*\\ge\s*0)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C2 (BPT & Hệ BPT bậc nhất hai ẩn) nhưng nội dung không thuộc chương này";
+    }
+    if(ch==="T10_C3"&&!/(tam giác|sin|cos|tan|cot|định lí côsin|định lí sin|cạnh|góc|diện tích|bán kính|đo chiều cao|bờ sông|hải đăng|cọc tiêu)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C3 (Hệ thức lượng trong tam giác) nhưng nội dung không khớp";
+    }
+    if(ch==="T10_C4"&&!/(vectơ|vector|\\overrightarrow|\\vec|tích vô hướng|trọng tâm|trung điểm|quy tắc hình bình hành|hợp lực|lực căng|độ dài)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C4 (Vectơ) nhưng nội dung không thuộc Vectơ";
+    }
+    if(ch==="T10_C5"&&!/(số gần đúng|sai số|trung bình|trung vị|tứ phân vị|mốt|khoảng biến thiên|khoảng tứ phân vị|phương sai|độ lệch chuẩn|mẫu số liệu|ngoại lệ)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C5 (Thống kê không ghép nhóm) nhưng thiếu nội dung thống kê";
+    }
+    if(ch==="T10_C6"&&!/(hàm số|tập xác định|đồng biến|nghịch biến|bậc hai|parabol|đỉnh|trục đối xứng|tam thức bậc hai|bất phương trình bậc hai|phương trình.*căn|cổng vòm|cầu vòm|quỹ đạo|doanh thu|rào)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C6 (Hàm số, Parabol & Tam thức bậc hai) nhưng nội dung không khớp";
+    }
+    if(ch==="T10_C7"&&!/(Oxy|mặt phẳng tọa độ|đường thẳng|pháp tuyến|chỉ phương|khoảng cách|đường tròn|tâm|bán kính|elip|hypebol|parabol|conic|tiêu điểm|phủ sóng)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C7 (Tọa độ Oxy: đường thẳng, đường tròn, conic) nhưng nội dung không khớp";
+    }
+    if(ch==="T10_C8"&&!/(quy tắc cộng|quy tắc nhân|hoán vị|chỉnh hợp|tổ hợp|nhị thức newton|cách chọn|số cách|xếp|C_\d|A_\d|P_\d|\\binom)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C8 (Đại số tổ hợp) nhưng nội dung không khớp";
+    }
+    if(ch==="T10_C9"&&!/(xác suất|biến cố|không gian mẫu|rút ngẫu nhiên|gieo|chọn ngẫu nhiên|P\()/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T10_C9 (Xác suất cổ điển) nhưng nội dung không khớp";
+    }
+  }
+  if(g==="11"){
+    if(/(Oxyz|không gian\s*Oxyz|mặt cầu\s*\(S\)|phương trình mặt phẳng|tích có hướng|nguyên hàm|tích phân|\\int\b|∫|tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|điểm cực đại|điểm cực tiểu|xác suất có điều kiện|công thức bayes|số phức|hàm trùng phương)/i.test(txt)){
+      return "Vượt chương trình Toán 11 KNTT: chứa kiến thức lớp 12 (khảo sát cực trị/tiệm cận, Oxyz, nguyên hàm–tích phân, xác suất có điều kiện/Bayes)";
+    }
+    if(ch==="T11_C1"&&!/(lượng giác|sin|cos|tan|cot|radian|chu kì|tuần hoàn|vòng quay|thủy triều|dao động)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng giác)";
+    }
+    if(ch==="T11_C2"&&!/(dãy số|cấp số cộng|cấp số nhân|công sai|công bội|u_n|u_1|S_n)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C2 (Dãy số, CSC, CSN)";
+    }
+    if(ch==="T11_C3"&&!/(ghép nhóm|tần số|trung bình|trung vị|tứ phân vị|mốt|mẫu số liệu)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C3 (Mẫu số liệu ghép nhóm Toán 11)";
+    }
+    if(ch==="T11_C4"&&!/(song song|giao tuyến|giao điểm|thiết diện|hình chóp|tứ diện|lăng trụ|hình hộp|phép chiếu)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C4 (Quan hệ song song trong không gian)";
+    }
+    if(ch==="T11_C5"&&!/(giới hạn|\\lim|liên tục|tiến tới)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C5 (Giới hạn & Hàm số liên tục)";
+    }
+    if(ch==="T11_C6"&&!/(lũy thừa|lôgarit|\\log|\\ln|hàm số mũ|lãi kép|bán rã|độ pH|decibel)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C6 (Mũ & Lôgarit)";
+    }
+    if(ch==="T11_C7"&&!/(vuông góc|nhị diện|khoảng cách|thể tích|hình chóp|lăng trụ|hình hộp|lập phương|đường cao|mái nghiêng)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C7 (Quan hệ vuông góc & Thể tích)";
+    }
+    if(ch==="T11_C8"&&!/(xác suất|biến cố|độc lập|xung khắc|quy tắc cộng|quy tắc nhân|P\()/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C8 (Quy tắc tính xác suất)";
+    }
+    if(ch==="T11_C9"&&!/(đạo hàm|f'\(|y'|tiếp tuyến|vận tốc tức thời|gia tốc|tốc độ)/i.test(txt)){
+      return "Lạc chương: ô Ma trận thuộc T11_C9 (Đạo hàm Toán 11)";
+    }
+  }
+  if(g==="12"){
+    if(/hàm trùng phương|ax\^4\s*\+\s*bx\^2|x\^4\s*[+-]\s*\d*x\^2/i.test(txt))return"Ngoài chương trình KNTT 12 (hàm trùng phương)";
+    if(/số phức|phần ảo|môđun của số phức|z\s*=\s*\d+\s*[+-]\s*\d*i/i.test(txt))return"Ngoài chương trình KNTT 12 (số phức)";
+  }
+  if(!ch)return"";
+  if(ch==="T12_C1"){if(/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|tích phân|nguyên hàm|xác suất|biến cố|bayes|Oxyz|mặt cầu\s*\(S\)|phương trình mặt phẳng|vectơ pháp tuyến|tọa độ trọng tâm|hình hộp|tứ diện)/i.test(fullQ)){return"Lạc chương: ô Ma trận thuộc T12_C1 (Ứng dụng đạo hàm) nhưng câu hỏi thuộc chương khác";}}
+  if(ch==="T12_C2"){if(/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|nhóm chứa mốt)/i.test(fullQ)){return"Lạc chương: ô Ma trận thuộc T12_C2 (Vectơ & Oxyz) nhưng nội dung là Thống kê Chương 3";}
+  if(/(phương trình mặt phẳng|mặt phẳng\s*\([A-Z]{3}\)|vectơ pháp tuyến|đoạn chắn|khoảng cách từ.*đến mặt phẳng|phương trình đường thẳng|vectơ chỉ phương|phương trình mặt cầu|mặt cầu\s*\(S\))/i.test(fullQ)){return"Lạc chương: ô Ma trận thuộc T12_C2 (Vectơ & Hệ tọa độ) nhưng nội dung thuộc Chương 5 (Mặt phẳng/Đường thẳng/Mặt cầu)";}
+  if(/(tiệm cận|bảng biến thiên|nguyên hàm|tích phân|xác suất|bayes)/i.test(fullQ)){return"Lạc chương: ô Ma trận thuộc T12_C2 nhưng nội dung thuộc Chương 1/4/6";}
+  if(!/(Oxyz|vectơ|tọa độ|hình hộp|lập phương|tứ diện|lực căng|đèn chùm|flycam|drone|khinh khí cầu|trực thăng|tấm bạt|quy tắc hình hộp|trọng tâm|trung điểm)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C2 nhưng thiếu ngữ cảnh Vectơ/Oxyz";}}
+  if(ch==="T12_C3"&&!/(mẫu số liệu|ghép nhóm|tần số|tứ phân vị|khoảng biến thiên|phương sai|độ lệch chuẩn|ngoại lệ|trung vị|trung bình|mốt)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C3 (Thống kê ghép nhóm) nhưng thiếu ngữ cảnh thống kê";}
+  if(ch==="T12_C4"&&!/(nguyên hàm|tích phân|diện tích hình phẳng|thể tích.*tròn xoay|∫|\\int|F\(x\)|vận tốc.*quãng đường)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C4 (Nguyên hàm – Tích phân)";}
+  if(ch==="T12_C5"&&!/(Oxyz|mặt phẳng|đường thẳng|mặt cầu|vectơ pháp tuyến|vectơ chỉ phương|tâm.*bán kính|đoạn chắn)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C5 (Phương pháp tọa độ Oxyz)";}
+  if(ch==="T12_C6"&&!/(xác suất|biến cố|Bayes|toàn phần|có điều kiện|P\(A)/i.test(txt)){return"Lạc chương: ô Ma trận thuộc T12_C6 (Xác suất có điều kiện)";}
+  if(allowedChSet&&allowedChSet.size>0&&qObj.chapterId){const qCh=String(qObj.chapterId).toUpperCase();if(qCh&&!allowedChSet.has(qCh)){return`Vượt phạm vi ma trận (${otapFormatChapterWithTitle(qCh,g)} không nằm trong các chương đã chọn)`;}}
+  return"";
+}
+function otapBuildSlotContractDirectives(aiObj,registry,examIdx){const quotas=typeof extractMatrixLevelQuotas==="function"?extractMatrixLevelQuotas(aiObj):{slots:[]};const slots=Array.isArray(quotas.slots)?quotas.slots:[];const usedSubtopics=new Set([...(registry?.subtopicSet||[])]);const usedScenes=new Set([...(registry?.recentScenes||[])]);const usedDomains=new Set();const examShift=Math.max(0,Number(examIdx)||0);return slots.map((sl,idx)=>{const ch=String(sl.chapterId||(sl.lessonId?String(sl.lessonId).split("_").slice(0,2).join("_"):"")||aiObj.chapterId||"").toUpperCase();const chTags=CURRICULUM_SUBTOPIC_TAXONOMY[ch]||[`${sl.lessonId||ch||"TOPIC"}_V1`,`${sl.lessonId||ch||"TOPIC"}_V2`];const freshTags=chTags.filter(t=>!usedSubtopics.has(t));const tagPool=freshTags.length>0?freshTags:chTags;const chosenTag=tagPool[(idx+examShift*3)%tagPool.length];usedSubtopics.add(chosenTag);const repMode=OTAP_REPRESENTATION_MODES[(idx+examShift*2)%OTAP_REPRESENTATION_MODES.length];const taskAngle=OTAP_TASK_ANGLES[(idx+examShift+(sl.level==="VD"?3:(sl.level==="TH"?1:0)))%OTAP_TASK_ANGLES.length];let assignedScene="";let assignedArchetype="";let assignedDomain="";if(((sl.type==="short"||sl.type==="essay")&&sl.level==="VD")||sl.type==="short"||sl.level==="VD"){const chArchetypes=REALWORLD_ARCHETYPE_CATALOG[ch]||[];const usedArch=(registry&&registry.archetypeByChapter&&registry.archetypeByChapter[ch])||new Set();const freshArch=chArchetypes.filter(a=>!usedArch.has(a)&&!usedSubtopics.has(a));const archPool=freshArch.length>0?freshArch:chArchetypes;if(archPool.length>0){assignedArchetype=archPool[(idx+examShift*2)%archPool.length];usedSubtopics.add(assignedArchetype);}
 const freshDomains=OTAP_REALWORLD_DOMAINS_12.filter(d=>!usedDomains.has(d));const domPool=freshDomains.length>0?freshDomains:OTAP_REALWORLD_DOMAINS_12;assignedDomain=domPool[(idx*3+examShift*5)%domPool.length];usedDomains.add(assignedDomain);const motifCaps=(registry&&registry.motifUsageCount)||{};const compatScenes=(ARCHETYPE_SCENE_MAP[assignedArchetype]||CHAPTER_REALWORLD_SCENE_POOL[ch]||[]).filter(sc=>sc!=="park_lake_square"&&!(sc==="cardboard_box"&&motifCaps.cardboard_box>=1)&&!(sc==="fence_wall"&&motifCaps.fence_wall>=1));const freshSc=compatScenes.filter(sc=>!usedScenes.has(sc));if(freshSc.length>0){assignedScene=freshSc[(idx+examShift)%freshSc.length];usedScenes.add(assignedScene);}}
 return{slot_index:idx,chapterId:ch,lessonId:sl.lessonId||"",lessonTitle:sl.lessonTitle||"",type:sl.type,level:sl.level||(sl.type==="tf"?"":"NB"),subtopic_tag:chosenTag,rep_mode:repMode,task_angle:taskAngle,realworld_domain:assignedDomain,realworld_archetype:assignedArchetype,realworld_scene:assignedScene
 };});}
@@ -1111,6 +1262,14 @@ if(qLvl==="VD"&&/(?:f\s*\(\s*x\s*\)|s\s*=|y\s*=|C\s*\(\s*x\s*\)|P\s*\(\s*x\s*\))
 if(/máy bay.*chi phí trung bình|chi phí trung bình.*radar|quỹ đạo.*chi phí trung bình/i.test(plainQ)){addReject(idx,"Ghép bối cảnh thực tế vô nghĩa (máy bay/radar không thể gắn với hàm chi phí trung bình)");}
 if(/đèn chùm/i.test(plainQ)&&/(tọa độ của.*vectơ tổng|F\s*=\s*F_?1\s*\+\s*F_?2)/i.test(plainQ)){addReject(idx,"Câu đèn chùm không khai thác mô hình cân bằng lực 3D mà chỉ cộng hai vectơ tầm thường, ký hiệu F1/F2 lệch hình vẽ");}
 if(otapQuestionNeedsVisual(plainQ)&&!/<svg\b|<img\b|<table\b/i.test(String(q.q||""))){missingVisuals++;addReject(idx,"Thiếu hình vẽ bản thô giả thuyết (đề bài nhắc trực tiếp tới hình vẽ/bảng nhưng chưa có hình)");}
+if(!opts.existingExamAudit&&(q.type==="short"||q.type==="essay")&&qLvl==="VD"){
+  const isRwContext=/(thực tế|đời sống|nhà máy|xưởng|công ty|hộ gia đình|cửa hàng|nông dân|khu vườn|hàng rào|bể nước|bể chứa|tấm bìa|hộp|cổng vòm|cầu vòm|cọc tiêu|bờ sông|hải đăng|mái nhà|pin mặt trời|vòng quay|thủy triều|lãi suất|ngân hàng|chi phí|doanh thu|lợi nhuận|sản xuất|vận tốc|quãng đường|máy bay|drone|flycam|khinh khí cầu|radar|cứu hỏa|đèn chùm|tấm bạt|phủ sóng|trạm phát|học sinh|câu lạc bộ|xét nghiệm|kiểm tra chất lượng|dinh dưỡng|đo chiều cao|tháp|tàu|thuyền|xe máy|ô tô)/i.test(plainQ);
+  if(!isRwContext){addReject(idx,"Câu [VD] Trả lời ngắn/Tự luận chưa phải bài toán thực tế (bắt buộc gắn bối cảnh thực tiễn chuẩn YCCĐ)");}
+  const hasRawVis=/<svg\b|<img\b|<table\b/i.test(String(q.q||""));
+  if(!hasRawVis){missingVisuals++;addReject(idx,"Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài");}
+  const hasSolVis=/<svg\b|<img\b|<table\b/i.test(String(q.solution||""));
+  if(!hasSolVis){addReject(idx,"Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ chi tiết – tô màu ở lời giải");}
+}
 if(typeof otapCheckVisualContextMismatch==="function"){const _visMis=otapCheckVisualContextMismatch(q);_visMis.forEach(m=>{visualCollisions++;addReject(idx,m);});}
 if(sig.visualSig){if(intraVisuals.has(sig.visualSig)){visualCollisions++;addReject(idx,`Trùng hình vẽ (${sig.visualSig}) với câu khác trong cùng đề`);}
 intraVisuals.add(sig.visualSig);}
@@ -1477,7 +1636,7 @@ function otapAuditExamFullIntegrity(questions,aiObj,registry,options){
           const slCh=String(sl.chapterId||"").toUpperCase();
           const qCh=String(q.chapterId||(q.lessonId?String(q.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase();
           if(slCh&&qCh&&slCh!==qCh){
-            addErr(idx,`Sai chương tại Câu ${idx+1}: ma trận yêu cầu ${slCh} nhưng câu thuộc ${qCh}`);
+            addErr(idx,`Sai chương tại Câu ${idx+1}: ma trận yêu cầu ${otapFormatChapterWithTitle(slCh,aiObj&&aiObj.grade)} nhưng câu thuộc ${otapFormatChapterWithTitle(qCh,aiObj&&aiObj.grade)}`);
           }
         }
       });
@@ -2449,9 +2608,16 @@ const typeLabel=r.type==="mcq"?"Trắc nghiệm 4 PA (type='mcq')":(r.type==="tf
   + Phần III – Trả lời ngắn ("type": "short"): ĐÚNG ${sumShort} câu (${shortByLvl.NB} [NB] -> ${shortByLvl.TH} [TH] -> ${shortByLvl.VD} [VD]).${sumEssay>0?`\n  + Phần IV – Tự luận ("type": "essay"): ĐÚNG ${sumEssay} câu (${essayByLvl.NB} [NB] -> ${essayByLvl.TH} [TH] -> ${essayByLvl.VD} [VD]), trình bày hướng dẫn giải từng bước rõ ràng.`:""}
 - TUYỆT ĐỐI CẤM tự ý sinh câu hỏi sai mức độ giáo viên đã đặt (ví dụ: không sinh bài thực tế nhiều bước cho ô [NB]; không sinh câu nhận diện 1 bước cho ô [VD]).
 - MỖI phần tử JSON BẮT BUỘC phải ghi đúng cặp khóa "chapterId" và "lessonId" khớp chính xác với dòng Ma trận ở trên (ví dụ: "chapterId":"T12_C2","lessonId":"T12_C2_B7") và đúng "level" ("NB", "TH", "VD" cho cả mcq, tf, short, essay theo đúng dòng Ma trận).
-- Trước khi trả JSON, phải tự kiểm đếm lại từng nhóm (chapterId, lessonId, type, level) khớp 100% bảng trên và đúng thứ tự NB -> TH -> VD.`;const LESSON_REALWORLD_MODEL_MAP={"T12_C1_B1":"Mô hình tốc độ thay đổi (dân số, sinh vật, nồng độ, nhiệt độ, vận tốc/gia tốc) gắn với đạo hàm, dấu y' và bảng biến thiên.","T12_C1_B2":"Mô hình tối ưu chi phí, lợi nhuận, doanh thu, giá bán/sản lượng hoặc GTLN - GTNN trên đoạn/khoảng thực tế.","T12_C1_B3":"Mô hình tiệm cận đứng/ngang/xiên (chi phí trung bình khi sản lượng lớn, nồng độ tồn dư dài hạn, đường tiệm cận đồ thị).","T12_C1_B4":"Mô hình đường cong khảo sát hàm số trong Oxy (cầu đi bộ, đường trượt, quỹ đạo chuyển động, lát cắt địa hình theo hàm bậc ba/phân thức).","T12_C1_B5":"Mô hình hình học thực tế tối ưu (rào vườn sát tường, cắt bìa/tôn gấp hộp/chóp cụt, bể/chậu nước, bồn chứa, góc nhìn/đường đi ngắn nhất).","T12_C2_B6":"Mô hình lực căng dây/cáp, hợp lực, công của lực hoặc quy tắc vectơ trong không gian (đèn chùm, vật treo, mặt phẳng nghiêng).","T12_C2_B7":"Mô hình hệ trục Oxyz (Ox, Oy, Oz) mô phỏng flycam/drone, máy bay, khinh khí cầu, radar hoặc công trình/khối lập phương/hộp chữ nhật.","T12_C2_B8":"Mô hình biểu thức tọa độ vectơ, độ dài, góc, tích vô hướng, trung điểm/trọng tâm trong không gian Oxyz.","T12_C3_B9":"Bảng tần số ghép nhóm về thời gian, điểm số, kích thước, thu nhập (khoảng biến thiên, khoảng tứ phân vị).","T12_C3_B10":"Bảng tần số ghép nhóm đánh giá độ phân tán / đồng đều (phương sai, độ lệch chuẩn).","T12_C4_B11":"Mô hình tốc độ biến thiên / vận tốc / lưu lượng / tốc độ tăng trưởng suy ra hàm nguyên hàm vị trí, quãng đường hoặc tổng lượng tích lũy.","T12_C4_B12":"Mô hình tính tổng quãng đường di chuyển, lượng nước/dầu chảy qua vòi hoặc tổng chi phí/sản lượng tích lũy theo công thức tích phân.","T12_C4_B13":"Mô hình ứng dụng tích phân tính diện tích hình phẳng (miền giới hạn bởi parabol/đường cong, hoa văn trang trí, mặt cắt hồ/cổng) hoặc thể tích khối tròn xoay (bình, lọ hoa, thùng/bồn chứa).","T12_C5_B14":"Mô hình mặt phẳng trong Oxyz: mái nhà, mặt dốc, mặt sân/bảng treo, mặt cắt công trình, khoảng cách từ điểm/vật thể tới mặt phẳng.","T12_C5_B15":"Mô hình đường thẳng trong Oxyz: quỹ đạo bay thẳng của drone/máy bay/tên lửa, tia sáng, đường ống/cáp nối, giao điểm/khoảng cách.","T12_C5_B16":"Mô hình góc trong không gian: góc giữa đường bay/tia sáng/mái dốc với mặt đất/mặt phẳng hoặc góc giữa hai hướng chuyển động/mặt phẳng.","T12_C5_B17":"Mô hình mặt cầu trong Oxyz: vùng phủ sóng radar/trạm phát/wifi, vùng an toàn/bán kính tác dụng, vị trí tương đối giữa điểm/đường/mặt phẳng với mặt cầu."
+- Trước khi trả JSON, phải tự kiểm đếm lại từng nhóm (chapterId, lessonId, type, level) khớp 100% bảng trên và đúng thứ tự NB -> TH -> VD.`;const LESSON_REALWORLD_MODEL_MAP={"T10_C1_B2":"Biểu đồ Ven 2–3 tập hợp thực tế (CLB thể thao/ngoại ngữ, học sinh giỏi môn học), dùng [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"venn_2\"}].","T10_C2_B4":"Bài toán tối ưu tuyến tính thực tế (sản xuất, dinh dưỡng, vận tải) giải bằng đỉnh miền nghiệm đa giác lồi, dùng [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"lp_region\"}].","T10_C3_B6":"Đo đạc thực tế dùng định lí côsin/sin (đo khoảng cách qua sông, chiều cao tháp, tàu biển & hải đăng), dùng scene river_survey_ab / lighthouse_ships / sun_shadow.","T10_C4_B11":"Tổng hợp lực 2D, công cơ học hoặc vận tốc thuyền/máy bay dùng vectơ mặt phẳng, dùng scene force_vectors_2d.","T10_C6_B16":"Cổng vòm/cầu parabol, quỹ đạo ném bóng, tối ưu doanh thu/rào vườn giải bằng đỉnh parabol x = -b/(2a) (CẤM dùng đạo hàm), dùng scene parabolic_bridge / fence_wall.","T10_C7_B21":"Vùng phủ sóng trạm phát/radar hình tròn hoặc khoảng cách trong Oxy, dùng [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"circle_coverage\"}].","T11_C1_B3":"Mô hình tuần hoàn lượng giác (vòng quay đu quay, mực nước thủy triều), dùng scene ferris_wheel / tidal_wave.","T11_C7_B25":"Góc nhị diện mái nhà nghiêng/pin mặt trời, thể tích công trình hình chóp/lăng trụ, dùng scene solar_panel / ladder_wall.","T12_C1_B1":"Mô hình tốc độ thay đổi (dân số, sinh vật, nồng độ, nhiệt độ, vận tốc/gia tốc) gắn với đạo hàm, dấu y' và bảng biến thiên.","T12_C1_B2":"Mô hình tối ưu chi phí, lợi nhuận, doanh thu, giá bán/sản lượng hoặc GTLN - GTNN trên đoạn/khoảng thực tế.","T12_C1_B3":"Mô hình tiệm cận đứng/ngang/xiên (chi phí trung bình khi sản lượng lớn, nồng độ tồn dư dài hạn, đường tiệm cận đồ thị).","T12_C1_B4":"Mô hình đường cong khảo sát hàm số trong Oxy (cầu đi bộ, đường trượt, quỹ đạo chuyển động, lát cắt địa hình theo hàm bậc ba/phân thức).","T12_C1_B5":"Mô hình hình học thực tế tối ưu (rào vườn sát tường, cắt bìa/tôn gấp hộp/chóp cụt, bể/chậu nước, bồn chứa, góc nhìn/đường đi ngắn nhất).","T12_C2_B6":"Mô hình lực căng dây/cáp, hợp lực, công của lực hoặc quy tắc vectơ trong không gian (đèn chùm, vật treo, mặt phẳng nghiêng).","T12_C2_B7":"Mô hình hệ trục Oxyz (Ox, Oy, Oz) mô phỏng flycam/drone, máy bay, khinh khí cầu, radar hoặc công trình/khối lập phương/hộp chữ nhật.","T12_C2_B8":"Mô hình biểu thức tọa độ vectơ, độ dài, góc, tích vô hướng, trung điểm/trọng tâm trong không gian Oxyz.","T12_C3_B9":"Bảng tần số ghép nhóm về thời gian, điểm số, kích thước, thu nhập (khoảng biến thiên, khoảng tứ phân vị).","T12_C3_B10":"Bảng tần số ghép nhóm đánh giá độ phân tán / đồng đều (phương sai, độ lệch chuẩn).","T12_C4_B11":"Mô hình tốc độ biến thiên / vận tốc / lưu lượng / tốc độ tăng trưởng suy ra hàm nguyên hàm vị trí, quãng đường hoặc tổng lượng tích lũy.","T12_C4_B12":"Mô hình tính tổng quãng đường di chuyển, lượng nước/dầu chảy qua vòi hoặc tổng chi phí/sản lượng tích lũy theo công thức tích phân.","T12_C4_B13":"Mô hình ứng dụng tích phân tính diện tích hình phẳng (miền giới hạn bởi parabol/đường cong, hoa văn trang trí, mặt cắt hồ/cổng) hoặc thể tích khối tròn xoay (bình, lọ hoa, thùng/bồn chứa).","T12_C5_B14":"Mô hình mặt phẳng trong Oxyz: mái nhà, mặt dốc, mặt sân/bảng treo, mặt cắt công trình, khoảng cách từ điểm/vật thể tới mặt phẳng.","T12_C5_B15":"Mô hình đường thẳng trong Oxyz: quỹ đạo bay thẳng của drone/máy bay/tên lửa, tia sáng, đường ống/cáp nối, giao điểm/khoảng cách.","T12_C5_B16":"Mô hình góc trong không gian: góc giữa đường bay/tia sáng/mái dốc với mặt đất/mặt phẳng hoặc góc giữa hai hướng chuyển động/mặt phẳng.","T12_C5_B17":"Mô hình mặt cầu trong Oxyz: vùng phủ sóng radar/trạm phát/wifi, vùng an toàn/bán kính tác dụng, vị trí tương đối giữa điểm/đường/mặt phẳng với mặt cầu."
 };const lockedModelLines=(aiObj.matrix||[]).map(r=>{const mDesc=LESSON_REALWORLD_MODEL_MAP[r.lessonId];if(!mDesc)return"";return`- Khóa mô hình đúng bài [${r.lessonTitle}]: ${mDesc}`;}).filter(Boolean);const modelLockSection=lockedModelLines.length>0?`\n--- RÀNG BUỘC MÔ HÌNH ĐÚNG CHƯƠNG / BÀI ĐÃ CHỌN ---\n${[...new Set(lockedModelLines)].join("\n")}\nTUYỆT ĐỐI KHÔNG lấy mô hình thực tế của bài khác/chương khác gắn sang bài này.`:"";let yccdSection="";if(uploadedAiSpecText){yccdSection=`--- BẢN ĐẶC TẢ GIÁO VIÊN ĐÃ TẢI LÊN (${uploadedAiSpecFileName}) ---\n${uploadedAiSpecText.slice(0,4000)}`;}else{const yccdLines=Array.from(usedChapters).map(chId=>{return`- ${chId}: ${CURRICULUM_YCCD[chId]||"Bám sát SGK Toán GDPT 2018 – Kết nối tri thức."}`;}).join("\n");yccdSection=`--- YÊU CẦU CẦN ĐẠT (GDPT 2018 – KNTT) ÁP DỤNG ---\n${yccdLines}`;}
-const regPreview=pOpts.registry||otapBuildPublishedRegistry(aiObj.grade,[]);const councilBlock=otapBuildCouncilPromptDirective(aiObj,regPreview,{maxOverlapPct:pOpts.maxOverlapPct!==undefined?pOpts.maxOverlapPct:30});const slotContracts=Array.isArray(pOpts.slotDirectives)&&pOpts.slotDirectives.length>0?pOpts.slotDirectives:otapBuildSlotContractDirectives(aiObj,regPreview,pOpts.examIndex||0);const slotLockTable=slotContracts.length>0?`\n--- HỢP ĐỒNG KHÓA CỨNG TỪNG CÂU (BẮT BUỘC TRẢ ĐÚNG slot_index, chapterId, lessonId, type, level, subtopic_tag) ---\n`+slotContracts.map(s=>`  • slot_index=${s.slot_index} | ${s.chapterId}/${s.lessonId} | type="${s.type}" | level="${s.level}" | subtopic_tag="${s.subtopic_tag}"${s.rep_mode?` | kenh="${s.rep_mode}"`:""}${s.task_angle?` | goc_hoi="${s.task_angle}"`:""}${s.realworld_domain?` | linh_vuc="${s.realworld_domain}"`:""}${s.realworld_archetype?` | realworld_archetype="${s.realworld_archetype}"`:""}${s.realworld_scene?` | realworld_scene="${s.realworld_scene}"`:""}`).join("\n"):"";return`${AI_STRICT_PROMPT_RULES}${typeof otapBuildSelfLearnedPromptDirective==="function"?otapBuildSelfLearnedPromptDirective():""}
+const regPreview=pOpts.registry||otapBuildPublishedRegistry(aiObj.grade,[]);const councilBlock=otapBuildCouncilPromptDirective(aiObj,regPreview,{maxOverlapPct:pOpts.maxOverlapPct!==undefined?pOpts.maxOverlapPct:30});const slotContracts=Array.isArray(pOpts.slotDirectives)&&pOpts.slotDirectives.length>0?pOpts.slotDirectives:otapBuildSlotContractDirectives(aiObj,regPreview,pOpts.examIndex||0);const slotLockTable=slotContracts.length>0?`\n--- HỢP ĐỒNG KHÓA CỨNG TỪNG CÂU (BẮT BUỘC TRẢ ĐÚNG slot_index, chapterId, lessonId, type, level, subtopic_tag) ---\n`+slotContracts.map(s=>`  • slot_index=${s.slot_index} | ${s.chapterId}/${s.lessonId} | type="${s.type}" | level="${s.level}" | subtopic_tag="${s.subtopic_tag}"${s.rep_mode?` | kenh="${s.rep_mode}"`:""}${s.task_angle?` | goc_hoi="${s.task_angle}"`:""}${s.realworld_domain?` | linh_vuc="${s.realworld_domain}"`:""}${s.realworld_archetype?` | realworld_archetype="${s.realworld_archetype}"`:""}${s.realworld_scene?` | realworld_scene="${s.realworld_scene}"`:""}`).join("\n"):"";const gradeFirewall=otapBuildGradeFirewallDirective(aiObj.grade);
+const vdRealworldRule=`
+--- QUY TẮC BẮT BUỘC CHO CÂU VẬN DỤNG [VD] TRẢ LỜI NGẮN (short) & TỰ LUẬN (essay) ---
+• 100% câu mức [VD] thuộc dạng Trả lời ngắn (short) hoặc Tự luận (essay) BẮT BUỘC là BÀI TOÁN THỰC TẾ đúng khối ${aiObj.grade}, đúng chương/bài học trong ma trận, giải hoàn toàn bằng công cụ của đúng khối ${aiObj.grade} (TUYỆT ĐỐI KHÔNG dùng kiến thức lớp trên).
+• BẮT BUỘC ĐỒ HỌA KÉP 2 CHẾ ĐỘ:
+  1) Đề bài ("q"): BẮT BUỘC gắn thẻ [DIAGRAM:{...}] bản thô đúng giả thuyết ở cuối đề (chỉ hiển thị đối tượng & số liệu đã cho, KHÔNG ghi ẩn phụ hay làm lộ đáp án).
+  2) Lời giải ("solution"): BẮT BUỘC có hình vẽ chi tiết – tô màu minh họa lời giải (hệ trục/đường phụ nét đứt/tô màu miền tính) hoặc BBT khớp 100% giả thuyết.`;
+return`${AI_STRICT_PROMPT_RULES}${gradeFirewall}${vdRealworldRule}${typeof otapBuildSelfLearnedPromptDirective==="function"?otapBuildSelfLearnedPromptDirective():""}
 ${councilBlock}
 --- THÔNG TIN ĐỀ KIỂM TRA ---
 - Khối: Toán ${aiObj.grade} | Loại đề: ${aiObj.title} | Thời gian: ${aiObj.durationMinutes} phút
@@ -2505,8 +2671,20 @@ break;}}}
 throw new Error(lastErr||"Không thể kết nối Gemini API. Vui lòng kiểm tra lại API Key hoặc mạng Internet.");}
 function parseMatrixTargetCounts(aiObj){let targetMcq=0,targetTf=0,targetShort=0,targetEssay=0;(aiObj.matrix||[]).forEach(r=>{const c=parseInt(r.count,10)||0;if(r.type==="mcq")targetMcq+=c;else if(r.type==="tf")targetTf+=c;else if(r.type==="short")targetShort+=c;else if(r.type==="essay")targetEssay+=c;});if(targetMcq+targetTf+targetShort+targetEssay===0&&uploadedAiSpecText){if(/12\s*trắc\s*nghiệm|4\s*đúng\s*sai|6\s*trả\s*lời\s*ngắn|VĨNH\s*XƯƠNG/i.test(uploadedAiSpecText)){targetMcq=12;targetTf=4;targetShort=6;targetEssay=0;}}
 return{targetMcq,targetTf,targetShort,targetEssay};}
-function buildKnttCompliantBackupQuestion(qType,grade,chapterId,lessonId,indexNum,requiredLevel,avoidContext){const reqLvl=String(requiredLevel||"").toUpperCase();const g=String(grade||"12");const ch=String(chapterId||(lessonId?String(lessonId).split("_").slice(0,2).join("_"):"")||`T${g}_C1`).toUpperCase();const ls=lessonId||`${ch}_B1`;const seed=Math.max(1,parseInt(indexNum,10)||1)+Math.floor(Math.random()*5);const id=`AI_FILL_${g}_${qType}_${Date.now()}_${seed}_${Math.floor(Math.random()*900+100)}`;const p=(seed%5)+1;const qn=((seed+2)%4)+1;if(qType==="essay"){if(g==="10"){return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"essay",level:reqLvl||"TH",points:1.0,q:`Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(${p}; 1)$, $B(${p+3}; 5)$ và $C(${p+6}; 1)$. Tính chu vi và diện tích tam giác $ABC$.`,answer:"Chu vi $16$; Diện tích $12$",solution:`Ta có $\\overrightarrow{AB} = (3; 4) \\Rightarrow AB = 5$; $\\overrightarrow{AC} = (6; 0) \\Rightarrow AC = 6$; $\\overrightarrow{BC} = (3; -4) \\Rightarrow BC = 5$.\nChu vi tam giác $ABC$ là $C = AB + BC + AC = 5 + 5 + 6 = 16$.\nNửa chu vi $p = 8$. Theo công thức Heron: $S = \\sqrt{8(8-5)(8-5)(8-6)} = 12$.`
-});}
+function buildKnttCompliantBackupQuestion(qType,grade,chapterId,lessonId,indexNum,requiredLevel,avoidContext){const reqLvl=String(requiredLevel||"").toUpperCase();const g=String(grade||"12");const ch=String(chapterId||(lessonId?String(lessonId).split("_").slice(0,2).join("_"):"")||`T${g}_C1`).toUpperCase();const ls=lessonId||`${ch}_B1`;const seed=Math.max(1,parseInt(indexNum,10)||1)+Math.floor(Math.random()*5);const id=`AI_FILL_${g}_${qType}_${Date.now()}_${seed}_${Math.floor(Math.random()*900+100)}`;const p=(seed%5)+1;const qn=((seed+2)%4)+1;if(qType==="essay"){if(g==="10"){
+  if(ch==="T10_C1"){
+    const nA=24+p,nB=20+qn,nAB=8+p,nU=nA+nB-nAB;
+    return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"essay",level:reqLvl||"VD",points:1.0,q:`Lớp 10A có $${nA}$ học sinh thích môn Toán, $${nB}$ học sinh thích môn Vật lí và $${nAB}$ học sinh thích cả hai môn. Biết mọi học sinh trong lớp đều thích ít nhất một trong hai môn trên. Hỏi lớp 10A có bao nhiêu học sinh? [DIAGRAM:{"diagramType":"realworld","scene":"venn_2","labelA":"Toán","labelB":"Vật lí","totalLabel":"Lớp 10A"}]`,answer:`$${nU}$ học sinh`,solution:`Gọi $A$ là tập hợp học sinh thích Toán, $B$ là tập hợp học sinh thích Vật lí.\nTa có $n(A) = ${nA}$, $n(B) = ${nB}$, $n(A \\cap B) = ${nAB}$.\nSố học sinh của lớp là $n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = ${nA} + ${nB} - ${nAB} = ${nU}$ học sinh.`});
+  }
+  if(ch==="T10_C2"){
+    return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"essay",level:reqLvl||"VD",points:1.0,q:`Một xưởng mộc sản xuất hai loại bàn $X$ và $Y$. Mỗi bàn $X$ cần $2$ giờ gỗ, $1$ giờ sơn và lãi $400$ nghìn đồng; mỗi bàn $Y$ cần $1$ giờ gỗ, $2$ giờ sơn và lãi $300$ nghìn đồng. Xưởng có tối đa $8$ giờ gỗ và $8$ giờ sơn mỗi ngày. Hãy tìm số bàn mỗi loại cần sản xuất để lợi nhuận đạt lớn nhất. [DIAGRAM:{"diagramType":"realworld","scene":"lp_region","d1Label":"2x+y=8","d2Label":"x+2y=8"}]`,answer:`Lợi nhuận lớn nhất $1800$ nghìn đồng`,solution:`Gọi $x, y \\ge 0$ là số bàn loại $X$ và $Y$. Hệ bất phương trình: $\\begin{cases} x \\ge 0, y \\ge 0 \\\\ 2x + y \\le 8 \\\\ x + 2y \\le 8 \\end{cases}$.\nMiền nghiệm là tứ giác có các đỉnh $O(0; 0)$, $A(4; 0)$, $B(\\frac{8}{3}; \\frac{8}{3})$, $C(0; 4)$.\nHàm lợi nhuận $F(x; y) = 400x + 300y$ (nghìn đồng). Với $x, y$ nguyên, chọn $(x; y) = (3; 2)$ cho lợi nhuận lớn nhất $F = 1800$ nghìn đồng.`});
+  }
+  if(ch==="T10_C6"){
+    const h0=4+p;
+    return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"essay",level:reqLvl||"VD",points:1.0,q:`Một cổng chào có dạng hình parabol với phương trình mặt cắt $y = -\\frac{1}{2}x^2 + 2x + ${h0}$ (đơn vị: mét) trong hệ trục tọa độ $Oxy$ với trục $Ox$ nằm trên mặt đất. Tìm chiều cao lớn nhất của cổng chào tính từ mặt đất. [DIAGRAM:{"diagramType":"realworld","scene":"parabolic_bridge","spanLabel":"Mặt đất","heightLabel":"h"}]`,answer:`$${h0+2}$ m`,solution:`Hàm số bậc hai $y = -\\frac{1}{2}x^2 + 2x + ${h0}$ có hệ số $a = -\\frac{1}{2} < 0$ nên đạt giá trị lớn nhất tại đỉnh parabol.\nHoành độ đỉnh $x_I = -\\frac{b}{2a} = 2$, tung độ đỉnh $y_I = -\\frac{1}{2}(2)^2 + 2(2) + ${h0} = ${h0+2}$.\nVậy chiều cao lớn nhất của cổng chào là $${h0+2}$ m.`});
+  }
+  return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"essay",level:reqLvl||"VD",points:1.0,q:`Trong mặt phẳng tọa độ $Oxy$ (đơn vị: km), một trạm phát sóng đặt tại vị trí $I(${p}; ${qn})$ có bán kính phủ sóng $R = 5$ km. Một khu dân cư nằm tại điểm $M(${p+3}; ${qn+4})$. Hãy viết phương trình đường tròn ranh giới vùng phủ sóng và kiểm tra xem khu dân cư $M$ có nằm trong vùng phủ sóng hay không. [DIAGRAM:{"diagramType":"realworld","scene":"circle_coverage","centerLabel":"I","radiusLabel":"5 km","targetLabel":"M"}]`,answer:`$(x - ${p})^2 + (y - ${qn})^2 = 25$; nằm trên biên vùng phủ sóng`,solution:`Phương trình đường tròn tâm $I(${p}; ${qn})$, bán kính $R = 5$ là $(x - ${p})^2 + (y - ${qn})^2 = 25$.\nKhoảng cách $IM = \\sqrt{(${p+3} - ${p})^2 + (${qn+4} - ${qn})^2} = \\sqrt{3^2 + 4^2} = 5 = R$.\nVậy khu dân cư $M$ nằm đúng trên ranh giới vùng phủ sóng của trạm.`});
+}
 if(g==="11"){const u1=p+1,d=qn+1,s10=5*(2*u1+9*d);return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"essay",level:reqLvl||"TH",points:1.0,q:`Cho cấp số cộng $(u_n)$ có $u_1 = ${u1}$ và công sai $d = ${d}$. Tìm công thức số hạng tổng quát $u_n$ và tính tổng $10$ số hạng đầu tiên $S_{10}$.`,answer:`$u_n = ${d}n + ${u1-d}$; $S_{10} = ${s10}$`,solution:`Số hạng tổng quát: $u_n = u_1 + (n-1)d = ${u1} + (n-1)${d} = ${d}n + ${u1-d}$.\nTổng $10$ số hạng đầu: $S_{10} = \\frac{10[2u_1 + 9d]}{2} = 5(2\\cdot${u1} + 9\\cdot${d}) = ${s10}$.`
 });}
 if(ch==="T12_C2"||ch==="T12_C5"){return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"essay",level:reqLvl||"TH",points:1.0,q:`Trong không gian $Oxyz$, cho ba điểm $A(${p}; 1; 2)$, $B(${p+2}; 3; 1)$ và $C(${p+1}; 2; 4)$. Tìm tọa độ trọng tâm $G$ của tam giác $ABC$ và tính độ dài đoạn thẳng $AB$.`,answer:`$G(${p+1}; 2; \\frac{7}{3})$; $AB = 3$`,solution:`Tọa độ trọng tâm $G\\left(\\frac{${3*p+3}}{3}; \\frac{1+3+2}{3}; \\frac{2+1+4}{3}\\right) = \\left(${p+1}; 2; \\frac{7}{3}\\right)$.\nTa có $\\overrightarrow{AB} = (2; 2; -1) \\Rightarrow AB = \\sqrt{2^2 + 2^2 + (-1)^2} = 3$.`
@@ -2515,8 +2693,21 @@ return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,ty
 });}
 if(g==="10"){const x1=p,y1=qn,x2=p+3,y2=qn+4;if(qType==="tf"){return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"tf",level:"",points:1.0,q:`Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(${x1}; ${y1})$ và $B(${x2}; ${y2})$. Xét tính đúng sai của các khẳng định sau:`,statements:[{text:`Tọa độ vectơ $\\overrightarrow{AB}$ là $(3; 4)$.`,correct:true},{text:`Độ dài đoạn thẳng $AB$ bằng $5$.`,correct:true},{text:`Hoành độ trung điểm $M$ của $AB$ bằng $${x1+2}$.`,correct:false},{text:`Vectơ $\\overrightarrow{n} = (4; -3)$ vuông góc với $\\overrightarrow{AB}$.`,correct:true}],solution:`a) $\\overrightarrow{AB} = (${x2}-${x1}; ${y2}-${y1}) = (3; 4)$ (Đúng).\nb) $AB = \\sqrt{3^2 + 4^2} = 5$ (Đúng).\nc) $x_M = \\frac{${x1}+${x2}}{2} = ${(x1+x2)/2} \\ne ${x1+2}$ (Sai).\nd) $\\overrightarrow{n}\\cdot\\overrightarrow{AB} = 4\\cdot 3 - 3\\cdot 4 = 0$ (Đúng).`
 });}
-if(qType==="short"){const ans=3*p+4*qn;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"TH",points:0.5,q:`Trong mặt phẳng $Oxy$, cho hai vectơ $\\overrightarrow{u} = (${p}; ${qn})$ và $\\overrightarrow{v} = (3; 4)$. Tính tích vô hướng $\\overrightarrow{u}\\cdot\\overrightarrow{v}$.`,answer:String(ans),solution:`$\\overrightarrow{u}\\cdot\\overrightarrow{v} = ${p}\\cdot 3 + ${qn}\\cdot 4 = ${ans}$.`
-});}
+if(qType==="short"){
+  if(ch==="T10_C1"){const a1=20+p,b1=18+qn,ab1=6+p,res=a1+b1-ab1;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"VD",points:0.5,q:`Trong một đợt khảo sát tại câu lạc bộ thể thao của trường, có $${a1}$ học sinh đăng kí bóng đá, $${b1}$ học sinh đăng kí cầu lông và $${ab1}$ học sinh đăng kí cả hai môn. Hỏi có tất cả bao nhiêu học sinh tham gia ít nhất một trong hai môn thể thao trên? [DIAGRAM:{"diagramType":"realworld","scene":"venn_2","labelA":"Bóng đá","labelB":"Cầu lông"}]`,answer:String(res),solution:`Số học sinh tham gia ít nhất một môn là $n(A \\cup B) = ${a1} + ${b1} - ${ab1} = ${res}$.`});}
+  if(ch==="T10_C2"){const lim=4+p;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"VD",points:0.5,q:`Một hộ kinh doanh pha chế hai loại nước ép $A$ và $B$. Số lít loại $A$ ($x \\ge 0$) và loại $B$ ($y \\ge 0$) thỏa mãn $x + y \\le ${lim}$ và $x \\le ${lim-1}$. Biết lãi mỗi lít loại $A$ là $30$ nghìn đồng, loại $B$ là $20$ nghìn đồng. Lợi nhuận lớn nhất thu được là bao nhiêu nghìn đồng? [DIAGRAM:{"diagramType":"realworld","scene":"lp_region","d1Label":"x+y=${lim}","d2Label":"x=${lim-1}"}]`,answer:String((lim-1)*30+20),solution:`Miền nghiệm có các đỉnh $(0; 0)$, $(${lim-1}; 0)$, $(${lim-1}; 1)$, $(0; ${lim})$.\nThay vào $F(x; y) = 30x + 20y$, giá trị lớn nhất đạt tại $(${lim-1}; 1)$: $F_{\\max} = 30\\cdot${lim-1} + 20\\cdot 1 = ${(lim-1)*30+20}$ nghìn đồng.`});}
+  if(ch==="T10_C6"){const hMax=2+p;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"VD",points:0.5,q:`Một cổng vòm khu vui chơi có mặt cắt là parabol $y = -x^2 + 4x + ${hMax-4}$ (đơn vị: mét) trên mặt đất $y = 0$. Tính chiều cao lớn nhất của cổng vòm (đơn vị: mét). [DIAGRAM:{"diagramType":"realworld","scene":"parabolic_bridge","spanLabel":"Mặt đất","heightLabel":"h"}]`,answer:String(hMax),solution:`Parabol có $a = -1 < 0$ đạt giá trị lớn nhất tại đỉnh $x_I = 2 \\Rightarrow y_{\\max} = -2^2 + 4\\cdot 2 + (${hMax-4}) = ${hMax}$ m.`});}
+  const f1=3*p,f2=4*p,resF=5*p;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"VD",points:0.5,q:`Hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$ cùng tác động lên một vật tại điểm $O$ theo hai phương vuông góc nhau với độ lớn lần lượt là $F_1 = ${f1}\\text{ N}$ và $F_2 = ${f2}\\text{ N}$. Tính độ lớn hợp lực tác động lên vật (đơn vị: Niutơn). [DIAGRAM:{"diagramType":"realworld","scene":"force_vectors_2d","f1Label":"${f1} N","f2Label":"${f2} N"}]`,answer:String(resF),solution:`Vì $\\overrightarrow{F_1} \\perp \\overrightarrow{F_2}$ nên độ lớn hợp lực là $F = \\sqrt{F_1^2 + F_2^2} = \\sqrt{${f1}^2 + ${f2}^2} = ${resF}\\text{ N}$.`});
+}
+if(ch==="T10_C1"){
+  return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"mcq",level:reqLvl||"NB",points:0.25,q:`Cho tập hợp $A = \\{1; 2; 3; ${p+3}\\}$ và $B = \\{2; 3; ${p+4}\\}$. Tập hợp $A \\cap B$ là:`,options:[`$\\{2; 3\\}$`,`$\\{1; 2; 3; ${p+3}; ${p+4}\\}$`,`$\\{1; ${p+3}\\}$`,`$\\{${p+4}\\}$`],answer:0,solution:`Giao của hai tập hợp gồm các phần tử chung của $A$ và $B$, nên $A \\cap B = \\{2; 3\\}$.`});
+}
+if(ch==="T10_C2"){
+  return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"mcq",level:reqLvl||"NB",points:0.25,q:`Cặp số $(x; y)$ nào sau đây là một nghiệm của bất phương trình $2x + y \\le ${p+4}$?`,options:[`$(1; 1)$`,`$(${p+3}; 2)$`,`$(${p+4}; 1)$`,`$(${p+2}; 4)$`],answer:0,solution:`Thay $(1; 1)$ vào vế trái: $2\\cdot 1 + 1 = 3 \\le ${p+4}$ (đúng).`});
+}
+if(ch==="T10_C6"){
+  return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"mcq",level:reqLvl||"NB",points:0.25,q:`Tọa độ đỉnh của parabol $(P): y = x^2 - ${2*p}x + ${p*p+1}$ là:`,options:[`$I(${p}; 1)$`,`$I(-${p}; 1)$`,`$I(${p}; -1)$`,`$I(${2*p}; 1)$`],answer:0,solution:`Hoành độ đỉnh $x_I = -\\frac{-${2*p}}{2\\cdot 1} = ${p}$, tung độ $y_I = ${p}^2 - ${2*p}\\cdot ${p} + ${p*p+1} = 1$. Vậy $I(${p}; 1)$.`});
+}
 const mVal=p+1,bVal=2*qn;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"mcq",level:reqLvl||"NB",points:0.25,q:`Trong mặt phẳng $Oxy$, tọa độ trung điểm của đoạn thẳng nối $A(${mVal}; 2)$ và $B(${mVal+4}; ${bVal})$ là:`,options:[`$(${mVal+2}; ${1+qn})$`,`$(${mVal+4}; ${2+bVal})$`,`$(${mVal}; ${qn})$`,`$(${mVal+1}; ${1+qn})$`],answer:0,solution:`Trung điểm có tọa độ $\\left(\\frac{${mVal}+${mVal+4}}{2}; \\frac{2+${bVal}}{2}\\right) = (${mVal+2}; ${1+qn})$.`
 });}
 if(g==="11"){const u1=p+1,dVal=qn+1;const u5=u1+4*dVal;const s5=(5*(u1+u5))/2;if(qType==="tf"){return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"tf",level:"",points:1.0,q:`Cho cấp số cộng $(u_n)$ có $u_1 = ${u1}$ và công sai $d = ${dVal}$. Xét tính đúng sai của các mệnh đề sau:`,statements:[{text:`Số hạng thứ hai là $u_2 = ${u1+dVal}$.`,correct:true},{text:`Số hạng thứ năm là $u_5 = ${u5}$.`,correct:true},{text:`Số hạng tổng quát là $u_n = ${dVal}n + ${u1}$.`,correct:false},{text:`Tổng $5$ số hạng đầu tiên là $S_5 = ${s5}$.`,correct:true}],solution:`a) $u_2 = ${u1}+${dVal} = ${u1+dVal}$ (Đúng).\nb) $u_5 = ${u1}+4\\cdot${dVal} = ${u5}$ (Đúng).\nc) $u_n = ${u1}+(n-1)${dVal} = ${dVal}n + ${u1-dVal}$ (Sai).\nd) $S_5 = \\frac{5(${u1}+${u5})}{2} = ${s5}$ (Đúng).`
@@ -2649,19 +2840,107 @@ async function runAiGeneratedExamNow(runOptions){
     if(runRwBtn)runRwBtn.disabled=false;
   }
 }
+function otapPersistLastDraftBatch(batch){
+  try{
+    if(!Array.isArray(batch)||batch.length===0)return;
+    const slim=batch.map(it=>({
+      codeLabel:it.codeLabel||"01",
+      examObj:it.examObj,
+      questions:Array.isArray(it.questions)?it.questions:[],
+      zeroErrorCertified:Boolean(it.zeroErrorCertified),
+      totalRemainingErrors:Number(it.totalRemainingErrors||0),
+      cyclesUsed:Number(it.cyclesUsed||1),
+      repairedCount:Number(it.repairedCount||0),
+      supplementedCount:Number(it.supplementedCount||0),
+      dedupCfg:it.dedupCfg||null,
+      savedAt:new Date().toISOString()
+    }));
+    otapWriteJson("OTAP_AI_LAST_DRAFT_BATCH_V1",slim);
+  }catch(_){}
+}
+function otapRestoreLastDraftBatch(){
+  try{
+    const saved=otapReadJson("OTAP_AI_LAST_DRAFT_BATCH_V1",[]);
+    if(!Array.isArray(saved)||saved.length===0){alert("Chưa có phiên bản nháp AI nào được sao lưu gần đây.");return;}
+    window._lastAiGeneratedBatch=saved;
+    window._lastAiGeneratedExam={examObj:saved[0].examObj,questions:saved[0].questions};
+    window._aiPreviewActiveIdx=0;
+    revealPostGenerationSaveBar(saved);
+    renderAiGeneratedReviewBox(saved,0);
+    const rev=document.getElementById('ai-generated-review-list');
+    if(rev)rev.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){alert("Không thể khôi phục bản nháp: "+e.message);}
+}
+function otapRunAiExamBySelectedMode(){
+  const sel=document.getElementById('ai-quick-gen-mode')||document.getElementById('ai-dedup-mode-preset');
+  const mode=(sel&&sel.value)?sel.value:"strict_30";
+  runAiGeneratedExamNow({dedupMode:mode});
+}
+function saveAiDraftBatchForLaterEdit(singleIdx){
+  const batch=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0
+    ?window._lastAiGeneratedBatch
+    :(window._lastAiGeneratedExam&&Array.isArray(window._lastAiGeneratedExam.questions)&&window._lastAiGeneratedExam.questions.length>0
+      ?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]
+      :[]);
+  if(batch.length===0){alert("Chưa có đề AI nào để lưu bản nháp.");return;}
+  const targets=(typeof singleIdx==="number"&&batch[singleIdx])?[batch[singleIdx]]:batch;
+  const suggested=suggestAiExamTitleFromContext(targets);
+  const entered=window.prompt(
+    `📝 LƯU BẢN NHÁP (ẨN HỌC SINH — ĐỂ SỬA SAU):\nLưu ${targets.length>1?targets.length+" đề":"1 đề"} vào kho riêng của Giáo viên để chỉnh sửa dần, không mất công tạo lại.\n(Học sinh sẽ KHÔNG thấy đề nháp cho tới khi sửa đạt 0 lỗi và Xuất bản).\n\nNhập tên nhóm đề hoặc giữ tên gợi ý:`,
+    suggested
+  );
+  if(entered===null)return;
+  const baseTitle=(entered.trim()||suggested).replace(/^\[NHÁP\]\s*/i,"");
+  let localCreated=otapReadJson('CUSTOM_MATRIX_EXAMS',[]);
+  let pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});
+  let zeroCount=0,draftCount=0;
+  targets.forEach((item,i)=>{
+    const gate=otapIsBatchItemZeroError(item);
+    const isZero=gate.ok;
+    const suffix=targets.length>1?` – Đề ${item.codeLabel||formatExamSeqNum(i+1)}`:"";
+    const cleanTitle=`${baseTitle}${suffix}`;
+    item.examObj.title=isZero?cleanTitle:`[NHÁP] ${cleanTitle}`;
+    item.examObj.isDraft=!isZero;
+    item.examObj.draftErrorsCount=isZero?0:gate.totalErrors;
+    item.examObj.draftSavedAt=new Date().toISOString();
+    item.examObj.examCategory=/giữa kì|cuối kì|tốt nghiệp|thường xuyên/i.test(cleanTitle)?"test":(item.examObj.examCategory||"practice");
+    const exPos=localCreated.findIndex(e=>e&&e.id===item.examObj.id);
+    if(exPos>=0)localCreated[exPos]=item.examObj;else localCreated.push(item.examObj);
+    pools[item.examObj.id]=item.questions;
+    window._aiPreviewSavedIds.add(item.examObj.id);
+    if(isZero){
+      zeroCount++;
+      syncExamToGoogleSheets(item.examObj,item.questions);
+    }else{
+      draftCount++;
+    }
+  });
+  otapWriteJson('CUSTOM_MATRIX_EXAMS',localCreated);
+  otapWriteJson('AI_CLONED_EXAM_POOLS',pools);
+  otapPersistLastDraftBatch(batch);
+  populateAiCloneSourceSelect();
+  const cleanZeroItems=targets.filter(it=>!it.examObj.isDraft);
+  if(cleanZeroItems.length>0)syncAiQuestionsToQuestionBank(cleanZeroItems);
+  if(typeof renderAiGeneratedReviewBox==="function"){renderAiGeneratedReviewBox(batch,window._aiPreviewActiveIdx||0);}
+  alert(`📝 Đã lưu an toàn ${targets.length} đề!\n• ${draftCount} đề lưu dạng BẢN NHÁP (Ẩn Học sinh — vào kho đề bấm ✏️ Sửa để chỉnh tiếp bất cứ lúc nào).\n• ${zeroCount} đề đạt 0 lỗi đã xuất bản ngay.`);
+}
 function saveAiExamsUnified(){
   const batch=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0?window._lastAiGeneratedBatch:(window._lastAiGeneratedExam&&Array.isArray(window._lastAiGeneratedExam.questions)&&window._lastAiGeneratedExam.questions.length>0?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]:[]);
   if(batch.length===0){saveAiExamToList();return;}
   const blocked=batch.map((it,i)=>({i,it,chk:otapIsBatchItemZeroError(it)})).filter(x=>!x.chk.ok);
   if(blocked.length>0){
-    const detail=blocked.map(b=>`• Đề ${b.i+1} (${b.it.examObj?.title||""}): ${b.chk.reason}`).join("\n");
-    alert(`⛔ CỔNG KHÓA XUẤT BẢN 0 LỖI:\nKhông thể lưu vì có ${blocked.length}/${batch.length} đề chưa đạt 0 lỗi:\n\n${detail}\n\nVui lòng bấm nút "🔄 Tiếp tục vòng sửa AI đến 0 lỗi" hoặc sửa các câu báo lỗi trước khi xuất bản.`);
+    const detail=blocked.slice(0,5).map(b=>`• Đề ${b.i+1}: ${b.chk.reason}`).join("\n");
+    const wantDraft=window.confirm(
+      `⚠️ Có ${blocked.length}/${batch.length} đề chưa đạt 0 lỗi (chưa thể xuất bản cho Học sinh):\n${detail}\n\n👉 Bấm OK để LƯU BẢN NHÁP (Ẩn Học sinh) giúp thầy giữ toàn bộ ${batch.length} đề vừa tạo và sửa lại sau.\n👉 Bấm Hủy để ở lại khung Xem trước và bấm "🔄 Sửa tiếp 0 lỗi".`
+    );
+    if(wantDraft)saveAiDraftBatchForLaterEdit();
     return;
   }
   const suggested=suggestAiExamTitleFromContext(batch);
-  const promptMsg=batch.length>1?`Lưu trọn bộ ${batch.length} đề AI đã CHỨNG NHẬN 0 LỖI (+ tự động cập nhật vào Ngân hàng câu hỏi).\nGiữ tên gợi ý hoặc nhập tên chung mới:`:`Lưu đề AI đã CHỨNG NHẬN 0 LỖI (+ tự động cập nhật vào Ngân hàng câu hỏi).\nGiữ tên gợi ý hoặc nhập tên đề mới:`;
+  const promptMsg=batch.length>1?`Lưu & Xuất bản trọn bộ ${batch.length} đề AI đã CHỨNG NHẬN 0 LỖI (+ tự động cập nhật vào Ngân hàng câu hỏi).\nGiữ tên gợi ý hoặc nhập tên chung mới:`:`Lưu & Xuất bản đề AI đã CHỨNG NHẬN 0 LỖI (+ tự động cập nhật vào Ngân hàng câu hỏi).\nGiữ tên gợi ý hoặc nhập tên đề mới:`;
   const entered=window.prompt(promptMsg,suggested);
   if(entered===null)return;
+  batch.forEach(it=>{if(it&&it.examObj){it.examObj.isDraft=false;it.examObj.draftErrorsCount=0;it.examObj.title=String(it.examObj.title||"").replace(/^\[NHÁP\]\s*/i,"");}});
   saveGeneratedAiExamWithTitlePrompt(entered.trim()||suggested);
   if(typeof renderAiGeneratedReviewBox==="function"){renderAiGeneratedReviewBox(batch,window._aiPreviewActiveIdx||0);}
 }
@@ -2686,6 +2965,7 @@ function revealPostGenerationSaveBar(batch){
       ?`Tên gợi ý của AI: "${suggested}" — bấm nút bên cạnh để lưu & xuất bản ngay.`
       :`Hệ thống khóa không cho lưu đề khi còn lỗi ma trận, thiếu câu, trùng lặp hoặc sai MathType. Hãy bấm "🔄 Tiếp tục vòng sửa AI đến 0 lỗi" ở khung xem trước bên dưới.`;
   }
+  if(list.length>0&&typeof otapPersistLastDraftBatch==='function')otapPersistLastDraftBatch(list);
   bar.classList.remove('hidden');
 }
 window._aiPreviewActiveIdx=0;window._aiPreviewSavedIds=window._aiPreviewSavedIds||new Set();
@@ -2715,8 +2995,85 @@ function saveSinglePreviewedAiExam(examIdx,customTitleOverride){
   alert(`✅ Đã lưu riêng Đề ${idx+1} ("${item.examObj.title}") — CHỨNG NHẬN 0 LỖI (${item.questions.length} câu hỏi) & đồng bộ cho Học sinh!${bankNote}`);
 }
 function saveSinglePreviewedAiExamWithPrompt(examIdx){const batch=Array.isArray(window._lastAiGeneratedBatch)?window._lastAiGeneratedBatch:[];const idx=Math.max(0,Math.min(batch.length-1,parseInt(examIdx,10)||0));const item=batch[idx];if(!item||!item.examObj)return;const gate=otapIsBatchItemZeroError(item);if(!gate.ok){alert(`⛔ CỔNG KHÓA XUẤT BẢN 0 LỖI:\nĐề ${idx+1} chưa đạt chuẩn 0 lỗi (${gate.reason}).\nHãy bấm "🔄 Tiếp tục vòng sửa AI đến 0 lỗi" trước khi lưu!`);return;}const entered=window.prompt(`Nhập tên riêng cho Đề ${idx+1}:`,item.examObj.title||suggestAiExamTitleFromContext([item]));if(entered===null)return;saveSinglePreviewedAiExam(idx,entered.trim()||item.examObj.title);}
-function getShortLessonLabelForBadge(grade,lessonId,chapterId){const g=String(grade||"12");const chs=(CURRICULUM_TREE[g]&&CURRICULUM_TREE[g].chapters)||[];for(const ch of chs){const ls=(ch.lessons||[]).find(l=>l.id===lessonId);if(ls){const chNum=(ch.title.match(/Chương\s*(\d+)/i)||[])[1];const chShort=chNum?`C${chNum}`:ch.id;const lsShort=ls.title.length>42?ls.title.slice(0,40)+"…":ls.title;return`${chShort} • ${lsShort}`;}}
-return lessonId||chapterId||"";}
+function getShortLessonLabelForBadge(grade,lessonId,chapterId){
+  const g=String(grade||"12");
+  const chs=(typeof CURRICULUM_TREE!=="undefined"&&CURRICULUM_TREE[g]&&CURRICULUM_TREE[g].chapters)||[];
+  for(const ch of chs){
+    const ls=(ch.lessons||[]).find(l=>l.id===lessonId);
+    if(ls){
+      const chTitle=otapGetChapterTitle(ch.id,g);
+      const chShortTitle=chTitle.length>28?chTitle.slice(0,26)+"…":chTitle;
+      const lsShort=ls.title.length>34?ls.title.slice(0,32)+"…":ls.title;
+      return chShortTitle?`${ch.id} – ${chShortTitle} • ${lsShort}`:`${ch.id} • ${lsShort}`;
+    }
+  }
+  const rawId=String(lessonId||chapterId||"").trim();
+  if(!rawId)return"";
+  const inferredCh=String(chapterId||(rawId.split("_").slice(0,2).join("_"))||"").toUpperCase();
+  const chTitle=otapGetChapterTitle(inferredCh,g);
+  if(chTitle){
+    const chShort=chTitle.length>36?chTitle.slice(0,34)+"…":chTitle;
+    return `${rawId} – ${chShort}`;
+  }
+  return rawId;
+}
+function getFullLessonLabelForTooltip(grade,lessonId,chapterId){
+  const g=String(grade||"12");
+  const chs=(typeof CURRICULUM_TREE!=="undefined"&&CURRICULUM_TREE[g]&&CURRICULUM_TREE[g].chapters)||[];
+  for(const ch of chs){
+    const ls=(ch.lessons||[]).find(l=>l.id===lessonId);
+    if(ls)return `${ch.id} – ${otapGetChapterTitle(ch.id,g)} | ${ls.id}: ${ls.title}`;
+  }
+  const rawId=String(lessonId||chapterId||"").trim();
+  const inferredCh=String(chapterId||(rawId.split("_").slice(0,2).join("_"))||"").toUpperCase();
+  const chTitle=otapGetChapterTitle(inferredCh,g);
+  return chTitle?`${rawId} – ${chTitle}`:rawId;
+}
+function otapToggleAiPreviewOnlyErrors(examIdx){
+  window._aiPreviewOnlyErrors=!Boolean(window._aiPreviewOnlyErrors);
+  const batch=Array.isArray(window._lastAiGeneratedBatch)?window._lastAiGeneratedBatch:[];
+  if(batch.length>0)renderAiGeneratedReviewBox(batch,examIdx);
+}
+async function otapSwapAllFlaggedAiQuestions(examIdx){
+  const batch=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0?window._lastAiGeneratedBatch:(window._lastAiGeneratedExam&&Array.isArray(window._lastAiGeneratedExam.questions)?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]:null);
+  const eIdx=Math.max(0,Math.min((batch?batch.length:1)-1,typeof examIdx==="number"?examIdx:(window._aiPreviewActiveIdx||0)));
+  if(!batch||!batch[eIdx])return;
+  const apiKey=(document.getElementById('ai-gemini-key')?.value||localStorage.getItem('GEMINI_API_KEY_CFG')||"").trim();
+  if(!apiKey){alert("Thầy vui lòng nhập Gemini API Key trước khi đổi hàng loạt các câu lỗi.");return;}
+  const cur=batch[eIdx];
+  const gate=otapIsBatchItemZeroError(cur);
+  const badIndices=Object.keys((gate.integrity&&gate.integrity.reasonsByIndex)||{}).map(Number).filter(i=>Number.isInteger(i)&&cur.questions[i]).sort((a,b)=>a-b);
+  if(badIndices.length===0){alert("Đề hiện không còn câu lỗi nào cần đổi.");return;}
+  const btn=document.getElementById("btn-swap-all-flagged-ai");
+  if(btn){btn.disabled=true;btn.innerText=`⏳ Đang đổi ${badIndices.length} câu lỗi...`;}
+  let swappedOk=0;
+  const failedMsgs=[];
+  for(let k=0;k<badIndices.length;k++){
+    const qIdx=badIndices[k];
+    if(btn)btn.innerText=`⏳ Đang đổi Câu ${qIdx+1} (${k+1}/${badIndices.length})...`;
+    try{
+      const newQ=await otapGenerateVerifiedReplacementQuestion(cur.questions[qIdx],cur.examObj,qIdx,cur.questions,apiKey);
+      cur.questions[qIdx]=newQ;
+      swappedOk++;
+    }catch(err){
+      failedMsgs.push(`Câu ${qIdx+1}: ${err.message}`);
+    }
+  }
+  cur.aiAuditRemainingErrors=0;
+  const reChk=otapIsBatchItemZeroError(cur);
+  cur.zeroErrorCertified=reChk.ok;
+  cur.totalRemainingErrors=reChk.totalErrors;
+  if(reChk.ok){
+    window._aiPreviewOnlyErrors=false;
+    try{const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});pools[cur.examObj.id]=cur.questions;otapWriteJson('AI_CLONED_EXAM_POOLS',pools);}catch(_){}
+  }
+  window._lastAiGeneratedExam={examObj:cur.examObj,questions:cur.questions};
+  revealPostGenerationSaveBar(batch);
+  renderAiGeneratedReviewBox(batch,eIdx);
+  if(failedMsgs.length>0){
+    alert(`Đã đổi thành công ${swappedOk}/${badIndices.length} câu lỗi đúng ma trận.\nCòn ${failedMsgs.length} câu chưa đổi được:\n- ${failedMsgs.join("\n- ")}`);
+  }
+}
 function renderAiGeneratedReviewBox(batch,forcedIdx){
   const box=document.getElementById('ai-exam-preview-box');const ta=document.getElementById('ai-exam-preview-text');if(!box)return;box.classList.remove('hidden');
   let revContainer=document.getElementById('ai-generated-review-list');
@@ -2732,6 +3089,9 @@ function renderAiGeneratedReviewBox(batch,forcedIdx){
   cur.totalRemainingErrors=liveGate.totalErrors;
   const liveReasons=(liveGate.integrity&&liveGate.integrity.reasonsByIndex)||{};
   const liveMatrixErrs=(liveGate.integrity&&liveGate.integrity.matrixErrors)||[];
+  const badQCount=Object.keys(liveReasons).filter(k=>(liveReasons[k]||[]).length>0).length;
+  if(badQCount===0)window._aiPreviewOnlyErrors=false;
+  const onlyErrFilter=Boolean(window._aiPreviewOnlyErrors&&badQCount>0);
   const savedExamIds=new Set([...(window._aiPreviewSavedIds||[]),...otapReadJson('CUSTOM_MATRIX_EXAMS',[]).map(e=>e&&e.id).filter(Boolean)]);
   const isCurSaved=savedExamIds.has(cur.examObj.id);
   const tabsHtml=batch.length>1?`
@@ -2740,63 +3100,158 @@ ${batch.map((it,bi)=>{const isAct=bi===activeIdx;const isSv=savedExamIds.has(it.
 </div>`:"";
   const statusBannerHtml=isZeroErr
     ?`<div style="margin-top:6px; padding:8px 10px; border-radius:8px; background:#ecfdf5; border:1.5px solid #34d399; font-size:0.8rem; color:#065f46;"><b>✅ CHỨNG NHẬN 0 LỖI — ĐẠT CHUẨN XUẤT BẢN (Đề ${activeIdx+1})</b> • Chu kỳ khép kín: <b>${cur.cyclesUsed||cur.councilReport?.cyclesUsed||1}</b> • Bổ sung thiếu: <b>${cur.supplementedCount||0}</b> • Đã sửa: <b>${cur.repairedCount||cur.councilReport?.repairedCount||0}</b> • MathType: <b>✔ 0 lỗi</b> • Trùng dạng: <b>${cur.councilReport?.overlapPct??0}%</b> • Trùng hình: <b>0</b><div style="margin-top:2px; color:#047857;"><i>Kết luận Hội đồng:</i> ${cur.councilReport?.verdict||"Đạt chuẩn 100% Ma trận, YCCĐ, Hình vẽ & MathType."}</div></div>`
-    :`<div style="margin-top:6px; padding:9px 11px; border-radius:8px; background:#fef2f2; border:1.5px solid #f87171; font-size:0.82rem; color:#991b1b;"><b>⛔ CHƯA ĐẠT 0 LỖI — ĐÃ KHÓA XUẤT BẢN (${liveGate.totalErrors} lỗi còn tồn đọng)</b><div style="margin-top:3px;">${liveGate.reason}</div>${liveMatrixErrs.length>0?`<ul style="margin:5px 0 0 18px; padding:0;">${liveMatrixErrs.map(m=>`<li>${otapEscapeHtmlAttr(m)}</li>`).join("")}</ul>`:""}</div>`;
+    :`<div class="ai-rev-banner-row" style="margin-top:6px; padding:9px 11px; border-radius:8px; background:#fef2f2; border:1.5px solid #f87171; font-size:0.82rem; color:#991b1b;"><div style="flex:1 1 280px; min-width:0;"><b>⛔ CHƯA ĐẠT 0 LỖI — ĐÃ KHÓA XUẤT BẢN (${liveGate.totalErrors} lỗi còn tồn đọng)</b><div style="margin-top:3px;">${liveGate.reason}</div>${liveMatrixErrs.length>0?`<ul style="margin:5px 0 0 18px; padding:0;">${liveMatrixErrs.map(m=>`<li>${otapEscapeHtmlAttr(m)}</li>`).join("")}</ul>`:""}</div>${badQCount>0?`<div class="ai-rev-banner-actions"><button type="button" class="btn btn-sm ${onlyErrFilter?'':'btn-outline'}" style="${onlyErrFilter?'background:#b91c1c;color:#fff;':'background:#fff;color:#991b1b;border-color:#f87171;'} padding:4px 9px; font-size:0.76rem;" onclick="otapToggleAiPreviewOnlyErrors(${activeIdx})">${onlyErrFilter?`👁️ Hiện đủ ${qs.length} câu`:`🔍 Chỉ xem ${badQCount} câu lỗi`}</button><button type="button" class="btn btn-sm" id="btn-swap-all-flagged-ai" style="background:#0f766e;color:#fff; padding:4px 9px; font-size:0.76rem;" onclick="otapSwapAllFlaggedAiQuestions(${activeIdx})" title="AI tự động đổi toàn bộ câu lỗi về đúng phạm vi Ma trận">🔄 Đổi hết ${badQCount} câu lỗi</button></div>`:""}</div>`;
   revContainer.innerHTML=`
 <div style="border:1.5px solid ${isZeroErr?'#34d399':'#f87171'}; background:#f8fafc; border-radius:10px; padding:14px;">
 ${tabsHtml}
 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;"><div style="flex:1 1 360px;"><b style="color:#1e3a8a;">📋 XEM TRƯỚC ĐỀ ${activeIdx+1}/${batch.length}: ${cur.examObj.title} ${isCurSaved?'<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:10px; font-size:0.76rem; margin-left:6px;">✔ Đã lưu</span>':''}</b><div style="font-size:0.83rem; color:#475569; margin-top:2px;">Đang xem <b>Đề ${activeIdx+1}/${batch.length}</b> • ${qs.length}/${liveGate.integrity?.totalTarget||qs.length} câu (Khối ${cur.examObj.grade}). Chỉ cho phép lưu xuất bản khi đạt <b>0 lỗi</b>.</div>
 ${statusBannerHtml}
-</div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="btn btn-ghost btn-sm" onclick="document.querySelectorAll('.ai-rev-key-box').forEach(el=>el.classList.toggle('hidden'))">👁️ Đáp án</button>${isZeroErr?`<button type="button" class="btn btn-success btn-sm" onclick="${batch.length>1?'saveAiExamsUnified()':`saveSinglePreviewedAiExamWithPrompt(${activeIdx})`}">💾 ${batch.length>1?`Lưu ${batch.length} đề`:'Lưu đề'}</button>`:`<button type="button" class="btn btn-sm" style="background:#dc2626; color:#fff;" onclick="otapContinueRepairDraftExam('ai_gen', ${activeIdx})">🔄 Sửa tiếp đến 0 lỗi</button>`}<button type="button" class="btn btn-outline btn-sm" onclick="beginExamSession(window._lastAiGeneratedBatch[${activeIdx}].examObj, window._lastAiGeneratedBatch[${activeIdx}].questions)">▶ Thi thử</button></div></div>
-${qs.map((q,idx)=>{const locLabel=getShortLessonLabelForBadge(cur.examObj.grade,q.lessonId,q.chapterId);const qErrs=liveReasons[idx]||[];const stList=Array.isArray(q.statements)&&q.statements.length>0?`<div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.68; color:#0f172a; margin-top:8px;">${q.statements.map((st,si)=>`<div style="margin-top:5px;"><b>${["a)","b)","c)","d)"][si]||(si+1+")")}</b> ${st.text||""}</div>`).join("")}</div>`:(q.type==='tf'?`<div style="font-size:0.84rem; color:#b45309; margin-top:6px;">⚠️ Câu Đúng/Sai chưa có đủ 4 mệnh đề a, b, c, d.</div>`:"");const keySummary=q.type==='tf'&&Array.isArray(q.statements)?q.statements.map((st,si)=>`${"abcd"[si]}: ${st.correct?"Đúng":"Sai"}`).join(" | "):(Array.isArray(q.options)&&q.options.length>0?`Đáp án: ${["A","B","C","D"][q.answer]||"A"}`:`Đáp số: ${q.answer??""}`);return`
-<div class="preview-q-item" style="margin-top:8px; padding:10px 12px; ${qErrs.length>0?'border:1.5px solid #f87171; background:#fff5f5;':''}"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;"><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span style="font-size:0.84rem; font-weight:700; color:${qErrs.length>0?'#b91c1c':'#1e3a8a'};">${qErrs.length>0?'⚠️ ':''}Câu ${idx+1} [${(q.type||'mcq').toUpperCase()}${q.level?' – '+q.level:''}]</span>
-${locLabel?`<span style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:8px; padding:1px 7px; font-size:0.74rem; font-weight:600;">📂 ${locLabel}</span>`:''}
-</div><div style="display:flex; gap:5px; flex-wrap:wrap;">${qErrs.length>0?`<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:0.76rem;" title="Xác nhận câu này đúng & dạy AI tự ghi nhớ quy tắc cho các lần sau" onclick="otapTeacherAcceptFlaggedQuestion('ai_gen', ${activeIdx}, ${idx})">✅ Chấp nhận</button>`:""}<button type="button" class="btn ${window._aiLastSwappedQIdx===idx?'btn-success':'btn-outline'} btn-sm" style="padding:3px 8px; font-size:0.76rem;" onclick="openAiPreviewQuestionModal(${idx}, ${activeIdx})">${window._aiLastSwappedQIdx===idx?'👁️ Xem mới':'👁️ Xem'}</button><button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.76rem;" onclick="openAiPreviewQuestionEditor(${idx}, ${activeIdx})">✏️ Sửa</button><button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" style="padding:3px 8px; font-size:0.76rem;" onclick="replaceSingleAiQuestion(${idx}, ${activeIdx})">🔄 Đổi câu</button></div></div>${qErrs.length>0?`<div style="margin-bottom:6px; padding:5px 8px; background:#fee2e2; border-radius:6px; font-size:0.78rem; color:#991b1b;">${qErrs.map(e=>`• ${otapEscapeHtmlAttr(e)}`).join("<br>")}</div>`:""}<div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.68; color:#0f172a;">${q.q||""}</div>
-${Array.isArray(q.options)&&q.options.length>0?`<div style="font-family:'Times New Roman',Times,serif; font-size:13pt; line-height:1.65; color:#0f172a; margin-top:6px;">${q.options.map((o,oi)=>`<div style="margin-top:4px;"><b>${["A","B","C","D"][oi]||oi}.</b> ${o}</div>`).join("")}</div>`:""}
+</div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="btn btn-ghost btn-sm" onclick="document.querySelectorAll('.ai-rev-key-box').forEach(el=>el.classList.toggle('hidden'))">👁️ Đáp án</button>${isZeroErr?`<button type="button" class="btn btn-success btn-sm" onclick="${batch.length>1?'saveAiExamsUnified()':`saveSinglePreviewedAiExamWithPrompt(${activeIdx})`}">🚀 ${batch.length>1?`Xuất bản ${batch.length} đề`:'Xuất bản 0 lỗi'}</button>`:`<button type="button" class="btn btn-sm" style="background:#d97706; color:#fff;" onclick="saveAiDraftBatchForLaterEdit(${activeIdx})" title="Lưu riêng đề này dạng Nháp (Ẩn Học sinh) để sửa sau">📝 Lưu nháp</button>${batch.length>1?`<button type="button" class="btn btn-sm" style="background:#1e40af; color:#fff;" onclick="saveAiDraftBatchForLaterEdit()" title="Lưu trọn bộ ${batch.length} đề dạng Nháp (Ẩn Học sinh)">💾 Lưu cả ${batch.length} đề</button>`:''}<button type="button" class="btn btn-sm" style="background:#dc2626; color:#fff;" onclick="otapContinueRepairDraftExam('ai_gen', ${activeIdx})">🔄 Sửa tiếp 0 lỗi</button>`}<button type="button" class="btn btn-outline btn-sm" onclick="beginExamSession(window._lastAiGeneratedBatch[${activeIdx}].examObj, window._lastAiGeneratedBatch[${activeIdx}].questions)">▶ Thi thử</button></div></div>
+${qs.map((q,idx)=>{const qErrs=liveReasons[idx]||[];if(onlyErrFilter&&qErrs.length===0)return"";const locLabel=getShortLessonLabelForBadge(cur.examObj.grade,q.lessonId,q.chapterId);const locFullTip=getFullLessonLabelForTooltip(cur.examObj.grade,q.lessonId,q.chapterId);const isSwappedNew=window._aiLastSwappedQIdx===idx;const stList=Array.isArray(q.statements)&&q.statements.length>0?`<div class="ai-rev-q-tf">${q.statements.map((st,si)=>`<div style="margin-top:5px;"><b>${["a)","b)","c)","d)"][si]||(si+1+")")}</b> ${st.text||""}</div>`).join("")}</div>`:(q.type==='tf'?`<div style="font-size:0.84rem; color:#b45309; margin-top:6px;">⚠️ Câu Đúng/Sai chưa có đủ 4 mệnh đề a, b, c, d.</div>`:"");const keySummary=q.type==='tf'&&Array.isArray(q.statements)?q.statements.map((st,si)=>`${"abcd"[si]}: ${st.correct?"Đúng":"Sai"}`).join(" | "):(Array.isArray(q.options)&&q.options.length>0?`Đáp án: ${["A","B","C","D"][q.answer]||"A"}`:`Đáp số: ${q.answer??""}`);return`
+<div class="preview-q-item" style="margin-top:8px; padding:11px 13px; ${qErrs.length>0?'border:1.5px solid #f87171; background:#fff5f5;':''}"><div class="ai-rev-q-head"><div class="ai-rev-q-meta"><span style="font-size:0.86rem; font-weight:800; color:${qErrs.length>0?'#b91c1c':'#1e3a8a'}; white-space:nowrap;">${qErrs.length>0?'⚠️ ':''}Câu ${idx+1} [${(q.type||'mcq').toUpperCase()}${q.level?' – '+q.level:''}]</span>${isSwappedNew?'<span class="ai-new-pill">Mới</span>':''}
+${locLabel?`<span class="ai-loc-badge" title="${otapEscapeHtmlAttr(locFullTip)}">📂 ${otapEscapeHtmlAttr(locLabel)}</span>`:''}
+</div><div class="ai-q-btn-group"><button type="button" class="btn btn-outline btn-sm" onclick="openAiPreviewQuestionModal(${idx}, ${activeIdx})">👁️ Xem</button><button type="button" class="btn btn-outline btn-sm" onclick="openAiPreviewQuestionEditor(${idx}, ${activeIdx})">✏️ Sửa</button><button type="button" class="btn btn-outline btn-sm" id="btn-swap-ai-q-${idx}" onclick="replaceSingleAiQuestion(${idx}, ${activeIdx})">🔄 Đổi câu</button></div></div>${qErrs.length>0?`<div class="ai-rev-err-bar"><div style="flex:1 1 260px; min-width:0;">${qErrs.map(e=>`• ${otapEscapeHtmlAttr(e)}`).join("<br>")}</div><button type="button" class="btn btn-success btn-sm" style="padding:3px 9px; font-size:0.75rem; flex-shrink:0;" title="Bỏ qua cảnh báo này & dạy AI tự ghi nhớ quy tắc cho các lần sau" onclick="otapTeacherAcceptFlaggedQuestion('ai_gen', ${activeIdx}, ${idx})">✅ Chấp nhận</button></div>`:""}<div class="ai-rev-q-stem">${q.q||""}</div>
+${Array.isArray(q.options)&&q.options.length>0?`<div class="ai-rev-q-opts">${q.options.map((o,oi)=>`<div style="margin-top:4px;"><b>${["A","B","C","D"][oi]||oi}.</b> ${o}</div>`).join("")}</div>`:""}
 ${stList}
-<div class="ai-rev-key-box" style="margin-top:8px; padding:8px 10px; background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px; font-size:0.85rem;"><div style="font-weight:700; color:#059669;">✔ ${keySummary}</div>
-${q.solution?`<div style="margin-top:4px; color:#1e293b;"><b>Lời giải:</b> ${formatSolutionHtml(q.solution,q)}</div>`:""}
+<div class="ai-rev-key-box"><div class="ai-rev-ans-line">✔ ${keySummary}</div>
+${q.solution?`<div class="ai-rev-sol-body"><b>Lời giải:</b> ${formatSolutionHtml(q.solution,q)}</div>`:""}
 </div></div>
 `;}).join("")}
 </div>`;
   if(ta)ta.value=buildFullAiPromptFromMatrix(cur.examObj);
   if(typeof renderMath==="function")renderMath();
 }
-function otapResolveSlotTopicMeta(oldQ,examObj,qIndex){const grade=String((oldQ&&oldQ.grade)||(examObj&&examObj.grade)||"12");const expectedSlots=typeof otapBuildExpectedMatrixSlots==="function"?otapBuildExpectedMatrixSlots(examObj):[];const slotRule=(oldQ&&oldQ._slotContract)||expectedSlots[qIndex]||(examObj&&Array.isArray(examObj.matrix)&&examObj.matrix[qIndex])||null;const qType=String((slotRule&&slotRule.type)||(oldQ&&oldQ.type)||"mcq").toLowerCase();const level=String((slotRule&&slotRule.level!==undefined?slotRule.level:(oldQ&&oldQ.level))||(qType==="tf"?"":"NB")).toUpperCase();const chapterId=String((slotRule&&slotRule.chapterId)||(oldQ&&oldQ.chapterId)||(examObj&&examObj.chapterId)||"").toUpperCase();const lessonId=String((slotRule&&slotRule.lessonId)||(oldQ&&oldQ.lessonId)||"");let chapterTitle=chapterId;let lessonTitle=lessonId;try{const tree=(typeof CURRICULUM_TREE!=="undefined"&&CURRICULUM_TREE[grade])?CURRICULUM_TREE[grade]:null;const chapters=(tree&&Array.isArray(tree.chapters))?tree.chapters:[];for(const ch of chapters){if(ch.id===chapterId)chapterTitle=ch.title||ch.id;const foundLs=(ch.lessons||[]).find(ls=>ls.id===lessonId);if(foundLs){chapterId||(chapterTitle=ch.title||ch.id);if(!chapterTitle||chapterTitle===chapterId)chapterTitle=ch.title||ch.id;lessonTitle=foundLs.title||foundLs.id;break;}}}catch(_){}
-const subtopicTag=String((oldQ&&(oldQ.subtopic_tag||oldQ.topic))||"").trim();return{grade,qType,level,chapterId,chapterTitle,lessonId,lessonTitle,subtopicTag};}
-function otapValidateReplacedQuestionSlot(cand,slotMeta){const reasons=[];if(!cand||!String(cand.q||"").trim()){return{ok:false,reasons:["Thiếu nội dung câu hỏi."]};}
-const cType=String(cand.type||slotMeta.qType).toLowerCase();if(cType!==slotMeta.qType){reasons.push(`Sai dạng câu hỏi (cần ${slotMeta.qType}, nhận ${cType}).`);}
-if(slotMeta.qType==="mcq"&&(!Array.isArray(cand.options)||cand.options.length!==4)){reasons.push("Trắc nghiệm MCQ chưa đủ 4 phương án.");}
-if(slotMeta.qType==="tf"&&(!Array.isArray(cand.statements)||cand.statements.length!==4)){reasons.push("Câu Đúng/Sai chưa đủ 4 mệnh đề a, b, c, d.");}
-if(slotMeta.level){const gotLvl=String(cand.level||slotMeta.level).toUpperCase();if(gotLvl!==slotMeta.level){reasons.push(`Lệch mức độ nhận thức (cần ${slotMeta.level}, nhận ${gotLvl}).`);}}
-const fullText=`${cand.q||""} ${cand.solution||""}`;if(slotMeta.chapterId==="T12_C1"&&/Oxyz|tọa độ trong không gian|phương sai|độ lệch chuẩn|nguyên hàm|tích phân|xác suất có điều kiện|Bayes/i.test(fullText)){reasons.push("Lệch chủ đề sang chương khác ngoài Chương 1 Toán 12.");}
-if(slotMeta.chapterId==="T12_C2"&&/tiệm cận|nguyên hàm|tích phân|phương sai|độ lệch chuẩn|xác suất có điều kiện|Bayes/i.test(fullText)){reasons.push("Lệch chủ đề sang chương khác ngoài Chương 2 Oxyz.");}
-if(slotMeta.chapterId==="T12_C3"&&/Oxyz|tọa độ trong không gian|tiệm cận|nguyên hàm|tích phân|Bayes/i.test(fullText)){reasons.push("Lệch chủ đề sang chương khác ngoài Chương 3 Thống kê ghép nhóm.");}
-if(slotMeta.lessonId&&cand.lessonId&&String(cand.lessonId)!==slotMeta.lessonId){reasons.push(`Sai mã bài học (cần ${slotMeta.lessonId}, nhận ${cand.lessonId}).`);}
-return{ok:reasons.length===0,reasons};}
+function otapResolveSlotTopicMeta(oldQ,examObj,qIndex){
+  const grade=String((examObj&&examObj.grade)||(oldQ&&oldQ.grade)||"12");
+  const allowedChSet=typeof otapGetAllowedChaptersSet==="function"?otapGetAllowedChaptersSet(examObj):new Set();
+  const allowedChapterIds=[...allowedChSet];
+  const expectedSlots=typeof otapBuildExpectedMatrixSlots==="function"?otapBuildExpectedMatrixSlots(examObj):[];
+  const tree=(typeof CURRICULUM_TREE!=="undefined"&&CURRICULUM_TREE[grade])?CURRICULUM_TREE[grade]:null;
+  const chapters=(tree&&Array.isArray(tree.chapters))?tree.chapters:[];
+  const isChAllowed=(ch)=>Boolean(ch)&&(allowedChSet.size===0||allowedChSet.has(String(ch).toUpperCase()));
+  const oldType=String((oldQ&&oldQ.type)||"mcq").toLowerCase();
+  const oldLvl=String((oldQ&&oldQ.level)||"").toUpperCase();
+  const expSlotAtIdx=(expectedSlots[qIndex]&&isChAllowed(expectedSlots[qIndex].chapterId))?expectedSlots[qIndex]:null;
+  const oldContract=(oldQ&&oldQ._slotContract&&isChAllowed(oldQ._slotContract.chapterId))?oldQ._slotContract:null;
+  let slotRule=expSlotAtIdx||oldContract||expectedSlots.find(s=>s&&s.type===oldType&&(!oldLvl||s.level===oldLvl)&&isChAllowed(s.chapterId))||expectedSlots.find(s=>s&&s.type===oldType&&isChAllowed(s.chapterId))||expectedSlots.find(s=>s&&isChAllowed(s.chapterId))||null;
+  if(!slotRule&&examObj&&Array.isArray(examObj.matrix)&&examObj.matrix.length>0){
+    const mr=examObj.matrix.find(r=>r&&r.type===oldType&&isChAllowed(r.chapterId||(r.lessonId?String(r.lessonId).split("_").slice(0,2).join("_"):"")))||examObj.matrix[0];
+    if(mr)slotRule=mr;
+  }
+  const qType=String((slotRule&&slotRule.type)||oldType||"mcq").toLowerCase();
+  const level=String((slotRule&&slotRule.level!==undefined?slotRule.level:oldLvl)||(qType==="tf"?"":"NB")).toUpperCase();
+  let chapterId=String((slotRule&&slotRule.chapterId)||(slotRule&&slotRule.lessonId?String(slotRule.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase();
+  if(!isChAllowed(chapterId)){
+    if(oldQ&&isChAllowed(oldQ.chapterId))chapterId=String(oldQ.chapterId).toUpperCase();
+    else if(allowedChapterIds.length>0)chapterId=allowedChapterIds[qIndex%allowedChapterIds.length];
+    else chapterId=String((examObj&&examObj.chapterId)||(chapters[0]&&chapters[0].id)||`T${grade}_C1`).toUpperCase();
+  }
+  let lessonId=String((slotRule&&slotRule.lessonId)||"").trim();
+  const matchedCh=chapters.find(c=>String(c.id||"").toUpperCase()===chapterId)||null;
+  if(matchedCh&&Array.isArray(matchedCh.lessons)&&matchedCh.lessons.length>0){
+    const validLs=matchedCh.lessons.find(ls=>ls.id===lessonId);
+    if(!validLs){
+      const oldLsValid=oldQ&&matchedCh.lessons.find(ls=>ls.id===oldQ.lessonId);
+      lessonId=oldLsValid?oldLsValid.id:matchedCh.lessons[qIndex%matchedCh.lessons.length].id;
+    }
+  }else if(!lessonId&&oldQ&&oldQ.lessonId&&String(oldQ.lessonId).toUpperCase().startsWith(chapterId+"_")){
+    lessonId=String(oldQ.lessonId);
+  }
+  let chapterTitle=otapGetChapterTitle(chapterId,grade)||chapterId;
+  let lessonTitle=lessonId;
+  if(matchedCh){
+    if(matchedCh.title)chapterTitle=otapGetChapterTitle(matchedCh.id,grade)||matchedCh.title;
+    const foundLs=(matchedCh.lessons||[]).find(ls=>ls.id===lessonId);
+    if(foundLs&&foundLs.title)lessonTitle=foundLs.title;
+  }
+  const forbiddenChapters=chapters.filter(c=>c&&c.id&&allowedChSet.size>0&&!allowedChSet.has(String(c.id).toUpperCase())).map(c=>otapFormatChapterWithTitle(c.id,grade));
+  const subtopicTag=(oldQ&&isChAllowed(oldQ.chapterId))?String(oldQ.subtopic_tag||oldQ.topic||"").trim():"";
+  return{grade,qType,level,chapterId,chapterTitle,lessonId,lessonTitle,subtopicTag,allowedChapterIds,forbiddenChapters};
+}
+function otapValidateReplacedQuestionSlot(cand,slotMeta){
+  const reasons=[];
+  if(!cand||!String(cand.q||"").trim()){return{ok:false,reasons:["Thiếu nội dung câu hỏi."]};}
+  const cType=String(cand.type||slotMeta.qType).toLowerCase();
+  if(cType!==slotMeta.qType){reasons.push(`Sai dạng câu hỏi (cần ${slotMeta.qType}, nhận ${cType}).`);}
+  if(slotMeta.qType==="mcq"&&(!Array.isArray(cand.options)||cand.options.length!==4)){reasons.push("Trắc nghiệm MCQ chưa đủ 4 phương án.");}
+  if(slotMeta.qType==="tf"&&(!Array.isArray(cand.statements)||cand.statements.length!==4)){reasons.push("Câu Đúng/Sai chưa đủ 4 mệnh đề a, b, c, d.");}
+  if(slotMeta.level){const gotLvl=String(cand.level||slotMeta.level).toUpperCase();if(gotLvl!==slotMeta.level){reasons.push(`Lệch mức độ nhận thức (cần ${slotMeta.level}, nhận ${gotLvl}).`);}}
+  const allowedSet=new Set(slotMeta.allowedChapterIds&&slotMeta.allowedChapterIds.length>0?slotMeta.allowedChapterIds:(slotMeta.chapterId?[slotMeta.chapterId]:[]));
+  const candCh=String(cand.chapterId||"").toUpperCase();
+  if(allowedSet.size>0&&candCh&&!allowedSet.has(candCh)){
+    reasons.push(`Vượt phạm vi ma trận (${otapFormatChapterWithTitle(candCh,slotMeta.grade)} không nằm trong các chương đã chọn).`);
+  }
+  const oos=otapDetectOutOfScopeReason(cand,slotMeta.chapterId,allowedSet,slotMeta.grade);
+  if(oos)reasons.push(oos);
+  if(typeof inferLessonAndChapterFromContent==="function"){
+    const cLoc=inferLessonAndChapterFromContent({...cand,grade:slotMeta.grade},slotMeta.grade);
+    if(cLoc&&cLoc.confident&&cLoc.chapterId&&slotMeta.chapterId&&String(cLoc.chapterId).toUpperCase()!==String(slotMeta.chapterId).toUpperCase()){
+      reasons.push(`Nội dung câu mới bị lệch sang ${otapFormatChapterWithTitle(cLoc.chapterId,slotMeta.grade)} (bắt buộc đúng ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)}).`);
+    }
+    if(cLoc&&cLoc.confident&&slotMeta.lessonId==="T10_C1_B2"&&cLoc.lessonId==="T10_C1_B1"){
+      reasons.push("Nội dung câu mới thuộc Bài 1 (Mệnh đề), chưa đúng Bài 2 (Tập hợp và các phép toán trên tập hợp).");
+    }
+    if(cLoc&&cLoc.confident&&slotMeta.lessonId==="T10_C1_B1"&&cLoc.lessonId==="T10_C1_B2"){
+      reasons.push("Nội dung câu mới thuộc Bài 2 (Tập hợp), chưa đúng Bài 1 (Mệnh đề).");
+    }
+  }
+  if(slotMeta.lessonId&&cand.lessonId&&String(cand.lessonId)!==slotMeta.lessonId){reasons.push(`Sai mã bài học (cần ${slotMeta.lessonId}, nhận ${cand.lessonId}).`);}
+  return{ok:reasons.length===0,reasons};
+}
 function otapPromoteOptimalProposalAndStripMeta(qObj){if(!qObj||typeof qObj!=="object")return qObj;let qText=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");let solText=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");if(!solText)return qObj;const coordProp=solText.match(/(?:để\s*đáp\s*số\s*đẹp(?:\s*nguyên)?|chọn\s*số\s*liệu\s*đẹp|điều\s*chỉnh\s*đề\s*bài)[\s\S]{0,90}?([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?)\s*\)\s*(?:và|đến)\s*([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?)\s*\)/i);if(coordProp){const[,p1Name,p1Val,p2Name,p2Val]=coordProp;const coordRe=nm=>new RegExp(`\\b${nm}\\s*\\(\\s*-?\\d+(?:[.,]\\d+)?\\s*;\\s*-?\\d+(?:[.,]\\d+)?\\s*;\\s*-?\\d+(?:[.,]\\d+)?\\s*\\)`);qText=qText.replace(coordRe(p1Name),`${p1Name}(${p1Val})`).replace(coordRe(p2Name),`${p2Name}(${p2Val})`);const toVec=s=>s.split(";").map(v=>parseFloat(v.trim().replace(",",".")));const a=toVec(p1Val),b=toVec(p2Val);const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];const distSq=dx*dx+dy*dy+dz*dz;const dist=Math.sqrt(distSq);const tMatch=qText.match(/(\d+(?:[.,]\d+)?)\s*(giây|phút|giờ)/i);const tVal=tMatch?parseFloat(tMatch[1].replace(",",".")):0;const unitV=tMatch&&/giờ/i.test(tMatch[2])?"km/h":(tMatch&&/phút/i.test(tMatch[2])?"m/phút":"m/s");if(tVal>0&&Math.abs(dist-Math.round(dist))<1e-9){const dInt=Math.round(dist);const speed=dInt/tVal;const speedStr=Number.isInteger(speed)?String(speed):speed.toFixed(1).replace(".",",");qObj.answer=speedStr;solText=[`Vectơ dịch chuyển là $\\overrightarrow{${p1Name}${p2Name}} = (${dx}; ${dy}; ${dz})$.`,`Quãng đường bay được là $s = ${p1Name}${p2Name} = \\sqrt{${dx}^2 + ${dy}^2 + ${dz}^2} = \\sqrt{${distSq}} = ${dInt}\\text{ m}$.`,`Tốc độ chuyển động là $v = \\frac{s}{t} = \\frac{${dInt}}{${tVal}} = ${speedStr}\\text{ ${unitV}}$.`,`Vậy đáp số là $${speedStr}$.`].join("\n");}}
 const tankProp=solText.match(/giả\s*sử\s*chi\s*phí\s*đáy\s*và\s*các\s*mặt\s*bên\s*đều\s*là\s*(\d+(?:[.,]\d+)?)\s*nghìn\s*đồng/i);if(tankProp){const uniformCost=tankProp[1];qText=qText.replace(/(chi\s*phí\s*xây(?:\s*dựng)?\s*mặt\s*đáy\s*là\s*)\d+(?:[.,]\d+)?(\s*nghìn\s*đồng)/i,`$1${uniformCost}$2`);const vM=qText.match(/(\d+(?:[.,]\d+)?)\s*m(?:\^?3|³)/i);const vol=vM?parseFloat(vM[1].replace(",",".")):32;const edge=Math.cbrt(2*vol);if(Math.abs(edge-Math.round(edge))<1e-9){const xOpt=Math.round(edge);const fourV=4*vol;qObj.answer=String(xOpt);solText=[`Gọi cạnh đáy hình vuông là $x$ ($x > 0$, mét) và chiều cao bể là $h$ ($h > 0$, mét).`,`Từ thể tích bể $V = x^2 h = ${vol}$, suy ra $h = \\frac{${vol}}{x^2}$.`,`Diện tích mặt đáy là $S_{\\text{đáy}} = x^2$; diện tích bốn mặt bên là $S_{xq} = 4xh = \\frac{${fourV}}{x}$.`,`Tổng chi phí xây dựng là $C(x) = ${uniformCost}\\left(x^2 + \\frac{${fourV}}{x}\\right)$ (nghìn đồng).`,`Đạo hàm $C'(x) = ${uniformCost}\\left(2x - \\frac{${fourV}}{x^2}\\right) = 0 \\Leftrightarrow 2x^3 = ${fourV} \\Leftrightarrow x^3 = ${2*vol} \\Leftrightarrow x = ${xOpt}$.`,`Đạo hàm đổi dấu từ âm sang dương qua $x = ${xOpt}$ nên chi phí nhỏ nhất khi cạnh đáy bằng $${xOpt}\\text{ m}$.`].join("\n");}}
 const metaSentenceRe=/(?:^|\n|\.\s+)(?:Để\s*đáp\s*số\s*đẹp|Ta\s*kiểm\s*tra\s*lại\s*số\s*liệu|Điều\s*chỉnh\s*đề\s*bài|Chọn\s*lại\s*số\s*liệu|Phương\s*án\s*tối\s*ưu\s*đề\s*xuất|Với\s*giả\s*thuyết\s*bài\s*toán\s*[A-Z]\(|Ở\s*đề\s*bài\s*đã\s*cho)[^.\n]*\.?/gi;solText=solText.replace(metaSentenceRe,"\n").replace(/\n{2,}/g,"\n").trim();qObj.q=qText;qObj.solution=solText;if(qObj._rawSource){qObj._rawSource.q=qText;qObj._rawSource.solution=solText;qObj._rawSource.answer=qObj.answer;}
 qObj._mtNormalized=false;return qObj;}
-async function otapGenerateVerifiedReplacementQuestion(oldQ,examObj,qIndex,siblingQuestions,apiKey){const slotMeta=otapResolveSlotTopicMeta(oldQ,examObj,qIndex);const existingStems=(siblingQuestions||[]).map((item,i)=>i===qIndex?"":`- Câu ${i+1}: ${String(item?.q||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,110)}`).filter(Boolean).join("\n");const typeDesc=slotMeta.qType==="mcq"?'Trắc nghiệm 4 phương án ("type":"mcq", đủ 4 "options", "answer" là số 0..3)':(slotMeta.qType==="tf"?'Đúng / Sai 4 mệnh đề ("type":"tf", "level":"", đủ 4 "statements" gồm {"text":"...","correct":true/false}, đúng chuẩn a) NB, b) NB, c) TH, d) VD – tính toán nhiều bước cơ bản, không mô hình hóa; không 4Đ-0S hay 0Đ-4S)':(slotMeta.qType==="short"?'Trả lời ngắn ("type":"short", "answer" là 1 SỐ DUY NHẤT ≤ 4 ký tự, viết dấu phẩy như "18,2", KHÔNG dùng 18{,}2)':'Tự luận ("type":"essay", "answer" tóm tắt kết quả, "solution" trình bày đầy đủ từng bước rõ ràng)'));const cognitiveDesc=slotMeta.level==="NB"?"NB (Nhận biết: 0–1 bước, nhận diện trực tiếp định nghĩa/công thức/đồ thị, KHÔNG tham số hay mô hình hóa)":(slotMeta.level==="TH"?"TH (Thông hiểu: 2 bước áp dụng công thức/quy trình quen thuộc)":(slotMeta.level==="VD"?"VD (Vận dụng: mô hình hóa thực tiễn hoặc tổng hợp ≥ 2 đơn vị kiến thức đúng bài học này)":"Đúng/Sai 4 ý chuẩn a) NB, b) NB, c) TH, d) VD trong cùng bài học"));const baseSwapPrompt=`${AI_STRICT_PROMPT_RULES}
-=== NHIỆM VỤ: ĐỔI DUY NHẤT 1 CÂU HỎI TỐI ƯU THAY THẾ CHO CÂU ${qIndex+1} (KHÓA CỨNG MA TRẬN: ĐÚNG CHƯƠNG ${slotMeta.chapterTitle} [${slotMeta.chapterId}], ĐÚNG BÀI ${slotMeta.lessonTitle} [${slotMeta.lessonId}], ĐÚNG DẠNG ${slotMeta.qType.toUpperCase()}, ĐÚNG MỨC ĐỘ ${slotMeta.level||"ĐS"}) ===
+async function otapGenerateVerifiedReplacementQuestion(oldQ,examObj,qIndex,siblingQuestions,apiKey){
+  const slotMeta=otapResolveSlotTopicMeta(oldQ,examObj,qIndex);
+  const allowedSet=new Set(slotMeta.allowedChapterIds&&slotMeta.allowedChapterIds.length>0?slotMeta.allowedChapterIds:(slotMeta.chapterId?[slotMeta.chapterId]:[]));
+  const existingStems=(siblingQuestions||[]).map((item,i)=>i===qIndex?"":`- Câu ${i+1}: ${String(item?.q||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,110)}`).filter(Boolean).join("\n");
+  const typeDesc=slotMeta.qType==="mcq"?'Trắc nghiệm 4 phương án ("type":"mcq", đủ 4 "options", "answer" là số 0..3)':(slotMeta.qType==="tf"?'Đúng / Sai 4 mệnh đề ("type":"tf", "level":"", đủ 4 "statements" gồm {"text":"...","correct":true/false}, đúng chuẩn a) NB, b) NB, c) TH, d) VD – tính toán nhiều bước cơ bản, không mô hình hóa; không 4Đ-0S hay 0Đ-4S)':(slotMeta.qType==="short"?'Trả lời ngắn ("type":"short", "answer" là 1 SỐ DUY NHẤT ≤ 4 ký tự, viết dấu phẩy như "18,2", KHÔNG dùng 18{,}2)':'Tự luận ("type":"essay", "answer" tóm tắt kết quả, "solution" trình bày đầy đủ từng bước rõ ràng)'));
+  const cognitiveDesc=slotMeta.level==="NB"?"NB (Nhận biết: 0–1 bước, nhận diện trực tiếp định nghĩa/công thức/đồ thị, KHÔNG tham số hay mô hình hóa)":(slotMeta.level==="TH"?"TH (Thông hiểu: 2 bước áp dụng công thức/quy trình quen thuộc)":(slotMeta.level==="VD"?"VD (Vận dụng: mô hình hóa thực tiễn hoặc tổng hợp ≥ 2 đơn vị kiến thức đúng bài học này)":"Đúng/Sai 4 ý chuẩn a) NB, b) NB, c) TH, d) VD trong cùng bài học"));
+  const yccdHint=(typeof CURRICULUM_YCCD!=="undefined"&&CURRICULUM_YCCD[slotMeta.chapterId])?CURRICULUM_YCCD[slotMeta.chapterId]:"Bám sát SGK Toán GDPT 2018 – Kết nối tri thức.";
+  const forbiddenNote=slotMeta.forbiddenChapters&&slotMeta.forbiddenChapters.length>0?`\n- CẤM TUYỆT ĐỐI SINH CÂU THUỘC CÁC CHƯƠNG NGOÀI MA TRẬN NÀY: ${slotMeta.forbiddenChapters.join("; ")}.`:"";
+  const oldWasOutOfScope=oldQ&&oldQ.chapterId&&String(oldQ.chapterId).toUpperCase()!==slotMeta.chapterId;
+  const oldRefNote=oldWasOutOfScope?`- Câu cũ đang bị LỆCH CHƯƠNG (${otapFormatChapterWithTitle(oldQ.chapterId,slotMeta.grade)}): BỎ HOÀN TOÀN chủ đề câu cũ, biên soạn câu MỚI 100% thuộc đúng ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)} — ${slotMeta.lessonTitle}.`:`- Câu cũ cần thay thế (đổi sang bài toán/số liệu/hình vẽ khác nhưng CÙNG bài ${slotMeta.lessonTitle} và mức độ ${slotMeta.level||"ĐS"}):\n"${String(oldQ.q||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,220)}"`;
+  const baseSwapPrompt=`${AI_STRICT_PROMPT_RULES}${typeof otapBuildGradeFirewallDirective==="function"?otapBuildGradeFirewallDirective(slotMeta.grade):""}
+=== NHIỆM VỤ: ĐỔI DUY NHẤT 1 CÂU HỎI TỐI ƯU THAY THẾ CHO CÂU ${qIndex+1} (KHÓA CỨNG MA TRẬN 100%) ===
 - Khối: Toán ${slotMeta.grade} | Dạng bắt buộc: ${typeDesc} | Điểm: ${oldQ.points||(slotMeta.qType==="tf"||slotMeta.qType==="essay"?1.0:(slotMeta.qType==="short"?0.5:0.25))}
-- CHƯƠNG / BÀI HỌC BẮT BUỘC: ${slotMeta.chapterId||"Theo ma trận"} (${slotMeta.chapterTitle||""}) — ${slotMeta.lessonId||""} (${slotMeta.lessonTitle||""})${slotMeta.subtopicTag?` | Tiểu chủ đề: ${slotMeta.subtopicTag}`:""}
+- CHƯƠNG / BÀI HỌC BẮT BUỘC DUY NHẤT: ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)} — Bài: ${slotMeta.lessonId} (${slotMeta.lessonTitle})${slotMeta.subtopicTag?` | Tiểu chủ đề: ${slotMeta.subtopicTag}`:""}
+- YCCĐ CỦA CHƯƠNG BẮT BUỘC: ${yccdHint}${forbiddenNote}
 - MỨC ĐỘ BẮT BUỘC: ${cognitiveDesc}
-- GIỮ NGUYÊN JSON: "chapterId":"${slotMeta.chapterId}", "lessonId":"${slotMeta.lessonId}", "type":"${slotMeta.qType}", "level":"${slotMeta.level}".
-- CHỈ XUẤT CÂU HỎI TỐI ƯU CUỐI CÙNG: Tuyệt đối KHÔNG viết nội dung phản biện, nhận xét, nháp chọn số liệu hay giải thích quy trình vào "q" hoặc "solution". Hình vẽ ở "q" là BẢN THÔ đúng giả thuyết, không hiện ẩn phụ hay kết quả. Đáp án khớp 100% lời giải độc lập.
-- Câu cũ cần thay thế (đổi sang bài toán/số liệu/hình vẽ khác nhưng cùng bài và mức độ):
-"${String(oldQ.q||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,240)}"
+- GIỮ NGUYÊN CHÍNH XÁC TRONG JSON: "chapterId":"${slotMeta.chapterId}", "lessonId":"${slotMeta.lessonId}", "type":"${slotMeta.qType}", "level":"${slotMeta.level}".
+- CHỈ XUẤT CÂU HỎI TỐI ƯU CUỐI CÙNG: Tuyệt đối KHÔNG viết nội dung phản biện, nhận xét, nháp chọn số liệu hay giải thích quy trình vào "q" hoặc "solution". Đáp án khớp 100% lời giải độc lập.
+${oldRefNote}
 - Các câu khác trong đề (không trùng lặp):
 ${existingStems||"(Không có)"}
-- QUY TẮC HÌNH VẼ KHI THAY CÂU: Hình vẽ (nếu có) BẮT BUỘC khớp 100% giả thuyết câu mới sinh; tuyệt đối không chèn hình thực tế mẫu không khớp đối tượng/số liệu và không chèn hình thừa cho câu đại số đã cho công thức tường minh.${typeof otapBuildSelfLearnedPromptDirective==="function"?otapBuildSelfLearnedPromptDirective():""}
-- Trả về đúng mảng JSON gồm 1 phần tử [ { ... } ].`;let finalNewQ=null;let rejectFeedback="";for(let attempt=0;attempt<3;attempt++){const promptToSend=attempt===0?baseSwapPrompt:`${baseSwapPrompt}\n- SỬA DỨT ĐIỂM LỖI VÒNG PHẢN BIỆN TRƯỚC: ${rejectFeedback}`;const rawArr=await callGeminiToGenerateQuestions(promptToSend,apiKey);if(!Array.isArray(rawArr)||rawArr.length===0||!rawArr[0]?.q){rejectFeedback="AI chưa trả về mảng JSON 1 phần tử hợp lệ.";continue;}
-const rawSnap={...rawArr[0],type:slotMeta.qType,level:slotMeta.qType==="tf"?"":String(rawArr[0].level||slotMeta.level).toUpperCase(),points:oldQ.points||(slotMeta.qType==="tf"||slotMeta.qType==="essay"?1.0:(slotMeta.qType==="short"?0.5:0.25))
-};let cand={...rawSnap,id:`${examObj.id}_Q${qIndex+1}_SWAP_${Date.now().toString().slice(-4)}`,grade:slotMeta.grade,chapterId:slotMeta.chapterId,lessonId:slotMeta.lessonId,subtopic_tag:rawArr[0].subtopic_tag||slotMeta.subtopicTag||"",_rawSource:rawSnap,_mtNormalized:false
-};otapPromoteOptimalProposalAndStripMeta(cand);otapStripMetaDebateFromQuestion(cand);const slotCheck=otapValidateReplacedQuestionSlot(cand,slotMeta);if(!slotCheck.ok){rejectFeedback=slotCheck.reasons.join(" ");continue;}
-cand.level=slotMeta.level;cand=otapStripMismatchedRealworldVisual(applyMathTypeConversionToQuestion(cand,true));cand.q=cleanRedundantTextAroundDiagrams(cand.q);otapEnsureDualModeSolutionVisual(cand);const mtFixed=await otapAuditAndFixMathTypeLoop([cand],apiKey,2);cand=otapStripMismatchedRealworldVisual(otapStripMetaDebateFromQuestion(mtFixed.questions[0]));const ansErrs=otapVerifyQuestionAnswerAlignment(cand);const mtErrs=otapFindMathTypeDefectsInQuestion(cand);const visErrs=typeof otapCheckVisualContextMismatch==="function"?otapCheckVisualContextMismatch(cand):[];const scopeErr=otapDetectOutOfScopeReason(cand,slotMeta.chapterId,new Set(slotMeta.chapterId?[slotMeta.chapterId]:[]),slotMeta.grade);let dupErr="";const candSig=otapExtractQuestionSignature(cand);for(let si=0;si<(siblingQuestions||[]).length;si++){if(si===qIndex||!siblingQuestions[si])continue;const sibSig=otapExtractQuestionSignature(siblingQuestions[si]);if(candSig.stemShingles.size>=6&&sibSig.stemShingles.size>=6&&otapJaccardSim(candSig.stemShingles,sibSig.stemShingles)>=0.58){dupErr=`Trùng câu chữ với Câu ${si+1} trong đề — phải đổi hẳn dạng bài mới!`;break;}}if(ansErrs.length>0||mtErrs.length>0||visErrs.length>0||scopeErr||dupErr){rejectFeedback=[...ansErrs,...mtErrs,...visErrs,scopeErr,dupErr].filter(Boolean).join("; ");continue;}
-finalNewQ=cand;break;}
-if(!finalNewQ){throw new Error(rejectFeedback||"Câu thay thế chưa đạt đủ tiêu chuẩn Ma trận / Đáp án / MathType sau 3 vòng phản biện.");}
-return finalNewQ;}
+- QUY TẮC HÌNH VẼ KHI THAY CÂU: Hình vẽ (nếu có) BẮT BUỘC khớp 100% giả thuyết câu mới sinh; tuyệt đối không chèn hình thực tế mẫu không khớp đối tượng/số liệu, không chèn hình vẽ lời giải không liên quan đến phép tính lời giải và không chèn hình thừa cho câu đại số đã cho công thức tường minh.${typeof otapBuildSelfLearnedPromptDirective==="function"?otapBuildSelfLearnedPromptDirective():""}
+- Trả về đúng mảng JSON gồm 1 phần tử [ { ... } ].`;
+  let finalNewQ=null;let rejectFeedback="";
+  for(let attempt=0;attempt<3;attempt++){
+    const promptToSend=attempt===0?baseSwapPrompt:`${baseSwapPrompt}\n- SỬA DỨT ĐIỂM LỖI VÒNG PHẢN BIỆN TRƯỚC (BẮT BUỘC ĐÚNG ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)} – ${slotMeta.lessonTitle}): ${rejectFeedback}`;
+    const rawArr=await callGeminiToGenerateQuestions(promptToSend,apiKey);
+    if(!Array.isArray(rawArr)||rawArr.length===0||!rawArr[0]?.q){rejectFeedback="AI chưa trả về mảng JSON 1 phần tử hợp lệ.";continue;}
+    const rawSnap={...rawArr[0],chapterId:slotMeta.chapterId,lessonId:slotMeta.lessonId,type:slotMeta.qType,level:slotMeta.qType==="tf"?"":String(slotMeta.level||rawArr[0].level||"NB").toUpperCase(),points:oldQ.points||(slotMeta.qType==="tf"||slotMeta.qType==="essay"?1.0:(slotMeta.qType==="short"?0.5:0.25))};
+    let cand={...rawSnap,id:`${examObj.id}_Q${qIndex+1}_SWAP_${Date.now().toString().slice(-4)}`,grade:slotMeta.grade,chapterId:slotMeta.chapterId,lessonId:slotMeta.lessonId,subtopic_tag:rawArr[0].subtopic_tag||slotMeta.subtopicTag||"",_slotContract:{slotIndex:qIndex,type:slotMeta.qType,level:slotMeta.level,chapterId:slotMeta.chapterId,lessonId:slotMeta.lessonId,lessonTitle:slotMeta.lessonTitle},_rawSource:rawSnap,_mtNormalized:false};
+    otapPromoteOptimalProposalAndStripMeta(cand);otapStripMetaDebateFromQuestion(cand);
+    const slotCheck=otapValidateReplacedQuestionSlot(cand,slotMeta);
+    if(!slotCheck.ok){rejectFeedback=slotCheck.reasons.join(" ");continue;}
+    cand.level=slotMeta.level;cand=otapStripMismatchedRealworldVisual(applyMathTypeConversionToQuestion(cand,true));cand.q=cleanRedundantTextAroundDiagrams(cand.q);otapEnsureDualModeSolutionVisual(cand);
+    const mtFixed=await otapAuditAndFixMathTypeLoop([cand],apiKey,2);
+    cand=otapStripMismatchedRealworldVisual(otapStripMetaDebateFromQuestion(mtFixed.questions[0]));
+    cand.chapterId=slotMeta.chapterId;cand.lessonId=slotMeta.lessonId;
+    cand._slotContract={slotIndex:qIndex,type:slotMeta.qType,level:slotMeta.level,chapterId:slotMeta.chapterId,lessonId:slotMeta.lessonId,lessonTitle:slotMeta.lessonTitle};
+    const ansErrs=otapVerifyQuestionAnswerAlignment(cand);
+    const mtErrs=otapFindMathTypeDefectsInQuestion(cand);
+    const visErrs=typeof otapCheckVisualContextMismatch==="function"?otapCheckVisualContextMismatch(cand):[];
+    const scopeErr=otapDetectOutOfScopeReason(cand,slotMeta.chapterId,allowedSet,slotMeta.grade);
+    let dupErr="";const candSig=otapExtractQuestionSignature(cand);
+    for(let si=0;si<(siblingQuestions||[]).length;si++){if(si===qIndex||!siblingQuestions[si])continue;const sibSig=otapExtractQuestionSignature(siblingQuestions[si]);if(candSig.stemShingles.size>=6&&sibSig.stemShingles.size>=6&&otapJaccardSim(candSig.stemShingles,sibSig.stemShingles)>=0.58){dupErr=`Trùng câu chữ với Câu ${si+1} trong đề — phải đổi hẳn dạng bài mới!`;break;}}
+    if(ansErrs.length>0||mtErrs.length>0||visErrs.length>0||scopeErr||dupErr){rejectFeedback=[...ansErrs,...mtErrs,...visErrs,scopeErr,dupErr].filter(Boolean).join("; ");continue;}
+    finalNewQ=cand;break;
+  }
+  if(!finalNewQ){throw new Error(rejectFeedback||"Câu thay thế chưa đạt đủ tiêu chuẩn Ma trận / Đáp án / MathType sau 3 vòng phản biện.");}
+  return finalNewQ;
+}
 async function replaceSingleAiQuestion(qIndex,examIdx){
   const batch=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0?window._lastAiGeneratedBatch:(window._lastAiGeneratedExam&&Array.isArray(window._lastAiGeneratedExam.questions)?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]:null);
   const eIdx=Math.max(0,Math.min((batch?batch.length:1)-1,typeof examIdx==="number"?examIdx:(window._aiPreviewActiveIdx||0)));
@@ -2805,12 +3260,10 @@ async function replaceSingleAiQuestion(qIndex,examIdx){
   if(!apiKey){alert("Thầy vui lòng nhập Gemini API Key trước khi dùng nút Đổi câu khác.");return;}
   const btn=document.getElementById('btn-swap-ai-q-'+qIndex);
   const origBtnText=btn?btn.innerText:"";
-  if(btn){btn.disabled=true;btn.innerText="⏳ Đang đổi & kiểm định...";}
+  if(btn){btn.disabled=true;btn.innerText="⏳ Đang đổi...";}
   try{
     const first=batch[eIdx];
-    const oldSlot=first.questions[qIndex]._slotContract||null;
     const finalNewQ=await otapGenerateVerifiedReplacementQuestion(first.questions[qIndex],first.examObj,qIndex,first.questions,apiKey);
-    if(oldSlot)finalNewQ._slotContract=oldSlot;
     first.questions[qIndex]=finalNewQ;
     first.aiAuditRemainingErrors=0;
     const reChk=otapIsBatchItemZeroError(first);
@@ -2825,7 +3278,7 @@ async function replaceSingleAiQuestion(qIndex,examIdx){
     renderAiGeneratedReviewBox(batch,eIdx);
   }catch(err){
     alert("❌ Không thể đổi câu hỏi: "+err.message);
-    if(btn){btn.disabled=false;btn.innerText=origBtnText||"🔄 Đổi câu khác";}
+    if(btn){btn.disabled=false;btn.innerText=origBtnText||"🔄 Đổi câu";}
   }
 }
 async function replaceExamEditorQuestionWithAi(examId,qIndex){const ex=getAllExamsList(true).find(item=>item.id===examId);if(!ex){alert("Không tìm thấy đề cần đổi câu.");return;}
@@ -3383,9 +3836,9 @@ ${ch.lessons.map(ls=>{const lsQs=gradeQs.filter(q=>q.lessonId===ls.id);const nbC
                                             ${lsQs.length===0?`<div style="color:var(--muted); font-size:0.88rem;">Chưa có câu hỏi nào trong bài này.</div>`:dSlice.map((qItem,idx)=>`
 <div class="q-item-row"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><div>${qItem.type==='tf'?'<span class="badge" style="background:#dcfce7; color:#166534;">ĐÚNG / SAI</span>':`<span class="badge">${qItem.type.toUpperCase()}</span>`} <b>Câu ${dStart+idx+1}:</b> ${qItem.level?`<b>[${qItem.level}]</b>`:''}</div>
 ${(currentUser.role==="admin"||currentUser.role==="teacher")?`<div style="display:flex; gap:6px;"><button type="button" class="btn btn-outline btn-sm" onclick="openEditQuestionModal('${qItem.id}')">✏️ Chỉnh sửa</button><button type="button" class="btn btn-outline btn-sm" onclick="openPreviewQuestionModal('${qItem.id}')">👁️ Xem thử</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteSingleBankQuestion('${qItem.id}', '${drawerKey}')">🗑️ Xóa câu</button></div>`:""}
-</div><div style="margin-top:4px;">${qItem.q}</div>
-${qItem.type==='tf'&&Array.isArray(qItem.statements)&&qItem.statements.length>0?`<ul style="margin:6px 0; padding-left:18px; font-size:0.88rem;">${qItem.statements.map((st,sIdx)=>`<li><b>${"abcd"[sIdx]})</b> ${st.text} — <b style="color:${st.correct?'var(--success)':'var(--danger)'};">${st.correct?"Đúng":"Sai"}</b></li>`).join("")}</ul>`:(Array.isArray(qItem.options)&&qItem.options.length>0?`<div style="font-size:0.85rem; color:var(--muted); margin-top:4px;">Đáp án: <b>${"ABCD"[qItem.answer]||"A"}</b> — ${qItem.options.join(" | ")}</div>`:(qItem.answer?`<div style="font-size:0.85rem; color:var(--success); margin-top:4px;">Đáp án: <b>${qItem.answer}</b></div>`:""))}
-${qItem.solution?`<div style="font-size:0.85rem; color:#1e3a8a; margin-top:4px;"><b>Lời giải:</b> ${formatSolutionHtml(qItem.solution,qItem)}</div>`:""}
+</div><div class="ai-rev-q-stem" style="margin-top:6px;">${qItem.q}</div>
+${qItem.type==='tf'&&Array.isArray(qItem.statements)&&qItem.statements.length>0?`<ul class="ai-rev-q-tf" style="margin:6px 0; padding-left:20px;">${qItem.statements.map((st,sIdx)=>`<li><b>${"abcd"[sIdx]})</b> ${st.text} — <b style="color:${st.correct?'var(--success)':'var(--danger)'};">${st.correct?"Đúng":"Sai"}</b></li>`).join("")}</ul>`:(Array.isArray(qItem.options)&&qItem.options.length>0?`<div class="ai-rev-q-opts" style="color:#334155;">Đáp án: <b>${"ABCD"[qItem.answer]||"A"}</b> — ${qItem.options.join(" | ")}</div>`:(qItem.answer?`<div class="ai-rev-q-opts" style="color:var(--success);">Đáp án: <b>${qItem.answer}</b></div>`:""))}
+${qItem.solution?`<div class="ai-rev-key-box"><div class="ai-rev-sol-body"><b>Lời giải:</b> ${formatSolutionHtml(qItem.solution,qItem)}</div></div>`:""}
 </div>
 `).join("")}
                                         </div>
@@ -3400,13 +3853,97 @@ return`
 `;});html+=`</div>`;}
 panel.innerHTML=html;renderMath();}
 function toggleEditQuestionFieldsByType(){const t=document.getElementById('eq-type').value;document.getElementById('eq-options-group').classList.toggle('hidden',t!=='mcq');document.getElementById('eq-tf-group').classList.toggle('hidden',t!=='tf');}
-window._editingQuestionContext=null;function resolveQuestionObjectForEdit(qIdOrSpec){if(qIdOrSpec&&typeof qIdOrSpec==="object"){return qIdOrSpec;}
-const foundMain=(window.ALL_QUESTIONS||[]).find(item=>item.id===qIdOrSpec);if(foundMain)return foundMain;try{const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});for(const exId of Object.keys(pools||{})){const arr=pools[exId];if(Array.isArray(arr)){const hit=arr.find(q=>q&&q.id===qIdOrSpec);if(hit)return hit;}}}catch(e){}
-return null;}
+window._editingQuestionContext=null;function resolveQuestionObjectForEdit(qIdOrSpec){
+  if(qIdOrSpec&&typeof qIdOrSpec==="object"){return qIdOrSpec;}
+  const idStr=String(qIdOrSpec||"").trim();
+  if(window._editingQuestionBaseObj&&(!idStr||String(window._editingQuestionBaseObj.id||"")===idStr)){
+    return window._editingQuestionBaseObj;
+  }
+  const ctx=window._editingQuestionContext;
+  if(ctx&&ctx.source==="ai_preview"&&typeof ctx.qIndex==="number"){
+    const batch=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0
+      ?window._lastAiGeneratedBatch
+      :(window._lastAiGeneratedExam?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]:null);
+    const eIdx=Math.max(0,Math.min((batch?batch.length:1)-1,typeof ctx.examIdx==="number"?ctx.examIdx:(window._aiPreviewActiveIdx||0)));
+    if(batch&&batch[eIdx]&&Array.isArray(batch[eIdx].questions)&&batch[eIdx].questions[ctx.qIndex]){
+      return batch[eIdx].questions[ctx.qIndex];
+    }
+  }
+  if(Array.isArray(window._lastAiGeneratedBatch)){
+    for(let bi=0;bi<window._lastAiGeneratedBatch.length;bi++){
+      const qs=window._lastAiGeneratedBatch[bi]&&window._lastAiGeneratedBatch[bi].questions;
+      if(Array.isArray(qs)){const hit=qs.find(q=>q&&String(q.id||"")===idStr);if(hit)return hit;}
+    }
+  }
+  if(window._lastAiGeneratedExam&&Array.isArray(window._lastAiGeneratedExam.questions)){
+    const hit=window._lastAiGeneratedExam.questions.find(q=>q&&String(q.id||"")===idStr);
+    if(hit)return hit;
+  }
+  const foundMain=(window.ALL_QUESTIONS||[]).find(item=>item&&String(item.id||"")===idStr);
+  if(foundMain)return foundMain;
+  try{
+    const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});
+    for(const exId of Object.keys(pools||{})){
+      const arr=pools[exId];
+      if(Array.isArray(arr)){const hit=arr.find(q=>q&&String(q.id||"")===idStr);if(hit)return hit;}
+    }
+  }catch(e){}
+  if(window.PUBLISHED_EXAM_POOLS){
+    for(const exId of Object.keys(window.PUBLISHED_EXAM_POOLS)){
+      const arr=window.PUBLISHED_EXAM_POOLS[exId];
+      if(Array.isArray(arr)){const hit=arr.find(q=>q&&String(q.id||"")===idStr);if(hit)return hit;}
+    }
+  }
+  return null;
+}
 function htmlMathTypeToEditableText(rawHtml){if(!rawHtml||typeof rawHtml!=="string")return"";let t=String(rawHtml);const diags=[];t=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(t,(fullTag)=>{diags.push(fullTag);return" ";}),(fullTag)=>{diags.push(fullTag);return" ";});if(/<[a-z][\s\S]*>/i.test(t)&&typeof htmlMathTypeToLatexForWord==="function"){t=htmlMathTypeToLatexForWord(t,null,false,null).replace(/\[Hình minh họa\]/g,"").trim();}else{t=t.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/&nbsp;/g," ").trim();}
 if(diags.length>0)t=(t+" "+diags.join(" ")).trim();return t;}
-function openEditQuestionModal(qId,editCtx){window._editingQuestionContext=editCtx||null;const qObj=resolveQuestionObjectForEdit(qId);if(!qObj)return;document.getElementById('eq-id').value=qObj.id;document.getElementById('eq-type').value=qObj.type||'mcq';document.getElementById('eq-level').value=qObj.level||'NB';const eqLsSel=document.getElementById('eq-lesson');if(eqLsSel){const qGrade=String(qObj.grade||selectedFolderGrade||document.getElementById('ai-grade')?.value||'12');const chs=(CURRICULUM_TREE[qGrade]&&CURRICULUM_TREE[qGrade].chapters)||[];let optsHtml='';chs.forEach(c=>{(c.lessons||[]).forEach(l=>{optsHtml+=`<option value="${l.id}" data-ch="${c.id}">${c.title} – ${l.title}</option>`;});});eqLsSel.innerHTML=optsHtml;if(qObj.lessonId&&eqLsSel.querySelector(`option[value="${qObj.lessonId}"]`)){eqLsSel.value=qObj.lessonId;}}
-const rawSrc=(qObj._rawSource&&typeof qObj._rawSource==="object")?qObj._rawSource:null;const pickEditable=(rawVal,htmlVal)=>(rawVal&&typeof rawVal==="string"&&rawVal.trim())?rawVal.trim():htmlMathTypeToEditableText(htmlVal||'');document.getElementById('eq-q').value=pickEditable(rawSrc?.q,qObj.q);const optSrc=(rawSrc&&Array.isArray(rawSrc.options))?rawSrc.options:qObj.options;document.getElementById('eq-options').value=Array.isArray(optSrc)?optSrc.map((o,i)=>pickEditable(rawSrc?.options?.[i],o)).join('\n'):'';document.getElementById('eq-answer').value=qObj.answer!==undefined?String(qObj.answer):'0';document.getElementById('eq-solution').value=pickEditable(rawSrc?.solution,qObj.solution);const stList=Array.isArray(qObj.statements)?qObj.statements:[];['a','b','c','d'].forEach((ltr,iSt)=>{const st=stList[iSt]||{text:"",correct:true};document.getElementById('eq-tf-'+ltr).value=pickEditable(rawSrc?.statements?.[iSt]?.text,st.text);document.getElementById('eq-tf-'+ltr+'-ans').value=st.correct?"true":"false";});const aiNoteEl=document.getElementById('eq-ai-note');const aiStEl=document.getElementById('eq-ai-status');if(aiNoteEl)aiNoteEl.value=(editCtx&&editCtx.auditHint)?String(editCtx.auditHint):"";if(aiStEl)aiStEl.innerText="";toggleEditQuestionFieldsByType();const _eqm=document.getElementById('edit-question-modal');if(_eqm){_eqm.classList.remove('hidden');otapBringModalToFront(_eqm,1200);}}
+function openEditQuestionModal(qId,editCtx){
+  window._editingQuestionContext=editCtx||null;
+  const qObj=resolveQuestionObjectForEdit(qId);
+  if(!qObj){alert("Không tìm thấy dữ liệu câu hỏi cần chỉnh sửa.");return;}
+  if(!qObj.id)qObj.id="Q_EDIT_"+Date.now();
+  let inferredGrade=String(qObj.grade||"");
+  if(!inferredGrade&&editCtx&&editCtx.source==="ai_preview"){
+    const batch=Array.isArray(window._lastAiGeneratedBatch)?window._lastAiGeneratedBatch:[];
+    const eIdx=typeof editCtx.examIdx==="number"?editCtx.examIdx:(window._aiPreviewActiveIdx||0);
+    inferredGrade=String(batch[eIdx]?.examObj?.grade||document.getElementById('ai-grade')?.value||"");
+  }
+  if(!inferredGrade)inferredGrade=String(selectedFolderGrade||document.getElementById('ai-grade')?.value||"12");
+  qObj.grade=inferredGrade;
+  window._editingQuestionBaseObj=qObj;
+  document.getElementById('eq-id').value=qObj.id;
+  document.getElementById('eq-type').value=qObj.type||'mcq';
+  document.getElementById('eq-level').value=qObj.level||'NB';
+  const eqLsSel=document.getElementById('eq-lesson');
+  if(eqLsSel){
+    const chs=(CURRICULUM_TREE[inferredGrade]&&CURRICULUM_TREE[inferredGrade].chapters)||[];
+    let optsHtml='';
+    chs.forEach(c=>{(c.lessons||[]).forEach(l=>{optsHtml+=`<option value="${l.id}" data-ch="${c.id}">${c.title} – ${l.title}</option>`;});});
+    eqLsSel.innerHTML=optsHtml;
+    if(qObj.lessonId&&eqLsSel.querySelector(`option[value="${qObj.lessonId}"]`)){eqLsSel.value=qObj.lessonId;}
+  }
+  const rawSrc=(qObj._rawSource&&typeof qObj._rawSource==="object")?qObj._rawSource:null;
+  const pickEditable=(rawVal,htmlVal)=>(rawVal&&typeof rawVal==="string"&&rawVal.trim())?rawVal.trim():htmlMathTypeToEditableText(htmlVal||'');
+  document.getElementById('eq-q').value=pickEditable(rawSrc?.q,qObj.q);
+  const optSrc=(rawSrc&&Array.isArray(rawSrc.options))?rawSrc.options:qObj.options;
+  document.getElementById('eq-options').value=Array.isArray(optSrc)?optSrc.map((o,i)=>pickEditable(rawSrc?.options?.[i],o)).join('\n'):'';
+  document.getElementById('eq-answer').value=qObj.answer!==undefined?String(qObj.answer):'0';
+  document.getElementById('eq-solution').value=pickEditable(rawSrc?.solution,qObj.solution);
+  const stList=Array.isArray(qObj.statements)?qObj.statements:[];
+  ['a','b','c','d'].forEach((ltr,iSt)=>{
+    const st=stList[iSt]||{text:"",correct:true};
+    document.getElementById('eq-tf-'+ltr).value=pickEditable(rawSrc?.statements?.[iSt]?.text,st.text);
+    document.getElementById('eq-tf-'+ltr+'-ans').value=st.correct?"true":"false";
+  });
+  const aiNoteEl=document.getElementById('eq-ai-note');
+  const aiStEl=document.getElementById('eq-ai-status');
+  if(aiNoteEl)aiNoteEl.value=(editCtx&&editCtx.auditHint)?String(editCtx.auditHint):"";
+  if(aiStEl)aiStEl.innerText="";
+  toggleEditQuestionFieldsByType();
+  const _eqm=document.getElementById('edit-question-modal');
+  if(_eqm){_eqm.classList.remove('hidden');otapBringModalToFront(_eqm,1200);}
+}
 function openAiPreviewQuestionEditor(qIndex,examIdx){const batch=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0?window._lastAiGeneratedBatch:(window._lastAiGeneratedExam?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]:null);const eIdx=Math.max(0,Math.min((batch?batch.length:1)-1,typeof examIdx==="number"?examIdx:(window._aiPreviewActiveIdx||0)));const qObj=batch&&batch[eIdx]&&Array.isArray(batch[eIdx].questions)?batch[eIdx].questions[qIndex]:null;if(!qObj)return;openEditQuestionModal(qObj,{source:"ai_preview",examIdx:eIdx,qIndex});}
 function getQuestionsForExamEditor(exObj){if(!exObj)return[];try{const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});if(Array.isArray(pools[exObj.id])&&pools[exObj.id].length>0)return pools[exObj.id];}catch(e){}
 if(window.PUBLISHED_EXAM_POOLS&&Array.isArray(window.PUBLISHED_EXAM_POOLS[exObj.id])&&window.PUBLISHED_EXAM_POOLS[exObj.id].length>0){return window.PUBLISHED_EXAM_POOLS[exObj.id];}
@@ -3518,37 +4055,211 @@ function buildDraftQuestionFromEditModal(){const qId=document.getElementById('eq
 draft._rawSource={q:rawQ,options:Array.isArray(draft.options)?[...draft.options]:undefined,statements:Array.isArray(draft.statements)?draft.statements.map(s=>({...s})):undefined,answer:draft.answer,solution:rawSol
 };return draft;}
 function previewDraftQuestionFromEditModal(){const draft=buildDraftQuestionFromEditModal();openPreviewQuestionModal(draft,"👁️ XEM THỬ CÂU HỎI ĐANG CHỈNH SỬA");}
-async function aiAutoFixQuestionInEditModal(){const apiKey=(document.getElementById('ai-gemini-key')?.value||localStorage.getItem('GEMINI_API_KEY_CFG')||"").trim();if(!apiKey){alert("Thầy vui lòng nhập & lưu Gemini API Key trong mục 🤖 Tạo đề AI trước khi dùng AI tự sửa câu hỏi.");return;}
-const draft=buildDraftQuestionFromEditModal();const note=(document.getElementById('eq-ai-note')?.value||"").trim();const btn=document.getElementById('btn-eq-ai-fix');const stEl=document.getElementById('eq-ai-status');if(btn){btn.disabled=true;btn.innerText="⏳ AI đang sửa & bổ sung...";}
-if(stEl)stEl.innerText="⏳ Hội đồng AI đang kiểm chứng toán học, bổ sung hình vẽ bản thô [DIAGRAM] và chuẩn hóa lời giải...";try{const grade=String(draft.grade||selectedFolderGrade||"12");const eqLsEl=document.getElementById('eq-lesson');const lessonCatalog=eqLsEl?Array.from(eqLsEl.options).map(o=>`${o.value} (${o.dataset.ch||""}): ${o.text}`).join("\n"):"";const fixPrompt=`${AI_STRICT_PROMPT_RULES}
+async function aiAutoFixQuestionInEditModal(){
+  const apiKey=(document.getElementById('ai-gemini-key')?.value||localStorage.getItem('GEMINI_API_KEY_CFG')||"").trim();
+  if(!apiKey){alert("Thầy vui lòng nhập & lưu Gemini API Key trong mục 🤖 Tạo đề AI trước khi dùng AI tự sửa câu hỏi.");return;}
+  const draft=buildDraftQuestionFromEditModal();
+  const note=(document.getElementById('eq-ai-note')?.value||"").trim();
+  const btn=document.getElementById('btn-eq-ai-fix');
+  const stEl=document.getElementById('eq-ai-status');
+  if(btn){btn.disabled=true;btn.innerText="⏳ AI đang sửa & bổ sung...";}
+  if(stEl)stEl.innerText="⏳ Hội đồng AI đang kiểm chứng đúng khối/chương/bài, bổ sung hình vẽ bản thô [DIAGRAM] và chuẩn hóa lời giải...";
+  try{
+    const ctx=window._editingQuestionContext;
+    const baseRef=window._editingQuestionBaseObj||draft;
+    const grade=String(baseRef.grade||draft.grade||selectedFolderGrade||document.getElementById('ai-grade')?.value||"12");
+    const eqLsEl=document.getElementById('eq-lesson');
+    let allowedChIds=new Set();
+    let lockedSlotCh="";
+    let lockedSlotLs="";
+    if(ctx&&ctx.source==="ai_preview"){
+      const batch=Array.isArray(window._lastAiGeneratedBatch)?window._lastAiGeneratedBatch:[];
+      const eIdx=typeof ctx.examIdx==="number"?ctx.examIdx:(window._aiPreviewActiveIdx||0);
+      const exObj=batch[eIdx]&&batch[eIdx].examObj;
+      if(exObj&&Array.isArray(exObj.matrix)){
+        exObj.matrix.forEach(m=>{if(m&&m.chapterId)allowedChIds.add(String(m.chapterId).toUpperCase());});
+      }
+      const sl=baseRef&&baseRef._slotContract;
+      if(sl){lockedSlotCh=String(sl.chapterId||"");lockedSlotLs=String(sl.lessonId||"");}
+    }
+    const allOpts=eqLsEl?Array.from(eqLsEl.options):[];
+    const filteredOpts=allowedChIds.size>0?allOpts.filter(o=>allowedChIds.has(String(o.dataset.ch||"").toUpperCase())):allOpts;
+    const lessonCatalog=(filteredOpts.length>0?filteredOpts:allOpts).map(o=>`${o.value} (${o.dataset.ch||""}): ${o.text}`).join("\n");
+    const gradeWall=typeof otapBuildGradeFirewallDirective==="function"?otapBuildGradeFirewallDirective(grade):"";
+    const vdRule=((draft.type==="short"||draft.type==="essay")&&String(draft.level||"").toUpperCase()==="VD")
+      ?"\n- BẮT BUỘC VỚI CÂU [VD] TLN/TỰ LUẬN: Phải là bài toán THỰC TẾ đúng chương/bài học, có thẻ hình thô [DIAGRAM:{...}] cuối đề (không lộ đáp án) và lời giải chi tiết có hình vẽ minh họa tô màu/BBT."
+      :"";
+    const lockLine=(lockedSlotCh||lockedSlotLs)?`\n- KHÓA CỨNG Ô MA TRẬN: Bắt buộc giữ đúng chapterId="${lockedSlotCh}", lessonId="${lockedSlotLs}" (hoặc nằm trong danh sách bài học hợp lệ của ma trận bên dưới).`:"";
+    const fixPrompt=`${AI_STRICT_PROMPT_RULES}${gradeWall}
 === NHIỆM VỤ: AI TỰ SỬA & BỔ SUNG TOÀN DIỆN 1 CÂU HỎI TOÁN ${grade} ===
-Yêu cầu cần khắc phục từ giáo viên / bộ rà soát: ${note||"Chuẩn hóa toàn câu hỏi, tự giải kiểm tra lại đáp án 100%, bổ sung thẻ hình bản thô [DIAGRAM:{...}] cuối đề bài nếu có yếu tố hình học/đồ thị/bảng/thực tế, và chuẩn hóa lời giải chi tiết kèm [DIAGRAM:...] (bảng biến thiên / hình phụ) khi cần."}
+Yêu cầu cần khắc phục từ giáo viên / bộ rà soát: ${note||"Viết lại/chuẩn hóa câu hỏi khớp 100% chương trình Toán "+grade+", đúng chương/bài và mức độ, tự giải kiểm chứng đáp án, bổ sung hình vẽ bản thô [DIAGRAM:{...}] cuối đề bài (không lộ đáp án) và lời giải chi tiết kèm hình/BBT minh họa."}${lockLine}${vdRule}
 CÂU HỎI HIỆN TẠI:
-${JSON.stringify({type:draft.type,level:draft.level,chapterId:draft.chapterId,lessonId:draft.lessonId,q:draft._rawSource.q,options:draft._rawSource.options,statements:draft._rawSource.statements,answer:draft._rawSource.answer,solution:draft._rawSource.solution
-})}
-DANH SÁCH BÀI HỌC HỢP LỆ (chọn đúng lessonId và chapterId khớp nội dung câu hỏi):
+${JSON.stringify({grade,type:draft.type,level:draft.level,chapterId:draft.chapterId,lessonId:draft.lessonId,q:draft._rawSource.q,options:draft._rawSource.options,statements:draft._rawSource.statements,answer:draft._rawSource.answer,solution:draft._rawSource.solution})}
+DANH SÁCH BÀI HỌC HỢP LỆ CỦA MA TRẬN TOÁN ${grade} (CHỈ ĐƯỢC CHỌN TRONG DANH SÁCH NÀY):
 ${lessonCatalog.slice(0,2600)}
 QUY ĐỊNH ĐẦU RA: CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ (không viết thêm chữ ngoài JSON):
-{"chapterId":"...","lessonId":"...","type":"${draft.type}","level":"${draft.level||'TH'}","q":"Đề bài đầy đủ chuẩn LaTeX $...$ + thẻ [DIAGRAM:{...}] ở cuối nếu cần hình thô","options":["PA A","PA B","PA C","PA D"],"statements":[{"text":"...","correct":true},{"text":"...","correct":false},{"text":"...","correct":true},{"text":"...","correct":false}],"answer":${draft.type==='mcq'?'0':'"..."'},"solution":"Lời giải chi tiết ngắt dòng bằng \n (kèm [DIAGRAM:{...}] bảng biến thiên nếu lời giải có lập BBT)"}`;const fixed=await callGeminiJsonObject(fixPrompt,apiKey);if(!fixed||!fixed.q)throw new Error("AI không trả về dữ liệu câu hỏi hợp lệ.");const fType=fixed.type||draft.type;document.getElementById('eq-type').value=fType;if(fType!=="tf"&&fixed.level)document.getElementById('eq-level').value=fixed.level;if(eqLsEl&&fixed.lessonId&&eqLsEl.querySelector(`option[value="${fixed.lessonId}"]`)){eqLsEl.value=fixed.lessonId;}
-document.getElementById('eq-q').value=String(fixed.q||"").trim();document.getElementById('eq-solution').value=String(fixed.solution||"").trim();if(fType==="mcq"){const fOpts=Array.isArray(fixed.options)?fixed.options:(draft.options||[]);document.getElementById('eq-options').value=fOpts.join("\n");let ansIdx=fixed.answer;if(typeof ansIdx==="string"){const lm={A:0,B:1,C:2,D:3};ansIdx=lm[ansIdx.trim().toUpperCase()]!==undefined?lm[ansIdx.trim().toUpperCase()]:(parseInt(ansIdx,10)||0);}
-document.getElementById('eq-answer').value=String(Number(ansIdx)||0);}else if(fType==="tf"&&Array.isArray(fixed.statements)){['a','b','c','d'].forEach((ltr,idxSt)=>{const st=fixed.statements[idxSt]||{text:"",correct:true};document.getElementById('eq-tf-'+ltr).value=String(st.text||"").trim();document.getElementById('eq-tf-'+ltr+'-ans').value=st.correct?"true":"false";});}else if(fixed.answer!==undefined){document.getElementById('eq-answer').value=String(fixed.answer).trim();}
-toggleEditQuestionFieldsByType();if(stEl){stEl.innerHTML=`✅ AI đã sửa &amp; bổ sung xong toàn câu hỏi + hình vẽ + lời giải! <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.76rem;margin-left:4px;" onclick="previewDraftQuestionFromEditModal()">👁️ Xem thử ngay</button>`;}}catch(err){if(stEl)stEl.innerText="❌ Lỗi AI sửa câu: "+err.message;}finally{if(btn){btn.disabled=false;btn.innerText="✨ AI tự sửa & bổ sung";}}}
-function saveEditedQuestionInBank(){const qId=document.getElementById('eq-id').value;const ctx=window._editingQuestionContext;let idx=window.ALL_QUESTIONS.findIndex(item=>item.id===qId);let baseObj=idx!==-1?window.ALL_QUESTIONS[idx]:resolveQuestionObjectForEdit(qId);if(!baseObj)return;const qType=document.getElementById('eq-type').value;const qLevel=document.getElementById('eq-level').value;const rawQ=document.getElementById('eq-q').value;const rawSol=document.getElementById('eq-solution').value;const rawAns=document.getElementById('eq-answer').value.trim();const eqLsEl=document.getElementById('eq-lesson');const chosenLessonId=eqLsEl&&eqLsEl.value?eqLsEl.value:(baseObj.lessonId||'');const chosenChapterId=(eqLsEl&&eqLsEl.selectedOptions&&eqLsEl.selectedOptions[0]?.dataset?.ch)||baseObj.chapterId||'';const updated={...baseObj,chapterId:chosenChapterId,lessonId:chosenLessonId,type:qType,level:qLevel,q:rawQ,solution:rawSol
-};if(qType==='mcq'){const opts=document.getElementById('eq-options').value.split('\n').map(s=>s.trim()).filter(Boolean);updated.options=opts;const ansNum=parseInt(rawAns,10);updated.answer=isNaN(ansNum)?0:Math.max(0,Math.min(opts.length-1,ansNum));}else if(qType==='tf'){const prevSt=Array.isArray(baseObj.statements)?baseObj.statements:[];updated.statements=['a','b','c','d'].map((ltr,iPos)=>({text:document.getElementById('eq-tf-'+ltr).value.trim(),correct:document.getElementById('eq-tf-'+ltr+'-ans').value==="true",level:(prevSt[iPos]&&prevSt[iPos].level)||qLevel,explain:(prevSt[iPos]&&prevSt[iPos].explain)||""
-}));}else{updated.answer=rawAns;}
-updated._rawSource={q:rawQ,options:Array.isArray(updated.options)?[...updated.options]:undefined,statements:Array.isArray(updated.statements)?updated.statements.map(st=>({...st})):undefined,answer:updated.answer,solution:rawSol
-};updated._mtNormalized=false;applyMathTypeConversionToQuestion(updated,true);otapEnsureDualModeSolutionVisual(updated);if(idx!==-1){window.ALL_QUESTIONS[idx]=updated;}
-try{const saved=otapReadJson('CUSTOM_WORD_QUESTIONS',[]);const sIdx=saved.findIndex(item=>item.id===qId);if(sIdx>=0){saved[sIdx]=updated;otapWriteJson('CUSTOM_WORD_QUESTIONS',saved);}}catch(e){}
-if(ctx&&ctx.source==="ai_preview"&&typeof ctx.qIndex==="number"){const batch=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0?window._lastAiGeneratedBatch:(window._lastAiGeneratedExam?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]:null);const eIdx=Math.max(0,Math.min((batch?batch.length:1)-1,typeof ctx.examIdx==="number"?ctx.examIdx:(window._aiPreviewActiveIdx||0)));if(batch&&batch[eIdx]&&Array.isArray(batch[eIdx].questions)&&batch[eIdx].questions[ctx.qIndex]){batch[eIdx].questions[ctx.qIndex]=updated;window._lastAiGeneratedExam={examObj:batch[eIdx].examObj,questions:batch[eIdx].questions};try{const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});pools[batch[eIdx].examObj.id]=batch[eIdx].questions;otapWriteJson('AI_CLONED_EXAM_POOLS',pools);}catch(e){}
-window._aiLastSwappedQIdx=ctx.qIndex;renderAiGeneratedReviewBox(batch,eIdx);}}
-if(ctx&&ctx.source==="exam_editor"&&ctx.examId&&typeof ctx.qIndex==="number"){try{const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});if(Array.isArray(pools[ctx.examId])&&pools[ctx.examId][ctx.qIndex]){pools[ctx.examId][ctx.qIndex]=updated;otapWriteJson('AI_CLONED_EXAM_POOLS',pools);}
-if(window.PUBLISHED_EXAM_POOLS&&Array.isArray(window.PUBLISHED_EXAM_POOLS[ctx.examId])&&window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex]){window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex]=updated;}}catch(e){}
-const eemEl=document.getElementById('edit-exam-modal');if(eemEl&&!eemEl.classList.contains('hidden')){openExamEditorModal(ctx.examId,ctx.qIndex);}
-const eamEl=document.getElementById('exam-audit-modal');if(eamEl&&!eamEl.classList.contains('hidden')){if(window._lastExamAuditAiFindings&&window._lastExamAuditAiFindings[ctx.examId]){delete window._lastExamAuditAiFindings[ctx.examId][ctx.qIndex];}
-const exObj=getAllExamsList(true).find(item=>item.id===ctx.examId);if(exObj)renderExamAuditReport(exObj,(window._lastExamAuditAiFindings&&window._lastExamAuditAiFindings[ctx.examId])||null);}}
-window._editingQuestionContext=null;closeEditQuestionModal();if(typeof renderQuestionBankTreePanel==="function"){const bp=document.getElementById('panel-bank');if(bp&&!bp.classList.contains('hidden'))renderQuestionBankTreePanel();}
-if(typeof renderAdminQuestionManager==="function"&&!document.getElementById('view-admin-panel').classList.contains('hidden')){renderAdminQuestionManager();}
-alert("Đã cập nhật câu hỏi chuẩn MathType thành công.");}
+{"chapterId":"...","lessonId":"...","type":"${draft.type}","level":"${draft.level||'TH'}","q":"Đề bài đầy đủ chuẩn LaTeX $...$ + thẻ [DIAGRAM:{...}] ở cuối nếu cần hình thô","options":["PA A","PA B","PA C","PA D"],"statements":[{"text":"...","correct":true},{"text":"...","correct":false},{"text":"...","correct":true},{"text":"...","correct":false}],"answer":${draft.type==='mcq'?'0':'"..."'},"solution":"Lời giải chi tiết ngắt dòng bằng \\n"}`;
+    const fixed=await callGeminiJsonObject(fixPrompt,apiKey);
+    if(!fixed||!fixed.q)throw new Error("AI không trả về dữ liệu câu hỏi hợp lệ.");
+    const fType=fixed.type||draft.type;
+    document.getElementById('eq-type').value=fType;
+    if(fType!=="tf"&&fixed.level)document.getElementById('eq-level').value=fixed.level;
+    const chosenLs=lockedSlotLs||fixed.lessonId;
+    if(eqLsEl&&chosenLs&&eqLsEl.querySelector(`option[value="${chosenLs}"]`)){eqLsEl.value=chosenLs;}
+    else if(eqLsEl&&fixed.lessonId&&eqLsEl.querySelector(`option[value="${fixed.lessonId}"]`)){eqLsEl.value=fixed.lessonId;}
+    document.getElementById('eq-q').value=String(fixed.q||"").trim();
+    document.getElementById('eq-solution').value=String(fixed.solution||"").trim();
+    if(fType==="mcq"){
+      const fOpts=Array.isArray(fixed.options)?fixed.options:(draft.options||[]);
+      document.getElementById('eq-options').value=fOpts.join("\n");
+      let ansIdx=fixed.answer;
+      if(typeof ansIdx==="string"){const lm={A:0,B:1,C:2,D:3};ansIdx=lm[ansIdx.trim().toUpperCase()]!==undefined?lm[ansIdx.trim().toUpperCase()]:(parseInt(ansIdx,10)||0);}
+      document.getElementById('eq-answer').value=String(Number(ansIdx)||0);
+    }else if(fType==="tf"&&Array.isArray(fixed.statements)){
+      ['a','b','c','d'].forEach((ltr,idxSt)=>{
+        const st=fixed.statements[idxSt]||{text:"",correct:true};
+        document.getElementById('eq-tf-'+ltr).value=String(st.text||"").trim();
+        document.getElementById('eq-tf-'+ltr+'-ans').value=st.correct?"true":"false";
+      });
+    }else if(fixed.answer!==undefined){
+      document.getElementById('eq-answer').value=String(fixed.answer).trim();
+    }
+    toggleEditQuestionFieldsByType();
+    if(stEl){stEl.innerHTML=`✅ AI đã sửa đúng chương trình Toán ${grade} + hình vẽ + lời giải! Bấm <b>💾 Lưu thay đổi</b> bên dưới để lưu ngay. <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.76rem;margin-left:4px;" onclick="previewDraftQuestionFromEditModal()">👁️ Xem thử ngay</button>`;}
+  }catch(err){
+    if(stEl)stEl.innerText="❌ Lỗi AI sửa câu: "+err.message;
+  }finally{
+    if(btn){btn.disabled=false;btn.innerText="✨ AI tự sửa & bổ sung";}
+  }
+}
+function saveEditedQuestionInBank(){
+  const qId=String(document.getElementById('eq-id')?.value||"").trim();
+  const ctx=window._editingQuestionContext;
+  let idx=(window.ALL_QUESTIONS||[]).findIndex(item=>item&&String(item.id||"")===qId);
+  let baseObj=idx!==-1?window.ALL_QUESTIONS[idx]:resolveQuestionObjectForEdit(qId);
+  if(!baseObj&&window._editingQuestionBaseObj)baseObj=window._editingQuestionBaseObj;
+  if(!baseObj&&ctx&&ctx.source==="ai_preview"&&typeof ctx.qIndex==="number"){
+    const b0=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0
+      ?window._lastAiGeneratedBatch
+      :(window._lastAiGeneratedExam?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]:null);
+    const e0=Math.max(0,Math.min((b0?b0.length:1)-1,typeof ctx.examIdx==="number"?ctx.examIdx:(window._aiPreviewActiveIdx||0)));
+    if(b0&&b0[e0]&&Array.isArray(b0[e0].questions)&&b0[e0].questions[ctx.qIndex])baseObj=b0[e0].questions[ctx.qIndex];
+  }
+  if(!baseObj&&ctx&&ctx.source==="exam_editor"&&ctx.examId&&typeof ctx.qIndex==="number"){
+    try{
+      const exObj=getAllExamsList(true).find(item=>item.id===ctx.examId);
+      const qs=exObj?getQuestionsForExamEditor(exObj):[];
+      if(qs[ctx.qIndex])baseObj=qs[ctx.qIndex];
+    }catch(_){}
+  }
+  if(!baseObj){
+    baseObj={id:qId||("Q_EDIT_"+Date.now()),grade:String(selectedFolderGrade||document.getElementById('ai-grade')?.value||"12")};
+  }
+  const qType=document.getElementById('eq-type').value;
+  const qLevel=qType==='tf'?'':document.getElementById('eq-level').value;
+  const rawQ=document.getElementById('eq-q').value;
+  const rawSol=document.getElementById('eq-solution').value;
+  const rawAns=document.getElementById('eq-answer').value.trim();
+  const eqLsEl=document.getElementById('eq-lesson');
+  const chosenLessonId=eqLsEl&&eqLsEl.value?eqLsEl.value:(baseObj.lessonId||'');
+  const chosenChapterId=(eqLsEl&&eqLsEl.selectedOptions&&eqLsEl.selectedOptions[0]?.dataset?.ch)||baseObj.chapterId||'';
+  const updated={
+    ...baseObj,
+    id:baseObj.id||qId||("Q_EDIT_"+Date.now()),
+    grade:String(baseObj.grade||selectedFolderGrade||document.getElementById('ai-grade')?.value||"12"),
+    chapterId:chosenChapterId,
+    lessonId:chosenLessonId,
+    type:qType,
+    level:qLevel,
+    q:rawQ,
+    solution:rawSol
+  };
+  if(qType==='mcq'){
+    const opts=document.getElementById('eq-options').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    updated.options=opts;
+    const ansNum=parseInt(rawAns,10);
+    updated.answer=isNaN(ansNum)?0:Math.max(0,Math.min(Math.max(0,opts.length-1),ansNum));
+  }else if(qType==='tf'){
+    const prevSt=Array.isArray(baseObj.statements)?baseObj.statements:[];
+    updated.statements=['a','b','c','d'].map((ltr,iPos)=>({
+      text:document.getElementById('eq-tf-'+ltr).value.trim(),
+      correct:document.getElementById('eq-tf-'+ltr+'-ans').value==="true",
+      level:(prevSt[iPos]&&prevSt[iPos].level)||qLevel,
+      explain:(prevSt[iPos]&&prevSt[iPos].explain)||""
+    }));
+  }else{
+    updated.answer=rawAns;
+  }
+  updated._rawSource={
+    q:rawQ,
+    options:Array.isArray(updated.options)?[...updated.options]:undefined,
+    statements:Array.isArray(updated.statements)?updated.statements.map(st=>({...st})):undefined,
+    answer:updated.answer,
+    solution:rawSol
+  };
+  updated._mtNormalized=false;
+  applyMathTypeConversionToQuestion(updated,true);
+  otapEnsureDualModeSolutionVisual(updated);
+  if(idx!==-1){window.ALL_QUESTIONS[idx]=updated;}
+  try{
+    const saved=otapReadJson('CUSTOM_WORD_QUESTIONS',[]);
+    const sIdx=saved.findIndex(item=>item&&item.id===updated.id);
+    if(sIdx>=0){saved[sIdx]=updated;otapWriteJson('CUSTOM_WORD_QUESTIONS',saved);}
+  }catch(e){}
+  if(ctx&&ctx.source==="ai_preview"&&typeof ctx.qIndex==="number"){
+    const batch=Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0
+      ?window._lastAiGeneratedBatch
+      :(window._lastAiGeneratedExam?[{codeLabel:"01",examObj:window._lastAiGeneratedExam.examObj,questions:window._lastAiGeneratedExam.questions}]:null);
+    const eIdx=Math.max(0,Math.min((batch?batch.length:1)-1,typeof ctx.examIdx==="number"?ctx.examIdx:(window._aiPreviewActiveIdx||0)));
+    if(batch&&batch[eIdx]&&Array.isArray(batch[eIdx].questions)&&ctx.qIndex<batch[eIdx].questions.length){
+      batch[eIdx].questions[ctx.qIndex]=updated;
+      batch[eIdx].aiAuditRemainingErrors=0;
+      const reGate=otapIsBatchItemZeroError(batch[eIdx]);
+      batch[eIdx].zeroErrorCertified=reGate.ok;
+      batch[eIdx].totalRemainingErrors=reGate.totalErrors;
+      window._lastAiGeneratedExam={examObj:batch[eIdx].examObj,questions:batch[eIdx].questions};
+      try{
+        const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});
+        pools[batch[eIdx].examObj.id]=batch[eIdx].questions;
+        otapWriteJson('AI_CLONED_EXAM_POOLS',pools);
+      }catch(e){}
+      if(typeof otapPersistLastDraftBatch==="function")otapPersistLastDraftBatch(batch);
+      window._aiLastSwappedQIdx=ctx.qIndex;
+      if(typeof revealPostGenerationSaveBar==="function")revealPostGenerationSaveBar(batch);
+      renderAiGeneratedReviewBox(batch,eIdx);
+    }
+  }
+  if(ctx&&ctx.source==="exam_editor"&&ctx.examId&&typeof ctx.qIndex==="number"){
+    try{
+      const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});
+      if(!Array.isArray(pools[ctx.examId])){
+        const exFound=getAllExamsList(true).find(item=>item.id===ctx.examId);
+        pools[ctx.examId]=exFound?getQuestionsForExamEditor(exFound):[];
+      }
+      if(Array.isArray(pools[ctx.examId])&&ctx.qIndex<pools[ctx.examId].length){
+        pools[ctx.examId][ctx.qIndex]=updated;
+        otapWriteJson('AI_CLONED_EXAM_POOLS',pools);
+      }
+      if(window.PUBLISHED_EXAM_POOLS&&Array.isArray(window.PUBLISHED_EXAM_POOLS[ctx.examId])&&ctx.qIndex<window.PUBLISHED_EXAM_POOLS[ctx.examId].length){
+        window.PUBLISHED_EXAM_POOLS[ctx.examId][ctx.qIndex]=updated;
+      }
+    }catch(e){}
+    const eemEl=document.getElementById('edit-exam-modal');
+    if(eemEl&&!eemEl.classList.contains('hidden')){openExamEditorModal(ctx.examId,ctx.qIndex);}
+    const eamEl=document.getElementById('exam-audit-modal');
+    if(eamEl&&!eamEl.classList.contains('hidden')){
+      if(window._lastExamAuditAiFindings&&window._lastExamAuditAiFindings[ctx.examId]){delete window._lastExamAuditAiFindings[ctx.examId][ctx.qIndex];}
+      const exObj=getAllExamsList(true).find(item=>item.id===ctx.examId);
+      if(exObj)renderExamAuditReport(exObj,(window._lastExamAuditAiFindings&&window._lastExamAuditAiFindings[ctx.examId])||null);
+    }
+  }
+  window._editingQuestionContext=null;
+  window._editingQuestionBaseObj=null;
+  closeEditQuestionModal();
+  if(typeof renderQuestionBankTreePanel==="function"){const bp=document.getElementById('panel-bank');if(bp&&!bp.classList.contains('hidden'))renderQuestionBankTreePanel();}
+  if(typeof renderAdminQuestionManager==="function"&&!document.getElementById('view-admin-panel').classList.contains('hidden')){renderAdminQuestionManager();}
+  alert("✅ Đã lưu thay đổi câu hỏi chuẩn MathType thành công!");
+}
 function deleteSingleBankQuestion(qId,drawerKey){if(!confirm("Xóa câu hỏi này khỏi ngân hàng?"))return;window.ALL_QUESTIONS=window.ALL_QUESTIONS.filter(item=>item.id!==qId);try{const saved=otapReadJson('CUSTOM_WORD_QUESTIONS',[]);otapWriteJson('CUSTOM_WORD_QUESTIONS',saved.filter(item=>item.id!==qId));}catch(e){}
 expandedLessonDrawerKey=drawerKey||expandedLessonDrawerKey;renderQuestionBankTreePanel();}
 function deleteEntireChapterQuestions(grade,chapterId,chapterTitle){if(!confirm(`Xóa toàn bộ câu hỏi thuộc chuyên đề "${chapterTitle}"?`))return;window.ALL_QUESTIONS=window.ALL_QUESTIONS.filter(item=>!(item.grade===grade&&item.chapterId===chapterId));try{const saved=otapReadJson('CUSTOM_WORD_QUESTIONS',[]);otapWriteJson('CUSTOM_WORD_QUESTIONS',saved.filter(item=>!(item.grade===grade&&item.chapterId===chapterId)));}catch(e){}
@@ -3947,7 +4658,7 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType
 function openSyncCenterModal(diagText){const modal=document.getElementById('sync-center-modal');const diagEl=document.getElementById('sync-center-diag');const codeEl=document.getElementById('sync-apps-script-code');const cfgSaved=(()=>{try{return JSON.parse(localStorage.getItem('GH_SYNC_CFG')||'{}');}catch(e){return{};}})();const repoEl=document.getElementById('gh-sync-repo');const tokEl=document.getElementById('gh-sync-token');if(repoEl&&!repoEl.value)repoEl.value=cfgSaved.repo||"TinhHoa2026/on-tap-toan-an-phu";if(tokEl&&!tokEl.value&&cfgSaved.token)tokEl.value=cfgSaved.token;if(diagEl)diagEl.innerHTML=diagText||"Web GitHub Pages là web tĩnh: đề giáo viên tạo trên máy tính cần được <b>phát hành lên GitHub</b> (Cách 1 hoặc 2) hoặc <b>đồng bộ Google Sheets</b> (Cách 3) thì điện thoại học sinh mới tải về được.";if(codeEl)codeEl.value=getRecommendedAppsScriptCode();if(modal)modal.classList.remove('hidden');}
 function closeSyncCenterModal(){const modal=document.getElementById('sync-center-modal');if(modal)modal.classList.add('hidden');}
 function copyRecommendedAppsScriptCode(){const codeEl=document.getElementById('sync-apps-script-code');if(!codeEl)return;codeEl.select();try{navigator.clipboard.writeText(codeEl.value);alert("✔ Đã sao chép mã Google Apps Script chuẩn! Thầy dán vào Apps Script rồi chọn Triển khai (Deploy) → Phiên bản mới.");}catch(e){document.execCommand("copy");alert("✔ Đã sao chép mã Google Apps Script.");}}
-function buildPublishedExamsBundleObject(){const delSet=new Set([...getDeletedExamIdsSet(),...(window.PUBLISHED_DELETED_IDS||[])]);const localCreated=otapReadJson('CUSTOM_MATRIX_EXAMS',[]);const mergedMap=new Map();[...(window.PUBLISHED_EXAMS||[]),...localCreated].forEach(rawEx=>{const ex=normalizeSingleExamRecord(rawEx);if(ex&&ex.id&&!delSet.has(ex.id)&&!MATRIX_EXAMS.some(m=>m.id===ex.id)){mergedMap.set(ex.id,ex);}});const examsOut=[...mergedMap.values()];const localPools=otapReadJson('AI_CLONED_EXAM_POOLS',{});const poolsOut={};examsOut.forEach(ex=>{const p=localPools[ex.id]||(window.PUBLISHED_EXAM_POOLS||{})[ex.id];if(Array.isArray(p)&&p.length>0){poolsOut[ex.id]=p.map(otapCompactQuestionForStorage);}});return{updatedAt:new Date().toISOString(),exams:examsOut,pools:poolsOut,deletedIds:[...delSet],lockedRoomExamIds:typeof getLockedRoomExamIdsSet==='function'?[...getLockedRoomExamIdsSet()]:[],examRooms:typeof getSavedExamRooms==='function'?getSavedExamRooms():[]
+function buildPublishedExamsBundleObject(){const delSet=new Set([...getDeletedExamIdsSet(),...(window.PUBLISHED_DELETED_IDS||[])]);const localCreated=otapReadJson('CUSTOM_MATRIX_EXAMS',[]);const mergedMap=new Map();[...(window.PUBLISHED_EXAMS||[]),...localCreated].forEach(rawEx=>{const ex=normalizeSingleExamRecord(rawEx);if(ex&&ex.id&&!delSet.has(ex.id)&&!ex.isDraft&&!MATRIX_EXAMS.some(m=>m.id===ex.id)){mergedMap.set(ex.id,ex);}});const examsOut=[...mergedMap.values()];const localPools=otapReadJson('AI_CLONED_EXAM_POOLS',{});const poolsOut={};examsOut.forEach(ex=>{const p=localPools[ex.id]||(window.PUBLISHED_EXAM_POOLS||{})[ex.id];if(Array.isArray(p)&&p.length>0){poolsOut[ex.id]=p.map(otapCompactQuestionForStorage);}});return{updatedAt:new Date().toISOString(),exams:examsOut,pools:poolsOut,deletedIds:[...delSet],lockedRoomExamIds:typeof getLockedRoomExamIdsSet==='function'?[...getLockedRoomExamIdsSet()]:[],examRooms:typeof getSavedExamRooms==='function'?getSavedExamRooms():[]
 };}
 function downloadPublishedExamsJsFile(){try{const bundle=buildPublishedExamsBundleObject();const jsContent="// File đồng bộ toàn bộ Đề kiểm tra & Đề ôn luyện cho mọi điện thoại và máy tính\n"+"// Tạo lúc: "+new Date().toLocaleString('vi-VN')+"\n"+"window.REGISTER_PUBLISHED_EXAMS(\n"+JSON.stringify(bundle.exams,null,2)+",\n"+JSON.stringify(bundle.pools,null,2)+",\n"+JSON.stringify(bundle.deletedIds,null,2)+",\n"+JSON.stringify(bundle.lockedRoomExamIds||[],null,2)+",\n"+JSON.stringify(bundle.examRooms||[],null,2)+"\n"+");\n";const blob=new Blob([jsContent],{type:"application/javascript;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="danh_sach_de_thi.js";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1200);alert(`✔ Đã tải file "danh_sach_de_thi.js" gồm ${bundle.exams.length} đề thi!\n\nThầy tải file này lên kho GitHub (cạnh file index.html) rồi bấm Commit changes. Sau 30 giây mọi điện thoại học sinh sẽ thấy đủ 100% đề!`);}catch(err){alert("❌ Không thể xuất file danh_sach_de_thi.js: "+err.message);}}
 function downloadPublishedExamsJsonFile(){try{const bundle=buildPublishedExamsBundleObject();const blob=new Blob([JSON.stringify(bundle,null,2)],{type:"application/json;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="danh_sach_de_thi.json";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1200);alert(`✔ Đã tải file "danh_sach_de_thi.json" gồm ${bundle.exams.length} đề thi! Tải file này lên kho GitHub cạnh index.html là xong.`);}catch(err){alert("❌ Không thể xuất file danh_sach_de_thi.json: "+err.message);}}
