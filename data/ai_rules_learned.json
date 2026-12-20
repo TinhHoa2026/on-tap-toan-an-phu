@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:11:15.807Z",
+  "updatedAt": "2026-12-20T03:11:19.392Z",
   "acceptedRules": [
     {
       "id": "ACC_mxuaksmv",
@@ -253,6 +253,15 @@
       "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Số gần đúng của $\\sqrt{3}$ với độ chính xác $d = 0,005$ là...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9rgxw_k8n",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x có đạo hàm f' x = x^2 - 3x + 2 điểm cực đại của hàm số đã cho là",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 3x + 2$. Đ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -288,7 +297,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 233,
+      "count": 234,
       "updatedAt": "20/12/2026"
     },
     {
