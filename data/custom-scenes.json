@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T08:34:06.796Z",
+  "updatedAt": "2026-12-20T08:38:45.161Z",
   "scenes": {
     "mai_vom_bao_tang_giao_hai_tru": {
       "sceneKey": "mai_vom_bao_tang_giao_hai_tru",
@@ -186,6 +186,275 @@
           "italic": false,
           "bold": false,
           "anchor": "middle"
+        }
+      ]
+    },
+    "radar_ban_cau_va_may_bay": {
+      "sceneKey": "radar_ban_cau_va_may_bay",
+      "title": "Mô hình trạm radar bán cầu và quỹ đạo bay",
+      "width": 420,
+      "height": 230,
+      "defaults": {
+        "lblO": "O",
+        "lblI": "I",
+        "lblA": "A",
+        "lblB": "B",
+        "lblH": "H",
+        "lbld": "d"
+      },
+      "elements": [
+        {
+          "type": "polygon",
+          "points": "70,165 295,195 385,145 160,115",
+          "fill": "#f8fafc",
+          "opacity": 0.8,
+          "stroke": "#94a3b8",
+          "sw": 1.2
+        },
+        {
+          "type": "path",
+          "d": "M 130,152 A 95,24 0 0,1 320,152",
+          "stroke": "#94a3b8",
+          "sw": 1.2,
+          "dash": "4,3",
+          "fill": "none"
+        },
+        {
+          "type": "path",
+          "d": "M 130,152 A 95,24 0 0,0 320,152",
+          "stroke": "#38bdf8",
+          "sw": 1.5,
+          "fill": "none"
+        },
+        {
+          "type": "path",
+          "d": "M 130,152 A 95,88 0 0,1 320,152",
+          "stroke": "#0284c7",
+          "sw": 2,
+          "fill": "#e0f2fe",
+          "opacity": 0.45
+        },
+        {
+          "type": "arrow",
+          "x1": 190,
+          "y1": 150,
+          "x2": 190,
+          "y2": 32,
+          "stroke": "#475569",
+          "sw": 1.2
+        },
+        {
+          "type": "arrow",
+          "x1": 190,
+          "y1": 150,
+          "x2": 110,
+          "y2": 182,
+          "stroke": "#475569",
+          "sw": 1.2
+        },
+        {
+          "type": "arrow",
+          "x1": 190,
+          "y1": 150,
+          "x2": 360,
+          "y2": 170,
+          "stroke": "#475569",
+          "sw": 1.2
+        },
+        {
+          "type": "text",
+          "x": 195,
+          "y": 36,
+          "text": "z",
+          "size": 11,
+          "fill": "#334155",
+          "italic": true,
+          "bold": false,
+          "anchor": "start"
+        },
+        {
+          "type": "text",
+          "x": 105,
+          "y": 186,
+          "text": "x",
+          "size": 11,
+          "fill": "#334155",
+          "italic": true,
+          "bold": false,
+          "anchor": "end"
+        },
+        {
+          "type": "text",
+          "x": 365,
+          "y": 172,
+          "text": "y",
+          "size": 11,
+          "fill": "#334155",
+          "italic": true,
+          "bold": false,
+          "anchor": "start"
+        },
+        {
+          "type": "dot",
+          "x": 190,
+          "y": 150,
+          "fill": "#0f172a",
+          "r": 2.5
+        },
+        {
+          "type": "text",
+          "x": 184,
+          "y": 157,
+          "text": "O",
+          "size": 11,
+          "fill": "#0f172a",
+          "italic": true,
+          "bold": false,
+          "anchor": "end"
+        },
+        {
+          "type": "dot",
+          "x": 225,
+          "y": 152,
+          "fill": "#0369a1",
+          "r": 3
+        },
+        {
+          "type": "text",
+          "x": 225,
+          "y": 164,
+          "text": "I",
+          "size": 12,
+          "fill": "#0369a1",
+          "italic": true,
+          "bold": true,
+          "anchor": "middle"
+        },
+        {
+          "type": "line",
+          "x1": 160,
+          "y1": 92,
+          "x2": 210,
+          "y2": 104,
+          "stroke": "#d97706",
+          "sw": 1.5
+        },
+        {
+          "type": "line",
+          "x1": 210,
+          "y1": 104,
+          "x2": 286,
+          "y2": 122,
+          "stroke": "#d97706",
+          "sw": 1.5,
+          "dash": "4,3"
+        },
+        {
+          "type": "arrow",
+          "x1": 286,
+          "y1": 122,
+          "x2": 330,
+          "y2": 133,
+          "stroke": "#d97706",
+          "sw": 1.5
+        },
+        {
+          "type": "text",
+          "x": 334,
+          "y": 134,
+          "text": "d",
+          "size": 12,
+          "fill": "#b45309",
+          "italic": true,
+          "bold": true,
+          "anchor": "start"
+        },
+        {
+          "type": "text",
+          "x": 140,
+          "y": 68,
+          "text": "(S)",
+          "size": 12,
+          "fill": "#0284c7",
+          "italic": true,
+          "bold": true,
+          "anchor": "middle"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "dot",
+          "x": 210,
+          "y": 104,
+          "fill": "#e11d48",
+          "r": 2.8
+        },
+        {
+          "type": "text",
+          "x": 208,
+          "y": 99,
+          "text": "A",
+          "size": 11,
+          "fill": "#be123c",
+          "italic": true,
+          "bold": true,
+          "anchor": "end"
+        },
+        {
+          "type": "dot",
+          "x": 286,
+          "y": 122,
+          "fill": "#e11d48",
+          "r": 2.8
+        },
+        {
+          "type": "text",
+          "x": 288,
+          "y": 133,
+          "text": "B",
+          "size": 11,
+          "fill": "#be123c",
+          "italic": true,
+          "bold": true,
+          "anchor": "start"
+        },
+        {
+          "type": "dot",
+          "x": 248,
+          "y": 113,
+          "fill": "#059669",
+          "r": 2.8
+        },
+        {
+          "type": "text",
+          "x": 248,
+          "y": 105,
+          "text": "H",
+          "size": 11,
+          "fill": "#047857",
+          "italic": true,
+          "bold": true,
+          "anchor": "middle"
+        },
+        {
+          "type": "line",
+          "x1": 225,
+          "y1": 152,
+          "x2": 248,
+          "y2": 113,
+          "stroke": "#dc2626",
+          "sw": 1.5,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 225,
+          "y1": 152,
+          "x2": 210,
+          "y2": 104,
+          "stroke": "#2563eb",
+          "sw": 1.2,
+          "dash": "3,3"
         }
       ]
     }
