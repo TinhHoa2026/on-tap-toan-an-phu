@@ -582,12 +582,12 @@ function otapGetSelfLearnRuleCount(){
   return mem.acceptedRules.length+mem.errorRules.length+(mem.learnedPatterns||[]).length;
 }
 
-const OTAP_SCENES_FORBIDDEN_IN_GRADE10=new Set(["drone_xyz","two_objects_xyz","single_balloon_xyz","drone_sphere","tarp_triangle","chandelier_force","solar_panel","parallel_lines_3d","open_tank","cardboard_box","radar_airplane","fire_truck_ladder"]);
+const OTAP_SCENES_FORBIDDEN_IN_GRADE10=new Set(["drone_xyz","two_objects_xyz","single_balloon_xyz","drone_sphere","tarp_triangle","chandelier_force","solar_panel","parallel_lines_3d","open_tank","open_cylinder","cardboard_box","radar_airplane","fire_truck_ladder"]);
 const OTAP_SCENES_FORBIDDEN_IN_GRADE11=new Set(["drone_xyz","two_objects_xyz","single_balloon_xyz","drone_sphere","tarp_triangle","chandelier_force","lighthouse_ships","river_survey_ab","river_triangle_abc","force_vectors_2d"]);
 const OTAP_GRADE_SCENE_POOL={
   "10":["river_triangle_abc","river_survey_ab","lighthouse_ships","engineer_canal_pump","force_vectors_2d","parabolic_bridge","fence_wall","circle_coverage","lp_region","venn_2","sun_shadow"],
   "11":["ferris_wheel","tidal_wave","sun_shadow","solar_panel","ladder_wall","vehicle_motion","travel_revenue","textile_factory","venn_2"],
-  "12":["park_lake_square","fire_truck_ladder","radar_airplane","river_cable","open_tank","cardboard_box","fence_wall","travel_revenue","textile_factory","vehicle_motion","parabolic_bridge","two_objects_xyz","drone_xyz","single_balloon_xyz","drone_sphere","chandelier_force","tarp_triangle","solar_panel"]
+  "12":["park_lake_square","fire_truck_ladder","radar_airplane","river_cable","open_cylinder","open_tank","cardboard_box","fence_wall","travel_revenue","textile_factory","vehicle_motion","parabolic_bridge","two_objects_xyz","drone_xyz","single_balloon_xyz","drone_sphere","chandelier_force","tarp_triangle","solar_panel"]
 };
 function otapHasRealVisualMedia(htmlStr,includeTable){
   const s=String(htmlStr||"");
@@ -627,8 +627,15 @@ function otapAutoResolveBestSceneForContext(qText,solText,gradeHint){
     }
   }
   const candidates=(OTAP_GRADE_SCENE_POOL[g]||OTAP_ALL_REALWORLD_SCENES);
+  const softSet=new Set(["travel_revenue","textile_factory","vehicle_motion"]);
   for(const sc of candidates){
-    if(sc==="travel_revenue"||sc==="textile_factory"||sc==="vehicle_motion")continue;
+    if(softSet.has(sc))continue;
+    if(otapIsRealworldSceneCompatible(sc,qClean,{},g)){
+      return{scene:sc,params:{contextText:qClean,solutionText:sClean}};
+    }
+  }
+  for(const sc of candidates){
+    if(!softSet.has(sc))continue;
     if(otapIsRealworldSceneCompatible(sc,qClean,{},g)){
       return{scene:sc,params:{contextText:qClean,solutionText:sClean}};
     }
@@ -678,7 +685,8 @@ function otapIsRealworldSceneCompatible(sceneName,plainText,spec,gradeHint){
   if(sc==="drone_sphere")return /Oxyz/i.test(t)&&/mặt cầu|\(S\)|phủ sóng|phát sóng/i.test(t);
   if(sc==="drone_xyz")return /Oxyz/i.test(t)&&/flycam|drone|máy bay không người lái|thiết bị bay/i.test(t);
   if(sc==="tarp_triangle")return /tấm bạt/i.test(t);
-  if(sc==="open_tank")return /bể\s*(?:chứa|nước)|hình hộp.*không nắp|thùng.*không nắp/i.test(t)&&!/hồ nước/i.test(t);
+  if(sc==="open_cylinder")return /(hình\s*trụ|khối\s*trụ|lon\s*trụ|thùng.*trụ|bể.*trụ)/i.test(t);
+  if(sc==="open_tank")return /bể\s*(?:chứa|nước)|hình hộp.*không nắp|thùng.*không nắp/i.test(t)&&!/hồ\s*nước|hình\s*trụ|khối\s*trụ|lon\s*trụ|bán\s*kính/i.test(t);
   if(sc==="cardboard_box")return /tấm bìa|cắt.*(?:4|bốn)\s*góc|gấp.*hộp/i.test(t);
   if(sc==="fence_wall")return /rào|lưới thép/i.test(t)&&/tường/i.test(t);
   if(sc==="parabolic_bridge")return /cầu vòm|cổng chào|vòm parabol|parabol/i.test(t);
@@ -688,9 +696,9 @@ function otapIsRealworldSceneCompatible(sceneName,plainText,spec,gradeHint){
   if(sc==="solar_panel")return /pin mặt trời|tấm pin|mái nghiêng/i.test(t);
   if(sc==="sun_shadow")return /bóng nắng|bóng đổ|ánh nắng/i.test(t);
   if(sc==="ladder_wall")return /thang/i.test(t)&&/tường/i.test(t);
-  if(sc==="vehicle_motion")return /(vận tốc|gia tốc|tăng tốc|ô tô|xe máy|chuyển động)/i.test(t)&&/(hình vẽ bên|như hình vẽ|đồ thị)/i.test(t);
-  if(sc==="travel_revenue")return /(doanh thu|du lịch|chuyến tour|giá vé)/i.test(t)&&/(hình vẽ bên|như hình vẽ|đồ thị)/i.test(t);
-  if(sc==="textile_factory")return /(chi phí|lợi nhuận|sản xuất|dệt|nhà máy|xí nghiệp)/i.test(t)&&/(hình vẽ bên|như hình vẽ|đồ thị)/i.test(t);
+  if(sc==="vehicle_motion")return /(vận tốc|gia tốc|tăng tốc|phanh|quãng đường|ô tô|xe máy|chuyển động|lưu lượng|công suất)/i.test(t);
+  if(sc==="travel_revenue")return /(doanh thu|du lịch|chuyến tour|\btour\b|giá vé|giá thuê|cho thuê|khách sạn|phòng trọ|vé xem|giảm giá)/i.test(t);
+  if(sc==="textile_factory")return /(chi phí|lợi nhuận|sản xuất|dệt|nhà máy|xí nghiệp|doanh nghiệp|xưởng|lô hàng|kho bãi)/i.test(t)&&!/(tiệm cận xiên|chi phí trung bình|\\bar\{C\}|C\(x\)\/x)/i.test(t);
   if(sc==="force_vectors_2d")return /lực/i.test(t)&&/(N\b|newton|hợp\s*lực|F_?1|F_?2)/i.test(t)&&!/Oxyz|đèn\s*chùm/i.test(t);
   if(sc==="river_triangle_abc")return /(sông|cọc\s*tiêu)/i.test(t)&&!/\bD\b|CD\s*=|hai\s*điểm\s*C\s*(?:và|,)\s*D/i.test(t)&&!/(dây\s*cáp|kéo\s*dây|chi\s*phí)/i.test(t);
   if(sc==="venn_2")return /(tập\s*hợp|biểu\s*đồ\s*ven|thích\s*cả\s*hai|đăng\s*k[íý]\s*cả\s*hai|ít\s*nhất\s*một\s*trong\s*hai|giao\s*của\s*hai|n\s*\(\s*A\s*[∪∩])/i.test(t);
@@ -823,7 +831,7 @@ function otapStripMismatchedRealworldVisual(qObj){
   }),(full,jStr)=>{
     try{const sp=JSON.parse(jStr);if(sp.scene&&(!otapIsRealworldSceneCompatible(sp.scene,plainQ,sp)||isPure1VarSol))return"";}catch(_){}
     return full;
-  }).replace(/<div class="ms-svg-wrap"[^>]*>[\s\S]*?<\/svg><\/div>/gi,m=>/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)/i.test(m)?m:"").replace(/<svg\b(?![^>]*class="[^"]*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)(?![^>]*aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực|Sơ đồ đo khoảng cách AB qua sông)")[\s\S]*?<\/svg>/gi,"").trim();
+  }).replace(/<div class="ms-svg-wrap"[^>]*>[\s\S]*?<\/svg><\/div>/gi,m=>/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)/i.test(m)?m:"").replace(/<svg\b(?![^>]*class="[^"]*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)(?![^>]*aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực|Sơ đồ đo khoảng cách AB qua sông|Thùng chứa nước hình trụ không nắp|Hình trụ tối ưu diện tích)")[\s\S]*?<\/svg>/gi,"").trim();
 
   const resolvedScene=(mismatch.length>0||isForce2D)?otapAutoResolveBestSceneForContext(plainQ,plainSol,qObj.grade):null;
   if(mismatch.length>0){
@@ -906,6 +914,7 @@ if(!otapHasRealVisualMedia(out,true)){
   else if(otapIsRealworldSceneCompatible("two_objects_xyz",_plainVis)){out+=_svgRw("two_objects_xyz",{});}
   else if(otapIsRealworldSceneCompatible("single_balloon_xyz",_plainVis)){out+=_svgRw("single_balloon_xyz",{contextText:out});}
   else if(otapIsRealworldSceneCompatible("drone_xyz",_plainVis)){out+=_svgRw("drone_xyz",{});}
+  else if(otapIsRealworldSceneCompatible("open_cylinder",_plainVis)){out+=_svgRw("open_cylinder",{});}
   else if(otapIsRealworldSceneCompatible("open_tank",_plainVis)){out+=_svgRw("open_tank",{});}
   else if(otapIsRealworldSceneCompatible("cardboard_box",_plainVis)){out+=_svgRw("cardboard_box",{});}
   else if(otapIsRealworldSceneCompatible("fence_wall",_plainVis)){const mL=_plainVis.match(/(\d+(?:[.,]\d+)?)\s*m\s*(?:lưới|hàng rào)/i);out+=_svgRw("fence_wall",mL?{totalLabel:`Tổng lưới rào 3 cạnh: ${mL[1]} m`}:{});}
@@ -1391,9 +1400,15 @@ function otapBuildGradeFirewallDirective(grade){
   4) HÌNH HỌC KHÔNG GIAN & LỜI GIẢI TRỰC QUAN: Hình đề bài chỉ vẽ bản thô đúng giả thuyết (vẽ điểm M, N nếu giả thuyết nêu rõ, không vẽ góc vuông nếu đề không cho vuông góc). Lời giải từng ý a), b), c), d) PHẢI lập luận đầy đủ 2–3 bước bám theo đúng các đỉnh/đường/mặt trên hình vẽ (cấm viết cộc lốc kiểu "Kiểm tra tính song song (Sai)" hay tự mâu thuẫn kết luận với đáp án Đúng/Sai).`;
   }
   return `
---- TƯỜNG LỬA KHÓA CỨNG CHƯƠNG TRÌNH TOÁN 12 (GDPT 2018 – KNTT) ---
-• PHẠM VI HỢP LỆ (6 chương Toán 12): T12_C1 (Ứng dụng đạo hàm khảo sát hàm số), T12_C2 (Vectơ & Hệ tọa độ Oxyz), T12_C3 (Các số đặc trưng đo độ phân tán mẫu ghép nhóm), T12_C4 (Nguyên hàm & Tích phân), T12_C5 (PT mặt phẳng, đường thẳng, mặt cầu Oxyz), T12_C6 (Xác suất có điều kiện & Bayes).
-• CẤM TUYỆT ĐỐI: hàm trùng phương ax^4+bx^2+c, số phức, vi phân ẩn bậc đại học dx/dt, dy/dt; nếu đề HK1 cấm tuyệt đối kiến thức HK2 (Chương 4/5/6).`;
+--- TƯỜNG LỬA & BỘ QUY TẮC BÀI TOÁN THỰC TẾ [VD] TOÁN 12 (GDPT 2018 – KNTT) ---
+• PHẠM VI HỢP LỆ (6 chương Toán 12 KNTT):
+  - T12_C1 (Đạo hàm & Khảo sát hàm số): (1) Tối ưu hình học — PHÂN BIỆT RÕ HÌNH & CÔNG THỨC: (a) Bể hình hộp đáy vuông không nắp [scene:open_tank]: V=x²h, S=x²+4xh ⇒ x=∛(2V) (VD V=32 ⇒ x=4); (b) Thùng/lon hình trụ KHÔNG NẮP [scene:open_cylinder, openTop:true]: V=πr²h, S=πr²+2πrh ⇒ r=∛(V/π) (VD V=27π ⇒ r=3, V=64π ⇒ r=4 — CẤM dùng open_tank và CẤM dùng công thức hình hộp!); (c) Lon hình trụ CÓ NẮP [scene:open_cylinder, openTop:false]: S=2πr²+2πrh ⇒ r=∛(V/(2π)) (VD V=16π ⇒ r=2, V=54π ⇒ r=3); (d) Cắt tôn gấp hộp [scene:cardboard_box], dây cáp qua sông [scene:river_cable]; (2) Kinh tế–sản xuất (giảm giá vé/thuê x tăng khách tối ưu R(x)/L(x) [scene:travel_revenue], chi phí/lợi nhuận biên, lô hàng–kho bãi [scene:textile_factory]); (3) Chuyển động–vật lí s(t)->v(t), a(t) cực trị [scene:vehicle_motion]; (4) Khớp hàm cổng vòm/cầu/nhiệt độ & tương giao theo cao độ m.
+  - T12_C2 (Vectơ & Tọa độ Oxyz): (1) Cân bằng lực 3D (giá đỡ 3 chân, đèn treo 3–4 dây ΣF+P=0 [scene:chandelier_force], kiểm kĩ góc với trục Oz vs mặt ngang); (2) Radar–drone–cứu trợ theo tham số t tìm khoảng cách min [scene:two_objects_xyz/drone_xyz]; (3) Góc phân tử NH3/CH4, góc camera, công A=F·d, vận tốc gió/dòng chảy; (4) Cầu dây văng & nút khung không gian.
+  - T12_C3 (Độ phân tán mẫu ghép nhóm): So sánh độ ổn định/đồng đều (s², s) và phát hiện ngoại lệ (Δ_Q) bằng bảng [DIAGRAM:{"diagramType":"freq_table",...}].
+  - T12_C4 (Nguyên hàm – Tích phân): (1) Chuyển động–phanh xe (chặn đúng v(t_dừng)=0, có thể thêm phản xạ chậm [scene:vehicle_motion]); (2) Diện tích cổng vòm/parabol/hoa văn [scene:parabolic_bridge]; (3) Thể tích bình/lọ hoa tròn xoay & đường hầm/đê chắn sóng V=∫S(x)dx; (4) Lưu lượng bơm/xả r(t) & điện năng ∫P(t)dt.
+  - T12_C5 (Mặt phẳng, Đường thẳng, Mặt cầu Oxyz): (1) Vùng phủ sóng mặt cầu & kiểm soát không lưu UAV [scene:drone_sphere]; (2) Mái nghiêng pin mặt trời/thanh giằng (góc, khoảng cách, cắt/chéo [scene:solar_panel]); (3) Tối ưu lai Oxyz + đạo hàm đặt trạm trung chuyển.
+  - T12_C6 (Xác suất có điều kiện & Bayes): (1) Sàng lọc y tế/xét nghiệm (độ nhạy, độ đặc hiệu, dương tính giả — tránh nhầm P(A|B) và P(B|A)); (2) Kiểm soát chất lượng nhiều máy/dây chuyền; (3) Lọc thư rác/gian lận tài chính; (4) Bảng 2×2, rút không hoàn lại & dự báo 2 vòng.
+• CẤM TUYỆT ĐỐI: hàm trùng phương ax^4+bx^2+c, số phức, vi phân ẩn dx/dt, dy/dt; nếu đề HK1 cấm tuyệt đối kiến thức HK2 (T12_C4/C5/C6).`;
 }
 const OTAP_CHAPTER_TITLE_FALLBACK={
   "T10_C1":"Mệnh đề và tập hợp","T10_C2":"BPT và hệ BPT bậc nhất hai ẩn","T10_C3":"Hệ thức lượng trong tam giác","T10_C4":"Vectơ","T10_C5":"Số đặc trưng mẫu không ghép nhóm","T10_C6":"Hàm số, đồ thị và ứng dụng","T10_C7":"Phương pháp tọa độ trong mặt phẳng","T10_C8":"Đại số tổ hợp","T10_C9":"Tính xác suất theo định nghĩa cổ điển","T10_CD":"Chuyên đề học tập Toán 10",
@@ -1570,7 +1585,7 @@ if(typeof window.isForbiddenInGrade12Term1Final==="function"&&window.isForbidden
 if(!opts.existingExamAudit&&q.type!=="tf"&&typeof inferCognitiveLevelFromSolution==="function"){const _reqL=String(q.level||"").toUpperCase().trim();const _infL=String(inferCognitiveLevelFromSolution(q)||"").toUpperCase().trim();if(_reqL&&_infL&&_reqL!==_infL&&((_reqL==="NB"&&_infL==="VD")||(_reqL==="VD"&&_infL==="NB")||(_reqL==="TH"&&_infL==="VD"&&/(tối ưu|tốn ít vật liệu|diện tích toàn phần nhỏ nhất|chi phí nhỏ nhất|lợi nhuận lớn nhất)/i.test(plainQ)))){addReject(idx,`Sai mức độ nhận thức theo ma trận: yêu cầu [${_reqL}] nhưng độ khó thực tế lời giải là [${_infL}]`);}}
 if(q.type==="mcq"){const opts=Array.isArray(q.options)?q.options.map(o=>String(o||"").replace(/<[^>]+>/g,"").trim()).filter(Boolean):[];const distinctOpts=new Set(opts.map(o=>o.toLowerCase().replace(/\s+/g,"")));if(opts.length!==4||distinctOpts.size<4||typeof q.answer!=="number"||q.answer<0||q.answer>3){addReject(idx,"Câu MCQ thiếu đủ 4 phương án phân biệt hoặc chỉ số đáp án không hợp lệ");}else if(opts.some(o=>/\b(?:outdoor|indoor|option|answer|correct|wrong)\b/i.test(o))){addReject(idx,"Phương án MCQ chứa từ tiếng Anh rác không hợp lệ");}}else if(q.type==="tf"){const sts=Array.isArray(q.statements)?q.statements:[];if(sts.length!==4||sts.some(s=>!s||typeof s.correct!=="boolean"||!String(s.text||"").replace(/<[^>]+>/g,"").trim())){addReject(idx,"Câu Đúng/Sai thiếu đủ 4 mệnh đề hợp lệ a, b, c, d");}else{const trueCnt=sts.filter(s=>s.correct===true).length;if(trueCnt===0||trueCnt===4){addReject(idx,`Câu Đúng/Sai có ${trueCnt}Đ–${4-trueCnt}S (không tự nhiên, bắt buộc 1Đ–3S, 2Đ–2S hoặc 3Đ–1S)`);}}}else if(q.type==="short"){const cleanAns0=String(q.answer??"").replace(/<[^>]+>/g,"").replace(/\s+/g,"").trim();if(!cleanAns0||!/^-?\d+(?:[.,]\d+)?$/.test(cleanAns0)){addReject(idx,"Câu Trả lời ngắn phải có đáp số là 1 giá trị số duy nhất");}else if(cleanAns0.length>4){addReject(idx,`Đáp số Trả lời ngắn '${cleanAns0}' vượt quá 4 ký tự chuẩn phiếu tô`);}
 if(/[.,]/.test(cleanAns0)&&!/làm tròn|hàng phần|chữ số thập phân/i.test(plainQ)&&cleanAns0.split(/[.,]/)[1]?.length>=2){addReject(idx,"Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn");}}else if(q.type==="essay"){const plainSolE=String((q._rawSource&&q._rawSource.solution)||q.solution||"").replace(/<[^>]+>/g," ").trim();if(!plainSolE||plainSolE.length<15){addReject(idx,"Câu Tự luận thiếu lời giải chi tiết từng bước");}}
-const ansAlignErrs=otapVerifyQuestionAnswerAlignment(q);ansAlignErrs.forEach(msg=>addReject(idx,msg));const mtErrs=otapFindMathTypeDefectsInQuestion(q);if(mtErrs.length>0)addReject(idx,"Lỗi công thức MathType: "+mtErrs.join("; "));if(/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(String(q.q||"")+String(q.solution||""))){addReject(idx,"Còn sót thẻ hình [DIAGRAM]/[WEB_MODEL] chưa được render");}
+const ansAlignErrs=otapVerifyQuestionAnswerAlignment(q);ansAlignErrs.forEach(msg=>addReject(idx,msg));if(typeof otapInspectAndHealCylinderOptQuestion==="function"){const _cylChk=otapInspectAndHealCylinderOptQuestion(q,false);if(_cylChk&&_cylChk.issues.length>0)_cylChk.issues.forEach(m=>addReject(idx,m));}const mtErrs=otapFindMathTypeDefectsInQuestion(q);if(mtErrs.length>0)addReject(idx,"Lỗi công thức MathType: "+mtErrs.join("; "));if(/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(String(q.q||"")+String(q.solution||""))){addReject(idx,"Còn sót thẻ hình [DIAGRAM]/[WEB_MODEL] chưa được render");}
 const qLvl=String(q.level||"").toUpperCase().trim();if(q.type!=="tf"&&qLvl==="NB"){const isHeavyRealworld=/(đặt\s+x|lập\s+hàm|tối\s+ưu|lớn\s+nhất.*chi\s+phí|doanh\s+thu.*lớn\s+nhất|cắt\s+bỏ\s+4\s+góc|rào.*tường|hải\s+đăng|cứu\s+hỏa|radar|cọc\s+tiêu|trụ\s+bơm|tham\s+số\s+m)/i.test(plainQ);if(isHeavyRealworld){addReject(idx,"Vượt mức độ nhận thức: câu [NB] nhưng chứa bài toán thực tế nhiều bước hoặc tham số (thuộc [VD])");}}
 if(q.type==="tf"&&grade==="12"&&Array.isArray(q.statements)&&q.statements.length===4){const stD=String(q.statements[3]?.text||"").replace(/<[^>]+>/g," ");if(/(bể nước|hàng rào|rào vườn|hải đăng|cắt bỏ 4 góc|doanh thu|lợi nhuận|chuyến tour|mô hình hóa)/i.test(stD)){addReject(idx,"Ý d) câu Đúng/Sai phải là vận dụng tính toán nhiều bước cơ bản, không mô hình hóa thực tiễn");}
 if(/tiếp tuyến.*hệ số góc|phương trình tiếp tuyến tại điểm/i.test(stD)){addReject(idx,"Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toán 12)");}}
@@ -4674,6 +4689,7 @@ function openEditQuestionModal(qId,editCtx){
   const aiStEl=document.getElementById('eq-ai-status');
   if(aiNoteEl)aiNoteEl.value=(editCtx&&editCtx.auditHint)?String(editCtx.auditHint):"";
   if(aiStEl)aiStEl.innerText="";
+  if(typeof populateEditQuestionAiPresets==="function")populateEditQuestionAiPresets();
   toggleEditQuestionFieldsByType();
   const _eqm=document.getElementById('edit-question-modal');
   if(_eqm){_eqm.classList.remove('hidden');otapBringModalToFront(_eqm,1200);}
@@ -5592,7 +5608,7 @@ const levelPillsHtml=[`<button type="button" class="exam-lv-pill ${activeLevelFi
 const syncSt=window._examSyncState||{};let syncBannerHtml="";if(canStaffEdit&&unsyncedLocalExams.length>0){syncBannerHtml=`<div class="exam-sync-strip danger"><span>⚠️ Có <b>${unsyncedLocalExams.length} đề</b> chưa phát hành lên máy chủ (điện thoại HS chưa thấy). Bấm <b>🚀 Phát hành</b> phía trên.</span></div>`;}else if(!canStaffEdit&&syncSt.status==='syncing'){syncBannerHtml=`<div class="exam-sync-strip ok"><span>${syncSt.text}</span></div>`;}else if(canStaffEdit&&syncSt.text){syncBannerHtml=`<div class="exam-sync-strip ${syncSt.status==='ok'?'ok':(syncSt.status==='warn'?'warn':'')}"><span>${syncSt.text}</span></div>`;}
 let html=`
 <div class="card" style="padding:16px 18px;"><div class="panel-head-row"><div><h3 class="panel-head-title">📝 ĐỀ KIỂM TRA – ${CURRICULUM_TREE[gradeStr].name}</h3><div class="panel-head-sub">Phân theo mục kiểm tra và 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú) • Level 2 (Chuẩn TN THPT) • Level 3 (Khá – Giỏi 9+).</div></div><div class="panel-actions"><button type="button" class="btn btn-outline btn-sm" onclick="toggleExpandCollapseGroup('panel-exams', '.exam-sec-body, .exam-lv-body, .exam-ls-body', this)">📂 Mở tất cả</button>
-${canStaffEdit?`<button type="button" class="btn btn-outline btn-sm" style="border-color:#0284c7;color:#0369a1;" onclick="openUniversalMoveExamModal({grade:'${gradeStr}',area:'test'})" title="Chọn 1 hoặc nhiều đề để di chuyển đến bất kì Khối / Mục / Level / Bài học nào">📦 Di chuyển đề</button><button type="button" class="btn btn-outline btn-sm" onclick="otapNormalizeAndRenumberAllExams({silent:false,syncCloud:true})" title="Tự chuyển đề cuối kì bị lạc, đặt tên chuẩn Khối X – Đề Y, đánh số lại liên tục và đồng bộ">🔢 Chuẩn hóa &amp; đánh số</button><button type="button" class="btn btn-sm" style="background:${unsyncedLocalExams.length>0?'#dc2626':'#0f766e'};" onclick="openSyncCenterModal()">🚀 Phát hành${unsyncedLocalExams.length>0?` (${unsyncedLocalExams.length})`:''}</button>`:`<button type="button" class="btn btn-sm" style="background:#1d4ed8;" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Cập nhật đề</button>`}
+${canStaffEdit?`<button type="button" class="btn btn-outline btn-sm" style="border-color:#0284c7;color:#0369a1;" onclick="openUniversalMoveExamModal({grade:'${gradeStr}',area:'test'})" title="Chọn 1 hoặc nhiều đề để di chuyển đến bất kì Khối / Mục / Level / Bài học nào">📦 Di chuyển đề</button><button type="button" class="btn btn-outline btn-sm" style="border-color:#d97706;color:#b45309;" onclick="otapQuickFixCylinderSitewide()" title="Quét nhanh toàn bộ Đề hiện có & Ngân hàng: sửa đúng hình trụ (open_cylinder) và công thức S=πr²+2πrh / 2πr²+2πrh (0 tốn API)">🛠️ Sửa lỗi Trụ/Hộp</button><button type="button" class="btn btn-outline btn-sm" onclick="otapNormalizeAndRenumberAllExams({silent:false,syncCloud:true})" title="Tự chuyển đề cuối kì bị lạc, đặt tên chuẩn Khối X – Đề Y, đánh số lại liên tục và đồng bộ">🔢 Chuẩn hóa &amp; đánh số</button><button type="button" class="btn btn-sm" style="background:${unsyncedLocalExams.length>0?'#dc2626':'#0f766e'};" onclick="openSyncCenterModal()">🚀 Phát hành${unsyncedLocalExams.length>0?` (${unsyncedLocalExams.length})`:''}</button>`:`<button type="button" class="btn btn-sm" style="background:#1d4ed8;" onclick="pullExamsFromGoogleSheets(false, true)">🔄 Cập nhật đề</button>`}
 ${canStaffEdit&&testExams.length>0?`<button type="button" class="btn btn-danger btn-sm" onclick="deleteAllExamsInGradeByAdmin()">🗑️ Xóa hết</button>`:''}
 </div></div>
 ${syncBannerHtml}
@@ -8971,4 +8987,256 @@ function executeMoveBankQuestionFromModal(){
   renderQuestionBankTreePanel();
   if(typeof renderPracticePanel==="function"){const pp=document.getElementById('panel-practice');if(pp&&!pp.classList.contains('hidden'))renderPracticePanel();}
   alert(`✅ Đã chuyển nhãn cho ${moved} câu hỏi sang ${otapGetLessonDisplayName(newG,newLs,newCh)}!`);
+}
+/* === V18 MODULE: CONDENSED GRADE 12 REAL-WORLD [VD] RULES & QUICK-PICK PRESETS IN EDIT MODAL === */
+const OTAP_REALWORLD_VD_PRESETS={
+  "COMMON":[
+    {short:"🎨 Vẽ lại hình chuẩn",note:"Giữ nguyên ý toán, chỉ bổ sung/vẽ lại thẻ hình bản thô [DIAGRAM:{...}] khớp 100% giả thuyết đề bài và hoàn thiện hình/BBT lời giải."},
+    {short:"📐 Chuẩn hóa lời giải",note:"Chuẩn hóa công thức MathType, tự kiểm chứng đáp án chính xác và trình bày lời giải chi tiết từng bước dễ hiểu."}
+  ],
+  "T12_C1":[
+    {short:"📦 Bể hộp vuông (open_tank)",note:"Đổi sang bài toán thực tế [VD] T12_C1 – Bể hình hộp chữ nhật đáy vuông không nắp V=x²h, S=x²+4xh (x=∛(2V), VD V=32 m³ ⇒ x=4 m), kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}] và BBT lời giải."},
+    {short:"🥫 Thùng/Lon trụ (open_cylinder)",note:"Đổi sang bài toán thực tế [VD] T12_C1 – Thùng/lon HÌNH TRỤ (không nắp: S=πr²+2πrh ⇒ r=∛(V/π), VD V=64π ⇒ r=4; có nắp: S=2πr²+2πrh ⇒ r=∛(V/(2π)), VD V=54π ⇒ r=3), BẮT BUỘC dùng [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_cylinder\",\"openTop\":true}] (CẤM dùng open_tank) và BBT lời giải."},
+    {short:"🔌 Dây cáp qua sông",note:"Đổi sang bài toán thực tế [VD] T12_C1 – Đường đi / dây cáp ngắn nhất qua 2 môi trường hoặc bờ sông đến đảo, số đẹp, kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_cable\"}] và BBT lời giải."},
+    {short:"🎫 Giá vé / Doanh thu",note:"Đổi sang bài toán thực tế [VD] T12_C1 – Kinh tế tối ưu giá vé/giá thuê (giảm giá x thì khách tăng k·x) lập hàm doanh thu R(x) hoặc lợi nhuận L(x), kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"travel_revenue\"}] và BBT lời giải."},
+    {short:"🏭 Chi phí / Lô hàng",note:"Đổi sang bài toán thực tế [VD] T12_C1 – Sản xuất theo lô, chi phí biên hoặc lợi nhuận tối ưu P(x), kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"textile_factory\"}] và BBT lời giải."},
+    {short:"🚗 Chuyển động v(t), a(t)",note:"Đổi sang bài toán thực tế [VD] T12_C1 – Vận tốc và gia tốc từ s(t) tìm thời điểm vận tốc cực đại/cực tiểu hoặc gia tốc triệt tiêu, kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"vehicle_motion\"}] và BBT lời giải."},
+    {short:"🌉 Khớp hàm / Tương giao",note:"Đổi sang bài toán thực tế [VD] T12_C1 – Đọc đồ thị & mô hình hóa cổng vòm/cầu/địa hình (hàm bậc ba hoặc phân thức) kết hợp tương giao theo cao độ m, có đồ thị chuẩn và lời giải chi tiết."}
+  ],
+  "T12_C2":[
+    {short:"💡 Cân bằng lực 3D",note:"Đổi sang bài toán thực tế [VD] T12_C2 – Cân bằng lực 3D (giá đỡ 3 chân hoặc đèn treo 3–4 dây đối xứng, kiểm đúng góc với trục Oz), kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"chandelier_force\",\"cables\":3}]."},
+    {short:"🚁 Radar / Drone Oxyz",note:"Đổi sang bài toán thực tế [VD] T12_C2 – Hàng không, radar hoặc drone cứu trợ gắn hệ trục Oxyz, quỹ đạo theo tham số t tìm khoảng cách nhỏ nhất/vùng cảnh báo, kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\"}]."},
+    {short:"⚛️ Góc phân tử / Camera",note:"Đổi sang bài toán thực tế [VD] T12_C2 – Tính góc liên kết phân tử (CH4/NH3) hoặc góc mở camera/đèn pha, công A = F·d bằng tích vô hướng tọa độ Oxyz, số liệu gọn đẹp."},
+    {short:"🏗️ Cầu dây văng / Khung",note:"Đổi sang bài toán thực tế [VD] T12_C2 – Kiến trúc cầu dây văng/mái vòm gắn Oxyz tính góc giữa hai cáp neo hoặc khoảng cách giữa hai nút khung, kèm hình vẽ bản thô [DIAGRAM]."}
+  ],
+  "T12_C3":[
+    {short:"📊 So sánh ổn định (s², s)",note:"Đổi sang bài toán thực tế [VD] T12_C3 – So sánh độ ổn định/đồng đều của 2 dây chuyền sản xuất hoặc 2 nhóm khảo sát bằng phương sai, độ lệch chuẩn, kèm bảng [DIAGRAM:{\"diagramType\":\"freq_table\",...}]."},
+    {short:"📌 Tứ phân vị & Ngoại lệ",note:"Đổi sang bài toán thực tế [VD] T12_C3 – Tính khoảng tứ phân vị Δ_Q và kiểm tra giá trị ngoại lệ từ mẫu số liệu ghép nhóm thực tế, kèm bảng [DIAGRAM:{\"diagramType\":\"freq_table\",...}]."}
+  ],
+  "T12_C4":[
+    {short:"🛑 Phanh xe / Phản xạ",note:"Đổi sang bài toán thực tế [VD] T12_C4 – Chuyển động & phanh xe (cho a(t), v0, tính quãng đường đến khi dừng hẳn v(t_dừng)=0, có thể kèm chậm phản xạ), kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"vehicle_motion\"}]."},
+    {short:"🏛️ Cổng vòm / Diện tích",note:"Đổi sang bài toán thực tế [VD] T12_C4 – Diện tích hình phẳng trang trí cổng vòm parabol/cửa kính và tính chi phí vật liệu, kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\"}]."},
+    {short:"🏺 Bình chứa / Mặt cắt",note:"Đổi sang bài toán thực tế [VD] T12_C4 – Thể tích vật thể tròn xoay (lọ hoa/bình chứa ra lít) hoặc đường hầm/đê chắn sóng qua thiết diện ngang V = ∫S(x)dx."},
+    {short:"💧 Dòng chảy / Điện năng",note:"Đổi sang bài toán thực tế [VD] T12_C4 – Tốc độ bơm/xả nước r(t) hoặc công suất điện P(t), tính lượng tích lũy bằng tích phân xác định."}
+  ],
+  "T12_C5":[
+    {short:"📡 Radar / Mặt cầu (S)",note:"Đổi sang bài toán thực tế [VD] T12_C5 – Vùng phủ sóng mặt cầu (S) và kiểm soát không lưu UAV/máy bay trong Oxyz, kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_sphere\"}]."},
+    {short:"☀️ Pin mặt trời / Mái",note:"Đổi sang bài toán thực tế [VD] T12_C5 – Lắp pin mặt trời trên mái nghiêng/thanh giằng tính góc với mặt sàn, khoảng cách điểm–mặt phẳng, kèm [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"solar_panel\"}]."},
+    {short:"📍 Tối ưu lai Oxyz + Hàm",note:"Đổi sang bài toán thực tế [VD] T12_C5 – Tìm vị trí trạm thu phát trên mặt phẳng/đường thẳng tối thiểu tổng độ dài dây cáp nối tới các điểm mốc trong Oxyz."}
+  ],
+  "T12_C6":[
+    {short:"🧪 Sàng lọc y tế (Bayes)",note:"Đổi sang bài toán thực tế [VD] T12_C6 – Xét nghiệm y khoa (độ nhạy, độ đặc hiệu, tỉ lệ mắc bệnh), tính xác suất mắc bệnh thật khi dương tính bằng công thức Bayes (chú ý phân biệt P(A|B) và P(B|A))."},
+    {short:"⚙️ Dây chuyền phế phẩm",note:"Đổi sang bài toán thực tế [VD] T12_C6 – Kiểm soát chất lượng 2–3 máy/dây chuyền sản xuất, tính xác suất phế phẩm (toàn phần) và truy nguồn máy lỗi (Bayes)."},
+    {short:"🛡️ Lọc spam / Gian lận",note:"Đổi sang bài toán thực tế [VD] T12_C6 – Phân loại thư rác/an ninh mạng hoặc cảnh báo gian lận tài chính bằng công thức xác suất toàn phần và Bayes."},
+    {short:"📋 Bảng 2×2 / 2 vòng",note:"Đổi sang bài toán thực tế [VD] T12_C6 – Khảo sát nhân khẩu học bảng 2×2 hoặc rút thăm không hoàn lại/phỏng vấn 2 vòng tính xác suất có điều kiện."}
+  ]
+};
+function otapGetPresetsForEditModal(){
+  const g=String(document.getElementById("eq-grade")?.value||selectedFolderGrade||"12");
+  const lsEl=document.getElementById("eq-lesson");
+  const chId=String((lsEl&&lsEl.selectedOptions&&lsEl.selectedOptions[0]?.dataset?.ch)||"").toUpperCase();
+  const list=[];
+  if(chId&&OTAP_REALWORLD_VD_PRESETS[chId]){
+    list.push(...OTAP_REALWORLD_VD_PRESETS[chId]);
+  }else if(g==="12"){
+    ["T12_C1","T12_C2","T12_C3","T12_C4","T12_C5","T12_C6"].forEach(k=>{
+      if(OTAP_REALWORLD_VD_PRESETS[k])list.push(OTAP_REALWORLD_VD_PRESETS[k][0]);
+    });
+  }
+  list.push(...OTAP_REALWORLD_VD_PRESETS.COMMON);
+  return{grade:g,chapterId:chId,list};
+}
+function populateEditQuestionAiPresets(){
+  const sel=document.getElementById("eq-ai-preset");
+  const chipsEl=document.getElementById("eq-ai-quick-chips");
+  const info=otapGetPresetsForEditModal();
+  if(sel){
+    let opts=`<option value="">🎯 Chọn nhanh dạng thực tế ${info.chapterId||("Toán "+info.grade)}...</option>`;
+    info.list.forEach((it,idx)=>{
+      opts+=`<option value="${idx}">${otapEscapeHtmlAttr(it.short)}</option>`;
+    });
+    if(info.grade==="12"){
+      const chNames={"T12_C1":"C1 Đạo hàm","T12_C2":"C2 Vectơ Oxyz","T12_C3":"C3 Thống kê","T12_C4":"C4 Tích phân","T12_C5":"C5 MP-ĐT-MC","T12_C6":"C6 Bayes"};
+      Object.keys(chNames).forEach(ck=>{
+        if(ck===info.chapterId)return;
+        opts+=`<optgroup label="${chNames[ck]}">`;
+        (OTAP_REALWORLD_VD_PRESETS[ck]||[]).forEach((it,i2)=>{
+          opts+=`<option value="${ck}:${i2}">${otapEscapeHtmlAttr(it.short)}</option>`;
+        });
+        opts+=`</optgroup>`;
+      });
+    }
+    sel.innerHTML=opts;
+  }
+  if(chipsEl){
+    chipsEl.innerHTML=info.list.slice(0,5).map((it,idx)=>`<button type="button" class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:0.75rem;border-color:#86efac;color:#065f46;background:#fff;" onclick="applyEditQuestionAiPreset('${idx}')">${otapEscapeHtmlAttr(it.short)}</button>`).join("");
+  }
+}
+function applyEditQuestionAiPreset(val){
+  const v=String(val||"").trim();
+  if(!v)return;
+  let picked=null;
+  if(v.includes(":")){
+    const [ck,iStr]=v.split(":");
+    picked=(OTAP_REALWORLD_VD_PRESETS[ck]||[])[parseInt(iStr,10)]||null;
+  }else{
+    picked=otapGetPresetsForEditModal().list[parseInt(v,10)]||null;
+  }
+  if(!picked)return;
+  const noteEl=document.getElementById("eq-ai-note");
+  if(noteEl){
+    noteEl.value=picked.note;
+    noteEl.focus();
+  }
+  const stEl=document.getElementById("eq-ai-status");
+  if(stEl)stEl.innerText=`💡 Đã điền mẫu "${picked.short}" — bấm nút xanh "✨ AI tự sửa & bổ sung" để áp dụng ngay (có thể chỉnh thêm chữ nếu muốn).`;
+}
+/* === V19 MODULE: EXACT CYLINDER VS BOX VERIFIER & 1-CLICK SITE-WIDE FAST REPAIR (0 API) === */
+function otapInspectAndHealCylinderOptQuestion(qObj,applyFix){
+  const res={isCylinderOpt:false,issues:[],fixed:false};
+  if(!qObj||typeof qObj!=="object")return res;
+  const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
+  const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
+  const plainQ=otapStripHtmlKeepTokens(replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawQ,()=>" "),()=>" ")).replace(/\$/g," ");
+  const isCyl=/(hình\s*trụ|khối\s*trụ|lon\s*trụ|thùng.*trụ|bể.*trụ)/i.test(plainQ);
+  const isOpt=/(diện\s*tích\s*toàn\s*phần|tiết\s*kiệm|nguyên\s*liệu|vật\s*liệu|nhỏ\s*nhất|tối\s*thiểu)/i.test(plainQ);
+  if(!isCyl)return res;
+  const hasWrongTankTag=/"scene"\s*:\s*"open_tank"/i.test(rawQ+rawSol)||(/open_tank/i.test(String(qObj.realworld_scene||"")));
+  const hasBoxSvgInQ=/<polygon[^>]*fill="#bae6fd"[^>]*>[\s\S]*?<polygon[^>]*fill="#93c5fd"/i.test(String(qObj.q||""));
+  if(hasWrongTankTag||hasBoxSvgInQ){
+    res.issues.push("Sai hình vẽ: đề bài cho HÌNH TRỤ nhưng đang gắn hình hộp chữ nhật (open_tank)");
+  }
+  if(!isOpt)return res;
+  const mV=plainQ.match(/V\s*=\s*(\d+(?:[.,]\d+)?)\s*(?:\\?pi|π)?\s*(?:\(?\s*(m\^?3|m³|cm\^?3|cm³|dm\^?3|dm³|lít|ml)\)?)?/i);
+  if(!mV)return res;
+  res.isCylinderOpt=true;
+  const vCoeff=parseFloat(mV[1].replace(",","."));
+  if(!isFinite(vCoeff)||vCoeff<=0)return res;
+  const hasPi=new RegExp(`V\\s*=\\s*${mV[1].replace(".","\\.")}\\s*(?:\\\\?pi|π)`,"i").test(plainQ);
+  const unit=(mV[2]||"m³").replace(/\^?3/,"³");
+  const isOpenTop=/không\s*nắp|hở\s*nắp/i.test(plainQ);
+  const isClosedTop=/có\s*nắp|kín\s*nắp|hai\s*đáy/i.test(plainQ)&&!isOpenTop;
+  const openTop=isOpenTop||!isClosedTop;
+  const vOverPi=hasPi?vCoeff:(vCoeff/Math.PI);
+  const rCube=openTop?vOverPi:(vOverPi/2);
+  const rTrue=Math.cbrt(rCube);
+  const hTrue=openTop?rTrue:(2*rTrue);
+  const asksH=/(chiều\s*cao\s*h|tính\s*chiều\s*cao|độ\s*cao)/i.test(plainQ)&&!/bán\s*kính/i.test(plainQ);
+  const asksS=/(diện\s*tích\s*toàn\s*phần\s*nhỏ\s*nhất|tính\s*diện\s*tích)/i.test(plainQ)&&!/bán\s*kính|chiều\s*cao/i.test(plainQ);
+  const targetVal=asksS?(openTop?3*Math.PI*rTrue*rTrue:6*Math.PI*rTrue*rTrue):(asksH?hTrue:rTrue);
+  const isExactInt=Math.abs(targetVal-Math.round(targetVal))<1e-6;
+  const trueAnsStr=isExactInt?String(Math.round(targetVal)):(Math.round(targetVal*10)/10).toFixed(1).replace(".",",");
+  const curAnsNum=qObj.type==="short"?parseFloat(String(qObj.answer??"").replace(/<[^>]+>/g,"").replace(",",".").trim()):NaN;
+  const wrongMath=(qObj.type==="short"&&isFinite(curAnsNum)&&Math.abs(curAnsNum-targetVal)>0.15);
+  if(wrongMath){
+    const formulaTxt=openTop?"S(r)=πr²+2πrh ⇒ r=∛(V/π)":"S(r)=2πr²+2πrh ⇒ r=∛(V/(2π))";
+    res.issues.push(`Sai công thức hình trụ (${formulaTxt}): đáp số hiện tại ${qObj.answer}, kết quả đúng phải là ${trueAnsStr}`);
+  }
+  if(!applyFix||(res.issues.length===0&&!hasWrongTankTag&&!hasBoxSvgInQ))return res;
+  const vDisp=hasPi?`${mV[1]}π`:`${mV[1]}`;
+  const vLatex=hasPi?`${mV[1]}\\pi`:`${mV[1]}`;
+  const newTag=`[DIAGRAM:${JSON.stringify({diagramType:"realworld",scene:"open_cylinder",volume:`V = ${vDisp} ${unit}`,openTop})}]`;
+  let cleanQ=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawQ,()=>""),()=>"").replace(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b(?![^>]*class="[^"]*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)[\s\S]*?<\/svg>/gi,"").trim();
+  if(!isExactInt&&qObj.type==="short"&&!/làm tròn|hàng phần/i.test(cleanQ)){
+    cleanQ=cleanQ.replace(/\.?\s*$/," (làm tròn kết quả đến hàng phần mười).");
+  }
+  const nextRawQ=`${cleanQ} ${newTag}`;
+  const num2V=hasPi?`${2*vCoeff}\\pi`:`${2*vCoeff}`;
+  const hExpr=hasPi?`\\frac{${vCoeff}}{r^2}`:`\\frac{${vCoeff}}{\\pi r^2}`;
+  const sBaseLatex=openTop?`\\pi r^2`:`2\\pi r^2`;
+  const sPrimeCoef=openTop?`2\\pi`:`4\\pi`;
+  const rCubeLatex=hasPi?(openTop?`${vCoeff}`:`${vCoeff/2}`):(openTop?`\\frac{${vCoeff}}{\\pi}`:`\\frac{${vCoeff}}{2\\pi}`);
+  const rExactLatex=isExactInt?`${Math.round(rTrue)}`:`\\sqrt[3]{${rCubeLatex}} \\approx ${trueAnsStr}`;
+  const finalLine=asksS
+    ?`Diện tích toàn phần nhỏ nhất đạt được tại $r = ${rExactLatex}$ là $S_{\\min} \\approx ${trueAnsStr}$.`
+    :(asksH
+      ?`Chiều cao tương ứng là $h = ${openTop?"r":"2r"} \\approx ${trueAnsStr}\\text{ ${unit.replace("³","")}}$.`
+      :`Vậy bán kính đáy cần tìm là $r ${isExactInt?"=":"\\approx"} ${trueAnsStr}\\text{ ${unit.replace("³","")}}$.`);
+  const bbtTag=`[DIAGRAM:{"diagramType":"variation","x":["0","${trueAnsStr}","+∞"],"yp":["-","0","+"],"y":["+∞","S_min","+∞"],"yPos":["high","low","high"]}]`;
+  const nextRawSol=[
+    `Gọi $r > 0$ là bán kính đáy và $h > 0$ là chiều cao của hình trụ.`,
+    `Từ thể tích hình trụ $V = \\pi r^2 h = ${vLatex}$, suy ra $h = ${hExpr}$.`,
+    `Diện tích toàn phần hình trụ (${openTop?"không nắp = 1 đáy + xung quanh":"có nắp = 2 đáy + xung quanh"}) là: $S(r) = ${sBaseLatex} + 2\\pi r h = ${sBaseLatex} + \\frac{${num2V}}{r}$ với $r > 0$.`,
+    `Đạo hàm: $S'(r) = ${sPrimeCoef} r - \\frac{${num2V}}{r^2} = 0 \\Leftrightarrow r^3 = ${rCubeLatex} \\Leftrightarrow r = ${rExactLatex}$.`,
+    `Bảng biến thiên của $S(r)$ trên $(0; +\\infty)$:\n${bbtTag}`,
+    finalLine
+  ].join("\n");
+  qObj.q=nextRawQ;
+  qObj.realworld_scene="open_cylinder";
+  if(qObj.type==="short"&&wrongMath){
+    qObj.answer=trueAnsStr;
+    qObj.solution=nextRawSol;
+  }else if(hasWrongTankTag||hasBoxSvgInQ){
+    qObj.solution=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawSol,(full,jStr)=>{try{const sp=JSON.parse(jStr);if(sp&&sp.scene==="open_tank")return"";}catch(_){}return full;}),()=>"").trim()||nextRawSol;
+  }
+  qObj._rawSource={...(qObj._rawSource||{}),q:qObj.q,answer:qObj.answer,solution:qObj.solution};
+  qObj._mtNormalized=false;
+  qObj._bankEditedTs=Date.now();
+  applyMathTypeConversionToQuestion(qObj,true);
+  otapEnsureDualModeSolutionVisual(qObj);
+  res.fixed=true;
+  return res;
+}
+function otapQuickFixCylinderSitewide(){
+  if(currentUser.role!=="admin"&&currentUser.role!=="teacher")return;
+  let fixedExams=0,fixedExamQs=0,fixedBankQs=0,fixedDraftQs=0;
+  const touchedExamTitles=[];
+  const healList=(arr)=>{
+    if(!Array.isArray(arr))return 0;
+    let cnt=0;
+    for(let i=0;i<arr.length;i++){
+      if(!arr[i])continue;
+      const r=otapInspectAndHealCylinderOptQuestion(arr[i],true);
+      if(r&&r.fixed)cnt++;
+    }
+    return cnt;
+  };
+  const pools=otapReadJson('AI_CLONED_EXAM_POOLS',{});
+  let poolsChanged=false;
+  const allExams=getAllExamsList(true);
+  allExams.forEach(ex=>{
+    if(!ex||!ex.id)return;
+    const srcArr=Array.isArray(pools[ex.id])?pools[ex.id]:(window.PUBLISHED_EXAM_POOLS&&Array.isArray(window.PUBLISHED_EXAM_POOLS[ex.id])?window.PUBLISHED_EXAM_POOLS[ex.id]:null);
+    if(!srcArr||srcArr.length===0)return;
+    const cloned=srcArr.map(q=>athCloneQuestion(q));
+    const nFix=healList(cloned);
+    if(nFix>0){
+      pools[ex.id]=cloned;
+      if(window.PUBLISHED_EXAM_POOLS&&Array.isArray(window.PUBLISHED_EXAM_POOLS[ex.id])){window.PUBLISHED_EXAM_POOLS[ex.id]=cloned;}
+      poolsChanged=true;
+      fixedExams++;
+      fixedExamQs+=nFix;
+      touchedExamTitles.push(`• ${ex.title||ex.id} (${nFix} câu)`);
+    }
+  });
+  if(poolsChanged)otapWriteJson('AI_CLONED_EXAM_POOLS',pools);
+  if(Array.isArray(window._lastAiGeneratedBatch)){
+    window._lastAiGeneratedBatch.forEach(it=>{
+      if(it&&Array.isArray(it.questions)){fixedDraftQs+=healList(it.questions);}
+    });
+  }
+  fixedBankQs+=healList(window.ALL_QUESTIONS||[]);
+  try{
+    const saved=otapReadJson('CUSTOM_WORD_QUESTIONS',[]);
+    if(healList(saved)>0)otapWriteJson('CUSTOM_WORD_QUESTIONS',saved);
+  }catch(_){}
+  if(typeof renderExamsPanel==="function"){const ep=document.getElementById('panel-exams');if(ep&&!ep.classList.contains('hidden'))renderExamsPanel();}
+  if(typeof renderQuestionBankTreePanel==="function"){const bp=document.getElementById('panel-bank');if(bp&&!bp.classList.contains('hidden'))renderQuestionBankTreePanel();}
+  if(typeof renderAiGeneratedReviewBox==="function"&&Array.isArray(window._lastAiGeneratedBatch)&&window._lastAiGeneratedBatch.length>0){
+    const rv=document.getElementById('ai-exam-preview-box');
+    if(rv&&!rv.classList.contains('hidden'))renderAiGeneratedReviewBox(window._lastAiGeneratedBatch,window._aiPreviewActiveIdx||0);
+  }
+  const totalFixed=fixedExamQs+fixedBankQs+fixedDraftQs;
+  if(totalFixed===0){
+    alert("✅ Đã quét toàn bộ Đề hiện có & Ngân hàng: KHÔNG còn câu nào bị nhầm hình hộp thành hình trụ hay sai công thức hình trụ!");
+    return;
+  }
+  const msg=`✅ ĐÃ SỬA XONG TOÀN BỘ TRANG WEB (0 tốn API)!\n• Đề hiện có: ${fixedExamQs} câu (trong ${fixedExams} đề)\n• Đề nháp AI đang mở: ${fixedDraftQs} câu\n• Ngân hàng câu hỏi: ${fixedBankQs} câu${touchedExamTitles.length?"\n\nCác đề đã sửa:\n"+touchedExamTitles.slice(0,10).join("\n"):""}\n\n👉 Tất cả đã đổi sang hình trụ chuẩn (open_cylinder) và tính lại đúng công thức S = πr² + 2πrh ⇒ r = ∛(V/π).`;
+  if(typeof otapHasSavedGitHubToken==="function"&&otapHasSavedGitHubToken()&&poolsChanged){
+    if(confirm(msg+"\n\nThầy có muốn đồng bộ ngay các đề vừa sửa lên GitHub không?")){
+      publishExamsDirectlyToGitHub({silent:false});
+    }
+  }else{
+    alert(msg);
+  }
 }
