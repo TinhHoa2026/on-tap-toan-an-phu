@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T14:22:37.225Z",
+  "updatedAt": "2026-12-20T14:22:41.539Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -286,6 +286,15 @@
       "reasonKey": "Sai mức độ tại Câu 27: ma trận yêu cầu [VD] nhưng câu mang mức [trống]",
       "label": "GV đã duyệt mức độ [ĐS] cho dạng câu: \"Trong không gian $Oxyz$, cho hai vectơ $\\overrightarrow{a} = (5; -2;...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvxqusp_auc",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "trong không gian với hệ tọa độ oxyz cho ba vectơ vec a = 1 -2 2 vec b = 2 3 -1 và vec c = 0 1 3 xét tính đúng ",
+      "reasonKey": "Câu Đúng/Sai có 4Đ–0S (không tự nhiên, bắt buộc 1Đ–3S, 2Đ–2S hoặc 3Đ–1S)",
+      "label": "GV chấp nhận câu (Câu Đúng/Sai có 4Đ–0S (không tự nhiên, bắt buộc 1Đ–3S, ): \"Trong không gian với hệ tọa độ $Oxyz$, cho ba vectơ $\\vec{...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -342,7 +351,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1086,
+      "count": 1090,
       "updatedAt": "20/12/2026"
     },
     {
@@ -370,7 +379,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6260,
+      "count": 6265,
       "updatedAt": "20/12/2026"
     },
     {
