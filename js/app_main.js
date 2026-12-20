@@ -2031,7 +2031,8 @@ async function otapGenerateMissingSlotQuestionsBatched(missingSlots,existingQues
     const intraBan=otapCollectIntraExamBanContext(workingPool,null);
     const bannedVisuals=[...new Set([...(registry?.visualSet||[]),...intraBan.visuals])].slice(-30);
     const bannedScenes=[...new Set([...(registry?.recentScenes||[]),...intraBan.scenes])].slice(-18);
-    const freshScenes=(registry?.availableFreshScenes||OTAP_ALL_REALWORLD_SCENES).filter(sc=>!bannedScenes.includes(sc)).slice(0,10);
+    const gPoolSup=OTAP_GRADE_SCENE_POOL[String(aiObj.grade||"12")]||OTAP_ALL_REALWORLD_SCENES;
+    const freshScenes=(registry?.availableFreshScenes||gPoolSup).filter(sc=>gPoolSup.includes(sc)&&!bannedScenes.includes(sc)).slice(0,10);
     const slotSpecs=chunk.map((sl,si)=>({
       order:si+1,
       chapterId:sl.chapterId||"",
@@ -2042,7 +2043,7 @@ async function otapGenerateMissingSlotQuestionsBatched(missingSlots,existingQues
       points:sl.type==="tf"?1.0:(sl.type==="essay"?1.0:(sl.type==="short"?0.5:0.25)),
       stepRule:sl.type==="tf"?(sl.level==="NB"?"Câu Đúng/Sai mức [NB] (4 ý a,b,c mức NB nhìn công thức/đồ thị ra ngay, ý d TH nhẹ; KHÔNG 4Đ-0S hay 0Đ-4S)":(sl.level==="TH"?"Câu Đúng/Sai mức [TH] (4 ý a,b NB; c,d TH biến đổi 2 bước chuẩn; KHÔNG 4Đ-0S hay 0Đ-4S)":(sl.level==="VD"?"Câu Đúng/Sai mức [VD] (4 ý a NB, b TH, c TH/VD, d VD tính toán nhiều bước phân hóa cao; KHÔNG 4Đ-0S hay 0Đ-4S)":"4 ý a) NB, b) NB, c) TH, d) VD (KHÔNG 4Đ-0S hay 0Đ-4S)"))):(sl.level==="NB"?"[NB] ĐÚNG 1 bước nhận diện/đọc hình, CẤM bài toán thực tế nhiều bước":(sl.level==="TH"?"[TH] ĐÚNG 2 bước biến đổi/tính toán cơ bản":"[VD] Từ 3 bước trở lên / mô hình hóa thực tế hoặc tham số"))
     }));
-    const suppPrompt=`${AI_STRICT_PROMPT_RULES}
+    const suppPrompt=`${AI_STRICT_PROMPT_RULES}${typeof otapBuildGradeFirewallDirective==="function"?otapBuildGradeFirewallDirective(aiObj.grade):""}
 === LỆNH SINH BỔ SUNG CHÍNH XÁC ${chunk.length} CÂU CÒN THIẾU THEO MA TRẬN (KHÔNG ĐƯỢC TRÙNG LẶP) ===
 ${region.promptRule}
 Khối: Toán ${aiObj.grade} | Tiêu đề đề: ${aiObj.title||""}.
@@ -2074,12 +2075,49 @@ ${JSON.stringify(slotSpecs)}`;
   return created;
 }
 
+function otapPickBestRealworldChapterForGrade(grade,allowedChapterIds,seedIdx){
+  const g=String(grade||"12");
+  const allowed=Array.isArray(allowedChapterIds)&&allowedChapterIds.length>0?allowedChapterIds.map(x=>String(x).toUpperCase()):[];
+  const prefMap={
+    "10":[
+      {ch:"T10_C2",ls:"T10_C2_B4"},
+      {ch:"T10_C3",ls:"T10_C3_B6"},
+      {ch:"T10_C4",ls:"T10_C4_B8"},
+      {ch:"T10_C1",ls:"T10_C1_B2"},
+      {ch:"T10_C6",ls:"T10_C6_B16"},
+      {ch:"T10_C7",ls:"T10_C7_B21"}
+    ],
+    "11":[
+      {ch:"T11_C1",ls:"T11_C1_B3"},
+      {ch:"T11_C2",ls:"T11_C2_B6"},
+      {ch:"T11_C3",ls:"T11_C3_B9"},
+      {ch:"T11_C6",ls:"T11_C6_B21"},
+      {ch:"T11_C7",ls:"T11_C7_B27"}
+    ],
+    "12":[
+      {ch:"T12_C1",ls:"T12_C1_B5"},
+      {ch:"T12_C2",ls:"T12_C2_B8"},
+      {ch:"T12_C3",ls:"T12_C3_B10"},
+      {ch:"T12_C4",ls:"T12_C4_B13"},
+      {ch:"T12_C5",ls:"T12_C5_B17"},
+      {ch:"T12_C6",ls:"T12_C6_B19"}
+    ]
+  };
+  const list=prefMap[g]||prefMap["12"];
+  const valid=allowed.length>0?list.filter(item=>allowed.includes(item.ch)):list;
+  const pool=valid.length>0?valid:list;
+  return pool[Math.abs(Number(seedIdx)||0)%pool.length];
+}
 async function repairRejectedQuestionsWithGroup1(questions,rejectedIndices,reasonsByIndex,aiObj,registry,apiKey,onChunkProgress,repairOpts){
   if(!apiKey||!Array.isArray(rejectedIndices)||rejectedIndices.length===0)return{questions,repairedCount:0};
   const rOpts=repairOpts||{};
   const cycleNum=Math.max(1,Number(rOpts.cycle)||1);
   const auditOpts=rOpts.auditOpts||{enforceCrossExam:Boolean(registry&&registry.examCount>0),maxOverlapPct:30,blockRealworldDup:false,enforceMatrix:true};
-  const region=getSelectedRegionLevelProfile();
+  const isExistingExam=Boolean(auditOpts.existingExamAudit);
+  const gradeStr=String((aiObj&&aiObj.grade)||"12");
+  const allowedChSet=typeof otapGetAllowedChaptersSet==="function"?otapGetAllowedChaptersSet(aiObj):new Set();
+  const allowedChArr=[...allowedChSet];
+  const region=getSelectedRegionLevelProfile(aiObj&&aiObj.levelTier);
   const updated=[...questions];
   const uniqueIdx=[...new Set(rejectedIndices.filter(i=>Number.isInteger(i)&&i>=0&&i<updated.length))].sort((a,b)=>a-b);
   const chunkSize=uniqueIdx.length<=4?1:5;
@@ -2087,6 +2125,8 @@ async function repairRejectedQuestionsWithGroup1(questions,rejectedIndices,reaso
   const totalChunks=Math.ceil(uniqueIdx.length/chunkSize);
   const baseUsedTags=new Set([...(registry?.subtopicSet||[])]);
   updated.forEach((q,i)=>{if(q&&!uniqueIdx.includes(i)){const tg=otapInferSubtopicTag(q);if(tg)baseUsedTags.add(tg);}});
+  const gradeScenePool=OTAP_GRADE_SCENE_POOL[gradeStr]||OTAP_ALL_REALWORLD_SCENES;
+  const gradeWall=typeof otapBuildGradeFirewallDirective==="function"?otapBuildGradeFirewallDirective(gradeStr):"";
   for(let start=0;start<uniqueIdx.length;start+=chunkSize){
     const chunkIndices=uniqueIdx.slice(start,start+chunkSize);
     if(typeof onChunkProgress==="function"){
@@ -2098,9 +2138,20 @@ async function repairRejectedQuestionsWithGroup1(questions,rejectedIndices,reaso
     const targetSpecs=chunkIndices.map((idx,ci)=>{
       const q=updated[idx];
       const sl=q._slotContract||null;
-      const chId=String((sl&&sl.chapterId)||q.chapterId||"").toUpperCase();
       const rList=(reasonsByIndex&&reasonsByIndex[idx])||["Cần viết lại câu mới chuẩn YCCĐ, đúng mức độ & không trùng lặp"];
       if(rList.some(r=>/trùng|vượt ngưỡng/i.test(String(r))))hasDupReason=true;
+      const isOutOfScopeErr=rList.some(r=>/vượt chương trình|sai khối|ngoài phạm vi|lạc học kì/i.test(String(r)));
+      let chId=String((sl&&sl.chapterId)||q.chapterId||"").toUpperCase();
+      let lsId=String((sl&&sl.lessonId)||q.lessonId||(aiObj.matrix&&aiObj.matrix[0]&&aiObj.matrix[0].lessonId)||"");
+      const qTypeNow=(sl&&sl.type)||q.type||"mcq";
+      const qLvlNow=(sl&&sl.level)||q.level||(qTypeNow==="tf"?"":"TH");
+      if((isOutOfScopeErr||isExistingExam)&&((!chId||!chId.startsWith("T"+gradeStr+"_"))||(gradeStr==="10"&&(qTypeNow==="short"||qTypeNow==="essay")&&qLvlNow==="VD"&&(chId==="T10_C1"&&(!lsId||lsId==="T10_C1_B1"))))){
+        const bestPick=otapPickBestRealworldChapterForGrade(gradeStr,allowedChArr,idx+cycleNum+ci);
+        chId=bestPick.ch;
+        lsId=bestPick.ls;
+      }else if(!chId){
+        chId=allowedChArr[idx%Math.max(1,allowedChArr.length)]||`T${gradeStr}_C1`;
+      }
       const chTags=CURRICULUM_SUBTOPIC_TAXONOMY[chId]||[];
       const unusedTags=chTags.filter(t=>!baseUsedTags.has(t));
       const freshTag=(unusedTags.length>0?unusedTags:chTags)[(idx+cycleNum*3+ci)%Math.max(1,(unusedTags.length>0?unusedTags:chTags).length)]||"";
@@ -2114,46 +2165,48 @@ async function repairRejectedQuestionsWithGroup1(questions,rejectedIndices,reaso
         if(mDup){
           const cIdx=parseInt(mDup[1],10)-1;
           if(cIdx>=0&&cIdx<updated.length&&updated[cIdx]){
-            const cPlain=String((updated[cIdx]._rawSource&&updated[cIdx]._rawSource.q)||updated[cIdx].q||"").replace(/<[^>]+>|\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ").replace(/\s+/g," ").trim();
+            const cPlain=otapStripHtmlKeepTokens((updated[cIdx]._rawSource&&updated[cIdx]._rawSource.q)||updated[cIdx].q||"").replace(/\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ");
             conflictInfo=`CÂU BỊ TRÙNG (Câu ${mDup[1]}): "${cPlain.slice(0,140)}" -> BẮT BUỘC ĐỔI HẲN DẠNG TOÁN & CÂU HỎI KHÁC!`;
           }
         }
       });
       return{
         index:idx,
-        type:(sl&&sl.type)||q.type,
-        level:(sl&&sl.level)||q.level||(q.type==="tf"?"":"TH"),
-        points:q.points||(q.type==="tf"?1.0:(q.type==="essay"?1.0:(q.type==="short"?0.5:0.25))),
+        type:qTypeNow,
+        level:qLvlNow,
+        points:q.points||(qTypeNow==="tf"?1.0:(qTypeNow==="essay"?1.0:(qTypeNow==="short"?0.5:0.25))),
         chapterId:chId,
-        lessonId:(sl&&sl.lessonId)||q.lessonId||(aiObj.matrix&&aiObj.matrix[0]&&aiObj.matrix[0].lessonId)||"",
-        lessonTitle:(sl&&sl.lessonTitle)||"",
+        lessonId:lsId,
+        lessonTitle:(sl&&sl.lessonTitle)||otapFormatChapterWithTitle(chId,gradeStr),
+        isOutOfScopeErr,
         assigned_new_subtopic_tag:freshTag,
         assigned_representation_mode:freshRep,
         assigned_task_angle:freshAngle,
-        assigned_realworld_domain:(q.type==="short"||q.level==="VD")?freshDomain:"",
+        assigned_realworld_domain:(qTypeNow==="short"||qLvlNow==="VD")?freshDomain:"",
         reasons:rList,
         ...(conflictInfo?{mustAvoidConflict:conflictInfo}:{})
       };
     });
     const bannedVisuals=[...new Set([...(registry?.visualSet||[]),...intraBan.visuals])].slice(-25);
     const bannedScenes=[...new Set([...(registry?.recentScenes||[]),...intraBan.scenes])].slice(-15);
-    const freshScenes=(registry?.availableFreshScenes||OTAP_ALL_REALWORLD_SCENES).filter(sc=>!bannedScenes.includes(sc)).slice(0,10);
+    const freshScenes=gradeScenePool.filter(sc=>!bannedScenes.includes(sc)).slice(0,10);
     const repairTemp=hasDupReason?(cycleNum>=3?0.85:0.72):0.45;
-    const repairPrompt=`${AI_STRICT_PROMPT_RULES}
+    const repairPrompt=`${AI_STRICT_PROMPT_RULES}${gradeWall}
 === YÊU CẦU NHÓM 1 VIẾT LẠI CHÍNH XÁC ${targetSpecs.length} CÂU BỊ ĐÁNH RỚT (VÒNG SỬA HỘI TỤ 0 LỖI — CHU KỲ ${cycleNum}) ===
 ${region.promptRule}
-Khối: Toán ${aiObj.grade} | Đề: ${aiObj.title||""}.
+Khối BẮT BUỘC: Toán ${gradeStr} | Đề: ${aiObj.title||""}.
 Hãy viết lại ĐÚNG ${targetSpecs.length} câu sau theo ĐÚNG THỨ TỰ trong mảng JSON, KHẮC PHỤC TRIỆT ĐỂ 100% lý do trong "reasons":
-- KHÓA CỨNG MA TRẬN & ĐA DẠNG 3 CHIỀU: Giữ chính xác "chapterId", "lessonId", "type", "level", "points". BẮT BUỘC khai thác đúng góc mới được giao ở "assigned_new_subtopic_tag", "assigned_representation_mode", "assigned_task_angle" và "assigned_realworld_domain" (nếu có) — trả luôn trường "subtopic_tag" khớp với "assigned_new_subtopic_tag"!
+- NẾU CÂU CŨ VƯỢT CHƯƠNG TRÌNH (VD: bài cắt bìa gấp hộp / đạo hàm / Oxyz bị lạc vào Toán 10): BỎ HOÀN TOÀN đề cũ, viết câu MỚI 100% đúng Toán ${gradeStr} thuộc chương ${targetSpecs.map(s=>otapFormatChapterWithTitle(s.chapterId,gradeStr)).join(", ")}!
+- KHÓA CỨNG MA TRẬN & ĐA DẠNG 3 CHIỀU: Giữ chính xác "chapterId", "lessonId", "type", "level", "points". Khai thác góc mới ở "assigned_new_subtopic_tag".
 - CẤM TRÙNG LẶP NỘI ĐỀ & XUYÊN ĐỀ: Tuyệt đối không lặp câu chữ, số liệu, hình vẽ hay bối cảnh của các câu đang hợp lệ trong đề:
 ${intraBan.stems.length>0?intraBan.stems.join("\n"):"(chưa có)"}
 - CẤM dùng lại các chữ ký hình ảnh: ${bannedVisuals.join(", ")||"không có"}.
 - CẤM dùng lại các bối cảnh thực tế: ${bannedScenes.join(", ")||"không có"}.
-- ƯU TIÊN bối cảnh mới hoặc tự sáng tạo bối cảnh theo "assigned_realworld_domain" (KHÔNG ép gắn scene SVG cố định nếu không khớp 100% giả thuyết): ${freshScenes.join(", ")||"bối cảnh đời sống mới"}.
-- Với đề Toán 12 Học kì 1: CẤM tuyệt đối khối tròn xoay, tích phân, phương trình đường thẳng/mặt phẳng/mặt cầu/tích có hướng Oxyz, Bayes và vi phân dx/dt.
-- KHÓA MATHTYPE & ĐÁP ÁN: Công thức LaTeX chuẩn R01–R20 trong $...$ (CẤM \\(...\\), \\[...\\], \\mathcal); lời giải tách dòng rõ ràng bằng \\n, chọn phương án tối ưu ngay từ đầu (CẤM viết "điều chỉnh", "thay đổi vectơ", "để ra số đẹp"); đáp án khớp 100% lời giải; Trả lời ngắn là 1 SỐ DUY NHẤT <= 4 ký tự; Đúng/Sai không 4Đ-0S hay 0Đ-4S.${typeof otapBuildSelfLearnedPromptDirective==="function"?otapBuildSelfLearnedPromptDirective():""}
+- CÁC MÔ HÌNH HÌNH VẼ HỢP LỆ CHO TOÁN ${gradeStr} (chỉ chọn đúng mô hình khớp bối cảnh): ${(freshScenes.length>0?freshScenes:gradeScenePool).join(", ")}.
+- KHÓA MATHTYPE & ĐÁP ÁN: Công thức LaTeX chuẩn R01–R20 trong $...$ (CẤM \\(...\\), \\[...\\], \\mathcal); lời giải tách dòng rõ ràng bằng \\n, chọn phương án tối ưu ngay từ đầu; đáp án khớp 100% lời giải; Trả lời ngắn là 1 SỐ DUY NHẤT <= 4 ký tự; Đúng/Sai không 4Đ-0S hay 0Đ-4S.${typeof otapBuildSelfLearnedPromptDirective==="function"?otapBuildSelfLearnedPromptDirective():""}
 DANH SÁCH ${targetSpecs.length} CÂU CẦN VIẾT LẠI:
 ${JSON.stringify(targetSpecs)}`;
+    const chunkAccepted=new Set();
     try{
       const rewritten=await callGeminiToGenerateQuestions(repairPrompt,apiKey,{temperature:repairTemp});
       if(Array.isArray(rewritten)&&rewritten.length>0){
@@ -2162,8 +2215,17 @@ ${JSON.stringify(targetSpecs)}`;
           if(!cand||!cand.q)return;
           const oldQ=updated[sp.index];
           if(sp.assigned_new_subtopic_tag&&!cand.subtopic_tag)cand.subtopic_tag=sp.assigned_new_subtopic_tag;
-          const norm=otapNormalizeAiRawQuestionForSlot(cand,{type:sp.type,level:sp.level,chapterId:sp.chapterId,lessonId:sp.lessonId,lessonTitle:sp.lessonTitle},aiObj,oldQ.id);
-          norm._slotContract=oldQ._slotContract||{type:sp.type,level:sp.level,chapterId:sp.chapterId,lessonId:sp.lessonId,lessonTitle:sp.lessonTitle};
+          let normCh=sp.chapterId;let normLs=sp.lessonId;
+          if((isExistingExam||sp.isOutOfScopeErr)&&typeof inferLessonAndChapterFromContent==="function"){
+            const infLoc=inferLessonAndChapterFromContent({...cand,grade:gradeStr},gradeStr);
+            if(infLoc&&infLoc.confident&&infLoc.chapterId&&(allowedChSet.size===0||allowedChSet.has(String(infLoc.chapterId).toUpperCase()))){
+              normCh=String(infLoc.chapterId).toUpperCase();
+              normLs=infLoc.lessonId||normLs;
+            }
+          }
+          const norm=otapNormalizeAiRawQuestionForSlot(cand,{type:sp.type,level:sp.level,chapterId:normCh,lessonId:normLs,lessonTitle:sp.lessonTitle},aiObj,oldQ.id);
+          norm.grade=gradeStr;norm.chapterId=normCh;norm.lessonId=normLs;
+          norm._slotContract={type:sp.type,level:sp.level,chapterId:normCh,lessonId:normLs,lessonTitle:sp.lessonTitle};
           const beforeAudit=otapAuditExamFullIntegrity(updated,aiObj,registry,auditOpts);
           const beforeTotal=beforeAudit.totalErrors+(beforeAudit.mathTypeErrors||0);
           const beforeSlotErrs=(beforeAudit.reasonsByIndex[sp.index]||[]).length;
@@ -2172,13 +2234,47 @@ ${JSON.stringify(targetSpecs)}`;
           const afterAudit=otapAuditExamFullIntegrity(trialArr,aiObj,registry,auditOpts);
           const afterTotal=afterAudit.totalErrors+(afterAudit.mathTypeErrors||0);
           const afterSlotErrs=(afterAudit.reasonsByIndex[sp.index]||[]).length;
-          if(afterTotal<beforeTotal||(afterSlotErrs<beforeSlotErrs&&afterTotal<=beforeTotal)){
+          if(afterSlotErrs===0||afterTotal<beforeTotal||(afterSlotErrs<beforeSlotErrs&&afterTotal<=beforeTotal)){
             updated[sp.index]=norm;
             totalRepaired++;
+            chunkAccepted.add(sp.index);
           }
         });
       }
     }catch(_){}
+    if(cycleNum>=2){
+      targetSpecs.forEach((sp,ci)=>{
+        if(chunkAccepted.has(sp.index))return;
+        const curSlotAudit=otapAuditExamFullIntegrity(updated,aiObj,registry,auditOpts);
+        const curSlotErrs=(curSlotAudit.reasonsByIndex[sp.index]||[]);
+        if(curSlotErrs.length===0)return;
+        if(!sp.isOutOfScopeErr&&cycleNum<3)return;
+        const pickChLs=otapPickBestRealworldChapterForGrade(gradeStr,allowedChArr,sp.index+cycleNum*2+ci);
+        const fbCh=(isExistingExam||sp.isOutOfScopeErr)?pickChLs.ch:sp.chapterId;
+        const fbLs=(isExistingExam||sp.isOutOfScopeErr)?pickChLs.ls:sp.lessonId;
+        for(let trySeed=1;trySeed<=4;trySeed++){
+          const fbQ=buildKnttCompliantBackupQuestion(sp.type,gradeStr,fbCh,fbLs,sp.index+trySeed*3+cycleNum,sp.level);
+          if(!fbQ)continue;
+          fbQ.id=updated[sp.index].id;
+          fbQ.points=sp.points;
+          fbQ.grade=gradeStr;
+          fbQ.chapterId=fbCh;
+          fbQ.lessonId=fbLs;
+          fbQ._slotContract={type:sp.type,level:sp.level,chapterId:fbCh,lessonId:fbLs,lessonTitle:otapFormatChapterWithTitle(fbCh,gradeStr)};
+          otapEnsureDualModeSolutionVisual(fbQ);
+          const trialArr=[...updated];
+          trialArr[sp.index]=fbQ;
+          const fbAudit=otapAuditExamFullIntegrity(trialArr,aiObj,registry,auditOpts);
+          const fbSlotErrs=(fbAudit.reasonsByIndex[sp.index]||[]).length;
+          if(fbSlotErrs<curSlotErrs.length){
+            updated[sp.index]=fbQ;
+            totalRepaired++;
+            chunkAccepted.add(sp.index);
+            break;
+          }
+        }
+      });
+    }
   }
   return{questions:updated,repairedCount:totalRepaired};
 }
@@ -2927,7 +3023,7 @@ Không viết thêm lời chào hay giải thích bên ngoài JSON. Trả về �
 QUY TẮC BẮT BUỘC:
 - Mọi dấu gạch chéo ngược LaTeX trong JSON phải viết 2 dấu (ví dụ: \\\\frac{1}{2}, \\\\sqrt{2}, \\\\mathbb{R}, \\\\in, \\\\le, \\\\ge, \\\\neq, \\\\overline{x}, \\\\overrightarrow{AB}, \\\\cdot).
 - Đồ thị / Bảng biến thiên / Bảng tần số / Hình vẽ thực tế: dùng thẻ [DIAGRAM:{...}] HOẶC nhúng trực tiếp mã <svg viewBox='0 0 420 250' ...>...</svg> (dùng dấu nháy đơn ' bên trong thuộc tính SVG để không làm hỏng chuỗi JSON) ngay cuối "q" và "solution". Tuyệt đối KHÔNG đặt hình vẽ/bảng trong "options" hay "statements". ngay trong "q" (và hình màu chi tiết trong "solution" nếu là hình học). Tuyệt đối KHÔNG đặt [DIAGRAM:...] trong "options" hay "statements".
-- Phần Trả lời ngắn ("short"): các câu phải đa dạng, KHÔNG trùng lặp nhau, ưu tiên các bài toán thực tế vận dụng đạo hàm, tọa độ vectơ trong không gian Oxyz, và số đặc trưng mẫu ghép nhóm.
+- Phần Trả lời ngắn ("short"): các câu phải đa dạng, KHÔNG trùng lặp nhau, ưu tiên các bài toán thực tế ĐÚNG KHỐI LỚP VÀ ĐÚNG CHƯƠNG/BÀI trong Ma trận ở trên (Toán 10 chỉ dùng kiến thức phẳng Toán 10, CẤM đạo hàm/hàm bậc ba/Oxyz/mẫu ghép nhóm; Toán 11 CẤM Oxyz/tích phân).
 Cấu trúc phần tử:
 1) Trắc nghiệm 4 PA: {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"mcq","level":"NB","points":0.25,"q":"Đề bài","options":["PA A","PA B","PA C","PA D"],"answer":0,"solution":"Lời giải chi tiết ngắt dòng từng bước bằng \\n"}
 2) Đúng / Sai (đủ 4 ý a, b, c, d khớp đúng mức độ NB/TH/VD từ Ma trận; KHÔNG 4Đ-0S hay 0Đ-4S): {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"tf","level":"NB|TH|VD","points":1.0,"q":"Giả thuyết đúng chương đã chọn","statements":[{"text":"Ý a [NB]","correct":true},{"text":"Ý b [NB]","correct":false},{"text":"Ý c [TH]","correct":true},{"text":"Ý d [VD]","correct":false}],"solution":"a) ...\\nb) ...\\nc) ...\\nd) ..."}
@@ -2973,6 +3069,8 @@ if(g==="10"){const x1=p,y1=qn,x2=p+3,y2=qn+4;if(qType==="tf"){return applyMathTy
 if(qType==="short"){
   if(ch==="T10_C1"){const a1=20+p,b1=18+qn,ab1=6+p,res=a1+b1-ab1;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"VD",points:0.5,q:`Trong một đợt khảo sát tại câu lạc bộ thể thao của trường, có $${a1}$ học sinh đăng kí bóng đá, $${b1}$ học sinh đăng kí cầu lông và $${ab1}$ học sinh đăng kí cả hai môn. Hỏi có tất cả bao nhiêu học sinh tham gia ít nhất một trong hai môn thể thao trên? [DIAGRAM:{"diagramType":"realworld","scene":"venn_2","labelA":"Bóng đá","labelB":"Cầu lông"}]`,answer:String(res),solution:`Số học sinh tham gia ít nhất một môn là $n(A \\cup B) = ${a1} + ${b1} - ${ab1} = ${res}$.`});}
   if(ch==="T10_C2"){const lim=4+p;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"VD",points:0.5,q:`Một hộ kinh doanh pha chế hai loại nước ép $A$ và $B$. Số lít loại $A$ ($x \\ge 0$) và loại $B$ ($y \\ge 0$) thỏa mãn $x + y \\le ${lim}$ và $x \\le ${lim-1}$. Biết lãi mỗi lít loại $A$ là $30$ nghìn đồng, loại $B$ là $20$ nghìn đồng. Lợi nhuận lớn nhất thu được là bao nhiêu nghìn đồng? [DIAGRAM:{"diagramType":"realworld","scene":"lp_region","d1Label":"x+y=${lim}","d2Label":"x=${lim-1}"}]`,answer:String((lim-1)*30+20),solution:`Miền nghiệm có các đỉnh $(0; 0)$, $(${lim-1}; 0)$, $(${lim-1}; 1)$, $(0; ${lim})$.\nThay vào $F(x; y) = 30x + 20y$, giá trị lớn nhất đạt tại $(${lim-1}; 1)$: $F_{\\max} = 30\\cdot${lim-1} + 20\\cdot 1 = ${(lim-1)*30+20}$ nghìn đồng.`});}
+  if(ch==="T10_C3"){const acLen=40+p*10;const abExact=(acLen*Math.sqrt(3)/Math.sqrt(2));const abRound=(Math.round(abExact*10)/10).toFixed(1).replace(".",",");return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:"T10_C3_B6",type:"short",level:reqLvl||"VD",points:0.5,q:`Để đo khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một con sông, một kỹ sư chọn điểm $C$ ở bờ bên này sao cho $AC = ${acLen}\\text{ m}$. Kỹ sư đo được các góc $\\widehat{ACB} = 60^\\circ$ và $\\widehat{CAB} = 75^\\circ$. Tính khoảng cách $AB$ (đơn vị: mét, làm tròn kết quả đến hàng phần mười). [DIAGRAM:{"diagramType":"realworld","scene":"river_triangle_abc","acLabel":"${acLen} m","angA":75,"angC":60}]`,answer:abRound,solution:`Trong tam giác $ABC$, ta có $\\widehat{ABC} = 180^\\circ - (75^\\circ + 60^\\circ) = 45^\\circ$.\nÁp dụng định lí sin: $\\frac{AB}{\\sin 60^\\circ} = \\frac{AC}{\\sin 45^\\circ} \\Rightarrow AB = ${acLen} \\cdot \\frac{\\sqrt{3}/2}{\\sqrt{2}/2} = ${acLen}\\frac{\\sqrt{6}}{2} \\approx ${abRound}\\text{ m}$.`});}
+  if(ch==="T10_C5"){const a0=5+p;const vals=[a0,a0+2,a0+4,a0+4,a0+10];const meanV=a0+4;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:"T10_C5_B13",type:"short",level:reqLvl||"TH",points:0.5,q:`Số điểm kiểm tra môn Toán của một nhóm $5$ học sinh lần lượt là: $${vals.join("; ")}$. Tính số trung bình cộng của mẫu số liệu trên.`,answer:String(meanV),solution:`Số trung bình cộng là $\\overline{x} = \\frac{${vals.join(" + ")}}{5} = \\frac{${meanV*5}}{5} = ${meanV}$.`});}
   if(ch==="T10_C6"){const hMax=2+p;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"VD",points:0.5,q:`Một cổng vòm khu vui chơi có mặt cắt là parabol $y = -x^2 + 4x + ${hMax-4}$ (đơn vị: mét) trên mặt đất $y = 0$. Tính chiều cao lớn nhất của cổng vòm (đơn vị: mét). [DIAGRAM:{"diagramType":"realworld","scene":"parabolic_bridge","spanLabel":"Mặt đất","heightLabel":"h"}]`,answer:String(hMax),solution:`Parabol có $a = -1 < 0$ đạt giá trị lớn nhất tại đỉnh $x_I = 2 \\Rightarrow y_{\\max} = -2^2 + 4\\cdot 2 + (${hMax-4}) = ${hMax}$ m.`});}
   const f1=3*p,f2=4*p,resF=5*p;return applyMathTypeConversionToQuestion({id,grade:g,chapterId:ch,lessonId:ls,type:"short",level:reqLvl||"VD",points:0.5,q:`Hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$ cùng tác động lên một vật tại điểm $O$ theo hai phương vuông góc nhau với độ lớn lần lượt là $F_1 = ${f1}\\text{ N}$ và $F_2 = ${f2}\\text{ N}$. Tính độ lớn hợp lực tác động lên vật (đơn vị: Niutơn). [DIAGRAM:{"diagramType":"realworld","scene":"force_vectors_2d","f1Label":"${f1} N","f2Label":"${f2} N"}]`,answer:String(resF),solution:`Vì $\\overrightarrow{F_1} \\perp \\overrightarrow{F_2}$ nên độ lớn hợp lực là $F = \\sqrt{F_1^2 + F_2^2} = \\sqrt{${f1}^2 + ${f2}^2} = ${resF}\\text{ N}$.`});
 }
@@ -3454,9 +3552,26 @@ function otapResolveSlotTopicMeta(oldQ,examObj,qIndex){
     const foundLs=(matchedCh.lessons||[]).find(ls=>ls.id===lessonId);
     if(foundLs&&foundLs.title)lessonTitle=foundLs.title;
   }
+  const oldOosReason=oldQ&&typeof otapDetectOutOfScopeReason==="function"?otapDetectOutOfScopeReason(oldQ,"",allowedChSet,grade):"";
+  const isMultiChExam=allowedChapterIds.length>=2;
+  const isDeadlockVdOnLogic=(grade==="10"&&(qType==="short"||qType==="essay")&&level==="VD"&&chapterId==="T10_C1"&&(!lessonId||lessonId==="T10_C1_B1"));
+  const flexibleWithinAllowedChapters=Boolean(oldOosReason||isDeadlockVdOnLogic||(isMultiChExam&&!expSlotAtIdx));
+  if((oldOosReason||isDeadlockVdOnLogic)&&isMultiChExam){
+    const bestPick=otapPickBestRealworldChapterForGrade(grade,allowedChapterIds,qIndex);
+    if(bestPick&&bestPick.ch){
+      chapterId=bestPick.ch;
+      lessonId=bestPick.ls;
+      const mCh2=chapters.find(c=>String(c.id||"").toUpperCase()===chapterId);
+      if(mCh2){
+        chapterTitle=otapGetChapterTitle(mCh2.id,grade)||mCh2.title||chapterId;
+        const mLs2=(mCh2.lessons||[]).find(ls=>ls.id===lessonId)||mCh2.lessons?.[0];
+        if(mLs2){lessonId=mLs2.id;lessonTitle=mLs2.title||lessonId;}
+      }
+    }
+  }
   const forbiddenChapters=chapters.filter(c=>c&&c.id&&allowedChSet.size>0&&!allowedChSet.has(String(c.id).toUpperCase())).map(c=>otapFormatChapterWithTitle(c.id,grade));
-  const subtopicTag=(oldQ&&isChAllowed(oldQ.chapterId))?String(oldQ.subtopic_tag||oldQ.topic||"").trim():"";
-  return{grade,qType,level,chapterId,chapterTitle,lessonId,lessonTitle,subtopicTag,allowedChapterIds,forbiddenChapters};
+  const subtopicTag=(oldQ&&!oldOosReason&&isChAllowed(oldQ.chapterId))?String(oldQ.subtopic_tag||oldQ.topic||"").trim():"";
+  return{grade,qType,level,chapterId,chapterTitle,lessonId,lessonTitle,subtopicTag,allowedChapterIds,forbiddenChapters,flexibleWithinAllowedChapters,oldOosReason};
 }
 function otapValidateReplacedQuestionSlot(cand,slotMeta){
   const reasons=[];
@@ -3467,26 +3582,34 @@ function otapValidateReplacedQuestionSlot(cand,slotMeta){
   if(slotMeta.qType==="tf"&&(!Array.isArray(cand.statements)||cand.statements.length!==4)){reasons.push("Câu Đúng/Sai chưa đủ 4 mệnh đề a, b, c, d.");}
   if(slotMeta.level){const gotLvl=String(cand.level||slotMeta.level).toUpperCase();if(gotLvl!==slotMeta.level){reasons.push(`Lệch mức độ nhận thức (cần ${slotMeta.level}, nhận ${gotLvl}).`);}}
   const allowedSet=new Set(slotMeta.allowedChapterIds&&slotMeta.allowedChapterIds.length>0?slotMeta.allowedChapterIds:(slotMeta.chapterId?[slotMeta.chapterId]:[]));
-  const candCh=String(cand.chapterId||"").toUpperCase();
+  let effectiveCh=slotMeta.chapterId;
+  let effectiveLs=slotMeta.lessonId;
+  if(typeof inferLessonAndChapterFromContent==="function"){
+    const cLoc=inferLessonAndChapterFromContent({...cand,grade:slotMeta.grade},slotMeta.grade);
+    if(cLoc&&cLoc.confident&&cLoc.chapterId){
+      const infChU=String(cLoc.chapterId).toUpperCase();
+      if(slotMeta.flexibleWithinAllowedChapters&&allowedSet.has(infChU)){
+        effectiveCh=infChU;
+        effectiveLs=cLoc.lessonId||effectiveLs;
+        cand.chapterId=effectiveCh;
+        cand.lessonId=effectiveLs;
+      }else if(slotMeta.chapterId&&infChU!==String(slotMeta.chapterId).toUpperCase()){
+        reasons.push(`Nội dung câu mới bị lệch sang ${otapFormatChapterWithTitle(infChU,slotMeta.grade)} (bắt buộc đúng ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)}).`);
+      }else if(!slotMeta.flexibleWithinAllowedChapters&&slotMeta.lessonId==="T10_C1_B2"&&cLoc.lessonId==="T10_C1_B1"){
+        reasons.push("Nội dung câu mới thuộc Bài 1 (Mệnh đề), chưa đúng Bài 2 (Tập hợp và các phép toán trên tập hợp).");
+      }else if(!slotMeta.flexibleWithinAllowedChapters&&slotMeta.lessonId==="T10_C1_B1"&&cLoc.lessonId==="T10_C1_B2"){
+        reasons.push("Nội dung câu mới thuộc Bài 2 (Tập hợp), chưa đúng Bài 1 (Mệnh đề).");
+      }
+    }
+  }
+  const candCh=String(cand.chapterId||effectiveCh||"").toUpperCase();
   if(allowedSet.size>0&&candCh&&!allowedSet.has(candCh)){
     reasons.push(`Vượt phạm vi ma trận (${otapFormatChapterWithTitle(candCh,slotMeta.grade)} không nằm trong các chương đã chọn).`);
   }
-  const oos=otapDetectOutOfScopeReason(cand,slotMeta.chapterId,allowedSet,slotMeta.grade);
+  const oos=otapDetectOutOfScopeReason(cand,effectiveCh,allowedSet,slotMeta.grade);
   if(oos)reasons.push(oos);
-  if(typeof inferLessonAndChapterFromContent==="function"){
-    const cLoc=inferLessonAndChapterFromContent({...cand,grade:slotMeta.grade},slotMeta.grade);
-    if(cLoc&&cLoc.confident&&cLoc.chapterId&&slotMeta.chapterId&&String(cLoc.chapterId).toUpperCase()!==String(slotMeta.chapterId).toUpperCase()){
-      reasons.push(`Nội dung câu mới bị lệch sang ${otapFormatChapterWithTitle(cLoc.chapterId,slotMeta.grade)} (bắt buộc đúng ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)}).`);
-    }
-    if(cLoc&&cLoc.confident&&slotMeta.lessonId==="T10_C1_B2"&&cLoc.lessonId==="T10_C1_B1"){
-      reasons.push("Nội dung câu mới thuộc Bài 1 (Mệnh đề), chưa đúng Bài 2 (Tập hợp và các phép toán trên tập hợp).");
-    }
-    if(cLoc&&cLoc.confident&&slotMeta.lessonId==="T10_C1_B1"&&cLoc.lessonId==="T10_C1_B2"){
-      reasons.push("Nội dung câu mới thuộc Bài 2 (Tập hợp), chưa đúng Bài 1 (Mệnh đề).");
-    }
-  }
-  if(slotMeta.lessonId&&cand.lessonId&&String(cand.lessonId)!==slotMeta.lessonId){reasons.push(`Sai mã bài học (cần ${slotMeta.lessonId}, nhận ${cand.lessonId}).`);}
-  return{ok:reasons.length===0,reasons};
+  if(!slotMeta.flexibleWithinAllowedChapters&&slotMeta.lessonId&&cand.lessonId&&String(cand.lessonId)!==slotMeta.lessonId){reasons.push(`Sai mã bài học (cần ${slotMeta.lessonId}, nhận ${cand.lessonId}).`);}
+  return{ok:reasons.length===0,reasons,effectiveCh,effectiveLs};
 }
 function otapPromoteOptimalProposalAndStripMeta(qObj){if(!qObj||typeof qObj!=="object")return qObj;let qText=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");let solText=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");if(!solText)return qObj;const coordProp=solText.match(/(?:để\s*đáp\s*số\s*đẹp(?:\s*nguyên)?|chọn\s*số\s*liệu\s*đẹp|điều\s*chỉnh\s*đề\s*bài)[\s\S]{0,90}?([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?)\s*\)\s*(?:và|đến)\s*([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?)\s*\)/i);if(coordProp){const[,p1Name,p1Val,p2Name,p2Val]=coordProp;const coordRe=nm=>new RegExp(`\\b${nm}\\s*\\(\\s*-?\\d+(?:[.,]\\d+)?\\s*;\\s*-?\\d+(?:[.,]\\d+)?\\s*;\\s*-?\\d+(?:[.,]\\d+)?\\s*\\)`);qText=qText.replace(coordRe(p1Name),`${p1Name}(${p1Val})`).replace(coordRe(p2Name),`${p2Name}(${p2Val})`);const toVec=s=>s.split(";").map(v=>parseFloat(v.trim().replace(",",".")));const a=toVec(p1Val),b=toVec(p2Val);const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];const distSq=dx*dx+dy*dy+dz*dz;const dist=Math.sqrt(distSq);const tMatch=qText.match(/(\d+(?:[.,]\d+)?)\s*(giây|phút|giờ)/i);const tVal=tMatch?parseFloat(tMatch[1].replace(",",".")):0;const unitV=tMatch&&/giờ/i.test(tMatch[2])?"km/h":(tMatch&&/phút/i.test(tMatch[2])?"m/phút":"m/s");if(tVal>0&&Math.abs(dist-Math.round(dist))<1e-9){const dInt=Math.round(dist);const speed=dInt/tVal;const speedStr=Number.isInteger(speed)?String(speed):speed.toFixed(1).replace(".",",");qObj.answer=speedStr;solText=[`Vectơ dịch chuyển là $\\overrightarrow{${p1Name}${p2Name}} = (${dx}; ${dy}; ${dz})$.`,`Quãng đường bay được là $s = ${p1Name}${p2Name} = \\sqrt{${dx}^2 + ${dy}^2 + ${dz}^2} = \\sqrt{${distSq}} = ${dInt}\\text{ m}$.`,`Tốc độ chuyển động là $v = \\frac{s}{t} = \\frac{${dInt}}{${tVal}} = ${speedStr}\\text{ ${unitV}}$.`,`Vậy đáp số là $${speedStr}$.`].join("\n");}}
 const tankProp=solText.match(/giả\s*sử\s*chi\s*phí\s*đáy\s*và\s*các\s*mặt\s*bên\s*đều\s*là\s*(\d+(?:[.,]\d+)?)\s*nghìn\s*đồng/i);if(tankProp){const uniformCost=tankProp[1];qText=qText.replace(/(chi\s*phí\s*xây(?:\s*dựng)?\s*mặt\s*đáy\s*là\s*)\d+(?:[.,]\d+)?(\s*nghìn\s*đồng)/i,`$1${uniformCost}$2`);const vM=qText.match(/(\d+(?:[.,]\d+)?)\s*m(?:\^?3|³)/i);const vol=vM?parseFloat(vM[1].replace(",",".")):32;const edge=Math.cbrt(2*vol);if(Math.abs(edge-Math.round(edge))<1e-9){const xOpt=Math.round(edge);const fourV=4*vol;qObj.answer=String(xOpt);solText=[`Gọi cạnh đáy hình vuông là $x$ ($x > 0$, mét) và chiều cao bể là $h$ ($h > 0$, mét).`,`Từ thể tích bể $V = x^2 h = ${vol}$, suy ra $h = \\frac{${vol}}{x^2}$.`,`Diện tích mặt đáy là $S_{\\text{đáy}} = x^2$; diện tích bốn mặt bên là $S_{xq} = 4xh = \\frac{${fourV}}{x}$.`,`Tổng chi phí xây dựng là $C(x) = ${uniformCost}\\left(x^2 + \\frac{${fourV}}{x}\\right)$ (nghìn đồng).`,`Đạo hàm $C'(x) = ${uniformCost}\\left(2x - \\frac{${fourV}}{x^2}\\right) = 0 \\Leftrightarrow 2x^3 = ${fourV} \\Leftrightarrow x^3 = ${2*vol} \\Leftrightarrow x = ${xOpt}$.`,`Đạo hàm đổi dấu từ âm sang dương qua $x = ${xOpt}$ nên chi phí nhỏ nhất khi cạnh đáy bằng $${xOpt}\\text{ m}$.`].join("\n");}}
@@ -3500,24 +3623,25 @@ async function otapGenerateVerifiedReplacementQuestion(oldQ,examObj,qIndex,sibli
   const cognitiveDesc=slotMeta.level==="NB"?"NB (Nhận biết: 0–1 bước, nhận diện trực tiếp định nghĩa/công thức/đồ thị, KHÔNG tham số hay mô hình hóa)":(slotMeta.level==="TH"?"TH (Thông hiểu: 2 bước áp dụng công thức/quy trình quen thuộc)":(slotMeta.level==="VD"?"VD (Vận dụng: mô hình hóa thực tiễn hoặc tổng hợp ≥ 2 đơn vị kiến thức đúng bài học này)":"Đúng/Sai 4 ý chuẩn a) NB, b) NB, c) TH, d) VD trong cùng bài học"));
   const yccdHint=(typeof CURRICULUM_YCCD!=="undefined"&&CURRICULUM_YCCD[slotMeta.chapterId])?CURRICULUM_YCCD[slotMeta.chapterId]:"Bám sát SGK Toán GDPT 2018 – Kết nối tri thức.";
   const forbiddenNote=slotMeta.forbiddenChapters&&slotMeta.forbiddenChapters.length>0?`\n- CẤM TUYỆT ĐỐI SINH CÂU THUỘC CÁC CHƯƠNG NGOÀI MA TRẬN NÀY: ${slotMeta.forbiddenChapters.join("; ")}.`:"";
-  const oldWasOutOfScope=oldQ&&oldQ.chapterId&&String(oldQ.chapterId).toUpperCase()!==slotMeta.chapterId;
-  const oldRefNote=oldWasOutOfScope?`- Câu cũ đang bị LỆCH CHƯƠNG (${otapFormatChapterWithTitle(oldQ.chapterId,slotMeta.grade)}): BỎ HOÀN TOÀN chủ đề câu cũ, biên soạn câu MỚI 100% thuộc đúng ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)} — ${slotMeta.lessonTitle}.`:`- Câu cũ cần thay thế (đổi sang bài toán/số liệu/hình vẽ khác nhưng CÙNG bài ${slotMeta.lessonTitle} và mức độ ${slotMeta.level||"ĐS"}):\n"${String(oldQ.q||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,220)}"`;
+  const oldWasOutOfScope=Boolean(slotMeta.oldOosReason)||(oldQ&&oldQ.chapterId&&String(oldQ.chapterId).toUpperCase()!==slotMeta.chapterId);
+  const swapScenePool=(OTAP_GRADE_SCENE_POOL[slotMeta.grade]||OTAP_ALL_REALWORLD_SCENES).join(", ");
+  const oldRefNote=oldWasOutOfScope?`- Câu cũ đang bị VƯỢT CHƯƠNG TRÌNH / LỆCH CHƯƠNG (${slotMeta.oldOosReason||otapFormatChapterWithTitle(oldQ.chapterId,slotMeta.grade)}): BỎ HOÀN TOÀN chủ đề câu cũ, biên soạn câu MỚI 100% đúng Toán ${slotMeta.grade} thuộc ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)} — ${slotMeta.lessonTitle}.`:`- Câu cũ cần thay thế (đổi sang bài toán/số liệu/hình vẽ khác nhưng CÙNG bài ${slotMeta.lessonTitle} và mức độ ${slotMeta.level||"ĐS"}):\n"${otapStripHtmlKeepTokens(oldQ.q||"").slice(0,220)}"`;
   const baseSwapPrompt=`${AI_STRICT_PROMPT_RULES}${typeof otapBuildGradeFirewallDirective==="function"?otapBuildGradeFirewallDirective(slotMeta.grade):""}
-=== NHIỆM VỤ: ĐỔI DUY NHẤT 1 CÂU HỎI TỐI ƯU THAY THẾ CHO CÂU ${qIndex+1} (KHÓA CỨNG MA TRẬN 100%) ===
+=== NHIỆM VỤ: ĐỔI DUY NHẤT 1 CÂU HỎI TỐI ƯU THAY THẾ CHO CÂU ${qIndex+1} (KHÓA CỨNG CHƯƠNG TRÌNH TOÁN ${slotMeta.grade}) ===
 - Khối: Toán ${slotMeta.grade} | Dạng bắt buộc: ${typeDesc} | Điểm: ${oldQ.points||(slotMeta.qType==="tf"||slotMeta.qType==="essay"?1.0:(slotMeta.qType==="short"?0.5:0.25))}
-- CHƯƠNG / BÀI HỌC BẮT BUỘC DUY NHẤT: ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)} — Bài: ${slotMeta.lessonId} (${slotMeta.lessonTitle})${slotMeta.subtopicTag?` | Tiểu chủ đề: ${slotMeta.subtopicTag}`:""}
-- YCCĐ CỦA CHƯƠNG BẮT BUỘC: ${yccdHint}${forbiddenNote}
+- CHƯƠNG / BÀI HỌC MỤC TIÊU: ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)} — Bài: ${slotMeta.lessonId} (${slotMeta.lessonTitle})${slotMeta.subtopicTag?` | Tiểu chủ đề: ${slotMeta.subtopicTag}`:""}
+- YCCĐ CỦA CHƯƠNG MỤC TIÊU: ${yccdHint}${forbiddenNote}
 - MỨC ĐỘ BẮT BUỘC: ${cognitiveDesc}
 - GIỮ NGUYÊN CHÍNH XÁC TRONG JSON: "chapterId":"${slotMeta.chapterId}", "lessonId":"${slotMeta.lessonId}", "type":"${slotMeta.qType}", "level":"${slotMeta.level}".
 - CHỈ XUẤT CÂU HỎI TỐI ƯU CUỐI CÙNG: Tuyệt đối KHÔNG viết nội dung phản biện, nhận xét, nháp chọn số liệu hay giải thích quy trình vào "q" hoặc "solution". Đáp án khớp 100% lời giải độc lập.
 ${oldRefNote}
 - Các câu khác trong đề (không trùng lặp):
 ${existingStems||"(Không có)"}
-- QUY TẮC HÌNH VẼ KHI THAY CÂU: Hình vẽ (nếu có) BẮT BUỘC khớp 100% giả thuyết câu mới sinh; tuyệt đối không chèn hình thực tế mẫu không khớp đối tượng/số liệu, không chèn hình vẽ lời giải không liên quan đến phép tính lời giải và không chèn hình thừa cho câu đại số đã cho công thức tường minh.${typeof otapBuildSelfLearnedPromptDirective==="function"?otapBuildSelfLearnedPromptDirective():""}
+- MÔ HÌNH HÌNH VẼ HỢP LỆ DUY NHẤT CHO TOÁN ${slotMeta.grade}: ${swapScenePool} (hình vẽ nếu có BẮT BUỘC khớp 100% giả thuyết câu mới sinh).${typeof otapBuildSelfLearnedPromptDirective==="function"?otapBuildSelfLearnedPromptDirective():""}
 - Trả về đúng mảng JSON gồm 1 phần tử [ { ... } ].`;
   let finalNewQ=null;let rejectFeedback="";
   for(let attempt=0;attempt<3;attempt++){
-    const promptToSend=attempt===0?baseSwapPrompt:`${baseSwapPrompt}\n- SỬA DỨT ĐIỂM LỖI VÒNG PHẢN BIỆN TRƯỚC (BẮT BUỘC ĐÚNG ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)} – ${slotMeta.lessonTitle}): ${rejectFeedback}`;
+    const promptToSend=attempt===0?baseSwapPrompt:`${baseSwapPrompt}\n- SỬA DỨT ĐIỂM LỖI VÒNG PHẢN BIỆN TRƯỚC (BẮT BUỘC ĐÚNG Toán ${slotMeta.grade} – ${otapFormatChapterWithTitle(slotMeta.chapterId,slotMeta.grade)}): ${rejectFeedback}`;
     const rawArr=await callGeminiToGenerateQuestions(promptToSend,apiKey);
     if(!Array.isArray(rawArr)||rawArr.length===0||!rawArr[0]?.q){rejectFeedback="AI chưa trả về mảng JSON 1 phần tử hợp lệ.";continue;}
     const rawSnap={...rawArr[0],chapterId:slotMeta.chapterId,lessonId:slotMeta.lessonId,type:slotMeta.qType,level:slotMeta.qType==="tf"?"":String(slotMeta.level||rawArr[0].level||"NB").toUpperCase(),points:oldQ.points||(slotMeta.qType==="tf"||slotMeta.qType==="essay"?1.0:(slotMeta.qType==="short"?0.5:0.25))};
@@ -3525,19 +3649,38 @@ ${existingStems||"(Không có)"}
     otapPromoteOptimalProposalAndStripMeta(cand);otapStripMetaDebateFromQuestion(cand);
     const slotCheck=otapValidateReplacedQuestionSlot(cand,slotMeta);
     if(!slotCheck.ok){rejectFeedback=slotCheck.reasons.join(" ");continue;}
-    cand.level=slotMeta.level;cand=otapStripMismatchedRealworldVisual(applyMathTypeConversionToQuestion(cand,true));cand.q=cleanRedundantTextAroundDiagrams(cand.q);otapEnsureDualModeSolutionVisual(cand);
+    const finalCh=slotCheck.effectiveCh||slotMeta.chapterId;
+    const finalLs=slotCheck.effectiveLs||slotMeta.lessonId;
+    cand.level=slotMeta.level;cand.chapterId=finalCh;cand.lessonId=finalLs;
+    cand=otapStripMismatchedRealworldVisual(applyMathTypeConversionToQuestion(cand,true));cand.q=cleanRedundantTextAroundDiagrams(cand.q);otapEnsureDualModeSolutionVisual(cand);
     const mtFixed=await otapAuditAndFixMathTypeLoop([cand],apiKey,2);
     cand=otapStripMismatchedRealworldVisual(otapStripMetaDebateFromQuestion(mtFixed.questions[0]));
-    cand.chapterId=slotMeta.chapterId;cand.lessonId=slotMeta.lessonId;
-    cand._slotContract={slotIndex:qIndex,type:slotMeta.qType,level:slotMeta.level,chapterId:slotMeta.chapterId,lessonId:slotMeta.lessonId,lessonTitle:slotMeta.lessonTitle};
+    cand.grade=slotMeta.grade;cand.chapterId=finalCh;cand.lessonId=finalLs;
+    cand._slotContract={slotIndex:qIndex,type:slotMeta.qType,level:slotMeta.level,chapterId:finalCh,lessonId:finalLs,lessonTitle:otapFormatChapterWithTitle(finalCh,slotMeta.grade)};
     const ansErrs=otapVerifyQuestionAnswerAlignment(cand);
     const mtErrs=otapFindMathTypeDefectsInQuestion(cand);
     const visErrs=typeof otapCheckVisualContextMismatch==="function"?otapCheckVisualContextMismatch(cand):[];
-    const scopeErr=otapDetectOutOfScopeReason(cand,slotMeta.chapterId,allowedSet,slotMeta.grade);
+    const scopeErr=otapDetectOutOfScopeReason(cand,finalCh,allowedSet,slotMeta.grade);
     let dupErr="";const candSig=otapExtractQuestionSignature(cand);
     for(let si=0;si<(siblingQuestions||[]).length;si++){if(si===qIndex||!siblingQuestions[si])continue;const sibSig=otapExtractQuestionSignature(siblingQuestions[si]);if(candSig.stemShingles.size>=6&&sibSig.stemShingles.size>=6&&otapJaccardSim(candSig.stemShingles,sibSig.stemShingles)>=0.58){dupErr=`Trùng câu chữ với Câu ${si+1} trong đề — phải đổi hẳn dạng bài mới!`;break;}}
     if(ansErrs.length>0||mtErrs.length>0||visErrs.length>0||scopeErr||dupErr){rejectFeedback=[...ansErrs,...mtErrs,...visErrs,scopeErr,dupErr].filter(Boolean).join("; ");continue;}
     finalNewQ=cand;break;
+  }
+  if(!finalNewQ){
+    const fbPick=slotMeta.flexibleWithinAllowedChapters?otapPickBestRealworldChapterForGrade(slotMeta.grade,slotMeta.allowedChapterIds,qIndex+Date.now()):{ch:slotMeta.chapterId,ls:slotMeta.lessonId};
+    for(let tryS=1;tryS<=5;tryS++){
+      const fbQ=buildKnttCompliantBackupQuestion(slotMeta.qType,slotMeta.grade,fbPick.ch,fbPick.ls,qIndex+tryS*2,slotMeta.level);
+      if(!fbQ)continue;
+      fbQ.id=`${examObj.id}_Q${qIndex+1}_SWAP_${Date.now().toString().slice(-4)}`;
+      fbQ.points=oldQ.points||(slotMeta.qType==="tf"||slotMeta.qType==="essay"?1.0:(slotMeta.qType==="short"?0.5:0.25));
+      fbQ.grade=slotMeta.grade;fbQ.chapterId=fbPick.ch;fbQ.lessonId=fbPick.ls;
+      fbQ._slotContract={slotIndex:qIndex,type:slotMeta.qType,level:slotMeta.level,chapterId:fbPick.ch,lessonId:fbPick.ls,lessonTitle:otapFormatChapterWithTitle(fbPick.ch,slotMeta.grade)};
+      otapEnsureDualModeSolutionVisual(fbQ);
+      const fbOos=otapDetectOutOfScopeReason(fbQ,fbPick.ch,allowedSet,slotMeta.grade);
+      const fbSig=otapExtractQuestionSignature(fbQ);
+      const isDup=(siblingQuestions||[]).some((sib,si)=>si!==qIndex&&sib&&fbSig.stemShingles.size>=5&&otapJaccardSim(fbSig.stemShingles,otapExtractQuestionSignature(sib).stemShingles)>=0.58);
+      if(!fbOos&&!isDup){finalNewQ=fbQ;break;}
+    }
   }
   if(!finalNewQ){throw new Error(rejectFeedback||"Câu thay thế chưa đạt đủ tiêu chuẩn Ma trận / Đáp án / MathType sau 3 vòng phản biện.");}
   return finalNewQ;
@@ -4909,7 +5052,7 @@ async function otapAutoFixAndSupplementExamFromAuditModal(){
         setSt(`🔧 Chu kỳ ${cycle}/6: AI đang viết lại ${rejectArr.length} câu lỗi (chia lô 5 câu)...`);
         const rep=await repairRejectedQuestionsWithGroup1(qsWork,rejectArr,reasonsMap,ex,null,apiKey,(msg)=>{
           setSt(`Chu kỳ ${cycle}/6: ${msg}`);
-        });
+        },{cycle,auditOpts});
         if(rep.repairedCount>0){
           qsWork=rep.questions;
           totalRepaired+=rep.repairedCount;
@@ -7106,7 +7249,7 @@ plannedRooms.forEach(pr=>{details.push(`🚪 Phòng ${pr.code} → [${pr.examTit
           if(rejectArr.length>0){
             const rep=await repairRejectedQuestionsWithGroup1(qsWork,rejectArr,aiReasons,ex,null,apiKey,(msg)=>{
               athSetProgress(Math.min(95,subP),`🔧 [${tIdx+1}/${totalTasks}] "${ex.title}" — ${msg}`,`Chu kỳ ${fc}/${maxFixCycles}`);
-            });
+            },{cycle:fc,auditOpts});
             if(rep.repairedCount>0){
               qsWork=rep.questions;
               examRepaired+=rep.repairedCount;
