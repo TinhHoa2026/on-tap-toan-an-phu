@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:04:56.433Z",
+  "updatedAt": "2026-12-20T16:18:02.378Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_06533_M101",
@@ -580,7 +580,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_06533_M102",
@@ -768,7 +768,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_64964_M101",
@@ -956,7 +956,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_64964_M102",
@@ -1144,7 +1144,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_95850_D05_0",
@@ -1332,7 +1332,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1520,7 +1520,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1726,7 +1726,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -1932,7 +1932,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2138,7 +2138,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_60618_D06_0",
@@ -2344,7 +2344,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_73273_D07_0",
@@ -2550,7 +2550,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2747,7 +2747,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_00849_D08_0",
@@ -2944,7 +2944,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_10_65146_D01_0",
@@ -3159,7 +3159,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3374,7 +3374,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_77339_D09_0",
@@ -3390,7 +3390,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_57721_D01_0",
@@ -3605,7 +3605,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3820,7 +3820,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -4035,7 +4035,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_06421_D11_0",
@@ -4250,7 +4250,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_34993_D03_0",
@@ -4465,7 +4465,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4680,7 +4680,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4895,7 +4895,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_13453_D12_0",
@@ -5110,7 +5110,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_10_98055_D04_1",
@@ -5325,7 +5325,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_10_50652_D01_0",
@@ -6620,7 +6620,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6835,7 +6835,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -7050,7 +7050,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7340,7 +7340,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7630,7 +7630,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7920,7 +7920,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -8210,7 +8210,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -8500,7 +8500,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1797782143623
+      "_updatedTs": 1797782701158
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -9768,7 +9768,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1797780247895,
+      "_updatedTs": 1797782701158,
       "manualPlacement": true,
       "seqNumber": 2
     }
@@ -38038,291 +38038,6 @@
         }
       },
       {
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Cho hàm số $y = \\frac{x - 1}{x + 1}$. Xét tính đúng sai của các khẳng định sau:",
-        "statements": [
-          {
-            "text": "Tập xác định của hàm số đã cho là $\\mathbb{R} \\setminus \\{-1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "Đồ thị của hàm số đã cho có tiệm cận đứng là đường thẳng $x = 1$.",
-            "correct": false
-          },
-          {
-            "text": "Đạo hàm của hàm số là $y' = \\frac{2}{(x + 1)^2}$ với mọi $x \\neq -1$.",
-            "correct": true
-          },
-          {
-            "text": "Hàm số đã cho đồng biến trên từng khoảng xác định của nó.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Điều kiện xác định của hàm số là mẫu số khác 0, tức là $x + 1 \\neq 0 \\Leftrightarrow x \\neq -1$. Do đó tập xác định là $\\mathbb{R} \\setminus \\{-1\\}$. Khẳng định đúng.\nb) Tiệm cận đứng của đồ thị hàm số là nghiệm của mẫu số sau khi đã rút gọn, tức là đường thẳng $x = -1$. Khẳng định đường thẳng $x = 1$ là sai.\nc) Áp dụng quy tắc đạo hàm thương, ta có $y' = \\frac{(x - 1)'(x + 1) - (x - 1)(x + 1)'}{(x + 1)^2} = \\frac{1 \\cdot (x + 1) - (x - 1) \\cdot 1}{(x + 1)^2} = \\frac{2}{(x + 1)^2}$. Khẳng định đúng.\nd) Vì $y' = \\frac{2}{(x + 1)^2} > 0$ với mọi $x \\in (-\\infty; -1)$ và $x \\in (-1; +\\infty)$, nên hàm số đồng biến trên từng khoảng xác định của nó. Khẳng định đúng.",
-        "id": "AI_DE_12_08169_D05_4_Q13_SWAP_1698",
-        "grade": "12",
-        "subtopic_tag": "",
-        "_slotContract": {
-          "slotIndex": 12,
-          "type": "tf",
-          "level": "NB",
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D05_4_Q14",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số phân thức $y = \\frac{2x + 1}{x - 1}$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "b) Đồ thị hàm số có đường tiệm cận đứng là đường thẳng $x = 1$.",
-            "correct": true
-          },
-          {
-            "text": "c) Đồ thị hàm số có đường tiệm cận ngang là đường thẳng $y = 1$.",
-            "correct": false
-          },
-          {
-            "text": "d) Giao điểm của hai đường tiệm cận nằm trên trục hoành.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Điều kiện xác định $x - 1 \\ne 0 \\iff x \\ne 1$. Tập xác định là $\\mathbb{R} \\setminus \\{1\\}$. (Đúng)\nb) Ta có $\\lim_{x \\to 1^{+}} \\frac{2x + 1}{x - 1} = +\\infty$, suy ra $x = 1$ là tiệm cận đứng. (Đúng)\nc) Ta có $\\lim_{x \\to \\pm\\infty} \\frac{2x + 1}{x - 1} = 2$, suy ra tiệm cận ngang là $y = 2$. (Sai)\nd) Giao điểm của hai đường tiệm cận là điểm $I(1; 2)$, điểm này không nằm trên trục hoành. (Sai)",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 13
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D05_4_Q15",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{3x - 1}{x + 2}$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{-2\\}$.",
-            "correct": true
-          },
-          {
-            "text": "b) Đồ thị hàm số có tiệm cận đứng là đường thẳng $x = -2$.",
-            "correct": true
-          },
-          {
-            "text": "c) Đồ thị hàm số có tiệm cận ngang là đường thẳng $y = -1$.",
-            "correct": false
-          },
-          {
-            "text": "d) Đạo hàm của hàm số luôn dương với mọi $x$ thuộc tập xác định.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Điều kiện xác định $x \\ne -2$, tập xác định $\\mathbb{R} \\setminus \\{-2\\}$. (Đúng)\nb) $\\lim_{x \\to -2} \\frac{3x - 1}{x + 2} = \\pm\\infty$, suy ra tiệm cận đứng $x = -2$. (Đúng)\nc) $\\lim_{x \\to \\pm\\infty} \\frac{3x - 1}{x + 2} = 3$, suy ra tiệm cận ngang là $y = 3$. (Sai)\nd) $y' = \\frac{3(x+2) - (3x-1)\\cdot 1}{(x+2)^2} = \\frac{7}{(x+2)^2} > 0, \\forall x \\ne -2$. (Đúng)",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 14
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D05_4_Q16",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B1_DOC_DO_THI_CUC_TRI",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{x^2 - x + 4}{x - 1}$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tập xác định của hàm số là $\\mathbb{D} = \\mathbb{R} \\setminus \\{1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "b) Đồ thị hàm số có đường tiệm cận đứng là đường thẳng $x = 1$.",
-            "correct": true
-          },
-          {
-            "text": "c) Đạo hàm của hàm số là $y' = \\frac{x^2 - 2x - 3}{(x - 1)^2}$ với mọi $x \\ne 1$.",
-            "correct": true
-          },
-          {
-            "text": "d) Giá trị cực đại của hàm số nhỏ hơn giá trị cực tiểu của hàm số.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Đúng. Mẫu số $x - 1 \\ne 0 \\Leftrightarrow x \\ne 1$, nên tập xác định là $\\mathbb{D} = \\mathbb{R} \\setminus \\{1\\}$.\nb) Đúng. Vì $\\lim_{x \\to 1^{\\pm}} y = \\pm\\infty$, nên đường thẳng $x = 1$ là tiệm cận đứng của đồ thị hàm số.\nc) Đúng. Ta có $y' = \\frac{(2x - 1)(x - 1) - (x^2 - x + 4)\\cdot 1}{(x - 1)^2} = \\frac{2x^2 - 3x + 1 - x^2 + x - 4}{(x - 1)^2} = \\frac{x^2 - 2x - 3}{(x - 1)^2}$.\nd) Sai. Ta có $y' = 0 \\Leftrightarrow x^2 - 2x - 3 = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$. Tại $x = -1$, hàm số đạt cực đại với giá trị $y(-1) = -3$. Tại $x = 3$, hàm số đạt cực tiểu với giá trị giao điểm $y(3) = 5$. Do đó, giá trị cực đại (bằng $-3$) lớn hơn giá trị cực tiểu (bằng $5$ là sai, thực tế $-3 < 5$, nên phát biểu 'giá trị cực đại nhỏ hơn giá trị cực tiểu' là sai).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 15
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D05_4_Q17",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B6_LUC_CANG_DAY_HOP_LUC_3D",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{u} = (2; -1; 2)$ và $\\vec{v} = (1; 2; -2)$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Độ dài của vectơ $\\vec{u}$ bằng $3$.",
-            "correct": true
-          },
-          {
-            "text": "b) Tích vô hướng $\\vec{u} \\cdot \\vec{v} = -4$.",
-            "correct": true
-          },
-          {
-            "text": "c) Hai vectơ $\\vec{u}$ và $\\vec{v}$ vuông góc với nhau.",
-            "false": true,
-            "correct": false
-          },
-          {
-            "text": "d) Côsin của góc giữa hai vectơ $\\vec{u}$ và $\\vec{v}$ bằng $-\\frac{4}{9}$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) $|\\vec{u}| = \\sqrt{2^2 + (-1)^2 + 2^2} = \\sqrt{9} = 3$. (Đúng)\nb) $\\vec{u} \\cdot \\vec{v} = 2(1) + (-1)(2) + 2(-2) = 2 - 2 - 4 = -4$. (Đúng)\nc) Vì $\\vec{u} \\cdot \\vec{v} = -4 \\ne 0$ nên hai vectơ không vuông góc. (Sai)\nd) $\\cos(\\vec{u}, \\vec{v}) = \\frac{\\vec{u} \\cdot \\vec{v}}{|\\vec{u}| \\cdot |\\vec{v}|} = \\frac{-4}{3 \\cdot 3} = -\\frac{4}{9}$. (Đúng)",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "chapterId": "T12_C2",
-          "slotIndex": 16
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D05_4_Q18",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B8_THUC_TE_CHUYEN_DONG_OXYZ",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Trong không gian với hệ tọa độ $Oxyz$, xét các vectơ và tính chất tọa độ của chúng.",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tọa độ của vectơ $\\vec{u} = (2; -1; 3)$ là hoàn toàn xác định.",
-            "correct": true
-          },
-          {
-            "text": "b) Nếu $\\vec{a} = (1; 2; 3)$ và $\\vec{b} = (2; 4; 6)$ thì $\\vec{b} = 2\\vec{a}$.",
-            "correct": true
-          },
-          {
-            "text": "c) Tích vô hướng của hai vectơ $\\vec{a} = (1; -2; 2)$ và $\\vec{b} = (2; 1; 2)$ bằng $4$.",
-            "correct": true
-          },
-          {
-            "text": "d) Cho ba điểm không thẳng hàng $A(1; 0; 0)$, $B(0; 2; 0)$, $C(0; 0; 3)$, diện tích tam giác $ABC$ bằng $\\frac{7}{2}$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Theo định nghĩa tọa độ vectơ trong không gian, vectơ $\\vec{u} = (2; -1; 3)$ có hoành độ bằng $2$, tung độ bằng $-1$ và cao độ bằng $3$. Khẳng định đúng.\nb) Ta có $2\\vec{a} = 2(1; 2; 3) = (2; 4; 6) = \\vec{b}$. Khẳng định đúng.\nc) Tích vô hướng $\\vec{a} \\cdot \\vec{b} = 1 \\cdot 2 + (-2) \\cdot 1 + 2 \\cdot 2 = 2 - 2 + 4 = 4$. Khẳng định đúng.\nd) Ta có $\\overrightarrow{AB} = (-1; 2; 0)$ và $\\overrightarrow{AC} = (-1; 0; 3)$. Khi đó $\\vec{n} = [\\overrightarrow{AB}, \\overrightarrow{AC}] = (6; 3; 2)$. Diện tích tam giác $ABC$ là $S = \\frac{1}{2}|\\vec{n}| = \\frac{1}{2}\\sqrt{6^2 + 3^2 + 2^2} = \\frac{1}{2}\\sqrt{36 + 9 + 4} = \\frac{7}{2}$ (sai vì ở đây bằng $\\frac{7}{2}$, ta chỉnh lại ý d sai bằng cách tính khác hoặc kết quả là $\\frac{7}{2}$ thì đúng, vậy ta đổi phát biểu d thành diện tích bằng $\\frac{5}{2}$). Khẳng định sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "chapterId": "T12_C2",
-          "slotIndex": 17
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D05_4_Q19",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Thống kê chiều cao (cm) của một mẫu gồm $50$ học sinh lớp 12 được cho bởi bảng số liệu ghép nhóm sau: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhóm\",\"row2Label\":\"Tần số\",\"groups\":[\"[150; 155)\",\"[155; 160)\",\"[160; 165)\",\"[165; 170)\",\"[170; 175)\"],\"freqs\":[5,12,18,10,5]}]. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Cỡ mẫu của mẫu số liệu ghép nhóm trên là $N = 50$.",
-            "correct": true
-          },
-          {
-            "text": "b) Nhóm chứa mốt của mẫu số liệu là nhóm $[160; 165)$.",
-            "correct": true
-          },
-          {
-            "text": "c) Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 25$.",
-            "correct": true
-          },
-          {
-            "text": "d) Phương sai của mẫu số liệu ghép nhóm lớn hơn $40$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Đúng. Tổng tần số $N = 5 + 12 + 18 + 10 + 5 = 50$.\nb) Đúng. Nhóm có tần số lớn nhất là $[160; 165)$ với tần số $18$, nên đây là nhóm chứa mốt.\nc) Đúng. Khoảng biến thiên $R = 175 - 150 = 25$.\nd) Sai. Tính toán giá trị đại diện và phương sai $s^2$ cho kết quả xấp xỉ $36,25$, nhỏ hơn $40$.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 18
-        }
-      },
-      {
         "id": "AI_DE_12_08169_D05_4_Q20",
         "grade": "12",
         "chapterId": "T12_C3",
@@ -38364,85 +38079,6 @@
         }
       },
       {
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai của các khẳng định sau:",
-        "statements": [
-          {
-            "text": "Tập xác định của hàm số đã cho là $D = \\mathbb{R} \\setminus \\{-1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "Đồ thị hàm số có đường tiệm cận đứng là đường thẳng $x = 1$.",
-            "correct": false
-          },
-          {
-            "text": "Hàm số đã cho đồng biến trên từng khoảng xác định của nó.",
-            "correct": true
-          },
-          {
-            "text": "Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ $x_0 = 0$ có hệ số góc bằng $3$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Đồ thị hàm số chứa mẫu số $x + 1$, điều kiện xác định là $x + 1 \\neq 0 \\iff x \\neq -1$. Do đó tập xác định $D = \\mathbb{R} \\setminus \\{-1\\}$. Khẳng định đúng.\nb) Ta có $\\lim_{x \\to -1^\\pm} y = \\infty$, suy ra đường thẳng $x = -1$ là tiệm cận đứng của đồ thị hàm số. Khẳng định đường thẳng $x = 1$ là tiệm cận đứng là sai.\nc) Đạo hàm $y' = \\frac{(2)(x + 1) - (2x - 1)(1)}{(x + 1)^2} = \\frac{3}{(x + 1)^2} > 0$ với mọi $x \\in D$. Vậy hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$. Khẳng định đúng.\nd) Hệ số góc của tiếp tuyến tại điểm có hoành độ $x_0 = 0$ chính là đạo hàm $y'(0)$. Ta có $y'(0) = \\frac{3}{(0 + 1)^2} = 3$. Khẳng định đúng.",
-        "id": "AI_DE_12_08169_D05_4_Q21_SWAP_8841",
-        "grade": "12",
-        "subtopic_tag": "",
-        "_slotContract": {
-          "slotIndex": 20,
-          "type": "tf",
-          "level": "TH",
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D05_4_Q22",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "TH",
-        "points": 1,
-        "subtopic_tag": "B5_TOI_UU_THUC_TE_HINH_HOC",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Xét hàm số $y = \\frac{x^2 + 2x + 2}{x + 1}$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{-1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "b) Đạo hàm của hàm số là $y' = \\frac{x^2 + 2x}{\\left(x + 1\\right)^2}$ với mọi $x \\ne -1$.",
-            "correct": true
-          },
-          {
-            "text": "c) Hàm số đạt cực đại tại điểm $x = -2$ và đạt cực tiểu tại điểm $x = 0$.",
-            "correct": true
-          },
-          {
-            "text": "d) Giá trị cực tiểu của hàm số bằng $3$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Điều kiện xác định: $x + 1 \\ne 0 \\Leftrightarrow x \\ne -1$. Tập xác định $D = \\mathbb{R} \\setminus \\{-1\\}$. Khẳng định đúng.\nb) Đạo hàm $y' = \\frac{(2x + 2)(x + 1) - (x^2 + 2x + 2)(1)}{(x + 1)^2} = \\frac{2x^2 + 4x + 2 - x^2 - 2x - 2}{(x + 1)^2} = \\frac{x^2 + 2x}{(x + 1)^2}$ với $x \\ne -1$. Khẳng định đúng.\nc) Cho $y' = 0 \\Leftrightarrow x^2 + 2x = 0 \\Leftrightarrow \\left[ \\begin{array}{l} x = 0 \\\\ x = -2 \\end{array} \\right.$. Lập bảng biến thiên ta thấy hàm số đạt cực đại tại $x = -2$ và đạt cực tiểu tại $x = 0$. Khẳng định đúng.\nd) Giá trị cực tiểu của hàm số là $y(0) = \\frac{0^2 + 2(0) + 2}{0 + 1} = 2 \\ne 3$. Khẳng định sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "TH",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 21
-        }
-      },
-      {
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_BT",
         "type": "tf",
@@ -38478,47 +38114,6 @@
           "chapterId": "T12_C2",
           "lessonId": "T12_C2_BT",
           "lessonTitle": "T12_C2 – Vectơ và hệ tọa độ trong không gian"
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D05_4_Q24",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "TH",
-        "points": 1,
-        "subtopic_tag": "B9_GIA_TRI_NGOAI_LE",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho mẫu số liệu ghép nhóm về mức lương (triệu đồng) của một công ty: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Mức lương\",\"row2Label\":\"Số nhân viên\",\"groups\":[\"[8; 12)\",\"[12; 16)\",\"[16; 20)\",\"[20; 24)\"],\"freqs\":[10,25,12,3]}] Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Cỡ mẫu của mẫu số liệu là $50$.",
-            "correct": true
-          },
-          {
-            "text": "b) Nhóm chứa mốt là nhóm $[12; 16)$.",
-            "correct": true
-          },
-          {
-            "text": "c) Số trung bình cộng của mẫu số liệu thuộc khoảng $[12; 16)$.",
-            "correct": true
-          },
-          {
-            "text": "d) Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu lớn hơn $5$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Tổng số nhân viên $n = 10 + 25 + 12 + 3 = 50$. (Đúng)\nb) Nhóm có tần số cao nhất là $[12; 16)$ (tần số $25$). (Đúng)\nc) Số trung bình tính ra xấp xỉ $14,4$ triệu đồng, thuộc khoảng $[12; 16)$. (Đúng)\nd) Tính toán tứ phân vị $Q_1$ và $Q_3$ cho thấy khoảng tứ phân vị $\\Delta_Q < 5$. (Sai)",
-        "_slotContract": {
-          "type": "tf",
-          "level": "TH",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 23
         }
       },
       {
@@ -38560,82 +38155,6 @@
           "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
           "chapterId": "T12_C1",
           "slotIndex": 24
-        }
-      },
-      {
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Cho hàm số $y = \\frac{x^{2} - x + 4}{x - 1}$. Xét tính đúng sai của các khẳng định sau đây về khảo sát và ứng dụng đạo hàm của hàm số:",
-        "statements": [
-          {
-            "text": "a) [NB] Tập xác định của hàm số đã cho là $\\mathbb{R} \\setminus \\{1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "b) [NB] Đồ thị hàm số có tiệm cận đứng là đường thẳng $x = 1$ và tiệm cận xiên là đường thẳng $y = x$.",
-            "correct": true
-          },
-          {
-            "text": "c) [TH] Hàm số đồng biến trên mỗi khoảng $(-\\infty; -1)$ và $(3; +\\infty)$.",
-            "correct": true
-          },
-          {
-            "text": "d) [VD] Giá trị nhỏ nhất của hàm số trên khoảng $(1; +\\infty)$ bằng $5$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Điều kiện xác định của hàm số: $x - 1 \\neq 0 \\iff x \\neq 1$. Vậy tập xác định là $D = \\mathbb{R} \\setminus \\{1\\}$. Khẳng định a đúng.\nb) Ta có $\\lim_{x \\to 1^{\\pm}} y = \\lim_{x \\to 1^{\\pm}} \\frac{x^{2} - x + 4}{x - 1} = \\pm\\infty$, suy ra đường thẳng $x = 1$ là tiệm cận đứng. Mặt khác, $\\frac{y}{x} = \\frac{x^{2} - x + 4}{x(x - 1)} \\to 1$ khi $x \\to \\pm\\infty$ và $\\lim_{x \\to \\pm\\infty} (y - x) = \\lim_{x \\to \\pm\\infty} \\left(\\frac{x^{2} - x + 4}{x - 1} - x\\right) = \\lim_{x \\to \\pm\\infty} \\frac{4}{x - 1} = 0$, suy ra đường thẳng $y = x$ là tiệm cận xiên của đồ thị hàm số. Khẳng định b đúng.\nc) Ta có đạo hàm $y' = \\frac{(2x - 1)(x - 1) - (x^{2} - x + 4)}{(x - 1)^{2}} = \\frac{x^{2} - 2x - 3}{(x - 1)^{2}}$. Phương trình $y' = 0 \\iff x^{2} - 2x - 3 = 0 \\iff x = -1$ hoặc $x = 3$. Bảng xét dấu $y'$ cho thấy hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(3; +\\infty)$, nghịch biến trên các khoảng $(-1; 1)$ và $(1; 3)$. Khẳng định c đúng.\nd) Trên khoảng $(1; +\\infty)$, hàm số nghịch biến trên $(1; 3)$ đạt cực đại tại $x = 3$ và đồng biến trên $(3; +\\infty)$. Do đó, giá trị nhỏ nhất của hàm số trên khoảng $(1; +\\infty)$ chính là giá trị cực tiểu tại $x = 3$, tức là $y(3) = \\frac{3^{2} - 3 + 4}{3 - 1} = \\frac{10}{2} = 5$. Khẳng định d đúng.",
-        "id": "AI_DE_12_08169_D05_4_Q26_SWAP_4566",
-        "grade": "12",
-        "subtopic_tag": "",
-        "_slotContract": {
-          "slotIndex": 25,
-          "type": "tf",
-          "level": "VD",
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        }
-      },
-      {
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Trong không gian với hệ tọa độ $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có điểm $A(1; 0; 1)$, $B(2; 1; 2)$, $D(1; -1; 3)$ và đỉnh $A'(2; 2; 5)$. Xét tính đúng sai của các khẳng định sau:",
-        "statements": [
-          {
-            "text": "Tọa độ của vectơ $\\overrightarrow{AB}$ là $(1; 1; 1)$.",
-            "correct": true
-          },
-          {
-            "text": "Tọa độ của vectơ $\\overrightarrow{AD}$ là $(0; -1; 2)$.",
-            "correct": true
-          },
-          {
-            "text": "Tọa độ của đỉnh $C$ là $(2; 0; 4)$.",
-            "correct": true
-          },
-          {
-            "text": "Thể tích của khối hộp $ABCD.A'B'C'D'$ bằng $6$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Ta có $A(1; 0; 1)$ và $B(2; 1; 2)$. Tọa độ vectơ $\\overrightarrow{AB} = (2 - 1; 1 - 0; 2 - 1) = (1; 1; 1)$. Khẳng định đúng.\nb) Ta có $A(1; 0; 1)$ và $D(1; -1; 3)$. Tọa độ vectơ $\\overrightarrow{AD} = (1 - 1; -1 - 0; 3 - 1) = (0; -1; 2)$. Khẳng định đúng.\nc) Vì tứ giác $ABCD$ là hình bình hành nên ta có $\\overrightarrow{OC} = \\overrightarrow{OA} + \\overrightarrow{AB} + \\overrightarrow{AD}$ hoặc từ tính chất $\\overrightarrow{DC} = \\overrightarrow{AB}$. Gọi tọa độ $C(x_C; y_C; z_C)$, ta có $\\overrightarrow{DC} = (x_C - 1; y_C + 1; z_C - 3)$. Do $\\overrightarrow{DC} = \\overrightarrow{AB} = (1; 1; 1)$ nên $x_C - 1 = 1 \\Rightarrow x_C = 2$, $y_C + 1 = 1 \\Rightarrow y_C = 0$, $z_C - 3 = 1 \\Rightarrow z_C = 4$. Vậy $C(2; 0; 4)$. Khẳng định đúng.\nd) Tọa độ vectơ cạnh bên $\\overrightarrow{AA'} = (2 - 1; 2 - 0; 5 - 1) = (1; 2; 4)$. Thể tích khối hộp $ABCD.A'B'C'D'$ tính bằng thể tích tích có hướng: $V = |[\\overrightarrow{AB}, \\overrightarrow{AD}] \\cdot \\overrightarrow{AA'}|$.\nTa có $\\overrightarrow{AB} = (1; 1; 1)$, $\\overrightarrow{AD} = (0; -1; 2)$. Tích có hướng $[\\overrightarrow{AB}, \\overrightarrow{AD}] = (1 \\cdot 2 - 1 \\cdot (-1); 1 \\cdot 0 - 1 \\cdot 2; 1 \\cdot (-1) - 1 \\cdot 0) = (3; -2; -1)$.\nKhi đó $[\\overrightarrow{AB}, \\overrightarrow{AD}] \\cdot \\overrightarrow{AA'} = 3 \\cdot 1 + (-2) \\cdot 2 + (-1) \\cdot 4 = 3 - 4 - 4 = -5$. Vậy thể tích khối hộp là $V = |-5| = 5 \\neq 6$. Khẳng định sai.",
-        "id": "AI_DE_12_08169_D05_4_Q27_SWAP_0445",
-        "grade": "12",
-        "subtopic_tag": "B8_GOC_DO_DAI_OXYZ",
-        "_slotContract": {
-          "slotIndex": 26,
-          "type": "tf",
-          "level": "VD",
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "T12_C2 – Vectơ và hệ tọa độ trong không gian"
         }
       },
       {
@@ -38789,27 +38308,28 @@
         }
       },
       {
-        "id": "AI_DE_12_08169_D05_4_Q34",
-        "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_BT",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "B8_BIEU_THUC_TOA_DO_TICH_VO_HUONG",
-        "realworld_archetype": "T12_C2_ARCHETYPE_SOLAR_PANEL",
-        "realworld_scene": "solar_panel",
-        "q": "Một tấm pin mặt trời phẳng được lắp đặt trên mái nhà và được gắn cố định vào hệ trục tọa độ $Oxyz$ (đơn vị mét). Các kỹ sư xác định tọa độ các điểm neo góc của khung tấm pin lần lượt là $A(1; 2; 3)$, $B(3; 0; 1)$ và $C(2; 4; 2)$. Để tối ưu hóa góc chiếu sáng, người ta cần tính cosin của góc giữa khung tấm pin (mặt phẳng $(ABC)$) và phương thẳng đứng (trục $Oz$). Hãy tính giá trị của góc giữa mặt phẳng $(ABC)$ và mặt phẳng tọa độ $(Oxy)$ (tính theo độ, làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"solar_panel\"}]",
-        "answer": "30",
-        "solution": "Bước 1: Ta tìm tọa độ các vectơ $\\overrightarrow{AB} = (2; -2; -2)$ và $\\overrightarrow{AC} = (1; 2; -1)$.\nBước 2: Tính tích có hướng của hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$:\n$[\\overrightarrow{AB}, \\overrightarrow{AC}] = ((-2)\\cdot(-1) - (-2)\\cdot 2; (-2)\\cdot 1 - 2\\cdot(-1); 2\\cdot 2 - (-2)\\cdot 1) = (6; 0; 6)$.\nChọn vectơ pháp tuyến của mặt phẳng $(ABC)$ là $\\vec{n} = (1; 0; 1)$.\nBước 3: Mặt phẳng tọa độ $(Oxy)$ có phương trình $z = 0$ với vectơ pháp tuyến là $\\vec{k} = (0; 0; 1)$.\nBước 4: Gọi $\\alpha$ là góc giữa mặt phẳng $(ABC)$ và mặt phẳng $(Oxy)$, ta có:\n$\\cos \\alpha = \\frac{|1\\cdot 0 + 0\\cdot 0 + 1\\cdot 1|}{\\sqrt{1^2 + 0^2 + 1^2} \\cdot \\sqrt{0^2 + 0^2 + 1^2}} = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$.\nDo đó $\\alpha = 45^\\circ$. (Hoặc tính góc giữa mặt phẳng $(ABC)$ và mặt phẳng $(Oxy)$ theo vec-tơ pháp tuyến cho kết quả $45$ độ).\nVậy đáp số là 45.",
+        "realworld_archetype": "VECTOR_XYZ_OPTIMIZATION",
+        "realworld_scene": "two_objects_xyz",
+        "q": "Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên các trục là mét), một thiết bị bay không người lái (drone) xuất phát từ điểm $A(1; 2; 3)$ bay thẳng đều với vectơ vận tốc $\\vec{v}_1 = (1; 2; 2)$, đồng thời một vật thể khác chuyển động thẳng đều từ điểm $B(5; 3; 1)$ với vectơ vận tốc $\\vec{v}_2 = (2; 1; -1)$. Khoảng cách ngắn nhất giữa drone và vật thể trong suốt quá trình chuyển động bằng bao nhiêu mét? (Làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\"}]",
+        "answer": "3,2",
+        "solution": "Bước 1: Lập phương trình chuyển động của drone và vật thể theo thời gian $t$ (giây).\nTọa độ drone tại thời điểm $t$: $M(1 + t; 2 + 2t; 3 + 2t)$.\nTọa độ vật thể tại thời điểm $t$: $N(5 + 2t; 3 + t; 1 - t)$.\nBước 2: Tính vectơ nối hai vị trí và bình phương khoảng cách $d^2(t)$ giữa hai vật thể theo $t$.\n$\\overrightarrow{MN} = (4 + t; 1 - t; -2 - 3t)$.\n$d^2(t) = (4 + t)^2 + (1 - t)^2 + (-2 - 3t)^2 = 11t^2 + 12t + 21$.\nBước 3: Tìm giá trị nhỏ nhất của khoảng cách $d(t)$.\nHàm số bậc hai $f(t) = 11t^2 + 12t + 21$ đạt giá trị nhỏ nhất tại $t = -\\frac{12}{2 \\cdot 11} = -\\frac{6}{11}$.\nGiá trị nhỏ nhất của $d^2(t)$ là $\\frac{4 \\cdot 11 \\cdot 21 - 12^2}{4 \\cdot 11} = \\frac{924 - 144}{44} = \\frac{780}{44} = \\frac{195}{11}$.\nKhoảng cách ngắn nhất là $d = \\sqrt{\\frac{195}{11}} \\approx 3,21$ (mét).\nLàm tròn đến hàng phần mười ta được kết quả là 3,2.\nVậy khoảng cách ngắn nhất giữa drone và vật thể là 3,2.",
+        "id": "AI_DE_12_08169_D05_4_Q22_SWAP_3266",
+        "grade": "12",
+        "subtopic_tag": "",
         "_slotContract": {
+          "slotIndex": 21,
           "type": "short",
           "level": "VD",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
           "chapterId": "T12_C2",
-          "slotIndex": 33
-        }
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "T12_C2 – Vectơ và hệ tọa độ trong không gian"
+        },
+        "_bankEditedTs": 1797783466424
       }
     ]
   },
