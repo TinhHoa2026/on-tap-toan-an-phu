@@ -1,11 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T17:39:39.816Z",
+  "updatedAt": "2026-12-20T17:39:43.343Z",
   "acceptedRules": [
-    {
-      "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
-      "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ."
-    },
     {
       "id": "ACC_STRICT_BANK_CROSS_GRADE_LABELING_AND_LIVE_SYNC_V15",
       "directive": "Mọi câu hỏi nạp vào Ngân hàng (từ AI, từ Đề thi hoặc từ Word) bắt buộc qua bộ phân loại xuyên khối otapResolveStrictQuestionLabel để gắn đúng Khối/Chương/Bài/Mức độ (chặn tuyệt đối câu Khảo sát/Đạo hàm Toán 12 chạy nhầm vào Toán 10 Chương 6); chỉnh sửa, đổi hoặc xóa câu hỏi trong Đề thi sẽ đồng bộ cập nhật/xóa ngay trong Ngân hàng câu hỏi."
@@ -375,6 +371,15 @@
       "qFp": "một thiết bị bay không người lái drone được điều khiển trong không gian oxyz đơn vị mét để kiểm tra các cột đi",
       "reasonKey": "Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn",
       "label": "GV chấp nhận câu (Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn): \"Một thiết bị bay không người lái (drone) được điều khiển t...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw4s8mi_948",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một công ty vận tải xác định chi phí vận hành c v triệu đồng/giờ của một chiếc xe tải phụ thuộc vào vận tốc v ",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty vận tải xác định chi phí vận hành $C(v)$ (triệ...\"",
       "createdAt": "21/12/2026"
     }
   ],
