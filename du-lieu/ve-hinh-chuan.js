@@ -302,7 +302,47 @@ if(sc==="vehicle_motion"){const box=makeCoordBox(54,34,316,146,0,5.2,0,4.2,{xLab
 body+=txt(212,20,p.titleLabel||"Đồ thị vận tốc chuyển động v(t)",{size:13.5,bold:true,fill:"#1e3a8a",anchor:"middle"});return svgWrap(420,208,body,box.clipDef);}
 if(sc==="travel_revenue"||sc==="textile_factory"){const isRev=sc==="travel_revenue";const box=makeCoordBox(54,34,316,146,0,5.2,0,4.2,{xLabel:"x",yLabel:isRev?"R(x)":"P(x)"});const f=(x)=>-0.52*(x-2.6)*(x-2.6)+3.45;let body=box.axesSvg+plotFnPath(f,0.2,5.0,80,box,isRev?"#1d4ed8":"#059669",2.6);if(sol){body+=`<line x1="${r2(box.toX(2.6))}" y1="${r2(box.toY(3.45))}" x2="${r2(box.toX(2.6))}" y2="${r2(box.oy)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>`;body+=`<line x1="${r2(box.toX(2.6))}" y1="${r2(box.toY(3.45))}" x2="${r2(box.ox)}" y2="${r2(box.toY(3.45))}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>`;body+=dot(box.toX(2.6),box.toY(3.45),"#dc2626",4.5);body+=txt(box.toX(2.6),box.oy+16,"x₀",{size:13.5,italic:true,bold:true,fill:"#dc2626",anchor:"middle"});body+=txt(box.toX(2.6)+10,box.toY(3.45)-6,isRev?"R max":"P max",{size:13,italic:true,bold:true,fill:"#dc2626"});}
 body+=txt(212,20,p.titleLabel||(isRev?"Mô hình tối ưu Doanh thu R(x)":"Mô hình tối ưu Lợi nhuận sản xuất P(x)"),{size:13.5,bold:true,fill:"#1e3a8a",anchor:"middle"});return svgWrap(420,208,body,box.clipDef);}
-if(sc==="force_vectors_2d"){const O=[86,174],P1=[286,174],P2=[86,54],P3=[286,54];let body="";if(sol){body+=`<polygon points="${O[0]},${O[1]} ${P1[0]},${P1[1]} ${P3[0]},${P3[1]} ${P2[0]},${P2[1]}" fill="#eff6ff" fill-opacity="0.55"/><line x1="${P1[0]}" y1="${P1[1]}" x2="${P3[0]}" y2="${P3[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/><line x1="${P2[0]}" y1="${P2[1]}" x2="${P3[0]}" y2="${P3[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`+arrowLine(O[0],O[1],P3[0],P3[1],"#dc2626",2.6,null,false,10)+svgVec((O[0]+P3[0])/2+12,(O[1]+P3[1])/2-8,"F","",{size:14,fill:"#dc2626"});}body+=rightAngle3D(O,P1,P2,12,"#334155")+arrowLine(O[0],O[1],P1[0],P1[1],"#1d4ed8",2.4,null,false,9.5)+arrowLine(O[0],O[1],P2[0],P2[1],"#059669",2.4,null,false,9.5)+dot(O[0],O[1],"#0f172a",4.2)+txt(O[0]-14,O[1]+15,"O",{size:14,italic:true,bold:true})+svgVec((O[0]+P1[0])/2,P1[1]+22,"F","1",{size:13.5,fill:"#1d4ed8"})+svgVec(O[0]-24,(O[1]+P2[1])/2+4,"F","2",{size:13.5,fill:"#059669"});if(p.f1Label)body+=txt(P1[0]+8,P1[1]+5,p.f1Label,{size:12.5,bold:true,fill:"#1d4ed8"});if(p.f2Label)body+=txt(P2[0]+12,P2[1]+6,p.f2Label,{size:12.5,bold:true,fill:"#059669"});return svgWrap(380,214,body,"","Sơ đồ hợp lực hai vectơ vuông góc");}
+if(sc==="force_vectors_2d"){
+const ctxAll=String((p.contextText||"")+" "+(p.solutionText||"")).replace(/<[^>]+>/g," ");
+const numNs=[...ctxAll.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:N\b|newton)/gi)].map(m=>m[1]);
+const f1Lbl=p.f1Label||(numNs[0]?`${numNs[0]} N`:"");
+const f2Lbl=p.f2Label||(numNs[1]?`${numNs[1]} N`:"");
+const resLbl=p.resultLabel||"";
+const angM=ctxAll.match(/(?:góc[^0-9]{0,20}|=\s*)(30|45|60|90|120|135|150)\s*(?:°|\^\\?circ|độ)/i);
+const angDeg=Number(p.angleDeg)||(angM?Number(angM[1]):90);
+const isPerp=Math.abs(angDeg-90)<1||/vuông\s*góc|\\perp|⊥|hình\s*chữ\s*nhật/i.test(ctxAll);
+const useDeg=isPerp?90:Math.max(30,Math.min(145,angDeg));
+const rad=(useDeg*Math.PI)/180;
+const len1=176,len2=124;
+const O=useDeg>100?[152,184]:[92,184];
+const P1=[r2(O[0]+len1),O[1]];
+const P2=[r2(O[0]+len2*Math.cos(rad)),r2(O[1]-len2*Math.sin(rad))];
+const P3=[r2(P1[0]+P2[0]-O[0]),r2(P1[1]+P2[1]-O[1])];
+let body="";
+if(sol){
+  body+=`<polygon points="${O[0]},${O[1]} ${P1[0]},${P1[1]} ${P3[0]},${P3[1]} ${P2[0]},${P2[1]}" fill="#eff6ff" fill-opacity="0.58"/>`;
+  body+=`<line x1="${P1[0]}" y1="${P1[1]}" x2="${P3[0]}" y2="${P3[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+  body+=`<line x1="${P2[0]}" y1="${P2[1]}" x2="${P3[0]}" y2="${P3[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+  body+=arrowLine(O[0],O[1],P3[0],P3[1],"#dc2626",2.7,null,false,10);
+  const fMidX=r2((O[0]+P3[0])/2+(isPerp?10:8)),fMidY=r2((O[1]+P3[1])/2-10);
+  body+=svgVec(fMidX,fMidY,"F","",{size:14.5,fill:"#dc2626"});
+  if(resLbl)body+=txt(P3[0]+8,P3[1]-4,resLbl,{size:12.5,bold:true,fill:"#dc2626"});
+}
+if(isPerp){
+  body+=rightAngle3D(O,P1,P2,13,"#334155");
+}else{
+  const aR=28,ax1=r2(O[0]+aR),ay1=O[1],ax2=r2(O[0]+aR*Math.cos(rad)),ay2=r2(O[1]-aR*Math.sin(rad));
+  body+=`<path d="M ${ax1} ${ay1} A ${aR} ${aR} 0 0 0 ${ax2} ${ay2}" fill="none" stroke="#d97706" stroke-width="1.6"/>`;
+  body+=txt(r2(O[0]+(aR+16)*Math.cos(rad/2)),r2(O[1]-(aR+14)*Math.sin(rad/2)+4),`${useDeg}°`,{size:12.5,bold:true,fill:"#b45309",anchor:"middle"});
+}
+body+=arrowLine(O[0],O[1],P1[0],P1[1],"#1d4ed8",2.5,null,false,9.5)+arrowLine(O[0],O[1],P2[0],P2[1],"#059669",2.5,null,false,9.5)+dot(O[0],O[1],"#0f172a",4.2)+txt(O[0]-15,O[1]+16,"O",{size:14,italic:true,bold:true});
+body+=svgVec(r2((O[0]+P1[0])/2-6),P1[1]+22,"F","1",{size:13.5,fill:"#1d4ed8"});
+if(f1Lbl)body+=txt(r2((O[0]+P1[0])/2+18),P1[1]+22,`= ${f1Lbl}`,{size:12.5,bold:true,fill:"#1d4ed8"});
+const f2X=useDeg>100?r2((O[0]+P2[0])/2-26):r2((O[0]+P2[0])/2-24);
+const f2Y=r2((O[1]+P2[1])/2+4);
+body+=svgVec(f2X,f2Y,"F","2",{size:13.5,fill:"#059669"});
+if(f2Lbl)body+=txt(P2[0]+10,P2[1]-6,f2Lbl,{size:12.5,bold:true,fill:"#059669"});
+return svgWrap(410,226,body,"",isPerp?"Sơ đồ hợp lực hai vectơ vuông góc":"Sơ đồ hợp lực hai vectơ");}
 if(sc==="lp_region"){
   const Ox=66,Oy=178,xMax=334,yTop=26;
   const xA=Ox+170,yB=Oy-118;
@@ -422,7 +462,10 @@ const s=String(solText||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
 const q=String(qText||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
 const all=(q+" "+s).trim();
 if(!all)return"";
-const hasGeomObj=/(hình nón|khối nón|hình trụ|khối trụ|mặt cầu|khối cầu|hình lập phương|hình hộp|lăng trụ|tứ diện|hình chóp|lục giác đều|hình thang|hình bình hành|hình chữ nhật|đường tròn|tam giác|Oxyz)/i.test(q);
+const isForce2D=/(hợp\s*lực|hai\s*lực|lực\s*tác\s*dụng|chất\s*điểm)/i.test(all)&&/(newton|\bN\b|F_?1|F_?2|F1|F2)/i.test(all)&&!/Oxyz|đèn\s*chùm/i.test(all);
+if(isForce2D){return renderDualModeRealWorldSvg("force_vectors_2d",{contextText:q,solutionText:s},true);}
+const qNoRule=q.replace(/quy\s*tắc\s*hình\s*(?:bình\s*hành|chữ\s*nhật)/gi," ");
+const hasGeomObj=/(hình nón|khối nón|hình trụ|khối trụ|mặt cầu|khối cầu|hình lập phương|hình hộp|lăng trụ|tứ diện|hình chóp|lục giác đều|hình thang|hình bình hành|hình chữ nhật|đường tròn|tam giác|Oxyz)/i.test(qNoRule);
 const isPureCalculus=/(?:v\s*\(\s*t\s*\)|s\s*\(\s*t\s*\)|h\s*\(\s*t\s*\)|f\s*\(\s*x\s*\)|g\s*\(\s*x\s*\)|P\s*\(\s*x\s*\)|C\s*\(\s*x\s*\)|R\s*\(\s*x\s*\)|y)\s*=/i.test(q);
 if(isPureCalculus&&!hasGeomObj)return"";
 if(!hasGeomObj)return"";
@@ -445,7 +488,7 @@ if(/tam giác/i.test(q)&&/đường cao|chân đường cao|hình chiếu|trung 
 if(/Oxyz/i.test(q)&&/\b[A-Z]\s*\(\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*\)/.test(q)&&/hình chiếu|trọng tâm|trung điểm|khoảng cách/i.test(s))return renderDualModeSolid3D({shape:"oxyz_points",contextText:q},true);
 return"";
 }
-global.MATH_SVG_ENGINE={version:"12.0-v5-context-strict",isRealWorldSceneCompatible:isRealWorldSceneCompatible,palette:EXAM_PALETTE,registerCustomScene:registerCustomScene,loadCustomScenesFromRepo:loadCustomScenesFromRepo,autoRenderRealWorldFromText:autoRenderRealWorldFromText,listPresets:function(){return Object.keys(PRESETS);},listChapterMaps:function(){return Object.keys(CHAPTER_MAPS);},hasPreset:function(input){return Boolean(resolvePresetKey(input));},hasChapterMap:function(input){const key=resolveChapterKey(input);return Boolean(key&&CHAPTER_MAPS[`${key}_MAP`]);},render:function(input){const key=resolvePresetKey(input);if(key&&typeof PRESETS[key]==="function")return PRESETS[key]();if(input&&typeof input==="object"&&input.svg_spec)return renderFromParamSpec(input.svg_spec);return"";},renderTheory:function(input){if(!input)return"";const explicit=(typeof input==="object"&&input.theory_svg_preset)?String(input.theory_svg_preset).trim():"";if(explicit&&typeof PRESETS[explicit]==="function")return PRESETS[explicit]();const key=resolvePresetKey(input);if(key&&typeof PRESETS[`${key}_THEORY`]==="function")return PRESETS[`${key}_THEORY`]();return"";},renderChapterMap:function(input){const key=resolveChapterKey(input);const fn=key?CHAPTER_MAPS[`${key}_MAP`]:null;return typeof fn==="function"?fn():"";},renderPracticalModel:function(input,modelIdx){const key=resolveChapterKey(input);const arr=key?PRACTICAL_MODELS[key]:null;if(!Array.isArray(arr)||typeof arr[modelIdx]!=="function")return"";return arr[modelIdx]();},renderDualModePolygon2D:renderDualModePolygon2D,renderDualModeSolid3D:renderDualModeSolid3D,renderDualModeRealWorldSvg:renderDualModeRealWorldSvg,renderWebModelForExam:renderWebModelForExam,renderSolutionAuxDiagramFromText:renderSolutionAuxDiagramFromText,listWebModelsCatalog:listWebModelsCatalog,_postRenderHooks:[],rightAngle3D:rightAngle3D,autoFitUniform:autoFitUniform,sanitizeSvgOutput:function(svgHtml){if(!svgHtml||typeof svgHtml!=="string")return"";var out=svgHtml.replace(/<script\b[\s\S]*?<\/script>/gi,"").replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/javascript\s*:/gi,"").replace(/\bNaN\b/g,"0").replace(/\bInfinity\b/g,"100").replace(/\bundefined\b/g,"");if(Array.isArray(global.MATH_SVG_ENGINE&&global.MATH_SVG_ENGINE._postRenderHooks)){global.MATH_SVG_ENGINE._postRenderHooks.forEach(function(fn){try{if(typeof fn==="function"){var res=fn(out);if(typeof res==="string"&&res)out=res;}}catch(_){}});}return out;},validateSvgSpec:function(svgHtml){var errs=[];if(!svgHtml||svgHtml.indexOf("<svg")===-1||svgHtml.indexOf("</svg>")===-1)errs.push("L1-XML: Thiếu <svg>");if(!/viewBox\s*=\s*["'][^"']+["']/i.test(svgHtml))errs.push("L1-WEB: Thiếu viewBox");if(!/role\s*=\s*["']img["']/i.test(svgHtml))errs.push("L1-A11Y: Thiếu role='img'");if(/<script|\son[a-z]+\s*=|javascript:/i.test(svgHtml))errs.push("L1-SEC: Mã không an toàn");if(/\b(?:NaN|Infinity|undefined)\b/.test(svgHtml))errs.push("L3-MATH: Tọa độ NaN/Infinity/undefined");return{ok:errs.length===0,errors:errs};}};
+global.MATH_SVG_ENGINE={version:"13.0-v10-entity-bound",isRealWorldSceneCompatible:isRealWorldSceneCompatible,palette:EXAM_PALETTE,registerCustomScene:registerCustomScene,loadCustomScenesFromRepo:loadCustomScenesFromRepo,autoRenderRealWorldFromText:autoRenderRealWorldFromText,listPresets:function(){return Object.keys(PRESETS);},listChapterMaps:function(){return Object.keys(CHAPTER_MAPS);},hasPreset:function(input){return Boolean(resolvePresetKey(input));},hasChapterMap:function(input){const key=resolveChapterKey(input);return Boolean(key&&CHAPTER_MAPS[`${key}_MAP`]);},render:function(input){const key=resolvePresetKey(input);if(key&&typeof PRESETS[key]==="function")return PRESETS[key]();if(input&&typeof input==="object"&&input.svg_spec)return renderFromParamSpec(input.svg_spec);return"";},renderTheory:function(input){if(!input)return"";const explicit=(typeof input==="object"&&input.theory_svg_preset)?String(input.theory_svg_preset).trim():"";if(explicit&&typeof PRESETS[explicit]==="function")return PRESETS[explicit]();const key=resolvePresetKey(input);if(key&&typeof PRESETS[`${key}_THEORY`]==="function")return PRESETS[`${key}_THEORY`]();return"";},renderChapterMap:function(input){const key=resolveChapterKey(input);const fn=key?CHAPTER_MAPS[`${key}_MAP`]:null;return typeof fn==="function"?fn():"";},renderPracticalModel:function(input,modelIdx){const key=resolveChapterKey(input);const arr=key?PRACTICAL_MODELS[key]:null;if(!Array.isArray(arr)||typeof arr[modelIdx]!=="function")return"";return arr[modelIdx]();},renderDualModePolygon2D:renderDualModePolygon2D,renderDualModeSolid3D:renderDualModeSolid3D,renderDualModeRealWorldSvg:renderDualModeRealWorldSvg,renderWebModelForExam:renderWebModelForExam,renderSolutionAuxDiagramFromText:renderSolutionAuxDiagramFromText,listWebModelsCatalog:listWebModelsCatalog,_postRenderHooks:[],rightAngle3D:rightAngle3D,autoFitUniform:autoFitUniform,sanitizeSvgOutput:function(svgHtml){if(!svgHtml||typeof svgHtml!=="string")return"";var out=svgHtml.replace(/<script\b[\s\S]*?<\/script>/gi,"").replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/javascript\s*:/gi,"").replace(/\bNaN\b/g,"0").replace(/\bInfinity\b/g,"100").replace(/\bundefined\b/g,"");if(Array.isArray(global.MATH_SVG_ENGINE&&global.MATH_SVG_ENGINE._postRenderHooks)){global.MATH_SVG_ENGINE._postRenderHooks.forEach(function(fn){try{if(typeof fn==="function"){var res=fn(out);if(typeof res==="string"&&res)out=res;}}catch(_){}});}return out;},validateSvgSpec:function(svgHtml){var errs=[];if(!svgHtml||svgHtml.indexOf("<svg")===-1||svgHtml.indexOf("</svg>")===-1)errs.push("L1-XML: Thiếu <svg>");if(!/viewBox\s*=\s*["'][^"']+["']/i.test(svgHtml))errs.push("L1-WEB: Thiếu viewBox");if(!/role\s*=\s*["']img["']/i.test(svgHtml))errs.push("L1-A11Y: Thiếu role='img'");if(/<script|\son[a-z]+\s*=|javascript:/i.test(svgHtml))errs.push("L1-SEC: Mã không an toàn");if(/\b(?:NaN|Infinity|undefined)\b/.test(svgHtml))errs.push("L3-MATH: Tọa độ NaN/Infinity/undefined");return{ok:errs.length===0,errors:errs};}};
 /* === OTAP_AI_PATCH_SLOT_VEHINH_START === */
 (function(){"use strict";if(!global.MATH_SVG_ENGINE)return;global.MATH_SVG_ENGINE._appliedPatches=global.MATH_SVG_ENGINE._appliedPatches||[];
 /* === OTAP_AI_PATCH_SLOT_VEHINH_BODY === */

@@ -580,9 +580,46 @@ function otapGetSelfLearnRuleCount(){
   return mem.acceptedRules.length+mem.errorRules.length+(mem.learnedPatterns||[]).length;
 }
 
-function otapIsRealworldSceneCompatible(sceneName,plainText,spec){
+const OTAP_SCENES_FORBIDDEN_IN_GRADE10=new Set(["drone_xyz","two_objects_xyz","single_balloon_xyz","drone_sphere","tarp_triangle","chandelier_force","solar_panel","parallel_lines_3d","open_tank","cardboard_box","radar_airplane","fire_truck_ladder"]);
+const OTAP_SCENES_FORBIDDEN_IN_GRADE11=new Set(["drone_xyz","two_objects_xyz","single_balloon_xyz","drone_sphere","tarp_triangle","chandelier_force"]);
+const OTAP_GRADE_SCENE_POOL={
+  "10":["venn_2","lp_region","river_survey_ab","lighthouse_ships","engineer_canal_pump","force_vectors_2d","parabolic_bridge","fence_wall","circle_coverage","travel_revenue","textile_factory","sun_shadow"],
+  "11":["ferris_wheel","tidal_wave","sun_shadow","solar_panel","ladder_wall","lighthouse_ships","radar_airplane","vehicle_motion","fire_truck_ladder","travel_revenue","textile_factory","venn_2"],
+  "12":["park_lake_square","fire_truck_ladder","radar_airplane","river_cable","open_tank","cardboard_box","fence_wall","travel_revenue","textile_factory","vehicle_motion","parabolic_bridge","two_objects_xyz","drone_xyz","single_balloon_xyz","drone_sphere","chandelier_force","tarp_triangle","solar_panel"]
+};
+function otapStripHtmlKeepTokens(raw){
+  return String(raw||"")
+    .replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi," ")
+    .replace(/<(?:br|\/p|\/div|\/li|\/tr|\/td|\/th)\b[^>]*>/gi," ")
+    .replace(/<\/?(?:span|b|i|strong|em|sub|sup|u|small|mark|code)\b[^>]*>/gi,"")
+    .replace(/<[^>]+>/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+function otapAutoResolveBestSceneForContext(qText,solText,gradeHint){
+  const g=String(gradeHint||"").trim();
+  const qClean=otapStripHtmlKeepTokens(replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(String(qText||""),()=>" "),()=>" "));
+  const sClean=otapStripHtmlKeepTokens(replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(String(solText||""),()=>" "),()=>" "));
+  const all=(qClean+" "+sClean).trim();
+  if(!all)return null;
+  if(otapIsForceVector2DContext(all)){
+    return{scene:"force_vectors_2d",params:otapExtractForce2DParams(qClean,sClean)};
+  }
+  const candidates=(OTAP_GRADE_SCENE_POOL[g]||OTAP_ALL_REALWORLD_SCENES);
+  for(const sc of candidates){
+    if(sc==="travel_revenue"||sc==="textile_factory"||sc==="vehicle_motion")continue;
+    if(otapIsRealworldSceneCompatible(sc,qClean,{},g)){
+      return{scene:sc,params:{contextText:qClean,solutionText:sClean}};
+    }
+  }
+  return null;
+}
+function otapIsRealworldSceneCompatible(sceneName,plainText,spec,gradeHint){
   const sc=String(sceneName||"").toLowerCase().trim();
-  const t=String(plainText||"").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<[^>]+>/gi," ").replace(/\s+/g," ").trim();
+  const g=String(gradeHint||(spec&&spec.grade)||"").trim();
+  if(g==="10"&&OTAP_SCENES_FORBIDDEN_IN_GRADE10.has(sc))return false;
+  if(g==="11"&&OTAP_SCENES_FORBIDDEN_IN_GRADE11.has(sc))return false;
+  const t=otapStripHtmlKeepTokens(plainText);
   if(!sc||!t)return false;
   if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.isRealWorldSceneCompatible==="function"){
     if(!window.MATH_SVG_ENGINE.isRealWorldSceneCompatible(sc,t,spec||{}))return false;
@@ -637,47 +674,108 @@ function otapIsRealworldSceneCompatible(sceneName,plainText,spec){
   return true;
 }
 
+function otapIsForceVector2DContext(rawText){
+  const t=String(rawText||"").replace(/<[^>]+>/g," ");
+  return /(hợp\s*lực|hai\s*lực|lực\s*tác\s*dụng|chất\s*điểm)/i.test(t)&&/(newton|\bN\b|F_?1|F_?2|F1|F2|overrightarrow\{F)/i.test(t)&&!/Oxyz|đèn\s*chùm/i.test(t);
+}
+function otapExtractForce2DParams(qTxt,solTxt){
+  const qPlain=String(qTxt||"").replace(/<[^>]+>/g," ");
+  const sPlain=String(solTxt||"").replace(/<[^>]+>/g," ");
+  const all=qPlain+" "+sPlain;
+  const nums=[...qPlain.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:N\b|newton)/gi)].map(m=>m[1]);
+  const sNums=[...sPlain.matchAll(/=\s*(\d+(?:[.,]\d+)?)\s*(?:N\b|newton)/gi)].map(m=>m[1]);
+  const angM=all.match(/(?:góc[^0-9]{0,20}|=\s*)(30|45|60|90|120|135|150)\s*(?:°|\^\\?circ|độ)/i);
+  return{
+    contextText:qPlain,
+    solutionText:sPlain,
+    ...(nums[0]?{f1Label:`${nums[0]} N`}:{}),
+    ...(nums[1]?{f2Label:`${nums[1]} N`}:{}),
+    ...(sNums.length>0?{resultLabel:`${sNums[sNums.length-1]} N`}:{}),
+    ...(angM?{angleDeg:Number(angM[1])}:{})
+  };
+}
+function otapExtractDiagramSpecsFromString(rawStr){
+  const list=[];
+  replaceDiagramTagsBalanced(String(rawStr||""),function(_,jStr){try{list.push(JSON.parse(jStr));}catch(_){}return"";});
+  replaceWebModelTagsBalanced(String(rawStr||""),function(_,jStr){try{const o=JSON.parse(jStr);if(o.scene&&!o.diagramType)o.diagramType="realworld";list.push(o);}catch(_){}return"";});
+  return list;
+}
 function otapCheckVisualContextMismatch(qObj){
   const errs=[];
   if(!qObj)return errs;
+  const gHint=String(qObj.grade||"");
   const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
+  const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
   const renderedQ=String(qObj.q||"");
-  const plainQ=rawQ.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>|\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ").replace(/\s+/g," ").trim();
-  const sig=otapExtractQuestionSignature(qObj);
+  const renderedSol=String(qObj.solution||"");
+  const plainQ=otapStripHtmlKeepTokens(replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawQ,()=>" "),()=>" "));
+  const plainSol=otapStripHtmlKeepTokens(replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawSol,()=>" "),()=>" "));
+  const plainAll=(plainQ+" "+plainSol).trim();
+  const isForce2D=otapIsForceVector2DContext(plainAll);
+  const qSpecs=otapExtractDiagramSpecsFromString(rawQ);
+  const solSpecs=otapExtractDiagramSpecsFromString(rawSol);
 
-  (sig.diagramSpecs||[]).forEach(sp=>{
-    if(sp&&sp.diagramType==="realworld"&&sp.scene){
-      if(!otapIsRealworldSceneCompatible(sp.scene,plainQ,sp)){
-        errs.push(`Hình vẽ không khớp ngữ cảnh đề bài: gắn scene '${sp.scene}' nhưng đề không chứa đúng đối tượng/dữ kiện của mô hình này`);
-      }
-    }
-  });
-
-  const svgMatches=renderedQ.match(/<svg\b[\s\S]*?<\/svg>/gi)||[];
-  svgMatches.forEach(svgStr=>{
-    if(/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm)"/i.test(svgStr))return;
-    const svgTexts=[...svgStr.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi)].map(m=>m[1].replace(/<[^>]+>/g,"").trim()).filter(Boolean);
-    const plainCompact=plainQ.replace(/\s+/g,"").toLowerCase();
-    svgTexts.forEach(tx=>{
-      if(/y\s*=\s*[^,\s]{3,}/i.test(tx)){
-        const eqNorm=tx.replace(/\s+/g,"").toLowerCase();
-        const keyPart=eqNorm.replace(/^y=/,"").replace(/[()]/g,"");
-        if(keyPart.length>=3&&!plainCompact.includes(keyPart)&&!/phân thức|đồ thị/i.test(plainQ)){
-          errs.push(`Hình vẽ không khớp ngữ cảnh đề bài: trên hình có phương trình "${tx}" không liên quan đến đề bài`);
+  const checkSpecList=(specs,whereLbl)=>{
+    (specs||[]).forEach(sp=>{
+      if(!sp||typeof sp!=="object")return;
+      if(sp.scene&&(sp.diagramType==="realworld"||!sp.diagramType)){
+        if(!otapIsRealworldSceneCompatible(sp.scene,plainQ,sp,gHint)){
+          errs.push(`Hình vẽ (${whereLbl}) không khớp ngữ cảnh đề bài: gắn scene '${sp.scene}' nhưng đề không chứa đúng đối tượng/dữ kiện của mô hình này`);
         }
       }
-      const mMeas=tx.match(/^(\d+(?:[.,]\d+)?)\s*(m|km|cm|dm|N|kg)\b/i);
-      if(mMeas){
-        const numVal=mMeas[1];
-        if(!new RegExp(`\\b${numVal.replace(".","[.,]")}\\b`).test(plainQ)){
-          errs.push(`Số liệu trên hình vẽ ("${tx}") không khớp giả thuyết đề bài`);
-        }
+      if(sp.diagramType==="polygon_2d"&&isForce2D&&!/\bA\b[\s\S]{0,40}\bB\b[\s\S]{0,40}\bC\b/i.test(plainQ)){
+        errs.push(`Hình vẽ (${whereLbl}) không khớp giả thuyết: bài toán Hợp lực 2D nhưng lại gắn hình đa giác phẳng ABCD thay vì sơ đồ vectơ lực force_vectors_2d`);
       }
     });
-    if(svgTexts.some(t=>/con sông/i.test(t))&&svgTexts.includes("D")&&!/\bD\b|CD\s*=/i.test(plainQ)){
-      errs.push("Hình vẽ không khớp bố cục đề bài: hình vẽ 4 điểm A, B, C, D qua sông nhưng đề chỉ có 3 điểm A, B, C (không có điểm D)");
-    }
-  });
+  };
+  checkSpecList(qSpecs,"Đề bài");
+  checkSpecList(solSpecs,"Lời giải");
+
+  const hasRawQDiagTag=qSpecs.length>0;
+  const hasRenderedQVis=/<svg\b|<img\b|<table\b/i.test(renderedQ);
+  if((hasRawQDiagTag||isForce2D)&&!hasRenderedQVis){
+    errs.push("Trong đề bài chưa hiển thị được hình vẽ của câu hỏi (thẻ hình bị sai ngữ cảnh hoặc bị ẩn khi render)");
+  }
+
+  const auditSvgList=(htmlStr,whereLabel)=>{
+    const svgMatches=String(htmlStr||"").match(/<svg\b[\s\S]*?<\/svg>/gi)||[];
+    svgMatches.forEach(svgStr=>{
+      if(/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)/i.test(svgStr))return;
+      const svgTexts=[...svgStr.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi)].map(m=>m[1].replace(/<[^>]+>/g,"").trim()).filter(Boolean);
+      const plainCompact=plainQ.replace(/\s+/g,"").toLowerCase();
+      svgTexts.forEach(tx=>{
+        if(/y\s*=\s*[^,\s]{3,}/i.test(tx)){
+          const eqNorm=tx.replace(/\s+/g,"").toLowerCase();
+          const keyPart=eqNorm.replace(/^y=/,"").replace(/[()]/g,"");
+          if(keyPart.length>=3&&!plainCompact.includes(keyPart)&&!/phân thức|đồ thị/i.test(plainQ)){
+            errs.push(`Hình vẽ (${whereLabel}) không khớp ngữ cảnh đề bài: trên hình có phương trình "${tx}" không liên quan đến đề bài`);
+          }
+        }
+        const mMeas=tx.match(/^(\d+(?:[.,]\d+)?)\s*(m|km|cm|dm|N|kg)\b/i);
+        if(mMeas){
+          const numVal=mMeas[1];
+          if(!new RegExp(`\\b${numVal.replace(".","[.,]")}\\b`).test(plainAll)){
+            errs.push(`Số liệu trên hình vẽ (${whereLabel}: "${tx}") không khớp giả thuyết đề bài`);
+          }
+        }
+      });
+      if(svgTexts.some(t=>/con sông/i.test(t))&&svgTexts.includes("D")&&!/\bD\b|CD\s*=/i.test(plainQ)){
+        errs.push("Hình vẽ không khớp bố cục đề bài: hình vẽ 4 điểm A, B, C, D qua sông nhưng đề chỉ có 3 điểm A, B, C (không có điểm D)");
+      }
+      const vertexLetters=[...new Set(svgTexts.filter(t=>/^[A-Z]$/.test(t)&&t!=="O"&&t!=="N"))];
+      if(vertexLetters.length>=3&&!svgTexts.some(t=>/^F[12]?$/.test(t))){
+        const matchedVerts=vertexLetters.filter(v=>new RegExp(`(?:^|[^A-Za-zÀ-Ỹ])${v}(?:[^A-Za-zÀ-Ỹ]|$)`).test(plainAll));
+        if(matchedVerts.length<2){
+          errs.push(`Hình vẽ (${whereLabel}) không khớp giả thuyết/lời giải: hình vẽ các đỉnh ${vertexLetters.join(", ")} không có trong bài toán`);
+        }
+      }
+      if(isForce2D&&vertexLetters.includes("A")&&vertexLetters.includes("B")&&vertexLetters.includes("C")&&!svgTexts.some(t=>/^F/.test(t))){
+        errs.push(`Hình vẽ (${whereLabel}) sai đối tượng: bài toán Hợp lực F1, F2 nhưng lại vẽ khung hình chữ nhật ABCD rỗng không có vectơ lực`);
+      }
+    });
+  };
+  auditSvgList(renderedQ,"Đề bài");
+  auditSvgList(renderedSol,"Lời giải");
   return[...new Set(errs)];
 }
 
@@ -685,37 +783,59 @@ function otapStripMismatchedRealworldVisual(qObj){
   if(!qObj||typeof qObj!=="object")return qObj;
   const mismatch=otapCheckVisualContextMismatch(qObj);
   const plainQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"").replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>|\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ").replace(/\s+/g," ").trim();
-  const isPure1VarSol=/(?:v\s*\(\s*t\s*\)|s\s*\(\s*t\s*\)|h\s*\(\s*t\s*\)|f\s*\(\s*x\s*\)|g\s*\(\s*x\s*\)|P\s*\(\s*x\s*\)|y)\s*=/i.test(plainQ)&&!/(hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|tam giác|hình thang|hình bình hành|hình chữ nhật|lục giác|đường tròn|Oxyz)/i.test(plainQ);
+  const plainSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"").replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>|\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ").replace(/\s+/g," ").trim();
+  const isForce2D=otapIsForceVector2DContext(plainQ+" "+plainSol);
+  const hasVertexMismatch=mismatch.some(m=>/đỉnh|ABCD|đa giác|Hợp lực/i.test(m));
+  const plainQNoRule=plainQ.replace(/quy\s*tắc\s*hình\s*(?:bình\s*hành|chữ\s*nhật)/gi," ");
+  const isPure1VarSol=/(?:v\s*\(\s*t\s*\)|s\s*\(\s*t\s*\)|h\s*\(\s*t\s*\)|f\s*\(\s*x\s*\)|g\s*\(\s*x\s*\)|P\s*\(\s*x\s*\)|y)\s*=/i.test(plainQ)&&!/(hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|tam giác|hình thang|hình bình hành|hình chữ nhật|lục giác|đường tròn|Oxyz)/i.test(plainQNoRule);
   const stripTags=(s)=>replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(String(s||""),(full,jStr)=>{
-    try{const sp=JSON.parse(jStr);if(sp.diagramType==="realworld"&&(!otapIsRealworldSceneCompatible(sp.scene,plainQ,sp)||isPure1VarSol))return"";}catch(_){}
+    try{const sp=JSON.parse(jStr);if(sp.diagramType==="realworld"&&(!otapIsRealworldSceneCompatible(sp.scene,plainQ,sp)||isPure1VarSol))return"";if(sp.diagramType==="polygon_2d"&&(isForce2D||hasVertexMismatch))return"";}catch(_){}
     return full;
   }),(full,jStr)=>{
     try{const sp=JSON.parse(jStr);if(sp.scene&&(!otapIsRealworldSceneCompatible(sp.scene,plainQ,sp)||isPure1VarSol))return"";}catch(_){}
     return full;
-  }).replace(/<div class="ms-svg-wrap"[^>]*>[\s\S]*?<\/svg><\/div>/gi,m=>/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm)"/i.test(m)?m:"").replace(/<svg\b(?![^>]*aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm)")[\s\S]*?<\/svg>/gi,"").trim();
+  }).replace(/<div class="ms-svg-wrap"[^>]*>[\s\S]*?<\/svg><\/div>/gi,m=>/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)/i.test(m)?m:"").replace(/<svg\b(?![^>]*aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)")[\s\S]*?<\/svg>/gi,"").trim();
 
+  const resolvedScene=(mismatch.length>0||isForce2D)?otapAutoResolveBestSceneForContext(plainQ,plainSol,qObj.grade):null;
   if(mismatch.length>0){
     qObj.q=stripTags(qObj.q);
     if(qObj._rawSource&&qObj._rawSource.q)qObj._rawSource.q=stripTags(qObj._rawSource.q);
+    if(resolvedScene&&resolvedScene.scene){
+      const cleanParams={};
+      if(resolvedScene.params){
+        ["f1Label","f2Label","resultLabel","angleDeg","cdLabel","hLabel","totalLabel"].forEach(k=>{if(resolvedScene.params[k]!==undefined&&resolvedScene.params[k]!=="")cleanParams[k]=resolvedScene.params[k];});
+      }
+      const fixedTag=`[DIAGRAM:${JSON.stringify({diagramType:"realworld",scene:resolvedScene.scene,...cleanParams})}]`;
+      if(qObj._rawSource&&typeof qObj._rawSource.q==="string"){qObj._rawSource.q=qObj._rawSource.q.trim()+" "+fixedTag;}
+      if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){
+        const rawSvg=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(resolvedScene.scene,{...(resolvedScene.params||{}),contextText:plainQ,solutionText:plainSol},false);
+        if(rawSvg&&!/<svg\b|<img\b/i.test(qObj.q))qObj.q=qObj.q.trim()+rawSvg;
+      }
+    }
   }
   if(typeof qObj.solution==="string"&&(mismatch.length>0||isPure1VarSol)){
-    const stripSolVis=(s)=>String(s||"").replace(/<div class="otap-sol-vis-wrap"[^>]*>[\s\S]*?<\/svg><\/div><\/div>/gi,blk=>/(?:Bảng biến thiên|Đồ thị hàm số)/i.test(blk)?blk:"");
+    const stripSolVis=(s)=>String(s||"").replace(/<div class="otap-sol-vis-wrap"[^>]*>[\s\S]*?<\/svg><\/div><\/div>/gi,blk=>/(?:Bảng biến thiên|Đồ thị hàm số|Sơ đồ hợp lực)/i.test(blk)?blk:"");
     qObj.solution=stripTags(stripSolVis(qObj.solution));
     if(qObj._rawSource&&qObj._rawSource.solution)qObj._rawSource.solution=stripTags(stripSolVis(qObj._rawSource.solution));
+    if(resolvedScene&&resolvedScene.scene&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){
+      const solSvg=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(resolvedScene.scene,{...(resolvedScene.params||{}),contextText:plainQ,solutionText:plainSol},true);
+      if(solSvg)qObj.solution=`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.82rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (bổ sung đường phụ &amp; tô màu trực quan):</div>${solSvg}</div>`+qObj.solution;
+    }
   }
   return qObj;
 }
 
-function renderDiagramTagInText(rawStr,isSolutionMode,qObj){if(!rawStr||typeof rawStr!=="string")return rawStr;const ctxForCompat=String((qObj&&((qObj._rawSource&&qObj._rawSource.q)||qObj.q))||rawStr);const solForCompat=String((qObj&&((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution))||"");const isGraphRecognitionQ=!isSolutionMode&&/đồ thị của hàm số nào|đường cong trong hình|đồ thị như hình/i.test(rawStr);const inferredFromAnswer=isGraphRecognitionQ?inferFunctionGraphSpecFromCorrectOption(qObj):null;let out=replaceWebModelTagsBalanced(rawStr,function(_,jsonStr){try{const spec=JSON.parse(jsonStr);if(spec.scene&&!otapIsRealworldSceneCompatible(spec.scene,ctxForCompat,spec)){return"";}if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderWebModelForExam==="function"){const renderedSvg=window.MATH_SVG_ENGINE.renderWebModelForExam({...spec,contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode));if(renderedSvg)return renderedSvg;}
+function renderDiagramTagInText(rawStr,isSolutionMode,qObj){if(!rawStr||typeof rawStr!=="string")return rawStr;const ctxForCompat=String((qObj&&((qObj._rawSource&&qObj._rawSource.q)||qObj.q))||rawStr);const solForCompat=String((qObj&&((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution))||"");const isGraphRecognitionQ=!isSolutionMode&&/đồ thị của hàm số nào|đường cong trong hình|đồ thị như hình/i.test(rawStr);const inferredFromAnswer=isGraphRecognitionQ?inferFunctionGraphSpecFromCorrectOption(qObj):null;let out=replaceWebModelTagsBalanced(rawStr,function(_,jsonStr){try{const spec=JSON.parse(jsonStr);if(spec.scene&&!otapIsRealworldSceneCompatible(spec.scene,ctxForCompat,spec,qObj&&qObj.grade)){const _alt=otapAutoResolveBestSceneForContext(ctxForCompat,solForCompat,qObj&&qObj.grade);if(_alt&&_alt.scene&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){return window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(_alt.scene,{...(_alt.params||{}),contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode))||"";}return"";}if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderWebModelForExam==="function"){const renderedSvg=window.MATH_SVG_ENGINE.renderWebModelForExam({...spec,contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode));if(renderedSvg)return renderedSvg;}
 if(spec.scene)return drawRealWorldIllustrationPng({...spec,contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode),ctxForCompat);}catch(e){}
 return"";});out=replaceDiagramTagsBalanced(out,function(_,jsonStr){try{const spec=JSON.parse(jsonStr);if(spec.diagramType==="graph"){if(inferredFromAnswer){return drawFunctionGraphPng(inferredFromAnswer);}
 const gSpec={...spec};if(!isSolutionMode&&gSpec.kind==="parabola"&&/(tọa độ đỉnh|hoành độ đỉnh|tung độ đỉnh|trục đối xứng|giá trị nhỏ nhất|giá trị lớn nhất)/i.test(ctxForCompat)&&!/(hình vẽ bên|đồ thị như hình|quan sát đồ thị)/i.test(ctxForCompat)){gSpec.hideVertexCoords=true;}
 return drawFunctionGraphPng(gSpec);}
-if(spec.diagramType==="variation")return drawVariationTablePng(spec);if(spec.diagramType==="freq_table")return drawGroupedFrequencyTablePng(spec,out);if(spec.diagramType==="polygon_2d"){const _isPureOxy=/mặt phẳng tọa độ|Oxy/i.test(ctxForCompat)&&!/(tam giác|tứ giác|hình chữ nhật|hình vuông|hình thang|hình bình hành|lục giác|đường tròn)/i.test(ctxForCompat);if(_isPureOxy)return"";if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D==="function"){return window.MATH_SVG_ENGINE.renderDualModePolygon2D({...spec,contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode));}}
+if(spec.diagramType==="variation")return drawVariationTablePng(spec);if(spec.diagramType==="freq_table")return drawGroupedFrequencyTablePng(spec,out);if(spec.diagramType==="polygon_2d"){const _ctxAll=ctxForCompat+" "+solForCompat;if(otapIsForceVector2DContext(_ctxAll)&&!/\bA\b[\s\S]{0,40}\bB\b[\s\S]{0,40}\bC\b/i.test(ctxForCompat)){if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){return window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg("force_vectors_2d",otapExtractForce2DParams(ctxForCompat,solForCompat),Boolean(isSolutionMode))||"";}}
+const _ctxNoRule=ctxForCompat.replace(/quy\s*tắc\s*hình\s*(?:bình\s*hành|chữ\s*nhật)/gi," ");const _isPureOxy=/mặt phẳng tọa độ|Oxy/i.test(ctxForCompat)&&!/(tam giác|tứ giác|hình chữ nhật|hình vuông|hình thang|hình bình hành|lục giác|đường tròn)/i.test(_ctxNoRule);if(_isPureOxy)return"";const _mentionsAnyPoly=/(tam giác|tứ giác|hình chữ nhật|hình vuông|hình thang|hình bình hành|lục giác|đường tròn|khu đất|mảnh vườn|công viên)/i.test(_ctxNoRule);if(!_mentionsAnyPoly&&!spec.v1)return"";if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D==="function"){return window.MATH_SVG_ENGINE.renderDualModePolygon2D({...spec,contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode));}}
 if(spec.diagramType==="solid_3d"||spec.diagramType==="geometry"){const sNorm={...spec,contextText:ctxForCompat,solutionText:solForCompat};const rawSh=String(sNorm.shape||sNorm.solid||"").toLowerCase();if(/hình hộp|hình lập phương|ABCD\.A'B'C'D'/i.test(ctxForCompat)&&/pyramid|tetra/i.test(rawSh)){sNorm.shape=/lập phương/i.test(ctxForCompat)?"cube":"hinh_hop";}else if(/trong không gian\s*\$?Oxyz\$?/i.test(ctxForCompat)&&!/hình chóp|lăng trụ|hình hộp|lập phương|tứ diện/i.test(ctxForCompat)&&/pyramid/i.test(rawSh)){sNorm.shape="oxyz_points";}
 if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeSolid3D==="function"){return window.MATH_SVG_ENGINE.renderDualModeSolid3D(sNorm,Boolean(isSolutionMode));}
 return drawGeometryDiagramPng(sNorm,isSolutionMode);}
-if(spec.diagramType==="realworld"){if(spec.scene&&!otapIsRealworldSceneCompatible(spec.scene,ctxForCompat,spec)){return"";}const rwSpec={...spec,contextText:ctxForCompat};if(String(rwSpec.scene||"").toLowerCase()==="chandelier_force"&&!rwSpec.cables&&!rwSpec.cableCount){if(/(?:3|ba)\s*(?:dây|sợi|xích|cáp)/i.test(ctxForCompat))rwSpec.cables=3;}
+if(spec.diagramType==="realworld"){if(spec.scene&&!otapIsRealworldSceneCompatible(spec.scene,ctxForCompat,spec,qObj&&qObj.grade)){const _alt2=otapAutoResolveBestSceneForContext(ctxForCompat,solForCompat,qObj&&qObj.grade);if(_alt2&&_alt2.scene&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){return window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(_alt2.scene,{...(_alt2.params||{}),contextText:ctxForCompat,solutionText:solForCompat},Boolean(isSolutionMode))||"";}return"";}const rwSpec={...spec,contextText:ctxForCompat,solutionText:solForCompat};if(String(rwSpec.scene||"").toLowerCase()==="chandelier_force"&&!rwSpec.cables&&!rwSpec.cableCount){if(/(?:3|ba)\s*(?:dây|sợi|xích|cáp)/i.test(ctxForCompat))rwSpec.cables=3;}
 if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){const svgRw=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(rwSpec.scene,rwSpec,Boolean(isSolutionMode));if(svgRw)return svgRw;}
 return drawRealWorldIllustrationPng(rwSpec,isSolutionMode,ctxForCompat);}}catch(e){}
 return"";});return out;}
@@ -760,6 +880,7 @@ if(!/<img|<table|<svg/i.test(out)){
   else if(otapIsRealworldSceneCompatible("open_tank",_plainVis)){out+=_svgRw("open_tank",{});}
   else if(otapIsRealworldSceneCompatible("cardboard_box",_plainVis)){out+=_svgRw("cardboard_box",{});}
   else if(otapIsRealworldSceneCompatible("fence_wall",_plainVis)){const mL=_plainVis.match(/(\d+(?:[.,]\d+)?)\s*m\s*(?:lưới|hàng rào)/i);out+=_svgRw("fence_wall",mL?{totalLabel:`Tổng lưới rào 3 cạnh: ${mL[1]} m`}:{});}
+  else if(otapIsRealworldSceneCompatible("force_vectors_2d",_plainVis)){out+=_svgRw("force_vectors_2d",otapExtractForce2DParams(_plainVis,""));}
   else if(otapIsRealworldSceneCompatible("chandelier_force",_plainVis)){const nC=/(?:3|ba)\s*(?:sợi|dây|xích)/i.test(_plainVis)?3:4;const mAng=_plainVis.match(/(\d+)\s*(?:°|\^\\?circ)/);const mMass=_plainVis.match(/(?:khối lượng|nặng|m\s*=)\s*(\d+(?:[.,]\d+)?)\s*kg/i);const mWt=_plainVis.match(/(?:trọng lượng|P\s*=)\s*(\d+(?:[.,]\d+)?)\s*N\b/i);out+=_svgRw("chandelier_force",{cables:nC,...(mAng?{angleLabel:`${mAng[1]}°`}:{}),...(mMass?{massLabel:`m = ${mMass[1]} kg`}:{}),...(mWt?{weightLabel:`P = ${mWt[1]} N`}:{})});}
   else if(otapIsRealworldSceneCompatible("tarp_triangle",_plainVis)){out+=_svgRw("tarp_triangle",{});}
   else if(otapIsRealworldSceneCompatible("parabolic_bridge",_plainVis)&&_explicitVisRef){out+=_svgRw("parabolic_bridge",{});}
@@ -837,7 +958,8 @@ s=s.replace(/<span class="mt-func">(lim|max|min)<\/span>\s*<sub class="mt-sub">(
 return s;}
 function convertTextOnlyMathType(rawStr){if(!rawStr||typeof rawStr!=="string")return rawStr;let stripped=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawStr,()=>""),()=>"").replace(/\[(?:DIAGRAM|WEB_MODEL):\{[^\]]*$/g,"").trim();if(stripped&&!/\$|mt-eq|<span|<svg/i.test(stripped)&&/^[(\[]\s*-?\d+(?:[.,/]\d+)?\s*;\s*-?\d+(?:[.,/]\d+)?(?:\s*;\s*-?\d+(?:[.,/]\d+)?)?\s*[)\]]$/.test(stripped)){stripped=`$${stripped}$`;}return convertLatexToMathTypeFormat(stripped,true);}
 function otapEscapeHtmlAttr(str){return String(str??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function applyMathTypeConversionToQuestion(qObj,forceReconvert){if(!qObj||typeof qObj!=="object")return qObj;const hasLeakedTag=(typeof qObj.q==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.q))||(typeof qObj.solution==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.solution));const qPlainVisChk=String(qObj.q||"").replace(/<[^>]+>/g," ");const missingVisNow=typeof otapQuestionNeedsVisual==="function"&&otapQuestionNeedsVisual(qPlainVisChk)&&!/<svg\b|<img\b|<table\b/i.test(String(qObj.q||""));const hasInlineLimSub=/<span class="mt-func">(?:lim|max|min)<\/span>\s*<sub class="mt-sub">/i.test(String(qObj.q||"")+String(qObj.solution||""));const _bundleAllFields=[String(qObj.q||""),String(qObj.solution||""),...(Array.isArray(qObj.options)?qObj.options.map(String):[]),...(Array.isArray(qObj.statements)?qObj.statements.map(st=>String(st&&st.text||"")):[])].join(" ").replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi," ");const hasLeakedMath=/\\\(|\\\)|\\\[|\\\]|\\mathcal\b|\\(?:frac|sqrt|overrightarrow|vec|mathbb|mathrm|le|ge|ne|cdot|times|int|sum|lim|sin|cos|tan|cot|log|ln|pi|alpha|beta|Delta|infty|in|notin|subset|cup|cap|setminus|emptyset|forall|exists|Rightarrow|Leftrightarrow|to|overline|widehat|parallel|perp|circ)\b|\$/i.test(_bundleAllFields);if(qObj._mtNormalized&&!forceReconvert&&!hasLeakedTag&&!missingVisNow&&!hasInlineLimSub&&!hasLeakedMath)return qObj;if(!qObj._rawSource&&((typeof qObj.q==="string"&&(qObj.q.includes("[DIAGRAM:")||qObj.q.includes("[WEB_MODEL:")||qObj.q.includes("$")||qObj.q.includes("\\(")))||(typeof qObj.solution==="string"&&(qObj.solution.includes("[DIAGRAM:")||qObj.solution.includes("[WEB_MODEL:")||qObj.solution.includes("$")||qObj.solution.includes("\\("))))){qObj._rawSource={q:qObj.q,options:Array.isArray(qObj.options)?[...qObj.options]:undefined,statements:Array.isArray(qObj.statements)?qObj.statements.map(st=>({...(st||{})})):undefined,answer:qObj.answer,solution:qObj.solution
+function applyMathTypeConversionToQuestion(qObj,forceReconvert){if(!qObj||typeof qObj!=="object")return qObj;const hasLeakedTag=(typeof qObj.q==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.q))||(typeof qObj.solution==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.solution));const qPlainVisChk=otapStripHtmlKeepTokens(qObj.q||"");const rawQHasDiag=Boolean(qObj._rawSource&&typeof qObj._rawSource.q==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj._rawSource.q));const hasAnyStemVis=/<svg\b|<img\b|<table\b/i.test(String(qObj.q||""));const missingVisNow=!hasAnyStemVis&&(rawQHasDiag||otapIsForceVector2DContext(qPlainVisChk)||(typeof otapQuestionNeedsVisual==="function"&&otapQuestionNeedsVisual(qPlainVisChk)));const hasVisMismatchNow=typeof otapCheckVisualContextMismatch==="function"&&otapCheckVisualContextMismatch(qObj).length>0;const hasInlineLimSub=/<span class="mt-func">(?:lim|max|min)<\/span>\s*<sub class="mt-sub">/i.test(String(qObj.q||"")+String(qObj.solution||""));const _bundleAllFields=[String(qObj.q||""),String(qObj.solution||""),...(Array.isArray(qObj.options)?qObj.options.map(String):[]),...(Array.isArray(qObj.statements)?qObj.statements.map(st=>String(st&&st.text||"")):[])].join(" ").replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi," ");const hasLeakedMath=/\\\(|\\\)|\\\[|\\\]|\\mathcal\b|\\(?:frac|sqrt|overrightarrow|vec|mathbb|mathrm|le|ge|ne|cdot|times|int|sum|lim|sin|cos|tan|cot|log|ln|pi|alpha|beta|Delta|infty|in|notin|subset|cup|cap|setminus|emptyset|forall|exists|Rightarrow|Leftrightarrow|to|overline|widehat|parallel|perp|circ)\b|\$/i.test(_bundleAllFields);if(qObj._mtNormalized&&!forceReconvert&&!hasLeakedTag&&!missingVisNow&&!hasVisMismatchNow&&!hasInlineLimSub&&!hasLeakedMath)return qObj;
+if((missingVisNow||hasVisMismatchNow)&&qObj._rawSource&&typeof qObj._rawSource.q==="string"&&!forceReconvert){qObj.q=qObj._rawSource.q;if(typeof qObj._rawSource.solution==="string"&&hasVisMismatchNow)qObj.solution=qObj._rawSource.solution;}if(!qObj._rawSource&&((typeof qObj.q==="string"&&(qObj.q.includes("[DIAGRAM:")||qObj.q.includes("[WEB_MODEL:")||qObj.q.includes("$")||qObj.q.includes("\\(")))||(typeof qObj.solution==="string"&&(qObj.solution.includes("[DIAGRAM:")||qObj.solution.includes("[WEB_MODEL:")||qObj.solution.includes("$")||qObj.solution.includes("\\("))))){qObj._rawSource={q:qObj.q,options:Array.isArray(qObj.options)?[...qObj.options]:undefined,statements:Array.isArray(qObj.statements)?qObj.statements.map(st=>({...(st||{})})):undefined,answer:qObj.answer,solution:qObj.solution
 };}
 qObj.q=convertLatexToMathTypeFormat(String(qObj.q||""),false,qObj);if(Array.isArray(qObj.options)){qObj.options=qObj.options.map(opt=>convertTextOnlyMathType(cleanOptionDuplicatePrefix(String(opt??""))));}
 if(Array.isArray(qObj.statements)){qObj.statements=qObj.statements.map(st=>{const safeSt=(st&&typeof st==="object")?st:{text:String(st??""),correct:false};return{...safeSt,text:convertTextOnlyMathType(String(safeSt.text||"").replace(/^\s*[a-d][\.\)]\s*/i,"")),correct:Boolean(safeSt.correct),explain:safeSt.explain?convertTextOnlyMathType(String(safeSt.explain).replace(/^(?:giải\s*ý\s*:\s*)+/i,"")):""
@@ -865,6 +987,7 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
 3. QUY TẮC VẼ HÌNH GỌN–NHẸ–ĐẸP–CHÍNH XÁC 100% (0 TỐN DUNG LƯỢNG INDEXEDDB):
    - NGUYÊN TẮC VÀNG: "AI chỉ xuất THẺ THÔNG SỐ TOÁN HỌC (~100 byte) – Web tự dựng Vector SVG sắc nét bằng thuật toán". TUYỆT ĐỐI KHÔNG chèn ảnh Base64 và HẠN CHẾ TỐI ĐA tự viết tọa độ SVG thô dễ lệch trục.
    - Đặt thẻ [DIAGRAM:{...}] ở CUỐI chuỗi "q" (KHÔNG cắt ngang câu văn). Câu nhắc "hình vẽ bên / bảng biến thiên / bảng sau" BẮT BUỘC phải có thẻ hình khớp 100% số liệu giả thuyết.
+   - KHÓA THỰC THỂ ĐỒ HỌA 100% (ENTITY BINDING — HỘI ĐỒNG 30 CG): Mọi tên đỉnh (A,B,C,D,S,O...), vectơ (F1,F2,F...) và số đo (m, km, N...) vẽ trên hình PHẢI khớp 100% với đề bài và lời giải. TUYỆT ĐỐI CẤM dùng polygon_2d (rectangle/parallelogram đỉnh A,B,C,D) cho bài toán Hợp lực 2 vectơ (kể cả khi lời giải nhắc "quy tắc hình chữ nhật/hình bình hành") — BẮT BUỘC dùng [DIAGRAM:{"diagramType":"realworld","scene":"force_vectors_2d","f1Label":"30 N","f2Label":"40 N","angleDeg":90}].
    - ĐỒ HỌA KÉP 2 CHẾ ĐỘ & HÌNH TRỰC QUAN LỜI GIẢI: Ở Đề bài ("q") Web tự vẽ BẢN THÔ đúng giả thuyết (không ghi thêm ẩn phụ h, x, tâm O chưa cho); ở Lời giải ("solution") Web tự vẽ BẢN TRỰC QUAN đầy đủ yếu tố phụ (đường cao, hình chiếu, góc, thiết diện, tô màu nổi bật). ĐẶC BIỆT: nếu lời giải dùng Bảng biến thiên (BBT) mà đề bài chưa có BBT, BẮT BUỘC chèn thêm thẻ [DIAGRAM:{"diagramType":"variation",...}] khớp 100% số liệu ngay trong "solution"!
    - (A) Đồ thị hàm số:
      + Phân thức 1/1: [DIAGRAM:{"diagramType":"graph","kind":"rational","va":1,"ha":2,"k":-1}]
@@ -883,11 +1006,12 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
      + Kỹ sư đo đạc bên kia con mương đặt trụ bơm O (kép cảnh thực <-> sơ đồ hình học): [DIAGRAM:{"diagramType":"realworld","scene":"engineer_canal_pump","dLabel":"d"}]
      + Máy bay & trạm Radar (tốc độ thay đổi / đạo hàm / liên hệ x, s): [DIAGRAM:{"diagramType":"realworld","scene":"radar_airplane","hLabel":"10 km","xLabel":"x","sLabel":"s"}]
      + Xe cứu hỏa bắc thang vượt mái che tòa nhà cao tầng: [DIAGRAM:{"diagramType":"realworld","scene":"fire_truck_ladder","hLabel":"10 m","wLabel":"12 m"}]
-     + Trực thăng & khinh khí cầu chuyển động trong Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"two_objects_xyz","aLabel":"A(1; 2; 1)","bLabel":"B(21; 17; 11)","v1Label":"v₁","v2Label":"v₂"}]
-     + Flycam/Drone bay thẳng Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"drone_xyz","A":[10,20,5],"B":[40,60,125],"timeText":"t = 13 s"}]
-     + Flycam đi vào vùng phủ sóng mặt cầu (S): [DIAGRAM:{"diagramType":"realworld","scene":"drone_sphere"}]
-     + Đèn chùm chuẩn hình 3D (chỉ rõ 3 hoặc 4 dây cân xứng trên vành tròn, trục thẳng đứng SO & lực căng): [DIAGRAM:{"diagramType":"realworld","scene":"chandelier_force","cables":4,"angleLabel":"30°","weightLabel":"P = 200 N"}]
-     + Tấm bạt tam giác Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"tarp_triangle","A":[1,2,3],"B":[3,0,1],"C":[2,4,2]}]
+     + Hợp lực hai vectơ trong mặt phẳng (Toán 10 Chương 4): [DIAGRAM:{"diagramType":"realworld","scene":"force_vectors_2d","f1Label":"30 N","f2Label":"40 N","angleDeg":90}]
+     + [CHỈ TOÁN 12 — CẤM TOÁN 10/11] Trực thăng & khinh khí cầu Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"two_objects_xyz","aLabel":"A(1; 2; 1)","bLabel":"B(21; 17; 11)","v1Label":"v₁","v2Label":"v₂"}]
+     + [CHỈ TOÁN 12 — CẤM TOÁN 10/11] Flycam/Drone bay thẳng Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"drone_xyz","A":[10,20,5],"B":[40,60,125],"timeText":"t = 13 s"}]
+     + [CHỈ TOÁN 12 — CẤM TOÁN 10/11] Flycam đi vào vùng phủ sóng mặt cầu (S): [DIAGRAM:{"diagramType":"realworld","scene":"drone_sphere"}]
+     + [CHỈ TOÁN 12 — CẤM TOÁN 10/11] Đèn chùm chuẩn hình 3D: [DIAGRAM:{"diagramType":"realworld","scene":"chandelier_force","cables":4,"angleLabel":"30°","weightLabel":"P = 200 N"}]
+     + [CHỈ TOÁN 12 — CẤM TOÁN 10/11] Tấm bạt tam giác Oxyz: [DIAGRAM:{"diagramType":"realworld","scene":"tarp_triangle","A":[1,2,3],"B":[3,0,1],"C":[2,4,2]}]
      + Đi dây cáp qua sông tối ưu chi phí: [DIAGRAM:{"diagramType":"realworld","scene":"river_cable"}]
      + Cầu vòm parabol / cổng chào: [DIAGRAM:{"diagramType":"realworld","scene":"parabolic_bridge","spanLabel":"12 m","heightLabel":"h"}]
      + Vòng quay cabin / đu quay: [DIAGRAM:{"diagramType":"realworld","scene":"ferris_wheel","radiusLabel":"R"}]
@@ -1113,6 +1237,7 @@ if(roots.length>=2){const x1=String(roots[0]).replace(".",",");const x2=String(r
 });}
 return synthesizeVariationTableFromQuestion(comb,qObj);}catch(_){return"";}}
 function otapSolutionNeedsAuxFigure(qObj,rawQ,solPlain,qPlain){
+  if(otapIsForceVector2DContext(qPlain+" "+solPlain))return true;
   const isRealworldTag=/"diagramType"\s*:\s*"realworld"|\[WEB_MODEL:[\s\S]*?"scene"/i.test(rawQ);
   if(isRealworldTag)return true;
   const isPureGraphOrTable=/"diagramType"\s*:\s*"(?:freq_table|variation|graph)"/i.test(rawQ);
@@ -1130,7 +1255,7 @@ const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||
 let solStr=String(qObj.solution||"");
 const solPlain=rawSol.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>/gi," ").replace(/\s+/g," ").trim();
 const qPlain=rawQ.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>|\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ").replace(/\s+/g," ").trim();
-const hasGeomObj=/(tam giác|tứ giác|hình thang|hình bình hành|hình chữ nhật|lục giác đều|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|Oxyz)/i.test(qPlain);
+const qPlainNoRule=qPlain.replace(/quy\s*tắc\s*hình\s*(?:bình\s*hành|chữ\s*nhật)/gi," ");const hasGeomObj=/(tam giác|tứ giác|hình thang|hình bình hành|hình chữ nhật|lục giác đều|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|Oxyz)/i.test(qPlainNoRule);
 const isPure1VarCalc=/(?:v\s*\(\s*t\s*\)|s\s*\(\s*t\s*\)|h\s*\(\s*t\s*\)|f\s*\(\s*x\s*\)|g\s*\(\s*x\s*\)|P\s*\(\s*x\s*\)|C\s*\(\s*x\s*\)|R\s*\(\s*x\s*\)|y)\s*=/i.test(qPlain)&&!hasGeomObj;
 const needSolAux=otapSolutionNeedsAuxFigure(qObj,rawQ,solPlain,qPlain);
 if((isPure1VarCalc||!needSolAux)&&solStr.indexOf("otap-sol-vis-wrap")!==-1){
@@ -1223,18 +1348,25 @@ function otapFormatChapterWithTitle(chapterId,gradeHint){
 function otapDetectOutOfScopeReason(qObj,targetChId,allowedChSet,grade){
   if(!qObj)return"";
   const g=String(grade||qObj.grade||"12");
-  const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"").replace(/<[^>]+>/g," ");
-  const rawOpts=Array.isArray(qObj.options)?qObj.options.map(o=>String(o||"").replace(/<[^>]+>/g," ")).join(" "):"";
-  const rawSts=Array.isArray(qObj.statements)?qObj.statements.map(s=>String((s&&s.text)||"").replace(/<[^>]+>/g," ")).join(" "):"";
-  const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"").replace(/<[^>]+>/g," ");
+  const rawTagBundle=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"")+" "+String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"")+" "+String(qObj.realworld_scene||"");
+  const rawQ=otapStripHtmlKeepTokens((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
+  const rawOpts=Array.isArray(qObj.options)?qObj.options.map(o=>otapStripHtmlKeepTokens(o||"")).join(" "):"";
+  const rawSts=Array.isArray(qObj.statements)?qObj.statements.map(s=>otapStripHtmlKeepTokens((s&&s.text)||"")).join(" "):"";
+  const rawSol=otapStripHtmlKeepTokens((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
   const fullQ=rawQ+" "+rawOpts+" "+rawSts;
   const txt=fullQ+" "+rawSol;
+  const has3DCoord=/\(\s*-?\d+(?:[.,/]\d+)?\s*;\s*-?\d+(?:[.,/]\d+)?\s*;\s*-?\d+(?:[.,/]\d+)?\s*\)/.test(txt);
+  const hasOxyzToken=/\bO\s*x\s*y\s*z\b|không\s*gian\s*O\s*x\s*y\s*z|trục\s*O\s*z|cao\s*độ\s*z|mặt\s*phẳng\s*\(\s*O(?:xy|yz|xz)\s*\)/i.test(txt);
+  const has3DSceneTag=/"scene"\s*:\s*"(?:drone_xyz|two_objects_xyz|single_balloon_xyz|drone_sphere|tarp_triangle|chandelier_force|solar_panel)"|"shape"\s*:\s*"(?:oxyz_points|pyramid_SA_perp|regular_pyramid|tetrahedron|prism_tri|cube|hinh_hop|cone|cylinder|sphere)"/i.test(rawTagBundle);
   const ch=String(targetChId||qObj.chapterId||(qObj.lessonId?String(qObj.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase();
   if(qObj.chapterId&&!String(qObj.chapterId).toUpperCase().startsWith("T"+g+"_")&&!/^CD/.test(String(qObj.chapterId).toUpperCase())){
     return `Sai khối lớp: đề Toán ${g} nhưng câu mang mã chương ${otapFormatChapterWithTitle(qObj.chapterId,g)}`;
   }
   if(g==="10"){
-    if(/(đạo hàm|f'\s*\(|y'\s*=|g'\s*\(|điểm cực đại|điểm cực tiểu|giá trị cực đại|giá trị cực tiểu|tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|hàm số bậc ba|x\^3\s*[+-]|ax\^3|nguyên hàm|tích phân|\\int\b|∫|Oxyz|không gian\s*Oxyz|mặt cầu\s*\(S\)|mặt phẳng\s*\([A-Z]{3}\)|hình chóp|lăng trụ|tứ diện|góc nhị diện|cấp số cộng|cấp số nhân|giới hạn|\\lim\b|lôgarit|\\log|\\ln\b|mẫu số liệu ghép nhóm|xác suất có điều kiện|công thức bayes|số phức|hàm trùng phương)/i.test(txt)){
+    if(hasOxyzToken||has3DCoord||has3DSceneTag||/trong\s*không\s*gian|không\s*gian\s*3\s*chiều/i.test(txt)){
+      return "Vượt chương trình Toán 10 (mặt phẳng Oxy): câu hỏi sử dụng không gian 3D / hệ tọa độ Oxyz / tọa độ 3 thành phần (x; y; z) thuộc Toán 12";
+    }
+    if(/(đạo hàm|f'\s*\(|y'\s*=|g'\s*\(|điểm cực đại|điểm cực tiểu|giá trị cực đại|giá trị cực tiểu|tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|hàm số bậc ba|x\^3\s*[+-]|ax\^3|nguyên hàm|tích phân|\\int\b|∫|Oxyz|mặt cầu\s*\(S\)|mặt phẳng\s*\([A-Z]{3}\)|hình chóp|lăng trụ|tứ diện|góc nhị diện|cấp số cộng|cấp số nhân|giới hạn|\\lim\b|lôgarit|\\log|\\ln\b|mẫu số liệu ghép nhóm|xác suất có điều kiện|công thức bayes|số phức|hàm trùng phương)/i.test(txt)){
       return "Vượt chương trình Toán 10 KNTT: chứa kiến thức lớp 11/12 (đạo hàm, cực trị, tiệm cận, hàm bậc ba, giới hạn, mũ-log, CSC/CSN, hình học không gian/Oxyz, nguyên hàm-tích phân hoặc mẫu ghép nhóm)";
     }
     if(ch==="T10_C1"&&!/(mệnh đề|phủ định|tập hợp|tập con|giao|hợp|hiệu|phần bù|∀|∃|\\forall|\\exists|\\cap|\\cup|\\subset|biểu đồ ven|học sinh.*thích|câu lạc bộ)/i.test(txt)){
@@ -1270,8 +1402,8 @@ function otapDetectOutOfScopeReason(qObj,targetChId,allowedChSet,grade){
     }
   }
   if(g==="11"){
-    if(/(Oxyz|không gian\s*Oxyz|mặt cầu\s*\(S\)|phương trình mặt phẳng|tích có hướng|nguyên hàm|tích phân|\\int\b|∫|tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|điểm cực đại|điểm cực tiểu|xác suất có điều kiện|công thức bayes|số phức|hàm trùng phương)/i.test(txt)){
-      return "Vượt chương trình Toán 11 KNTT: chứa kiến thức lớp 12 (khảo sát cực trị/tiệm cận, Oxyz, nguyên hàm–tích phân, xác suất có điều kiện/Bayes)";
+    if(hasOxyzToken||has3DCoord||/"scene"\s*:\s*"(?:drone_xyz|two_objects_xyz|single_balloon_xyz|drone_sphere)"/i.test(rawTagBundle)||/(Oxyz|mặt cầu\s*\(S\)|phương trình mặt phẳng|tích có hướng|nguyên hàm|tích phân|\\int\b|∫|tiệm cận đứng|tiệm cận ngang|tiệm cận xiên|điểm cực đại|điểm cực tiểu|xác suất có điều kiện|công thức bayes|số phức|hàm trùng phương)/i.test(txt)){
+      return "Vượt chương trình Toán 11 KNTT: chứa kiến thức lớp 12 (khảo sát cực trị/tiệm cận, Oxyz/tọa độ 3D, nguyên hàm–tích phân, xác suất có điều kiện/Bayes)";
     }
     if(ch==="T11_C1"&&!/(lượng giác|sin|cos|tan|cot|radian|chu kì|tuần hoàn|vòng quay|thủy triều|dao động)/i.test(txt)){
       return "Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng giác)";
@@ -2502,7 +2634,7 @@ CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ:
 {"approved": true/false, "rejected": [{"index": 0, "reason": "lý do cụ thể"}], "verdict": "nhận xét chốt Vòng 3 của Chủ tịch Hội đồng 25 chuyên gia"}`;const res=await callGeminiJsonObject(r3Prompt,apiKey);const rejectedIndices=[];const reasons={};if(res&&Array.isArray(res.rejected)){res.rejected.forEach(item=>{const i=parseInt(item?.index,10);if(!isNaN(i)&&i>=0&&i<questions.length){rejectedIndices.push(i);reasons[i]=String(item.reason||"Hội đồng Vòng 3 yêu cầu chuẩn hóa lại cho đúng ma trận/hình/đáp án");}});}
 return{rejectedIndices:[...new Set(rejectedIndices)],reasons,verdict:String(res?.verdict||"Hội đồng 25 chuyên gia đã hoàn tất Vòng 3 kiểm tra toàn diện toàn bộ đề.")
 };}catch(e){return{rejectedIndices:[],reasons:{},verdict:"Vòng 3 đã chốt bằng bộ kiểm định định lượng 8 chốt chặn."};}}
-function otapBuildCouncilPromptDirective(aiObj,registry,options){const opts=options||{};const region=getSelectedRegionLevelProfile(aiObj&&aiObj.levelTier);const usedCh=[...new Set((aiObj.matrix||[]).map(r=>r.chapterId).filter(Boolean))];const taxonomyHints=usedCh.map(ch=>{const tags=CURRICULUM_SUBTOPIC_TAXONOMY[ch]||[];return tags.length>0?`- ${ch}: ${tags.join(", ")}`:"";}).filter(Boolean).join("\n");const bannedVis=registry&&registry.visualSet.size>0?[...registry.visualSet].slice(-18).join("; "):"Chưa có";const bannedScenes=registry&&registry.recentScenes.length>0?registry.recentScenes.join(", "):"Chưa có";const chapterMatchedScenes=[...new Set(usedCh.flatMap(ch=>CHAPTER_REALWORLD_SCENE_POOL[ch]||[]))];const recentBannedSet=new Set(registry?.recentScenes||[]);const priorityFresh=chapterMatchedScenes.filter(sc=>!recentBannedSet.has(sc));const fallbackFresh=(registry?.availableFreshScenes||OTAP_ALL_REALWORLD_SCENES).filter(sc=>!priorityFresh.includes(sc));const freshScenes=[...priorityFresh,...fallbackFresh].slice(0,12).join(", ");const recentSubtopics=registry&&registry.subtopicSet.size>0?[...registry.subtopicSet].slice(-16).join(", "):"Chưa có";const usedArchList=registry&&registry.archetypeSet&&registry.archetypeSet.size>0?[...registry.archetypeSet].join(", "):"Chưa có";const freshArchLines=usedCh.map(ch=>{const allA=REALWORLD_ARCHETYPE_CATALOG[ch]||[];const usedA=(registry&&registry.archetypeByChapter&&registry.archetypeByChapter[ch])||new Set();const availA=allA.filter(a=>!usedA.has(a));return allA.length?`- ${ch}: ưu tiên nhánh MỚI [${(availA.length?availA:allA).join(", ")}]`:"";}).filter(Boolean).join("\n");const webCatalog=(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.listWebModelsCatalog==="function")?window.MATH_SVG_ENGINE.listWebModelsCatalog():{polygons2D:["triangle","trapezoid","parallelogram","regular_hexagon","circle_chord"],solids3D:["cone","cylinder","sphere"],realWorldSvgScenes:["park_lake_square","river_survey_ab","lighthouse_ships","engineer_canal_pump","radar_airplane","fire_truck_ladder","two_objects_xyz","parabolic_bridge","ferris_wheel","tidal_wave","river_cable","sun_shadow","solar_panel","fence_wall"]};const overlapRule=(registry&&registry.examCount>0)?`- LUẬT CHỐNG LẶP XUYÊN ĐỀ (${registry.examCount} đề đã có trước): Tỷ lệ trùng mã dạng toán (subtopic_tag) tối đa <= ${opts.maxOverlapPct||30}% (dù cùng dạng PHẢI khác hoàn toàn câu hỏi, số liệu và hình ảnh). CẤM TUYỆT ĐỐI lặp lại hình ảnh (${bannedVis}) và CẤM lặp bối cảnh thực tế 3 đề gần nhất (${bannedScenes}).\n- ƯU TIÊN dùng các bối cảnh thực tế MỚI chưa xuất hiện: ${freshScenes}.\n- Các dạng đã xuất hiện ở đề trước (hạn chế <= 30%): ${recentSubtopics}.\n- CẤM trùng nhánh thực tế cùng khối khi còn nhánh mới (đã dùng: ${usedArchList}):\n${freshArchLines}`:`- ĐỀ ĐẦU TIÊN CỦA CHỦ ĐỀ: Bắt buộc đa dạng tối đa các nhánh dạng toán của từng bài học, mỗi câu chọn một subtopic_tag khác nhau trong danh mục bên dưới.`;return`
+function otapBuildCouncilPromptDirective(aiObj,registry,options){const opts=options||{};const region=getSelectedRegionLevelProfile(aiObj&&aiObj.levelTier);const usedCh=[...new Set((aiObj.matrix||[]).map(r=>r.chapterId).filter(Boolean))];const taxonomyHints=usedCh.map(ch=>{const tags=CURRICULUM_SUBTOPIC_TAXONOMY[ch]||[];return tags.length>0?`- ${ch}: ${tags.join(", ")}`:"";}).filter(Boolean).join("\n");const bannedVis=registry&&registry.visualSet.size>0?[...registry.visualSet].slice(-18).join("; "):"Chưa có";const bannedScenes=registry&&registry.recentScenes.length>0?registry.recentScenes.join(", "):"Chưa có";const chapterMatchedScenes=[...new Set(usedCh.flatMap(ch=>CHAPTER_REALWORLD_SCENE_POOL[ch]||[]))];const recentBannedSet=new Set(registry?.recentScenes||[]);const priorityFresh=chapterMatchedScenes.filter(sc=>!recentBannedSet.has(sc));const gradeKeyStr=String((aiObj&&aiObj.grade)||"12");const gradeAllowedScenes=OTAP_GRADE_SCENE_POOL[gradeKeyStr]||OTAP_ALL_REALWORLD_SCENES;const fallbackFresh=(registry?.availableFreshScenes||gradeAllowedScenes).filter(sc=>gradeAllowedScenes.includes(sc)&&!priorityFresh.includes(sc));const freshScenes=[...priorityFresh.filter(sc=>gradeAllowedScenes.includes(sc)),...fallbackFresh].slice(0,12).join(", ");const recentSubtopics=registry&&registry.subtopicSet.size>0?[...registry.subtopicSet].slice(-16).join(", "):"Chưa có";const usedArchList=registry&&registry.archetypeSet&&registry.archetypeSet.size>0?[...registry.archetypeSet].join(", "):"Chưa có";const freshArchLines=usedCh.map(ch=>{const allA=REALWORLD_ARCHETYPE_CATALOG[ch]||[];const usedA=(registry&&registry.archetypeByChapter&&registry.archetypeByChapter[ch])||new Set();const availA=allA.filter(a=>!usedA.has(a));return allA.length?`- ${ch}: ưu tiên nhánh MỚI [${(availA.length?availA:allA).join(", ")}]`:"";}).filter(Boolean).join("\n");const webCatalog=(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.listWebModelsCatalog==="function")?window.MATH_SVG_ENGINE.listWebModelsCatalog():{polygons2D:["triangle","trapezoid","parallelogram","regular_hexagon","circle_chord"],solids3D:["cone","cylinder","sphere"],realWorldSvgScenes:["park_lake_square","river_survey_ab","lighthouse_ships","engineer_canal_pump","radar_airplane","fire_truck_ladder","two_objects_xyz","parabolic_bridge","ferris_wheel","tidal_wave","river_cable","sun_shadow","solar_panel","fence_wall"]};const overlapRule=(registry&&registry.examCount>0)?`- LUẬT CHỐNG LẶP XUYÊN ĐỀ (${registry.examCount} đề đã có trước): Tỷ lệ trùng mã dạng toán (subtopic_tag) tối đa <= ${opts.maxOverlapPct||30}% (dù cùng dạng PHẢI khác hoàn toàn câu hỏi, số liệu và hình ảnh). CẤM TUYỆT ĐỐI lặp lại hình ảnh (${bannedVis}) và CẤM lặp bối cảnh thực tế 3 đề gần nhất (${bannedScenes}).\n- ƯU TIÊN dùng các bối cảnh thực tế MỚI chưa xuất hiện: ${freshScenes}.\n- Các dạng đã xuất hiện ở đề trước (hạn chế <= 30%): ${recentSubtopics}.\n- CẤM trùng nhánh thực tế cùng khối khi còn nhánh mới (đã dùng: ${usedArchList}):\n${freshArchLines}`:`- ĐỀ ĐẦU TIÊN CỦA CHỦ ĐỀ: Bắt buộc đa dạng tối đa các nhánh dạng toán của từng bài học, mỗi câu chọn một subtopic_tag khác nhau trong danh mục bên dưới.`;return`
 --- QUY TRÌNH HỘI ĐỒNG 10 CHUYÊN GIA (CHIA 2 NHÓM) & 5 TRỤ CỘT ---
 1. QUY TRÌNH NHÓM 1 (5 CHUYÊN GIA BIÊN SOẠN TUẦN TỰ):
    - Biên soạn lần lượt từng câu 1 -> 2 -> ... theo đúng ô Ma trận.
@@ -2514,7 +2646,7 @@ function otapBuildCouncilPromptDirective(aiObj,registry,options){const opts=opti
    - Mọi câu có yếu tố hình (Đa giác, chóp, lăng trụ, nón/trụ/cầu, bảng biến thiên, đồ thị, bài toán thực tế) BẮT BUỘC đặt thẻ hình ở CUỐI "q":
      + Đa giác 2D: [DIAGRAM:{"diagramType":"polygon_2d","shape":"triangle|right_triangle|trapezoid|parallelogram|rectangle|regular_hexagon|circle_chord"}]
      + Khối tròn xoay 3D: [DIAGRAM:{"diagramType":"solid_3d","shape":"cone|cylinder|sphere"}] hoặc hình không gian [DIAGRAM:{"diagramType":"geometry","shape":"pyramid_SA_perp|regular_pyramid|tetrahedron|prism_tri|cube"}]
-     + Mô hình thực tế SVG sắc nét từ kho web: [WEB_MODEL:{"scene":"${webCatalog.realWorldSvgScenes.join("|")}"}] hoặc [WEB_MODEL:{"chapter":"T12_C1","index":0}] hoặc [DIAGRAM:{"diagramType":"realworld","scene":"..."}]
+     + Mô hình thực tế SVG sắc nét hợp lệ cho Toán ${gradeKeyStr}: [DIAGRAM:{"diagramType":"realworld","scene":"${gradeAllowedScenes.join("|")}"}] hoặc [WEB_MODEL:{"chapter":"T12_C1","index":0}] hoặc [DIAGRAM:{"diagramType":"realworld","scene":"..."}]
    - Trong "q": CHỈ vẽ bản thô đúng giả thuyết ban đầu. Trong "solution": hệ thống tự dựng bản hình đầy đủ đường phụ & tô màu trực quan (và lời giải ghi rõ các đường phụ/góc/thiết diện tương ứng).
    - Ưu tiên tuyệt đối kho SVG của web; CHỈ dùng Nano Banana 3 làm dự phòng khi câu thực tế chưa có mẫu SVG phù hợp.
 4. CHỐNG TRÙNG LẶP & PHỦ DẠNG TOÁN:
@@ -4357,6 +4489,7 @@ function saveEditedQuestionInBank(){
   };
   updated._mtNormalized=false;
   applyMathTypeConversionToQuestion(updated,true);
+  if(typeof otapStripMismatchedRealworldVisual==="function")otapStripMismatchedRealworldVisual(updated);
   otapEnsureDualModeSolutionVisual(updated);
   if(idx!==-1){window.ALL_QUESTIONS[idx]=updated;}
   try{
@@ -7633,21 +7766,32 @@ async function otapAuditAndSupplementMissingDiagrams(examId) {
       let addedStem = false;
       let addedSol = false;
 
+      // 0) Quét & tự thay thế hình vẽ sai ngữ cảnh (vd: engineer_canal_pump / polygon_2d ABCD trên câu Hợp lực) TRƯỚC tiên
+      if (typeof otapStripMismatchedRealworldVisual === "function") {
+        const hadBad = otapCheckVisualContextMismatch(w).length > 0;
+        if (hadBad) {
+          w = otapStripMismatchedRealworldVisual(w);
+          if (String(w.q || "") !== qBefore) addedStem = true;
+          if (String(w.solution || "") !== solBefore) addedSol = true;
+        }
+      }
+
       // 1) Render thẻ [DIAGRAM:...] / [WEB_MODEL:...] bị sót hoặc bổ sung hình thô giả thuyết ở ĐỀ BÀI
-      if (/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qBefore) || (!hasVisualTag(qBefore) && typeof otapQuestionNeedsVisual === "function" && otapQuestionNeedsVisual(qPlain))) {
-        const renderedQ = typeof ensureVisualConsistency === "function" ? ensureVisualConsistency(qBefore, false, w) : qBefore;
-        if (renderedQ && renderedQ !== qBefore && hasVisualTag(renderedQ)) {
+      const curQ = String(w.q || "");
+      const curQPlain = otapStripHtmlKeepTokens(curQ);
+      if (/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(curQ) || (!hasVisualTag(curQ) && (otapIsForceVector2DContext(curQPlain) || (typeof otapQuestionNeedsVisual === "function" && otapQuestionNeedsVisual(curQPlain))))) {
+        const renderedQ = typeof ensureVisualConsistency === "function" ? ensureVisualConsistency(curQ, false, w) : curQ;
+        if (renderedQ && renderedQ !== curQ && hasVisualTag(renderedQ)) {
           w.q = renderedQ;
           addedStem = true;
         }
-      } else if (!hasVisualTag(qBefore) && /(?:con sông|bờ sông|cọc tiêu|hải đăng|mương|kênh|radar|ra-?đa|máy bay|cứu hỏa|đèn chùm|flycam|drone|khinh khí cầu|tấm bạt|bể chứa|bể nước|cắt.*4\s*góc|rào.*tường|cầu vòm|vòng quay|đu quay|thủy triều|tấm pin|bóng nắng|bóng đổ|thang tựa tường|đồng hồ|kim phút|song song.*đường thẳng)/i.test(qPlain)) {
-        const renderedQ = typeof ensureVisualConsistency === "function" ? ensureVisualConsistency(qBefore, false, w) : qBefore;
-        if (renderedQ && renderedQ !== qBefore && hasVisualTag(renderedQ)) {
+      } else if (!hasVisualTag(curQ) && /(?:hợp\s*lực|hai\s*lực|newton|con sông|bờ sông|cọc tiêu|hải đăng|mương|kênh|radar|ra-?đa|máy bay|cứu hỏa|đèn chùm|flycam|drone|khinh khí cầu|tấm bạt|bể chứa|bể nước|cắt.*4\s*góc|rào.*tường|cầu vòm|vòng quay|đu quay|thủy triều|tấm pin|bóng nắng|bóng đổ|thang tựa tường|đồng hồ|kim phút|song song.*đường thẳng)/i.test(curQPlain)) {
+        const renderedQ = typeof ensureVisualConsistency === "function" ? ensureVisualConsistency(curQ, false, w) : curQ;
+        if (renderedQ && renderedQ !== curQ && hasVisualTag(renderedQ)) {
           w.q = renderedQ;
           addedStem = true;
         }
       }
-
       // 2) Bổ sung hình minh họa tô màu / đường phụ / Bảng biến thiên ở LỜI GIẢI
       if (w.solution && !hasVisualTag(w.solution)) {
         if (typeof otapEnsureDualModeSolutionVisual === "function") {
@@ -7655,7 +7799,8 @@ async function otapAuditAndSupplementMissingDiagrams(examId) {
         }
         if (!hasVisualTag(w.solution) && typeof ensureVisualConsistency === "function") {
           const solPlain = String(w.solution || "").replace(/<[^>]+>/g, " ");
-          const needsSolAux = /(tam giác|tứ giác|hình thang|hình bình hành|hình chữ nhật|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|song song.*đường thẳng|con sông|cọc tiêu|hải đăng|radar|flycam|drone|đèn chùm|tấm bạt|bể nước|hàng rào|bảng biến thiên)/i.test(qPlain + " " + solPlain);
+          const combinedNoRule = (qPlain + " " + solPlain).replace(/quy\s*tắc\s*hình\s*(?:bình\s*hành|chữ\s*nhật)/gi, " ");
+          const needsSolAux = otapIsForceVector2DContext(qPlain + " " + solPlain) || /(tam giác|tứ giác|hình thang|hình bình hành|hình chữ nhật|lục giác|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|song song.*đường thẳng|con sông|cọc tiêu|hải đăng|radar|flycam|drone|đèn chùm|tấm bạt|bể nước|hàng rào|bảng biến thiên)/i.test(combinedNoRule);
           if (needsSolAux) {
             const rawSrcQ = (w._rawSource && w._rawSource.q) || w.q || qBefore;
             const renderedSol = ensureVisualConsistency(rawSrcQ, true, w);
