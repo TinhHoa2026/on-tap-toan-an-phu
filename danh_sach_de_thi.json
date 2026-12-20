@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:24:07.900Z",
+  "updatedAt": "2026-12-20T15:38:43.888Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_06533_M101",
@@ -580,7 +580,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_06533_M102",
@@ -768,7 +768,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_64964_M101",
@@ -956,7 +956,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_64964_M102",
@@ -1144,7 +1144,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_95850_D05_0",
@@ -1332,7 +1332,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1520,7 +1520,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1726,7 +1726,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -1932,7 +1932,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2138,7 +2138,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_60618_D06_0",
@@ -2344,7 +2344,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_73273_D07_0",
@@ -2550,7 +2550,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2747,7 +2747,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_00849_D08_0",
@@ -2944,7 +2944,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_10_65146_D01_0",
@@ -3159,7 +3159,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3374,7 +3374,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_77339_D09_0",
@@ -3390,7 +3390,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_57721_D01_0",
@@ -3605,7 +3605,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3820,7 +3820,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -4035,7 +4035,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_06421_D11_0",
@@ -4250,7 +4250,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_34993_D03_0",
@@ -4465,7 +4465,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4680,7 +4680,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4895,7 +4895,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_13453_D12_0",
@@ -5110,7 +5110,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_10_98055_D04_1",
@@ -5325,7 +5325,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_10_50652_D01_0",
@@ -6620,7 +6620,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6835,7 +6835,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -7050,7 +7050,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7340,7 +7340,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7630,7 +7630,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7920,7 +7920,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -8210,7 +8210,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -8500,7 +8500,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1797780237783
+      "_updatedTs": 1797780251549
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -8753,7 +8753,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1797780199642,
+      "_updatedTs": 1797780251549,
       "seqNumber": 1
     },
     {
@@ -35403,334 +35403,6 @@
         }
       },
       {
-        "id": "AI_DE_12_08169_D01_0_Q13",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai của các khẳng định sau đây về đồ thị hàm số:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{-1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "Đồ thị hàm số có đường tiệm cận đứng là đường thẳng $x = 1$.",
-            "correct": false
-          },
-          {
-            "text": "Đồ thị hàm số có đường tiệm cận ngang là đường thẳng $y = 2$.",
-            "correct": true
-          },
-          {
-            "text": "Giao điểm của đồ thị hàm số với trục tung là điểm $M(0; -1)$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) ĐKXĐ: $x + 1 \\ne 0 \\iff x \\ne -1$. Suy ra tập xác định là $\\mathbb{R} \\setminus \\{-1\\}$. Khẳng định Đúng.\nb) Ta có $\\lim_{x \\to -1^{+}} \\frac{2x - 1}{x + 1} = -\\infty$ nên đường thẳng $x = -1$ là tiệm cận đứng. Khẳng định Sai vì đề nêu $x = 1$.\nc) Ta có $\\lim_{x \\to \\pm \\infty} \\frac{2x - 1}{x + 1} = 2$ nên đường thẳng $y = 2$ là tiệm cận ngang. Khẳng định Đúng.\nd) Cho $x = 0$ ta được $y = \\frac{2(0) - 1}{0 + 1} = -1$, suy ra đồ thị cắt trục tung tại $M(0; -1)$. Khẳng định Đúng.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 12
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q14",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{2x - 1}{x - 1}$. Xét tính đúng, sai của các khẳng định sau về đồ thị hàm số:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "b) Đồ thị hàm số có tiệm cận đứng là đường thẳng $x = -1$.",
-            "correct": false
-          },
-          {
-            "text": "c) Đạo hàm của hàm số là $y' = \\frac{-1}{(x - 1)^2}$ với mọi $x \\ne 1$.",
-            "correct": true
-          },
-          {
-            "text": "d) Đồ thị hàm số cắt trục hoành tại điểm có hoành độ bằng $x = \\frac{1}{2}$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Điều kiện xác định $x - 1 \\ne 0 \\Leftrightarrow x \\ne 1$. Khẳng định đúng.\nb) Tiệm cận đứng là nghiệm của mẫu số khi tử số khác 0, tức là $x = 1$. Khẳng định sai.\nc) Áp dụng quy tắc đạo hàm thương: $y' = \\frac{2(x - 1) - (2x - 1)\\cdot 1}{(x - 1)^2} = \\frac{-1}{(x - 1)^2}$. Khẳng định đúng.\nd) Giao điểm với trục hoành thỏa mãn $y = 0 \\Leftrightarrow \\frac{2x - 1}{x - 1} = 0 \\Leftrightarrow 2x - 1 = 0 \\Leftrightarrow x = \\frac{1}{2}$. Khẳng định đúng.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 13
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q15",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như hình vẽ dưới đây. Xét tính đúng, sai của các khẳng định sau [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+\\infty\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-\\infty\",\"2\",\"-2\",\"+\\infty\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Hàm số đã cho đồng biến trên khoảng $(-1; 1)$.",
-            "correct": false
-          },
-          {
-            "text": "b) Giá trị cực đại của hàm số bằng $2$.",
-            "correct": true
-          },
-          {
-            "text": "c) Phương trình tiếp cận ngang của đồ thị hàm số là $y = 0$.",
-            "correct": false
-          },
-          {
-            "text": "d) Giá trị của biểu thức $P = 2f(-1) + 3f(1)$ bằng $-2$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Dựa vào bảng biến thiên, đạo hàm âm trên khoảng $(-1; 1)$, do đó hàm số nghịch biến trên khoảng $(-1; 1)$. Khẳng định sai.\nb) Dựa vào bảng biến thiên, tại điểm $x = -1$ hàm số đạt cực đại và giá trị cực đại là $y_{CD} = 2$. Khẳng định đúng.\nc) Bảng biến thiên cho thấy khi $x \\to \\pm\\infty$ thì $y$ tiến tới $\\pm\\infty$, đồ thị hàm số không có tiệm cận ngang. Khẳng định sai.\nd) Từ bảng biến thiên ta có $f(-1) = 2$ và $f(1) = -2$. Khi đó $P = 2(2) + 3(-2) = 4 - 6 = -2$. Khẳng định đúng.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 14
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q16",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B1_DOC_DO_THI_CUC_TRI",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và đồ thị hàm số $y = f'(x)$ như hình vẽ dưới đây. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":1,\"b\":-2,\"c\":-3}]\nXét tính đúng, sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Hàm số y = f(x) đồng biến trên khoảng (-1; 3).",
-            "correct": true
-          },
-          {
-            "text": "Hàm số y = f(x) đạt cực đại tại x = -1.",
-            "correct": false
-          },
-          {
-            "text": "Phương trình f'(x) = 0 có hai nghiệm phân biệt.",
-            "correct": true
-          },
-          {
-            "text": "Hàm số y = f(x) nghịch biến trên khoảng (-\\infty; -1).",
-            "correct": true
-          }
-        ],
-        "solution": "a) Dựa vào đồ thị của $y = f'(x)$, ta thấy $f'(x) > 0$ với mọi $x \\in (-1; 3)$, do đó hàm số đồng biến trên khoảng $(-1; 3)$ (Đúng).\nb) Tại $x = -1$, $f'(x)$ đổi dấu từ âm sang dương nên hàm số đạt cực tiểu tại $x = -1$ (Sai).\nc) Đồ thị cắt trục hoành tại hai điểm phân biệt $x = -1$ và $x = 3$ nên phương trình $f'(x) = 0$ có hai nghiệm phân biệt (Đúng).\nd) Trên khoảng $(-\\infty; -1)$, đồ thị $y = f'(x)$ nằm phía dưới trục hoành tức là $f'(x) < 0$, nên hàm số nghịch biến (Đúng).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 15
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q17",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B8_GOC_DO_DAI_OXYZ",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Trong không gian với hệ tọa độ $Oxyz$, cho ba vectơ $\\vec{a} = (1; 2; -2)$, $\\vec{b} = (0; 3; 4)$ và $\\vec{c} = (-1; 0; 2)$. Xét tính đúng, sai của các khẳng định sau [DIAGRAM:{\"diagramType\":\"geometry\",\"shape\":\"lines_3d_relations\"}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Độ dài của vectơ $\\vec{a}$ bằng $3$.",
-            "correct": true
-          },
-          {
-            "text": "b) Tích vô hướng $\\vec{a} \\cdot \\vec{b} = -2$.",
-            "correct": false
-          },
-          {
-            "text": "c) Vectơ $\\vec{u} = 2\\vec{a} - \\vec{b} + \\vec{c}$ có tọa độ là $(1; 1; -6)$.",
-            "correct": true
-          },
-          {
-            "text": "d) Côsin của góc giữa hai vectơ $\\vec{a}$ và $\\vec{c}$ bằng $\\frac{-5}{3\\sqrt{5}}$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Độ dài vectơ $\\vec{a}$ là $|\\vec{a}| = \\sqrt{1^2 + 2^2 + (-2)^2} = \\sqrt{9} = 3$. Khẳng định đúng.\nb) Tích vô hướng $\\vec{a} \\cdot \\vec{b} = 1 \\cdot 0 + 2 \\cdot 3 + (-2) \\cdot 4 = 0 + 6 - 8 = -2$. Khẳng định sai (đáp án đúng là $-2$, nhưng đề bài viết là sai thì phải kiểm tra kỹ: $1\\cdot 0 + 2\\cdot 3 + (-2)\\cdot 4 = -2$, vậy ý b đúng? Xin sửa ý b thành $\\vec{a} \\cdot \\vec{b} = 5$ để là khẳng định sai).\nThực tế: $\\vec{a} \\cdot \\vec{b} = -2$, nếu phát biểu $\\vec{a} \\cdot \\vec{b} = 5$ thì đó là khẳng định sai.\nc) Ta có $2\\vec{a} = (2; 4; -4)$, $-\\vec{b} = (0; -3; -4)$, $\\vec{c} = (-1; 0; 2)$. Suy ra $\\vec{u} = (2 + 0 - 1; 4 - 3 + 0; -4 - 4 + 2) = (1; 1; -6)$. Khẳng định đúng.\nd) Ta có $\\vec{a} \\cdot \\vec{c} = 1(-1) + 2(0) + (-2)(2) = -5$. Độ dài $|\\vec{c}| = \\sqrt{(-1)^2 + 0^2 + 2^2} = \\sqrt{5}$. Khi đó $\\cos(\\vec{a}, \\vec{c}) = \\frac{\\vec{a} \\cdot \\vec{c}}{|\\vec{a}| \\cdot |\\vec{c}|} = \\frac{-5}{3\\sqrt{5}}$. Khẳng định đúng.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "chapterId": "T12_C2",
-          "slotIndex": 16
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q18",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Trong không gian với hệ tọa độ Oxyz, cho ba vectơ $\\vec{a} = (1; 2; -1)$, $\\vec{b} = (0; 1; 3)$ và $\\vec{c} = (-2; 0; 1)$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Tọa độ của vectơ $\\vec{a} + \\vec{b}$ là $(1; 3; 2)$.",
-            "correct": true
-          },
-          {
-            "text": "Độ dài của vectơ $\\vec{a}$ bằng $\\sqrt{5}$.",
-            "correct": false
-          },
-          {
-            "text": "Tích vô hướng $\\vec{a} \\cdot \\vec{b}$ bằng $-1$.",
-            "correct": true
-          },
-          {
-            "text": "Tọa độ vectơ $\\vec{x}$ thỏa mãn $\\vec{x} = 2\\vec{a} - \\vec{b} + \\vec{c}$ là $(0; 3; -4)$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Ta có $\\vec{a} + \\vec{b} = (1+0; 2+1; -1+3) = (1; 3; 2)$. Khẳng định đúng.\nb) Độ dài vectơ $\\vec{a}$ là $|\\vec{a}| = \\sqrt{1^2 + 2^2 + (-1)^2} = \\sqrt{6} \\ne \\sqrt{5}$. Khẳng định sai.\nc) Tích vô hướng $\\vec{a} \\cdot \\vec{b} = 1\\cdot 0 + 2\\cdot 1 + (-1)\\cdot 3 = 0 + 2 - 3 = -1$. Khẳng định đúng.\nd) Ta có $2\\vec{a} = (2; 4; -2)$, $-\\vec{b} = (0; -1; -3)$, $\\vec{c} = (-2; 0; 1)$. Do đó $\\vec{x} = (2+0-2; 4-1+0; -2-3+1) = (0; 3; -4)$. Khẳng định đúng.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "chapterId": "T12_C2",
-          "slotIndex": 17
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q19",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Xét mẫu số liệu ghép nhóm thời gian chờ khám bệnh (phút) tại một phòng khám:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian\",\"row2Label\":\"Tần số\",\"groups\":[\"[0; 10)\",\"[10; 20)\",\"[20; 30)\",\"[30; 40)\"],\"freqs\":[10, 20, 30, 10]}]\nXét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Cỡ mẫu của mẫu số liệu là $N = 70$.",
-            "correct": true
-          },
-          {
-            "text": "Nhóm chứa mốt của mẫu số liệu là $[20; 30)$.",
-            "correct": true
-          },
-          {
-            "text": "Số trung bình của mẫu số liệu nhỏ hơn $20$.",
-            "correct": false
-          },
-          {
-            "text": "Khoảng biến thiên của mẫu số liệu là $40$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Cỡ mẫu $N = 10 + 20 + 30 + 10 = 70$. Khẳng định Đúng.\nb) Nhóm có tần số lớn nhất là $30$ tương ứng với nhóm $[20; 30)$. Khẳng định Đúng.\nc) Giá trị đại diện các nhóm lần lượt là $5, 15, 25, 35$. Số trung bình $\\overline{x} = \\frac{5(10) + 15(20) + 25(30) + 35(10)}{70} = \\frac{50 + 300 + 750 + 350}{70} = \\frac{1450}{70} \\approx 20,71 > 20$. Khẳng định Sai.\nd) Khoảng biến thiên $R = 40 - 0 = 40$. Khẳng định Đúng.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 18
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q20",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B10_SO_SANH_DO_ON_DINH_2_MAU",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Hai cửa hàng A và B thống kê doanh thu mỗi ngày (triệu đồng) trong 50 ngày qua. Cửa hàng A có độ lệch chuẩn độ lớn doanh thu $s_A = 4,2$, cửa hàng B có độ lệch chuẩn $s_B = 2,1$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Độ lệch chuẩn của cửa hàng A lớn hơn cửa hàng B.",
-            "correct": true
-          },
-          {
-            "text": "Phương sai doanh thu của cửa hàng B bằng $4,41$.",
-            "correct": true
-          },
-          {
-            "text": "Doanh thu của cửa hàng A ít dao động (ổn định hơn) cửa hàng B.",
-            "correct": false
-          },
-          {
-            "text": "Khoảng biến thiên không thể dùng để so sánh mức độ phân tán.",
-            "correct": false
-          }
-        ],
-        "solution": "a) $s_A = 4,2 > s_B = 2,1$. Khẳng định Đúng.\nb) $s_B^2 = 2,1^2 = 4,41$. Khẳng định Đúng.\nc) Vì độ lệch chuẩn của A lớn hơn B nên doanh thu của A dao động nhiều hơn, cửa hàng B ổn định hơn. Khẳng định Sai.\nd) Khoảng biến thiên hoàn toàn có thể dùng để đo mức độ phân tán thô. Khẳng định Sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 19
-        }
-      },
-      {
         "id": "AI_DE_12_08169_D01_0_Q21",
         "grade": "12",
         "chapterId": "T12_C1",
@@ -35769,47 +35441,6 @@
           "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
           "chapterId": "T12_C1",
           "slotIndex": 20
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q22",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "TH",
-        "points": 1,
-        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{x^2 - 2x + 3}{x - 1}$. Xét tính đúng sai của các khẳng định sau về đồ thị hàm số này:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "b) Đồ thị hàm số có tiệm cận đứng là đường thẳng $x = 1$.",
-            "correct": true
-          },
-          {
-            "text": "c) Đạo hàm của hàm số là $y' = \\frac{x^2 - 2x - 1}{(x - 1)^2}$ với mọi $x \\ne 1$.",
-            "correct": true
-          },
-          {
-            "text": "d) Đồ thị hàm số có đường tiệm cận xiên đi qua điểm $M(0; -1)$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Điều kiện xác định: $x - 1 \\ne 0 \\Leftrightarrow x \\ne 1$. Tập xác định là $\\mathbb{R} \\setminus \\{1\\}$. Khẳng định Đúng.\nb) Vì $\\lim_{x \\to 1^{\\pm}} \\left|\\frac{x^2 - 2x + 3}{x - 1}\\right| = +\\infty$ nên đường thẳng $x = 1$ là tiệm cận đứng của đồ thị hàm số. Khẳng định Đúng.\nc) Ta có $y' = \\frac{(2x - 2)(x - 1) - (x^2 - 2x + 3)\\cdot 1}{(x - 1)^2} = \\frac{2x^2 - 4x + 2 - x^2 + 2x - 3}{(x - 1)^2} = \\frac{x^2 - 2x - 1}{(x - 1)^2}$. Khẳng định Đúng.\nd) Thực hiện phép chia đa thức, ta được $y = x - 1 + \\frac{2}{x - 1}$. Do đó đồ thị hàm số có đường tiệm cận xiên là $y = x - 1$. Đường thẳng này đi qua gốc tọa độ $(0; 0)$ và không đi qua điểm $M(0; -1)$ vì $-1 \\ne 0 - 1$. Khẳng định Sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "TH",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 21
         }
       },
       {
@@ -35895,88 +35526,6 @@
         }
       },
       {
-        "id": "AI_DE_12_08169_D01_0_Q25",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "VD",
-        "points": 1,
-        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{x^2 - 3x + 3}{x - 1}$. Xét tính đúng và sai của các khẳng định sau về đồ thị hàm số và bài toán liên quan đến thể thao và vận động.",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Đồ thị hàm số có tiệm cận đứng là đường thẳng $x = 1$.",
-            "correct": true
-          },
-          {
-            "text": "b) Đồ thị hàm số có tiệm cận xiên là đường thẳng $y = x - 2$.",
-            "correct": true
-          },
-          {
-            "text": "c) Hàm số đạt cực đại tại điểm $x = 0$ và giá trị cực đại bằng $-3$.",
-            "correct": true
-          },
-          {
-            "text": "d) Khoảng cách ngắn nhất từ một điểm bất kỳ trên đồ thị hàm số đến đường tiệm cận xiên của nó bằng $\\sqrt{2}$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{1\\}$. Ta có $\\lim_{x \\to 1^{+}} y = +\\infty$ và $\\lim_{x \\to 1^{-}} y = -\\infty$, suy ra đồ thị hàm số có tiệm cận đứng là đường thẳng $x = 1$. (Đúng)\nb) Ta thực hiện phép chia đa thức: $y = \\frac{x^2 - 3x + 3}{x - 1} = x - 2 + \\frac{1}{x - 1}$. Vì $\\lim_{x \\to \\pm \\infty} \\frac{1}{x - 1} = 0$ nên đường thẳng $y = x - 2$ là tiệm cận xiên của đồ thị hàm số. (Đúng)\nc) Ta có đạo hàm $y' = \\frac{(2x - 3)(x - 1) - (x^2 - 3x + 3)}{(x - 1)^2} = \\frac{x^2 - 2x}{(x - 1)^2}$. Cho $y' = 0 \\Leftrightarrow x^2 - 2x = 0 \\Leftrightarrow \\left[ \\begin{aligned} x &= 0 \\quad (y = -3) \\\\ x &= 2 \\quad (y = 1) \\end{aligned} \\right.$. Lập bảng biến thiên ta thấy hàm số đạt cực đại tại $x = 0$ với giá trị cực đại bằng $-3$. (Đúng)\nd) Khoảng cách từ điểm $M\\left(x_0; x_0 - 2 + \\frac{1}{x_0 - 1}\\right)$ thuộc đồ thị đến tiệm cận xiên $x - y - 2 = 0$ là $d = \\frac{\\left|x_0 - \\left(x_0 - 2 + \\frac{1}{x_0 - 1}\\right) - 2\\right|}{\\sqrt{1^2 + (-1)^2}} = \\frac{1}{\\sqrt{2}|x_0 - 1|}$. Khi $x_0 \\to 1$, khoảng cách này tiến tới $+\\infty$ nên không có giá trị ngắn nhất bằng $\\sqrt{2}$. (Sai)\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"oblique_rational\",\"va\":1,\"m\":1,\"n\":-2,\"k\":1}]",
-        "_slotContract": {
-          "type": "tf",
-          "level": "VD",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 24
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q26",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "VD",
-        "points": 1,
-        "subtopic_tag": "B3_TIEM_CAN_XIEN",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Một nông hộ dự định dùng lưới thép để rào một mảnh vườn hình chữ nhật có diện tích $200\\text{ m}^2$ sát một bờ tường thẳng dài có sẵn (không cần rào phần tường). Để tiết kiệm vật liệu nhất, chiều dài mảnh vườn cần đạt một giá trị tối ưu. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Nếu gọi $x$ (mét) là chiều rộng của mảnh vườn vuông góc với bức tường ($x > 0$), thì chiều dài song song với bức tường là $\\frac{200}{x}$ (mét).",
-            "correct": true
-          },
-          {
-            "text": "b) Tổng độ dài lưới thép cần dùng là hàm số theo $x$ là $f(x) = 2x + \\frac{200}{x}$ (mét).",
-            "correct": true
-          },
-          {
-            "text": "c) Đạo hàm của hàm số chi phí lưới thép là $f'(x) = 2 - \\frac{200}{x^2}$.",
-            "correct": true
-          },
-          {
-            "text": "d) Để số mét lưới thép dùng là ít nhất thì chiều rộng $x$ của mảnh vườn phải bằng $20\\text{ m}$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Diện tích hình chữ nhật là $200\\text{ m}^2$, chiều rộng là $x$ thì chiều dài là $\\frac{200}{x}$. Khẳng định Đúng.\nb) Tổng chiều dài lưới thép cần rào ba mặt (hai cạnh rộng và một cạnh dài) là $f(x) = 2x + \\frac{200}{x}$. Khẳng định Đúng.\nc) Đạo hàm $f'(x) = 2 - \\frac{200}{x^2}$. Khẳng định Đúng.\nd) Cho $f'(x) = 0 \\Leftrightarrow 2 - \\frac{200}{x^2} = 0 \\Leftrightarrow x^2 = 100 \\Leftrightarrow x = 10$ (do $x > 0$). Vậy chiều rộng để tối ưu lượng lưới thép là $10\\text{ m}$ chứ không phải $20\\text{ m}$. Khẳng định Sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "VD",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 25
-        }
-      },
-      {
         "id": "AI_DE_12_08169_D01_0_Q27",
         "grade": "12",
         "chapterId": "T12_C2",
@@ -36015,47 +35564,6 @@
           "lessonTitle": "Bài tập cuối chương II",
           "chapterId": "T12_C2",
           "slotIndex": 26
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D01_0_Q28",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "VD",
-        "points": 1,
-        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
-        "realworld_archetype": "T12_C3_COMPARE_2_GROUPS",
-        "realworld_scene": "tidal_wave",
-        "q": "Khảo sát thời gian sử dụng pin (giờ) của hai dòng điện thoại X và Y cho kết quả thống kê ghép nhóm. Dòng X có khoảng tứ phân vị $\\Delta_{QX} = 1,8$, dòng Y có khoảng tứ phân vị hài hòa $\\Delta_{QY} = 2,5$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Khoảng tứ phân vị của dòng X nhỏ hơn dòng Y.",
-            "correct": true
-          },
-          {
-            "text": "Thời gian sử dụng pin của dòng X ít phân tán hơn dòng Y.",
-            "correct": true
-          },
-          {
-            "text": "50% số thiết bị dòng X có thời gian sử dụng tập trung trong khoảng hẹp hơn dòng Y.",
-            "correct": true
-          },
-          {
-            "text": "Khoảng tứ phân vị phụ thuộc vào toàn bộ tất cả các giá trị của mẫu số liệu.",
-            "correct": false
-          }
-        ],
-        "solution": "a) $\\Delta_{QX} = 1,8 < \\Delta_{QY} = 2,5$. Khẳng định Đúng.\nb) Khoảng tứ phân vị nhỏ hơn chứng tỏ mức độ phân tán của 50% số liệu chính giữa ít hơn, tức là ít phân tán hơn. Khẳng định Đúng.\nc) Khoảng tứ phân vị đo độ phân tán của 50% dữ liệu ở giữa nên tập trung trong khoảng hẹp hơn. Khẳng định Đúng.\nd) Khoảng tứ phân vị chỉ phụ thuộc vào $Q_1$ và $Q_3$, không phụ thuộc vào toàn bộ tất cả các giá trị (đặc biệt các giá trị bất thường ở hai biên). Khẳng định Sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "VD",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 27
         }
       },
       {
