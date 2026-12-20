@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T06:59:48.670Z",
+  "updatedAt": "2026-12-20T07:00:54.867Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -147,6 +147,15 @@
       "qFp": "một chiếc thuyền di chuyển trên sông chịu tác động của hai lực đẩy vec f _1 và vec f _2 từ hai động cơ lực vec",
       "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
       "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Một chiếc thuyền di chuyển trên sông chịu tác động của hai...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvhyq6l",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một câu lạc bộ thể thao có 40 thành viên trong đó có 25 thành viên tham gia đội bóng chuyền 20 thành viên tham",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một câu lạc bộ thể thao có 40 thành viên, trong đó có 25 thành viên ...\"",
       "createdAt": "20/12/2026"
     }
   ],
