@@ -402,6 +402,11 @@ if(sc==="river_triangle_abc")return /(sông|cọc\s*tiêu)/i.test(raw)&&!/\bD\b|
 if(sc==="venn_2")return /(tập\s*hợp|biểu\s*đồ\s*ven|thích\s*cả\s*hai|đăng\s*k[íý]\s*cả\s*hai|ít\s*nhất\s*một\s*trong\s*hai|giao\s*của\s*hai|n\s*\(\s*A\s*[∪∩])/i.test(raw);
 if(sc==="lp_region")return /(bất\s*phương\s*trình|miền\s*nghiệm|hệ\s*bpt|bậc\s*nhất\s*hai\s*ẩn|lợi\s*nhuận\s*lớn\s*nhất.*(?:giờ|lít|kg|sản\s*phẩm)|F\s*\(\s*x\s*;\s*y\s*\))/i.test(raw);
 if(sc==="circle_coverage")return /(phủ\s*sóng|trạm\s*phát\s*sóng|đường\s*tròn.*bán\s*kính|bán\s*kính\s*R\s*=)/i.test(raw)&&!/Oxyz|mặt\s*cầu/i.test(raw);
+if(sc==="window_semicircle")return /(cửa\s*sổ|bán\s*nguyệt|nửa\s*hình\s*tròn)/i.test(raw);
+if(sc==="tripod_force_3d")return /(giá\s*đỡ|ba\s*chân|3\s*chân|máy\s*trắc\s*địa|chân\s*máy)/i.test(raw);
+if(sc==="suspension_bridge")return /(cầu\s*dây\s*văng|cầu\s*treo|cáp\s*treo|dây\s*văng|trụ\s*tháp)/i.test(raw);
+if(sc==="revolving_vase")return /(lọ\s*hoa|bình\s*hoa|bình\s*chứa|chum\s*nước|tròn\s*xoay|đường\s*sinh|vật\s*thể\s*tròn\s*xoay|cái\s*bát|ly\s*thủy\s*tinh)/i.test(raw);
+if(sc==="tree_prob_bayes")return /(bayes|xác\s*suất\s*toàn\s*phần|xác\s*suất\s*có\s*điều\s*kiện|sơ\s*đồ\s*cây|dương\s*tính|phế\s*phẩm|thư\s*rác)/i.test(raw);
 if(CUSTOM_SCENE_REGISTRY[sc])return true;
 return false;
 }
@@ -683,6 +688,130 @@ if(sc==="venn_2"){
   body+=txt(340,42,p.totalLabel||"Ω",{size:13,bold:true,fill:"#334155",anchor:"end"});
   return svgWrap(380,214,body,"","Biểu đồ Ven mô phỏng bài toán tập hợp thực tế");
 }
+if(sc==="window_semicircle"){
+  const cx=210,topRectY=108,botY=206,r=62;
+  let body="";
+  body+=`<path d="M ${cx-r},${topRectY} A ${r} ${r} 0 0 1 ${cx+r},${topRectY} Z" fill="${sol?'#fde68a':'#e0f2fe'}" fill-opacity="${sol?'0.65':'0.75'}" stroke="#0f172a" stroke-width="2.1"/>`;
+  body+=`<rect x="${cx-r}" y="${topRectY}" width="${2*r}" height="${botY-topRectY}" fill="${sol?'#dbeafe':'#f0f9ff'}" fill-opacity="0.72" stroke="#0f172a" stroke-width="2.1"/>`;
+  body+=`<line x1="${cx}" y1="${topRectY-r}" x2="${cx}" y2="${botY}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+  body+=`<line x1="${cx-r}" y1="${(topRectY+botY)/2}" x2="${cx+r}" y2="${(topRectY+botY)/2}" stroke="#94a3b8" stroke-width="1.1"/>`;
+  if(sol){
+    body+=`<line x1="${cx}" y1="${topRectY}" x2="${cx+r}" y2="${topRectY}" stroke="#dc2626" stroke-width="2.2"/>`;
+    body+=dot(cx,topRectY,"#dc2626",3.5)+txt(cx+r*0.5,topRectY-7,"r",{size:14,italic:true,bold:true,fill:"#dc2626",anchor:"middle"});
+    body+=arrowLine(cx+r+16,botY,cx+r+16,topRectY,"#1d4ed8",1.5)+arrowLine(cx+r+16,topRectY,cx+r+16,botY,"#1d4ed8",1.5);
+    body+=txt(cx+r+26,(topRectY+botY)/2+4,"h",{size:14,italic:true,bold:true,fill:"#1d4ed8"});
+    body+=txt(cx,botY+22,"S = 2rh + ½πr²",{size:12.5,bold:true,fill:"#059669",anchor:"middle"});
+  }else{
+    body+=txt(cx,28,escAmp(p.titleLabel||"Cửa sổ hình chữ nhật ghép bán nguyệt"),{size:12.5,bold:true,fill:"#1e3a8a",anchor:"middle"});
+    body+=txt(cx,botY+20,escAmp(p.widthLabel||"2r"),{size:13,italic:true,bold:true,fill:"#1e3a8a",anchor:"middle"});
+  }
+  return svgWrap(420,236,body,"","Mô hình cửa sổ hình chữ nhật ghép bán nguyệt");
+}
+if(sc==="tripod_force_3d"){
+  const S=[210,56],H=[210,186],A=[104,198],B=[314,196],C=[238,158];
+  const rawT=String(p.contextText||"").replace(/<[^>]+>/g," ");
+  const mAng=rawT.match(/(\d+)\s*(?:°|\^\\?circ|độ)/);
+  const angLbl=p.angleLabel||(mAng?`${mAng[1]}°`:"60°");
+  let body="";
+  body+=`<ellipse cx="210" cy="184" rx="138" ry="30" fill="#ecfdf5" stroke="#86efac" stroke-width="1.3"/>`;
+  body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#475569" stroke-width="2.2" stroke-dasharray="5,3"/>`;
+  body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#0f172a" stroke-width="2.8"/>`;
+  body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#0f172a" stroke-width="2.8"/>`;
+  body+=`<rect x="${S[0]-15}" y="${S[1]-20}" width="30" height="18" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>`;
+  body+=`<circle cx="${S[0]}" cy="${S[1]-11}" r="5" fill="#1e293b"/>`;
+  if(sol){
+    body+=`<polygon points="${S[0]},${S[1]} ${H[0]},${H[1]} ${B[0]},${B[1]}" fill="#dbeafe" fill-opacity="0.52"/>`;
+    body+=`<line x1="${S[0]}" y1="${S[1]}" x2="${H[0]}" y2="${H[1]}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+    body+=`<line x1="${H[0]}" y1="${H[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+    body+=`<polyline points="${H[0]},${H[1]-10} ${H[0]+10},${H[1]-10} ${H[0]+10},${H[1]}" fill="none" stroke="#dc2626" stroke-width="1.3"/>`;
+    body+=arrowLine(S[0],S[1],S[0],S[1]+68,"#dc2626",2.6);
+    body+=svgVec(S[0]-18,S[1]+56,"P","",{size:13.5,fill:"#dc2626"});
+    body+=arrowLine(S[0],S[1],154,132,"#1d4ed8",2.3)+arrowLine(S[0],S[1],266,130,"#1d4ed8",2.3);
+    body+=svgVec(134,126,"F","1",{size:12.5,fill:"#1d4ed8"})+svgVec(278,124,"F","2",{size:12.5,fill:"#1d4ed8"});
+    body+=txt(B[0]-36,B[1]-8,angLbl,{size:12.5,bold:true,fill:"#059669"});
+    body+=dot(H[0],H[1],"#dc2626",3.4)+txt(H[0]-14,H[1]+14,"H",{size:13,italic:true,bold:true,fill:"#dc2626"});
+  }else{
+    body+=txt(210,22,"Giá đỡ 3 chân đối xứng (cân bằng lực 3D)",{size:12.5,bold:true,fill:"#1e3a8a",anchor:"middle"});
+  }
+  [A,B,C].forEach(([px,py])=>{body+=dot(px,py,"#0f172a",3.5);});
+  body+=txt(S[0]+18,S[1]-6,"S",{size:14,italic:true,bold:true})+txt(A[0]-14,A[1]+12,"A",{size:14,italic:true,bold:true})+txt(B[0]+10,B[1]+12,"B",{size:14,italic:true,bold:true})+txt(C[0]+10,C[1]-2,"C",{size:14,italic:true,bold:true});
+  return svgWrap(420,232,body,"","Mô hình giá đỡ 3 chân cân bằng lực trong không gian");
+}
+if(sc==="suspension_bridge"){
+  const yDeck=164,xL=78,xR=342,yTop=44,xMid=210,yLow=150;
+  let body="";
+  body+=`<rect x="24" y="${yDeck+10}" width="372" height="36" fill="#bae6fd" fill-opacity="0.65"/>`;
+  body+=`<rect x="${xL-7}" y="${yTop}" width="14" height="${yDeck-yTop+28}" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>`;
+  body+=`<rect x="${xR-7}" y="${yTop}" width="14" height="${yDeck-yTop+28}" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>`;
+  body+=`<path d="M 32,${yDeck} L ${xL},${yTop+6} Q ${xMid},${2*yLow-yTop} ${xR},${yTop+6} L 388,${yDeck}" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>`;
+  for(let k=1;k<=7;k++){
+    const t=k/8;const x=r2(xL+(xR-xL)*t);
+    const yC=r2((1-t)*(1-t)*(yTop+6)+2*(1-t)*t*(2*yLow-yTop)+t*t*(yTop+6));
+    body+=`<line x1="${x}" y1="${yC}" x2="${x}" y2="${yDeck}" stroke="#64748b" stroke-width="1.2"/>`;
+  }
+  body+=`<line x1="24" y1="${yDeck}" x2="396" y2="${yDeck}" stroke="#0f172a" stroke-width="3.2"/>`;
+  if(sol){
+    body+=arrowLine(32,yDeck,396,yDeck,"#dc2626",1.4)+arrowLine(xMid,yDeck+14,xMid,22,"#dc2626",1.4);
+    body+=txt(390,yDeck-8,"x",{size:13.5,italic:true,bold:true,fill:"#dc2626"})+txt(xMid+8,30,"y",{size:13.5,italic:true,bold:true,fill:"#dc2626"})+txt(xMid-13,yDeck+16,"O",{size:13,italic:true,bold:true,fill:"#dc2626"});
+    body+=`<line x1="${xR}" y1="${yTop+6}" x2="${xMid}" y2="${yTop+6}" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+    body+=txt(xR+14,(yTop+yDeck)/2,"H",{size:13.5,italic:true,bold:true,fill:"#059669"});
+    body+=txt(xMid,20,"Mô hình cầu treo parabol gắn hệ trục Oxy",{size:12,bold:true,fill:"#1e3a8a",anchor:"middle"});
+  }else{
+    body+=txt(xMid,24,escAmp(p.titleLabel||"Mô hình cầu dây văng / cầu treo parabol"),{size:12.5,bold:true,fill:"#1e3a8a",anchor:"middle"});
+  }
+  return svgWrap(420,214,body,"","Mô hình cầu dây văng parabol thực tế");
+}
+if(sc==="revolving_vase"){
+  const yAxis=116,xA=88,xB=322;
+  const prof=(t)=>34+18*Math.sin(Math.PI*t)-10*Math.cos(2*Math.PI*t);
+  let topPts=[],botPts=[];
+  for(let k=0;k<=40;k++){const t=k/40;const x=r2(xA+(xB-xA)*t);const rad=prof(t);topPts.push(`${x},${r2(yAxis-rad)}`);botPts.unshift(`${x},${r2(yAxis+rad)}`);}
+  let body="";
+  if(sol){
+    body+=`<polygon points="${topPts.join(" ")} ${botPts.join(" ")}" fill="#38bdf8" fill-opacity="0.22"/>`;
+    body+=`<polygon points="${xA},${yAxis} ${topPts.join(" ")} ${xB},${yAxis}" fill="#f59e0b" fill-opacity="0.34"/>`;
+  }else{
+    body+=`<polygon points="${topPts.join(" ")} ${botPts.join(" ")}" fill="#eff6ff" fill-opacity="0.65"/>`;
+  }
+  body+=`<polyline points="${topPts.join(" ")}" fill="none" stroke="${sol?'#dc2626':'#1d4ed8'}" stroke-width="2.5"/>`;
+  body+=`<polyline points="${botPts.join(" ")}" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+  body+=`<ellipse cx="${xA}" cy="${yAxis}" rx="11" ry="${r2(prof(0))}" fill="#dbeafe" fill-opacity="0.45" stroke="#0f172a" stroke-width="1.7"/>`;
+  body+=`<ellipse cx="${xB}" cy="${yAxis}" rx="11" ry="${r2(prof(1))}" fill="none" stroke="#0f172a" stroke-width="1.7"/>`;
+  body+=arrowLine(36,yAxis,386,yAxis,"#334155",1.5)+arrowLine(xA,194,xA,26,"#334155",1.5);
+  body+=txt(378,yAxis+16,"x",{size:13.5,italic:true,bold:true})+txt(xA-14,32,"y",{size:13.5,italic:true,bold:true})+txt(xA-12,yAxis+16,"O",{size:13,italic:true});
+  body+=txt(206,46,sol?"y = f(x)":"Đường sinh y = f(x)",{size:12.5,italic:true,bold:true,fill:sol?"#dc2626":"#1e3a8a",anchor:"middle"});
+  if(sol){
+    body+=txt(210,198,"V = π ∫ [f(x)]² dx",{size:13,bold:true,fill:"#059669",anchor:"middle"});
+  }else{
+    body+=txt(210,20,"Mô hình vật thể tròn xoay (tích phân thể tích)",{size:12.5,bold:true,fill:"#1e3a8a",anchor:"middle"});
+  }
+  return svgWrap(420,214,body,"","Mô hình vật thể tròn xoay quanh trục Ox");
+}
+if(sc==="tree_prob_bayes"){
+  const R=[46,112],A=[176,62],NA=[176,162],AB=[324,38],ANB=[324,86],NAB=[324,138],NANB=[324,186];
+  let body=`<rect x="12" y="12" width="396" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>`;
+  const ln=(p1,p2,col,w)=>`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${col}" stroke-width="${w}"/>`;
+  body+=ln(R,A,sol?"#dc2626":"#1e3a8a",sol?2.5:1.8)+ln(R,NA,"#475569",1.6);
+  body+=ln(A,AB,sol?"#dc2626":"#1d4ed8",sol?2.5:1.6)+ln(A,ANB,"#64748b",1.4);
+  body+=ln(NA,NAB,sol?"#059669":"#1d4ed8",sol?2.1:1.6)+ln(NA,NANB,"#64748b",1.4);
+  [R,A,NA,AB,ANB,NAB,NANB].forEach(([px,py],k)=>{body+=dot(px,py,sol&&(k===1||k===3)?"#dc2626":"#1e3a8a",3.6);});
+  body+=txt(A[0],A[1]-10,"A",{size:13.5,bold:true,fill:sol?"#dc2626":"#1e3a8a",anchor:"middle"});
+  body+=txt(NA[0],NA[1]+18,"Ā",{size:13.5,bold:true,fill:"#475569",anchor:"middle"});
+  body+=txt(AB[0]+10,AB[1]+4,"B",{size:13,bold:true,fill:sol?"#dc2626":"#0f172a"});
+  body+=txt(ANB[0]+10,ANB[1]+4,"B̄",{size:13,bold:true,fill:"#475569"});
+  body+=txt(NAB[0]+10,NAB[1]+4,"B",{size:13,bold:true,fill:sol?"#059669":"#0f172a"});
+  body+=txt(NANB[0]+10,NANB[1]+4,"B̄",{size:13,bold:true,fill:"#475569"});
+  if(sol){
+    body+=txt(104,74,"P(A)",{size:11.5,bold:true,fill:"#dc2626",anchor:"middle"});
+    body+=txt(104,154,"P(Ā)",{size:11.5,fill:"#475569",anchor:"middle"});
+    body+=txt(248,42,"P(B|A)",{size:11.5,bold:true,fill:"#dc2626",anchor:"middle"});
+    body+=txt(248,140,"P(B|Ā)",{size:11.5,bold:true,fill:"#059669",anchor:"middle"});
+    body+=txt(210,202,"P(A|B) = [P(A)·P(B|A)] / P(B)",{size:12,bold:true,fill:"#1e3a8a",anchor:"middle"});
+  }else{
+    body+=txt(210,28,"Sơ đồ cây xác suất có điều kiện (Bayes)",{size:12,bold:true,fill:"#1e3a8a",anchor:"middle"});
+  }
+  return svgWrap(420,220,body,"","Sơ đồ cây xác suất có điều kiện và Bayes");
+}
 if(sc==="circle_coverage"){
   const Ox=58,Oy=178,Ix=205,Iy=98,R=64,Mx=288,My=72;
   let body="";
@@ -792,7 +921,7 @@ if(/tam giác/i.test(q)&&/đường cao|chân đường cao|hình chiếu|trung 
 if(/Oxyz/i.test(q)&&/\b[A-Z]\s*\(\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*\)/.test(q)&&/hình chiếu|trọng tâm|trung điểm|khoảng cách/i.test(s))return renderDualModeSolid3D({shape:"oxyz_points",contextText:q},true);
 return"";
 }
-global.MATH_SVG_ENGINE={version:"18.0-v19-open-cylinder-math-fix",isRealWorldSceneCompatible:isRealWorldSceneCompatible,palette:EXAM_PALETTE,registerCustomScene:registerCustomScene,loadCustomScenesFromRepo:loadCustomScenesFromRepo,autoRenderRealWorldFromText:autoRenderRealWorldFromText,listPresets:function(){return Object.keys(PRESETS);},listChapterMaps:function(){return Object.keys(CHAPTER_MAPS);},hasPreset:function(input){return Boolean(resolvePresetKey(input));},hasChapterMap:function(input){const key=resolveChapterKey(input);return Boolean(key&&CHAPTER_MAPS[`${key}_MAP`]);},render:function(input){const key=resolvePresetKey(input);if(key&&typeof PRESETS[key]==="function")return PRESETS[key]();if(input&&typeof input==="object"&&input.svg_spec)return renderFromParamSpec(input.svg_spec);return"";},renderTheory:function(input){if(!input)return"";const explicit=(typeof input==="object"&&input.theory_svg_preset)?String(input.theory_svg_preset).trim():"";if(explicit&&typeof PRESETS[explicit]==="function")return PRESETS[explicit]();const key=resolvePresetKey(input);if(key&&typeof PRESETS[`${key}_THEORY`]==="function")return PRESETS[`${key}_THEORY`]();return"";},renderChapterMap:function(input){const key=resolveChapterKey(input);const fn=key?CHAPTER_MAPS[`${key}_MAP`]:null;return typeof fn==="function"?fn():"";},renderPracticalModel:function(input,modelIdx){const key=resolveChapterKey(input);const arr=key?PRACTICAL_MODELS[key]:null;if(!Array.isArray(arr)||typeof arr[modelIdx]!=="function")return"";return arr[modelIdx]();},renderDualModePolygon2D:renderDualModePolygon2D,renderDualModeSolid3D:renderDualModeSolid3D,renderDualModeRealWorldSvg:renderDualModeRealWorldSvg,renderWebModelForExam:renderWebModelForExam,renderSolutionAuxDiagramFromText:renderSolutionAuxDiagramFromText,listWebModelsCatalog:listWebModelsCatalog,_postRenderHooks:[],rightAngle3D:rightAngle3D,autoFitUniform:autoFitUniform,sanitizeSvgOutput:function(svgHtml){if(!svgHtml||typeof svgHtml!=="string")return"";var out=svgHtml.replace(/<script\b[\s\S]*?<\/script>/gi,"").replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/javascript\s*:/gi,"").replace(/\bNaN\b/g,"0").replace(/\bInfinity\b/g,"100").replace(/\bundefined\b/g,"");if(Array.isArray(global.MATH_SVG_ENGINE&&global.MATH_SVG_ENGINE._postRenderHooks)){global.MATH_SVG_ENGINE._postRenderHooks.forEach(function(fn){try{if(typeof fn==="function"){var res=fn(out);if(typeof res==="string"&&res)out=res;}}catch(_){}});}return out;},validateSvgSpec:function(svgHtml){var errs=[];if(!svgHtml||svgHtml.indexOf("<svg")===-1||svgHtml.indexOf("</svg>")===-1)errs.push("L1-XML: Thiếu <svg>");if(!/viewBox\s*=\s*["'][^"']+["']/i.test(svgHtml))errs.push("L1-WEB: Thiếu viewBox");if(!/role\s*=\s*["']img["']/i.test(svgHtml))errs.push("L1-A11Y: Thiếu role='img'");if(/<script|\son[a-z]+\s*=|javascript:/i.test(svgHtml))errs.push("L1-SEC: Mã không an toàn");if(/\b(?:NaN|Infinity|undefined)\b/.test(svgHtml))errs.push("L3-MATH: Tọa độ NaN/Infinity/undefined");return{ok:errs.length===0,errors:errs};}};
+global.MATH_SVG_ENGINE={version:"19.0-v20-expanded-realworld-5scenes",isRealWorldSceneCompatible:isRealWorldSceneCompatible,palette:EXAM_PALETTE,registerCustomScene:registerCustomScene,loadCustomScenesFromRepo:loadCustomScenesFromRepo,autoRenderRealWorldFromText:autoRenderRealWorldFromText,listPresets:function(){return Object.keys(PRESETS);},listChapterMaps:function(){return Object.keys(CHAPTER_MAPS);},hasPreset:function(input){return Boolean(resolvePresetKey(input));},hasChapterMap:function(input){const key=resolveChapterKey(input);return Boolean(key&&CHAPTER_MAPS[`${key}_MAP`]);},render:function(input){const key=resolvePresetKey(input);if(key&&typeof PRESETS[key]==="function")return PRESETS[key]();if(input&&typeof input==="object"&&input.svg_spec)return renderFromParamSpec(input.svg_spec);return"";},renderTheory:function(input){if(!input)return"";const explicit=(typeof input==="object"&&input.theory_svg_preset)?String(input.theory_svg_preset).trim():"";if(explicit&&typeof PRESETS[explicit]==="function")return PRESETS[explicit]();const key=resolvePresetKey(input);if(key&&typeof PRESETS[`${key}_THEORY`]==="function")return PRESETS[`${key}_THEORY`]();return"";},renderChapterMap:function(input){const key=resolveChapterKey(input);const fn=key?CHAPTER_MAPS[`${key}_MAP`]:null;return typeof fn==="function"?fn():"";},renderPracticalModel:function(input,modelIdx){const key=resolveChapterKey(input);const arr=key?PRACTICAL_MODELS[key]:null;if(!Array.isArray(arr)||typeof arr[modelIdx]!=="function")return"";return arr[modelIdx]();},renderDualModePolygon2D:renderDualModePolygon2D,renderDualModeSolid3D:renderDualModeSolid3D,renderDualModeRealWorldSvg:renderDualModeRealWorldSvg,renderWebModelForExam:renderWebModelForExam,renderSolutionAuxDiagramFromText:renderSolutionAuxDiagramFromText,listWebModelsCatalog:listWebModelsCatalog,_postRenderHooks:[],rightAngle3D:rightAngle3D,autoFitUniform:autoFitUniform,sanitizeSvgOutput:function(svgHtml){if(!svgHtml||typeof svgHtml!=="string")return"";var out=svgHtml.replace(/<script\b[\s\S]*?<\/script>/gi,"").replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/javascript\s*:/gi,"").replace(/\bNaN\b/g,"0").replace(/\bInfinity\b/g,"100").replace(/\bundefined\b/g,"");if(Array.isArray(global.MATH_SVG_ENGINE&&global.MATH_SVG_ENGINE._postRenderHooks)){global.MATH_SVG_ENGINE._postRenderHooks.forEach(function(fn){try{if(typeof fn==="function"){var res=fn(out);if(typeof res==="string"&&res)out=res;}}catch(_){}});}return out;},validateSvgSpec:function(svgHtml){var errs=[];if(!svgHtml||svgHtml.indexOf("<svg")===-1||svgHtml.indexOf("</svg>")===-1)errs.push("L1-XML: Thiếu <svg>");if(!/viewBox\s*=\s*["'][^"']+["']/i.test(svgHtml))errs.push("L1-WEB: Thiếu viewBox");if(!/role\s*=\s*["']img["']/i.test(svgHtml))errs.push("L1-A11Y: Thiếu role='img'");if(/<script|\son[a-z]+\s*=|javascript:/i.test(svgHtml))errs.push("L1-SEC: Mã không an toàn");if(/\b(?:NaN|Infinity|undefined)\b/.test(svgHtml))errs.push("L3-MATH: Tọa độ NaN/Infinity/undefined");return{ok:errs.length===0,errors:errs};}};
 /* === OTAP_AI_PATCH_SLOT_VEHINH_START === */
 (function(){"use strict";if(!global.MATH_SVG_ENGINE)return;global.MATH_SVG_ENGINE._appliedPatches=global.MATH_SVG_ENGINE._appliedPatches||[];
 /* === OTAP_AI_PATCH_SLOT_VEHINH_BODY === */
