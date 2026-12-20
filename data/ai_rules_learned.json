@@ -1,11 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T14:36:50.709Z",
+  "updatedAt": "2026-12-20T14:36:56.073Z",
   "acceptedRules": [
-    {
-      "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
-      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
-    },
     {
       "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
       "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
@@ -340,6 +336,15 @@
       "qFp": "cho hàm số y = frac x^ 2 - x + 4 x - 1 xét tính đúng sai của các khẳng định sau đây về khảo sát và ứng dụng đạ",
       "reasonKey": "Câu Đúng/Sai có 4Đ–0S (không tự nhiên, bắt buộc 1Đ–3S, 2Đ–2S hoặc 3Đ–1S)",
       "label": "GV chấp nhận câu (Câu Đúng/Sai có 4Đ–0S (không tự nhiên, bắt buộc 1Đ–3S, ): \"Cho hàm số $y = \\frac{x^{2} - x + 4}{x - 1}$. Xét tính đún...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvy9683_sha",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho hàm số y = frac 2x - 1 x + 1 xét tính đúng sai của các khẳng định sau",
+      "reasonKey": "Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toá",
+      "label": "GV chấp nhận câu (Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp): \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai c...\"",
       "createdAt": "20/12/2026"
     }
   ],
