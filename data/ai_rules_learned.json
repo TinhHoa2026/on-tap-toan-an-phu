@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-20T13:33:18.394Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-20T13:34:54.948Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -375,7 +375,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 293,
+      "count": 294,
       "updatedAt": "20/12/2026"
     },
     {
@@ -385,5 +385,6 @@
       "count": 1,
       "updatedAt": "20/12/2026"
     }
-  ]
+  ],
+  "learnedPatterns": []
 }
