@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T14:23:16.454Z",
+  "updatedAt": "2026-12-20T14:23:30.161Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -295,6 +295,15 @@
       "reasonKey": "Câu Đúng/Sai có 4Đ–0S (không tự nhiên, bắt buộc 1Đ–3S, 2Đ–2S hoặc 3Đ–1S)",
       "label": "GV chấp nhận câu (Câu Đúng/Sai có 4Đ–0S (không tự nhiên, bắt buộc 1Đ–3S, ): \"Trong không gian với hệ tọa độ $Oxyz$, cho ba vectơ $\\vec{...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvxrwb5_6r9",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "trong không gian với hệ tọa độ oxyz đơn vị trên các trục tính bằng mét một xưởng cơ khí thiết kế một tấm bạt c",
+      "reasonKey": "Trùng hình vẽ (realworld|tarp_triangle) với câu khác trong cùng đề",
+      "label": "GV chấp nhận câu (Trùng hình vẽ (realworld|tarp_triangle) với câu khác tr): \"Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên các trụ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -351,7 +360,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1098,
+      "count": 1102,
       "updatedAt": "20/12/2026"
     },
     {
@@ -379,7 +388,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6273,
+      "count": 6278,
       "updatedAt": "20/12/2026"
     },
     {
