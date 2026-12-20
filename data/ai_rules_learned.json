@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:53:24.280Z",
+  "updatedAt": "2026-12-20T03:53:31.857Z",
   "acceptedRules": [
     {
       "id": "ACC_mxupdehs",
@@ -198,60 +198,6 @@
       "qFp": "cho hàm số y = x^3 - 3x^2 + 2 xét tính đúng sai của các khẳng định sau",
       "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9spy5_pio",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "một vận động viên chạy bền thực hiện buổi tập chạy trên đường thẳng và ghi lại thời gian chạy các quãng đường ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Một vận động viên chạy bền thực hiện buổi tập chạy trên đư...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9spy5_g1d",
-      "code": "LEVEL_OK",
-      "generalize": false,
-      "qFp": "một vận động viên chạy bền thực hiện buổi tập chạy trên đường thẳng và ghi lại thời gian chạy các quãng đường ",
-      "reasonKey": "Sai mức độ nhận thức: câu chỉ cộng vectơ hoặc thay số theo công thức có sẵn là [",
-      "label": "GV đã duyệt mức độ [VD] cho dạng câu: \"Một vận động viên chạy bền thực hiện buổi tập chạy trên đường thẳng ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9t3jh_raz",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cặp số 1 2 là nghiệm của bất phương trình nào sau đây",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cặp số $(1; 2)$ là nghiệm của bất phương trình nào sau đây...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9t4cx_iyc",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "trong tam giác abc bất kỳ với bc = a ac = b ab = c và r là bán kính đường tròn ngoại tiếp tam giác hệ thức nào",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Trong tam giác $ABC$ bất kỳ với $BC = a, AC = b, AB = c$ v...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9t6p8_ca0",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có bảng biến thiên như sau khẳng định nào sau đây đúng về chiều biến thiên của hàm số",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C4 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C4 không nằm trong các chương): \"Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Khẳng đị...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9t7y4_zh6",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "trong các đại lượng sau đại lượng nào là vectơ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Trong các đại lượng sau, đại lượng nào là vectơ?...\"",
       "createdAt": "20/12/2026"
     }
   ],
