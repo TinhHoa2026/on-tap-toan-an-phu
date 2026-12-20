@@ -1,16 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:13:05.541Z",
+  "updatedAt": "2026-12-20T03:13:08.958Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxupdehq",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong các phát biểu sau phát biểu nào là một mệnh đề toán học",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong các phát biểu sau, phát biểu nào là một mệnh đề toán học?...\"",
-      "createdAt": "20/12/2026"
-    },
     {
       "id": "ACC_mxupdehr",
       "code": "ALL_OK",
@@ -315,6 +306,15 @@
       "qFp": "số quy tròn của số gần đúng a = 15 247 với độ chính xác d = 0 05 là",
       "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Số quy tròn của số gần đúng $a = 15,247$ với độ chính xác ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9tti1_elk",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "cho góc lượng giác alpha thỏa mãn 90^ circ < alpha < 180^ circ xét tính đúng sai của các giá trị lượng giác củ",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho góc lượng giác $\\alpha$ thỏa mãn $90^\\circ < \\alpha < ...\"",
       "createdAt": "20/12/2026"
     }
   ],
