@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T17:59:35.954Z",
+  "updatedAt": "2026-12-20T17:59:44.515Z",
   "acceptedRules": [
     {
       "id": "ACC_mxvjsr2s",
@@ -442,7 +442,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1490,
+      "count": 1494,
       "updatedAt": "21/12/2026"
     },
     {
@@ -463,7 +463,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 778,
+      "count": 782,
       "updatedAt": "21/12/2026"
     },
     {
