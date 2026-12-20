@@ -1,6 +1,6 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-20T15:14:14.266Z",
+  "updatedAt": "2026-12-20T15:17:58.305Z",
   "acceptedRules": [
     {
       "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
@@ -519,6 +519,19 @@
       "sampleStemLatex": "Một công ty có ý định thiết kế một logo hình vuông có độ dài nửa đường chéo bằng $4$. Biểu tượng $4$ chiếc lá được tạo thành bởi các đường cong đối xứng nhau qua tâm hình vuông. Một trong số các đường cong ở nửa bên phải là một phần của đồ thị hàm số $y = ax^3 + bx^2 - x$ với $a < 0$. Biết tỉ số diện tích được tô màu so với phần không được tô màu bằng $\\frac{2}{3}$. Tính $2a + 2b$.",
       "commonTraps": "Nhầm lẫn cận tích phân hoặc thiết lập sai tỉ số diện tích giữa phần tô màu và phần không tô màu.",
       "sceneKey": "logo_hinh_vuong_tich_phan",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "PAT_mxvzpdbs",
+      "grade": "12",
+      "chapterId": "T12_C2",
+      "levelTier": "chuan",
+      "subtopic_tag": "UNG_DUNG_HINH_HOC_KHONG_GIAN_OXYZ",
+      "title": "Bài toán thực tế quỹ đạo parabol trong không gian Oxyz",
+      "methodSummary": "1. Thiết lập hệ trục tọa độ Oxyz thỏa mãn giả thiết đề bài.\n2. Xác định tọa độ các điểm đi qua của parabol $(P)$ trong mặt phẳng chứa quỹ đạo.\n3. Lập phương trình parabol dạng $z = ax^2 + bx + c$ hoặc phương trình dạng chính tắc, sau đó tìm hoành độ đỉnh hoặc giá trị lớn nhất theo yêu cầu.",
+      "sampleStemLatex": "Trong không gian với hệ trục tọa độ $Oxyz$, cho quỹ đạo của một vật là parabol $(P)$ nằm trong mặt phẳng vuông góc với mặt đất. Biết điểm xuất phát có độ cao $2$, điểm rơi $A$ cách gốc tọa độ theo các thông số cho trước. Khi quả bóng có độ cao lớn nhất so với mặt đất thì hoành độ của quả bóng bằng bao nhiêu?",
+      "commonTraps": "Nhầm lẫn giữa hệ tọa độ không gian và tọa độ trong mặt phẳng chứa parabol, hoặc xác định sai tọa độ điểm xuất phát và điểm rơi.",
+      "sceneKey": "parabol_nem_bong_oxyz",
       "createdAt": "20/12/2026"
     }
   ]
