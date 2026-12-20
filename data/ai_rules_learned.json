@@ -1,25 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:12:17.710Z",
+  "updatedAt": "2026-12-20T03:12:36.384Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxue0hmq",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "đồ thị hàm số y = frac 2x - 1 x + 1 có đường tiệm cận đứng là phương trình nào dưới đây",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Đồ thị hàm số $y = \\frac{2x - 1}{x + 1}$ có đường tiệm cận đứng là p...\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxue0p5y",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "đồ thị trong hình vẽ bên là của hàm số nào dưới đây",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Đồ thị trong hình vẽ bên là của hàm số nào dưới đây? [DIAGRAM:{\"diag...\"",
-      "createdAt": "19/12/2026"
-    },
     {
       "id": "ACC_mxue0sa6",
       "code": "ALL_OK",
@@ -315,6 +297,24 @@
       "qFp": "một vận động viên chạy bền thực hiện buổi tập chạy trên đường thẳng và ghi lại thời gian chạy các quãng đường ",
       "reasonKey": "Sai mức độ nhận thức: câu chỉ cộng vectơ hoặc thay số theo công thức có sẵn là [",
       "label": "GV đã duyệt mức độ [VD] cho dạng câu: \"Một vận động viên chạy bền thực hiện buổi tập chạy trên đường thẳng ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9t3jh_raz",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "cặp số 1 2 là nghiệm của bất phương trình nào sau đây",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cặp số $(1; 2)$ là nghiệm của bất phương trình nào sau đây...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9t4cx_iyc",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "trong tam giác abc bất kỳ với bc = a ac = b ab = c và r là bán kính đường tròn ngoại tiếp tam giác hệ thức nào",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Trong tam giác $ABC$ bất kỳ với $BC = a, AC = b, AB = c$ v...\"",
       "createdAt": "20/12/2026"
     }
   ],
