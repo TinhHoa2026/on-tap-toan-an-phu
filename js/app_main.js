@@ -4469,9 +4469,7 @@ async function handleExamAuditSpecFileUpload(event){
   try{
     const lower=file.name.toLowerCase();let text="";
     if(lower.endsWith(".docx")&&typeof mammoth!=="undefined"){const ab=await file.arrayBuffer();text=((await mammoth.extractRawText({arrayBuffer:ab})).value||"").trim();}
-    else if((lower.endsWith(".xlsx")||lower.endsWith(".xls"))&&typeof XLSX!=="undefined"){const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array"});text=(wb.SheetNames||[]).slice(0,3).map(sn=>`[${sn}]
-`+XLSX.utils.sheet_to_csv(wb.Sheets[sn])).join("
-").trim();}
+    else if((lower.endsWith(".xlsx")||lower.endsWith(".xls"))&&typeof XLSX!=="undefined"){const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array"});text=(wb.SheetNames||[]).slice(0,3).map(sn=>`[${sn}]\n`+XLSX.utils.sheet_to_csv(wb.Sheets[sn])).join("\n").trim();}
     else{text=(await file.text()).trim();}
     window._eamAttachedSpecText=text.slice(0,12000);window._eamAttachedSpecName=file.name;
     if(st)st.textContent=`✔ ${file.name}`;
@@ -7910,8 +7908,7 @@ async function saveAiVisionLearnedResult(){
   const syncRes=await otapPushSelfLearnKnowledgeToGitHub(true);
   const st=document.getElementById("avl-status");
   if(st){st.style.color="#059669";st.textContent=syncRes&&syncRes.ok?"✅ Đã dạy AI & đồng bộ lên GitHub thành công!":"✅ Đã dạy AI trên phiên này (lưu GitHub Token để đồng bộ đa máy).";}
-  alert(`✅ AI đã học xong ${res.pattern?`dạng toán "${res.pattern.title}"`:""}${res.pattern&&res.svgScene?" + ":""}${res.svgScene?`hình vẽ SVG "${res.svgScene.sceneKey}"`:""}!
-Từ giờ AI sẽ tự động vận dụng khi Tạo đề AI và Giao việc AI.`);
+  alert(`✅ AI đã học xong ${res.pattern?`dạng toán "${res.pattern.title}"`:""}${res.pattern&&res.svgScene?" + ":""}${res.svgScene?`hình vẽ SVG "${res.svgScene.sceneKey}"`:""}!\nTừ giờ AI sẽ tự động vận dụng khi Tạo đề AI và Giao việc AI.`);
 }
 async function otapPushSelfLearnKnowledgeToGitHub(silent){
   try{
