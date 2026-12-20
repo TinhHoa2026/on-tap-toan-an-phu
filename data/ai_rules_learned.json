@@ -1,6 +1,6 @@
 {
-  "version": "13.0",
-  "updatedAt": "2026-12-20T18:20:00.000Z",
+  "version": "2.0",
+  "updatedAt": "2026-12-20T11:40:52.923Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -61,15 +61,195 @@
     {
       "id": "ACC_STRICT_BANK_CROSS_GRADE_LABELING_AND_LIVE_SYNC_V15",
       "directive": "Mọi câu hỏi nạp vào Ngân hàng (từ AI, từ Đề thi hoặc từ Word) bắt buộc qua bộ phân loại xuyên khối otapResolveStrictQuestionLabel để gắn đúng Khối/Chương/Bài/Mức độ (chặn tuyệt đối câu Khảo sát/Đạo hàm Toán 12 chạy nhầm vào Toán 10 Chương 6); chỉnh sửa, đổi hoặc xóa câu hỏi trong Đề thi sẽ đồng bộ cập nhật/xóa ngay trong Ngân hàng câu hỏi."
+    },
+    {
+      "id": "ACC_mxvjsr2s",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m một đường thẳng song song với cạnh 3m cắt hai cạn",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một bể nước có mặt nước là hình chữ nhật kích thước 3m và 4m. Một đư...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsr2t",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 6 và công sai d = 4 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 6$ và công sai $d = 4$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsr2u",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 2 và công sai d = 5 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 5$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvct",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "công thức nhân đôi nào sau đây đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Công thức nhân đôi nào sau đây đúng?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số nhân u_n có u_1 = 2 và công bội q = -3 giá trị của u_4 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = -3$. Giá trị c...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "thời gian tự học mỗi ngày của 20 học sinh được ghi lại nhóm [0 1 có 4 em [1 2 có 12 em [2 3 có 4 em tứ phân vị",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Thời gian tự học mỗi ngày của 20 học sinh được ghi lại: nhóm $[0; 1)...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcw",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s abcd có đáy là hình thang abcd ab parallel cd gọi i j lần lượt là trung điểm của ad và bc",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ có đáy là hình thang $ABCD$ ($AB \\parallel CD...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcx",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 3 và công sai d = 5 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 5$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcy",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một trạm phát sóng đặt tại đỉnh ngọn hải đăng cao h = 60 m so với mặt nước biển tín hiệu truyền theo đường thẳ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một trạm phát sóng đặt tại đỉnh ngọn hải đăng cao $h = 60$ m so với ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcz",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 3 và công sai d = 2 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 2$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3l",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "hàm số nào sau đây là hàm số chẵn",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Hàm số nào sau đây là hàm số chẵn?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3m",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho dãy số u_n xác định bởi u_n = 2n + 1 số hạng u_1 bằng bao nhiêu",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho dãy số $(u_n)$ xác định bởi $u_n = 2n + 1$. Số hạng $u_1$ bằng b...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3n",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số nhân u_n có u_1 = 3 và công bội q = 2 số hạng u_3 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = 2$. Số hạng $u...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3o",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "tổng của 10 số hạng đầu tiên của cấp số cộng có u_1 = 1 và d = 2 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Tổng của 10 số hạng đầu tiên của cấp số cộng có $u_1 = 1$ và $d = 2$...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3p",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một xưởng sản xuất ghi lại năng suất sản phẩm/giờ của 20 công nhân nhóm [10 20 có 4 người [20 30 có 10 người [",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất ghi lại năng suất (sản phẩm/giờ) của 20 công nhân...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3q",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s abcd với đáy abcd là hình thang ab parallel cd",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ với đáy $ABCD$ là hình thang ($AB \\parallel C...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3r",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một bể nước có mặt nước là hình chữ nhật abcd với ab=3 m bc=4 m một đường thẳng d song song với cạnh ab cắt ha",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một bể nước có mặt nước là hình chữ nhật $ABCD$ với $AB=3$ m, $BC=4$...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3s",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình lăng trụ tam giác có các cạnh bên song song một mặt phẳng cắt các cạnh bên tại a' b' c' nếu a'b' = 5 ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác có các cạnh bên song song. Một mặt phẳng ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjvcrs_gvm",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "đổi số đo của góc alpha = 120^ circ sang đơn vị rađian ta được kết quả là",
+      "reasonKey": "Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng giác)",
+      "label": "GV chấp nhận câu (Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng g): \"Đổi số đo của góc $\\alpha = 120^\\circ$ sang đơn vị rađian ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjvcrs_gvt",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "đổi số đo của góc alpha = 120^ circ sang đơn vị rađian ta được kết quả là",
+      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Đổi số đo của góc $\\alpha = 120^\\circ$ sang đơn vị rađian ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
     {
       "id": "ERR_MATRIX_LOCK",
       "code": "ERR_MATRIX_LOCK",
-      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Khối (10/11/12), Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
-      "count": 3,
-      "updatedAt": "20/12/2026"
+      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
+      "count": 1,
+      "updatedAt": "19/12/2026"
     },
     {
       "id": "ERR_GRADE_FIREWALL",
@@ -112,7 +292,62 @@
       "directive": "Toán 10 tuyệt đối CẤM dùng không gian Oxyz, tọa độ 3D (x; y; z) và các mô hình drone_xyz / two_objects_xyz / drone_sphere (thuộc Toán 12).",
       "count": 1,
       "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_INTRA_DUP",
+      "code": "ERR_INTRA_DUP",
+      "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
+      "count": 384,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_VISUAL_MISMATCH",
+      "code": "ERR_VISUAL_MISMATCH",
+      "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
+      "count": 294,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_OUT_OF_SCOPE",
+      "code": "ERR_OUT_OF_SCOPE",
+      "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
+      "count": 3897,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_LEVEL_DRIFT",
+      "code": "ERR_LEVEL_DRIFT",
+      "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
+      "count": 293,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_SHORT_LEN",
+      "code": "ERR_SHORT_LEN",
+      "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
+      "count": 2453,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_ANSWER_MISMATCH",
+      "code": "ERR_ANSWER_MISMATCH",
+      "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
+      "count": 393,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "ERR_ERR_MATHTYPE",
+      "code": "ERR_MATHTYPE",
+      "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
+      "count": 238,
+      "updatedAt": "20/12/2026"
+    },
+    {
+      "id": "PIPE_mxvi43u7",
+      "code": "PIPE_HEAL",
+      "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
+      "count": 1,
+      "updatedAt": "20/12/2026"
     }
-  ],
-  "learnedPatterns": []
+  ]
 }
