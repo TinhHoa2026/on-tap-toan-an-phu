@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T01:36:43.184Z",
+  "updatedAt": "2026-12-20T01:40:25.796Z",
   "acceptedRules": [
     {
       "id": "ACC_mxuaksmv",
@@ -198,6 +198,15 @@
       "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của parabol là",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của parabol là [D...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv6ikxr",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của đồ thị hàm số đã cho là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của đồ thị hàm số...\"",
       "createdAt": "20/12/2026"
     }
   ],
