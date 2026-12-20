@@ -583,16 +583,25 @@ function otapGetSelfLearnRuleCount(){
 const OTAP_SCENES_FORBIDDEN_IN_GRADE10=new Set(["drone_xyz","two_objects_xyz","single_balloon_xyz","drone_sphere","tarp_triangle","chandelier_force","solar_panel","parallel_lines_3d","open_tank","cardboard_box","radar_airplane","fire_truck_ladder"]);
 const OTAP_SCENES_FORBIDDEN_IN_GRADE11=new Set(["drone_xyz","two_objects_xyz","single_balloon_xyz","drone_sphere","tarp_triangle","chandelier_force"]);
 const OTAP_GRADE_SCENE_POOL={
-  "10":["venn_2","lp_region","river_survey_ab","lighthouse_ships","engineer_canal_pump","force_vectors_2d","parabolic_bridge","fence_wall","circle_coverage","travel_revenue","textile_factory","sun_shadow"],
+  "10":["river_triangle_abc","river_survey_ab","lighthouse_ships","engineer_canal_pump","force_vectors_2d","parabolic_bridge","fence_wall","circle_coverage","lp_region","venn_2","sun_shadow"],
   "11":["ferris_wheel","tidal_wave","sun_shadow","solar_panel","ladder_wall","lighthouse_ships","radar_airplane","vehicle_motion","fire_truck_ladder","travel_revenue","textile_factory","venn_2"],
   "12":["park_lake_square","fire_truck_ladder","radar_airplane","river_cable","open_tank","cardboard_box","fence_wall","travel_revenue","textile_factory","vehicle_motion","parabolic_bridge","two_objects_xyz","drone_xyz","single_balloon_xyz","drone_sphere","chandelier_force","tarp_triangle","solar_panel"]
 };
+function otapHasRealVisualMedia(htmlStr,includeTable){
+  const s=String(htmlStr||"");
+  if(/<img\b/i.test(s))return true;
+  if(includeTable&&/<table\b/i.test(s))return true;
+  const svgs=s.match(/<svg\b[^>]*>/gi)||[];
+  return svgs.some(openTag=>!/\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b/i.test(openTag));
+}
 function otapStripHtmlKeepTokens(raw){
   return String(raw||"")
     .replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi," ")
     .replace(/<(?:br|\/p|\/div|\/li|\/tr|\/td|\/th)\b[^>]*>/gi," ")
     .replace(/<\/?(?:span|b|i|strong|em|sub|sup|u|small|mark|code)\b[^>]*>/gi,"")
     .replace(/<[^>]+>/g," ")
+    .replace(/\\(?:text|mathrm|operatorname)\{([^}]*)\}/g," $1 ")
+    .replace(/\\[,;:!]/g," ")
     .replace(/\s+/g," ")
     .trim();
 }
@@ -604,6 +613,16 @@ function otapAutoResolveBestSceneForContext(qText,solText,gradeHint){
   if(!all)return null;
   if(otapIsForceVector2DContext(all)){
     return{scene:"force_vectors_2d",params:otapExtractForce2DParams(qClean,sClean)};
+  }
+  if(/(sông|cọc\s*tiêu)/i.test(qClean)&&!/dây\s*cáp|kéo\s*dây|chi\s*phí/i.test(qClean)){
+    const hasPointD=/\bD\b|CD\s*=|hai\s*điểm\s*C\s*(?:và|,)\s*D/i.test(qClean);
+    if(hasPointD){
+      const mCd=qClean.match(/CD\s*=\s*(\d+(?:[.,]\d+)?)\s*(m|km)?/i);
+      return{scene:"river_survey_ab",params:{contextText:qClean,solutionText:sClean,...(mCd?{cdLabel:`${mCd[1]} ${mCd[2]||"m"}`}:{})}};
+    }
+    if(/\bA\b/.test(qClean)&&/\bB\b/.test(qClean)&&/\bC\b/.test(qClean)){
+      return{scene:"river_triangle_abc",params:{contextText:qClean,solutionText:sClean}};
+    }
   }
   const candidates=(OTAP_GRADE_SCENE_POOL[g]||OTAP_ALL_REALWORLD_SCENES);
   for(const sc of candidates){
@@ -670,8 +689,13 @@ function otapIsRealworldSceneCompatible(sceneName,plainText,spec,gradeHint){
   if(sc==="vehicle_motion")return /(vận tốc|gia tốc|tăng tốc|ô tô|xe máy|chuyển động)/i.test(t)&&/(hình vẽ bên|như hình vẽ|đồ thị)/i.test(t);
   if(sc==="travel_revenue")return /(doanh thu|du lịch|chuyến tour|giá vé)/i.test(t)&&/(hình vẽ bên|như hình vẽ|đồ thị)/i.test(t);
   if(sc==="textile_factory")return /(chi phí|lợi nhuận|sản xuất|dệt|nhà máy|xí nghiệp)/i.test(t)&&/(hình vẽ bên|như hình vẽ|đồ thị)/i.test(t);
-  if(sc==="force_vectors_2d")return /lực/i.test(t)&&/N\b|newton|hợp lực/i.test(t)&&!/Oxyz|đèn chùm/i.test(t);
-  return true;
+  if(sc==="force_vectors_2d")return /lực/i.test(t)&&/(N\b|newton|hợp\s*lực|F_?1|F_?2)/i.test(t)&&!/Oxyz|đèn\s*chùm/i.test(t);
+  if(sc==="river_triangle_abc")return /(sông|cọc\s*tiêu)/i.test(t)&&!/\bD\b|CD\s*=|hai\s*điểm\s*C\s*(?:và|,)\s*D/i.test(t)&&!/(dây\s*cáp|kéo\s*dây|chi\s*phí)/i.test(t);
+  if(sc==="venn_2")return /(tập\s*hợp|biểu\s*đồ\s*ven|thích\s*cả\s*hai|đăng\s*k[íý]\s*cả\s*hai|ít\s*nhất\s*một\s*trong\s*hai|giao\s*của\s*hai|n\s*\(\s*A\s*[∪∩])/i.test(t);
+  if(sc==="lp_region")return /(bất\s*phương\s*trình|miền\s*nghiệm|hệ\s*bpt|bậc\s*nhất\s*hai\s*ẩn|F\s*\(\s*x\s*;\s*y\s*\))/i.test(t);
+  if(sc==="circle_coverage")return /(phủ\s*sóng|trạm\s*phát\s*sóng|đường\s*tròn.*bán\s*kính|bán\s*kính\s*R\s*=)/i.test(t)&&!/Oxyz|mặt\s*cầu/i.test(t);
+  try{const customMap=JSON.parse(localStorage.getItem("OTAP_CUSTOM_SVG_SCENES_V1")||"{}");if(customMap&&customMap[sc])return true;}catch(_){}
+  return false;
 }
 
 function otapIsForceVector2DContext(rawText){
@@ -679,8 +703,8 @@ function otapIsForceVector2DContext(rawText){
   return /(hợp\s*lực|hai\s*lực|lực\s*tác\s*dụng|chất\s*điểm)/i.test(t)&&/(newton|\bN\b|F_?1|F_?2|F1|F2|overrightarrow\{F)/i.test(t)&&!/Oxyz|đèn\s*chùm/i.test(t);
 }
 function otapExtractForce2DParams(qTxt,solTxt){
-  const qPlain=String(qTxt||"").replace(/<[^>]+>/g," ");
-  const sPlain=String(solTxt||"").replace(/<[^>]+>/g," ");
+  const qPlain=otapStripHtmlKeepTokens(qTxt||"").replace(/\$/g," ");
+  const sPlain=otapStripHtmlKeepTokens(solTxt||"").replace(/\$/g," ");
   const all=qPlain+" "+sPlain;
   const nums=[...qPlain.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:N\b|newton)/gi)].map(m=>m[1]);
   const sNums=[...sPlain.matchAll(/=\s*(\d+(?:[.,]\d+)?)\s*(?:N\b|newton)/gi)].map(m=>m[1]);
@@ -732,7 +756,7 @@ function otapCheckVisualContextMismatch(qObj){
   checkSpecList(solSpecs,"Lời giải");
 
   const hasRawQDiagTag=qSpecs.length>0;
-  const hasRenderedQVis=/<svg\b|<img\b|<table\b/i.test(renderedQ);
+  const hasRenderedQVis=otapHasRealVisualMedia(renderedQ,true);
   if((hasRawQDiagTag||isForce2D)&&!hasRenderedQVis){
     errs.push("Trong đề bài chưa hiển thị được hình vẽ của câu hỏi (thẻ hình bị sai ngữ cảnh hoặc bị ẩn khi render)");
   }
@@ -740,7 +764,8 @@ function otapCheckVisualContextMismatch(qObj){
   const auditSvgList=(htmlStr,whereLabel)=>{
     const svgMatches=String(htmlStr||"").match(/<svg\b[\s\S]*?<\/svg>/gi)||[];
     svgMatches.forEach(svgStr=>{
-      if(/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)/i.test(svgStr))return;
+      if(/class="[^"]*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b/i.test(svgStr))return;
+      if(/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực|Sơ đồ đo khoảng cách AB qua sông)/i.test(svgStr))return;
       const svgTexts=[...svgStr.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/gi)].map(m=>m[1].replace(/<[^>]+>/g,"").trim()).filter(Boolean);
       const plainCompact=plainQ.replace(/\s+/g,"").toLowerCase();
       svgTexts.forEach(tx=>{
@@ -794,7 +819,7 @@ function otapStripMismatchedRealworldVisual(qObj){
   }),(full,jStr)=>{
     try{const sp=JSON.parse(jStr);if(sp.scene&&(!otapIsRealworldSceneCompatible(sp.scene,plainQ,sp)||isPure1VarSol))return"";}catch(_){}
     return full;
-  }).replace(/<div class="ms-svg-wrap"[^>]*>[\s\S]*?<\/svg><\/div>/gi,m=>/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)/i.test(m)?m:"").replace(/<svg\b(?![^>]*aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)")[\s\S]*?<\/svg>/gi,"").trim();
+  }).replace(/<div class="ms-svg-wrap"[^>]*>[\s\S]*?<\/svg><\/div>/gi,m=>/aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực)/i.test(m)?m:"").replace(/<svg\b(?![^>]*class="[^"]*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)(?![^>]*aria-label="(?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Sơ đồ hợp lực|Sơ đồ đo khoảng cách AB qua sông)")[\s\S]*?<\/svg>/gi,"").trim();
 
   const resolvedScene=(mismatch.length>0||isForce2D)?otapAutoResolveBestSceneForContext(plainQ,plainSol,qObj.grade):null;
   if(mismatch.length>0){
@@ -809,7 +834,7 @@ function otapStripMismatchedRealworldVisual(qObj){
       if(qObj._rawSource&&typeof qObj._rawSource.q==="string"){qObj._rawSource.q=qObj._rawSource.q.trim()+" "+fixedTag;}
       if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){
         const rawSvg=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(resolvedScene.scene,{...(resolvedScene.params||{}),contextText:plainQ,solutionText:plainSol},false);
-        if(rawSvg&&!/<svg\b|<img\b/i.test(qObj.q))qObj.q=qObj.q.trim()+rawSvg;
+        if(rawSvg&&!otapHasRealVisualMedia(qObj.q,false))qObj.q=qObj.q.trim()+rawSvg;
       }
     }
   }
@@ -852,15 +877,15 @@ const yp=midPlus?["-","0","+","0","-"]:["+","0","-","0","+"];const yVals=midPlus
 function buildContextAwareFallbackFreqTable(outText){const isTimeMin=/thời gian|phút/i.test(outText);const isScore=/điểm kiểm tra|điểm thi|điểm môn/i.test(outText);const isAge=/tuổi/i.test(outText);const isWeight=/cân nặng|khối lượng|kg/i.test(outText);let spec;if(isTimeMin){spec={row1Label:"Thời gian (phút)",row2Label:"Số học sinh",groups:["[10; 15)","[15; 20)","[20; 25)","[25; 30)"],freqs:["6","14","12","8"]};}else if(isScore){spec={row1Label:"Nhóm điểm",row2Label:"Số học sinh",groups:["[5; 6)","[6; 7)","[7; 8)","[8; 9)","[9; 10]"],freqs:["4","8","14","10","4"]};}else if(isAge){spec={row1Label:"Độ tuổi",row2Label:"Số người",groups:["[20; 30)","[30; 40)","[40; 50)","[50; 60)"],freqs:["8","14","12","6"]};}else if(isWeight){spec={row1Label:"Cân nặng (kg)",row2Label:"Số học sinh",groups:["[45; 50)","[50; 55)","[55; 60)","[60; 65)"],freqs:["6","14","12","8"]};}else{spec={row1Label:"Nhóm số liệu",row2Label:"Tần số (n)",groups:["[150; 155)","[155; 160)","[160; 165)","[165; 170)"],freqs:["5","12","15","8"]};}
 return drawGroupedFrequencyTablePng(spec,outText);}
 function ensureVisualConsistency(qHtml,isSolutionMode,qObj){if(!qHtml||typeof qHtml!=="string")return qHtml;try{let extractedDiagTags=[];let cleanedInput=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(qHtml,function(fullTag){extractedDiagTags.push(fullTag);return" ";}),function(fullTag){extractedDiagTags.push(fullTag);return" ";}).replace(/\[(?:DIAGRAM|WEB_MODEL):\{[^\]]*$/g," ").replace(/\s{2,}/g," ").trim();if(extractedDiagTags.length>0){cleanedInput=cleanedInput+" "+extractedDiagTags.join("");}
-let out=renderDiagramTagInText(cleanedInput,isSolutionMode,qObj);out=autoParsePlainVariationBlock(out);out=autoParsePlainFreqTableBlock(out);if(isSolutionMode)return out;if(!isSolutionMode&&/bảng biến thiên/i.test(out)&&!/<img|<table|<svg/i.test(out)){const vImg=synthesizeVariationTableFromQuestion(out,qObj);if(/như sau\s*:/i.test(out)){out=out.replace(/(như sau\s*:)/i,`$1${vImg}`);}else{out+=vImg;}}
-const asksToReadGraph=/hình vẽ bên|đường cong trong hình|đồ thị như hình|như hình vẽ|hình bên dưới/i.test(out);if(!isSolutionMode&&asksToReadGraph&&!/<img|<svg/i.test(out)){const ratMatch=out.match(/y\s*=\s*\\frac\{\s*([+-]?\d*)\s*x\s*([+-]\s*\d+)?\s*\}\{\s*([+-]?\d*)\s*x\s*([+-]\s*\d+)?\s*\}/i);if(ratMatch){const a1=ratMatch[1]==="-"?-1:(ratMatch[1]===""||ratMatch[1]==="+"?1:Number(ratMatch[1]));const b1=ratMatch[2]?Number(ratMatch[2].replace(/\s+/g,"")):0;const c1=ratMatch[3]==="-"?-1:(ratMatch[3]===""||ratMatch[3]==="+"?1:Number(ratMatch[3]));const d1=ratMatch[4]?Number(ratMatch[4].replace(/\s+/g,"")):0;const va=c1!==0?+(-d1/c1).toFixed(2):1;const ha=c1!==0?+(a1/c1).toFixed(2):2;const k=c1!==0?+((b1*c1-a1*d1)/(c1*c1)).toFixed(2):-1;out+=drawFunctionGraphPng({kind:"rational",va,ha,k});}else{const inferredSpec=inferFunctionGraphSpecFromCorrectOption(qObj);if(inferredSpec){out+=drawFunctionGraphPng(inferredSpec);}else if(/parabol|y\s*=\s*-?\s*\d*\s*x\^2/i.test(out)){const pm=out.replace(/\$/g,"").replace(/\s+/g,"").match(/y=([+-]?\d*)x\^2(?:([+-]?\d*)x)?([+-]\d+)?/i);const pa=pm?parseCoeffToken(pm[1],1):-1,pb=pm&&pm[2]!==undefined?parseCoeffToken(pm[2],1):4,pc=pm&&pm[3]?parseCoeffToken(pm[3],0):0;out+=drawFunctionGraphPng({kind:"parabola",a:pa||-1,b:pb,c:pc});}else if(/tiệm cận|phân thức|\\frac/i.test(out)){out+=drawFunctionGraphPng({kind:"rational",va:-1,ha:2,k:-3});}else{out+=drawFunctionGraphPng({kind:"cubic_pos",a:1,b:0,c:-3,d:1});}}}
-if(!isSolutionMode&&!/<img|<table|<svg/i.test(out)){const mentionsGrouped=/mẫu số liệu ghép nhóm/i.test(out);const alreadyGivenParams=/\[\s*\d+\s*;\s*\d+\s*[\)\]]|tứ phân vị|khoảng biến thiên\s*R|phương sai\s*s|độ lệch chuẩn\s*s|Q_1|Q_3|s\^2/i.test(out);const asksFromTable=/như bảng|bảng tần số|bảng sau|xét tính đúng sai|của\s*\d+\s*học sinh/i.test(out);if(mentionsGrouped&&asksFromTable&&!alreadyGivenParams){out+=buildContextAwareFallbackFreqTable(out);}}
-if(!/<img|<table|<svg/i.test(out)){
-  const _plainVis=out.replace(/<[^>]+>/g,"").replace(/\s+/g," ");
+let out=renderDiagramTagInText(cleanedInput,isSolutionMode,qObj);out=autoParsePlainVariationBlock(out);out=autoParsePlainFreqTableBlock(out);if(isSolutionMode)return out;if(!isSolutionMode&&/bảng biến thiên/i.test(out)&&!otapHasRealVisualMedia(out,true)){const vImg=synthesizeVariationTableFromQuestion(out,qObj);if(/như sau\s*:/i.test(out)){out=out.replace(/(như sau\s*:)/i,`$1${vImg}`);}else{out+=vImg;}}
+const asksToReadGraph=/hình vẽ bên|đường cong trong hình|đồ thị như hình|như hình vẽ|hình bên dưới/i.test(out);if(!isSolutionMode&&asksToReadGraph&&!otapHasRealVisualMedia(out,false)){const ratMatch=out.match(/y\s*=\s*\\frac\{\s*([+-]?\d*)\s*x\s*([+-]\s*\d+)?\s*\}\{\s*([+-]?\d*)\s*x\s*([+-]\s*\d+)?\s*\}/i);if(ratMatch){const a1=ratMatch[1]==="-"?-1:(ratMatch[1]===""||ratMatch[1]==="+"?1:Number(ratMatch[1]));const b1=ratMatch[2]?Number(ratMatch[2].replace(/\s+/g,"")):0;const c1=ratMatch[3]==="-"?-1:(ratMatch[3]===""||ratMatch[3]==="+"?1:Number(ratMatch[3]));const d1=ratMatch[4]?Number(ratMatch[4].replace(/\s+/g,"")):0;const va=c1!==0?+(-d1/c1).toFixed(2):1;const ha=c1!==0?+(a1/c1).toFixed(2):2;const k=c1!==0?+((b1*c1-a1*d1)/(c1*c1)).toFixed(2):-1;out+=drawFunctionGraphPng({kind:"rational",va,ha,k});}else{const inferredSpec=inferFunctionGraphSpecFromCorrectOption(qObj);if(inferredSpec){out+=drawFunctionGraphPng(inferredSpec);}else if(/parabol|y\s*=\s*-?\s*\d*\s*x\^2/i.test(out)){const pm=out.replace(/\$/g,"").replace(/\s+/g,"").match(/y=([+-]?\d*)x\^2(?:([+-]?\d*)x)?([+-]\d+)?/i);const pa=pm?parseCoeffToken(pm[1],1):-1,pb=pm&&pm[2]!==undefined?parseCoeffToken(pm[2],1):4,pc=pm&&pm[3]?parseCoeffToken(pm[3],0):0;out+=drawFunctionGraphPng({kind:"parabola",a:pa||-1,b:pb,c:pc});}else if(/tiệm cận|phân thức|\\frac/i.test(out)){out+=drawFunctionGraphPng({kind:"rational",va:-1,ha:2,k:-3});}else{out+=drawFunctionGraphPng({kind:"cubic_pos",a:1,b:0,c:-3,d:1});}}}
+if(!isSolutionMode&&!otapHasRealVisualMedia(out,true)){const mentionsGrouped=/mẫu số liệu ghép nhóm/i.test(out);const alreadyGivenParams=/\[\s*\d+\s*;\s*\d+\s*[\)\]]|tứ phân vị|khoảng biến thiên\s*R|phương sai\s*s|độ lệch chuẩn\s*s|Q_1|Q_3|s\^2/i.test(out);const asksFromTable=/như bảng|bảng tần số|bảng sau|xét tính đúng sai|của\s*\d+\s*học sinh/i.test(out);if(mentionsGrouped&&asksFromTable&&!alreadyGivenParams){out+=buildContextAwareFallbackFreqTable(out);}}
+if(!otapHasRealVisualMedia(out,true)){
+  const _plainVis=otapStripHtmlKeepTokens(out);
   const _svgRw=(scName,paramsObj)=>{
-    if(!otapIsRealworldSceneCompatible(scName,_plainVis,paramsObj))return"";
+    if(!otapIsRealworldSceneCompatible(scName,_plainVis,paramsObj,qObj&&qObj.grade))return"";
     if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){
-      const sHtml=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(scName,paramsObj||{},Boolean(isSolutionMode));
+      const sHtml=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(scName,{...(paramsObj||{}),contextText:_plainVis},Boolean(isSolutionMode));
       if(sHtml)return sHtml;
     }
     return drawRealWorldIllustrationPng({scene:scName,...(paramsObj||{})},Boolean(isSolutionMode),out);
@@ -868,7 +893,7 @@ if(!/<img|<table|<svg/i.test(out)){
   const _explicitVisRef=/(hình vẽ bên|như hình vẽ|hình bên dưới|sơ đồ bên|mô tả như hình)/i.test(_plainVis);
   if(otapIsRealworldSceneCompatible("park_lake_square",_plainVis)){out+=_svgRw("park_lake_square",{});}
   else if(otapIsRealworldSceneCompatible("river_survey_ab",_plainVis)){const mCd=_plainVis.match(/CD\s*=\s*(\d+(?:[.,]\d+)?)\s*(m|km)?/i);out+=_svgRw("river_survey_ab",mCd?{cdLabel:`${mCd[1]} ${mCd[2]||"m"}`}:{});}
-  else if(/(?:con sông|bờ sông|cọc tiêu)/i.test(_plainVis)&&/\bA\b/.test(_plainVis)&&/\bB\b/.test(_plainVis)&&/\bC\b/.test(_plainVis)&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModePolygon2D==="function"){out+=window.MATH_SVG_ENGINE.renderDualModePolygon2D({shape:"triangle",v1:"A",v2:"B",v3:"C"},Boolean(isSolutionMode));}
+  else if(otapIsRealworldSceneCompatible("river_triangle_abc",_plainVis)&&/\bA\b/.test(_plainVis)&&/\bB\b/.test(_plainVis)&&/\bC\b/.test(_plainVis)){out+=_svgRw("river_triangle_abc",{});}
   else if(otapIsRealworldSceneCompatible("lighthouse_ships",_plainVis)){const mH=_plainVis.match(/cao\s*(\d+(?:[.,]\d+)?)\s*(m|km)?/i);out+=_svgRw("lighthouse_ships",mH?{hLabel:`${mH[1]} ${mH[2]||"m"}`}:{});}
   else if(otapIsRealworldSceneCompatible("engineer_canal_pump",_plainVis)){out+=_svgRw("engineer_canal_pump",{});}
   else if(otapIsRealworldSceneCompatible("radar_airplane",_plainVis)){const mKm=_plainVis.match(/độ cao\s*(\d+(?:[.,]\d+)?)\s*(km|m)?/i);out+=_svgRw("radar_airplane",mKm?{hLabel:`${mKm[1]} ${mKm[2]||"km"}`}:{});}
@@ -958,7 +983,7 @@ s=s.replace(/<span class="mt-func">(lim|max|min)<\/span>\s*<sub class="mt-sub">(
 return s;}
 function convertTextOnlyMathType(rawStr){if(!rawStr||typeof rawStr!=="string")return rawStr;let stripped=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawStr,()=>""),()=>"").replace(/\[(?:DIAGRAM|WEB_MODEL):\{[^\]]*$/g,"").trim();if(stripped&&!/\$|mt-eq|<span|<svg/i.test(stripped)&&/^[(\[]\s*-?\d+(?:[.,/]\d+)?\s*;\s*-?\d+(?:[.,/]\d+)?(?:\s*;\s*-?\d+(?:[.,/]\d+)?)?\s*[)\]]$/.test(stripped)){stripped=`$${stripped}$`;}return convertLatexToMathTypeFormat(stripped,true);}
 function otapEscapeHtmlAttr(str){return String(str??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function applyMathTypeConversionToQuestion(qObj,forceReconvert){if(!qObj||typeof qObj!=="object")return qObj;const hasLeakedTag=(typeof qObj.q==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.q))||(typeof qObj.solution==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.solution));const qPlainVisChk=otapStripHtmlKeepTokens(qObj.q||"");const rawQHasDiag=Boolean(qObj._rawSource&&typeof qObj._rawSource.q==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj._rawSource.q));const hasAnyStemVis=/<svg\b|<img\b|<table\b/i.test(String(qObj.q||""));const missingVisNow=!hasAnyStemVis&&(rawQHasDiag||otapIsForceVector2DContext(qPlainVisChk)||(typeof otapQuestionNeedsVisual==="function"&&otapQuestionNeedsVisual(qPlainVisChk)));const hasVisMismatchNow=typeof otapCheckVisualContextMismatch==="function"&&otapCheckVisualContextMismatch(qObj).length>0;const hasInlineLimSub=/<span class="mt-func">(?:lim|max|min)<\/span>\s*<sub class="mt-sub">/i.test(String(qObj.q||"")+String(qObj.solution||""));const _bundleAllFields=[String(qObj.q||""),String(qObj.solution||""),...(Array.isArray(qObj.options)?qObj.options.map(String):[]),...(Array.isArray(qObj.statements)?qObj.statements.map(st=>String(st&&st.text||"")):[])].join(" ").replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi," ");const hasLeakedMath=/\\\(|\\\)|\\\[|\\\]|\\mathcal\b|\\(?:frac|sqrt|overrightarrow|vec|mathbb|mathrm|le|ge|ne|cdot|times|int|sum|lim|sin|cos|tan|cot|log|ln|pi|alpha|beta|Delta|infty|in|notin|subset|cup|cap|setminus|emptyset|forall|exists|Rightarrow|Leftrightarrow|to|overline|widehat|parallel|perp|circ)\b|\$/i.test(_bundleAllFields);if(qObj._mtNormalized&&!forceReconvert&&!hasLeakedTag&&!missingVisNow&&!hasVisMismatchNow&&!hasInlineLimSub&&!hasLeakedMath)return qObj;
+function applyMathTypeConversionToQuestion(qObj,forceReconvert){if(!qObj||typeof qObj!=="object")return qObj;const hasLeakedTag=(typeof qObj.q==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.q))||(typeof qObj.solution==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj.solution));const qPlainVisChk=otapStripHtmlKeepTokens(qObj.q||"");const rawQHasDiag=Boolean(qObj._rawSource&&typeof qObj._rawSource.q==="string"&&/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(qObj._rawSource.q));const hasAnyStemVis=otapHasRealVisualMedia(qObj.q||"",true);const missingVisNow=!hasAnyStemVis&&(rawQHasDiag||otapIsForceVector2DContext(qPlainVisChk)||(typeof otapQuestionNeedsVisual==="function"&&otapQuestionNeedsVisual(qPlainVisChk)));const hasVisMismatchNow=typeof otapCheckVisualContextMismatch==="function"&&otapCheckVisualContextMismatch(qObj).length>0;const hasInlineLimSub=/<span class="mt-func">(?:lim|max|min)<\/span>\s*<sub class="mt-sub">/i.test(String(qObj.q||"")+String(qObj.solution||""));const _bundleAllFields=[String(qObj.q||""),String(qObj.solution||""),...(Array.isArray(qObj.options)?qObj.options.map(String):[]),...(Array.isArray(qObj.statements)?qObj.statements.map(st=>String(st&&st.text||"")):[])].join(" ").replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi," ");const hasLeakedMath=/\\\(|\\\)|\\\[|\\\]|\\mathcal\b|\\(?:frac|sqrt|overrightarrow|vec|mathbb|mathrm|le|ge|ne|cdot|times|int|sum|lim|sin|cos|tan|cot|log|ln|pi|alpha|beta|Delta|infty|in|notin|subset|cup|cap|setminus|emptyset|forall|exists|Rightarrow|Leftrightarrow|to|overline|widehat|parallel|perp|circ)\b|\$/i.test(_bundleAllFields);if(qObj._mtNormalized&&!forceReconvert&&!hasLeakedTag&&!missingVisNow&&!hasVisMismatchNow&&!hasInlineLimSub&&!hasLeakedMath)return qObj;
 if((missingVisNow||hasVisMismatchNow)&&qObj._rawSource&&typeof qObj._rawSource.q==="string"&&!forceReconvert){qObj.q=qObj._rawSource.q;if(typeof qObj._rawSource.solution==="string"&&hasVisMismatchNow)qObj.solution=qObj._rawSource.solution;}if(!qObj._rawSource&&((typeof qObj.q==="string"&&(qObj.q.includes("[DIAGRAM:")||qObj.q.includes("[WEB_MODEL:")||qObj.q.includes("$")||qObj.q.includes("\\(")))||(typeof qObj.solution==="string"&&(qObj.solution.includes("[DIAGRAM:")||qObj.solution.includes("[WEB_MODEL:")||qObj.solution.includes("$")||qObj.solution.includes("\\("))))){qObj._rawSource={q:qObj.q,options:Array.isArray(qObj.options)?[...qObj.options]:undefined,statements:Array.isArray(qObj.statements)?qObj.statements.map(st=>({...(st||{})})):undefined,answer:qObj.answer,solution:qObj.solution
 };}
 qObj.q=convertLatexToMathTypeFormat(String(qObj.q||""),false,qObj);if(Array.isArray(qObj.options)){qObj.options=qObj.options.map(opt=>convertTextOnlyMathType(cleanOptionDuplicatePrefix(String(opt??""))));}
@@ -1001,7 +1026,8 @@ QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
      + Hình học không gian: [DIAGRAM:{"diagramType":"geometry","shape":"pyramid_SA_perp|regular_pyramid|tetrahedron|prism_tri|cube"}] hoặc khối tròn xoay [DIAGRAM:{"diagramType":"solid_3d","shape":"cone|cylinder|sphere"}]
    - (E) KHO 18+ MÔ HÌNH THỰC TẾ SVG PHONG PHÚ (CẤM QUANH QUẨN 2 DẠNG HỘP & RÀO VƯỜN — PHẢI XOAY VÒNG ĐA DẠNG THEO CHƯƠNG):
      + Hồ nước đồ thị phân thức & đường đi – 4 cột đèn hình vuông: [DIAGRAM:{"diagramType":"realworld","scene":"park_lake_square","curveLabel":"y=(2x+1)/(x-1)","lineLabel":"y=-x+4","xInt":4,"yInt":4}]
-     + Đo khoảng cách 2 cọc tiêu A, B bên kia con sông: [DIAGRAM:{"diagramType":"realworld","scene":"river_survey_ab","cdLabel":"60 m"}]
+     + Đo khoảng cách 2 điểm A, B qua sông bằng 3 điểm A, B, C (KHÔNG có điểm D): [DIAGRAM:{"diagramType":"realworld","scene":"river_triangle_abc"}]
+     + Đo khoảng cách 2 cọc tiêu A, B qua sông bằng 4 điểm A, B, C, D (có đoạn CD): [DIAGRAM:{"diagramType":"realworld","scene":"river_survey_ab","cdLabel":"60 m"}]
      + Ngọn hải đăng trên biển & 2 chiếc tàu A, B: [DIAGRAM:{"diagramType":"realworld","scene":"lighthouse_ships","hLabel":"60 m","angA":30,"angB":45,"angH":30}]
      + Kỹ sư đo đạc bên kia con mương đặt trụ bơm O (kép cảnh thực <-> sơ đồ hình học): [DIAGRAM:{"diagramType":"realworld","scene":"engineer_canal_pump","dLabel":"d"}]
      + Máy bay & trạm Radar (tốc độ thay đổi / đạo hàm / liên hệ x, s): [DIAGRAM:{"diagramType":"realworld","scene":"radar_airplane","hLabel":"10 km","xLabel":"x","sLabel":"s"}]
@@ -1253,8 +1279,8 @@ if(!qObj||!qObj.solution)return qObj;
 const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
 const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
 let solStr=String(qObj.solution||"");
-const solPlain=rawSol.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>/gi," ").replace(/\s+/g," ").trim();
-const qPlain=rawQ.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>|<[^>]+>|\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ").replace(/\s+/g," ").trim();
+const solPlain=otapStripHtmlKeepTokens(rawSol);
+const qPlain=otapStripHtmlKeepTokens(replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(rawQ,()=>" "),()=>" "));
 const qPlainNoRule=qPlain.replace(/quy\s*tắc\s*hình\s*(?:bình\s*hành|chữ\s*nhật)/gi," ");const hasGeomObj=/(tam giác|tứ giác|hình thang|hình bình hành|hình chữ nhật|lục giác đều|đường tròn|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|hình cầu|thiết diện|Oxyz)/i.test(qPlainNoRule);
 const isPure1VarCalc=/(?:v\s*\(\s*t\s*\)|s\s*\(\s*t\s*\)|h\s*\(\s*t\s*\)|f\s*\(\s*x\s*\)|g\s*\(\s*x\s*\)|P\s*\(\s*x\s*\)|C\s*\(\s*x\s*\)|R\s*\(\s*x\s*\)|y)\s*=/i.test(qPlain)&&!hasGeomObj;
 const needSolAux=otapSolutionNeedsAuxFigure(qObj,rawQ,solPlain,qPlain);
@@ -1265,7 +1291,7 @@ if((isPure1VarCalc||!needSolAux)&&solStr.indexOf("otap-sol-vis-wrap")!==-1){
 if(solStr.indexOf("otap-sol-vis-wrap")!==-1)return qObj;
 const blocks=[];
 const qHasBbt=/"diagramType"\s*:\s*"variation"|(?:aria-label|alt)="Bảng biến thiên"/i.test(rawQ+" "+String(qObj.q||""));
-const solHasMedia=/<svg\b|<img\b/i.test(solStr);
+const solHasMedia=otapHasRealVisualMedia(solStr,false);
 if(!qHasBbt&&!/(?:aria-label|alt)="Bảng biến thiên"/i.test(solStr)&&/(bảng biến thiên|lập\s*BBT|xét dấu\s*(?:y'|f'\(x\)|v'\(t\)|đạo hàm))/i.test(solPlain)){
   const bbtHtml=otapSynthesizeVariationTableForSolution(qObj);
   if(bbtHtml){blocks.push(`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.84rem;font-weight:700;color:#1d4ed8;margin-bottom:3px;">📊 Bảng biến thiên minh họa lời giải:</div>${bbtHtml}</div>`);}
@@ -1273,15 +1299,22 @@ if(!qHasBbt&&!/(?:aria-label|alt)="Bảng biến thiên"/i.test(solStr)&&/(bản
 if(!solHasMedia&&!isPure1VarCalc&&needSolAux&&!/"diagramType"\s*:\s*"(?:freq_table|variation)"/i.test(rawQ)){
   const hasDiagTag=rawQ.includes("[DIAGRAM:")||rawQ.includes("[WEB_MODEL:");
   let visualHtml="";
-  if(hasDiagTag){
-    const renderedSol=renderDiagramTagInText(rawQ,true,qObj);
-    const mSvg=renderedSol.match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
-    if(mSvg)visualHtml=mSvg[0];
-  }else if(hasGeomObj){
-    const renderedSol=ensureVisualConsistency(rawQ,true,qObj);
-    const mSvg=renderedSol.match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
-    if(mSvg)visualHtml=mSvg[0];
-  }else if(window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderSolutionAuxDiagramFromText==="function"){
+  const extractRealFig=(h)=>{const m=String(h||"").match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b(?![^>]*class="[^"]*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)[\s\S]*?<\/svg>|<img\b[^>]+>/i);return m?m[0]:"";};
+  if(otapIsForceVector2DContext(qPlain+" "+solPlain)&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){
+    visualHtml=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg("force_vectors_2d",otapExtractForce2DParams(qPlain,solPlain),true)||"";
+  }else if(hasDiagTag){
+    visualHtml=extractRealFig(renderDiagramTagInText(rawQ,true,qObj));
+  }
+  if(!visualHtml){
+    const autoSc=otapAutoResolveBestSceneForContext(qPlain,solPlain,qObj.grade);
+    if(autoSc&&autoSc.scene&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){
+      visualHtml=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(autoSc.scene,{...(autoSc.params||{}),contextText:qPlain,solutionText:solPlain},true)||"";
+    }
+  }
+  if(!visualHtml&&hasGeomObj){
+    visualHtml=extractRealFig(ensureVisualConsistency(rawQ,true,qObj));
+  }
+  if(!visualHtml&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderSolutionAuxDiagramFromText==="function"){
     visualHtml=window.MATH_SVG_ENGINE.renderSolutionAuxDiagramFromText(solPlain,qPlain)||"";
   }
   if(visualHtml){blocks.push(`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.84rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (bổ sung đường phụ &amp; tô màu trực quan):</div>${visualHtml}</div>`);}
@@ -1501,13 +1534,13 @@ if(/(nếu bài toán cho số đẹp|với đề bài.*không tối ưu|ta ch�
 if(qLvl==="VD"&&/(?:f\s*\(\s*x\s*\)|s\s*=|y\s*=|C\s*\(\s*x\s*\)|P\s*\(\s*x\s*\))\s*=/.test(plainQ)&&/(?:với|khi|tại)\s*[xt]\s*=\s*-?\d+(?:[.,]\d+)?/i.test(plainQ)&&!/(lớn nhất|nhỏ nhất|tối ưu|cực trị|đạo hàm|tốc độ thay đổi|vận tốc tức thời)/i.test(plainQ)){addReject(idx,"Sai mức độ [VD]: đề đã cho sẵn công thức hàm số và cho sẵn giá trị biến để thay số trực tiếp (chỉ là mức NB/TH)");}
 if(/máy bay.*chi phí trung bình|chi phí trung bình.*radar|quỹ đạo.*chi phí trung bình/i.test(plainQ)){addReject(idx,"Ghép bối cảnh thực tế vô nghĩa (máy bay/radar không thể gắn với hàm chi phí trung bình)");}
 if(/đèn chùm/i.test(plainQ)&&/(tọa độ của.*vectơ tổng|F\s*=\s*F_?1\s*\+\s*F_?2)/i.test(plainQ)){addReject(idx,"Câu đèn chùm không khai thác mô hình cân bằng lực 3D mà chỉ cộng hai vectơ tầm thường, ký hiệu F1/F2 lệch hình vẽ");}
-if(otapQuestionNeedsVisual(plainQ)&&!/<svg\b|<img\b|<table\b/i.test(String(q.q||""))){missingVisuals++;addReject(idx,"Thiếu hình vẽ bản thô giả thuyết (đề bài nhắc trực tiếp tới hình vẽ/bảng nhưng chưa có hình)");}
+if(otapQuestionNeedsVisual(plainQ)&&!otapHasRealVisualMedia(q.q||"",true)){missingVisuals++;addReject(idx,"Thiếu hình vẽ bản thô giả thuyết (đề bài nhắc trực tiếp tới hình vẽ/bảng nhưng chưa có hình)");}
 if(!opts.existingExamAudit&&(q.type==="short"||q.type==="essay")&&qLvl==="VD"){
-  const isRwContext=/(thực tế|đời sống|nhà máy|xưởng|công ty|hộ gia đình|cửa hàng|nông dân|khu vườn|hàng rào|bể nước|bể chứa|tấm bìa|hộp|cổng vòm|cầu vòm|cọc tiêu|bờ sông|hải đăng|mái nhà|pin mặt trời|vòng quay|thủy triều|lãi suất|ngân hàng|chi phí|doanh thu|lợi nhuận|sản xuất|vận tốc|quãng đường|máy bay|drone|flycam|khinh khí cầu|radar|cứu hỏa|đèn chùm|tấm bạt|phủ sóng|trạm phát|học sinh|câu lạc bộ|xét nghiệm|kiểm tra chất lượng|dinh dưỡng|đo chiều cao|tháp|tàu|thuyền|xe máy|ô tô)/i.test(plainQ);
+  const isRwContext=/(thực tế|đời sống|nhà máy|xưởng|công ty|hộ gia đình|cửa hàng|nông dân|khu vườn|hàng rào|bể nước|bể chứa|tấm bìa|hộp|cổng vòm|cầu vòm|cọc tiêu|bờ sông|hải đăng|mái nhà|pin mặt trời|vòng quay|thủy triều|lãi suất|ngân hàng|chi phí|doanh thu|lợi nhuận|sản xuất|vận tốc|quãng đường|máy bay|drone|flycam|khinh khí cầu|radar|cứu hỏa|đèn chùm|tấm bạt|phủ sóng|trạm phát|học sinh|câu lạc bộ|xét nghiệm|kiểm tra chất lượng|dinh dưỡng|đo chiều cao|tháp|tàu|thuyền|xe máy|ô tô|hợp lực|hai lực|chất điểm)/i.test(plainQ);
   if(!isRwContext){addReject(idx,"Câu [VD] Trả lời ngắn/Tự luận chưa phải bài toán thực tế (bắt buộc gắn bối cảnh thực tiễn chuẩn YCCĐ)");}
-  const hasRawVis=/<svg\b|<img\b|<table\b/i.test(String(q.q||""));
+  const hasRawVis=otapHasRealVisualMedia(q.q||"",true);
   if(!hasRawVis){missingVisuals++;addReject(idx,"Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài");}
-  const hasSolVis=/<svg\b|<img\b|<table\b/i.test(String(q.solution||""));
+  const hasSolVis=otapHasRealVisualMedia(q.solution||"",true);
   if(!hasSolVis){addReject(idx,"Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ chi tiết – tô màu ở lời giải");}
 }
 if(typeof otapCheckVisualContextMismatch==="function"){const _visMis=otapCheckVisualContextMismatch(q);_visMis.forEach(m=>{visualCollisions++;addReject(idx,m);});}
@@ -4380,9 +4413,16 @@ async function aiAutoFixQuestionInEditModal(){
       ?"\n- BẮT BUỘC VỚI CÂU [VD] TLN/TỰ LUẬN: Phải là bài toán THỰC TẾ đúng chương/bài học, có thẻ hình thô [DIAGRAM:{...}] cuối đề (không lộ đáp án) và lời giải chi tiết có hình vẽ minh họa tô màu/BBT."
       :"";
     const lockLine=(lockedSlotCh||lockedSlotLs)?`\n- KHÓA CỨNG Ô MA TRẬN: Bắt buộc giữ đúng chapterId="${lockedSlotCh}", lessonId="${lockedSlotLs}" (hoặc nằm trong danh sách bài học hợp lệ của ma trận bên dưới).`:"";
+    const legalScenesStr=(OTAP_GRADE_SCENE_POOL[grade]||OTAP_ALL_REALWORLD_SCENES).join(", ");
     const fixPrompt=`${AI_STRICT_PROMPT_RULES}${gradeWall}
 === NHIỆM VỤ: AI TỰ SỬA & BỔ SUNG TOÀN DIỆN 1 CÂU HỎI TOÁN ${grade} ===
 Yêu cầu cần khắc phục từ giáo viên / bộ rà soát: ${note||"Viết lại/chuẩn hóa câu hỏi khớp 100% chương trình Toán "+grade+", đúng chương/bài và mức độ, tự giải kiểm chứng đáp án, bổ sung hình vẽ bản thô [DIAGRAM:{...}] cuối đề bài (không lộ đáp án) và lời giải chi tiết kèm hình/BBT minh họa."}${lockLine}${vdRule}
+- KHÓA CỨNG MÔ HÌNH HÌNH VẼ TOÁN ${grade} (CHỈ ĐƯỢC CHỌN ĐÚNG SCENE KHỚP BỐI CẢNH TRONG DANH SÁCH NÀY): ${legalScenesStr}.
+  + Bài đo khoảng cách AB qua sông CHỈ CÓ 3 ĐIỂM A, B, C (không có điểm D): BẮT BUỘC dùng [DIAGRAM:{"diagramType":"realworld","scene":"river_triangle_abc"}] (CẤM dùng river_survey_ab).
+  + Bài đo khoảng cách AB qua sông có 4 ĐIỂM A, B, C, D: dùng [DIAGRAM:{"diagramType":"realworld","scene":"river_survey_ab","cdLabel":"..."}].
+  + Bài hợp lực hai vectơ F1, F2 trong mặt phẳng: BẮT BUỘC dùng [DIAGRAM:{"diagramType":"realworld","scene":"force_vectors_2d","f1Label":"...","f2Label":"...","angleDeg":90}] (CẤM dùng polygon_2d hay engineer_canal_pump).
+  + CẤM tuyệt đối chèn thẻ hình khác ngữ cảnh vào solution (Web tự dựng bản lời giải có đường phụ & tô màu từ thẻ hình ở cuối q).
+  + Tự tính toán lại phép làm tròn thập phân chính xác 100% (ví dụ 73,4846 làm tròn hàng phần mười là 73,5 — TUYỆT ĐỐI KHÔNG làm tròn sai).
 CÂU HỎI HIỆN TẠI:
 ${JSON.stringify({grade,type:draft.type,level:draft.level,chapterId:draft.chapterId,lessonId:draft.lessonId,q:draft._rawSource.q,options:draft._rawSource.options,statements:draft._rawSource.statements,answer:draft._rawSource.answer,solution:draft._rawSource.solution})}
 DANH SÁCH BÀI HỌC HỢP LỆ CỦA MA TRẬN TOÁN ${grade} (CHỈ ĐƯỢC CHỌN TRONG DANH SÁCH NÀY):
@@ -4397,8 +4437,23 @@ QUY ĐỊNH ĐẦU RA: CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ (không 
     const chosenLs=lockedSlotLs||fixed.lessonId;
     if(eqLsEl&&chosenLs&&eqLsEl.querySelector(`option[value="${chosenLs}"]`)){eqLsEl.value=chosenLs;}
     else if(eqLsEl&&fixed.lessonId&&eqLsEl.querySelector(`option[value="${fixed.lessonId}"]`)){eqLsEl.value=fixed.lessonId;}
-    document.getElementById('eq-q').value=String(fixed.q||"").trim();
-    document.getElementById('eq-solution').value=String(fixed.solution||"").trim();
+    let cleanFixedQ=String(fixed.q||"").trim();
+    let cleanFixedSol=String(fixed.solution||"").trim();
+    const _autoFixBest=otapAutoResolveBestSceneForContext(cleanFixedQ,cleanFixedSol,grade);
+    const _qSpecsFix=otapExtractDiagramSpecsFromString(cleanFixedQ);
+    const _qHasBadTag=_qSpecsFix.some(sp=>sp&&(sp.scene&&!otapIsRealworldSceneCompatible(sp.scene,cleanFixedQ,sp,grade)));
+    if(_autoFixBest&&_autoFixBest.scene&&(_qHasBadTag||_qSpecsFix.length===0)){
+      cleanFixedQ=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(cleanFixedQ,()=>""),()=>"").trim();
+      const _pClean={};
+      if(_autoFixBest.params){["f1Label","f2Label","angleDeg","cdLabel","acLabel"].forEach(k=>{if(_autoFixBest.params[k]!==undefined&&_autoFixBest.params[k]!=="")_pClean[k]=_autoFixBest.params[k];});}
+      cleanFixedQ+=` [DIAGRAM:${JSON.stringify({diagramType:"realworld",scene:_autoFixBest.scene,..._pClean})}]`;
+    }
+    const _solSpecsFix=otapExtractDiagramSpecsFromString(cleanFixedSol);
+    if(_solSpecsFix.some(sp=>sp&&((sp.scene&&!otapIsRealworldSceneCompatible(sp.scene,cleanFixedQ,sp,grade))||(sp.diagramType==="polygon_2d"&&_autoFixBest)))){
+      cleanFixedSol=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(cleanFixedSol,()=>""),()=>"").trim();
+    }
+    document.getElementById('eq-q').value=cleanFixedQ;
+    document.getElementById('eq-solution').value=cleanFixedSol;
     if(fType==="mcq"){
       const fOpts=Array.isArray(fixed.options)?fixed.options:(draft.options||[]);
       document.getElementById('eq-options').value=fOpts.join("\n");
@@ -7752,7 +7807,7 @@ async function otapAuditAndSupplementMissingDiagrams(examId) {
     let fixedSolCount = 0;
     const fixedDetails = [];
 
-    const hasVisualTag = (s) => /<svg\b|<img\b|<table\b/i.test(String(s || ""));
+    const hasVisualTag = (s) => otapHasRealVisualMedia(s, true);
     const updatedQs = qs.map((qObj, idx) => {
       if (!qObj || typeof qObj !== "object") return qObj;
       let w = { ...qObj };
@@ -7804,7 +7859,7 @@ async function otapAuditAndSupplementMissingDiagrams(examId) {
           if (needsSolAux) {
             const rawSrcQ = (w._rawSource && w._rawSource.q) || w.q || qBefore;
             const renderedSol = ensureVisualConsistency(rawSrcQ, true, w);
-            const mSvg = String(renderedSol || "").match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b[\s\S]*?<\/svg>|<img\b[^>]+>/i);
+            const mSvg = String(renderedSol || "").match(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b(?![^>]*class="[^"]*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)[\s\S]*?<\/svg>|<img\b[^>]+>/i);
             if (mSvg) {
               w.solution = `<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.8rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (bổ sung đường phụ &amp; tô màu trực quan):</div>${mSvg[0]}</div>` + w.solution;
             }
