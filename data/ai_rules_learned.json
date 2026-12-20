@@ -1,294 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T07:52:15.913Z",
+  "updatedAt": "2026-12-20T07:52:23.138Z",
   "acceptedRules": [
-    {
-      "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
-      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
-    },
-    {
-      "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
-      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
-    },
-    {
-      "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
-      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
-    },
-    {
-      "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
-      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
-    },
-    {
-      "id": "ACC_LEVEL_TIER_FOLDERS_123",
-      "directive": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level."
-    },
-    {
-      "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
-      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
-    },
-    {
-      "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
-      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
-    },
-    {
-      "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
-      "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán."
-    },
-    {
-      "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
-      "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
-    },
-    {
-      "id": "ACC_MT_INLINE_SVG_SEPARATION_AND_RIVER_ABC_V12",
-      "directive": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định)."
-    },
-    {
-      "id": "ACC_REPAIR_AND_SWAP_CONVERGENCE_V13",
-      "directive": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'."
-    },
-    {
-      "id": "ACC_mxupdehs",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho ba điểm phân biệt m n p tổng của hai vectơ overrightarrow mn + overrightarrow np bằng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho ba điểm phân biệt $M, N, P$. Tổng của hai vectơ $\\overrightarrow...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdeht",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình chữ nhật abcd có tâm o và có độ dài các cạnh ab = 3a ad = 4a xét tính đúng sai của các mệnh đề sau",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình chữ nhật $ABCD$ có tâm $O$ và có độ dài các cạnh $AB = 3a$,...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehu",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "điểm kiểm tra môn toán của 5 học sinh lần lượt là 5 7 8 6 9 số trung vị của mẫu số liệu trên bằng bao nhiêu",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Điểm kiểm tra môn Toán của 5 học sinh lần lượt là $5, 7, 8, 6, 9$. S...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxupdehv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một xưởng sản xuất bàn và ghế mỗi chiếc bàn cần 2 giờ làm việc và mỗi chiếc ghế cần 1 giờ làm việc xưởng có tố",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất bàn và ghế. Mỗi chiếc bàn cần $2$ giờ làm việc và...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv27wdl",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong các câu sau câu nào là mệnh đề toán học",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong các câu sau, câu nào là mệnh đề toán học?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv696td",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một ngọn hải đăng có chiều cao mh = 30 m với h là hình chiếu vuông góc của m trên mặt nước từ vị trí hai con t",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một ngọn hải đăng có chiều cao $MH = 30$ m (với $H$ là hình chiếu vu...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv6dt0q",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của parabol là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của parabol là [D...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv6ikxr",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của đồ thị hàm số đã cho là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của đồ thị hàm số...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvgrjah",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "từ đỉnh k của một ngọn hải đăng cao 60 m chân h nằm trên mực nước biển kh vuông góc với mặt biển người ta quan",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Từ đỉnh $K$ của một ngọn hải đăng cao $60$ m (chân $H$ nằm trên mực ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvh55xq",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "hai lực vec f _1 và vec f _2 cùng tác dụng vào một chất điểm tại vị trí o biết hai lực này có phương vuông góc",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Hai lực $\\vec{F}_1$ và $\\vec{F}_2$ cùng tác dụng vào một chất điểm t...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvhtv6z_g9w",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một chiếc thuyền di chuyển trên sông chịu tác động của hai lực đẩy vec f _1 và vec f _2 từ hai động cơ lực vec",
-      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Một chiếc thuyền di chuyển trên sông chịu tác động của hai...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvhyq6l",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một câu lạc bộ thể thao có 40 thành viên trong đó có 25 thành viên tham gia đội bóng chuyền 20 thành viên tham",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một câu lạc bộ thể thao có 40 thành viên, trong đó có 25 thành viên ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2n",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "góc có số đo 120^ circ đổi sang đơn vị radian là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Góc có số đo $120^\\circ$ đổi sang đơn vị radian là:...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2n",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "với mọi góc alpha khẳng định nào sau đây đúng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Với mọi góc $\\alpha$, khẳng định nào sau đây đúng?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2n",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "hàm số y = sin x có chu kì tuần hoàn là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Hàm số $y = \\sin x$ có chu kì tuần hoàn là:...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2o",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trên đường tròn lượng giác điểm m biểu diễn góc lượng giác có số đo alpha = frac 3 pi 4 rad hỏi góc alpha tươn",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trên đường tròn lượng giác, điểm $M$ biểu diễn góc lượng giác có số ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2o",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "giá trị của cos 90^ circ - alpha bằng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Giá trị của $\\cos(90^\\circ - \\alpha)$ bằng:...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2o",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một cấp số nhân u_n có số hạng đầu u_1 = 3 và công bội q = -2 số hạng thứ ba u_3 bằng bao nhiêu",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 3$ và công bội $q = -2...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2p",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho cấp số cộng u_n có số hạng đầu u_1 = 4 và công sai d = 3 tổng của 10 số hạng đầu tiên của cấp số cộng đó l",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 4$ và công sai $d = 3$...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2p",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho cấp số nhân u_n có u_1 = 1 công bội q = 2 tổng 3 số hạng đầu là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có $u_1 = 1$, công bội $q = 2$. Tổng 3 số hạ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2p",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một xưởng sản xuất có kế hoạch tăng sản lượng hàng tháng theo cấp số nhân biết sản lượng tháng đầu là u_1 = 50",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất có kế hoạch tăng sản lượng hàng tháng theo cấp số...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2q",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho mẫu số liệu ghép nhóm có tổng tần số n = 40 nhóm chứa trung vị là nhóm nào nếu tần số tích lũy đến nhóm th",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho mẫu số liệu ghép nhóm có tổng tần số $n = 40$. Nhóm chứa trung v...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2q",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một xưởng sản xuất ghi lại năng suất lao động sản phẩm/giờ của 40 công nhân [10 15 có 10 người [15 20 có 20 ng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất ghi lại năng suất lao động (sản phẩm/giờ) của 40 ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2q",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một bệnh viện theo dõi thời gian hồi phục ngày của 50 bệnh nhân sau phẫu thuật mẫu số liệu ghép nhóm thu được ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một bệnh viện theo dõi thời gian hồi phục (ngày) của 50 bệnh nhân sa...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2r",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình lăng trụ tam giác abc a'b'c' gọi m n lần lượt là trung điểm của aa' và bb'",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M, N$ lần lượt là trun...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2r",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong không gian cho hai đường thẳng a và b chéo nhau các khẳng định sau",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong không gian, cho hai đường thẳng $a$ và $b$ chéo nhau. Các khẳn...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2r",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho tứ diện abcd gọi m n lần lượt là trung điểm của ac ad xét vị trí tương đối giữa các đường thẳng trong khôn",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $AC, AD$. ...\"",
-      "createdAt": "20/12/2026"
-    },
     {
       "id": "ACC_mxvjsr2r",
       "code": "ALL_OK",
@@ -350,6 +63,348 @@
       "qFp": "cho cấp số cộng u_n có u_1 = 2 và công sai d = 5 tính giá trị số hạng u_5",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 5$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvct",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "hàm số nào sau đây có chu kỳ tuần hoàn là t = pi",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Hàm số nào sau đây có chu kỳ tuần hoàn là $T = \\pi$?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvct",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "với mọi góc alpha khẳng định nào sau đây là đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Với mọi góc $\\alpha$, khẳng định nào sau đây là đúng?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvct",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "phương trình sin x = 0 có tập nghiệm là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Phương trình $\\sin x = 0$ có tập nghiệm là:...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvct",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "công thức nhân đôi nào sau đây đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Công thức nhân đôi nào sau đây đúng?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "biểu thức sin a cos b + cos a sin b bằng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Biểu thức $\\sin a \\cos b + \\cos a \\sin b$ bằng:...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho dãy số u_n xác định bởi u_n = 3n - 1 giá trị của u_3 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho dãy số $(u_n)$ xác định bởi $u_n = 3n - 1$. Giá trị của $u_3$ là...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcu",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số nhân u_n có u_1 = 2 và công bội q = -3 giá trị của u_4 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có $u_1 = 2$ và công bội $q = -3$. Giá trị c...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số nhân u_n có các số hạng đầu là u_1 = -2 và u_2 = 6 công bội q của cấp số nhân này là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có các số hạng đầu là $u_1 = -2$ và $u_2 = 6...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một cấp số cộng có u_1=5 và u_2=8 công sai d bằng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một cấp số cộng có $u_1=5$ và $u_2=8$. Công sai $d$ bằng:...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho bảng tần số ghép nhóm sau tính số trung bình của mẫu số liệu trên",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho bảng tần số ghép nhóm sau. Tính số trung bình của mẫu số liệu tr...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcv",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "thời gian tự học mỗi ngày của 20 học sinh được ghi lại nhóm [0 1 có 4 em [1 2 có 12 em [2 3 có 4 em tứ phân vị",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Thời gian tự học mỗi ngày của 20 học sinh được ghi lại: nhóm $[0; 1)...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcw",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "thu nhập của 10 hộ gia đình triệu đồng [5 10 có 2 hộ [10 15 có 6 hộ [15 20 có 2 hộ trung vị m_e thuộc nhóm nào",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Thu nhập của 10 hộ gia đình (triệu đồng): $[5; 10)$ có 2 hộ, $[10; 1...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcw",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình lăng trụ tam giác abc cdot a'b'c' xét các mặt phẳng abc và a'b'c'",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác $ABC \\cdot A'B'C'$. Xét các mặt phẳng $(A...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcw",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s abcd có đáy là hình thang abcd ab parallel cd gọi i j lần lượt là trung điểm của ad và bc",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ có đáy là hình thang $ABCD$ ($AB \\parallel CD...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcx",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s cdot abcd có đáy là hình bình hành abcd gọi m n lần lượt là trung điểm của sa và sc",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S \\cdot ABCD$ có đáy là hình bình hành $ABCD$. Gọi $M...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcx",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một cửa hàng trưng bày các kệ hàng hình hộp chữ nhật xếp chồng lên nhau xét hai mặt phẳng p và q lần lượt chứa",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một cửa hàng trưng bày các kệ hàng hình hộp chữ nhật xếp chồng lên n...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcx",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một tấm gỗ hình tam giác abc có ab=6 ac=8 bc=10 phép chiếu song song lên mặt phẳng p biến tam giác thành tam g",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một tấm gỗ hình tam giác $ABC$ có $AB=6, AC=8, BC=10$. Phép chiếu so...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcx",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 3 và công sai d = 5 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 5$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcy",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một trạm phát sóng đặt tại đỉnh ngọn hải đăng cao h = 60 m so với mặt nước biển tín hiệu truyền theo đường thẳ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một trạm phát sóng đặt tại đỉnh ngọn hải đăng cao $h = 60$ m so với ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsvcz",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số cộng u_n có u_1 = 3 và công sai d = 2 tính giá trị số hạng u_5",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và công sai $d = 2$. Tính giá t...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3l",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hai góc lượng giác alpha và beta công thức nào sau đây là công thức biến đổi tổng thành tích đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hai góc lượng giác $\\alpha$ và $\\beta$. Công thức nào sau đây là...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3l",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "giá trị của biểu thức sin^2 30^ circ + cos^2 30^ circ bằng bao nhiêu",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Giá trị của biểu thức $\\sin^2 30^\\circ + \\cos^2 30^\\circ$ bằng bao n...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3l",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "hàm số nào sau đây là hàm số chẵn",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Hàm số nào sau đây là hàm số chẵn?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3m",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho bảng giá trị của hàm số lượng giác sau đây hàm số y = sin x nhận giá trị bằng 0 tại những điểm nào trong b",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho bảng giá trị của hàm số lượng giác sau đây: [DIAGRAM:{\"diagramTy...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3m",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "công thức biến đổi tổng thành tích nào sau đây là đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Công thức biến đổi tổng thành tích nào sau đây là đúng?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3m",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho dãy số u_n xác định bởi u_n = 2n + 1 số hạng u_1 bằng bao nhiêu",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho dãy số $(u_n)$ xác định bởi $u_n = 2n + 1$. Số hạng $u_1$ bằng b...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3n",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một hộ kinh doanh thu nhập tháng đầu là 10 triệu đồng mỗi tháng sau đó thu nhập tăng thêm 0 5 triệu đồng so vớ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một hộ kinh doanh thu nhập tháng đầu là 10 triệu đồng. Mỗi tháng sau...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3n",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho cấp số nhân u_n có u_1 = 3 và công bội q = 2 số hạng u_3 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = 2$. Số hạng $u...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3o",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "tổng của 10 số hạng đầu tiên của cấp số cộng có u_1 = 1 và d = 2 là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Tổng của 10 số hạng đầu tiên của cấp số cộng có $u_1 = 1$ và $d = 2$...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3p",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho mẫu số liệu ghép nhóm về thời gian tự học giờ của 40 học sinh như sau chọn mệnh đề đúng",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho mẫu số liệu ghép nhóm về thời gian tự học (giờ) của 40 học sinh ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3p",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một xưởng sản xuất ghi lại năng suất sản phẩm/giờ của 20 công nhân nhóm [10 20 có 4 người [20 30 có 10 người [",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất ghi lại năng suất (sản phẩm/giờ) của 20 công nhân...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3q",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "thời gian tự học giờ của 40 học sinh nhóm [0 2 có 10 em [2 4 có 20 em [4 6 có 10 em trung vị của mẫu số liệu l",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Thời gian tự học (giờ) của 40 học sinh: nhóm $[0; 2)$ có 10 em, $[2;...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3q",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s abcd có đáy abcd là hình bình hành gọi d là giao tuyến của hai mặt phẳng sab và scd",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $d$ là g...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3q",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s abcd với đáy abcd là hình thang ab parallel cd",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ với đáy $ABCD$ là hình thang ($AB \\parallel C...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3r",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình chóp s abcd có đáy abcd là hình bình hành gọi m là trung điểm của sd",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là t...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3r",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một cửa hàng cắt các tấm vải hình chữ nhật để làm rèm cho hai mặt phẳng alpha và beta song song với nhau một đ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một cửa hàng cắt các tấm vải hình chữ nhật để làm rèm. Cho hai mặt p...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3r",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "một bể nước có mặt nước là hình chữ nhật abcd với ab=3 m bc=4 m một đường thẳng d song song với cạnh ab cắt ha",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Một bể nước có mặt nước là hình chữ nhật $ABCD$ với $AB=3$ m, $BC=4$...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjsx3s",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hình lăng trụ tam giác có các cạnh bên song song một mặt phẳng cắt các cạnh bên tại a' b' c' nếu a'b' = 5 ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác có các cạnh bên song song. Một mặt phẳng ...\"",
       "createdAt": "20/12/2026"
     }
   ],
