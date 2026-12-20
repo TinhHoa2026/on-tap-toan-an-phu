@@ -1,87 +1,35 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-20T03:53:46.364Z",
+  "version": "5.0",
+  "updatedAt": "2026-12-20T10:35:00.000Z",
   "acceptedRules": [
     {
-      "id": "ACC_mxupdehs",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho ba điểm phân biệt m n p tổng của hai vectơ overrightarrow mn + overrightarrow np bằng",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho ba điểm phân biệt $M, N, P$. Tổng của hai vectơ $\\overrightarrow...\"",
-      "createdAt": "20/12/2026"
+      "id": "ACC_DRAFT_TWO_TIER",
+      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
     },
     {
-      "id": "ACC_mxupdeht",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình chữ nhật abcd có tâm o và có độ dài các cạnh ab = 3a ad = 4a xét tính đúng sai của các mệnh đề sau",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình chữ nhật $ABCD$ có tâm $O$ và có độ dài các cạnh $AB = 3a$,...\"",
-      "createdAt": "20/12/2026"
+      "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
+      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
     },
     {
-      "id": "ACC_mxupdehu",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "điểm kiểm tra môn toán của 5 học sinh lần lượt là 5 7 8 6 9 số trung vị của mẫu số liệu trên bằng bao nhiêu",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Điểm kiểm tra môn Toán của 5 học sinh lần lượt là $5, 7, 8, 6, 9$. S...\"",
-      "createdAt": "20/12/2026"
+      "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
+      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
     },
     {
-      "id": "ACC_mxupdehv",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một xưởng sản xuất bàn và ghế mỗi chiếc bàn cần 2 giờ làm việc và mỗi chiếc ghế cần 1 giờ làm việc xưởng có tố",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một xưởng sản xuất bàn và ghế. Mỗi chiếc bàn cần $2$ giờ làm việc và...\"",
-      "createdAt": "20/12/2026"
+      "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
+      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
     },
     {
-      "id": "ACC_mxv27wdl",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "trong các câu sau câu nào là mệnh đề toán học",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Trong các câu sau, câu nào là mệnh đề toán học?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv696td",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một ngọn hải đăng có chiều cao mh = 30 m với h là hình chiếu vuông góc của m trên mặt nước từ vị trí hai con t",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một ngọn hải đăng có chiều cao $MH = 30$ m (với $H$ là hình chiếu vu...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv6dt0q",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của parabol là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của parabol là [D...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv6ikxr",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của đồ thị hàm số đã cho là",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của đồ thị hàm số...\"",
-      "createdAt": "20/12/2026"
+      "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
+      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
     }
   ],
   "errorRules": [
     {
       "id": "ERR_MATRIX_LOCK",
       "code": "ERR_MATRIX_LOCK",
-      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
-      "count": 1,
-      "updatedAt": "19/12/2026"
+      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Khối (10/11/12), Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
+      "count": 3,
+      "updatedAt": "20/12/2026"
     },
     {
       "id": "ERR_GRADE_FIREWALL",
@@ -109,55 +57,6 @@
       "code": "ERR_SOLUTION_VISUAL_RELEVANCE",
       "directive": "Hình vẽ lời giải chỉ sinh và chỉ vẽ đường phụ (đường cao AH, trung tuyến AM, trọng tâm G, tâm O...) khi văn bản lời giải thực sự dựng hoặc sử dụng các yếu tố đó; không sinh hình vẽ thừa không liên quan khi lời giải chỉ thay số trực tiếp vào công thức.",
       "count": 2,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_INTRA_DUP",
-      "code": "ERR_INTRA_DUP",
-      "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 66,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_VISUAL_MISMATCH",
-      "code": "ERR_VISUAL_MISMATCH",
-      "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 162,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_OUT_OF_SCOPE",
-      "code": "ERR_OUT_OF_SCOPE",
-      "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 371,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_LEVEL_DRIFT",
-      "code": "ERR_LEVEL_DRIFT",
-      "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 263,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_SHORT_LEN",
-      "code": "ERR_SHORT_LEN",
-      "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 26,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_ANSWER_MISMATCH",
-      "code": "ERR_ANSWER_MISMATCH",
-      "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 202,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_MATHTYPE",
-      "code": "ERR_MATHTYPE",
-      "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 179,
       "updatedAt": "20/12/2026"
     }
   ]

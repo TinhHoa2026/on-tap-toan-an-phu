@@ -22,3 +22,13 @@
 .ai-rev-banner-row{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
 .ai-rev-banner-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex-shrink:0}
 @media(max-width:640px){:root{--otap-exam-size:15.5px;--otap-math-scale:1.03em}.ai-loc-badge{max-width:100%}.ai-q-btn-group{width:100%}.ai-q-btn-group .btn{flex:1 1 auto}}
+/* === V6 COMPACT EXAM TILES, MOVE/ATTEMPTS MODALS & GRADE LOCK === */
+.exam-tile-footer{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.exam-tile-primary-row{display:flex;gap:6px;align-items:center}
+.exam-staff-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid #cbd5e1;border-radius:7px;overflow:hidden;background:#f8fafc}
+.exam-staff-strip button{border:none;border-right:1px solid #e2e8f0;background:transparent;color:#334155;padding:5px 2px;font-size:0.74rem;font-weight:700;cursor:pointer;transition:0.15s;white-space:nowrap}
+.exam-staff-strip button:last-child{border-right:none}
+.exam-staff-strip button:hover{background:#eff6ff;color:#1d4ed8}
+.exam-staff-strip button.del-btn{color:#dc2626}
+.exam-staff-strip button.del-btn:hover{background:#fee2e2;color:#b91c1c}
+.folder-card.folder-locked:hover{transform:none!important;box-shadow:none!important;border-color:var(--border)!important}
