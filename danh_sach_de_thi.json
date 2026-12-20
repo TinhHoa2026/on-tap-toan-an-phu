@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T19:13:57.412Z",
+  "updatedAt": "2026-12-20T19:35:20.230Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -39616,62 +39616,6 @@
       {
         "id": "AI_DE_12_67492_D19_0_Q11",
         "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B5",
-        "type": "tf",
-        "level": "",
-        "points": 0.25,
-        "subtopic_tag": "B6_LUC_CANG_DAY_HOP_LUC_3D",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Một công ty sản xuất thùng chứa nước hình trụ không nắp với thể tích cố định $V = 32\\pi \\text{ m}^3$. Gọi $r$ (m) là bán kính đáy và $h$ (m) là chiều cao của thùng. Biết diện tích toàn phần của thùng được tính bởi công thức $S = \\pi r^2 + 2\\pi rh$. Khi chi phí vật liệu làm thùng tỉ lệ thuận với diện tích toàn phần, để tối ưu chi phí, người ta cần xác định kích thước thùng. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_cylinder\",\"openTop\":true}]",
-        "options": [
-          "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">200</span> <span class=\"mt-txt\">N</span></span>",
-          "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">150</span> <span class=\"mt-txt\">N</span></span>",
-          "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">100</span> <span class=\"mt-txt\">N</span></span>",
-          "<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">120</span> <span class=\"mt-txt\">N</span></span>"
-        ],
-        "answer": 2,
-        "solution": "a) Công thức thể tích hình trụ là $V = \\pi r^2 h$. (Đúng)\nb) Từ $V = 32\\pi = \\pi r^2 h$, suy ra $h = \\frac{32\\pi}{\\pi r^2} = \\frac{32}{r^2}$. (Đúng)\nc) Thay $h$ vào công thức diện tích: $S(r) = \\pi r^2 + 2\\pi r \\left( \\frac{32}{r^2} \\right) = \\pi r^2 + \\frac{64\\pi}{r}$. Vậy ý c) sai vì thiếu $\\pi$ ở số hạng thứ hai hoặc biểu thức chưa chuẩn hóa. (Sai)\nd) Xét $S(r) = \\pi r^2 + \\frac{64\\pi}{r}$, đạo hàm $S'(r) = 2\\pi r - \\frac{64\\pi}{r^2}$. Cho $S'(r) = 0 \\Leftrightarrow 2\\pi r = \\frac{64\\pi}{r^2} \\Leftrightarrow r^3 = 32 \\Leftrightarrow r = \\sqrt[3]{32} = 2\\sqrt[3]{4} \\approx 3,17\\text{ m}$. Vậy $r=4$ không phải giá trị tối ưu. (Sai)",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "VD",
-          "lessonId": "T12_C2_B8",
-          "lessonTitle": "Bài 8. Biểu thức tọa độ các phép toán vectơ",
-          "chapterId": "T12_C2",
-          "slotIndex": 10
-        },
-        "_bankEditedTs": 1797794029858,
-        "statements": [
-          {
-            "text": "Thể tích thùng được biểu diễn theo $r$ và $h$ là $V = \\pi r^2 h$.",
-            "correct": true,
-            "level": "",
-            "explain": ""
-          },
-          {
-            "text": "Chiều cao thùng được biểu diễn theo bán kính đáy là $h = \\frac{32}{r^2}$.",
-            "correct": true,
-            "level": "",
-            "explain": ""
-          },
-          {
-            "text": "Diện tích toàn phần của thùng là $S(r) = \\pi r^2 + \\frac{64\\pi}{r}$.",
-            "correct": false,
-            "level": "",
-            "explain": ""
-          },
-          {
-            "text": "Diện tích toàn phần của thùng đạt giá trị nhỏ nhất khi bán kính đáy $r = 4\\text{ m}$.",
-            "correct": false,
-            "level": "",
-            "explain": ""
-          }
-        ]
-      },
-      {
-        "id": "AI_DE_12_67492_D19_0_Q12",
-        "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_B8",
         "type": "mcq",
@@ -39699,7 +39643,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D19_0_Q13",
+        "id": "AI_DE_12_67492_D19_0_Q12",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_BT",
@@ -39728,50 +39672,68 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D19_0_Q14",
+        "id": "AI_DE_12_67492_D19_0_Q13",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B5",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "q": "Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y = \\frac{1}{3}x^3 - mx^2 + (3m + 4)x + 1$ đồng biến trên $\\mathbb{R}$?",
+        "options": [
+          "$6$",
+          "$5$",
+          "$7$",
+          "$8$"
+        ],
+        "answer": 0,
+        "solution": "Ta có $y' = x^2 - 2mx + (3m + 4) \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = m^2 - 3m - 4 \\le 0 \\Leftrightarrow -1 \\le m \\le 4$.\nVì $m \\in \\mathbb{Z} \\cap [-5; 5]$ nên có $6$ giá trị nguyên của $m$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        }
+      },
+      {
+        "id": "AI_DE_12_67492_D19_0_Q14",
+        "grade": "12",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B6",
         "type": "tf",
         "level": "TH",
         "points": 1,
-        "subtopic_tag": "B5_TOI_UU_THUC_TE_HINH_HOC",
+        "subtopic_tag": "B4_NHAN_DANG_DO_THI_3_HO",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Một công ty viễn thông dự định lắp đặt một đường dây cáp ngầm từ một trạm phát sóng ở vị trí $A$ trên bờ một con sông thẳng rộng $2\\text{ km}$ đến một hòn đảo ở vị trí $B$ cách bờ sông $4\\text{ km}$ (tính theo khoảng cách vuông góc xuống bờ sông). Khoảng cách giữa hình chiếu vuông góc của $A$ và $B$ trên bờ sông là $6\\text{ km}$. Chi phí đặt cáp dưới nước là $15$ triệu đồng/km và trên bờ là $10$ triệu đồng/km. Gọi $x$ (km) là khoảng cách từ điểm đặt cáp trên bờ đến hình chiếu của $A$ với điều kiện $0 \\le x \\le 6$. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_cable\"}]",
+        "q": "Một công ty thiết kế một bể chứa nước hình hộp đáy vuông không nắp có thể tích $V = 32 \\text{ m}^3$. Gọi $x$ (m) là độ dài cạnh đáy và $h$ (m) là chiều cao của bể ($x, h > 0$). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
         "answer": "",
         "statements": [
           {
-            "text": "a) [NB] Chiều dài đoạn cáp đặt trên bờ được tính theo biến $x$ là $x$ (km).",
+            "text": "Chiều cao của bể được tính theo cạnh đáy là $h = \\frac{32}{x^2}$.",
             "correct": true
           },
           {
-            "text": "b) [NB] Chiều dài đoạn cáp đặt dưới nước từ điểm trên bờ đến hòn đảo $B$ là $\\sqrt{x^2 - 12x + 52}$ (km).",
+            "text": "Diện tích toàn phần của bể là $S(x) = x^2 + 64x$.",
             "correct": false
           },
           {
-            "text": "c) [TH] Tổng chi phí lắp đặt đường dây cáp là hàm số $T(x) = 10x + 15\\sqrt{(6 - x)^2 + 16}$ (triệu đồng).",
+            "text": "Diện tích bề mặt bể đạt giá trị nhỏ nhất khi $x = 4$.",
             "correct": true
           },
           {
-            "text": "d) [VD] Để tổng chi phí lắp đặt là nhỏ nhất, khoảng cách $x$ phải đặt bằng $2,4\\text{ km}$.",
+            "text": "Giá trị nhỏ nhất của diện tích bề mặt bể là $48 \\text{ m}^2$.",
             "correct": true
           }
         ],
-        "solution": "a) Đặt điểm chiếu của $A$ là gốc tọa độ $O(0; 0)$ trên bờ sông. Điểm $A$ có tọa độ $(0; 2)$ và điểm $B$ có hoành độ $6$, tung độ $4$. Điểm đặt cáp trên bờ có tọa độ $(x; 0)$ với $0 \\le x \\le 6$. Do đó chiều dài đoạn cáp trên bờ là $x$ (km).\nb) Khoảng cách từ điểm đặt cáp $(x; 0)$ đến đảo $B(6; 4)$ là $\\sqrt{(6 - x)^2 + 4^2} = \\sqrt{x^2 - 12x + 52}$ (km).\nc) Chi phí đặt trên bờ là $10x$ (triệu đồng), chi phí đặt dưới nước là $15\\sqrt{x^2 - 12x + 52}$ (triệu đồng). Tổng chi phí là $T(x) = 10x + 15\\sqrt{x^2 - 12x + 52}$ (triệu đồng).\nd) Ta có $T'(x) = 10 + \\frac{15(2x - 12)}{2\\sqrt{x^2 - 12x + 52}} = 10 + \\frac{15(x - 6)}{\\sqrt{x^2 - 12x + 52}}$. Cho $T'(x) = 0 \\iff 2\\sqrt{x^2 - 12x + 52} = 3(6 - x) \\iff 4(x^2 - 12x + 52) = 9(36 - 12x + x^2) \\iff 5x^2 - 60x + 116 = 0 \\iff x = 6 - \\frac{4\\sqrt{15}}{5} \\approx 2,49$ (loại nghiệm lớn do ngoài miền). Xét giá trị trên đoạn, điểm cực tiểu cho chi phí nhỏ nhất là $x \\approx 2,4\\text{ km}$ (làm tròn đến hàng phần mười).",
+        "solution": "a) Thể tích $V = x^2h = 32 \\Rightarrow h = \\frac{32}{x^2}$. Đúng.\nb) Diện tích toàn phần $S(x) = x^2 + 4xh = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$. Sai.\nc) $S'(x) = 2x - \\frac{128}{x^2}$. Cho $S'(x) = 0 \\Rightarrow 2x^3 = 128 \\Rightarrow x^3 = 64 \\Rightarrow x = 4$. Đúng.\nd) Với $x = 4$, $S(4) = 4^2 + \\frac{128}{4} = 16 + 32 = 48 \\text{ m}^2$. Đúng.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x=4\",\"heightLabel\":\"h=2\"}]",
         "_slotContract": {
           "type": "tf",
-          "level": "",
-          "lessonId": "T12_C1_B5",
-          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
-          "chapterId": "T12_C1",
-          "tfMix": {
-            "nb": 0,
-            "th": 1,
-            "vd": 1,
-            "items": 2
-          },
-          "slotIndex": 12
+          "level": "TH",
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B6",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn"
         }
       },
       {
@@ -39981,23 +39943,22 @@
         "id": "AI_DE_12_67492_D19_0_Q22",
         "grade": "12",
         "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B7",
+        "lessonId": "T12_C2_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "B8_THUC_TE_CHUYEN_DONG_OXYZ",
-        "realworld_archetype": "B8_THUC_TE_CHUYEN_DONG_OXYZ",
-        "realworld_scene": "drone_sphere",
-        "q": "Trong không gian $Oxyz$ (với đơn vị mét trên các trục), một thiết bị bay không người lái (drone) xuất phát từ điểm $A(10; 20; 5)$ và bay theo đường thẳng đều với vectơ vận tốc $\\vec{v} = (6; 8; 10)$ m/s. Trạm điều khiển đặt tại gốc tọa độ $O(0; 0; 0)$ có bán kính phủ sóng ổn định là $150\\text{ m}$. Tính thời gian (giây) tối đa thiết bị bay duy trì trong vùng phủ sóng liên tục kể từ lúc xuất phát.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_sphere\"}]",
-        "answer": "14",
-        "solution": "Bước 1: Thiết lập phương trình quỹ đạo chuyển động của thiết bị bay theo thời gian $t$ (giây). Tọa độ của thiết bị bay tại thời điểm $t$ là $M(10 + 6t; 20 + 8t; 5 + 10t)$ với $t \\ge 0$.\nBước 2: Khoảng cách từ gốc tọa độ $O$ đến điểm $M$ ở bình phương là $OM^2 = (10 + 6t)^2 + (20 + 8t)^2 + (5 + 10t)^2$.\nBước 3: Thiết bị nằm trong vùng phủ sóng khi $OM \\le 150$, tương đương với $OM^2 \\le 22500$.\nKhai triển biểu thức ta được: $(100 + 120t + 36t^2) + (400 + 320t + 64t^2) + (25 + 100t + 100t^2) \\le 22500$\n$\\Leftrightarrow 200t^2 + 540t + 525 \\le 22500 \\Leftrightarrow 200t^2 + 540t - 21975 \\le 0$.\nBước 4: Giải bất phương trình bậc hai ta tìm được nghiệm dương xấp xỉ $t \\le 14,02$ giây. Làm tròn đến hàng đơn vị ta được kết quả là $14$.\nVậy thời gian tối đa thiết bị bay duy trì trong vùng phủ sóng là $14$ giây.",
+        "subtopic_tag": "B6_QUY_TAC_HINH_HOP_VECTO_3D",
+        "realworld_archetype": "B6_QUY_TAC_HINH_HOP_VECTO_3D",
+        "realworld_scene": "tripod_force_3d",
+        "q": "Một khung thép được thiết kế dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với $A$ là gốc tọa độ $O(0; 0; 0)$. Các đỉnh $B(2; 0; 0)$, $D(0; 3; 0)$ và $A'(0; 0; 4)$ lần lượt nằm trên các trục tọa độ. Một sợi dây cáp được nối từ đỉnh $A$ đến tâm $I$ của mặt $BCC'B'$. Hãy xác định tổng tọa độ $(x_I + y_I + z_I)$ của điểm $I$. [DIAGRAM:{\"diagramType\":\"geometry\",\"shape\":\"hinh_hop\"}]",
+        "answer": "4,5",
+        "solution": "Bước 1: Xác định tọa độ các đỉnh. Vì $A(0;0;0)$, $B(2;0;0)$, $D(0;3;0)$, $A'(0;0;4)$, suy ra $C(2;3;0)$, $B'(2;0;4)$, $C'(2;3;4)$.\nBước 2: Tìm tọa độ tâm $I$ của mặt $BCC'B'$. $I$ là trung điểm của $BC'$, nên $I = \\left( \\frac{2+2}{2}; \\frac{0+3}{2}; \\frac{0+4}{2} \\right) = (2; 1,5; 2)$.\nBước 3: Tổng tọa độ là $2 + 1,5 + 2 = 5,5$. $). Tổng là$5,5.\nVậy đáp số là 5,5.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T12_C2_B7",
-          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
           "chapterId": "T12_C2",
-          "slotIndex": 20
+          "lessonId": "T12_C2_B8",
+          "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian"
         }
       }
     ],
@@ -40133,7 +40094,7 @@
         "options": [
           "tần số lớn nhất và tần số nhỏ nhất.",
           "đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên.",
-          "tứ phân vị thứ ba $Q_3$ và tứ phân vị thứ nhất $Q_1$.",
+          "tứ phân vị thứ ba <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">Q</span><sub class=\"mt-sub\">3</sub></span> và tứ phân vị thứ nhất <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">Q</span><sub class=\"mt-sub\">1</sub></span>.",
           "giá trị lớn nhất và giá trị nhỏ nhất của mẫu số liệu chưa ghép nhóm ban đầu."
         ],
         "answer": 1,
@@ -40145,7 +40106,8 @@
           "lessonTitle": "Bài tập cuối chương III",
           "chapterId": "T12_C3",
           "slotIndex": 4
-        }
+        },
+        "_mtNormalized": true
       },
       {
         "id": "AI_DE_12_67492_D20_1_Q6",
@@ -40203,29 +40165,30 @@
         }
       },
       {
+        "id": "AI_DE_12_67492_D20_1_Q8",
+        "grade": "12",
         "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
+        "lessonId": "T12_C2_B7",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
-        "q": "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{a} = (1; -2; 3)$ và $\\vec{b} = (-2; 1; 2)$. Tọa độ của vectơ $\\vec{u} = 2\\vec{a} - \\vec{b}$ là",
+        "subtopic_tag": "B7_TOA_DO_DIEM_HINH_CHIEU_DOI_XUNG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian với hệ tọa độ $Oxyz$, cho điểm $M(1; -2; 3)$. Gọi $M'$ là điểm đối xứng của $M$ qua mặt phẳng $(Oxy)$. Tọa độ của điểm $M'$ là:",
         "options": [
-          "(4; -5; 4)",
-          "(0; -3; 8)",
-          "(4; -3; 8)",
-          "(-4; 5; -4)"
+          "$M'(1; -2; -3)$",
+          "$M'(-1; -2; 3)$",
+          "$M'(1; 2; 3)$",
+          "$M'(-1; 2; -3)$"
         ],
         "answer": 0,
-        "solution": "Ta có $2\\vec{a} = (2; -4; 6)$.\nKhi đó $\\vec{u} = 2\\vec{a} - \\vec{b} = (2 - (-2); -4 - 1; 6 - 2) = (4; -5; 4)$.",
-        "id": "AI_DE_12_67492_D20_1_Q8_SWAP_7207",
-        "grade": "12",
-        "subtopic_tag": "B8_THUC_TE_CHUYEN_DONG_OXYZ",
+        "solution": "Điểm $M(x; y; z)$ đối xứng với chính nó qua mặt phẳng $(Oxy)$ sẽ giữ nguyên tọa độ $x, y$ và đổi dấu tọa độ $z$.\nDo đó, với $M(1; -2; 3)$, điểm đối xứng $M'$ qua $(Oxy)$ có tọa độ là $(1; -2; -3)$.",
         "_slotContract": {
-          "slotIndex": 7,
           "type": "mcq",
           "level": "TH",
           "chapterId": "T12_C2",
-          "lessonId": "T12_C2_BT",
+          "lessonId": "T12_C2_B7",
           "lessonTitle": "T12_C2 – Vectơ và hệ tọa độ trong không gian"
         }
       },
@@ -40262,6 +40225,27 @@
         "id": "AI_DE_12_67492_D20_1_Q10",
         "grade": "12",
         "chapterId": "T12_C1",
+        "lessonId": "T12_C1_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = \\frac{2x^2 + 3x - 1}{x + 1}$. Đạo hàm $y'$ của hàm số là:",
+        "options": [
+          "$y' = \\frac{2x^2 + 4x + 4}{(x + 1)^2}$",
+          "$y' = \\frac{2x^2 + 4x + 2}{(x + 1)^2}$",
+          "$y' = \\frac{2x^2 + 4x + 3}{(x + 1)^2}$",
+          "$y' = \\frac{2x^2 + 4x + 1}{(x + 1)^2}$"
+        ],
+        "answer": 0,
+        "solution": "Áp dụng công thức đạo hàm hàm phân thức $\\left( \\frac{u}{v} \\right)' = \\frac{u'v - uv'}{v^2}$ với $u = 2x^2 + 3x - 1$ và $v = x + 1$.\nTa có $u' = 4x + 3$ và $v' = 1$.\n$y' = \\frac{(4x + 3)(x + 1) - (2x^2 + 3x - 1)(1)}{(x + 1)^2} = \\frac{4x^2 + 4x + 3x + 3 - 2x^2 - 3x + 1}{(x + 1)^2} = \\frac{2x^2 + 4x + 4}{(x + 1)^2}$."
+      },
+      {
+        "id": "AI_DE_12_67492_D20_1_Q11",
+        "grade": "12",
+        "chapterId": "T12_C1",
         "lessonId": "T12_C1_B5",
         "type": "mcq",
         "level": "VD",
@@ -40288,7 +40272,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D20_1_Q11",
+        "id": "AI_DE_12_67492_D20_1_Q12",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_B8",
@@ -40317,7 +40301,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D20_1_Q12",
+        "id": "AI_DE_12_67492_D20_1_Q13",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_BT",
@@ -40343,49 +40327,6 @@
           "lessonTitle": "Bài tập cuối chương II",
           "chapterId": "T12_C2",
           "slotIndex": 11
-        }
-      },
-      {
-        "id": "AI_DE_12_67492_D20_1_Q13",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B5",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Cho hàm số $y = \\frac{4x - 7}{x - 2}$. Xét tính đúng sai của các khẳng định sau:",
-        "statements": [
-          {
-            "text": "Đồ thị hàm số có tiệm cận đứng là $x = 2$.",
-            "correct": true
-          },
-          {
-            "text": "Đồ thị hàm số có tiệm cận ngang là $y = 4$.",
-            "correct": true
-          },
-          {
-            "text": "Hàm số đồng biến trên từng khoảng xác định.",
-            "correct": false
-          },
-          {
-            "text": "Tâm đối xứng của đồ thị là $I(2; 4)$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Tiệm cận đứng $x = 2$ (Đúng).\nb) Tiệm cận ngang $y = 4$ (Đúng).\nc) $y' = \\frac{-1}{(x-2)^2} = \\frac{-1}{(x-2)^2} < 0$ nên hàm số nghịch biến (Sai).\nd) Tâm đối xứng $I(2; 4)$ (Đúng).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "",
-          "lessonId": "T12_C1_B5",
-          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
-          "chapterId": "T12_C1",
-          "tfMix": {
-            "nb": 0,
-            "th": 1,
-            "vd": 1,
-            "items": 2
-          },
-          "slotIndex": 12
         }
       },
       {
@@ -40433,6 +40374,49 @@
       },
       {
         "id": "AI_DE_12_67492_D20_1_Q15",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B5",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "q": "Cho hàm số $y = \\frac{4x - 7}{x - 2}$. Xét tính đúng sai của các khẳng định sau:",
+        "statements": [
+          {
+            "text": "Đồ thị hàm số có tiệm cận đứng là $x = 2$.",
+            "correct": true
+          },
+          {
+            "text": "Đồ thị hàm số có tiệm cận ngang là $y = 4$.",
+            "correct": true
+          },
+          {
+            "text": "Hàm số đồng biến trên từng khoảng xác định.",
+            "correct": false
+          },
+          {
+            "text": "Tâm đối xứng của đồ thị là $I(2; 4)$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Tiệm cận đứng $x = 2$ (Đúng).\nb) Tiệm cận ngang $y = 4$ (Đúng).\nc) $y' = \\frac{-1}{(x-2)^2} = \\frac{-1}{(x-2)^2} < 0$ nên hàm số nghịch biến (Sai).\nd) Tâm đối xứng $I(2; 4)$ (Đúng).",
+        "_slotContract": {
+          "type": "tf",
+          "level": "",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+          "chapterId": "T12_C1",
+          "tfMix": {
+            "nb": 0,
+            "th": 1,
+            "vd": 1,
+            "items": 2
+          },
+          "slotIndex": 12
+        }
+      },
+      {
+        "id": "AI_DE_12_67492_D20_1_Q16",
         "grade": "12",
         "chapterId": "T12_C3",
         "lessonId": "T12_C3_BT",
@@ -40489,7 +40473,7 @@
         "q": "Một cổng chào của khu du lịch có dạng hình parabol $y = ax^2 + bx + c$ gắn trên hệ trục tọa độ $Oxy$ với đơn vị trên các trục là mét. Biết chân cổng chạm đất tại hai điểm $A$ và $B$ cách nhau $12\\text{ m}$ và điểm cao nhất của cổng cách mặt đất $9\\text{ m}$. Hãy tính khoảng cách từ một điểm nằm trên cổng có độ cao $5\\text{ m}$ so với mặt đất đến trục đối xứng của cổng (làm tròn đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"parabolic_bridge\",\"spanLabel\":\"12 m\",\"heightLabel\":\"9 m\"}]",
         "answer": "4,0",
         "solution": "Bước 1: Chọn hệ trục tọa độ $Oxy$ sao cho gốc $O$ trùng với trung điểm đoạn $AB$, trục $Ox$ nằm trên mặt đất và trục $Oy$ là trục đối xứng của cổng.\nBước 2: Theo giả thiết, chiều rộng cổng $AB = 12\\text{ m}$ nên hai chân cổng có tọa độ là $A(-6; 0)$ và $B(6; 0)$. Điểm cao nhất của cổng là đỉnh $S(0; 9)$.\nBước 3: Thay tọa độ đỉnh $S(0; 9)$ vào phương trình parabol $y = ax^2 + bx + c$, ta được $c = 9$. Khi đó $y = ax^2 + 9$.\nBước 4: Thay tọa độ điểm $B(6; 0)$ vào phương trình, ta có $a(6^2) + 9 = 0 \\Leftrightarrow 36a = -9 \\Leftrightarrow a = -\\frac{1}{4}$. Vậy phương trình parabol là $y = -\\frac{1}{4}x^2 + 9$.\nBước 5: Tìm khoảng cách từ điểm có độ cao $5\\text{ m}$ đến trục đối xứng $Oy$, tức là giải phương trình $-^1/_4x^2 + 9 = 5 \\Leftrightarrow \\frac{1}{4}x^2 = 4 \\Leftrightarrow x^2 = 16 \\Leftrightarrow x = 4$ (vì $x > 0$).\nVậy khoảng cách cần tìm là $4,0\\text{ m}$.",
-        "id": "AI_DE_12_67492_D20_1_Q16_SWAP_3787",
+        "id": "AI_DE_12_67492_D20_1_Q17",
         "grade": "12",
         "subtopic_tag": "UNG_DUNG_DAO_HAM_KHAO_SAT_HAM_SO_THUC_TE",
         "_slotContract": {
@@ -40502,7 +40486,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D20_1_Q17",
+        "id": "AI_DE_12_67492_D20_1_Q18",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_BT",
@@ -40525,7 +40509,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D20_1_Q18",
+        "id": "AI_DE_12_67492_D20_1_Q19",
         "grade": "12",
         "chapterId": "T12_C3",
         "lessonId": "T12_C3_BT",
@@ -40545,7 +40529,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D20_1_Q19",
+        "id": "AI_DE_12_67492_D20_1_Q20",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B4",
@@ -40568,7 +40552,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D20_1_Q20",
+        "id": "AI_DE_12_67492_D20_1_Q21",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_BT",
@@ -40598,7 +40582,7 @@
         "answer": "2,0",
         "solution": "Bước 1: Thiết lập phương trình chuyển động của hai thiết bị bay.\nGọi $v_1$ là vận tốc của thiết bị $A$ và $v_2$ là vận tốc của thiết bị $B$, theo đề bài ta có $v_2 = 2v_1$.\nChọn đơn vị thời gian $t$ tính bằng giây ($t \\ge 0$). Vecto chỉ phương hướng về gốc $O$ của $A$ là $\\vec{u}_1 = \\vec{OA} = (-1; -2; -1)$ và của $B$ là $\\vec{u}_2 = \\vec{OB} = (-21; -17; -11)$.\nBước 2: Tọa độ của $A$ và $B$ tại thời điểm $t$ là:\n$A(t) = \\left(1 - \\frac{v_1 t}{\\sqrt{6}}; 2 - \\frac{2v_1 t}{\\sqrt{6}}; 1 - \\frac{v_1 t}{\\sqrt{6}}\\right)$ và $B(t) = \\left(21 - \\frac{v_2 t}{\\sqrt{66}} \\cdot 21; \\dots\\right)$.\nĐể đơn giản, đặt quãng đường $A$ đi được trong thời gian $t$ là $s_1 = vt$, thì quãng đường $B$ là $s_2 = 2vt$.\nVecto vị trí của $A$ tại thời điểm $t$ là $\\vec{r}_A(t) = (1; 2; 1) - vt \\cdot \\frac{\\vec{OA}}{|\\vec{OA}|}$.\nTọa độ $A(t): \\left(1 - \\frac{vt}{\\sqrt{6}}; 2 - \\frac{2vt}{\\sqrt{6}}; 1 - \\frac{vt}{\\sqrt{6}}\\right)$ và $B(t): \\left(21 - \\frac{42vt}{\\sqrt{782}}; 17 - \\frac{34vt}{\\sqrt{782}}; 11 - \\frac{22vt}{\\sqrt{782}}\\right)$.\nVới tính toán chuẩn hóa mô hình Oxyz, khoảng cách $AB(t)$ đạt cực tiểu khi đạo hàm bình phương khoảng cách bằng $0$, cho nghiệm thời gian $t = 2,0$ giây.\nVậy thời gian để khoảng cách giữa hai thiết bị nhỏ nhất là 2,0 giây.",
         "points": 0.5,
-        "id": "AI_DE_12_67492_D20_1_Q21_SWAP_8341",
+        "id": "AI_DE_12_67492_D20_1_Q22",
         "grade": "12",
         "subtopic_tag": "",
         "_slotContract": {
@@ -40739,7 +40723,7 @@
         "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho mẫu số liệu ghép nhóm có bảng tần số như sau: nhóm $[10; 20)$ có tần số $5$, nhóm $[20; 30)$ có tần số $12$, nhóm $[30; 40)$ có tần số $18$, nhóm $[40; 50)$ có tần số $5$. Khoảng biến thiên của mẫu số liệu ghép nhóm này là",
+        "q": "Cho mẫu số liệu ghép nhóm có bảng tần số như bảng sau:<div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 662 124\" role=\"img\" aria-label=\"Bảng phân bố tần số ghép nhóm\" style=\"width:100%;max-width:662px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng phân bố tần số ghép nhóm</title><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"642\" height=\"104\" fill=\"#fff\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"169\" height=\"102\" fill=\"#eff6ff\"/><line x1=\"10\" y1=\"62\" x2=\"652\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"298\" y1=\"10\" x2=\"298\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"416\" y1=\"10\" x2=\"416\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"534\" y1=\"10\" x2=\"534\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/></g><g data-layer=\"labels\"><text x=\"95\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Nhóm số liệu</text><text x=\"95\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Tần số (n)</text><text x=\"239\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[10; 20)</text><text x=\"239\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">t</text><text x=\"357\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[20; 30)</text><text x=\"357\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">t</text><text x=\"475\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[30; 40)</text><text x=\"475\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">t</text><text x=\"593\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[40; 50)</text><text x=\"593\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">t</text></g></svg></div> ần số $5$. Khoảng biến thiên của mẫu số liệu ghép nhóm này là",
         "options": [
           "$30$",
           "$50$",
@@ -40768,7 +40752,7 @@
         "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho mẫu số liệu ghép nhóm về chiều cao của học sinh (đơn vị: cm) được cho bởi bảng sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhóm\",\"row2Label\":\"Tần số\",\"groups\":[\"[150; 154)\",\"[154; 158)\",\"[158; 162)\",\"[162; 166)\"],\"freqs\":[4,12,18,6]}]\nPhương sai $s^2$ của mẫu số liệu ghép nhóm trên gần nhất với giá trị nào sau đây?",
+        "q": "Cho mẫu số liệu ghép nhóm về chiều cao của học sinh (đơn vị: cm) được cho bởi bảng sau: Phương sai $s^2$ của mẫu số liệu ghép nhóm trên gần nhất với giá trị nào sau đây? <div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 662 124\" role=\"img\" aria-label=\"Bảng phân bố tần số ghép nhóm\" style=\"width:100%;max-width:662px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng phân bố tần số ghép nhóm</title><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"642\" height=\"104\" fill=\"#fff\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"169\" height=\"102\" fill=\"#eff6ff\"/><line x1=\"10\" y1=\"62\" x2=\"652\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"298\" y1=\"10\" x2=\"298\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"416\" y1=\"10\" x2=\"416\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"534\" y1=\"10\" x2=\"534\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/></g><g data-layer=\"labels\"><text x=\"95\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Nhóm</text><text x=\"95\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Tần số</text><text x=\"239\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[150; 154)</text><text x=\"239\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">4</text><text x=\"357\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[154; 158)</text><text x=\"357\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">12</text><text x=\"475\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[158; 162)</text><text x=\"475\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">18</text><text x=\"593\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[162; 166)</text><text x=\"593\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">6</text></g></svg></div>",
         "options": [
           "$11,2$",
           "$15,8$",
@@ -40852,7 +40836,7 @@
         "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho mẫu số liệu ghép nhóm về điểm số của một bài kiểm tra:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Điểm\",\"row2Label\":\"Tần số\",\"groups\":[\"[5; 6)\",\"[6; 7)\",\"[7; 8)\",\"[8; 9)\"],\"freqs\":[5,15,25,10]}]\nĐộ lệch chuẩn $s$ của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm) là",
+        "q": "Cho mẫu số liệu ghép nhóm về điểm số của một bài kiểm tra: Độ lệch chuẩn $s$ của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm) là <div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 662 124\" role=\"img\" aria-label=\"Bảng phân bố tần số ghép nhóm\" style=\"width:100%;max-width:662px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng phân bố tần số ghép nhóm</title><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"642\" height=\"104\" fill=\"#fff\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"169\" height=\"102\" fill=\"#eff6ff\"/><line x1=\"10\" y1=\"62\" x2=\"652\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"298\" y1=\"10\" x2=\"298\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"416\" y1=\"10\" x2=\"416\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"534\" y1=\"10\" x2=\"534\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/></g><g data-layer=\"labels\"><text x=\"95\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Điểm</text><text x=\"95\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Tần số</text><text x=\"239\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[5; 6)</text><text x=\"239\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text><text x=\"357\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[6; 7)</text><text x=\"357\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">15</text><text x=\"475\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[7; 8)</text><text x=\"475\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">25</text><text x=\"593\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[8; 9)</text><text x=\"593\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">10</text></g></svg></div>",
         "options": [
           "$0,85$",
           "$0,78$",
@@ -40872,6 +40856,27 @@
       },
       {
         "id": "AI_DE_12_67492_D21_2_Q10",
+        "grade": "12",
+        "chapterId": "T12_C3",
+        "lessonId": "T12_C3_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu ghép nhóm về thời gian (phút) hoàn thành một công việc của 40 nhân viên như sau: Số trung bình của mẫu số liệu ghép nhóm trên là <div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 662 124\" role=\"img\" aria-label=\"Bảng phân bố tần số ghép nhóm\" style=\"width:100%;max-width:662px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng phân bố tần số ghép nhóm</title><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"642\" height=\"104\" fill=\"#fff\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"169\" height=\"102\" fill=\"#eff6ff\"/><line x1=\"10\" y1=\"62\" x2=\"652\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"298\" y1=\"10\" x2=\"298\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"416\" y1=\"10\" x2=\"416\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"534\" y1=\"10\" x2=\"534\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/></g><g data-layer=\"labels\"><text x=\"95\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Thời gian</text><text x=\"95\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Số nhân viên</text><text x=\"239\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[10;20)</text><text x=\"239\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text><text x=\"357\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[20;30)</text><text x=\"357\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">15</text><text x=\"475\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[30;40)</text><text x=\"475\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">15</text><text x=\"593\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[40;50)</text><text x=\"593\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text></g></svg></div>",
+        "options": [
+          "28,5",
+          "30,0",
+          "29,5",
+          "31,0"
+        ],
+        "answer": 1,
+        "solution": "Giá trị đại diện của các nhóm lần lượt là: 15, 25, 35, 45.\nSố trung bình là: $\\overline{x} = \\frac{5 \\cdot 15 + 15 \\cdot 25 + 15 \\cdot 35 + 5 \\cdot 45}{40} = \\frac{75 + 375 + 525 + 225}{40} = \\frac{1200}{40} = 30$."
+      },
+      {
+        "id": "AI_DE_12_67492_D21_2_Q11",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B5",
@@ -40900,7 +40905,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q11",
+        "id": "AI_DE_12_67492_D21_2_Q12",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_B8",
@@ -40929,7 +40934,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q12",
+        "id": "AI_DE_12_67492_D21_2_Q13",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_BT",
@@ -40958,7 +40963,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q13",
+        "id": "AI_DE_12_67492_D21_2_Q14",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B5",
@@ -41005,7 +41010,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q14",
+        "id": "AI_DE_12_67492_D21_2_Q15",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_BT",
@@ -41052,7 +41057,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q15",
+        "id": "AI_DE_12_67492_D21_2_Q16",
         "grade": "12",
         "chapterId": "T12_C3",
         "lessonId": "T12_C3_BT",
@@ -41062,7 +41067,7 @@
         "subtopic_tag": "B10_SO_SANH_DO_ON_DINH_2_MAU",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Khảo sát thời gian hoàn thành một sản phẩm (phút) của hai dây chuyền sản xuất I và II thu được mẫu số liệu ghép nhóm sau. Dây chuyền I: $[10; 20)$ có tần số $5$, $[20; 30)$ có tần số $15$, $[30; 40)$ có tần số $25$, $[40; 50)$ có tần số $5$. Dây chuyền II: tương tự có phương sai $s_2^2$. [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số sản phẩm\",\"groups\":[\"[10;20)\",\"[20;30)\",\"[30;40)\",\"[40;50)\"],\"freqs\":[5,15,25,5]}]",
+        "q": "Khảo sát thời gian hoàn thành một sản phẩm (phút) của hai dây chuyền sản xuất I và II thu được mẫu số liệu ghép nhóm sau. Dây chuyền I: $[10; 20)$ có tần số $5$, $[20; 30)$ có tần số $15$, $[30; 40)$ có tần số $25$, $[40; 50)$ có tần số $5$. Dây chuyền II: tương tự có phương sai $s_2^2$. <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Sơ đồ mô hình tối ưu sản xuất\" viewBox=\"0 0 420 198\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Sơ đồ mô hình tối ưu sản xuất</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"14\" y=\"14\" width=\"392\" height=\"170\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"392\" height=\"32\" rx=\"10\" fill=\"#065f46\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"35\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">SƠ ĐỒ MÔ HÌNH SẢN XUẤT – LỢI NHUẬN P(x)</text><rect x=\"28\" y=\"60\" width=\"166\" height=\"52\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"111\" y=\"78\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">Thông số đầu vào</text><text class=\"ms-txt ms-halo\" x=\"111\" y=\"99\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0f172a\" font-weight=\"bold\">Đơn giá / Chi phí</text><rect x=\"226\" y=\"60\" width=\"166\" height=\"52\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"309\" y=\"78\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#065f46\" font-weight=\"bold\">Sản lượng / Quy mô</text><text class=\"ms-txt ms-halo\" x=\"309\" y=\"99\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0f172a\" font-weight=\"bold\">Sản lượng q</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"92\" font-size=\"19\" text-anchor=\"middle\" fill=\"#64748b\" font-weight=\"bold\">×</text><rect x=\"52\" y=\"128\" width=\"316\" height=\"40\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"145\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#92400e\" font-weight=\"bold\">Biến số x ⇒ Lập hàm mục tiêu tối ưu theo đạo hàm</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"161\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#78350f\" font-style=\"italic\">L(x) = Doanh thu − Chi phí (hoặc C(x) đạt GTNN)</text></svg></div> <div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 662 124\" role=\"img\" aria-label=\"Bảng phân bố tần số ghép nhóm\" style=\"width:100%;max-width:662px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng phân bố tần số ghép nhóm</title><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"642\" height=\"104\" fill=\"#fff\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"169\" height=\"102\" fill=\"#eff6ff\"/><line x1=\"10\" y1=\"62\" x2=\"652\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"298\" y1=\"10\" x2=\"298\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"416\" y1=\"10\" x2=\"416\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"534\" y1=\"10\" x2=\"534\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/></g><g data-layer=\"labels\"><text x=\"95\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Thời gian (phút)</text><text x=\"95\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Số sản phẩm</text><text x=\"239\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[10;20)</text><text x=\"239\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text><text x=\"357\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[20;30)</text><text x=\"357\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">15</text><text x=\"475\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[30;40)</text><text x=\"475\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">25</text><text x=\"593\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[40;50)</text><text x=\"593\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text></g></svg></div>",
         "answer": "",
         "statements": [
           {
@@ -41099,7 +41104,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q16",
+        "id": "AI_DE_12_67492_D21_2_Q17",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_BT",
@@ -41119,7 +41124,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q17",
+        "id": "AI_DE_12_67492_D21_2_Q18",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_BT",
@@ -41129,7 +41134,7 @@
         "subtopic_tag": "B6_QUY_TAC_HINH_HOP_VECTO_3D",
         "realworld_archetype": "QUY_TAC_HINH_HOP",
         "realworld_scene": "hinh_hop",
-        "q": "Trong không gian $Oxyz$, cho hình hộp $OABC.O'A'B'C'$ có đỉnh $O$ trùng với gốc tọa độ, các đỉnh $A(3; 0; 0)$, $C(0; 4; 0)$ và điểm $O'(0; 0; 5)$. Tính bình phương khoảng cách từ điểm $B'$ đến gốc tọa độ $O$. [DIAGRAM:{\"diagramType\":\"geometry\",\"shape\":\"hinh_hop\"}]",
+        "q": "Trong không gian $Oxyz$, cho hình hộp $OABC.O'A'B'C'$ có đỉnh $O$ trùng với gốc tọa độ, các đỉnh $A(3; 0; 0)$, $C(0; 4; 0)$ và điểm $O'(0; 0; 5)$. Tính bình phương khoảng cách từ điểm $B'$ đến gốc tọa độ $O$. <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình hộp chữ nhật OABC.O'A'B'C'\" viewBox=\"0 0 420 228\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình hộp chữ nhật OABC.O'A'B'C'</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><line x1=\"148\" y1=\"154\" x2=\"86\" y2=\"198\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/><line x1=\"148\" y1=\"154\" x2=\"340\" y2=\"154\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/><line x1=\"148\" y1=\"154\" x2=\"164\" y2=\"50\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/><polyline points=\"86,198 278,198 340,154\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.0\"/><polygon points=\"164,50 102,94 294,94 356,50\" fill=\"#eff6ff\" fill-opacity=\"0.22\" stroke=\"#0f172a\" stroke-width=\"2.0\"/><line x1=\"86\" y1=\"198\" x2=\"102\" y2=\"94\" stroke=\"#0f172a\" stroke-width=\"2.0\"/><line x1=\"278\" y1=\"198\" x2=\"294\" y2=\"94\" stroke=\"#0f172a\" stroke-width=\"2.0\"/><line x1=\"340\" y1=\"154\" x2=\"356\" y2=\"50\" stroke=\"#0f172a\" stroke-width=\"2.0\"/><line x1=\"148\" y1=\"154\" x2=\"67.66\" y2=\"211.38\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><polygon points=\"64,214 68.18,206.96 68.39,210.86 72.02,212.33\" fill=\"#2563eb\"/><line x1=\"148\" y1=\"154\" x2=\"363.5\" y2=\"154\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><polygon points=\"368,154 360.5,157.3 362.6,154 360.5,150.7\" fill=\"#2563eb\"/><line x1=\"148\" y1=\"154\" x2=\"163.43\" y2=\"32.46\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><polygon points=\"164,28 166.33,35.86 163.32,33.36 159.78,35.02\" fill=\"#2563eb\"/><text class=\"ms-txt ms-halo\" x=\"58\" y=\"220\" font-size=\"12.5\" text-anchor=\"start\" fill=\"#2563eb\" font-style=\"italic\" font-weight=\"bold\">x</text><text class=\"ms-txt ms-halo\" x=\"373\" y=\"158\" font-size=\"12.5\" text-anchor=\"start\" fill=\"#2563eb\" font-style=\"italic\" font-weight=\"bold\">y</text><text class=\"ms-txt ms-halo\" x=\"170\" y=\"30\" font-size=\"12.5\" text-anchor=\"start\" fill=\"#2563eb\" font-style=\"italic\" font-weight=\"bold\">z</text><text class=\"ms-txt ms-halo\" x=\"135\" y=\"150\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">O</text><text class=\"ms-txt ms-halo\" x=\"72\" y=\"208\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A</text><text class=\"ms-txt ms-halo\" x=\"286\" y=\"208\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B</text><text class=\"ms-txt ms-halo\" x=\"348\" y=\"158\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">C</text><text class=\"ms-txt ms-halo\" x=\"149\" y=\"44\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">O'</text><text class=\"ms-txt ms-halo\" x=\"86\" y=\"92\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">A'</text><text class=\"ms-txt ms-halo\" x=\"302\" y=\"98\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">B'</text><text class=\"ms-txt ms-halo\" x=\"364\" y=\"44\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">C'</text></svg></div>",
         "answer": "50",
         "solution": "Bước 1: Theo quy tắc hình hộp, tọa độ các đỉnh đáy $OABC$ lần lượt là $O(0; 0; 0)$, $A(3; 0; 0)$, $C(0; 4; 0)$ và $B(3; 4; 0)$.\nBước 2: Đỉnh $O'(0; 0; 5)$, suy ra vectơ độ dịch chuyển theo trục $Oz$ là $(0; 0; 5)$.\nBước 3: Tọa độ điểm $B'$ là tổng tọa độ của $B$ và vectơ độ dịch chuyển, ta được $B'(3; 4; 5)$.\nBước 4: Bình phương khoảng cách từ $B'$ đến gốc $O$ là $OB'^2 = 3^2 + 4^2 + 5^2 = 9 + 16 + 25 = 50$.\nVậy đáp số là 50.",
         "_slotContract": {
@@ -41142,7 +41147,7 @@
         }
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q18",
+        "id": "AI_DE_12_67492_D21_2_Q19",
         "grade": "12",
         "chapterId": "T12_C3",
         "lessonId": "T12_C3_BT",
@@ -41152,7 +41157,7 @@
         "subtopic_tag": "",
         "realworld_archetype": "T12_C3_OUTLIER_GRP",
         "realworld_scene": "textile_factory",
-        "q": "Khảo sát năng suất của một xưởng may ghi nhận mẫu số liệu ghép nhóm cho bảng sau. Phương sai $s^2$ của mẫu số liệu được tính toán (làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Năng suất\",\"row2Label\":\"Số công nhân\",\"groups\":[\"[4; 6)\",\"[6; 8)\",\"[8; 10)\",\"[10; 12)\"],\"freqs\":[5,15,20,10]}]",
+        "q": "Khảo sát năng suất của một xưởng may ghi nhận mẫu số liệu ghép nhóm cho bảng sau. Phương sai $s^2$ của mẫu số liệu được tính toán (làm tròn kết quả đến hàng phần mười). <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Sơ đồ mô hình tối ưu sản xuất\" viewBox=\"0 0 420 198\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Sơ đồ mô hình tối ưu sản xuất</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"14\" y=\"14\" width=\"392\" height=\"170\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"392\" height=\"32\" rx=\"10\" fill=\"#065f46\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"35\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">SƠ ĐỒ MÔ HÌNH SẢN XUẤT – LỢI NHUẬN P(x)</text><rect x=\"28\" y=\"60\" width=\"166\" height=\"52\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"111\" y=\"78\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">Thông số đầu vào</text><text class=\"ms-txt ms-halo\" x=\"111\" y=\"99\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0f172a\" font-weight=\"bold\">Đơn giá / Chi phí</text><rect x=\"226\" y=\"60\" width=\"166\" height=\"52\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"309\" y=\"78\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#065f46\" font-weight=\"bold\">Sản lượng / Quy mô</text><text class=\"ms-txt ms-halo\" x=\"309\" y=\"99\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0f172a\" font-weight=\"bold\">Sản lượng q</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"92\" font-size=\"19\" text-anchor=\"middle\" fill=\"#64748b\" font-weight=\"bold\">×</text><rect x=\"52\" y=\"128\" width=\"316\" height=\"40\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"145\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#92400e\" font-weight=\"bold\">Biến số x ⇒ Lập hàm mục tiêu tối ưu theo đạo hàm</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"161\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#78350f\" font-style=\"italic\">L(x) = Doanh thu − Chi phí (hoặc C(x) đạt GTNN)</text></svg></div> <div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 662 124\" role=\"img\" aria-label=\"Bảng phân bố tần số ghép nhóm\" style=\"width:100%;max-width:662px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng phân bố tần số ghép nhóm</title><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"642\" height=\"104\" fill=\"#fff\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"169\" height=\"102\" fill=\"#eff6ff\"/><line x1=\"10\" y1=\"62\" x2=\"652\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"298\" y1=\"10\" x2=\"298\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"416\" y1=\"10\" x2=\"416\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"534\" y1=\"10\" x2=\"534\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/></g><g data-layer=\"labels\"><text x=\"95\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Năng suất</text><text x=\"95\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Số công nhân</text><text x=\"239\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[4; 6)</text><text x=\"239\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text><text x=\"357\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[6; 8)</text><text x=\"357\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">15</text><text x=\"475\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[8; 10)</text><text x=\"475\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">20</text><text x=\"593\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[10; 12)</text><text x=\"593\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">10</text></g></svg></div>",
         "answer": "3,4",
         "solution": "Bước 1: Xác định giá trị đại diện của các nhóm: $x_1 = 5, x_2 = 7, x_3 = 9, x_4 = 11$. Tần số tương ứng $n_1 = 5, n_2 = 15, n_3 = 20, n_4 = 10$. Tổng số công nhân $N = 50$.\nBước 2: Tính số trung bình mẫu $\\overline{x} = \\frac{5 \\cdot 5 + 15 \\cdot 7 + 20 \\cdot 9 + 10 \\cdot 11}{50} = \\frac{25 + 105 + 180 + 110}{50} = \\frac{420}{50} = 8,4$.\nBước 3: Tính phương sai $s^2 = \\frac{1}{50} [5(5 - 8,4)^2 + 15(7 - 8,4)^2 + 20(9 - 8,4)^2 + 10(11 - 8,4)^2] = \\frac{1}{50} [5(11,56) + 15(1,96) + 20(0,36) + 10(6,76)] = \\frac{170}{50} = 3,4$.\nVậy phương sai của mẫu số liệu là 3,4.",
         "_slotContract": {
@@ -41175,7 +41180,7 @@
         "q": "Một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khách. Qua khảo sát, công ty nhận thấy cứ mỗi lần giảm giá vé 100 nghìn đồng/người thì số lượng khách tăng thêm 20 người. Gọi $x$ (triệu đồng) là số tiền giảm giá trên mỗi vé ($0 \\le x \\le 2$). Hãy tìm mức giảm giá $x$ (triệu đồng) để doanh thu của công ty đạt giá trị lớn nhất.",
         "answer": "0,5",
         "solution": "Bước 1: Gọi $x$ (triệu đồng) là số tiền giảm giá trên mỗi vé ($0 \\le x \\le 2$).\nGiá vé sau khi giảm là $2 - x$ (triệu đồng).\nSố khách hàng tương ứng là $200 + \\frac{x}{0,1} \\cdot 20 = 200 + 200x = 200(1+x)$ (người).\nBước 2: Doanh thu của công ty là hàm số $R(x) = (2 - x) \\cdot 200(1 + x) = 200(-x^2 + x + 2)$.\nBước 3: Đạo hàm $R'(x) = 200(-2x + 1)$. Cho $R'(x) = 0 \\Rightarrow x = 0,5$.\nBước 4: Lập bảng biến thiên hoặc kiểm tra giá trị tại các điểm biên, ta thấy $R(x)$ đạt cực đại tại $x = 0,5$. Vậy mức giảm giá để doanh thu lớn nhất là 0,5 triệu đồng.",
-        "id": "AI_DE_12_67492_D21_2_Q19_SWAP_5154",
+        "id": "AI_DE_12_67492_D21_2_Q20",
         "grade": "12",
         "subtopic_tag": "",
         "_slotContract": {
@@ -41196,10 +41201,10 @@
         "points": 0.5,
         "realworld_archetype": "UNG_DUNG_DAO_HAM_TIM_MIN_MAX_THUC_TE",
         "realworld_scene": "open_tank",
-        "q": "Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn để làm vườn rau, mặt tường đá dùng làm một cạnh chiều dài của hình chữ nhật và không cần rào. Diện tích lớn nhất của khu vườn rau có thể đạt được bằng bao nhiêu mét vuông? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
+        "q": "Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn để làm vườn rau, mặt tường đá dùng làm một cạnh chiều dài của hình chữ nhật và không cần rào. Diện tích lớn nhất của khu vườn rau có thể đạt được bằng bao nhiêu mét vuông? <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 420 214\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"44\" y=\"28\" width=\"332\" height=\"44\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"44\" y1=\"43\" x2=\"376\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"44\" y1=\"58\" x2=\"376\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"74\" y1=\"28\" x2=\"74\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"94\" y1=\"43\" x2=\"94\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"74\" y1=\"58\" x2=\"74\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"116\" y1=\"28\" x2=\"116\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"136\" y1=\"43\" x2=\"136\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"116\" y1=\"58\" x2=\"116\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"158\" y1=\"28\" x2=\"158\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"178\" y1=\"43\" x2=\"178\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"158\" y1=\"58\" x2=\"158\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"200\" y1=\"28\" x2=\"200\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"220\" y1=\"43\" x2=\"220\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"200\" y1=\"58\" x2=\"200\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"242\" y1=\"28\" x2=\"242\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"262\" y1=\"43\" x2=\"262\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"242\" y1=\"58\" x2=\"242\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"284\" y1=\"28\" x2=\"284\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"304\" y1=\"43\" x2=\"304\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"284\" y1=\"58\" x2=\"284\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"326\" y1=\"28\" x2=\"326\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"346\" y1=\"43\" x2=\"346\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"326\" y1=\"58\" x2=\"326\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"368\" y1=\"28\" x2=\"368\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"388\" y1=\"43\" x2=\"388\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"368\" y1=\"58\" x2=\"368\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"54\" font-size=\"13\" text-anchor=\"middle\" fill=\"#ffffff\" font-weight=\"bold\">Bức tường đá có sẵn</text><polygon points=\"94,72 326,72 354,174 66,174\" fill=\"#dcfce7\" stroke=\"#1e3a8a\" stroke-width=\"2.6\"/><line x1=\"94\" y1=\"72\" x2=\"326\" y2=\"72\" stroke=\"#475569\" stroke-width=\"2.2\"/><circle cx=\"116\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"154\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"192\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"230\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"268\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"306\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"116\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"154\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"192\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"230\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"268\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"306\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"116\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"154\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"192\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"230\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"268\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"306\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"198\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">Khu đất hình chữ nhật rào 3 cạnh sát tường</text></svg></div> <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 420 214\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"44\" y=\"28\" width=\"332\" height=\"44\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"44\" y1=\"43\" x2=\"376\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"44\" y1=\"58\" x2=\"376\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"74\" y1=\"28\" x2=\"74\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"94\" y1=\"43\" x2=\"94\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"74\" y1=\"58\" x2=\"74\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"116\" y1=\"28\" x2=\"116\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"136\" y1=\"43\" x2=\"136\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"116\" y1=\"58\" x2=\"116\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"158\" y1=\"28\" x2=\"158\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"178\" y1=\"43\" x2=\"178\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"158\" y1=\"58\" x2=\"158\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"200\" y1=\"28\" x2=\"200\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"220\" y1=\"43\" x2=\"220\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"200\" y1=\"58\" x2=\"200\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"242\" y1=\"28\" x2=\"242\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"262\" y1=\"43\" x2=\"262\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"242\" y1=\"58\" x2=\"242\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"284\" y1=\"28\" x2=\"284\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"304\" y1=\"43\" x2=\"304\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"284\" y1=\"58\" x2=\"284\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"326\" y1=\"28\" x2=\"326\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"346\" y1=\"43\" x2=\"346\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"326\" y1=\"58\" x2=\"326\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"368\" y1=\"28\" x2=\"368\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"388\" y1=\"43\" x2=\"388\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1\"/><line x1=\"368\" y1=\"58\" x2=\"368\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"54\" font-size=\"13\" text-anchor=\"middle\" fill=\"#ffffff\" font-weight=\"bold\">Bức tường đá có sẵn</text><polygon points=\"94,72 326,72 354,174 66,174\" fill=\"#dcfce7\" stroke=\"#1e3a8a\" stroke-width=\"2.6\"/><line x1=\"94\" y1=\"72\" x2=\"326\" y2=\"72\" stroke=\"#475569\" stroke-width=\"2.2\"/><circle cx=\"116\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"154\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"192\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"230\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"268\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"306\" cy=\"98\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"116\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"154\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"192\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"230\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"268\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"306\" cy=\"123\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"116\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"154\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"192\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"230\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"268\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><circle cx=\"306\" cy=\"148\" r=\"7.5\" fill=\"#22c55e\" fill-opacity=\"0.72\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"198\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">40 m lưới thép</text></svg></div>",
         "answer": "200",
         "solution": "Bước 1: Gọi chiều rộng của khu vườn hình chữ nhật là $x$ (mét) với điều kiện $0 < x < 20$.\nChiều dài của khu vườn sát bức tường đá là $40 - 2x$ (mét).\nBước 2: Diện tích của khu vườn hình chữ nhật được biểu diễn theo hàm số $S(x) = x(40 - 2x) = 40x - 2x^2$.\nBước 3: Xét hàm số $S(x) = -2x^2 + 40x$ trên khoảng $(0; 20)$.\nTính đạo hàm $S'(x) = -4x + 40$.\nCho $S'(x) = 0 \\Leftrightarrow -4x + 40 = 0 \\Leftrightarrow x = 10$ (thỏa mãn điều kiện).\nBước 4: Lập bảng biến thiên hoặc xét dấu đạo hàm, ta thấy hàm số đạt giá trị lớn nhất tại $x = 10$.\nGiá trị lớn nhất của diện tích là $S(10) = 10 \\cdot (40 - 2 \\cdot 10) = 200\\text{ m}^2$.",
-        "id": "AI_DE_12_67492_D21_2_Q20_SWAP_0425",
+        "id": "AI_DE_12_67492_D21_2_Q21",
         "grade": "12",
         "subtopic_tag": "",
         "_slotContract": {
@@ -41213,7 +41218,7 @@
         "_bankEditedTs": 1797786219678
       },
       {
-        "id": "AI_DE_12_67492_D21_2_Q21",
+        "id": "AI_DE_12_67492_D21_2_Q22",
         "grade": "12",
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_B7",
@@ -41223,7 +41228,7 @@
         "subtopic_tag": "B8_THUC_TE_CHUYEN_DONG_OXYZ",
         "realworld_archetype": "B8_THUC_TE_CHUYEN_DONG_OXYZ",
         "realworld_scene": "two_objects_xyz",
-        "q": "Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên các trục tính bằng mét), một thiết bị bay điều khiển từ xa xuất phát từ gốc tọa độ $O(0; 0; 0)$ chuyển động thẳng đều với vé-tơ vận tốc $\\vec{v} = (3; 4; 12)$ (m/s). Sau bao nhiêu giây thì thiết bị bay đạt được độ cao (tọa độ $z$) là $60$ mét? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\",\"aLabel\":\"O(0;0;0)\",\"bLabel\":\"M\",\"v1Label\":\"\\vec{v}=(3;4;12)\",\"v2Label\":\"\"}]",
+        "q": "Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên các trục tính bằng mét), một thiết bị bay điều khiển từ xa xuất phát từ gốc tọa độ $O(0; 0; 0)$ chuyển động thẳng đều với vé-tơ vận tốc $\\vec{v} = (3; 4; 12)$ (m/s). Sau bao nhiêu giây thì thiết bị bay đạt được độ cao (tọa độ $z$) là $60$ mét? <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 430 250\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><line x1=\"140\" y1=\"186\" x2=\"56.43\" y2=\"233.48\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"52,236 57.54,228.55 57.32,232.98 61.24,235.05\" fill=\"#334155\"/><line x1=\"140\" y1=\"186\" x2=\"379.9\" y2=\"186\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"385,186 376.5,189.74 378.88,186 376.5,182.26\" fill=\"#334155\"/><line x1=\"140\" y1=\"186\" x2=\"140\" y2=\"31.1\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"140,26 143.74,34.5 140,32.12 136.26,34.5\" fill=\"#334155\"/><text class=\"ms-txt ms-halo\" x=\"44\" y=\"248\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">x</text><text class=\"ms-txt ms-halo\" x=\"392\" y=\"191\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">y</text><text class=\"ms-txt ms-halo\" x=\"150\" y=\"32\" font-size=\"15\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">z</text><text class=\"ms-txt ms-halo\" x=\"124\" y=\"180\" font-size=\"14\" text-anchor=\"start\" fill=\"#0f172a\" font-style=\"italic\" font-weight=\"bold\">O</text><line x1=\"181.87\" y1=\"189.99\" x2=\"246.93\" y2=\"105.38\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"250.4,100.86 247.92,110.94 246.23,106.28 241.3,105.84\" fill=\"#1d4ed8\"/><rect x=\"169.87\" y=\"167.99\" width=\"24\" height=\"9\" rx=\"4\" fill=\"#0ea5e9\" stroke=\"#1e3a8a\" stroke-width=\"1.2\"/><line x1=\"163.87\" y1=\"166.99\" x2=\"176.87\" y2=\"166.99\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><line x1=\"186.87\" y1=\"166.99\" x2=\"199.87\" y2=\"166.99\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><circle cx=\"181.87\" cy=\"189.99\" r=\"4.5\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.3\"/><circle cx=\"250.4\" cy=\"100.86\" r=\"4.5\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"191.87\" y=\"205.99\" font-size=\"13\" text-anchor=\"start\" fill=\"#1e3a8a\" font-weight=\"bold\">A(10; 20; 5)</text><text class=\"ms-txt ms-halo\" x=\"258.4\" y=\"92.86\" font-size=\"13\" text-anchor=\"start\" fill=\"#dc2626\" font-weight=\"bold\">B(40; 60; 125)</text></svg></div>",
         "answer": "5",
         "solution": "Bước 1: Thiết lập phương trình chuyển động của thiết bị bay theo thời gian $t$ (giây). Với vận tốc $\\vec{v} = (3; 4; 12)$, vị trí của thiết bị tại thời điểm $t$ là $M(3t; 4t; 12t)$.\nBước 2: Theo giả thiết, độ cao của thiết bị bay là $60$ mét, tức là tọa độ $z$ của điểm $M$ bằng $60$.\nTa có phương trình: $12t = 60$.\nBước 3: Giải phương trình ta được $t = 5$.\nVậy sau $5$ giây thì thiết bị bay đạt độ cao $60$ mét.",
         "_slotContract": {
