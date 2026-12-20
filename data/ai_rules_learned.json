@@ -1,25 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T07:53:30.209Z",
+  "updatedAt": "2026-12-20T07:54:16.779Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxvjsr2r",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hình lăng trụ tam giác abc a'b'c' gọi g là trọng tâm triangle abc",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $G$ là trọng tâm $\\tria...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjsr2s",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho cấp số cộng u_n có u_1 = 2 và công sai d = 4 tính giá trị số hạng u_5",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 4$. Tính giá t...\"",
-      "createdAt": "20/12/2026"
-    },
     {
       "id": "ACC_mxvjsr2s",
       "code": "ALL_OK",
@@ -406,6 +388,24 @@
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác có các cạnh bên song song. Một mặt phẳng ...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjvcrs_gvm",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "đổi số đo của góc alpha = 120^ circ sang đơn vị rađian ta được kết quả là",
+      "reasonKey": "Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng giác)",
+      "label": "GV chấp nhận câu (Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng g): \"Đổi số đo của góc $\\alpha = 120^\\circ$ sang đơn vị rađian ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvjvcrs_gvt",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "đổi số đo của góc alpha = 120^ circ sang đơn vị rađian ta được kết quả là",
+      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Đổi số đo của góc $\\alpha = 120^\\circ$ sang đơn vị rađian ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -476,7 +476,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 2979,
+      "count": 2998,
       "updatedAt": "20/12/2026"
     },
     {
@@ -504,7 +504,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 203,
+      "count": 225,
       "updatedAt": "20/12/2026"
     },
     {
