@@ -1,11 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T16:50:37.531Z",
+  "updatedAt": "2026-12-20T16:50:46.491Z",
   "acceptedRules": [
-    {
-      "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
-      "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán."
-    },
     {
       "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
       "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
@@ -351,6 +347,15 @@
       "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
       "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển.",
       "label": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
+    },
+    {
+      "id": "ACC_mxw31ahi_8nj",
+      "code": "LEVEL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x có đạo hàm liên tục trên đoạn [-2 3] và đồ thị của hàm số y = f' x như hình vẽ bên khẳng đị",
+      "reasonKey": "Sai mức độ tại Câu 1: ma trận yêu cầu [NB] nhưng câu mang mức [TH]",
+      "label": "GV đã duyệt mức độ [TH] cho dạng câu: \"Cho hàm số $y = f(x)$ có đạo hàm liên tục trên đoạn $[-2; 3]$ và đồ ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -407,7 +412,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1371,
+      "count": 1375,
       "updatedAt": "20/12/2026"
     },
     {
@@ -428,14 +433,14 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 673,
+      "count": 675,
       "updatedAt": "20/12/2026"
     },
     {
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6455,
+      "count": 6456,
       "updatedAt": "20/12/2026"
     },
     {
