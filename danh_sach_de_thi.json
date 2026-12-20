@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T09:42:40.793Z",
+  "updatedAt": "2026-12-20T10:18:47.995Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_43190",
@@ -374,7 +374,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_91057",
@@ -553,7 +553,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 14,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_06533_M101",
@@ -741,7 +741,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_06533_M102",
@@ -929,7 +929,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_64964_M101",
@@ -1117,7 +1117,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_64964_M102",
@@ -1305,7 +1305,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_95850_D05_0",
@@ -1493,7 +1493,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1681,7 +1681,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1887,7 +1887,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -2093,7 +2093,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2299,7 +2299,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_60618_D06_0",
@@ -2505,7 +2505,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_73273_D07_0",
@@ -2711,7 +2711,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2908,7 +2908,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_00849_D08_0",
@@ -3105,7 +3105,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_10_65146_D01_0",
@@ -3320,7 +3320,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3535,7 +3535,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_77339_D09_0",
@@ -3551,7 +3551,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_11_57721_D01_0",
@@ -3766,7 +3766,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3981,7 +3981,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -4196,7 +4196,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_06421_D11_0",
@@ -4411,7 +4411,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_11_34993_D03_0",
@@ -4626,7 +4626,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4841,7 +4841,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -5056,7 +5056,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_12_13453_D12_0",
@@ -5271,7 +5271,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_10_98055_D04_1",
@@ -5486,7 +5486,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_10_50652_D01_0",
@@ -6781,7 +6781,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6996,7 +6996,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -7211,7 +7211,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1797756031122
+      "_updatedTs": 1797759764067
     }
   ],
   "pools": {
