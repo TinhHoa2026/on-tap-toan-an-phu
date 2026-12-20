@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-20T03:18:37.297Z",
+  "updatedAt": "2026-12-20T04:18:26.152Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "title": "Đề ôn luyện – Khối 12 – Đề 01",
       "durationMinutes": 15,
       "strictMode": false,
       "password": "",
@@ -39,13 +39,14 @@
           "pointsEach": 0.25
         }
       ],
-      "examCategory": "practice"
+      "examCategory": "practice",
+      "seqNumber": 1
     },
     {
       "id": "AI_DE_12_22720",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "title": "Đề ôn luyện – Khối 12 – Đề 01",
       "durationMinutes": 15,
       "strictMode": false,
       "password": "",
@@ -78,13 +79,14 @@
           "count": 1,
           "pointsEach": 0.25
         }
-      ]
+      ],
+      "seqNumber": 1
     },
     {
       "id": "AI_DE_12_27694",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "title": "Đề ôn luyện – Khối 12 – Đề 02",
       "durationMinutes": 15,
       "strictMode": false,
       "password": "",
@@ -118,13 +120,14 @@
           "pointsEach": 0.25
         }
       ],
-      "examCategory": "practice"
+      "examCategory": "practice",
+      "seqNumber": 2
     },
     {
       "id": "AI_DE_12_64914",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "title": "Đề ôn luyện – Khối 12 – Đề 01",
       "durationMinutes": 15,
       "strictMode": false,
       "password": "",
@@ -158,13 +161,14 @@
           "pointsEach": 0.25
         }
       ],
-      "examCategory": "practice"
+      "examCategory": "practice",
+      "seqNumber": 1
     },
     {
       "id": "AI_DE_12_14181",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề ôn luyện theo bài (AI Ma trận – Phản biện 2 vòng)",
+      "title": "Đề ôn luyện – Khối 12 – Đề 01",
       "durationMinutes": 15,
       "strictMode": false,
       "password": "",
@@ -198,13 +202,14 @@
           "pointsEach": 0.25
         }
       ],
-      "examCategory": "practice"
+      "examCategory": "practice",
+      "seqNumber": 1
     },
     {
       "id": "AI_DE_12_43190",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra giữa kì (AI Ma trận – Phản biện 2 vòng)",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 13",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -355,13 +360,15 @@
           "pointsEach": 0.5
         }
       ],
-      "examCategory": "test"
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 13
     },
     {
       "id": "AI_DE_12_91057",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng)",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 14",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -530,13 +537,15 @@
           "pointsEach": 0.5
         }
       ],
-      "examCategory": "test"
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 14
     },
     {
       "id": "AI_DE_12_06533_M101",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Mã đề 101",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 05",
       "durationMinutes": 90,
       "strictMode": true,
       "password": "",
@@ -714,13 +723,15 @@
           "pointsEach": 0.5
         }
       ],
-      "examCategory": "test"
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 5
     },
     {
       "id": "AI_DE_12_06533_M102",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Mã đề 102",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 06",
       "durationMinutes": 90,
       "strictMode": true,
       "password": "",
@@ -898,13 +909,15 @@
           "pointsEach": 0.5
         }
       ],
-      "examCategory": "test"
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 6
     },
     {
       "id": "AI_DE_12_64964_M101",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Mã đề 101",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 11",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -1082,13 +1095,15 @@
           "pointsEach": 0.5
         }
       ],
-      "examCategory": "test"
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 11
     },
     {
       "id": "AI_DE_12_64964_M102",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Mã đề 102",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 12",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -1266,13 +1281,15 @@
           "pointsEach": 0.5
         }
       ],
-      "examCategory": "test"
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 12
     },
     {
       "id": "AI_DE_12_95850_D05_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 05",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 01",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -1451,13 +1468,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 5
+      "seqNumber": 1,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_95850_D06_1",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 06",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 02",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -1636,13 +1654,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 6
+      "seqNumber": 2,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_01262_D03_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 03",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 01",
       "durationMinutes": 90,
       "strictMode": true,
       "password": "",
@@ -1839,13 +1858,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 3
+      "seqNumber": 1,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_01262_D04_1",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 04",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 02",
       "durationMinutes": 90,
       "strictMode": true,
       "password": "",
@@ -2042,13 +2062,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 4
+      "seqNumber": 2,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_01262_D05_2",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 05",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 03",
       "durationMinutes": 90,
       "strictMode": true,
       "password": "",
@@ -2245,13 +2266,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 5
+      "seqNumber": 3,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_60618_D06_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 06",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 04",
       "durationMinutes": 90,
       "strictMode": true,
       "password": "",
@@ -2448,13 +2470,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 6
+      "seqNumber": 4,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_73273_D07_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Ma trận – Phản biện 2 vòng) – Đề 07",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 03",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -2651,13 +2674,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 7
+      "seqNumber": 3,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_51125_D08_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề 01-CKI K12",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 04",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -2845,13 +2869,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 8
+      "seqNumber": 4,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_00849_D08_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 08",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 05",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -3039,52 +3064,56 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 8
+      "seqNumber": 5,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_10_65146_D01_0",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 10 – Đề AI (17 câu) – Đề 01",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 01",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
       "examCategory": "test",
-      "seqNumber": 1
+      "seqNumber": 1,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_10_65146_D02_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 10 – Đề AI (17 câu) – Đề 02",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 07",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
       "examCategory": "test",
-      "seqNumber": 2
+      "seqNumber": 7,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_77339_D09_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Đề 09 – Toán 12 – Đề AI (17 câu)",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 06",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
       "examCategory": "test",
-      "seqNumber": 9
+      "seqNumber": 6,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_11_57721_D01_0",
       "grade": "11",
       "chapterId": "T11_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 11 – Đề AI (21 câu) – Đề 01 – Toán 11 – Đề AI (21 câu) – Đề 01",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 01",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -3290,13 +3319,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 1
+      "seqNumber": 1,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_11_57721_D02_1",
       "grade": "11",
       "chapterId": "T11_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 11 – Đề AI (21 câu) – Đề 01 – Toán 11 – Đề AI (21 câu) – Đề 02",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 02",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -3502,13 +3532,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 2
+      "seqNumber": 2,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_50507_D10_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 10",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 07",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -3714,13 +3745,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 10
+      "seqNumber": 7,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_06421_D11_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 11",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 08",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -3926,13 +3958,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 11
+      "seqNumber": 8,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_11_34993_D03_0",
       "grade": "11",
       "chapterId": "T11_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 03",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 03",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -4138,13 +4171,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 3
+      "seqNumber": 3,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_11_89009_D04_0",
       "grade": "11",
       "chapterId": "T11_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 04",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 04",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -4350,13 +4384,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 4
+      "seqNumber": 4,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_40723_D11_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 11",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 09",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -4562,13 +4597,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 11
+      "seqNumber": 9,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_12_13453_D12_0",
       "grade": "12",
       "chapterId": "T12_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 12",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 10",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -4774,13 +4810,14 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 12
+      "seqNumber": 10,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_10_98055_D04_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 04",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 08",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -4986,72 +5023,83 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 4
+      "seqNumber": 8,
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_10_50652_D01_0",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện theo bài – Đề 01 – Toán 10 – Đề AI (10 câu) – Đề 01",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 02",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 1
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "seqNumber": 2
     },
     {
       "id": "AI_DE_10_50652_D02_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện theo bài – Đề 01 – Toán 10 – Đề AI (10 câu) – Đề 02",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 03",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 2
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "seqNumber": 3
     },
     {
       "id": "AI_DE_10_50652_D03_2",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện theo bài – Đề 01 – Toán 10 – Đề AI (10 câu) – Đề 03",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 3
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "seqNumber": 4
     },
     {
       "id": "AI_DE_10_50652_D04_3",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện theo bài – Đề 01 – Toán 10 – Đề AI (10 câu) – Đề 04",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 05",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 4
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "seqNumber": 5
     },
     {
       "id": "AI_DE_10_50652_D05_4",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện theo bài – Đề 01 – Toán 10 – Đề AI (10 câu) – Đề 05",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 06",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 5
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "seqNumber": 6
     }
   ],
   "pools": {
@@ -20486,7 +20534,7 @@
     {
       "code": "APHWHN",
       "examId": "AI_DE_12_13453_D12_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 12",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 10",
       "grade": "12",
       "password": "",
       "strictMode": true,
@@ -20500,7 +20548,7 @@
     {
       "code": "APSEJ5",
       "examId": "AI_DE_11_34993_D03_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 03",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 03",
       "grade": "11",
       "password": "",
       "strictMode": true,
@@ -20514,7 +20562,7 @@
     {
       "code": "APLP4R",
       "examId": "AI_DE_12_06421_D11_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 11",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 08",
       "grade": "12",
       "password": "",
       "strictMode": true,
@@ -20528,7 +20576,7 @@
     {
       "code": "APDK52",
       "examId": "AI_DE_12_50507_D10_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 (AI Giao việc – Hội đồng 25 CG) – Đề 10",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 07",
       "grade": "12",
       "password": "",
       "strictMode": true,
@@ -20542,7 +20590,7 @@
     {
       "code": "APV4UU",
       "examId": "AI_DE_10_65146_D02_1",
-      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 10 – Đề AI (17 câu) – Đề 02",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 07",
       "grade": "10",
       "password": "2026",
       "strictMode": true,
@@ -20556,7 +20604,7 @@
     {
       "code": "APCHEQ",
       "examId": "AI_DE_10_65146_D02_1",
-      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 10 – Đề AI (17 câu) – Đề 02",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 07",
       "grade": "10",
       "password": "2026",
       "strictMode": true,
@@ -20570,7 +20618,7 @@
     {
       "code": "AP67MS",
       "examId": "AI_DE_11_57721_D02_1",
-      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 01 – Toán 11 – Đề AI (21 câu) – Đề 01 – Toán 11 – Đề AI (21 câu) – Đề 02",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 02",
       "grade": "11",
       "password": "2026",
       "strictMode": true,
@@ -20584,7 +20632,7 @@
     {
       "code": "AP8DSL",
       "examId": "AI_DE_12_77339_D09_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 – Đề 09 – Toán 12 – Đề AI (17 câu)",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 06",
       "grade": "12",
       "password": "2026",
       "strictMode": true,
@@ -20609,5 +20657,6 @@
       "createdBy": "Admin THPT An Phú",
       "createdAt": "01:54:14 16/12/2026"
     }
-  ]
+  ],
+  "attemptGrants": {}
 }
