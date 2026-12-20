@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T20:27:37.444Z",
+  "updatedAt": "2026-12-20T20:27:43.224Z",
   "acceptedRules": [
     {
       "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
@@ -387,14 +387,14 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 7699,
+      "count": 7702,
       "updatedAt": "21/12/2026"
     },
     {
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 791,
+      "count": 792,
       "updatedAt": "21/12/2026"
     },
     {
