@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T04:22:02.245Z",
+  "updatedAt": "2026-12-20T04:22:27.052Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -3085,14 +3085,14 @@
       "id": "AI_DE_10_65146_D02_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 03",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 02",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
       "examCategory": "test",
-      "seqNumber": 3,
+      "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1"
     },
     {
@@ -4817,7 +4817,7 @@
       "id": "AI_DE_10_98055_D04_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 05",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 03",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -5023,83 +5023,73 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 5,
+      "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "AI_DE_10_50652_D01_0",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 02",
-      "durationMinutes": 90,
+      "title": "Đề ôn luyện – Khối 10 – Đề 01",
+      "durationMinutes": 15,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "test",
-      "testSubCategory": "cuoi_ki_1",
-      "manualPlacement": true,
-      "seqNumber": 2
+      "examCategory": "practice",
+      "seqNumber": 1
     },
     {
       "id": "AI_DE_10_50652_D02_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04",
-      "durationMinutes": 90,
+      "title": "Đề ôn luyện – Khối 10 – Đề 02",
+      "durationMinutes": 15,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "test",
-      "testSubCategory": "cuoi_ki_1",
-      "manualPlacement": true,
-      "seqNumber": 4
+      "examCategory": "practice",
+      "seqNumber": 2
     },
     {
       "id": "AI_DE_10_50652_D03_2",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 06",
-      "durationMinutes": 90,
+      "title": "Đề ôn luyện – Khối 10 – Đề 03",
+      "durationMinutes": 15,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "test",
-      "testSubCategory": "cuoi_ki_1",
-      "manualPlacement": true,
-      "seqNumber": 6
+      "examCategory": "practice",
+      "seqNumber": 3
     },
     {
       "id": "AI_DE_10_50652_D04_3",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 07",
-      "durationMinutes": 90,
+      "title": "Đề ôn luyện – Khối 10 – Đề 04",
+      "durationMinutes": 15,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "test",
-      "testSubCategory": "cuoi_ki_1",
-      "manualPlacement": true,
-      "seqNumber": 7
+      "examCategory": "practice",
+      "seqNumber": 4
     },
     {
       "id": "AI_DE_10_50652_D05_4",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 08",
-      "durationMinutes": 90,
+      "title": "Đề ôn luyện – Khối 10 – Đề 05",
+      "durationMinutes": 15,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "test",
-      "testSubCategory": "cuoi_ki_1",
-      "manualPlacement": true,
-      "seqNumber": 8
+      "examCategory": "practice",
+      "seqNumber": 5
     }
   ],
   "pools": {
