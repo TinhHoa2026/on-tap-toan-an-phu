@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T19:07:49.055Z",
+  "updatedAt": "2026-12-20T19:07:52.591Z",
   "acceptedRules": [
     {
       "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
@@ -371,7 +371,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1516,
+      "count": 1517,
       "updatedAt": "21/12/2026"
     },
     {
