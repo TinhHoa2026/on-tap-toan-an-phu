@@ -1,6 +1,6 @@
 {
-  "version": "6.0",
-  "updatedAt": "2026-12-20T08:38:43.238Z",
+  "version": "2.0",
+  "updatedAt": "2026-12-20T08:38:45.746Z",
   "acceptedRules": [
     {
       "id": "ACC_mxvjsr2s",
@@ -288,34 +288,6 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "20/12/2026"
-    }
-  ],
-  "learnedPatterns": [
-    {
-      "id": "PAT_mxvkupi3",
-      "grade": "12",
-      "chapterId": "T12_C4",
-      "levelTier": "chuan",
-      "subtopic_tag": "UNG_DUNG_TICH_PHAN_THE_TICH_THIET_DIEN",
-      "title": "Ứng dụng tích phân tính thể tích vật thể bằng thiết diện",
-      "methodSummary": "1. Xác định mặt cắt vuông góc trục $Oz$ tại độ cao $z$: thiết diện là hình vuông cạnh $2\\sqrt{R^2 - z^2} \\Rightarrow S(z) = 4(R^2 - z^2)$.\\n2. Tính thể tích phần vòm dưới: $V_1 = \\int_{0}^{z_0} S(z)\\,\\mathrm{d}z$.\\n3. Tính thể tích khối chóp trên: $V_2 = \\frac{1}{3} S(z_0) \\cdot h_{chóp}$ rồi cộng tổng $V = V_1 + V_2$.",
-      "sampleStemLatex": "Một mái vòm sảnh bảo tàng trong không gian $Oxyz$ gồm hai phần ghép khít: phần dưới ($0 \\le z \\le 2$) là giao của hai khối trụ $x^2 + z^2 \\le 9$ và $y^2 + z^2 \\le 9$; phần trên là chóp tứ giác đều có đáy là thiết diện tại $z = 2$, đỉnh $S(0; 0; 3{,}5)$. Tính tổng thể tích không gian bên trong mái vòm (làm tròn đến hàng phần mười).",
-      "commonTraps": "Xác định nhầm cạnh thiết diện là $\\sqrt{9 - z^2}$ thay vì $2\\sqrt{9 - z^2}$, dẫn đến diện tích thiết diện bị giảm 4 lần; hoặc lấy sai chiều cao chóp là $3{,}5$ thay vì $3{,}5 - 2 = 1{,}5$.",
-      "sceneKey": "mai_vom_bao_tang_giao_hai_tru",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "PAT_mxvlg1en",
-      "grade": "12",
-      "chapterId": "T12_C5",
-      "levelTier": "chuan",
-      "subtopic_tag": "TUONG_GIAO_DUONG_THANG_MAT_CAU_THUC_TE",
-      "title": "Chuyển động thẳng đều qua vùng phủ sóng mặt cầu (Radar - Máy bay)",
-      "methodSummary": "1. Chuyển đường bay d về dạng tham số theo t; 2. Tìm hình chiếu H của tâm I lên d qua phương trình tích vô hướng d(I, d); 3. Áp dụng định lý Pytago tính độ dài đoạn bay trong mặt cầu AB = 2*sqrt(R^2 - IH^2) rồi suy ra thời gian t = s/v.",
-      "sampleStemLatex": "Trong không gian $Oxyz$ (đơn vị: $\\text{km}$), trạm radar tại $I(1;2;0)$ tạo vùng sóng bán cầu $(S): (x-1)^2 + (y-2)^2 + z^2 \\le 225$ ($z \\ge 0$). Máy bay bay thẳng đều với vận tốc $864\\text{ km/h}$ theo đường thẳng $d: \\frac{x+7}{2} = \\frac{y-3}{2} = \\frac{z-5}{1}$. Tính thời gian máy bay bay liên tục trong vùng phủ sóng.",
-      "commonTraps": "Quên đồng nhất đơn vị giữa km/h và giây; giải phương trình tương giao bậc hai phức tạp thay vì dùng công thức dây cung AB = 2*sqrt(R^2 - d^2).",
-      "sceneKey": "radar_ban_cau_va_may_bay",
-      "createdAt": "20/12/2026"
     }
   ]
 }
