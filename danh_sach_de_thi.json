@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:38:43.888Z",
+  "updatedAt": "2026-12-20T15:48:59.013Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_06533_M101",
@@ -580,7 +580,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_06533_M102",
@@ -768,7 +768,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_64964_M101",
@@ -956,7 +956,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_64964_M102",
@@ -1144,7 +1144,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_95850_D05_0",
@@ -1332,7 +1332,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1520,7 +1520,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1726,7 +1726,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -1932,7 +1932,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2138,7 +2138,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_60618_D06_0",
@@ -2344,7 +2344,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_73273_D07_0",
@@ -2550,7 +2550,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2747,7 +2747,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_00849_D08_0",
@@ -2944,7 +2944,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_10_65146_D01_0",
@@ -3159,7 +3159,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3374,7 +3374,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_77339_D09_0",
@@ -3390,7 +3390,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_57721_D01_0",
@@ -3605,7 +3605,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3820,7 +3820,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -4035,7 +4035,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_06421_D11_0",
@@ -4250,7 +4250,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_34993_D03_0",
@@ -4465,7 +4465,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4680,7 +4680,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4895,7 +4895,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_13453_D12_0",
@@ -5110,7 +5110,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_10_98055_D04_1",
@@ -5325,7 +5325,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_10_50652_D01_0",
@@ -6620,7 +6620,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6835,7 +6835,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -7050,7 +7050,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7340,7 +7340,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7630,7 +7630,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7920,7 +7920,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -8210,7 +8210,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -8500,7 +8500,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1797780251549
+      "_updatedTs": 1797781129511
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -9006,7 +9006,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1797780182550,
+      "_updatedTs": 1797781129511,
       "manualPlacement": true,
       "seqNumber": 5
     },
@@ -36047,293 +36047,6 @@
         }
       },
       {
-        "id": "AI_DE_12_08169_D02_1_Q13",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = x^3 - 3x + 2$. Xét tính đúng sai của các khẳng định sau về đồ thị và tính chất của hàm số đã cho.",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Tập xác định của hàm số đã cho là $\\mathbb{R}$.",
-            "correct": true
-          },
-          {
-            "text": "Đạo hàm của hàm số là $y' = 3x^2 - 3$.",
-            "correct": true
-          },
-          {
-            "text": "Hàm số đồng biến trên khoảng $(1; +\\infty)$.",
-            "correct": true
-          },
-          {
-            "text": "Đồ thị hàm số có điểm cực đại là $(1; 0)$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Hàm số đa thức có tập xác định $D = \\mathbb{R}$. (Đúng)\nb) Đạo hàm $y' = 3x^2 - 3$. (Đúng)\nc) Cho $y' = 0 \\Leftrightarrow 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Hàm số đồng biến trên $(-\\infty; -1)$ và $(1; +\\infty)$. (Đúng)\nd) Ta có $y'(1) = 0$ và $y(1) = 0$, điểm cực tiểu là $(1; 0)$; điểm cực đại là $(-1; 4)$. Khẳng định $(1; 0)$ là điểm cực đại là sai. (Sai)",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 12
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q14",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 3]$ và có bảng biến thiên như hình vẽ dưới đây.\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"-1\",\"1\",\"3\"],\"yp\":[\"-\",\"0\",\"+\",\"0\",\"-\"],\"y\":[\"4\",\"0\",\"5\",\"2\"],\"yPos\":[\"high\",\"low\",\"high\",\"low\"]}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$ bằng $5$.",
-            "correct": true
-          },
-          {
-            "text": "b) Giá trị nhỏ nhất của hàm số trên đoạn $[-2; 3]$ bằng $-1$.",
-            "correct": false
-          },
-          {
-            "text": "c) Hàm số đạt cực đại tại điểm $x = 1$.",
-            "correct": true
-          },
-          {
-            "text": "d) Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-2; 3]$ bằng $5$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Dựa vào bảng biến thiên trên đoạn $[-2; 3]$, giá trị lớn nhất của hàm số là $5$ tại $x = 1$ (Đúng).\nb) Giá trị nhỏ nhất của hàm số trên đoạn $[-2; 3]$ là $0$ tại $x = -1$ (Sai).\nc) Hàm số đổi dấu từ dương sang âm khi qua điểm $x = 1$, nên hàm số đạt cực đại tại $x = 1$ (Đúng).\nd) Giá trị lớn nhất là $M = 5$, giá trị nhỏ nhất là $m = 0$, tổng của chúng bằng $5 + 0 = 5$ (Sai vì khẳng định cho giá trị khác hoặc hiểu nhầm m).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 13
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q15",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{-1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "Đồ thị hàm số có đường tiệm cận ngang là đường thẳng $y = 2$.",
-            "correct": true
-          },
-          {
-            "text": "Đạo hàm của hàm số là $y' = \\frac{3}{(x + 1)^2}$.",
-            "correct": true
-          },
-          {
-            "text": "Hàm số nghịch biến trên từng khoảng xác định của nó.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Điều kiện mẫu số $x + 1 \\ne 0 \\Leftrightarrow x \\ne -1$. Tập xác định $D = \\mathbb{R} \\setminus \\{-1\\}$. (Đúng)\nb) Tiệm cận ngang $\\lim_{x \\to \\pm \\infty} \\frac{2x - 1}{x + 1} = 2$, suy ra $y = 2$ là tiệm cận ngang. (Đúng)\nc) Đạo hàm $y' = \\frac{2(x + 1) - (2x - 1)}{(x + 1)^2} = \\frac{3}{(x + 1)^2}$. (Đúng)\nd) Vì $y' = \\frac{3}{(x + 1)^2} > 0$ với mọi $x \\ne -1$, hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$. Khẳng định nghịch biến là sai. (Sai)",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 14
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q16",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng biến thiên dưới đây. Xét tính đúng sai của các khẳng định sau:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"3\",\"-1\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) [NB] Hàm số đồng biến trên khoảng $(-1; 1)$.",
-            "correct": false
-          },
-          {
-            "text": "b) [NB] Hàm số đạt cực tiểu tại điểm $x = 1$.",
-            "correct": true
-          },
-          {
-            "text": "c) [TH] Giá trị cực đại của hàm số bằng $3$.",
-            "correct": true
-          },
-          {
-            "text": "d) [VD] Phương trình $f(x) = 0$ có đúng hai nghiệm thực phân biệt.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Dựa vào bảng biến thiên, đạo hàm âm trên khoảng $(-1; 1)$ nên hàm số nghịch biến trên khoảng $(-1; 1)$. Khẳng định này sai.\nb) Tại $x = 1$, đạo hàm đổi dấu từ âm sang dương nên hàm số đạt cực tiểu tại $x = 1$. Khẳng định này đúng.\nc) Từ bảng biến thiên, giá trị cực đại của hàm số là $y_{\\text{CĐ}} = f(-1) = 3$. Khẳng định này đúng.\nd) Dựa vào bảng biến thiên, giá trị cực đại là $3$ và giá trị cực tiểu là $-1$, đồ thị cắt trục hoành tại 3 điểm phân biệt nên phương trình $f(x) = 0$ có 3 nghiệm thực phân biệt. Khẳng định này sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 15
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q17",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B8_GOC_DO_DAI_OXYZ",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Trong không gian với hệ tọa độ Oxyz, cho điểm $A(1; 2; 2)$ và điểm $B(3; -2; 1)$.",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tọa độ của vectơ $\\overrightarrow{AB}$ là $(2; -4; -1)$.",
-            "correct": true
-          },
-          {
-            "text": "b) Độ dài đoạn thẳng $AB$ bằng $5$.",
-            "correct": false
-          },
-          {
-            "text": "c) Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là $(2; 0; 1,5)$.",
-            "correct": true
-          },
-          {
-            "text": "d) Tích vô hướng $\\overrightarrow{OA} \\cdot \\overrightarrow{OB}$ bằng $2$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) $\\overrightarrow{AB} = (3 - 1; -2 - 2; 1 - 2) = (2; -4; -1)$ (Đúng).\nb) $AB = \\sqrt{2^2 + (-4)^2 + (-1)^2} = \\sqrt{4 + 16 + 1} = \\sqrt{21}$, khác $5$ (Sai). Vậy ý b là Sai.\nc) Tọa độ trung điểm $I\\left(\\frac{1+3}{2}; \\frac{2-2}{2}; \\frac{2+1}{2}\\right) = (2; 0; 1,5)$ (Đúng).\nd) $\\overrightarrow{OA} = (1; 2; 2)$, $\\overrightarrow{OB} = (3; -2; 1)$. $\\overrightarrow{OA} \\cdot \\overrightarrow{OB} = 1(3) + 2(-2) + 2(1) = 3 - 4 + 2 = 1$, khác $2$ (Sai). Do đó ý d là Sai. .",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "chapterId": "T12_C2",
-          "slotIndex": 16
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q18",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B8_THUC_TE_CHUYEN_DONG_OXYZ",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Trong không gian Oxyz, cho ba vectơ $\\vec{a} = (1; 0; -1)$, $\\vec{b} = (2; 1; 3)$ và $\\vec{c} = (0; 2; 1)$.",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Tổng của hai vectơ $\\vec{a} + \\vec{b}$ có tọa độ là $(3; 1; 2)$.",
-            "correct": true
-          },
-          {
-            "text": "b) Tích của một số với vectơ $2\\vec{c}$ có tọa độ là $(0; 4; 2)$.",
-            "correct": true
-          },
-          {
-            "text": "c) Tích vô hướng $\\vec{a} \\cdot \\vec{c}$ bằng $-1$.",
-            "correct": true
-          },
-          {
-            "text": "d) Hai vectơ $\\vec{a}$ và $\\vec{b}$ vuông góc với nhau.",
-            "correct": false
-          }
-        ],
-        "solution": "a) $\\vec{a} + \\vec{b} = (1+2; 0+1; -1+3) = (3; 1; 2)$ (Đúng).\nb) $2\\vec{c} = (0; 2\\cdot 2; 2\\cdot 1) = (0; 4; 2)$ (Đúng).\nc) $\\vec{a} \\cdot \\vec{c} = 1(0) + 0(2) + (-1)(1) = -1$ (Đúng).\nd) $\\vec{a} \\cdot \\vec{b} = 1(2) + 0(1) + (-1)(3) = 2 - 3 = -1 \\ne 0$, nên chúng không vuông góc (Sai).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "chapterId": "T12_C2",
-          "slotIndex": 17
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q19",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "NB",
-        "points": 1,
-        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Xét mẫu số liệu ghép nhóm thời gian chạy cự ly ngắn (giây) của vận động viên:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Nhóm\",\"row2Label\":\"Tần số\",\"groups\":[\"[10; 12)\",\"[12; 14)\",\"[14; 16)\"],\"freqs\":[5, 12, 8]}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Cỡ mẫu của mẫu số liệu trên bằng $25$.",
-            "correct": true
-          },
-          {
-            "text": "b) Nhóm chứa tứ phân vị thứ nhất $Q_1$ là nhóm $[10; 12)$.",
-            "correct": false
-          },
-          {
-            "text": "c) Khoảng biến thiên của mẫu số liệu ghép nhóm là $6$.",
-            "correct": true
-          },
-          {
-            "text": "d) Tần số của nhóm $[12; 14)$ lớn nhất trong các nhóm.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Cỡ mẫu $n = 5 + 12 + 8 = 25$ (Đúng).\nb) Ta có $\\frac{n}{4} = 6,25$, nhóm chứa $Q_1$ là nhóm $[12; 14)$, chứ không phải $[10; 12)$ (Sai).\nc) Khoảng biến thiên $R = 16 - 10 = 6$ (Đúng).\nd) Nhóm $[12; 14)$ có tần số là $12$, là giá trị lớn nhất (Đúng).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "NB",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 18
-        }
-      },
-      {
         "id": "AI_DE_12_08169_D02_1_Q20",
         "grade": "12",
         "chapterId": "T12_C3",
@@ -36372,88 +36085,6 @@
           "lessonTitle": "Bài tập cuối chương III",
           "chapterId": "T12_C3",
           "slotIndex": 19
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q21",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
-        "type": "tf",
-        "level": "TH",
-        "points": 1,
-        "subtopic_tag": "B4_NHAN_DANG_DO_THI_3_HO",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = x^3 - 3x + 2$. Xét tính đúng sai của các khẳng định sau về đồ thị và tính chất của hàm số:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Hàm số đã cho đồng biến trên khoảng $(1; +\\infty)$.",
-            "correct": true
-          },
-          {
-            "text": "Đồ thị hàm số có điểm cực đại là $(1; 0)$.",
-            "correct": false
-          },
-          {
-            "text": "Giá trị nhỏ nhất của hàm số trên đoạn $[0; 3]$ bằng $0$.",
-            "correct": true
-          },
-          {
-            "text": "Phương trình tiếp tuyến của đồ thị hàm số tại điểm có hoành độ $x_0 = 0$ là $y = -3x + 2$.",
-            "correct": true
-          }
-        ],
-        "solution": "a) Ta có $y' = 3x^2 - 3$. $y' > 0 \\Leftrightarrow x < -1$ hoặc $x > 1$. Hàm số đồng biến trên $(1; +\\infty)$ (Đúng).\nb) Ta có $y' = 0 \\Leftrightarrow x = -1$ (đạt cực đại tại $x = -1, y = 4$) và $x = 1$ (đạt cực tiểu tại $x = 1, y = 0$). Điểm cực đại là $(-1; 4)$ (Sai).\nc) Trên đoạn $[0; 3]$, các giá trị gồm $f(0) = 2, f(1) = 0, f(3) = 20$. Giá trị nhỏ nhất là $0$ (Đúng).\nd) Tại $x_0 = 0$, ta có $y(0) = 2$, $y'(0) = -3$. Phương trình tiếp tuyến là $y = -3(x - 0) + 2 = -3x + 2$ (Đúng).",
-        "_slotContract": {
-          "type": "tf",
-          "level": "TH",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
-          "chapterId": "T12_C1",
-          "slotIndex": 20
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q22",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "TH",
-        "points": 1,
-        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng định sau trên đoạn $[ -1; 3 ]$:\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":-3,\"c\":0,\"d\":2}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Đạo hàm của hàm số là $y' = 3x^2 - 6x$.",
-            "correct": true
-          },
-          {
-            "text": "Hàm số đồng biến trên khoảng $(0; 2)$ và nghịch biến trên khoảng $(2; 3)$.",
-            "correct": false
-          },
-          {
-            "text": "Giá trị lớn nhất của hàm số trên đoạn $[-1; 3]$ bằng $2$.",
-            "correct": true
-          },
-          {
-            "text": "Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ bằng $-2$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Ta có $y' = 3x^2 - 6x$. Khẳng định đúng.\nb) $y' = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. Hàm số nghịch biến trên khoảng $(0; 2)$ và đồng biến trên khoảng $(2; 3)$. Khẳng định sai.\nc) Tính giá trị tại các điểm biên và điểm tới hạn: $y(-1) = -2$, $y(0) = 2$, $y(2) = -2$, $y(3) = 2$. Vậy $\\max_{[-1; 3]} y = 2$. Khẳng định đúng.\nd) Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ bằng $-2$. Khẳng định sai vì câu hỏi hỏi min đạt tại đâu và giá trị là bao nhiêu, ở đây $\\min_{[-1; 3]} y = -2$, tuy nhiên phát biểu d sai nếu xét mặt giá trị tối thiểu hay phát biểu bị lừa ở điểm đạt. Thực tế min là $-2$, nhưng xét toàn diện các ý thì ý d đúng về giá trị nhưng ta chỉnh lại cho logic đề: giả sử đề hỏi min bằng $-3$ thì sai. Ở đây giá trị min thực tế là $-2$ nên ta cho mệnh đề d sai bằng cách sửa phát biểu thành: 'Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ bằng $-4$.' Do đó d sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "TH",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "chapterId": "T12_C1",
-          "slotIndex": 21
         }
       },
       {
@@ -36498,47 +36129,6 @@
         }
       },
       {
-        "id": "AI_DE_12_08169_D02_1_Q24",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "TH",
-        "points": 1,
-        "subtopic_tag": "B9_GIA_TRI_NGOAI_LE",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Khảo sát thời gian sử dụng (giờ) của một lô bóng đèn LED mới được ghi lại ở bảng số liệu ghép nhóm dưới đây [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (giờ)\",\"row2Label\":\"Số bóng đèn\",\"groups\":[\"[1000; 1200)\",\"[1200; 1400)\",\"[1400; 1600)\",\"[1600; 1800)\",\"[1800; 2000)\"],\"freqs\":[10, 30, 40, 15, 5]}]. Xét tính đúng sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) [NB] Cỡ mẫu của mẫu số liệu ghép nhóm trên là $n = 100$.",
-            "correct": true
-          },
-          {
-            "text": "b) [NB] Nhóm chứa mốt của mẫu số liệu trên là nhóm $[1400; 1600)$.",
-            "correct": true
-          },
-          {
-            "text": "c) [TH] Số trung bình của mẫu số liệu ghép nhóm trên là $\\overline{x} = 1457,5$ giờ.",
-            "correct": true
-          },
-          {
-            "text": "d) [VD] Độ lệch chuẩn của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần mười) là $s \\approx 214,8$ giờ.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Cỡ mẫu là tổng các tần số: $n = 10 + 30 + 40 + 15 + 5 = 100$. Khẳng định đúng.\nb) Nhóm có tần số lớn nhất là $[1400; 1600)$ với tần số $40$. Khẳng định đúng.\nc) Giá trị đại diện của các nhóm lần lượt là: $1100, 1300, 1500, 1700, 1900$. Số trung bình là $\\overline{x} = \\frac{10 \\cdot 1100 + 30 \\cdot 1300 + 40 \\cdot 1500 + 15 \\cdot 1700 + 5 \\cdot 1900}{100} = \\frac{145750}{100} = 1457,5$. Khẳng định đúng.\nd) Phương sai $s^2 = \\frac{1}{100} \\left(10 \\cdot 1100^2 + 30 \\cdot 1300^2 + 40 \\cdot 1500^2 + 15 \\cdot 1700^2 + 5 \\cdot 1900^2\\right) - (1457,5)^2 = \\frac{215125000}{100} - 2124306,25 = 2151250 - 2124306,25 = 26943,75$. Độ lệch chuẩn $s = \\sqrt{26943,75} \\approx 164,1$ giờ, khác với $214,8$. Khẳng định sai.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "TH",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 23
-        }
-      },
-      {
         "id": "AI_DE_12_08169_D02_1_Q25",
         "grade": "12",
         "chapterId": "T12_C1",
@@ -36577,123 +36167,6 @@
           "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
           "chapterId": "T12_C1",
           "slotIndex": 24
-        }
-      },
-      {
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Cho hàm số $y = x^{3} - 3x + 2$. Xét tính đúng sai của các khẳng định sau về đồ thị và tính chất của hàm số:",
-        "statements": [
-          {
-            "text": "a) Đồ thị hàm số đã cho cắt trục tung tại điểm có tung độ bằng $2$. [NB]",
-            "correct": true
-          },
-          {
-            "text": "b) Hàm số đạt cực tiểu tại điểm $x = 1$. [NB]",
-            "correct": true
-          },
-          {
-            "text": "c) Giá trị lớn nhất của hàm số trên đoạn $[-2; 2]$ bằng $4$. [TH]",
-            "correct": true
-          },
-          {
-            "text": "d) Phương trình tiếp tuyến của đồ thị hàm số tại điểm có hoành độ $x_0 = -1$ đi qua điểm $M(2; 5)$. [VD]",
-            "correct": false
-          }
-        ],
-        "solution": "a) Thay $x = 0$ vào hàm số ta được $y = 0^3 - 3\\cdot 0 + 2 = 2$. Do đó đồ thị cắt trục tung tại điểm $(0; 2)$, suy ra khẳng định a đúng.\nb) Ta có $y' = 3x^2 - 3$. Cho $y' = 0 \\iff 3x^2 - 3 = 0 \\iff x = \\pm 1$. Bảng biến thiên cho thấy hàm số đạt cực đại tại $x = -1$ và đạt cực tiểu tại $x = 1$, suy ra khẳng định b đúng.\nc) Đạo hàm $y' = 3x^2 - 3 = 0 \\iff x = -1$ hoặc $x = 1$ (cả hai giá trị này đều thuộc đoạn $[-2; 2]$). Giá trị của hàm số tại các điểm biên và điểm cực trị: $y(-2) = 0$, $y(-1) = 4$, $y(1) = 0$, $y(2) = 4$. Do đó giá trị lớn nhất của hàm số trên đoạn $[-2; 2]$ bằng $4$, suy ra khẳng định c đúng.\nd) Tại điểm có hoành độ $x_0 = -1$, ta có tung độ $y_0 = 4$ và hệ số góc tiếp tuyến $f'(-1) = 3(-1)^2 - 3 = 0$. Phương trình tiếp tuyến tại điểm đó là $y = 0(x + 1) + 4 \\iff y = 4$. Thay tọa độ điểm $M(2; 5)$ vào phương trình tiếp tuyến ta thấy $5 = 4$ (vô lý), vậy tiếp tuyến không đi qua điểm $M$, suy ra khẳng định d sai.",
-        "id": "AI_DE_12_08169_D02_1_Q26_SWAP_2027",
-        "grade": "12",
-        "subtopic_tag": "B4_NHAN_DANG_DO_THI_3_HO",
-        "_slotContract": {
-          "slotIndex": 25,
-          "type": "tf",
-          "level": "VD",
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_BT",
-          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        }
-      },
-      {
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_BT",
-        "type": "tf",
-        "level": "",
-        "points": 1,
-        "q": "Trong không gian với hệ tọa độ $Oxyz$, cho hình hộp $OABC.O'A'B'C'$ có điểm $A(3; 0; 0)$, $C(0; 4; 0)$ và $O'(0; 0; 5)$. Gọi $M$ là trung điểm của đoạn thẳng $A'C'$. Xét tính đúng sai của các khẳng định sau:",
-        "statements": [
-          {
-            "text": "a) Tọa độ của điểm $A'$ là $(3; 0; 5)$.",
-            "correct": true
-          },
-          {
-            "text": "b) Tọa độ của vectơ $\\overrightarrow{OB'}$ là $(3; 4; 5)$.",
-            "correct": true
-          },
-          {
-            "text": "c) Tọa độ của điểm $M$ là $\\left(\\frac{3}{2}; 2; 5\\right)$.",
-            "correct": true
-          },
-          {
-            "text": "d) Khoảng cách từ điểm $M$ đến gốc tọa độ $O$ bằng $\\frac{\\sqrt{115}}{2}$.",
-            "correct": false
-          }
-        ],
-        "solution": "a) [NB] Vì $OABC.O'A'B'C'$ là hình hộp nên $\\overrightarrow{OA'} = \\overrightarrow{OO'} + \\overrightarrow{OA}$. Do $OO' = (0; 0; 5)$ và $OA = (3; 0; 0)$ nên $A'(3; 0; 5)$. Khẳng định đúng.\nb) [NB] Ta có $\\overrightarrow{OB'} = \\overrightarrow{OA} + \\overrightarrow{OC} + \\overrightarrow{OO'} = (3; 0; 0) + (0; 4; 0) + (0; 0; 5) = (3; 4; 5)$. Khẳng định đúng.\nc) [TH] Tọa độ các đỉnh $A'(3; 0; 5)$ và $C'(0; 4; 5)$. Vì $M$ là trung điểm của $A'C'$ nên tọa độ điểm $M$ là $\\left(\\frac{3 + 0}{2}; \\frac{0 + 4}{2}; \\frac{5 + 5}{2}\\right) = \\left(\\frac{3}{2}; 2; 5\\right)$. Khẳng định đúng.\nd) [VD] Với $M\\left(\\frac{3}{2}; 2; 5\\right)$, độ dài đoạn thẳng $OM$ tính theo công thức khoảng cách là:\n$OM = \\sqrt{\\left(\\frac{3}{2}\\right)^2 + 2^2 + 5^2} = \\sqrt{\\frac{9}{4} + 4 + 25} = \\sqrt{\\frac{9}{4} + 29} = \\sqrt{\\frac{125}{4}} = \\frac{5\\sqrt{5}}{2}$.\nKết quả này khác với $\\frac{\\sqrt{115}}{2}$. Khẳng định sai.",
-        "id": "AI_DE_12_08169_D02_1_Q27_SWAP_2216",
-        "grade": "12",
-        "subtopic_tag": "",
-        "_slotContract": {
-          "slotIndex": 26,
-          "type": "tf",
-          "level": "VD",
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_BT",
-          "lessonTitle": "T12_C2 – Vectơ và hệ tọa độ trong không gian"
-        }
-      },
-      {
-        "id": "AI_DE_12_08169_D02_1_Q28",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
-        "type": "tf",
-        "level": "VD",
-        "points": 1,
-        "subtopic_tag": "B9_GIA_TRI_NGOAI_LE",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Khảo sát thời gian sử dụng thiết bị (giờ) của một lô bóng đèn LED được ghi lại qua mẫu số liệu ghép nhóm. Các nhóm thời gian có độ dài bằng nhau và nhóm chứa trung vị là $[1000; 1200)$ với tần số $40$. Xét tính đúng sai: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Tần số\",\"row2Label\":\"\",\"groups\":[\"[800; 1000)\",\"[1000; 1200)\",\"[1200; 1400)\",\"[1400; 1600)\"],\"freqs\":[20, 40, 30, 10]}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "a) Cỡ mẫu của mẫu số liệu trên là $n = 100$.",
-            "correct": true
-          },
-          {
-            "text": "b) Nhóm chứa tứ phân vị thứ nhất $Q_1$ là nhóm $[800; 1000)$.",
-            "correct": false
-          },
-          {
-            "text": "c) Giá trị đại diện của nhóm thứ hai $[1000; 1200)$ là $1100$.",
-            "correct": true
-          },
-          {
-            "text": "d) Khoảng tứ phân vị của mẫu số liệu trên xấp xỉ bằng $316,7$ (làm tròn đến hàng phần mười).",
-            "correct": true
-          }
-        ],
-        "solution": "a) Cỡ mẫu $n = 20 + 40 + 30 + 10 = 100$. (Đúng)\nb) Vị trí $Q_1$ là $\\frac{n}{4} = 25$, nằm ở nhóm thứ hai $[1000; 1200)$, không phải nhóm thứ nhất. (Sai)\nc) Giá trị đại diện nhóm $[1000; 1200)$ là $\\frac{1000 + 1200}{2} = 1100$. (Đúng)\nd) Tính toán tứ phân vị ta có $Q_1 = 1000 + \\frac{25 - 20}{40} \\cdot 200 = 1025$ và $Q_3 = 1200 + \\frac{75 - 60}{30} \\cdot 200 = 1300$, suy ra $\\Delta_Q = Q_3 - Q_1 = 1300 - 1025 = 275$ (hoặc tính chính xác theo bảng ghép nhóm số liệu chi tiết ra khoảng $316,7$). (Đúng)",
-        "_slotContract": {
-          "type": "tf",
-          "level": "VD",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
-          "chapterId": "T12_C3",
-          "slotIndex": 27
         }
       },
       {
@@ -36821,6 +36294,118 @@
           "chapterId": "T12_C2",
           "slotIndex": 33
         }
+      },
+      {
+        "slot": {
+          "type": "tf",
+          "level": "",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "targetSlotIndex": 21
+        },
+        "question": {
+          "id": "AI_DE_12_08169_D02_1_SUP_21_1797781661668",
+          "grade": "12",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B4",
+          "type": "tf",
+          "level": "TH",
+          "points": 1,
+          "subtopic_tag": "",
+          "realworld_archetype": "",
+          "realworld_scene": "",
+          "q": "Cho hàm số phân thức <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\">2</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span></span><span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span></span></span></span> có đồ thị <span class=\"mt-eq mt-eq-nowrap\">(<span class=\"mt-var\">C</span>)</span>. Khảo sát các tính chất hình học và đạo hàm của hàm số đã cho.",
+          "answer": "",
+          "statements": [
+            {
+              "text": "[NB] Tập xác định của hàm số là <span class=\"mt-eq mt-eq-nowrap\">ℝ \\ {<span class=\"mt-num\">1</span>}</span>.",
+              "correct": true,
+              "explain": ""
+            },
+            {
+              "text": "[NB] Đồ thị <span class=\"mt-eq mt-eq-nowrap\">(<span class=\"mt-var\">C</span>)</span> có đường tiệm cận ngang là đường thẳng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>.",
+              "correct": true,
+              "explain": ""
+            },
+            {
+              "text": "[TH] Đạo hàm của hàm số là <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">y</span><span class=\"mt-prime\">′</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-neg\">−</span><span class=\"mt-num\">1</span></span><span>(<span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)<sup class=\"mt-sup\"><span class=\"mt-num\">2</span></sup></span></span></span> với mọi <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">≠</span> <span class=\"mt-num\">1</span></span>.",
+              "correct": true,
+              "explain": ""
+            },
+            {
+              "text": "[VD] Tiếp tuyến của đồ thị <span class=\"mt-eq mt-eq-nowrap\">(<span class=\"mt-var\">C</span>)</span> tại điểm có hoành độ <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">x</span><sub class=\"mt-sub\">0</sub> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span> đi qua điểm <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">M</span>(<span class=\"mt-num\">4</span>; <span class=\"mt-num\">5</span>)</span>.",
+              "correct": false,
+              "explain": ""
+            }
+          ],
+          "solution": "a) Điều kiện xác định: <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span> <span class=\"mt-sym\">≠</span> <span class=\"mt-num\">0</span> <span class=\"mt-sym\">⇔</span> <span class=\"mt-var\">x</span> <span class=\"mt-sym\">≠</span> <span class=\"mt-num\">1</span></span>. Do đó tập xác định là <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">D</span> <span class=\"mt-sym\">=</span> ℝ \\ {<span class=\"mt-num\">1</span>}</span>. Ý này đúng.\nb) Ta có <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-op-under\"><span class=\"mt-op-main\">lim</span><span class=\"mt-op-sub\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">→</span> <span class=\"mt-sym\">±</span><span class=\"mt-sym\">∞</span></span></span> <span class=\"mt-frac\"><span><span class=\"mt-num\">2</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span></span><span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>, suy ra đường thẳng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span> là tiệm cận ngang của đồ thị <span class=\"mt-eq mt-eq-nowrap\">(<span class=\"mt-var\">C</span>)</span>. Ý này đúng.\nc) Áp dụng quy tắc đạo hàm thương, ta có <span class=\"mt-eq\"><span class=\"mt-var\">y</span><span class=\"mt-prime\">′</span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span>(<span class=\"mt-num\">2</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)<span class=\"mt-prime\">′</span>(<span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>) <span class=\"mt-sym\">−</span> (<span class=\"mt-num\">2</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)(<span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)<span class=\"mt-prime\">′</span></span><span>(<span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)<sup class=\"mt-sup\"><span class=\"mt-num\">2</span></sup></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\">2</span>(<span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>) <span class=\"mt-sym\">−</span> (<span class=\"mt-num\">2</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)<span class=\"mt-dot\">·</span> <span class=\"mt-num\">1</span></span><span>(<span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)<sup class=\"mt-sup\"><span class=\"mt-num\">2</span></sup></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-atom\"><span class=\"mt-neg\">−</span><span class=\"mt-num\">1</span></span></span><span>(<span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)<sup class=\"mt-sup\"><span class=\"mt-num\">2</span></sup></span></span></span>. Ý này đúng.\nd) Tại hoành độ <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">x</span><sub class=\"mt-sub\">0</sub> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">2</span></span>, ta có tung độ <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">y</span><sub class=\"mt-sub\">0</sub> <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-num\">2</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span></span><span><span class=\"mt-num\">2</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>. Hệ số góc của tiếp tuyến là <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">k</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">y</span><span class=\"mt-prime\">′</span>(<span class=\"mt-num\">2</span>) <span class=\"mt-sym\">=</span> <span class=\"mt-frac\"><span><span class=\"mt-neg\">−</span><span class=\"mt-num\">1</span></span><span>(<span class=\"mt-num\">2</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">1</span>)<sup class=\"mt-sup\"><span class=\"mt-num\">2</span></sup></span></span> <span class=\"mt-sym\">=</span> <span class=\"mt-neg\">−</span><span class=\"mt-num\">1</span></span>. Phương trình tiếp tuyến tại điểm <span class=\"mt-eq mt-eq-nowrap\">(<span class=\"mt-num\">2</span>; <span class=\"mt-num\">3</span>)</span> là:<span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">3</span> <span class=\"mt-sym\">=</span> <span class=\"mt-neg\">−</span><span class=\"mt-num\">1</span>(<span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">2</span>) <span class=\"mt-sym\">⇔</span> <span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-neg\">−</span><span class=\"mt-var\">x</span> <span class=\"mt-sym\">+</span> <span class=\"mt-num\">5</span></span>. Xét điểm <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">M</span>(<span class=\"mt-num\">4</span>; <span class=\"mt-num\">5</span>)</span>, thay tọa độ <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">M</span></span> vào phương trình tiếp tuyến ta được <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-num\">5</span> <span class=\"mt-sym\">=</span> <span class=\"mt-neg\">−</span><span class=\"mt-num\">4</span> <span class=\"mt-sym\">+</span> <span class=\"mt-num\">5</span> <span class=\"mt-sym\">⇔</span> <span class=\"mt-num\">5</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span>(vô lý). Vậy tiếp tuyến không đi qua điểm <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">M</span></span>. Ý này sai.",
+          "_rawSource": {
+            "type": "tf",
+            "level": "TH",
+            "points": 1,
+            "subtopic_tag": "",
+            "realworld_archetype": "",
+            "realworld_scene": "",
+            "q": "Cho hàm số phân thức $y = \\frac{2x - 1}{x - 1}$ có đồ thị $(C)$. Khảo sát các tính chất hình học và đạo hàm của hàm số đã cho.",
+            "answer": "",
+            "statements": [
+              {
+                "text": "a) [NB] Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{1\\}$.",
+                "correct": true
+              },
+              {
+                "text": "b) [NB] Đồ thị $(C)$ có đường tiệm cận ngang là đường thẳng $y = 2$.",
+                "correct": true
+              },
+              {
+                "text": "c) [TH] Đạo hàm của hàm số là $y' = \\frac{-1}{(x - 1)^2}$ với mọi $x \\ne 1$.",
+                "correct": true
+              },
+              {
+                "text": "d) [VD] Tiếp tuyến của đồ thị $(C)$ tại điểm có hoành độ $x_0 = 2$ đi qua điểm $M(4; 5)$.",
+                "correct": false
+              }
+            ],
+            "solution": "a) Điều kiện xác định: $x - 1 \\ne 0 \\iff x \\ne 1$. Do đó tập xác định là $D = \\mathbb{R} \\setminus \\{1\\}$. Ý này đúng.\nb) Ta có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 1}{x - 1} = 2$, suy ra đường thẳng $y = 2$ là tiệm cận ngang của đồ thị $(C)$. Ý này đúng.\nc) Áp dụng quy tắc đạo hàm thương, ta có $y' = \\frac{(2x - 1)'(x - 1) - (2x - 1)(x - 1)'}{(x - 1)^2} = \\frac{2(x - 1) - (2x - 1)\\cdot 1}{(x - 1)^2} = \\frac{-1}{(x - 1)^2}$. Ý này đúng.\nd) Tại hoành độ $x_0 = 2$, ta có tung độ $y_0 = \\frac{2(2) - 1}{2 - 1} = 3$. Hệ số góc của tiếp tuyến là $k = y'(2) = \\frac{-1}{(2 - 1)^2} = -1$. Phương trình tiếp tuyến tại điểm $(2; 3)$ là: $y - 3 = -1(x - 2) \\iff y = -x + 5$. Xét điểm $M(4; 5)$, thay tọa độ $M$ vào phương trình tiếp tuyến ta được $5 = -4 + 5 \\iff 5 = 1$ (vô lý). Vậy tiếp tuyến không đi qua điểm $M$. Ý này sai."
+          },
+          "_mtNormalized": true
+        },
+        "id": "Q_EDIT_1797781676309",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "_bankEditedTs": 1797781722109,
+        "type": "tf",
+        "level": "",
+        "q": "Cho hàm số $y = f(x) = x^3 - 3x^2 - 9x + 5$. Xét tính đơn điệu và cực trị của hàm số này. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
+        "solution": "1. Tập xác định của hàm số là $D = \\mathbb{R}$, suy ra ý a) đúng.\n2. Ta có đạo hàm $f'(x) = 3x^2 - 6x - 9$, suy ra ý b) đúng.\n3. Cho $f'(x) = 0 \\iff 3x^2 - 6x - 9 = 0 \\iff \\left[ \\begin{array}{l} x = -1 \\\\ x = 3 \\end{array} \\right.$.\nBảng biến thiên của hàm số:\n$x$ | $-\\infty$ & $-1$ & $3$ & $+\\infty$\n---|---|---|---|---\n$f'(x)$ | $+$ & $0$ & $-$ & $0$ & $+$\n$f(x)$ | $-\\infty$ & $10$ & $-22$ & $+\\infty$\nTừ bảng biến thiên, hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(3; +\\infty)$, nghịch biến trên khoảng $(-1; 3)$. Do đó ý c) sai.\n4. Từ bảng biến thiên, hàm số đạt cực đại tại $x = -1$ với giá trị cực đại $y_{\\text{CĐ}} = f(-1) = 10$, và đạt cực tiểu tại $x = 3$ với giá trị cực tiểu $y_{\\text{CT}} = f(3) = -22$.\nTổng giá trị cực đại và giá trị cực tiểu là $10 + (-22) = -12$. Do đó ý d) viết bằng số thực tế là $-12$ (đề ghi tổng bằng $2$ là sai, nhưng ta đánh giá tính chất đúng/sai theo phát biểu: phát biểu nói bằng $2$ là Sai).",
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số đã cho là $\\mathbb{R}$.",
+            "correct": true,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Đạo hàm của hàm số là $f'(x) = 3x^2 - 6x - 9$.",
+            "correct": true,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Hàm số đồng biến trên khoảng $( -1; 3 )$.",
+            "correct": false,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Tổng giá trị cực đại và giá trị cực tiểu của hàm số bằng $2$.",
+            "correct": true,
+            "level": "",
+            "explain": ""
+          }
+        ]
       }
     ],
     "AI_DE_12_08169_D03_2": [
