@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T04:22:27.052Z",
+  "updatedAt": "2026-12-20T04:47:14.467Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -40,7 +40,8 @@
         }
       ],
       "examCategory": "practice",
-      "seqNumber": 1
+      "seqNumber": 1,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_22720",
@@ -80,7 +81,8 @@
           "pointsEach": 0.25
         }
       ],
-      "seqNumber": 1
+      "seqNumber": 1,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_27694",
@@ -121,7 +123,8 @@
         }
       ],
       "examCategory": "practice",
-      "seqNumber": 2
+      "seqNumber": 2,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_64914",
@@ -162,7 +165,8 @@
         }
       ],
       "examCategory": "practice",
-      "seqNumber": 1
+      "seqNumber": 1,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_14181",
@@ -203,7 +207,8 @@
         }
       ],
       "examCategory": "practice",
-      "seqNumber": 1
+      "seqNumber": 1,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_43190",
@@ -362,7 +367,8 @@
       ],
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
-      "seqNumber": 13
+      "seqNumber": 13,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_91057",
@@ -539,7 +545,8 @@
       ],
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
-      "seqNumber": 14
+      "seqNumber": 14,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_06533_M101",
@@ -725,7 +732,8 @@
       ],
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
-      "seqNumber": 5
+      "seqNumber": 5,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_06533_M102",
@@ -911,7 +919,8 @@
       ],
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
-      "seqNumber": 6
+      "seqNumber": 6,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_64964_M101",
@@ -1097,7 +1106,8 @@
       ],
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
-      "seqNumber": 11
+      "seqNumber": 11,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_64964_M102",
@@ -1283,7 +1293,8 @@
       ],
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
-      "seqNumber": 12
+      "seqNumber": 12,
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_95850_D05_0",
@@ -1469,7 +1480,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 1,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1655,7 +1667,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 2,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1859,7 +1872,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 1,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -2063,7 +2077,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 2,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2267,7 +2282,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 3,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_60618_D06_0",
@@ -2471,7 +2487,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 4,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_73273_D07_0",
@@ -2675,7 +2692,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 3,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2870,7 +2888,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 4,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_00849_D08_0",
@@ -3065,7 +3084,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 5,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_10_65146_D01_0",
@@ -3079,21 +3099,23 @@
       "matrix": [],
       "examCategory": "test",
       "seqNumber": 1,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_10_65146_D02_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 02",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 03",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
       "examCategory": "test",
-      "seqNumber": 2,
-      "testSubCategory": "cuoi_ki_1"
+      "seqNumber": 3,
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_77339_D09_0",
@@ -3107,7 +3129,8 @@
       "matrix": [],
       "examCategory": "test",
       "seqNumber": 6,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_11_57721_D01_0",
@@ -3320,7 +3343,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 1,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3533,7 +3557,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 2,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -3746,7 +3771,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 7,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_06421_D11_0",
@@ -3959,7 +3985,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 8,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_11_34993_D03_0",
@@ -4172,7 +4199,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 3,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4385,7 +4413,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 4,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4598,7 +4627,8 @@
       ],
       "examCategory": "test",
       "seqNumber": 9,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_12_13453_D12_0",
@@ -4811,13 +4841,14 @@
       ],
       "examCategory": "test",
       "seqNumber": 10,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_10_98055_D04_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 03",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 05",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -5023,73 +5054,94 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 3,
-      "testSubCategory": "cuoi_ki_1"
+      "seqNumber": 5,
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban"
     },
     {
       "id": "AI_DE_10_50652_D01_0",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện – Khối 10 – Đề 01",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 02",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 1
+      "examCategory": "test",
+      "levelTier": "co_ban",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "_updatedTs": 1797742034459,
+      "seqNumber": 2
     },
     {
       "id": "AI_DE_10_50652_D02_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện – Khối 10 – Đề 02",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 2
+      "examCategory": "test",
+      "levelTier": "co_ban",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "_updatedTs": 1797742034459,
+      "seqNumber": 4
     },
     {
       "id": "AI_DE_10_50652_D03_2",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện – Khối 10 – Đề 03",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 06",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 3
+      "examCategory": "test",
+      "levelTier": "co_ban",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "_updatedTs": 1797742034459,
+      "seqNumber": 6
     },
     {
       "id": "AI_DE_10_50652_D04_3",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện – Khối 10 – Đề 04",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 07",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 4
+      "examCategory": "test",
+      "levelTier": "co_ban",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "_updatedTs": 1797742034459,
+      "seqNumber": 7
     },
     {
       "id": "AI_DE_10_50652_D05_4",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề ôn luyện – Khối 10 – Đề 05",
-      "durationMinutes": 15,
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 08",
+      "durationMinutes": 90,
       "strictMode": false,
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "examCategory": "practice",
-      "seqNumber": 5
+      "examCategory": "test",
+      "levelTier": "co_ban",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "_updatedTs": 1797742034459,
+      "seqNumber": 8
     }
   ],
   "pools": {
