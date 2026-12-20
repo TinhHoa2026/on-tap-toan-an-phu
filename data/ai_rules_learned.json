@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T12:59:30.144Z",
+  "updatedAt": "2026-12-20T13:01:46.141Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -241,6 +241,15 @@
       "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu",
       "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Đổi số đo của góc $\\alpha = 120^\\circ$ sang đơn vị rađian ...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvuuscl_g65",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một hội trường thiết kế gồm 10 hàng ghế hàng đầu tiên có 20 ghế và mỗi hàng sau có nhiều hơn hàng ngay trước n",
+      "reasonKey": "Câu [VD] Trả lời ngắn/Tự luận chưa phải bài toán thực tế (bắt buộc gắn bối cảnh ",
+      "label": "GV chấp nhận câu (Câu [VD] Trả lời ngắn/Tự luận chưa phải bài toán thực t): \"Một hội trường thiết kế gồm $10$ hàng ghế, hàng đầu tiên c...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -297,7 +306,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 733,
+      "count": 734,
       "updatedAt": "20/12/2026"
     },
     {
@@ -311,7 +320,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 4700,
+      "count": 4704,
       "updatedAt": "20/12/2026"
     },
     {
@@ -325,7 +334,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 5617,
+      "count": 5621,
       "updatedAt": "20/12/2026"
     },
     {
