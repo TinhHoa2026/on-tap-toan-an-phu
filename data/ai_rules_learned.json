@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:53:19.719Z",
+  "updatedAt": "2026-12-20T03:53:24.280Z",
   "acceptedRules": [
     {
       "id": "ACC_mxupdehs",
@@ -252,15 +252,6 @@
       "qFp": "trong các đại lượng sau đại lượng nào là vectơ",
       "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Trong các đại lượng sau, đại lượng nào là vectơ?...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9taw9_8kq",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho mẫu số liệu 2 4 5 7 8 9 12",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho mẫu số liệu: $2, 4, 5, 7, 8, 9, 12$....\"",
       "createdAt": "20/12/2026"
     }
   ],
