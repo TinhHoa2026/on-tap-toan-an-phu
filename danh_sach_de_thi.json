@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:08:05.635Z",
+  "updatedAt": "2026-12-20T19:05:48.130Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -12698,6 +12698,49 @@
         "id": "AI_DE_12_64964_M101_Q13",
         "grade": "12",
         "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "T12_C1_B1_TF",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Khẳng định nào sau đây là đúng về các đường tiệm cận của đồ thị hàm số đã cho? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":2,\"k\":3}]",
+        "answer": 1,
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số là <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">D</span> <span class=\"mt-sym\">=</span> ℝ \\ {<span class=\"mt-num\">1</span>}</span>.",
+            "correct": true,
+            "explain": ""
+          },
+          {
+            "text": "Đường thẳng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">1</span></span> là tiệm cận đứng của đồ thị hàm số.",
+            "correct": true,
+            "explain": ""
+          },
+          {
+            "text": "Đường thẳng <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">y</span> <span class=\"mt-sym\">=</span> <span class=\"mt-var\">x</span> <span class=\"mt-sym\">−</span> <span class=\"mt-num\">2</span></span> là tiệm cận xiên của đồ thị hàm số.",
+            "correct": true,
+            "explain": ""
+          },
+          {
+            "text": "Hàm số đạt cực đại tại điểm <span class=\"mt-eq mt-eq-nowrap\"><span class=\"mt-var\">x</span> <span class=\"mt-sym\">=</span> <span class=\"mt-num\">3</span></span>.",
+            "correct": false,
+            "explain": ""
+          }
+        ],
+        "solution": "Bước 1: Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{-1\\}$.\nBước 2: Ta có $\\lim_{x \\to -1^{+}} \\frac{2x - 1}{x + 1} = -\\infty$ và $\\lim_{x \\to \\pm \\infty} \\frac{2x - 1}{x + 1} = 2$. \nKết luận: Đồ thị hàm số có tiệm cận đứng là đường thẳng $x = -1$ và tiệm cận ngang là đường thẳng $y = 2$.",
+        "_bankEditedTs": 1797793204743,
+        "options": [
+          "Đồ thị hàm số có tiệm cận đứng là $x = 1$ và tiệm cận ngang là $y = 2$.",
+          "Đồ thị hàm số có tiệm cận đứng là $x = -1$ và tiệm cận ngang là $y = 2$.",
+          "Đồ thị hàm số có tiệm cận đứng là $x = -1$ và tiệm cận ngang là $y = 1$.",
+          "Đồ thị hàm số có tiệm cận đứng là $x = 1$ và tiệm cận ngang là $y = -1$."
+        ]
+      },
+      {
+        "id": "AI_DE_12_64964_M101_Q14",
+        "grade": "12",
+        "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
         "type": "tf",
         "level": "TH",
@@ -12727,7 +12770,7 @@
         "solution": "Ta có:\n- TXĐ: $D = \\mathbb{R} \\setminus \\{1\\}$, do đó ý a) ĐÚNG.\n- $\\lim_{x \\to 1^{+}} \\frac{x^2 - 3x + 6}{x - 1} = +\\infty$ nên $x = 1$ là tiệm cận đứng, do đó ý b) ĐÚNG.\n- Ta biến đổi: $y = \\frac{x(x - 1) - 2(x - 1) + 4}{x - 1} = x - 2 + \\frac{4}{x - 1}$. Vì $\\lim_{x \\to \\pm\\infty} [y - (x - 2)] = \\lim_{x \\to \\pm\\infty} \\frac{4}{x - 1} = 0$, nên đường thẳng $y = x - 2$ là tiệm cận xiên của đồ thị hàm số, do đó ý c) ĐÚNG.\n- Ta có $y' = 1 - \\frac{4}{(x - 1)^2} = \\frac{(x - 1)^2 - 4}{(x - 1)^2} = \\frac{x^2 - 2x - 3}{(x - 1)^2} = \\frac{(x + 1)(x - 3)}{(x - 1)^2}$. Cho $y' = 0 \\Leftrightarrow x = -1$ hoặc $x = 3$. Qua $x = -1$, đạo hàm đổi dấu từ dương sang âm nên hàm số đạt cực đại tại $x = -1$. Qua $x = 3$, đạo hàm đổi dấu từ âm sang dương nên hàm số đạt cực tiểu tại $x = 3$. Vì vậy ý d) SAI."
       },
       {
-        "id": "AI_DE_12_64964_M101_Q14",
+        "id": "AI_DE_12_64964_M101_Q15",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -12767,47 +12810,56 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M101_Q15",
+        "id": "AI_DE_12_64964_M101_Q16",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "lessonId": "T12_C1_B4",
         "type": "tf",
         "level": "",
-        "points": 1,
+        "points": 0.5,
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hàm số $y = \\frac{x - 2}{x + 1}$. Xét tính đúng hoặc sai của các khẳng định sau:",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{-1\\}$.",
-            "correct": true
-          },
-          {
-            "text": "Đồ thị hàm số có tiệm cận ngang là đường thẳng $y = 1$.",
-            "correct": true
-          },
-          {
-            "text": "Đạo hàm của hàm số là $y' = \\frac{3}{(x + 1)^2}$.",
-            "correct": true
-          },
-          {
-            "text": "Hàm số có điểm cực trị trên tập xác định.",
-            "correct": false
-          }
-        ],
-        "solution": "a) Điều kiện $x + 1 \\ne 0 \\Leftrightarrow x \\ne -1$ (Đúng).\nb) $\\lim_{x \\to \\pm\\infty} \\frac{x - 2}{x + 1} = 1$ nên tiệm cận ngang là $y = 1$ (Đúng).\nc) $y' = \\frac{1(x + 1) - (x - 2)\\cdot 1}{(x + 1)^2} = \\frac{3}{(x + 1)^2}$ (Đúng).\nd) Vì $y' = \\frac{3}{(x + 1)^2} > 0$ với mọi $x \\ne -1$ nên hàm số đồng biến trên từng khoảng xác định và không có cực trị (Sai).",
+        "q": "Cho hàm số $y = \\frac{x - 2}{x + 1}$ có đồ thị $(C)$. Xét tính đúng hoặc sai của các khẳng định sau: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":1,\"k\":3}]",
+        "answer": "4",
+        "solution": "a) Điều kiện xác định: $x + 1 \\ne 0 \\Leftrightarrow x \\ne -1$. Tập xác định là $\\mathbb{R} \\setminus \\{-1\\}$ (Đúng).\nb) Ta có $\\lim_{x \\to \\pm\\infty} \\frac{x - 2}{x + 1} = 1$, nên đồ thị hàm số có tiệm cận ngang $y = 1$ (Đúng).\nc) Sử dụng công thức đạo hàm hàm phân thức bậc nhất trên bậc nhất: $y' = \\frac{1 \\cdot 1 - (-2) \\cdot 1}{(x + 1)^2} = \\frac{3}{(x + 1)^2}$ (Đúng).\nd) Vì $y' = \\frac{3}{(x + 1)^2} > 0$ với mọi $x \\ne -1$ nên hàm số đồng biến trên từng khoảng xác định $(-\\infty; -1)$ và $(-1; +\\infty)$. Hàm số không có cực trị (Sai).",
         "_slotContract": {
-          "type": "tf",
-          "level": "TH",
+          "type": "short",
+          "level": "NB",
           "chapterId": "T12_C1",
           "lessonId": "T12_C1_B1",
           "lessonTitle": ""
-        }
+        },
+        "_bankEditedTs": 1797793284481,
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{-1\\}$.",
+            "correct": true,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Đồ thị hàm số có tiệm cận ngang là đường thẳng $y = 1$.",
+            "correct": true,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Đạo hàm của hàm số là $y' = \\frac{3}{(x + 1)^2}$.",
+            "correct": true,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Hàm số có điểm cực đại tại $x = 0$.",
+            "correct": false,
+            "level": "",
+            "explain": ""
+          }
+        ]
       },
       {
-        "id": "AI_DE_12_64964_M101_Q16",
+        "id": "AI_DE_12_64964_M101_Q17",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -12829,7 +12881,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M101_Q17",
+        "id": "AI_DE_12_64964_M101_Q18",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -12851,7 +12903,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M101_Q18",
+        "id": "AI_DE_12_64964_M101_Q19",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -12865,7 +12917,7 @@
         "solution": "Ta có $y' = 3x^2 - 6x = 3x(x - 2)$. Cho $y' = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$ (đều thuộc đoạn $[0; 3]$).\nTính giá trị tại các điểm:\n$y(0) = 2$,\n$y(2) = 2^3 - 3 \\cdot 2^2 + 2 = 8 - 12 + 2 = -2$,\n$y(3) = 3^3 - 3 \\cdot 3^2 + 2 = 2$.\nVậy giá trị lớn nhất của hàm số trên đoạn $[0; 3]$ là $2$."
       },
       {
-        "id": "AI_DE_12_64964_M101_Q19",
+        "id": "AI_DE_12_64964_M101_Q20",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -12887,7 +12939,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M101_Q20",
+        "id": "AI_DE_12_64964_M101_Q21",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -12909,7 +12961,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M101_Q21",
+        "id": "AI_DE_12_64964_M101_Q22",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -13183,35 +13235,28 @@
         "solution": "Quan sát đồ thị và mẫu thức $x + 1 = 0 \\Leftrightarrow x = -1$, đường tiệm cận đứng là $x = -1$."
       },
       {
-        "id": "AI_DE_12_64964_M102_Q12",
+        "id": "AI_DE_12_64964_M102_Q13",
         "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C3_BT",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_BT",
         "type": "mcq",
-        "level": "NB",
+        "level": "TH",
         "points": 0.25,
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Đường tiệm cận ngang của đồ thị hàm số $y = \\frac{2x - 3}{x + 1}$ là đường thẳng có phương trình:",
+        "q": "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -1)$ và $\\vec{b} = (2; -1; 3)$. Tính tích vô hướng $\\vec{a} \\cdot \\vec{b}$.",
         "options": [
-          "$y = 2$",
-          "$y = -3$",
-          "$x = -1$",
-          "$x = 2$"
+          "$-3$",
+          "$3$",
+          "$7$",
+          "$1$"
         ],
         "answer": 0,
-        "solution": "Tập xác định: $\\mathbb{R} \\setminus \\{-1\\}$.\nTa có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 3}{x + 1} = 2$.\nDo đó, đường tiệm cận ngang của đồ thị hàm số là đường thẳng $y = 2$.",
-        "_slotContract": {
-          "type": "mcq",
-          "level": "NB",
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": ""
-        }
+        "solution": "Ta có công thức tích vô hướng của hai vectơ $\\vec{a} = (x_1; y_1; z_1)$ và $\\vec{b} = (x_2; y_2; z_2)$ là $\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2 + z_1 z_2$.\nThay số vào công thức, ta được: $\\vec{a} \\cdot \\vec{b} = 1 \\cdot 2 + 2 \\cdot (-1) + (-1) \\cdot 3 = 2 - 2 - 3 = -3$."
       },
       {
-        "id": "AI_DE_12_64964_M102_Q13",
+        "id": "AI_DE_12_64964_M102_Q14",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -13243,7 +13288,7 @@
         "solution": "a) ĐKXĐ: $x - 1 \\ne 0 \\Leftrightarrow x \\ne 1$. Vậy $D = \\mathbb{R} \\setminus \\{1\\}$ (Đúng).\nb) Ta có $\\lim_{x \\to 1^{+}} \\frac{2x^2 - 3x + 3}{x - 1} = +\\infty$ nên tiệm cận đứng là $x = 1$ (Đúng).\nc) Thực hiện phép chia đa thức: $\\frac{2x^2 - 3x + 3}{x - 1} = 2x - 1 + \\frac{2}{x - 1}$. Do $\\lim_{x \\to \\pm\\infty} \\frac{2}{x - 1} = 0$ nên tiệm cận xiên là $y = 2x - 1$ (Đúng).\nd) Giao điểm $I$ của hai tiệm cận có hoành độ $x = 1$, thay vào phương trình tiệm cận xiên được $y = 2(1) - 1 = 1$. Vậy $I(1; 1)$, không phải $(1; 3)$ (Sai)."
       },
       {
-        "id": "AI_DE_12_64964_M102_Q14",
+        "id": "AI_DE_12_64964_M102_Q15",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -13283,7 +13328,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M102_Q15",
+        "id": "AI_DE_12_64964_M102_Q16",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -13323,7 +13368,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M102_Q16",
+        "id": "AI_DE_12_64964_M102_Q17",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -13345,7 +13390,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M102_Q17",
+        "id": "AI_DE_12_64964_M102_Q18",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -13367,7 +13412,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M102_Q18",
+        "id": "AI_DE_12_64964_M102_Q19",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -13389,7 +13434,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M102_Q19",
+        "id": "AI_DE_12_64964_M102_Q20",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C3_BT",
@@ -13411,7 +13456,7 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M102_Q20",
+        "id": "AI_DE_12_64964_M102_Q21",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
@@ -13425,7 +13470,7 @@
         "solution": "Bước 1: Ta có $y' = -3x^2 + 3$. Cho $y' = 0 \\Leftrightarrow x^2 = 1 \\Leftrightarrow x = 1$ hoặc $x = -1$.\nBước 2: Bảng xét dấu $y'$: qua $x = 1$, $y'$ đổi dấu từ dương sang âm nên $x = 1$ là điểm cực đại của hàm số. Giá trị cực đại là $y(1) = -(1)^3 + 3(1) + 2 = 4$."
       },
       {
-        "id": "AI_DE_12_64964_M102_Q21",
+        "id": "AI_DE_12_64964_M102_Q22",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B1",
