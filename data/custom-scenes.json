@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:11:03.636Z",
+  "updatedAt": "2026-12-20T15:14:16.245Z",
   "scenes": {
     "mai_vom_bao_tang_giao_hai_tru": {
       "sceneKey": "mai_vom_bao_tang_giao_hai_tru",
@@ -848,6 +848,97 @@
           "y2": 180,
           "stroke": "#16a34a",
           "sw": 1.5
+        }
+      ]
+    },
+    "logo_hinh_vuong_tich_phan": {
+      "sceneKey": "logo_hinh_vuong_tich_phan",
+      "title": "Logo hinh vuong va 4 chiec la",
+      "width": 420,
+      "height": 230,
+      "defaults": {
+        "lbl1": "O",
+        "lbl2": "A"
+      },
+      "elements": [
+        {
+          "type": "polygon",
+          "points": "210,40 340,115 210,190 80,115",
+          "fill": "none",
+          "stroke": "#0f172a",
+          "sw": 2
+        },
+        {
+          "type": "line",
+          "x1": 210,
+          "y1": 40,
+          "x2": 210,
+          "y2": 190,
+          "stroke": "#0f172a",
+          "sw": 1,
+          "dash": "4,4"
+        },
+        {
+          "type": "line",
+          "x1": 80,
+          "y1": 115,
+          "x2": 340,
+          "y2": 115,
+          "stroke": "#0f172a",
+          "sw": 1,
+          "dash": "4,4"
+        },
+        {
+          "type": "path",
+          "d": "M210,115 C250,90 290,105 340,115 C290,125 250,140 210,115 Z",
+          "fill": "#cbd5e1",
+          "opacity": 0.6,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "path",
+          "d": "M210,115 C190,75 205,65 210,40 C215,65 230,75 210,115 Z",
+          "fill": "#cbd5e1",
+          "opacity": 0.6,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "path",
+          "d": "M210,115 C170,140 130,125 80,115 C130,105 170,90 210,115 Z",
+          "fill": "#cbd5e1",
+          "opacity": 0.6,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "path",
+          "d": "M210,115 C230,155 215,165 210,190 C205,165 190,155 210,115 Z",
+          "fill": "#cbd5e1",
+          "opacity": 0.6,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "dot",
+          "x1": 210,
+          "y1": 115,
+          "fill": "#dc2626",
+          "r": 3
+        },
+        {
+          "type": "text",
+          "x": 215,
+          "y": 125,
+          "text": "O",
+          "size": 12,
+          "fill": "#dc2626",
+          "italic": true,
+          "bold": true,
+          "anchor": "start"
         }
       ]
     }
