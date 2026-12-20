@@ -51,3 +51,7 @@
 .solution-box .mt-sol-line{font-family:'Times New Roman',Times,Georgia,serif!important;font-size:1.05rem!important;line-height:1.74;color:#0f172a;margin:5px 0}
 .solution-box .mt-sol-line b:first-child,.solution-box .mt-sol-line strong:first-child{font-family:'Times New Roman',Times,Georgia,serif!important;font-size:1.05rem!important;color:#0f172a}
 .otap-sol-vis-wrap{margin:6px 0 10px;padding:4px 0}
+/* === V17 MATHTYPE MAX/MIN SUBSCRIPT BASELINE ALIGNMENT === */
+.mt-op-under{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;vertical-align:-0.42em!important;margin:0 3px!important;line-height:1!important}
+.mt-op-under>.mt-op-main{font-size:0.96em!important;line-height:1.05!important;font-style:normal!important;font-weight:normal!important}
+.mt-op-under>.mt-op-sub{font-size:0.60em!important;line-height:1.0!important;margin-top:2px!important;color:#0f172a!important;white-space:nowrap!important}
