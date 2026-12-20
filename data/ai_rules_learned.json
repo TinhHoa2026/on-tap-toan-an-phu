@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T06:23:23.530Z",
+  "updatedAt": "2026-12-20T06:27:20.860Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -112,6 +112,15 @@
       "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của đồ thị hàm số đã cho là",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của đồ thị hàm số...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvgrjah",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "từ đỉnh k của một ngọn hải đăng cao 60 m chân h nằm trên mực nước biển kh vuông góc với mặt biển người ta quan",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Từ đỉnh $K$ của một ngọn hải đăng cao $60$ m (chân $H$ nằm trên mực ...\"",
       "createdAt": "20/12/2026"
     }
   ],
