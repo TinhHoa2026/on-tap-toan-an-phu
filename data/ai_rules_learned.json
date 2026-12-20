@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:53:04.134Z",
+  "updatedAt": "2026-12-20T03:53:19.719Z",
   "acceptedRules": [
     {
       "id": "ACC_mxupdehs",
@@ -261,51 +261,6 @@
       "qFp": "cho mẫu số liệu 2 4 5 7 8 9 12",
       "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho mẫu số liệu: $2, 4, 5, 7, 8, 9, 12$....\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tbyp_x4o",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "một hộ gia đình muốn rào một khu đất hình chữ nhật sát một bức tường đá có sẵn không cần rào phía tường họ có ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Một hộ gia đình muốn rào một khu đất hình chữ nhật sát một...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tkhx_vqp",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x xác định và liên tục trên khoảng - infty ++ infty có bảng biến thiên như sau hàm số đã cho ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Cho hàm số $y = f(x)$ xác định và liên tục trên khoảng $(-...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tosz_2ds",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "số gần đúng của sqrt 2 với độ chính xác d = 0 005 là",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Số gần đúng của $\\sqrt{2}$ với độ chính xác $d = 0,005$ là...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tqv3_1be",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "số quy tròn của số gần đúng a = 15 247 với độ chính xác d = 0 05 là",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Số quy tròn của số gần đúng $a = 15,247$ với độ chính xác ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxv9tti1_elk",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho góc lượng giác alpha thỏa mãn 90^ circ < alpha < 180^ circ xét tính đúng sai của các giá trị lượng giác củ",
-      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
-      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho góc lượng giác $\\alpha$ thỏa mãn $90^\\circ < \\alpha < ...\"",
       "createdAt": "20/12/2026"
     }
   ],
