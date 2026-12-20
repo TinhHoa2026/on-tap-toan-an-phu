@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T18:25:28.084Z",
+  "updatedAt": "2026-12-20T18:26:14.023Z",
   "acceptedRules": [
     {
       "id": "ACC_mxvjsx3r",
@@ -307,11 +307,6 @@
       "id": "ACC_V18_G12_REALWORLD_VD_CATALOG_AND_SCENE_RENDER",
       "directive": "Mở khóa hiển thị trực tiếp cho các mô hình thực tế travel_revenue (sơ đồ tối ưu doanh thu/giá vé), textile_factory (sản xuất/lợi nhuận), vehicle_motion (vận tốc/quãng đường) mà không yêu cầu cụm 'hình vẽ bên'; khôi phục kiểm khớp river_cable đúng vị trí; tích hợp bộ quy tắc chọn lọc bài toán thực tế [VD] đủ 6 chương Toán 12 KNTT kèm menu chọn nhanh 1 chạm trong hộp AI tự sửa & bổ sung.",
       "label": "Mở khóa hiển thị trực tiếp cho các mô hình thực tế travel_revenue (sơ đồ tối ưu doanh thu/giá vé), textile_factory (sản xuất/lợi nhuận), vehicle_motion (vận tốc/quãng đường) mà không yêu cầu cụm 'hình vẽ bên'; khôi phục kiểm khớp river_cable đúng vị trí; tích hợp bộ quy tắc chọn lọc bài toán thực tế [VD] đủ 6 chương Toán 12 KNTT kèm menu chọn nhanh 1 chạm trong hộp AI tự sửa & bổ sung."
-    },
-    {
-      "id": "ACC_V19_EXACT_CYLINDER_VS_BOX_FORMULA_AND_SVG",
-      "directive": "Tách biệt tuyệt đối Hình hộp chữ nhật đáy vuông không nắp (scene: open_tank, S=x²+4xh ⇒ x=∛(2V)) với Hình trụ không nắp (scene: open_cylinder, openTop:true, S=πr²+2πrh ⇒ r=∛(V/π)) và Hình trụ có nắp (openTop:false, S=2πr²+2πrh ⇒ r=∛(V/(2π))); cấm vẽ open_tank cho bài hình trụ và tự động kiểm định công thức/đáp số.",
-      "label": "Tách biệt tuyệt đối Hình hộp chữ nhật đáy vuông không nắp (scene: open_tank, S=x²+4xh ⇒ x=∛(2V)) với Hình trụ không nắp (scene: open_cylinder, openTop:true, S=πr²+2πrh ⇒ r=∛(V/π)) và Hình trụ có nắp (openTop:false, S=2πr²+2πrh ⇒ r=∛(V/(2π))); cấm vẽ open_tank cho bài hình trụ và tự động kiểm định công thức/đáp số."
     }
   ],
   "errorRules": [
