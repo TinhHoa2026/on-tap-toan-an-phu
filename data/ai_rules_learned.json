@@ -1,25 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:12:41.025Z",
+  "updatedAt": "2026-12-20T03:12:46.231Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxue0x5e",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x xác định và liên tục trên mathbb r có đạo hàm f' x = x - 1 x - 2 ^ 2 xét tính đơn điệu và c",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$, có đạo...\"",
-      "createdAt": "19/12/2026"
-    },
-    {
-      "id": "ACC_mxue0x5f",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một hộ gia đình làm hàng thủ công tính chi phí sản xuất c x = x^ 3 - 6x^ 2 + 15x với x là số sản phẩm tính bằn",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một hộ gia đình làm hàng thủ công tính chi phí sản xuất $C(x) = x^{3...\"",
-      "createdAt": "19/12/2026"
-    },
     {
       "id": "ACC_mxue0x5g",
       "code": "ALL_OK",
@@ -315,6 +297,24 @@
       "qFp": "trong các đại lượng sau đại lượng nào là vectơ",
       "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Trong các đại lượng sau, đại lượng nào là vectơ?...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9taw9_8kq",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "cho mẫu số liệu 2 4 5 7 8 9 12",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho mẫu số liệu: $2, 4, 5, 7, 8, 9, 12$....\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9tbyp_x4o",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "một hộ gia đình muốn rào một khu đất hình chữ nhật sát một bức tường đá có sẵn không cần rào phía tường họ có ",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C2 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C2 không nằm trong các chương): \"Một hộ gia đình muốn rào một khu đất hình chữ nhật sát một...\"",
       "createdAt": "20/12/2026"
     }
   ],
