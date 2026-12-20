@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T18:07:30.780Z",
+  "updatedAt": "2026-12-20T18:25:24.528Z",
   "acceptedRules": [
     {
       "id": "ACC_mxvjsx3r",
@@ -18,15 +18,6 @@
       "qFp": "cho hình lăng trụ tam giác có các cạnh bên song song một mặt phẳng cắt các cạnh bên tại a' b' c' nếu a'b' = 5 ",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Cho hình lăng trụ tam giác có các cạnh bên song song. Một mặt phẳng ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxvjvcrs_gvm",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "đổi số đo của góc alpha = 120^ circ sang đơn vị rađian ta được kết quả là",
-      "reasonKey": "Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng giác)",
-      "label": "GV chấp nhận câu (Lạc chương: ô Ma trận thuộc T11_C1 (Hàm số & PT lượng g): \"Đổi số đo của góc $\\alpha = 120^\\circ$ sang đơn vị rađian ...\"",
       "createdAt": "20/12/2026"
     },
     {
