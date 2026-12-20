@@ -1,11 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T16:55:36.363Z",
+  "updatedAt": "2026-12-20T16:55:38.985Z",
   "acceptedRules": [
-    {
-      "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
-      "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
-    },
     {
       "id": "ACC_MT_INLINE_SVG_SEPARATION_AND_RIVER_ABC_V12",
       "directive": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định)."
@@ -356,6 +352,15 @@
       "reasonKey": "Sai mức độ tại Câu 1: ma trận yêu cầu [NB] nhưng câu mang mức [TH]",
       "label": "GV đã duyệt mức độ [TH] cho dạng câu: \"Cho hàm số $y = f(x)$ có đạo hàm liên tục trên đoạn $[-2; 3]$ và đồ ...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxw37k6i_h2r",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một cổng chào của khu du lịch có dạng hình parabol y = ax^2 + bx + c gắn trên hệ trục tọa độ oxy với đơn vị tr",
+      "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
+      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -412,7 +417,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1410,
+      "count": 1413,
       "updatedAt": "20/12/2026"
     },
     {
@@ -433,14 +438,14 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 702,
+      "count": 708,
       "updatedAt": "20/12/2026"
     },
     {
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6465,
+      "count": 6466,
       "updatedAt": "20/12/2026"
     },
     {
