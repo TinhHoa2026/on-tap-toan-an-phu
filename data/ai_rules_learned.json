@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T14:28:03.820Z",
+  "updatedAt": "2026-12-20T14:28:15.150Z",
   "acceptedRules": [
     {
       "id": "ACC_DRAFT_TWO_TIER",
@@ -313,6 +313,24 @@
       "reasonKey": "Câu [VD] Trả lời ngắn/Tự luận chưa phải bài toán thực tế (bắt buộc gắn bối cảnh ",
       "label": "GV chấp nhận câu (Câu [VD] Trả lời ngắn/Tự luận chưa phải bài toán thực t): \"Giá trị lớn nhất của hàm số $y = -x^3 + 27x + 3$ trên đoạn...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvxxwhi_e4z",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho hàm số y = frac 2x - 1 x + 1 xét tính đúng sai của các khẳng định sau về hàm số đã cho",
+      "reasonKey": "Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toá",
+      "label": "GV chấp nhận câu (Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp): \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai c...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxvxxwhi_t8v",
+      "code": "LEVEL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = frac 2x - 1 x + 1 xét tính đúng sai của các khẳng định sau về hàm số đã cho",
+      "reasonKey": "Sai mức độ tại Câu 22: ma trận yêu cầu [TH] nhưng câu mang mức [trống]",
+      "label": "GV đã duyệt mức độ [ĐS] cho dạng câu: \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai của các khẳ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -369,7 +387,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1124,
+      "count": 1134,
       "updatedAt": "20/12/2026"
     },
     {
@@ -397,7 +415,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6295,
+      "count": 6315,
       "updatedAt": "20/12/2026"
     },
     {
