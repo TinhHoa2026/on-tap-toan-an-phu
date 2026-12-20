@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T16:58:58.683Z",
+  "updatedAt": "2026-12-20T16:59:06.804Z",
   "acceptedRules": [
     {
       "id": "ACC_MT_INLINE_SVG_SEPARATION_AND_RIVER_ABC_V12",
@@ -417,7 +417,7 @@
       "id": "ERR_ERR_INTRA_DUP",
       "code": "ERR_INTRA_DUP",
       "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1445,
+      "count": 1447,
       "updatedAt": "20/12/2026"
     },
     {
@@ -431,14 +431,14 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 7351,
+      "count": 7357,
       "updatedAt": "20/12/2026"
     },
     {
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 736,
+      "count": 738,
       "updatedAt": "20/12/2026"
     },
     {
