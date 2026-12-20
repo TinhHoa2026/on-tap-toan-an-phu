@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:07:28.014Z",
+  "updatedAt": "2026-12-20T15:11:03.636Z",
   "scenes": {
     "mai_vom_bao_tang_giao_hai_tru": {
       "sceneKey": "mai_vom_bao_tang_giao_hai_tru",
@@ -745,6 +745,109 @@
           "stroke": "#dc2626",
           "sw": 1.5,
           "dash": "4,2"
+        }
+      ]
+    },
+    "the_tich_vom_ham_chui": {
+      "sceneKey": "the_tich_vom_ham_chui",
+      "title": "Mô hình vòm hầm chui bê tông",
+      "width": 420,
+      "height": 230,
+      "defaults": {
+        "lbl1": "H",
+        "lbl2": "K"
+      },
+      "elements": [
+        {
+          "type": "polygon",
+          "points": "80,180 140,160 320,160 260,180",
+          "fill": "#93c5fd",
+          "opacity": 0.3,
+          "stroke": "#2563eb",
+          "sw": 1.5
+        },
+        {
+          "type": "path",
+          "d": "M 80,180 Q 210,40 340,180",
+          "fill": "none",
+          "stroke": "#1e40af",
+          "sw": 2
+        },
+        {
+          "type": "path",
+          "d": "M 100,180 Q 210,60 320,180",
+          "fill": "none",
+          "stroke": "#1e40af",
+          "sw": 1.5,
+          "dash": "4,4"
+        },
+        {
+          "type": "line",
+          "x1": 80,
+          "y1": 180,
+          "x2": 340,
+          "y2": 180,
+          "stroke": "#0f172a",
+          "sw": 2
+        },
+        {
+          "type": "line",
+          "x1": 210,
+          "y1": 180,
+          "x2": 210,
+          "y2": 72,
+          "stroke": "#dc2626",
+          "sw": 1.5,
+          "dash": "3,3"
+        },
+        {
+          "type": "dot",
+          "x1": 210,
+          "y1": 72,
+          "fill": "#dc2626",
+          "r": 3
+        },
+        {
+          "type": "text",
+          "x": 215,
+          "y": 70,
+          "text": "K",
+          "size": 12,
+          "fill": "#dc2626",
+          "italic": true,
+          "bold": true,
+          "anchor": "start"
+        },
+        {
+          "type": "text",
+          "x": 210,
+          "y": 195,
+          "text": "H",
+          "size": 12,
+          "fill": "#0f172a",
+          "italic": true,
+          "bold": true,
+          "anchor": "middle"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "line",
+          "x1": 140,
+          "y1": 160,
+          "x2": 210,
+          "y2": 180,
+          "stroke": "#16a34a",
+          "sw": 1.5
+        },
+        {
+          "type": "line",
+          "x1": 320,
+          "y1": 160,
+          "x2": 210,
+          "y2": 180,
+          "stroke": "#16a34a",
+          "sw": 1.5
         }
       ]
     }
