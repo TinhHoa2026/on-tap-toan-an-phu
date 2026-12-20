@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T03:11:05.820Z",
+  "updatedAt": "2026-12-20T03:11:08.896Z",
   "acceptedRules": [
     {
       "id": "ACC_mxuaksmv",
@@ -226,6 +226,15 @@
       "reasonKey": "Vượt phạm vi ma trận (T10_C3 không nằm trong các chương đã chọn)",
       "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C3 không nằm trong các chương): \"Cho hàm số $y = \\frac{x + 2}{x - 1}$. Xét tính đúng hoặc s...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv9r8ul_fqx",
+      "code": "SCOPE_OK",
+      "generalize": false,
+      "qFp": "cho mệnh đề p \"mọi số nguyên tố đều là số lẻ\" mệnh đề phủ định của p là",
+      "reasonKey": "Vượt phạm vi ma trận (T10_C5 không nằm trong các chương đã chọn)",
+      "label": "GV chấp nhận câu (Vượt phạm vi ma trận (T10_C5 không nằm trong các chương): \"Cho mệnh đề $P$: \"Mọi số nguyên tố đều là số lẻ\". Mệnh đề ...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -261,7 +270,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 230,
+      "count": 231,
       "updatedAt": "20/12/2026"
     },
     {
