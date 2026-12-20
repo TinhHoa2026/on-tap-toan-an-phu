@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T20:25:19.816Z",
+  "updatedAt": "2026-12-20T20:25:35.633Z",
   "acceptedRules": [
     {
       "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
@@ -380,7 +380,7 @@
       "id": "ERR_ERR_VISUAL_MISMATCH",
       "code": "ERR_VISUAL_MISMATCH",
       "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 409,
+      "count": 411,
       "updatedAt": "21/12/2026"
     },
     {
