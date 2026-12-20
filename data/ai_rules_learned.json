@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-20T01:33:20.500Z",
+  "updatedAt": "2026-12-20T01:36:43.184Z",
   "acceptedRules": [
     {
       "id": "ACC_mxuaksmv",
@@ -189,6 +189,15 @@
       "qFp": "một ngọn hải đăng có chiều cao mh = 30 m với h là hình chiếu vuông góc của m trên mặt nước từ vị trí hai con t",
       "reasonKey": "ALL",
       "label": "GV xác nhận đạt chuẩn: \"Một ngọn hải đăng có chiều cao $MH = 30$ m (với $H$ là hình chiếu vu...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxv6dt0q",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số bậc hai y = x^2 - 4x + 3 tọa độ đỉnh của parabol là",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số bậc hai $y = x^2 - 4x + 3$. Tọa độ đỉnh của parabol là [D...\"",
       "createdAt": "20/12/2026"
     }
   ],
