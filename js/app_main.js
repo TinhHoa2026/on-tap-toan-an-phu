@@ -701,8 +701,10 @@ function otapIsRealworldSceneCompatible(sceneName,plainText,spec,gradeHint){
 }
 
 function otapIsForceVector2DContext(rawText){
-  const t=String(rawText||"").replace(/<[^>]+>/g," ");
-  return /(hợp\s*lực|hai\s*lực|lực\s*tác\s*dụng|chất\s*điểm)/i.test(t)&&/(newton|\bN\b|F_?1|F_?2|F1|F2|overrightarrow\{F)/i.test(t)&&!/Oxyz|đèn\s*chùm/i.test(t);
+  const t=otapStripHtmlKeepTokens(rawText||"");
+  const hasCoord2D=/\b[A-Z]\s*\(\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*\)/.test(t);
+  if(hasCoord2D&&!/(hợp\s*lực|hai\s*lực|lực\s*tác\s*dụng|lực\s*căng|newton|\bN\b)/i.test(t))return false;
+  return /(hợp\s*lực|hai\s*lực|lực\s*tác\s*dụng)/i.test(t)&&/(newton|\bN\b|F_?1|F_?2|F1|F2|overrightarrow\{F)/i.test(t)&&!/Oxyz|đèn\s*chùm/i.test(t);
 }
 function otapExtractForce2DParams(qTxt,solTxt){
   const qPlain=otapStripHtmlKeepTokens(qTxt||"").replace(/\$/g," ");
@@ -955,7 +957,7 @@ function otapExtractBalancedDivBlocks(src,classRx,onBlock){
   return out+src.slice(pos);
 }
 function formatSolutionHtml(rawSol,qObj){if(!rawSol)return"";const mediaProt=[],inlineProt=[];let _preTxt=otapExtractBalancedDivBlocks(String(rawSol),/class="[^"]*\b(?:otap-sol-vis-wrap|ms-svg-wrap|ms-fig-block)\b/i,function(blk){const id=mediaProt.length;mediaProt.push(blk);return`\n\uE401${id}\uE402\n`;});let txt=_preTxt.replace(/<img\b[^>]*>|<svg\b(?![^>]*class="[^"]*\bmt-(?:sqrt-svg|cases-brace|delim-svg|hat-svg)\b)[\s\S]*?<\/svg>/gi,function(blk){const id=mediaProt.length;mediaProt.push(blk);return`\n\uE401${id}\uE402\n`;}).replace(/^(?:<[^>]+>\s*)*(?:lời\s*giải(?:\s*chi\s*tiết)?\s*[:\.]\s*(?:<\/[^>]+>\s*)*)+/i,"").trim();const mtOpenRe=/<span\b[^>]*class="[^"]*\b(?:mt-eq|mt-cases|mt-sqrt|mt-frac|mt-delim-wrap|mt-delim-tall|mt-angle-hat|mt-vec|mt-abs-vec|mt-int-wrap|mt-op-under|mt-eval-wrap)\b[^"]*"[^>]*>/gi;let safeTxt="",pos=0,m;while((m=mtOpenRe.exec(txt))!==null){safeTxt+=txt.slice(pos,m.index);let depth=0,endIdx=-1,sm;const tokRe=/<\/?span\b[^>]*>/gi;tokRe.lastIndex=m.index;while((sm=tokRe.exec(txt))!==null){depth+=/^<\/span>/i.test(sm[0])?-1:1;if(depth===0){endIdx=sm.index+sm[0].length;break;}}if(endIdx!==-1){const id=inlineProt.length;inlineProt.push(txt.slice(m.index,endIdx));safeTxt+=`\uE403${id}\uE404`;pos=endIdx;mtOpenRe.lastIndex=pos;}else{safeTxt+=m[0];pos=m.index+m[0].length;}}txt=(safeTxt+txt.slice(pos)).replace(/<svg\b[^>]*class="[^"]*\bmt-(?:sqrt-svg|cases-brace|delim-svg|hat-svg)\b[^"]*"[^>]*>[\s\S]*?<\/svg>/gi,function(svgTok){const id=inlineProt.length;inlineProt.push(svgTok);return`\uE403${id}\uE404`;}).replace(/\r\n?/g,"\n").replace(/<br\s*\/?>/gi,"\n").replace(/(?:^|\n|;\s*|\s+)(?:<b>|<strong>)?([a-d]\))(?:<\/b>|<\/strong>)?\s+/gi,"\n<b>$1</b> ").replace(/(?:^|\n|\s+)(Bước\s*\d+\s*[:\.])/gi,"\n<b>$1</b>").replace(/([\.!?;])\s+(?=(?:Gọi|Đặt|Từ|Ta\s*có|Suy\s*ra|Do\s*đó|Vì|Xét|Biến\s*đổi|Áp\s*dụng|Dấu\s*bằng|Mặt\s*khác|Thay|Thế|Giải|Phương\s*trình|Bất\s*phương\s*trình|Tọa\s*độ|Độ\s*dài|Bán\s*kính|Chu\s*vi|Diện\s*tích|Thể\s*tích|Tổng\s*chi\s*phí|Chi\s*phí|Doanh\s*thu|Lợi\s*nhuận|Vectơ|Quãng\s*đường|Tốc\s*độ|Vận\s*tốc|Gia\s*tốc|Đạo\s*hàm|Bảng\s*biến\s*thiên|Tiệm\s*cận|Khoảng|Tập\s*xác\s*định|Giá\s*trị|Xác\s*suất|Số\s*phần\s*tử|Cỡ\s*mẫu|Trung\s*bình|Trung\s*vị|Tứ\s*phân\s*vị|Phương\s*sai|Độ\s*lệch\s*chuẩn|Theo|Trong|Khi\s*đó|Khi|Nếu|Quan\s*sát|Vậy|Kết\s*luận|Đáp\s*số|Chọn)\b)/g,"$1\n").replace(/\n{2,}/g,"\n");txt=txt.replace(/(?:^|\n)\s*(?:Vậy\s+)?(?:chọn|đáp\s*án(?:\s*đúng)?(?:\s*là)?)\s*(?:đáp\s*án\s*)?[:\s]*(?:<[^>]+>)*\b[A-D]\b(?:<\/[^>]+>)*\s*[\.!]?\s*(?=\n|$)/gi,"\n");const lines=txt.split(/\n+/).map(s=>s.trim()).filter(Boolean);if(!lines.length)return"";return lines.map(line=>{const mMedia=line.match(/^\uE401(\d+)\uE402$/);if(mMedia)return mediaProt[Number(mMedia[1])]||"";const withMedia=line.replace(/\uE401(\d+)\uE402/g,(_,id)=>mediaProt[Number(id)]||"");const hasRaw=/\$|\\\(|\\\)|\\\[|\\\]|\\mathcal|\\(?:frac|sqrt|vec|overrightarrow|int|lim|le|ge|ne|cdot|times|mathbb|mathrm|overline|widehat|parallel|perp|in|to|Rightarrow|Leftrightarrow)|\[(?:DIAGRAM|WEB_MODEL):/i.test(withMedia);const conv=hasRaw?convertLatexToMathTypeFormat(withMedia,true,qObj):withMedia;const restored=conv.replace(/\uE403(\d+)\uE404/g,(_,id)=>inlineProt[Number(id)]||"");return`<div class="mt-sol-line" style="margin:5px 0;line-height:1.72">${restored}</div>`;}).join("");}
-window._otapMathTypePreHooks=window._otapMathTypePreHooks||[];window._otapMathTypePostHooks=window._otapMathTypePostHooks||[];function convertLatexToMathTypeFormat(inputStr,isSolutionMode,qObj){if(!inputStr||typeof inputStr!=="string")return inputStr;let s=cleanDuplicateLabelsAndHighlights(collapsePipeSeparatedCharacters(inputStr));if(Array.isArray(window._otapMathTypePreHooks)&&window._otapMathTypePreHooks.length>0){window._otapMathTypePreHooks.forEach(fn=>{try{if(typeof fn==="function"){const r=fn(s,Boolean(isSolutionMode),qObj);if(typeof r==="string")s=r;}}catch(_){}});}
+window._otapMathTypePreHooks=window._otapMathTypePreHooks||[];window._otapMathTypePostHooks=window._otapMathTypePostHooks||[];function convertLatexToMathTypeFormat(inputStr,isSolutionMode,qObj){if(!inputStr||typeof inputStr!=="string")return inputStr;let s=cleanDuplicateLabelsAndHighlights(collapsePipeSeparatedCharacters(inputStr)).replace(/\^\s*\{\s*\\{1,2}circ\s*\}/g,"°").replace(/\^\s*\\{1,2}circ(?![a-zA-Z])/g,"°").replace(/\\{1,2}circ(?![a-zA-Z])/g,"°");if(Array.isArray(window._otapMathTypePreHooks)&&window._otapMathTypePreHooks.length>0){window._otapMathTypePreHooks.forEach(fn=>{try{if(typeof fn==="function"){const r=fn(s,Boolean(isSolutionMode),qObj);if(typeof r==="string")s=r;}}catch(_){}});}
 s=ensureVisualConsistency(s,Boolean(isSolutionMode),qObj);const mediaBlocks=[];s=s.replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi,function(tag){const idx=mediaBlocks.length;mediaBlocks.push(tag);return`\uE104${idx}\uE105`;});s=s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/&nbsp;/g," ");s=s.replace(/\\{1,2}vectơ/gi,"vectơ").replace(/\\{1,2}vec\s+tơ/gi,"vectơ");s=s.replace(/(\d)\s*\{\s*,\s*\}\s*(\d)/g,"$1,$2");s=s.replace(/(\\{1,2}mathbb\{[NRZQ]\}|[ℕℝℤℚ])\s*\^\s*(?:\{\s*(?:\\{1,2}ast|[*∗])\s*\}|(?:\\{1,2}ast|[*∗]))/g,"$1^{∗}");s=s.replace(/(\d)\s*\{\s*\}\s*(\d)/g,"$1,$2");s=s.replace(/_*(?:<sub[^>]*>)?M(?:<\/sub>)?T_*(?:<sub[^>]*>)?L(?:<\/sub>)?BRACE_*/g,"\uE001");s=s.replace(/_*(?:<sub[^>]*>)?M(?:<\/sub>)?T_*(?:<sub[^>]*>)?R(?:<\/sub>)?BRACE_*/g,"\uE002");s=s.replace(/\\{1,2}left\\{1,2}\{\s*(?=\\{1,2}begin\{array\})/g,"\uE017");s=s.replace(/\\{1,2}left\[\s*(?=\\{1,2}begin\{array\})/g,"\uE018");s=s.replace(/\\{1,2}left\\{1,2}\{/g,"\uE001");s=s.replace(/\\{1,2}right\\{1,2}\}/g,"\uE002");s=s.replace(/\\{1,2}\{/g,"\uE001");s=s.replace(/\\{1,2}\}/g,"\uE002");s=s.replace(/(\\{1,2}setminus\s*)\{([^{}]+)\}/g,"$1\uE001$2\uE002");s=s.replace(/([ℝℕℤℚ]\s*\\\s*)\{([^{}]+)\}/g,"$1\uE001$2\uE002");s=s.replace(/((?:=|∈|∉|⊂|⊆|∪|∩|\\)\s*)\{((?:<span\b[^>]*>[\s\S]*?<\/span>|[^<>{}])+)\}/g,"$1\uE001$2\uE002");s=s.replace(/(?:<span[^>]*>)?\s*≤\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g,"≤");s=s.replace(/(?:<span[^>]*>)?\s*≥\s*(?:<\/span>)?\s*(?:<span[^>]*>)?\s*q\s*(?:<\/span>)?/g,"≥");s=s.replace(/\\{1,2}leqslant(?![a-zA-Z])/g,"≤");s=s.replace(/\\{1,2}geqslant(?![a-zA-Z])/g,"≥");s=s.replace(/\\{1,2}leq(?![a-zA-Z])/g,"≤");s=s.replace(/\\{1,2}geq(?![a-zA-Z])/g,"≥");s=s.replace(/[\u200B\uFEFF]/g,"").replace(/\u00A0/g," ").replace(/\\{1,2}\$/g,"\uE019").replace(/\\{1,2}\(([\s\S]*?)\\{1,2}\)/g,function(_,inner){return"$"+inner.trim()+"$";}).replace(/\\{1,2}\[([\s\S]*?)\\{1,2}\]/g,function(_,inner){return"$$"+inner.trim()+"$$";}).replace(/\\{1,2}[()]/g,"").replace(/\\{1,2}mathcal\s*\{\s*([A-Za-z])\s*\}/g,"$1").replace(/\\{1,2}mathcal([A-Za-z])(?![a-zA-Z])/g,"$1").replace(/\$\s+([^$\n]+?)\s+\$/g,function(_,inner){return"$"+inner.trim()+"$";}).replace(/\$([^$\n]+)\$/g,function(_,inner){var uMap={"⁰":"^0","¹":"^1","²":"^2","³":"^3","⁴":"^4","⁵":"^5","⁶":"^6","⁷":"^7","⁸":"^8","⁹":"^9","’":"'","‘":"'"};var t=inner.trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹’‘]/g,function(c){return uMap[c]||c;}).replace(/√\s*\(([^()]+)\)/g,"\\sqrt{$1}").replace(/√\s*(\d+(?:[.,]\d+)?|[A-Za-z])/g,"\\sqrt{$1}").replace(/(\d|[A-Za-z)\]}])\s*\*\s*(\d|[A-Za-z({\\])/g,"$1 \\cdot $2");return"$"+t+"$";});s=unwrapDollarBraceExpressions(s);s=s.replace(/([A-Za-z0-9]{1,4})\u20d7/g,'<span class="mt-vec">$1</span>');s=s.replace(/<span class="mathtype-expr">([A-Za-z0-9]{1,4})\u20d7<\/span>/g,'<span class="mt-vec">$1</span>');for(let ti=0;ti<4;ti++){const prevT=s;s=s.replace(/\\{1,2}text\{([^{}]*)\}/g,'<span class="mt-txt">$1</span>');s=s.replace(/\\{1,2}mathrm\{(?!d\})([^{}]*)\}/g,'<span class="mt-txt">$1</span>');if(s===prevT)break;}
 function replaceUnaryLatexCmd(str,cmdName,renderFn){const rx=new RegExp("\\\\{1,2}"+cmdName+"\\s*\\{","g");let out="",last=0,m;while((m=rx.exec(str))!==null){const braceOpen=rx.lastIndex-1;let depth=0,j=braceOpen;while(j<str.length){if(str[j]==="{")depth++;else if(str[j]==="}"){depth--;if(depth===0)break;}
 j++;}
@@ -4055,8 +4057,82 @@ function verifyStrictMathTypeGate(qList){
 function getCognitiveLevelRank(qObj){if(!qObj)return 2;const lvl=String(qObj.level||"").toUpperCase().trim();if(lvl==="NB")return 1;if(lvl==="TH")return 2;if(lvl==="VD")return 3;if(lvl==="VDC")return 4;if(qObj.type==="tf"){const plainQ=String(qObj.q||"").replace(/<[^>]+>/g," ");const isRealWorld=/(thực tế|flycam|drone|bể nước|doanh thu|lợi nhuận|vận tốc|tối ưu|rào|tấm bìa|đèn chùm|mặt cầu)/i.test(plainQ);const hasParam=/tham số|\bm\b/i.test(plainQ);if(isRealWorld||hasParam)return 3;if(/<img|<table|<svg/i.test(String(qObj.q||"")))return 1.5;return 2;}
 return 2;}
 function sortQuestionsEasyToHardBySection(qList,shuffleWithinLevel){if(!Array.isArray(qList)||qList.length===0)return[];const sectionOrder=["mcq","tf","short","essay"];const result=[];sectionOrder.forEach(secType=>{const secItems=qList.filter(q=>q&&q.type===secType);if(secItems.length===0)return;if(shuffleWithinLevel){const buckets=new Map();secItems.forEach(item=>{const r=getCognitiveLevelRank(item);if(!buckets.has(r))buckets.set(r,[]);buckets.get(r).push(item);});const sortedRanks=Array.from(buckets.keys()).sort((a,b)=>a-b);sortedRanks.forEach(r=>{const grp=buckets.get(r);result.push(...(secType==="essay"?grp:shuffleArray(grp)));});}else{const indexed=secItems.map((item,idx)=>({item,idx,rank:getCognitiveLevelRank(item)}));indexed.sort((a,b)=>(a.rank-b.rank)||(a.idx-b.idx));result.push(...indexed.map(x=>x.item));}});return result;}
-function extractMatrixLevelQuotas(aiObj){const quotas={mcq:{NB:0,TH:0,VD:0},tfByLvl:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0},tf:0,slots:[]
-};(aiObj?.matrix||[]).forEach(r=>{const c=Math.max(0,parseInt(r.count,10)||0);if(c<=0)return;const t=r.type||"mcq";const rawLvl=String(r.level||"").toUpperCase().trim();const normLvl=(rawLvl==="NB"||rawLvl==="TH"||rawLvl==="VD")?rawLvl:(rawLvl==="VDC"?"VD":(t==="tf"?"":"TH"));if(t==="tf"){quotas.tf+=c;if(normLvl&&quotas.tfByLvl[normLvl]!==undefined)quotas.tfByLvl[normLvl]+=c;for(let k=0;k<c;k++)quotas.slots.push({type:"tf",level:normLvl,lessonId:r.lessonId||"",lessonTitle:r.lessonTitle||"",chapterId:r.chapterId||""});}else if(quotas[t]){quotas[t][normLvl]+=c;for(let k=0;k<c;k++)quotas.slots.push({type:t,level:normLvl,lessonId:r.lessonId||"",lessonTitle:r.lessonTitle||"",chapterId:r.chapterId||""});}});return quotas;}
+function otapComputeTfSubMix(totalItems){
+  const n=Math.max(1,parseInt(totalItems,10)||4);
+  if(n<=4)return{nb:2,th:1,vd:1,items:n};
+  const qCnt=Math.max(1,Math.round(n/4));
+  const rem=n%4;
+  return{nb:qCnt*2+(rem>=2?1:0),th:qCnt,vd:qCnt+(rem===3?1:0),items:n};
+}
+function otapConsolidateTfMatrixRows(matrixRows){
+  const rows=Array.isArray(matrixRows)?matrixRows:[];
+  const nonTf=[];
+  const tfGroups=new Map();
+  rows.forEach(r=>{
+    if(!r)return;
+    const c=Math.max(0,parseInt(r.count,10)||0);
+    if(c<=0)return;
+    if((r.type||"mcq")!=="tf"){nonTf.push({...r,count:c});return;}
+    const chKey=String(r.chapterId||(r.lessonId?String(r.lessonId).split("_").slice(0,2).join("_"):"")||"CH").toUpperCase();
+    const gKey=chKey;
+    if(!tfGroups.has(gKey)){
+      tfGroups.set(gKey,{type:"tf",chapterId:chKey,lessonId:r.lessonId||"",lessonTitle:r.lessonTitle||"",count:0,subItems:0,nb:0,th:0,vd:0});
+    }
+    const g=tfGroups.get(gKey);
+    const lvl=String(r.level||"").toUpperCase().trim();
+    if(lvl==="NB")g.nb+=c;
+    else if(lvl==="TH")g.th+=c;
+    else if(lvl==="VD"||lvl==="VDC")g.vd+=c;
+    else g.subItems+=c;
+    if(!g.lessonId&&r.lessonId)g.lessonId=r.lessonId;
+    if(!g.lessonTitle&&r.lessonTitle)g.lessonTitle=r.lessonTitle;
+  });
+  const consolidatedTf=[];
+  tfGroups.forEach(g=>{
+    const totalSub=g.subItems+(g.nb+g.th+g.vd);
+    const qCount=Math.max(1,Math.ceil(totalSub/4));
+    const mix=g.subItems>0?otapComputeTfSubMix(totalSub):{nb:g.nb,th:g.th,vd:g.vd,items:totalSub};
+    consolidatedTf.push({
+      type:"tf",
+      level:"",
+      chapterId:g.chapterId,
+      lessonId:g.lessonId,
+      lessonTitle:g.lessonTitle,
+      count:qCount,
+      tfSubItems:totalSub,
+      tfMix:mix
+    });
+  });
+  return[...nonTf,...consolidatedTf];
+}
+function extractMatrixLevelQuotas(aiObj){
+  const quotas={mcq:{NB:0,TH:0,VD:0},tfByLvl:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0},tf:0,tfTotalItems:0,slots:[]};
+  const normRows=otapConsolidateTfMatrixRows(aiObj?.matrix||[]);
+  normRows.forEach(r=>{
+    const c=Math.max(0,parseInt(r.count,10)||0);
+    if(c<=0)return;
+    const t=r.type||"mcq";
+    const rawLvl=String(r.level||"").toUpperCase().trim();
+    const normLvl=(rawLvl==="NB"||rawLvl==="TH"||rawLvl==="VD")?rawLvl:(rawLvl==="VDC"?"VD":(t==="tf"?"":"TH"));
+    if(t==="tf"){
+      quotas.tf+=c;
+      const mix=r.tfMix||otapComputeTfSubMix(r.tfSubItems||c*4);
+      quotas.tfTotalItems+=(r.tfSubItems||c*4);
+      quotas.tfByLvl.NB+=mix.nb||0;
+      quotas.tfByLvl.TH+=mix.th||0;
+      quotas.tfByLvl.VD+=mix.vd||0;
+      for(let k=0;k<c;k++){
+        quotas.slots.push({type:"tf",level:"",lessonId:r.lessonId||"",lessonTitle:r.lessonTitle||"",chapterId:r.chapterId||"",tfMix:mix});
+      }
+    }else if(quotas[t]){
+      quotas[t][normLvl]+=c;
+      for(let k=0;k<c;k++){
+        quotas.slots.push({type:t,level:normLvl,lessonId:r.lessonId||"",lessonTitle:r.lessonTitle||"",chapterId:r.chapterId||""});
+      }
+    }
+  });
+  return quotas;
+}
 function inferCognitiveLevelFromSolution(qObj){if(!qObj||qObj.type==="tf")return qObj?.level||"";const origLvl=String(qObj.level||"").toUpperCase().trim();const plainQ=otapStripHtmlKeepMathText((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");const plainSol=otapStripHtmlKeepMathText((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");const isRealWorldModel=/(bác nông dân|rào|mảnh vườn|tấm bìa|cắt bỏ|gấp thành|bể chứa|bể nước|doanh nghiệp|doanh thu|lợi nhuận|chi phí|sản xuất|dệt vải|flycam|drone|đèn chùm|lực căng|xe máy điện|tăng tốc|vận tốc|quỹ đạo|cầu vòm|bồn chứa|thùng|hải đăng|cọc tiêu|con sông|con mương|trụ bơm|radar|máy bay|xe cứu hỏa|mái che|cột đèn|bờ hồ|công viên|khinh khí cầu|trực thăng|vòng quay|thủy triều|tấm pin)/i.test(plainQ);const hasGivenFormula=/(?:y|f\(x\)|C\(x\)|L\(x\)|R\(x\)|P\(x\)|S\(x\)|V\(x\)|v\(t\)|h\(t\))\s*=/.test(plainQ);const hasParameter=/(?:tham số|tìm\s*(?:tất cả\s*)?(?:các\s*)?(?:giá trị\s*(?:nguyên\s*)?(?:của\s*)?)?m\b|chứa tham số)/i.test(plainQ);const isVisualDirectRead=/(?:như hình vẽ|hình vẽ bên|đường cong trong hình|bảng biến thiên như sau|có bảng biến thiên|như bảng sau|tọa độ vectơ|hình chiếu vuông góc|điểm đối xứng|tâm đối xứng|đường tiệm cận đứng|đường tiệm cận ngang|khoảng biến thiên|cỡ mẫu)/i.test(plainQ);const hasDerivativeInSol=/(?:y'|f'\(x\)|S'\(x\)|V'\(x\)|L'\(x\)|C'\(x\)|R'\(x\)|h'\(t\)|đạo hàm)/i.test(plainSol);const hasOptOrSolveInSol=/(?:=\s*0|⇔|⇒|phương trình|bất phương trình|bảng biến thiên|Δ|tích phân|nguyên hàm)/i.test(plainSol);const mathStepSignals=(plainSol.match(/(?:Bước\s*\d+|Gọi\s+[a-zA-Z]|Đặt\s+[a-zA-Z]|(?:y'|f'\(x\)|S'\(x\)|V'\(x\)|L'\(x\)|C'\(x\))\s*=|⇔|⇒|Lập bảng biến thiên|So sánh)/gi)||[]).length;if(isRealWorldModel&&!hasGivenFormula){return"VD";}
 if(isRealWorldModel&&hasGivenFormula){if(/(lớn nhất|nhỏ nhất|tối đa|tối thiểu|ngắn nhất|cao nhất|thấp nhất)/i.test(plainQ)&&(hasDerivativeInSol||mathStepSignals>=3)){return"VD";}
 return mathStepSignals>=3?"VD":"TH";}
@@ -4950,7 +5026,7 @@ renderQuestionBankTreePanel();if(typeof renderPracticePanel==="function"){const 
 function toggleLessonQuestionsDrawer(drawerKey){expandedLessonDrawerKey=(expandedLessonDrawerKey===drawerKey)?"":drawerKey;renderQuestionBankTreePanel();}
 window._batchImportAllMode=false;window._tfOnlyImportMode=false;function quickSelectWordTargetAll(lessonId){toggleCollapsibleSection('bank-word-upload-body','bank-word-upload-chev',true);window._batchImportAllMode=true;window._tfOnlyImportMode=false;const wuLesson=document.getElementById('wu-lesson');const wuFile=document.getElementById('wu-file');if(wuLesson)wuLesson.value=lessonId;if(wuFile){wuFile.scrollIntoView({behavior:'smooth',block:'center'});wuFile.click();}}
 window._otapTopModalZ=1150;window._otapModalOpenSeq=0;function otapBringModalToFront(modalId,minZ){const el=typeof modalId==="string"?document.getElementById(modalId):modalId;if(!el)return;window._otapTopModalZ=Math.max(window._otapTopModalZ+10,minZ||1160);el.style.zIndex=String(window._otapTopModalZ);el.dataset.otapOpenSeq=String(++window._otapModalOpenSeq);}
-function openPreviewQuestionModal(qIdOrObj,customHeading,ctxMeta){const qObj=(qIdOrObj&&typeof qIdOrObj==="object")?qIdOrObj:window.ALL_QUESTIONS.find(item=>item.id===qIdOrObj);if(!qObj)return;window._otapPreviewCtx={qObj,...(ctxMeta||{})};const copyQ=applyMathTypeConversionToQuestion({...qObj});otapEnsureDualModeSolutionVisual(copyQ);const hdr=document.querySelector('#preview-question-modal h3');if(hdr)hdr.innerText=customHeading||"👁️ XEM THỬ CÂU HỎI XUẤT TRONG ĐỀ (CHUẨN MATHTYPE)";const letters=["A","B","C","D"];const subLetters=["a)","b)","c)","d)"];let bodyHtml=`<div class="q-title">${copyQ.type==='tf'?'<span class="badge" style="background:#dcfce7; color:#166534;">ĐÚNG / SAI</span>':`<span class="badge">${(copyQ.type||'mcq').toUpperCase()}</span>`} ${copyQ.level?`<b>[${copyQ.level}]</b> `:''}${copyQ.q}</div>`;if(copyQ.type==="mcq"&&Array.isArray(copyQ.options)&&copyQ.options.length>0){bodyHtml+=copyQ.options.map((opt,idx)=>{const isRight=idx===copyQ.answer;return`<div class="option-label ${isRight?'correct-opt':''}"><strong>${letters[idx]}.</strong>&nbsp;<span>${convertLatexToMathTypeFormat(cleanOptionDuplicatePrefix(opt))}</span></div>`;}).join("");}else if(copyQ.type==="tf"&&Array.isArray(copyQ.statements)){bodyHtml+=`<table class="tf-table"><thead><tr><th>Mệnh đề</th><th class="center">Đáp án</th></tr></thead><tbody>`+copyQ.statements.map((st,sIdx)=>`<tr><td><strong>${subLetters[sIdx]}</strong> ${st.text}</td><td class="center"><b>${st.correct?"Đúng":"Sai"}</b></td></tr>`).join("")+`</tbody></table>`;}else if(copyQ.answer!==undefined&&copyQ.answer!==""){bodyHtml+=`<div class="option-label correct-opt">Đáp án: <strong>&nbsp;${copyQ.answer}</strong></div>`;}
+function openPreviewQuestionModal(qIdOrObj,customHeading,ctxMeta){const qObj=(qIdOrObj&&typeof qIdOrObj==="object")?qIdOrObj:window.ALL_QUESTIONS.find(item=>item.id===qIdOrObj);if(!qObj)return;window._otapPreviewCtx={qObj,...(ctxMeta||{})};const rawQChk=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");const hadExplicitVis=otapHasRealVisualMedia(qObj.q||"",true)||/\[(?:DIAGRAM|WEB_MODEL):/i.test(rawQChk);const copyQ=applyMathTypeConversionToQuestion({...qObj});if(!hadExplicitVis&&!/<table\b/i.test(rawQChk)){copyQ.q=String(copyQ.q||"").replace(/<div class="ms-svg-wrap[\s\S]*?<\/svg><\/div>|<svg\b(?![^>]*class="[^"]*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)[\s\S]*?<\/svg>/gi,"").trim();}if(hadExplicitVis||/(bảng biến thiên|đồ thị|hình chóp|lăng trụ|hình hộp|tứ diện|Oxyz)/i.test(otapStripHtmlKeepTokens(rawQChk))){otapEnsureDualModeSolutionVisual(copyQ);}const hdr=document.querySelector('#preview-question-modal h3');if(hdr)hdr.innerText=customHeading||"👁️ XEM THỬ CÂU HỎI XUẤT TRONG ĐỀ (CHUẨN MATHTYPE)";const letters=["A","B","C","D"];const subLetters=["a)","b)","c)","d)"];let bodyHtml=`<div class="q-title">${copyQ.type==='tf'?'<span class="badge" style="background:#dcfce7; color:#166534;">ĐÚNG / SAI</span>':`<span class="badge">${(copyQ.type||'mcq').toUpperCase()}</span>`} ${copyQ.level?`<b>[${copyQ.level}]</b> `:''}${copyQ.q}</div>`;if(copyQ.type==="mcq"&&Array.isArray(copyQ.options)&&copyQ.options.length>0){bodyHtml+=copyQ.options.map((opt,idx)=>{const isRight=idx===copyQ.answer;return`<div class="option-label ${isRight?'correct-opt':''}"><strong>${letters[idx]}.</strong>&nbsp;<span>${convertLatexToMathTypeFormat(cleanOptionDuplicatePrefix(opt))}</span></div>`;}).join("");}else if(copyQ.type==="tf"&&Array.isArray(copyQ.statements)){bodyHtml+=`<table class="tf-table"><thead><tr><th>Mệnh đề</th><th class="center">Đáp án</th></tr></thead><tbody>`+copyQ.statements.map((st,sIdx)=>`<tr><td><strong>${subLetters[sIdx]}</strong> ${st.text}</td><td class="center"><b>${st.correct?"Đúng":"Sai"}</b></td></tr>`).join("")+`</tbody></table>`;}else if(copyQ.answer!==undefined&&copyQ.answer!==""){bodyHtml+=`<div class="option-label correct-opt">Đáp án: <strong>&nbsp;${copyQ.answer}</strong></div>`;}
 if(copyQ.solution){const cleanSol=formatSolutionHtml(copyQ.solution,copyQ);bodyHtml+=`<div class="solution-box"><strong>Lời giải chi tiết:</strong> ${cleanSol}</div>`;}
 const _pCtx=window._otapPreviewCtx||{};
 const _navHtml=(_pCtx.sourceCtx==="task_hub"&&typeof _pCtx.examIdx==="number"&&typeof _pCtx.qIdx==="number"&&_pCtx.totalQ>1)?`<button type="button" class="btn btn-outline btn-sm" ${_pCtx.qIdx<=0?"disabled":""} onclick="athPreviewDraftExam(${_pCtx.examIdx},${_pCtx.qIdx-1})">◀ Câu trước</button><button type="button" class="btn btn-outline btn-sm" ${_pCtx.qIdx>=_pCtx.totalQ-1?"disabled":""} onclick="athPreviewDraftExam(${_pCtx.examIdx},${_pCtx.qIdx+1})">Câu sau ▶</button>`:"";
