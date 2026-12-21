@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:18:43.437Z",
+  "updatedAt": "2026-12-21T16:19:44.752Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwoub6y",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một kỹ sư cần thiết kế một chiếc cầu vòm parabol bắc qua con suối nhỏ vòm cầu được mô tả bởi hàm số f x = -0 5",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một kỹ sư cần thiết kế một chiếc cầu vòm parabol bắc qua con suối nh...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwoub6z",
       "code": "ALL_OK",
@@ -332,6 +323,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxhdalr",
+      "qFp": "một cổng chào có dạng hình parabol với chiều rộng chân cổng là 12 m và chiều cao của cổng là h m một xe tải có",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B1 → T10_C6_B16",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -522,6 +520,14 @@
       "id": "OVR_mxxhbzak",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxhdalr",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B1 → T10_C6_B16",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
