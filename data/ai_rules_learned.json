@@ -1,6 +1,6 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T15:53:55.463Z",
+  "updatedAt": "2026-12-21T15:55:22.654Z",
   "acceptedRules": [
     {
       "id": "ACC_V23_ZERO_TOUCH_3FILE_SELF_HEAL_AND_DEAD_CODE_PRUNE",
@@ -457,6 +457,14 @@
       "id": "OVR_mxxgg35z",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxghyfy",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng x(nghìn sản phẩm) là P(x) \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
