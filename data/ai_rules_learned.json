@@ -1,42 +1,7 @@
 {
-  "version": "6.0",
-  "updatedAt": "2026-12-21T04:21:43.666Z",
+  "version": "2.0",
+  "updatedAt": "2026-12-21T11:13:09.155Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V24_6LAYER_SEMANTIC_MATH_VISUAL_DEDUP_3GRADES",
-      "directive": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu."
-    },
-    {
-      "id": "ACC_V24_UNIVERSAL_EXAM_EDITOR_MATERIALIZATION",
-      "directive": "Mọi đề thi/đề ôn luyện/đề thường xuyên/đề ma trận khi bấm nút Sửa đề đều phải hiện đầy đủ danh sách câu hỏi (tự dựng từ ma trận/ngân hàng qua buildQuestionsFromMatrix nếu chưa có pool cố định) kèm đủ 4 nút 👁️ Xem, ✏️ Sửa câu, 🔄 Thay thế (hỗ trợ cả AI lẫn đổi nhanh từ Ngân hàng) và 🗑️ Xóa."
-    },
-    {
-      "id": "ACC_mxvy9683_sha",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho hàm số y = frac 2x - 1 x + 1 xét tính đúng sai của các khẳng định sau",
-      "reasonKey": "Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toá",
-      "label": "GV chấp nhận câu (Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp): \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai c...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxw31ahi_8nj",
-      "code": "LEVEL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có đạo hàm liên tục trên đoạn [-2 3] và đồ thị của hàm số y = f' x như hình vẽ bên khẳng đị",
-      "reasonKey": "Sai mức độ tại Câu 1: ma trận yêu cầu [NB] nhưng câu mang mức [TH]",
-      "label": "GV đã duyệt mức độ [TH] cho dạng câu: \"Cho hàm số $y = f(x)$ có đạo hàm liên tục trên đoạn $[-2; 3]$ và đồ ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxw37k6i_h2r",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một cổng chào của khu du lịch có dạng hình parabol y = ax^2 + bx + c gắn trên hệ trục tọa độ oxy với đơn vị tr",
-      "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
-      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
-      "createdAt": "20/12/2026"
-    },
     {
       "id": "ACC_mxw3i39c_j4y",
       "code": "GENERAL_ACCEPTED",
@@ -320,6 +285,43 @@
       "id": "ACC_V19_EXACT_CYLINDER_VS_BOX_FORMULA_AND_SVG",
       "directive": "Tách biệt tuyệt đối Hình hộp chữ nhật đáy vuông không nắp (scene: open_tank, S=x²+4xh ⇒ x=∛(2V)) với Hình trụ không nắp (scene: open_cylinder, openTop:true, S=πr²+2πrh ⇒ r=∛(V/π)) và Hình trụ có nắp (openTop:false, S=2πr²+2πrh ⇒ r=∛(V/(2π))); cấm vẽ open_tank cho bài hình trụ và tự động kiểm định công thức/đáp số.",
       "label": "Tách biệt tuyệt đối Hình hộp chữ nhật đáy vuông không nắp (scene: open_tank, S=x²+4xh ⇒ x=∛(2V)) với Hình trụ không nắp (scene: open_cylinder, openTop:true, S=πr²+2πrh ⇒ r=∛(V/π)) và Hình trụ có nắp (openTop:false, S=2πr²+2πrh ⇒ r=∛(V/(2π))); cấm vẽ open_tank cho bài hình trụ và tự động kiểm định công thức/đáp số."
+    },
+    {
+      "id": "ACC_V24_6LAYER_SEMANTIC_MATH_VISUAL_DEDUP_3GRADES",
+      "directive": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu.",
+      "label": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu."
+    },
+    {
+      "id": "ACC_V24_UNIVERSAL_EXAM_EDITOR_MATERIALIZATION",
+      "directive": "Mọi đề thi/đề ôn luyện/đề thường xuyên/đề ma trận khi bấm nút Sửa đề đều phải hiện đầy đủ danh sách câu hỏi (tự dựng từ ma trận/ngân hàng qua buildQuestionsFromMatrix nếu chưa có pool cố định) kèm đủ 4 nút 👁️ Xem, ✏️ Sửa câu, 🔄 Thay thế (hỗ trợ cả AI lẫn đổi nhanh từ Ngân hàng) và 🗑️ Xóa.",
+      "label": "Mọi đề thi/đề ôn luyện/đề thường xuyên/đề ma trận khi bấm nút Sửa đề đều phải hiện đầy đủ danh sách câu hỏi (tự dựng từ ma trận/ngân hàng qua buildQuestionsFromMatrix nếu chưa có pool cố định) kèm đủ 4 nút 👁️ Xem, ✏️ Sửa câu, 🔄 Thay thế (hỗ trợ cả AI lẫn đổi nhanh từ Ngân hàng) và 🗑️ Xóa."
+    },
+    {
+      "id": "ACC_mxvy9683_sha",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho hàm số y = frac 2x - 1 x + 1 xét tính đúng sai của các khẳng định sau",
+      "reasonKey": "Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toá",
+      "label": "GV chấp nhận câu (Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp): \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai c...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxw31ahi_8nj",
+      "code": "LEVEL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x có đạo hàm liên tục trên đoạn [-2 3] và đồ thị của hàm số y = f' x như hình vẽ bên khẳng đị",
+      "reasonKey": "Sai mức độ tại Câu 1: ma trận yêu cầu [NB] nhưng câu mang mức [TH]",
+      "label": "GV đã duyệt mức độ [TH] cho dạng câu: \"Cho hàm số $y = f(x)$ có đạo hàm liên tục trên đoạn $[-2; 3]$ và đồ ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxw37k6i_h2r",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một cổng chào của khu du lịch có dạng hình parabol y = ax^2 + bx + c gắn trên hệ trục tọa độ oxy với đơn vị tr",
+      "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
+      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
+      "createdAt": "20/12/2026"
     }
   ],
   "errorRules": [
@@ -442,6 +444,5 @@
       "count": 1,
       "updatedAt": "21/12/2026"
     }
-  ],
-  "learnedPatterns": []
+  ]
 }
