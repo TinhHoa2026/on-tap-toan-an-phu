@@ -1,7 +1,67 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-21T03:33:24.812Z",
+  "version": "22.0",
+  "updatedAt": "2026-12-21T10:46:00.000Z",
   "acceptedRules": [
+    {
+      "id": "ACC_DRAFT_TWO_TIER",
+      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
+    },
+    {
+      "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
+      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
+    },
+    {
+      "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
+      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
+    },
+    {
+      "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
+      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
+    },
+    {
+      "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
+      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
+    },
+    {
+      "id": "ACC_LEVEL_TIER_FOLDERS_123",
+      "directive": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level."
+    },
+    {
+      "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
+      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
+    },
+    {
+      "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
+      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
+    },
+    {
+      "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
+      "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán."
+    },
+    {
+      "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
+      "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
+    },
+    {
+      "id": "ACC_MT_INLINE_SVG_SEPARATION_AND_RIVER_ABC_V12",
+      "directive": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định)."
+    },
+    {
+      "id": "ACC_REPAIR_AND_SWAP_CONVERGENCE_V13",
+      "directive": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'."
+    },
+    {
+      "id": "ACC_GRADE11_SPATIAL_DUAL_MODE_V14",
+      "directive": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian."
+    },
+    {
+      "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
+      "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ."
+    },
+    {
+      "id": "ACC_STRICT_BANK_CROSS_GRADE_LABELING_AND_LIVE_SYNC_V15",
+      "directive": "Mọi câu hỏi nạp vào Ngân hàng (từ AI, từ Đề thi hoặc từ Word) bắt buộc qua bộ phân loại xuyên khối otapResolveStrictQuestionLabel để gắn đúng Khối/Chương/Bài/Mức độ (chặn tuyệt đối câu Khảo sát/Đạo hàm Toán 12 chạy nhầm vào Toán 10 Chương 6); chỉnh sửa, đổi hoặc xóa câu hỏi trong Đề thi sẽ đồng bộ cập nhật/xóa ngay trong Ngân hàng câu hỏi."
+    },
     {
       "id": "ACC_TF_CHAPTER_CONSOLIDATION_AND_CLEAN_PREVIEW_V16",
       "directive": "Gộp các ý Đúng/Sai trong cùng chương thành 1 câu Đúng/Sai (2 NB – 1 TH – 1 VD), không tách thành nhiều câu Đúng/Sai riêng biệt; không tự ý gắn hình minh họa vào Xem thử khi câu hỏi gốc không có hình/bảng; chống nhầm tọa độ 2D với force_vectors_2d và chuẩn hóa ^\\circ trong bảng."
@@ -47,279 +107,21 @@
       "directive": "Hoàn thiện quy trình AI tự động khép kín không cần thao tác tay trên đủ 3 file nguồn (js/app_main.js, du-lieu/ve-hinh-chuan.js, index.html): tự nhận diện lỗi MathType/SVG/câu hỏi -> tự đề xuất và chèn mã vá vào Khe An Toàn -> lặp kiểm định 20/20 vòng đến khi đạt 0 lỗi -> tự chạy 6 vòng tối ưu xóa lệnh rỗng, dấu chấm phẩy thừa, patch trùng (kiểm định 20/20 sau mỗi vòng để không lỗi chức năng) -> nạp nóng & tự đẩy lên GitHub."
     },
     {
-      "id": "ACC_mxvy9683_sha",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho hàm số y = frac 2x - 1 x + 1 xét tính đúng sai của các khẳng định sau",
-      "reasonKey": "Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toá",
-      "label": "GV chấp nhận câu (Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp): \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai c...\"",
-      "createdAt": "20/12/2026"
+      "id": "ACC_V24_6LAYER_SEMANTIC_MATH_VISUAL_DEDUP_3GRADES",
+      "directive": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu."
     },
     {
-      "id": "ACC_mxw31ahi_8nj",
-      "code": "LEVEL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có đạo hàm liên tục trên đoạn [-2 3] và đồ thị của hàm số y = f' x như hình vẽ bên khẳng đị",
-      "reasonKey": "Sai mức độ tại Câu 1: ma trận yêu cầu [NB] nhưng câu mang mức [TH]",
-      "label": "GV đã duyệt mức độ [TH] cho dạng câu: \"Cho hàm số $y = f(x)$ có đạo hàm liên tục trên đoạn $[-2; 3]$ và đồ ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxw37k6i_h2r",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một cổng chào của khu du lịch có dạng hình parabol y = ax^2 + bx + c gắn trên hệ trục tọa độ oxy với đơn vị tr",
-      "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
-      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxw3i39c_j4y",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một hộ nông dân dùng 40 text m lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn ",
-      "reasonKey": "Trùng bối cảnh thực tế (open_tank) trong cùng đề",
-      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (open_tank) trong cùng đề): \"Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quan...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw4p1c3_lss",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khác",
-      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
-      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty du lịch tổ chức tour tham quan với giá vé hiện...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw4s5w9_011",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một thiết bị bay không người lái drone được điều khiển trong không gian oxyz đơn vị mét để kiểm tra các cột đi",
-      "reasonKey": "Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn",
-      "label": "GV chấp nhận câu (Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn): \"Một thiết bị bay không người lái (drone) được điều khiển t...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw4s8mi_948",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một công ty vận tải xác định chi phí vận hành c v triệu đồng/giờ của một chiếc xe tải phụ thuộc vào vận tốc v ",
-      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
-      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty vận tải xác định chi phí vận hành $C(v)$ (triệ...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw5hssy_bpk",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một công ty sản xuất thùng chứa nước hình trụ không nắp với thể tích cố định là v = 32 pi m ^3 để tiết kiệm ch",
-      "reasonKey": "Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hình trụ/nón/cầu thuộc chươ",
-      "label": "GV chấp nhận câu (Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hì): \"Một công ty sản xuất thùng chứa nước hình trụ không nắp vớ...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw5kgec_coh",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "trong không gian oxyz đơn vị mét một thiết bị bay không người lái drone xuất phát từ điểm a 2 3 5 và bay thẳng",
-      "reasonKey": "Lời giải chứa phân tích tự chỉnh sửa đề/đáp án — không chọn phương án tối ưu nga",
-      "label": "GV chấp nhận câu (Lời giải chứa phân tích tự chỉnh sửa đề/đáp án — không ): \"Trong không gian Oxyz (đơn vị mét), một thiết bị bay không...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw5khjq_5xi",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một doanh nghiệp có hàm lợi nhuận theo sản lượng x nghìn sản phẩm là p x = -x^2 + 50x - 100 triệu đồng sản lượ",
-      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
-      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng $x$ (nghì...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9gn",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có đạo hàm f' x = x^2 - 4 trên mathbb r hàm số đã cho đạt cực đại tại điểm nào sau đây",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 4$ trên $\\mathbb{R}$...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9go",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = x^3 - 3x^2 + 2 khẳng định nào sau đây là đúng về cực trị của hàm số",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = x^3 - 3x^2 + 2$. Khẳng định nào sau đây là đúng về c...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9gp",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + m + 2 x + 1 đồng biến ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9gq",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một bệnh viện theo dõi nồng độ thuốc c t mg/l trong máu bệnh nhân sau khi tiêm theo công thức c t = frac 2t + ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một bệnh viện theo dõi nồng độ thuốc $C(t)$ (mg/l) trong máu bệnh nh...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9gr",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một tấm bìa hình vuông cạnh 12 dm được cắt bỏ bốn hình vuông nhỏ ở bốn góc mỗi hình vuông nhỏ có cạnh là x dm ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một tấm bìa hình vuông cạnh 12 dm được cắt bỏ bốn hình vuông nhỏ ở b...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoub6y",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một kỹ sư cần thiết kế một chiếc cầu vòm parabol bắc qua con suối nhỏ vòm cầu được mô tả bởi hàm số f x = -0 5",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một kỹ sư cần thiết kế một chiếc cầu vòm parabol bắc qua con suối nh...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoub6z",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = frac 2x - 1 x + 1 có đồ thị là đường cong c đường tiệm cận ngang của đồ thị c là đường thẳng nà",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$ có đồ thị là đường cong $(C)$....\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoub70",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một hộ gia đình trồng rau sạch có chi phí trung bình để sản xuất mỗi kilôgam rau là c x nghìn đồng/kg phụ thuộ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một hộ gia đình trồng rau sạch có chi phí trung bình để sản xuất mỗi...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoub71",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có đạo hàm trên mathbb r và có bảng biến thiên như sau",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ có đạo hàm trên $\\mathbb{R}$ và có bảng biến t...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoub72",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một doanh nghiệp có hàm lợi nhuận theo sản lượng x nghìn sản phẩm là p x = -x^2 + 50x - 100 triệu đồng sản lượ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng $x$ (nghìn sản phẩm...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoucqg",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x liên tục trên đoạn [0 3] và có bảng biến thiên như hình vẽ giá trị nhỏ nhất của hàm số trên",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ liên tục trên đoạn $[0; 3]$ và có bảng biến th...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoucqh",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "đồ thị của hàm số bậc ba y = f x được cho như hình vẽ bên dưới xét phương trình f x = m với m là tham số thực ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Đồ thị của hàm số bậc ba $y = f(x)$ được cho như hình vẽ bên dưới. X...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoucqi",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một máy bay radar ghi nhận độ cao của mục tiêu theo hàm h t = frac 10t t+1 km với t là thời gian phút khi t rấ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một máy bay Radar ghi nhận độ cao của mục tiêu theo hàm $h(t) = \\fra...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwoucqj",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một xe cứu hỏa có thang vươn theo hàm h x = -0 5x^2 + 4x m với x là khoảng cách từ xe đến chân tòa nhà để than",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một xe cứu hỏa có thang vươn theo hàm $h(x) = -0,5x^2 + 4x$ (m) với ...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_DRAFT_TWO_TIER",
-      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi.",
-      "label": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
-    },
-    {
-      "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
-      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi.",
-      "label": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
-    },
-    {
-      "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
-      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets.",
-      "label": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
-    },
-    {
-      "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
-      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh.",
-      "label": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
-    },
-    {
-      "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
-      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10.",
-      "label": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
-    },
-    {
-      "id": "ACC_LEVEL_TIER_FOLDERS_123",
-      "directive": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level.",
-      "label": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level."
-    },
-    {
-      "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
-      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc.",
-      "label": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
-    },
-    {
-      "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
-      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển.",
-      "label": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
-    },
-    {
-      "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
-      "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán.",
-      "label": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán."
-    },
-    {
-      "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
-      "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình.",
-      "label": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
+      "id": "ACC_V24_UNIVERSAL_EXAM_EDITOR_MATERIALIZATION",
+      "directive": "Mọi đề thi/đề ôn luyện/đề thường xuyên/đề ma trận khi bấm nút Sửa đề đều phải hiện đầy đủ danh sách câu hỏi (tự dựng từ ma trận/ngân hàng qua buildQuestionsFromMatrix nếu chưa có pool cố định) kèm đủ 4 nút 👁️ Xem, ✏️ Sửa câu, 🔄 Thay thế (hỗ trợ cả AI lẫn đổi nhanh từ Ngân hàng) và 🗑️ Xóa."
     }
   ],
   "errorRules": [
     {
       "id": "ERR_MATRIX_LOCK",
       "code": "ERR_MATRIX_LOCK",
-      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
-      "count": 1,
-      "updatedAt": "19/12/2026"
+      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Khối (10/11/12), Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
+      "count": 3,
+      "updatedAt": "20/12/2026"
     },
     {
       "id": "ERR_GRADE_FIREWALL",
@@ -362,69 +164,7 @@
       "directive": "Toán 10 tuyệt đối CẤM dùng không gian Oxyz, tọa độ 3D (x; y; z) và các mô hình drone_xyz / two_objects_xyz / drone_sphere (thuộc Toán 12).",
       "count": 1,
       "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_INTRA_DUP",
-      "code": "ERR_INTRA_DUP",
-      "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1517,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "ERR_ERR_VISUAL_MISMATCH",
-      "code": "ERR_VISUAL_MISMATCH",
-      "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 417,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "ERR_ERR_OUT_OF_SCOPE",
-      "code": "ERR_OUT_OF_SCOPE",
-      "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 7772,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "ERR_ERR_LEVEL_DRIFT",
-      "code": "ERR_LEVEL_DRIFT",
-      "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 797,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "ERR_ERR_SHORT_LEN",
-      "code": "ERR_SHORT_LEN",
-      "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6472,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "ERR_ERR_ANSWER_MISMATCH",
-      "code": "ERR_ANSWER_MISMATCH",
-      "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4639,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "ERR_ERR_MATHTYPE",
-      "code": "ERR_MATHTYPE",
-      "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 357,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "PIPE_mxvi43u7",
-      "code": "PIPE_HEAL",
-      "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
-      "count": 1,
-      "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "AUTO_HEAL_5PY4",
-      "code": "AUTO_HEAL_5PY4",
-      "directive": "Bắt buộc xuất JSON sạch chuẩn RFC, escape kép mọi lệnh LaTeX và không kèm chữ thừa ngoài mảng JSON.",
-      "count": 1,
-      "updatedAt": "21/12/2026"
     }
-  ]
+  ],
+  "learnedPatterns": []
 }
