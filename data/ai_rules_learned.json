@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:28:55.984Z",
+  "updatedAt": "2026-12-21T16:29:44.621Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwoucqh",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "đồ thị của hàm số bậc ba y = f x được cho như hình vẽ bên dưới xét phương trình f x = m với m là tham số thực ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Đồ thị của hàm số bậc ba $y = f(x)$ được cho như hình vẽ bên dưới. X...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwoucqi",
       "code": "ALL_OK",
@@ -320,6 +311,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_BT → T12_C1_B5",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxhq5gs",
+      "qFp": "cho hàm số y = frac x^2 - x + m x - 1 với m là tham số thực để giá trị nhỏ nhất của hàm số trên đoạn [2 4] bằn",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x2 - x + mx - 1(với m là tham số thực). Để giá trị nhỏ nhất \"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -558,6 +556,14 @@
       "id": "OVR_mxxhp3xr",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_BT → T12_C1_B5",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxhq5gs",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x2 - x + mx - 1(với m là tham số thực). Để giá trị nhỏ nhất \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
