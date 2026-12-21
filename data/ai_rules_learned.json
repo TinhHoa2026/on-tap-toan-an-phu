@@ -1,11 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T15:47:34.492Z",
+  "updatedAt": "2026-12-21T15:53:55.463Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V22_AUTONOMOUS_RUNTIME_PATCH_REPLAY_AND_CONVERGENCE",
-      "directive": "Khi lỗi tái diễn trong vòng lặp tạo/sửa đề, Hội đồng AI tự tra cứu quy tắc trực tuyến, sinh bản vá an toàn qua 20/20 vòng kiểm định = 0 lỗi, áp dụng nóng ngay vào runtime và tự nạp lại bền vững qua otapReplaySavedRuntimePatches mỗi lần tải trang để hệ thống ngày càng thông minh mà không lặp lỗi cũ."
-    },
     {
       "id": "ACC_V23_ZERO_TOUCH_3FILE_SELF_HEAL_AND_DEAD_CODE_PRUNE",
       "directive": "Hoàn thiện quy trình AI tự động khép kín không cần thao tác tay trên đủ 3 file nguồn (js/app_main.js, du-lieu/ve-hinh-chuan.js, index.html): tự nhận diện lỗi MathType/SVG/câu hỏi -> tự đề xuất và chèn mã vá vào Khe An Toàn -> lặp kiểm định 20/20 vòng đến khi đạt 0 lỗi -> tự chạy 6 vòng tối ưu xóa lệnh rỗng, dấu chấm phẩy thừa, patch trùng (kiểm định 20/20 sau mỗi vòng để không lỗi chức năng) -> nạp nóng & tự đẩy lên GitHub."
@@ -320,6 +316,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxgg35z",
+      "qFp": "một vật chuyển động thẳng có quãng đường xác định theo phương trình s t = t^3 - 3t^2 + 5t với t tính bằng giây",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -446,6 +449,14 @@
       "id": "OVR_mxxg7x7f",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxgg35z",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
