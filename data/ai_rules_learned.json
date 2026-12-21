@@ -1,11 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:01:48.202Z",
+  "updatedAt": "2026-12-21T16:03:30.231Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V25_SOLVE_AUDIT_MATRIX_ATTACH_AND_TEACHER_OVERRIDE",
-      "directive": "Giao việc AI hỗ trợ Giải đề / Giải & sửa đề cho 1, nhiều hoặc tất cả đề kèm sổ lưu sai sót cho GV sửa lần lượt; Soạn đề ma trận hỗ trợ đính kèm đề Word/Excel, mã hóa MathType + nén ảnh nhẹ và gắn nhãn từng câu vào Ngân hàng; Khi GV sửa mức độ/nội dung bị quy tắc ràng buộc, hệ thống tạm chấp nhận & học ngay lệnh của GV."
-    },
     {
       "id": "ACC_mxwou9gq",
       "code": "ALL_OK",
@@ -330,6 +326,13 @@
     {
       "id": "TOVR_mxxgq7xl",
       "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxgsenq",
+      "qFp": "một câu lạc bộ sách của trường lên kế hoạch mua hai loại sách tham khảo để phục vụ thư viện giá mỗi cuốn loại ",
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
       "updatedAt": "21/12/2026"
