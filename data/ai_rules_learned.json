@@ -1,11 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T15:55:22.654Z",
+  "updatedAt": "2026-12-21T15:56:10.270Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V23_ZERO_TOUCH_3FILE_SELF_HEAL_AND_DEAD_CODE_PRUNE",
-      "directive": "Hoàn thiện quy trình AI tự động khép kín không cần thao tác tay trên đủ 3 file nguồn (js/app_main.js, du-lieu/ve-hinh-chuan.js, index.html): tự nhận diện lỗi MathType/SVG/câu hỏi -> tự đề xuất và chèn mã vá vào Khe An Toàn -> lặp kiểm định 20/20 vòng đến khi đạt 0 lỗi -> tự chạy 6 vòng tối ưu xóa lệnh rỗng, dấu chấm phẩy thừa, patch trùng (kiểm định 20/20 sau mỗi vòng để không lỗi chức năng) -> nạp nóng & tự đẩy lên GitHub."
-    },
     {
       "id": "ACC_V24_6LAYER_SEMANTIC_MATH_VISUAL_DEDUP_3GRADES",
       "directive": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu.",
@@ -323,6 +319,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxgiz6m",
+      "qFp": "một công ty du lịch tổ chức tour tham quan vùng biển đảo doanh thu r triệu đồng từ số lượng khách đăng ký x đư",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -465,6 +468,14 @@
       "id": "OVR_mxxghyfy",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng x(nghìn sản phẩm) là P(x) \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxgiz6m",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
