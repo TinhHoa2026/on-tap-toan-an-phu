@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:21:10.589Z",
+  "updatedAt": "2026-12-21T16:21:46.260Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwoub71",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có đạo hàm trên mathbb r và có bảng biến thiên như sau",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ có đạo hàm trên $\\mathbb{R}$ và có bảng biến t...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwoub72",
       "code": "ALL_OK",
@@ -326,6 +317,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T12_C1_B1",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxhfwd0",
+      "qFp": "một vật chuyển động theo quy luật quãng đường là s t = - frac 1 3 t^3 + 6t^2 + 10t với t tính bằng giây s tính",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động theo quy luật quãng đường là s(t) = -13t3 + 6t2 + 10t(v\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -540,6 +538,14 @@
       "id": "OVR_mxxhf4u4",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B5 → T12_C1_B1",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxhfwd0",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động theo quy luật quãng đường là s(t) = -13t3 + 6t2 + 10t(v\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
