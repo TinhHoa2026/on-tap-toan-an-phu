@@ -1,12 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T15:56:10.270Z",
+  "updatedAt": "2026-12-21T15:56:36.833Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V24_6LAYER_SEMANTIC_MATH_VISUAL_DEDUP_3GRADES",
-      "directive": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu.",
-      "label": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu."
-    },
     {
       "id": "ACC_V24_UNIVERSAL_EXAM_EDITOR_MATERIALIZATION",
       "directive": "Mọi đề thi/đề ôn luyện/đề thường xuyên/đề ma trận khi bấm nút Sửa đề đều phải hiện đầy đủ danh sách câu hỏi (tự dựng từ ma trận/ngân hàng qua buildQuestionsFromMatrix nếu chưa có pool cố định) kèm đủ 4 nút 👁️ Xem, ✏️ Sửa câu, 🔄 Thay thế (hỗ trợ cả AI lẫn đổi nhanh từ Ngân hàng) và 🗑️ Xóa.",
@@ -326,6 +321,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxgjjog",
+      "qFp": "một vật chuyển động thẳng xác định bởi phương trình quãng đường s t = t^3 - 3t^2 + 5t + 2 trong đó t tính bằng",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -476,6 +478,14 @@
       "id": "OVR_mxxgiz6m",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxgjjog",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
