@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:12:44.684Z",
+  "updatedAt": "2026-12-21T12:12:48.575Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -44790,20 +44790,6 @@
       "_syncedCloud": true,
       "createdBy": "Admin THPT An Phú",
       "createdAt": "19:12:04 21/12/2026"
-    },
-    {
-      "code": "APHWHN",
-      "examId": "AI_DE_12_13453_D12_0",
-      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 10",
-      "grade": "12",
-      "password": "",
-      "strictMode": true,
-      "maxTabSwitches": 2,
-      "active": true,
-      "updatedTs": 1797683545276,
-      "_syncedCloud": true,
-      "createdBy": "Admin THPT An Phú",
-      "createdAt": "19:32:25 19/12/2026"
     },
     {
       "code": "APSEJ5",
