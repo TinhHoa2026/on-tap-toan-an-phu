@@ -1,52 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-21T12:13:54.952Z",
+  "updatedAt": "2026-12-21T12:23:17.631Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxw5kgec_coh",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "trong không gian oxyz đơn vị mét một thiết bị bay không người lái drone xuất phát từ điểm a 2 3 5 và bay thẳng",
-      "reasonKey": "Lời giải chứa phân tích tự chỉnh sửa đề/đáp án — không chọn phương án tối ưu nga",
-      "label": "GV chấp nhận câu (Lời giải chứa phân tích tự chỉnh sửa đề/đáp án — không ): \"Trong không gian Oxyz (đơn vị mét), một thiết bị bay không...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw5khjq_5xi",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một doanh nghiệp có hàm lợi nhuận theo sản lượng x nghìn sản phẩm là p x = -x^2 + 50x - 100 triệu đồng sản lượ",
-      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
-      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng $x$ (nghì...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9gn",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có đạo hàm f' x = x^2 - 4 trên mathbb r hàm số đã cho đạt cực đại tại điểm nào sau đây",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 4$ trên $\\mathbb{R}$...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9go",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = x^3 - 3x^2 + 2 khẳng định nào sau đây là đúng về cực trị của hàm số",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = x^3 - 3x^2 + 2$. Khẳng định nào sau đây là đúng về c...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9gp",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + m + 2 x + 1 đồng biến ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwou9gq",
       "code": "ALL_OK",
@@ -321,6 +276,51 @@
       "qFp": "một công ty sản xuất thùng chứa nước hình trụ không nắp với thể tích cố định là v = 32 pi m ^3 để tiết kiệm ch",
       "reasonKey": "Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hình trụ/nón/cầu thuộc chươ",
       "label": "GV chấp nhận câu (Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hì): \"Một công ty sản xuất thùng chứa nước hình trụ không nắp vớ...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw5kgec_coh",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "trong không gian oxyz đơn vị mét một thiết bị bay không người lái drone xuất phát từ điểm a 2 3 5 và bay thẳng",
+      "reasonKey": "Lời giải chứa phân tích tự chỉnh sửa đề/đáp án — không chọn phương án tối ưu nga",
+      "label": "GV chấp nhận câu (Lời giải chứa phân tích tự chỉnh sửa đề/đáp án — không ): \"Trong không gian Oxyz (đơn vị mét), một thiết bị bay không...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw5khjq_5xi",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một doanh nghiệp có hàm lợi nhuận theo sản lượng x nghìn sản phẩm là p x = -x^2 + 50x - 100 triệu đồng sản lượ",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng $x$ (nghì...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxwou9gn",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x có đạo hàm f' x = x^2 - 4 trên mathbb r hàm số đã cho đạt cực đại tại điểm nào sau đây",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2 - 4$ trên $\\mathbb{R}$...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxwou9go",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = x^3 - 3x^2 + 2 khẳng định nào sau đây là đúng về cực trị của hàm số",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = x^3 - 3x^2 + 2$. Khẳng định nào sau đây là đúng về c...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxwou9gp",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + m + 2 x + 1 đồng biến ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y...\"",
       "createdAt": "21/12/2026"
     }
   ],
