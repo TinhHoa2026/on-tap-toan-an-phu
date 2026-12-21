@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:29:44.621Z",
+  "updatedAt": "2026-12-21T16:31:57.686Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwoucqi",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một máy bay radar ghi nhận độ cao của mục tiêu theo hàm h t = frac 10t t+1 km với t là thời gian phút khi t rấ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một máy bay Radar ghi nhận độ cao của mục tiêu theo hàm $h(t) = \\fra...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwoucqj",
       "code": "ALL_OK",
@@ -318,6 +309,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x2 - x + mx - 1(với m là tham số thực). Để giá trị nhỏ nhất \"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxht052",
+      "qFp": "cho hàm số y = x^3 - 3x + 2 giá trị cực tiểu của hàm số đã cho bằng bao nhiêu",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [NB] → [TH] cho câu \"Cho hàm số y = x3 - 3x + 2. Giá trị cực tiểu của hàm số đã cho bằng bao nhi\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -564,6 +562,14 @@
       "id": "OVR_mxxhq5gs",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x2 - x + mx - 1(với m là tham số thực). Để giá trị nhỏ nhất \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxht052",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [NB] → [TH] cho câu \"Cho hàm số y = x3 - 3x + 2. Giá trị cực tiểu của hàm số đã cho bằng bao nhi\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
