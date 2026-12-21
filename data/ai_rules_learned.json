@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:31:57.686Z",
+  "updatedAt": "2026-12-21T16:33:36.721Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwoucqj",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một xe cứu hỏa có thang vươn theo hàm h x = -0 5x^2 + 4x m với x là khoảng cách từ xe đến chân tòa nhà để than",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một xe cứu hỏa có thang vươn theo hàm $h(x) = -0,5x^2 + 4x$ (m) với ...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxvy9683_sha",
       "code": "GENERAL_ACCEPTED",
@@ -316,6 +307,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [NB] → [TH] cho câu \"Cho hàm số y = x3 - 3x + 2. Giá trị cực tiểu của hàm số đã cho bằng bao nhi\"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxhv4k0",
+      "qFp": "cho hàm số y = frac 2x + 1 x - 1 đường tiệm cận ngang của đồ thị hàm số là đường thẳng nào",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = 2x + 1x - 1. Đường tiệm cận ngang của đồ thị hàm số là đường\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -570,6 +568,14 @@
       "id": "OVR_mxxht052",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [NB] → [TH] cho câu \"Cho hàm số y = x3 - 3x + 2. Giá trị cực tiểu của hàm số đã cho bằng bao nhi\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxhv4k0",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = 2x + 1x - 1. Đường tiệm cận ngang của đồ thị hàm số là đường\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
