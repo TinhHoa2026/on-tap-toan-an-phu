@@ -1,11 +1,7 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-21T15:43:51.722Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-21T15:47:34.492Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V22_SVG_MATH_FRAC_AND_BBT_EXACT_DOMAIN_VALUES",
-      "directive": "Mọi phân số/ký hiệu LaTeX trong BBT SVG (\\frac, \\sqrt, \\pi) phải được dựng thành phân số dọc/ký hiệu chuẩn và được kiểm định bởi otapFindMathTypeDefectsInQuestion; BBT bài toán Max/Min bắt buộc vẽ đúng miền (0; 6), (0; +∞), [a; b], tính đủ giá trị cụ thể dòng y (cấm ghi CĐ/CT chung chung), căn đúng 2 giá trị hai bên dấu || và bảo vệ dấu \\ trong ℝ \\ {1}."
-    },
     {
       "id": "ACC_V22_AUTONOMOUS_RUNTIME_PATCH_REPLAY_AND_CONVERGENCE",
       "directive": "Khi lỗi tái diễn trong vòng lặp tạo/sửa đề, Hội đồng AI tự tra cứu quy tắc trực tuyến, sinh bản vá an toàn qua 20/20 vòng kiểm định = 0 lỗi, áp dụng nóng ngay vào runtime và tự nạp lại bền vững qua otapReplaySavedRuntimePatches mỗi lần tải trang để hệ thống ngày càng thông minh mà không lặp lỗi cũ."
@@ -317,6 +313,13 @@
       "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
       "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ.",
       "label": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ."
+    },
+    {
+      "id": "TOVR_mxxg7x7f",
+      "qFp": "tìm giá trị lớn nhất của f x = -x^2 + 4x + 5 trên [0 3]",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -438,6 +441,15 @@
       "directive": "Tránh tái diễn lỗi tại [AI học từ ảnh]: Image input modality is not enabled for this model",
       "count": 1,
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxg7x7f",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
     }
-  ]
+  ],
+  "learnedPatterns": []
 }
