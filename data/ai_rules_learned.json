@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:19:44.752Z",
+  "updatedAt": "2026-12-21T16:20:23.030Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwoub6z",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = frac 2x - 1 x + 1 có đồ thị là đường cong c đường tiệm cận ngang của đồ thị c là đường thẳng nà",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$ có đồ thị là đường cong $(C)$....\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwoub70",
       "code": "ALL_OK",
@@ -330,6 +321,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B1 → T10_C6_B16",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxhe452",
+      "qFp": "một vận động viên chạy bộ trên đường thẳng với vận tốc v t = 3t^2 - 12t + 15 m/s trong đó t là thời gian tính ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vận động viên chạy bộ trên đường thẳng với vận tốc v(t) = 3t2 - 12t + 1\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -528,6 +526,14 @@
       "id": "OVR_mxxhdalr",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B1 → T10_C6_B16",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxhe452",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vận động viên chạy bộ trên đường thẳng với vận tốc v(t) = 3t2 - 12t + 1\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
