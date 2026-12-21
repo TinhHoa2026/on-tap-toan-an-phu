@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-21T04:07:22.851Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-21T04:20:12.352Z",
   "acceptedRules": [
     {
       "id": "ACC_V24_6LAYER_SEMANTIC_MATH_VISUAL_DEDUP_3GRADES",
@@ -434,6 +434,14 @@
       "directive": "Bắt buộc xuất JSON sạch chuẩn RFC, escape kép mọi lệnh LaTeX và không kèm chữ thừa ngoài mảng JSON.",
       "count": 1,
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "AUTO_HEAL_NYKF",
+      "code": "AUTO_HEAL_NYKF",
+      "directive": "Tránh tái diễn lỗi tại [AI học từ ảnh]: Image input modality is not enabled for this model",
+      "count": 1,
+      "updatedAt": "21/12/2026"
     }
-  ]
+  ],
+  "learnedPatterns": []
 }
