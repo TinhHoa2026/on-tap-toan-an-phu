@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:17:21.461Z",
+  "updatedAt": "2026-12-21T16:18:43.437Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwou9gr",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một tấm bìa hình vuông cạnh 12 dm được cắt bỏ bốn hình vuông nhỏ ở bốn góc mỗi hình vuông nhỏ có cạnh là x dm ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một tấm bìa hình vuông cạnh 12 dm được cắt bỏ bốn hình vuông nhỏ ở b...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwoub6y",
       "code": "ALL_OK",
@@ -334,6 +325,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B2 → T12_C1_B5",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxhbzak",
+      "qFp": "cho hàm số y = frac x - 1 x + 1 giá trị của đạo hàm y' tại điểm x = 0 bằng bao nhiêu",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -516,6 +514,14 @@
       "id": "OVR_mxxha81g",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B2 → T12_C1_B5",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxhbzak",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
