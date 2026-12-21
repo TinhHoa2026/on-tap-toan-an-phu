@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:03:30.231Z",
+  "updatedAt": "2026-12-21T16:17:21.461Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwou9gq",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một bệnh viện theo dõi nồng độ thuốc c t mg/l trong máu bệnh nhân sau khi tiêm theo công thức c t = frac 2t + ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một bệnh viện theo dõi nồng độ thuốc $C(t)$ (mg/l) trong máu bệnh nh...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwou9gr",
       "code": "ALL_OK",
@@ -336,6 +327,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxha81g",
+      "qFp": "một doanh nghiệp muốn xây dựng một bể chứa nước bằng bê tông có dạng hình hộp chữ nhật không nắp đáy là hình v",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B2 → T12_C1_B5",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -510,6 +508,14 @@
       "id": "OVR_mxxgq7xl",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxha81g",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B2 → T12_C1_B5",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
