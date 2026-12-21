@@ -1,52 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-21T11:13:09.155Z",
+  "updatedAt": "2026-12-21T12:13:54.952Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxw3i39c_j4y",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một hộ nông dân dùng 40 text m lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn ",
-      "reasonKey": "Trùng bối cảnh thực tế (open_tank) trong cùng đề",
-      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (open_tank) trong cùng đề): \"Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quan...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw4p1c3_lss",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khác",
-      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
-      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty du lịch tổ chức tour tham quan với giá vé hiện...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw4s5w9_011",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một thiết bị bay không người lái drone được điều khiển trong không gian oxyz đơn vị mét để kiểm tra các cột đi",
-      "reasonKey": "Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn",
-      "label": "GV chấp nhận câu (Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn): \"Một thiết bị bay không người lái (drone) được điều khiển t...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw4s8mi_948",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một công ty vận tải xác định chi phí vận hành c v triệu đồng/giờ của một chiếc xe tải phụ thuộc vào vận tốc v ",
-      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
-      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty vận tải xác định chi phí vận hành $C(v)$ (triệ...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw5hssy_bpk",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một công ty sản xuất thùng chứa nước hình trụ không nắp với thể tích cố định là v = 32 pi m ^3 để tiết kiệm ch",
-      "reasonKey": "Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hình trụ/nón/cầu thuộc chươ",
-      "label": "GV chấp nhận câu (Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hì): \"Một công ty sản xuất thùng chứa nước hình trụ không nắp vớ...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxw5kgec_coh",
       "code": "GENERAL_ACCEPTED",
@@ -322,6 +277,51 @@
       "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
       "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
       "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxw3i39c_j4y",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một hộ nông dân dùng 40 text m lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn ",
+      "reasonKey": "Trùng bối cảnh thực tế (open_tank) trong cùng đề",
+      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (open_tank) trong cùng đề): \"Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quan...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw4p1c3_lss",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khác",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty du lịch tổ chức tour tham quan với giá vé hiện...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw4s5w9_011",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một thiết bị bay không người lái drone được điều khiển trong không gian oxyz đơn vị mét để kiểm tra các cột đi",
+      "reasonKey": "Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn",
+      "label": "GV chấp nhận câu (Đáp số thập phân nhưng đề chưa ghi quy tắc làm tròn): \"Một thiết bị bay không người lái (drone) được điều khiển t...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw4s8mi_948",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một công ty vận tải xác định chi phí vận hành c v triệu đồng/giờ của một chiếc xe tải phụ thuộc vào vận tốc v ",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty vận tải xác định chi phí vận hành $C(v)$ (triệ...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw5hssy_bpk",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một công ty sản xuất thùng chứa nước hình trụ không nắp với thể tích cố định là v = 32 pi m ^3 để tiết kiệm ch",
+      "reasonKey": "Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hình trụ/nón/cầu thuộc chươ",
+      "label": "GV chấp nhận câu (Ngoài phạm vi HK1 Toán 12 KNTT: chứa khối tròn xoay (hì): \"Một công ty sản xuất thùng chứa nước hình trụ không nắp vớ...\"",
+      "createdAt": "21/12/2026"
     }
   ],
   "errorRules": [
