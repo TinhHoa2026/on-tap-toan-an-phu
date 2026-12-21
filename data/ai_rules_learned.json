@@ -1,12 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T15:56:36.833Z",
+  "updatedAt": "2026-12-21T16:00:44.035Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V24_UNIVERSAL_EXAM_EDITOR_MATERIALIZATION",
-      "directive": "Mọi đề thi/đề ôn luyện/đề thường xuyên/đề ma trận khi bấm nút Sửa đề đều phải hiện đầy đủ danh sách câu hỏi (tự dựng từ ma trận/ngân hàng qua buildQuestionsFromMatrix nếu chưa có pool cố định) kèm đủ 4 nút 👁️ Xem, ✏️ Sửa câu, 🔄 Thay thế (hỗ trợ cả AI lẫn đổi nhanh từ Ngân hàng) và 🗑️ Xóa.",
-      "label": "Mọi đề thi/đề ôn luyện/đề thường xuyên/đề ma trận khi bấm nút Sửa đề đều phải hiện đầy đủ danh sách câu hỏi (tự dựng từ ma trận/ngân hàng qua buildQuestionsFromMatrix nếu chưa có pool cố định) kèm đủ 4 nút 👁️ Xem, ✏️ Sửa câu, 🔄 Thay thế (hỗ trợ cả AI lẫn đổi nhanh từ Ngân hàng) và 🗑️ Xóa."
-    },
     {
       "id": "ACC_V25_GV_DRAFT_ARCHIVE_AND_ROOM_CASCADE",
       "directive": "Mỗi mục đề kiểm tra có thư mục Đề GV soạn nằm trên Level 1 (ẩn hoàn toàn với học sinh trên mọi thiết bị, hỗ trợ gom đề và Lưu & chuyển đi sang Level 1/2/3); Phòng thi chọn dần theo Khối → Mục → Level → Đề, liệt kê phòng theo Khối và hỗ trợ thời gian kết thúc hoặc không giới hạn."
@@ -328,6 +323,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxgouf6",
+      "qFp": "một bể nước có dung tích được thiết kế theo hàm số biểu thị lượng nước tích lũy sau thời gian t giờ là f t = f",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T11_C5_B16",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -486,6 +488,14 @@
       "id": "OVR_mxxgjjog",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxgouf6",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B5 → T11_C5_B16",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
