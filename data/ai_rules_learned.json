@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:21:46.260Z",
+  "updatedAt": "2026-12-21T16:22:35.543Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwoub72",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "một doanh nghiệp có hàm lợi nhuận theo sản lượng x nghìn sản phẩm là p x = -x^2 + 50x - 100 triệu đồng sản lượ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng $x$ (nghìn sản phẩm...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwoucqg",
       "code": "ALL_OK",
@@ -324,6 +315,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động theo quy luật quãng đường là s(t) = -13t3 + 6t2 + 10t(v\"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxhgydy",
+      "qFp": "vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi hàm số v t = frac 80t t + 2 km/h v",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi\"",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -546,6 +544,14 @@
       "id": "OVR_mxxhfwd0",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động theo quy luật quãng đường là s(t) = -13t3 + 6t2 + 10t(v\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxhgydy",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
