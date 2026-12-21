@@ -1,16 +1,7 @@
 {
   "version": "6.0",
-  "updatedAt": "2026-12-21T16:22:35.543Z",
+  "updatedAt": "2026-12-21T16:28:55.984Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwoucqg",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x liên tục trên đoạn [0 3] và có bảng biến thiên như hình vẽ giá trị nhỏ nhất của hàm số trên",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = f(x)$ liên tục trên đoạn $[0; 3]$ và có bảng biến th...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxwoucqh",
       "code": "ALL_OK",
@@ -322,6 +313,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi\"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxhp3xr",
+      "qFp": "một trạm biến áp nằm tại vị trí b trên bờ biển một hòn đảo nằm tại vị trí a cách bờ biển một khoảng ah = 3 tex",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_BT → T12_C1_B5",
+      "updatedAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -552,6 +550,14 @@
       "id": "OVR_mxxhgydy",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "OVR_mxxhp3xr",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_BT → T12_C1_B5",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
