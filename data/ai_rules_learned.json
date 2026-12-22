@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T19:03:04.900Z",
+  "updatedAt": "2026-12-22T19:08:30.122Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhfwd0",
@@ -370,7 +370,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 7841,
+      "count": 7872,
       "updatedAt": "23/12/2026"
     },
     {
@@ -384,8 +384,8 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6474,
-      "updatedAt": "22/12/2026"
+      "count": 6476,
+      "updatedAt": "23/12/2026"
     },
     {
       "id": "ERR_ERR_ANSWER_MISMATCH",
@@ -398,7 +398,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 375,
+      "count": 377,
       "updatedAt": "23/12/2026"
     },
     {
