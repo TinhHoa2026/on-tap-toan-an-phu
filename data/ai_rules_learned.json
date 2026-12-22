@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T17:24:25.027Z",
+  "updatedAt": "2026-12-22T17:25:08.047Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxha81g",
@@ -424,6 +424,14 @@
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "22/12/2026"
+    },
+    {
+      "id": "IMP_mxyz56ko",
+      "code": "IMPORT_MISSING_META",
+      "directive": "File \"DE 1 -UP.pdf\": nhắc GV bổ sung (⚠️ 1 câu thiếu nhãn [NB/TH/VD], ⚠️ 1 câu chưa rõ đáp án)",
+      "count": 1,
+      "source": "word_pdf_import",
+      "updatedAt": "23/12/2026"
     }
   ]
 }
