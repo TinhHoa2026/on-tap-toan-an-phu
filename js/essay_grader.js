@@ -82,13 +82,14 @@ function extractEssayRubric(qObj){
     .replace(/<br\s*\/?>/gi,"\n").replace(/<\/(?:div|p|li)>/gi,"\n").replace(/<[^>]+>/g," ").replace(/\$/g,"");
   const lines=rawSol.split(/\n+/).map(s=>s.trim()).filter(Boolean);
   const steps=[];
-  const ptsRx=/\(\s*(\d+(?:[.,]\d+)?)\s*(?:đ|điểm)\s*\)/i;
+  const ptsRx=/\(\s*(\d+(?:[.,]\d+)?)\s*(?:đ|₫|d|điểm)?\s*\)/i;
   lines.forEach(ln=>{
     const m=ln.match(ptsRx);
     if(m){
       const pVal=parseFloat(m[1].replace(",","."));
       const desc=ln.replace(ptsRx,"").replace(/\s+/g," ").trim();
-      if(isFinite(pVal)&&pVal>0&&desc){
+      const hasU=/đ|₫|d|điểm/i.test(m[0]);
+      if(isFinite(pVal)&&pVal>=0.1&&pVal<=2.0&&(hasU||pVal===0.25||pVal===0.5||pVal===0.75||pVal===1)&&desc){
         steps.push({id:`S${steps.length+1}`,desc,pts:pVal});
       }
     }
@@ -102,9 +103,20 @@ function extractEssayRubric(qObj){
 }
 
 /* --- Student Online Workspace: Math Symbol Bar + Camera/Photo Upload with Anti-Cheat Grace --- */
-function buildStudentEssayControlsHtml(qIdx){
+function switchStudentMode(qIdx,mode){
+  const isSteps=(mode==="steps");
+  document.getElementById(`eg_step_wrap_${qIdx}`)?.classList.toggle("hidden",!isSteps);
+  document.getElementById(`q_essay_${qIdx}`)?.classList.toggle("hidden",isSteps);
+  document.getElementById(`eg_mtab_steps_${qIdx}`)?.classList.toggle("active",isSteps);
+  document.getElementById(`eg_mtab_free_${qIdx}`)?.classList.toggle("active",!isSteps);
+}
+function toggleStepHint(qIdx,si){document.getElementById(`eg_hint_${qIdx}_${si}`)?.classList.toggle("hidden");}
+function buildStudentEssayControlsHtml(qIdx,qObj){
   const symBtns=SYMBOLS.map(sym=>`<button type="button" class="eg-sym-btn" onclick="window.OTAP_ESSAY_GRADER.insertSym(${qIdx},'${escH(sym)}')">${escH(sym)}</button>`).join("");
-  return`<div class="eg-student-tools"><div class="eg-sym-bar" title="Chèn nhanh ký hiệu Toán học">${symBtns}</div><div class="eg-photo-row"><label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" onclick="window.OTAP_ESSAY_GRADER.grantCameraGrace()"><span>📷 Chụp / Tải ảnh bài giấy</span><input type="file" id="q_essay_img_${qIdx}" accept="image/*" capture="environment" style="display:none" onchange="window.OTAP_ESSAY_GRADER.handleStudentPhoto(${qIdx},event)"></label><span id="q_essay_img_status_${qIdx}" style="font-size:0.78rem;color:#475569;">Hoặc viết giấy rồi chụp thẳng góc (tự nén nhẹ)</span></div><div id="q_essay_img_preview_${qIdx}" class="eg-photo-preview hidden"></div></div>`;
+  const rbs=extractEssayRubric(qObj||{points:1.0});
+  const stepHints=["Xác định tập hợp / điều kiện / giả thuyết ban đầu","Thiết lập phương trình / bất phương trình / hệ thức","Biến đổi, rút gọn & tìm nghiệm","Đối chiếu điều kiện & kết luận đáp số"];
+  const stepsHtml=rbs.map((rb,si)=>`<div class="eg-step-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;"><span style="font-size:0.79rem;font-weight:700;color:#1e3a8a;">Bước ${si+1} (${fmtScore(rb.pts)}đ)</span><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 6px;font-size:0.72rem;" onclick="window.OTAP_ESSAY_GRADER.toggleStepHint(${qIdx},${si})">💡 Gợi ý</button></div><div id="eg_hint_${qIdx}_${si}" class="hidden" style="font-size:0.75rem;color:#0f766e;margin-bottom:3px;">${escH(stepHints[si]||"Trình bày rõ bước biến đổi này.")}</div><input type="text" id="q_essay_step_${qIdx}_${si}" data-step-id="${escH(rb.id)}" data-max-pts="${rb.pts}" placeholder="Nhập kết quả / lập luận Bước ${si+1}..." style="width:100%;padding:5px 8px;font-size:0.84rem;border:1px solid #cbd5e1;border-radius:6px;"></div>`).join("");
+  return`<div class="eg-student-tools"><div class="eg-mode-tabs"><button type="button" class="eg-mtab active" id="eg_mtab_free_${qIdx}" onclick="window.OTAP_ESSAY_GRADER.switchStudentMode(${qIdx},'free')">✍️ Gõ cả bài / Ảnh giấy</button><button type="button" class="eg-mtab" id="eg_mtab_steps_${qIdx}" onclick="window.OTAP_ESSAY_GRADER.switchStudentMode(${qIdx},'steps')">🧩 Trả lời từng bước (${rbs.length} ý × 0,25đ)</button></div><div id="eg_step_wrap_${qIdx}" class="hidden" style="display:grid;gap:6px;margin-top:4px;">${stepsHtml}</div><div class="eg-sym-bar" title="Chèn nhanh ký hiệu Toán học">${symBtns}</div><div class="eg-photo-row"><label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" onclick="window.OTAP_ESSAY_GRADER.grantCameraGrace()"><span>📷 Chụp / Tải ảnh bài giấy</span><input type="file" id="q_essay_img_${qIdx}" accept="image/*" capture="environment" style="display:none" onchange="window.OTAP_ESSAY_GRADER.handleStudentPhoto(${qIdx},event)"></label><span id="q_essay_img_status_${qIdx}" style="font-size:0.78rem;color:#475569;">Tự nén WebP siêu nhẹ (~60–100 KB/ảnh)</span></div><div id="q_essay_img_preview_${qIdx}" class="eg-photo-preview hidden"></div></div>`;
 }
 function insertSym(qIdx,sym){
   const ta=document.getElementById(`q_essay_${qIdx}`);
@@ -122,7 +134,7 @@ function grantCameraGrace(){
 async function compressEssayPhoto(file){
   const rawUrl=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file);});
   if(typeof global.compressImageDataUrl==="function"){
-    try{return await global.compressImageDataUrl(rawUrl,1200,0.72);}catch(_){}
+    try{return await global.compressImageDataUrl(rawUrl,1100,0.65);}catch(_){}
   }
   return rawUrl;
 }
@@ -546,8 +558,10 @@ async function renderTeacherDashboard(){
 }
 
 global.OTAP_ESSAY_GRADER={
-  version:"1.0-v27-lazy-dual-mode",
+  version:"2.0-v29-step-mode-webp",
   extractEssayRubric,
+  switchStudentMode,
+  toggleStepHint,
   buildStudentEssayControlsHtml,
   insertSym,
   grantCameraGrace,
