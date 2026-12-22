@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T20:44:38.329Z",
+  "updatedAt": "2026-12-22T20:44:47.145Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhfwd0",
@@ -370,7 +370,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 7900,
+      "count": 7904,
       "updatedAt": "23/12/2026"
     },
     {
@@ -391,7 +391,7 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4686,
+      "count": 4687,
       "updatedAt": "23/12/2026"
     },
     {
