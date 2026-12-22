@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T18:05:23.912Z",
+  "updatedAt": "2026-12-22T19:01:08.646Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -11265,7 +11265,7 @@
     {
       "id": "DE_GV_10_1797920791940",
       "grade": "10",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 09",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 (GV đính kèm)",
       "durationMinutes": 90,
       "strictMode": false,
       "examCategory": "test",
@@ -11273,8 +11273,7 @@
       "isGvDraft": true,
       "teacherDraftOnly": true,
       "_updatedTs": 1797920791940,
-      "testSubCategory": "cuoi_ki_1",
-      "seqNumber": 9
+      "testSubCategory": "cuoi_ki_1"
     },
     {
       "id": "DE_IMP_10_1797962722722",
