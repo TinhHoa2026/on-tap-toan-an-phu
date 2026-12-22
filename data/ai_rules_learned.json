@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-22T14:46:48.919Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-22T16:27:31.826Z",
   "acceptedRules": [
     {
       "id": "ACC_V27_LAZY_ESSAY_GRADER_ONLINE_AND_PAPER_DUAL_MODE",
@@ -419,6 +419,34 @@
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "22/12/2026"
+    }
+  ],
+  "learnedPatterns": [
+    {
+      "id": "PAT_mxyt4owj",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "levelTier": "co_ban",
+      "subtopic_tag": "KHAO_SAT_VA_VE_DO_THI_HAM_SO",
+      "title": "Xác định đường tiệm cận và điểm cực trị từ đồ thị hàm số",
+      "methodSummary": "Bước 1: Quan sát các đường tiệm cận đứng $x = x_0$, tiệm cận xiên/ngang $y = ax + b$ của đồ thị hàm số.\nBước 2: Xác định tọa độ các điểm cực đại, cực tiểu và giao điểm với các trục tọa độ.\nBước 3: Đối chiếu với các phương án để chọn kết luận đúng về hàm số.",
+      "sampleStemLatex": "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ. Đường tiệm cận đứng và đường tiệm cận xiên của đồ thị hàm số lần lượt là $x = 1$ và $y = x - 1$. Điểm cực tiểu của đồ thị hàm số là $(2; 2)$. Hàm số đã cho là hàm số nào dưới đây?",
+      "commonTraps": "Nhầm lẫn giữa giá trị cực trị $y$ và điểm cực trị của đồ thị hàm số $(x; y)$; nhầm giữa tiệm cận đứng $x = a$ và tiệm cận ngang/xiên.",
+      "sceneKey": "do_thi_ham_so_phan_thuc_tiem_can",
+      "createdAt": "22/12/2026"
+    },
+    {
+      "id": "PAT_mxytour4",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "levelTier": "co_ban",
+      "subtopic_tag": "UNG_DUNG_VECTO_CHUYEN_DONG_KHONG_GIAN",
+      "title": "Ứng dụng tọa độ vecto trong bài toán chuyển động thẳng đều",
+      "methodSummary": "Bước 1: Tính tọa độ vecto giai đoạn đầu $\\vec{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$.\nBước 2: Sử dụng tính chất chuyển động thẳng đều xác định tỷ lệ thời gian $k = \\frac{t_2}{t_1}$, suy ra $\\vec{BC} = k \\vec{AB}$.\nBước 3: Tìm tọa độ điểm đích $C = B + \\vec{BC}$.",
+      "sampleStemLatex": "Trong không gian $Oxyz$, một thiết bị bay (drone) chuyển động thẳng đều từ vị trí $A(120; 80; 15)$ đến vị trí $B(300; 200; 21)$ hết $30$ giây. Tiếp tục chuyển động theo hướng đó thêm $15$ giây nữa đến vị trí $C(x_0; y_0; z_0)$. Tính $T = x_0 + y_0 + z_0$.",
+      "commonTraps": "Học sinh dễ nhầm lẫn tỉ lệ quãng đường giữa $\\vec{BC}$ và $\\vec{AB}$ (lấy $k = \\frac{15}{30} = 0.5$) với tỉ lệ $\\vec{AC}$ và $\\vec{AB}$ ($k = \\frac{45}{30} = 1.5$), hoặc quên cộng tọa độ điểm xuất phát $B$.",
+      "sceneKey": "drone_chuyen_dong_3d",
+      "createdAt": "22/12/2026"
     }
   ]
 }
