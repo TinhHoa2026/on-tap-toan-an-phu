@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T18:03:45.195Z",
+  "updatedAt": "2026-12-22T18:03:54.182Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxha81g",
@@ -477,6 +477,14 @@
       "id": "IMP_mxz0iuhd",
       "code": "TYPE_CORRECT",
       "directive": "GV đổi Câu 16 từ short sang mcq",
+      "count": 1,
+      "source": "word_pdf_import",
+      "updatedAt": "23/12/2026"
+    },
+    {
+      "id": "IMP_mxz0j1fe",
+      "code": "TYPE_CORRECT",
+      "directive": "GV đổi Câu 16 từ mcq sang short",
       "count": 1,
       "source": "word_pdf_import",
       "updatedAt": "23/12/2026"
