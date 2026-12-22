@@ -1,44 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T02:48:34.196Z",
+  "updatedAt": "2026-12-22T03:14:18.294Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxwou9gp",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + m + 2 x + 1 đồng biến ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxg7x7f",
-      "qFp": "tìm giá trị lớn nhất của f x = -x^2 + 4x + 5 trên [0 3]",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxgg35z",
-      "qFp": "một vật chuyển động thẳng có quãng đường xác định theo phương trình s t = t^3 - 3t^2 + 5t với t tính bằng giây",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \"",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxgiz6m",
-      "qFp": "một công ty du lịch tổ chức tour tham quan vùng biển đảo doanh thu r triệu đồng từ số lượng khách đăng ký x đư",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxgjjog",
-      "qFp": "một vật chuyển động thẳng xác định bởi phương trình quãng đường s t = t^3 - 3t^2 + 5t + 2 trong đó t tính bằng",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
-      "updatedAt": "21/12/2026"
-    },
     {
       "id": "TOVR_mxxgouf6",
       "qFp": "một bể nước có dung tích được thiết kế theo hàm số biểu thị lượng nước tích lũy sau thời gian t giờ là f t = f",
@@ -286,6 +249,47 @@
       "id": "ACC_V21_ZERO_BBT_LEAK_AND_ASYMPTOTE_STRICT",
       "directive": "Cấm tuyệt đối xuất BBT dạng ký tự Markdown/LaTeX (x|-∞ & -1 & 1 ---|---); bắt buộc dùng thẻ [DIAGRAM:{\"diagramType\":\"variation\",...}] với hàng x chỉ chứa số/±∞ (không chứa dấu +), có dấu || khi hỏi tiệm cận đứng và đủ giá trị hai đầu mũi tên.",
       "label": "Cấm tuyệt đối xuất BBT dạng ký tự Markdown/LaTeX (x|-∞ & -1 & 1 ---|---); bắt buộc dùng thẻ [DIAGRAM:{\"diagramType\":\"variation\",...}] với hàng x chỉ chứa số/±∞ (không chứa dấu +), có dấu || khi hỏi tiệm cận đứng và đủ giá trị hai đầu mũi tên."
+    },
+    {
+      "id": "ACC_mxwou9gp",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + m + 2 x + 1 đồng biến ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxg7x7f",
+      "qFp": "tìm giá trị lớn nhất của f x = -x^2 + 4x + 5 trên [0 3]",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\""
+    },
+    {
+      "id": "TOVR_mxxgg35z",
+      "qFp": "một vật chuyển động thẳng có quãng đường xác định theo phương trình s t = t^3 - 3t^2 + 5t với t tính bằng giây",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \""
+    },
+    {
+      "id": "TOVR_mxxgiz6m",
+      "qFp": "một công ty du lịch tổ chức tour tham quan vùng biển đảo doanh thu r triệu đồng từ số lượng khách đăng ký x đư",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\""
+    },
+    {
+      "id": "TOVR_mxxgjjog",
+      "qFp": "một vật chuyển động thẳng xác định bởi phương trình quãng đường s t = t^3 - 3t^2 + 5t + 2 trong đó t tính bằng",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\""
     }
   ],
   "errorRules": [
