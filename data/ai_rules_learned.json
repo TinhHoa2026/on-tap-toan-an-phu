@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T01:09:40.992Z",
+  "updatedAt": "2026-12-22T01:11:03.919Z",
   "acceptedRules": [
     {
       "id": "ACC_mxw4s5w9_011",
@@ -391,7 +391,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 798,
+      "count": 799,
       "updatedAt": "22/12/2026"
     },
     {
@@ -412,7 +412,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 363,
+      "count": 364,
       "updatedAt": "22/12/2026"
     },
     {
