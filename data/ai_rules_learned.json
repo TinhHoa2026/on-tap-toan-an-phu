@@ -1,52 +1,7 @@
 {
-  "version": "6.0",
-  "updatedAt": "2026-12-21T16:33:36.721Z",
+  "version": "2.0",
+  "updatedAt": "2026-12-22T00:34:47.657Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxvy9683_sha",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho hàm số y = frac 2x - 1 x + 1 xét tính đúng sai của các khẳng định sau",
-      "reasonKey": "Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toá",
-      "label": "GV chấp nhận câu (Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp): \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai c...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxw31ahi_8nj",
-      "code": "LEVEL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = f x có đạo hàm liên tục trên đoạn [-2 3] và đồ thị của hàm số y = f' x như hình vẽ bên khẳng đị",
-      "reasonKey": "Sai mức độ tại Câu 1: ma trận yêu cầu [NB] nhưng câu mang mức [TH]",
-      "label": "GV đã duyệt mức độ [TH] cho dạng câu: \"Cho hàm số $y = f(x)$ có đạo hàm liên tục trên đoạn $[-2; 3]$ và đồ ...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxw37k6i_h2r",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một cổng chào của khu du lịch có dạng hình parabol y = ax^2 + bx + c gắn trên hệ trục tọa độ oxy với đơn vị tr",
-      "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
-      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxw3i39c_j4y",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một hộ nông dân dùng 40 text m lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn ",
-      "reasonKey": "Trùng bối cảnh thực tế (open_tank) trong cùng đề",
-      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (open_tank) trong cùng đề): \"Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quan...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw4p1c3_lss",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khác",
-      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
-      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty du lịch tổ chức tour tham quan với giá vé hiện...\"",
-      "createdAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxw4s5w9_011",
       "code": "GENERAL_ACCEPTED",
@@ -314,6 +269,51 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = 2x + 1x - 1. Đường tiệm cận ngang của đồ thị hàm số là đường\"",
       "updatedAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxvy9683_sha",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho hàm số y = frac 2x - 1 x + 1 xét tính đúng sai của các khẳng định sau",
+      "reasonKey": "Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp 11 (chưa đúng mức VD Toá",
+      "label": "GV chấp nhận câu (Ý d) câu Đúng/Sai Toán 12 dùng kiến thức tiếp tuyến lớp): \"Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Xét tính đúng sai c...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxw31ahi_8nj",
+      "code": "LEVEL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = f x có đạo hàm liên tục trên đoạn [-2 3] và đồ thị của hàm số y = f' x như hình vẽ bên khẳng đị",
+      "reasonKey": "Sai mức độ tại Câu 1: ma trận yêu cầu [NB] nhưng câu mang mức [TH]",
+      "label": "GV đã duyệt mức độ [TH] cho dạng câu: \"Cho hàm số $y = f(x)$ có đạo hàm liên tục trên đoạn $[-2; 3]$ và đồ ...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxw37k6i_h2r",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một cổng chào của khu du lịch có dạng hình parabol y = ax^2 + bx + c gắn trên hệ trục tọa độ oxy với đơn vị tr",
+      "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
+      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxw3i39c_j4y",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một hộ nông dân dùng 40 text m lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn ",
+      "reasonKey": "Trùng bối cảnh thực tế (open_tank) trong cùng đề",
+      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (open_tank) trong cùng đề): \"Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quan...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw4p1c3_lss",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khác",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty du lịch tổ chức tour tham quan với giá vé hiện...\"",
+      "createdAt": "21/12/2026"
     }
   ],
   "errorRules": [
@@ -437,142 +437,6 @@
       "updatedAt": "21/12/2026"
     },
     {
-      "id": "OVR_mxxg7x7f",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxgg35z",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxghyfy",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng x(nghìn sản phẩm) là P(x) \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxgiz6m",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxgjjog",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxgouf6",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B5 → T11_C5_B16",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxgq7xl",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxha81g",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B2 → T12_C1_B5",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxhbzak",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxhdalr",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B1 → T10_C6_B16",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxhe452",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vận động viên chạy bộ trên đường thẳng với vận tốc v(t) = 3t2 - 12t + 1\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxhf4u4",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B5 → T12_C1_B1",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxhfwd0",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động theo quy luật quãng đường là s(t) = -13t3 + 6t2 + 10t(v\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxhgydy",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [TH] cho câu \"Vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxhp3xr",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_BT → T12_C1_B5",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxhq5gs",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x2 - x + mx - 1(với m là tham số thực). Để giá trị nhỏ nhất \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_mxxht052",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [NB] → [TH] cho câu \"Cho hàm số y = x3 - 3x + 2. Giá trị cực tiểu của hàm số đã cho bằng bao nhi\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "21/12/2026"
-    },
-    {
       "id": "OVR_mxxhv4k0",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = 2x + 1x - 1. Đường tiệm cận ngang của đồ thị hàm số là đường\"",
@@ -580,6 +444,5 @@
       "source": "teacher_override",
       "updatedAt": "21/12/2026"
     }
-  ],
-  "learnedPatterns": []
+  ]
 }
