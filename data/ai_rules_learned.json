@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T20:30:18.284Z",
+  "updatedAt": "2026-12-22T20:31:14.412Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhfwd0",
@@ -391,8 +391,8 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4677,
-      "updatedAt": "22/12/2026"
+      "count": 4678,
+      "updatedAt": "23/12/2026"
     },
     {
       "id": "ERR_ERR_MATHTYPE",
