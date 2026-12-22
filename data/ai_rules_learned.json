@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-22T17:38:39.672Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-22T17:42:32.717Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxha81g",
@@ -472,6 +472,34 @@
       "count": 1,
       "source": "word_pdf_import",
       "updatedAt": "23/12/2026"
+    }
+  ],
+  "learnedPatterns": [
+    {
+      "id": "PAT_mxyz5rse",
+      "grade": "12",
+      "chapterId": "T12_C2",
+      "levelTier": "co_ban",
+      "subtopic_tag": "UNG_DUNG_VECTO_CAN_BANG_LUC",
+      "title": "Cân bằng hệ ba lực đối xứng treo vật trong không gian",
+      "methodSummary": "1. Thiết lập phương trình cân bằng lực tại nút treo $S$: $\\vec{T}_1 + \\vec{T}_2 + \\vec{T}_3 + \\vec{P} = \\vec{0}$.\n2. Do tính chất đối xứng, các lực căng có cùng độ lớn $T$ và tổng hình chiếu của chúng trên mặt phẳng nằm ngang triệt tiêu.\n3. Chiếu phương trình lên phương thẳng đứng $SO$: $3 \\cdot T \\cos\\alpha = P \\Rightarrow T = \\frac{P}{3\\cos\\alpha}$.",
+      "sampleStemLatex": "Một bóng đèn có trọng lượng $P = 30\\text{ N}$ được treo vào trần nhà nằm ngang bằng ba sợi dây không dãn $SA, SB, SC$ có chiều dài bằng nhau. Ba điểm treo $A, B, C$ trên trần tạo thành một tam giác đều và mỗi sợi dây tạo với phương thẳng đứng góc $30^\\circ$. Tính độ lớn lực căng $T$ của mỗi sợi dây treo (làm tròn kết quả đến hàng phần mười).",
+      "commonTraps": "Dùng nhầm hàm $\\sin$ thay vì $\\cos$ khi góc $30^\\circ$ là góc giữa dây và phương thẳng đứng; quên nhân hệ số 3 cho ba sợi dây; nhầm lẫn giữa góc nghiêng so với trần ($60^\\circ$) và góc nghiêng so với phương thẳng đứng ($30^\\circ$).",
+      "sceneKey": "can_bang_luc_treo_den_ba_day",
+      "createdAt": "23/12/2026"
+    },
+    {
+      "id": "PAT_mxyzpe66",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "levelTier": "co_ban",
+      "subtopic_tag": "BAI_TOAN_TOI_UU_HINH_HOC_T12",
+      "title": "Tối ưu hóa thể tích khối hộp lăng trụ bằng đạo hàm",
+      "methodSummary": "1. Xác định mối liên hệ giữa các kích thước (cạnh đáy $a$, chiều cao $x$) theo ràng buộc tấm bìa.\\n2. Thiết lập hàm thể tích $V(x) = S_{\\text{đáy}}(x) \\cdot x$ và tìm tập xác định của biến $x$.\\n3. Tính đạo hàm $V'(x)$, tìm nghiệm thuộc khoảng xác định và kết luận giá trị cực đại.",
+      "sampleStemLatex": "Từ một tấm bìa hình vuông cạnh $6\\text{ dm}$, người ta cắt bỏ các phần viền để gấp thành một chiếc hộp hình lăng trụ lục giác đều không nắp. Biết mối liên hệ giữa cạnh đáy $a$ và chiều cao $x$ thỏa mãn $a + \\frac{\\sqrt{3}}{2}x = 3$. Chiều cao $x$ (theo $\\text{dm}$) để thể tích chiếc hộp đạt giá trị lớn nhất bằng bao nhiêu?",
+      "commonTraps": "Tính sai công thức diện tích đáy lục giác đều $S = \\frac{3\\sqrt{3}}{2}a^2$, nhầm lẫn giữa bán kính đường tròn nội tiếp với ngoại tiếp, hoặc quên điều kiện $a > 0, x > 0$.",
+      "sceneKey": "hop_lang_tru_luc_giac_deu",
+      "createdAt": "23/12/2026"
     }
   ]
 }
