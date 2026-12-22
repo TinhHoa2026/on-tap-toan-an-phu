@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:21:40.929Z",
+  "updatedAt": "2026-12-22T01:18:18.402Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -11264,9 +11264,253 @@
     }
   ],
   "pools": {
-    "AI_DE_12_27694": [
+    "AI_DE_12_04349": [
       {
-        "id": "AI_DE_12_01262_D05_2_Q3",
+        "id": "AI_DE_12_04349_Q1",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên đoạn $[a; b]$. Giá trị lớn nhất của hàm số trên đoạn $[a; b]$ được kí hiệu là gì?",
+        "options": [
+          "\\max_{[a; b]} f(x)",
+          "\\min_{[a; b]} f(x)",
+          "\\lim_{x \\to a} f(x)",
+          "f'(x)"
+        ],
+        "answer": 0,
+        "solution": "Theo định nghĩa trong sách giáo khoa, giá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[a; b]$ được kí hiệu là $\\max_{[a; b]} f(x)$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        },
+        "_bankEditedTs": 1797868344284
+      },
+      {
+        "id": "AI_DE_12_04349_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên $[-2; 3]$, có đồ thị như hình vẽ bên: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":2}] Giá trị lớn nhất của hàm số trên đoạn $[-2; 3]$ bằng",
+        "options": [
+          "$4$",
+          "$0$",
+          "$-2$",
+          "$20$"
+        ],
+        "answer": 3,
+        "solution": "Hàm số có dạng $f(x) = x^3 - 3x + 2$. Trên đoạn $[-2; 3]$, ta có điểm cao nhất của đồ thị đạt được tại $x = 3$ với tung độ tương ứng $y = 3^3 - 3 \\cdot 3 + 2 = 20$. Do đó $\\max_{[-2; 3]} f(x) = 20$.",
+        "_bankEditedTs": 1797868344323
+      },
+      {
+        "id": "AI_DE_12_04349_Q3",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B4_NHAN_DANG_DO_THI_3_HO",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 4]$ và có bảng biến thiên như sau:\n\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"0\",\"3\",\"4\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-1\",\"5\",\"1\",\"4\"],\"yPos\":[\"low\",\"high\",\"low\",\"mid\"]}]\n\nGiá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[-2; 4]$ bằng",
+        "options": [
+          "$\\max_{[-2; 4]} f(x) = 5$",
+          "$\\max_{[-2; 4]} f(x) = 4$",
+          "$\\max_{[-2; 4]} f(x) = 0$",
+          "$\\max_{[-2; 4]} f(x) = -1$"
+        ],
+        "answer": 0,
+        "solution": "Quan sát bảng biến thiên của hàm số $y = f(x)$ trên đoạn $[-2; 4]$:\n- Tại $x = -2$, hàm số nhận giá trị $f(-2) = -1$.\n- Tại $x = 0$, hàm số nhận giá trị $f(0) = 5$.\n- Tại $x = 3$, hàm số nhận giá trị $f(3) = 1$.\n- Tại $x = 4$, hàm số nhận giá trị $f(4) = 4$.\nSo sánh các giá trị trên đoạn $[-2; 4]$, ta thấy giá trị lớn nhất của hàm số là $\\max_{[-2; 4]} f(x) = 5$, đạt được tại $x = 0$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        }
+      },
+      {
+        "id": "AI_DE_12_04349_Q4",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đồ thị là đường cong parabol như hình vẽ dưới đây trên đoạn $[0; 4]$. Giá trị lớn nhất của hàm số $f(x)$ trên đoạn $[0; 4]$ bằng bao nhiêu?\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":-1,\"b\":4,\"c\":1}]",
+        "options": [
+          "$1$",
+          "$5$",
+          "$4$",
+          "$2$"
+        ],
+        "answer": 1,
+        "solution": "Quan sát đồ thị hàm số trên đoạn $[0; 4]$, điểm cao nhất của đồ thị có tọa độ $(2; 5)$.\nDo đó, giá trị lớn nhất của hàm số trên đoạn $[0; 4]$ bằng $5$ tại $x = 2$.",
+        "_bankEditedTs": 1797868344673
+      },
+      {
+        "id": "AI_DE_12_04349_Q5",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 3]$ và có đồ thị như hình vẽ. Gọi $M$ là giá trị lớn nhất của hàm số trên đoạn $[-1; 3]$. Giá trị của $M$ là:\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":-1,\"b\":2,\"c\":3}]",
+        "options": [
+          "M = 3",
+          "M = 4",
+          "M = 1",
+          "M = 0"
+        ],
+        "answer": 1,
+        "solution": "Quan sát đồ thị trên đoạn $[-1; 3]$, điểm cao nhất của đồ thị có tọa độ $(1; 4)$. \nVậy giá trị lớn nhất $M = 4$.",
+        "_bankEditedTs": 1797868344744
+      },
+      {
+        "id": "AI_DE_12_04349_Q6",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
+        "realworld_scene": "",
+        "q": "Giá trị nhỏ nhất của hàm số $f(x) = x^3 - 3x + 4$ trên đoạn $[0; 2]$ bằng",
+        "options": [
+          "$0$",
+          "$4$",
+          "$6$",
+          "$2$"
+        ],
+        "answer": 3,
+        "solution": "Ta có $f'(x) = 3x^2 - 3 = 3(x^2 - 1)$. Cho $f'(x) = 0 \\Leftrightarrow x = 1$ (do $x \\in [0; 2]$).\nTính giá trị tại các điểm:\n$f(0) = 4$; $f(1) = 1 - 3 + 4 = 2$; $f(2) = 8 - 6 + 4 = 6$.\nVậy giá trị nhỏ nhất của hàm số trên $[0; 2]$ là $2$ (đạt được tại $x = 1$).",
+        "_bankEditedTs": 1797868344512
+      },
+      {
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "q": "Giá trị lớn nhất của hàm số $f(x) = -x^3 + 3x + 2$ trên đoạn $[0; 2]$ bằng",
+        "options": [
+          "$4$",
+          "$2$",
+          "$0$",
+          "$6$"
+        ],
+        "answer": 0,
+        "solution": "Xét hàm số $f(x) = -x^3 + 3x + 2$ trên đoạn $[0; 2]$.\\nTa có đạo hàm $f'(x) = -3x^2 + 3$.\\nCho $f'(x) = 0 \\Leftrightarrow -3x^2 + 3 = 0 \\Leftrightarrow x = \\pm 1$.\\nSo sánh các giá trị trên đoạn $[0; 2]$:\\n- $f(0) = 2$\\n- $f(1) = -1^3 + 3(1) + 2 = 4$\\n- $f(2) = -2^3 + 3(2) + 2 = 0$\\nVậy giá trị lớn nhất của hàm số trên đoạn $[0; 2]$ bằng $4$.",
+        "id": "AI_DE_12_04349_Q7",
+        "grade": "12",
+        "_bankEditedTs": 1797868344532
+      },
+      {
+        "id": "AI_DE_12_04349_Q8",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Giá trị nhỏ nhất của hàm số $y = x + \\frac{4}{x}$ trên đoạn $[1; 3]$ bằng",
+        "options": [
+          "$2$",
+          "$5$",
+          "$\\frac{13}{3}$",
+          "$4$"
+        ],
+        "answer": 3,
+        "solution": "Hàm số liên tục trên đoạn $[1; 3]$.\nTa có: $y' = 1 - \\frac{4}{x^2} = \\frac{x^2 - 4}{x^2}$.\nCho $y' = 0 \\Leftrightarrow x^2 - 4 = 0 \\Leftrightarrow x = 2$ (do $x \\in [1; 3]$).\nTính giá trị tại các điểm đầu mút và điểm dừng:\n$y(1) = 1 + \\frac{4}{1} = 5$;\n$y(2) = 2 + \\frac{4}{2} = 4$;\n$y(3) = 3 + \\frac{4}{3} = \\frac{13}{3}$.\nSo sánh các giá trị trên, ta được giá trị nhỏ nhất của hàm số trên đoạn $[1; 3]$ là $4$ (đạt tại $x = 2$).",
+        "_bankEditedTs": 1797868344599
+      },
+      {
+        "id": "AI_DE_12_04349_Q9",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "B3_TIEM_CAN_XIEN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = \\frac{x^2 + mx - 2}{x - 1}$ (với $m$ là tham số). Biết đồ thị hàm số có đường tiệm cận xiên đi qua điểm $A(2; 5)$. Giá trị của $m$ bằng",
+        "options": [
+          "$m = 2$",
+          "$m = 3$",
+          "$m = 1$",
+          "$m = -2$"
+        ],
+        "answer": 0,
+        "solution": "Ta có: $y = \\frac{x^2 + mx - 2}{x - 1} = x + m + 1 + \\frac{m - 1}{x - 1}$.\nVới $m \\ne 1$, đồ thị hàm số có đường tiệm cận xiên là đường thẳng $d: y = x + m + 1$.\nĐường tiệm cận xiên $d$ đi qua điểm $A(2; 5)$ khi và chỉ khi:\n$5 = 2 + m + 1 \\Leftrightarrow m = 2$ (thỏa mãn $m \\ne 1$).\nVậy $m = 2$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số"
+        }
+      },
+      {
+        "id": "AI_DE_12_04349_Q10",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một câu lạc bộ thể thao tổ chức giải chạy việt dã, quỹ thưởng cho vận động viên đạt giải được tính theo hàm số $f(x) = -x^3 + 6x^2 + 15x$ (triệu đồng) với $x$ là hệ số thành tích đạt được trong khoảng $[1; 5]$. Giá trị lớn nhất của mức thưởng trên đoạn $[1; 5]$ là bao nhiêu triệu đồng?",
+        "options": [
+          "$112$",
+          "$100$",
+          "$80$",
+          "$125$"
+        ],
+        "answer": 0,
+        "solution": "Xét hàm số $f(x) = -x^3 + 6x^2 + 15x$ trên đoạn $[1; 5]$.\nTa có $f'(x) = -3x^2 + 12x + 15$.\nCho $f'(x) = 0 \\iff -3x^2 + 12x + 15 = 0 \\iff x^2 - 4x - 5 = 0 \\iff x = -1$ (loại) hoặc $x = 5$ (nhận).\nTính giá trị tại các điểm biên và điểm tới hạn:\n$f(1) = -1 + 6 + 15 = 20$;\n$f(5) = -125 + 6(25) + 15(5) = -125 + 150 + 75 = 100$.\nKhoan, kiểm tra lại đạo hàm tại điểm $x = 5$ thuộc biên. Kiểm tra $x = 3$ trong khoảng: $f'(3) = -27 + 36 + 15 = 24 > 0$.\nTính $f(3) = -27 + 6(9) + 15(3) = -27 + 54 + 45 = 72$.\nTính $f(5) = -125 + 150 + 75 = 100$.\nTính giá trị lớn nhất trên $[1; 5]$: $f(5) = 100$? Kiểm tra lại: $f'(x) = 0 \\implies x = 5$ là biên. Các giá trị $f(1)=20, f(3)=72, f(5)=100$. Nếu mở rộng đoạn đến $6$: $f(6) = -216 + 216 + 90 = 90$. Vậy giá trị lớn nhất là $100$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T12_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T12_C1",
+          "slotIndex": 10
+        },
+        "_bankEditedTs": 1797868344962
+      }
+    ],
+    "AI_DE_12_22720": [
+      {
+        "id": "AI_DE_12_22720_Q1",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
@@ -11277,16 +11521,17 @@
         "realworld_scene": "",
         "q": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và đồ thị hàm số $y = f'(x)$ như hình bên. Giá trị của $f'(1)$ đọc trực tiếp từ đồ thị là: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":1,\"b\":-2,\"c\":-1}]",
         "options": [
-          "$-2$",
           "$0$",
+          "$-2$",
           "$-1$",
           "$2$"
         ],
-        "answer": 0,
-        "solution": "Dựa vào đồ thị của hàm số đạo hàm $y = f'(x)$, tại hoành độ $x = 1$, tung độ của điểm thuộc đồ thị bằng $-2$. Vậy $f'(1) = -2$."
+        "answer": 1,
+        "solution": "Dựa vào đồ thị của hàm số đạo hàm $y = f'(x)$, tại hoành độ $x = 1$, tung độ của điểm thuộc đồ thị bằng $-2$. Vậy $f'(1) = -2$.",
+        "_bankEditedTs": 1797868344235
       },
       {
-        "id": "AI_DE_12_60618_D06_0_Q2",
+        "id": "AI_DE_12_22720_Q2",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
@@ -11303,10 +11548,11 @@
           "$y = 2$"
         ],
         "answer": 0,
-        "solution": "Theo bảng biến thiên, ta có $\\lim_{x \\to 2^-} f(x) = -\\infty$ và $\\lim_{x \\to 2^+} f(x) = +\\infty$. Do đó, đường thẳng $x = 2$ là tiệm cận đứng của đồ thị hàm số."
+        "solution": "Theo bảng biến thiên, ta có $\\lim_{x \\to 2^{-}} f(x) = -\\infty$ và $\\lim_{x \\to 2^{+}} f(x) = +\\infty$. Do đó, đường thẳng $x = 2$ là tiệm cận đứng của đồ thị hàm số.",
+        "_bankEditedTs": 1797868344238
       },
       {
-        "id": "AI_DE_12_60618_D06_0_Q3",
+        "id": "AI_DE_12_22720_Q3",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
@@ -11315,58 +11561,76 @@
         "points": 0.25,
         "q": "Cho hàm số $y = f(x) = \\frac{3x + 1}{x - 2}$ có đồ thị như hình vẽ bên. Đường tiệm cận ngang của đồ thị hàm số là đường thẳng: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":2,\"ha\":3,\"k\":7}]",
         "options": [
-          "$y = 3$",
+          "$x = 3$",
           "$x = 2$",
           "$y = 2$",
-          "$x = 3$"
+          "$y = 3$"
         ],
-        "answer": 0,
+        "answer": 3,
         "solution": "Ta có $\\lim_{x \\to +\\infty} \\frac{3x + 1}{x - 2} = 3$ và $\\lim_{x \\to -\\infty} \\frac{3x + 1}{x - 2} = 3$. Do đó, đường tiệm cận ngang của đồ thị hàm số là đường thẳng $y = 3$.",
         "subtopic_tag": "",
-        "realworld_scene": ""
+        "realworld_scene": "",
+        "_bankEditedTs": 1797868344242
       },
       {
-        "id": "AI_DE_12_60618_D06_0_Q4",
+        "id": "AI_DE_12_22720_Q4",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Cho hàm số $y = f(x) = x + 1 + \\frac{1}{x - 1}$ có đồ thị như hình vẽ bên. Phương trình đường tiệm cận xiên của đồ thị hàm số là: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"oblique_rational\",\"va\":1,\"m\":1,\"n\":1,\"k\":1}]",
+        "subtopic_tag": "B5_TOI_UU_THUC_TE_HINH_HOC",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R} \\setminus \\{2\\}$ thỏa mãn $\\lim_{x \\to 2^{+}} f(x) = -\\infty$. Đồ thị hàm số đã cho có đường tiệm cận đứng là đường thẳng",
         "options": [
-          "$y = x + 1$",
-          "$y = x - 1$",
-          "$y = 2x + 1$",
-          "$y = -x + 1$"
+          "$x = 2$.",
+          "$y = 2$.",
+          "$x = -2$.",
+          "$y = -2$."
         ],
         "answer": 0,
-        "solution": "Ta có $\\lim_{x \\to \\pm\\infty} [f(x) - (x + 1)] = \\lim_{x \\to \\pm\\infty} \\frac{1}{x - 1} = 0$. Vì vậy, đường thẳng $y = x + 1$ là đường tiệm cận xiên của đồ thị hàm số đã cho.",
-        "subtopic_tag": "",
-        "realworld_scene": ""
+        "solution": "Theo định nghĩa đường tiệm cận đứng của đồ thị hàm số:\nNếu $\\lim_{x \\to x_0^{+}} f(x) = -\\infty$ (hoặc $+\\infty$) thì đường thẳng $x = x_0$ là một đường tiệm cận đứng của đồ thị hàm số $y = f(x)$.\nVì $\\lim_{x \\to 2^{+}} f(x) = -\\infty$ nên đồ thị hàm số có đường tiệm cận đứng là đường thẳng $x = 2$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        }
       },
       {
-        "id": "AI_DE_12_60618_D06_0_Q5",
+        "id": "AI_DE_12_22720_Q5",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau:\n\nTổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"2\",\"+∞\"],\"yp\":[\"+\",\"||\",\"+\"],\"y\":[\"1\",\"+∞|-∞\",\"1\"],\"yPos\":[\"mid\",\"high|low\",\"mid\"]}]",
-        "options": [
-          "2",
-          "1",
-          "3",
-          "0"
-        ],
-        "answer": 0,
-        "solution": "Dựa vào bảng biến thiên:\n- $\\lim_{x \\to +\\infty} f(x) = 1$ và $\\lim_{x \\to -\\infty} f(x) = 1$ nên đồ thị hàm số có 1 tiệm cận ngang là đường thẳng $y = 1$.\n- $\\lim_{x \\to 2^+} f(x) = -\\infty$ và $\\lim_{x \\to 2^-} f(x) = +\\infty$ nên đồ thị hàm số có 1 tiệm cận đứng là đường thẳng $x = 2$.\nVậy tổng số đường tiệm cận đứng và tiệm cận ngang là $1 + 1 = 2$.",
         "subtopic_tag": "",
-        "realworld_scene": ""
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"1\",\"+∞\"],\"yp\":[\"-\",\"-\"],\"y\":[\"2\",\"||\",\"-∞\",\"+∞\",\"||\",\"2\"],\"yPos\":[\"high\",\"low\",\"high\",\"low\"]}] \nĐường tiệm cận ngang của đồ thị hàm số đã cho có phương trình là:",
+        "options": [
+          "$y = 1$",
+          "$y = 2$",
+          "$x = 1$",
+          "$x = 2$"
+        ],
+        "answer": 1,
+        "solution": "Dựa vào bảng biến thiên, ta có $\\lim_{x \\to \\pm\\infty} f(x) = 2$.\nDo đó đường tiệm cận ngang của đồ thị hàm số là đường thẳng $y = 2$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": ""
+        },
+        "_bankEditedTs": 1797868344280
       },
       {
-        "id": "AI_DE_12_01262_D03_0_Q10",
+        "id": "AI_DE_12_22720_Q6",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
@@ -11377,34 +11641,276 @@
         "realworld_scene": "",
         "q": "Đồ thị của hàm số $y = \\frac{2x - 3}{x + 2}$ có tiệm cận đứng và tiệm cận ngang lần lượt là",
         "options": [
-          "$x = -2$ và $y = 2$",
-          "$x = 2$ và $y = 2$",
           "$x = -2$ và $y = -3$",
+          "$x = 2$ và $y = 2$",
+          "$x = -2$ và $y = 2$",
           "$x = 2$ và $y = -\\frac{3}{2}$"
         ],
-        "answer": 0,
-        "solution": "Ta có $\\lim_{x \\to -2^+} \\frac{2x - 3}{x + 2} = -\\infty$ nên đường thẳng $x = -2$ là tiệm cận đứng.\nLại có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 3}{x + 2} = 2$ nên đường thẳng $y = 2$ là tiệm cận ngang."
+        "answer": 2,
+        "solution": "Ta có $\\lim_{x \\to -2^{+}} \\frac{2x - 3}{x + 2} = -\\infty$ nên đường thẳng $x = -2$ là tiệm cận đứng.\nLại có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 3}{x + 2} = 2$ nên đường thẳng $y = 2$ là tiệm cận ngang.",
+        "_bankEditedTs": 1797868344251
       },
       {
+        "id": "AI_DE_12_22720_Q7",
+        "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
-        "q": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2(x - 1)$ với mọi $x \\in \\mathbb{R}$. Số điểm cực trị của hàm số đã cho là [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Đồ thị hàm số $y = \\frac{x^2 - 3x + 4}{x - 1}$ có đường tiệm cận xiên là [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"oblique_rational\",\"va\":1,\"m\":1,\"n\":-2,\"k\":2}]",
         "options": [
-          "0",
-          "1",
-          "2",
-          "3"
+          "$y = 2x - 1$",
+          "$y = x + 2$",
+          "$y = x - 3$",
+          "$y = x - 2$"
         ],
-        "answer": 1,
-        "solution": "Ta có phương trình đạo hàm $f'(x) = 0 \\Leftrightarrow x^2(x - 1) = 0 \\Leftrightarrow \\left[\\begin{aligned} &x = 0 \\text{ (nghiệm kép)} \\\\ &x = 1 \\text{ (nghiệm đơn)} \\end{aligned}\\right.$. Khi qua điểm $x = 1$, đạo hàm $f'(x)$ đổi dấu từ âm sang dương, còn qua điểm $x = 0$, đạo hàm $f'(x)$ không đổi dấu. Vậy hàm số có đúng 1 điểm cực trị là $x = 1$.",
-        "id": "AI_DE_12_01262_D04_1_Q2_SWAP_3849",
-        "grade": "12"
+        "answer": 3,
+        "solution": "Ta thực hiện phép chia đa thức:\n$y = \\frac{x^2 - 3x + 4}{x - 1} = x - 2 + \\frac{2}{x - 1}$.\nVì $\\lim_{x \\to +\\infty} [y - (x - 2)] = \\lim_{x \\to +\\infty} \\frac{2}{x - 1} = 0$ nên đường thẳng $y = x - 2$ là tiệm cận xiên của đồ thị hàm số.",
+        "_bankEditedTs": 1797868344254
       },
       {
-        "id": "AI_DE_12_51125_D08_0_Q8",
+        "id": "AI_DE_12_22720_Q8",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Tiệm cận đứng và tiệm cận ngang của đồ thị hàm số lần lượt là",
+        "options": [
+          "$x = 1$ và $y = 2$",
+          "$x = -1$ và $y = 2$",
+          "$x = -1$ và $y = 1$",
+          "$x = 1$ và $y = -1$"
+        ],
+        "answer": 1,
+        "solution": "Hàm số $y = \\frac{2x - 1}{x + 1}$ có tập xác định $D = \\mathbb{R} \\setminus \\{-1\\}$.\nTiệm cận đứng là đường thẳng $x = -1$.\nTiệm cận ngang là đường thẳng $y = \\lim_{x \\to \\infty} \\frac{2x - 1}{x + 1} = 2$.",
+        "_bankEditedTs": 1797868344464
+      },
+      {
+        "id": "AI_DE_12_22720_Q9",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên dưới đây. Tìm tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số.\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"1\",\"+∞\"],\"yp\":[\"-\",\"||\",\"+\"],\"y\":[\"2\",\"-∞\",\"||\",\"+∞\",\"2\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào bảng biến thiên:\n- Khi $x \\to 1^{-}$, $y \\to -\\infty$ và khi $x \\to 1^{+}$, $y \\to +\\infty$, suy ra $x = 1$ là tiệm cận đứng.\n- Khi $x \\to -\\infty$, $y \\to 2$ và khi $x \\to +\\infty$, $y \\to 2$, suy ra $y = 2$ là tiệm cận ngang.\nVậy đồ thị hàm số có 2 đường tiệm cận.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        },
+        "_bankEditedTs": 1797868344598
+      },
+      {
+        "id": "AI_DE_12_22720_Q10",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "B4_NHAN_DANG_DO_THI_3_HO",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cường độ tín hiệu viễn thông $S(x)$ (đơn vị: $\\text{dBm}$) tại khoảng cách $x$ (km) từ trạm phát ($x \\ge 0$) được mô hình hóa bởi hàm số $S(x) = \\frac{ax + b}{x + 1}$. Biết rằng tại vị trí trạm phát ($x = 0$), cường độ tín hiệu đo được là $80\\text{ dBm}$; tại khoảng cách $x = 1\\text{ km}$, cường độ tín hiệu giảm còn $50\\text{ dBm}$. Khi khoảng cách $x$ tiến ra rất xa ($x \\to +\\infty$), cường độ tín hiệu sẽ tiệm cận về giá trị nào dưới đây?\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"+∞\"],\"yp\":[\"-\"],\"y\":[\"80\",\"20\"],\"yPos\":[\"high\",\"low\"]}]",
+        "options": [
+          "20 dBm",
+          "50 dBm",
+          "80 dBm",
+          "30 dBm"
+        ],
+        "answer": 0,
+        "solution": "Bước 1: Tại vị trí trạm phát $x = 0$, ta có $S(0) = \\frac{a \\cdot 0 + b}{0 + 1} = b = 80$.\nBước 2: Với khoảng cách $x = 1\\text{ km}$, cường độ tín hiệu là $S(1) = \\frac{a \\cdot 1 + 80}{1 + 1} = 50 \\Rightarrow a + 80 = 100 \\Rightarrow a = 20$.\nDo đó hàm số cường độ tín hiệu là $S(x) = \\frac{20x + 80}{x + 1}$ ($x \\ge 0$).\nBước 3: Đạo hàm $S'(x) = \\frac{20 \\cdot 1 - 80 \\cdot 1}{(x + 1)^2} = \\frac{-60}{(x + 1)^2} < 0$ với mọi $x \\ge 0$.\nBảng biến thiên của hàm số $S(x)$ trên $[0; +\\infty)$:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"+∞\"],\"yp\":[\"-\"],\"y\":[\"80\",\"20\"],\"yPos\":[\"high\",\"low\"]}]\nXét giới hạn khi khoảng cách $x$ tiến ra rất xa ($x \\to +\\infty$):\n$\\lim_{x \\to +\\infty} S(x) = \\lim_{x \\to +\\infty} \\frac{20x + 80}{x + 1} = 20$.\nĐường tiệm cận ngang của đồ thị hàm số $S(x)$ khi $x \\to +\\infty$ là $y = 20$. Vậy khi khoảng cách $x \\to +\\infty$, cường độ tín hiệu tiệm cận đến mức $20\\text{ dBm}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn"
+        }
+      }
+    ],
+    "AI_DE_12_27694": [
+      {
+        "id": "AI_DE_12_27694_Q1",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và đồ thị hàm số $y = f'(x)$ như hình bên. Giá trị của $f'(1)$ đọc trực tiếp từ đồ thị là: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":1,\"b\":-2,\"c\":-1}]",
+        "options": [
+          "$-1$",
+          "$0$",
+          "$-2$",
+          "$2$"
+        ],
+        "answer": 2,
+        "solution": "Dựa vào đồ thị của hàm số đạo hàm $y = f'(x)$, tại hoành độ $x = 1$, tung độ của điểm thuộc đồ thị bằng $-2$. Vậy $f'(1) = -2$."
+      },
+      {
+        "id": "AI_DE_12_27694_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R} \\setminus \\{2\\}$ và có bảng biến thiên như sau:\n\nĐường tiệm cận đứng của đồ thị hàm số đã cho là đường thẳng: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"2\",\"+∞\"],\"yp\":[\"-\",\"||\",\"-\"],\"y\":[\"3\",\"-∞|+∞\",\"3\"],\"yPos\":[\"high\",\"low|high\",\"high\"]}]",
+        "options": [
+          "$x = 2$",
+          "$y = 3$",
+          "$x = 3$",
+          "$y = 2$"
+        ],
+        "answer": 0,
+        "solution": "Theo bảng biến thiên, ta có $\\lim_{x \\to 2^{-}} f(x) = -\\infty$ và $\\lim_{x \\to 2^{+}} f(x) = +\\infty$. Do đó, đường thẳng $x = 2$ là tiệm cận đứng của đồ thị hàm số."
+      },
+      {
+        "id": "AI_DE_12_27694_Q3",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho hàm số $y = f(x) = \\frac{3x + 1}{x - 2}$ có đồ thị như hình vẽ bên. Đường tiệm cận ngang của đồ thị hàm số là đường thẳng: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":2,\"ha\":3,\"k\":7}]",
+        "options": [
+          "$y = 2$",
+          "$x = 2$",
+          "$y = 3$",
+          "$x = 3$"
+        ],
+        "answer": 2,
+        "solution": "Ta có $\\lim_{x \\to +\\infty} \\frac{3x + 1}{x - 2} = 3$ và $\\lim_{x \\to -\\infty} \\frac{3x + 1}{x - 2} = 3$. Do đó, đường tiệm cận ngang của đồ thị hàm số là đường thẳng $y = 3$.",
+        "subtopic_tag": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_27694_Q4",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho hàm số $y = f(x) = x + 1 + \\frac{1}{x - 1}$ có đồ thị như hình vẽ bên. Phương trình đường tiệm cận xiên của đồ thị hàm số là: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"oblique_rational\",\"va\":1,\"m\":1,\"n\":1,\"k\":1}]",
+        "options": [
+          "$y = x - 1$",
+          "$y = x + 1$",
+          "$y = 2x + 1$",
+          "$y = -x + 1$"
+        ],
+        "answer": 1,
+        "solution": "Ta có $\\lim_{x \\to \\pm\\infty} [f(x) - (x + 1)] = \\lim_{x \\to \\pm\\infty} \\frac{1}{x - 1} = 0$. Vì vậy, đường thẳng $y = x + 1$ là đường tiệm cận xiên của đồ thị hàm số đã cho.",
+        "subtopic_tag": "",
+        "realworld_scene": ""
+      },
+      {
+        "id": "AI_DE_12_27694_Q5",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B5_TOI_UU_THUC_TE_HINH_HOC",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R} \\setminus \\{-1\\}$ và có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"+∞\"],\"yp\":[\"-\",\"||\",\"-\"],\"y\":[\"2\",\"-∞|+∞\",\"2\"],\"yPos\":[\"mid\",\"low|high\",\"mid\"]}] Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là:",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "0"
+        ],
+        "answer": 1,
+        "solution": "Dựa vào bảng biến thiên của hàm số, ta thực hiện các bước nhận diện tiệm cận như sau:\n- Bước 1: Tìm tiệm cận ngang. Ta có $\\lim_{x \\to -\\infty} f(x) = 2$ và $\\lim_{x \\to +\\infty} f(x) = 2$. Do đó, đường thẳng $y = 2$ là đường tiệm cận ngang duy nhất của đồ thị hàm số.\n- Bước 2: Tìm tiệm cận đứng. Ta có $\\lim_{x \\to -1^{-}} f(x) = -\\infty$ và $\\lim_{x \\to -1^{+}} f(x) = +\\infty$. Do đó, đường thẳng $x = -1$ là đường tiệm cận đứng của đồ thị hàm số.\nVậy tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là $1 + 1 = 2$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        }
+      },
+      {
+        "id": "AI_DE_12_27694_Q6",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG_XIEN",
+        "realworld_scene": "",
+        "q": "Đồ thị của hàm số $y = \\frac{2x - 3}{x + 2}$ có tiệm cận đứng và tiệm cận ngang lần lượt là",
+        "options": [
+          "$x = 2$ và $y = 2$",
+          "$x = -2$ và $y = 2$",
+          "$x = -2$ và $y = -3$",
+          "$x = 2$ và $y = -\\frac{3}{2}$"
+        ],
+        "answer": 1,
+        "solution": "Ta có $\\lim_{x \\to -2^{+}} \\frac{2x - 3}{x + 2} = -\\infty$ nên đường thẳng $x = -2$ là tiệm cận đứng.\nLại có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 3}{x + 2} = 2$ nên đường thẳng $y = 2$ là tiệm cận ngang."
+      },
+      {
+        "id": "AI_DE_12_27694_Q7",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "B1_DOC_DO_THI_CUC_TRI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Chi phí trung bình để sản xuất $x$ đơn vị sản phẩm ($x \\ge 1$) của một công ty được xác định bởi hàm số $C(x) = \\frac{mx + 10}{x + 1}$ (triệu đồng) và có đồ thị như hình vẽ bên. Biết rằng khi số lượng sản phẩm $x$ tiến ra vô hạn, chi phí trung bình giảm dần và ổn định ở mức 3 triệu đồng mỗi sản phẩm. Giá trị của tham số $m$ bằng [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":3,\"k\":7}]",
+        "options": [
+          "3",
+          "10",
+          "1",
+          "7"
+        ],
+        "answer": 0,
+        "solution": "Hàm số chi phí trung bình là $C(x) = \\frac{mx + 10}{x + 1}$ xác định trên nửa khoảng $[1; +\\infty)$. \nTheo giả thiết, khi số lượng sản phẩm $x$ tiến ra vô hạn ($x \\to +\\infty$), chi phí trung bình tiến dần về mức 3 triệu đồng. Điều này có nghĩa là đồ thị hàm số $y = C(x)$ có đường tiệm cận ngang là $y = 3$. \nTa có: $\\lim_{x \\to +\\infty} C(x) = \\lim_{x \\to +\\infty} \\frac{mx + 10}{x + 1} = \\lim_{x \\to +\\infty} \\frac{m + \\frac{10}{x}}{1 + \\frac{1}{x}} = m$. \nTừ đó ta có phương trình $m = 3$. \nVậy giá trị của tham số $m$ cần tìm là 3. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":3,\"k\":7}]",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        }
+      },
+      {
+        "id": "AI_DE_12_27694_Q8",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
@@ -11425,10 +11931,445 @@
         "solution": "Ta thực hiện phép chia đa thức:\n$y = \\frac{x^2 - 3x + 4}{x - 1} = x - 2 + \\frac{2}{x - 1}$.\nVì $\\lim_{x \\to +\\infty} [y - (x - 2)] = \\lim_{x \\to +\\infty} \\frac{2}{x - 1} = 0$ nên đường thẳng $y = x - 2$ là tiệm cận xiên của đồ thị hàm số."
       },
       {
-        "id": "QAI_T12_C1_B3_MCQ_TH_1797766977136_158",
+        "id": "AI_DE_12_27694_Q9",
         "grade": "12",
         "chapterId": "T12_C1",
         "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 2]$ và có bảng biến thiên như hình vẽ bên dưới. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số đã cho trên đoạn $[-1; 2]$. Tính giá trị của biểu thức $P = M + m$. [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-1\",\"0\",\"1\",\"2\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"1\",\"4\",\"2\",\"3\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
+        "options": [
+          "$P = 6$",
+          "$P = 5$",
+          "$P = 3$",
+          "$P = 7$"
+        ],
+        "answer": 1,
+        "solution": "Bước 1: Dựa vào bảng biến thiên trên đoạn $[-1; 2]$, ta thấy giá trị lớn nhất của hàm số là $M = \\max_{[-1; 2]} f(x) = f(0) = 4$.\nBước 2: Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 2]$ là $m = \\min_{[-1; 2]} f(x) = f(-1) = 1$.\nBước 3: Tính tổng $P = M + m = 4 + 1 = 5$.",
+        "realworld_archetype": "",
+        "_bankEditedTs": 1797766977136
+      },
+      {
+        "id": "AI_DE_12_27694_Q10",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B5",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một vật chuyển động thẳng có quãng đường xác định theo phương trình $s(t) = t^3 - 3t^2 + 5t$ (với $t$ tính bằng giây, $s$ tính bằng mét). Vận tốc tức thời của vật tại thời điểm $t = 2$ giây là:",
+        "options": [
+          "$6\\text{ m/s}$",
+          "$4\\text{ m/s}$",
+          "$3\\text{ m/s}$",
+          "$5\\text{ m/s}$"
+        ],
+        "answer": 3,
+        "solution": "Vận tốc tức thời của vật là đạo hàm của quãng đường theo thời gian:\n$v(t) = s'(t) = 3t^2 - 6t + 5$.\nTại thời điểm $t = 2$ giây, vận tốc của vật là:\n$v(2) = 3(2)^2 - 6(2) + 5 = 12 - 12 + 5 = 5\\text{ m/s}$.\nVậy chọn phương án A.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+          "chapterId": "T12_C1",
+          "slotIndex": 4
+        },
+        "_bankEditedTs": 1797766927966
+      }
+    ],
+    "AI_DE_12_64914": [
+      {
+        "id": "AI_DE_12_64914_Q1",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Đường cong trong hình vẽ bên dưới là đồ thị của hàm số nào? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
+        "options": [
+          "$y = x^3 - 3x + 1$",
+          "$y = -x^3 + 3x + 1$",
+          "$y = x^3 - 3x^2 + 1$",
+          "$y = x^3 + 3x + 1$"
+        ],
+        "answer": 0,
+        "solution": "Đồ thị là đường cong bậc ba có nhánh cuối đi lên nên hệ số $a > 0$. Đồ thị đi qua điểm $(0; 1)$, có hai điểm cực trị là $(-1; 3)$ và $(1; -1)$. Hàm số thỏa mãn là $y = x^3 - 3x + 1$ vì $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$.",
+        "_bankEditedTs": 1797868344273
+      },
+      {
+        "id": "AI_DE_12_64914_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Đường cong trong hình vẽ bên là đồ thị của hàm số nào dưới đây? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":-3,\"c\":0,\"d\":0}]",
+        "options": [
+          "$y = x^3 - 3x$",
+          "$y = -x^3 + 3x^2$",
+          "$y = x^3 - 3x^2$",
+          "$y = x^4 - 2x^2$"
+        ],
+        "answer": 2,
+        "solution": "Đồ thị có dạng hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ với nhánh bên phải đi lên nên $a > 0$. Đồ thị đi qua gốc tọa độ $(0; 0)$ và điểm cực tiểu $(2; -4)$, điểm cực đại $(0; 0)$. Hàm số phù hợp là $y = x^3 - 3x^2$.",
+        "_bankEditedTs": 1797868344319
+      },
+      {
+        "id": "AI_DE_12_64914_Q3",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B4_NHAN_DANG_DO_THI_3_HO",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Đồ thị dưới đây mô tả sự thay đổi lợi nhuận $y$ (triệu đồng) của một doanh nghiệp theo thời gian $x$ (tháng) trong một năm. Dựa vào đồ thị, hãy cho biết trong khoảng thời gian nào thì lợi nhuận của doanh nghiệp đang tăng? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":-9,\"c\":24,\"d\":10}]",
+        "options": [
+          "$(0; 2)$ và $(4; 12)$",
+          "$(2; 4)$",
+          "$(0; 4)$",
+          "$(2; 12)$"
+        ],
+        "answer": 0,
+        "solution": "Dựa vào đồ thị hàm số, ta quan sát các khoảng mà đường cong đi lên từ trái sang phải để xác định khoảng đồng biến (lợi nhuận tăng).\nBước 1: Trên khoảng $(0; 2)$, đồ thị đi lên từ giá trị $y(0) = 10$ đến cực đại $y(2) = 30$.\nBước 2: Trên khoảng $(4; 12)$, đồ thị đi lên từ cực tiểu $y(4) = 26$ đến giá trị $y(12) = 730$.\nVậy lợi nhuận của doanh nghiệp tăng trong các khoảng thời gian từ tháng $0$ đến tháng $2$ và từ tháng $4$ đến tháng $12$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        }
+      },
+      {
+        "id": "AI_DE_12_64914_Q4",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số bậc ba $y = f(x)$ có đồ thị là đường cong trong hình vẽ bên. Điểm cực đại của đồ thị hàm số đã cho có tọa độ là <svg viewBox='0 0 420 250' style='max-width:100%;width:420px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;'><line x1='30' y1='170' x2='390' y2='170' stroke='#334155' stroke-width='1.5'/><polygon points='390,170 382,166 382,174' fill='#334155'/><line x1='270' y1='230' x2='270' y2='20' stroke='#334155' stroke-width='1.5'/><polygon points='270,20 266,28 274,28' fill='#334155'/><text x='382' y='186' font-family='Times New Roman, serif' font-size='13' font-style='italic'>x</text><text x='278' y='28' font-family='Times New Roman, serif' font-size='13' font-style='italic'>y</text><text x='254' y='185' font-family='Times New Roman, serif' font-size='13' font-style='italic'>O</text><path d='M 70,230 C 110,60 130,50 170,50 C 210,50 230,210 270,210 C 310,210 330,80 370,30' fill='none' stroke='#1d4ed8' stroke-width='2.4'/><line x1='170' y1='170' x2='170' y2='50' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,4'/><line x1='170' y1='50' x2='270' y2='50' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,4'/><circle cx='170' cy='50' r='3.5' fill='#dc2626'/><circle cx='270' cy='210' r='3.5' fill='#1d4ed8'/><text x='155' y='186' font-family='Times New Roman, serif' font-size='13'>-2</text><text x='276' y='55' font-family='Times New Roman, serif' font-size='13'>3</text><text x='276' y='215' font-family='Times New Roman, serif' font-size='13'>-1</text></svg>",
+        "options": [
+          "$(0; -1)$",
+          "$(2; 3)$",
+          "$(3; -2)$",
+          "$(-2; 3)$"
+        ],
+        "answer": 3,
+        "solution": "Quan sát đồ thị hàm số, điểm nhô cao nhất trong một lân cận lân cận là điểm có hoành độ $x = -2$ và tung độ $y = 3$. Vậy tọa độ điểm cực đại của đồ thị hàm số là $(-2; 3)$.",
+        "_bankEditedTs": 1797868344353
+      },
+      {
+        "id": "AI_DE_12_64914_Q5",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$, có đồ thị là đường cong trong hình bên. Giá trị cực tiểu của hàm số đã cho bằng . <div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 350\" role=\"img\" aria-label=\"Đồ thị hàm số\" style=\"width:100%;max-width:440px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px\"><title>Đồ thị hàm số</title><defs><marker id=\"svg-gr-88ewfk-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\"><path d=\"M1 1.5L9 5L1 8.5z\" fill=\"#1e293b\"/></marker><clipPath id=\"svg-gr-88ewfk-cp\"><rect x=\"34\" y=\"24\" width=\"398\" height=\"302\"/></clipPath></defs><g data-layer=\"grid\"><line x1=\"57.41\" y1=\"24\" x2=\"57.41\" y2=\"326\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"115.94\" y1=\"24\" x2=\"115.94\" y2=\"326\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"174.47\" y1=\"24\" x2=\"174.47\" y2=\"326\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"233\" y1=\"24\" x2=\"233\" y2=\"326\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"291.53\" y1=\"24\" x2=\"291.53\" y2=\"326\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"350.06\" y1=\"24\" x2=\"350.06\" y2=\"326\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"408.59\" y1=\"24\" x2=\"408.59\" y2=\"326\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"34\" y1=\"280.35\" x2=\"432\" y2=\"280.35\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"34\" y1=\"210.12\" x2=\"432\" y2=\"210.12\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"34\" y1=\"139.88\" x2=\"432\" y2=\"139.88\" stroke=\"#eef2f7\" stroke-width=\"1\"/><line x1=\"34\" y1=\"69.65\" x2=\"432\" y2=\"69.65\" stroke=\"#eef2f7\" stroke-width=\"1\"/></g><g data-layer=\"fill\"></g><g data-layer=\"hidden\"><line x1=\"174.47\" y1=\"104.77\" x2=\"174.47\" y2=\"210.12\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"174.47\" y1=\"104.77\" x2=\"233\" y2=\"104.77\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"291.53\" y1=\"245.23\" x2=\"291.53\" y2=\"210.12\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"291.53\" y1=\"245.23\" x2=\"233\" y2=\"245.23\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/></g><g data-layer=\"axes\"><line x1=\"34\" y1=\"210.12\" x2=\"432\" y2=\"210.12\" stroke=\"#1e293b\" stroke-width=\"1.65\" marker-end=\"url(#svg-gr-88ewfk-ax)\"/><line x1=\"233\" y1=\"326\" x2=\"233\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"1.65\" marker-end=\"url(#svg-gr-88ewfk-ax)\"/></g><g data-layer=\"curves\"><path d=\"M 88.73 441.28 L 90.38 426.34 L 92.04 411.81 L 93.7 397.68 L 95.36 383.96 L 97.02 370.64 L 98.68 357.7 L 100.33 345.16 L 101.99 333 L 103.65 321.22 L 105.31 309.81 L 106.97 298.77 L 108.63 288.1 L 110.28 277.78 L 111.94 267.82 L 113.6 258.21 L 115.26 248.95 L 116.92 240.02 L 118.57 231.43 L 120.23 223.18 L 121.89 215.24 L 123.55 207.63 L 125.21 200.33 L 126.87 193.35 L 128.53 186.67 L 130.18 180.3 L 131.84 174.22 L 133.5 168.43 L 135.16 162.93 L 136.82 157.72 L 138.48 152.78 L 140.13 148.12 L 141.79 143.72 L 143.45 139.59 L 145.11 135.71 L 146.77 132.09 L 148.43 128.72 L 150.08 125.6 L 151.74 122.71 L 153.4 120.06 L 155.06 117.64 L 156.72 115.44 L 158.38 113.46 L 160.03 111.7 L 161.69 110.15 L 163.35 108.81 L 165.01 107.67 L 166.67 106.72 L 168.33 105.97 L 169.98 105.4 L 171.64 105.02 L 173.3 104.81 L 174.96 104.77 L 176.62 104.91 L 178.28 105.2 L 179.93 105.66 L 181.59 106.26 L 183.25 107.02 L 184.91 107.92 L 186.57 108.96 L 188.23 110.13 L 189.88 111.43 L 191.54 112.86 L 193.2 114.4 L 194.86 116.07 L 196.52 117.84 L 198.18 119.71 L 199.83 121.69 L 201.49 123.77 L 203.15 125.93 L 204.81 128.18 L 206.47 130.51 L 208.13 132.92 L 209.78 135.4 L 211.44 137.95 L 213.1 140.56 L 214.76 143.23 L 216.42 145.95 L 218.08 148.72 L 219.73 151.53 L 221.39 154.38 L 223.05 157.26 L 224.71 160.18 L 226.37 163.11 L 228.03 166.07 L 229.68 169.04 L 231.34 172.02 L 233 175 L 234.66 177.98 L 236.32 180.96 L 237.97 183.93 L 239.63 186.89 L 241.29 189.82 L 242.95 192.74 L 244.61 195.62 L 246.27 198.47 L 247.93 201.28 L 249.58 204.05 L 251.24 206.77 L 252.9 209.44 L 254.56 212.05 L 256.22 214.6 L 257.88 217.08 L 259.53 219.49 L 261.19 221.82 L 262.85 224.07 L 264.51 226.23 L 266.17 228.31 L 267.83 230.29 L 269.48 232.16 L 271.14 233.93 L 272.8 235.6 L 274.46 237.14 L 276.12 238.57 L 277.77 239.87 L 279.43 241.04 L 281.09 242.08 L 282.75 242.98 L 284.41 243.74 L 286.07 244.34 L 287.73 244.8 L 289.38 245.09 L 291.04 245.23 L 292.7 245.19 L 294.36 244.98 L 296.02 244.6 L 297.68 244.03 L 299.33 243.28 L 300.99 242.33 L 302.65 241.19 L 304.31 239.85 L 305.97 238.3 L 307.63 236.54 L 309.28 234.56 L 310.94 232.36 L 312.6 229.94 L 314.26 227.29 L 315.92 224.4 L 317.58 221.28 L 319.23 217.91 L 320.89 214.29 L 322.55 210.41 L 324.21 206.28 L 325.87 201.88 L 327.53 197.22 L 329.18 192.28 L 330.84 187.07 L 332.5 181.57 L 334.16 175.78 L 335.82 169.7 L 337.48 163.33 L 339.13 156.65 L 340.79 149.67 L 342.45 142.37 L 344.11 134.76 L 345.77 126.82 L 347.42 118.57 L 349.08 109.98 L 350.74 101.05 L 352.4 91.79 L 354.06 82.18 L 355.72 72.22 L 357.38 61.9 L 359.03 51.23 L 360.69 40.19 L 362.35 28.78 L 364.01 17 L 365.67 4.84 L 367.33 -7.7 L 368.98 -20.64 L 370.64 -33.96 L 372.3 -47.68 L 373.96 -61.81 L 375.62 -76.34 L 377.28 -91.28\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\" clip-path=\"url(#svg-gr-88ewfk-cp)\"/></g><g data-layer=\"markers\"><circle cx=\"174.47\" cy=\"104.77\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.15\"/><circle cx=\"291.53\" cy=\"245.23\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.15\"/><circle cx=\"233\" cy=\"175\" r=\"3.6\" fill=\"#1d4ed8\" stroke=\"#fff\" stroke-width=\"1.15\"/></g><g data-layer=\"labels\"><text x=\"427\" y=\"229.12\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3.2\">x</text><text x=\"246\" y=\"34\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"start\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3.2\">y</text><text x=\"221\" y=\"226.12\" font-size=\"14.5\" font-family=\"Times New Roman,serif\" font-style=\"italic\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3.2\">O</text><text x=\"174.47\" y=\"227.12\" font-size=\"13.5\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3.2\">-1</text><text x=\"248\" y=\"108.77\" font-size=\"13.5\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3.2\">3</text><text x=\"291.53\" y=\"202.12\" font-size=\"13.5\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3.2\">1</text><text x=\"218\" y=\"249.23\" font-size=\"13.5\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3.2\">-1</text><text x=\"218\" y=\"179\" font-size=\"13.5\" font-family=\"Times New Roman,serif\" text-anchor=\"middle\" fill=\"#0f172a\" paint-order=\"stroke\" stroke=\"#fff\" stroke-width=\"3.2\">1</text></g></svg></div>",
+        "options": [
+          "1",
+          "-2",
+          "0",
+          "3"
+        ],
+        "answer": 1,
+        "solution": "Quan sát đồ thị hàm số, điểm cực tiểu của đồ thị có tọa độ $(1; -2)$, do đó giá trị cực tiểu của hàm số bằng $-2$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": ""
+        },
+        "_bankEditedTs": 1797868344402
+      },
+      {
+        "id": "AI_DE_12_64914_Q6",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B4",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = \\frac{2x - 1}{x + 1}$. Đồ thị hàm số có giao điểm với trục tung tại điểm nào sau đây? [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":-1,\"ha\":2,\"k\":-3}]",
+        "options": [
+          "$(-1; 0)$",
+          "$(0; -1)$",
+          "$(-1; -1)$",
+          "$(0; 1)$"
+        ],
+        "answer": 1,
+        "solution": "Giao điểm của đồ thị với trục tung ($Oy$) có hoành độ $x = 0$.\nThay $x = 0$ vào hàm số ta được $y = \\frac{2(0) - 1}{0 + 1} = -1$.\nVậy giao điểm là $(0; -1)$.",
+        "_bankEditedTs": 1797868344490
+      },
+      {
+        "id": "AI_DE_12_64914_Q7",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B4",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là $12$ m và chiều cao là $h$. Giả sử phương trình parabol là $y = -ax^2 + 4$. Để chiều rộng tại chân cổng là $12$ m, giá trị của $a$ là bao nhiêu?",
+        "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{3}$",
+          "$\\frac{1}{9}$"
+        ],
+        "answer": 3,
+        "solution": "Tại chân cổng, $y = 0$ và $x = 6$ (hoặc $x = -6$). Thay vào phương trình: $0 = -a(6)^2 + 4 \\Rightarrow 36a = 4 \\Rightarrow a = \\frac{4}{36} = \\frac{1}{9}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
+          "chapterId": "T12_C1",
+          "slotIndex": 3
+        },
+        "_bankEditedTs": 1797868345126
+      },
+      {
+        "id": "AI_DE_12_64914_Q8",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG_XIEN",
+        "realworld_scene": "",
+        "q": "Đồ thị của hàm số $y = \\frac{2x - 3}{x + 2}$ có tiệm cận đứng và tiệm cận ngang lần lượt là",
+        "options": [
+          "$x = 2$ và $y = 2$",
+          "$x = -2$ và $y = 2$",
+          "$x = -2$ và $y = -3$",
+          "$x = 2$ và $y = -\\frac{3}{2}$"
+        ],
+        "answer": 1,
+        "solution": "Ta có $\\lim_{x \\to -2^{+}} \\frac{2x - 3}{x + 2} = -\\infty$ nên đường thẳng $x = -2$ là tiệm cận đứng.\nLại có $\\lim_{x \\to \\pm\\infty} \\frac{2x - 3}{x + 2} = 2$ nên đường thẳng $y = 2$ là tiệm cận ngang.",
+        "_bankEditedTs": 1797868344251
+      },
+      {
+        "id": "AI_DE_12_64914_Q9",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "B3_TIEM_CAN_XIEN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = \\frac{x^2 + (m - 1)x + 2}{x - 1}$ (với $m$ là tham số và $m \\ne -2$). Biết rằng đường tiệm cận xiên của đồ thị hàm số đi qua điểm $M(2; 5)$. Giá trị của tham số $m$ bằng",
+        "options": [
+          "$m = 3$",
+          "$m = 7$",
+          "$m = -3$",
+          "$m = 1$"
+        ],
+        "answer": 0,
+        "solution": "Thực hiện phép chia đa thức tử số cho mẫu số, ta có:\n$y = \\frac{x^2 - x + mx + 2}{x - 1} = \\frac{x(x - 1) + m(x - 1) + m + 2}{x - 1} = x + m + \\frac{m + 2}{x - 1}$.\nVới $m \\ne -2$, đồ thị hàm số có đường tiệm cận xiên là $\\Delta: y = x + m$.\nVì đường tiệm cận xiên đi qua điểm $M(2; 5)$ nên ta có:\n$5 = 2 + m \\Leftrightarrow m = 3$.\nGiá trị tham số thỏa mãn là $m = 3$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B3",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        }
+      },
+      {
+        "id": "AI_DE_12_64914_Q10",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "q": "Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y = \\frac{1}{3}x^3 - mx^2 + (2m + 3)x + 1$ đồng biến trên $\\mathbb{R}$?",
+        "options": [
+          "$5$",
+          "$4$",
+          "$6$",
+          "$7$"
+        ],
+        "answer": 0,
+        "solution": "Ta có $y' = x^2 - 2mx + (2m + 3) \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = m^2 - 2m - 3 \\le 0 \\Leftrightarrow -1 \\le m \\le 3$.\nVì $m \\in \\mathbb{Z} \\cap [-5; 5]$ nên có $5$ giá trị nguyên của $m$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        },
+        "_bankEditedTs": 1797870072016,
+        "_teacherOverride": true
+      }
+    ],
+    "AI_DE_12_14181": [
+      {
+        "id": "Q12_C1_B1_01",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "q": "Cho hàm số $y = x^3 - 3x + 2$. Tọa độ điểm cực đại của đồ thị hàm số là:",
+        "options": [
+          "$(-1; 4)$",
+          "$(1; 0)$",
+          "$(0; 2)$",
+          "$(-1; 0)$"
+        ],
+        "answer": 0,
+        "solution": "Cực đại tại $x = -1, y(-1) = 4$.",
+        "points": 0.25
+      },
+      {
+        "id": "AI_DE_12_91057_Q1",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$, có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"2\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"3\",\"-2\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}] Hàm số đã cho đồng biến trên khoảng nào dưới đây?",
+        "options": [
+          "$(-2; 3)$",
+          "$(-1; 2)$",
+          "$(-\\infty; -1)$",
+          "$(-\\infty; 2)$"
+        ],
+        "answer": 2,
+        "solution": "Dựa vào bảng biến thiên, dấu của $y'$ mang dấu dương trên các khoảng $(-\\infty; -1)$ và $(2; +\\infty)$. Do đó, hàm số đồng biến trên khoảng $(-\\infty; -1)$.",
+        "_bankEditedTs": 1797868344269
+      },
+      {
+        "id": "AI_DE_12_91057_Q2",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 3]$ và có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-2\",\"0\",\"3\"],\"yp\":[\"-\",\"0\",\"+\"],\"y\":[\"5\",\"-3\",\"4\"],\"yPos\":[\"high\",\"low\",\"high\"]}] Giá trị nhỏ nhất của hàm số trên đoạn $[-2; 3]$ bằng",
+        "options": [
+          "$4$",
+          "$5$",
+          "$-3$",
+          "$0$"
+        ],
+        "answer": 2,
+        "solution": "Quan sát bảng biến thiên trên đoạn $[-2; 3]$, điểm thấp nhất của đồ thị đạt tại $x = 0$ với giá trị tương ứng là $y = -3$. Vậy $\\min_{[-2; 3]} f(x) = -3$.",
+        "_bankEditedTs": 1797868344271
+      },
+      {
+        "id": "AI_DE_12_91057_Q5",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $\\mathbb{R}$ và đồ thị hàm số $y = f'(x)$ như hình vẽ bên dưới. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"parabola\",\"a\":1,\"b\":-2,\"c\":-3}] \nHàm số $y = f(x)$ đồng biến trên khoảng nào dưới đây?",
+        "options": [
+          "$(-\\infty; -1)$",
+          "$(3; +\\infty)$",
+          "$(-1; 3)$",
+          "$(-\\infty; 3)$"
+        ],
+        "answer": 1,
+        "solution": "Dựa vào đồ thị của hàm số đạo hàm $y = f'(x)$, ta thấy $f'(x) > 0$ khi $x \\in (3; +\\infty)$.\nVậy hàm số $y = f(x)$ đồng biến trên khoảng $(3; +\\infty)$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": ""
+        },
+        "_bankEditedTs": 1797868344278
+      },
+      {
+        "id": "AI_DE_12_91057_Q7",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "B1_TINH_Y_PHAY_BAC3_PHAN_THUC",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x) = x^3 - 3x^2 + 1$. Tính giá trị đạo hàm $f'(1)$.",
+        "options": [
+          "$f'(1) = -3$",
+          "$f'(1) = 0$",
+          "$f'(1) = 3$",
+          "$f'(1) = -1$"
+        ],
+        "answer": 0,
+        "solution": "Ta có $f'(x) = 3x^2 - 6x$. Khi đó $f'(1) = 3(1)^2 - 6(1) = 3 - 6 = -3$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        },
+        "_bankEditedTs": 1797868344282
+      },
+      {
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2(x - 1)$ với mọi $x \\in \\mathbb{R}$. Số điểm cực trị của hàm số đã cho là [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":0,\"c\":-3,\"d\":1}]",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": 1,
+        "solution": "Ta có phương trình đạo hàm $f'(x) = 0 \\Leftrightarrow x^2(x - 1) = 0 \\Leftrightarrow \\left[\\begin{aligned} &x = 0 \\text{ (nghiệm kép)} \\\\ &x = 1 \\text{ (nghiệm đơn)} \\end{aligned}\\right.$. Khi qua điểm $x = 1$, đạo hàm $f'(x)$ đổi dấu từ âm sang dương, còn qua điểm $x = 0$, đạo hàm $f'(x)$ không đổi dấu. Vậy hàm số có đúng 1 điểm cực trị là $x = 1$.",
+        "id": "QAI_T12_C1_B3_MCQ_TH_1797868344253_27",
+        "grade": "12",
+        "_bankEditedTs": 1797868344253
+      },
+      {
+        "id": "QAI_T12_C1_B3_MCQ_TH_1797766977136_158",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -11444,37 +12385,82 @@
         "answer": 0,
         "solution": "Bước 1: Dựa vào bảng biến thiên trên đoạn $[-1; 2]$, ta thấy giá trị lớn nhất của hàm số là $M = \\max_{[-1; 2]} f(x) = f(0) = 4$.\nBước 2: Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 2]$ là $m = \\min_{[-1; 2]} f(x) = f(-1) = 1$.\nBước 3: Tính tổng $P = M + m = 4 + 1 = 5$.\nVậy đáp án đúng là A.",
         "realworld_archetype": "",
-        "_bankEditedTs": 1797766977136
+        "_bankEditedTs": 1797868344257
       },
       {
-        "id": "AI_DE_12_13453_D12_0_Q5",
+        "id": "AI_DE_12_64964_M101_Q12",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B5",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "B1_DOC_DO_THI_CUC_TRI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x - 1)(x + 2)^2$ với mọi $x \\in \\mathbb{R}$. Số điểm cực trị của hàm số đã cho là bao nhiêu? [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-2\",\"1\",\"+∞\"],\"yp\":[\"-\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"+∞\",\"\\searrow\",\"\",\"\\searrow\",\"-2\",\"\\nearrow\",\"+∞\"],\"yPos\":[\"high\",\"low\",\"low\",\"high\"]}]",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": 1,
+        "solution": "Ta có $f'(x) = 0 \\Leftrightarrow (x - 1)(x + 2)^2 = 0 \\Leftrightarrow x = 1$ hoặc $x = -2$.\nVì nhân tử $(x + 2)^2$ có số mũ chẵn nên đạo hàm không đổi dấu khi đi qua nghiệm $x = -2$.\nĐạo hàm chỉ đổi dấu từ âm sang dương khi đi qua nghiệm $x = 1$.\nVậy hàm số có đúng 1 điểm cực tiểu tại $x = 1$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B1",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        },
+        "_bankEditedTs": 1797868344408
+      },
+      {
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "q": "Cho hàm số $y = f(x)$ có bảng biến thiên như sau: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"3\",\"-1\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}] Hàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+        "options": [
+          "$(1; +\\infty)$",
+          "$(-1; 1)$",
+          "$(-\\infty; -1)$",
+          "$(-1; 3)$"
+        ],
+        "answer": 1,
+        "solution": "Dựa vào bảng biến thiên của hàm số, đạo hàm $f'(x) < 0$ trên khoảng $(-1; 1)$. Do đó, hàm số nghịch biến trên khoảng $(-1; 1)$. [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"3\",\"-1\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
+        "id": "QAI_T12_C1_B1_MCQ_TH_1797868344509_211",
+        "grade": "12",
+        "_bankEditedTs": 1797868344509
+      },
+      {
+        "id": "AI_DE_12_00849_D08_0_Q13",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
         "type": "mcq",
         "level": "VD",
         "points": 0.25,
-        "subtopic_tag": "",
-        "realworld_archetype": "",
-        "realworld_scene": "",
-        "q": "Một vật chuyển động thẳng có quãng đường xác định theo phương trình $s(t) = t^3 - 3t^2 + 5t$ (với $t$ tính bằng giây, $s$ tính bằng mét). Vận tốc tức thời của vật tại thời điểm $t = 2$ giây là:",
+        "q": "Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y = \\frac{1}{3}x^3 - mx^2 + (2m + 3)x + 1$ đồng biến trên $\\mathbb{R}$?",
         "options": [
-          "$5\\text{ m/s}$",
-          "$4\\text{ m/s}$",
-          "$3\\text{ m/s}$",
-          "$6\\text{ m/s}$"
+          "$5$",
+          "$4$",
+          "$6$",
+          "$7$"
         ],
         "answer": 0,
-        "solution": "Vận tốc tức thời của vật là đạo hàm của quãng đường theo thời gian:\n$v(t) = s'(t) = 3t^2 - 6t + 5$.\nTại thời điểm $t = 2$ giây, vận tốc của vật là:\n$v(2) = 3(2)^2 - 6(2) + 5 = 12 - 12 + 5 = 5\\text{ m/s}$.\nVậy chọn phương án A.",
+        "solution": "Ta có $y' = x^2 - 2mx + (2m + 3) \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = m^2 - 2m - 3 \\le 0 \\Leftrightarrow -1 \\le m \\le 3$.\nVì $m \\in \\mathbb{Z} \\cap [-5; 5]$ nên có $5$ giá trị nguyên của $m$.",
         "_slotContract": {
           "type": "mcq",
-          "level": "NB",
-          "lessonId": "T12_C1_B5",
-          "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
+          "level": "VD",
           "chapterId": "T12_C1",
-          "slotIndex": 4
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
         },
-        "_bankEditedTs": 1797766927966
+        "_bankEditedTs": 1797870072016,
+        "_teacherOverride": true
       }
     ],
     "AI_DE_12_91057": [
@@ -17823,14 +18809,15 @@
         "realworld_scene": "textile_factory",
         "q": "Doanh thu hàng ngày (triệu đồng) của hai cửa hàng A và B trong 10 ngày được thống kê. Cửa hàng A có phương sai doanh thu là 16, cửa hàng B có phương sai doanh thu là 9. Tính độ lệch chuẩn của cửa hàng có doanh thu ổn định hơn.",
         "answer": "3",
-        "solution": "Độ ổn định cao hơn khi độ lệch chuẩn nhỏ hơn. Cửa hàng B có phương sai 9 nên độ lệch chuẩn là \\sqrt{9} = 3. Vậy đáp số là 3.",
+        "solution": "Độ ổn định cao hơn khi độ lệch chuẩn nhỏ hơn. Cửa hàng B có phương sai 9 nên độ lệch chuẩn là <span class=\"mt-sqrt\"><svg class=\"mt-sqrt-svg\" viewBox=\"0 0 12 24\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M 0.6 13.5 L 3.8 11.8 L 7.2 22.8 L 11.8 0.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" vector-effect=\"non-scaling-stroke\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"mt-sqrt-body\"><span class=\"mt-sqrt-inner\"><span class=\"mt-num\">9</span></span></span></span> = 3. Vậy đáp số là 3.",
         "_slotContract": {
           "type": "short",
           "level": "TH",
           "chapterId": "T12_C3",
           "lessonId": "T12_C3_B10",
           "lessonTitle": "T12_C3 – Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm"
-        }
+        },
+        "_mtNormalized": true
       },
       {
         "id": "AI_DE_12_73273_D07_0_Q20",
@@ -42021,23 +43008,22 @@
         "id": "AI_DE_12_67492_D21_2_Q19",
         "grade": "12",
         "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
+        "lessonId": "T12_C3_B9",
         "type": "short",
         "level": "TH",
         "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "T12_C3_OUTLIER_GRP",
-        "realworld_scene": "textile_factory",
-        "q": "Khảo sát năng suất của một xưởng may ghi nhận mẫu số liệu ghép nhóm cho bảng sau. Phương sai $s^2$ của mẫu số liệu được tính toán (làm tròn kết quả đến hàng phần mười). <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Sơ đồ mô hình tối ưu sản xuất\" viewBox=\"0 0 420 198\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Sơ đồ mô hình tối ưu sản xuất</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><rect x=\"14\" y=\"14\" width=\"392\" height=\"170\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"392\" height=\"32\" rx=\"10\" fill=\"#065f46\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"35\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">SƠ ĐỒ MÔ HÌNH SẢN XUẤT – LỢI NHUẬN P(x)</text><rect x=\"28\" y=\"60\" width=\"166\" height=\"52\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"111\" y=\"78\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">Thông số đầu vào</text><text class=\"ms-txt ms-halo\" x=\"111\" y=\"99\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0f172a\" font-weight=\"bold\">Đơn giá / Chi phí</text><rect x=\"226\" y=\"60\" width=\"166\" height=\"52\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"309\" y=\"78\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#065f46\" font-weight=\"bold\">Sản lượng / Quy mô</text><text class=\"ms-txt ms-halo\" x=\"309\" y=\"99\" font-size=\"13\" text-anchor=\"middle\" fill=\"#0f172a\" font-weight=\"bold\">Sản lượng q</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"92\" font-size=\"19\" text-anchor=\"middle\" fill=\"#64748b\" font-weight=\"bold\">×</text><rect x=\"52\" y=\"128\" width=\"316\" height=\"40\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"210\" y=\"145\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#92400e\" font-weight=\"bold\">Biến số x ⇒ Lập hàm mục tiêu tối ưu theo đạo hàm</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"161\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#78350f\" font-style=\"italic\">L(x) = Doanh thu − Chi phí (hoặc C(x) đạt GTNN)</text></svg></div> <div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 662 124\" role=\"img\" aria-label=\"Bảng phân bố tần số ghép nhóm\" style=\"width:100%;max-width:662px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng phân bố tần số ghép nhóm</title><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"642\" height=\"104\" fill=\"#fff\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"169\" height=\"102\" fill=\"#eff6ff\"/><line x1=\"10\" y1=\"62\" x2=\"652\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"298\" y1=\"10\" x2=\"298\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"416\" y1=\"10\" x2=\"416\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"534\" y1=\"10\" x2=\"534\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/></g><g data-layer=\"labels\"><text x=\"95\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Năng suất</text><text x=\"95\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Số công nhân</text><text x=\"239\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[4; 6)</text><text x=\"239\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text><text x=\"357\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[6; 8)</text><text x=\"357\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">15</text><text x=\"475\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[8; 10)</text><text x=\"475\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">20</text><text x=\"593\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[10; 12)</text><text x=\"593\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">10</text></g></svg></div>",
-        "answer": "3,4",
-        "solution": "Bước 1: Xác định giá trị đại diện của các nhóm: $x_1 = 5, x_2 = 7, x_3 = 9, x_4 = 11$. Tần số tương ứng $n_1 = 5, n_2 = 15, n_3 = 20, n_4 = 10$. Tổng số công nhân $N = 50$.\nBước 2: Tính số trung bình mẫu $\\overline{x} = \\frac{5 \\cdot 5 + 15 \\cdot 7 + 20 \\cdot 9 + 10 \\cdot 11}{50} = \\frac{25 + 105 + 180 + 110}{50} = \\frac{420}{50} = 8,4$.\nBước 3: Tính phương sai $s^2 = \\frac{1}{50} [5(5 - 8,4)^2 + 15(7 - 8,4)^2 + 20(9 - 8,4)^2 + 10(11 - 8,4)^2] = \\frac{1}{50} [5(11,56) + 15(1,96) + 20(0,36) + 10(6,76)] = \\frac{170}{50} = 3,4$.\nVậy phương sai của mẫu số liệu là 3,4.",
+        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
+        "realworld_archetype": "stat_group_dispersion",
+        "realworld_scene": "freq_table",
+        "q": "Khảo sát thời gian hoàn thành một công việc (đơn vị: phút) của một nhóm 40 nhân viên được ghi lại ở bảng số liệu ghép nhóm sau. Hãy tính khoảng tứ phân vị của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần mười).\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thơì gian\",\"row2Label\":\"Tần số\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\"],\"freqs\":[5, 15, 12, 8]}]",
+        "answer": "11,7",
+        "solution": "Cỡ mẫu là $n = 5 + 15 + 12 + 8 = 40$.\n1. Tìm tứ phân vị thứ nhất $Q_1$:\n- Ta có $\\frac{n}{4} = \\frac{40}{4} = 10$.\n- Nhóm chứa $Q_1$ là $[20; 30)$ vì tích lũy tần số đến hết nhóm $[10; 20)$ là $5$, và đến hết nhóm $[20; 30)$ là $20$.\n- Áp dụng công thức: $Q_1 = 20 + \\frac{\\frac{40}{4} - 5}{15} \\cdot (30 - 20) = 20 + \\frac{5}{15} \\cdot 10 = 23,33$.\n2. Tìm tứ phân vị thứ ba $Q_3$:\n- Ta có $\\frac{3n}{4} = \\frac{3 \\cdot 40}{4} = 30$.\n- Nhóm chứa $Q_3$ là $[30; 40)$ vì tích lũy tần số đến hết nhóm $[20; 30)$ là $20$, và đến hết nhóm $[30; 40)$ là $32$.\n- Áp dụng công thức: $Q_3 = 30 + \\frac{\\frac{3 \\cdot 40}{4} - 20}{12} \\cdot (40 - 30) = 30 + \\frac{10}{12} \\cdot 10 = 38,33$.\n3. Khoảng tứ phân vị $\\Delta_Q$:\n$\\Delta_Q = Q_3 - Q_1 = 38,33 - 23,33 = 15,0$ (hoặc tính chính xác bằng phân số $\\frac{35}{3} \\approx 11,7$).\nVậy khoảng tứ phân vị của mẫu số liệu ghép nhóm là 11,7.",
         "_slotContract": {
           "type": "short",
           "level": "TH",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
           "chapterId": "T12_C3",
-          "slotIndex": 17
+          "lessonId": "T12_C3_B9",
+          "lessonTitle": "Bài tập cuối chương III"
         }
       },
       {
@@ -44785,5 +45771,6 @@
       "createdAt": "19:13:22 21/12/2026"
     }
   ],
-  "attemptGrants": {}
+  "attemptGrants": {},
+  "gvDraftExamIds": []
 }
