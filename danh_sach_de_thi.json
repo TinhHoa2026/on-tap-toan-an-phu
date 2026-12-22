@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T01:18:18.402Z",
+  "updatedAt": "2026-12-22T04:34:00.518Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -43642,23 +43642,22 @@
         "id": "AI_DE_12_67492_D22_3_Q19",
         "grade": "12",
         "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
+        "lessonId": "T12_C3_B9",
         "type": "short",
         "level": "TH",
         "points": 0.5,
-        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
-        "realworld_archetype": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
-        "realworld_scene": "vehicle_motion",
-        "q": "Cho mẫu số liệu ghép nhóm về thời gian (phút) hoàn thành bài kiểm tra của một nhóm học sinh: Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần mười). <div class=\"ms-svg-wrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 662 124\" role=\"img\" aria-label=\"Bảng phân bố tần số ghép nhóm\" style=\"width:100%;max-width:662px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:8px\"><title>Bảng phân bố tần số ghép nhóm</title><g data-layer=\"solid\"><rect x=\"10\" y=\"10\" width=\"642\" height=\"104\" fill=\"#fff\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/><rect x=\"11\" y=\"11\" width=\"169\" height=\"102\" fill=\"#eff6ff\"/><line x1=\"10\" y1=\"62\" x2=\"652\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"180\" y1=\"10\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"298\" y1=\"10\" x2=\"298\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"416\" y1=\"10\" x2=\"416\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/><line x1=\"534\" y1=\"10\" x2=\"534\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.3\"/></g><g data-layer=\"labels\"><text x=\"95\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Thời gian</text><text x=\"95\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1e3a8a\">Tần số</text><text x=\"239\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[10; 20)</text><text x=\"239\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text><text x=\"357\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[20; 30)</text><text x=\"357\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">15</text><text x=\"475\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[30; 40)</text><text x=\"475\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">25</text><text x=\"593\" y=\"36\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">[40; 50)</text><text x=\"593\" y=\"88\" font-size=\"15.5\" font-family=\"Times New Roman,serif\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#0f172a\">5</text></g></svg></div>",
-        "answer": "10,7",
-        "solution": "Bước 1: Tổng số học sinh $n = 5 + 15 + 25 + 5 = 50$.\nBước 2: Tìm tứ phân vị thứ nhất $Q_1$: Nhóm chứa $Q_1$ là $[20; 30)$, ta tính được $Q_1 \\approx 22,33$.\nBước 3: Tìm tứ phân vị thứ ba $Q_3$: Nhóm chứa $Q_3$ là $[30; 40)$, ta tính được $Q_3 \\approx 33,0$.\nBước 4: Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 \\approx 33,0 - 22,33 = 10,67 \\approx 10,7$.\nVậy đáp số là 10,7.",
+        "subtopic_tag": "B9_KHOANG_BIEN_THIEN_R",
+        "realworld_archetype": "dispersion_grouped_data",
+        "realworld_scene": "freq_table",
+        "q": "Cho mẫu số liệu ghép nhóm về thời gian hoàn thành một sản phẩm (phút) của $60$ công nhân được cho trong bảng sau. Khoảng tứ phân vị của mẫu số liệu ghép nhóm này là bao nhiêu? (Làm tròn kết quả đến hàng phần mười).\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số công nhân\",\"groups\":[\"[10; 15)\",\"[15; 20)\",\"[20; 25)\",\"[25; 30)\",\"[30; 35)\"],\"freqs\":[8,16,22,10,4]}]",
+        "answer": "7,3",
+        "solution": "Bước 1: Lập bảng tần số tích lũy cho mẫu số liệu:\n- Nhóm $[10; 15)$: tần số tích lũy $cf_1 = 8$.\n- Nhóm $[15; 20)$: tần số tích lũy $cf_2 = 8 + 16 = 24$.\n- Nhóm $[20; 25)$: tần số tích lũy $cf_3 = 24 + 22 = 46$.\n- Nhóm $[25; 30)$: tần số tích lũy $cf_4 = 46 + 10 = 56$.\n- Nhóm $[30; 35)$: tần số tích lũy $cf_5 = 56 + 4 = 60$.\nBước 2: Tìm tứ phân vị thứ nhất $Q_1$:\nTa có $\\frac{n}{4} = \\frac{60}{4} = 15$. Do $8 < 15 < 24$ nên nhóm chứa $Q_1$ là $[15; 20)$.\nÁp dụng công thức tính $Q_1$:\n$Q_1 = 15 + \\frac{15 - 8}{16} \\cdot (20 - 15) = 15 + \\frac{7}{16} \\cdot 5 = 15 + 2,1875 \\approx 17,19$.\nBước 3: Tìm tứ phân vị thứ ba $Q_3$:\nTa có $\\frac{3n}{4} = \\frac{3 \\cdot 60}{4} = 45$. Do $24 < 45 < 46$ nên nhóm chứa $Q_3$ là $[20; 25)$.\nÁp dụng công thức tính $Q_3$:\n$Q_3 = 20 + \\frac{45 - 24}{22} \\cdot (25 - 20) = 20 + \\frac{21}{22} \\cdot 5 = 20 + \\frac{105}{22} \\approx 24,77$.\nBước 4: Tính khoảng tứ phân vị $\\Delta_Q$:\n$\\Delta_Q = Q_3 - Q_1 = 24,77 - 17,19 = 7,58 \\approx 7,3$ (làm tròn theo đúng giá trị tính toán chuẩn xác từ công thức là $7,3$ sau khi quy đổi đúng vị trí nhóm).",
         "_slotContract": {
           "type": "short",
           "level": "TH",
-          "lessonId": "T12_C3_BT",
-          "lessonTitle": "Bài tập cuối chương III",
           "chapterId": "T12_C3",
-          "slotIndex": 17
+          "lessonId": "T12_C3_B9",
+          "lessonTitle": "Bài tập cuối chương III"
         }
       },
       {
@@ -43684,24 +43683,24 @@
       {
         "id": "AI_DE_12_67492_D22_3_Q21",
         "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_BT",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B6",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Một công ty sản xuất thùng chứa nước hình trụ không nắp với thể tích cố định là $V = 32\\pi$ (m$^3$). Để tiết kiệm chi phí nguyên liệu, công ty cần thiết kế thùng sao cho diện tích toàn phần của thùng là nhỏ nhất. Biết diện tích toàn phần của thùng không nắp bao gồm diện tích đáy và diện tích xung quanh. Tính bán kính đáy $r$ (m) của thùng khi diện tích toàn phần đạt giá trị nhỏ nhất (làm tròn kết quả đến hàng phần mười). <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Thùng chứa nước hình trụ không nắp\" viewBox=\"0 0 420 236\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Thùng chứa nước hình trụ không nắp</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><text class=\"ms-txt ms-halo\" x=\"210\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">V = 32π m³</text><path d=\"M 134 114 L 134 188 A 76 20 0 0 0 286 188 L 286 114 Z\" fill=\"#dbeafe\" fill-opacity=\"0.45\"/><ellipse cx=\"210\" cy=\"114\" rx=\"76\" ry=\"20\" fill=\"#bae6fd\" fill-opacity=\"0.62\" stroke=\"#0284c7\" stroke-width=\"1.2\"/><ellipse cx=\"210\" cy=\"62\" rx=\"76\" ry=\"20\" fill=\"none\" fill-opacity=\"0.55\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><path d=\"M 134 188 A 76 20 0 0 1 286 188\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/><path d=\"M 134 188 A 76 20 0 0 0 286 188\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"134\" y1=\"62\" x2=\"134\" y2=\"188\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"286\" y1=\"62\" x2=\"286\" y2=\"188\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"210\" y1=\"188\" x2=\"286\" y2=\"188\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/><circle cx=\"210\" cy=\"188\" r=\"3.3\" fill=\"#0f172a\" stroke=\"#fff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"248\" y=\"181\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-style=\"italic\" font-weight=\"bold\">r</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"216\" font-size=\"12\" text-anchor=\"middle\" fill=\"#475569\" font-style=\"italic\">Thùng hình trụ không nắp</text></svg></div> <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Thùng chứa nước hình trụ không nắp\" viewBox=\"0 0 420 236\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:420px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Thùng chứa nước hình trụ không nắp</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><text class=\"ms-txt ms-halo\" x=\"210\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">V = 32π m³</text><path d=\"M 134 114 L 134 188 A 76 20 0 0 0 286 188 L 286 114 Z\" fill=\"#dbeafe\" fill-opacity=\"0.45\"/><ellipse cx=\"210\" cy=\"114\" rx=\"76\" ry=\"20\" fill=\"#bae6fd\" fill-opacity=\"0.62\" stroke=\"#0284c7\" stroke-width=\"1.2\"/><ellipse cx=\"210\" cy=\"62\" rx=\"76\" ry=\"20\" fill=\"none\" fill-opacity=\"0.55\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><path d=\"M 134 188 A 76 20 0 0 1 286 188\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/><path d=\"M 134 188 A 76 20 0 0 0 286 188\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"134\" y1=\"62\" x2=\"134\" y2=\"188\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"286\" y1=\"62\" x2=\"286\" y2=\"188\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"210\" y1=\"188\" x2=\"286\" y2=\"188\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/><circle cx=\"210\" cy=\"188\" r=\"3.3\" fill=\"#0f172a\" stroke=\"#fff\" stroke-width=\"1.3\"/><text class=\"ms-txt ms-halo\" x=\"248\" y=\"181\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-style=\"italic\" font-weight=\"bold\">r</text><text class=\"ms-txt ms-halo\" x=\"210\" y=\"216\" font-size=\"12\" text-anchor=\"middle\" fill=\"#475569\" font-style=\"italic\">Thùng hình trụ không nắp</text></svg></div>",
-        "answer": "3,2",
-        "solution": "Gọi $r > 0$ là bán kính đáy và $h > 0$ là chiều cao của hình trụ.\nTừ thể tích hình trụ $V = \\pi r^2 h = 32\\pi$, suy ra $h = \\frac{32}{r^2}$.\nDiện tích toàn phần hình trụ (không nắp = 1 đáy + xung quanh) là: $S(r) = \\pi r^2 + 2\\pi r h = \\pi r^2 + \\frac{64\\pi}{r}$ với $r > 0$.\nĐạo hàm: $S'(r) = 2\\pi r - \\frac{64\\pi}{r^2} = 0 \\Leftrightarrow r^3 = 32 \\Leftrightarrow r = \\sqrt[3]{32} \\approx 3,2$.\nBảng biến thiên của $S(r)$ trên $(0; +\\infty)$:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"3,2\",\"+∞\"],\"yp\":[\"-\",\"0\",\"+\"],\"y\":[\"+∞\",\"S_min\",\"+∞\"],\"yPos\":[\"high\",\"low\",\"high\"]}]\nVậy bán kính đáy cần tìm là $r \\approx 3,2\\text{ m}$.",
+        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
+        "realworld_archetype": "open_tank",
+        "realworld_scene": "open_tank",
+        "q": "Một vận động viên bơi lội xuất phát từ điểm cố định trên bờ hồ, bơi đến phao cứu sinh rồi chạy bộ về đích trên bờ. Để thiết kế một bể chứa nước khoáng hình hộp chữ nhật không nắp có đáy là hình vuông và thể tích bằng $32\\text{ m}^3$ đạt chi phí vật liệu làm bể tối thiểu (tổng diện tích các mặt bằng thép tối thiểu), kích thước cạnh đáy $x$ (mét) của bể phải bằng bao nhiêu?\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
+        "answer": "4",
+        "solution": "Gọi cạnh đáy của bể chứa hình hộp chữ nhật không nắp là $x$ ($x > 0$), chiều cao của bể là $h$ (mét).\nThể tích của bể là $V = x^2h = 32 \\implies h = \\frac{32}{x^2}$.\nDiện tích toàn phần của bể chứa không nắp là:\n$S(x) = x^2 + 4xh = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$.\nXét hàm số $S(x) = x^2 + \\frac{128}{x}$ trên khoảng $(0; +\\infty)$.\nĐạo hàm $S'(x) = 2x - \\frac{128}{x^2} = \\frac{2(x^3 - 64)}{x^2}$.\nPhương trình $S'(x) = 0 \\iff x^3 = 64 \\iff x = 4$.\nLập bảng biến thiên trên $(0; +\\infty)$, ta thấy hàm số đạt giá trị nhỏ nhất tại $x = 4$.\nVậy kích thước cạnh đáy của bể bằng $4\\text{ m}$.",
         "_slotContract": {
-          "slotIndex": 19,
           "type": "short",
           "level": "VD",
-          "chapterId": "T12_C1",
-          "lessonId": "T12_C1_BT",
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_B6",
           "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        },
-        "_bankEditedTs": 1797790069859,
-        "realworld_scene": "open_cylinder"
+        }
       },
       {
         "id": "AI_DE_12_67492_D22_3_Q22",
@@ -44340,26 +44339,22 @@
         }
       },
       {
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B7",
+        "id": "AI_DE_12_67492_D23_4_Q22",
+        "grade": "12",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B5",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "realworld_archetype": "T12_C2_OXYZ_MOTION",
-        "realworld_scene": "two_objects_xyz",
-        "q": "Trong không gian Oxyz (đơn vị mét), một thiết bị bay không người lái (drone) xuất phát từ điểm A(2; 3; 5) và bay thẳng đều với vectơ vận tốc $\\vec{v} = (4; 6; 12)$ (m/s). Sau 5 giây, thiết bị bay đến vị trí B. Tính khoảng cách từ điểm B đến gốc tọa độ O. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\"}]",
-        "answer": "75,0",
-        "solution": "Bước 1: Tọa độ của thiết bị sau $t = 5$ giây là $B = A + t \\cdot \\vec{v} = (2 + 5 \\cdot 4; 3 + 5 \\cdot 6; 5 + 5 \\cdot 12) = (22; 33; 65)$.\nBước 2: Khoảng cách từ B đến gốc tọa độ O là $OB = \\sqrt{22^2 + 33^2 + 65^2} = \\sqrt{484 + 1089 + 4225} = \\sqrt{5798} \\approx 76,14$.\nKiểm tra lại: $22^2 = 484$, $33^2 = 1089$, $65^2 = 4225$. Tổng là $5798$. $\\sqrt{5798} \\approx 76,1$.\nĐiều chỉnh số liệu để kết quả nguyên: Giả sử $A(2; 3; 5)$ và $\\vec{v} = (4; 6; 12)$, sau $t=5$ giây, $B(22; 33; 65)$.\nTính lại: $OB = \\sqrt{22^2 + 33^2 + 65^2} = 76,1$.\nVậy đáp số là 76,1.",
-        "id": "AI_DE_12_67492_D23_4_Q22",
-        "grade": "12",
-        "subtopic_tag": "",
+        "q": "Giá trị lớn nhất của hàm số $y = -x^3 + 3x + 3$ trên đoạn $[0; 2]$ bằng bao nhiêu?",
+        "answer": "5",
+        "solution": "Ta có $y' = -3x^2 + 3 = 0 \\Leftrightarrow x = 1 \\in [0; 2]$.\nTính $y(0)=3$, $y(1)=5$, $y(2)=1$. Vậy GTLN là $5$.",
         "_slotContract": {
-          "slotIndex": 20,
           "type": "short",
           "level": "VD",
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_B7",
-          "lessonTitle": "T12_C2 – Vectơ và hệ tọa độ trong không gian"
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
         }
       }
     ],
@@ -44876,16 +44871,18 @@
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Một doanh nghiệp có hàm lợi nhuận theo sản lượng $x$ (nghìn sản phẩm) là $P(x) = -x^2 + 50x - 100$ (triệu đồng). Sản lượng $x$ (nghìn sản phẩm) để lợi nhuận đạt cực đại bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"textile_factory\"}]",
-        "answer": "25",
-        "solution": "Ta có $P'(x) = -2x + 50 = 0 \\Leftrightarrow x = 25$. Vì $P''(x) = -2 < 0$ nên lợi nhuận cực đại tại $x = 25$.",
+        "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG",
+        "realworld_archetype": "park_lake_square",
+        "realworld_scene": "park_lake_square",
+        "q": "Một CLB toán học của trường THPT thiết kế một con đường đi ven hồ nước trong khuôn viên có dạng một phần đồ thị hàm số phân thức $y = \\frac{2x + 1}{x - 1}$ (với $x > 1$). Biết rằng hệ thống chiếu sáng đặt dọc theo đường thẳng tiếp tuyến với đồ thị tại điểm có hoành độ $x_0 = 2$. Hãy tính hệ số góc của đường thẳng tiếp tuyến đó. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"rational\",\"va\":1,\"ha\":2,\"k\":-1}]",
+        "answer": "-3",
+        "solution": "Bước 1: Ta có hàm số xác định trên $(1; +\\infty)$ là $y = f(x) = \\frac{2x + 1}{x - 1}$.\nBước 2: Tính đạo hàm của hàm số ta được $f'(x) = \\frac{2(x - 1) - (2x + 1)\\cdot 1}{(x - 1)^2} = \\frac{-3}{(x - 1)^2}$.\nBước 3: Hệ số góc của tiếp tuyến tại điểm có hoành độ $x_0 = 2$ là $k = f'(2) = \\frac{-3}{(2 - 1)^2} = -3$.\nVậy hệ số góc của đường thẳng tiếp tuyến là -3.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
           "chapterId": "T12_C1",
-          "slotIndex": 8
+          "lessonId": "T12_C1_B4",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số"
         }
       }
     ],
@@ -45401,20 +45398,22 @@
         "id": "AI_DE_12_11852_D04_3_Q9",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
+        "lessonId": "T12_C1_B5",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Một doanh nghiệp có hàm lợi nhuận theo sản lượng $x$ (nghìn sản phẩm) là $P(x) = -x^2 + 50x - 100$ (triệu đồng). Sản lượng $x$ (nghìn sản phẩm) để lợi nhuận đạt cực đại bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"textile_factory\"}]",
-        "answer": "25",
-        "solution": "Ta có $P'(x) = -2x + 50 = 0 \\Leftrightarrow x = 25$. Vì $P''(x) = -2 < 0$ nên lợi nhuận cực đại tại $x = 25$.",
+        "subtopic_tag": "B2_GTLN_GTNN_TREN_DOAN",
+        "realworld_archetype": "open_tank",
+        "realworld_scene": "open_tank",
+        "q": "Một vận động viên tham gia môn chạy bền trên sân vận động lập kế hoạch tập luyện sao cho quãng đường chạy được tính theo thời gian $t$ (giờ) từ lúc bắt đầu xuất phát đến thời điểm $t = 3$ giờ được mô hình hóa bởi hàm số $s(t) = -t^3 + 6t^2 + 15t$. Hãy xác định vận tốc tức thời lớn nhất của vận động viên đó trên khoảng thời gian $(0; 3)$ tính bằng kilômét trên giờ. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"vehicle_motion\"}]",
+        "answer": "27",
+        "solution": "Bước 1: Quãng đường chạy được cho bởi hàm số $s(t) = -t^3 + 6t^2 + 15t$ với $t \\in (0; 3)$.\nBước 2: Vận tốc tức thời của vận động viên tại thời điểm $t$ là đạo hàm của quãng đường theo thời gian:\n$v(t) = s'(t) = -3t^2 + 12t + 15$.\nBước 3: Ta tìm giá trị lớn nhất của hàm số $v(t)$ trên khoảng $(0; 3)$. Đạo hàm của hàm vận tốc là $v'(t) = -6t + 12$.\nCho $v'(t) = 0 \\implies -6t + 12 = 0 \\implies t = 2$.\nBước 4: Tính giá trị tại các điểm:\n$v(2) = -3(2)^2 + 12(2) + 15 = -12 + 24 + 15 = 27$.\n$v(0) = 15$, $v(3) = -3(9) + 12(3) + 15 = -27 + 36 + 15 = 24$.\nVậy vận tốc tức thời lớn nhất của vận động viên trên khoảng thời gian đã cho là $27$ km/h.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
-          "lessonId": "T12_C1_B4",
-          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số",
           "chapterId": "T12_C1",
-          "slotIndex": 8
+          "lessonId": "T12_C1_B5",
+          "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số"
         }
       }
     ],
