@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T20:55:47.878Z",
+  "updatedAt": "2026-12-22T20:55:57.768Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhfwd0",
@@ -370,7 +370,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 8377,
+      "count": 8386,
       "updatedAt": "23/12/2026"
     },
     {
