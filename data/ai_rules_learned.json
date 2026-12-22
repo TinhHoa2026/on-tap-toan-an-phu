@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T21:06:01.618Z",
+  "updatedAt": "2026-12-22T21:06:41.036Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhfwd0",
@@ -391,14 +391,14 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4702,
+      "count": 4703,
       "updatedAt": "23/12/2026"
     },
     {
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 385,
+      "count": 387,
       "updatedAt": "23/12/2026"
     },
     {
