@@ -1,42 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T18:32:52.980Z",
+  "updatedAt": "2026-12-22T19:03:04.900Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_mxxha81g",
-      "qFp": "một doanh nghiệp muốn xây dựng một bể chứa nước bằng bê tông có dạng hình hộp chữ nhật không nắp đáy là hình v",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B2 → T12_C1_B5",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxhbzak",
-      "qFp": "cho hàm số y = frac x - 1 x + 1 giá trị của đạo hàm y' tại điểm x = 0 bằng bao nhiêu",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\"",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxhdalr",
-      "qFp": "một cổng chào có dạng hình parabol với chiều rộng chân cổng là 12 m và chiều cao của cổng là h m một xe tải có",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B1 → T10_C6_B16",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxhe452",
-      "qFp": "một vận động viên chạy bộ trên đường thẳng với vận tốc v t = 3t^2 - 12t + 15 m/s trong đó t là thời gian tính ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vận động viên chạy bộ trên đường thẳng với vận tốc v(t) = 3t2 - 12t + 1\"",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxhf4u4",
-      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + 2m + 3 x + 1 đồng biến",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T12_C1_B1",
-      "updatedAt": "21/12/2026"
-    },
     {
       "id": "TOVR_mxxhfwd0",
       "qFp": "một vật chuyển động theo quy luật quãng đường là s t = - frac 1 3 t^3 + 6t^2 + 10t với t tính bằng giây s tính",
@@ -295,6 +260,46 @@
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
       "updatedAt": "21/12/2026",
       "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4"
+    },
+    {
+      "id": "TOVR_mxxha81g",
+      "qFp": "một doanh nghiệp muốn xây dựng một bể chứa nước bằng bê tông có dạng hình hộp chữ nhật không nắp đáy là hình v",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B2 → T12_C1_B5",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B2 → T12_C1_B5"
+    },
+    {
+      "id": "TOVR_mxxhbzak",
+      "qFp": "cho hàm số y = frac x - 1 x + 1 giá trị của đạo hàm y' tại điểm x = 0 bằng bao nhiêu",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\""
+    },
+    {
+      "id": "TOVR_mxxhdalr",
+      "qFp": "một cổng chào có dạng hình parabol với chiều rộng chân cổng là 12 m và chiều cao của cổng là h m một xe tải có",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B1 → T10_C6_B16",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B1 → T10_C6_B16"
+    },
+    {
+      "id": "TOVR_mxxhe452",
+      "qFp": "một vận động viên chạy bộ trên đường thẳng với vận tốc v t = 3t^2 - 12t + 15 m/s trong đó t là thời gian tính ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vận động viên chạy bộ trên đường thẳng với vận tốc v(t) = 3t2 - 12t + 1\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vận động viên chạy bộ trên đường thẳng với vận tốc v(t) = 3t2 - 12t + 1\""
+    },
+    {
+      "id": "TOVR_mxxhf4u4",
+      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + 2m + 3 x + 1 đồng biến",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T12_C1_B1",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T12_C1_B1"
     }
   ],
   "errorRules": [
@@ -426,57 +431,9 @@
       "updatedAt": "22/12/2026"
     },
     {
-      "id": "IMP_mxyz56ko",
-      "code": "IMPORT_MISSING_META",
-      "directive": "File \"DE 1 -UP.pdf\": nhắc GV bổ sung (⚠️ 1 câu thiếu nhãn [NB/TH/VD], ⚠️ 1 câu chưa rõ đáp án)",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "IMP_mxyz6fob",
-      "code": "IMPORT_MISSING_META",
-      "directive": "File \"DE 1 -UP.docx\": nhắc GV bổ sung (⚠️ 2 câu thiếu nhãn [NB/TH/VD], ⚠️ 14 câu chưa rõ đáp án)",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
       "id": "IMP_mxyzcsbe",
       "code": "IMPORT_MISSING_META",
       "directive": "File \"DE 1- Latex -UP.pdf\": nhắc GV bổ sung (⚠️ 1 câu thiếu nhãn [NB/TH/VD], ⚠️ 1 câu chưa rõ đáp án)",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "IMP_mxyzfrbi",
-      "code": "TYPE_CORRECT",
-      "directive": "GV đổi Câu 8 từ mcq sang tf",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "IMP_mxyzg9un",
-      "code": "TYPE_CORRECT",
-      "directive": "GV đổi Câu 8 từ tf sang mcq",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "IMP_mxyzmkti",
-      "code": "TYPE_CORRECT",
-      "directive": "GV đổi Câu 16 từ tf sang short",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "IMP_mxz0iuhd",
-      "code": "TYPE_CORRECT",
-      "directive": "GV đổi Câu 16 từ short sang mcq",
       "count": 1,
       "source": "word_pdf_import",
       "updatedAt": "23/12/2026"
