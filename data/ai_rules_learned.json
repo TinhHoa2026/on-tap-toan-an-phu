@@ -1,36 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T17:23:17.821Z",
+  "updatedAt": "2026-12-22T17:24:25.027Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V27_LAZY_ESSAY_GRADER_ONLINE_AND_PAPER_DUAL_MODE",
-      "directive": "Chấm tự luận tách mô-đun tải lười js/essay_grader.js: hỗ trợ học sinh làm online (thanh ký hiệu toán + chụp ảnh giấy nén nhẹ miễn chuyển tab 45s) và GV nạp ảnh bài giấy cả lớp; chấm 5 quy tắc theo biểu điểm nguyên tử 0,25đ ở cả 2 chế độ Gemini Pro (chấm lô 0đ) và Gemini API/Apps Script (tự động + lưu ảnh Google Drive), chép lại transcript trước khi chấm và gắn cờ cần GV duyệt."
-    },
-    {
-      "id": "ACC_V28_LAZY_WORD_EXAM_BUILDER_WITH_4TYPE_TAGGING",
-      "directive": "Tách mô-đun tải lười js/word_exam_builder.js cho chức năng Tạo đề từ file Word (.docx): tự nạp JSZip + Mammoth đa CDN (có dự phòng đọc XML trực tiếp chống lỗi PK binary), tự giải mã MathType/OMML + nén nhẹ ảnh, tách đủ 4 dạng câu hỏi (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận) để GV định dạng nhãn từng câu, lưu đề chuẩn theo quy trình web (Mục/Level/Đề GV soạn/Thi thử) và tự động nạp câu hỏi đã gắn nhãn vào Ngân hàng."
-    },
-    {
-      "id": "TOVR_mxxgouf6",
-      "qFp": "một bể nước có dung tích được thiết kế theo hàm số biểu thị lượng nước tích lũy sau thời gian t giờ là f t = f",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T11_C5_B16",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxgq7xl",
-      "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxgsenq",
-      "qFp": "một câu lạc bộ sách của trường lên kế hoạch mua hai loại sách tham khảo để phục vụ thư viện giá mỗi cuốn loại ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
-      "updatedAt": "21/12/2026"
-    },
     {
       "id": "TOVR_mxxha81g",
       "qFp": "một doanh nghiệp muốn xây dựng một bể chứa nước bằng bê tông có dạng hình hộp chữ nhật không nắp đáy là hình v",
@@ -290,6 +261,40 @@
       "id": "ACC_V18_G12_REALWORLD_VD_CATALOG_AND_SCENE_RENDER",
       "directive": "Mở khóa hiển thị trực tiếp cho các mô hình thực tế travel_revenue (sơ đồ tối ưu doanh thu/giá vé), textile_factory (sản xuất/lợi nhuận), vehicle_motion (vận tốc/quãng đường) mà không yêu cầu cụm 'hình vẽ bên'; khôi phục kiểm khớp river_cable đúng vị trí; tích hợp bộ quy tắc chọn lọc bài toán thực tế [VD] đủ 6 chương Toán 12 KNTT kèm menu chọn nhanh 1 chạm trong hộp AI tự sửa & bổ sung.",
       "label": "Mở khóa hiển thị trực tiếp cho các mô hình thực tế travel_revenue (sơ đồ tối ưu doanh thu/giá vé), textile_factory (sản xuất/lợi nhuận), vehicle_motion (vận tốc/quãng đường) mà không yêu cầu cụm 'hình vẽ bên'; khôi phục kiểm khớp river_cable đúng vị trí; tích hợp bộ quy tắc chọn lọc bài toán thực tế [VD] đủ 6 chương Toán 12 KNTT kèm menu chọn nhanh 1 chạm trong hộp AI tự sửa & bổ sung."
+    },
+    {
+      "id": "ACC_V27_LAZY_ESSAY_GRADER_ONLINE_AND_PAPER_DUAL_MODE",
+      "directive": "Chấm tự luận tách mô-đun tải lười js/essay_grader.js: hỗ trợ học sinh làm online (thanh ký hiệu toán + chụp ảnh giấy nén nhẹ miễn chuyển tab 45s) và GV nạp ảnh bài giấy cả lớp; chấm 5 quy tắc theo biểu điểm nguyên tử 0,25đ ở cả 2 chế độ Gemini Pro (chấm lô 0đ) và Gemini API/Apps Script (tự động + lưu ảnh Google Drive), chép lại transcript trước khi chấm và gắn cờ cần GV duyệt.",
+      "label": "Chấm tự luận tách mô-đun tải lười js/essay_grader.js: hỗ trợ học sinh làm online (thanh ký hiệu toán + chụp ảnh giấy nén nhẹ miễn chuyển tab 45s) và GV nạp ảnh bài giấy cả lớp; chấm 5 quy tắc theo biểu điểm nguyên tử 0,25đ ở cả 2 chế độ Gemini Pro (chấm lô 0đ) và Gemini API/Apps Script (tự động + lưu ảnh Google Drive), chép lại transcript trước khi chấm và gắn cờ cần GV duyệt."
+    },
+    {
+      "id": "ACC_V28_LAZY_WORD_EXAM_BUILDER_WITH_4TYPE_TAGGING",
+      "directive": "Tách mô-đun tải lười js/word_exam_builder.js cho chức năng Tạo đề từ file Word (.docx): tự nạp JSZip + Mammoth đa CDN (có dự phòng đọc XML trực tiếp chống lỗi PK binary), tự giải mã MathType/OMML + nén nhẹ ảnh, tách đủ 4 dạng câu hỏi (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận) để GV định dạng nhãn từng câu, lưu đề chuẩn theo quy trình web (Mục/Level/Đề GV soạn/Thi thử) và tự động nạp câu hỏi đã gắn nhãn vào Ngân hàng.",
+      "label": "Tách mô-đun tải lười js/word_exam_builder.js cho chức năng Tạo đề từ file Word (.docx): tự nạp JSZip + Mammoth đa CDN (có dự phòng đọc XML trực tiếp chống lỗi PK binary), tự giải mã MathType/OMML + nén nhẹ ảnh, tách đủ 4 dạng câu hỏi (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận) để GV định dạng nhãn từng câu, lưu đề chuẩn theo quy trình web (Mục/Level/Đề GV soạn/Thi thử) và tự động nạp câu hỏi đã gắn nhãn vào Ngân hàng."
+    },
+    {
+      "id": "TOVR_mxxgouf6",
+      "qFp": "một bể nước có dung tích được thiết kế theo hàm số biểu thị lượng nước tích lũy sau thời gian t giờ là f t = f",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T11_C5_B16",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T11_C5_B16"
+    },
+    {
+      "id": "TOVR_mxxgq7xl",
+      "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4"
+    },
+    {
+      "id": "TOVR_mxxgsenq",
+      "qFp": "một câu lạc bộ sách của trường lên kế hoạch mua hai loại sách tham khảo để phục vụ thư viện giá mỗi cuốn loại ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4"
     }
   ],
   "errorRules": [
