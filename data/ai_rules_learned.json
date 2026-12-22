@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-22T17:31:02.825Z",
+  "updatedAt": "2026-12-22T17:33:21.497Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxha81g",
@@ -445,6 +445,14 @@
       "id": "IMP_mxyzcsbe",
       "code": "IMPORT_MISSING_META",
       "directive": "File \"DE 1- Latex -UP.pdf\": nhắc GV bổ sung (⚠️ 1 câu thiếu nhãn [NB/TH/VD], ⚠️ 1 câu chưa rõ đáp án)",
+      "count": 1,
+      "source": "word_pdf_import",
+      "updatedAt": "23/12/2026"
+    },
+    {
+      "id": "IMP_mxyzfrbi",
+      "code": "TYPE_CORRECT",
+      "directive": "GV đổi Câu 8 từ mcq sang tf",
       "count": 1,
       "source": "word_pdf_import",
       "updatedAt": "23/12/2026"
