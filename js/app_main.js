@@ -4462,6 +4462,9 @@ function clearAiSolveReportsLog(){if(!confirm("Xóa toàn bộ nhật ký sai s�
 try{(function(){try{const origFetch=window.window.fetch;if(origFetch&&!window._otapFetchPatched){window._otapFetchPatched=true;window.window.fetch=async function(...args){const response=await origFetch.apply(this,args);if(typeof args[0]==='string'&&args[0].includes('danh_sach_bai_giang.js')){const clone=response.clone();const text=await clone.text();try{const sanitized=text.replace(/\\u(?![0-9A-Fa-f]{4})/g,'\\u0000');return new Response(sanitized,{status:response.status,statusText:response.statusText,headers:response.headers})}catch(e){return response}}return response}}}catch(err){}})();
 }catch(_patchErr_FIX_UNICODE_ESCAPE_01){console.warn("Patch FIX_UNICODE_ESCAPE_01:",_patchErr_FIX_UNICODE_ESCAPE_01)}
 /* @PATCH_END:FIX_UNICODE_ESCAPE_01 */
+/* @PATCH_BEGIN:FIX_UNICODE_ESCAPE_1105 */
+try{(function(){window._otapMathTypePreHooks=window._otapMathTypePreHooks||[];window._otapMathTypePreHooks.push(function(){const s=document.querySelector('script[src*="danh_sach_bai_giang.js"]');if(s){s.onerror=function(){console.warn('Data source failed to load due to encoding issues.')}}})})()}catch(_patchErr_FIX_UNICODE_ESCAPE_1105){console.warn("Patch FIX_UNICODE_ESCAPE_1105:",_patchErr_FIX_UNICODE_ESCAPE_1105)}
+/* @PATCH_END:FIX_UNICODE_ESCAPE_1105 */
 /* === OTAP_AI_PATCH_SLOT_APP_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_APP_END === */
