@@ -1,42 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-23T15:50:48.731Z",
+  "updatedAt": "2026-12-23T15:50:55.907Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_mxxhgydy",
-      "qFp": "vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi hàm số v t = frac 80t t + 2 km/h v",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi\"",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxhp3xr",
-      "qFp": "một trạm biến áp nằm tại vị trí b trên bờ biển một hòn đảo nằm tại vị trí a cách bờ biển một khoảng ah = 3 tex",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_BT → T12_C1_B5",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxhq5gs",
-      "qFp": "cho hàm số y = frac x^2 - x + m x - 1 với m là tham số thực để giá trị nhỏ nhất của hàm số trên đoạn [2 4] bằn",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x2 - x + mx - 1(với m là tham số thực). Để giá trị nhỏ nhất \"",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxht052",
-      "qFp": "cho hàm số y = x^3 - 3x + 2 giá trị cực tiểu của hàm số đã cho bằng bao nhiêu",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [NB] → [TH] cho câu \"Cho hàm số y = x3 - 3x + 2. Giá trị cực tiểu của hàm số đã cho bằng bao nhi\"",
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxhv4k0",
-      "qFp": "cho hàm số y = frac 2x + 1 x - 1 đường tiệm cận ngang của đồ thị hàm số là đường thẳng nào",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = 2x + 1x - 1. Đường tiệm cận ngang của đồ thị hàm số là đường\"",
-      "updatedAt": "21/12/2026"
-    },
     {
       "id": "ACC_mxvy9683_sha",
       "code": "GENERAL_ACCEPTED",
@@ -298,6 +263,46 @@
       "id": "ACC_V21_ZERO_BBT_LEAK_AND_ASYMPTOTE_STRICT",
       "directive": "Cấm tuyệt đối xuất BBT dạng ký tự Markdown/LaTeX (x|-∞ & -1 & 1 ---|---); bắt buộc dùng thẻ [DIAGRAM:{\"diagramType\":\"variation\",...}] với hàng x chỉ chứa số/±∞ (không chứa dấu +), có dấu || khi hỏi tiệm cận đứng và đủ giá trị hai đầu mũi tên.",
       "label": "Cấm tuyệt đối xuất BBT dạng ký tự Markdown/LaTeX (x|-∞ & -1 & 1 ---|---); bắt buộc dùng thẻ [DIAGRAM:{\"diagramType\":\"variation\",...}] với hàng x chỉ chứa số/±∞ (không chứa dấu +), có dấu || khi hỏi tiệm cận đứng và đủ giá trị hai đầu mũi tên."
+    },
+    {
+      "id": "TOVR_mxxhgydy",
+      "qFp": "vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi hàm số v t = frac 80t t + 2 km/h v",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Vận tốc của một chiếc xe điện trong quá trình tăng tốc được mô hình hóa bởi\""
+    },
+    {
+      "id": "TOVR_mxxhp3xr",
+      "qFp": "một trạm biến áp nằm tại vị trí b trên bờ biển một hòn đảo nằm tại vị trí a cách bờ biển một khoảng ah = 3 tex",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_BT → T12_C1_B5",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_BT → T12_C1_B5"
+    },
+    {
+      "id": "TOVR_mxxhq5gs",
+      "qFp": "cho hàm số y = frac x^2 - x + m x - 1 với m là tham số thực để giá trị nhỏ nhất của hàm số trên đoạn [2 4] bằn",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x2 - x + mx - 1(với m là tham số thực). Để giá trị nhỏ nhất \"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x2 - x + mx - 1(với m là tham số thực). Để giá trị nhỏ nhất \""
+    },
+    {
+      "id": "TOVR_mxxht052",
+      "qFp": "cho hàm số y = x^3 - 3x + 2 giá trị cực tiểu của hàm số đã cho bằng bao nhiêu",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [NB] → [TH] cho câu \"Cho hàm số y = x3 - 3x + 2. Giá trị cực tiểu của hàm số đã cho bằng bao nhi\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [NB] → [TH] cho câu \"Cho hàm số y = x3 - 3x + 2. Giá trị cực tiểu của hàm số đã cho bằng bao nhi\""
+    },
+    {
+      "id": "TOVR_mxxhv4k0",
+      "qFp": "cho hàm số y = frac 2x + 1 x - 1 đường tiệm cận ngang của đồ thị hàm số là đường thẳng nào",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = 2x + 1x - 1. Đường tiệm cận ngang của đồ thị hàm số là đường\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = 2x + 1x - 1. Đường tiệm cận ngang của đồ thị hàm số là đường\""
     }
   ],
   "errorRules": [
@@ -400,11 +405,11 @@
       "updatedAt": "23/12/2026"
     },
     {
-      "id": "PIPE_mxvi43u7",
+      "id": "PIPE_my095yd5",
       "code": "PIPE_HEAL",
-      "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
+      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 12]: Trùng bối cảnh thực tế (tarp_triangle) trong cùng đề",
       "count": 1,
-      "updatedAt": "20/12/2026"
+      "updatedAt": "23/12/2026"
     },
     {
       "id": "AUTO_HEAL_5PY4",
@@ -442,34 +447,6 @@
       "directive": "GV đổi Câu 16 từ mcq sang short",
       "count": 1,
       "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "PIPE_my07b7se",
-      "code": "PIPE_HEAL",
-      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 12]: Lệch đáp án Trả lời ngắn: answer=12 nhưng lời giải tính ra 13",
-      "count": 1,
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "PIPE_my080x3t",
-      "code": "PIPE_HEAL",
-      "directive": "Khóa cứng phạm vi Chương/Bài theo Ma trận đã chọn; cấm tuyệt đối sinh câu ngoài phạm vi.",
-      "count": 1,
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "PIPE_my094kgw",
-      "code": "PIPE_HEAL",
-      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 12]: Trùng bối cảnh thực tế (drone_xyz) trong cùng đề",
-      "count": 1,
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "PIPE_my095yd5",
-      "code": "PIPE_HEAL",
-      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 12]: Trùng bối cảnh thực tế (tarp_triangle) trong cùng đề",
-      "count": 1,
       "updatedAt": "23/12/2026"
     }
   ]
