@@ -4577,14 +4577,9 @@ try{window._otapQuestionRepairHooks=window._otapQuestionRepairHooks||[];window._
 /* @PATCH_BEGIN:AI_PATCH_UNICODE_FIX_01 */
 try{(function(){try{if(window._otapQuestionRepairHooks){window._otapQuestionRepairHooks.push(function(rawText){if(typeof rawText!=='string')return rawText;return rawText.replace(/\\u(?![0-9A-Fa-f]{4})/g,'\\u005f')})}}catch(e){console.error('Patch error:',e)}})()}catch(_patchErr_AI_PATCH_UNICODE_FIX_01){console.warn("Patch AI_PATCH_UNICODE_FIX_01:",_patchErr_AI_PATCH_UNICODE_FIX_01)}
 /* @PATCH_END:AI_PATCH_UNICODE_FIX_01 */
-/* @PATCH_BEGIN:FIX_DRONE_XYZ_DUPLICATION_12 */
-try{(function(){if(!window._otapQuestionRepairHooks){window._otapQuestionRepairHooks=[]}
-window._otapQuestionRepairHooks.push(function(questionData){if(!questionData||!questionData.context||!questionData.context.includes('drone_xyz')){return questionData}
-const instances=window._otapSeenDroneContexts=window._otapSeenDroneContexts||new Set();let contextId='drone_xyz';if(instances.has(contextId)){let counter=2;while(instances.has('drone_xyz_'+counter)){counter++}
-contextId='drone_xyz_'+counter;questionData.context=questionData.context.replace(/drone_xyz/g,contextId);if(questionData.content){questionData.content=questionData.content.replace(/drone_xyz/g,contextId)}
-}
-instances.add(contextId);return questionData})})()}catch(_patchErr_FIX_DRONE_XYZ_DUPLICATION_12){console.warn("Patch FIX_DRONE_XYZ_DUPLICATION_12:",_patchErr_FIX_DRONE_XYZ_DUPLICATION_12)}
-/* @PATCH_END:FIX_DRONE_XYZ_DUPLICATION_12 */
+/* @PATCH_BEGIN:FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT */
+try{(function(){window._otapQuestionRepairHooks=window._otapQuestionRepairHooks||[];window._otapQuestionRepairHooks.push(function(questionData){if(questionData&&Array.isArray(questionData.contexts)){const seen=new Set();questionData.contexts=questionData.contexts.filter(ctx=>{if(ctx.type==='tarp_triangle'){if(seen.has(ctx.type))return false;seen.add(ctx.type)}return true})}return questionData})})()}catch(_patchErr_FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT){console.warn("Patch FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT:",_patchErr_FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT)}
+/* @PATCH_END:FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT */
 /* === OTAP_AI_PATCH_SLOT_APP_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_APP_END === */
