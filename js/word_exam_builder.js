@@ -137,8 +137,8 @@ async function extractDocxBlocksViaJsZip(arrayBuffer){
       if(!node)return;
       const ln=node.localName||"";
       if(node.namespaceURI===mNs&&(ln==="oMath"||ln==="oMathPara")){
-        const ltx=typeof global.ommlNodeToLatex==="function"?global.ommlNodeToLatex(node).trim():"";
-        if(ltx){html+=` $${ltx}$ `;plain+=` $${ltx}$ `;}
+        const webMath=typeof global.ommlNodeToDirectWebHtml==="function"?global.ommlNodeToDirectWebHtml(node).trim():"";
+        if(webMath){html+=` <span class="mt-eq">${webMath}</span> `;plain+=` ${stripHtml(webMath)} `;}else{const ltx=typeof global.ommlNodeToLatex==="function"?global.ommlNodeToLatex(node).trim():"";if(ltx){html+=` $${ltx}$ `;plain+=` $${ltx}$ `;}}
         return;
       }
       if(node.namespaceURI===wNs&&ln==="r"){
@@ -991,7 +991,7 @@ function clearAttached(){
 }
 
 global.OTAP_WORD_EXAM={
-  version:"3.0-v30-inline-rubric-4part",
+  version:"3.1-v31-direct-web-native-omml",
   handleFileUpload,readPdfWithGeminiVision,splitInlineMcqOptions,renderList,changeType,setLesson,setLevel,setPoints,
   setMcqAns,setTfAns,setTfSubLevel,setShortAns,removeQuestion,setRubricField,addRubricStep,delRubricStep,bulkApplyLesson,bulkApplyLevel,
   previewQuestion,editQuestion,createAndSaveExamFromWord,previewRunWordExam,importOnlyToBank,clearAttached,
