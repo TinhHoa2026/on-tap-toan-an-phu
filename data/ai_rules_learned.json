@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-23T15:52:35.217Z",
+  "updatedAt": "2026-12-23T15:55:07.185Z",
   "acceptedRules": [
     {
       "id": "ACC_mxvy9683_sha",
@@ -453,6 +453,14 @@
       "id": "IMP_my0ba0eq",
       "code": "IMPORT_MISSING_META",
       "directive": "File \"main12.pdf\": nhắc GV bổ sung (⚠️ 22 câu thiếu nhãn [NB/TH/VD], ⚠️ 22 câu chưa rõ đáp án)",
+      "count": 1,
+      "source": "word_pdf_import",
+      "updatedAt": "23/12/2026"
+    },
+    {
+      "id": "IMP_my0bd9wp",
+      "code": "IMPORT_MISSING_META",
+      "directive": "File \"Loi_Giai_Chi_Tiet_De_Cuoi_Ky_I_Toan12_AnGiang_Ma121.docx\": nhắc GV bổ sung (⚠️ 22 câu thiếu nhãn [NB/TH/VD], ⚠️ 12 câu chưa rõ đáp án)",
       "count": 1,
       "source": "word_pdf_import",
       "updatedAt": "23/12/2026"
