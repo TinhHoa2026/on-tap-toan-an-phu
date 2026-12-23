@@ -75,7 +75,7 @@ function extractEssayRubric(qObj){
     return qObj.rubric.map((r,i)=>({
       id:`S${i+1}`,
       desc:String(r.desc||r.step||`Bước ${i+1}`).trim(),
-      pts:Number(r.pts||r.points||0.25)
+      pts:Number(r.pts||r.points||0.25),hint:String(r.hint||"").trim()
     }));
   }
   const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"")
@@ -114,8 +114,19 @@ function toggleStepHint(qIdx,si){document.getElementById(`eg_hint_${qIdx}_${si}`
 function buildStudentEssayControlsHtml(qIdx,qObj){
   const symBtns=SYMBOLS.map(sym=>`<button type="button" class="eg-sym-btn" onclick="window.OTAP_ESSAY_GRADER.insertSym(${qIdx},'${escH(sym)}')">${escH(sym)}</button>`).join("");
   const rbs=extractEssayRubric(qObj||{points:1.0});
-  const stepHints=["Xác định tập hợp / điều kiện / giả thuyết ban đầu","Thiết lập phương trình / bất phương trình / hệ thức","Biến đổi, rút gọn & tìm nghiệm","Đối chiếu điều kiện & kết luận đáp số"];
-  const stepsHtml=rbs.map((rb,si)=>`<div class="eg-step-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;"><span style="font-size:0.79rem;font-weight:700;color:#1e3a8a;">Bước ${si+1} (${fmtScore(rb.pts)}đ)</span><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 6px;font-size:0.72rem;" onclick="window.OTAP_ESSAY_GRADER.toggleStepHint(${qIdx},${si})">💡 Gợi ý</button></div><div id="eg_hint_${qIdx}_${si}" class="hidden" style="font-size:0.75rem;color:#0f766e;margin-bottom:3px;">${escH(stepHints[si]||"Trình bày rõ bước biến đổi này.")}</div><input type="text" id="q_essay_step_${qIdx}_${si}" data-step-id="${escH(rb.id)}" data-max-pts="${rb.pts}" placeholder="Nhập kết quả / lập luận Bước ${si+1}..." style="width:100%;padding:5px 8px;font-size:0.84rem;border:1px solid #cbd5e1;border-radius:6px;"></div>`).join("");
+  const deriveNonSpoilerHint=(rb,si)=>{
+    if(rb&&rb.hint&&String(rb.hint).trim())return String(rb.hint).trim();
+    const d=String((rb&&rb.desc)||"").toLowerCase();
+    if(/∩|\\cap|giao/.test(d))return"Xác định tập hợp giao của hai khoảng/đoạn từ giả thiết bài toán.";
+    if(/∪|\\cup|hợp/.test(d))return"Xác định tập hợp hợp của các tập hợp liên quan.";
+    if(/⊂|\\subset|nằm\s*hoàn\s*toàn|tập\s*con/.test(d))return"Viết điều kiện bao hàm (tập con) giữa hai khoảng/đoạn đã cho.";
+    if(/\\begin\{cases\}|hệ|bất\s*phương\s*trình|<=|≥|≤|</.test(d)&&si<rbs.length-1)return"Chuyển điều kiện về hệ bất phương trình / phương trình (chú ý dấu < và ≤ ở đầu mút).";
+    if(/đỉnh|miền\s*nghiệm|lợi\s*nhuận|tối\s*ưu|f\s*\(/.test(d))return"Lập hàm mục tiêu hoặc tính giá trị biểu thức tại các đỉnh miền nghiệm.";
+    if(si===rbs.length-1)return"Giải hoàn chỉnh, đối chiếu điều kiện xác định và kết luận rõ ràng theo yêu cầu đề.";
+    const fb=["Đặt ẩn / xác định điều kiện và tập hợp ban đầu từ giả thiết.","Thiết lập mối liên hệ toán học (phương trình / bất phương trình / tập con).","Biến đổi tương đương và giải tìm giá trị tham số / nghiệm.","Đối chiếu điều kiện và kết luận đáp số cuối cùng."];
+    return fb[si]||"Trình bày lập luận và phép biến đổi ở bước này.";
+  };
+  const stepsHtml=rbs.map((rb,si)=>{const hTxt=deriveNonSpoilerHint(rb,si);return`<div class="eg-step-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;"><span style="font-size:0.79rem;font-weight:700;color:#1e3a8a;">Bước ${si+1} (${fmtScore(rb.pts)}đ)</span><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 6px;font-size:0.72rem;" onclick="window.OTAP_ESSAY_GRADER.toggleStepHint(${qIdx},${si})">💡 Gợi ý bước ${si+1}</button></div><div id="eg_hint_${qIdx}_${si}" class="hidden" style="font-size:0.76rem;color:#0f766e;margin-bottom:3px;">${escH(hTxt)}</div><input type="text" id="q_essay_step_${qIdx}_${si}" data-step-id="${escH(rb.id)}" data-max-pts="${rb.pts}" placeholder="${escH(hTxt)}" style="width:100%;padding:5px 8px;font-size:0.84rem;border:1px solid #cbd5e1;border-radius:6px;"></div>`;}).join("");
   return`<div class="eg-student-tools"><div class="eg-mode-tabs"><button type="button" class="eg-mtab active" id="eg_mtab_free_${qIdx}" onclick="window.OTAP_ESSAY_GRADER.switchStudentMode(${qIdx},'free')">✍️ Gõ cả bài / Ảnh giấy</button><button type="button" class="eg-mtab" id="eg_mtab_steps_${qIdx}" onclick="window.OTAP_ESSAY_GRADER.switchStudentMode(${qIdx},'steps')">🧩 Trả lời từng bước (${rbs.length} ý × 0,25đ)</button></div><div id="eg_step_wrap_${qIdx}" class="hidden" style="display:grid;gap:6px;margin-top:4px;">${stepsHtml}</div><div class="eg-sym-bar" title="Chèn nhanh ký hiệu Toán học">${symBtns}</div><div class="eg-photo-row"><label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" onclick="window.OTAP_ESSAY_GRADER.grantCameraGrace()"><span>📷 Chụp / Tải ảnh bài giấy</span><input type="file" id="q_essay_img_${qIdx}" accept="image/*" capture="environment" style="display:none" onchange="window.OTAP_ESSAY_GRADER.handleStudentPhoto(${qIdx},event)"></label><span id="q_essay_img_status_${qIdx}" style="font-size:0.78rem;color:#475569;">Tự nén WebP siêu nhẹ (~60–100 KB/ảnh)</span></div><div id="q_essay_img_preview_${qIdx}" class="eg-photo-preview hidden"></div></div>`;
 }
 function insertSym(qIdx,sym){
@@ -558,7 +569,7 @@ async function renderTeacherDashboard(){
 }
 
 global.OTAP_ESSAY_GRADER={
-  version:"2.0-v29-step-mode-webp",
+  version:"3.0-v30-guided-steps-non-spoiler",
   extractEssayRubric,
   switchStudentMode,
   toggleStepHint,

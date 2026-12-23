@@ -16,7 +16,7 @@ function cleanTextNoise(raw){
     .replace(/[−–—]/g,"-")
     .replace(/∘/g,"°")
     .replace(/⋅|·/g,"·")
-    .replace(/\t+/g,"   ");
+    .replace(/\t+/g,"   ").replace(/\b(km|m|cm)\s*\/\s*min\b/gi,"$1/phút").replace(/\b(km|m)\s*\/\s*hrs?\b/gi,"$1/giờ");
 }
 
 function logSelfLearnNote(code,msg){
@@ -821,6 +821,9 @@ function setTfAns(idx,sIdx,val){const q=global._mbAttachedExamQuestions?.[idx];i
 function setTfSubLevel(idx,sIdx,lv){const q=global._mbAttachedExamQuestions?.[idx];if(q&&q.statements&&q.statements[sIdx]){q.statements[sIdx].level=lv;q._missingLevelTag=q.statements.some(s=>!s.level);renderSummaryOnly();}}
 function setShortAns(idx,val){const q=global._mbAttachedExamQuestions?.[idx];if(q){q.answer=String(val||"").trim();q._hasExplicitAnswer=Boolean(q.answer);q._missingAnswer=!q.answer;renderSummaryOnly();}}
 function removeQuestion(idx){if(Array.isArray(global._mbAttachedExamQuestions)){global._mbAttachedExamQuestions.splice(idx,1);renderList();}}
+function setRubricField(qIdx,rIdx,field,val){const q=global._mbAttachedExamQuestions?.[qIdx];if(!q||!Array.isArray(q.rubric)||!q.rubric[rIdx])return;if(field==="pts"){const n=parseFloat(String(val).replace(",","."));if(isFinite(n)&&n>0){q.rubric[rIdx].pts=n;q.points=Math.round(q.rubric.reduce((a,r)=>a+(Number(r.pts)||0),0)*100)/100;renderSummaryOnly();}}else{q.rubric[rIdx][field]=String(val||"").trim();}}
+function addRubricStep(qIdx){const q=global._mbAttachedExamQuestions?.[qIdx];if(!q)return;q.rubric=Array.isArray(q.rubric)?q.rubric:[];q.rubric.push({id:`S${q.rubric.length+1}`,desc:`Bước ${q.rubric.length+1}`,hint:"",pts:0.25});q.points=Math.round(q.rubric.reduce((a,r)=>a+(Number(r.pts)||0),0)*100)/100;renderList();}
+function delRubricStep(qIdx,rIdx){const q=global._mbAttachedExamQuestions?.[qIdx];if(!q||!Array.isArray(q.rubric)||q.rubric.length<=1)return;q.rubric.splice(rIdx,1);q.rubric.forEach((r,k)=>{r.id=`S${k+1}`;});q.points=Math.round(q.rubric.reduce((a,r)=>a+(Number(r.pts)||0),0)*100)/100;renderList();}
 function bulkApplyLesson(){const sel=document.getElementById("web-bulk-lesson");if(!sel||!sel.value.includes("::"))return;const [ch,ls]=sel.value.split("::");(global._mbAttachedExamQuestions||[]).forEach(q=>{q.chapterId=ch;q.lessonId=ls;});renderList();}
 function bulkApplyLevel(){const sel=document.getElementById("web-bulk-level");if(!sel||!sel.value)return;(global._mbAttachedExamQuestions||[]).forEach(q=>{if(q.type!=="tf"){q.level=sel.value;q._missingLevelTag=false;}else if(Array.isArray(q.statements)){q.statements.forEach(s=>{if(!s.level)s.level=sel.value;});q._missingLevelTag=false;}});renderList();}
 function previewQuestion(idx){const q=global._mbAttachedExamQuestions?.[idx];if(q&&typeof global.openPreviewQuestionModal==="function")global.openPreviewQuestionModal(q,`👁️ XEM THỬ CÂU ${idx+1}`);}
@@ -881,8 +884,9 @@ function renderList(){
     }else if(q.type==="short"){
       ansCtrl=`<div style="margin-top:4px;display:flex;gap:6px;align-items:center;"><span style="font-size:0.76rem;font-weight:700;color:#059669;">Đáp số ngắn:</span><input type="text" value="${escH(q.answer??"")}" placeholder="VD: 25" oninput="window.OTAP_WORD_EXAM.setShortAns(${i},this.value)" style="width:110px;padding:2px 7px;font-size:0.8rem;font-weight:700;"></div>`;
     }else{
-      const rbs=Array.isArray(q.rubric)?q.rubric:extractEssayRubricFromSolution(q.solution,q.points||1.0);
-      ansCtrl=`<div style="margin-top:4px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:6px;padding:5px 8px;font-size:0.76rem;color:#5b21b6;"><b>✍️ Biểu điểm tự luận (${rbs.length} ý):</b> ${rbs.map(r=>`<span><b>${escH(r.id)}</b> (${String(r.pts).replace(".",",")}đ)</span>`).join(" · ")}</div>`;
+      if(!Array.isArray(q.rubric)||!q.rubric.length)q.rubric=extractEssayRubricFromSolution(q.solution,q.points||1.0);
+      const rbs=q.rubric;
+      ansCtrl=`<div class="web-rubric-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><b style="font-size:0.77rem;color:#5b21b6;">✍️ Biểu điểm tự luận (${rbs.length} bước — HS trả lời từng bước khi thi Online):</b><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 7px;font-size:0.72rem;" onclick="window.OTAP_WORD_EXAM.addRubricStep(${i})">➕ Thêm ý</button></div>${rbs.map((r,ri)=>`<div class="web-rubric-row"><b style="color:#5b21b6;min-width:24px;">${escH(r.id||("S"+(ri+1)))}</b><input type="text" value="${escH(r.desc||"")}" placeholder="Nội dung bước chấm..." oninput="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'desc',this.value)" style="flex:2 1 190px;padding:2px 6px;font-size:0.76rem;"><input type="text" value="${escH(r.hint||"")}" placeholder="Gợi ý cho HS (không lộ ĐA)" oninput="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'hint',this.value)" style="flex:1 1 135px;padding:2px 6px;font-size:0.75rem;border-color:#c4b5fd;"><input type="number" step="0.25" min="0.25" max="5" value="${r.pts||0.25}" onchange="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'pts',this.value)" style="width:52px;padding:2px 4px;font-size:0.75rem;text-align:center;"><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 5px;font-size:0.72rem;color:#dc2626;" onclick="window.OTAP_WORD_EXAM.delRubricStep(${i},${ri})">✕</button></div>`).join("")}</div>`;
     }
     return`<div class="web-q-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
@@ -987,9 +991,9 @@ function clearAttached(){
 }
 
 global.OTAP_WORD_EXAM={
-  version:"2.1-v29-4part-docx-pdf-engine",
+  version:"3.0-v30-inline-rubric-4part",
   handleFileUpload,readPdfWithGeminiVision,splitInlineMcqOptions,renderList,changeType,setLesson,setLevel,setPoints,
-  setMcqAns,setTfAns,setTfSubLevel,setShortAns,removeQuestion,bulkApplyLesson,bulkApplyLevel,
+  setMcqAns,setTfAns,setTfSubLevel,setShortAns,removeQuestion,setRubricField,addRubricStep,delRubricStep,bulkApplyLesson,bulkApplyLevel,
   previewQuestion,editQuestion,createAndSaveExamFromWord,previewRunWordExam,importOnlyToBank,clearAttached,
   extractEssayRubricFromSolution,inferShortAnswerFromSolution,cleanTextNoise
 };
