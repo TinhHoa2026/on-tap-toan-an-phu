@@ -4580,12 +4580,9 @@ try{(function(){try{if(window._otapQuestionRepairHooks){window._otapQuestionRepa
 /* @PATCH_BEGIN:FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT */
 try{(function(){window._otapQuestionRepairHooks=window._otapQuestionRepairHooks||[];window._otapQuestionRepairHooks.push(function(questionData){if(questionData&&Array.isArray(questionData.contexts)){const seen=new Set();questionData.contexts=questionData.contexts.filter(ctx=>{if(ctx.id==='tarp_triangle'){if(seen.has(ctx.id))return false;seen.add(ctx.id)}return true})}return questionData})})()}catch(_patchErr_FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT){console.warn("Patch FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT:",_patchErr_FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT)}
 /* @PATCH_END:FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT */
-/* @PATCH_BEGIN:FIX_TARP_TRIANGLE_DUPLICATE_12 */
-try{(function(){if(!window._otapQuestionRepairHooks){window._otapQuestionRepairHooks=[]}
-window._otapQuestionRepairHooks.push(function(questions){if(!Array.isArray(questions))return questions;const seenContexts=new Set();return questions.map(function(q){if(q&&q.contextId==='tarp_triangle'){if(seenContexts.has('tarp_triangle')){q.contextId='tarp_triangle_'+Math.random().toString(36).substring(2,7)}else{seenContexts.add('tarp_triangle')}
-}
-return q})})})()}catch(_patchErr_FIX_TARP_TRIANGLE_DUPLICATE_12){console.warn("Patch FIX_TARP_TRIANGLE_DUPLICATE_12:",_patchErr_FIX_TARP_TRIANGLE_DUPLICATE_12)}
-/* @PATCH_END:FIX_TARP_TRIANGLE_DUPLICATE_12 */
+/* @PATCH_BEGIN:FIX_DUPLICATE_TARP_TRIANGLE_12 */
+try{(function(){window._otapQuestionRepairHooks=window._otapQuestionRepairHooks||[];window._otapQuestionRepairHooks.push(function(data){if(data&&Array.isArray(data.contexts)){const seen=new Set();data.contexts=data.contexts.filter(ctx=>{if(ctx.type==='tarp_triangle'){if(seen.has(ctx.type))return false;seen.add(ctx.type)}return true})}return data})})()}catch(_patchErr_FIX_DUPLICATE_TARP_TRIANGLE_12){console.warn("Patch FIX_DUPLICATE_TARP_TRIANGLE_12:",_patchErr_FIX_DUPLICATE_TARP_TRIANGLE_12)}
+/* @PATCH_END:FIX_DUPLICATE_TARP_TRIANGLE_12 */
 /* === OTAP_AI_PATCH_SLOT_APP_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_APP_END === */
