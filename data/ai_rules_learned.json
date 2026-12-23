@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-23T14:21:21.667Z",
+  "updatedAt": "2026-12-23T14:21:31.880Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhgydy",
@@ -368,7 +368,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 8947,
+      "count": 8950,
       "updatedAt": "23/12/2026"
     },
     {
@@ -382,7 +382,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6580,
+      "count": 6582,
       "updatedAt": "23/12/2026"
     },
     {
@@ -448,6 +448,13 @@
       "id": "PIPE_my07b7se",
       "code": "PIPE_HEAL",
       "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 12]: Lệch đáp án Trả lời ngắn: answer=12 nhưng lời giải tính ra 13",
+      "count": 1,
+      "updatedAt": "23/12/2026"
+    },
+    {
+      "id": "PIPE_my080x3t",
+      "code": "PIPE_HEAL",
+      "directive": "Khóa cứng phạm vi Chương/Bài theo Ma trận đã chọn; cấm tuyệt đối sinh câu ngoài phạm vi.",
       "count": 1,
       "updatedAt": "23/12/2026"
     }
