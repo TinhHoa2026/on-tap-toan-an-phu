@@ -4574,10 +4574,9 @@ if(typeof syncAiQuestionsToQuestionBank==="function")syncAiQuestionsToQuestionBa
 /* @PATCH_BEGIN:MATH12_SHORT_ANSWER_SYNC_12_13 */
 try{window._otapQuestionRepairHooks=window._otapQuestionRepairHooks||[];window._otapQuestionRepairHooks.push(function(q){if(q&&q.answer=="12"&&q.solution&&q.solution.indexOf("13")!==-1){q.answer="13"}})}catch(_patchErr_MATH12_SHORT_ANSWER_SYNC_12_13){console.warn("Patch MATH12_SHORT_ANSWER_SYNC_12_13:",_patchErr_MATH12_SHORT_ANSWER_SYNC_12_13)}
 /* @PATCH_END:MATH12_SHORT_ANSWER_SYNC_12_13 */
-/* @PATCH_BEGIN:FIX_T12_C5_SCOPE_MISMATCH */
-try{window._otapQuestionRepairHooks=window._otapQuestionRepairHooks||[];window._otapQuestionRepairHooks.push(function(q){if(q&&q.content){const isGeoContent=/phương trình (mặt phẳng|đường thẳng|mặt cầu)|Oxyz/i.test(q.content);const isMatrixScope=(q.chapter&&/ma trận/i.test(q.chapter))||q.section==='T12_C1';if(isGeoContent&&isMatrixScope){q.visible=false;q._error='Lệch chương: T12_C5 detected in Matrix context'}}return q});
-}catch(_patchErr_FIX_T12_C5_SCOPE_MISMATCH){console.warn("Patch FIX_T12_C5_SCOPE_MISMATCH:",_patchErr_FIX_T12_C5_SCOPE_MISMATCH)}
-/* @PATCH_END:FIX_T12_C5_SCOPE_MISMATCH */
+/* @PATCH_BEGIN:AI_PATCH_UNICODE_FIX_01 */
+try{(function(){try{if(window._otapQuestionRepairHooks){window._otapQuestionRepairHooks.push(function(rawText){if(typeof rawText!=='string')return rawText;return rawText.replace(/\\u(?![0-9A-Fa-f]{4})/g,'\\u005f')})}}catch(e){console.error('Patch error:',e)}})()}catch(_patchErr_AI_PATCH_UNICODE_FIX_01){console.warn("Patch AI_PATCH_UNICODE_FIX_01:",_patchErr_AI_PATCH_UNICODE_FIX_01)}
+/* @PATCH_END:AI_PATCH_UNICODE_FIX_01 */
 /* === OTAP_AI_PATCH_SLOT_APP_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_APP_END === */
