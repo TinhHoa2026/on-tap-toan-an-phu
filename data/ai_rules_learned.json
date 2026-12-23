@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-23T15:35:05.058Z",
+  "updatedAt": "2026-12-23T15:36:00.055Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhgydy",
@@ -368,7 +368,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 8964,
+      "count": 8965,
       "updatedAt": "23/12/2026"
     },
     {
@@ -396,7 +396,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 392,
+      "count": 393,
       "updatedAt": "23/12/2026"
     },
     {
