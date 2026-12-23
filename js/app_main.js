@@ -4580,6 +4580,12 @@ try{(function(){try{if(window._otapQuestionRepairHooks){window._otapQuestionRepa
 /* @PATCH_BEGIN:FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT */
 try{(function(){window._otapQuestionRepairHooks=window._otapQuestionRepairHooks||[];window._otapQuestionRepairHooks.push(function(questionData){if(questionData&&Array.isArray(questionData.contexts)){const seen=new Set();questionData.contexts=questionData.contexts.filter(ctx=>{if(ctx.id==='tarp_triangle'){if(seen.has(ctx.id))return false;seen.add(ctx.id)}return true})}return questionData})})()}catch(_patchErr_FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT){console.warn("Patch FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT:",_patchErr_FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT)}
 /* @PATCH_END:FIX_DUPLICATE_TARP_TRIANGLE_CONTEXT */
+/* @PATCH_BEGIN:AI_PATCH_FIX_TARP_TRIANGLE_DUPLICATE */
+try{if(!window._otapQuestionRepairHooks){window._otapQuestionRepairHooks=[]}
+window._otapQuestionRepairHooks.push(function(questions){if(!Array.isArray(questions))return questions;var seenContexts={};return questions.map(function(q,idx){if(q&&q.context&&typeof q.context==='string'&&q.context.indexOf('tarp_triangle')!==-1){if(seenContexts[q.context]){q.context=q.context +'_'+(idx +1)}else{seenContexts[q.context]=true}
+}
+return q})})}catch(_patchErr_AI_PATCH_FIX_TARP_TRIANGLE_DUPLICATE){console.warn("Patch AI_PATCH_FIX_TARP_TRIANGLE_DUPLICATE:",_patchErr_AI_PATCH_FIX_TARP_TRIANGLE_DUPLICATE)}
+/* @PATCH_END:AI_PATCH_FIX_TARP_TRIANGLE_DUPLICATE */
 /* === OTAP_AI_PATCH_SLOT_APP_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_APP_END === */
