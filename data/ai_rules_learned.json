@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-23T14:22:23.767Z",
+  "updatedAt": "2026-12-23T14:52:09.187Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhgydy",
@@ -382,7 +382,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6582,
+      "count": 6583,
       "updatedAt": "23/12/2026"
     },
     {
@@ -396,7 +396,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 391,
+      "count": 392,
       "updatedAt": "23/12/2026"
     },
     {
