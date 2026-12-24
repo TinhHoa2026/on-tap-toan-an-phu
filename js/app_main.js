@@ -406,7 +406,7 @@ function otapSaveSelfLearnMemory(mem){
     const clean={
       acceptedRules:(mem.acceptedRules||[]).slice(-45),
       errorRules:(mem.errorRules||[]).slice(-35),
-      learnedPatterns:(mem.learnedPatterns||[]).slice(-40),
+      learnedPatterns:(mem.learnedPatterns||[]).slice(-60),
       runtimePatches:(mem.runtimePatches||[]).slice(-20)
     };
     safeLocalSet(OTAP_SELF_LEARN_STORAGE_KEY,JSON.stringify(clean),true);
@@ -455,6 +455,11 @@ function otapInjectLearnedPatternsIntoTaxonomy(patterns){
       if(p.sceneKey&&typeof CHAPTER_REALWORLD_SCENE_POOL!=="undefined"){
         if(!Array.isArray(CHAPTER_REALWORLD_SCENE_POOL[ch]))CHAPTER_REALWORLD_SCENE_POOL[ch]=[];
         if(!CHAPTER_REALWORLD_SCENE_POOL[ch].includes(p.sceneKey))CHAPTER_REALWORLD_SCENE_POOL[ch].push(p.sceneKey);
+      }
+      const pg=String(p.grade||"").trim()||((ch.match(/^T(10|11|12)/)||[])[1]||"12");
+      if(p.sceneKey&&typeof OTAP_GRADE_SCENE_POOL!=="undefined"){
+        if(!Array.isArray(OTAP_GRADE_SCENE_POOL[pg]))OTAP_GRADE_SCENE_POOL[pg]=[];
+        if(!OTAP_GRADE_SCENE_POOL[pg].includes(p.sceneKey))OTAP_GRADE_SCENE_POOL[pg].push(p.sceneKey);
       }
     });
   }catch(_){}
@@ -570,7 +575,7 @@ function otapBuildSelfLearnedPromptDirective(chapterFilter){
   topErrs.forEach(e=>lines.push(`- [RÀNG BUỘC TỰ HỌC ×${e.count||1}]: ${e.directive}`));
   const genAcc=mem.acceptedRules.filter(r=>r.generalize).slice(-4);
   genAcc.forEach(a=>lines.push(`- [QUY TẮC GV ĐÃ DUYỆT]: ${a.label||a.directive||""}`));
-  const pats=(mem.learnedPatterns||[]).filter(p=>!chapterFilter||!p.chapterId||String(p.chapterId).toUpperCase()===String(chapterFilter).toUpperCase()).slice(-8);
+  const pats=(mem.learnedPatterns||[]).filter(p=>!chapterFilter||!p.chapterId||String(p.chapterId).toUpperCase()===String(chapterFilter).toUpperCase()).slice(-18);
   pats.forEach(p=>{
     if(p.source==="teacher_pasted_realworld"){
       lines.push(`- [BÀI MẪU THỰC TẾ CHUẨN GV DẠY AI | Toán ${p.grade||""} ${p.chapterId||""} | ${p.level||"VD"}]: "${p.exemplarStem||p.title}" → Học phong cách diễn đạt tiếng Việt tự nhiên, gần tâm lý học sinh, số liệu đẹp & hướng giải: ${p.methodSummary||""} (CẤM chép lại nguyên văn, hãy sáng tạo tình huống thực tế hay tương đương!).`);
@@ -9301,10 +9306,12 @@ async function otapPushLearnedRulesToGitHubSilent() {
     if (!token || !repo) return;
     const mem = otapLoadSelfLearnMemory();
     const payloadObj = {
-      version: "2.0",
+      version: "36.0",
       updatedAt: new Date().toISOString(),
       acceptedRules: mem.acceptedRules || [],
-      errorRules: mem.errorRules || []
+      errorRules: mem.errorRules || [],
+      learnedPatterns: mem.learnedPatterns || [],
+      runtimePatches: mem.runtimePatches || []
     };
     const path = "data/ai_rules_learned.json";
     const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
@@ -9333,11 +9340,19 @@ async function otapLoadLearnedRulesFromGitHub() {
     const accMap = new Map();
     [...(remote.acceptedRules || []), ...(local.acceptedRules || [])].forEach(x => { if (x && x.id) accMap.set(x.id, x); });
     const errMap = new Map();
-    [...(remote.errorRules || []), ...(local.errorRules || [])].forEach(x => { if (x && x.code) errMap.set(x.code, x); });
+    [...(remote.errorRules || []), ...(local.errorRules || [])].forEach(x => { if (x && (x.code || x.id)) errMap.set(x.code || x.id, x); });
+    const patMap = new Map();
+    [...(remote.learnedPatterns || []), ...(local.learnedPatterns || [])].forEach(x => { if (x && (x.id || x.title)) patMap.set(x.id || x.title, x); });
+    const rpMap = new Map();
+    [...(remote.runtimePatches || []), ...(local.runtimePatches || [])].forEach(x => { if (x && x.id) rpMap.set(x.id, x); });
+    const mergedPats = [...patMap.values()].slice(-60);
     safeLocalSet(OTAP_SELF_LEARN_STORAGE_KEY, JSON.stringify({
-      acceptedRules: [...accMap.values()].slice(-40),
-      errorRules: [...errMap.values()].slice(-30)
+      acceptedRules: [...accMap.values()].slice(-50),
+      errorRules: [...errMap.values()].slice(-40),
+      learnedPatterns: mergedPats,
+      runtimePatches: [...rpMap.values()].slice(-20)
     }), true);
+    if (typeof otapInjectLearnedPatternsIntoTaxonomy === "function") otapInjectLearnedPatternsIntoTaxonomy(mergedPats);
   } catch (_) {}
 }
 
@@ -9508,7 +9523,7 @@ function populateAiVisionChapterSelect(){
   const sel=document.getElementById("avl-chapter");
   if(!sel)return;
   const chs=(typeof CURRICULUM_TREE!=="undefined"&&CURRICULUM_TREE[g]&&CURRICULUM_TREE[g].chapters)||[];
-  sel.innerHTML=chs.map(c=>`<option value="${otapEscapeHtmlAttr(c.id)}">${otapEscapeHtmlAttr(c.title)}</option>`).join("");
+  sel.innerHTML=`<option value="ALL">📚 Tất cả chương (AI tự phân loại C1, C2, C3...)</option>`+chs.map(c=>`<option value="${otapEscapeHtmlAttr(c.id)}">${otapEscapeHtmlAttr(c.title)}</option>`).join("");
 }
 function clearAiVisionLearnImages(){
   window._avlState.images=[];window._avlState.lastResult=null;
@@ -9700,7 +9715,7 @@ async function otapPushSelfLearnKnowledgeToGitHub(silent){
       return p.ok;
     };
     const mem=otapLoadSelfLearnMemory();
-    const ok1=await pushOne("data/ai_rules_learned.json",{version:"6.0",updatedAt:new Date().toISOString(),acceptedRules:mem.acceptedRules,errorRules:mem.errorRules,learnedPatterns:mem.learnedPatterns||[]},"Cap nhat bo nho AI tu hoc & dang toan moi");
+    const ok1=await pushOne("data/ai_rules_learned.json",{version:"36.0",updatedAt:new Date().toISOString(),acceptedRules:mem.acceptedRules,errorRules:mem.errorRules,learnedPatterns:mem.learnedPatterns||[]},"Cap nhat bo nho AI tu hoc & dang toan moi");
     let customScenes={};try{customScenes=JSON.parse(localStorage.getItem("OTAP_CUSTOM_SVG_SCENES_V1")||"{}");}catch(_){}
     let ok2=true;
     if(Object.keys(customScenes).length>0){
@@ -10922,7 +10937,7 @@ function otapEnsureWordExamLoaded(){
   if(window._otapWordExamPromise)return window._otapWordExamPromise;
   window._otapWordExamPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/word_exam_builder.js?v=20261224v37";
+    sc.src="js/word_exam_builder.js?v=20261224v38";
     sc.onload=()=>resolve(Boolean(window.OTAP_WORD_EXAM));
     sc.onerror=()=>{window._otapWordExamPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11042,7 +11057,7 @@ function otapEnsureEssayGraderLoaded(){
   if(window._otapEssayGraderPromise)return window._otapEssayGraderPromise;
   window._otapEssayGraderPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/essay_grader.js?v=20261224v37";
+    sc.src="js/essay_grader.js?v=20261224v38";
     sc.onload=()=>resolve(Boolean(window.OTAP_ESSAY_GRADER));
     sc.onerror=()=>{window._otapEssayGraderPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11544,7 +11559,7 @@ function otapEnsureOneClickUpdaterLoaded(){
   if(window._otapOcuPromise)return window._otapOcuPromise;
   window._otapOcuPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/one_click_updater.js?v=20261224v37";
+    sc.src="js/one_click_updater.js?v=20261224v38";
     sc.onload=()=>resolve(Boolean(window.OTAP_ONE_CLICK_UPDATER));
     sc.onerror=()=>{window._otapOcuPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11560,7 +11575,7 @@ function otapEnsureExTestStudioLoaded(){
   if(window._otapExTestPromise)return window._otapExTestPromise;
   window._otapExTestPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/extest_studio.js?v=20261224v37";
+    sc.src="js/extest_studio.js?v=20261224v38";
     sc.onload=()=>resolve(Boolean(window.OTAP_EXTEST_STUDIO));
     sc.onerror=()=>{window._otapExTestPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11597,7 +11612,7 @@ function otapEnsurePasteTeachLoaded(){
   if(window._otapPasteTeachPromise)return window._otapPasteTeachPromise;
   window._otapPasteTeachPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/paste_teach_studio.js?v=20261224v37";
+    sc.src="js/paste_teach_studio.js?v=20261224v38";
     sc.onload=()=>resolve(Boolean(window.OTAP_PASTE_TEACH));
     sc.onerror=()=>{window._otapPasteTeachPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11655,7 +11670,7 @@ function otapEnsureBankOptV37Loaded(){
   if(window._otapBankOptV37Promise)return window._otapBankOptV37Promise;
   window._otapBankOptV37Promise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/bank_optimizer_v37.js?v=20261224v37";
+    sc.src="js/bank_optimizer_v37.js?v=20261224v38";
     sc.onload=()=>resolve(Boolean(window.OTAP_BANK_OPT_V37));
     sc.onerror=()=>{window._otapBankOptV37Promise=null;resolve(false);};
     document.head.appendChild(sc);

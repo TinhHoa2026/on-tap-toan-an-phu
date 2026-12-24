@@ -1,4 +1,3268 @@
 {
-  "updatedAt": "2026-12-20T11:10:00.000Z",
-  "scenes": {}
+  "updatedAt": "2026-12-24T23:55:00.000Z",
+  "scenes": {
+    "c1_notebook_avg_cost": {
+      "sceneKey": "c1_notebook_avg_cost",
+      "title": "Đồ thị chi phí trung bình C(x) (nghìn đồng/cuốn)",
+      "width": 430,
+      "height": 236,
+      "defaults": {},
+      "elements": [
+        {
+          "type": "arrow",
+          "x1": 46,
+          "y1": 196,
+          "x2": 404,
+          "y2": 196,
+          "stroke": "#0f172a",
+          "sw": 1.7
+        },
+        {
+          "type": "arrow",
+          "x1": 58,
+          "y1": 208,
+          "x2": 58,
+          "y2": 32,
+          "stroke": "#0f172a",
+          "sw": 1.7
+        },
+        {
+          "type": "text",
+          "x": 406,
+          "y": 200,
+          "text": "x",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 66,
+          "y": 40,
+          "text": "C(x)",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "fill": "#1e3a8a"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 211,
+          "text": "O",
+          "size": 12.5,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "line",
+          "x1": 123,
+          "y1": 192,
+          "x2": 123,
+          "y2": 200,
+          "stroke": "#0f172a",
+          "sw": 1.3
+        },
+        {
+          "type": "line",
+          "x1": 253,
+          "y1": 192,
+          "x2": 253,
+          "y2": 200,
+          "stroke": "#0f172a",
+          "sw": 1.3
+        },
+        {
+          "type": "line",
+          "x1": 383,
+          "y1": 192,
+          "x2": 383,
+          "y2": 200,
+          "stroke": "#0f172a",
+          "sw": 1.3
+        },
+        {
+          "type": "text",
+          "x": 123,
+          "y": 214,
+          "text": "20",
+          "size": 11.5,
+          "anchor": "middle",
+          "fill": "#334155"
+        },
+        {
+          "type": "text",
+          "x": 253,
+          "y": 214,
+          "text": "60",
+          "size": 11.5,
+          "anchor": "middle",
+          "fill": "#334155"
+        },
+        {
+          "type": "text",
+          "x": 383,
+          "y": 214,
+          "text": "100",
+          "size": 11.5,
+          "anchor": "middle",
+          "fill": "#334155"
+        },
+        {
+          "type": "line",
+          "x1": 54,
+          "y1": 151.2,
+          "x2": 62,
+          "y2": 151.2,
+          "stroke": "#0f172a",
+          "sw": 1.3
+        },
+        {
+          "type": "line",
+          "x1": 54,
+          "y1": 106.4,
+          "x2": 62,
+          "y2": 106.4,
+          "stroke": "#0f172a",
+          "sw": 1.3
+        },
+        {
+          "type": "line",
+          "x1": 54,
+          "y1": 61.6,
+          "x2": 62,
+          "y2": 61.6,
+          "stroke": "#0f172a",
+          "sw": 1.3
+        },
+        {
+          "type": "text",
+          "x": 50,
+          "y": 155,
+          "text": "40",
+          "size": 11.5,
+          "anchor": "end",
+          "fill": "#334155"
+        },
+        {
+          "type": "text",
+          "x": 50,
+          "y": 110,
+          "text": "80",
+          "size": 11.5,
+          "anchor": "end",
+          "fill": "#334155"
+        },
+        {
+          "type": "text",
+          "x": 50,
+          "y": 65,
+          "text": "120",
+          "size": 11.5,
+          "anchor": "end",
+          "fill": "#334155"
+        },
+        {
+          "type": "path",
+          "d": "M 84 57.1 L 90.5 78.4 L 106.8 105.5 L 123 117.6 L 155.5 126.9 L 188 128.8 L 253 125.1 L 318 117.6 L 383 108.6",
+          "fill": "none",
+          "stroke": "#1d4ed8",
+          "sw": 2.6
+        },
+        {
+          "type": "line",
+          "x1": 383,
+          "y1": 108.6,
+          "x2": 383,
+          "y2": 196,
+          "stroke": "#64748b",
+          "sw": 1.2,
+          "dash": "4,3"
+        },
+        {
+          "type": "dot",
+          "x": 383,
+          "y": 108.6,
+          "fill": "#1d4ed8",
+          "r": 3.8
+        },
+        {
+          "type": "line",
+          "x1": 66.5,
+          "y1": 29.0,
+          "x2": 75.5,
+          "y2": 29.0,
+          "stroke": "#1e3a8a",
+          "sw": 1.25
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "polygon",
+          "points": "84,57.1 106.8,105.5 123,117.6 155.5,126.9 188,128.8 188,196 84,196",
+          "fill": "#fee2e2",
+          "opacity": 0.48,
+          "stroke": "none"
+        },
+        {
+          "type": "polygon",
+          "points": "188,128.8 253,125.1 318,117.6 383,108.6 383,196 188,196",
+          "fill": "#dcfce7",
+          "opacity": 0.48,
+          "stroke": "none"
+        },
+        {
+          "type": "line",
+          "x1": 58,
+          "y1": 173.6,
+          "x2": 392,
+          "y2": 116,
+          "stroke": "#6d28d9",
+          "sw": 1.8,
+          "dash": "6,4"
+        },
+        {
+          "type": "text",
+          "x": 334,
+          "y": 144,
+          "text": "y = 0,5x + 20",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#6d28d9",
+          "anchor": "middle"
+        },
+        {
+          "type": "path",
+          "d": "M 84 57.1 L 90.5 78.4 L 106.8 105.5 L 123 117.6 L 155.5 126.9 L 188 128.8",
+          "fill": "none",
+          "stroke": "#dc2626",
+          "sw": 2.6
+        },
+        {
+          "type": "path",
+          "d": "M 188 128.8 L 253 125.1 L 318 117.6 L 383 108.6",
+          "fill": "none",
+          "stroke": "#059669",
+          "sw": 2.6
+        },
+        {
+          "type": "line",
+          "x1": 188,
+          "y1": 128.8,
+          "x2": 188,
+          "y2": 196,
+          "stroke": "#dc2626",
+          "sw": 1.4,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 58,
+          "y1": 128.8,
+          "x2": 188,
+          "y2": 128.8,
+          "stroke": "#dc2626",
+          "sw": 1.4,
+          "dash": "3,3"
+        },
+        {
+          "type": "dot",
+          "x": 188,
+          "y": 128.8,
+          "fill": "#dc2626",
+          "r": 4.4
+        },
+        {
+          "type": "rect",
+          "x": 134,
+          "y": 62,
+          "w": 118,
+          "h": 24,
+          "rx": 5,
+          "fill": "#fef2f2",
+          "stroke": "#fca5a5",
+          "sw": 1.2
+        },
+        {
+          "type": "text",
+          "x": 193,
+          "y": 78,
+          "text": "Cực tiểu M(40; 60)",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        },
+        {
+          "type": "arrow",
+          "x1": 193,
+          "y1": 86,
+          "x2": 189,
+          "y2": 122,
+          "stroke": "#dc2626",
+          "sw": 1.4,
+          "headLen": 6.5
+        },
+        {
+          "type": "text",
+          "x": 188,
+          "y": 214,
+          "text": "40",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#dc2626"
+        },
+        {
+          "type": "text",
+          "x": 50,
+          "y": 132,
+          "text": "60",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#dc2626"
+        },
+        {
+          "type": "text",
+          "x": 118,
+          "y": 90,
+          "text": "Giảm",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 318,
+          "y": 96,
+          "text": "Tăng",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#059669",
+          "anchor": "middle"
+        }
+      ]
+    },
+    "c1_solar_car_stem": {
+      "sceneKey": "c1_solar_car_stem",
+      "title": "Sơ đồ chuyển động thẳng của xe năng lượng mặt trời",
+      "width": 430,
+      "height": 234,
+      "defaults": {},
+      "elements": [
+        {
+          "type": "arrow",
+          "x1": 32,
+          "y1": 146,
+          "x2": 398,
+          "y2": 146,
+          "stroke": "#0f172a",
+          "sw": 2.2
+        },
+        {
+          "type": "line",
+          "x1": 56,
+          "y1": 136,
+          "x2": 56,
+          "y2": 156,
+          "stroke": "#0f172a",
+          "sw": 2.0
+        },
+        {
+          "type": "text",
+          "x": 56,
+          "y": 174,
+          "text": "O (t = 0)",
+          "size": 12.5,
+          "italic": true,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 396,
+          "y": 168,
+          "text": "s",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "rect",
+          "x": 132,
+          "y": 100,
+          "w": 84,
+          "h": 34,
+          "rx": 6,
+          "fill": "#dbeafe",
+          "stroke": "#1d4ed8",
+          "sw": 1.8
+        },
+        {
+          "type": "line",
+          "x1": 146,
+          "y1": 100,
+          "x2": 146,
+          "y2": 82,
+          "stroke": "#475569",
+          "sw": 1.8
+        },
+        {
+          "type": "line",
+          "x1": 200,
+          "y1": 100,
+          "x2": 200,
+          "y2": 82,
+          "stroke": "#475569",
+          "sw": 1.8
+        },
+        {
+          "type": "polygon",
+          "points": "134,82 204,70 212,82 142,88",
+          "fill": "#1e40af",
+          "opacity": 0.95,
+          "stroke": "#0f172a",
+          "sw": 1.3
+        },
+        {
+          "type": "circle",
+          "cx": 152,
+          "cy": 136,
+          "r": 10,
+          "fill": "#334155",
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "circle",
+          "cx": 152,
+          "cy": 136,
+          "r": 4,
+          "fill": "#cbd5e1",
+          "stroke": "none"
+        },
+        {
+          "type": "circle",
+          "cx": 196,
+          "cy": 136,
+          "r": 10,
+          "fill": "#334155",
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "circle",
+          "cx": 196,
+          "cy": 136,
+          "r": 4,
+          "fill": "#cbd5e1",
+          "stroke": "none"
+        },
+        {
+          "type": "text",
+          "x": 288,
+          "y": 98,
+          "text": "Chiều chuyển động",
+          "size": 12.5,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        },
+        {
+          "type": "arrow",
+          "x1": 244,
+          "y1": 114,
+          "x2": 328,
+          "y2": 114,
+          "stroke": "#dc2626",
+          "sw": 2.2
+        },
+        {
+          "type": "arrow",
+          "x1": 58,
+          "y1": 188,
+          "x2": 150,
+          "y2": 188,
+          "stroke": "#1e293b",
+          "sw": 1.6,
+          "both": true,
+          "headLen": 6.5
+        },
+        {
+          "type": "text",
+          "x": 104,
+          "y": 208,
+          "text": "s(t)",
+          "size": 12.5,
+          "italic": true,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "rect",
+          "x": 8,
+          "y": 28,
+          "w": 414,
+          "h": 200,
+          "rx": 8,
+          "fill": "#ffffff",
+          "stroke": "#e2e8f0",
+          "sw": 1.0
+        },
+        {
+          "type": "polygon",
+          "points": "62,198 62,151.2 100,114.8 138,88.8 176,73.2 214,68 214,198",
+          "fill": "#dcfce7",
+          "opacity": 0.65,
+          "stroke": "none"
+        },
+        {
+          "type": "polygon",
+          "points": "214,68 252,73.2 290,88.8 328,114.8 366,151.2 366,198 214,198",
+          "fill": "#ffedd5",
+          "opacity": 0.68,
+          "stroke": "none"
+        },
+        {
+          "type": "arrow",
+          "x1": 46,
+          "y1": 198,
+          "x2": 388,
+          "y2": 198,
+          "stroke": "#0f172a",
+          "sw": 1.7
+        },
+        {
+          "type": "arrow",
+          "x1": 62,
+          "y1": 210,
+          "x2": 62,
+          "y2": 38,
+          "stroke": "#0f172a",
+          "sw": 1.7
+        },
+        {
+          "type": "path",
+          "d": "M 62 151.2 L 100 114.8 L 138 88.8 L 176 73.2 L 214 68",
+          "fill": "none",
+          "stroke": "#059669",
+          "sw": 2.6
+        },
+        {
+          "type": "path",
+          "d": "M 214 68 L 252 73.2 L 290 88.8 L 328 114.8 L 366 151.2",
+          "fill": "none",
+          "stroke": "#ea580c",
+          "sw": 2.6
+        },
+        {
+          "type": "line",
+          "x1": 62,
+          "y1": 68,
+          "x2": 214,
+          "y2": 68,
+          "stroke": "#dc2626",
+          "sw": 1.5,
+          "dash": "5,3"
+        },
+        {
+          "type": "line",
+          "x1": 214,
+          "y1": 68,
+          "x2": 214,
+          "y2": 198,
+          "stroke": "#dc2626",
+          "sw": 1.5,
+          "dash": "5,3"
+        },
+        {
+          "type": "line",
+          "x1": 62,
+          "y1": 151.2,
+          "x2": 366,
+          "y2": 151.2,
+          "stroke": "#64748b",
+          "sw": 1.1,
+          "dash": "2,3"
+        },
+        {
+          "type": "line",
+          "x1": 366,
+          "y1": 151.2,
+          "x2": 366,
+          "y2": 198,
+          "stroke": "#64748b",
+          "sw": 1.1,
+          "dash": "2,3"
+        },
+        {
+          "type": "dot",
+          "x": 62,
+          "y": 151.2,
+          "fill": "#0f172a",
+          "r": 3.5
+        },
+        {
+          "type": "dot",
+          "x": 366,
+          "y": 151.2,
+          "fill": "#0f172a",
+          "r": 3.5
+        },
+        {
+          "type": "dot",
+          "x": 214,
+          "y": 68,
+          "fill": "#dc2626",
+          "r": 4.5
+        },
+        {
+          "type": "rect",
+          "x": 248,
+          "y": 42,
+          "w": 106,
+          "h": 22,
+          "rx": 5,
+          "fill": "#fef2f2",
+          "stroke": "#fca5a5",
+          "sw": 1.2
+        },
+        {
+          "type": "text",
+          "x": 301,
+          "y": 57,
+          "text": "v_max = 25 m/s",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        },
+        {
+          "type": "arrow",
+          "x1": 248,
+          "y1": 56,
+          "x2": 221,
+          "y2": 66,
+          "stroke": "#b91c1c",
+          "sw": 1.3,
+          "headLen": 6
+        },
+        {
+          "type": "text",
+          "x": 144,
+          "y": 138,
+          "text": "Tăng tốc",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#065f46",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 144,
+          "y": 154,
+          "text": "v'(t) > 0",
+          "size": 11,
+          "italic": true,
+          "fill": "#065f46",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 286,
+          "y": 138,
+          "text": "Giảm tốc",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#9a3412",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 286,
+          "y": 154,
+          "text": "v'(t) < 0",
+          "size": 11,
+          "italic": true,
+          "fill": "#9a3412",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 70,
+          "y": 48,
+          "text": "v(t) (m/s)",
+          "size": 12,
+          "bold": true,
+          "fill": "#1e3a8a"
+        },
+        {
+          "type": "text",
+          "x": 412,
+          "y": 202,
+          "text": "t (s)",
+          "size": 12,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 52,
+          "y": 72,
+          "text": "25",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#dc2626"
+        },
+        {
+          "type": "text",
+          "x": 52,
+          "y": 155,
+          "text": "9",
+          "size": 11.5,
+          "anchor": "end",
+          "fill": "#334155"
+        },
+        {
+          "type": "text",
+          "x": 214,
+          "y": 215,
+          "text": "4",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#dc2626"
+        },
+        {
+          "type": "text",
+          "x": 366,
+          "y": 215,
+          "text": "8",
+          "size": 11.5,
+          "anchor": "middle",
+          "fill": "#334155"
+        },
+        {
+          "type": "text",
+          "x": 49,
+          "y": 215,
+          "text": "O",
+          "size": 11.5,
+          "italic": true,
+          "anchor": "end",
+          "fill": "#0f172a"
+        }
+      ]
+    },
+    "c1_river_fiber_cable": {
+      "sceneKey": "c1_river_fiber_cable",
+      "title": "Sơ đồ tuyến cáp quang từ trạm A đến cù lao B",
+      "width": 430,
+      "height": 228,
+      "defaults": {
+        "ah": "10 km",
+        "bh": "3 km"
+      },
+      "elements": [
+        {
+          "type": "rect",
+          "x": 14,
+          "y": 32,
+          "w": 402,
+          "h": 124,
+          "rx": 6,
+          "fill": "#e0f2fe",
+          "stroke": "#bae6fd",
+          "sw": 1.0
+        },
+        {
+          "type": "rect",
+          "x": 14,
+          "y": 156,
+          "w": 402,
+          "h": 58,
+          "rx": 6,
+          "fill": "#ecfdf5",
+          "stroke": "#bbf7d0",
+          "sw": 1.0
+        },
+        {
+          "type": "line",
+          "x1": 14,
+          "y1": 156,
+          "x2": 416,
+          "y2": 156,
+          "stroke": "#0369a1",
+          "sw": 2.0
+        },
+        {
+          "type": "text",
+          "x": 38,
+          "y": 54,
+          "text": "Sông",
+          "size": 12,
+          "italic": true,
+          "bold": true,
+          "fill": "#0369a1"
+        },
+        {
+          "type": "text",
+          "x": 38,
+          "y": 182,
+          "text": "Bờ sông",
+          "size": 11.5,
+          "italic": true,
+          "fill": "#065f46"
+        },
+        {
+          "type": "path",
+          "d": "M 328 64 C 328 49, 396 49, 396 64 C 396 79, 328 79, 328 64 Z",
+          "fill": "#bbf7d0",
+          "stroke": "#16a34a",
+          "sw": 1.3
+        },
+        {
+          "type": "line",
+          "x1": 44,
+          "y1": 156,
+          "x2": 246,
+          "y2": 156,
+          "stroke": "#dc2626",
+          "sw": 2.8
+        },
+        {
+          "type": "line",
+          "x1": 246,
+          "y1": 156,
+          "x2": 362,
+          "y2": 64,
+          "stroke": "#dc2626",
+          "sw": 2.4,
+          "dash": "8,4,2,4"
+        },
+        {
+          "type": "line",
+          "x1": 362,
+          "y1": 64,
+          "x2": 362,
+          "y2": 156,
+          "stroke": "#334155",
+          "sw": 1.5,
+          "dash": "5,4"
+        },
+        {
+          "type": "path",
+          "d": "M 352 156 L 352 146 L 362 146",
+          "fill": "none",
+          "stroke": "#334155",
+          "sw": 1.3
+        },
+        {
+          "type": "dot",
+          "x": 44,
+          "y": 156,
+          "fill": "#0f172a",
+          "r": 3.8
+        },
+        {
+          "type": "dot",
+          "x": 246,
+          "y": 156,
+          "fill": "#0f172a",
+          "r": 3.8
+        },
+        {
+          "type": "dot",
+          "x": 362,
+          "y": 156,
+          "fill": "#0f172a",
+          "r": 3.8
+        },
+        {
+          "type": "dot",
+          "x": 362,
+          "y": 64,
+          "fill": "#0f172a",
+          "r": 3.8
+        },
+        {
+          "type": "text",
+          "x": 44,
+          "y": 173,
+          "text": "A",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 246,
+          "y": 173,
+          "text": "M",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 362,
+          "y": 173,
+          "text": "H",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 374,
+          "y": 54,
+          "text": "B",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 144,
+          "y": 147,
+          "text": "Cáp trên bờ",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 266,
+          "y": 92,
+          "text": "Cáp ngầm dưới sông",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 372,
+          "y": 114,
+          "text": "{{bh}}",
+          "size": 12,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "arrow",
+          "x1": 46,
+          "y1": 196,
+          "x2": 360,
+          "y2": 196,
+          "stroke": "#0f172a",
+          "sw": 1.4,
+          "both": true,
+          "headLen": 6.5
+        },
+        {
+          "type": "text",
+          "x": 203,
+          "y": 211,
+          "text": "{{ah}}",
+          "size": 12,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "rect",
+          "x": 196,
+          "y": 78,
+          "w": 134,
+          "h": 19,
+          "fill": "#e0f2fe",
+          "stroke": "none"
+        },
+        {
+          "type": "rect",
+          "x": 96,
+          "y": 133,
+          "w": 96,
+          "h": 18,
+          "fill": "#e0f2fe",
+          "stroke": "none"
+        },
+        {
+          "type": "polygon",
+          "points": "246,156 362,156 362,64",
+          "fill": "#fef08a",
+          "opacity": 0.68,
+          "stroke": "#d97706",
+          "sw": 1.4
+        },
+        {
+          "type": "line",
+          "x1": 44,
+          "y1": 156,
+          "x2": 246,
+          "y2": 156,
+          "stroke": "#059669",
+          "sw": 3.0
+        },
+        {
+          "type": "line",
+          "x1": 246,
+          "y1": 156,
+          "x2": 362,
+          "y2": 64,
+          "stroke": "#dc2626",
+          "sw": 2.8
+        },
+        {
+          "type": "rect",
+          "x": 208,
+          "y": 98,
+          "w": 72,
+          "h": 22,
+          "rx": 4,
+          "fill": "#fee2e2",
+          "stroke": "#fca5a5",
+          "sw": 1.1
+        },
+        {
+          "type": "text",
+          "x": 244,
+          "y": 113,
+          "text": "√(x² + 9)",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        },
+        {
+          "type": "arrow",
+          "x1": 46,
+          "y1": 182,
+          "x2": 244,
+          "y2": 182,
+          "stroke": "#059669",
+          "sw": 1.5,
+          "both": true,
+          "headLen": 5.5
+        },
+        {
+          "type": "rect",
+          "x": 118,
+          "y": 166,
+          "w": 52,
+          "h": 14,
+          "fill": "#ecfdf5",
+          "stroke": "none"
+        },
+        {
+          "type": "text",
+          "x": 144,
+          "y": 177,
+          "text": "10 − x",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#059669",
+          "anchor": "middle"
+        },
+        {
+          "type": "arrow",
+          "x1": 248,
+          "y1": 182,
+          "x2": 360,
+          "y2": 182,
+          "stroke": "#c2410c",
+          "sw": 1.5,
+          "both": true,
+          "headLen": 5.5
+        },
+        {
+          "type": "rect",
+          "x": 294,
+          "y": 166,
+          "w": 20,
+          "h": 14,
+          "fill": "#ecfdf5",
+          "stroke": "none"
+        },
+        {
+          "type": "text",
+          "x": 304,
+          "y": 177,
+          "text": "x",
+          "size": 12,
+          "italic": true,
+          "bold": true,
+          "fill": "#c2410c",
+          "anchor": "middle"
+        },
+        {
+          "type": "rect",
+          "x": 54,
+          "y": 50,
+          "w": 158,
+          "h": 38,
+          "rx": 6,
+          "fill": "#f8fafc",
+          "stroke": "#334155",
+          "sw": 1.3
+        },
+        {
+          "type": "text",
+          "x": 133,
+          "y": 66,
+          "text": "Tối ưu tại x = 2,25 km",
+          "size": 11,
+          "bold": true,
+          "fill": "#0f172a",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 133,
+          "y": 82,
+          "text": "f_min = 420 triệu đồng",
+          "size": 11,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        }
+      ]
+    },
+    "c2_flycam_stadium_xyz": {
+      "sceneKey": "c2_flycam_stadium_xyz",
+      "title": "Quỹ đạo bay thẳng của flycam trong hệ trục Oxyz",
+      "width": 430,
+      "height": 238,
+      "defaults": {},
+      "elements": [
+        {
+          "type": "polygon",
+          "points": "140,148 398,148 318,214 58,214",
+          "fill": "#ecfdf5",
+          "opacity": 0.78,
+          "stroke": "#86efac",
+          "sw": 1.2
+        },
+        {
+          "type": "arrow",
+          "x1": 140,
+          "y1": 148,
+          "x2": 36,
+          "y2": 218,
+          "stroke": "#0f172a",
+          "sw": 1.6
+        },
+        {
+          "type": "arrow",
+          "x1": 140,
+          "y1": 148,
+          "x2": 404,
+          "y2": 148,
+          "stroke": "#0f172a",
+          "sw": 1.6
+        },
+        {
+          "type": "arrow",
+          "x1": 140,
+          "y1": 148,
+          "x2": 140,
+          "y2": 34,
+          "stroke": "#0f172a",
+          "sw": 1.6
+        },
+        {
+          "type": "text",
+          "x": 30,
+          "y": 225,
+          "text": "x",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 408,
+          "y": 152,
+          "text": "y",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 148,
+          "y": 42,
+          "text": "z",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 124,
+          "y": 144,
+          "text": "O",
+          "size": 12.5,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "arrow",
+          "x1": 210,
+          "y1": 180,
+          "x2": 294,
+          "y2": 104,
+          "stroke": "#1d4ed8",
+          "sw": 2.4
+        },
+        {
+          "type": "dot",
+          "x": 210,
+          "y": 180,
+          "fill": "#0f172a",
+          "r": 4.0
+        },
+        {
+          "type": "dot",
+          "x": 294,
+          "y": 104,
+          "fill": "#dc2626",
+          "r": 4.2
+        },
+        {
+          "type": "rect",
+          "x": 222,
+          "y": 66,
+          "w": 22,
+          "h": 8,
+          "rx": 4,
+          "fill": "#2563eb",
+          "stroke": "#1e3a8a",
+          "sw": 1.1
+        },
+        {
+          "type": "line",
+          "x1": 210,
+          "y1": 62,
+          "x2": 256,
+          "y2": 62,
+          "stroke": "#334155",
+          "sw": 1.4
+        },
+        {
+          "type": "line",
+          "x1": 210,
+          "y1": 74,
+          "x2": 224,
+          "y2": 70,
+          "stroke": "#334155",
+          "sw": 1.3
+        },
+        {
+          "type": "line",
+          "x1": 242,
+          "y1": 70,
+          "x2": 256,
+          "y2": 74,
+          "stroke": "#334155",
+          "sw": 1.3
+        },
+        {
+          "type": "text",
+          "x": 196,
+          "y": 198,
+          "text": "A(10; 20; 0)",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 304,
+          "y": 98,
+          "text": "B(22; 36; 15)",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#b91c1c"
+        },
+        {
+          "type": "text",
+          "x": 236,
+          "y": 134,
+          "text": "t = 5 s",
+          "size": 11.5,
+          "italic": true,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#1d4ed8"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "circle",
+          "cx": 192,
+          "cy": 162,
+          "r": 72,
+          "fill": "#bae6fd",
+          "opacity": 0.34,
+          "stroke": "#0284c7",
+          "sw": 1.3,
+          "dash": "5,4"
+        },
+        {
+          "type": "text",
+          "x": 92,
+          "y": 90,
+          "text": "Vùng phủ sóng",
+          "size": 11,
+          "bold": true,
+          "fill": "#0369a1",
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 92,
+          "y": 105,
+          "text": "R = 20 m",
+          "size": 11,
+          "bold": true,
+          "fill": "#0369a1",
+          "anchor": "middle"
+        },
+        {
+          "type": "line",
+          "x1": 294,
+          "y1": 104,
+          "x2": 294,
+          "y2": 174,
+          "stroke": "#334155",
+          "sw": 1.4,
+          "dash": "4,3"
+        },
+        {
+          "type": "line",
+          "x1": 210,
+          "y1": 180,
+          "x2": 294,
+          "y2": 174,
+          "stroke": "#475569",
+          "sw": 1.2,
+          "dash": "2,3"
+        },
+        {
+          "type": "dot",
+          "x": 294,
+          "y": 174,
+          "fill": "#334155",
+          "r": 3.8
+        },
+        {
+          "type": "text",
+          "x": 304,
+          "y": 180,
+          "text": "H(22; 36; 0)",
+          "size": 11,
+          "bold": true,
+          "fill": "#334155"
+        },
+        {
+          "type": "dot",
+          "x": 192,
+          "y": 162,
+          "fill": "#0284c7",
+          "r": 4.2
+        },
+        {
+          "type": "rect",
+          "x": 107,
+          "y": 154,
+          "w": 76,
+          "h": 16,
+          "rx": 3,
+          "fill": "#e0f2fe",
+          "stroke": "none"
+        },
+        {
+          "type": "text",
+          "x": 145,
+          "y": 166,
+          "text": "I(22; 20; 0)",
+          "size": 11,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0369a1"
+        },
+        {
+          "type": "line",
+          "x1": 192,
+          "y1": 162,
+          "x2": 277,
+          "y2": 119,
+          "stroke": "#dc2626",
+          "sw": 2.2
+        },
+        {
+          "type": "dot",
+          "x": 277,
+          "y": 119,
+          "fill": "#dc2626",
+          "r": 4.2
+        },
+        {
+          "type": "rect",
+          "x": 168,
+          "y": 72,
+          "w": 102,
+          "h": 21,
+          "rx": 4,
+          "fill": "#fef2f2",
+          "stroke": "#fca5a5",
+          "sw": 1.1
+        },
+        {
+          "type": "text",
+          "x": 219,
+          "y": 86,
+          "text": "M(19,6; 32,8; 12)",
+          "size": 10.5,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        },
+        {
+          "type": "arrow",
+          "x1": 244,
+          "y1": 93,
+          "x2": 272,
+          "y2": 114,
+          "stroke": "#dc2626",
+          "sw": 1.2,
+          "headLen": 5.5
+        },
+        {
+          "type": "rect",
+          "x": 298,
+          "y": 196,
+          "w": 104,
+          "h": 21,
+          "rx": 4,
+          "fill": "#fef2f2",
+          "stroke": "#fca5a5",
+          "sw": 1.1
+        },
+        {
+          "type": "text",
+          "x": 350,
+          "y": 210,
+          "text": "IM ≈ 17,71 < 20",
+          "size": 10.8,
+          "bold": true,
+          "fill": "#b91c1c",
+          "anchor": "middle"
+        }
+      ]
+    },
+    "c2_stage_lamp_3cables": {
+      "sceneKey": "c2_stage_lamp_3cables",
+      "title": "Mô hình hệ 3 dây cáp treo cụm đèn sân khấu",
+      "width": 430,
+      "height": 238,
+      "defaults": {
+        "cableLen": "5 m",
+        "weight": "360 N"
+      },
+      "elements": [
+        {
+          "type": "polygon",
+          "points": "58,36 392,36 364,104 28,104",
+          "fill": "#f1f5f9",
+          "opacity": 0.9,
+          "stroke": "#94a3b8",
+          "sw": 1.4
+        },
+        {
+          "type": "text",
+          "x": 66,
+          "y": 54,
+          "text": "Trần hội trường",
+          "size": 11.5,
+          "italic": true,
+          "fill": "#475569"
+        },
+        {
+          "type": "polygon",
+          "points": "90,88 316,88 232,50",
+          "fill": "none",
+          "stroke": "#334155",
+          "sw": 1.4,
+          "dash": "5,3"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 88,
+          "x2": 210,
+          "y2": 174,
+          "stroke": "#0f172a",
+          "sw": 2.2
+        },
+        {
+          "type": "line",
+          "x1": 316,
+          "y1": 88,
+          "x2": 210,
+          "y2": 174,
+          "stroke": "#0f172a",
+          "sw": 2.2
+        },
+        {
+          "type": "line",
+          "x1": 232,
+          "y1": 50,
+          "x2": 210,
+          "y2": 174,
+          "stroke": "#0f172a",
+          "sw": 2.0
+        },
+        {
+          "type": "dot",
+          "x": 90,
+          "y": 88,
+          "fill": "#0f172a",
+          "r": 3.5
+        },
+        {
+          "type": "dot",
+          "x": 316,
+          "y": 88,
+          "fill": "#0f172a",
+          "r": 3.5
+        },
+        {
+          "type": "dot",
+          "x": 232,
+          "y": 50,
+          "fill": "#0f172a",
+          "r": 3.5
+        },
+        {
+          "type": "path",
+          "d": "M 190 174 C 190 165, 230 165, 230 174 C 230 183, 190 183, 190 174 Z",
+          "fill": "#fef08a",
+          "stroke": "#a16207",
+          "sw": 1.5
+        },
+        {
+          "type": "dot",
+          "x": 210,
+          "y": 174,
+          "fill": "#0f172a",
+          "r": 3.6
+        },
+        {
+          "type": "arrow",
+          "x1": 210,
+          "y1": 178,
+          "x2": 210,
+          "y2": 224,
+          "stroke": "#dc2626",
+          "sw": 2.4
+        },
+        {
+          "type": "text",
+          "x": 76,
+          "y": 90,
+          "text": "A",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 328,
+          "y": 90,
+          "text": "B",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 244,
+          "y": 48,
+          "text": "C",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 182,
+          "y": 178,
+          "text": "S",
+          "size": 13,
+          "italic": true,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 124,
+          "y": 138,
+          "text": "{{cableLen}}",
+          "size": 12,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 220,
+          "y": 210,
+          "text": "P (P = {{weight}})",
+          "size": 12,
+          "bold": true,
+          "fill": "#b91c1c"
+        },
+        {
+          "type": "arrow",
+          "x1": 219,
+          "y1": 198,
+          "x2": 229,
+          "y2": 198,
+          "stroke": "#b91c1c",
+          "sw": 1.1,
+          "headLen": 4.2
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "polygon",
+          "points": "90,88 316,88 232,50",
+          "fill": "#bfdbfe",
+          "opacity": 0.45,
+          "stroke": "#1d4ed8",
+          "sw": 1.6
+        },
+        {
+          "type": "line",
+          "x1": 232,
+          "y1": 50,
+          "x2": 203,
+          "y2": 88,
+          "stroke": "#475569",
+          "sw": 1.2,
+          "dash": "2,3"
+        },
+        {
+          "type": "dot",
+          "x": 213,
+          "y": 75,
+          "fill": "#0f172a",
+          "r": 3.5
+        },
+        {
+          "type": "text",
+          "x": 199,
+          "y": 73,
+          "text": "G",
+          "size": 12.5,
+          "italic": true,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "line",
+          "x1": 213,
+          "y1": 75,
+          "x2": 210,
+          "y2": 174,
+          "stroke": "#059669",
+          "sw": 1.8,
+          "dash": "5,3"
+        },
+        {
+          "type": "path",
+          "d": "M 213 85 L 223 85 L 223 75",
+          "fill": "none",
+          "stroke": "#059669",
+          "sw": 1.3
+        },
+        {
+          "type": "rect",
+          "x": 149,
+          "y": 98,
+          "w": 57,
+          "h": 17,
+          "rx": 3,
+          "fill": "#ecfdf5",
+          "stroke": "#86efac",
+          "sw": 1.0
+        },
+        {
+          "type": "text",
+          "x": 177.5,
+          "y": 110,
+          "text": "SG = 4 m",
+          "size": 10.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#065f46"
+        },
+        {
+          "type": "arrow",
+          "x1": 210,
+          "y1": 174,
+          "x2": 152,
+          "y2": 132,
+          "stroke": "#dc2626",
+          "sw": 2.4
+        },
+        {
+          "type": "arrow",
+          "x1": 210,
+          "y1": 174,
+          "x2": 262,
+          "y2": 132,
+          "stroke": "#dc2626",
+          "sw": 2.4
+        },
+        {
+          "type": "arrow",
+          "x1": 210,
+          "y1": 174,
+          "x2": 221,
+          "y2": 116,
+          "stroke": "#dc2626",
+          "sw": 2.4
+        },
+        {
+          "type": "arrow",
+          "x1": 210,
+          "y1": 174,
+          "x2": 210,
+          "y2": 118,
+          "stroke": "#059669",
+          "sw": 2.8
+        },
+        {
+          "type": "rect",
+          "x": 228,
+          "y": 110,
+          "w": 54,
+          "h": 19,
+          "rx": 4,
+          "fill": "#dcfce7",
+          "stroke": "#86efac",
+          "sw": 1.0
+        },
+        {
+          "type": "text",
+          "x": 255,
+          "y": 123,
+          "text": "F = −P",
+          "size": 10.8,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#065f46"
+        },
+        {
+          "type": "arrow",
+          "x1": 237,
+          "y1": 113,
+          "x2": 246,
+          "y2": 113,
+          "stroke": "#065f46",
+          "sw": 0.9,
+          "headLen": 4.2
+        },
+        {
+          "type": "arrow",
+          "x1": 263,
+          "y1": 113,
+          "x2": 272,
+          "y2": 113,
+          "stroke": "#065f46",
+          "sw": 0.9,
+          "headLen": 4.2
+        },
+        {
+          "type": "text",
+          "x": 146,
+          "y": 162,
+          "text": "T₁",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#dc2626"
+        },
+        {
+          "type": "arrow",
+          "x1": 145,
+          "y1": 151,
+          "x2": 155,
+          "y2": 151,
+          "stroke": "#dc2626",
+          "sw": 0.95,
+          "headLen": 4.2
+        },
+        {
+          "type": "text",
+          "x": 268,
+          "y": 162,
+          "text": "T₂",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#dc2626"
+        },
+        {
+          "type": "arrow",
+          "x1": 267,
+          "y1": 151,
+          "x2": 277,
+          "y2": 151,
+          "stroke": "#dc2626",
+          "sw": 0.95,
+          "headLen": 4.2
+        },
+        {
+          "type": "text",
+          "x": 244,
+          "y": 142,
+          "text": "T₃",
+          "size": 11.5,
+          "bold": true,
+          "fill": "#dc2626"
+        },
+        {
+          "type": "arrow",
+          "x1": 243,
+          "y1": 131,
+          "x2": 253,
+          "y2": 131,
+          "stroke": "#dc2626",
+          "sw": 0.95,
+          "headLen": 4.2
+        }
+      ]
+    },
+    "c2_laser_mirror_oxy": {
+      "sceneKey": "c2_laser_mirror_oxy",
+      "title": "Đường truyền tia laser phản xạ trên mặt sàn (Oxy)",
+      "width": 430,
+      "height": 240,
+      "defaults": {},
+      "elements": [
+        {
+          "type": "polygon",
+          "points": "148,136 394,136 322,196 68,196",
+          "fill": "#f1f5f9",
+          "opacity": 0.85,
+          "stroke": "#cbd5e1",
+          "sw": 1.3
+        },
+        {
+          "type": "arrow",
+          "x1": 148,
+          "y1": 136,
+          "x2": 36,
+          "y2": 208,
+          "stroke": "#0f172a",
+          "sw": 1.6
+        },
+        {
+          "type": "arrow",
+          "x1": 148,
+          "y1": 136,
+          "x2": 404,
+          "y2": 136,
+          "stroke": "#0f172a",
+          "sw": 1.6
+        },
+        {
+          "type": "arrow",
+          "x1": 148,
+          "y1": 136,
+          "x2": 148,
+          "y2": 30,
+          "stroke": "#0f172a",
+          "sw": 1.6
+        },
+        {
+          "type": "text",
+          "x": 30,
+          "y": 216,
+          "text": "x",
+          "size": 12.5,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 408,
+          "y": 140,
+          "text": "y",
+          "size": 12.5,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 156,
+          "y": 38,
+          "text": "z",
+          "size": 12.5,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 132,
+          "y": 132,
+          "text": "O",
+          "size": 12,
+          "italic": true,
+          "bold": true,
+          "fill": "#0f172a"
+        },
+        {
+          "type": "line",
+          "x1": 154,
+          "y1": 96,
+          "x2": 154,
+          "y2": 152,
+          "stroke": "#94a3b8",
+          "sw": 1.2,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 228,
+          "y1": 74,
+          "x2": 228,
+          "y2": 162,
+          "stroke": "#94a3b8",
+          "sw": 1.2,
+          "dash": "3,3"
+        },
+        {
+          "type": "arrow",
+          "x1": 154,
+          "y1": 96,
+          "x2": 184,
+          "y2": 164,
+          "stroke": "#0284c7",
+          "sw": 2.4
+        },
+        {
+          "type": "arrow",
+          "x1": 184,
+          "y1": 164,
+          "x2": 228,
+          "y2": 74,
+          "stroke": "#0284c7",
+          "sw": 2.4
+        },
+        {
+          "type": "dot",
+          "x": 154,
+          "y": 96,
+          "fill": "#1d4ed8",
+          "r": 4.2
+        },
+        {
+          "type": "dot",
+          "x": 228,
+          "y": 74,
+          "fill": "#1d4ed8",
+          "r": 4.2
+        },
+        {
+          "type": "dot",
+          "x": 184,
+          "y": 164,
+          "fill": "#dc2626",
+          "r": 4.2
+        },
+        {
+          "type": "text",
+          "x": 144,
+          "y": 88,
+          "text": "A(2; 1; 3)",
+          "size": 11.2,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#1e3a8a"
+        },
+        {
+          "type": "text",
+          "x": 238,
+          "y": 72,
+          "text": "B(6; 5; 5)",
+          "size": 11.2,
+          "bold": true,
+          "fill": "#1e3a8a"
+        },
+        {
+          "type": "text",
+          "x": 186,
+          "y": 182,
+          "text": "M ∈ (Oxy)",
+          "size": 11,
+          "italic": true,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#dc2626"
+        },
+        {
+          "type": "text",
+          "x": 318,
+          "y": 184,
+          "text": "Mặt sàn (Oxy)",
+          "size": 11,
+          "italic": true,
+          "anchor": "middle",
+          "fill": "#475569"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "rect",
+          "x": 146,
+          "y": 170,
+          "w": 80,
+          "h": 17,
+          "fill": "#f1f5f9",
+          "stroke": "none"
+        },
+        {
+          "type": "polygon",
+          "points": "154,96 184,164 154,208",
+          "fill": "#fef08a",
+          "opacity": 0.45,
+          "stroke": "none"
+        },
+        {
+          "type": "line",
+          "x1": 154,
+          "y1": 152,
+          "x2": 154,
+          "y2": 208,
+          "stroke": "#a16207",
+          "sw": 1.6,
+          "dash": "4,3"
+        },
+        {
+          "type": "line",
+          "x1": 154,
+          "y1": 208,
+          "x2": 184,
+          "y2": 164,
+          "stroke": "#dc2626",
+          "sw": 2.4,
+          "dash": "6,3"
+        },
+        {
+          "type": "line",
+          "x1": 184,
+          "y1": 164,
+          "x2": 228,
+          "y2": 74,
+          "stroke": "#dc2626",
+          "sw": 2.6
+        },
+        {
+          "type": "dot",
+          "x": 154,
+          "y": 208,
+          "fill": "#b45309",
+          "r": 4.2
+        },
+        {
+          "type": "text",
+          "x": 144,
+          "y": 218,
+          "text": "A'(2; 1; −3)",
+          "size": 11.2,
+          "bold": true,
+          "anchor": "end",
+          "fill": "#b45309"
+        },
+        {
+          "type": "rect",
+          "x": 196,
+          "y": 154,
+          "w": 92,
+          "h": 19,
+          "rx": 4,
+          "fill": "#fef2f2",
+          "stroke": "#fca5a5",
+          "sw": 1.0
+        },
+        {
+          "type": "text",
+          "x": 242,
+          "y": 167,
+          "text": "M(3,5; 2,5; 0)",
+          "size": 10.6,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#b91c1c"
+        },
+        {
+          "type": "rect",
+          "x": 248,
+          "y": 202,
+          "w": 156,
+          "h": 21,
+          "rx": 4,
+          "fill": "#fef2f2",
+          "stroke": "#fca5a5",
+          "sw": 1.0
+        },
+        {
+          "type": "text",
+          "x": 326,
+          "y": 216,
+          "text": "MA + MB = MA' + MB ≥ A'B",
+          "size": 10.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#b91c1c"
+        }
+      ]
+    },
+    "c3_histogram_outlier_12a": {
+      "sceneKey": "c3_histogram_outlier_12a",
+      "title": "Biểu đồ thời gian tự học buổi tối của 40 HS lớp 12A",
+      "width": 430,
+      "height": 252,
+      "defaults": {},
+      "elements": [
+        {
+          "type": "arrow",
+          "x1": 46,
+          "y1": 174,
+          "x2": 398,
+          "y2": 174,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "arrow",
+          "x1": 52,
+          "y1": 180,
+          "x2": 52,
+          "y2": 34,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "line",
+          "x1": 52,
+          "y1": 145.6,
+          "x2": 392,
+          "y2": 145.6,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 52,
+          "y1": 117.2,
+          "x2": 392,
+          "y2": 117.2,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 52,
+          "y1": 88.8,
+          "x2": 392,
+          "y2": 88.8,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 52,
+          "y1": 60.4,
+          "x2": 392,
+          "y2": 60.4,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "rect",
+          "x": 60,
+          "y": 145.6,
+          "w": 64,
+          "h": 28.4,
+          "fill": "#dbeafe",
+          "stroke": "#1e3a8a",
+          "sw": 1.4
+        },
+        {
+          "type": "rect",
+          "x": 124,
+          "y": 103.0,
+          "w": 64,
+          "h": 71.0,
+          "fill": "#dbeafe",
+          "stroke": "#1e3a8a",
+          "sw": 1.4
+        },
+        {
+          "type": "rect",
+          "x": 188,
+          "y": 74.6,
+          "w": 64,
+          "h": 99.4,
+          "fill": "#dbeafe",
+          "stroke": "#1e3a8a",
+          "sw": 1.4
+        },
+        {
+          "type": "rect",
+          "x": 252,
+          "y": 117.2,
+          "w": 64,
+          "h": 56.8,
+          "fill": "#dbeafe",
+          "stroke": "#1e3a8a",
+          "sw": 1.4
+        },
+        {
+          "type": "rect",
+          "x": 316,
+          "y": 145.6,
+          "w": 64,
+          "h": 28.4,
+          "fill": "#dbeafe",
+          "stroke": "#1e3a8a",
+          "sw": 1.4
+        },
+        {
+          "type": "text",
+          "x": 92,
+          "y": 140,
+          "text": "4",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 156,
+          "y": 97,
+          "text": "10",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 220,
+          "y": 69,
+          "text": "14",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 284,
+          "y": 111,
+          "text": "8",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 348,
+          "y": 140,
+          "text": "4",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 149,
+          "text": "4",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 120,
+          "text": "8",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 92,
+          "text": "12",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 64,
+          "text": "16",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 92,
+          "y": 189,
+          "text": "[30; 60)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 156,
+          "y": 189,
+          "text": "[60; 90)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 220,
+          "y": 189,
+          "text": "[90; 120)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 284,
+          "y": 189,
+          "text": "[120; 150)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 348,
+          "y": 189,
+          "text": "[150; 180)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 220,
+          "y": 206,
+          "text": "Thời gian tự học (phút)",
+          "size": 11,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#334155"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "rect",
+          "x": 124,
+          "y": 103.0,
+          "w": 64,
+          "h": 71.0,
+          "fill": "#bbf7d0",
+          "stroke": "#15803d",
+          "sw": 1.8
+        },
+        {
+          "type": "rect",
+          "x": 252,
+          "y": 117.2,
+          "w": 64,
+          "h": 56.8,
+          "fill": "#fed7aa",
+          "stroke": "#c2410c",
+          "sw": 1.8
+        },
+        {
+          "type": "text",
+          "x": 156,
+          "y": 135,
+          "text": "Q₁ = 78",
+          "size": 10.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#14532d"
+        },
+        {
+          "type": "text",
+          "x": 284,
+          "y": 149,
+          "text": "Q₃=127,5",
+          "size": 10,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#7c2d12"
+        },
+        {
+          "type": "arrow",
+          "x1": 60,
+          "y1": 229,
+          "x2": 392,
+          "y2": 229,
+          "stroke": "#0f172a",
+          "sw": 1.4
+        },
+        {
+          "type": "rect",
+          "x": 148,
+          "y": 221,
+          "w": 86,
+          "h": 15,
+          "rx": 3,
+          "fill": "#dbeafe",
+          "stroke": "#2563eb",
+          "sw": 1.2
+        },
+        {
+          "type": "text",
+          "x": 191,
+          "y": 232,
+          "text": "ΔQ = 49,5",
+          "size": 9.8,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#1e3a8a"
+        },
+        {
+          "type": "line",
+          "x1": 340,
+          "y1": 219,
+          "x2": 340,
+          "y2": 238,
+          "stroke": "#dc2626",
+          "sw": 1.6,
+          "dash": "3,2"
+        },
+        {
+          "type": "dot",
+          "x": 366,
+          "y": 229,
+          "fill": "#dc2626",
+          "r": 3.8
+        },
+        {
+          "type": "text",
+          "x": 336,
+          "y": 216,
+          "text": "Ngưỡng 201,75",
+          "size": 9.4,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#dc2626"
+        },
+        {
+          "type": "text",
+          "x": 366,
+          "y": 245,
+          "text": "210 (Ngoại lệ)",
+          "size": 9.2,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#dc2626"
+        }
+      ]
+    },
+    "c3_battery_stddev_hist": {
+      "sceneKey": "c3_battery_stddev_hist",
+      "title": "Thời lượng sử dụng liên tục của 32 viên pin sạc dự phòng",
+      "width": 430,
+      "height": 230,
+      "defaults": {},
+      "elements": [
+        {
+          "type": "arrow",
+          "x1": 48,
+          "y1": 184,
+          "x2": 398,
+          "y2": 184,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "arrow",
+          "x1": 54,
+          "y1": 190,
+          "x2": 54,
+          "y2": 38,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "line",
+          "x1": 54,
+          "y1": 118,
+          "x2": 390,
+          "y2": 118,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 54,
+          "y1": 74,
+          "x2": 390,
+          "y2": 74,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "rect",
+          "x": 62,
+          "y": 118,
+          "w": 78,
+          "h": 66,
+          "fill": "#ccfbf1",
+          "stroke": "#0f766e",
+          "sw": 1.5
+        },
+        {
+          "type": "rect",
+          "x": 140,
+          "y": 74,
+          "w": 78,
+          "h": 110,
+          "fill": "#ccfbf1",
+          "stroke": "#0f766e",
+          "sw": 1.5
+        },
+        {
+          "type": "rect",
+          "x": 218,
+          "y": 74,
+          "w": 78,
+          "h": 110,
+          "fill": "#ccfbf1",
+          "stroke": "#0f766e",
+          "sw": 1.5
+        },
+        {
+          "type": "rect",
+          "x": 296,
+          "y": 118,
+          "w": 78,
+          "h": 66,
+          "fill": "#ccfbf1",
+          "stroke": "#0f766e",
+          "sw": 1.5
+        },
+        {
+          "type": "text",
+          "x": 101,
+          "y": 112,
+          "text": "6",
+          "size": 12,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 179,
+          "y": 68,
+          "text": "10",
+          "size": 12,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 257,
+          "y": 68,
+          "text": "10",
+          "size": 12,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 335,
+          "y": 112,
+          "text": "6",
+          "size": 12,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 46,
+          "y": 122,
+          "text": "6",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 46,
+          "y": 78,
+          "text": "10",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 101,
+          "y": 200,
+          "text": "[4; 6)",
+          "size": 11,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 179,
+          "y": 200,
+          "text": "[6; 8)",
+          "size": 11,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 257,
+          "y": 200,
+          "text": "[8; 10)",
+          "size": 11,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 335,
+          "y": 200,
+          "text": "[10; 12)",
+          "size": 11,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 218,
+          "y": 218,
+          "text": "Thời gian sử dụng liên tục (giờ)",
+          "size": 11,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#334155"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "rect",
+          "x": 62,
+          "y": 118,
+          "w": 78,
+          "h": 66,
+          "fill": "#fef08a",
+          "stroke": "#b45309",
+          "sw": 1.6
+        },
+        {
+          "type": "rect",
+          "x": 140,
+          "y": 74,
+          "w": 78,
+          "h": 110,
+          "fill": "#bae6fd",
+          "stroke": "#0369a1",
+          "sw": 1.6
+        },
+        {
+          "type": "rect",
+          "x": 218,
+          "y": 74,
+          "w": 78,
+          "h": 110,
+          "fill": "#bae6fd",
+          "stroke": "#0369a1",
+          "sw": 1.6
+        },
+        {
+          "type": "rect",
+          "x": 296,
+          "y": 118,
+          "w": 78,
+          "h": 66,
+          "fill": "#fef08a",
+          "stroke": "#b45309",
+          "sw": 1.6
+        },
+        {
+          "type": "line",
+          "x1": 218,
+          "y1": 52,
+          "x2": 218,
+          "y2": 184,
+          "stroke": "#dc2626",
+          "sw": 2.2,
+          "dash": "5,3"
+        },
+        {
+          "type": "rect",
+          "x": 176,
+          "y": 33,
+          "w": 84,
+          "h": 20,
+          "rx": 4,
+          "fill": "#fef2f2",
+          "stroke": "#fca5a5",
+          "sw": 1.1
+        },
+        {
+          "type": "text",
+          "x": 218,
+          "y": 47,
+          "text": "x = 8 giờ",
+          "size": 11,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#b91c1c"
+        },
+        {
+          "type": "arrow",
+          "x1": 103,
+          "y1": 148,
+          "x2": 216,
+          "y2": 148,
+          "stroke": "#b45309",
+          "sw": 1.6,
+          "both": true,
+          "headLen": 5.5
+        },
+        {
+          "type": "arrow",
+          "x1": 220,
+          "y1": 148,
+          "x2": 333,
+          "y2": 148,
+          "stroke": "#b45309",
+          "sw": 1.6,
+          "both": true,
+          "headLen": 5.5
+        },
+        {
+          "type": "text",
+          "x": 159,
+          "y": 141,
+          "text": "|5−8| = 3",
+          "size": 10.2,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#92400e"
+        },
+        {
+          "type": "text",
+          "x": 276,
+          "y": 141,
+          "text": "|11−8| = 3",
+          "size": 10.2,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#92400e"
+        },
+        {
+          "type": "text",
+          "x": 101,
+          "y": 175,
+          "text": "c₁ = 5",
+          "size": 10,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 179,
+          "y": 175,
+          "text": "c₂ = 7",
+          "size": 10,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 257,
+          "y": 175,
+          "text": "c₃ = 9",
+          "size": 10,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 335,
+          "y": 175,
+          "text": "c₄ = 11",
+          "size": 10,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "type": "line",
+          "x1": 190.5,
+          "y1": 37.5,
+          "x2": 198.5,
+          "y2": 37.5,
+          "stroke": "#b91c1c",
+          "sw": 1.15
+        }
+      ]
+    },
+    "c3_missing_freq_bars": {
+      "sceneKey": "c3_missing_freq_bars",
+      "title": "Biểu đồ chạy 100 m có 2 tần số bị mờ a, b",
+      "width": 430,
+      "height": 230,
+      "defaults": {},
+      "elements": [
+        {
+          "type": "arrow",
+          "x1": 46,
+          "y1": 184,
+          "x2": 398,
+          "y2": 184,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "arrow",
+          "x1": 52,
+          "y1": 190,
+          "x2": 52,
+          "y2": 34,
+          "stroke": "#0f172a",
+          "sw": 1.5
+        },
+        {
+          "type": "line",
+          "x1": 52,
+          "y1": 150,
+          "x2": 390,
+          "y2": 150,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 52,
+          "y1": 116,
+          "x2": 390,
+          "y2": 116,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 52,
+          "y1": 82,
+          "x2": 390,
+          "y2": 82,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "line",
+          "x1": 52,
+          "y1": 48,
+          "x2": 390,
+          "y2": 48,
+          "stroke": "#e2e8f0",
+          "sw": 0.9,
+          "dash": "3,3"
+        },
+        {
+          "type": "rect",
+          "x": 60,
+          "y": 150,
+          "w": 64,
+          "h": 34,
+          "fill": "#dbeafe",
+          "stroke": "#1e3a8a",
+          "sw": 1.4
+        },
+        {
+          "type": "path",
+          "d": "M 124 184 L 124 109.2 L 188 109.2 L 188 184",
+          "fill": "#e2e8f0",
+          "stroke": "#475569",
+          "sw": 1.5,
+          "dash": "5,4"
+        },
+        {
+          "type": "rect",
+          "x": 188,
+          "y": 61.6,
+          "w": 64,
+          "h": 122.4,
+          "fill": "#dbeafe",
+          "stroke": "#1e3a8a",
+          "sw": 1.4
+        },
+        {
+          "type": "path",
+          "d": "M 252 184 L 252 109.2 L 316 109.2 L 316 184",
+          "fill": "#e2e8f0",
+          "stroke": "#475569",
+          "sw": 1.5,
+          "dash": "5,4"
+        },
+        {
+          "type": "rect",
+          "x": 316,
+          "y": 150,
+          "w": 64,
+          "h": 34,
+          "fill": "#dbeafe",
+          "stroke": "#1e3a8a",
+          "sw": 1.4
+        },
+        {
+          "type": "text",
+          "x": 92,
+          "y": 144,
+          "text": "5",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 156,
+          "y": 148,
+          "text": "a = ?",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#b91c1c"
+        },
+        {
+          "type": "text",
+          "x": 220,
+          "y": 56,
+          "text": "18",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 284,
+          "y": 148,
+          "text": "b = ?",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#b91c1c"
+        },
+        {
+          "type": "text",
+          "x": 348,
+          "y": 144,
+          "text": "5",
+          "size": 11.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 154,
+          "text": "5",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 120,
+          "text": "10",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 86,
+          "text": "15",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 45,
+          "y": 52,
+          "text": "20",
+          "size": 10.5,
+          "anchor": "end",
+          "fill": "#475569"
+        },
+        {
+          "type": "text",
+          "x": 92,
+          "y": 199,
+          "text": "[11; 12)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 156,
+          "y": 199,
+          "text": "[12; 13)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 220,
+          "y": 199,
+          "text": "[13; 14)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 284,
+          "y": 199,
+          "text": "[14; 15)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 348,
+          "y": 199,
+          "text": "[15; 16)",
+          "size": 10,
+          "anchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "type": "text",
+          "x": 220,
+          "y": 217,
+          "text": "Thời gian chạy 100 m (giây)",
+          "size": 11,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#334155"
+        }
+      ],
+      "solutionElements": [
+        {
+          "type": "rect",
+          "x": 122,
+          "y": 102,
+          "w": 67,
+          "h": 81,
+          "fill": "#ffffff",
+          "stroke": "none"
+        },
+        {
+          "type": "rect",
+          "x": 251,
+          "y": 102,
+          "w": 67,
+          "h": 81,
+          "fill": "#ffffff",
+          "stroke": "none"
+        },
+        {
+          "type": "rect",
+          "x": 124,
+          "y": 75.2,
+          "w": 64,
+          "h": 108.8,
+          "fill": "#bbf7d0",
+          "stroke": "#15803d",
+          "sw": 1.6
+        },
+        {
+          "type": "rect",
+          "x": 252,
+          "y": 143.2,
+          "w": 64,
+          "h": 40.8,
+          "fill": "#fed7aa",
+          "stroke": "#c2410c",
+          "sw": 1.6
+        },
+        {
+          "type": "text",
+          "x": 156,
+          "y": 69,
+          "text": "a = 16",
+          "size": 11.2,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#15803d"
+        },
+        {
+          "type": "text",
+          "x": 284,
+          "y": 137,
+          "text": "b = 6",
+          "size": 11.2,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#c2410c"
+        },
+        {
+          "type": "line",
+          "x1": 207.2,
+          "y1": 46,
+          "x2": 207.2,
+          "y2": 184,
+          "stroke": "#dc2626",
+          "sw": 2.0,
+          "dash": "5,3"
+        },
+        {
+          "type": "rect",
+          "x": 166,
+          "y": 28,
+          "w": 84,
+          "h": 18,
+          "rx": 4,
+          "fill": "#fef2f2",
+          "stroke": "#fca5a5",
+          "sw": 1.0
+        },
+        {
+          "type": "text",
+          "x": 208,
+          "y": 41,
+          "text": "x = 13,3 s",
+          "size": 10.5,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#b91c1c"
+        },
+        {
+          "type": "rect",
+          "x": 304,
+          "y": 76,
+          "w": 72,
+          "h": 21,
+          "rx": 4,
+          "fill": "#eff6ff",
+          "stroke": "#93c5fd",
+          "sw": 1.1
+        },
+        {
+          "type": "text",
+          "x": 340,
+          "y": 90,
+          "text": "s² = 1,2",
+          "size": 11,
+          "bold": true,
+          "anchor": "middle",
+          "fill": "#1d4ed8"
+        },
+        {
+          "type": "line",
+          "x1": 178.0,
+          "y1": 32.0,
+          "x2": 185.5,
+          "y2": 32.0,
+          "stroke": "#b91c1c",
+          "sw": 1.15
+        }
+      ]
+    }
+  }
 }

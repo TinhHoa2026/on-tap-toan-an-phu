@@ -316,15 +316,17 @@ async function exportExamRoomExcelWithSync(roomCode){
 /* --- 4. AI VISION LEARN: PDF BATCH LEARNING VIA GEMINI PRO (0đ API!) --- */
 function getAvlBatchPrompt(){
   const g=document.getElementById("avl-grade")?.value||"12";
-  const ch=document.getElementById("avl-chapter")?.value||`T${g}_C1`;
+  const chSel=document.getElementById("avl-chapter")?.value||"ALL";
+  const chDesc=(chSel==="ALL")?`tự phân loại ĐÚNG chapterId từng bài (VD: T${g}_C1, T${g}_C2, T${g}_C3...)`:`Chương ${chSel}`;
   const note=(document.getElementById("avl-note")?.value||"").trim();
-  return`Bạn là Hội đồng 30 Chuyên gia Toán THPT (GDPT 2018 – KNTT). Hãy đọc TOÀN BỘ các bài toán thực tế / hình vẽ từ file PDF (hoặc ảnh) đính kèm và trích xuất thành danh sách các DẠNG TOÁN MỚI để dạy AI học (Khối ${g}, Chương ${ch}).${note?`\nYêu cầu thêm của GV: ${note}`:""}
+  return`Bạn là Hội đồng 30 Chuyên gia Toán THPT (GDPT 2018 – KNTT). Hãy đọc TOÀN BỘ các bài toán thực tế / hình vẽ từ file PDF (hoặc ảnh) đính kèm và trích xuất thành danh sách các DẠNG TOÁN MỚI để dạy AI học (Khối ${g}, ${chDesc}).${note?`\nYêu cầu thêm của GV: ${note}`:""}
 QUY TẮC:
-- Tách từng dạng bài tiêu biểu (tối đa 8 dạng/lần), diễn đạt tiếng Việt tự nhiên, gần tâm lý học sinh Việt Nam.
-- Với mỗi dạng có hình minh họa trực quan, tạo "svgScene" gồm "elements" (bản thô giả thuyết) và "solutionElements" (đường phụ/tô màu lời giải) nằm trong khung [24..396] x [24..210].
-- Các lệnh hợp lệ trong elements/solutionElements: {"type":"line","x1":0,"y1":0,"x2":100,"y2":100,"stroke":"#0f172a","sw":1.8}, {"type":"polygon","points":"x1,y1 x2,y2 x3,y3","fill":"#dbeafe","opacity":0.5,"stroke":"#1d4ed8","sw":1.5}, {"type":"rect","x":0,"y":0,"w":80,"h":40,"rx":4,"fill":"#f1f5f9","stroke":"#0f172a","sw":1.5}, {"type":"circle","cx":100,"cy":100,"r":30,"fill":"none","stroke":"#1d4ed8","sw":1.8}, {"type":"dot","x":100,"y":100,"fill":"#dc2626","r":3.5}, {"type":"text","x":100,"y":90,"text":"A","size":13,"bold":true,"fill":"#0f172a"}.
+- Tách đủ các dạng bài tiêu biểu (tối đa 12 dạng/lần), diễn đạt tiếng Việt tự nhiên, gần tâm lý học sinh Việt Nam.
+- Ghi chính xác "chapterId" cho TỪNG bài (VD: "T12_C1", "T12_C2", "T12_C3").
+- Với mỗi dạng có hình minh họa trực quan, tạo "svgScene" gồm "elements" (bản thô giả thuyết) và "solutionElements" (đường phụ/tô màu lời giải) nằm trong khung [24..400] x [32..218] (chừa y=20 cho tiêu đề; KHÔNG dùng ellipse).
+- Các lệnh hợp lệ trong elements/solutionElements: line(x1,y1,x2,y2,stroke,sw,dash), arrow(x1,y1,x2,y2,stroke,sw,dash,both,headLen), polygon(points,fill,opacity,stroke,sw), rect(x,y,w,h,rx,fill,stroke,sw), circle(cx,cy,r,fill,stroke,sw), path(d,fill,stroke,sw,dash), dot(x,y,fill,r), text(x,y,text,size,bold,italic,anchor,fill).
 CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON:
-[{"pattern":{"subtopic_tag":"TEN_DANG","title":"Tên dạng toán tiếng Việt","methodSummary":"Các bước giải ngắn gọn","sampleStemLatex":"Đề mẫu 1 câu gọn dùng LaTeX chuẩn $...$","commonTraps":"Bẫy sai hay gặp"},"svgScene":{"sceneKey":"ten_khong_dau","title":"Tên hình","width":420,"height":230,"elements":[],"solutionElements":[]}}]`;
+[{"pattern":{"chapterId":"T12_C1","subtopic_tag":"TEN_DANG","title":"Tên dạng toán tiếng Việt","methodSummary":"Các bước giải ngắn gọn","sampleStemLatex":"Đề mẫu 1 câu gọn dùng LaTeX chuẩn $...$","commonTraps":"Bẫy sai hay gặp"},"svgScene":{"sceneKey":"ten_khong_dau","title":"Tên hình","width":430,"height":236,"elements":[],"solutionElements":[]}}]`;
 }
 
 function toggleAvlGproBox(forceOpen){
@@ -363,7 +365,8 @@ async function importAvlGproBatchJson(){
     if(!Array.isArray(list)||!list.length)throw new Error("Danh sách JSON rỗng.");
 
     const grade=document.getElementById("avl-grade")?.value||"12";
-    const chapterId=document.getElementById("avl-chapter")?.value||`T${grade}_C1`;
+    const selCh=document.getElementById("avl-chapter")?.value||"ALL";
+    const fallbackCh=(selCh&&selCh!=="ALL")?selCh:`T${grade}_C1`;
     const levelTier=typeof global.otapNormalizeExamLevelTier==="function"?global.otapNormalizeExamLevelTier(document.getElementById("avl-level")?.value||"chuan"):"chuan";
     const mem=typeof global.otapLoadSelfLearnMemory==="function"?global.otapLoadSelfLearnMemory():{acceptedRules:[],errorRules:[],learnedPatterns:[]};
     mem.learnedPatterns=Array.isArray(mem.learnedPatterns)?mem.learnedPatterns:[];
@@ -378,7 +381,7 @@ async function importAvlGproBatchJson(){
       if(pRaw&&pRaw.title){
         const pat={
           id:`PAT_PDF_${Date.now().toString(36)}_${i}`,
-          grade,chapterId,levelTier,source:"gemini_pro_pdf_batch",
+          grade,chapterId:String(pRaw.chapterId||item.chapterId||fallbackCh).toUpperCase().trim(),levelTier,source:"gemini_pro_pdf_batch",
           subtopic_tag:String(pRaw.subtopic_tag||`PDF_TOPIC_${i+1}`).toUpperCase().replace(/[^A-Z0-9_]/g,"_"),
           title:String(pRaw.title),
           methodSummary:String(pRaw.methodSummary||""),
@@ -414,7 +417,7 @@ async function importAvlGproBatchJson(){
     const pv=document.getElementById("avl-preview");
     if(pv){
       pv.classList.remove("hidden");
-      pv.innerHTML=`<div style="padding:9px 11px;background:#ecfdf5;border:1.5px solid #86efac;border-radius:8px;color:#065f46;font-size:0.84rem;"><b>✅ ĐÃ DẠY AI HỌC XONG ${patCnt} DẠNG TOÁN &amp; ${svgCnt} HÌNH SVG MỚI (0đ API)!</b>${addedPatterns.map(p=>`<div style="margin-top:4px;">• <b>${escH(p.title)}</b> <code>${escH(p.subtopic_tag)}</code></div>`).join("")}</div>`;
+      pv.innerHTML=`<div style="padding:9px 11px;background:#ecfdf5;border:1.5px solid #86efac;border-radius:8px;color:#065f46;font-size:0.84rem;"><b>✅ ĐÃ DẠY AI HỌC XONG ${patCnt} DẠNG TOÁN &amp; ${svgCnt} HÌNH SVG MỚI (0đ API)!</b>${addedPatterns.map(p=>`<div style="margin-top:4px;">• [${escH(p.chapterId)}] <b>${escH(p.title)}</b> <code>${escH(p.subtopic_tag)}</code></div>`).join("")}</div>`;
     }
     if(st){st.style.color="#059669";st.textContent=syncRes&&syncRes.ok?"✅ Đã học & đồng bộ lên GitHub thành công!":"✅ Đã nạp vào Bộ nhớ AI phiên này.";}
   }catch(err){
