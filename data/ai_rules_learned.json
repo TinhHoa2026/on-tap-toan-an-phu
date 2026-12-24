@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-24T23:46:18.928Z",
+  "updatedAt": "2026-12-24T23:50:28.631Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V30_TYPOGRAPHY_KATEX_MATHTYPE_AND_UNIT_VN",
-      "directive": "Đồng nhất font Be Vietnam Pro (15.8px, đều nét) cho văn bản + KaTeX_Main/KaTeX_Math (1.05em) cho công thức toán; sửa dứt điểm lỗi \\uE01A trong \\setminus, tích hợp đủ 31 ký hiệu toán 10-11-12 từ otap_mathtype_font_patch, đổi đơn vị km/min -> km/phút, xóa dấu chấm lạc sau hình vẽ và chuẩn hóa Q1/Q3/ΔQ."
-    },
     {
       "id": "ACC_V30_VISUAL_HYGIENE_FAST_EXAM_AND_FULL_AI_CLONE",
       "directive": "Cấm tuyệt đối chèn sơ đồ hộp sản xuất/lợi nhuận và cấm chèn 2 hình (đề + giải) vào câu hỏi; đẩy lệch nhãn drone_xyz kèm viền trắng chống che vectơ; tăng tốc mở Thi thử (<30ms, bỏ quét lại toàn kho); nhân bản AI lấy đủ 100% số câu đề gốc kể cả trong Đề GV soạn kèm chọn tỉ lệ không trùng & chế độ lưu; cho sửa trực tiếp S1-S4 và gợi ý không lộ đáp án khi thi online."
@@ -277,6 +273,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Khảo sát thời gian tự học hàng ngày (phút) của 40 học sinh lớp 12A thu được\"",
       "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "TOVR_my27shsm",
+      "qFp": "một câu lạc bộ thư viện trường học in tập san với chi phí cố định là 12 triệu đồng và chi phí in ấn mỗi cuốn l",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_BT → T12_C3_B10",
+      "updatedAt": "25/12/2026"
     }
   ],
   "errorRules": [
@@ -434,6 +437,14 @@
       "id": "OVR_my27n54f",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Khảo sát thời gian tự học hàng ngày (phút) của 40 học sinh lớp 12A thu được\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "OVR_my27shsm",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_BT → T12_C3_B10",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "25/12/2026"
