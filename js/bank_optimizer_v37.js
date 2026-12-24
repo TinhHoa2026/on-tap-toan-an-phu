@@ -1,0 +1,437 @@
+(function(global){
+"use strict";
+
+function escH(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function setSmMsg(html,isErr){
+  const el=document.getElementById("sm-v37-result")||document.getElementById("sm-opt-result");
+  if(!el)return;
+  el.style.color=isErr?"#dc2626":"#065f46";
+  el.innerHTML=html;
+}
+function getGhCfg(){
+  let cfg={repo:"TinhHoa2026/on-tap-toan-an-phu",token:""};
+  try{cfg={...cfg,...JSON.parse(localStorage.getItem("GH_SYNC_CFG")||"{}")};}catch(_){}
+  return{
+    repo:String(cfg.repo||"TinhHoa2026/on-tap-toan-an-phu").trim(),
+    token:String(cfg.token||"").trim()
+  };
+}
+function estBytes(val){try{return new Blob([typeof val==="string"?val:JSON.stringify(val)]).size;}catch(_){return JSON.stringify(val||"").length;}}
+
+/* --- 1. PURGE BROKEN WMF/EMF + AUTO-CANVAS PNG & COMPRESS REAL IMAGES TO WEBP --- */
+async function cleanFieldMedia(rawStr,stats){
+  if(typeof rawStr!=="string"||!rawStr||rawStr.indexOf("<img")===-1)return rawStr;
+  let out=rawStr;
+  out=out.replace(/<img\b[^>]*src=["']data:image\/(?:x-wmf|wmf|x-emf|emf|tiff)[^"']*["'][^>]*>/gi,()=>{
+    stats.wmfRemoved++;
+    return'<span class="mt-wmf-fallback">[Công thức MathType]</span>';
+  });
+  const hasDiagTag=/\[(?:DIAGRAM|WEB_MODEL)\s*:/i.test(out);
+  if(hasDiagTag){
+    out=out.replace(/<img\b[^>]*src=["']data:image\/png;base64,[^"']{4000,}["'][^>]*>/gi,()=>{
+      stats.autoPngRemoved++;
+      return"";
+    });
+  }
+  out=out.replace(/<img\b[^>]*src=["']data:image\/png;base64,[^"']{4000,}["'][^>]*alt=["'](?:Đồ thị hàm số|Bảng biến thiên|Bảng phân bố tần số ghép nhóm|Hình minh họa bài toán thực tế|Hình vẽ giả thuyết|Hình minh họa lời giải)["'][^>]*>/gi,()=>{
+    stats.autoPngRemoved++;
+    return"";
+  });
+  if(typeof global.compressImageDataUrl==="function"){
+    const imgRx=/(<img\b[^>]*\bsrc=["'])(data:image\/(?:png|jpeg|jpg|webp|gif);base64,[^"']{18000,})(["'][^>]*>)/gi;
+    const matches=[...out.matchAll(imgRx)];
+    for(const m of matches){
+      const oldSrc=m[2];
+      try{
+        const nextSrc=await global.compressImageDataUrl(oldSrc,640,0.68);
+        if(nextSrc&&nextSrc.length<oldSrc.length*0.92){
+          out=out.replace(oldSrc,()=>nextSrc);
+          stats.webpCompressed++;
+        }
+      }catch(_){}
+    }
+  }
+  return out;
+}
+
+async function runBankMediaPurgeAndCompress(){
+  const btn=document.getElementById("btn-sm-v37-purge");
+  if(btn){btn.disabled=true;btn.textContent="⏳ Đang lọc & nén...";}
+  setSmMsg("⏳ Đang quét toàn bộ Ngân hàng câu hỏi để lọc ảnh WMF/EMF rác & nén ảnh thật sang WebP (giữ 100% câu hỏi)...");
+  try{
+    const saved=typeof global.otapReadJson==="function"?global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]):[];
+    const beforeBytes=estBytes(saved);
+    const stats={wmfRemoved:0,autoPngRemoved:0,webpCompressed:0,questionsTouched:0};
+    const nextSaved=[];
+    for(const rawQ of (Array.isArray(saved)?saved:[])){
+      if(!rawQ||typeof rawQ!=="object")continue;
+      const q=typeof global.otapCompactQuestionForStorage==="function"?global.otapCompactQuestionForStorage(rawQ):{...rawQ};
+      const prevLen=JSON.stringify(q).length;
+      if(typeof q.q==="string")q.q=await cleanFieldMedia(q.q,stats);
+      if(typeof q.solution==="string")q.solution=await cleanFieldMedia(q.solution,stats);
+      if(Array.isArray(q.options)){
+        const opts=[];for(const o of q.options)opts.push(typeof o==="string"?await cleanFieldMedia(o,stats):o);
+        q.options=opts;
+      }
+      if(Array.isArray(q.statements)){
+        const sts=[];for(const st of q.statements)sts.push(st&&typeof st.text==="string"?{...st,text:await cleanFieldMedia(st.text,stats)}:st);
+        q.statements=sts;
+      }
+      if(JSON.stringify(q).length!==prevLen)stats.questionsTouched++;
+      nextSaved.push(q);
+    }
+    if(nextSaved.length>0&&typeof global.otapWriteJson==="function"){
+      global.otapWriteJson("CUSTOM_WORD_QUESTIONS",nextSaved);
+      if(typeof global.REGISTER_QUESTIONS==="function")global.REGISTER_QUESTIONS(nextSaved,{overrideExisting:true});
+    }
+    const afterBytes=estBytes(nextSaved);
+    const beforeKB=Math.round(beforeBytes/1024);
+    const afterKB=Math.round(afterBytes/1024);
+    const pct=beforeBytes>0?Math.max(0,Math.round(((beforeBytes-afterBytes)/beforeBytes)*100)):0;
+    if(typeof global.renderStorageManagerModalContent==="function")global.renderStorageManagerModalContent();
+    setSmMsg(`✅ <b>Đã giữ nguyên 100% (${nextSaved.length} câu)!</b> • Dung lượng: <b>${beforeKB.toLocaleString("vi-VN")} KB → ${afterKB.toLocaleString("vi-VN")} KB</b> (giảm <b>${pct}%</b>) • Gỡ <b>${stats.wmfRemoved}</b> ảnh WMF hỏng, <b>${stats.autoPngRemoved}</b> PNG thừa, nén <b>${stats.webpCompressed}</b> ảnh thật sang WebP (${stats.questionsTouched} câu tối ưu).`);
+  }catch(err){
+    setSmMsg(`❌ Lỗi nén lọc ảnh rác: ${escH(err.message||err)}`,true);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent="🧹 Quét & Nén ảnh rác";}
+  }
+}
+
+/* --- 2. SPLIT QUESTION BANK INTO LIGHTWEIGHT PER-GRADE/CHAPTER JSON FILES --- */
+function buildSplitBankFilesMap(){
+  const delSet=typeof global.getDeletedBankQuestionIdsSet==="function"?global.getDeletedBankQuestionIdsSet():new Set();
+  const byId=new Map();
+  const saved=typeof global.otapReadJson==="function"?global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]):[];
+  const allSrc=[...(Array.isArray(global.ALL_QUESTIONS)?global.ALL_QUESTIONS:[]),...(Array.isArray(saved)?saved:[])];
+  allSrc.forEach(q=>{
+    if(!q||typeof q!=="object"||!q.id||delSet.has(q.id))return;
+    const compact=typeof global.otapCompactQuestionForStorage==="function"?global.otapCompactQuestionForStorage(q):{...q};
+    byId.set(String(compact.id),compact);
+  });
+  const grouped={};
+  byId.forEach(q=>{
+    const g=["10","11","12"].includes(String(q.grade))?String(q.grade):"12";
+    const ch=String(q.chapterId||`T${g}_OTHER`).replace(/[^A-Za-z0-9_-]/g,"_");
+    if(!grouped[g])grouped[g]={};
+    if(!grouped[g][ch])grouped[g][ch]=[];
+    grouped[g][ch].push(q);
+  });
+  const files=[];
+  const manifest={version:"1.0",updatedAt:new Date().toISOString(),totalQuestions:byId.size,grades:{}};
+  ["10","11","12"].forEach(g=>{
+    const chMap=grouped[g]||{};
+    manifest.grades[g]=[];
+    Object.keys(chMap).sort().forEach(ch=>{
+      const arr=chMap[ch];
+      const relPath=`ngan-hang-de/khoi-${g}/${ch}.json`;
+      const content=JSON.stringify(arr);
+      const kb=Math.max(1,Math.round(estBytes(content)/1024));
+      files.push({path:relPath,content,kb,count:arr.length});
+      manifest.grades[g].push({chapterId:ch,path:relPath,count:arr.length,kb});
+    });
+  });
+  const mPath="ngan-hang-de/index_manifest.json";
+  files.unshift({path:mPath,content:JSON.stringify(manifest,null,2),kb:Math.max(1,Math.round(estBytes(manifest)/1024)),count:byId.size});
+  return{files,manifest};
+}
+
+async function exportSplitBankZipByGradeChapter(){
+  setSmMsg("⏳ Đang đóng gói Ngân hàng câu hỏi tách nhẹ theo Khối–Chương...");
+  try{
+    const okZip=typeof global.otapEnsureVendorLib==="function"?await global.otapEnsureVendorLib("jszip"):Boolean(global.JSZip);
+    if(!okZip||typeof global.JSZip==="undefined")throw new Error("Không tải được JSZip.");
+    const {files,manifest}=buildSplitBankFilesMap();
+    if(!manifest.totalQuestions)throw new Error("Ngân hàng hiện chưa có câu hỏi nào để xuất.");
+    const zip=new global.JSZip();
+    files.forEach(f=>zip.file(f.path,f.content));
+    const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:9}});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download="ngan_hang_tach_khoi_chuong.zip";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    setSmMsg(`✅ Đã tải <b>ngan_hang_tach_khoi_chuong.zip</b> gồm <b>${manifest.totalQuestions} câu</b> chia thành <b>${files.length-1} file JSON nhỏ</b> (${Math.round(blob.size/1024)} KB nén)!`);
+  }catch(err){
+    setSmMsg(`❌ Lỗi xuất ZIP ngân hàng: ${escH(err.message||err)}`,true);
+  }
+}
+
+async function ghApi(url,token,method,bodyObj){
+  const resp=await fetch(url,{
+    method:method||"GET",
+    headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"Content-Type":"application/json"},
+    body:bodyObj?JSON.stringify(bodyObj):undefined
+  });
+  const txt=await resp.text();
+  let j={};try{j=txt?JSON.parse(txt):{};}catch(_){}
+  if(!resp.ok)throw new Error(`GitHub API ${resp.status}: ${j.message||txt.slice(0,140)}`);
+  return j;
+}
+
+async function pushSplitBankToGitHubAtomic(){
+  const {repo,token}=getGhCfg();
+  if(!token){alert("Thầy chưa lưu GitHub Token. Hãy dán GitHub Token trong mục 🚀 Phát hành hoặc 🛡️ Quản trị trước nhé.");return;}
+  if(!confirm("Đẩy toàn bộ Ngân hàng câu hỏi (đã tách file JSON nhỏ theo Khối–Chương) lên kho GitHub trong 1 Commit?\nSau khi báo thành công, thầy có thể yên tâm dọn CUSTOM_WORD_QUESTIONS để nhẹ máy!"))return;
+  const btn=document.getElementById("btn-sm-v37-push-bank");
+  if(btn){btn.disabled=true;btn.textContent="⏳ Đang đẩy...";}
+  try{
+    const {files,manifest}=buildSplitBankFilesMap();
+    if(!manifest.totalQuestions)throw new Error("Không có câu hỏi để đẩy.");
+    const apiBase=`https://api.github.com/repos/${repo}`;
+    const refData=await ghApi(`${apiBase}/git/ref/heads/main`,token,"GET");
+    const headSha=refData?.object?.sha;
+    const headCommit=await ghApi(`${apiBase}/git/commits/${headSha}`,token,"GET");
+    const baseTreeSha=headCommit?.tree?.sha;
+    const treeItems=[];
+    for(let i=0;i<files.length;i++){
+      setSmMsg(`☁️ Đang đẩy ${i+1}/${files.length}: <code>${escH(files[i].path)}</code> (${files[i].kb} KB)...`);
+      const blob=await ghApi(`${apiBase}/git/blobs`,token,"POST",{content:files[i].content,encoding:"utf-8"});
+      treeItems.push({path:files[i].path,mode:"100644",type:"blob",sha:blob.sha});
+    }
+    const newTree=await ghApi(`${apiBase}/git/trees`,token,"POST",{base_tree:baseTreeSha,tree:treeItems});
+    const newCommit=await ghApi(`${apiBase}/git/commits`,token,"POST",{
+      message:`chore(bank): sync split question bank (${manifest.totalQuestions} questions, ${files.length-1} chapter files)`,
+      tree:newTree.sha,parents:[headSha]
+    });
+    await ghApi(`${apiBase}/git/refs/heads/main`,token,"PATCH",{sha:newCommit.sha,force:false});
+    global._otapSplitBankManifest=null;
+    global._otapSplitBankManifestMissing=false;
+    global._otapSplitBankLoadedGrades={};
+    setSmMsg(`✅ <b>ĐÃ ĐẨY THÀNH CÔNG ${manifest.totalQuestions} CÂU (${files.length-1} file nhẹ) LÊN GITHUB!</b> (Commit <code>${newCommit.sha.slice(0,7)}</code>). Giờ thầy có thể tích ô dọn <code>CUSTOM_WORD_QUESTIONS</code> an toàn để giải phóng bộ nhớ trình duyệt!`);
+  }catch(err){
+    setSmMsg(`❌ Lỗi đẩy Ngân hàng lên GitHub: ${escH(err.message||err)}`,true);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent="☁️ Đẩy tách Khối–Chương lên GitHub";}
+  }
+}
+
+/* --- 3. ROOM EXCEL EXPORT WITH AUTO GOOGLE SHEETS PULL & MULTI-EXAM AGGREGATION --- */
+async function exportExamRoomExcelWithSync(roomCode){
+  const code=String(roomCode||"").toUpperCase().trim();
+  const room=(typeof global.getSavedExamRooms==="function"?global.getSavedExamRooms():[]).find(r=>r&&String(r.code||"").toUpperCase()===code);
+  if(!room){alert("Không tìm thấy phòng thi "+code);return;}
+  const smEl=document.getElementById("erm-staff-msg");
+  const setRm=(txt,err)=>{if(smEl){smEl.style.color=err?"#dc2626":"#0f766e";smEl.innerHTML=txt;}};
+
+  setRm(`⏳ Đang tải thư viện Excel & kéo điểm mới nhất từ Google Sheets cho phòng <b>${escH(code)}</b>...`);
+  const okX=typeof global.otapEnsureVendorLib==="function"?await global.otapEnsureVendorLib("xlsx"):Boolean(global.XLSX);
+  if(!okX||typeof global.XLSX==="undefined"){alert("Không tải được thư viện xuất Excel (XLSX).");return;}
+
+  const sheetsUrl=(global.siteConfig&&global.siteConfig.sheetsUrl)||"";
+  let sheetDiag="";
+  let addedNow=0;
+  if(sheetsUrl){
+    try{
+      const sep=sheetsUrl.includes("?")?"&":"?";
+      const resp=await fetch(`${sheetsUrl}${sep}action=getScores&t=${Date.now()}`);
+      const rawTxt=await resp.text();
+      let data=null;
+      try{data=JSON.parse(rawTxt);}catch(_){sheetDiag="Google Sheets chưa trả về JSON (cần kiểm tra quyền Web App: 'Bất kỳ ai' & triển khai lại phiên bản mới).";}
+      if(Array.isArray(data)){
+        if(typeof global.loadExamRecordsFromStorage==="function")global.loadExamRecordsFromStorage();
+        const curRecs=Array.isArray(global.examRecords)?global.examRecords:[];
+        const existingKeys=new Set(curRecs.map(r=>`${r.time}_${r.cls}_${r.name}_${r.exam}`));
+        data.forEach(row=>{
+          const key=`${row.time}_${row.cls}_${row.name}_${row.exam}`;
+          if(!existingKeys.has(key)){
+            curRecs.push({
+              time:row.time||"",name:row.name||"",cls:row.cls||"",exam:row.exam||"",
+              score:parseFloat(row.score)||0,detail:row.detail||"",
+              tabSwitches:parseInt((String(row.detail||"").match(/Tab:(\d+)/)||[0,0])[1],10)||0,
+              status:"DONE"
+            });
+            addedNow++;
+          }
+        });
+        if(addedNow>0&&typeof global.saveExamRecordsToStorage==="function")global.saveExamRecordsToStorage();
+        if(data.length===0)sheetDiag="Google Sheets hiện có 0 dòng điểm (học sinh có thể đang làm dở chưa bấm 'Nộp bài').";
+      }
+    }catch(netErr){
+      sheetDiag=`Không kết nối được Google Sheets (${netErr.message}) — đang dùng dữ liệu tạm trên máy.`;
+    }
+  }else{
+    sheetDiag="Chưa cấu hình URL Google Sheets trong Quản trị.";
+  }
+
+  const allEx=typeof global.getAllExamsList==="function"?global.getAllExamsList(true):[];
+  const poolIds=Array.isArray(room.examIds)&&room.examIds.length>0?room.examIds:[room.examId];
+  const matchSet=new Set();
+  const titleById=new Map();
+  poolIds.forEach(eid=>{
+    if(!eid)return;
+    matchSet.add(String(eid));
+    const exObj=allEx.find(x=>x&&x.id===eid);
+    if(exObj&&exObj.title){matchSet.add(String(exObj.title));titleById.set(String(eid),exObj.title);}
+  });
+  (Array.isArray(room.examTitles)?room.examTitles:[]).forEach(t=>{if(t)matchSet.add(String(t));});
+  if(room.examTitle)matchSet.add(String(room.examTitle));
+
+  const doneRecs=(Array.isArray(global.examRecords)?global.examRecords:[]).filter(r=>
+    r&&r.status==="DONE"&&matchSet.has(String(r.exam||""))
+  );
+  if(doneRecs.length===0){
+    const msg=`Chưa có học sinh nào nộp bài cho phòng "${code}" (${poolIds.length} đề).${sheetDiag?`\n\n📌 Nguyên nhân: ${sheetDiag}`:""}\n\nLưu ý: học sinh phải bấm nút "Nộp bài" thì điểm mới được ghi vào Google Sheets.`;
+    setRm(`⚠️ Phòng <b>${escH(code)}</b>: 0 bài đã nộp. ${escH(sheetDiag)}`,true);
+    alert(msg);
+    return;
+  }
+
+  const rows=doneRecs.map((r,idx)=>({
+    "STT":idx+1,
+    "Họ và tên":r.name||"",
+    "Lớp":r.cls||"",
+    "Đề đã làm":titleById.get(String(r.exam))||r.exam||"",
+    "Thời gian nộp":r.time||"",
+    "Điểm số":isNaN(Number(r.score))?r.score:Number(r.score),
+    "Chi tiết":r.detail||"",
+    "Số lần chuyển tab":Number(r.tabSwitches||0)
+  }));
+  const byCls={};
+  rows.forEach(rw=>{
+    const c=rw["Lớp"]||"Chưa rõ";
+    if(!byCls[c])byCls[c]=[];
+    const sc=Number(rw["Điểm số"]);
+    if(isFinite(sc))byCls[c].push(sc);
+  });
+  const summaryRows=Object.keys(byCls).sort().map(c=>{
+    const arr=byCls[c];
+    const avg=arr.length?(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(2):"0.00";
+    return{"Lớp":c,"Số HS đã nộp":arr.length,"Điểm TB":Number(avg),"Cao nhất":arr.length?Math.max(...arr):0,"Thấp nhất":arr.length?Math.min(...arr):0};
+  });
+
+  const safeSheetName=`Diem_${code.replace(/[:\\/?*\[\]]/g,"_").slice(0,22)}`;
+  const wb=global.XLSX.utils.book_new();
+  const ws1=global.XLSX.utils.json_to_sheet(rows);
+  ws1["!cols"]=[{wch:5},{wch:25},{wch:9},{wch:30},{wch:19},{wch:9},{wch:20},{wch:14}];
+  global.XLSX.utils.book_append_sheet(wb,ws1,safeSheetName);
+  const ws2=global.XLSX.utils.json_to_sheet(summaryRows.length?summaryRows:[{"Ghi chú":"Không có"}]);
+  ws2["!cols"]=[{wch:12},{wch:14},{wch:10},{wch:10},{wch:10}];
+  global.XLSX.utils.book_append_sheet(wb,ws2,"Tong_Hop_Lop");
+  global.XLSX.writeFile(wb,`Diem_PhongThi_${code}_${new Date().toISOString().slice(0,10)}.xlsx`);
+
+  setRm(`✅ Đã xuất Excel phòng <b>${escH(code)}</b> gồm <b>${rows.length} bài đã nộp</b>${addedNow?` (vừa đồng bộ thêm +${addedNow} bài từ Sheets)`:""}!`);
+  if(typeof global.refreshStatsDashboard==="function")global.refreshStatsDashboard();
+}
+
+/* --- 4. AI VISION LEARN: PDF BATCH LEARNING VIA GEMINI PRO (0đ API!) --- */
+function getAvlBatchPrompt(){
+  const g=document.getElementById("avl-grade")?.value||"12";
+  const ch=document.getElementById("avl-chapter")?.value||`T${g}_C1`;
+  const note=(document.getElementById("avl-note")?.value||"").trim();
+  return`Bạn là Hội đồng 30 Chuyên gia Toán THPT (GDPT 2018 – KNTT). Hãy đọc TOÀN BỘ các bài toán thực tế / hình vẽ từ file PDF (hoặc ảnh) đính kèm và trích xuất thành danh sách các DẠNG TOÁN MỚI để dạy AI học (Khối ${g}, Chương ${ch}).${note?`\nYêu cầu thêm của GV: ${note}`:""}
+QUY TẮC:
+- Tách từng dạng bài tiêu biểu (tối đa 8 dạng/lần), diễn đạt tiếng Việt tự nhiên, gần tâm lý học sinh Việt Nam.
+- Với mỗi dạng có hình minh họa trực quan, tạo "svgScene" gồm "elements" (bản thô giả thuyết) và "solutionElements" (đường phụ/tô màu lời giải) nằm trong khung [24..396] x [24..210].
+- Các lệnh hợp lệ trong elements/solutionElements: {"type":"line","x1":0,"y1":0,"x2":100,"y2":100,"stroke":"#0f172a","sw":1.8}, {"type":"polygon","points":"x1,y1 x2,y2 x3,y3","fill":"#dbeafe","opacity":0.5,"stroke":"#1d4ed8","sw":1.5}, {"type":"rect","x":0,"y":0,"w":80,"h":40,"rx":4,"fill":"#f1f5f9","stroke":"#0f172a","sw":1.5}, {"type":"circle","cx":100,"cy":100,"r":30,"fill":"none","stroke":"#1d4ed8","sw":1.8}, {"type":"dot","x":100,"y":100,"fill":"#dc2626","r":3.5}, {"type":"text","x":100,"y":90,"text":"A","size":13,"bold":true,"fill":"#0f172a"}.
+CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON:
+[{"pattern":{"subtopic_tag":"TEN_DANG","title":"Tên dạng toán tiếng Việt","methodSummary":"Các bước giải ngắn gọn","sampleStemLatex":"Đề mẫu 1 câu gọn dùng LaTeX chuẩn $...$","commonTraps":"Bẫy sai hay gặp"},"svgScene":{"sceneKey":"ten_khong_dau","title":"Tên hình","width":420,"height":230,"elements":[],"solutionElements":[]}}]`;
+}
+
+function toggleAvlGproBox(forceOpen){
+  const box=document.getElementById("avl-gpro-box");
+  if(!box)return;
+  if(forceOpen===true)box.classList.remove("hidden");
+  else box.classList.toggle("hidden");
+  if(!box.classList.contains("hidden")){
+    const ta=document.getElementById("avl-gpro-io");
+    if(ta&&!ta.value.trim())ta.value=getAvlBatchPrompt();
+  }
+}
+
+function copyAvlGproPrompt(){
+  toggleAvlGproBox(true);
+  const pr=getAvlBatchPrompt();
+  const ta=document.getElementById("avl-gpro-io");
+  if(ta){ta.value=pr;ta.select();}
+  try{navigator.clipboard.writeText(pr);}catch(_){}
+  const st=document.getElementById("avl-status");
+  if(st){st.style.color="#0f766e";st.textContent="📋 Đã chép lệnh! Thả file PDF vào Gemini Pro web → dán JSON trả về vào ô dưới rồi bấm Nạp hàng loạt (0đ API).";}
+}
+
+async function importAvlGproBatchJson(){
+  const ta=document.getElementById("avl-gpro-io");
+  const st=document.getElementById("avl-status");
+  if(!ta||!ta.value.trim()){alert("Thầy dán đoạn JSON kết quả từ Gemini Pro web vào ô trước nhé.");return;}
+  try{
+    const raw=ta.value.trim();
+    const mArr=raw.match(/\[[\s\S]*\]/);
+    const mObj=raw.match(/\{[\s\S]*\}/);
+    let list=[];
+    if(mArr){list=JSON.parse(mArr[0]);}
+    else if(mObj){list=[JSON.parse(mObj[0])];}
+    else throw new Error("Không tìm thấy JSON hợp lệ ([...] hoặc {...}).");
+    if(!Array.isArray(list)||!list.length)throw new Error("Danh sách JSON rỗng.");
+
+    const grade=document.getElementById("avl-grade")?.value||"12";
+    const chapterId=document.getElementById("avl-chapter")?.value||`T${grade}_C1`;
+    const levelTier=typeof global.otapNormalizeExamLevelTier==="function"?global.otapNormalizeExamLevelTier(document.getElementById("avl-level")?.value||"chuan"):"chuan";
+    const mem=typeof global.otapLoadSelfLearnMemory==="function"?global.otapLoadSelfLearnMemory():{acceptedRules:[],errorRules:[],learnedPatterns:[]};
+    mem.learnedPatterns=Array.isArray(mem.learnedPatterns)?mem.learnedPatterns:[];
+
+    let patCnt=0,svgCnt=0;
+    const addedPatterns=[];
+    list.forEach((item,i)=>{
+      if(!item||typeof item!=="object")return;
+      const pRaw=item.pattern||(item.title?item:null);
+      const sRaw=item.svgScene||null;
+      const sKey=sRaw&&sRaw.sceneKey?String(sRaw.sceneKey).toLowerCase().replace(/[^a-z0-9_]/g,"_"):"";
+      if(pRaw&&pRaw.title){
+        const pat={
+          id:`PAT_PDF_${Date.now().toString(36)}_${i}`,
+          grade,chapterId,levelTier,source:"gemini_pro_pdf_batch",
+          subtopic_tag:String(pRaw.subtopic_tag||`PDF_TOPIC_${i+1}`).toUpperCase().replace(/[^A-Z0-9_]/g,"_"),
+          title:String(pRaw.title),
+          methodSummary:String(pRaw.methodSummary||""),
+          sampleStemLatex:String(pRaw.sampleStemLatex||""),
+          commonTraps:String(pRaw.commonTraps||""),
+          sceneKey:sKey,
+          createdAt:new Date().toLocaleDateString("vi-VN")
+        };
+        mem.learnedPatterns=mem.learnedPatterns.filter(x=>x&&x.title!==pat.title);
+        mem.learnedPatterns.push(pat);
+        addedPatterns.push(pat);
+        patCnt++;
+      }
+      if(sRaw&&Array.isArray(sRaw.elements)&&sRaw.elements.length>0&&global.MATH_SVG_ENGINE&&typeof global.MATH_SVG_ENGINE.registerCustomScene==="function"){
+        const sceneDef={
+          sceneKey:sKey||`pdf_scene_${Date.now().toString(36)}_${i}`,
+          title:String(sRaw.title||pRaw?.title||"Hình PDF mới"),
+          width:Math.min(560,Math.max(320,Number(sRaw.width)||420)),
+          height:Math.min(320,Math.max(180,Number(sRaw.height)||230)),
+          defaults:sRaw.defaults||{},
+          elements:sRaw.elements,
+          solutionElements:Array.isArray(sRaw.solutionElements)?sRaw.solutionElements:[]
+        };
+        global.MATH_SVG_ENGINE.registerCustomScene(sceneDef.sceneKey,sceneDef,true);
+        svgCnt++;
+      }
+    });
+    if(mem.learnedPatterns.length>60)mem.learnedPatterns=mem.learnedPatterns.slice(-60);
+    if(typeof global.otapSaveSelfLearnMemory==="function")global.otapSaveSelfLearnMemory(mem);
+    if(addedPatterns.length&&typeof global.otapInjectLearnedPatternsIntoTaxonomy==="function")global.otapInjectLearnedPatternsIntoTaxonomy(addedPatterns);
+    const syncRes=typeof global.otapPushSelfLearnKnowledgeToGitHub==="function"?await global.otapPushSelfLearnKnowledgeToGitHub(true):null;
+    document.getElementById("avl-gpro-box")?.classList.add("hidden");
+    const pv=document.getElementById("avl-preview");
+    if(pv){
+      pv.classList.remove("hidden");
+      pv.innerHTML=`<div style="padding:9px 11px;background:#ecfdf5;border:1.5px solid #86efac;border-radius:8px;color:#065f46;font-size:0.84rem;"><b>✅ ĐÃ DẠY AI HỌC XONG ${patCnt} DẠNG TOÁN &amp; ${svgCnt} HÌNH SVG MỚI (0đ API)!</b>${addedPatterns.map(p=>`<div style="margin-top:4px;">• <b>${escH(p.title)}</b> <code>${escH(p.subtopic_tag)}</code></div>`).join("")}</div>`;
+    }
+    if(st){st.style.color="#059669";st.textContent=syncRes&&syncRes.ok?"✅ Đã học & đồng bộ lên GitHub thành công!":"✅ Đã nạp vào Bộ nhớ AI phiên này.";}
+  }catch(err){
+    if(st){st.style.color="#dc2626";st.textContent="❌ Lỗi đọc JSON: "+(err.message||err);}
+  }
+}
+
+global.OTAP_BANK_OPT_V37={
+  version:"1.0-v37",
+  runBankMediaPurgeAndCompress,
+  buildSplitBankFilesMap,
+  exportSplitBankZipByGradeChapter,
+  pushSplitBankToGitHubAtomic,
+  exportExamRoomExcelWithSync,
+  getAvlBatchPrompt,
+  toggleAvlGproBox,
+  copyAvlGproPrompt,
+  importAvlGproBatchJson
+};
+})(window);
