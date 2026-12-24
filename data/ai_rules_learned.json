@@ -1,46 +1,7 @@
 {
-  "version": "6.0",
-  "updatedAt": "2026-12-24T01:07:02.070Z",
+  "version": "2.0",
+  "updatedAt": "2026-12-24T01:20:55.578Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_mxxgiz6m",
-      "qFp": "một công ty du lịch tổ chức tour tham quan vùng biển đảo doanh thu r triệu đồng từ số lượng khách đăng ký x đư",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\""
-    },
-    {
-      "id": "TOVR_mxxgjjog",
-      "qFp": "một vật chuyển động thẳng xác định bởi phương trình quãng đường s t = t^3 - 3t^2 + 5t + 2 trong đó t tính bằng",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\""
-    },
-    {
-      "id": "TOVR_mxy8wdbv",
-      "qFp": "cho hàm số y = x+1 + frac 1 x+1 có đồ thị như hình vẽ đường tiệm cận xiên của đồ thị hàm số này là gì",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B3 → T12_C1_B2",
-      "updatedAt": "22/12/2026"
-    },
-    {
-      "id": "TOVR_mxxgouf6",
-      "qFp": "một bể nước có dung tích được thiết kế theo hàm số biểu thị lượng nước tích lũy sau thời gian t giờ là f t = f",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T11_C5_B16",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T11_C5_B16"
-    },
-    {
-      "id": "TOVR_mxxgq7xl",
-      "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4"
-    },
     {
       "id": "TOVR_mxxgsenq",
       "qFp": "một câu lạc bộ sách của trường lên kế hoạch mua hai loại sách tham khảo để phục vụ thư viện giá mỗi cuốn loại ",
@@ -294,6 +255,46 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ tọa độ Oxyz(đơn vị mét), hai chiếc drone A và B xuấ\"",
       "updatedAt": "24/12/2026"
+    },
+    {
+      "id": "TOVR_mxxgiz6m",
+      "qFp": "một công ty du lịch tổ chức tour tham quan vùng biển đảo doanh thu r triệu đồng từ số lượng khách đăng ký x đư",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một công ty du lịch tổ chức tour tham quan vùng biển đảo. Doanh thu R(triệu\""
+    },
+    {
+      "id": "TOVR_mxxgjjog",
+      "qFp": "một vật chuyển động thẳng xác định bởi phương trình quãng đường s t = t^3 - 3t^2 + 5t + 2 trong đó t tính bằng",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng xác định bởi phương trình quãng đường s(t) = t3 -\""
+    },
+    {
+      "id": "TOVR_mxy8wdbv",
+      "qFp": "cho hàm số y = x+1 + frac 1 x+1 có đồ thị như hình vẽ đường tiệm cận xiên của đồ thị hàm số này là gì",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B3 → T12_C1_B2",
+      "updatedAt": "22/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B3 → T12_C1_B2"
+    },
+    {
+      "id": "TOVR_mxxgouf6",
+      "qFp": "một bể nước có dung tích được thiết kế theo hàm số biểu thị lượng nước tích lũy sau thời gian t giờ là f t = f",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T11_C5_B16",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T11_C5_B16"
+    },
+    {
+      "id": "TOVR_mxxgq7xl",
+      "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4"
     }
   ],
   "errorRules": [
@@ -417,12 +418,12 @@
       "updatedAt": "21/12/2026"
     },
     {
-      "id": "OVR_mxy8wdbv",
+      "id": "OVR_my0v33g1",
       "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C1_B3 → T12_C1_B2",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ tọa độ Oxyz(đơn vị mét), hai chiếc drone A và B xuấ\"",
       "count": 1,
       "source": "teacher_override",
-      "updatedAt": "22/12/2026"
+      "updatedAt": "24/12/2026"
     },
     {
       "id": "IMP_my0bd9wp",
@@ -439,15 +440,6 @@
       "count": 1,
       "source": "word_pdf_import",
       "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "OVR_my0v33g1",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ tọa độ Oxyz(đơn vị mét), hai chiếc drone A và B xuấ\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "24/12/2026"
     }
-  ],
-  "learnedPatterns": []
+  ]
 }
