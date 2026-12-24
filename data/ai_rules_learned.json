@@ -1,51 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-24T00:53:27.152Z",
+  "updatedAt": "2026-12-24T00:56:31.444Z",
   "acceptedRules": [
-    {
-      "id": "ACC_mxw37k6i_h2r",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một cổng chào của khu du lịch có dạng hình parabol y = ax^2 + bx + c gắn trên hệ trục tọa độ oxy với đơn vị tr",
-      "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
-      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
-      "createdAt": "20/12/2026"
-    },
-    {
-      "id": "ACC_mxw3i39c_j4y",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một hộ nông dân dùng 40 text m lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn ",
-      "reasonKey": "Trùng bối cảnh thực tế (open_tank) trong cùng đề",
-      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (open_tank) trong cùng đề): \"Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quan...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxw4p1c3_lss",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khác",
-      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
-      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty du lịch tổ chức tour tham quan với giá vé hiện...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "ACC_mxwou9gp",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + m + 2 x + 1 đồng biến ",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y...\"",
-      "createdAt": "21/12/2026"
-    },
-    {
-      "id": "TOVR_mxxg7x7f",
-      "qFp": "tìm giá trị lớn nhất của f x = -x^2 + 4x + 5 trên [0 3]",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\""
-    },
     {
       "id": "TOVR_mxxgg35z",
       "qFp": "một vật chuyển động thẳng có quãng đường xác định theo phương trình s t = t^3 - 3t^2 + 5t với t tính bằng giây",
@@ -295,6 +251,50 @@
       "id": "ACC_V21_AUTONOMOUS_SELF_HEAL_WEB_GROUNDING_DYNAMIC_SVG",
       "directive": "Khi phát sinh lỗi hoặc dạng toán mới chưa có scene cố định: AI tự tra cứu quy tắc chuẩn online (Google Search Grounding), sinh bản vá an toàn vào OTAP_AI_PATCH_SLOT / sinh hình dynamic custom_svg đã kiểm định đỉnh & XSS, xác thực đủ 20/20 vòng = 0 lỗi trước khi áp dụng nóng & tiếp tục.",
       "label": "Khi phát sinh lỗi hoặc dạng toán mới chưa có scene cố định: AI tự tra cứu quy tắc chuẩn online (Google Search Grounding), sinh bản vá an toàn vào OTAP_AI_PATCH_SLOT / sinh hình dynamic custom_svg đã kiểm định đỉnh & XSS, xác thực đủ 20/20 vòng = 0 lỗi trước khi áp dụng nóng & tiếp tục."
+    },
+    {
+      "id": "ACC_mxw37k6i_h2r",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một cổng chào của khu du lịch có dạng hình parabol y = ax^2 + bx + c gắn trên hệ trục tọa độ oxy với đơn vị tr",
+      "reasonKey": "Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề",
+      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (parabolic_bridge) trong cùng đề): \"Một cổng chào của khu du lịch có dạng hình parabol $y = ax...\"",
+      "createdAt": "20/12/2026"
+    },
+    {
+      "id": "ACC_mxw3i39c_j4y",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một hộ nông dân dùng 40 text m lưới thép bọc xung quanh một khu đất hình chữ nhật sát một bức tường đá có sẵn ",
+      "reasonKey": "Trùng bối cảnh thực tế (open_tank) trong cùng đề",
+      "label": "GV chấp nhận câu (Trùng bối cảnh thực tế (open_tank) trong cùng đề): \"Một hộ nông dân dùng $40\\text{ m}$ lưới thép bọc xung quan...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxw4p1c3_lss",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một công ty du lịch tổ chức tour tham quan với giá vé hiện tại là 2 triệu đồng/người thì thu hút được 200 khác",
+      "reasonKey": "Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô giả thuyết ở đề bài",
+      "label": "GV chấp nhận câu (Câu [VD] thực tế (TLN/Tự luận) bắt buộc kèm hình vẽ thô): \"Một công ty du lịch tổ chức tour tham quan với giá vé hiện...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "ACC_mxwou9gp",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "có bao nhiêu giá trị nguyên của tham số m in [-5 5] để hàm số y = frac 1 3 x^3 - mx^2 + m + 2 x + 1 đồng biến ",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y...\"",
+      "createdAt": "21/12/2026"
+    },
+    {
+      "id": "TOVR_mxxg7x7f",
+      "qFp": "tìm giá trị lớn nhất của f x = -x^2 + 4x + 5 trên [0 3]",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
+      "updatedAt": "21/12/2026",
+      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\""
     }
   ],
   "errorRules": [
