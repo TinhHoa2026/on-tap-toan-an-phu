@@ -570,9 +570,13 @@ function otapBuildSelfLearnedPromptDirective(chapterFilter){
   topErrs.forEach(e=>lines.push(`- [RÀNG BUỘC TỰ HỌC ×${e.count||1}]: ${e.directive}`));
   const genAcc=mem.acceptedRules.filter(r=>r.generalize).slice(-4);
   genAcc.forEach(a=>lines.push(`- [QUY TẮC GV ĐÃ DUYỆT]: ${a.label||a.directive||""}`));
-  const pats=(mem.learnedPatterns||[]).filter(p=>!chapterFilter||!p.chapterId||String(p.chapterId).toUpperCase()===String(chapterFilter).toUpperCase()).slice(-6);
+  const pats=(mem.learnedPatterns||[]).filter(p=>!chapterFilter||!p.chapterId||String(p.chapterId).toUpperCase()===String(chapterFilter).toUpperCase()).slice(-8);
   pats.forEach(p=>{
-    lines.push(`- [DẠNG TOÁN MỚI GV DẠY TỪ ẢNH | ${p.chapterId||"Toán "+(p.grade||"")} | ${p.subtopic_tag||"CUSTOM"}]: ${p.title}. Phương pháp: ${p.methodSummary||""}${p.sceneKey?` | Dùng hình vẽ SVG chuẩn mới: [WEB_MODEL:{"scene":"${p.sceneKey}"}]`:""}`);
+    if(p.source==="teacher_pasted_realworld"){
+      lines.push(`- [BÀI MẪU THỰC TẾ CHUẨN GV DẠY AI | Toán ${p.grade||""} ${p.chapterId||""} | ${p.level||"VD"}]: "${p.exemplarStem||p.title}" → Học phong cách diễn đạt tiếng Việt tự nhiên, gần tâm lý học sinh, số liệu đẹp & hướng giải: ${p.methodSummary||""} (CẤM chép lại nguyên văn, hãy sáng tạo tình huống thực tế hay tương đương!).`);
+    }else{
+      lines.push(`- [DẠNG TOÁN MỚI GV DẠY TỪ ẢNH | ${p.chapterId||"Toán "+(p.grade||"")} | ${p.subtopic_tag||"CUSTOM"}]: ${p.title}. Phương pháp: ${p.methodSummary||""}${p.sceneKey?` | Dùng hình vẽ SVG chuẩn mới: [WEB_MODEL:{"scene":"${p.sceneKey}"}]`:""}`);
+    }
   });
   if(lines.length===0)return"";
   return`\n--- QUY TẮC & DẠNG TOÁN AI TỰ HỌC (HỘI ĐỒNG 30 CHUYÊN GIA) ---\n${lines.join("\n")}`;
@@ -5254,6 +5258,7 @@ function openEditQuestionModal(qId,editCtx){
   const aiStEl=document.getElementById('eq-ai-status');
   if(aiNoteEl)aiNoteEl.value=(editCtx&&editCtx.auditHint)?String(editCtx.auditHint):"";
   if(aiStEl)aiStEl.innerText="";
+  if(typeof otapClearEqPasteBox==="function")otapClearEqPasteBox();
   if(typeof populateEditQuestionAiPresets==="function")populateEditQuestionAiPresets();
   toggleEditQuestionFieldsByType();
   const _eqm=document.getElementById('edit-question-modal');
@@ -5475,7 +5480,7 @@ function openExamEditorModal(examId,highlightIdx){
   }else{
     listEl.innerHTML=qs.map((qItem,qIdx)=>{
       const isNew=(typeof highlightIdx==="number"&&highlightIdx===qIdx);
-      const plainQ=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(String(qItem.q||""),()=>" [Hình vẽ/Bảng] "),()=>" [Hình vẽ/Bảng] ").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi," [Hình vẽ/Bảng] ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+      const plainQ=replaceWebModelTagsBalanced(replaceDiagramTagsBalanced(String(qItem.q||""),()=>" [Hình vẽ/Bảng] "),()=>" [Hình vẽ/Bảng] ").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>/gi," [Hình vẽ/Bảng] ").replace(/\\(?:text|mathrm)\{\s*([^}]*)\s*\}/g," $1 ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
       const typeBadge=(qItem.type||"mcq").toUpperCase();
       const lvlBadge=qItem.level?` – ${qItem.level}`:"";
       const ansShort=qItem.type==="mcq"&&Array.isArray(qItem.options)&&qItem.options[qItem.answer]!==undefined
@@ -5679,6 +5684,10 @@ function saveEditedQuestionInBank(){
   const wantTeachOverride=Boolean(document.getElementById('eq-teach-override')?.checked);
   const levelChanged=String(baseObj.level||"")!==String(updated.level||"");
   const lessonChanged=String(baseObj.lessonId||"")!==String(updated.lessonId||"");
+  const wantTeachRw=Boolean(document.getElementById('eq-teach-rw-exemplar')?.checked);
+  if(wantTeachRw&&window.OTAP_PASTE_TEACH&&typeof window.OTAP_PASTE_TEACH.saveTeacherRealworldExemplar==="function"){
+    window.OTAP_PASTE_TEACH.saveTeacherRealworldExemplar(updated,"TEACHER_CURATED_"+(updated.level||"VD"));
+  }
   if(wantTeachOverride&&(levelChanged||lessonChanged||(ctx&&(ctx.source==="ai_preview"||ctx.source==="exam_editor"||ctx.source==="admin_bank")))){
     updated._teacherOverride=true;
     const ovrSummary=levelChanged
@@ -7744,7 +7753,7 @@ const multiTitle=examObjs.length>1?`${examObj.title} (+${examObjs.length-1} đ�
 const endMode=document.getElementById("erm-end-mode")?.value||"none";const endTime=endMode==="timed"?(document.getElementById("erm-end-time")?.value||""):"";const rooms=getSavedExamRooms().filter(r=>String(r.code||"").toUpperCase()!==code);rooms.unshift({code,examId,examIds:examObjs.map(e=>e.id),examTitles:examObjs.map(e=>e.title),examTitle:multiTitle,grade:examObj.grade||"12",password,strictMode,maxTabSwitches,endMode,endTime,active:true,updatedTs:Date.now(),_syncedCloud:false,createdBy:currentUser.name||"Giáo viên",createdAt:new Date().toLocaleString("vi-VN")
 });saveExamRoomsList(rooms);renderSavedExamRoomsList();const sm=document.getElementById("erm-staff-msg");if(otapHasSavedGitHubToken()){const syncRes=await syncExamRoomsNowToCloud(true);if(syncRes&&syncRes.ok&&sm){sm.style.color="#059669";sm.innerText=`✅ Đã mở & đồng bộ phòng ${code}${password?" (MK: "+password+")":""} lên máy học sinh!`;}}else if(sm){sm.style.color="#b45309";sm.innerHTML=`⚠️ Đã lưu phòng <b>${otapEscapeHtmlAttr(code)}</b> trên máy này. Hãy bấm <b>"🚀 Đồng bộ lên máy HS"</b> để điện thoại học sinh tìm thấy phòng &amp; đề thi!`;}}
 async function toggleExamRoomActiveState(code){const rooms=getSavedExamRooms().map(r=>{if(String(r.code||"").toUpperCase()!==String(code).toUpperCase())return r;return{...r,active:r.active===false?true:false,updatedTs:Date.now(),_syncedCloud:false};});saveExamRoomsList(rooms);renderSavedExamRoomsList();if(otapHasSavedGitHubToken())await syncExamRoomsNowToCloud(true);}
-function renderSavedExamRoomsList(){const box=document.getElementById("erm-rooms-list");if(!box)return;const rooms=getSavedExamRooms();if(!rooms.length){box.innerHTML=`<div style="color:var(--muted);font-size:0.86rem;padding:10px;text-align:center;">Chưa có phòng thi nào được mở.</div>`;return;}const byGrade={"12":[],"11":[],"10":[]};rooms.forEach(r=>{const g=String(r.grade||"12");if(!byGrade[g])byGrade[g]=[];byGrade[g].push(r);});box.innerHTML=Object.entries(byGrade).filter(([,list])=>list.length>0).map(([g,list])=>`<div style="margin-bottom:10px;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#fff;"><div style="background:#eff6ff;color:#1e3a8a;padding:6px 11px;font-size:0.83rem;font-weight:800;display:flex;justify-content:space-between;"><span>📁 Phòng thi Toán ${g}</span><span>${list.length} phòng</span></div><div style="padding:6px;display:grid;gap:6px;">${list.map(r=>{const isOpen=r.active!==false;const expired=Boolean(r.endMode==="timed"&&r.endTime&&isFinite(Date.parse(r.endTime))&&Date.now()>Date.parse(r.endTime));const endLbl=r.endMode==="timed"&&r.endTime?(expired?`<span style="color:#dc2626;font-weight:700;">⏰ Đã hết hạn (${r.endTime.replace("T"," ")})</span>`:`<span style="color:#b45309;font-weight:700;">⏰ Hết: ${r.endTime.replace("T"," ")}</span>`):`<span style="color:#0369a1;">♾️ Không giới hạn giờ</span>`;const safeCode=otapEscapeHtmlAttr(r.code);const pwLbl=r.password?`🔑 MK: <b>${otapEscapeHtmlAttr(r.password)}</b>`:`🔓 Tự do`;return`<div class="room-card" style="margin:0;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="min-width:210px;flex:1;"><div style="font-size:0.87rem;font-weight:800;color:#0f172a;"><span class="badge" style="background:#ffedd5;color:#9a3412;">${safeCode}</span> ${Array.isArray(r.examIds)&&r.examIds.length>1?`<span class="badge" style="background:#ede9fe;color:#5b21b6;">🎲 ${r.examIds.length} đề chống copy</span> `:""}${otapEscapeHtmlAttr(r.examTitle||r.examId)}</div><div style="font-size:0.77rem;color:#475569;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;"><span>${isOpen?"🟢 Đang mở":"⏸ Tạm đóng"}</span><span>• ${r.strictMode?"🔒 Nghiêm túc":"✍️ Thi thử"}</span><span>• Tab: ${r.maxTabSwitches||2}</span><span>• ${pwLbl}</span><span>• ${endLbl}</span></div></div><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm" onclick="copyExamRoomShareLink('${safeCode}')">📋 Link &amp; Mã</button><button type="button" class="btn btn-ghost btn-sm" onclick="toggleExamRoomActiveState('${safeCode}')">${isOpen?"Tạm đóng":"Mở lại"}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedExamRoom('${safeCode}')">🗑️</button></div></div>`;}).join("")}</div></div>`).join("");return;}function _legacyRenderSavedExamRoomsList_unused(){
+function renderSavedExamRoomsList(){const box=document.getElementById("erm-rooms-list");if(!box)return;const rooms=getSavedExamRooms();if(!rooms.length){box.innerHTML=`<div style="color:var(--muted);font-size:0.86rem;padding:10px;text-align:center;">Chưa có phòng thi nào được mở.</div>`;return;}const allEx=getAllExamsList(true);const byGrade={"12":[],"11":[],"10":[]};rooms.forEach(r=>{const g=String(r.grade||"12");if(!byGrade[g])byGrade[g]=[];byGrade[g].push(r);});box.innerHTML=Object.entries(byGrade).filter(([,list])=>list.length>0).map(([g,list])=>`<div style="margin-bottom:10px;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#fff;"><div style="background:#eff6ff;color:#1e3a8a;padding:6px 11px;font-size:0.83rem;font-weight:800;display:flex;justify-content:space-between;"><span>📁 Phòng thi Toán ${g}</span><span>${list.length} phòng</span></div><div style="padding:7px;display:grid;gap:7px;">${list.map(r=>{const isOpen=r.active!==false;const expired=Boolean(r.endMode==="timed"&&r.endTime&&isFinite(Date.parse(r.endTime))&&Date.now()>Date.parse(r.endTime));const endLbl=r.endMode==="timed"&&r.endTime?(expired?`<span style="color:#dc2626;font-weight:700;">⏰ Đã hết hạn (${r.endTime.replace("T"," ")})</span>`:`<span style="color:#b45309;font-weight:700;">⏰ Hết: ${r.endTime.replace("T"," ")}</span>`):`<span style="color:#0369a1;">♾️ Không giới hạn</span>`;const safeCode=otapEscapeHtmlAttr(r.code);const pwLbl=r.password?`🔑 MK: <b>${otapEscapeHtmlAttr(r.password)}</b>`:`🔓 Tự do`;const poolIds=Array.isArray(r.examIds)&&r.examIds.length>0?r.examIds:[r.examId];const primaryEx=allEx.find(e=>e&&e.id===poolIds[0]);const srcMeta=otapGetExamSourceMeta(primaryEx);const multiPills=poolIds.length>1?`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;">${poolIds.map((eid,ei)=>{const eObj=allEx.find(x=>x&&x.id===eid);const sNo=(String(eObj?.title||eid).match(/Đề\s*\d+/i)||[""])[0]||`Đề ${ei+1}`;return`<span style="display:inline-flex;align-items:center;gap:4px;background:#f5f3ff;border:1px solid #c4b5fd;border-radius:6px;padding:2px 6px;font-size:0.73rem;color:#5b21b6;"><b>${otapEscapeHtmlAttr(sNo)}</b> <code>#${otapEscapeHtmlAttr(otapShortExamId(eid))}</code><button type="button" style="border:none;background:transparent;cursor:pointer;padding:0 2px;font-weight:700;color:#1d4ed8;" title="Xem nội dung đề này" onclick="otapOpenRoomExamInspectorModal('${otapEscapeHtmlAttr(eid)}','${safeCode}')">👁️</button><button type="button" style="border:none;background:transparent;cursor:pointer;padding:0 2px;font-weight:700;color:#059669;" title="Thi thử đúng đề này" onclick="otapPreviewExactRoomExam('${otapEscapeHtmlAttr(eid)}')">▶</button></span>`;}).join("")}</div>`:"";const safePrimaryId=otapEscapeHtmlAttr(poolIds[0]||"");return`<div class="room-card" style="margin:0;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;display:grid;gap:6px;background:${isOpen?"#fff":"#fef2f2"};"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;"><div style="min-width:210px;flex:1;"><div style="font-size:0.87rem;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="badge" style="background:#ffedd5;color:#9a3412;">${safeCode}</span><span class="erm-src-pill ${srcMeta.cls}">${srcMeta.label}</span>${poolIds.length>1?`<span class="badge" style="background:#ede9fe;color:#5b21b6;">🎲 ${poolIds.length} đề chống copy</span>`:""}<span>${otapEscapeHtmlAttr(r.examTitle||r.examId)}</span><code style="font-size:0.7rem;color:#64748b;background:#f1f5f9;padding:0 4px;border-radius:4px;">#${otapEscapeHtmlAttr(otapShortExamId(poolIds[0]))}</code></div><div style="font-size:0.76rem;color:#475569;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;"><span>${isOpen?"🟢 Đang mở":"⏸ Tạm đóng"}</span><span>• ${r.strictMode?"🔒 Giám sát":"✍️ Tự do"}</span><span>• Tab: ${r.maxTabSwitches||2}</span><span>• ${pwLbl}</span><span>• ${endLbl}</span></div>${multiPills}</div></div><div style="display:flex;gap:5px;flex-wrap:wrap;border-top:1px dashed #e2e8f0;padding-top:6px;"><button type="button" class="btn btn-outline btn-sm" style="border-color:#2563eb;color:#1d4ed8;" onclick="otapOpenRoomExamInspectorModal('${safePrimaryId}','${safeCode}')">👁️ Xem đề</button><button type="button" class="btn btn-sm" style="background:#059669;color:#fff;" onclick="otapPreviewExactRoomExam('${safePrimaryId}')">▶ Thi thử</button><button type="button" class="btn btn-outline btn-sm" onclick="closeExamRoomModal();openExamEditorModal('${safePrimaryId}')">✏️ Sửa đề</button><button type="button" class="btn btn-outline btn-sm" onclick="copyExamRoomShareLink('${safeCode}')">📋 Link &amp; Mã</button><button type="button" class="btn btn-ghost btn-sm" onclick="toggleExamRoomActiveState('${safeCode}')">${isOpen?"Tạm đóng":"Mở lại"}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedExamRoom('${safeCode}')">🗑️</button></div></div>`;}).join("")}</div></div>`).join("");return;}function _legacyRenderSavedExamRoomsList_unused(){
 box.innerHTML=rooms.map(r=>{const isOpen=r.active!==false;const isExamCloud=(window._cloudConfirmedExamIds&&window._cloudConfirmedExamIds.has(r.examId))||MATRIX_EXAMS.some(m=>m.id===r.examId);const isRoomSynced=Boolean(r._syncedCloud||(window._cloudSyncedRoomCodes&&window._cloudSyncedRoomCodes.has(String(r.code||"").toUpperCase())));const cloudBadge=(isExamCloud&&isRoomSynced)?`<span class="exam-origin-badge cloud">☁️ HS vào được</span>`:`<span class="exam-origin-badge local">⚠️ Chưa đồng bộ máy HS</span>`;const stateBadge=isOpen?`<span style="color:#059669; font-weight:700;">🟢 Đang mở</span>`:`<span style="color:#dc2626; font-weight:700;">⏸️ Tạm đóng</span>`;const pwDisplay=r.password?`<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:6px; padding:1px 7px; font-family:monospace; font-weight:800;">🔑 MK: ${otapEscapeHtmlAttr(r.password)}</span>`:`<span style="color:#059669; font-weight:700;">🔓 Không mật khẩu</span>`;const safeCode=otapEscapeHtmlAttr(r.code);return`<div class="room-card" style="${isOpen?"":"opacity:0.78; background:#fef2f2; border-color:#fca5a5;"}"><div style="flex:1 1 280px;"><span class="room-code-pill">🚪 ${safeCode}</span><b style="margin-left:6px; color:#0f172a;">[Toán ${r.grade||"12"}] ${otapEscapeHtmlAttr(r.examTitle)}</b><div style="font-size:0.81rem; color:var(--muted); margin-top:5px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
 ${stateBadge}
 <span>•</span> ${cloudBadge}
@@ -10560,28 +10569,106 @@ function onErmCascadeCatChange(){
   if(lvEl)lvEl.disabled=(cat==="practice"||cat==="vault"||cat==="gv_draft");
   onErmCascadeLevelChange();
 }
+function otapGetExamSourceMeta(e){
+  if(!e)return{cls:"erm-src-free",label:"✍️ Tự do"};
+  if(typeof isExamInGvDraftArchive==="function"&&isExamInGvDraftArchive(e))return{cls:"erm-src-gv",label:"🗂️ GV soạn"};
+  if(typeof isExamInVault==="function"&&isExamInVault(e))return{cls:"erm-src-vault",label:"🗄️ Kho phòng"};
+  if(e.strictMode)return{cls:"erm-src-strict",label:"🔒 Nghiêm túc"};
+  return{cls:"erm-src-free",label:"✍️ Tự do"};
+}
+function otapShortExamId(id){const s=String(id||"");return s.length<=6?s:s.slice(-5);}
+function otapSelectVisualErmExam(examId){
+  const sel=document.getElementById("erm-exam-select");
+  if(sel)sel.value=examId;
+  document.querySelectorAll("#erm-visual-exam-list .erm-pick-row").forEach(row=>{
+    row.classList.toggle("selected",row.dataset.examId===examId);
+  });
+}
+function otapToggleExamInMultiRoomPool(examId){
+  if(!examId)return;
+  window._ermMultiExamIds=Array.isArray(window._ermMultiExamIds)?window._ermMultiExamIds:[];
+  const idx=window._ermMultiExamIds.indexOf(examId);
+  if(idx>=0)window._ermMultiExamIds.splice(idx,1);
+  else window._ermMultiExamIds.push(examId);
+  otapSelectVisualErmExam(examId);
+  renderErmMultiExamChips();
+  onErmCascadeLevelChange();
+}
 function onErmCascadeLevelChange(){
   const g=String(document.getElementById("erm-pick-grade")?.value||"12");
   const cat=String(document.getElementById("erm-pick-cat")?.value||"cuoi_ki_1");
+  const modeF=String(document.getElementById("erm-pick-mode")?.value||"ALL");
   const lv=String(document.getElementById("erm-pick-level")?.value||"ALL");
+  const qSearch=String(document.getElementById("erm-pick-search")?.value||"").trim().toLowerCase();
   const delSet=typeof getDeletedExamIdsSet==="function"?getDeletedExamIdsSet():new Set();
   let list=getAllExamsList(true).filter(e=>e&&e.id&&!delSet.has(e.id)&&String(e.grade)===g);
   if(cat==="vault")list=list.filter(isExamInVault);
   else if(cat==="gv_draft")list=list.filter(isExamInGvDraftArchive);
   else if(cat==="practice")list=list.filter(e=>!isTeacherTestExamItem(e));
   else list=list.filter(e=>isTeacherTestExamItem(e)&&getTestExamSubCategory(e)===cat&&!isExamInGvDraftArchive(e));
+  if(modeF==="free")list=list.filter(e=>!e.strictMode);
+  else if(modeF==="strict")list=list.filter(e=>Boolean(e.strictMode));
   if(lv!=="ALL"&&cat!=="practice"&&cat!=="vault"&&cat!=="gv_draft"){
     list=list.filter(e=>otapNormalizeExamLevelTier(e)===lv);
   }
+  list.sort((a,b)=>{
+    const sa=a.strictMode?1:0,sb=b.strictMode?1:0;
+    if(sa!==sb)return sa-sb;
+    const na=Number(a.seqNumber)||(parseInt((String(a.title||"").match(/Đề\s*(\d+)/i)||[])[1],10)||999);
+    const nb=Number(b.seqNumber)||(parseInt((String(b.title||"").match(/Đề\s*(\d+)/i)||[])[1],10)||999);
+    return na-nb;
+  });
   const sel=document.getElementById("erm-exam-select");
-  if(!sel)return;
-  sel.innerHTML=list.length
-    ?list.map(e=>{
-      const qCnt=getQuestionsForExamEditor(e).length;
-      const lvShort=otapGetLevelTierMeta(e).short;
-      return`<option value="${otapEscapeHtmlAttr(e.id)}">[${lvShort} • ${qCnt} câu • ${e.durationMinutes||15}p] ${otapEscapeHtmlAttr(e.title||e.id)}</option>`;
-    }).join("")
-    :`<option value="">(Không có đề phù hợp — hãy đổi Mục hoặc Level)</option>`;
+  const prevSel=sel?sel.value:"";
+  const enriched=list.map(e=>{
+    const qs=getQuestionsForExamEditor(e);
+    const q1Raw=qs[0]?String(qs[0].q||"").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<[^>]+>/gi," ").replace(/\\(?:text|mathrm)\{([^}]*)\}/g," $1 ").replace(/\s+/g," ").trim():"";
+    const src=otapGetExamSourceMeta(e);
+    const shortNo=(String(e.title||"").match(/Đề\s*\d+/i)||[""])[0]||e.title||e.id;
+    const lvShort=otapGetLevelTierMeta(e).short;
+    const shortId=otapShortExamId(e.id);
+    return{e,qCnt:qs.length,q1Preview:q1Raw.slice(0,82),src,shortNo,lvShort,shortId};
+  }).filter(it=>{
+    if(!qSearch)return true;
+    const hay=(it.e.title+" "+it.e.id+" "+it.shortNo+" "+it.src.label+" "+it.q1Preview).toLowerCase();
+    return hay.includes(qSearch);
+  });
+  const cntEl=document.getElementById("erm-pick-count");
+  if(cntEl)cntEl.textContent=`${enriched.length} đề`;
+  if(sel){
+    sel.innerHTML=enriched.length
+      ?enriched.map(it=>`<option value="${otapEscapeHtmlAttr(it.e.id)}">${otapEscapeHtmlAttr(it.shortNo)} (${it.src.label} • #${it.shortId})</option>`).join("")
+      :`<option value="">(Không có đề phù hợp)</option>`;
+    if(prevSel&&enriched.some(it=>it.e.id===prevSel))sel.value=prevSel;
+  }
+  const activeId=sel?sel.value:"";
+  const poolSet=new Set(Array.isArray(window._ermMultiExamIds)?window._ermMultiExamIds:[]);
+  const box=document.getElementById("erm-visual-exam-list");
+  if(!box)return;
+  if(!enriched.length){
+    box.innerHTML=`<div style="padding:12px;text-align:center;color:#64748b;font-size:0.82rem;">Không tìm thấy đề phù hợp — hãy đổi Mục, Nguồn hoặc Level.</div>`;
+    return;
+  }
+  box.innerHTML=enriched.map(it=>{
+    const sid=otapEscapeHtmlAttr(it.e.id);
+    const inPool=poolSet.has(it.e.id);
+    const isSel=(it.e.id===activeId)||inPool;
+    return`<div class="erm-pick-row ${isSel?"selected":""}" data-exam-id="${sid}" onclick="otapSelectVisualErmExam('${sid}')">
+      <div style="min-width:0;flex:1;">
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.82rem;">
+          <b style="color:#1e3a8a;">${otapEscapeHtmlAttr(it.shortNo)}</b>
+          <span class="erm-src-pill ${it.src.cls}">${it.src.label}</span>
+          <span style="color:#475569;font-size:0.74rem;font-weight:700;">${it.lvShort} · ${it.qCnt} câu · ${it.e.durationMinutes||15}p</span>
+          <code style="font-size:0.69rem;color:#64748b;background:#f1f5f9;padding:0 4px;border-radius:4px;">#${otapEscapeHtmlAttr(it.shortId)}</code>
+        </div>
+        <div style="font-size:0.74rem;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${it.q1Preview?`Câu 1: ${otapEscapeHtmlAttr(it.q1Preview)}...`:otapEscapeHtmlAttr(it.e.title||"")}</div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0;" onclick="event.stopPropagation()">
+        <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.73rem;" onclick="otapOpenRoomExamInspectorModal('${sid}')">👁️ Xem</button>
+        <button type="button" class="btn btn-sm" style="padding:2px 8px;font-size:0.73rem;background:${inPool?"#059669":"#7c3aed"};color:#fff;" onclick="otapToggleExamInMultiRoomPool('${sid}')">${inPool?"✔ Đã chọn":"➕ Chọn"}</button>
+      </div>
+    </div>`;
+  }).join("");
 }
 
 function otapRecordTeacherOverrideRule(qObj,summaryTxt){
@@ -10695,7 +10782,7 @@ function otapEnsureWordExamLoaded(){
   if(window._otapWordExamPromise)return window._otapWordExamPromise;
   window._otapWordExamPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/word_exam_builder.js?v=20261223v33";
+    sc.src="js/word_exam_builder.js?v=20261223v34";
     sc.onload=()=>resolve(Boolean(window.OTAP_WORD_EXAM));
     sc.onerror=()=>{window._otapWordExamPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -10815,7 +10902,7 @@ function otapEnsureEssayGraderLoaded(){
   if(window._otapEssayGraderPromise)return window._otapEssayGraderPromise;
   window._otapEssayGraderPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/essay_grader.js?v=20261223v33";
+    sc.src="js/essay_grader.js?v=20261223v34";
     sc.onload=()=>resolve(Boolean(window.OTAP_ESSAY_GRADER));
     sc.onerror=()=>{window._otapEssayGraderPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -10859,7 +10946,7 @@ function otapDispatchSubmittedEssaysIfAny(objEarned,totalMax){
 function otapPreNormalizeAllMathAndUnits(rawStr){
   if(typeof rawStr!=="string"||!rawStr)return rawStr;
   let s=rawStr;
-  s=s.replace(/\\+\{?\s*uE01A\s*\}?/gi," \\setminus ");
+  s=s.replace(/\\+\{?\s*uE01A\s*\}?/gi," \\setminus ").replace(/\\(?:text|mathrm)\{\s*([^}]*)\s*\}/g," $1 ");
   s=s.replace(/\b(km|m|cm|lít|lit)\s*\/\s*min\b/gi,"$1/phút")
      .replace(/\b(km|m)\s*\/\s*hrs?\b/gi,"$1/giờ")
      .replace(/\b(km|m)\s*\/\s*secs?\b/gi,"$1/giây");
@@ -11048,7 +11135,7 @@ function renderErmMultiExamChips(){
   box.innerHTML=ids.map(id=>{
     const ex=allEx.find(e=>e&&e.id===id);
     const lbl=ex?ex.title:id;
-    return`<span style="display:inline-flex;align-items:center;gap:4px;background:#ede9fe;border:1px solid #c4b5fd;color:#5b21b6;border-radius:999px;padding:2px 8px;font-size:0.75rem;font-weight:700;"><span>📄 ${otapEscapeHtmlAttr(lbl.slice(0,42))}</span><button type="button" style="border:none;background:transparent;color:#dc2626;font-weight:800;cursor:pointer;padding:0 2px;" onclick="removeExamFromMultiRoomPool('${otapEscapeHtmlAttr(id)}')">✕</button></span>`;
+    const sNo=(String(lbl).match(/Đề\s*\d+/i)||[lbl.slice(0,28)])[0];return`<span style="display:inline-flex;align-items:center;gap:4px;background:#ede9fe;border:1px solid #c4b5fd;color:#5b21b6;border-radius:999px;padding:2px 8px;font-size:0.75rem;font-weight:700;"><span>📄 ${otapEscapeHtmlAttr(sNo)} (#${otapEscapeHtmlAttr(otapShortExamId(id))})</span><button type="button" style="border:none;background:transparent;color:#1d4ed8;cursor:pointer;padding:0 2px;" title="Xem thử đề này" onclick="otapOpenRoomExamInspectorModal('${otapEscapeHtmlAttr(id)}')">👁️</button><button type="button" style="border:none;background:transparent;color:#dc2626;font-weight:800;cursor:pointer;padding:0 2px;" onclick="removeExamFromMultiRoomPool('${otapEscapeHtmlAttr(id)}')">✕</button></span>`;
   }).join("");
 }
 function addSelectedExamToMultiRoomPool(){
@@ -11317,7 +11404,7 @@ function otapEnsureOneClickUpdaterLoaded(){
   if(window._otapOcuPromise)return window._otapOcuPromise;
   window._otapOcuPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/one_click_updater.js?v=20261223v33";
+    sc.src="js/one_click_updater.js?v=20261223v34";
     sc.onload=()=>resolve(Boolean(window.OTAP_ONE_CLICK_UPDATER));
     sc.onerror=()=>{window._otapOcuPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11333,7 +11420,7 @@ function otapEnsureExTestStudioLoaded(){
   if(window._otapExTestPromise)return window._otapExTestPromise;
   window._otapExTestPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/extest_studio.js?v=20261223v33";
+    sc.src="js/extest_studio.js?v=20261223v34";
     sc.onload=()=>resolve(Boolean(window.OTAP_EXTEST_STUDIO));
     sc.onerror=()=>{window._otapExTestPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11362,6 +11449,61 @@ async function openFastShufflerForExam(examId){
     if(sel&&examId&&[...sel.options].some(o=>o.value===examId))sel.value=examId;
     setTimeout(()=>document.getElementById("shuf-tool-box")?.scrollIntoView({behavior:"smooth",block:"center"}),120);
   }
+}
+/* === V34 LAZY BRIDGES: PASTE-TEACH-AI STUDIO & ROOM EXAM INSPECTOR === */
+window._otapPasteTeachPromise=null;
+function otapEnsurePasteTeachLoaded(){
+  if(window.OTAP_PASTE_TEACH)return Promise.resolve(true);
+  if(window._otapPasteTeachPromise)return window._otapPasteTeachPromise;
+  window._otapPasteTeachPromise=new Promise((resolve)=>{
+    const sc=document.createElement("script");
+    sc.src="js/paste_teach_studio.js?v=20261223v34";
+    sc.onload=()=>resolve(Boolean(window.OTAP_PASTE_TEACH));
+    sc.onerror=()=>{window._otapPasteTeachPromise=null;resolve(false);};
+    document.head.appendChild(sc);
+  });
+  return window._otapPasteTeachPromise;
+}
+async function otapHandleEqPaste(ev){if(await otapEnsurePasteTeachLoaded())window.OTAP_PASTE_TEACH.handlePasteEvent(ev);}
+async function otapLoadEqPasteImageFile(ev){const f=ev?.target?.files?.[0];if(f&&await otapEnsurePasteTeachLoaded())window.OTAP_PASTE_TEACH.loadImageFileForRedraw(f);}
+async function otapRedrawEqPasteImageSvg(mode){if(await otapEnsurePasteTeachLoaded())window.OTAP_PASTE_TEACH.convertPastedImageWithAi(mode||"svg_only");}
+async function otapApplyEqPastedTextNow(){if(await otapEnsurePasteTeachLoaded())window.OTAP_PASTE_TEACH.applyPastedTextNow();}
+function otapClearEqPasteBox(){if(window.OTAP_PASTE_TEACH)window.OTAP_PASTE_TEACH.clearPasteBox();}
+
+function otapPreviewExactRoomExam(examId){
+  const ex=getAllExamsList(true).find(e=>e&&e.id===examId);
+  if(!ex){alert("Không tìm thấy dữ liệu đề thi này (#"+examId+").");return;}
+  if(typeof closeExamRoomModal==="function")closeExamRoomModal();
+  const ins=document.getElementById("otap-room-inspector-modal");
+  if(ins)ins.remove();
+  runExamFromMatrixObject({...ex,strictMode:false,password:""});
+}
+function otapOpenRoomExamInspectorModal(examId,roomCode){
+  const ex=getAllExamsList(true).find(e=>e&&e.id===examId);
+  if(!ex){alert("Không tìm thấy đề thi #"+examId+" (có thể đề đã bị xóa).");return;}
+  const qs=getQuestionsForExamEditor(ex,{persistIfBuilt:false}).map(q=>otapFastSanitizeQuestionForDisplay(q._mtNormalized?{...q}:applyMathTypeConversionToQuestion({...q},false)));
+  const srcMeta=otapGetExamSourceMeta(ex);
+  const oldM=document.getElementById("otap-room-inspector-modal");
+  if(oldM)oldM.remove();
+  const wrap=document.createElement("div");
+  wrap.id="otap-room-inspector-modal";
+  wrap.className="modal-backdrop";
+  wrap.style.zIndex="1350";
+  const qCards=qs.map((q,i)=>{
+    let extra="";
+    if(q.type==="mcq"&&Array.isArray(q.options)){
+      extra=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px;margin-top:5px;">${q.options.map((o,oi)=>`<div style="padding:3px 7px;border-radius:6px;border:1px solid ${Number(q.answer)===oi?"#86efac":"#e2e8f0"};background:${Number(q.answer)===oi?"#dcfce7":"#f8fafc"};font-size:0.86rem;"><b>${"ABCD"[oi]}.</b> ${o}</div>`).join("")}</div>`;
+    }else if(q.type==="tf"&&Array.isArray(q.statements)){
+      extra=`<div style="display:grid;gap:3px;margin-top:5px;font-size:0.86rem;">${q.statements.map((st,si)=>`<div style="padding:3px 7px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:5px;"><b>${"abcd"[si]})</b> ${st.text} — <b style="color:${st.correct?"#059669":"#dc2626"};">${st.correct?"ĐÚNG":"SAI"}</b></div>`).join("")}</div>`;
+    }else if(q.type==="short"){
+      extra=`<div style="margin-top:4px;font-size:0.85rem;color:#059669;"><b>Đáp số chuẩn:</b> ${otapEscapeHtmlAttr(q.answer??"")}</div>`;
+    }
+    return`<div class="question-card" style="padding:10px 13px;margin-bottom:8px;"><div class="q-title" style="margin-bottom:4px;"><span class="badge">${(q.type||"mcq").toUpperCase()}${q.level?" · "+q.level:""}</span> <b>Câu ${i+1}:</b> ${q.q||""}</div>${extra}</div>`;
+  }).join("");
+  const safeId=otapEscapeHtmlAttr(ex.id);
+  wrap.innerHTML=`<div class="modal-box" style="max-width:820px;max-height:92vh;overflow-y:auto;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;"><div><h3 style="margin:0;color:var(--primary);font-size:1rem;">👁️ XEM TRƯỚC ĐÚNG ĐỀ TRONG PHÒNG ${roomCode?"["+otapEscapeHtmlAttr(roomCode)+"]":""}</h3><div style="font-size:0.8rem;color:#475569;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><b>${otapEscapeHtmlAttr(ex.title||ex.id)}</b><span class="erm-src-pill ${srcMeta.cls}">${srcMeta.label}</span><span class="badge">${qs.length} câu • ${ex.durationMinutes||15}p</span><code>ID: ${safeId}</code></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-success btn-sm" onclick="otapPreviewExactRoomExam('${safeId}')">▶ Mở thi thử đề này</button><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('otap-room-inspector-modal')?.remove();closeExamRoomModal();openExamEditorModal('${safeId}')">✏️ Sửa đề</button><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('otap-room-inspector-modal')?.remove()">✖ Đóng</button></div></div><div>${qCards||'<p style="color:#64748b;">Đề chưa có câu hỏi.</p>'}</div></div>`;
+  document.body.appendChild(wrap);
+  if(typeof renderMath==="function")renderMath(wrap);
 }
 /* === OTAP_AI_PATCH_SLOT_APP_START === */
 (function(){"use strict";window._otapAppliedAppPatches=window._otapAppliedAppPatches||[];
