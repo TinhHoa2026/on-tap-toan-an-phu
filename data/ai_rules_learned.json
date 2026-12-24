@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-24T23:27:29.190Z",
+  "updatedAt": "2026-12-24T23:33:45.247Z",
   "acceptedRules": [
     {
       "id": "ACC_V29_4PART_DOCX_PDF_UNDERLINE_AND_STEP_ESSAY_RULES",
@@ -376,11 +376,11 @@
       "updatedAt": "25/12/2026"
     },
     {
-      "id": "PIPE_my095yd5",
+      "id": "PIPE_my1v5uxj",
       "code": "PIPE_HEAL",
-      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 12]: Trùng bối cảnh thực tế (tarp_triangle) trong cùng đề",
+      "directive": "Kiểm khớp 100% hình vẽ với giả thuyết và chỉ vẽ đường phụ khi lời giải thực sự sử dụng.",
       "count": 1,
-      "updatedAt": "23/12/2026"
+      "updatedAt": "25/12/2026"
     },
     {
       "id": "AUTO_HEAL_5PY4",
@@ -421,23 +421,9 @@
       "updatedAt": "23/12/2026"
     },
     {
-      "id": "PIPE_my1ujpy4",
-      "code": "PIPE_HEAL",
-      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 12]: Sai mức độ nhận thức: câu chỉ cộng vectơ hoặc thay số theo công thức có sẵn là [NB]/[TH], KHÔNG phải [VD]",
-      "count": 1,
-      "updatedAt": "25/12/2026"
-    },
-    {
       "id": "AUTO_HEAL_4963",
       "code": "AUTO_HEAL_4963",
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
-      "count": 1,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "PIPE_my1v5uxj",
-      "code": "PIPE_HEAL",
-      "directive": "Kiểm khớp 100% hình vẽ với giả thuyết và chỉ vẽ đường phụ khi lời giải thực sự sử dụng.",
       "count": 1,
       "updatedAt": "25/12/2026"
     }
