@@ -660,6 +660,11 @@ async function handleFileUpload(ev){
       if(pdfRes.hasMathGlitches){
         pdfWarn=" • ⚠️ PDF chứa công thức MathType font đặc biệt — nếu thấy công thức lệch, bấm nút <b>🤖 Đọc PDF bằng AI</b> để đọc chuẩn 100%!";
       }
+    }else if(lower.endsWith(".tex")){
+      const okTex=typeof global.otapEnsureExTestStudioLoaded==="function"?await global.otapEnsureExTestStudioLoaded():Boolean(global.OTAP_EXTEST_STUDIO);
+      if(!okTex||!global.OTAP_EXTEST_STUDIO)throw new Error("Không tải được mô-đun đọc LaTeX ex_test (js/extest_studio.js).");
+      await global.OTAP_EXTEST_STUDIO.importExTestStringToStudio(await file.text(),file.name);
+      return;
     }else if(lower.endsWith(".doc")){
       throw new Error("Định dạng .doc cũ chưa hỗ trợ — mở trong Word chọn Save As -> .docx rồi tải lại.");
     }else if(lower.endsWith(".xlsx")||lower.endsWith(".xls")){

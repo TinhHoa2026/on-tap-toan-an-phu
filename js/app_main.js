@@ -10695,7 +10695,7 @@ function otapEnsureWordExamLoaded(){
   if(window._otapWordExamPromise)return window._otapWordExamPromise;
   window._otapWordExamPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/word_exam_builder.js?v=20261223v32";
+    sc.src="js/word_exam_builder.js?v=20261223v33";
     sc.onload=()=>resolve(Boolean(window.OTAP_WORD_EXAM));
     sc.onerror=()=>{window._otapWordExamPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -10815,7 +10815,7 @@ function otapEnsureEssayGraderLoaded(){
   if(window._otapEssayGraderPromise)return window._otapEssayGraderPromise;
   window._otapEssayGraderPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/essay_grader.js?v=20261223v32";
+    sc.src="js/essay_grader.js?v=20261223v33";
     sc.onload=()=>resolve(Boolean(window.OTAP_ESSAY_GRADER));
     sc.onerror=()=>{window._otapEssayGraderPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11309,6 +11309,59 @@ function otapDecodeMathTypeOleToLatex(oleBytes){
     if(ltx&&ltx.replace(/\s+/g,"").length>0)return ltx;
   }catch(_){}
   return"";
+}
+/* === V33 ULTRA-LIGHT LAZY-LOAD BRIDGES: 1-CLICK ZIP UPDATER + EX_TEST STUDIO & FAST SHUFFLER === */
+window._otapOcuPromise=null;
+function otapEnsureOneClickUpdaterLoaded(){
+  if(window.OTAP_ONE_CLICK_UPDATER)return Promise.resolve(true);
+  if(window._otapOcuPromise)return window._otapOcuPromise;
+  window._otapOcuPromise=new Promise((resolve)=>{
+    const sc=document.createElement("script");
+    sc.src="js/one_click_updater.js?v=20261223v33";
+    sc.onload=()=>resolve(Boolean(window.OTAP_ONE_CLICK_UPDATER));
+    sc.onerror=()=>{window._otapOcuPromise=null;resolve(false);};
+    document.head.appendChild(sc);
+  });
+  return window._otapOcuPromise;
+}
+async function otapInitOneClickUpdaterUI(){if(await otapEnsureOneClickUpdaterLoaded())window.OTAP_ONE_CLICK_UPDATER.hydrateUi();}
+async function runOneClickZipUpdateNow(){if(await otapEnsureOneClickUpdaterLoaded())window.OTAP_ONE_CLICK_UPDATER.runOneClickZipUpdate();else alert("Không tải được js/one_click_updater.js");}
+
+window._otapExTestPromise=null;
+function otapEnsureExTestStudioLoaded(){
+  if(window.OTAP_EXTEST_STUDIO)return Promise.resolve(true);
+  if(window._otapExTestPromise)return window._otapExTestPromise;
+  window._otapExTestPromise=new Promise((resolve)=>{
+    const sc=document.createElement("script");
+    sc.src="js/extest_studio.js?v=20261223v33";
+    sc.onload=()=>resolve(Boolean(window.OTAP_EXTEST_STUDIO));
+    sc.onerror=()=>{window._otapExTestPromise=null;resolve(false);};
+    document.head.appendChild(sc);
+  });
+  return window._otapExTestPromise;
+}
+function toggleExTestPasteBox(){document.getElementById("extex-paste-box")?.classList.toggle("hidden");}
+async function toggleFastShufflerBox(){
+  const box=document.getElementById("shuf-tool-box");
+  if(box)box.classList.toggle("hidden");
+  if(box&&!box.classList.contains("hidden")&&await otapEnsureExTestStudioLoaded()){
+    window.OTAP_EXTEST_STUDIO.populateShufflerSourceSelect();
+  }
+}
+async function importPastedExTestNow(){if(await otapEnsureExTestStudioLoaded())window.OTAP_EXTEST_STUDIO.importPastedExTestFromBox();}
+async function exportExTestTexNow(examId){if(await otapEnsureExTestStudioLoaded())window.OTAP_EXTEST_STUDIO.exportExamToExTestTex(examId||"");}
+async function runFastShuffleNow(){if(await otapEnsureExTestStudioLoaded())window.OTAP_EXTEST_STUDIO.runFastShuffleFromUI();}
+async function openFastShufflerForExam(examId){
+  if(typeof closeExamEditorModal==="function")closeExamEditorModal();
+  if(typeof openTeacherMatrixModal==="function")openTeacherMatrixModal();
+  document.getElementById("mb-attach-body")?.classList.remove("hidden");
+  document.getElementById("shuf-tool-box")?.classList.remove("hidden");
+  if(await otapEnsureExTestStudioLoaded()){
+    window.OTAP_EXTEST_STUDIO.populateShufflerSourceSelect();
+    const sel=document.getElementById("shuf-source-exam");
+    if(sel&&examId&&[...sel.options].some(o=>o.value===examId))sel.value=examId;
+    setTimeout(()=>document.getElementById("shuf-tool-box")?.scrollIntoView({behavior:"smooth",block:"center"}),120);
+  }
 }
 /* === OTAP_AI_PATCH_SLOT_APP_START === */
 (function(){"use strict";window._otapAppliedAppPatches=window._otapAppliedAppPatches||[];
