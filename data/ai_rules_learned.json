@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-24T17:40:40.998Z",
+  "updatedAt": "2026-12-24T17:55:42.316Z",
   "acceptedRules": [
     {
       "id": "ACC_V29_4PART_DOCX_PDF_UNDERLINE_AND_STEP_ESSAY_RULES",
@@ -372,8 +372,8 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 395,
-      "updatedAt": "23/12/2026"
+      "count": 396,
+      "updatedAt": "25/12/2026"
     },
     {
       "id": "PIPE_my095yd5",
@@ -424,6 +424,13 @@
       "id": "PIPE_my1ujpy4",
       "code": "PIPE_HEAL",
       "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 12]: Sai mức độ nhận thức: câu chỉ cộng vectơ hoặc thay số theo công thức có sẵn là [NB]/[TH], KHÔNG phải [VD]",
+      "count": 1,
+      "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "AUTO_HEAL_4963",
+      "code": "AUTO_HEAL_4963",
+      "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
     }
@@ -554,15 +561,6 @@
       "commonTraps": "Quên điều kiện a, b nguyên dương, nhầm dấu khi thay a=22-b vào phương trình trung bình, hoặc bấm nhầm độ lệch chuẩn s thay vì s².",
       "sceneKey": "c3_missing_freq_bars",
       "createdAt": "24/12/2026"
-    }
-  ],
-  "runtimePatches": [
-    {
-      "id": "RP_my1ukt44",
-      "fileType": "app",
-      "summary": "Bổ sung bộ tiền/hậu xử lý MathType chuẩn hóa (sửa dấu phẩy thập phân, \\vectơ, mũ dấu, căn thức & dấu $ lẻ) • Tối ưu nén nhẹ thêm 47 KB (-3.3%)",
-      "code": "window._otapMathTypePreHooks = window._otapMathTypePreHooks || [];\nwindow._otapMathTypePreHooks.push(function (str) {\n    if (typeof str !== \"string\") return str;\n    var t = str\n        .replace(/(\\d)\\s*\\{\\s*,\\s*\\}\\s*(\\d)/g, \"$1,$2\")\n        .replace(/\\\\{1,2}vectơ/gi, \"vectơ\")\n        .replace(/\\\\{1,2}vec\\s+tơ/gi, \"vectơ\")\n        .replace(/\\\\{1,2}sqrt\\s*\\(([^()]+)\\)/g, \"\\\\sqrt{$1}\")\n        .replace(/([0-9a-zA-Z])\\s*\\^\\s*([+−-])(?![0-9a-zA-Z{])/g, \"$1^{$2}\");\n    var dc = (t.match(/\\$/g) || []).length;\n    if (dc % 2 === 1) t = t.replace(/\\$([^$]*)$/, \"$1\");\n    return t;\n});\n(window._otapAppliedAppPatches||window._otapAppliedIndexPatches||[]).push({ id: \"MT_AUTO_HEAL_STD\", at: \"2026-12-24T17:39:45.725Z\" });",
-      "createdAt": "00:40:35"
     }
   ]
 }
