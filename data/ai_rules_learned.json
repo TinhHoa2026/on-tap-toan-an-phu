@@ -1,15 +1,7 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-24T14:52:30.122Z",
+  "updatedAt": "2026-12-24T15:19:53.125Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V35_ONE_PASTE_RTF_HTML_MATHTYPE_FIGURES_AND_COMPACT_UI",
-      "directive": "Nâng cấp khung dán câu nguồn ngoài sang vùng contenteditable đa luồng (text/html + text/rtf + kéo-thả .docx/.pdf/ảnh): tự giải mã MathType OLE (objdata -> MTEF v5 -> LaTeX) và bóc ảnh PNG/JPEG trực tiếp từ RTF clipboard, tự phân tách ảnh Đề bài (Hình a/giả thuyết) vs ảnh Lời giải (Hình b/lời giải), hỗ trợ vẽ lại toàn bộ hình sang SVG và tinh gọn thanh nút lệnh thành 1 hàng gọn mắt."
-    },
-    {
-      "id": "ACC_V36_GEMINI_429_ROTATION_GPRO_AND_EXAM_RENUMBER_SYNC",
-      "directive": "Sửa dứt điểm HTTP 429 bằng xoay vòng đa model (ưu tiên stable flash / flash-lite / hydrogen, cooldown model limit:0/RPD) kèm dự phòng Gemini Pro web 0đ API; tách Đáp án:/Lời giải:/Hình giữa dòng khi dán từ PDF và xóa đáp án cũ; đồng bộ tuyệt đối số thứ tự đề giữa thẻ ngoài & hộp chỉnh sửa (tách Đề GV soạn/Kho phòng thi, sắp xếp theo seqNumber) kèm 1 nút 🔢 Đồng bộ số đề & Dọn rác xóa sạch kho đề mồ côi."
-    },
     {
       "id": "TOVR_mxxhq5gs",
       "qFp": "cho hàm số y = frac x^2 - x + m x - 1 với m là tham số thực để giá trị nhỏ nhất của hàm số trên đoạn [2 4] bằn",
