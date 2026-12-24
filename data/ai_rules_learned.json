@@ -1,15 +1,7 @@
 {
-  "version": "2.0",
-  "updatedAt": "2026-12-24T00:56:31.444Z",
+  "version": "6.0",
+  "updatedAt": "2026-12-24T01:07:02.070Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_mxxgg35z",
-      "qFp": "một vật chuyển động thẳng có quãng đường xác định theo phương trình s t = t^3 - 3t^2 + 5t với t tính bằng giây",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \"",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vật chuyển động thẳng có quãng đường xác định theo phương trình s(t) = \""
-    },
     {
       "id": "TOVR_mxxgiz6m",
       "qFp": "một công ty du lịch tổ chức tour tham quan vùng biển đảo doanh thu r triệu đồng từ số lượng khách đăng ký x đư",
@@ -295,6 +287,13 @@
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
       "updatedAt": "21/12/2026",
       "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\""
+    },
+    {
+      "id": "TOVR_my0v33g1",
+      "qFp": "trong không gian với hệ tọa độ oxyz đơn vị mét hai chiếc drone a và b xuất phát cùng lúc và chuyển động thẳng ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ tọa độ Oxyz(đơn vị mét), hai chiếc drone A và B xuấ\"",
+      "updatedAt": "24/12/2026"
     }
   ],
   "errorRules": [
@@ -440,6 +439,15 @@
       "count": 1,
       "source": "word_pdf_import",
       "updatedAt": "23/12/2026"
+    },
+    {
+      "id": "OVR_my0v33g1",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ tọa độ Oxyz(đơn vị mét), hai chiếc drone A và B xuấ\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "24/12/2026"
     }
-  ]
+  ],
+  "learnedPatterns": []
 }
