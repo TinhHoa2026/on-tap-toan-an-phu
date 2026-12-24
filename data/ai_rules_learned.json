@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-24T17:56:20.087Z",
+  "updatedAt": "2026-12-24T17:56:59.685Z",
   "acceptedRules": [
     {
       "id": "ACC_V29_4PART_DOCX_PDF_UNDERLINE_AND_STEP_ESSAY_RULES",
@@ -351,7 +351,7 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 906,
+      "count": 907,
       "updatedAt": "25/12/2026"
     },
     {
@@ -431,6 +431,13 @@
       "id": "AUTO_HEAL_4963",
       "code": "AUTO_HEAL_4963",
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
+      "count": 1,
+      "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "PIPE_my1v5uxj",
+      "code": "PIPE_HEAL",
+      "directive": "Kiểm khớp 100% hình vẽ với giả thuyết và chỉ vẽ đường phụ khi lời giải thực sự sử dụng.",
       "count": 1,
       "updatedAt": "25/12/2026"
     }
