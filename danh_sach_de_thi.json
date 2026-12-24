@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T00:52:02.706Z",
+  "updatedAt": "2026-12-24T14:15:27.385Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -11265,7 +11265,7 @@
     {
       "id": "DE_GV_10_1797920791940",
       "grade": "10",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 (GV đính kèm)",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 09",
       "durationMinutes": 90,
       "strictMode": false,
       "examCategory": "test",
@@ -11273,7 +11273,8 @@
       "isGvDraft": true,
       "teacherDraftOnly": true,
       "_updatedTs": 1798073521102,
-      "testSubCategory": "cuoi_ki_1"
+      "testSubCategory": "cuoi_ki_1",
+      "seqNumber": 9
     },
     {
       "id": "DE_IMP_10_1797962722722",
@@ -14791,12 +14792,12 @@
         "chapterId": "T12_C2",
         "lessonId": "T12_C2_B6",
         "type": "short",
-        "level": "NB",
+        "level": "VD",
         "points": 0.5,
         "subtopic_tag": "B3_TIEM_CAN_DUNG_NGANG",
         "realworld_archetype": "T12_C1_OPTIMIZATION",
         "realworld_scene": "open_tank",
-        "q": "Một kỹ sư thiết kế bể chứa nước hình hộp chữ nhật không nắp có đáy là hình vuông cạnh $x$ (mét) và chiều cao $h$ (mét). Bể có thể tích $V = 32 \\text{ m}^3$. Để tiết kiệm vật liệu, kỹ sư cần thiết kế sao cho diện tích toàn phần của bể là nhỏ nhất. Tính giá trị của $x$ để diện tích toàn phần của bể đạt giá trị nhỏ nhất. <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 430 242\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><polygon points=\"148,118.32000000000001 96,156.32 282,156.32 334,118.32000000000001\" fill=\"#bae6fd\" fill-opacity=\"0.52\" stroke=\"#0284c7\" stroke-width=\"1.2\"/><polygon points=\"96,212 282,212 282,116 96,116\" fill=\"#dbeafe\" fill-opacity=\"0.34\"/><polygon points=\"282,212 334,174 334,78 282,116\" fill=\"#93c5fd\" fill-opacity=\"0.34\"/><line x1=\"148\" y1=\"174\" x2=\"96\" y2=\"212\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"148\" y1=\"174\" x2=\"334\" y2=\"174\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"148\" y1=\"174\" x2=\"148\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><polyline points=\"96,212 282,212 334,174\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><polygon points=\"148,78 96,116 282,116 334,78\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"96\" y1=\"212\" x2=\"96\" y2=\"116\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"282\" y1=\"212\" x2=\"282\" y2=\"116\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"334\" y1=\"174\" x2=\"334\" y2=\"78\" stroke=\"#0f172a\" stroke-width=\"2.1\"/></svg></div> <div class=\"ms-svg-wrap\"><svg class=\"ms-svg-fig\" role=\"img\" aria-label=\"Hình vẽ Toán học THPT\" viewBox=\"0 0 430 242\" width=\"100%\" preserveAspectRatio=\"xMidYMid meet\" shape-rendering=\"geometricPrecision\" style=\"max-width:430px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px;font-family:'Times New Roman',Times,serif\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hình vẽ Toán học THPT</title><defs><style>.ms-halo{paint-order:stroke;stroke:#fff;stroke-width:3.8px;stroke-linejoin:round}.ms-txt{font-family:\"Times New Roman\",Times,serif;text-rendering:geometricPrecision}</style></defs><polygon points=\"148,118.32000000000001 96,156.32 282,156.32 334,118.32000000000001\" fill=\"#bae6fd\" fill-opacity=\"0.52\" stroke=\"#0284c7\" stroke-width=\"1.2\"/><polygon points=\"96,212 282,212 282,116 96,116\" fill=\"#dbeafe\" fill-opacity=\"0.34\"/><polygon points=\"282,212 334,174 334,78 282,116\" fill=\"#93c5fd\" fill-opacity=\"0.34\"/><line x1=\"148\" y1=\"174\" x2=\"96\" y2=\"212\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"148\" y1=\"174\" x2=\"334\" y2=\"174\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"148\" y1=\"174\" x2=\"148\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><polyline points=\"96,212 282,212 334,174\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><polygon points=\"148,78 96,116 282,116 334,78\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"96\" y1=\"212\" x2=\"96\" y2=\"116\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"282\" y1=\"212\" x2=\"282\" y2=\"116\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><line x1=\"334\" y1=\"174\" x2=\"334\" y2=\"78\" stroke=\"#0f172a\" stroke-width=\"2.1\"/><text class=\"ms-txt ms-halo\" x=\"215\" y=\"42\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-weight=\"bold\">V = 32 m³</text><text class=\"ms-txt ms-halo\" x=\"189\" y=\"232\" font-size=\"14.5\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-style=\"italic\" font-weight=\"bold\">x</text><text class=\"ms-txt ms-halo\" x=\"324\" y=\"205\" font-size=\"14.5\" text-anchor=\"start\" fill=\"#1d4ed8\" font-style=\"italic\" font-weight=\"bold\">x</text></svg></div>",
+        "q": "Một kỹ sư thiết kế bể chứa nước hình hộp chữ nhật không nắp có đáy là hình vuông cạnh $x$ (mét) và chiều cao $h$ (mét). Bể có thể tích $V = 32 \\text{ m}^3$. Để tiết kiệm vật liệu, kỹ sư cần thiết kế sao cho diện tích toàn phần của bể là nhỏ nhất. Tính giá trị của $x$ để diện tích toàn phần của bể đạt giá trị nhỏ nhất.",
         "answer": "4",
         "solution": "Gọi $x$ là cạnh đáy và $h$ là chiều cao của bể ($x, h > 0$).\nThể tích bể là $V = x^2 h = 32 \\Rightarrow h = \\frac{32}{x^2}$.\nDiện tích toàn phần của bể là $S = x^2 + 4xh = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$.\nXét hàm số $f(x) = x^2 + \\frac{128}{x}$ trên $(0; +\\infty)$.\nĐạo hàm $f'(x) = 2x - \\frac{128}{x^2} = \\frac{2x^3 - 128}{x^2}$.\nCho $f'(x) = 0 \\Leftrightarrow 2x^3 = 128 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4$.\nBảng biến thiên cho thấy $f(x)$ đạt cực tiểu tại $x = 4$.\nVậy giá trị $x$ cần tìm là 4.",
         "_slotContract": {
@@ -14805,7 +14806,9 @@
           "chapterId": "T12_C2",
           "lessonId": "T12_C2_B6",
           "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        }
+        },
+        "_bankEditedTs": 1798118920116,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_12_64964_M101_Q19",
@@ -38781,16 +38784,18 @@
         "subtopic_tag": "B8_THUC_TE_CHUYEN_DONG_OXYZ",
         "realworld_archetype": "two_objects_xyz",
         "realworld_scene": "two_objects_xyz",
-        "q": "Hai drone $A$ và $B$ bay trong không gian $Oxyz$. Tại thời điểm $t=0$, $A$ ở vị trí $(1; 1; 1)$ và $B$ ở vị trí $(5; 4; 1)$. Tính khoảng cách giữa hai drone tại thời điểm đó. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\",\"aLabel\":\"A(1;1;1)\",\"bLabel\":\"B(5;4;1)\",\"v1Label\":\"v₁\",\"v2Label\":\"v₂\"}]",
-        "answer": "5",
-        "solution": "Khoảng cách $AB = \\sqrt{(5-1)^2 + (4-1)^2 + (1-1)^2} = \\sqrt{4^2 + 3^2 + 0^2} = \\sqrt{16+9} = 5$.",
+        "q": "Trong không gian với hệ tọa độ $Oxyz$ (đơn vị mét), hai chiếc drone $A$ và $B$ xuất phát cùng lúc và chuyển động thẳng đều với vận tốc không đổi lần lượt là $\\vec{v_1} = (2; 1; 2)$ và $\\vec{v_2} = (-1; 2; 2)$. Tại thời điểm $t = 0$ (giây), drone $A$ ở vị trí $M(1; 2; 3)$ và drone $B$ ở vị trí $N(7; 1; 5)$. Tính khoảng cách nhỏ nhất giữa hai drone trong quá trình chuyển động (làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"two_objects_xyz\",\"aLabel\":\"A(1;2;3)\",\"bLabel\":\"B(7;1;5)\",\"v1Label\":\"v₁\",\"v2Label\":\"v₂\"}]",
+        "answer": "3,0",
+        "solution": "Tại thời điểm $t$ (giây), tọa độ của drone $A$ là $A(1 + 2t; 2 + t; 3 + 2t)$ và tọa độ của drone $B$ là $B(7 - t; 1 + 2t; 5 + 2t)$.\nVéctơ nối hai drone tại thời điểm $t$ là $\\overrightarrow{AB} = (6 - 3t; -1 + t; 2 - 2t)$.\nKhoảng cách giữa hai drone là $d(t) = \\left| \\overrightarrow{AB} \\right| = \\sqrt{(6 - 3t)^2 + (-1 + t)^2 + (2 - 2t)^2}$.\nKhai triển biểu thức dưới dấu căn:\n$d^2(t) = (36 - 36t + 9t^2) + (1 - 2t + t^2) + (4 - 8t + 4t^2) = 14t^2 - 46t + 45$.\nTam thức bậc hai $f(t) = 14t^2 - 46t + 45$ đạt giá trị nhỏ nhất tại đỉnh $t = \\frac{-(-46)}{2 \\cdot 14} = \\frac{23}{14}$.\nGiá trị nhỏ nhất của bình phương khoảng cách là:\n$d^2_{\\min} = \\frac{4ac - b^2}{4a} = \\frac{4 \\cdot 14 \\cdot 45 - (-46)^2}{4 \\cdot 14} = \\frac{2520 - 2116}{56} = \\frac{404}{56} = \n\\frac{101}{14} \\approx 7,214$.\nDo đó, khoảng cách nhỏ nhất là $d_{\\min} = \\sqrt{\\frac{101}{14}} \\approx 2,686$ mét. Làm tròn đến hàng phần mười ta được kết quả là 2,7.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
           "chapterId": "T12_C2",
           "lessonId": "T12_C2_B8",
           "lessonTitle": "Bài tập cuối chương II"
-        }
+        },
+        "_bankEditedTs": 1798074422043,
+        "_teacherOverride": true
       }
     ],
     "AI_DE_12_08169_D02_1": [
