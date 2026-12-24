@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-24T17:14:17.727Z",
+  "updatedAt": "2026-12-24T17:16:55.290Z",
   "acceptedRules": [
     {
       "id": "ACC_V29_4PART_DOCX_PDF_UNDERLINE_AND_STEP_ESSAY_RULES",
@@ -344,28 +344,28 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 8980,
-      "updatedAt": "23/12/2026"
+      "count": 8981,
+      "updatedAt": "25/12/2026"
     },
     {
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 862,
+      "count": 872,
       "updatedAt": "25/12/2026"
     },
     {
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6588,
+      "count": 6606,
       "updatedAt": "25/12/2026"
     },
     {
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4790,
+      "count": 4795,
       "updatedAt": "25/12/2026"
     },
     {
