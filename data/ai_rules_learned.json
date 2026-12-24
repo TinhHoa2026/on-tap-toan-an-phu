@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updatedAt": "2026-12-24T15:19:53.125Z",
+  "updatedAt": "2026-12-24T15:20:03.800Z",
   "acceptedRules": [
     {
       "id": "TOVR_mxxhq5gs",
@@ -69,13 +69,6 @@
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\"",
       "updatedAt": "21/12/2026",
       "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Tìm giá trị lớn nhất của f(x) = -x2 + 4x + 5 trên [0; 3].\""
-    },
-    {
-      "id": "TOVR_my0v33g1",
-      "qFp": "trong không gian với hệ tọa độ oxyz đơn vị mét hai chiếc drone a và b xuất phát cùng lúc và chuyển động thẳng ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ tọa độ Oxyz(đơn vị mét), hai chiếc drone A và B xuấ\"",
-      "updatedAt": "24/12/2026"
     },
     {
       "id": "TOVR_mxxgiz6m",
