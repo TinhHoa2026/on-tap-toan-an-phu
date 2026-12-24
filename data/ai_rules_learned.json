@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-24T17:20:16.547Z",
+  "updatedAt": "2026-12-24T17:27:14.896Z",
   "acceptedRules": [
     {
       "id": "ACC_V29_4PART_DOCX_PDF_UNDERLINE_AND_STEP_ESSAY_RULES",
@@ -351,14 +351,14 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 877,
+      "count": 880,
       "updatedAt": "25/12/2026"
     },
     {
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6615,
+      "count": 6618,
       "updatedAt": "25/12/2026"
     },
     {
