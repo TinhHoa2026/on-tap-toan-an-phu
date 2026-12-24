@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-24T18:01:46.207Z",
+  "updatedAt": "2026-12-24T18:02:24.071Z",
   "acceptedRules": [
     {
       "id": "ACC_V29_4PART_DOCX_PDF_UNDERLINE_AND_STEP_ESSAY_RULES",
@@ -351,14 +351,14 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 907,
+      "count": 908,
       "updatedAt": "25/12/2026"
     },
     {
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 6654,
+      "count": 6658,
       "updatedAt": "25/12/2026"
     },
     {
@@ -598,6 +598,13 @@
       "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
       "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-24T18:01:40.284Z\" });",
       "createdAt": "01:01:43"
+    },
+    {
+      "id": "RP_my1vct85",
+      "fileType": "vehinh",
+      "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
+      "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-24T18:02:17.992Z\" });",
+      "createdAt": "01:02:21"
     }
   ]
 }
