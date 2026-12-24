@@ -130,6 +130,10 @@ function cleanPastedMathText(raw){
     .replace(/\\neq(?![a-zA-Z])/g,"\\ne").replace(/\\tg(?![a-zA-Z])/g,"\\tan")
     .replace(/\\cotg(?![a-zA-Z])/g,"\\cot")
     .replace(/[−–—]/g,"-");
+  // V36: Split mid-line section markers jammed onto 1 line when copying from PDF viewers / Word tables!
+  s=s.replace(/([^\n])\s+((?:Đáp\s*án|Đáp\s*số|Lời\s*giải(?:\s*chi\s*tiết)?|Hướng\s*dẫn\s*giải)\s*[:.])/gi,"$1\n$2")
+     .replace(/([^\n])\s+(Hình\s*\d+[a-zA-Z]?\s*[\.:]\s*)/gi,"$1\n$2")
+     .replace(/([^\n])\s+(Bảng\s*biến\s*thiên\b)/gi,"$1\n$2");
   return s.replace(/[ \t]{2,}/g," ").trim();
 }
 
@@ -383,8 +387,8 @@ function applyParsedToEditModal(parsed){
       if(aEl)aEl.value=st.correct?"true":"false";
     });
   }
-  if(ansEl&&parsed.answer!==undefined&&parsed.answer!=="")ansEl.value=String(parsed.answer);
-  if(solEl&&finalSol)solEl.value=finalSol.trim();
+  if(ansEl)ansEl.value=(parsed.answer!==undefined)?String(parsed.answer):"";
+  if(solEl)solEl.value=finalSol?finalSol.trim():"";
   const teachChk=document.getElementById("eq-teach-rw-exemplar");
   if(teachChk)teachChk.checked=true;
 }
@@ -503,36 +507,49 @@ async function processSingleQuestionPdfWithAi(file){
     let pdf=null;
     try{pdf=await global.pdfjsLib.getDocument({data:new Uint8Array(ab.slice(0)),isEvalSupported:false}).promise;}
     catch(_){if(global.pdfjsLib.GlobalWorkerOptions)global.pdfjsLib.GlobalWorkerOptions.workerSrc="";pdf=await global.pdfjsLib.getDocument({data:new Uint8Array(ab.slice(0)),disableWorker:true,isEvalSupported:false}).promise;}
-    const maxP=Math.min(pdf.numPages||1,3);
+    const maxP=Math.min(pdf.numPages||1,2);
     const pageUrls=[];
+    let localPdfText="";
     for(let pn=1;pn<=maxP;pn++){
       const page=await pdf.getPage(pn);
-      const vp=page.getViewport({scale:1.45});
+      try{const tc=await page.getTextContent();localPdfText+=(tc.items||[]).map(it=>it.str||"").join(" ")+"\n";}catch(_){}
+      const vp=page.getViewport({scale:1.25});
       const cv=document.createElement("canvas");
       cv.width=Math.max(1,Math.round(vp.width));cv.height=Math.max(1,Math.round(vp.height));
       await page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
-      let dUrl=cv.toDataURL("image/webp",0.72);
-      if(!dUrl||!dUrl.startsWith("data:image/webp"))dUrl=cv.toDataURL("image/jpeg",0.76);
+      let dUrl=cv.toDataURL("image/webp",0.68);
+      if(!dUrl||!dUrl.startsWith("data:image/webp"))dUrl=cv.toDataURL("image/jpeg",0.72);
       pageUrls.push(dUrl);
     }
+    _pastedFigs=pageUrls.map((u,idx)=>({dataUrl:u,target:idx===0?"q":"sol",caption:`Trang ${idx+1} PDF`,svgHtml:"",kb:Math.round((u.length*0.75)/1024)}));
+    renderFiguresPreview();
     if(!apiKey){
-      setStatus("⚠️ Chưa có Gemini API Key để đọc công thức & vẽ lại SVG từ PDF — hãy nhập Gemini Key ở mục Tạo đề AI rồi thử lại.",true);
+      if(localPdfText.trim()){const z=document.getElementById("eq-paste-zone");if(z)z.textContent=cleanPastedMathText(localPdfText);}
+      openGproFallbackBox();
+      setStatus("⚠️ Chưa có Gemini API Key — đã nạp sẵn ảnh trang PDF + chữ thô. Bấm <b>📦 Gemini Pro (0đ)</b> để chép lệnh sang Gemini Pro web!",true);
       return;
     }
-    setStatus(`⏳ AI đang đọc trọn câu từ PDF (${maxP} trang) & vẽ lại hình Đề bài + Lời giải bằng SVG...`);
-    const parts=[{text:`Đọc TRỌN VẸN 1 câu hỏi Toán THPT (gồm Đề bài, Đáp án, Lời giải chi tiết) từ các trang PDF đính kèm:
-1) Chuyển mọi công thức toán sang LaTeX chuẩn trong $...$ (dấu phẩy thập phân kiểu Việt Nam, đơn vị km/phút, m/s).
-2) Nếu có HÌNH ĐỀ BÀI (bản thô giả thuyết) -> vẽ lại thành mã SVG chuẩn SGK vào "svg_q" (viewBox="0 0 460 260", nhãn chữ tròn có viền trắng paint-order="stroke" stroke="#fff" stroke-width="3.5", không lộ ẩn phụ hay đáp số).
-3) Nếu có HÌNH LỜI GIẢI (mô hình hóa, tô màu, bảng biến thiên) -> vẽ lại thành mã SVG vào "svg_sol".
-CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON:
-{"type":"mcq|tf|short|essay","level":"NB|TH|VD","q":"...","options":[],"statements":[],"answer":"...","solution":"...","svg_q":"<svg ...></svg>","svg_sol":"<svg ...></svg>"}`}];
+    setStatus(`⏳ AI đang đọc trọn câu từ PDF (${maxP} trang, tự xoay vòng model tránh 429) &amp; vẽ SVG...`);
+    const parts=[{text:getSingleQuestionExtractionPrompt()}];
     pageUrls.forEach(u=>{const m=u.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);if(m)parts.push({inline_data:{mime_type:m[1],data:m[2]}});});
-    const models=typeof global.otapDiscoverPriorityGeminiModels==="function"?await global.otapDiscoverPriorityGeminiModels(apiKey):["gemini-2.5-flash"];
-    const url="https://generativelanguage.googleapis.com/v1beta/models/"+(models[0]||"gemini-2.5-flash")+":generateContent?key="+encodeURIComponent(apiKey);
-    const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.15,maxOutputTokens:8192}})});
-    if(!resp.ok)throw new Error("HTTP "+resp.status);
-    const data=await resp.json();
-    const outTxt=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"";
+    let outTxt="";
+    try{
+      if(typeof global.otapCallGeminiWithFallback==="function"){
+        const callRes=await global.otapCallGeminiWithFallback(apiKey,{contents:[{parts}],generationConfig:{temperature:0.15,maxOutputTokens:8192}},{onStatus:(m)=>setStatus(m)});
+        outTxt=callRes.text||"";
+      }else{
+        throw new Error("Thiếu bộ gọi xoay vòng model (otapCallGeminiWithFallback).");
+      }
+    }catch(apiErr){
+      if(localPdfText.trim()){
+        const z=document.getElementById("eq-paste-zone");if(z)z.textContent=cleanPastedMathText(localPdfText);
+        const parsedLoc=parsePastedQuestionText(localPdfText,_pastedFigs);
+        if(parsedLoc&&parsedLoc.q)applyParsedToEditModal(parsedLoc);
+      }
+      openGproFallbackBox();
+      setStatus(`⚠️ <b>API Key hiện đang chạm giới hạn (${escH(apiErr.message||"HTTP 429")})</b>! Đã nạp sẵn trang PDF &amp; mở ô <b>📦 Gemini Pro (0đ API)</b> bên dưới — thầy chép lệnh, thả file PDF này vào cửa sổ Gemini Pro web rồi dán JSON trả về để hoàn tất 100%!`,true);
+      return;
+    }
     const mJ=outTxt.match(/\{[\s\S]*\}/);
     if(!mJ)throw new Error("AI không trả về JSON hợp lệ.");
     const obj=JSON.parse(mJ[0]);
@@ -606,26 +623,21 @@ async function convertPastedImageWithAi(mode){
   const targets=_pastedFigs.filter(f=>f&&f.dataUrl);
   if(!targets.length){setStatus("❌ Chưa có ảnh nào để vẽ lại! Thầy dán (Ctrl+V) từ Word hoặc chọn ảnh trước nhé.",true);return;}
 
-  const models=typeof global.otapDiscoverPriorityGeminiModels==="function"?await global.otapDiscoverPriorityGeminiModels(apiKey):["gemini-2.5-flash"];
-  const url="https://generativelanguage.googleapis.com/v1beta/models/"+(models[0]||"gemini-2.5-flash")+":generateContent?key="+encodeURIComponent(apiKey);
-
   if(mode==="full_ocr"){
-    const mB=targets[0].dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-    if(!mB)return;
-    setStatus("⏳ AI đang đọc trọn câu hỏi, công thức MathType từ ảnh & vẽ lại hình SVG...");
-    const prompt=`Đọc toàn bộ bài toán THPT từ ảnh đính kèm (đề bài, công thức đặt trong $...$, phương án/ý, đáp án, lời giải). Nếu ảnh có hình minh họa/đồ thị/BBT, vẽ lại chính xác thành mã <svg viewBox="0 0 460 260" width="100%" xmlns="http://www.w3.org/2000/svg">...</svg> đẹp chuẩn SGK, nhãn tiếng Việt có viền trắng. CHỈ TRẢ VỀ JSON:
-{"type":"mcq|tf|short|essay","level":"NB|TH|VD","q":"...","options":[],"statements":[],"answer":"...","solution":"...","svg":"<svg ...></svg>"}`;
+    const imgParts=[{text:getSingleQuestionExtractionPrompt()}];
+    targets.slice(0,3).forEach(fg=>{const mB=fg.dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);if(mB)imgParts.push({inline_data:{mime_type:mB[1],data:mB[2]}});});
+    setStatus(`⏳ AI đang đọc trọn câu từ ${Math.min(3,targets.length)} ảnh (tự xoay vòng model tránh 429) &amp; vẽ SVG...`);
     try{
-      const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:mB[1],data:mB[2]}}]}],generationConfig:{temperature:0.15,maxOutputTokens:8192}})});
-      if(!resp.ok)throw new Error("HTTP "+resp.status);
-      const data=await resp.json();
-      const outTxt=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"";
+      const callRes=await global.otapCallGeminiWithFallback(apiKey,{contents:[{parts:imgParts}],generationConfig:{temperature:0.15,maxOutputTokens:8192}},{onStatus:(m)=>setStatus(m)});
+      const outTxt=callRes.text||"";
       const mJ=outTxt.match(/\{[\s\S]*\}/);
       if(!mJ)throw new Error("AI không trả về JSON hợp lệ.");
       const obj=JSON.parse(mJ[0]);
-      const validSvg=obj.svg?validateAndWrapSvg(obj.svg):"";
-      targets[0].svgHtml=validSvg;
-      if(validSvg)targets[0].kb=Math.round(validSvg.length/102.4)/10;
+      const validSvgQ=(obj.svg_q||obj.svg)?validateAndWrapSvg(obj.svg_q||obj.svg):"";
+      const validSvgSol=obj.svg_sol?validateAndWrapSvg(obj.svg_sol):"";
+      if(validSvgQ&&targets[0]){targets[0].svgHtml=validSvgQ;targets[0].kb=Math.round(validSvgQ.length/102.4)/10;targets[0].target="q";}
+      if(validSvgSol){if(targets[1]){targets[1].svgHtml=validSvgSol;targets[1].kb=Math.round(validSvgSol.length/102.4)/10;targets[1].target="sol";}else{_pastedFigs.push({dataUrl:"",target:"sol",caption:"Hình lời giải (SVG)",svgHtml:validSvgSol,kb:Math.round(validSvgSol.length/102.4)/10});}}
+      const validSvg=validSvgQ||validSvgSol;
       renderFiguresPreview();
       applyParsedToEditModal({
         type:["mcq","tf","short","essay"].includes(obj.type)?obj.type:"short",
@@ -637,7 +649,7 @@ async function convertPastedImageWithAi(mode){
         solution:cleanPastedMathText(obj.solution||"")
       });
       setStatus(`✅ Đã đọc trọn câu từ ảnh${validSvg?" & vẽ lại hình bằng SVG siêu nhẹ":""}!`);
-    }catch(err){setStatus("❌ Lỗi đọc ảnh: "+escH(err.message||err),true);}
+    }catch(err){openGproFallbackBox();setStatus(`⚠️ <b>API chạm giới hạn (${escH(err.message||err)})</b> — đã mở ô <b>📦 Gemini Pro (0đ API)</b> bên dưới để thầy dán ảnh sang Gemini Pro web &amp; nạp JSON về!`,true);}
     return;
   }
 
@@ -652,10 +664,8 @@ async function convertPastedImageWithAi(mode){
     const prompt=`VẼ LẠI ĐÚNG hình vẽ toán học trong ảnh thành mã SVG sắc nét, chuẩn SGK Việt Nam (${isSol?"Hình LỜI GIẢI: giữ đầy đủ chú thích, đường phụ, tô màu như ảnh gốc":"Hình ĐỀ BÀI: giữ đúng giả thuyết như ảnh gốc, không thêm đáp số"}).
 Yêu cầu: đúng 1 thẻ <svg viewBox="0 0 460 260" width="100%" style="max-width:460px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:10px;border:1px solid #e2e8f0" xmlns="http://www.w3.org/2000/svg">...</svg>, chữ tiếng Việt rõ có viền trắng paint-order="stroke" stroke="#fff" stroke-width="3.5", không <script>. CHỈ TRẢ VỀ <svg ...>...</svg>.`;
     try{
-      const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:mB[1],data:mB[2]}}]}],generationConfig:{temperature:0.12,maxOutputTokens:8192}})});
-      if(!resp.ok)continue;
-      const data=await resp.json();
-      const outTxt=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"";
+      const callRes=await global.otapCallGeminiWithFallback(apiKey,{contents:[{parts:[{text:prompt},{inline_data:{mime_type:mB[1],data:mB[2]}}]}],generationConfig:{temperature:0.12,maxOutputTokens:8192}},{onStatus:(m)=>setStatus(m)});
+      const outTxt=callRes.text||"";
       const validSvg=validateAndWrapSvg(outTxt);
       if(validSvg){
         fg.svgHtml=validSvg;
@@ -687,7 +697,8 @@ Yêu cầu: đúng 1 thẻ <svg viewBox="0 0 460 260" width="100%" style="max-wi
 /* --- 9. Smart Unified Action Button: "⚡ Thay câu ngay" --- */
 function applyPastedTextNow(){
   const zone=document.getElementById("eq-paste-zone");
-  const raw=(_lastRawText&&_lastRawText.trim())?_lastRawText:(zone?(zone.innerText||zone.textContent||""):"");
+  const zoneTxt=zone?(zone.innerText||zone.textContent||"").trim():"";
+  const raw=(zoneTxt&&zoneTxt.length>=15&&!/^\[Đã nạp xong/i.test(zoneTxt))?(_lastRawText&&_lastRawText.includes("[[FIG_")?_lastRawText:zoneTxt):(_lastRawText||zoneTxt);
   if(!raw.trim()){
     if(_pastedFigs.some(f=>f.dataUrl)){convertPastedImageWithAi("full_ocr");return;}
     if(_lastPdfFile){processSingleQuestionPdfWithAi(_lastPdfFile);return;}
@@ -697,7 +708,13 @@ function applyPastedTextNow(){
   const parsed=parsePastedQuestionText(raw,_pastedFigs);
   if(!parsed||!parsed.q){setStatus("❌ Không đọc được nội dung câu hỏi từ đoạn vừa dán.",true);return;}
   applyParsedToEditModal(parsed);
-  setStatus(`✅ Đã chuyển chuẩn web (<b>${parsed.type.toUpperCase()}</b>${_pastedFigs.length?` · ${_pastedFigs.length} hình`:""}) & điền đủ Đề + Đáp án + Lời giải!`);
+  const lostMath=/(?:sau\s+giây|công\s*thức\s*\(|tại\s*thời\s*điểm\s*là|với\s+mọi\s+và\s*\(|\bvới\s*\.)/i.test(parsed.q+" "+parsed.solution);
+  if(lostMath){
+    setStatus(`⚠️ Đã tách đủ <b>Đề + Đáp án (${escH(parsed.answer||"?")}) + Lời giải</b>, nhưng trình xem PDF đã làm mất công thức khi copy chữ! Bấm <b>📦 Gemini Pro (0đ)</b> để lấy 100% công thức &amp; hình SVG không tốn API.`,true);
+    openGproFallbackBox();
+  }else{
+    setStatus(`✅ Đã chuyển chuẩn web (<b>${parsed.type.toUpperCase()}</b>${_pastedFigs.length?` · ${_pastedFigs.length} hình`:""}) & điền đủ Đề + Đáp án + Lời giải!`);
+  }
 }
 
 function clearPasteBox(){
@@ -749,8 +766,59 @@ function saveTeacherRealworldExemplar(qObj,noteLabel){
   }catch(_){return false;}
 }
 
+function getSingleQuestionExtractionPrompt(){
+  return`Đọc TRỌN VẸN 1 câu hỏi Toán THPT (gồm Đề bài, Phương án/Ý, Đáp án, Lời giải chi tiết) từ tài liệu/ảnh đính kèm:
+1) Chuyển mọi công thức toán sang LaTeX chuẩn trong $...$ (dấu phẩy thập phân kiểu Việt Nam, đơn vị km/phút, m/s).
+2) Nếu có HÌNH ĐỀ BÀI (bản thô giả thuyết) -> vẽ lại thành mã SVG chuẩn SGK vào "svg_q" (viewBox="0 0 460 260", nhãn chữ tròn có viền trắng paint-order="stroke" stroke="#fff" stroke-width="3.5", không lộ ẩn phụ hay đáp số).
+3) Nếu có HÌNH LỜI GIẢI (mô hình hóa, tô màu, bảng biến thiên) -> vẽ lại thành mã SVG vào "svg_sol".
+CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON:
+{"type":"mcq|tf|short|essay","level":"NB|TH|VD","q":"...","options":[],"statements":[],"answer":"...","solution":"...","svg_q":"<svg ...></svg>","svg_sol":"<svg ...></svg>"}`;
+}
+function openGproFallbackBox(){
+  const box=document.getElementById("eq-gpro-box");
+  const ta=document.getElementById("eq-gpro-io");
+  if(box)box.classList.remove("hidden");
+  if(ta&&!ta.value.trim())ta.value=getSingleQuestionExtractionPrompt();
+}
+function copyGeminiProPromptForPaste(){
+  openGproFallbackBox();
+  const pr=getSingleQuestionExtractionPrompt();
+  const ta=document.getElementById("eq-gpro-io");
+  if(ta){ta.value=pr;ta.select();}
+  try{navigator.clipboard.writeText(pr);}catch(_){}
+  setStatus("📋 <b>Đã chép lệnh!</b> Mở cửa sổ <b>Gemini Pro</b> web của thầy → dán lệnh + kéo thả file PDF/ảnh → chép đoạn JSON Gemini Pro trả về dán ngược lại ô bên dưới rồi bấm <b>📥 Nạp JSON</b>.");
+}
+function importGeminiProJsonForPaste(){
+  const ta=document.getElementById("eq-gpro-io");
+  if(!ta||!ta.value.trim()){alert("Thầy dán đoạn JSON kết quả từ Gemini Pro web vào ô trước nhé.");return;}
+  try{
+    const m=ta.value.match(/\{[\s\S]*\}/);
+    if(!m)throw new Error("Không tìm thấy object JSON {...} hợp lệ.");
+    const obj=JSON.parse(m[0]);
+    _pastedFigs=[];
+    const sQ=(obj.svg_q||obj.svg)?validateAndWrapSvg(obj.svg_q||obj.svg):"";
+    const sSol=obj.svg_sol?validateAndWrapSvg(obj.svg_sol):"";
+    if(sQ)_pastedFigs.push({dataUrl:"",target:"q",caption:"Hình đề bài (SVG)",svgHtml:sQ,kb:Math.round(sQ.length/102.4)/10});
+    if(sSol)_pastedFigs.push({dataUrl:"",target:"sol",caption:"Hình lời giải (SVG)",svgHtml:sSol,kb:Math.round(sSol.length/102.4)/10});
+    renderFiguresPreview();
+    applyParsedToEditModal({
+      type:["mcq","tf","short","essay"].includes(obj.type)?obj.type:"short",
+      level:["NB","TH","VD"].includes(String(obj.level||"").toUpperCase())?String(obj.level).toUpperCase():"VD",
+      q:cleanPastedMathText(obj.q||""),
+      options:Array.isArray(obj.options)?obj.options.map(cleanPastedMathText):[],
+      statements:Array.isArray(obj.statements)?obj.statements.map(s=>({text:cleanPastedMathText(s.text||""),correct:Boolean(s.correct)})):[],
+      answer:obj.answer!==undefined?String(obj.answer):"",
+      solution:cleanPastedMathText(obj.solution||"")
+    });
+    document.getElementById("eq-gpro-box")?.classList.add("hidden");
+    setStatus(`✅ Đã nhập trọn câu từ Gemini Pro web (0đ API · ${_pastedFigs.length} hình SVG)! Kiểm tra rồi bấm <b>💾 Lưu thay đổi</b>.`);
+  }catch(err){setStatus("❌ Lỗi đọc JSON từ Gemini Pro: "+escH(err.message||err),true);}
+}
 global.OTAP_PASTE_TEACH={
-  version:"2.0-v35-rtf-html-1paste-compact",
+  copyGeminiProPromptForPaste,
+  importGeminiProJsonForPaste,
+  openGproFallbackBox,
+  version:"3.0-v36-429-rotate-gpro-midline",
   extractAssetsFromWordRtf,
   cleanPastedMathText,
   parsePastedQuestionText,
