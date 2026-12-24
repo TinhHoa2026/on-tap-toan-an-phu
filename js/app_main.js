@@ -6153,9 +6153,44 @@ return childLatex();}
 function decodeMathTypeBinData(uint8Arr){try{const raw=new TextDecoder('latin1').decode(uint8Arr);const matches=raw.match(/[A-Za-z0-9αβγδεζηθλμνξπρστυφχψω≤≥≠±∞√∑∫∈∉⊂⊃∪∩→↔⇒⇔π]+/g)||[];const filtered=matches.filter(s=>s.length>=2&&/[A-Za-z0-9α-ωπ√∑∫≤≥≠±∞]/.test(s));return filtered.slice(0,8).join(' ');}catch(e){return"";}}
 function detectLevelFromText(txt,fallbackLevel){const m=txt.match(/\[(NB|TH|VD|VDC|VDT)\]/i);if(!m)return fallbackLevel;const code=m[1].toUpperCase();if(code.startsWith("NB"))return"NB";if(code.startsWith("TH"))return"TH";return"VD";}
 function stripLevelTag(htmlOrText){return htmlOrText.replace(/(?:<[^>]+>\s*)*\[(NB|TH|VD|VDC|VDT)\](?:\s*<\/[^>]+>)*\s*/gi," ").replace(/\s{2,}/g," ").trim();}
-async function preprocessDocxWithInlineMath(arrayBuffer){let latexCount=0;let mathTypeChips=[];let processedBuffer=arrayBuffer;try{if(typeof JSZip!=='undefined'){const zip=await JSZip.loadAsync(arrayBuffer);const docXmlFile=zip.file("word/document.xml");if(docXmlFile){const xmlStr=await docXmlFile.async("string");const parser=new DOMParser();const xmlDoc=parser.parseFromString(xmlStr,"application/xml");const wNs="http://schemas.openxmlformats.org/wordprocessingml/2006/main";const mNs="http://schemas.openxmlformats.org/officeDocument/2006/math";Array.from(xmlDoc.getElementsByTagNameNS(wNs,"r")).forEach(rEl=>{const rPr=rEl.getElementsByTagNameNS(wNs,"rPr")[0];if(!rPr)return;const uEl=rPr.getElementsByTagNameNS(wNs,"u")[0];const uVal=uEl?(uEl.getAttribute("w:val")||uEl.getAttribute("val")||"single").toLowerCase():"none";const colEl=rPr.getElementsByTagNameNS(wNs,"color")[0];const colVal=(colEl&&(colEl.getAttribute("w:val")||colEl.getAttribute("val")||"")).toUpperCase();const isRed=/^(?:FF0000|C00000|E00000|DC2626|EF4444|B91C1C|D00000|FF1100)$/.test(colVal);if((uEl&&uVal!=="none")||isRed){Array.from(rEl.getElementsByTagNameNS(wNs,"t")).forEach(tEl=>{if(tEl.textContent&&tEl.textContent.trim()){tEl.textContent="\uE301"+tEl.textContent+"\uE302";}});}});const oMathParas=Array.from(xmlDoc.getElementsByTagNameNS(mNs,"oMathPara"));oMathParas.forEach(paraNode=>{const innerMaths=Array.from(paraNode.getElementsByTagNameNS(mNs,"oMath"));const ltx=innerMaths.map(ommlNodeToLatex).join(" ").trim();if(ltx&&paraNode.parentNode){latexCount++;const rEl=xmlDoc.createElementNS(wNs,"w:r");const tEl=xmlDoc.createElementNS(wNs,"w:t");tEl.setAttribute("xml:space","preserve");tEl.textContent=` $${ltx}$ `;rEl.appendChild(tEl);paraNode.parentNode.replaceChild(rEl,paraNode);}});const oMaths=Array.from(xmlDoc.getElementsByTagNameNS(mNs,"oMath"));oMaths.forEach(mathNode=>{const ltx=ommlNodeToLatex(mathNode).trim();if(ltx&&mathNode.parentNode){latexCount++;const rEl=xmlDoc.createElementNS(wNs,"w:r");const tEl=xmlDoc.createElementNS(wNs,"w:t");tEl.setAttribute("xml:space","preserve");tEl.textContent=` $${ltx}$ `;rEl.appendChild(tEl);mathNode.parentNode.replaceChild(rEl,mathNode);}});const serializer=new XMLSerializer();const updatedXml=serializer.serializeToString(xmlDoc);zip.file("word/document.xml",updatedXml);processedBuffer=await zip.generateAsync({type:"arraybuffer"});const dollarMatches=updatedXml.match(/\$[^$]+\$/g)||[];if(dollarMatches.length>latexCount){latexCount=dollarMatches.length;}}
-const entryNames=Object.keys(zip.files);for(const name of entryNames){if(/mathtype|equation|oleObject|embeddings/i.test(name)&&!zip.files[name].dir){const bytes=await zip.files[name].async("uint8array");const snippet=decodeMathTypeBinData(bytes);if(snippet)mathTypeChips.push(`<span class="math-eq-chip">MathType: ${snippet}</span>`);}}}}catch(e){}
-return{processedBuffer,latexCount,mathTypeChips};}
+async function preprocessDocxWithInlineMath(arrayBuffer){let latexCount=0;let mathTypeChips=[];let processedBuffer=arrayBuffer;try{if(typeof JSZip!=='undefined'){const zip=await JSZip.loadAsync(arrayBuffer);const docXmlFile=zip.file("word/document.xml");if(docXmlFile){const xmlStr=await docXmlFile.async("string");const parser=new DOMParser();const xmlDoc=parser.parseFromString(xmlStr,"application/xml");const wNs="http://schemas.openxmlformats.org/wordprocessingml/2006/main";const mNs="http://schemas.openxmlformats.org/officeDocument/2006/math";Array.from(xmlDoc.getElementsByTagNameNS(wNs,"r")).forEach(rEl=>{const rPr=rEl.getElementsByTagNameNS(wNs,"rPr")[0];if(!rPr)return;const uEl=rPr.getElementsByTagNameNS(wNs,"u")[0];const uVal=uEl?(uEl.getAttribute("w:val")||uEl.getAttribute("val")||"single").toLowerCase():"none";const colEl=rPr.getElementsByTagNameNS(wNs,"color")[0];const colVal=(colEl&&(colEl.getAttribute("w:val")||colEl.getAttribute("val")||"")).toUpperCase();const isRed=/^(?:FF0000|C00000|E00000|DC2626|EF4444|B91C1C|D00000|FF1100)$/.test(colVal);if((uEl&&uVal!=="none")||isRed){Array.from(rEl.getElementsByTagNameNS(wNs,"t")).forEach(tEl=>{if(tEl.textContent&&tEl.textContent.trim()){tEl.textContent="\uE301"+tEl.textContent+"\uE302";}});}});const oMathParas=Array.from(xmlDoc.getElementsByTagNameNS(mNs,"oMathPara"));oMathParas.forEach(paraNode=>{const innerMaths=Array.from(paraNode.getElementsByTagNameNS(mNs,"oMath"));const ltx=innerMaths.map(ommlNodeToLatex).join(" ").trim();if(ltx&&paraNode.parentNode){latexCount++;const rEl=xmlDoc.createElementNS(wNs,"w:r");const tEl=xmlDoc.createElementNS(wNs,"w:t");tEl.setAttribute("xml:space","preserve");tEl.textContent=` $${ltx}$ `;rEl.appendChild(tEl);paraNode.parentNode.replaceChild(rEl,paraNode);}});const oMaths=Array.from(xmlDoc.getElementsByTagNameNS(mNs,"oMath"));oMaths.forEach(mathNode=>{const ltx=ommlNodeToLatex(mathNode).trim();if(ltx&&mathNode.parentNode){latexCount++;const rEl=xmlDoc.createElementNS(wNs,"w:r");const tEl=xmlDoc.createElementNS(wNs,"w:t");tEl.setAttribute("xml:space","preserve");tEl.textContent=` $${ltx}$ `;rEl.appendChild(tEl);mathNode.parentNode.replaceChild(rEl,mathNode);}});let oleDecodedCount=0;let oleFailedCount=0;
+const relFile=zip.file("word/_rels/document.xml.rels");
+const relMap={};
+if(relFile){try{const rDoc=parser.parseFromString(await relFile.async("string"),"application/xml");Array.from(rDoc.getElementsByTagName("Relationship")).forEach(r=>{const id=r.getAttribute("Id")||"",tgt=r.getAttribute("Target")||"";if(id&&tgt)relMap[id]=tgt.startsWith("word/")?tgt:("word/"+tgt.replace(/^\//,""));});}catch(_){}}
+const objNodes=Array.from(xmlDoc.getElementsByTagNameNS(wNs,"object"));
+for(const objEl of objNodes){
+  let oleRid="";
+  const allKids=Array.from(objEl.getElementsByTagName("*"));
+  for(const kEl of allKids){
+    if((kEl.localName||"").toLowerCase()==="oleobject"){
+      oleRid=kEl.getAttribute("r:id")||kEl.getAttribute("id")||"";
+      break;
+    }
+  }
+  if(!oleRid||!relMap[oleRid])continue;
+  const oleFile=zip.file(relMap[oleRid]);
+  if(!oleFile)continue;
+  try{
+    const bytes=await oleFile.async("uint8array");
+    const decodedLtx=typeof otapDecodeMathTypeOleToLatex==="function"?otapDecodeMathTypeOleToLatex(bytes):"";
+    if(decodedLtx&&objEl.parentNode){
+      oleDecodedCount++;latexCount++;
+      const tEl=xmlDoc.createElementNS(wNs,"w:t");
+      tEl.setAttribute("xml:space","preserve");
+      tEl.textContent=` $${decodedLtx}$ `;
+      objEl.parentNode.replaceChild(tEl,objEl);
+    }else if(objEl.parentNode){
+      oleFailedCount++;
+      const tEl=xmlDoc.createElementNS(wNs,"w:t");
+      tEl.setAttribute("xml:space","preserve");
+      tEl.textContent=" \uE310MT\uE311 ";
+      objEl.parentNode.replaceChild(tEl,objEl);
+    }
+  }catch(_){oleFailedCount++;}
+}
+const serializer=new XMLSerializer();const updatedXml=serializer.serializeToString(xmlDoc);zip.file("word/document.xml",updatedXml);processedBuffer=await zip.generateAsync({type:"arraybuffer"});const dollarMatches=updatedXml.match(/\$[^$]+\$/g)||[];if(dollarMatches.length>latexCount){latexCount=dollarMatches.length;}}
+return{processedBuffer,latexCount,mathTypeChips,oleDecodedCount,oleFailedCount};}}catch(e){}
+return{processedBuffer,latexCount,mathTypeChips,oleDecodedCount:0,oleFailedCount:0};}
 async function handleWordFileUpload(event){const file=event.target.files[0];if(!file)return;const lessonId=document.getElementById('wu-lesson').value;const defaultLevel=document.getElementById('wu-level').value;const statusEl=document.getElementById('wu-status');const previewEl=document.getElementById('wu-preview-list');const saveActions=document.getElementById('wu-save-actions');statusEl.innerText="⏳ Đang nạp thư viện đọc Word, nhận diện MathType / LaTeX và hình vẽ...";previewEl.innerHTML="";saveActions.classList.add('hidden');try{if(typeof otapEnsureVendorLib==="function"){await Promise.all([otapEnsureVendorLib("jszip"),otapEnsureVendorLib("mammoth")]);}const arrayBuffer=await file.arrayBuffer();const{processedBuffer,latexCount,mathTypeChips}=await preprocessDocxWithInlineMath(arrayBuffer);if(typeof mammoth==='undefined'){alert("Không tải được thư viện đọc file Word. Kiểm tra kết nối mạng rồi thử lại.");return;}
 const result=await mammoth.convertToHtml({arrayBuffer:processedBuffer,includeEmbeddedStyleMap:false});const tempDiv=document.createElement('div');tempDiv.innerHTML=String(result.value||"").replace(/\uE302\s*\uE301/g,"").replace(/\uE301([\s\S]*?)\uE302/g,"<u>$1</u>");const rawImgs=Array.from(tempDiv.querySelectorAll('img'));if(rawImgs.length>0){statusEl.innerText=`⏳ Đang tự động nén ${rawImgs.length} hình ảnh từ file Word sang WebP/JPEG siêu nhẹ...`;for(const imgEl of rawImgs){const srcAttr=imgEl.getAttribute('src')||'';if(srcAttr.startsWith('data:image/')&&srcAttr.length>36000){const compressedSrc=await compressImageDataUrl(srcAttr,820,0.72);imgEl.setAttribute('src',compressedSrc);}}}
 const blocks=[];Array.from(tempDiv.children).forEach(el=>{const tag=el.tagName.toLowerCase();if(tag==='p'||tag==='div'||tag==='table'){const underlinedTexts=[];el.querySelectorAll('u').forEach(uEl=>{const ut=uEl.textContent.trim();if(ut)underlinedTexts.push(ut);});const firstU=el.querySelector('u');if(firstU){const mFirst=firstU.textContent.trim().match(/^([A-D])(?:[\.\)]|\b)/i);if(mFirst)underlinedTexts.push(mFirst[1].toUpperCase());}
@@ -7381,7 +7416,8 @@ function submitExam(){if(isSubmitted)return;isSubmitted=true;let totalEarned=0;l
 bodyHTML=q.mixedOptions.map((opt,optIdx)=>{let cls="option-label";if(optIdx===q.correctIndex)cls+=" correct-opt";else if(optIdx===userAns&&!isRight)cls+=" wrong-opt";return`<div class="${cls}"><strong>${letters[optIdx]}.&nbsp;</strong> ${convertLatexToMathTypeFormat(cleanOptionDuplicatePrefix(opt))}</div>`;}).join('');}else if(q.type==="tf"){let rightSub=0;const rowsHTML=q.statements.map((st,sIdx)=>{const sel=document.querySelector(`input[name="q_${idx}_${sIdx}"]:checked`);const userVal=sel?(sel.value==="true"):null;const isSubRight=userVal===st.correct;if(isSubRight)rightSub++;return`
 <tr style="background:${isSubRight?'#ecfdf5':'#fef2f2'}"><td><strong>${subLetters[sIdx]}</strong> ${st.text}</td><td class="center"><b>${userVal===null?"Bỏ trống":(userVal?"Đúng":"Sai")}</b></td><td class="center" style="color:var(--success)"><b>${st.correct?"Đúng":"Sai"}</b></td></tr>
 `;}).join('');const ratios=[0,0.1,0.25,0.5,1.0];earned=+(q.points*ratios[rightSub]).toFixed(2);if(rightSub===4)fullCorrectCount++;bodyHTML=`<table class="tf-table"><thead><tr><th>Mệnh đề</th><th class="center">Chọn</th><th class="center">Đáp án</th></tr></thead><tbody>${rowsHTML}</tbody></table>`;}else if(q.type==="short"){const rawInput=document.getElementById(`q_short_${idx}`).value;const normUser=normalizeNumberStr(rawInput);const normAns=normalizeNumberStr(String(q.answer));const isRight=normUser!==""&&(normUser===normAns||parseFloat(normUser)===parseFloat(normAns));if(isRight){earned=q.points;fullCorrectCount++;}
-bodyHTML=`<div class="option-label ${(isRight?'correct-opt':'wrong-opt')}">Đáp án đã nhập: <strong>&nbsp;${rawInput||"(Bỏ trống)"}</strong> &nbsp;|&nbsp; Đáp án đúng: <strong>&nbsp;${q.answer}</strong></div>`;}else if(q.type==="essay"){const essayVal=(()=>{const f=(document.getElementById(`q_essay_${idx}`)?.value||"").trim();const st=[...document.querySelectorAll(`[id^="q_essay_step_${idx}_"]`)].map((el,si)=>el.value.trim()?`Bước ${si+1}: ${el.value.trim()}`:"").filter(Boolean);return st.length?st.join(" | ")+(f?" | "+f:""):f;})();const hasPic=Boolean(window._otapActiveEssayPhotos&&window._otapActiveEssayPhotos[idx]);bodyHTML=`<div class="option-label" style="display:block;"><div><b>Bài làm tự luận của em:</b> ${essayVal?essayVal.replace(/</g,"&lt;"):(hasPic?"(Đã đính kèm ảnh bài làm trên giấy)":"(Chưa nhập nội dung)")}</div>${hasPic?`<div style="margin-top:6px;"><img src="${window._otapActiveEssayPhotos[idx]}" alt="Ảnh bài làm" style="max-width:240px;border-radius:6px;border:1px solid #cbd5e1;"></div>`:""}<div style="font-size:0.78rem;color:#b45309;margin-top:4px;">⏳ Phần tự luận đã lưu để chấm theo biểu điểm từng bước (0,25đ).</div></div>`;}
+bodyHTML=`<div class="option-label ${(isRight?'correct-opt':'wrong-opt')}">Đáp án đã nhập: <strong>&nbsp;${rawInput||"(Bỏ trống)"}</strong> &nbsp;|&nbsp; Đáp án đúng: <strong>&nbsp;${q.answer}</strong></div>`;}else if(q.type==="essay"){const freeVal=(document.getElementById(`q_essay_${idx}`)?.value||"").trim();const stepEls=[...document.querySelectorAll(`[id^="q_essay_step_${idx}_"]`)];const stepInputs=stepEls.map(el=>String(el.value||"").trim());const hasPic=Boolean(window._otapActiveEssayPhotos&&window._otapActiveEssayPhotos[idx]);let instantRes=null;if(window.OTAP_ESSAY_GRADER&&typeof window.OTAP_ESSAY_GRADER.gradeOnlineStepsInstant==="function"&&stepInputs.some(Boolean)){instantRes=window.OTAP_ESSAY_GRADER.gradeOnlineStepsInstant(q,stepInputs);earned=instantRes.earned||0;if(earned>=q.points)fullCorrectCount++;}
+if(instantRes&&instantRes.rowsHtml){bodyHTML=`<div style="margin-top:4px;">${instantRes.rowsHtml}${hasPic?`<div style="margin-top:6px;"><img src="${window._otapActiveEssayPhotos[idx]}" alt="Ảnh bài làm" style="max-width:240px;border-radius:6px;border:1px solid #cbd5e1;"></div>`:""}<div style="font-size:0.78rem;color:${instantRes.pendingCount>0?'#b45309':'#059669'};font-weight:700;margin-top:5px;">${instantRes.pendingCount>0?`⚡ Đã chấm tức thì ${instantRes.autoGradedCount}/${instantRes.totalSteps} bước (+${earned}đ) • còn ${instantRes.pendingCount} bước gửi AI/GV duyệt thêm.`:`✅ Đã chấm tự động đủ ${instantRes.totalSteps}/${instantRes.totalSteps} bước theo thang điểm (+${earned}/${q.points}đ)!`}</div></div>`;}else{const essayVal=stepInputs.map((v,si)=>v?`Bước ${si+1}: ${v}`:"").filter(Boolean).join(" | ")||(freeVal);bodyHTML=`<div class="option-label" style="display:block;"><div><b>Bài làm tự luận của em:</b> ${essayVal?essayVal.replace(/</g,"&lt;"):(hasPic?"(Đã đính kèm ảnh bài làm trên giấy)":"(Chưa nhập nội dung)")}</div>${hasPic?`<div style="margin-top:6px;"><img src="${window._otapActiveEssayPhotos[idx]}" alt="Ảnh bài làm" style="max-width:240px;border-radius:6px;border:1px solid #cbd5e1;"></div>`:""}<div style="font-size:0.78rem;color:#b45309;margin-top:4px;">⏳ Phần tự luận đã lưu để chấm theo biểu điểm từng bước (0,25đ).</div></div>`;}}
 totalEarned+=earned;const isFull=earned===q.points;return`
 <div class="question-card" style="border-left-color: ${isFull?'var(--success)':(earned>0?'var(--warning)':'var(--danger)')}"><div class="q-title">
 ${q.type==='tf'?'<span class="badge" style="background:#dcfce7; color:#166534;">Đúng / Sai</span>':''} Câu ${idx+1}: ${q.level?`<b>[${q.level}]</b> `:''}${convertLatexToMathTypeFormat(q.q)}
@@ -8933,7 +8969,7 @@ function otapEnsureVendorLib(name) {
     xlsx: { check: () => typeof window.XLSX !== "undefined", urls: ["https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js", "https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"] },
     jszip: { check: () => typeof window.JSZip !== "undefined", urls: ["https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js", "https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"] },
     mammoth: { check: () => typeof window.mammoth !== "undefined", urls: ["https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js", "https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js"] },
-    pdfjs: { check: () => typeof window.pdfjsLib !== "undefined", urls: ["https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"], after: () => { if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"; } }
+    pdfjs: { check: () => typeof window.pdfjsLib !== "undefined", urls: ["https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"], after: async () => { if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions && !window._otapPdfWorkerReady) { window._otapPdfWorkerReady = true; try { const wResp = await fetch("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"); if (wResp.ok) { const wTxt = await wResp.text(); window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([wTxt], { type: "application/javascript" })); return; } } catch (_) {} window.pdfjsLib.GlobalWorkerOptions.workerSrc = ""; } } }
   };
   const cfg = map[name];
   if (!cfg) return Promise.resolve(false);
@@ -8941,7 +8977,7 @@ function otapEnsureVendorLib(name) {
   if (!window._otapVendorPromises[name]) {
     const loadOne = (u) => new Promise((res) => { const s = document.createElement("script"); s.src = u; s.onload = () => res(cfg.check()); s.onerror = () => res(false); document.head.appendChild(s); });
     window._otapVendorPromises[name] = (async () => {
-      for (const u of cfg.urls) { if (await loadOne(u)) { if (typeof cfg.after === "function") cfg.after(); return true; } }
+      for (const u of cfg.urls) { if (await loadOne(u)) { if (typeof cfg.after === "function") await cfg.after(); return true; } }
       window._otapVendorPromises[name] = null;
       return false;
     })();
@@ -10659,7 +10695,7 @@ function otapEnsureWordExamLoaded(){
   if(window._otapWordExamPromise)return window._otapWordExamPromise;
   window._otapWordExamPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/word_exam_builder.js?v=20261223v31";
+    sc.src="js/word_exam_builder.js?v=20261223v32";
     sc.onload=()=>resolve(Boolean(window.OTAP_WORD_EXAM));
     sc.onerror=()=>{window._otapWordExamPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -10779,7 +10815,7 @@ function otapEnsureEssayGraderLoaded(){
   if(window._otapEssayGraderPromise)return window._otapEssayGraderPromise;
   window._otapEssayGraderPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/essay_grader.js?v=20261223v31";
+    sc.src="js/essay_grader.js?v=20261223v32";
     sc.onload=()=>resolve(Boolean(window.OTAP_ESSAY_GRADER));
     sc.onerror=()=>{window._otapEssayGraderPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11128,6 +11164,151 @@ function otapRunSilentAutoMaintenance(){
 if(typeof window!=="undefined"&&!window._otapSilentMaintScheduled){
   window._otapSilentMaintScheduled=true;
   setTimeout(()=>{if(typeof currentUser==="object"&&currentUser&&(currentUser.role==="admin"||currentUser.role==="teacher"))otapRunSilentAutoMaintenance();},3500);
+}
+/* === V32 PURE-JS OLE2 (FAT + MiniFAT) & MATHTYPE MTEF v5 BINARY DECODER === */
+function otapExtractOle2StreamByName(bytes,targetName){
+  if(!bytes||bytes.length<512)return null;
+  if(bytes[0]!==0xD0||bytes[1]!==0xCF||bytes[2]!==0x11||bytes[3]!==0xE0)return null;
+  const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  const secShift=dv.getUint16(30,true);
+  const miniShift=dv.getUint16(32,true);
+  const secSize=1<<secShift;
+  const miniSize=1<<miniShift;
+  const dirFirstSec=dv.getInt32(48,true);
+  const miniCutoff=dv.getUint32(56,true);
+  const miniFatFirst=dv.getInt32(60,true);
+  const difatFirst=dv.getInt32(68,true);
+  const secOff=(s)=>(s+1)*secSize;
+  const ENDOFCHAIN=-2,FREESECT=-1;
+  const fatSectors=[];
+  for(let i=0;i<109;i++){const s=dv.getInt32(76+i*4,true);if(s>=0)fatSectors.push(s);}
+  let dSec=difatFirst,dGuard=0;
+  while(dSec>=0&&dGuard++<64){
+    const base=secOff(dSec);if(base+secSize>bytes.length)break;
+    const per=secSize/4-1;
+    for(let i=0;i<per;i++){const s=dv.getInt32(base+i*4,true);if(s>=0)fatSectors.push(s);}
+    dSec=dv.getInt32(base+per*4,true);
+  }
+  const fat=[];
+  for(const fs of fatSectors){
+    const base=secOff(fs);if(base+secSize>bytes.length)break;
+    for(let i=0;i<secSize/4;i++)fat.push(dv.getInt32(base+i*4,true));
+  }
+  const readChain=(startSec,maxBytes)=>{
+    const chunks=[];let cur=startSec,tot=0,guard=0;
+    while(cur>=0&&cur!==ENDOFCHAIN&&cur!==FREESECT&&guard++<2048){
+      const base=secOff(cur);if(base>=bytes.length)break;
+      const take=Math.min(secSize,bytes.length-base);
+      chunks.push(bytes.subarray(base,base+take));tot+=take;
+      if(maxBytes&&tot>=maxBytes)break;
+      cur=cur<fat.length?fat[cur]:ENDOFCHAIN;
+    }
+    const out=new Uint8Array(maxBytes?Math.min(tot,maxBytes):tot);
+    let p=0;for(const c of chunks){const cp=Math.min(c.length,out.length-p);if(cp>0){out.set(c.subarray(0,cp),p);p+=cp;}}
+    return out;
+  };
+  const dirBytes=readChain(dirFirstSec,0);
+  const dirDv=new DataView(dirBytes.buffer,dirBytes.byteOffset,dirBytes.byteLength);
+  let rootStart=-1,rootSize=0,foundStart=-1,foundSize=0;
+  const wantLow=String(targetName||"Equation Native").toLowerCase();
+  for(let off=0;off+128<=dirBytes.length;off+=128){
+    const nameLen=dirDv.getUint16(off+64,true);
+    const objType=dirBytes[off+66];
+    if(nameLen<2||nameLen>64)continue;
+    let nm="";
+    for(let c=0;c<nameLen-2;c+=2)nm+=String.fromCharCode(dirDv.getUint16(off+c,true));
+    const stSec=dirDv.getInt32(off+116,true);
+    const sz=dirDv.getUint32(off+120,true);
+    if(objType===5){rootStart=stSec;rootSize=sz;}
+    if(nm.toLowerCase()===wantLow){foundStart=stSec;foundSize=sz;}
+  }
+  if(foundStart<0||foundSize<=0)return null;
+  if(foundSize>=miniCutoff||rootStart<0){return readChain(foundStart,foundSize);}
+  const miniStream=readChain(rootStart,rootSize);
+  const miniFatBytes=readChain(miniFatFirst,0);
+  const mfDv=new DataView(miniFatBytes.buffer,miniFatBytes.byteOffset,miniFatBytes.byteLength);
+  const miniFat=[];
+  for(let i=0;i+4<=miniFatBytes.length;i+=4)miniFat.push(mfDv.getInt32(i,true));
+  const out=new Uint8Array(foundSize);
+  let cur=foundStart,p=0,guard=0;
+  while(cur>=0&&cur!==ENDOFCHAIN&&cur!==FREESECT&&p<foundSize&&guard++<2048){
+    const mOff=cur*miniSize;if(mOff>=miniStream.length)break;
+    const take=Math.min(miniSize,foundSize-p,miniStream.length-mOff);
+    out.set(miniStream.subarray(mOff,mOff+take),p);p+=take;
+    cur=cur<miniFat.length?miniFat[cur]:ENDOFCHAIN;
+  }
+  return out;
+}
+function otapMtCodeToLatex(cp){
+  if(cp>=0x20&&cp<=0x7E){
+    const ch=String.fromCharCode(cp);
+    if(ch==="{")return"\\{";if(ch==="}")return"\\}";
+    return ch;
+  }
+  const map={
+    0x00B0:"^\\circ",0x00B1:"\\pm ",0x00D7:"\\times ",0x00F7:"\\div ",0x00B7:"\\cdot ",
+    0x2212:"-",0x2013:"-",0x221E:"\\infty ",0x2264:"\\le ",0x2265:"\\ge ",0x2260:"\\ne ",
+    0x2248:"\\approx ",0x2261:"\\equiv ",0x2208:"\\in ",0x2209:"\\notin ",0x2282:"\\subset ",
+    0x2286:"\\subseteq ",0x2229:"\\cap ",0x222A:"\\cup ",0x2205:"\\varnothing ",0x2216:"\\setminus ",
+    0x21D2:"\\Rightarrow ",0x21D4:"\\Leftrightarrow ",0x2192:"\\to ",0x2200:"\\forall ",0x2203:"\\exists ",
+    0x22A5:"\\perp ",0x2225:"\\parallel ",0x2220:"\\angle ",0x221A:"\\sqrt",0x222B:"\\int ",0x2211:"\\sum ",
+    0x211D:"\\mathbb{R}",0x2115:"\\mathbb{N}",0x2124:"\\mathbb{Z}",0x211A:"\\mathbb{Q}",
+    0x03B1:"\\alpha ",0x03B2:"\\beta ",0x03B3:"\\gamma ",0x03B4:"\\delta ",0x03B5:"\\varepsilon ",
+    0x03B8:"\\theta ",0x03BB:"\\lambda ",0x03BC:"\\mu ",0x03C0:"\\pi ",0x03C1:"\\rho ",
+    0x03C3:"\\sigma ",0x03C6:"\\varphi ",0x03C9:"\\omega ",0x0394:"\\Delta ",0x03A9:"\\Omega ",
+    0x2032:"'",0x2033:"''",0x2026:"\\ldots ",0x22C5:"\\cdot ",0x2061:""
+  };
+  if(map[cp]!==undefined)return map[cp];
+  if(cp>=0x00A0&&cp<=0x2FFF)return String.fromCharCode(cp);
+  return"";
+}
+function otapDecodeMtefV5(buf){
+  if(!buf||buf.length<12)return"";
+  let pos=0;
+  if(buf.length>34&&buf[0]===28&&buf[1]===0){pos=28;}
+  if(buf[pos]!==5)return"";
+  pos+=5;
+  while(pos<buf.length&&buf[pos]!==0)pos++;
+  pos++;
+  if(pos<buf.length)pos++;
+  const readNudge=()=>{if(pos+2>buf.length)return;const dx=buf[pos++],dy=buf[pos++];if(dx===128&&dy===128&&pos+4<=buf.length)pos+=4;};
+  const readU16=()=>{if(pos+2>buf.length)return 0;const v=buf[pos]|(buf[pos+1]<<8);pos+=2;return v;};
+  const readVarU16=()=>{if(pos>=buf.length)return 0;let b=buf[pos++];if(b&0x80&&pos<buf.length){b=(b&0x7F)|(buf[pos++]<<7);}return b;};
+  const readEmbellList=()=>{const embs=[];let g=0;while(pos<buf.length&&g++<32){const t=buf[pos++];if(t===0)break;if(t===6){const opts=buf[pos++];if(opts&0x08)readNudge();if(pos<buf.length)embs.push(buf[pos++]);}}return embs;};
+  const applyEmbell=(base,embs)=>{let r=base;for(const e of embs){if(e===8)r=r+"'";else if(e===9)r=r+"''";else if(e===11||e===12||e===20)r=`\\overrightarrow{${r}}`;else if(e===16)r=`\\widehat{${r}}`;else if(e===17)r=`\\overline{${r}}`;else if(e===15)r=`\\tilde{${r}}`;}return r;};
+  const readList=(depth)=>{
+    if(depth>24)return"";
+    let out="",guard=0;
+    while(pos<buf.length&&guard++<2048){
+      const tag=buf[pos++],recType=tag&0x7F;
+      if(recType===0)break;
+      if(recType===1){const opts=buf[pos++];if(opts&0x08)readNudge();if(opts&0x04)readU16();if(opts&0x10)readU16();if(!(opts&0x01))out+=readList(depth+1);}
+      else if(recType===2){const opts=buf[pos++];if(opts&0x08)readNudge();readVarU16();let mtCode=0;if(!(opts&0x10))mtCode=readU16();if(opts&0x02)pos+=1;if(opts&0x04)pos+=2;let chStr=otapMtCodeToLatex(mtCode);if(opts&0x01){chStr=applyEmbell(chStr,readEmbellList());}out+=chStr;}
+      else if(recType===3){const opts=buf[pos++];if(opts&0x08)readNudge();const selector=pos<buf.length?buf[pos++]:0;readVarU16();if(pos<buf.length)pos++;const slots=[];let sg=0;while(pos<buf.length&&sg++<16){if((buf[pos]&0x7F)===0){pos++;break;}slots.push(readList(depth+1));}const s0=(slots[0]||"").trim(),s1=(slots[1]||"").trim(),s2=(slots[2]||"").trim();if(selector===11)out+=`\\frac{${s0}}{${s1}}`;else if(selector===10)out+=s1?`\\sqrt[${s1}]{${s0}}`:`\\sqrt{${s0}}`;else if(selector===27)out+=`_{${s0}}`;else if(selector===28)out+=`^{${s0}}`;else if(selector===29)out+=`${s0?`_{${s0}}`:""}${s1?`^{${s1}}`:""}`;else if(selector===1)out+=`(${s0})`;else if(selector===2)out+=`\\{${s0}\\}`;else if(selector===3)out+=`[${s0}]`;else if(selector===4)out+=`|${s0}|`;else if(selector===0)out+=`\\langle ${s0}\\rangle `;else if(selector===21)out+=`\\int${s1?`_{${s1}}`:""}${s2?`^{${s2}}`:""} ${s0}`;else if(selector===22)out+=`\\sum${s1?`_{${s1}}`:""}${s2?`^{${s2}}`:""} ${s0}`;else if(selector===31||selector===32||selector===33)out+=`\\overrightarrow{${s0}}`;else if(selector===17)out+=`\\overline{${s0}}`;else if(selector===16)out+=`\\widehat{${s0}}`;else if(selector===30)out+=`\\begin{cases} ${slots.filter(Boolean).join(" \\\\ ")} \\end{cases}`;else if(selector===20)out+=`${s0}${s1?`_{${s1}}`:""}`;else out+=slots.filter(Boolean).join(" ");}
+      else if(recType===4){const opts=buf[pos++];if(opts&0x08)readNudge();pos+=2;if(opts&0x10)readU16();const rows=[];let rg=0;while(pos<buf.length&&rg++<24){if((buf[pos]&0x7F)===0){pos++;break;}rows.push(readList(depth+1));}out+=rows.length>1?`\\begin{cases} ${rows.join(" \\\\ ")} \\end{cases}`:(rows[0]||"");}
+      else if(recType===5){const opts=buf[pos++];if(opts&0x08)readNudge();pos+=4;const nRows=buf[pos-1]||1,nCols=buf[pos++]||1;pos+=Math.ceil((nRows+1)/4)+Math.ceil((nCols+1)/4);const cells=[];let cg=0;while(pos<buf.length&&cg++<64){if((buf[pos]&0x7F)===0){pos++;break;}cells.push(readList(depth+1));}out+=cells.filter(Boolean).join(" ; ");}
+      else if(recType===7){const nStops=pos<buf.length?buf[pos++]:0;pos+=nStops*3;}
+      else if(recType===8){pos+=2;}
+      else if(recType===9){const lsize=pos<buf.length?buf[pos++]:0;if(lsize===100||lsize===101)pos+=2;else pos+=1;}
+      else if(recType>=10&&recType<=15){}
+      else if(recType===16){readVarU16();}
+      else if(recType===17){readVarU16();while(pos<buf.length&&buf[pos++]!==0){}}
+      else if(recType===18){pos++;for(let k=0;k<3&&pos<buf.length;k++){const cnt=buf[pos++];for(let j=0;j<cnt&&pos<buf.length;j++){const b=buf[pos++];if(b&0x0F)pos++;}}}
+      else if(recType===19){while(pos<buf.length&&buf[pos++]!==0){}}
+      else{break;}
+    }
+    return out;
+  };
+  return readList(0).replace(/\s{2,}/g," ").trim();
+}
+function otapDecodeMathTypeOleToLatex(oleBytes){
+  try{
+    const eqStream=otapExtractOle2StreamByName(oleBytes,"Equation Native");
+    if(!eqStream||eqStream.length<12)return"";
+    const ltx=otapDecodeMtefV5(eqStream);
+    if(ltx&&ltx.replace(/\s+/g,"").length>0)return ltx;
+  }catch(_){}
+  return"";
 }
 /* === OTAP_AI_PATCH_SLOT_APP_START === */
 (function(){"use strict";window._otapAppliedAppPatches=window._otapAppliedAppPatches||[];

@@ -75,7 +75,7 @@ function extractEssayRubric(qObj){
     return qObj.rubric.map((r,i)=>({
       id:`S${i+1}`,
       desc:String(r.desc||r.step||`Bước ${i+1}`).trim(),
-      pts:Number(r.pts||r.points||0.25),hint:String(r.hint||"").trim()
+      pts:Number(r.pts||r.points||0.25),ask:String(r.ask||"").trim(),key:String(r.key||"").trim(),hint:String(r.hint||"").trim()
     }));
   }
   const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"")
@@ -126,18 +126,78 @@ function buildStudentEssayControlsHtml(qIdx,qObj){
     const fb=["Đặt ẩn / xác định điều kiện và tập hợp ban đầu từ giả thiết.","Thiết lập mối liên hệ toán học (phương trình / bất phương trình / tập con).","Biến đổi tương đương và giải tìm giá trị tham số / nghiệm.","Đối chiếu điều kiện và kết luận đáp số cuối cùng."];
     return fb[si]||"Trình bày lập luận và phép biến đổi ở bước này.";
   };
-  const stepsHtml=rbs.map((rb,si)=>{const hTxt=deriveNonSpoilerHint(rb,si);return`<div class="eg-step-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;"><span style="font-size:0.79rem;font-weight:700;color:#1e3a8a;">Bước ${si+1} (${fmtScore(rb.pts)}đ)</span><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 6px;font-size:0.72rem;" onclick="window.OTAP_ESSAY_GRADER.toggleStepHint(${qIdx},${si})">💡 Gợi ý bước ${si+1}</button></div><div id="eg_hint_${qIdx}_${si}" class="hidden" style="font-size:0.76rem;color:#0f766e;margin-bottom:3px;">${escH(hTxt)}</div><input type="text" id="q_essay_step_${qIdx}_${si}" data-step-id="${escH(rb.id)}" data-max-pts="${rb.pts}" placeholder="${escH(hTxt)}" style="width:100%;padding:5px 8px;font-size:0.84rem;border:1px solid #cbd5e1;border-radius:6px;"></div>`;}).join("");
-  return`<div class="eg-student-tools"><div class="eg-mode-tabs"><button type="button" class="eg-mtab active" id="eg_mtab_free_${qIdx}" onclick="window.OTAP_ESSAY_GRADER.switchStudentMode(${qIdx},'free')">✍️ Gõ cả bài / Ảnh giấy</button><button type="button" class="eg-mtab" id="eg_mtab_steps_${qIdx}" onclick="window.OTAP_ESSAY_GRADER.switchStudentMode(${qIdx},'steps')">🧩 Trả lời từng bước (${rbs.length} ý × 0,25đ)</button></div><div id="eg_step_wrap_${qIdx}" class="hidden" style="display:grid;gap:6px;margin-top:4px;">${stepsHtml}</div><div class="eg-sym-bar" title="Chèn nhanh ký hiệu Toán học">${symBtns}</div><div class="eg-photo-row"><label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" onclick="window.OTAP_ESSAY_GRADER.grantCameraGrace()"><span>📷 Chụp / Tải ảnh bài giấy</span><input type="file" id="q_essay_img_${qIdx}" accept="image/*" capture="environment" style="display:none" onchange="window.OTAP_ESSAY_GRADER.handleStudentPhoto(${qIdx},event)"></label><span id="q_essay_img_status_${qIdx}" style="font-size:0.78rem;color:#475569;">Tự nén WebP siêu nhẹ (~60–100 KB/ảnh)</span></div><div id="q_essay_img_preview_${qIdx}" class="eg-photo-preview hidden"></div></div>`;
+  const stepsHtml=rbs.map((rb,si)=>{
+    const askTxt=(rb.ask&&rb.ask.trim())?rb.ask.trim():deriveNonSpoilerHint(rb,si);
+    return`<div class="eg-step-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;"><span style="font-size:0.82rem;font-weight:700;color:#1e3a8a;">Ý ${si+1} (${fmtScore(rb.pts)}đ): ${escH(askTxt)}</span></div><input type="text" id="q_essay_step_${qIdx}_${si}" data-step-id="${escH(rb.id)}" data-max-pts="${rb.pts}" onfocus="window._egActiveInputId=this.id" placeholder="Nhập câu trả lời ngắn gọn cho Ý ${si+1}..." style="width:100%;padding:6px 9px;font-size:0.86rem;border:1px solid #93c5fd;border-radius:6px;background:#fff;"></div>`;
+  }).join("");
+  setTimeout(()=>{const ta=document.getElementById(`q_essay_${qIdx}`);if(ta)ta.classList.add("hidden");},0);
+  return`<div class="eg-student-tools"><div class="eg-mode-tabs"><button type="button" class="eg-mtab active" id="eg_mtab_steps_${qIdx}" onclick="window.OTAP_ESSAY_GRADER.switchStudentMode(${qIdx},'steps')">🧩 Trả lời theo từng ý thang điểm (${rbs.length} ý)</button><button type="button" class="eg-mtab" id="eg_mtab_free_${qIdx}" onclick="window.OTAP_ESSAY_GRADER.switchStudentMode(${qIdx},'free')">✍️ Gõ tự do / 📷 Chụp giấy</button></div><div id="eg_step_wrap_${qIdx}" style="display:grid;gap:6px;margin-top:4px;">${stepsHtml}</div><div class="eg-sym-bar" title="Chèn nhanh ký hiệu Toán học vào ô đang nhập">${symBtns}</div><div class="eg-photo-row"><label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" onclick="window.OTAP_ESSAY_GRADER.grantCameraGrace()"><span>📷 Chụp / Tải ảnh bài giấy</span><input type="file" id="q_essay_img_${qIdx}" accept="image/*" capture="environment" style="display:none" onchange="window.OTAP_ESSAY_GRADER.handleStudentPhoto(${qIdx},event)"></label><span id="q_essay_img_status_${qIdx}" style="font-size:0.78rem;color:#475569;">Hoặc viết giấy rồi chụp (nén WebP ~60 KB/ảnh)</span></div><div id="q_essay_img_preview_${qIdx}" class="eg-photo-preview hidden"></div></div>`;
 }
 function insertSym(qIdx,sym){
-  const ta=document.getElementById(`q_essay_${qIdx}`);
-  if(!ta)return;
-  const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??ta.value.length;
+  const activeId=global._egActiveInputId||"";
+  const target=(activeId&&activeId.startsWith(`q_essay_step_${qIdx}_`)?document.getElementById(activeId):null)||document.getElementById(`q_essay_${qIdx}`)||document.getElementById(`q_essay_step_${qIdx}_0`);
+  if(!target)return;
+  const s=target.selectionStart??target.value.length,e=target.selectionEnd??target.value.length;
   const ins=sym==="()/()"?"()/()":sym;
-  ta.value=ta.value.slice(0,s)+ins+ta.value.slice(e);
+  target.value=target.value.slice(0,s)+ins+target.value.slice(e);
   const nextPos=sym==="()/()"?s+1:s+ins.length;
-  ta.focus();
-  if(ta.setSelectionRange)ta.setSelectionRange(nextPos,nextPos);
+  target.focus();
+  if(target.setSelectionRange)target.setSelectionRange(nextPos,nextPos);
+}
+function normMathKey(s){
+  return String(s||"").toLowerCase()
+    .replace(/<[^>]+>/g,"").replace(/\$/g,"")
+    .replace(/\\le\b|≤/g,"<=").replace(/\\ge\b|≥/g,">=").replace(/\\ne\b|≠/g,"!=")
+    .replace(/\\subset\b|⊆|⊂/g,"⊂").replace(/\\cap\b/g,"∩").replace(/\\cup\b/g,"∪").replace(/\\in\b/g,"∈")
+    .replace(/[−–—]/g,"-").replace(/,/g,".").replace(/\s+/g,"");
+}
+function isStepAnswerEquivalent(userStr,keyStr){
+  const u=normMathKey(userStr),k=normMathKey(keyStr);
+  if(!u||!k)return false;
+  if(u===k)return true;
+  const uRhs=u.includes("=")?u.split("=").pop():u;
+  const kRhs=k.includes("=")?k.split("=").pop():k;
+  if(uRhs&&kRhs&&uRhs===kRhs)return true;
+  const un=parseFloat(uRhs),kn=parseFloat(kRhs);
+  if(/^-?\d+(?:\.\d+)?$/.test(uRhs)&&/^-?\d+(?:\.\d+)?$/.test(kRhs)&&Math.abs(un-kn)<=0.01)return true;
+  const mInt=(x)=>x.match(/([\(\[])(-?\d+(?:\.\d+)?);(-?\d+(?:\.\d+)?)([\)\]])/);
+  const mIneq=(x)=>x.match(/(-?\d+(?:\.\d+)?)(<=|<)[a-z](<=|<)(-?\d+(?:\.\d+)?)/);
+  const iu=mInt(u),ik=mIneq(k);
+  if(iu&&ik){
+    const lOk=(iu[1]==="("&&ik[2]==="<")||(iu[1]==="["&&ik[2]==="<=");
+    const rOk=(iu[4]===")"&&ik[3]==="<")||(iu[4]==="]"&&ik[3]==="<=");
+    if(lOk&&rOk&&parseFloat(iu[2])===parseFloat(ik[1])&&parseFloat(iu[3])===parseFloat(ik[4]))return true;
+  }
+  const iu2=mIneq(u),ik2=mInt(k);
+  if(iu2&&ik2){
+    const lOk=(ik2[1]==="("&&iu2[2]==="<")||(ik2[1]==="["&&iu2[2]==="<=");
+    const rOk=(ik2[4]===")"&&iu2[3]==="<")||(ik2[4]==="]"&&iu2[3]==="<=");
+    if(lOk&&rOk&&parseFloat(iu2[1])===parseFloat(ik2[2])&&parseFloat(iu2[4])===parseFloat(ik2[3]))return true;
+  }
+  return false;
+}
+function gradeOnlineStepsInstant(qObj,stepInputs){
+  const rbs=extractEssayRubric(qObj||{points:1.0});
+  let earned=0,autoGradedCount=0,pendingCount=0;
+  const rows=rbs.map((rb,si)=>{
+    const uVal=String((stepInputs&&stepInputs[si])||"").trim();
+    const askTxt=rb.ask||rb.desc||`Ý ${si+1}`;
+    let cls="option-label",badge="";
+    if(!uVal){
+      cls+=" wrong-opt";badge=`<b style="color:#dc2626;">+0/${fmtScore(rb.pts)}đ (Bỏ trống)</b>`;autoGradedCount++;
+    }else if(rb.key){
+      if(isStepAnswerEquivalent(uVal,rb.key)){
+        earned+=rb.pts;cls+=" correct-opt";badge=`<b style="color:#059669;">✔ +${fmtScore(rb.pts)}đ</b>`;autoGradedCount++;
+      }else{
+        cls+=" wrong-opt";badge=`<b style="color:#dc2626;">✘ +0/${fmtScore(rb.pts)}đ</b> <span style="color:#475569;font-size:0.78rem;">(ĐA chuẩn: ${escH(rb.key)})</span>`;autoGradedCount++;
+      }
+    }else{
+      pendingCount++;badge=`<b style="color:#b45309;">⏳ Chờ AI/GV chấm (${fmtScore(rb.pts)}đ)</b>`;
+    }
+    return`<div class="${cls}" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;margin:4px 0;"><span><b>Ý ${si+1}:</b> ${escH(askTxt)} → <b>${escH(uVal||"(Trống)")}</b></span><span>${badge}</span></div>`;
+  }).join("");
+  earned=Math.min(Number(qObj?.points)||1.0,Math.round(earned*100)/100);
+  return{earned,autoGradedCount,pendingCount,totalSteps:rbs.length,rowsHtml:rows};
 }
 function grantCameraGrace(){
   global._otapEssayCameraGraceUntil=Date.now()+45000;
@@ -569,12 +629,14 @@ async function renderTeacherDashboard(){
 }
 
 global.OTAP_ESSAY_GRADER={
-  version:"3.0-v30-guided-steps-non-spoiler",
+  version:"4.0-v32-solution-guided-instant-grade",
   extractEssayRubric,
   switchStudentMode,
   toggleStepHint,
   buildStudentEssayControlsHtml,
   insertSym,
+  gradeOnlineStepsInstant,
+  isStepAnswerEquivalent,
   grantCameraGrace,
   handleStudentPhoto,
   removeStudentPhoto,

@@ -72,3 +72,4 @@
 .exam-staff-strip button{padding:5px 3px!important;font-size:0.72rem!important;overflow:hidden;text-overflow:ellipsis}
 .web-rubric-box{margin-top:6px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:7px;padding:6px 8px;display:grid;gap:5px}
 .web-rubric-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:0.76rem}
+.mt-wmf-fallback{display:inline-block;background:#fef3c7;color:#92400e;border:1px dashed #f59e0b;border-radius:5px;padding:0 5px;font-size:0.76rem;font-weight:700}

@@ -36,7 +36,7 @@ function logSelfLearnNote(code,msg){
 function convertUnderlineMarkersToTags(htmlStr){
   return String(htmlStr||"")
     .replace(/\uE302\s*\uE301/g,"")
-    .replace(/\uE301([\s\S]*?)\uE302/g,"<u>$1</u>");
+    .replace(/\uE301([\s\S]*?)\uE302/g,"<u>$1</u>").replace(/\uE310MT\uE311/g,'<span class="mt-wmf-fallback">[Công thức MathType]</span>');
 }
 
 function extractUnderlinedTokensFromHtml(htmlStr){
@@ -258,11 +258,20 @@ async function extractPdfUnderlines(page,pdfjsLib){
   return ulSegs;
 }
 
+async function openPdfDocReliable(rawBuf){
+  const pdfjsLib=global.pdfjsLib;
+  if(!pdfjsLib)throw new Error("Chưa tải được thư viện đọc PDF (PDF.js).");
+  try{
+    return await pdfjsLib.getDocument({data:new Uint8Array(rawBuf.slice(0)),isEvalSupported:false}).promise;
+  }catch(_workerErr){
+    if(pdfjsLib.GlobalWorkerOptions)pdfjsLib.GlobalWorkerOptions.workerSrc="";
+    return await pdfjsLib.getDocument({data:new Uint8Array(rawBuf.slice(0)),disableWorker:true,isEvalSupported:false}).promise;
+  }
+}
 async function extractPdfBlocksViaPdfJs(rawBuf,statusEl){
   const pdfjsLib=global.pdfjsLib;
   if(!pdfjsLib)throw new Error("Chưa tải được thư viện đọc PDF (PDF.js).");
-  const loadingTask=pdfjsLib.getDocument({data:new Uint8Array(rawBuf),isEvalSupported:false});
-  const pdf=await loadingTask.promise;
+  const pdf=await openPdfDocReliable(rawBuf);
   global._mbLastPdfDoc=pdf;
   const numPages=pdf.numPages||0;
   const blocks=[];
@@ -333,7 +342,7 @@ async function readPdfWithGeminiVision(rawFileOpt){
   if(st)st.innerText="⏳ Đang chuyển các trang PDF sang ảnh WebP siêu nhẹ để AI Vision đọc chính xác công thức & gạch chân...";
   try{
     if(typeof global.otapEnsureVendorLib==="function")await global.otapEnsureVendorLib("pdfjs");
-    const pdf=global._mbLastPdfDoc||await global.pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
+    const pdf=global._mbLastPdfDoc||await openPdfDocReliable(await file.arrayBuffer());
     const maxPages=Math.min(pdf.numPages||1,10);
     const parts=[{text:`Hãy đọc TOÀN BỘ đề thi Toán THPT từ các ảnh trang PDF đính kèm theo đúng QUY TẮC 4 PHẦN:
 - PHẦN I (mcq): phương án A, B, C, D. Phương án có GẠCH CHÂN là đáp án đúng (answer: 0..3). Thiếu nhãn thì level:"" và missingLevel:true.
@@ -458,12 +467,39 @@ function inferShortAnswerFromSolution(solHtml){
 }
 
 /* --- Extract atomic 0,25đ rubric steps from Essay Lời giải --- */
+function deriveStepAskAndKey(descTxt,stepIdx,totalSteps){
+  const d=String(descTxt||"").trim();
+  const low=d.toLowerCase();
+  let key="";
+  const mLastEq=d.match(/=\s*([^=;.,]{1,42})$/);
+  const mIneq=d.match(/(-?\d+(?:[.,]\d+)?\s*[<>≤≥]\s*[a-zA-Z]\s*[<>≤≥]\s*-?\d+(?:[.,]\d+)?|[a-zA-Z]\s*[<>≤≥=]\s*-?\d+(?:[.,]\d+)?)/);
+  const mSub=d.match(/(\[[^\]]+\]\s*[⊂\\subset]+\s*[\(\[][^\)\]]+[\)\]])/);
+  const mInt=d.match(/([\(\[]\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*[\)\]])\s*\.?$/);
+  if(mInt)key=mInt[1];
+  else if(mSub)key=mSub[1];
+  else if(mIneq)key=mIneq[1];
+  else if(mLastEq)key=mLastEq[1].trim();
+  let ask="";
+  if(/∩|\\cap|giao/.test(low))ask="Tìm tập hợp giao của hai khoảng/đoạn đã cho:";
+  else if(/∪|\\cup|hợp/.test(low))ask="Tìm tập hợp hợp của hai khoảng/đoạn đã cho:";
+  else if(/⊂|\\subset|tập\s*con|nằm\s*hoàn\s*toàn/.test(low))ask="Viết điều kiện tập con (bao hàm) giữa hai khoảng/đoạn:";
+  else if(/hệ|bất\s*phương\s*trình|begin\{cases\}/.test(low)&&stepIdx<totalSteps-1)ask="Lập hệ bất phương trình / phương trình tương đương (chú ý dấu < và ≤):";
+  else if(/đạo\s*hàm|v'\(|f'\(|y'/.test(low))ask="Tính đạo hàm và tìm điểm tới hạn (nghiệm của đạo hàm bằng 0):";
+  else if(/thể\s*tích|diện\s*tích|hàm\s*(?:lợi\s*nhuận|doanh\s*thu|chi\s*phí)/.test(low))ask="Thiết lập công thức hàm mục tiêu theo biến đã đặt:";
+  else if(/tứ\s*phân\s*vị|q_?1|q_?3|trung\s*bình|phương\s*sai/.test(low))ask="Tính các số đặc trưng trung gian (nhóm chứa tứ phân vị / giá trị đại diện):";
+  else if(/tọa\s*độ|vectơ|vận\s*tốc|quãng\s*đường/.test(low))ask="Tìm vectơ / tọa độ trung gian theo dữ kiện bài toán:";
+  else if(stepIdx===totalSteps-1||/vậy|kết\s*luận|suy\s*ra|đáp\s*số/.test(low))ask="Giải hoàn chỉnh và kết luận đáp số cuối cùng:";
+  else if(stepIdx===0)ask="Bước 1 — Xác định điều kiện / gọi ẩn / tính đại lượng mở đầu:";
+  else if(stepIdx===1)ask="Bước 2 — Thiết lập biểu thức / phương trình / quan hệ toán học:";
+  else ask=`Bước ${stepIdx+1} — Biến đổi và tính kết quả trung gian:`;
+  return{ask,key};
+}
 function extractEssayRubricFromSolution(solHtml,maxPts){
   const raw=cleanTextNoise(String(solHtml||""))
     .replace(/<br\s*\/?>/gi,"\n").replace(/<\/(?:div|p|li)>/gi,"\n").replace(/<[^>]+>/g," ").replace(/\$/g," ");
-  const lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const lines=raw.split(/\n+/).map(x=>x.trim()).filter(x=>x.length>2);
   const ptsRx=/\(\s*(\d+(?:[.,]\d+)?)\s*(?:đ|₫|d|điểm)?\s*\)\s*\.?\s*$/i;
-  const steps=[];
+  const rawSteps=[];
   lines.forEach(ln=>{
     const m=ln.match(ptsRx);
     if(m){
@@ -471,19 +507,66 @@ function extractEssayRubricFromSolution(solHtml,maxPts){
       const hasUnit=/đ|₫|d|điểm/i.test(m[0]);
       if(isFinite(pVal)&&pVal>=0.1&&pVal<=2.0&&(hasUnit||pVal===0.25||pVal===0.5||pVal===0.75||pVal===1)){
         const desc=ln.replace(ptsRx,"").replace(/\s+/g," ").trim();
-        steps.push({id:`S${steps.length+1}`,desc:desc||`Bước ${steps.length+1}`,pts:pVal});
+        rawSteps.push({desc:desc||`Bước ${rawSteps.length+1}`,pts:pVal});
       }
     }
   });
-  if(steps.length>0)return steps;
+  if(rawSteps.length===0&&lines.length>=2){
+    const tot=Number(maxPts)||1.0;
+    const nGrp=Math.min(4,lines.length);
+    const per=Math.round((tot/nGrp)*100)/100;
+    for(let k=0;k<nGrp;k++){
+      const sI=Math.floor((k*lines.length)/nGrp);
+      const eI=Math.floor(((k+1)*lines.length)/nGrp);
+      const grpTxt=lines.slice(sI,Math.max(sI+1,eI)).join(" ").slice(0,150);
+      rawSteps.push({desc:grpTxt,pts:per});
+    }
+  }
+  if(rawSteps.length>0){
+    return rawSteps.map((rs,i)=>{
+      const ak=deriveStepAskAndKey(rs.desc,i,rawSteps.length);
+      return{id:`S${i+1}`,desc:rs.desc,ask:ak.ask,key:ak.key,hint:ak.ask,pts:rs.pts};
+    });
+  }
   const tot=Number(maxPts)||1.0;
   const nSteps=4,per=Math.round((tot/nSteps)*100)/100;
   return[
-    {id:"S1",desc:"Bước 1: Xác định tập hợp / điều kiện / mô hình",pts:per},
-    {id:"S2",desc:"Bước 2: Thiết lập hệ thức / bất phương trình / phương trình",pts:per},
-    {id:"S3",desc:"Bước 3: Biến đổi & giải tìm nghiệm",pts:per},
-    {id:"S4",desc:"Bước 4: Đối chiếu điều kiện & kết luận",pts:per}
+    {id:"S1",desc:"Bước 1: Xác định tập hợp / điều kiện / mô hình",ask:"Bước 1 — Xác định điều kiện / gọi ẩn / tập hợp ban đầu:",key:"",hint:"",pts:per},
+    {id:"S2",desc:"Bước 2: Thiết lập hệ thức / bất phương trình / phương trình",ask:"Bước 2 — Thiết lập phương trình / bất phương trình / hàm mục tiêu:",key:"",hint:"",pts:per},
+    {id:"S3",desc:"Bước 3: Biến đổi & giải tìm nghiệm",ask:"Bước 3 — Biến đổi và tìm nghiệm / giá trị tối ưu:",key:"",hint:"",pts:per},
+    {id:"S4",desc:"Bước 4: Đối chiếu điều kiện & kết luận",ask:"Bước 4 — Đối chiếu điều kiện và kết luận đáp số:",key:"",hint:"",pts:per}
   ];
+}
+async function aiGenerateGuidedStepsFromSolution(qIdx){
+  const q=global._mbAttachedExamQuestions?.[qIdx];
+  if(!q)return;
+  const apiKey=(typeof global.athGetGeminiApiKey==="function"?global.athGetGeminiApiKey():"")||(document.getElementById("ai-gemini-key")?.value||localStorage.getItem("GEMINI_API_KEY_CFG")||"").trim();
+  if(!apiKey){alert("Thầy nhập Gemini API Key để AI tự soạn câu hỏi từng bước + đáp án ngắn từ lời giải (hiện web đã tự tách sẵn 0đ bên dưới).");return;}
+  const prompt=`Từ đề bài và lời giải Tự luận Toán THPT sau, hãy chia thành ĐÚNG 4 bước theo thang điểm 0,25đ/bước (tổng ${q.points||1}đ).
+Mỗi bước phải gồm:
+- "ask": 1 câu hỏi dẫn dắt thật ngắn gọn, dễ hiểu cho học sinh thi online trả lời (TUYỆT ĐỐI KHÔNG lộ đáp án!).
+- "key": đáp án ngắn chuẩn của bước đó (biểu thức/tập hợp/số gọn để web tự chấm tức thì).
+- "desc": mô tả bước lời giải mẫu.
+- "pts": 0.25
+ĐỀ BÀI: ${stripHtml(q.q)}
+LỜI GIẢI: ${stripHtml(q.solution)}
+CHỈ TRẢ VỀ MẢNG JSON: [{"id":"S1","ask":"...","key":"...","desc":"...","pts":0.25}]`;
+  try{
+    const models=typeof global.otapDiscoverPriorityGeminiModels==="function"?await global.otapDiscoverPriorityGeminiModels(apiKey):["gemini-2.5-flash"];
+    const url="https://generativelanguage.googleapis.com/v1beta/models/"+(models[0]||"gemini-2.5-flash")+":generateContent?key="+encodeURIComponent(apiKey);
+    const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.15,maxOutputTokens:2048}})});
+    if(!resp.ok)throw new Error("HTTP "+resp.status);
+    const data=await resp.json();
+    const raw=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"";
+    const m=raw.match(/\[[\s\S]*\]/);
+    if(!m)throw new Error("AI không trả về mảng JSON hợp lệ.");
+    const arr=JSON.parse(m[0]);
+    if(Array.isArray(arr)&&arr.length>0){
+      q.rubric=arr.map((r,i)=>({id:`S${i+1}`,ask:String(r.ask||"").trim(),key:String(r.key||"").trim(),desc:String(r.desc||"").trim(),hint:String(r.ask||"").trim(),pts:Number(r.pts)||0.25}));
+      q.points=Math.round(q.rubric.reduce((a,r)=>a+r.pts,0)*100)/100;
+      renderList();
+    }
+  }catch(err){alert("❌ Lỗi AI tách bước hỏi: "+(err.message||err));}
 }
 
 /* --- Main Unified Upload Entry (.docx, .pdf, .xlsx, .txt) --- */
@@ -502,7 +585,7 @@ async function handleFileUpload(ev){
   if(st)st.innerText=`⏳ Đang nạp bộ đọc ${lower.endsWith(".pdf")?"PDF":"Word"} & giải mã công thức / gạch chân đáp án...`;
   try{
     let blocks=[];
-    let imgCount=0,latexCount=0;
+    let imgCount=0,latexCount=0,oleDecoded=0,oleFailed=0;global._mbLastImportStats=null;
     let pdfWarn="";
 
     if(lower.endsWith(".docx")){
@@ -515,23 +598,35 @@ async function handleFileUpload(ev){
         let procBuf=rawBuf;
         if(okZip&&typeof global.preprocessDocxWithInlineMath==="function"){
           const pre=await global.preprocessDocxWithInlineMath(rawBuf);
-          if(pre&&pre.processedBuffer){procBuf=pre.processedBuffer;latexCount=pre.latexCount||0;}
+          if(pre&&pre.processedBuffer){procBuf=pre.processedBuffer;latexCount=pre.latexCount||0;oleDecoded=pre.oleDecodedCount||0;oleFailed=pre.oleFailedCount||0;}
         }
         const res=await global.mammoth.convertToHtml({arrayBuffer:procBuf,includeEmbeddedStyleMap:false});
         const tempDiv=document.createElement("div");
         tempDiv.innerHTML=convertUnderlineMarkersToTags(res.value||"");
         const imgs=Array.from(tempDiv.querySelectorAll("img"));
-        imgCount=imgs.length;
-        if(imgs.length>0&&typeof global.compressImageDataUrl==="function"){
-          if(st)st.innerText=`⏳ Đang nén ${imgs.length} ảnh Word sang WebP siêu nhẹ...`;
+        let realImgCount=0,realImgBytes=0,wmfDroppedCount=0;
+        if(imgs.length>0){
+          if(st)st.innerText=`⏳ Đang lọc ảnh WMF lỗi & nén ảnh hình vẽ thật sang WebP siêu nhẹ...`;
           for(const imgEl of imgs){
             const src=imgEl.getAttribute("src")||"";
-            if(src.startsWith("data:image/")&&src.length>12000){
-              try{imgEl.setAttribute("src",await global.compressImageDataUrl(src,720,0.65));}catch(_){}
+            if(/^data:image\/(?:x-wmf|wmf|x-emf|emf|tiff)/i.test(src)||!src.startsWith("data:image/")){
+              wmfDroppedCount++;
+              const sp=document.createElement("span");
+              sp.className="mt-wmf-fallback";
+              sp.textContent="[Công thức MathType]";
+              imgEl.replaceWith(sp);
+              continue;
             }
+            realImgCount++;
+            if(typeof global.compressImageDataUrl==="function"&&src.length>12000){
+              try{imgEl.setAttribute("src",await global.compressImageDataUrl(src,640,0.68));}catch(_){}
+            }
+            realImgBytes+=Math.round(((imgEl.getAttribute("src")||"").length)*0.75);
             imgEl.style.maxWidth="340px";imgEl.style.height="auto";
           }
         }
+        imgCount=realImgCount;
+        global._mbLastImportStats={realImgCount,realImgKB:Math.round(realImgBytes/1024),wmfDroppedCount,oleDecodedCount:oleDecoded,oleFailedCount:oleFailed};
         Array.from(tempDiv.children).forEach(el=>{
           const tag=el.tagName.toLowerCase();
           if(tag==="table"){
@@ -576,7 +671,19 @@ async function handleFileUpload(ev){
       cleanTextNoise(await file.text()).split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>blocks.push({html:escH(l),plain:l,underlined:[]}));
     }
 
-    const g=String(document.getElementById("mb-grade")?.value||"12");
+    let g=String(document.getElementById("mb-grade")?.value||"12");
+    const sampleHead=(file.name+" "+blocks.slice(0,45).map(b=>b.plain).join(" ")).toUpperCase();
+    const mG=file.name.match(/(?:to[aá]n|kh[oố]i|l[oớ]p|grade)[\s_-]*(10|11|12)(?![0-9])|(?:^|[^0-9])(10|11|12)[_-](?:cki|ck1|ck2|gk|hk)/i);
+    let autoG=mG?(mG[1]||mG[2]):"";
+    if(!autoG){
+      if(/OXYZ|TIỆM CẬN XIÊN|NGUYÊN HÀM|TÍCH PHÂN|KHOẢNG TỨ PHÂN VỊ.*GHÉP NHÓM|TỌA ĐỘ.*\(\s*-?\d+\s*;\s*-?\d+\s*;\s*-?\d+\s*\)/.test(sampleHead))autoG="12";
+      else if(/CẤP SỐ CỘNG|CẤP SỐ NHÂN|GIỚI HẠN DÃY SỐ|ĐẠO HÀM.*LỚP 11|LÔGARIT.*LỚP 11/.test(sampleHead))autoG="11";
+    }
+    if(autoG&&autoG!==g){
+      g=autoG;
+      const gSel=document.getElementById("mb-grade");
+      if(gSel){gSel.value=g;if(typeof global.renderMatrixBuilderTable==="function")global.renderMatrixBuilderTable();}
+    }
     const chs=(global.CURRICULUM_TREE&&global.CURRICULUM_TREE[g]&&global.CURRICULUM_TREE[g].chapters)||[];
     const defCh=chs[0]?.id||`T${g}_C1`,defLs=chs[0]?.lessons?.[0]?.id||`${defCh}_B1`;
     const answerKeyMap=extractAnswerKeyMap(blocks);
@@ -596,7 +703,13 @@ async function handleFileUpload(ev){
         if(curQ.options.length<2){
           if(curQ.shortAnswer){curQ.type="short";curQ.answer=curQ.shortAnswer;}
           else if(curQ.sectionHint==="short"){curQ.type="short";curQ.answer=inferShortAnswerFromSolution(curQ.solution);curQ._hasExplicitAnswer=Boolean(curQ.answer);}
-          else{curQ.type="essay";curQ.answer="";}
+          else{
+            const qPl=stripHtml(curQ.q);
+            const hasStepPts=/\(\s*0[.,]25\s*(?:đ|₫|d|điểm)?\s*\)/i.test(curQ.solution||"");
+            const looksShort=!hasStepPts&&/(làm\s*tròn\s*đến\s*hàng\s*phần|bằng\s*bao\s*nhiêu|tính\s*giá\s*trị\s*biểu\s*thức|tính\s*khoảng\s*tứ\s*phân\s*vị|tính\s*phương\s*sai|tìm\s*[a-z]\s*\(?(?:dm|cm|m|km)?\)?\s*để)/i.test(qPl);
+            if(looksShort){curQ.type="short";curQ.answer=inferShortAnswerFromSolution(curQ.solution);curQ._hasExplicitAnswer=Boolean(curQ.answer);}
+            else{curQ.type="essay";curQ.answer="";}
+          }
         }else{
           while(curQ.options.length<4)curQ.options.push("");
           curQ.options=curQ.options.slice(0,4);
@@ -658,7 +771,7 @@ async function handleFileUpload(ev){
       if(/^phần\s*(?:ii|2)\s*[\.:]?\s*/i.test(plain)||/^trắc\s*nghiệm\s*đúng\s*[-–\/]?\s*sai/i.test(plain)){
         finalizeQ();curSectionType="tf";return;
       }
-      if(/^phần\s*(?:iii|3)\s*[\.:]?\s*/i.test(plain)||/^trả\s*lời\s*ngắn/i.test(plain)){
+      if(/^(?:phần\s*(?:iii|3)|iii\s*[\.:\-–])\b/i.test(plain)||/(?:câu\s*hỏi\s*)?trả\s*lời\s*ngắn/i.test(plain)){
         finalizeQ();curSectionType="short";return;
       }
       if(/^phần\s*(?:iv|4)\s*[\.:]?\s*/i.test(plain)||/^(?:phần\s*)?tự\s*luận\b/i.test(plain)){
@@ -788,7 +901,11 @@ async function handleFileUpload(ev){
     const warnParts=[];
     if(missLvCnt>0)warnParts.push(`⚠️ ${missLvCnt} câu thiếu nhãn [NB/TH/VD]`);
     if(missAnsCnt>0)warnParts.push(`⚠️ ${missAnsCnt} câu chưa rõ đáp án`);
-    if(st)st.innerHTML=`✔ Đã nhận diện <b>${parsed.length} câu</b> từ "${escH(file.name)}" (${imgCount} ảnh nén WebP${latexCount?`, ${latexCount} công thức MathType/OMML`:""}). ${warnParts.length?`<b style="color:#b45309;">${warnParts.join(" · ")} — thầy bổ sung nhanh bên dưới!</b>`:`<span style="color:#059669;">Đủ nhãn &amp; đáp án!</span>`}${pdfWarn}`;
+    const stInfo=global._mbLastImportStats||{realImgCount:imgCount,realImgKB:0,wmfDroppedCount:0,oleDecodedCount:oleDecoded,oleFailedCount:oleFailed};
+    const mediaMsg=`Toán ${g} · ${stInfo.realImgCount} hình vẽ thật (${stInfo.realImgKB} KB WebP)${latexCount?` · ${latexCount} công thức đã giải mã`:""}`;
+    const wmfTip=(stInfo.wmfDroppedCount>0||stInfo.oleFailedCount>0)?`<div style="margin-top:4px;padding:5px 8px;background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;color:#92400e;font-size:0.77rem;">💡 Phát hiện ${stInfo.wmfDroppedCount+stInfo.oleFailedCount} công thức MathType cũ dạng ảnh WMF không hiển thị trên trình duyệt (đã tự dọn sạch để không nặng web). <b>Mẹo chuẩn 100% trong 3 giây:</b> Mở file trên Word → tab <b>MathType → Toggle TeX</b> → Lưu → Úp lại file này lên web sẽ đọc nét 100% mọi công thức và siêu nhẹ!</div>`:"";
+    const kbWarn=stInfo.realImgKB>600?` · <b style="color:#dc2626;">⚠️ Tổng ảnh hơi lớn (${stInfo.realImgKB} KB)</b>`:"";
+    if(st)st.innerHTML=`✔ Đã nhận diện <b>${parsed.length} câu</b> từ "${escH(file.name)}" (${mediaMsg}${kbWarn}). ${warnParts.length?`<b style="color:#b45309;">${warnParts.join(" · ")}</b>`:`<span style="color:#059669;">Đủ nhãn &amp; đáp án!</span>`}${pdfWarn}${wmfTip}`;
     if(missLvCnt>0||missAnsCnt>0)logSelfLearnNote("IMPORT_MISSING_META",`File "${file.name}": nhắc GV bổ sung (${warnParts.join(", ")})`);
     renderList();
   }catch(err){
@@ -886,7 +1003,7 @@ function renderList(){
     }else{
       if(!Array.isArray(q.rubric)||!q.rubric.length)q.rubric=extractEssayRubricFromSolution(q.solution,q.points||1.0);
       const rbs=q.rubric;
-      ansCtrl=`<div class="web-rubric-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><b style="font-size:0.77rem;color:#5b21b6;">✍️ Biểu điểm tự luận (${rbs.length} bước — HS trả lời từng bước khi thi Online):</b><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 7px;font-size:0.72rem;" onclick="window.OTAP_WORD_EXAM.addRubricStep(${i})">➕ Thêm ý</button></div>${rbs.map((r,ri)=>`<div class="web-rubric-row"><b style="color:#5b21b6;min-width:24px;">${escH(r.id||("S"+(ri+1)))}</b><input type="text" value="${escH(r.desc||"")}" placeholder="Nội dung bước chấm..." oninput="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'desc',this.value)" style="flex:2 1 190px;padding:2px 6px;font-size:0.76rem;"><input type="text" value="${escH(r.hint||"")}" placeholder="Gợi ý cho HS (không lộ ĐA)" oninput="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'hint',this.value)" style="flex:1 1 135px;padding:2px 6px;font-size:0.75rem;border-color:#c4b5fd;"><input type="number" step="0.25" min="0.25" max="5" value="${r.pts||0.25}" onchange="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'pts',this.value)" style="width:52px;padding:2px 4px;font-size:0.75rem;text-align:center;"><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 5px;font-size:0.72rem;color:#dc2626;" onclick="window.OTAP_WORD_EXAM.delRubricStep(${i},${ri})">✕</button></div>`).join("")}</div>`;
+      ansCtrl=`<div class="web-rubric-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:0.77rem;color:#5b21b6;">🧩 Hỏi từ lời giải theo thang điểm (${rbs.length} ý — Web tự chấm nhanh từng ý):</b><div style="display:flex;gap:4px;"><button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.72rem;border-color:#7c3aed;color:#5b21b6;" onclick="window.OTAP_WORD_EXAM.aiGenerateGuidedStepsFromSolution(${i})">✨ AI tạo câu hỏi từ lời giải</button><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 7px;font-size:0.72rem;" onclick="window.OTAP_WORD_EXAM.addRubricStep(${i})">➕ Thêm ý</button></div></div>${rbs.map((r,ri)=>`<div class="web-rubric-row"><b style="color:#5b21b6;min-width:24px;">${escH(r.id||("S"+(ri+1)))}</b><input type="text" value="${escH(r.ask||r.hint||r.desc||"")}" placeholder="Câu hỏi dẫn dắt HS (không lộ ĐA)..." oninput="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'ask',this.value)" style="flex:2 1 200px;padding:2px 6px;font-size:0.76rem;"><input type="text" value="${escH(r.key||"")}" placeholder="ĐA chuẩn tự chấm (VD: (10;14])" oninput="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'key',this.value)" style="flex:1 1 125px;padding:2px 6px;font-size:0.75rem;border-color:#10b981;color:#065f46;font-weight:700;"><input type="number" step="0.25" min="0.25" max="5" value="${r.pts||0.25}" onchange="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'pts',this.value)" style="width:52px;padding:2px 4px;font-size:0.75rem;text-align:center;"><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 5px;font-size:0.72rem;color:#dc2626;" onclick="window.OTAP_WORD_EXAM.delRubricStep(${i},${ri})">✕</button></div>`).join("")}</div>`;
     }
     return`<div class="web-q-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
@@ -991,9 +1108,9 @@ function clearAttached(){
 }
 
 global.OTAP_WORD_EXAM={
-  version:"3.1-v31-direct-web-native-omml",
+  version:"3.2-v32-mtef-v5-pdf-blob-guided-essay",
   handleFileUpload,readPdfWithGeminiVision,splitInlineMcqOptions,renderList,changeType,setLesson,setLevel,setPoints,
-  setMcqAns,setTfAns,setTfSubLevel,setShortAns,removeQuestion,setRubricField,addRubricStep,delRubricStep,bulkApplyLesson,bulkApplyLevel,
+  setMcqAns,setTfAns,setTfSubLevel,setShortAns,removeQuestion,setRubricField,addRubricStep,delRubricStep,aiGenerateGuidedStepsFromSolution,bulkApplyLesson,bulkApplyLevel,
   previewQuestion,editQuestion,createAndSaveExamFromWord,previewRunWordExam,importOnlyToBank,clearAttached,
   extractEssayRubricFromSolution,inferShortAnswerFromSolution,cleanTextNoise
 };
