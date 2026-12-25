@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T10:02:18.990Z",
+  "updatedAt": "2026-12-25T10:02:33.386Z",
   "acceptedRules": [
     {
       "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
@@ -572,20 +572,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fij_11",
-      "grade": "12",
-      "chapterId": "T12_C5",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "NGOAI_LAI_IQR_VA_PHUONG_SAI_GOP_MAU",
-      "title": "Phát hiện giá trị bất thường theo IQR và tính phương sai mẫu số liệu gộp hai nhóm",
-      "methodSummary": "Tìm $Q_1, Q_3, \\Delta_Q$ để lọc ngoại lai vượt $Q_3+1{,}5\\Delta_Q$; với mẫu gộp hai tổ, tính $\\sum x_k = n_k\\bar{x}_k$ và $\\sum x_k^2 = n_k(s_k^2+\\bar{x}_k^2)$ rồi suy ra phương sai chung.",
-      "sampleStemLatex": "Tổ $1$ ($6$ bạn) làm trung bình $12$ móc khóa với phương sai $4$; Tổ $2$ ($4$ bạn) làm trung bình $17$ móc khóa với phương sai $9$. Gộp chung cả $10$ bạn thành một mẫu duy nhất thì phương sai của mẫu gộp bằng bao nhiêu?",
-      "commonTraps": "Lấy trung bình cộng hai phương sai thay vì cộng tổng bình phương $\\sum x_i^2$, hoặc quên giảm cỡ mẫu khi loại giá trị bất thường.",
-      "sceneKey": "thong_ke_gop_mau",
       "createdAt": "25/12/2026"
     }
   ],
