@@ -1,0 +1,11 @@
+{
+  "package": "V42.zip",
+  "features": [
+    "v41_like_login",
+    "sha256_auth",
+    "teacher_approval_queue",
+    "student_linked_tier",
+    "teacher_private_rooms",
+    "admin_private_assign"
+  ]
+}
