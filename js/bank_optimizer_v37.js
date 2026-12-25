@@ -358,9 +358,19 @@ async function importAvlGproBatchJson(){
     const raw=ta.value.trim();
     const mArr=raw.match(/\[[\s\S]*\]/);
     const mObj=raw.match(/\{[\s\S]*\}/);
+    const parseResilientJson=(txt)=>{
+      try{return JSON.parse(txt);}catch(_){
+        const fixed=String(txt||"")
+          .replace(/:\s*True\b/g,":true")
+          .replace(/:\s*False\b/g,":false")
+          .replace(/:\s*None\b/g,":null")
+          .replace(/,\s*([}\]])/g,"$1");
+        return JSON.parse(fixed);
+      }
+    };
     let list=[];
-    if(mArr){list=JSON.parse(mArr[0]);}
-    else if(mObj){list=[JSON.parse(mObj[0])];}
+    if(mArr){list=parseResilientJson(mArr[0]);}
+    else if(mObj){list=[parseResilientJson(mObj[0])];}
     else throw new Error("Không tìm thấy JSON hợp lệ ([...] hoặc {...}).");
     if(!Array.isArray(list)||!list.length)throw new Error("Danh sách JSON rỗng.");
 
@@ -426,7 +436,7 @@ async function importAvlGproBatchJson(){
 }
 
 global.OTAP_BANK_OPT_V37={
-  version:"1.0-v37",
+  version:"1.2-v39-resilient-json",
   runBankMediaPurgeAndCompress,
   buildSplitBankFilesMap,
   exportSplitBankZipByGradeChapter,

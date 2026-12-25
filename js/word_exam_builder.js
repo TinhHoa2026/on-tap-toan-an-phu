@@ -494,7 +494,11 @@ function deriveStepAskAndKey(descTxt,stepIdx,totalSteps){
   else ask=`Bước ${stepIdx+1} — Biến đổi và tính kết quả trung gian:`;
   return{ask,key};
 }
-function extractEssayRubricFromSolution(solHtml,maxPts){
+function extractEssayRubricFromSolution(solHtml,maxPts,qObjOpt){
+  if(qObjOpt&&global.OTAP_ESSAY_GRADER&&typeof global.OTAP_ESSAY_GRADER.extractEssayRubric==="function"){
+    const vRb=global.OTAP_ESSAY_GRADER.extractEssayRubric({...qObjOpt,solution:solHtml||qObjOpt.solution||"",points:maxPts||qObjOpt.points||1.0});
+    if(Array.isArray(vRb)&&vRb.length>0)return vRb;
+  }
   const raw=cleanTextNoise(String(solHtml||""))
     .replace(/<br\s*\/?>/gi,"\n").replace(/<\/(?:div|p|li)>/gi,"\n").replace(/<[^>]+>/g," ").replace(/\$/g," ");
   const lines=raw.split(/\n+/).map(x=>x.trim()).filter(x=>x.length>2);
@@ -529,12 +533,25 @@ function extractEssayRubricFromSolution(solHtml,maxPts){
     });
   }
   const tot=Number(maxPts)||1.0;
+  if(qObjOpt&&global.OTAP_ESSAY_GRADER&&typeof global.OTAP_ESSAY_GRADER.buildStemDrivenEssayRubric==="function"){
+    return global.OTAP_ESSAY_GRADER.buildStemDrivenEssayRubric({...qObjOpt,points:tot});
+  }
+  const qPlain=stripHtml((qObjOpt&&qObjOpt.q)||"");
+  if(/mệnh\s*đề|phủ\s*định|kéo\s*theo|lượng\s*từ/i.test(qPlain)){
+    const per=Math.round((tot/4)*100)/100;
+    return[
+      {id:"S1",desc:"Xác định mệnh đề gốc và cụm từ cần phủ định",ask:"Xác định mệnh đề gốc, đối tượng biến và cụm từ khẳng định cần phủ định:",key:"",hint:"",pts:per},
+      {id:"S2",desc:"Phát biểu mệnh đề phủ định chuẩn",ask:"Phát biểu chính xác mệnh đề phủ định bằng ngôn ngữ toán học chuẩn:",key:"",hint:"",pts:per},
+      {id:"S3",desc:"Kiểm tra tính đúng/sai đối lập",ask:"Kiểm tra tính đối lập đúng/sai giữa hai mệnh đề trên một trường hợp cụ thể:",key:"",hint:"",pts:per},
+      {id:"S4",desc:"Nêu ý nghĩa thực tiễn & kết luận",ask:"Nêu ý nghĩa thực tiễn của mệnh đề phủ định theo đúng yêu cầu đề bài:",key:"",hint:"",pts:per}
+    ];
+  }
   const nSteps=4,per=Math.round((tot/nSteps)*100)/100;
   return[
-    {id:"S1",desc:"Bước 1: Xác định tập hợp / điều kiện / mô hình",ask:"Bước 1 — Xác định điều kiện / gọi ẩn / tập hợp ban đầu:",key:"",hint:"",pts:per},
-    {id:"S2",desc:"Bước 2: Thiết lập hệ thức / bất phương trình / phương trình",ask:"Bước 2 — Thiết lập phương trình / bất phương trình / hàm mục tiêu:",key:"",hint:"",pts:per},
-    {id:"S3",desc:"Bước 3: Biến đổi & giải tìm nghiệm",ask:"Bước 3 — Biến đổi và tìm nghiệm / giá trị tối ưu:",key:"",hint:"",pts:per},
-    {id:"S4",desc:"Bước 4: Đối chiếu điều kiện & kết luận",ask:"Bước 4 — Đối chiếu điều kiện và kết luận đáp số:",key:"",hint:"",pts:per}
+    {id:"S1",desc:"Bước 1: Tóm tắt giả thiết & điều kiện",ask:"Bước 1 — Xác định các dữ kiện, ký hiệu và điều kiện ban đầu từ đề bài:",key:"",hint:"",pts:per},
+    {id:"S2",desc:"Bước 2: Áp dụng định lí / lập mô hình đúng chương",ask:"Bước 2 — Thiết lập biểu thức, công thức hoặc quan hệ toán học đúng trọng tâm bài học:",key:"",hint:"",pts:per},
+    {id:"S3",desc:"Bước 3: Trình bày biến đổi & tính toán chính xác",ask:"Bước 3 — Thực hiện các bước biến đổi và tính toán đại lượng yêu cầu:",key:"",hint:"",pts:per},
+    {id:"S4",desc:"Bước 4: Đối chiếu điều kiện & kết luận",ask:"Bước 4 — Đối chiếu điều kiện bài toán và kết luận rõ ràng theo câu hỏi đề:",key:"",hint:"",pts:per}
   ];
 }
 async function aiGenerateGuidedStepsFromSolution(qIdx){
@@ -542,15 +559,13 @@ async function aiGenerateGuidedStepsFromSolution(qIdx){
   if(!q)return;
   const apiKey=(typeof global.athGetGeminiApiKey==="function"?global.athGetGeminiApiKey():"")||(document.getElementById("ai-gemini-key")?.value||localStorage.getItem("GEMINI_API_KEY_CFG")||"").trim();
   if(!apiKey){alert("Thầy nhập Gemini API Key để AI tự soạn câu hỏi từng bước + đáp án ngắn từ lời giải (hiện web đã tự tách sẵn 0đ bên dưới).");return;}
-  const prompt=`Từ đề bài và lời giải Tự luận Toán THPT sau, hãy chia thành ĐÚNG 4 bước theo thang điểm 0,25đ/bước (tổng ${q.points||1}đ).
-Mỗi bước phải gồm:
-- "ask": 1 câu hỏi dẫn dắt thật ngắn gọn, dễ hiểu cho học sinh thi online trả lời (TUYỆT ĐỐI KHÔNG lộ đáp án!).
-- "key": đáp án ngắn chuẩn của bước đó (biểu thức/tập hợp/số gọn để web tự chấm tức thì).
-- "desc": mô tả bước lời giải mẫu.
-- "pts": 0.25
+  const prompt=`Từ đề bài và lời giải Tự luận Toán ${q.grade||""} (${q.chapterId||""}, mức ${q.level||"VD"}) sau, hãy xây dựng bộ câu hỏi dẫn dắt từng ý (tổng đúng ${q.points||1}đ) BÁM SÁT 100% ĐỀ BÀI & ĐÚNG CHƯƠNG/BÀI:
+- KHÔNG BAO GIỜ dùng khuôn mẫu chung chung sai chương (VD: bài Mệnh đề phủ định CẤM hỏi về hệ bất phương trình / tìm nghiệm / đạo hàm!).
+- Mức NB: 2 ý (0,5đ/ý); mức TH: 3 ý (0,25-0,5-0,25đ); mức VD: 3-4 ý (tổng đúng ${q.points||1}đ).
+- Mỗi ý gồm: "ask" (câu hỏi dẫn dắt ngắn, rõ, KHÔNG lộ đáp án), "key" (đáp án ngắn chuẩn nếu chấm tự động được, để "" nếu là câu tự diễn đạt), "desc" (ý trong lời giải mẫu), "pts" (số điểm).
 ĐỀ BÀI: ${stripHtml(q.q)}
 LỜI GIẢI: ${stripHtml(q.solution)}
-CHỈ TRẢ VỀ MẢNG JSON: [{"id":"S1","ask":"...","key":"...","desc":"...","pts":0.25}]`;
+CHỈ TRẢ VỀ MẢNG JSON THUẦN (true/false viết thường): [{"id":"S1","ask":"...","key":"...","desc":"...","pts":0.25}]`;
   try{
     const models=typeof global.otapDiscoverPriorityGeminiModels==="function"?await global.otapDiscoverPriorityGeminiModels(apiKey):["gemini-2.5-flash"];
     const url="https://generativelanguage.googleapis.com/v1beta/models/"+(models[0]||"gemini-2.5-flash")+":generateContent?key="+encodeURIComponent(apiKey);
@@ -562,7 +577,17 @@ CHỈ TRẢ VỀ MẢNG JSON: [{"id":"S1","ask":"...","key":"...","desc":"...","
     if(!m)throw new Error("AI không trả về mảng JSON hợp lệ.");
     const arr=JSON.parse(m[0]);
     if(Array.isArray(arr)&&arr.length>0){
-      q.rubric=arr.map((r,i)=>({id:`S${i+1}`,ask:String(r.ask||"").trim(),key:String(r.key||"").trim(),desc:String(r.desc||"").trim(),hint:String(r.ask||"").trim(),pts:Number(r.pts)||0.25}));
+      const cand=arr.map((r,i)=>({id:`S${i+1}`,ask:String(r.ask||"").trim(),key:String(r.key||"").trim(),desc:String(r.desc||"").trim(),hint:String(r.ask||"").trim(),pts:Number(r.pts)||0.25}));
+      if(global.OTAP_ESSAY_GRADER&&typeof global.OTAP_ESSAY_GRADER.verifyEssayRubricStrict==="function"){
+        const chk=global.OTAP_ESSAY_GRADER.verifyEssayRubricStrict(q,cand);
+        if(!chk.ok){
+          alert("⚠️ AI trả về ý hỏi chưa khớp chương/thang điểm:\n• "+chk.errors.join("\n• ")+"\n→ Hệ thống tự chuyển sang bộ ý chuẩn kiểm chứng theo đúng chương & đề bài!");
+          q.rubric=global.OTAP_ESSAY_GRADER.buildStemDrivenEssayRubric(q);
+          renderList();
+          return;
+        }
+      }
+      q.rubric=cand;
       q.points=Math.round(q.rubric.reduce((a,r)=>a+r.pts,0)*100)/100;
       renderList();
     }
@@ -744,7 +769,7 @@ async function handleFileUpload(ev){
         }
         curQ._missingAnswer=!String(curQ.answer??"").trim();
       }else if(curQ.type==="essay"){
-        curQ.rubric=extractEssayRubricFromSolution(curQ.solution,curQ.points||1.0);
+        curQ.rubric=extractEssayRubricFromSolution(curQ.solution,curQ.points||1.0,curQ);
         if(curQ.rubric.length>0){
           const sumR=Math.round(curQ.rubric.reduce((a,r)=>a+r.pts,0)*100)/100;
           if(sumR>0)curQ.points=sumR;
@@ -932,7 +957,7 @@ function changeType(idx,newType){
     q.level="";q._missingLevelTag=false;
     if(!Array.isArray(q.statements)||q.statements.length<4){const b=Array.isArray(q.statements)?q.statements:[];q.statements=[0,1,2,3].map(k=>b[k]||{text:`Mệnh đề ${"abcd"[k]})`,level:"TH",correct:k%2===0,explain:""});}
   }else if(newType==="short"){if(typeof q.answer==="number")q.answer="";if(!q.level)q.level="VD";}
-  else if(newType==="essay"){q.answer="";if(!q.level)q.level="VD";q.rubric=extractEssayRubricFromSolution(q.solution,q.points);}
+  else if(newType==="essay"){q.answer="";if(!q.level)q.level="VD";q.rubric=extractEssayRubricFromSolution(q.solution,q.points,q);}
   renderList();
 }
 function setLesson(idx,val){const q=global._mbAttachedExamQuestions?.[idx];if(!q||!val.includes("::"))return;const [ch,ls]=val.split("::");q.chapterId=ch;q.lessonId=ls;}
@@ -1006,7 +1031,7 @@ function renderList(){
     }else if(q.type==="short"){
       ansCtrl=`<div style="margin-top:4px;display:flex;gap:6px;align-items:center;"><span style="font-size:0.76rem;font-weight:700;color:#059669;">Đáp số ngắn:</span><input type="text" value="${escH(q.answer??"")}" placeholder="VD: 25" oninput="window.OTAP_WORD_EXAM.setShortAns(${i},this.value)" style="width:110px;padding:2px 7px;font-size:0.8rem;font-weight:700;"></div>`;
     }else{
-      if(!Array.isArray(q.rubric)||!q.rubric.length)q.rubric=extractEssayRubricFromSolution(q.solution,q.points||1.0);
+      if(!Array.isArray(q.rubric)||!q.rubric.length)q.rubric=extractEssayRubricFromSolution(q.solution,q.points||1.0,q);
       const rbs=q.rubric;
       ansCtrl=`<div class="web-rubric-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:0.77rem;color:#5b21b6;">🧩 Hỏi từ lời giải theo thang điểm (${rbs.length} ý — Web tự chấm nhanh từng ý):</b><div style="display:flex;gap:4px;"><button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.72rem;border-color:#7c3aed;color:#5b21b6;" onclick="window.OTAP_WORD_EXAM.aiGenerateGuidedStepsFromSolution(${i})">✨ AI tạo câu hỏi từ lời giải</button><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 7px;font-size:0.72rem;" onclick="window.OTAP_WORD_EXAM.addRubricStep(${i})">➕ Thêm ý</button></div></div>${rbs.map((r,ri)=>`<div class="web-rubric-row"><b style="color:#5b21b6;min-width:24px;">${escH(r.id||("S"+(ri+1)))}</b><input type="text" value="${escH(r.ask||r.hint||r.desc||"")}" placeholder="Câu hỏi dẫn dắt HS (không lộ ĐA)..." oninput="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'ask',this.value)" style="flex:2 1 200px;padding:2px 6px;font-size:0.76rem;"><input type="text" value="${escH(r.key||"")}" placeholder="ĐA chuẩn tự chấm (VD: (10;14])" oninput="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'key',this.value)" style="flex:1 1 125px;padding:2px 6px;font-size:0.75rem;border-color:#10b981;color:#065f46;font-weight:700;"><input type="number" step="0.25" min="0.25" max="5" value="${r.pts||0.25}" onchange="window.OTAP_WORD_EXAM.setRubricField(${i},${ri},'pts',this.value)" style="width:52px;padding:2px 4px;font-size:0.75rem;text-align:center;"><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 5px;font-size:0.72rem;color:#dc2626;" onclick="window.OTAP_WORD_EXAM.delRubricStep(${i},${ri})">✕</button></div>`).join("")}</div>`;
     }
@@ -1113,7 +1138,7 @@ function clearAttached(){
 }
 
 global.OTAP_WORD_EXAM={
-  version:"3.2-v32-mtef-v5-pdf-blob-guided-essay",
+  version:"3.9-v39-verified-chapter-essay",
   handleFileUpload,readPdfWithGeminiVision,splitInlineMcqOptions,renderList,changeType,setLesson,setLevel,setPoints,
   setMcqAns,setTfAns,setTfSubLevel,setShortAns,removeQuestion,setRubricField,addRubricStep,delRubricStep,aiGenerateGuidedStepsFromSolution,bulkApplyLesson,bulkApplyLevel,
   previewQuestion,editQuestion,createAndSaveExamFromWord,previewRunWordExam,importOnlyToBank,clearAttached,

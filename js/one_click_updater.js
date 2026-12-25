@@ -141,6 +141,7 @@ function startDeployCountdown(commitSha,zipName,skippedWf){
 }
 
 async function runOneClickZipUpdate(){
+  if(global.currentUser&&global.currentUser.role!=="admin"){alert("⛔ Chỉ Admin mới được phép cập nhật tệp hệ thống (index.html, js/, css/) để bảo vệ web an toàn.");return;}
   const inp=document.getElementById("ocu-zip-file");
   const btn=document.getElementById("btn-ocu-run");
   const file=inp?.files?.[0];
