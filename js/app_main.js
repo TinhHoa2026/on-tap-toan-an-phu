@@ -141,7 +141,7 @@ if(typeof renderPracticePanel==="function"){const p2=document.getElementById('pa
 function otapGetLastPushMeta(){try{return JSON.parse(localStorage.getItem("OTAP_LAST_GH_PUSH_META")||"{}");}catch(_){return{};}}
 function otapMarkLocalPushMeta(updatedAtIso){try{localStorage.setItem("OTAP_LAST_GH_PUSH_META",JSON.stringify({updatedAt:updatedAtIso||new Date().toISOString(),ts:Date.now()}));}catch(_){}}
 function getAllExamsList(includeRoomLocked){let localCreated=[];try{localCreated=otapReadJson('CUSTOM_MATRIX_EXAMS',[]);}catch(e){}
-const delSet=new Set([...(typeof getDeletedExamIdsSet==="function"?[...getDeletedExamIdsSet()]:[]),...(window.PUBLISHED_DELETED_IDS||[])]);const hideLocked=currentUser.role==="student"&&!includeRoomLocked;const lockedSet=hideLocked&&typeof getLockedRoomExamIdsSet==="function"?getLockedRoomExamIdsSet():null;const curOid=otapGetCurrentUserOwnerId();const govSt=otapReadGovStateSync();const sharedGrades=new Set((govSt.sharedScope&&Array.isArray(govSt.sharedScope.grades))?govSt.sharedScope.grades:["10","11","12"]);const sharedExamsOn=!(govSt.sharedScope&&govSt.sharedScope.exams===false);const mergedMap=new Map();[...MATRIX_EXAMS,...(window.PUBLISHED_EXAMS||[]),...localCreated].forEach(rawEx=>{const ex=normalizeSingleExamRecord(rawEx);if(!ex||!ex.id||delSet.has(ex.id))return;if(lockedSet&&lockedSet.has(ex.id))return;const isPrivate=(ex.visibility==="private");const isMine=(ex.ownerId&&ex.ownerId===curOid);if(currentUser.role==="student"){if(isPrivate||ex.isDraft||(typeof isExamInGvDraftArchive==="function"&&isExamInGvDraftArchive(ex)&&!includeRoomLocked))return;if(!includeRoomLocked&&(!sharedExamsOn||!sharedGrades.has(String(ex.grade||"12"))))return;}else if(currentUser.role==="teacher"){if(isPrivate&&!isMine)return;if(!isPrivate&&!isMine&&(!sharedExamsOn||!sharedGrades.has(String(ex.grade||"12"))))return;}const prev=mergedMap.get(ex.id);if(prev&&Number(prev._updatedTs||0)>Number(ex._updatedTs||0)&&!rawEx._forceOverride){return;}mergedMap.set(ex.id,ex);});return[...mergedMap.values()];}
+const delSet=new Set([...(typeof getDeletedExamIdsSet==="function"?[...getDeletedExamIdsSet()]:[]),...(window.PUBLISHED_DELETED_IDS||[])]);const hideLocked=currentUser.role==="student"&&!includeRoomLocked;const lockedSet=hideLocked&&typeof getLockedRoomExamIdsSet==="function"?getLockedRoomExamIdsSet():null;const curOid=otapGetCurrentUserOwnerId();const govSt=otapReadGovStateSync();const visOverrides=(govSt&&govSt.examVisibilityOverrides&&typeof govSt.examVisibilityOverrides==="object")?govSt.examVisibilityOverrides:{};const sharedGrades=new Set((govSt.sharedScope&&Array.isArray(govSt.sharedScope.grades))?govSt.sharedScope.grades:["10","11","12"]);const sharedExamsOn=!(govSt.sharedScope&&govSt.sharedScope.exams===false);const mergedMap=new Map();[...MATRIX_EXAMS,...(window.PUBLISHED_EXAMS||[]),...localCreated].forEach(rawEx=>{const ex=normalizeSingleExamRecord(rawEx);if(!ex||!ex.id||delSet.has(ex.id))return;const prev=mergedMap.get(ex.id);if(prev&&Number(prev._updatedTs||0)>Number(ex._updatedTs||0)&&!rawEx._forceOverride){return;}mergedMap.set(ex.id,ex);});const out=[];mergedMap.forEach(ex=>{const ov=visOverrides[ex.id];if(ov&&typeof ov==="object"&&Number(ov.updatedTs||0)>=Number(ex._updatedTs||0)){ex={...ex,visibility:(ov.visibility==="private"?"private":"shared"),ownerId:ov.ownerId||ex.ownerId||"admin",_updatedTs:Number(ov.updatedTs||ex._updatedTs||0)};}if(lockedSet&&lockedSet.has(ex.id))return;const isPrivate=(ex.visibility==="private");const isMine=Boolean(ex.ownerId&&ex.ownerId===curOid);if(currentUser.role==="student"){if(!includeRoomLocked){if(isPrivate||ex.isDraft||(typeof isExamInGvDraftArchive==="function"&&isExamInGvDraftArchive(ex)))return;if(!sharedExamsOn||!sharedGrades.has(String(ex.grade||"12")))return;}}else if(currentUser.role==="teacher"){if(isPrivate&&!isMine)return;if(!isPrivate&&!isMine&&(!sharedExamsOn||!sharedGrades.has(String(ex.grade||"12"))))return;}out.push(ex);});return out;}
 function loadOptionalExternalScript(path,onLoaded,onError){const s=document.createElement('script');s.src=path+'?v='+Date.now();s.onload=function(){if(typeof onLoaded==='function')onLoaded();};s.onerror=function(){if(typeof onError==='function')onError();};document.body.appendChild(s);}
 window._otapPublishedLoadPromise=null;function otapGetRawGitHubBundleUrl(){let repo="TinhHoa2026/on-tap-toan-an-phu";try{const cfg=JSON.parse(localStorage.getItem("GH_SYNC_CFG")||"{}");if(cfg&&cfg.repo&&/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(cfg.repo.trim())){repo=cfg.repo.trim();}}catch(_){}
 return`https://raw.githubusercontent.com/${repo}/main/danh_sach_de_thi.json`;}
@@ -4987,9 +4987,31 @@ window._gmailModalMode="register";
 function setGmailModalMode(mode){
   window._gmailModalMode=(mode==="login")?"login":"register";
   const isLogin=window._gmailModalMode==="login";
+  const isStu=(gmailModalRole==="student");
+  const isAdm=(gmailModalRole==="admin");
   document.getElementById("gmail-tab-register")?.classList.toggle("btn-outline",isLogin);
   document.getElementById("gmail-tab-login")?.classList.toggle("btn-outline",!isLogin);
   document.getElementById("gmail-register-extra-wrap")?.classList.toggle("hidden",isLogin);
+  document.getElementById("gmail-pass-confirm-group")?.classList.toggle("hidden",isLogin||isAdm);
+  document.getElementById("gmail-pw-tip")?.classList.toggle("hidden",isLogin||isAdm);
+  const pwGrp=document.getElementById("gmail-staff-pass-group");
+  if(pwGrp)pwGrp.classList.remove("hidden");
+  const pwLbl=document.getElementById("gmail-staff-pass-label");
+  const pwInp=document.getElementById("gmail-staff-pass");
+  if(pwLbl){
+    if(isAdm){
+      pwLbl.innerText="Mật khẩu xác nhận Admin:";
+    }else if(isLogin){
+      pwLbl.innerText=isStu?"Mật khẩu / Mã PIN tài khoản của em:":"Mật khẩu giáo viên đã tạo khi đăng ký:";
+    }else{
+      pwLbl.innerText=isStu
+        ?"Mật khẩu / Mã PIN tự tạo (bắt buộc ≥ 4 ký tự — tự ghi nhớ để chống bạn khác dùng tên):"
+        :"Mật khẩu tự tạo (bắt buộc ≥ 6 ký tự — Thầy/cô tự ghi nhớ cho các lần đăng nhập sau):";
+    }
+  }
+  if(pwInp){
+    pwInp.placeholder=isAdm?"Nhập mật khẩu Admin":(isLogin?"Nhập mật khẩu đã tạo":"Tạo mật khẩu riêng dễ nhớ...");
+  }
   const btn=document.getElementById("btn-gmail-submit");
   if(btn)btn.textContent=isLogin?"🔑 ĐĂNG NHẬP BẰNG EMAIL":"📝 XÁC NHẬN ĐĂNG KÝ / CẬP NHẬT";
   otapCheckExistingEmailHint();
@@ -4998,9 +5020,25 @@ function otapCheckExistingEmailHint(){
   const banner=document.getElementById("gmail-need-info-banner");
   if(!banner)return;
   const email=String(document.getElementById("gmail-input")?.value||"").trim().toLowerCase();
-  if(!email||!email.includes("@")){banner.classList.add("hidden");banner.innerHTML="";return;}
+  if(!email||!email.includes("@")){
+    if(window._gmailReasonHint){
+      banner.classList.remove("hidden");
+      banner.innerHTML=window._gmailReasonHint;
+    }else{
+      banner.classList.add("hidden");banner.innerHTML="";
+    }
+    return;
+  }
   const acc=otapGovFindAccountSync(email);
-  if(!acc){banner.classList.add("hidden");banner.innerHTML="";return;}
+  if(!acc){
+    if(window._gmailReasonHint){
+      banner.classList.remove("hidden");
+      banner.innerHTML=window._gmailReasonHint;
+    }else{
+      banner.classList.add("hidden");banner.innerHTML="";
+    }
+    return;
+  }
   if(acc.status==="locked"){
     banner.classList.remove("hidden");
     banner.innerHTML=`🔒 Tài khoản <b>${otapEscapeHtmlAttr(email)}</b> hiện đang bị Admin tạm khóa.`;
@@ -5013,34 +5051,78 @@ function otapCheckExistingEmailHint(){
     if(document.getElementById("gmail-note-input")&&!document.getElementById("gmail-note-input").value)document.getElementById("gmail-note-input").value=acc.note||"";
   }else if(acc.status==="pending"){
     banner.classList.remove("hidden");
-    banner.innerHTML=`⏳ Tài khoản <b>${otapEscapeHtmlAttr(email)}</b> đã đăng ký và đang chờ Admin phê duyệt.`;
+    banner.innerHTML=`⏳ Tài khoản <b>${otapEscapeHtmlAttr(email)}</b> đã đăng ký và đang chờ Admin phê duyệt trong mục 🛡️ Quản trị → 1B.`;
   }else{
     banner.classList.remove("hidden");
-    banner.innerHTML=`✅ Đã nhận diện tài khoản <b>${otapEscapeHtmlAttr(acc.fullName)}</b> (${acc.role==="teacher"?"Giáo viên":"HS "+acc.cls}) — có thể bấm Đăng nhập ngay.`;
+    const pwNote=acc.passHash?"nhập mật khẩu đã tạo để đăng nhập ngay.":"chưa đặt mật khẩu riêng — vui lòng chuyển tab '📝 Đăng ký mới' nhập Email này để tạo mật khẩu (giữ nguyên trạng thái Đã duyệt).";
+    banner.innerHTML=`✅ Đã nhận diện tài khoản <b>${otapEscapeHtmlAttr(acc.fullName)}</b> (${acc.role==="teacher"?"Giáo viên":"HS "+acc.cls}) — ${pwNote}`;
   }
 }
-function openGmailRegisterModal(role){gmailModalRole=role;const labelMap={student:"✉️ ĐĂNG KÝ / ĐĂNG NHẬP EMAIL (HỌC SINH)",teacher:"✉️ ĐĂNG KÝ / ĐĂNG NHẬP EMAIL (GIÁO VIÊN)",admin:"✉️ ĐĂNG KÝ / ĐĂNG NHẬP EMAIL (ADMIN)"};document.getElementById('gmail-modal-title').innerText=labelMap[role]||labelMap.student;document.getElementById('gmail-input').value="";document.getElementById('gmail-fullname-input').value="";document.getElementById('gmail-staff-pass').value="";if(document.getElementById('gmail-phone-input'))document.getElementById('gmail-phone-input').value="";if(document.getElementById('gmail-note-input'))document.getElementById('gmail-note-input').value="";const isStu=role==='student';document.getElementById('gmail-class-group').classList.toggle('hidden',!isStu);document.getElementById('gmail-student-roster-group').classList.toggle('hidden',!isStu);document.getElementById('gmail-staff-pass-group').classList.toggle('hidden',isStu);document.getElementById('gmail-fullname-label').innerText=isStu?"Hoặc nhập Họ và tên (phải trùng đúng tên trong danh sách lớp):":"Họ và tên hiển thị:";if(isStu){const mainCls=document.getElementById('student-class').value;if(mainCls)document.getElementById('gmail-class-select').value=mainCls;onGmailClassChange();}setGmailModalMode("register");document.getElementById('gmail-modal').classList.remove('hidden');if(typeof otapEnsureGovV40Loaded==="function")otapEnsureGovV40Loaded().then(()=>{if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.bootstrapGovFromRepo();});setTimeout(()=>document.getElementById('gmail-input').focus(),100);}
-function closeGmailRegisterModal(){document.getElementById('gmail-modal').classList.add('hidden');}
+function openGmailRegisterModal(role,opts){
+  const o=(opts&&typeof opts==="object")?opts:{};
+  gmailModalRole=role;
+  window._gmailReasonHint=o.reason?otapEscapeHtmlAttr(o.reason):"";
+  const labelMap={student:"✉️ ĐĂNG KÝ / ĐĂNG NHẬP EMAIL (HỌC SINH)",teacher:"✉️ ĐĂNG KÝ / ĐĂNG NHẬP EMAIL (GIÁO VIÊN)",admin:"✉️ ĐĂNG KÝ / ĐĂNG NHẬP EMAIL (ADMIN)"};
+  document.getElementById('gmail-modal-title').innerText=labelMap[role]||labelMap.student;
+  document.getElementById('gmail-input').value=o.prefillEmail||"";
+  document.getElementById('gmail-fullname-input').value=o.prefillName||"";
+  document.getElementById('gmail-staff-pass').value="";
+  if(document.getElementById('gmail-staff-pass-confirm'))document.getElementById('gmail-staff-pass-confirm').value="";
+  if(document.getElementById('gmail-phone-input'))document.getElementById('gmail-phone-input').value="";
+  if(document.getElementById('gmail-note-input'))document.getElementById('gmail-note-input').value="";
+  const isStu=role==='student';
+  document.getElementById('gmail-class-group').classList.toggle('hidden',!isStu);
+  document.getElementById('gmail-student-roster-group').classList.toggle('hidden',!isStu);
+  document.getElementById('gmail-staff-pass-group').classList.remove('hidden');
+  document.getElementById('gmail-fullname-label').innerText=isStu?"Hoặc nhập Họ và tên (phải trùng đúng tên trong danh sách lớp):":"Họ và tên hiển thị:";
+  if(isStu){
+    const mainCls=o.prefillCls||document.getElementById('student-class').value;
+    if(mainCls&&document.getElementById('gmail-class-select'))document.getElementById('gmail-class-select').value=mainCls;
+    onGmailClassChange();
+    if(o.prefillName&&document.getElementById('gmail-student-select')){
+      const sel=document.getElementById('gmail-student-select');
+      for(let i=0;i<sel.options.length;i++){if(sel.options[i].value.toLowerCase()===o.prefillName.toLowerCase()){sel.value=sel.options[i].value;break;}}
+    }
+  }
+  setGmailModalMode(o.mode==="login"?"login":"register");
+  const gm=document.getElementById('gmail-modal');
+  gm.classList.remove('hidden');
+  if(typeof otapBringModalToFront==="function")otapBringModalToFront(gm,1300);
+  if(typeof otapEnsureGovV40Loaded==="function")otapEnsureGovV40Loaded().then(async()=>{if(window.OTAP_GOV_V40){await window.OTAP_GOV_V40.bootstrapGovFromRepo();otapCheckExistingEmailHint();}});
+  setTimeout(()=>document.getElementById('gmail-input').focus(),100);
+}
+function closeGmailRegisterModal(){window._gmailReasonHint="";document.getElementById('gmail-modal').classList.add('hidden');}
 async function submitGmailRegistration(){
   const email=String(document.getElementById('gmail-input')?.value||"").trim().toLowerCase();
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Vui lòng nhập địa chỉ Email (Gmail) hợp lệ.");return;}
   await otapEnsureGovV40Loaded();
+  if(window.OTAP_GOV_V40){try{await window.OTAP_GOV_V40.bootstrapGovFromRepo();}catch(_){}}
   const existing=otapGovFindAccountSync(email);
   if(existing&&existing.status==="locked"){alert("🔒 Tài khoản Email này đã bị Admin tạm khóa. Vui lòng liên hệ Admin Trường THPT An Phú.");return;}
   const phone=String(document.getElementById('gmail-phone-input')?.value||"").trim();
   const note=String(document.getElementById('gmail-note-input')?.value||"").trim();
   const pass=String(document.getElementById('gmail-staff-pass')?.value||"").trim();
+  const passConfirm=String(document.getElementById('gmail-staff-pass-confirm')?.value||"").trim();
 
   if(window._gmailModalMode==="login"){
     if(!existing){alert("Email này chưa đăng ký trên hệ thống. Vui lòng chuyển sang tab '📝 Đăng ký mới'.");setGmailModalMode("register");return;}
     if(existing.status==="need_info"){otapCheckExistingEmailHint();alert("📝 Admin yêu cầu bổ sung thông tin:\n"+(existing.adminNote||"Vui lòng bổ sung thông tin rồi bấm Xác nhận."));return;}
-    if(existing.status==="pending"){alert("⏳ Tài khoản của bạn đang chờ Admin phê duyệt (hoặc nhập mật khẩu GV để kích hoạt ngay).");return;}
-    if(existing.role==="admin"&&!isValidAdminPassword(pass)){alert("Vui lòng nhập đúng mật khẩu xác nhận Admin.");return;}
-    if(existing.role==="teacher"&&pass&&!isValidTeacherPassword(pass)){alert("Mật khẩu xác nhận Giáo viên không đúng.");return;}
+    if(existing.status==="pending"){alert("⏳ Tài khoản của bạn đang chờ Admin phê duyệt trong mục 🛡️ Quản trị → 1B.");return;}
+    if(existing.role==="admin"){
+      if(!isValidAdminPassword(pass)){alert("Vui lòng nhập đúng mật khẩu xác nhận Admin.");return;}
+    }else{
+      if(!existing.passHash){
+        alert("⚠️ Tài khoản cũ này chưa có mật khẩu riêng.\nVui lòng chuyển sang tab '📝 Đăng ký mới', nhập lại Email này và tự tạo mật khẩu (hệ thống sẽ giữ nguyên trạng thái Đã duyệt).");
+        setGmailModalMode("register");
+        return;
+      }
+      if(!pass){alert("Vui lòng nhập mật khẩu đã tạo khi đăng ký.");return;}
+      if(!otapVerifyAccountPasswordSync(existing,pass)){alert("❌ Mật khẩu không đúng. Nếu quên mật khẩu, vui lòng liên hệ Admin để đặt lại trong mục 1B.");return;}
+    }
     closeGmailRegisterModal();
     const clsVal=existing.role==="student"?existing.cls:(existing.role==="admin"?"Quản trị":"Tổ Toán");
     currentUser={name:existing.fullName,cls:clsVal,grade:existing.role==="student"?clsVal.substring(0,2):"10",role:existing.role,email:existing.email};
-    document.getElementById('portal-user-label').innerText=existing.role==="student"?`${existing.fullName} – Lớp ${clsVal}`:`${existing.fullName} (${existing.email})`;
+    document.getElementById('portal-user-label').innerText=existing.role==="student"?`${existing.fullName} – Lớp ${clsVal} (✓ Email)`:`${existing.fullName} (${existing.email})`;
     applyRolePermissions();document.getElementById('login-screen').classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');showRootFolders();
     if(existing.role==="student"&&typeof otapTriggerPendingRoomJoinIfAny==="function")otapTriggerPendingRoomJoinIfAny();
     return;
@@ -5048,7 +5130,7 @@ async function submitGmailRegistration(){
 
   const typedName=String(document.getElementById('gmail-fullname-input')?.value||"").trim();
   const selectedDropName=document.getElementById('gmail-student-select')?document.getElementById('gmail-student-select').value.trim():"";
-  const fullName=typedName||selectedDropName;
+  const fullName=typedName||selectedDropName||(existing&&existing.fullName)||"";
   if(!fullName){alert("Vui lòng chọn hoặc nhập họ và tên.");return;}
 
   if(gmailModalRole==='admin'){
@@ -5056,31 +5138,39 @@ async function submitGmailRegistration(){
     if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.upsertAccountRecord({email,role:"admin",fullName,cls:"Quản trị",phone,note,status:"approved"});
     closeGmailRegisterModal();currentUser={name:fullName,cls:"Quản trị",grade:"10",role:"admin",email};document.getElementById('portal-user-label').innerText=`${fullName} (${email})`;applyRolePermissions();document.getElementById('login-screen').classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');showRootFolders();
   }else if(gmailModalRole==='teacher'){
-    const hasValidPw=pass&&isValidTeacherPassword(pass);
-    if(pass&&!hasValidPw){alert("Mật khẩu xác nhận Giáo viên không đúng (hoặc để trống mật khẩu để gửi Admin duyệt).");return;}
-    const nextStatus=hasValidPw?"approved":"pending";
-    if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.upsertAccountRecord({email,role:"teacher",fullName,cls:"Tổ Toán",phone,note,status:nextStatus,adminNote:""});
+    if(pass.length<6){alert("⚠️ Vui lòng tự tạo mật khẩu riêng có ít nhất 6 ký tự và ghi nhớ lại cho những lần đăng nhập sau!");return;}
+    if(pass!==passConfirm){alert("⚠️ Mật khẩu nhập lại không khớp. Thầy/cô vui lòng kiểm tra lại hai ô mật khẩu.");return;}
+    const keepApproved=Boolean(existing&&existing.role==="teacher"&&existing.status==="approved");
+    const nextStatus=keepApproved?"approved":"pending";
+    if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.upsertAccountRecord({email,role:"teacher",fullName,cls:"Tổ Toán",phone,note,status:nextStatus,adminNote:"",rawPassword:pass});
     if(nextStatus==="pending"){
       closeGmailRegisterModal();
-      alert(`✅ Đã gửi đăng ký tài khoản Giáo viên (${email}) lên Admin!\nSau khi Admin bấm Duyệt trong mục 🛡️ Quản trị → Quản lý tài khoản Email, thầy/cô dùng tab '🔑 Đăng nhập Email' để vào phòng riêng.`);
+      alert(`✅ Đã gửi đăng ký Giáo viên (${email}) kèm mật khẩu riêng tới Admin!\n\n📌 Thầy/cô hãy ghi nhớ mật khẩu vừa tạo.\nSau khi Admin bấm Duyệt trong mục 🛡️ Quản trị → 1B, thầy/cô mở tab '🔑 Đăng nhập Email đã ĐK' và nhập Email + mật khẩu này để vào phòng riêng của mình.`);
       return;
     }
     closeGmailRegisterModal();currentUser={name:fullName,cls:"Tổ Toán",grade:"10",role:"teacher",email};document.getElementById('portal-user-label').innerText=`${fullName} (${email})`;applyRolePermissions();document.getElementById('login-screen').classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');showRootFolders();
   }else{
     const cls=(document.getElementById('gmail-class-select')?.value||"").trim().toUpperCase();
     if(!cls){alert("Em vui lòng chọn Lớp trước khi xác nhận đăng ký!");return;}
+    if(pass.length<4){alert("⚠️ Em vui lòng tự tạo mật khẩu / mã PIN riêng (tối thiểu 4 ký tự) và ghi nhớ lại để bảo vệ tài khoản!");return;}
+    if(pass!==passConfirm){alert("⚠️ Mật khẩu nhập lại chưa khớp. Em kiểm tra lại hai ô mật khẩu nhé!");return;}
     const roster=getStudentRosterMap()[cls]||[];
     const matchedStudent=roster.find(st=>st.toLowerCase()===fullName.toLowerCase());
     if(!matchedStudent){
       if(confirm(`Họ tên "${fullName}" chưa có trong danh sách lớp ${cls}.\nEm có muốn gửi yêu cầu đăng ký Email (${email}) để Admin xem xét duyệt bổ sung không?`)){
-        if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.upsertAccountRecord({email,role:"student",fullName,cls,phone,note:note||"Chờ duyệt bổ sung tên ngoài danh sách",status:"pending",adminNote:""});
+        if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.upsertAccountRecord({email,role:"student",fullName,cls,phone,note:note||"Chờ duyệt bổ sung tên ngoài danh sách",status:"pending",adminNote:"",rawPassword:pass});
         closeGmailRegisterModal();
-        alert("✅ Đã gửi thông tin đăng ký tới Admin để xem xét duyệt!");
+        alert("✅ Đã gửi thông tin đăng ký tới Admin để xem xét duyệt! Em nhớ ghi lại mật khẩu vừa tạo nhé.");
       }
       return;
     }
-    if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.upsertAccountRecord({email,role:"student",fullName:matchedStudent,cls,phone,note,status:"approved",adminNote:""});
-    closeGmailRegisterModal();currentUser={name:matchedStudent,cls,grade:cls.substring(0,2),role:"student",email};document.getElementById('portal-user-label').innerText=`${matchedStudent} – Lớp ${cls}`;applyRolePermissions();document.getElementById('login-screen').classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');showRootFolders();if(typeof otapTriggerPendingRoomJoinIfAny==="function"){otapTriggerPendingRoomJoinIfAny();}
+    const boundOwner=otapFindBoundStudentAccountSync(cls,matchedStudent);
+    if(boundOwner&&String(boundOwner.email||"").toLowerCase()!==email){
+      alert(`⛔ Học sinh "${matchedStudent}" (${cls}) đã được liên kết với tài khoản Email khác (${otapMaskEmailDisplay(boundOwner.email)}).\nMỗi học sinh chỉ dùng 1 tài khoản duy nhất để chống mạo danh. Nếu có nhầm lẫn, em báo GVCN hoặc Admin mục 1B để hỗ trợ mở khóa.`);
+      return;
+    }
+    if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.upsertAccountRecord({email,role:"student",fullName:matchedStudent,cls,phone,note,status:"approved",adminNote:"",rawPassword:pass});
+    closeGmailRegisterModal();currentUser={name:matchedStudent,cls,grade:cls.substring(0,2),role:"student",email};document.getElementById('portal-user-label').innerText=`${matchedStudent} – Lớp ${cls} (✓ Email)`;applyRolePermissions();document.getElementById('login-screen').classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');showRootFolders();if(typeof otapTriggerPendingRoomJoinIfAny==="function"){otapTriggerPendingRoomJoinIfAny();}
   }
 }
 function onClassChange(){const clsEl=document.getElementById('student-class');const selectName=document.getElementById('student-name-select');if(!clsEl||!selectName)return;const cls=(clsEl.value||"").trim().toUpperCase();const _rosterMap=getStudentRosterMap();const students=_rosterMap[cls]||[];if(cls&&students.length>0){if(_lastPopulatedClass===cls&&selectName.options.length>1)return;_lastPopulatedClass=cls;selectName.innerHTML='<option value="">-- Chọn đúng họ và tên của em --</option>'+students.map((st,i)=>`<option value="${st}" data-real-name="${st}" translate="no">${i+1}. ${st}</option>`).join('');}else{_lastPopulatedClass="";selectName.innerHTML='<option value="">-- Vui lòng chọn Lớp ở bước 1 trước --</option>';}}
@@ -5089,6 +5179,13 @@ function getSelectedStudentRealName(){ensureStudentListLoaded();const selectName
 function hasStaffCapability(capKey){if(currentUser.role==="admin")return true;if(currentUser.role==="teacher")return Boolean(teacherPermissions[capKey]);return false;}
 function applyRolePermissions(){const isStudent=currentUser.role==="student";const isAdmin=currentUser.role==="admin";const badgeText=isAdmin?"Admin":(currentUser.role==="teacher"?"Giáo viên":"Học sinh");document.getElementById('portal-role-badge').innerText=badgeText;document.getElementById('student-topbar-actions').classList.toggle('hidden',!isStudent);document.getElementById('staff-topbar-actions').classList.toggle('hidden',isStudent);document.getElementById('btn-top-admin').classList.toggle('hidden',!isAdmin);document.getElementById('btn-top-stats').classList.toggle('hidden',!hasStaffCapability('viewStats'));document.getElementById('btn-top-matrix').classList.toggle('hidden',!hasStaffCapability('createMatrix'));document.getElementById('btn-top-ai-exam').classList.toggle('hidden',!hasStaffCapability('useAiGenerator'));const _hubBtnTop=document.getElementById('btn-top-ai-hub');if(_hubBtnTop)_hubBtnTop.classList.toggle('hidden',!hasStaffCapability('useAiHub'));const _stBtnTop=document.getElementById('btn-top-storage');if(_stBtnTop)_stBtnTop.classList.toggle('hidden',!hasStaffCapability('manageStorage'));const _rmBtnTop=document.getElementById('btn-top-room');if(_rmBtnTop)_rmBtnTop.classList.toggle('hidden',!hasStaffCapability('manageRooms'));const canShowBankTab=isAdmin||(currentUser.role==="teacher"&&(teacherPermissions.uploadWord||teacherPermissions.viewBank));document.getElementById('tab-bank').classList.toggle('hidden',!canShowBankTab);document.getElementById('tab-exams').classList.remove('hidden');document.getElementById('root-folder-subtitle').innerText=isStudent?"Chọn thư mục khối lớp để xem bài giảng và đề ôn luyện:":(isAdmin?"Chọn thư mục khối lớp hoặc mở Quản lý chuyên sâu để cấu hình phân quyền giáo viên và ngân hàng câu hỏi:":"Chọn thư mục khối lớp để xem học liệu và thực hiện các tác vụ được phân quyền:");}
 function enterPortal(){try{ensureStudentListLoaded();const cls=(document.getElementById('student-class')?.value||"").trim().toUpperCase();const name=getSelectedStudentRealName().trim();if(!cls||!name){showLoginInlineMessage("Em vui lòng chọn đầy đủ Lớp và Họ tên trước khi vào học nhé!",false);return;}
+const boundStu=otapFindBoundStudentAccountSync(cls,name);
+if(boundStu&&boundStu.email){
+  const masked=otapMaskEmailDisplay(boundStu.email);
+  showLoginInlineMessage(`🔒 Học sinh "${name}" (${cls}) đã khóa bảo vệ bằng Email riêng (${masked}). Em hãy đăng nhập bằng đúng Email + Mật khẩu của mình để tránh mạo danh tên bạn khác!`,false);
+  openGmailRegisterModal('student',{mode:'login',prefillCls:cls,prefillName:name,reason:`🔒 Tên "${name}" (${cls}) đã được liên kết bảo vệ với Email ${masked}. Vui lòng nhập đúng Email và mật khẩu đã tạo để tiếp tục.`});
+  return;
+}
 showLoginInlineMessage("");currentUser={name,cls,grade:cls.substring(0,2),role:"student",email:""};const uLbl=document.getElementById('portal-user-label');if(uLbl)uLbl.innerText=`${name} – Lớp ${cls}`;if(typeof applyRolePermissions==='function')applyRolePermissions();document.getElementById('login-screen')?.classList.add('hidden');document.getElementById('portal-screen')?.classList.remove('hidden');showRootFolders();window.scrollTo(0,0);if(typeof otapTriggerPendingRoomJoinIfAny==="function"){otapTriggerPendingRoomJoinIfAny();}}catch(err){showLoginInlineMessage("Lỗi đăng nhập học sinh: "+err.message,false);}}
 function isValidAdminPassword(rawPw){const clean=(rawPw||"").trim().toUpperCase();return ADMIN_PASSWORDS.some(p=>p.toUpperCase()===clean);}
 function isValidTeacherPassword(rawPw){const clean=(rawPw||"").trim().toUpperCase();return TEACHER_PASSWORDS.some(p=>p.toUpperCase()===clean)||isValidAdminPassword(clean);}
@@ -6464,6 +6561,17 @@ function doGet(e) {
     }
     return ContentService.createTextOutput(JSON.stringify({ ok: true, exams: out })).setMimeType(ContentService.MimeType.JSON);
   }
+  if (action === "getAccounts") {
+    var ash = ss.getSheetByName("TaiKhoan");
+    var accounts = [];
+    if (ash) {
+      var arows = ash.getDataRange().getValues();
+      for (var a = 1; a < arows.length; a++) {
+        try { if (arows[a][6]) accounts.push(JSON.parse(String(arows[a][6]))); } catch (_) {}
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, accounts: accounts })).setMimeType(ContentService.MimeType.JSON);
+  }
   if (action === "getEssays") {
     var esh = ss.getSheetByName("TuLuan");
     var essays = [];
@@ -6508,6 +6616,19 @@ function saveEssayPhotosToDrive_(examId, studentTag, items) {
 function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var body = JSON.parse((e && e.postData && e.postData.contents) ? e.postData.contents : "{}");
+  if (body.action === "registerAccount" && body.account && body.account.email) {
+    var ash2 = ss.getSheetByName("TaiKhoan") || ss.insertSheet("TaiKhoan");
+    if (ash2.getLastRow() === 0) ash2.appendRow(["Email", "Role", "FullName", "Cls", "Status", "UpdatedTs", "Json"]);
+    var acc = body.account;
+    var emKey = String(acc.email).trim().toLowerCase();
+    var avals = ash2.getDataRange().getValues();
+    var aRow = -1;
+    for (var ai = 1; ai < avals.length; ai++) { if (String(avals[ai][0]).trim().toLowerCase() === emKey) { aRow = ai + 1; break; } }
+    var aData = [emKey, acc.role || "student", acc.fullName || "", acc.cls || "", acc.status || "pending", Number(acc.updatedTs || Date.now()), JSON.stringify(acc)];
+    if (aRow > 0) ash2.getRange(aRow, 1, 1, aData.length).setValues([aData]);
+    else ash2.appendRow(aData);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, email: emKey })).setMimeType(ContentService.MimeType.JSON);
+  }
   if (body.action === "saveExam" || body.action === "deleteExam") {
     var sh = ss.getSheetByName("DeThi") || ss.insertSheet("DeThi");
     if (sh.getLastRow() === 0) sh.appendRow(["examId", "grade", "title", "password", "chunk1", "chunk2", "chunk3"]);
@@ -6577,7 +6698,7 @@ function doPost(e) {
 function openSyncCenterModal(diagText){const modal=document.getElementById('sync-center-modal');const diagEl=document.getElementById('sync-center-diag');const codeEl=document.getElementById('sync-apps-script-code');const cfgSaved=(()=>{try{return JSON.parse(localStorage.getItem('GH_SYNC_CFG')||'{}');}catch(e){return{};}})();const repoEl=document.getElementById('gh-sync-repo');const tokEl=document.getElementById('gh-sync-token');if(repoEl&&!repoEl.value)repoEl.value=cfgSaved.repo||"TinhHoa2026/on-tap-toan-an-phu";if(tokEl&&!tokEl.value&&cfgSaved.token)tokEl.value=cfgSaved.token;if(diagEl)diagEl.innerHTML=diagText||"Web GitHub Pages là web tĩnh: đề giáo viên tạo trên máy tính cần được <b>phát hành lên GitHub</b> (Cách 1 hoặc 2) hoặc <b>đồng bộ Google Sheets</b> (Cách 3) thì điện thoại học sinh mới tải về được.";if(codeEl)codeEl.value=getRecommendedAppsScriptCode();if(modal)modal.classList.remove('hidden');}
 function closeSyncCenterModal(){const modal=document.getElementById('sync-center-modal');if(modal)modal.classList.add('hidden');}
 function copyRecommendedAppsScriptCode(){const codeEl=document.getElementById('sync-apps-script-code');if(!codeEl)return;codeEl.select();try{navigator.clipboard.writeText(codeEl.value);alert("✔ Đã sao chép mã Google Apps Script chuẩn! Thầy dán vào Apps Script rồi chọn Triển khai (Deploy) → Phiên bản mới.");}catch(e){document.execCommand("copy");alert("✔ Đã sao chép mã Google Apps Script.");}}
-function buildPublishedExamsBundleObject(){const delSet=new Set([...getDeletedExamIdsSet(),...(window.PUBLISHED_DELETED_IDS||[])]);const localCreated=otapReadJson('CUSTOM_MATRIX_EXAMS',[]);const mergedMap=new Map();[...(window.PUBLISHED_EXAMS||[]),...localCreated].forEach(rawEx=>{const ex=normalizeSingleExamRecord(rawEx);if(ex&&ex.id&&!delSet.has(ex.id)&&!ex.isDraft&&(!MATRIX_EXAMS.some(m=>m.id===ex.id)||ex.manualPlacement)){mergedMap.set(ex.id,ex);}});const examsOut=[...mergedMap.values()];const localPools=otapReadJson('AI_CLONED_EXAM_POOLS',{});const poolsOut={};examsOut.forEach(ex=>{const p=localPools[ex.id]||(window.PUBLISHED_EXAM_POOLS||{})[ex.id];if(Array.isArray(p)&&p.length>0){poolsOut[ex.id]=p.map(otapCompactQuestionForStorage);}});return{updatedAt:new Date().toISOString(),exams:examsOut,pools:poolsOut,deletedIds:[...delSet],lockedRoomExamIds:typeof getLockedRoomExamIdsSet==='function'?[...getLockedRoomExamIdsSet()]:[],examRooms:typeof getSavedExamRooms==='function'?getSavedExamRooms():[],attemptGrants:typeof otapGetAllAttemptGrants==='function'?otapGetAllAttemptGrants():{},gvDraftExamIds:typeof otapGetGvDraftExamIdsSet==='function'?[...otapGetGvDraftExamIdsSet()]:[]
+function buildPublishedExamsBundleObject(){const delSet=new Set([...getDeletedExamIdsSet(),...(window.PUBLISHED_DELETED_IDS||[])]);const localCreated=otapReadJson('CUSTOM_MATRIX_EXAMS',[]);const mergedMap=new Map();[...(window.PUBLISHED_EXAMS||[]),...localCreated].forEach(rawEx=>{const ex=normalizeSingleExamRecord(rawEx);if(ex&&ex.id&&!delSet.has(ex.id)&&!ex.isDraft&&(!MATRIX_EXAMS.some(m=>m.id===ex.id)||ex.manualPlacement||ex.visibility==="private"||ex._forceOverride)){mergedMap.set(ex.id,ex);}});const examsOut=[...mergedMap.values()];const localPools=otapReadJson('AI_CLONED_EXAM_POOLS',{});const poolsOut={};examsOut.forEach(ex=>{const p=localPools[ex.id]||(window.PUBLISHED_EXAM_POOLS||{})[ex.id];if(Array.isArray(p)&&p.length>0){poolsOut[ex.id]=p.map(otapCompactQuestionForStorage);}});return{updatedAt:new Date().toISOString(),exams:examsOut,pools:poolsOut,deletedIds:[...delSet],lockedRoomExamIds:typeof getLockedRoomExamIdsSet==='function'?[...getLockedRoomExamIdsSet()]:[],examRooms:typeof getSavedExamRooms==='function'?getSavedExamRooms():[],attemptGrants:typeof otapGetAllAttemptGrants==='function'?otapGetAllAttemptGrants():{},gvDraftExamIds:typeof otapGetGvDraftExamIdsSet==='function'?[...otapGetGvDraftExamIdsSet()]:[]
 };}
 function downloadPublishedExamsJsFile(){try{const bundle=buildPublishedExamsBundleObject();const jsContent="// File đồng bộ toàn bộ Đề kiểm tra & Đề ôn luyện cho mọi điện thoại và máy tính\n"+"// Tạo lúc: "+new Date().toLocaleString('vi-VN')+"\n"+"window.REGISTER_PUBLISHED_EXAMS(\n"+JSON.stringify(bundle.exams,null,2)+",\n"+JSON.stringify(bundle.pools,null,2)+",\n"+JSON.stringify(bundle.deletedIds,null,2)+",\n"+JSON.stringify(bundle.lockedRoomExamIds||[],null,2)+",\n"+JSON.stringify(bundle.examRooms||[],null,2)+",\n"+JSON.stringify(bundle.attemptGrants||{},null,2)+",\n"+JSON.stringify(bundle.gvDraftExamIds||[],null,2)+"\n"+");\n";const blob=new Blob([jsContent],{type:"application/javascript;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="danh_sach_de_thi.js";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1200);alert(`✔ Đã tải file "danh_sach_de_thi.js" gồm ${bundle.exams.length} đề thi!\n\nThầy tải file này lên kho GitHub (cạnh file index.html) rồi bấm Commit changes. Sau 30 giây mọi điện thoại học sinh sẽ thấy đủ 100% đề!`);}catch(err){alert("❌ Không thể xuất file danh_sach_de_thi.js: "+err.message);}}
 function downloadPublishedExamsJsonFile(){try{const bundle=buildPublishedExamsBundleObject();const blob=new Blob([JSON.stringify(bundle,null,2)],{type:"application/json;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="danh_sach_de_thi.json";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1200);alert(`✔ Đã tải file "danh_sach_de_thi.json" gồm ${bundle.exams.length} đề thi! Tải file này lên kho GitHub cạnh index.html là xong.`);}catch(err){alert("❌ Không thể xuất file danh_sach_de_thi.json: "+err.message);}}
@@ -7999,9 +8120,9 @@ modal.classList.remove("hidden");}
 function closeExamRoomModal(){document.getElementById("exam-room-modal")?.classList.add("hidden");}
 function otapHashRoomPassword(pw,salt){const clean=String(pw==null?"":pw).normalize("NFC").replace(/\u200B/g,"").trim();if(!clean)return"";const str=`${String(salt||"").trim().toUpperCase()}::${clean}::ANPHU2026`;let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
 return(h>>>0).toString(36);}
-function otapParseRoomInviteInput(rawStr){const s=String(rawStr||"").trim();if(!s)return{code:"",examId:"",strict:null,maxTabs:null,pwHash:""};const urlMatch=s.match(/https?:\/\/[^\s]+/i);if(urlMatch||/[?&](?:room|examId)=/i.test(s)){try{const targetUrl=urlMatch?urlMatch[0]:("https://example.com/?"+s.replace(/^\?/,""));const u=new URL(targetUrl);const p=u.searchParams;return{code:(p.get("room")||"").trim().toUpperCase(),examId:(p.get("examId")||"").trim(),strict:p.has("strict")?(p.get("strict")==="1"||p.get("strict")==="true"):null,maxTabs:p.has("tab")?(parseInt(p.get("tab"),10)||2):null,pwHash:(p.get("pwh")||"").trim()
+function otapParseRoomInviteInput(rawStr){const s=String(rawStr||"").trim();if(!s)return{code:"",examId:"",strict:null,maxTabs:null,pwHash:"",requireEmailAuth:null};const urlMatch=s.match(/https?:\/\/[^\s]+/i);if(urlMatch||/[?&](?:room|examId)=/i.test(s)){try{const targetUrl=urlMatch?urlMatch[0]:("https://example.com/?"+s.replace(/^\?/,""));const u=new URL(targetUrl);const p=u.searchParams;return{code:(p.get("room")||"").trim().toUpperCase(),examId:(p.get("examId")||"").trim(),strict:p.has("strict")?(p.get("strict")==="1"||p.get("strict")==="true"):null,maxTabs:p.has("tab")?(parseInt(p.get("tab"),10)||2):null,pwHash:(p.get("pwh")||"").trim(),requireEmailAuth:p.has("ea")?(p.get("ea")==="1"||p.get("ea")==="true"):null
 };}catch(_){}}
-const codeMatch=s.match(/mã\s*phòng\s*[:\s]+([A-Za-z0-9_-]+)/i);const cleanCode=(codeMatch?codeMatch[1]:s).trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");return{code:cleanCode,examId:"",strict:null,maxTabs:null,pwHash:""};}
+const codeMatch=s.match(/mã\s*phòng\s*[:\s]+([A-Za-z0-9_-]+)/i);const cleanCode=(codeMatch?codeMatch[1]:s).trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");return{code:cleanCode,examId:"",strict:null,maxTabs:null,pwHash:"",requireEmailAuth:null};}
 function otapHasSavedGitHubToken(){try{const cfg=JSON.parse(localStorage.getItem("GH_SYNC_CFG")||"{}");return Boolean(cfg&&cfg.token&&String(cfg.token).trim());}catch(_){return false;}}
 async function syncExamRoomsNowToCloud(silentIfNoToken){const sm=document.getElementById("erm-staff-msg");const btn=document.getElementById("btn-erm-sync-cloud");if(!otapHasSavedGitHubToken()){if(!silentIfNoToken){openSyncCenterModal("🔑 Để điện thoại học sinh vào được Phòng thi vừa tạo, thầy dán <b>GitHub Token</b> (Cách 1 — tự động 1 chạm từ đây về sau) hoặc tải file <b>danh_sach_de_thi.json</b> lên GitHub (Cách 2).");}
 return{ok:false,noToken:true};}
@@ -8013,27 +8134,28 @@ return res;}
 async function createOrUpdateExamRoom(){const primarySelId=(document.getElementById("erm-exam-select")?.value||"").trim();const poolIds=[...new Set([...(Array.isArray(window._ermMultiExamIds)?window._ermMultiExamIds:[]),...(primarySelId?[primarySelId]:[])])].filter(Boolean);const examId=poolIds[0]||"";const code=(document.getElementById("erm-room-code")?.value||"").trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");const password=(document.getElementById("erm-room-pw")?.value||"").normalize("NFC").replace(/\u200B/g,"").trim();const maxTabSwitches=Math.max(1,parseInt(document.getElementById("erm-max-tabs")?.value||"2",10)||2);const strictMode=(document.getElementById("erm-strict")?.value==="true");if(!examId||!code){alert("Vui lòng chọn ít nhất 1 đề kiểm tra và nhập mã phòng thi hợp lệ.");return;}
 const allExNow=getAllExamsList(true);const examObjs=poolIds.map(id=>allExNow.find(e=>e.id===id)).filter(Boolean);const examObj=examObjs[0];if(!examObj){alert("Không tìm thấy đề kiểm tra đã chọn.");return;}
 const multiTitle=examObjs.length>1?`${examObj.title} (+${examObjs.length-1} đề chống copy)`:examObj.title;
-const endMode=document.getElementById("erm-end-mode")?.value||"none";const endTime=endMode==="timed"?(document.getElementById("erm-end-time")?.value||""):"";const rooms=getSavedExamRooms().filter(r=>String(r.code||"").toUpperCase()!==code);rooms.unshift({code,examId,examIds:examObjs.map(e=>e.id),examTitles:examObjs.map(e=>e.title),examTitle:multiTitle,grade:examObj.grade||"12",password,strictMode,maxTabSwitches,endMode,endTime,active:true,updatedTs:Date.now(),_syncedCloud:false,ownerId:otapGetCurrentUserOwnerId(),createdBy:currentUser.name||"Giáo viên",createdAt:new Date().toLocaleString("vi-VN")
+const endMode=document.getElementById("erm-end-mode")?.value||"none";const endTime=endMode==="timed"?(document.getElementById("erm-end-time")?.value||""):"";const requireEmailAuth=(document.getElementById("erm-require-email")?.value==="true");const rooms=getSavedExamRooms().filter(r=>String(r.code||"").toUpperCase()!==code);rooms.unshift({code,examId,examIds:examObjs.map(e=>e.id),examTitles:examObjs.map(e=>e.title),examTitle:multiTitle,grade:examObj.grade||"12",password,strictMode,requireEmailAuth,maxTabSwitches,endMode,endTime,active:true,updatedTs:Date.now(),_syncedCloud:false,ownerId:otapGetCurrentUserOwnerId(),createdBy:currentUser.name||"Giáo viên",createdAt:new Date().toLocaleString("vi-VN")
 });saveExamRoomsList(rooms);renderSavedExamRoomsList();const sm=document.getElementById("erm-staff-msg");if(otapHasSavedGitHubToken()){const syncRes=await syncExamRoomsNowToCloud(true);if(syncRes&&syncRes.ok&&sm){sm.style.color="#059669";sm.innerText=`✅ Đã mở & đồng bộ phòng ${code}${password?" (MK: "+password+")":""} lên máy học sinh!`;}}else if(sm){sm.style.color="#b45309";sm.innerHTML=`⚠️ Đã lưu phòng <b>${otapEscapeHtmlAttr(code)}</b> trên máy này. Hãy bấm <b>"🚀 Đồng bộ lên máy HS"</b> để điện thoại học sinh tìm thấy phòng &amp; đề thi!`;}}
 async function toggleExamRoomActiveState(code){const rooms=getSavedExamRooms().map(r=>{if(String(r.code||"").toUpperCase()!==String(code).toUpperCase())return r;return{...r,active:r.active===false?true:false,updatedTs:Date.now(),_syncedCloud:false};});saveExamRoomsList(rooms);renderSavedExamRoomsList();if(otapHasSavedGitHubToken())await syncExamRoomsNowToCloud(true);}
-function renderSavedExamRoomsList(){const box=document.getElementById("erm-rooms-list");if(!box)return;const curOid=otapGetCurrentUserOwnerId();const rooms=getSavedExamRooms().filter(r=>currentUser.role==="admin"||!r.ownerId||r.ownerId===curOid);if(!rooms.length){box.innerHTML=`<div style="color:var(--muted);font-size:0.86rem;padding:10px;text-align:center;">Chưa có phòng thi nào được mở.</div>`;return;}const allEx=getAllExamsList(true);const byGrade={"12":[],"11":[],"10":[]};rooms.forEach(r=>{const g=String(r.grade||"12");if(!byGrade[g])byGrade[g]=[];byGrade[g].push(r);});box.innerHTML=Object.entries(byGrade).filter(([,list])=>list.length>0).map(([g,list])=>`<div style="margin-bottom:10px;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#fff;"><div style="background:#eff6ff;color:#1e3a8a;padding:6px 11px;font-size:0.83rem;font-weight:800;display:flex;justify-content:space-between;"><span>📁 Phòng thi Toán ${g}</span><span>${list.length} phòng</span></div><div style="padding:7px;display:grid;gap:7px;">${list.map(r=>{const isOpen=r.active!==false;const expired=Boolean(r.endMode==="timed"&&r.endTime&&isFinite(Date.parse(r.endTime))&&Date.now()>Date.parse(r.endTime));const endLbl=r.endMode==="timed"&&r.endTime?(expired?`<span style="color:#dc2626;font-weight:700;">⏰ Đã hết hạn (${r.endTime.replace("T"," ")})</span>`:`<span style="color:#b45309;font-weight:700;">⏰ Hết: ${r.endTime.replace("T"," ")}</span>`):`<span style="color:#0369a1;">♾️ Không giới hạn</span>`;const safeCode=otapEscapeHtmlAttr(r.code);const pwLbl=r.password?`🔑 MK: <b>${otapEscapeHtmlAttr(r.password)}</b>`:`🔓 Tự do`;const poolIds=Array.isArray(r.examIds)&&r.examIds.length>0?r.examIds:[r.examId];const primaryEx=allEx.find(e=>e&&e.id===poolIds[0]);const srcMeta=otapGetExamSourceMeta(primaryEx);const multiPills=poolIds.length>1?`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;">${poolIds.map((eid,ei)=>{const eObj=allEx.find(x=>x&&x.id===eid);const sNo=(String(eObj?.title||eid).match(/Đề\s*\d+/i)||[""])[0]||`Đề ${ei+1}`;return`<span style="display:inline-flex;align-items:center;gap:4px;background:#f5f3ff;border:1px solid #c4b5fd;border-radius:6px;padding:2px 6px;font-size:0.73rem;color:#5b21b6;"><b>${otapEscapeHtmlAttr(sNo)}</b> <code>#${otapEscapeHtmlAttr(otapShortExamId(eid))}</code><button type="button" style="border:none;background:transparent;cursor:pointer;padding:0 2px;font-weight:700;color:#1d4ed8;" title="Xem nội dung đề này" onclick="otapOpenRoomExamInspectorModal('${otapEscapeHtmlAttr(eid)}','${safeCode}')">👁️</button><button type="button" style="border:none;background:transparent;cursor:pointer;padding:0 2px;font-weight:700;color:#059669;" title="Thi thử đúng đề này" onclick="otapPreviewExactRoomExam('${otapEscapeHtmlAttr(eid)}')">▶</button></span>`;}).join("")}</div>`:"";const safePrimaryId=otapEscapeHtmlAttr(poolIds[0]||"");return`<div class="room-card" style="margin:0;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;display:grid;gap:6px;background:${isOpen?"#fff":"#fef2f2"};"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;"><div style="min-width:210px;flex:1;"><div style="font-size:0.87rem;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="badge" style="background:#ffedd5;color:#9a3412;">${safeCode}</span><span class="erm-src-pill ${srcMeta.cls}">${srcMeta.label}</span>${poolIds.length>1?`<span class="badge" style="background:#ede9fe;color:#5b21b6;">🎲 ${poolIds.length} đề chống copy</span>`:""}<span>${otapEscapeHtmlAttr(r.examTitle||r.examId)}</span><code style="font-size:0.7rem;color:#64748b;background:#f1f5f9;padding:0 4px;border-radius:4px;">#${otapEscapeHtmlAttr(otapShortExamId(poolIds[0]))}</code></div><div style="font-size:0.76rem;color:#475569;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;"><span>${isOpen?"🟢 Đang mở":"⏸ Tạm đóng"}</span><span>• ${r.strictMode?"🔒 Giám sát":"✍️ Tự do"}</span><span>• Tab: ${r.maxTabSwitches||2}</span><span>• ${pwLbl}</span><span>• ${endLbl}</span></div>${multiPills}</div></div><div style="display:flex;gap:5px;flex-wrap:wrap;border-top:1px dashed #e2e8f0;padding-top:6px;"><button type="button" class="btn btn-xs" style="background:#0f766e;color:#fff;" title="Tự kéo điểm mới nhất từ Google Sheets và xuất Excel cho tất cả đề trong phòng" onclick="otapExportRoomExcelNow('${safeCode}')">📊 Excel</button><button type="button" class="btn btn-outline btn-xs" style="border-color:#2563eb;color:#1d4ed8;" onclick="otapOpenRoomExamInspectorModal('${safePrimaryId}','${safeCode}')">👁️ Xem</button><button type="button" class="btn btn-xs" style="background:#059669;color:#fff;" onclick="otapPreviewExactRoomExam('${safePrimaryId}')">▶ Thi thử</button><button type="button" class="btn btn-outline btn-xs" onclick="closeExamRoomModal();openExamEditorModal('${safePrimaryId}')">✏️ Sửa</button><button type="button" class="btn btn-outline btn-xs" onclick="copyExamRoomShareLink('${safeCode}')">📋 Link</button><button type="button" class="btn btn-ghost btn-xs" onclick="toggleExamRoomActiveState('${safeCode}')">${isOpen?"Đóng":"Mở"}</button><button type="button" class="btn btn-danger btn-xs" onclick="deleteSavedExamRoom('${safeCode}')">🗑️</button></div></div>`;}).join("")}</div></div>`).join("");return;}function _legacyRenderSavedExamRoomsList_unused(){
+function renderSavedExamRoomsList(){const box=document.getElementById("erm-rooms-list");if(!box)return;const curOid=otapGetCurrentUserOwnerId();const rooms=getSavedExamRooms().filter(r=>currentUser.role==="admin"||(r.ownerId&&r.ownerId===curOid));if(!rooms.length){box.innerHTML=`<div style="color:var(--muted);font-size:0.86rem;padding:10px;text-align:center;">Chưa có phòng thi nào được mở.</div>`;return;}const allEx=getAllExamsList(true);const byGrade={"12":[],"11":[],"10":[]};rooms.forEach(r=>{const g=String(r.grade||"12");if(!byGrade[g])byGrade[g]=[];byGrade[g].push(r);});box.innerHTML=Object.entries(byGrade).filter(([,list])=>list.length>0).map(([g,list])=>`<div style="margin-bottom:10px;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#fff;"><div style="background:#eff6ff;color:#1e3a8a;padding:6px 11px;font-size:0.83rem;font-weight:800;display:flex;justify-content:space-between;"><span>📁 Phòng thi Toán ${g}</span><span>${list.length} phòng</span></div><div style="padding:7px;display:grid;gap:7px;">${list.map(r=>{const isOpen=r.active!==false;const expired=Boolean(r.endMode==="timed"&&r.endTime&&isFinite(Date.parse(r.endTime))&&Date.now()>Date.parse(r.endTime));const endLbl=r.endMode==="timed"&&r.endTime?(expired?`<span style="color:#dc2626;font-weight:700;">⏰ Đã hết hạn (${r.endTime.replace("T"," ")})</span>`:`<span style="color:#b45309;font-weight:700;">⏰ Hết: ${r.endTime.replace("T"," ")}</span>`):`<span style="color:#0369a1;">♾️ Không giới hạn</span>`;const safeCode=otapEscapeHtmlAttr(r.code);const pwLbl=r.password?`🔑 MK: <b>${otapEscapeHtmlAttr(r.password)}</b>`:`🔓 Tự do`;const poolIds=Array.isArray(r.examIds)&&r.examIds.length>0?r.examIds:[r.examId];const primaryEx=allEx.find(e=>e&&e.id===poolIds[0]);const srcMeta=otapGetExamSourceMeta(primaryEx);const multiPills=poolIds.length>1?`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;">${poolIds.map((eid,ei)=>{const eObj=allEx.find(x=>x&&x.id===eid);const sNo=(String(eObj?.title||eid).match(/Đề\s*\d+/i)||[""])[0]||`Đề ${ei+1}`;return`<span style="display:inline-flex;align-items:center;gap:4px;background:#f5f3ff;border:1px solid #c4b5fd;border-radius:6px;padding:2px 6px;font-size:0.73rem;color:#5b21b6;"><b>${otapEscapeHtmlAttr(sNo)}</b> <code>#${otapEscapeHtmlAttr(otapShortExamId(eid))}</code><button type="button" style="border:none;background:transparent;cursor:pointer;padding:0 2px;font-weight:700;color:#1d4ed8;" title="Xem nội dung đề này" onclick="otapOpenRoomExamInspectorModal('${otapEscapeHtmlAttr(eid)}','${safeCode}')">👁️</button><button type="button" style="border:none;background:transparent;cursor:pointer;padding:0 2px;font-weight:700;color:#059669;" title="Thi thử đúng đề này" onclick="otapPreviewExactRoomExam('${otapEscapeHtmlAttr(eid)}')">▶</button></span>`;}).join("")}</div>`:"";const safePrimaryId=otapEscapeHtmlAttr(poolIds[0]||"");return`<div class="room-card" style="margin:0;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;display:grid;gap:6px;background:${isOpen?"#fff":"#fef2f2"};"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;"><div style="min-width:210px;flex:1;"><div style="font-size:0.87rem;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="badge" style="background:#ffedd5;color:#9a3412;">${safeCode}</span><span class="erm-src-pill ${srcMeta.cls}">${srcMeta.label}</span>${poolIds.length>1?`<span class="badge" style="background:#ede9fe;color:#5b21b6;">🎲 ${poolIds.length} đề chống copy</span>`:""}<span>${otapEscapeHtmlAttr(r.examTitle||r.examId)}</span><code style="font-size:0.7rem;color:#64748b;background:#f1f5f9;padding:0 4px;border-radius:4px;">#${otapEscapeHtmlAttr(otapShortExamId(poolIds[0]))}</code></div><div style="font-size:0.76rem;color:#475569;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;"><span>${isOpen?"🟢 Đang mở":"⏸ Tạm đóng"}</span><span>• ${r.strictMode?"🔒 Giám sát":"✍️ Tự do"}</span><span>• ${r.requireEmailAuth?'<b style="color:#b45309;">🛡️ Xác thực Email</b>':'<span style="color:#047857;">⚡ Làm thử nhanh</span>'}</span><span>• Tab: ${r.maxTabSwitches||2}</span><span>• ${pwLbl}</span><span>• ${endLbl}</span></div>${multiPills}</div></div><div style="display:flex;gap:5px;flex-wrap:wrap;border-top:1px dashed #e2e8f0;padding-top:6px;"><button type="button" class="btn btn-xs" style="background:#0f766e;color:#fff;" title="Tự kéo điểm mới nhất từ Google Sheets và xuất Excel cho tất cả đề trong phòng" onclick="otapExportRoomExcelNow('${safeCode}')">📊 Excel</button><button type="button" class="btn btn-outline btn-xs" style="border-color:#2563eb;color:#1d4ed8;" onclick="otapOpenRoomExamInspectorModal('${safePrimaryId}','${safeCode}')">👁️ Xem</button><button type="button" class="btn btn-xs" style="background:#059669;color:#fff;" onclick="otapPreviewExactRoomExam('${safePrimaryId}')">▶ Thi thử</button><button type="button" class="btn btn-outline btn-xs" onclick="closeExamRoomModal();openExamEditorModal('${safePrimaryId}')">✏️ Sửa</button><button type="button" class="btn btn-outline btn-xs" onclick="copyExamRoomShareLink('${safeCode}')">📋 Link</button><button type="button" class="btn btn-ghost btn-xs" onclick="toggleExamRoomActiveState('${safeCode}')">${isOpen?"Đóng":"Mở"}</button><button type="button" class="btn btn-danger btn-xs" onclick="deleteSavedExamRoom('${safeCode}')">🗑️</button></div></div>`;}).join("")}</div></div>`).join("");return;}function _legacyRenderSavedExamRoomsList_unused(){
 box.innerHTML=rooms.map(r=>{const isOpen=r.active!==false;const isExamCloud=(window._cloudConfirmedExamIds&&window._cloudConfirmedExamIds.has(r.examId))||MATRIX_EXAMS.some(m=>m.id===r.examId);const isRoomSynced=Boolean(r._syncedCloud||(window._cloudSyncedRoomCodes&&window._cloudSyncedRoomCodes.has(String(r.code||"").toUpperCase())));const cloudBadge=(isExamCloud&&isRoomSynced)?`<span class="exam-origin-badge cloud">☁️ HS vào được</span>`:`<span class="exam-origin-badge local">⚠️ Chưa đồng bộ máy HS</span>`;const stateBadge=isOpen?`<span style="color:#059669; font-weight:700;">🟢 Đang mở</span>`:`<span style="color:#dc2626; font-weight:700;">⏸️ Tạm đóng</span>`;const pwDisplay=r.password?`<span style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:6px; padding:1px 7px; font-family:monospace; font-weight:800;">🔑 MK: ${otapEscapeHtmlAttr(r.password)}</span>`:`<span style="color:#059669; font-weight:700;">🔓 Không mật khẩu</span>`;const safeCode=otapEscapeHtmlAttr(r.code);return`<div class="room-card" style="${isOpen?"":"opacity:0.78; background:#fef2f2; border-color:#fca5a5;"}"><div style="flex:1 1 280px;"><span class="room-code-pill">🚪 ${safeCode}</span><b style="margin-left:6px; color:#0f172a;">[Toán ${r.grade||"12"}] ${otapEscapeHtmlAttr(r.examTitle)}</b><div style="font-size:0.81rem; color:var(--muted); margin-top:5px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
 ${stateBadge}
 <span>•</span> ${cloudBadge}
 <span>• ${r.strictMode?"🔒 Nghiêm túc":"✍️ Thi thử"}</span><span>• Tab: ${r.maxTabSwitches||2}</span><span>•</span> ${pwDisplay}
 </div></div><div style="display:flex; gap:5px; flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm" onclick="copyExamRoomShareLink('${safeCode}')">📋 Chép Link &amp; Mã</button><button type="button" class="btn btn-ghost btn-sm" onclick="toggleExamRoomActiveState('${safeCode}')">${isOpen?"⏸️ Tạm đóng":"▶️ Mở lại"}</button><button type="button" class="btn btn-outline btn-sm" onclick="renameExamForRoomClass('${otapEscapeHtmlAttr(r.examId)}')">✏️</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedExamRoom('${safeCode}')">🗑️</button></div></div>`;}).join("");}
-function copyExamRoomShareLink(code){const room=getSavedExamRooms().find(r=>String(r.code||"").toUpperCase()===String(code).toUpperCase());if(!room)return;const isExamCloud=(window._cloudConfirmedExamIds&&window._cloudConfirmedExamIds.has(room.examId))||MATRIX_EXAMS.some(m=>m.id===room.examId);const isRoomSynced=Boolean(room._syncedCloud||(window._cloudSyncedRoomCodes&&window._cloudSyncedRoomCodes.has(String(room.code||"").toUpperCase())));const base=window.location.href.split("?")[0].split("#")[0];const qp=new URLSearchParams();qp.set("room",room.code);qp.set("examId",room.examId);if(room.strictMode)qp.set("strict","1");qp.set("tab",String(room.maxTabSwitches||2));if(room.password)qp.set("pwh",otapHashRoomPassword(room.password,room.code));const shareUrl=`${base}?${qp.toString()}`;const info=`🚪 PHÒNG THI TRỰC TUYẾN: ${room.examTitle}
+function copyExamRoomShareLink(code){const room=getSavedExamRooms().find(r=>String(r.code||"").toUpperCase()===String(code).toUpperCase());if(!room)return;const isExamCloud=(window._cloudConfirmedExamIds&&window._cloudConfirmedExamIds.has(room.examId))||MATRIX_EXAMS.some(m=>m.id===room.examId);const isRoomSynced=Boolean(room._syncedCloud||(window._cloudSyncedRoomCodes&&window._cloudSyncedRoomCodes.has(String(room.code||"").toUpperCase())));const base=window.location.href.split("?")[0].split("#")[0];const qp=new URLSearchParams();qp.set("room",room.code);qp.set("examId",room.examId);if(room.strictMode)qp.set("strict","1");if(room.requireEmailAuth)qp.set("ea","1");qp.set("tab",String(room.maxTabSwitches||2));if(room.password)qp.set("pwh",otapHashRoomPassword(room.password,room.code));const shareUrl=`${base}?${qp.toString()}`;const authLine=room.requireEmailAuth?"🛡️ Làm thật tính điểm (Bắt buộc đăng nhập Email HS)":"⚡ Làm thử nhanh (Chọn Lớp & Họ tên)";const info=`🚪 PHÒNG THI TRỰC TUYẾN: ${room.examTitle}
 Mã phòng: ${room.code}
 Mật khẩu: ${room.password||"(Không đặt mật khẩu)"}
+Chế độ xác thực: ${authLine}
 Link vào thi ngay: ${shareUrl}`;const warnNote=(!isExamCloud||!isRoomSynced)?"\n\n⚠️ LƯU Ý QUAN TRỌNG: Phòng/đề này CHƯA đồng bộ lên GitHub. Thầy hãy bấm nút '🚀 Đồng bộ lên máy HS' trước khi gửi để điện thoại học sinh mở được ngay!":"\n\n✅ Phòng & đề đã sẵn sàng trên đám mây — gửi qua Zalo là học sinh vào thi được ngay!";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(info).then(()=>alert("Đã sao chép thông tin phòng thi:\n\n"+info+warnNote)).catch(()=>prompt("Sao chép thông tin phòng thi:",info));}else{prompt("Sao chép thông tin phòng thi:",info);}}
 async function deleteSavedExamRoom(code){const rooms=getSavedExamRooms().filter(r=>String(r.code||"").toUpperCase()!==String(code).toUpperCase());saveExamRoomsList(rooms);renderSavedExamRoomsList();if(otapHasSavedGitHubToken())await syncExamRoomsNowToCloud(true);}
 async function refreshExamRoomsForStudent(){const msgEl=document.getElementById("erm-join-msg");const btn=document.getElementById("btn-erm-stu-sync");if(btn){btn.disabled=true;btn.innerText="⏳ Đang tải...";}
 if(msgEl){msgEl.style.color="#1d4ed8";msgEl.textContent="⏳ Đang tải danh sách phòng thi mới nhất từ máy chủ...";}
 try{await loadPublishedExamsFromRepo(null,{preferFresh:true});const cnt=getSavedExamRooms().filter(r=>r&&r.active!==false).length;if(msgEl){msgEl.style.color="#059669";msgEl.textContent=`✔ Đã cập nhật mới nhất (${cnt} phòng thi đang mở). Em hãy bấm "🚀 VÀO PHÒNG THI"!`;}}catch(_){if(msgEl){msgEl.style.color="#dc2626";msgEl.textContent="⚠️ Mạng yếu, chưa tải được dữ liệu mới. Em thử bấm lại nhé.";}}finally{if(btn){btn.disabled=false;btn.innerText="🔄 Tải danh sách phòng mới nhất";}}}
-function otapClearPendingRoomInvite(){window._pendingRoomCodeToJoin="";window._incomingRoomExamId="";window._incomingRoomStrict=false;window._incomingRoomMaxTabs=2;window._incomingRoomPwHash="";try{sessionStorage.removeItem("OTAP_PENDING_ROOM_INVITE");}catch(_){}}
-function otapTriggerPendingRoomJoinIfAny(){let pendingCode=window._pendingRoomCodeToJoin||"";if(!pendingCode){try{const saved=JSON.parse(sessionStorage.getItem("OTAP_PENDING_ROOM_INVITE")||"null");if(saved&&(saved.code||saved.examId)){pendingCode=saved.code||saved.examId;window._incomingRoomExamId=saved.examId||"";window._incomingRoomStrict=Boolean(saved.strict);window._incomingRoomMaxTabs=saved.maxTabs||2;window._incomingRoomPwHash=saved.pwHash||"";}}catch(_){}}
+function otapClearPendingRoomInvite(){window._pendingRoomCodeToJoin="";window._incomingRoomExamId="";window._incomingRoomStrict=false;window._incomingRoomMaxTabs=2;window._incomingRoomPwHash="";window._incomingRoomRequireEmail=false;try{sessionStorage.removeItem("OTAP_PENDING_ROOM_INVITE");}catch(_){}}
+function otapTriggerPendingRoomJoinIfAny(){let pendingCode=window._pendingRoomCodeToJoin||"";if(!pendingCode){try{const saved=JSON.parse(sessionStorage.getItem("OTAP_PENDING_ROOM_INVITE")||"null");if(saved&&(saved.code||saved.examId)){pendingCode=saved.code||saved.examId;window._incomingRoomExamId=saved.examId||"";window._incomingRoomStrict=Boolean(saved.strict);window._incomingRoomMaxTabs=saved.maxTabs||2;window._incomingRoomPwHash=saved.pwHash||"";window._incomingRoomRequireEmail=Boolean(saved.requireEmailAuth);}}catch(_){}}
 if(!pendingCode)return;window._pendingRoomCodeToJoin="";openExamRoomModal();const inp=document.getElementById("erm-join-code");if(inp)inp.value=pendingCode;joinExamRoomByCode(pendingCode,true);}
-async function joinExamRoomByCode(codeOverride,fromAutoLink){const rawInput=codeOverride!==undefined?String(codeOverride):(document.getElementById("erm-join-code")?.value||"");const parsed=otapParseRoomInviteInput(rawInput);const code=parsed.code;if(parsed.examId)window._incomingRoomExamId=parsed.examId;if(parsed.strict!==null)window._incomingRoomStrict=parsed.strict;if(parsed.maxTabs!==null)window._incomingRoomMaxTabs=parsed.maxTabs;if(parsed.pwHash)window._incomingRoomPwHash=parsed.pwHash;const msgEl=document.getElementById("erm-join-msg");const goBtn=document.getElementById("btn-erm-join-go");if(!code&&!window._incomingRoomExamId){if(msgEl){msgEl.style.color="#dc2626";msgEl.textContent="Em vui lòng nhập mã phòng thi hoặc dán link thầy/cô gửi.";}
+async function joinExamRoomByCode(codeOverride,fromAutoLink){const rawInput=codeOverride!==undefined?String(codeOverride):(document.getElementById("erm-join-code")?.value||"");const parsed=otapParseRoomInviteInput(rawInput);const code=parsed.code;if(parsed.examId)window._incomingRoomExamId=parsed.examId;if(parsed.strict!==null)window._incomingRoomStrict=parsed.strict;if(parsed.maxTabs!==null)window._incomingRoomMaxTabs=parsed.maxTabs;if(parsed.pwHash)window._incomingRoomPwHash=parsed.pwHash;if(parsed.requireEmailAuth!==null&&parsed.requireEmailAuth!==undefined)window._incomingRoomRequireEmail=Boolean(parsed.requireEmailAuth);const msgEl=document.getElementById("erm-join-msg");const goBtn=document.getElementById("btn-erm-join-go");if(!code&&!window._incomingRoomExamId){if(msgEl){msgEl.style.color="#dc2626";msgEl.textContent="Em vui lòng nhập mã phòng thi hoặc dán link thầy/cô gửi.";}
 return;}
 const findMatch=()=>{const roomsList=getSavedExamRooms();const room=roomsList.find(r=>r&&String(r.code||"").toUpperCase()===code);const allExams=getAllExamsList(true);let targetExam=null;if(room){const poolIds=Array.isArray(room.examIds)&&room.examIds.length>0?room.examIds:[room.examId];const avail=poolIds.map(id=>allExams.find(e=>e.id===id)).filter(Boolean);if(avail.length>1){const seedKey=`${room.code}::${(currentUser&&currentUser.cls)||""}::${(currentUser&&currentUser.name)||""}`;let h=2166136261>>>0;for(let hi=0;hi<seedKey.length;hi++){h^=seedKey.charCodeAt(hi);h=Math.imul(h,16777619)>>>0;}targetExam=avail[h%avail.length];}else{targetExam=avail[0]||null;}}
 if(!targetExam&&window._incomingRoomExamId){targetExam=allExams.find(e=>e.id===window._incomingRoomExamId)||null;}
@@ -8051,12 +8173,13 @@ return;}}
 if(!targetExam){if(msgEl){msgEl.style.color="#dc2626";msgEl.textContent=room?`⚠️ Đã thấy phòng "${code}" nhưng đề thi chưa được thầy/cô phát hành lên web. Em báo thầy/cô bấm "🚀 Đồng bộ lên máy HS" rồi em bấm "🔄 Tải danh sách phòng mới nhất" nhé!`:`❌ Không tìm thấy phòng thi mã "${code}". Em kiểm tra lại mã phòng hoặc báo thầy/cô bấm "🚀 Đồng bộ lên máy HS" (sau đó em bấm tải lại)!`;}
 return;}
 if(targetExam.grade&&!otapCanStudentAccessGrade(targetExam.grade)){if(msgEl){msgEl.style.color="#dc2626";msgEl.textContent=otapStudentGradeRuleMessage(targetExam.grade);}return;}
+const govStRoom=otapReadGovStateSync();const globalReqEmail=Boolean(govStRoom&&govStRoom.teacherLimits&&govStRoom.teacherLimits.requireStudentEmailGlobal);const needEmailAuth=Boolean(globalReqEmail||(room&&room.requireEmailAuth)||window._incomingRoomRequireEmail);if(currentUser.role==="student"&&needEmailAuth){await otapEnsureGovV40Loaded();if(window.OTAP_GOV_V40){try{await window.OTAP_GOV_V40.bootstrapGovFromRepo();}catch(_){}}const curEm=String(currentUser.email||"").trim().toLowerCase();const accRec=curEm?otapGovFindAccountSync(curEm):null;const isVerifiedStu=Boolean(curEm&&accRec&&accRec.status==="approved"&&accRec.role==="student");if(!isVerifiedStu){const roomKey=code||(room&&room.code)||"";try{sessionStorage.setItem("OTAP_PENDING_ROOM_INVITE",JSON.stringify({code:roomKey,examId:targetExam.id||"",strict:room?Boolean(room.strictMode):Boolean(window._incomingRoomStrict),maxTabs:room?(room.maxTabSwitches||2):(window._incomingRoomMaxTabs||2),pwHash:window._incomingRoomPwHash||"",requireEmailAuth:true}));}catch(_){}window._pendingRoomCodeToJoin=roomKey;if(msgEl){msgEl.style.color="#b45309";msgEl.innerHTML=`🛡️ Phòng thi <b>${otapEscapeHtmlAttr(roomKey)}</b> đang bật chế độ <b>Làm thật tính điểm (Xác thực Email)</b>. Em hãy đăng nhập (hoặc đăng ký nhanh) bằng Email + Mật khẩu riêng để vào thi!`;}closeExamRoomModal();openGmailRegisterModal("student",{prefillCls:currentUser.cls,prefillName:currentUser.name,reason:`🛡️ Phòng thi ${roomKey} yêu cầu xác thực Email để chống mạo danh và ghi nhận điểm chính thức.`});return;}}
 const examCopy={...targetExam,strictMode:room?Boolean(room.strictMode):Boolean(targetExam.strictMode||window._incomingRoomStrict),maxTabSwitches:room?(room.maxTabSwitches||2):(window._incomingRoomMaxTabs||targetExam.maxTabSwitches||2),password:room?(room.password||""):(targetExam.password||""),_roomCode:code||(room&&room.code)||"",_pwHash:(!room||!room.password)?(window._incomingRoomPwHash||""):""
 };otapClearPendingRoomInvite();closeExamRoomModal();if(examCopy.strictMode&&currentUser.role==="student"){const uAtt=otapGetUsedAttemptsForStudent(examCopy.id,currentUser.cls,currentUser.name);const aAtt=otapGetAllowedAttemptsForStudent(examCopy,currentUser.cls,currentUser.name);if(uAtt>=aAtt){otapOpenStudentStrictReview(examCopy.id);return;}}
 if(examCopy.password||examCopy._pwHash){pendingPasswordExam=examCopy;const tEl=document.getElementById("pw-exam-title");if(tEl)tEl.innerText=`[Phòng ${examCopy._roomCode||code}] ${examCopy.title}`;const pInp=document.getElementById("pw-input");if(pInp)pInp.value="";document.getElementById("pw-error")?.classList.add("hidden");const pm=document.getElementById("password-modal");if(pm){pm.classList.remove("hidden");otapBringModalToFront(pm,1250);}
 setTimeout(()=>pInp?.focus(),80);}else{runExamFromMatrixObject(examCopy);}}finally{if(goBtn){goBtn.disabled=false;goBtn.innerText="🚀 VÀO PHÒNG THI";}}}
-function checkIncomingExamRoomParam(){try{const params=new URLSearchParams(window.location.search||"");let roomCode=(params.get("room")||"").trim().toUpperCase();let examId=(params.get("examId")||"").trim();let strictFlag=params.get("strict")==="1"||params.get("strict")==="true";let maxTabs=parseInt(params.get("tab")||"2",10)||2;let pwHash=(params.get("pwh")||"").trim();if(roomCode||examId){try{sessionStorage.setItem("OTAP_PENDING_ROOM_INVITE",JSON.stringify({code:roomCode,examId,strict:strictFlag,maxTabs,pwHash}));}catch(_){}}else{try{const saved=JSON.parse(sessionStorage.getItem("OTAP_PENDING_ROOM_INVITE")||"null");if(saved&&(saved.code||saved.examId)){roomCode=saved.code||"";examId=saved.examId||"";strictFlag=Boolean(saved.strict);maxTabs=saved.maxTabs||2;pwHash=saved.pwHash||"";}}catch(_){}}
-if(roomCode||examId){window._pendingRoomCodeToJoin=roomCode||examId;window._incomingRoomExamId=examId;window._incomingRoomStrict=strictFlag;window._incomingRoomMaxTabs=maxTabs;window._incomingRoomPwHash=pwHash;showLoginInlineMessage(`🚪 Lời mời vào Phòng thi ${window._pendingRoomCodeToJoin}: Em chọn Lớp & Họ tên rồi bấm nút VÀO PHÒNG THI bên trên!`,true);const enterBtn=document.getElementById("btn-student-enter-portal");if(enterBtn)enterBtn.innerText=`🚀 ĐĂNG NHẬP & VÀO PHÒNG THI ${window._pendingRoomCodeToJoin} ➔`;if(typeof loadPublishedExamsFromRepo==="function"){loadPublishedExamsFromRepo(null,{preferFresh:true});}}}catch(_){}}
+function checkIncomingExamRoomParam(){try{const params=new URLSearchParams(window.location.search||"");let roomCode=(params.get("room")||"").trim().toUpperCase();let examId=(params.get("examId")||"").trim();let strictFlag=params.get("strict")==="1"||params.get("strict")==="true";let maxTabs=parseInt(params.get("tab")||"2",10)||2;let pwHash=(params.get("pwh")||"").trim();let reqEmail=params.get("ea")==="1"||params.get("ea")==="true";if(roomCode||examId){try{sessionStorage.setItem("OTAP_PENDING_ROOM_INVITE",JSON.stringify({code:roomCode,examId,strict:strictFlag,maxTabs,pwHash,requireEmailAuth:reqEmail}));}catch(_){}}else{try{const saved=JSON.parse(sessionStorage.getItem("OTAP_PENDING_ROOM_INVITE")||"null");if(saved&&(saved.code||saved.examId)){roomCode=saved.code||"";examId=saved.examId||"";strictFlag=Boolean(saved.strict);maxTabs=saved.maxTabs||2;pwHash=saved.pwHash||"";reqEmail=Boolean(saved.requireEmailAuth);}}catch(_){}}
+if(roomCode||examId){window._pendingRoomCodeToJoin=roomCode||examId;window._incomingRoomExamId=examId;window._incomingRoomStrict=strictFlag;window._incomingRoomMaxTabs=maxTabs;window._incomingRoomPwHash=pwHash;window._incomingRoomRequireEmail=reqEmail;showLoginInlineMessage(reqEmail?`🛡️ Lời mời vào Phòng thi ${window._pendingRoomCodeToJoin} (Làm thật tính điểm): Em bấm nút "✉️ Đăng ký / Đăng nhập bằng Gmail (Học sinh)" bên dưới để vào thi!`:`🚪 Lời mời vào Phòng thi ${window._pendingRoomCodeToJoin}: Em chọn Lớp & Họ tên rồi bấm nút VÀO PHÒNG THI bên trên!`,true);const enterBtn=document.getElementById("btn-student-enter-portal");if(enterBtn)enterBtn.innerText=`🚀 ĐĂNG NHẬP & VÀO PHÒNG THI ${window._pendingRoomCodeToJoin} ➔`;if(typeof loadPublishedExamsFromRepo==="function"){loadPublishedExamsFromRepo(null,{preferFresh:true});}}}catch(_){}}
 function runAdminSystemHealthCheck(){const roster=getStudentRosterMap();const clsCount=Object.keys(roster).length;const stuCount=Object.values(roster).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);const svgVer=window.MATH_SVG_ENGINE?window.MATH_SVG_ENGINE.version:"Chưa nạp";const svgPresets=window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.listPresets==="function"?window.MATH_SVG_ENGINE.listPresets().length:0;const svgScenes=window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.listWebModelsCatalog==="function"?window.MATH_SVG_ENGINE.listWebModelsCatalog().realWorldSvgScenes.length:0;const examCount=getAllExamsList().length;const qCount=Array.isArray(window.ALL_QUESTIONS)?window.ALL_QUESTIONS.length:0;const idbState=window._otapIdbReady?"Sẵn sàng (IndexedDB)":"Đang khởi tạo";alert("🩺 BÁO CÁO KIỂM TRA SỨC KHỎE HỆ THỐNG (THPT AN PHÚ)\n"+"----------------------------------------------\n"+`✅ Đăng nhập 3 vai trò (HS/GV/Admin): Hoạt động chuẩn\n`+`✅ Danh sách học sinh: ${clsCount} lớp – ${stuCount} học sinh\n`+`✅ Engine vẽ hình chuẩn: v${svgVer} (${svgPresets} preset bài giảng, ${svgScenes} cảnh thực tế SVG)\n`+`✅ Kho đề kiểm tra: ${examCount} đề | Ngân hàng câu hỏi: ${qCount} câu\n`+`✅ Bộ nhớ lưu trữ: ${idbState}\n`+`✅ Phòng thi đang mở: ${getSavedExamRooms().length} phòng`);}
 window._athState=window._athState||{mode:"report",running:false,abortRequested:false,specFileText:"",specFileName:"",lastReport:null,undoDeletedBankQuestions:[],stagedFiles:{},backupFiles:{},telemetryErrors:[]
 };window._athErrorTelemetry=window._athErrorTelemetry||[];function athRecordErrorTelemetry(category,source,message,sample){try{const entry={ts:new Date().toLocaleTimeString("vi-VN"),category:String(category||"runtime"),source:String(source||"web"),message:String(message||"").slice(0,260),sample:sample?String(sample).slice(0,240):""
@@ -9954,7 +10077,7 @@ async function otapAutoSelfHealCycleForPipelineError(source,errMsg,apiKey,report
   }catch(_){}
 }
 if(typeof window!=="undefined"){
-  setTimeout(()=>{try{otapEnsureCompleteKnttCurriculumTree();otapBootstrapLearnedKnowledgeFromRepo();if(typeof otapEnsureGovV40Loaded==="function")otapEnsureGovV40Loaded().then(()=>{if(window.OTAP_GOV_V40)window.OTAP_GOV_V40.bootstrapGovFromRepo();});}catch(_){}},400);
+  setTimeout(()=>{try{otapEnsureCompleteKnttCurriculumTree();otapBootstrapLearnedKnowledgeFromRepo();if(typeof otapEnsureGovV40Loaded==="function")otapEnsureGovV40Loaded().then(async()=>{if(window.OTAP_GOV_V40){await window.OTAP_GOV_V40.bootstrapGovFromRepo();const ep=document.getElementById("panel-exams");if(ep&&!ep.classList.contains("hidden")&&typeof renderExamsPanel==="function")renderExamsPanel();const pp=document.getElementById("panel-practice");if(pp&&!pp.classList.contains("hidden")&&typeof renderPracticePanel==="function")renderPracticePanel();}});}catch(_){}},400);
 }
 /* === V15 MODULE: STRICT BANK LABELING, AUDIT MISLABELED QUESTIONS, MOVE LABEL, SYNC EXAMS -> BANK & TWO-WAY LIVE SYNC === */
 function populateEditQuestionLessonSelect(gradeVal,preferredLessonId){
@@ -11063,7 +11186,7 @@ function otapEnsureWordExamLoaded(){
   if(window._otapWordExamPromise)return window._otapWordExamPromise;
   window._otapWordExamPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/word_exam_builder.js?v=20261225v41";
+    sc.src="js/word_exam_builder.js?v=20261225v41pro";
     sc.onload=()=>resolve(Boolean(window.OTAP_WORD_EXAM));
     sc.onerror=()=>{window._otapWordExamPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11183,7 +11306,7 @@ function otapEnsureEssayGraderLoaded(){
   if(window._otapEssayGraderPromise)return window._otapEssayGraderPromise;
   window._otapEssayGraderPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/essay_grader.js?v=20261225v41";
+    sc.src="js/essay_grader.js?v=20261225v41pro";
     sc.onload=()=>resolve(Boolean(window.OTAP_ESSAY_GRADER));
     sc.onerror=()=>{window._otapEssayGraderPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11693,7 +11816,7 @@ function otapEnsureOneClickUpdaterLoaded(){
   if(window._otapOcuPromise)return window._otapOcuPromise;
   window._otapOcuPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/one_click_updater.js?v=20261225v41";
+    sc.src="js/one_click_updater.js?v=20261225v41pro";
     sc.onload=()=>resolve(Boolean(window.OTAP_ONE_CLICK_UPDATER));
     sc.onerror=()=>{window._otapOcuPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11709,7 +11832,7 @@ function otapEnsureExTestStudioLoaded(){
   if(window._otapExTestPromise)return window._otapExTestPromise;
   window._otapExTestPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/extest_studio.js?v=20261225v41";
+    sc.src="js/extest_studio.js?v=20261225v41pro";
     sc.onload=()=>resolve(Boolean(window.OTAP_EXTEST_STUDIO));
     sc.onerror=()=>{window._otapExTestPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11746,7 +11869,7 @@ function otapEnsurePasteTeachLoaded(){
   if(window._otapPasteTeachPromise)return window._otapPasteTeachPromise;
   window._otapPasteTeachPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/paste_teach_studio.js?v=20261225v41";
+    sc.src="js/paste_teach_studio.js?v=20261225v41pro";
     sc.onload=()=>resolve(Boolean(window.OTAP_PASTE_TEACH));
     sc.onerror=()=>{window._otapPasteTeachPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11804,7 +11927,7 @@ function otapEnsureBankOptV37Loaded(){
   if(window._otapBankOptV37Promise)return window._otapBankOptV37Promise;
   window._otapBankOptV37Promise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/bank_optimizer_v37.js?v=20261225v41";
+    sc.src="js/bank_optimizer_v37.js?v=20261225v41pro";
     sc.onload=()=>resolve(Boolean(window.OTAP_BANK_OPT_V37));
     sc.onerror=()=>{window._otapBankOptV37Promise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11932,7 +12055,7 @@ function otapEnsureGovV40Loaded(){
   if(window._otapGovV40Promise)return window._otapGovV40Promise;
   window._otapGovV40Promise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/workspace_governance_v40.js?v=20261225v41";
+    sc.src="js/workspace_governance_v40.js?v=20261225v41pro";
     sc.onload=()=>resolve(Boolean(window.OTAP_GOV_V40));
     sc.onerror=()=>{window._otapGovV40Promise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11942,13 +12065,38 @@ function otapEnsureGovV40Loaded(){
 function otapReadGovStateSync(){
   if(window.OTAP_GOV_V40)return window.OTAP_GOV_V40.loadGovState();
   try{const raw=JSON.parse(localStorage.getItem("OTAP_GOVERNANCE_V40")||"null");if(raw&&typeof raw==="object")return raw;}catch(_){}
-  return{sharedScope:{grades:["10","11","12"],lectures:true,bank:true,exams:true,aiPatterns:true},teacherLimits:{maxAiExamsPerDay:5,maxAiEditsPerDay:15,maxPrivateStorageKB:1500,maxImageSizeKB:120,defaultTeacherVisibility:"private",blockSystemFilePush:true},accounts:[]};
+  return{sharedScope:{grades:["10","11","12"],lectures:true,bank:true,exams:true,aiPatterns:true},teacherLimits:{maxAiExamsPerDay:5,maxAiEditsPerDay:15,maxPrivateStorageKB:1500,maxImageSizeKB:120,defaultTeacherVisibility:"private",blockSystemFilePush:true,requireStudentEmailGlobal:false},examVisibilityOverrides:{},accounts:[]};
+}
+function otapHashAccountPasswordSync(rawPw,email){
+  if(window.OTAP_GOV_V40&&typeof window.OTAP_GOV_V40.hashPasswordSync==="function")return window.OTAP_GOV_V40.hashPasswordSync(rawPw,email);
+  const clean=String(rawPw||"").trim();
+  if(!clean)return"";
+  const salted="OTAP_V41PRO::"+String(email||"").trim().toLowerCase()+"::"+clean;
+  let h1=0x811c9dc5>>>0;let h2=0x9e3779b9>>>0;
+  for(let i=0;i<salted.length;i++){const ch=salted.charCodeAt(i);h1^=ch;h1=Math.imul(h1,0x01000193)>>>0;h2=Math.imul(h2^((ch+i*31)&0xff),0x85ebca6b)>>>0;h2=(h2^(h2>>>13))>>>0;}
+  return"v41p:"+h1.toString(16).padStart(8,"0")+h2.toString(16).padStart(8,"0");
+}
+function otapVerifyAccountPasswordSync(acc,rawPw){
+  if(!acc||!acc.passHash)return false;
+  return acc.passHash===otapHashAccountPasswordSync(rawPw,acc.email);
+}
+function otapMaskEmailDisplay(email){
+  if(window.OTAP_GOV_V40&&typeof window.OTAP_GOV_V40.maskEmailDisplay==="function")return window.OTAP_GOV_V40.maskEmailDisplay(email);
+  const em=String(email||"").trim().toLowerCase();const parts=em.split("@");if(parts.length!==2)return"***";
+  const u=parts[0];return(u.length<=2?u[0]+"*":u.slice(0,2)+"***"+(u.length>4?u.slice(-1):""))+"@"+parts[1];
 }
 function otapGovFindAccountSync(email){
   const k=String(email||"").trim().toLowerCase();
   if(!k)return null;
   const st=otapReadGovStateSync();
   return(Array.isArray(st.accounts)?st.accounts:[]).find(a=>a&&String(a.email||"").trim().toLowerCase()===k)||null;
+}
+function otapFindBoundStudentAccountSync(cls,fullName){
+  const c=String(cls||"").trim().toUpperCase();
+  const n=String(fullName||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
+  if(!c||!n)return null;
+  const st=otapReadGovStateSync();
+  return(Array.isArray(st.accounts)?st.accounts:[]).find(a=>a&&a.role==="student"&&String(a.cls||"").trim().toUpperCase()===c&&String(a.fullName||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase()===n)||null;
 }
 function otapGetCurrentUserOwnerId(){
   if(currentUser.role==="admin")return"admin";
@@ -11975,10 +12123,33 @@ function otapToggleExamSharedVisibility(examId){
     target={...fromAll};
     localEx.push(target);
   }
-  target.visibility=(target.visibility==="private")?"shared":"private";
-  target._updatedTs=Date.now();
+  const nextVis=(target.visibility==="private")?"shared":"private";
+  const nowTs=Date.now();
+  target.visibility=nextVis;
+  if(!target.ownerId)target.ownerId="admin";
+  if(!target.ownerName)target.ownerName=currentUser.name||"Admin";
+  target._updatedTs=nowTs;
   target._forceOverride=true;
   otapWriteJson("CUSTOM_MATRIX_EXAMS",localEx);
+  if(Array.isArray(window.PUBLISHED_EXAMS)){
+    const pIdx=window.PUBLISHED_EXAMS.findIndex(e=>e&&e.id===examId);
+    if(pIdx>=0){
+      window.PUBLISHED_EXAMS[pIdx]={...window.PUBLISHED_EXAMS[pIdx],visibility:nextVis,ownerId:target.ownerId,ownerName:target.ownerName,_updatedTs:nowTs,_forceOverride:true};
+    }
+  }
+  if(window.OTAP_GOV_V40&&typeof window.OTAP_GOV_V40.setExamVisibilityOverride==="function"){
+    window.OTAP_GOV_V40.setExamVisibilityOverride(examId,nextVis,target.ownerId);
+  }else{
+    try{
+      const st=otapReadGovStateSync();
+      st.examVisibilityOverrides=st.examVisibilityOverrides||{};
+      st.examVisibilityOverrides[examId]={visibility:nextVis,ownerId:target.ownerId,updatedTs:nowTs};
+      st.updatedAt=new Date().toISOString();
+      if(typeof safeLocalSet==="function")safeLocalSet("OTAP_GOVERNANCE_V40",JSON.stringify(st),true);
+      else localStorage.setItem("OTAP_GOVERNANCE_V40",JSON.stringify(st));
+    }catch(_){}
+    otapEnsureGovV40Loaded().then(ok=>{if(ok&&window.OTAP_GOV_V40)window.OTAP_GOV_V40.setExamVisibilityOverride(examId,nextVis,target.ownerId);});
+  }
   renderExamsPanel();
 }
 function otapEnforceTeacherQuotaSync(actionType,extraVal){
@@ -12020,6 +12191,7 @@ async function otapGovHydratePanel(){if(await otapEnsureGovV40Loaded())window.OT
 async function otapGovSaveControls(){if(await otapEnsureGovV40Loaded())window.OTAP_GOV_V40.saveAdminGovernanceControls();}
 async function otapGovResetDefaults(){if(await otapEnsureGovV40Loaded())window.OTAP_GOV_V40.resetAdminGovernanceDefaults();}
 async function otapGovAccountAction(em,act){if(await otapEnsureGovV40Loaded())window.OTAP_GOV_V40.handleAdminAccountAction(em,act);}
+async function otapGovQuickAddAccount(){if(await otapEnsureGovV40Loaded())window.OTAP_GOV_V40.quickAddAccountByAdmin();}
 async function otapGovPushNow(){if(await otapEnsureGovV40Loaded())await window.OTAP_GOV_V40.pushGovToGitHub(false);}
 async function otapGovSyncFromRepo(){if(await otapEnsureGovV40Loaded()){await window.OTAP_GOV_V40.bootstrapGovFromRepo();window.OTAP_GOV_V40.hydrateAdminGovernanceControls();}}
 
@@ -12190,52 +12362,3 @@ if(typeof window!=="undefined"&&!window._otapMoreMenuDocBound){
 /* === OTAP_AI_PATCH_SLOT_APP_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_APP_END === */
-
-// === OTAP_V41_APPS_SCRIPT_ACCOUNTS_PATCH ===
-window.OTAP_V41_RECOMMENDED_APPS_SCRIPT_PATCH = `
-// Thêm vào doGet(e) và doPost(e) trên Google Apps Script của trường:
-// Sheet "TaiKhoan": email | name | role | cls | status | adminNote | createdAt | updatedTs
-// Sheet "RosterLocks": rosterKey | cls | name | contactKey | pinHash | updatedAt
-function handleAccountActionsGet(e) {
-  var action = (e && e.parameter && e.parameter.action) || "";
-  if (action === "getAccounts") {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sh = ss.getSheetByName("TaiKhoan");
-    if (!sh) return ContentService.createTextOutput(JSON.stringify({accounts:[]})).setMimeType(ContentService.MimeType.JSON);
-    var vals = sh.getDataRange().getValues();
-    var rows = [];
-    for (var i = 1; i < vals.length; i++) {
-      if (!vals[i][0]) continue;
-      rows.push({email:vals[i][0], name:vals[i][1], role:vals[i][2], cls:vals[i][3], status:vals[i][4], adminNote:vals[i][5], createdAt:vals[i][6], updatedTs:Number(vals[i][7]||0)});
-    }
-    return ContentService.createTextOutput(JSON.stringify({accounts:rows})).setMimeType(ContentService.MimeType.JSON);
-  }
-  return null;
-}
-function handleAccountActionsPost(data) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (data.action === "registerAccount" || data.action === "updateAccountStatus") {
-    var acc = data.account || {};
-    var sh = ss.getSheetByName("TaiKhoan") || ss.insertSheet("TaiKhoan");
-    if (sh.getLastRow() === 0) sh.appendRow(["email","name","role","cls","status","adminNote","createdAt","updatedTs"]);
-    var vals = sh.getDataRange().getValues();
-    var foundRow = -1;
-    for (var i = 1; i < vals.length; i++) {
-      if (String(vals[i][0]).trim().toLowerCase() === String(acc.email||"").trim().toLowerCase()) { foundRow = i + 1; break; }
-    }
-    var rowData = [acc.email||"", acc.name||"", acc.role||"teacher", acc.cls||"", acc.status||"pending", acc.adminNote||"", acc.createdAt||new Date().toLocaleString("vi-VN"), Number(acc.updatedTs||Date.now())];
-    if (foundRow > 0) sh.getRange(foundRow, 1, 1, 8).setValues([rowData]);
-    else sh.appendRow(rowData);
-    return true;
-  }
-  if (data.action === "bindStudentRoster" && data.lock) {
-    var lk = data.lock;
-    var shL = ss.getSheetByName("RosterLocks") || ss.insertSheet("RosterLocks");
-    if (shL.getLastRow() === 0) shL.appendRow(["rosterKey","cls","name","contactKey","pinHash","updatedAt"]);
-    var rk = String(lk.cls||"").toUpperCase() + "::" + String(lk.name||"").toLowerCase();
-    shL.appendRow([rk, lk.cls||"", lk.name||"", lk.contactKey||"", lk.pinHash||"", lk.updatedAt||new Date().toISOString()]);
-    return true;
-  }
-  return false;
-}
-`;

@@ -1,6 +1,6 @@
 {
-  "version": "40.0",
-  "updatedAt": "2026-12-25T10:55:00.000Z",
+  "version": "41.1-pro",
+  "updatedAt": "2026-12-25T22:00:00.000Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -18,7 +18,9 @@
     "maxPrivateStorageKB": 1500,
     "maxImageSizeKB": 120,
     "defaultTeacherVisibility": "private",
-    "blockSystemFilePush": true
+    "blockSystemFilePush": true,
+    "requireStudentEmailGlobal": false
   },
+  "examVisibilityOverrides": {},
   "accounts": []
 }
