@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T06:21:16.478Z",
+  "updatedAt": "2026-12-25T06:21:33.304Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V37_MATRIX_ESSAY_ROOM_EXCEL_AVL_PDF_GPRO_AND_SPLIT_BANK",
-      "directive": "Bổ sung cột Tự luận (1,0đ, NB/TH/VD) và tách NB/TH/VD cho Trả lời ngắn (0,5đ) trong bảng Ma trận (cuộn ngang, chuẩn hóa điểm 0,25/1,0/0,5/1,0); thêm nút 📊 Excel trực tiếp trên mỗi thẻ Phòng thi (tự kéo điểm mới từ Sheets, gom mọi mã đề trong phòng, xuất 2 sheet); nâng cấp AI học dạng toán dùng otapCallGeminiWithFallback + hỗ trợ học PDF/lô 0đ qua Gemini Pro web; thêm mô-đun tải lười js/bank_optimizer_v37.js nén lọc ảnh rác WMF/PNG thừa và xuất/đẩy Ngân hàng tách nhẹ theo Khối–Chương lên GitHub."
-    },
     {
       "id": "ACC_V38_MULTI_CHAPTER_PDF_LEARN_AND_PERSIST_FIX",
       "directive": "Cho phép chọn 'ALL – Tất cả chương' trong AI Học từ ảnh/PDF (giữ đúng chapterId từng bài trong JSON thay vì ghi đè T12_C1); sửa lỗi otapLoadLearnedRulesFromGitHub & otapPushLearnedRulesToGitHubSilent làm mất learnedPatterns; nâng giới hạn nạp bài mẫu vào prompt AI (.slice(-18)); nạp sẵn trọn bộ 9 bài toán thực tế Toán 12 KNTT (C1–C2–C3) và 9 hình vẽ SVG 2 chế độ."
@@ -316,6 +312,15 @@
       "reasonKey": "Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa render (6); solution còn ",
       "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa ): \"Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(4; 1)$ và $B...\"",
       "createdAt": "25/12/2026"
+    },
+    {
+      "id": "ACC_my2lrbfr_1x8",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "khảo sát một nhóm gồm 60 học sinh khối 10 tham gia hai câu lạc bộ ngoại ngữ và thể thao có 38 học sinh tham gi",
+      "reasonKey": "Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa render (8); solution còn ",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa ): \"Khảo sát một nhóm gồm $60$ học sinh khối 10 tham gia hai c...\"",
+      "createdAt": "25/12/2026"
     }
   ],
   "errorRules": [
@@ -414,7 +419,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 523,
+      "count": 569,
       "updatedAt": "25/12/2026"
     },
     {
