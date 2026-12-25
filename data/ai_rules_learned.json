@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T02:24:56.702Z",
+  "updatedAt": "2026-12-25T02:25:10.034Z",
   "acceptedRules": [
     {
       "id": "ACC_V31_SILENT_AUTO_HEAL_DAILY_ACTIONS_AND_900_QUEUE",
@@ -442,6 +442,13 @@
       "directive": "File \"DE 1- Latex -UP.docx\": nhắc GV bổ sung (⚠️ 1 câu thiếu nhãn [NB/TH/VD], ⚠️ 13 câu chưa rõ đáp án)",
       "count": 1,
       "source": "word_pdf_import",
+      "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "PIPE_my2dbdbf",
+      "code": "PIPE_HEAL",
+      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 10]: Trùng bối cảnh thực tế (force_vectors_2d) trong cùng đề",
+      "count": 1,
       "updatedAt": "25/12/2026"
     }
   ],
