@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T03:04:41.401Z",
+  "updatedAt": "2026-12-25T03:04:46.401Z",
   "acceptedRules": [
     {
       "id": "ACC_V33_ONE_CLICK_ZIP_UPDATER_AND_EXTEST_FAST_SHUFFLER",
@@ -380,7 +380,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 7070,
+      "count": 7074,
       "updatedAt": "25/12/2026"
     },
     {
