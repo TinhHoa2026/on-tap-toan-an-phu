@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T10:01:32.299Z",
+  "updatedAt": "2026-12-25T10:01:37.301Z",
   "acceptedRules": [
     {
       "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
@@ -572,20 +572,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fhs_4",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_MIN_DINH_DUONG",
-      "title": "Tối thiểu hóa chi phí khẩu phần dinh dưỡng trên miền nghiệm không bị chặn",
-      "methodSummary": "Rút gọn hệ bất phương trình dạng $\\ge$; xác định 3 đỉnh góc của miền nghiệm không bị chặn ở góc phần tư thứ nhất; tính chi phí tại các đỉnh và đối chiếu điều kiện nguyên $x, y \\in \\mathbb{N}$.",
-      "sampleStemLatex": "Một vận động viên cần tối thiểu $700\\text{ kcal}$ và $32\\text{ g}$ đạm từ $x$ thanh loại A ($200\\text{ kcal}, 6\\text{ g}$ đạm, $25$ nghìn) và $y$ thanh loại B ($150\\text{ kcal}, 10\\text{ g}$ đạm, $22$ nghìn). Chi phí mua thấp nhất là bao nhiêu nghìn đồng?",
-      "commonTraps": "Gạch nhầm nửa mặt phẳng khi bất phương trình mang dấu $\\ge$ hoặc bỏ qua việc kiểm tra tọa độ đỉnh có nguyên hay không.",
-      "sceneKey": "mien_nghiem_dinh_duong",
       "createdAt": "25/12/2026"
     },
     {
