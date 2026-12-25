@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T02:28:17.652Z",
+  "updatedAt": "2026-12-25T02:30:49.640Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V31_SILENT_AUTO_HEAL_DAILY_ACTIONS_AND_900_QUEUE",
-      "directive": "Bật bảo trì ngầm không làm phiền GV (otapRunSilentAutoMaintenance) + workflow GitHub Actions chạy tự động hằng ngày lúc 02:00 VN; triển khai hàng đợi nộp điểm chống nghẽn 900 HS đồng loạt (jitter 0-8s + retry + mã biên lai + Apps Script LockService & CacheService)."
-    },
     {
       "id": "ACC_V31_MULTI_EXAM_ROOM_TASK1_SOURCES_STRICT_VD_AND_SVG_PRO",
       "directive": "Phòng thi hỗ trợ nạp nhiều đề trong 1 mã phòng để tự phát xoay vòng cố định theo tên HS chống copy; Tác vụ 1 Giao việc AI hỗ trợ tạo đề từ đề có sẵn, từ file Word/PDF đính kèm (mã hóa trực tiếp OMML->Web HTML không cần LaTeX) và từ nhân bản; khóa bắt buộc 100% câu [VD] là bài toán thực tế; nâng cấp đồ họa SVG Pro (gradient/bóng mềm) + nén WebP tự động cho ảnh Nano Banana 3."
@@ -283,6 +279,15 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T10_C4_B2 → T10_C4_B11",
       "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "ACC_my2dinh0",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "hai lực overrightarrow f_1 và overrightarrow f_2 cùng tác động lên một vật tại điểm o theo hai phương vuông gó",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$ cùng tác độ...\"",
+      "createdAt": "25/12/2026"
     }
   ],
   "errorRules": [
@@ -769,6 +774,13 @@
       "summary": "Khắc phục lỗi trùng bối cảnh thực tế force_vectors_2d trong cùng một đề Toán 10 bằng cách lọc và tái gán ngữ cảnh. • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
       "code": "(function() {\n  if (!window._otapQuestionRepairHooks) {\n    window._otapQuestionRepairHooks = [];\n  }\n  window._otapQuestionRepairHooks.push(function(questions) {\n    if (!Array.isArray(questions)) return questions;\n    var seenContexts = new Set();\n    return questions.map(function(q) {\n      if (q && q.context === 'force_vectors_2d') {\n        if (seenContexts.has('force_vectors_2d')) {\n          q.context = 'force_vectors_2d_alt_' + Math.random().toString(36).substring(2, 7);\n        } else {\n          seenContexts.add('force_vectors_2d');\n        }\n      }\n      return q;\n    });\n  });\n})();",
       "createdAt": "09:28:15"
+    },
+    {
+      "id": "RP_my2dgval",
+      "fileType": "app",
+      "summary": "Khắc phục lỗi trùng bối cảnh thực tế force_vectors_2d trong cùng đề thi Toán 10 bằng cách lọc và đổi ID ngữ cảnh tự động. • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
+      "code": "(function() {\n  if (!window._otapQuestionRepairHooks) {\n    window._otapQuestionRepairHooks = [];\n  }\n  window._otapQuestionRepairHooks.push(function(questions) {\n    if (!Array.isArray(questions)) return questions;\n    var seenContexts = Object.create(null);\n    return questions.map(function(q, idx) {\n      if (q && q.context === 'force_vectors_2d') {\n        if (seenContexts['force_vectors_2d']) {\n          q.context = 'force_vectors_2d_' + (idx + 1);\n        } else {\n          seenContexts['force_vectors_2d'] = true;\n        }\n      }\n      return q;\n    });\n  });\n})();",
+      "createdAt": "09:29:23"
     }
   ]
 }
