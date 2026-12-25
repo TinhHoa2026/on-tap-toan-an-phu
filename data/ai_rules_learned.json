@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T09:56:24.387Z",
+  "updatedAt": "2026-12-25T10:01:13.302Z",
   "acceptedRules": [
     {
       "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
@@ -572,20 +572,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fha_0",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "KHOANG_THOI_GIAN_TAP_HOP_THAM_SO",
-      "title": "Giao, hợp, hiệu tập hợp số và tham số đầu mút trong bài toán khung giờ hoạt động",
-      "methodSummary": "Biểu diễn khung giờ bằng đoạn hoặc nửa khoảng trên trục số; tìm giao, hợp, hiệu; lập điều kiện bao hàm chú ý đầu mút đóng/mở để tìm giá trị nguyên của tham số.",
-      "sampleStemLatex": "Phòng Lab STEM mở cửa theo khung giờ $A=[7;15]$ và Phòng Tin học mở cửa theo khung giờ $B=(10;18]$. Có bao nhiêu giá trị nguyên của $m$ để khung giờ hội thảo $C=[m;m+3]$ nằm hoàn toàn trong khoảng thời gian cả hai phòng cùng mở cửa?",
-      "commonTraps": "Nhầm đầu mút ngoặc tròn ở $(10;15]$ thành ngoặc vuông nên lấy nhầm $m=10$, hoặc bỏ sót phần tử $10$ khi tính hiệu $A \\setminus B$.",
-      "sceneKey": "khung_gio_tap_hop",
       "createdAt": "25/12/2026"
     },
     {
