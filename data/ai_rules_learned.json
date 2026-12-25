@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T03:03:00.403Z",
+  "updatedAt": "2026-12-25T03:04:26.010Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V32_MATHTYPE_MTEF_V5_PDF_BLOB_AND_SOLUTION_GUIDED_ESSAY",
-      "directive": "Giải mã trực tiếp MathType 5/6/7 OLE (FAT+MiniFAT+MTEF v5) trong .docx và xóa sạch ảnh WMF/EMF hỏng; sửa tải PDF.js bằng Blob Worker cùng nguồn + dự phòng disableWorker; tự nhận diện Khối 10/11/12 & phân tách Trả lời ngắn vs Tự luận; phần Tự luận thi online hỏi trực tiếp từng ý từ lời giải theo thang điểm 0,25đ kèm chấm tương đương tức thì."
-    },
     {
       "id": "ACC_V33_ONE_CLICK_ZIP_UPDATER_AND_EXTEST_FAST_SHUFFLER",
       "directive": "Gộp Bước 1 + Bước 2 chuẩn kiến trúc tải lười (0 nút mới trên topbar): (1) js/one_click_updater.js cập nhật trọn gói file .zip lên GitHub trong 1 commit nguyên tử có kiểm định cú pháp JS/JSON/HTML trước khi đẩy; (2) js/extest_studio.js nhập/xuất LaTeX chuẩn ex_test 4 phần (\\choice, \\choiceTF, \\shortans, tự luận + \\loigiai) và trộn nhanh N mã đề (101..124, 0đ API) kèm bảng đáp án tổng hợp và đẩy 1 chạm vào Phòng thi nhiều đề chống copy."
@@ -291,6 +287,15 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động vào một vật đặt tại điểm O. Cho biết độ lớn \"",
       "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "ACC_my2epv7b_trm",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "trong hệ tọa độ oxy các kỹ sư định vị ba mốc khảo sát địa hình qua sông đặt tại ba điểm a 1 2 b 4 6 và c 7 2 đ",
+      "reasonKey": "Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\vectơ, \\sqrt, ký tự ẩn hoặc",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\ve): \"Trong hệ tọa độ Oxy, các kỹ sư định vị ba mốc khảo sát địa...\"",
+      "createdAt": "25/12/2026"
     }
   ],
   "errorRules": [
@@ -375,7 +380,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 7062,
+      "count": 7063,
       "updatedAt": "25/12/2026"
     },
     {
@@ -389,7 +394,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 398,
+      "count": 417,
       "updatedAt": "25/12/2026"
     },
     {
