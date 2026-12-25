@@ -1,23 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T09:18:51.047Z",
+  "updatedAt": "2026-12-25T09:18:54.600Z",
   "acceptedRules": [
-    {
-      "id": "ACC_my2dinh0",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "hai lực overrightarrow f_1 và overrightarrow f_2 cùng tác động lên một vật tại điểm o theo hai phương vuông gó",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$ cùng tác độ...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "TOVR_my2dv6zn",
-      "qFp": "hai lực vec f _1 và vec f _2 cùng tác động vào một vật đặt tại điểm o cho biết độ lớn của hai lực lần lượt là ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động vào một vật đặt tại điểm O. Cho biết độ lớn \"",
-      "updatedAt": "25/12/2026"
-    },
     {
       "id": "ACC_my2epv7b_trm",
       "code": "GENERAL_ACCEPTED",
