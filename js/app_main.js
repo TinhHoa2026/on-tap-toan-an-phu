@@ -5000,13 +5000,13 @@ function setGmailModalMode(mode){
   const pwInp=document.getElementById("gmail-staff-pass");
   if(pwLbl){
     if(isAdm){
-      pwLbl.innerText="Mật khẩu xác nhận Admin:";
+      pwLbl.innerHTML='Mật khẩu Admin <span class="gm-req">*</span>';
     }else if(isLogin){
-      pwLbl.innerText=isStu?"Mật khẩu / Mã PIN tài khoản của em:":"Mật khẩu giáo viên đã tạo khi đăng ký:";
+      pwLbl.innerHTML=isStu?'Mật khẩu / Mã PIN <span class="gm-req">*</span>':'Mật khẩu đã đăng ký <span class="gm-req">*</span>';
     }else{
-      pwLbl.innerText=isStu
-        ?"Mật khẩu / Mã PIN tự tạo (bắt buộc ≥ 4 ký tự — tự ghi nhớ để chống bạn khác dùng tên):"
-        :"Mật khẩu tự tạo (bắt buộc ≥ 6 ký tự — Thầy/cô tự ghi nhớ cho các lần đăng nhập sau):";
+      pwLbl.innerHTML=isStu
+        ?'Mật khẩu / Mã PIN <span class="gm-req">*</span> <span class="gm-hint">(≥ 4 ký tự)</span>'
+        :'Mật khẩu tự tạo <span class="gm-req">*</span> <span class="gm-hint">(≥ 6 ký tự)</span>';
     }
   }
   if(pwInp){
@@ -5074,7 +5074,10 @@ function openGmailRegisterModal(role,opts){
   document.getElementById('gmail-class-group').classList.toggle('hidden',!isStu);
   document.getElementById('gmail-student-roster-group').classList.toggle('hidden',!isStu);
   document.getElementById('gmail-staff-pass-group').classList.remove('hidden');
-  document.getElementById('gmail-fullname-label').innerText=isStu?"Hoặc nhập Họ và tên (phải trùng đúng tên trong danh sách lớp):":"Họ và tên hiển thị:";
+  document.getElementById('gmail-fullname-label').innerHTML=isStu?'Họ và tên <span class="gm-req">*</span> <span class="gm-hint">(khớp DS lớp)</span>':'Họ và tên <span class="gm-req">*</span>';
+  const fnInp=document.getElementById('gmail-fullname-input');
+  if(fnInp)fnInp.placeholder=isStu?"Nhập đúng họ tên trong danh sách lớp":"Nhập họ và tên hiển thị";
+  ['gmail-staff-pass','gmail-staff-pass-confirm'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.type='password';const tb=document.getElementById(i===0?'btn-toggle-gmail-pw':'btn-toggle-gmail-pw2');if(tb)tb.innerText='👁️ Hiện';});
   if(isStu){
     const mainCls=o.prefillCls||document.getElementById('student-class').value;
     if(mainCls&&document.getElementById('gmail-class-select'))document.getElementById('gmail-class-select').value=mainCls;
