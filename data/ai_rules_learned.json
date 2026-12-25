@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T03:07:20.388Z",
+  "updatedAt": "2026-12-25T06:16:01.026Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V33_ONE_CLICK_ZIP_UPDATER_AND_EXTEST_FAST_SHUFFLER",
-      "directive": "Gộp Bước 1 + Bước 2 chuẩn kiến trúc tải lười (0 nút mới trên topbar): (1) js/one_click_updater.js cập nhật trọn gói file .zip lên GitHub trong 1 commit nguyên tử có kiểm định cú pháp JS/JSON/HTML trước khi đẩy; (2) js/extest_studio.js nhập/xuất LaTeX chuẩn ex_test 4 phần (\\choice, \\choiceTF, \\shortans, tự luận + \\loigiai) và trộn nhanh N mã đề (101..124, 0đ API) kèm bảng đáp án tổng hợp và đẩy 1 chạm vào Phòng thi nhiều đề chống copy."
-    },
     {
       "id": "ACC_V34_PASTE_TEACH_REALWORLD_SVG_AND_VISUAL_EXAM_ROOM",
       "directive": "Bổ sung mô-đun tải lười js/paste_teach_studio.js ngay trong hộp Sửa câu hỏi cho phép GV dán câu hỏi nguồn ngoài (tự rã MathType/LaTeX/KaTeX sang ngôn ngữ web, vẽ lại ảnh dán bằng SVG giống nguyên bản và lưu làm bài mẫu thực tế để AI học diễn đạt tiếng Việt chuẩn, hợp tâm lý HS); thiết kế lại Phòng thi với bộ chọn đề trực quan (lọc Nguồn Tự do/Nghiêm túc/GV soạn, hiện mã #ID ngắn & xem trước Câu 1, nút 👁️ Xem đề/▶ Thi thử/✏️ Sửa đề ngay trên từng phòng đang mở)."
@@ -296,6 +292,15 @@
       "reasonKey": "Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\vectơ, \\sqrt, ký tự ẩn hoặc",
       "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\ve): \"Trong hệ tọa độ Oxy, các kỹ sư định vị ba mốc khảo sát địa...\"",
       "createdAt": "25/12/2026"
+    },
+    {
+      "id": "ACC_my2lk8xo_xdk",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho hệ bất phương trình bậc nhất hai ẩn left begin array l x ge 0 y ge 0 x + y le 4 2x + y le 6 end array righ",
+      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
+      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hệ bất phương trình bậc nhất hai ẩn: $$ \\left\\{ \\begin...\"",
+      "createdAt": "25/12/2026"
     }
   ],
   "errorRules": [
@@ -394,7 +399,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 418,
+      "count": 436,
       "updatedAt": "25/12/2026"
     },
     {
