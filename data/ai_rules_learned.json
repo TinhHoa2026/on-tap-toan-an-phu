@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T01:35:58.485Z",
+  "updatedAt": "2026-12-25T01:36:35.486Z",
   "acceptedRules": [
     {
       "id": "ACC_V30_VISUAL_HYGIENE_FAST_EXAM_AND_FULL_AI_CLONE",
@@ -371,7 +371,7 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4798,
+      "count": 4800,
       "updatedAt": "25/12/2026"
     },
     {
