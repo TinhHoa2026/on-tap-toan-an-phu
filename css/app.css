@@ -85,3 +85,24 @@
 .eq-rich-paste-zone:focus,.eq-rich-paste-zone.eq-drop-active{border-color:#7c3aed;background:#f5f3ff;box-shadow:0 0 0 3px rgba(124,58,237,0.12)}
 .eq-rich-paste-zone:empty::before{content:attr(data-placeholder);color:#64748b;pointer-events:none}
 #edit-question-modal .btn-sm,#edit-exam-modal .btn-sm,#exam-room-modal .btn-sm{padding:4px 9px;font-size:0.77rem}
+/* === V41 COMPACT EXAM ACTION BAR & POPOVER MENU === */
+.exam-tile{overflow:visible!important}
+.exam-staff-strip{display:flex!important;flex-wrap:nowrap!important;align-items:stretch;gap:0;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;overflow:visible!important;position:relative}
+.exam-staff-strip>button,.exam-more-wrap{flex:1 1 auto;min-width:0}
+.exam-staff-strip>button{border:none;border-right:1px solid #e2e8f0;background:transparent;color:#334155;padding:6px 6px!important;font-size:0.75rem!important;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.exam-staff-strip>button:hover{background:#eff6ff;color:#1d4ed8}
+.exam-staff-strip>button.btn-vis-shared{color:#047857}
+.exam-staff-strip>button.btn-vis-private{color:#6d28d9}
+.exam-more-wrap{position:relative;flex:0 0 38px!important;display:flex}
+.exam-more-btn{width:100%;border:none;background:transparent;color:#334155;padding:6px 4px!important;font-size:0.86rem!important;font-weight:800;cursor:pointer;border-radius:0 6px 6px 0}
+.exam-more-btn:hover{background:#e2e8f0;color:#0f172a}
+.exam-more-menu{position:absolute;right:0;bottom:calc(100% + 4px);min-width:162px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:9px;box-shadow:0 10px 24px rgba(15,23,42,0.16);padding:4px;z-index:1200;display:flex;flex-direction:column;gap:2px}
+.exam-more-menu.hidden{display:none!important}
+.exam-more-menu button{border:none!important;background:transparent;color:#1e293b;padding:7px 10px!important;font-size:0.78rem!important;font-weight:600;text-align:left;border-radius:6px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.exam-more-menu button:hover{background:#eff6ff;color:#1d4ed8}
+.exam-more-menu button.del-btn{color:#dc2626}
+.exam-more-menu button.del-btn:hover{background:#fee2e2;color:#b91c1c}
+.gv-upload-guide{background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-size:0.78rem;color:#14532d;line-height:1.45}
+.gv-upload-guide summary{cursor:pointer;font-weight:800;color:#065f46;outline:none}
+.gv-upload-guide ol{margin:5px 0 0 18px;padding:0}
+.gv-upload-guide li{margin-bottom:2px}

@@ -1,296 +1,207 @@
 {
-  "version": "36.0",
-  "updatedAt": "2026-12-25T06:48:06.866Z",
+  "version": "39.0",
+  "updatedAt": "2026-12-25T14:15:00.000Z",
   "acceptedRules": [
     {
-      "id": "TOVR_mxxgq7xl",
-      "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4"
-    },
-    {
-      "id": "TOVR_my1lkud6",
-      "qFp": "một kỹ sư thiết kế bể chứa nước hình hộp chữ nhật không nắp có đáy là hình vuông cạnh x mét và chiều cao h mét",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một kỹ sư thiết kế bể chứa nước hình hộp chữ nhật không nắp có đáy là hình \"",
-      "updatedAt": "24/12/2026"
-    },
-    {
-      "id": "TOVR_mxxgsenq",
-      "qFp": "một câu lạc bộ sách của trường lên kế hoạch mua hai loại sách tham khảo để phục vụ thư viện giá mỗi cuốn loại ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B5 → T10_C2_B4"
-    },
-    {
-      "id": "TOVR_mxxha81g",
-      "qFp": "một doanh nghiệp muốn xây dựng một bể chứa nước bằng bê tông có dạng hình hộp chữ nhật không nắp đáy là hình v",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B2 → T12_C1_B5",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B2 → T12_C1_B5"
-    },
-    {
-      "id": "TOVR_mxxhbzak",
-      "qFp": "cho hàm số y = frac x - 1 x + 1 giá trị của đạo hàm y' tại điểm x = 0 bằng bao nhiêu",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\"",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Cho hàm số y = x - 1x + 1. Giá trị của đạo hàm y' tại điểm x = 0 bằng bao n\""
-    },
-    {
-      "id": "TOVR_mxxhdalr",
-      "qFp": "một cổng chào có dạng hình parabol với chiều rộng chân cổng là 12 m và chiều cao của cổng là h m một xe tải có",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B1 → T10_C6_B16",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_B1 → T10_C6_B16"
-    },
-    {
-      "id": "TOVR_mxxhe452",
-      "qFp": "một vận động viên chạy bộ trên đường thẳng với vận tốc v t = 3t^2 - 12t + 15 m/s trong đó t là thời gian tính ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vận động viên chạy bộ trên đường thẳng với vận tốc v(t) = 3t2 - 12t + 1\"",
-      "updatedAt": "21/12/2026",
-      "label": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [TH] cho câu \"Một vận động viên chạy bộ trên đường thẳng với vận tốc v(t) = 3t2 - 12t + 1\""
-    },
-    {
-      "id": "TOVR_my27n54f",
-      "qFp": "khảo sát thời gian tự học hàng ngày phút của 40 học sinh lớp 12a thu được bảng tần số ghép nhóm sau khoảng tứ ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Khảo sát thời gian tự học hàng ngày (phút) của 40 học sinh lớp 12A thu được\"",
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "TOVR_my27shsm",
-      "qFp": "một câu lạc bộ thư viện trường học in tập san với chi phí cố định là 12 triệu đồng và chi phí in ấn mỗi cuốn l",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C1_BT → T12_C3_B10",
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "TOVR_my2buybb",
-      "qFp": "một xưởng thủ công thiết kế khung giằng kim loại định vị hai thanh xà gỗ gắn tại góc tường o hai thanh giằng đ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T10_C4_B2 → T10_C4_B11",
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2dinh0",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "hai lực overrightarrow f_1 và overrightarrow f_2 cùng tác động lên một vật tại điểm o theo hai phương vuông gó",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$ cùng tác độ...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "TOVR_my2dv6zn",
-      "qFp": "hai lực vec f _1 và vec f _2 cùng tác động vào một vật đặt tại điểm o cho biết độ lớn của hai lực lần lượt là ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động vào một vật đặt tại điểm O. Cho biết độ lớn \"",
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2epv7b_trm",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "trong hệ tọa độ oxy các kỹ sư định vị ba mốc khảo sát địa hình qua sông đặt tại ba điểm a 1 2 b 4 6 và c 7 2 đ",
-      "reasonKey": "Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\vectơ, \\sqrt, ký tự ẩn hoặc",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\ve): \"Trong hệ tọa độ Oxy, các kỹ sư định vị ba mốc khảo sát địa...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lk8xo_xdk",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho hệ bất phương trình bậc nhất hai ẩn left begin array l x ge 0 y ge 0 x + y le 4 2x + y le 6 end array righ",
-      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hệ bất phương trình bậc nhất hai ẩn: $$ \\left\\{ \\begin...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lkbtp_4po",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một xưởng thủ công thiết kế khung giằng kim loại định vị hai thanh xà gỗ gắn tại góc tường o hai thanh giằng đ",
-      "reasonKey": "Lỗi MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu $ chưa đó",
-      "label": "GV chấp nhận câu (Lỗi MathType: q còn lệnh LaTeX thô chưa chuyển MathType): \"Một xưởng thủ công thiết kế khung giằng kim loại định vị h...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lqwq8_n7i",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho mẫu số liệu về thời gian phút hoàn thành bài tập của 7 học sinh 10 12 15 15 18 20 25",
-      "reasonKey": "Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa render (2); solution còn ",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa ): \"Cho mẫu số liệu về thời gian (phút) hoàn thành bài tập của...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lr0c1_0on",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "trong mặt phẳng tọa độ oxy cho hai điểm a 4 1 và b 7 5 xét tính đúng sai của các khẳng định sau",
-      "reasonKey": "Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa render (6); solution còn ",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa ): \"Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(4; 1)$ và $B...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lrbfr_1x8",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "khảo sát một nhóm gồm 60 học sinh khối 10 tham gia hai câu lạc bộ ngoại ngữ và thể thao có 38 học sinh tham gi",
-      "reasonKey": "Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa render (8); solution còn ",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa ): \"Khảo sát một nhóm gồm $60$ học sinh khối 10 tham gia hai c...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
       "id": "ACC_DRAFT_TWO_TIER",
-      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi.",
-      "label": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
+      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
     },
     {
       "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
-      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi.",
-      "label": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
+      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
     },
     {
       "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
-      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets.",
-      "label": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
+      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
     },
     {
       "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
-      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh.",
-      "label": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
+      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
     },
     {
       "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
-      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10.",
-      "label": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
+      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
     },
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
-      "directive": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level.",
-      "label": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level."
+      "directive": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level."
     },
     {
       "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
-      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc.",
-      "label": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
+      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
     },
     {
       "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
-      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển.",
-      "label": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
+      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
     },
     {
       "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
-      "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán.",
-      "label": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán."
+      "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán."
     },
     {
       "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
-      "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình.",
-      "label": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
+      "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
     },
     {
       "id": "ACC_MT_INLINE_SVG_SEPARATION_AND_RIVER_ABC_V12",
-      "directive": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định).",
-      "label": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định)."
+      "directive": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định)."
     },
     {
       "id": "ACC_REPAIR_AND_SWAP_CONVERGENCE_V13",
-      "directive": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'.",
-      "label": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'."
+      "directive": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'."
     },
     {
       "id": "ACC_GRADE11_SPATIAL_DUAL_MODE_V14",
-      "directive": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian.",
-      "label": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian."
+      "directive": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian."
     },
     {
       "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
-      "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ.",
-      "label": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ."
+      "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ."
     },
     {
       "id": "ACC_STRICT_BANK_CROSS_GRADE_LABELING_AND_LIVE_SYNC_V15",
-      "directive": "Mọi câu hỏi nạp vào Ngân hàng (từ AI, từ Đề thi hoặc từ Word) bắt buộc qua bộ phân loại xuyên khối otapResolveStrictQuestionLabel để gắn đúng Khối/Chương/Bài/Mức độ (chặn tuyệt đối câu Khảo sát/Đạo hàm Toán 12 chạy nhầm vào Toán 10 Chương 6); chỉnh sửa, đổi hoặc xóa câu hỏi trong Đề thi sẽ đồng bộ cập nhật/xóa ngay trong Ngân hàng câu hỏi.",
-      "label": "Mọi câu hỏi nạp vào Ngân hàng (từ AI, từ Đề thi hoặc từ Word) bắt buộc qua bộ phân loại xuyên khối otapResolveStrictQuestionLabel để gắn đúng Khối/Chương/Bài/Mức độ (chặn tuyệt đối câu Khảo sát/Đạo hàm Toán 12 chạy nhầm vào Toán 10 Chương 6); chỉnh sửa, đổi hoặc xóa câu hỏi trong Đề thi sẽ đồng bộ cập nhật/xóa ngay trong Ngân hàng câu hỏi."
+      "directive": "Mọi câu hỏi nạp vào Ngân hàng (từ AI, từ Đề thi hoặc từ Word) bắt buộc qua bộ phân loại xuyên khối otapResolveStrictQuestionLabel để gắn đúng Khối/Chương/Bài/Mức độ (chặn tuyệt đối câu Khảo sát/Đạo hàm Toán 12 chạy nhầm vào Toán 10 Chương 6); chỉnh sửa, đổi hoặc xóa câu hỏi trong Đề thi sẽ đồng bộ cập nhật/xóa ngay trong Ngân hàng câu hỏi."
     },
     {
       "id": "ACC_TF_CHAPTER_CONSOLIDATION_AND_CLEAN_PREVIEW_V16",
-      "directive": "Gộp các ý Đúng/Sai trong cùng chương thành 1 câu Đúng/Sai (2 NB – 1 TH – 1 VD), không tách thành nhiều câu Đúng/Sai riêng biệt; không tự ý gắn hình minh họa vào Xem thử khi câu hỏi gốc không có hình/bảng; chống nhầm tọa độ 2D với force_vectors_2d và chuẩn hóa ^\\circ trong bảng.",
-      "label": "Gộp các ý Đúng/Sai trong cùng chương thành 1 câu Đúng/Sai (2 NB – 1 TH – 1 VD), không tách thành nhiều câu Đúng/Sai riêng biệt; không tự ý gắn hình minh họa vào Xem thử khi câu hỏi gốc không có hình/bảng; chống nhầm tọa độ 2D với force_vectors_2d và chuẩn hóa ^\\circ trong bảng."
+      "directive": "Gộp các ý Đúng/Sai trong cùng chương thành 1 câu Đúng/Sai (2 NB – 1 TH – 1 VD), không tách thành nhiều câu Đúng/Sai riêng biệt; không tự ý gắn hình minh họa vào Xem thử khi câu hỏi gốc không có hình/bảng; chống nhầm tọa độ 2D với force_vectors_2d và chuẩn hóa ^\\circ trong bảng."
     },
     {
       "id": "ACC_V17_EXACT_LABELS_MAX_BASELINE_AND_Y0_INTERSECTIONS",
-      "directive": "Không gắn lighthouse_ships cho bài khảo sát hàm phân thức; vẽ river_cable đầy đủ điểm A, B, C (đảo), H (hình chiếu) và độ dài theo giả thuyết; hỗ trợ đổi nhãn đỉnh hình hộp thành OABC.O'A'B'C' kèm trục Oxyz; căn chỉnh chữ max/min ngang hàng dấu = và thu nhỏ đoạn dưới chữ max; minh họa đường thẳng y = 0 cắt đồ thị tại 3 điểm cho câu đếm nghiệm.",
-      "label": "Không gắn lighthouse_ships cho bài khảo sát hàm phân thức; vẽ river_cable đầy đủ điểm A, B, C (đảo), H (hình chiếu) và độ dài theo giả thuyết; hỗ trợ đổi nhãn đỉnh hình hộp thành OABC.O'A'B'C' kèm trục Oxyz; căn chỉnh chữ max/min ngang hàng dấu = và thu nhỏ đoạn dưới chữ max; minh họa đường thẳng y = 0 cắt đồ thị tại 3 điểm cho câu đếm nghiệm."
+      "directive": "Không gắn lighthouse_ships cho bài khảo sát hàm phân thức; vẽ river_cable đầy đủ điểm A, B, C (đảo), H (hình chiếu) và độ dài theo giả thuyết; hỗ trợ đổi nhãn đỉnh hình hộp thành OABC.O'A'B'C' kèm trục Oxyz; căn chỉnh chữ max/min ngang hàng dấu = và thu nhỏ đoạn dưới chữ max; minh họa đường thẳng y = 0 cắt đồ thị tại 3 điểm cho câu đếm nghiệm."
     },
     {
       "id": "ACC_V18_G12_REALWORLD_VD_CATALOG_AND_SCENE_RENDER",
-      "directive": "Mở khóa hiển thị trực tiếp cho các mô hình thực tế travel_revenue (sơ đồ tối ưu doanh thu/giá vé), textile_factory (sản xuất/lợi nhuận), vehicle_motion (vận tốc/quãng đường) mà không yêu cầu cụm 'hình vẽ bên'; khôi phục kiểm khớp river_cable đúng vị trí; tích hợp bộ quy tắc chọn lọc bài toán thực tế [VD] đủ 6 chương Toán 12 KNTT kèm menu chọn nhanh 1 chạm trong hộp AI tự sửa & bổ sung.",
-      "label": "Mở khóa hiển thị trực tiếp cho các mô hình thực tế travel_revenue (sơ đồ tối ưu doanh thu/giá vé), textile_factory (sản xuất/lợi nhuận), vehicle_motion (vận tốc/quãng đường) mà không yêu cầu cụm 'hình vẽ bên'; khôi phục kiểm khớp river_cable đúng vị trí; tích hợp bộ quy tắc chọn lọc bài toán thực tế [VD] đủ 6 chương Toán 12 KNTT kèm menu chọn nhanh 1 chạm trong hộp AI tự sửa & bổ sung."
+      "directive": "Mở khóa hiển thị trực tiếp cho các mô hình thực tế travel_revenue (sơ đồ tối ưu doanh thu/giá vé), textile_factory (sản xuất/lợi nhuận), vehicle_motion (vận tốc/quãng đường) mà không yêu cầu cụm 'hình vẽ bên'; khôi phục kiểm khớp river_cable đúng vị trí; tích hợp bộ quy tắc chọn lọc bài toán thực tế [VD] đủ 6 chương Toán 12 KNTT kèm menu chọn nhanh 1 chạm trong hộp AI tự sửa & bổ sung."
     },
     {
       "id": "ACC_V19_EXACT_CYLINDER_VS_BOX_FORMULA_AND_SVG",
-      "directive": "Tách biệt tuyệt đối Hình hộp chữ nhật đáy vuông không nắp (scene: open_tank, S=x²+4xh ⇒ x=∛(2V)) với Hình trụ không nắp (scene: open_cylinder, openTop:true, S=πr²+2πrh ⇒ r=∛(V/π)) và Hình trụ có nắp (openTop:false, S=2πr²+2πrh ⇒ r=∛(V/(2π))); cấm vẽ open_tank cho bài hình trụ và tự động kiểm định công thức/đáp số.",
-      "label": "Tách biệt tuyệt đối Hình hộp chữ nhật đáy vuông không nắp (scene: open_tank, S=x²+4xh ⇒ x=∛(2V)) với Hình trụ không nắp (scene: open_cylinder, openTop:true, S=πr²+2πrh ⇒ r=∛(V/π)) và Hình trụ có nắp (openTop:false, S=2πr²+2πrh ⇒ r=∛(V/(2π))); cấm vẽ open_tank cho bài hình trụ và tự động kiểm định công thức/đáp số."
+      "directive": "Tách biệt tuyệt đối Hình hộp chữ nhật đáy vuông không nắp (scene: open_tank, S=x²+4xh ⇒ x=∛(2V)) với Hình trụ không nắp (scene: open_cylinder, openTop:true, S=πr²+2πrh ⇒ r=∛(V/π)) và Hình trụ có nắp (openTop:false, S=2πr²+2πrh ⇒ r=∛(V/(2π))); cấm vẽ open_tank cho bài hình trụ và tự động kiểm định công thức/đáp số."
     },
     {
       "id": "ACC_V20_VISUAL_VS_ALGEBRAIC_RW_RULE_AND_5_NEW_SCENES",
-      "directive": "Phân biệt rõ câu thực tế BẮT BUỘC vẽ hình (hình học tối ưu, vật lí/không gian Oxyz, tích phân tròn xoay, đo đạc, bảng ghép nhóm/Ven/miền nghiệm) với câu thực tế KHÔNG cần vẽ hình ở đề (chi phí sản xuất, lợi nhuận, doanh thu thuần đại số, lãi suất, tăng trưởng, Bayes thuần lời văn); mở rộng kho đồ họa SVG thêm 5 mô hình mới: window_semicircle, tripod_force_3d, suspension_bridge, revolving_vase, tree_prob_bayes.",
-      "label": "Phân biệt rõ câu thực tế BẮT BUỘC vẽ hình (hình học tối ưu, vật lí/không gian Oxyz, tích phân tròn xoay, đo đạc, bảng ghép nhóm/Ven/miền nghiệm) với câu thực tế KHÔNG cần vẽ hình ở đề (chi phí sản xuất, lợi nhuận, doanh thu thuần đại số, lãi suất, tăng trưởng, Bayes thuần lời văn); mở rộng kho đồ họa SVG thêm 5 mô hình mới: window_semicircle, tripod_force_3d, suspension_bridge, revolving_vase, tree_prob_bayes."
+      "directive": "Phân biệt rõ câu thực tế BẮT BUỘC vẽ hình (hình học tối ưu, vật lí/không gian Oxyz, tích phân tròn xoay, đo đạc, bảng ghép nhóm/Ven/miền nghiệm) với câu thực tế KHÔNG cần vẽ hình ở đề (chi phí sản xuất, lợi nhuận, doanh thu thuần đại số, lãi suất, tăng trưởng, Bayes thuần lời văn); mở rộng kho đồ họa SVG thêm 5 mô hình mới: window_semicircle, tripod_force_3d, suspension_bridge, revolving_vase, tree_prob_bayes."
     },
     {
       "id": "ACC_V21_ZERO_BBT_LEAK_AND_ASYMPTOTE_STRICT",
-      "directive": "Cấm tuyệt đối xuất BBT dạng ký tự Markdown/LaTeX (x|-∞ & -1 & 1 ---|---); bắt buộc dùng thẻ [DIAGRAM:{\"diagramType\":\"variation\",...}] với hàng x chỉ chứa số/±∞ (không chứa dấu +), có dấu || khi hỏi tiệm cận đứng và đủ giá trị hai đầu mũi tên.",
-      "label": "Cấm tuyệt đối xuất BBT dạng ký tự Markdown/LaTeX (x|-∞ & -1 & 1 ---|---); bắt buộc dùng thẻ [DIAGRAM:{\"diagramType\":\"variation\",...}] với hàng x chỉ chứa số/±∞ (không chứa dấu +), có dấu || khi hỏi tiệm cận đứng và đủ giá trị hai đầu mũi tên."
+      "directive": "Cấm tuyệt đối xuất BBT dạng ký tự Markdown/LaTeX (x|-∞ & -1 & 1 ---|---); bắt buộc dùng thẻ [DIAGRAM:{\"diagramType\":\"variation\",...}] với hàng x chỉ chứa số/±∞ (không chứa dấu +), có dấu || khi hỏi tiệm cận đứng và đủ giá trị hai đầu mũi tên."
     },
     {
       "id": "ACC_V21_STRICT_TERM1_SCOPE_AND_VERTEX_BINDING",
-      "directive": "Chặn tuyệt đối kiến thức Toán 12 HK2 (mặt phẳng (P):ax+by+cz+d=0, đường thẳng/mặt cầu Oxyz, tích phân, Bayes) trong đề HK1 bằng đối chiếu chương thực tế; khóa khớp 100% tên đỉnh trên hình SVG với đề bài (cấm vẽ thừa đỉnh D trên hình OABC, cấm vẽ river_survey_ab cho bài kéo cáp ngầm).",
-      "label": "Chặn tuyệt đối kiến thức Toán 12 HK2 (mặt phẳng (P):ax+by+cz+d=0, đường thẳng/mặt cầu Oxyz, tích phân, Bayes) trong đề HK1 bằng đối chiếu chương thực tế; khóa khớp 100% tên đỉnh trên hình SVG với đề bài (cấm vẽ thừa đỉnh D trên hình OABC, cấm vẽ river_survey_ab cho bài kéo cáp ngầm)."
+      "directive": "Chặn tuyệt đối kiến thức Toán 12 HK2 (mặt phẳng (P):ax+by+cz+d=0, đường thẳng/mặt cầu Oxyz, tích phân, Bayes) trong đề HK1 bằng đối chiếu chương thực tế; khóa khớp 100% tên đỉnh trên hình SVG với đề bài (cấm vẽ thừa đỉnh D trên hình OABC, cấm vẽ river_survey_ab cho bài kéo cáp ngầm)."
     },
     {
       "id": "ACC_V21_AUTONOMOUS_SELF_HEAL_WEB_GROUNDING_DYNAMIC_SVG",
-      "directive": "Khi phát sinh lỗi hoặc dạng toán mới chưa có scene cố định: AI tự tra cứu quy tắc chuẩn online (Google Search Grounding), sinh bản vá an toàn vào OTAP_AI_PATCH_SLOT / sinh hình dynamic custom_svg đã kiểm định đỉnh & XSS, xác thực đủ 20/20 vòng = 0 lỗi trước khi áp dụng nóng & tiếp tục.",
-      "label": "Khi phát sinh lỗi hoặc dạng toán mới chưa có scene cố định: AI tự tra cứu quy tắc chuẩn online (Google Search Grounding), sinh bản vá an toàn vào OTAP_AI_PATCH_SLOT / sinh hình dynamic custom_svg đã kiểm định đỉnh & XSS, xác thực đủ 20/20 vòng = 0 lỗi trước khi áp dụng nóng & tiếp tục."
+      "directive": "Khi phát sinh lỗi hoặc dạng toán mới chưa có scene cố định: AI tự tra cứu quy tắc chuẩn online (Google Search Grounding), sinh bản vá an toàn vào OTAP_AI_PATCH_SLOT / sinh hình dynamic custom_svg đã kiểm định đỉnh & XSS, xác thực đủ 20/20 vòng = 0 lỗi trước khi áp dụng nóng & tiếp tục."
     },
     {
       "id": "ACC_V22_SVG_MATH_FRAC_AND_BBT_EXACT_DOMAIN_VALUES",
-      "directive": "Mọi phân số/ký hiệu LaTeX trong BBT SVG (\\frac, \\sqrt, \\pi) phải được dựng thành phân số dọc/ký hiệu chuẩn và được kiểm định bởi otapFindMathTypeDefectsInQuestion; BBT bài toán Max/Min bắt buộc vẽ đúng miền (0; 6), (0; +∞), [a; b], tính đủ giá trị cụ thể dòng y (cấm ghi CĐ/CT chung chung), căn đúng 2 giá trị hai bên dấu || và bảo vệ dấu \\ trong ℝ \\ {1}.",
-      "label": "Mọi phân số/ký hiệu LaTeX trong BBT SVG (\\frac, \\sqrt, \\pi) phải được dựng thành phân số dọc/ký hiệu chuẩn và được kiểm định bởi otapFindMathTypeDefectsInQuestion; BBT bài toán Max/Min bắt buộc vẽ đúng miền (0; 6), (0; +∞), [a; b], tính đủ giá trị cụ thể dòng y (cấm ghi CĐ/CT chung chung), căn đúng 2 giá trị hai bên dấu || và bảo vệ dấu \\ trong ℝ \\ {1}."
+      "directive": "Mọi phân số/ký hiệu LaTeX trong BBT SVG (\\frac, \\sqrt, \\pi) phải được dựng thành phân số dọc/ký hiệu chuẩn và được kiểm định bởi otapFindMathTypeDefectsInQuestion; BBT bài toán Max/Min bắt buộc vẽ đúng miền (0; 6), (0; +∞), [a; b], tính đủ giá trị cụ thể dòng y (cấm ghi CĐ/CT chung chung), căn đúng 2 giá trị hai bên dấu || và bảo vệ dấu \\ trong ℝ \\ {1}."
     },
     {
       "id": "ACC_V22_AUTONOMOUS_RUNTIME_PATCH_REPLAY_AND_CONVERGENCE",
-      "directive": "Khi lỗi tái diễn trong vòng lặp tạo/sửa đề, Hội đồng AI tự tra cứu quy tắc trực tuyến, sinh bản vá an toàn qua 20/20 vòng kiểm định = 0 lỗi, áp dụng nóng ngay vào runtime và tự nạp lại bền vững qua otapReplaySavedRuntimePatches mỗi lần tải trang để hệ thống ngày càng thông minh mà không lặp lỗi cũ.",
-      "label": "Khi lỗi tái diễn trong vòng lặp tạo/sửa đề, Hội đồng AI tự tra cứu quy tắc trực tuyến, sinh bản vá an toàn qua 20/20 vòng kiểm định = 0 lỗi, áp dụng nóng ngay vào runtime và tự nạp lại bền vững qua otapReplaySavedRuntimePatches mỗi lần tải trang để hệ thống ngày càng thông minh mà không lặp lỗi cũ."
+      "directive": "Khi lỗi tái diễn trong vòng lặp tạo/sửa đề, Hội đồng AI tự tra cứu quy tắc trực tuyến, sinh bản vá an toàn qua 20/20 vòng kiểm định = 0 lỗi, áp dụng nóng ngay vào runtime và tự nạp lại bền vững qua otapReplaySavedRuntimePatches mỗi lần tải trang để hệ thống ngày càng thông minh mà không lặp lỗi cũ."
     },
     {
       "id": "ACC_V23_ZERO_TOUCH_3FILE_SELF_HEAL_AND_DEAD_CODE_PRUNE",
-      "directive": "Hoàn thiện quy trình AI tự động khép kín không cần thao tác tay trên đủ 3 file nguồn (js/app_main.js, du-lieu/ve-hinh-chuan.js, index.html): tự nhận diện lỗi MathType/SVG/câu hỏi -> tự đề xuất và chèn mã vá vào Khe An Toàn -> lặp kiểm định 20/20 vòng đến khi đạt 0 lỗi -> tự chạy 6 vòng tối ưu xóa lệnh rỗng, dấu chấm phẩy thừa, patch trùng (kiểm định 20/20 sau mỗi vòng để không lỗi chức năng) -> nạp nóng & tự đẩy lên GitHub.",
-      "label": "Hoàn thiện quy trình AI tự động khép kín không cần thao tác tay trên đủ 3 file nguồn (js/app_main.js, du-lieu/ve-hinh-chuan.js, index.html): tự nhận diện lỗi MathType/SVG/câu hỏi -> tự đề xuất và chèn mã vá vào Khe An Toàn -> lặp kiểm định 20/20 vòng đến khi đạt 0 lỗi -> tự chạy 6 vòng tối ưu xóa lệnh rỗng, dấu chấm phẩy thừa, patch trùng (kiểm định 20/20 sau mỗi vòng để không lỗi chức năng) -> nạp nóng & tự đẩy lên GitHub."
+      "directive": "Hoàn thiện quy trình AI tự động khép kín không cần thao tác tay trên đủ 3 file nguồn (js/app_main.js, du-lieu/ve-hinh-chuan.js, index.html): tự nhận diện lỗi MathType/SVG/câu hỏi -> tự đề xuất và chèn mã vá vào Khe An Toàn -> lặp kiểm định 20/20 vòng đến khi đạt 0 lỗi -> tự chạy 6 vòng tối ưu xóa lệnh rỗng, dấu chấm phẩy thừa, patch trùng (kiểm định 20/20 sau mỗi vòng để không lỗi chức năng) -> nạp nóng & tự đẩy lên GitHub."
     },
     {
       "id": "ACC_V24_6LAYER_SEMANTIC_MATH_VISUAL_DEDUP_3GRADES",
-      "directive": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu.",
-      "label": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu."
+      "directive": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu."
+    },
+    {
+      "id": "ACC_V24_UNIVERSAL_EXAM_EDITOR_MATERIALIZATION",
+      "directive": "Mọi đề thi/đề ôn luyện/đề thường xuyên/đề ma trận khi bấm nút Sửa đề đều phải hiện đầy đủ danh sách câu hỏi (tự dựng từ ma trận/ngân hàng qua buildQuestionsFromMatrix nếu chưa có pool cố định) kèm đủ 4 nút 👁️ Xem, ✏️ Sửa câu, 🔄 Thay thế (hỗ trợ cả AI lẫn đổi nhanh từ Ngân hàng) và 🗑️ Xóa."
+    },
+    {
+      "id": "ACC_V25_GV_DRAFT_ARCHIVE_AND_ROOM_CASCADE",
+      "directive": "Mỗi mục đề kiểm tra có thư mục Đề GV soạn nằm trên Level 1 (ẩn hoàn toàn với học sinh trên mọi thiết bị, hỗ trợ gom đề và Lưu & chuyển đi sang Level 1/2/3); Phòng thi chọn dần theo Khối → Mục → Level → Đề, liệt kê phòng theo Khối và hỗ trợ thời gian kết thúc hoặc không giới hạn."
+    },
+    {
+      "id": "ACC_V25_SOLVE_AUDIT_MATRIX_ATTACH_AND_TEACHER_OVERRIDE",
+      "directive": "Giao việc AI hỗ trợ Giải đề / Giải & sửa đề cho 1, nhiều hoặc tất cả đề kèm sổ lưu sai sót cho GV sửa lần lượt; Soạn đề ma trận hỗ trợ đính kèm đề Word/Excel, mã hóa MathType + nén ảnh nhẹ và gắn nhãn từng câu vào Ngân hàng; Khi GV sửa mức độ/nội dung bị quy tắc ràng buộc, hệ thống tạm chấp nhận & học ngay lệnh của GV."
+    },
+    {
+      "id": "ACC_V26_LEXER_ARROW_REGEX_AND_LASTINDEXOF_PATCH_SLOT",
+      "directive": "Sửa dứt điểm nguyên nhân js/app_main.js kẹt 14/20 vòng ở Tác vụ 7: nâng cấp 5 bộ phân tích từ vựng JS nhận diện chuẩn toán tử mũi tên => trước RegExp, dùng lastIndexOf có khóa dấu nháy cho athExtractPatchSlotCode & athInjectPatchIntoSlot để luôn đọc/chèn đúng Khe Vá cuối file, bổ sung isExamInVault và hiển thị rõ từng vòng lỗi nếu < 20/20."
+    },
+    {
+      "id": "ACC_V27_LAZY_ESSAY_GRADER_ONLINE_AND_PAPER_DUAL_MODE",
+      "directive": "Chấm tự luận tách mô-đun tải lười js/essay_grader.js: hỗ trợ học sinh làm online (thanh ký hiệu toán + chụp ảnh giấy nén nhẹ miễn chuyển tab 45s) và GV nạp ảnh bài giấy cả lớp; chấm 5 quy tắc theo biểu điểm nguyên tử 0,25đ ở cả 2 chế độ Gemini Pro (chấm lô 0đ) và Gemini API/Apps Script (tự động + lưu ảnh Google Drive), chép lại transcript trước khi chấm và gắn cờ cần GV duyệt."
+    },
+    {
+      "id": "ACC_V28_LAZY_WORD_EXAM_BUILDER_WITH_4TYPE_TAGGING",
+      "directive": "Tách mô-đun tải lười js/word_exam_builder.js cho chức năng Tạo đề từ file Word (.docx): tự nạp JSZip + Mammoth đa CDN (có dự phòng đọc XML trực tiếp chống lỗi PK binary), tự giải mã MathType/OMML + nén nhẹ ảnh, tách đủ 4 dạng câu hỏi (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận) để GV định dạng nhãn từng câu, lưu đề chuẩn theo quy trình web (Mục/Level/Đề GV soạn/Thi thử) và tự động nạp câu hỏi đã gắn nhãn vào Ngân hàng."
+    },
+    {
+      "id": "ACC_V29_4PART_DOCX_PDF_UNDERLINE_AND_STEP_ESSAY_RULES",
+      "directive": "Chuẩn hóa úp đề & chấm 4 phần (.docx & .pdf): (1) TN: dọc/ngang/bảng, bảo toàn gạch chân Word <w:u>/màu đỏ và vector gạch chân PDF (tách phương án an toàn không cắt đôi thẻ <u>), nhắc nếu thiếu [NB/TH/VD] hoặc ĐA; (2) Đ/S: gạch chân = ĐÚNG, đối chiếu lời giải a) ĐÚNG/SAI, giữ nhãn riêng từng ý; (3) TLN: tự rút đáp số cuối lời giải (Vậy a = 25); (4) TL: hỏi & chấm 4 ý × 0,25đ = 1đ (online từng bước/chụp ảnh, giấy quét WebP); PDF scan/lỗi font chuyển sang AI Vision."
+    },
+    {
+      "id": "ACC_V30_TYPOGRAPHY_KATEX_MATHTYPE_AND_UNIT_VN",
+      "directive": "Đồng nhất font Be Vietnam Pro (15.8px, đều nét) cho văn bản + KaTeX_Main/KaTeX_Math (1.05em) cho công thức toán; sửa dứt điểm lỗi \\uE01A trong \\setminus, tích hợp đủ 31 ký hiệu toán 10-11-12 từ otap_mathtype_font_patch, đổi đơn vị km/min -> km/phút, xóa dấu chấm lạc sau hình vẽ và chuẩn hóa Q1/Q3/ΔQ."
+    },
+    {
+      "id": "ACC_V30_VISUAL_HYGIENE_FAST_EXAM_AND_FULL_AI_CLONE",
+      "directive": "Cấm tuyệt đối chèn sơ đồ hộp sản xuất/lợi nhuận và cấm chèn 2 hình (đề + giải) vào câu hỏi; đẩy lệch nhãn drone_xyz kèm viền trắng chống che vectơ; tăng tốc mở Thi thử (<30ms, bỏ quét lại toàn kho); nhân bản AI lấy đủ 100% số câu đề gốc kể cả trong Đề GV soạn kèm chọn tỉ lệ không trùng & chế độ lưu; cho sửa trực tiếp S1-S4 và gợi ý không lộ đáp án khi thi online."
+    },
+    {
+      "id": "ACC_V31_SILENT_AUTO_HEAL_DAILY_ACTIONS_AND_900_QUEUE",
+      "directive": "Bật bảo trì ngầm không làm phiền GV (otapRunSilentAutoMaintenance) + workflow GitHub Actions chạy tự động hằng ngày lúc 02:00 VN; triển khai hàng đợi nộp điểm chống nghẽn 900 HS đồng loạt (jitter 0-8s + retry + mã biên lai + Apps Script LockService & CacheService)."
+    },
+    {
+      "id": "ACC_V31_MULTI_EXAM_ROOM_TASK1_SOURCES_STRICT_VD_AND_SVG_PRO",
+      "directive": "Phòng thi hỗ trợ nạp nhiều đề trong 1 mã phòng để tự phát xoay vòng cố định theo tên HS chống copy; Tác vụ 1 Giao việc AI hỗ trợ tạo đề từ đề có sẵn, từ file Word/PDF đính kèm (mã hóa trực tiếp OMML->Web HTML không cần LaTeX) và từ nhân bản; khóa bắt buộc 100% câu [VD] là bài toán thực tế; nâng cấp đồ họa SVG Pro (gradient/bóng mềm) + nén WebP tự động cho ảnh Nano Banana 3."
+    },
+    {
+      "id": "ACC_V32_MATHTYPE_MTEF_V5_PDF_BLOB_AND_SOLUTION_GUIDED_ESSAY",
+      "directive": "Giải mã trực tiếp MathType 5/6/7 OLE (FAT+MiniFAT+MTEF v5) trong .docx và xóa sạch ảnh WMF/EMF hỏng; sửa tải PDF.js bằng Blob Worker cùng nguồn + dự phòng disableWorker; tự nhận diện Khối 10/11/12 & phân tách Trả lời ngắn vs Tự luận; phần Tự luận thi online hỏi trực tiếp từng ý từ lời giải theo thang điểm 0,25đ kèm chấm tương đương tức thì."
+    },
+    {
+      "id": "ACC_V33_ONE_CLICK_ZIP_UPDATER_AND_EXTEST_FAST_SHUFFLER",
+      "directive": "Gộp Bước 1 + Bước 2 chuẩn kiến trúc tải lười (0 nút mới trên topbar): (1) js/one_click_updater.js cập nhật trọn gói file .zip lên GitHub trong 1 commit nguyên tử có kiểm định cú pháp JS/JSON/HTML trước khi đẩy; (2) js/extest_studio.js nhập/xuất LaTeX chuẩn ex_test 4 phần (\\choice, \\choiceTF, \\shortans, tự luận + \\loigiai) và trộn nhanh N mã đề (101..124, 0đ API) kèm bảng đáp án tổng hợp và đẩy 1 chạm vào Phòng thi nhiều đề chống copy."
+    },
+    {
+      "id": "ACC_V34_PASTE_TEACH_REALWORLD_SVG_AND_VISUAL_EXAM_ROOM",
+      "directive": "Bổ sung mô-đun tải lười js/paste_teach_studio.js ngay trong hộp Sửa câu hỏi cho phép GV dán câu hỏi nguồn ngoài (tự rã MathType/LaTeX/KaTeX sang ngôn ngữ web, vẽ lại ảnh dán bằng SVG giống nguyên bản và lưu làm bài mẫu thực tế để AI học diễn đạt tiếng Việt chuẩn, hợp tâm lý HS); thiết kế lại Phòng thi với bộ chọn đề trực quan (lọc Nguồn Tự do/Nghiêm túc/GV soạn, hiện mã #ID ngắn & xem trước Câu 1, nút 👁️ Xem đề/▶ Thi thử/✏️ Sửa đề ngay trên từng phòng đang mở)."
+    },
+    {
+      "id": "ACC_V35_ONE_PASTE_RTF_HTML_MATHTYPE_FIGURES_AND_COMPACT_UI",
+      "directive": "Nâng cấp khung dán câu nguồn ngoài sang vùng contenteditable đa luồng (text/html + text/rtf + kéo-thả .docx/.pdf/ảnh): tự giải mã MathType OLE (objdata -> MTEF v5 -> LaTeX) và bóc ảnh PNG/JPEG trực tiếp từ RTF clipboard, tự phân tách ảnh Đề bài (Hình a/giả thuyết) vs ảnh Lời giải (Hình b/lời giải), hỗ trợ vẽ lại toàn bộ hình sang SVG và tinh gọn thanh nút lệnh thành 1 hàng gọn mắt."
+    },
+    {
+      "id": "ACC_V36_GEMINI_429_ROTATION_GPRO_AND_EXAM_RENUMBER_SYNC",
+      "directive": "Sửa dứt điểm HTTP 429 bằng xoay vòng đa model (ưu tiên stable flash / flash-lite / hydrogen, cooldown model limit:0/RPD) kèm dự phòng Gemini Pro web 0đ API; tách Đáp án:/Lời giải:/Hình giữa dòng khi dán từ PDF và xóa đáp án cũ; đồng bộ tuyệt đối số thứ tự đề giữa thẻ ngoài & hộp chỉnh sửa (tách Đề GV soạn/Kho phòng thi, sắp xếp theo seqNumber) kèm 1 nút 🔢 Đồng bộ số đề & Dọn rác xóa sạch kho đề mồ côi."
+    },
+    {
+      "id": "ACC_V37_MATRIX_ESSAY_ROOM_EXCEL_AVL_PDF_GPRO_AND_SPLIT_BANK",
+      "directive": "Bổ sung cột Tự luận (1,0đ, NB/TH/VD) và tách NB/TH/VD cho Trả lời ngắn (0,5đ) trong bảng Ma trận (cuộn ngang, chuẩn hóa điểm 0,25/1,0/0,5/1,0); thêm nút 📊 Excel trực tiếp trên mỗi thẻ Phòng thi (tự kéo điểm mới từ Sheets, gom mọi mã đề trong phòng, xuất 2 sheet); nâng cấp AI học dạng toán dùng otapCallGeminiWithFallback + hỗ trợ học PDF/lô 0đ qua Gemini Pro web; thêm mô-đun tải lười js/bank_optimizer_v37.js nén lọc ảnh rác WMF/PNG thừa và xuất/đẩy Ngân hàng tách nhẹ theo Khối–Chương lên GitHub."
+    },
+    {
+      "id": "ACC_V38_MULTI_CHAPTER_PDF_LEARN_AND_PERSIST_FIX",
+      "directive": "Cho phép chọn 'ALL – Tất cả chương' trong AI Học từ ảnh/PDF (giữ đúng chapterId từng bài trong JSON thay vì ghi đè T12_C1); sửa lỗi otapLoadLearnedRulesFromGitHub & otapPushLearnedRulesToGitHubSilent làm mất learnedPatterns; nâng giới hạn nạp bài mẫu vào prompt AI (.slice(-18)); nạp sẵn trọn bộ 9 bài toán thực tế Toán 12 KNTT (C1–C2–C3) và 9 hình vẽ SVG 2 chế độ."
+    },
+    {
+      "id": "ACC_V39_GENERAL_24CH_VERIFIED_ESSAY_ENGINE_AND_LEARN_LOOP",
+      "directive": "Xây dựng bộ quy tắc sinh & kiểm chứng câu hỏi dẫn dắt Tự luận tổng quát cho đủ 24 chương Toán 10–11–12 trực tiếp từ nội dung câu hỏi, chương/bài và mức độ (NB 2 ý, TH 3 ý, VD 4 ý) kèm tường lửa 5 lớp chống lệch chương (cấm tuyệt đối bài Mệnh đề hỏi hệ BPT/đạo hàm); tự làm sạch câu tiếng Việt bị kẹt trong $...$; nối Bộ nhớ tự học vào AI Sửa câu + chip chọn nhanh + tự vá JSON True/False khi nạp lô PDF."
+    },
+    {
+      "id": "ACC_V40_FULL_KNTT_MATRIX_GOV_ACCOUNTS_STRICT_SWAP_AUTOLEARN",
+      "directive": "Tự chuẩn hóa đủ 24 chương & Bài tập cuối chương I..IX cho Toán 10–11–12 KNTT (bổ sung Bài tập cuối chương III Toán 10); đăng ký/đăng nhập Email HS/GV + bảng Admin duyệt/yêu cầu bổ sung/khóa/hạn mức riêng/xóa; phòng riêng GV cách ly + phân bổ dùng chung + giới hạn an toàn mặc định (5 đề AI/ngày, 15 sửa/thay câu/ngày, 1500 KB kho riêng, Admin tăng giảm tùy ý); khóa chặt Thay câu đúng chương/bài/mức độ (4 vòng phản biện); tự động học mọi chỉnh sửa mới của GV vào AI Tạo đề + xoay vòng chống lặp câu thực tế."
+    },
+    {
+      "id": "ACC_V41_FOLDER_LOCK_COMPACT_ACTIONS_STRICT_GV_SCOPE_UPLOAD_GUIDE",
+      "directive": "Bảo toàn trạng thái mở thư mục & vị trí cuộn trên toàn web (renderExamsPanel, renderLecturesTreePanel, renderPracticePanel, renderQuestionBankTreePanel) không tự nhảy ra thư mục ngoài khi thu hồi/xóa/chuyển; gom gọn thanh nút đề thi thành 1 hàng gọn sắc nét + menu ⋯ (không cắt chữ S.../C.../Ri...); khóa chặt phạm vi GV ở Phòng thi, Kho phòng thi, Thống kê, Xóa hết, Bài giảng & Ngân hàng; bổ sung hướng dẫn 4 bước gọn nhẹ khi nạp Word/PDF."
     }
   ],
   "errorRules": [
     {
       "id": "ERR_MATRIX_LOCK",
       "code": "ERR_MATRIX_LOCK",
-      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
-      "count": 1,
-      "updatedAt": "19/12/2026"
+      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Khối (10/11/12), Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
+      "count": 3,
+      "updatedAt": "20/12/2026"
     },
     {
       "id": "ERR_GRADE_FIREWALL",
@@ -333,107 +244,6 @@
       "directive": "Toán 10 tuyệt đối CẤM dùng không gian Oxyz, tọa độ 3D (x; y; z) và các mô hình drone_xyz / two_objects_xyz / drone_sphere (thuộc Toán 12).",
       "count": 1,
       "updatedAt": "20/12/2026"
-    },
-    {
-      "id": "ERR_ERR_INTRA_DUP",
-      "code": "ERR_INTRA_DUP",
-      "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1517,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "ERR_ERR_VISUAL_MISMATCH",
-      "code": "ERR_VISUAL_MISMATCH",
-      "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 561,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "ERR_ERR_OUT_OF_SCOPE",
-      "code": "ERR_OUT_OF_SCOPE",
-      "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 9061,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "ERR_ERR_LEVEL_DRIFT",
-      "code": "ERR_LEVEL_DRIFT",
-      "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 909,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "ERR_ERR_SHORT_LEN",
-      "code": "ERR_SHORT_LEN",
-      "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 7086,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "ERR_ERR_ANSWER_MISMATCH",
-      "code": "ERR_ANSWER_MISMATCH",
-      "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4843,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "ERR_ERR_MATHTYPE",
-      "code": "ERR_MATHTYPE",
-      "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 569,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "PIPE_my2dbdbf",
-      "code": "PIPE_HEAL",
-      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 10]: Trùng bối cảnh thực tế (force_vectors_2d) trong cùng đề",
-      "count": 1,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "AUTO_HEAL_5PY4",
-      "code": "AUTO_HEAL_5PY4",
-      "directive": "Bắt buộc xuất JSON sạch chuẩn RFC, escape kép mọi lệnh LaTeX và không kèm chữ thừa ngoài mảng JSON.",
-      "count": 1,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "AUTO_HEAL_NYKF",
-      "code": "AUTO_HEAL_NYKF",
-      "directive": "Tránh tái diễn lỗi tại [AI học từ ảnh]: Image input modality is not enabled for this model",
-      "count": 1,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_my2dv6zn",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động vào một vật đặt tại điểm O. Cho biết độ lớn \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "IMP_my2cd0k7",
-      "code": "IMPORT_MISSING_META",
-      "directive": "File \"DE 1- Latex -UP.docx\": nhắc GV bổ sung (⚠️ 1 câu thiếu nhãn [NB/TH/VD], ⚠️ 13 câu chưa rõ đáp án)",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "IMP_mxz0j1fe",
-      "code": "TYPE_CORRECT",
-      "directive": "GV đổi Câu 16 từ mcq sang short",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "AUTO_HEAL_4963",
-      "code": "AUTO_HEAL_4963",
-      "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
-      "count": 1,
-      "updatedAt": "25/12/2026"
     }
   ],
   "learnedPatterns": [
@@ -562,498 +372,6 @@
       "commonTraps": "Quên điều kiện a, b nguyên dương, nhầm dấu khi thay a=22-b vào phương trình trung bình, hoặc bấm nhầm độ lệch chuẩn s thay vì s².",
       "sceneKey": "c3_missing_freq_bars",
       "createdAt": "24/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb2_0",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B5_CHI_PHI_TRUNG_BINH_TCX",
-      "title": "Chi phí trung bình & Tiệm cận xiên (CLB Khởi nghiệp sổ tay kỷ yếu)",
-      "methodSummary": "Lập hàm chi phí trung bình C̄(x) = C(x)/x trên (0;100], tìm tiệm cận xiên y = ax+b, đạo hàm C̄'(x)=0 tìm cực tiểu và lập hàm lợi nhuận L(x)=R(x)-C(x) tìm GTLN.",
-      "sampleStemLatex": "Tổng chi phí sản xuất x cuốn sổ tay là $C(x)=0,5x^2+20x+800$ (nghìn đồng). Xét chi phí trung bình $\\overline{C}(x)=\\frac{C(x)}{x}$ trên $(0;100]$.",
-      "commonTraps": "Nhầm dấu đồng biến/nghịch biến trên (0;40), quên điều kiện x>0 khi chọn nghiệm C̄'(x)=0, nhầm giá bán 100 thành doanh thu cố định.",
-      "sceneKey": "c1_notebook_avg_cost",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb3_1",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B2_VAN_TOC_CUC_DAI_STEM",
-      "title": "Vận tốc tức thời cực đại xe mô hình năng lượng mặt trời STEM",
-      "methodSummary": "Từ hàm quãng đường bậc ba s(t) trên đoạn [0;T], lấy v(t)=s'(t) (bậc hai âm), giải v'(t)=0 rồi so sánh v(0), v(t₀), v(T) để tìm vận tốc lớn nhất.",
-      "sampleStemLatex": "Xe mô hình chạy với quãng đường $s(t)=-\\frac{1}{3}t^3+4t^2+9t$ (m), $t\\in[0;8]$. Tìm vận tốc lớn nhất của xe (m/s).",
-      "commonTraps": "Tìm GTLN của s(t) thay vì v(t)=s'(t), quên xét đầu mút đoạn [0;8].",
-      "sceneKey": "c1_solar_car_stem",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb4_2",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B5_TOI_UU_CAP_QUANG_BO_SONG",
-      "title": "Tối ưu chi phí kéo tuyến cáp quang từ bờ sông ra cù lao",
-      "methodSummary": "Đặt HM=x (0≤x≤AH), tính AM=AH-x và MB=√(x²+BH²), lập tổng chi phí f(x)=c₁(AH-x)+c₂√(x²+BH²), giải f'(x)=0 và so sánh f(0), f(x₀), f(AH).",
-      "sampleStemLatex": "Khoảng cách vuông góc BH=3 km, dọc bờ AH=10 km. Giá cáp bờ 30 tr/km, ngầm 50 tr/km. Tìm tổng chi phí thấp nhất (triệu đồng).",
-      "commonTraps": "Đặt nhầm biến AM=x làm căn thức cồng kềnh, quên nhân đúng đơn giá trên bờ và dưới sông, quên đối chiếu 0≤x≤10.",
-      "sceneKey": "c1_river_fiber_cable",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb4_3",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B8_FLYCAM_PHU_SONG_OXYZ",
-      "title": "Flycam bay thẳng đều trong Oxyz, hình chiếu & vùng phủ sóng",
-      "methodSummary": "Tính AB⃗=B-A, hình chiếu lên (Oxy) giữ (x;y;0), tốc độ v=|AB⃗|/t. Sau t₁ giây: AM⃗=(t₁/t)AB⃗ tìm M, rồi so sánh khoảng cách IM với bán kính phủ sóng R.",
-      "sampleStemLatex": "Flycam bay thẳng đều từ $A(10;20;0)$ đến $B(22;36;15)$ trong 5 s. Xét tốc độ bay và khả năng nằm trong vùng phủ sóng bán kính 20 m quanh $I(22;20;0)$.",
-      "commonTraps": "Nhầm hình chiếu lên (Oxy) thành (0;0;z), tính sai tỉ lệ thời gian t₁/t hoặc nhầm khoảng cách với bình phương khoảng cách.",
-      "sceneKey": "c2_flycam_stadium_xyz",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb5_4",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B6_LUC_CANG_3_DAY_TRONG_TAM",
-      "title": "Cân bằng lực hệ 3 dây cáp treo cụm đèn sân khấu (trọng tâm G)",
-      "methodSummary": "Dùng tính chất trọng tâm SA⃗+SB⃗+SC⃗=3SG⃗. Với dây dài l và cao độ SG=h, lực căng T mỗi dây thỏa (3T/l)·h = P ⟹ T = P·l/(3h).",
-      "sampleStemLatex": "Cụm đèn nặng $P=360$ N treo bằng 3 dây $SA=SB=SC=5$ m vào đỉnh tam giác đều trên trần, cách trần 4 m. Tính lực căng mỗi dây (N).",
-      "commonTraps": "Chia đều P/3 mà quên góc nghiêng h/l của dây cáp, tính nhầm đường cao SG thành bán kính ngoại tiếp đáy.",
-      "sceneKey": "c2_stage_lamp_3cables",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb5_5",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B7_PHAN_XA_LASER_DOI_XUNG_OXY",
-      "title": "Tối ưu đường truyền tia laser phản xạ gương phẳng trên (Oxy)",
-      "methodSummary": "Kiểm tra A, B cùng phía (Oxy) (zA·zB>0). Lấy đối xứng A'(xA;yA;-zA) qua (Oxy). Vị trí M tối ưu là giao điểm của A'B với mặt phẳng z=0 bằng đồng phương A'M⃗=kA'B⃗.",
-      "sampleStemLatex": "Đèn laser tại $A(2;1;3)$ chiếu xuống gương $M(x_M;y_M;0)\\in(Oxy)$ tới cảm biến $B(6;5;5)$ ngắn nhất. Tính $x_M+y_M$.",
-      "commonTraps": "Quên kiểm tra cùng phía trước khi lấy đối xứng, lấy sai dấu zA'=-zA, quên tìm tham số k sao cho zM=0.",
-      "sceneKey": "c2_laser_mirror_oxy",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb6_6",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B9_TU_PHAN_VI_NGOAI_LE_12A",
-      "title": "Khoảng biến thiên, tứ phân vị & kiểm tra ngoại lệ mẫu ghép nhóm",
-      "methodSummary": "Tính R=max-min, nội suy Q₁ (n/4) và Q₃ (3n/4) theo tần số tích lũy, ΔQ=Q₃-Q₁, ngưỡng ngoại lệ trên = Q₃+1,5ΔQ và ngưỡng dưới = Q₁-1,5ΔQ.",
-      "sampleStemLatex": "Khảo sát thời gian tự học (phút) 40 HS lớp 12A qua 5 nhóm từ $[30;60)$ đến $[150;180)$ (tần số 4, 10, 14, 8, 4). Xét R, Q₁, ΔQ và ngoại lệ 210 phút.",
-      "commonTraps": "Làm tròn ΔQ=49,5 thành 50, dùng nhầm tần số của nhóm trước thay vì tần số tích lũy khi nội suy Q₁/Q₃.",
-      "sceneKey": "c3_histogram_outlier_12a",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb7_7",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B10_PHUONG_SAI_DO_LECH_CHUAN_PIN",
-      "title": "Số trung bình, phương sai & độ lệch chuẩn thời lượng pin dự phòng",
-      "methodSummary": "Xác định giá trị đại diện cᵢ mỗi nhóm, tính x̄=Σnᵢcᵢ/n, phương sai s²=Σnᵢ(cᵢ-x̄)²/n và độ lệch chuẩn s=√s².",
-      "sampleStemLatex": "Kiểm tra thời lượng (giờ) 32 viên pin sạc: $[4;6):6$, $[6;8):10$, $[8;10):10$, $[10;12):6$. Tính độ lệch chuẩn s (giờ).",
-      "commonTraps": "Trả lời phương sai s²=4 thay vì độ lệch chuẩn s=2, hoặc quên lấy giá trị đại diện cᵢ=(uᵢ+uᵢ₊₁)/2.",
-      "sceneKey": "c3_battery_stddev_hist",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my28efb8_8",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B10_KHOI_PHUC_TAN_SO_PHUONG_SAI",
-      "title": "Khôi phục 2 tần số bị mờ a, b từ x̄ & tính phương sai mẫu ghép nhóm",
-      "methodSummary": "Lập hệ 2 phương trình bậc nhất: (1) tổng tần số Σnᵢ = n tìm a+b; (2) công thức trung bình Σnᵢcᵢ/n = x̄. Giải tìm a, b nguyên dương rồi tính s².",
-      "sampleStemLatex": "Chạy 100 m của 50 HS gồm 5 nhóm từ $[11;12)$ đến $[15;16)$ với tần số 5, a, 18, b, 5 và $\\overline{x}=13,3$ s. Khôi phục a, b và tính phương sai $s^2$.",
-      "commonTraps": "Quên điều kiện a, b nguyên dương, nhầm dấu khi thay a=22-b vào phương trình trung bình, hoặc bấm nhầm độ lệch chuẩn s thay vì s².",
-      "sceneKey": "c3_missing_freq_bars",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fby_0",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B3_NONG_DO_THUY_CANH_TCN",
-      "title": "Nồng độ dung dịch bể rau thủy canh & ý nghĩa tiệm cận ngang",
-      "methodSummary": "Lập hàm nồng độ C(t)=(c₀·q·t)/(V₀+q·t), tính đạo hàm C'(t)>0 để kết luận đồng biến, tìm tiệm cận ngang y=lim C(t) giải thích ngưỡng không vượt quá và giải C(t)=k kết hợp tính tốc độ tăng C'(t₀).",
-      "sampleStemLatex": "Bể có sẵn 200 lít nước tinh khiết, bơm thêm dung dịch 25 g/lít với lưu lượng 10 lít/phút. Nồng độ sau $t$ phút là $C(t)=\\frac{25t}{t+20}$ (g/lít). Xét giá trị, đạo hàm, tiệm cận ngang và tốc độ tăng nồng độ.",
-      "commonTraps": "Nhầm rằng hàm luôn tăng thì nồng độ sẽ vượt qua tiệm cận ngang y=25; tính sai đạo hàm thương C'(t).",
-      "sceneKey": "b2_c1_hydroponic_conc",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc0_1",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B5_TOI_UU_GIA_VE_DOANH_THU",
-      "title": "Lập hàm doanh thu theo giá vé & tìm giá vé tối ưu (Tuần lễ phim)",
-      "methodSummary": "Gọi x là giá vé (nghìn đồng), chuyển quy luật giảm giá → tăng lượng vé thành hàm bậc nhất n(x), đặt điều kiện n(x)>0, lập hàm bậc hai R(x)=x·n(x) và giải R'(x)=0 tìm đỉnh cực đại.",
-      "sampleStemLatex": "Rạp chiếu phim định giá 60 nghìn/vé bán được 160 vé/suất. Cứ giảm 5 nghìn/vé thì tăng 20 vé/suất. Tìm giá vé niêm yết $x$ (nghìn đồng) để doanh thu mỗi suất lớn nhất.",
-      "commonTraps": "Quên đổi mức giảm 5 nghìn thành tỉ lệ 4 vé mỗi 1 nghìn đồng; trả lời mức giảm giá (10) thay vì giá vé niêm yết (50).",
-      "sceneKey": "b2_c1_movie_ticket_rev",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc2_2",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B5_BE_KINH_DAI_GAP_DOI_RONG",
-      "title": "Tối ưu chi phí bể kính không nắp đáy hình chữ nhật dài gấp đôi rộng",
-      "methodSummary": "Gọi chiều rộng đáy x (x>0) ⇒ dài 2x, diện tích đáy S_đ=2x², từ V=2x²h rút h=V/(2x²), tính S_xq=6xh, lập hàm tổng chi phí T(x)=c_đ·S_đ+c_xq·S_xq và giải T'(x)=0.",
-      "sampleStemLatex": "Xây bể kính không nắp thể tích $16\\text{ m}^3$, đáy chữ nhật dài gấp đôi rộng. Giá đáy 750 nghìn/$\\text{m}^2$, kính quanh 500 nghìn/$\\text{m}^2$. Tìm tổng chi phí thấp nhất (triệu đồng).",
-      "commonTraps": "Nhầm diện tích xung quanh thành 4xh như đáy vuông thay vì 2(2x+x)h=6xh; quên quy đổi đơn vị nghìn đồng sang triệu đồng.",
-      "sceneKey": "b2_c1_glass_tank_2x",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc4_3",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B8_HAI_KHINH_KHI_CAU_OXYZ",
-      "title": "Khoảng cách, trung điểm & góc quan sát hai khinh khí cầu trong Oxyz",
-      "methodSummary": "Từ tọa độ A, B tính OA=|OA⃗|, OB=|OB⃗|, trung điểm I=((xA+xB)/2; (yA+yB)/2; (zA+zB)/2), khoảng cách AB=|AB⃗| và cos(AOB)=(OA⃗·OB⃗)/(OA·OB).",
-      "sampleStemLatex": "Hai khinh khí cầu ở $A(10;40;80)$ và $B(20;-40;40)$ trong $Oxyz$ (1 đơn vị = 1 m). Xét khoảng cách $OA$, trung điểm $I$ của $AB$, độ dài $AB$ và $\\cos\\widehat{AOB}$.",
-      "commonTraps": "Quên dấu âm của tung độ yB=-40 khi tính trung điểm I hoặc tích vô hướng OA⃗·OB⃗.",
-      "sceneKey": "b2_c2_two_balloons_xyz",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc5_4",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B8_CONG_CO_HOC_CAU_TRUC_OXYZ",
-      "title": "Tính công cơ học của lực không đổi nâng kiện hàng trong Oxyz",
-      "methodSummary": "Tính vectơ độ dịch chuyển AB⃗=(xB-xA; yB-yA; zB-zA) rồi áp dụng công thức công cơ học bằng tích vô hướng W = F⃗·AB⃗ = Fx·Δx + Fy·Δy + Fz·Δz (Jun).",
-      "sampleStemLatex": "Cần cẩu tác dụng lực $\\vec{F}=(40;30;50)$ (N) dịch chuyển kiện hàng từ $A(2;1;0)$ đến $B(10;7;4)$ (m). Tính công sinh ra (Jun).",
-      "commonTraps": "Nhầm lấy tọa độ điểm B thay vì hiệu tọa độ AB⃗=B-A; tính tích độ dài |F⃗|·|AB⃗| mà quên cos góc.",
-      "sceneKey": "b2_c2_crane_work_xyz",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc6_5",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B7_DIEM_CACH_DEU_3_DIEM_OXY",
-      "title": "Tìm điểm M thuộc mặt phẳng (Oxy) cách đều 3 cảm biến trong Oxyz",
-      "methodSummary": "Đặt M(x;y;0) ∈ (Oxy), lập MA²=MB² và MA²=MC² (tự triệt tiêu x², y²) thu được hệ bậc nhất 2 ẩn giải tìm (x;y), sau đó tính khoảng cách MA=√((x-xA)²+(y-yA)²+zA²).",
-      "sampleStemLatex": "Ba cảm biến đặt tại $A(5;8;6)$, $B(0;7;6)$, $C(9;3;3)$. Tìm khoảng cách từ trạm thu $M\\in(Oxy)$ cách đều $A, B, C$ tới mỗi cảm biến (m).",
-      "commonTraps": "Quên khai triển hằng đẳng thức khi triệt tiêu x², y²; dừng lại ở MA²=49 mà quên lấy căn bậc hai.",
-      "sceneKey": "b2_c2_equidistant_sensors_oxy",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc7_6",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B9_DIEN_NANG_50_HO_TRUNG_BINH_DQ",
-      "title": "Khoảng biến thiên, số trung bình & khoảng tứ phân vị điện năng 50 hộ",
-      "methodSummary": "Tính R=max-min, giá trị đại diện cᵢ, số trung bình x̄=Σnᵢcᵢ/50, nội suy Q₁ (n/4=12,5) và Q₃ (3n/4=37,5) theo tần số tích lũy rồi tính ΔQ=Q₃-Q₁.",
-      "sampleStemLatex": "Khảo sát điện năng (kWh) của 50 hộ: $[100;150):5$, $[150;200):12$, $[200;250):18$, $[250;300):10$, $[300;350):5$. Xét R, x̄ và ΔQ.",
-      "commonTraps": "Làm tròn ΔQ=81,25 thành 80; nhầm tần số tích lũy khi nội suy Q₁ hoặc Q₃.",
-      "sceneKey": "b2_c3_electric_50_homes",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc9_7",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DAP_XE",
-      "title": "Tính khoảng tứ phân vị mẫu ghép nhóm (CLB Đạp xe 40 học sinh)",
-      "methodSummary": "Tính tần số tích lũy (4; 12; 24; 34; 40), xác định nhóm chứa Q₁ (n/4=10) và Q₃ (3n/4=30), áp dụng công thức nội suy tuyến tính rồi tính ΔQ = Q₃ - Q₁.",
-      "sampleStemLatex": "Thống kê quãng đường đạp xe tuần (km) của 40 HS: $[10;20):4$, $[20;30):8$, $[30;40):12$, $[40;50):10$, $[50;60):6$. Tính khoảng tứ phân vị $\\Delta_Q$ (km).",
-      "commonTraps": "Dùng nhầm tần số nhóm thay vì tần số tích lũy trước đó; trừ ngược Q₁ - Q₃.",
-      "sceneKey": "b2_c3_cycling_iqr_hist",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fca_8",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B10_KHOI_PHUC_Q1_PHUONG_SAI_CAM",
-      "title": "Dùng tứ phân vị thứ nhất Q₁ khôi phục 2 tần số mờ & tính phương sai",
-      "methodSummary": "Từ cỡ mẫu n lập phương trình x+y=k. Xác định nhóm chứa Q₁ (n/4) từ giá trị Q₁ đã cho, thay vào công thức Q₁=u_m+((n/4-C)/x)·L giải ra x, suy ra y rồi tính x̄ và phương sai s².",
-      "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
-      "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
-      "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwc_0",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "KHOANG_THOI_GIAN_TAP_HOP_THAM_SO",
-      "title": "Giao, hợp, hiệu tập hợp số và tham số đầu mút trong bài toán khung giờ hoạt động",
-      "methodSummary": "Biểu diễn khung giờ bằng đoạn hoặc nửa khoảng trên trục số; tìm giao, hợp, hiệu; lập điều kiện bao hàm chú ý đầu mút đóng/mở để tìm giá trị nguyên của tham số.",
-      "sampleStemLatex": "Phòng Lab STEM mở cửa theo khung giờ $A=[7;15]$ và Phòng Tin học mở cửa theo khung giờ $B=(10;18]$. Có bao nhiêu giá trị nguyên của $m$ để khung giờ hội thảo $C=[m;m+3]$ nằm hoàn toàn trong khoảng thời gian cả hai phòng cùng mở cửa?",
-      "commonTraps": "Nhầm đầu mút ngoặc tròn ở $(10;15]$ thành ngoặc vuông nên lấy nhầm $m=10$, hoặc bỏ sót phần tử $10$ khi tính hiệu $A \\setminus B$.",
-      "sceneKey": "khung_gio_tap_hop",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwf_1",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "BIEU_DO_VEN_HAI_TAP_HOP",
-      "title": "Đếm số phần tử giao của hai tập hợp khảo sát đăng kí câu lạc bộ",
-      "methodSummary": "Tính số học sinh tham gia ít nhất một CLB bằng $n(A \\cup B) = N - n_0$; áp dụng công thức $n(A \\cap B) = n(A) + n(B) - n(A \\cup B)$.",
-      "sampleStemLatex": "Khảo sát $120$ học sinh về nguyện vọng đăng kí hai CLB Nhiếp ảnh và Robotics: có $68$ bạn chọn Nhiếp ảnh, $54$ bạn chọn Robotics và $19$ bạn không đăng kí CLB nào trong hai CLB trên. Hỏi có bao nhiêu học sinh đăng kí cả hai CLB?",
-      "commonTraps": "Quên trừ $19$ học sinh không đăng kí CLB nào trước khi áp dụng công thức hợp hai tập hợp.",
-      "sceneKey": "ven_hai_clb",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwg_2",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "BIEU_DO_VEN_BA_TAP_HOP",
-      "title": "Phân hoạch 7 miền rời nhau của ba tập hợp để tìm số phần tử thuộc đúng một tập",
-      "methodSummary": "Đặt ẩn $x = n(T \\cap E \\cap C)$ ở lõi giao ba; biểu diễn 3 miền giao đôi thuần túy và 3 miền đơn lẻ theo $x$; cộng đủ 7 miền bằng tổng số học sinh để tìm $x$.",
-      "sampleStemLatex": "Lớp $10\\text{A}1$ có $45$ học sinh đều dùng ít nhất một trong ba nền tảng Toán ($T$), Tiếng Anh ($E$), Lập trình ($C$). Biết $n(T)=24, n(E)=22, n(C)=18$ và số bạn dùng cả $T$ và $E$, $E$ và $C$, $T$ và $C$ lần lượt là $9, 7, 8$. Có bao nhiêu bạn dùng đúng một nền tảng?",
-      "commonTraps": "Trừ trùng phần giao ba $x$ nhiều lần khi biểu diễn miền chỉ thuộc một tập hợp, dẫn đến sai hệ số của $x$.",
-      "sceneKey": "ven_ba_nen_tang",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwh_3",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_MAX_DOANH_THU",
-      "title": "Tối ưu doanh thu gian hàng bằng hệ bất phương trình bậc nhất hai ẩn",
-      "methodSummary": "Gọi $x, y \\in \\mathbb{N}$ là số ly mỗi loại; lập hệ bất phương trình ràng buộc nguyên liệu và thời gian; vẽ miền nghiệm đa giác $OABC$ rồi tính hàm mục tiêu tại các đỉnh để tìm GTLN.",
-      "sampleStemLatex": "Gian hàng lớp $10\\text{A}2$ pha $x$ ly trà sữa ($100\\text{ ml}$ trà, $2$ phút, giá $24$ nghìn) và $y$ ly trà trái cây ($200\\text{ ml}$ trà, $3$ phút, giá $40$ nghìn) với tối đa $8000\\text{ ml}$ trà và $130$ phút. Tìm tổng doanh thu lớn nhất.",
-      "commonTraps": "Quên đổi $8$ lít sang $8000\\text{ ml}$, hoặc chỉ tính doanh thu ở hai đỉnh trên trục tọa độ mà bỏ sót giao điểm hai đường biên.",
-      "sceneKey": "mien_nghiem_doanh_thu",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwj_4",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_MIN_DINH_DUONG",
-      "title": "Tối thiểu hóa chi phí khẩu phần dinh dưỡng trên miền nghiệm không bị chặn",
-      "methodSummary": "Rút gọn hệ bất phương trình dạng $\\ge$; xác định 3 đỉnh góc của miền nghiệm không bị chặn ở góc phần tư thứ nhất; tính chi phí tại các đỉnh và đối chiếu điều kiện nguyên $x, y \\in \\mathbb{N}$.",
-      "sampleStemLatex": "Một vận động viên cần tối thiểu $700\\text{ kcal}$ và $32\\text{ g}$ đạm từ $x$ thanh loại A ($200\\text{ kcal}, 6\\text{ g}$ đạm, $25$ nghìn) và $y$ thanh loại B ($150\\text{ kcal}, 10\\text{ g}$ đạm, $22$ nghìn). Chi phí mua thấp nhất là bao nhiêu nghìn đồng?",
-      "commonTraps": "Gạch nhầm nửa mặt phẳng khi bất phương trình mang dấu $\\ge$ hoặc bỏ qua việc kiểm tra tọa độ đỉnh có nguyên hay không.",
-      "sceneKey": "mien_nghiem_dinh_duong",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwk_5",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_THUE_XE",
-      "title": "Tối ưu chi phí thuê đội xe kết hợp ràng buộc tải trọng và giới hạn số xe",
-      "methodSummary": "Thiết lập hệ gồm hai cận trên $0 \\le x \\le 10, 0 \\le y \\le 9$ và hai bất phương trình tải trọng $\\ge$; xác định 4 đỉnh tứ giác miền nghiệm $KMNP$ rồi so sánh chi phí $F(x;y)$.",
-      "sampleStemLatex": "Nhà trường cần chở $240$ học sinh và $12$ tấn thiết bị bằng tối đa $10$ xe A (chở $30$ người, $1$ tấn, $4$ triệu) và $9$ xe B (chở $20$ người, $2$ tấn, $3$ triệu). Chi phí thuê xe ít nhất là bao nhiêu triệu đồng?",
-      "commonTraps": "Quên ràng buộc giới hạn số lượng xe có sẵn ($x \\le 10, y \\le 9$) hoặc xác định nhầm giao điểm biên.",
-      "sceneKey": "mien_nghiem_thue_xe",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwm_6",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "DINH_LI_COSIN_DUONG_CAO_HO_NUOC",
-      "title": "Đo khoảng cách vượt hồ bằng định lí côsin và tính khoảng cách ngắn nhất tới đường thẳng",
-      "methodSummary": "Dùng định lí côsin tính cạnh $BC$; tính diện tích $S = \\frac{1}{2}AB\\cdot AC\\sin A$; kiểm tra hai góc $B, C$ nhọn để khẳng định khoảng cách ngắn nhất từ $A$ đến đoạn $BC$ là đường cao $AH = \\frac{2S}{BC}$.",
-      "sampleStemLatex": "Từ điểm quan sát $A$ bên bờ hồ đo được $AB=60\\text{ m}, AC=100\\text{ m}$ và $\\widehat{BAC}=120^\\circ$. Tính khoảng cách $BC$ giữa hai bến thuyền và khoảng cách ngắn nhất từ $A$ tới ca nô chạy thẳng từ $B$ đến $C$.",
-      "commonTraps": "Nhầm dấu $\\cos 120^\\circ = \\frac{1}{2}$ thay vì $-\\frac{1}{2}$, hoặc dùng đường cao $AH$ mà không kiểm tra chân đường cao $H$ có thuộc đoạn $BC$.",
-      "sceneKey": "ho_sinh_thai_cosin",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwo_7",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "DO_CHIEU_CAO_THAP_GIAC_KE",
-      "title": "Đo chiều cao tháp thẳng đứng từ hai góc nâng cùng phương có tính chiều cao giác kế",
-      "methodSummary": "Kẻ đường tầm ngắm ngang ở cao độ giác kế; tính góc đỉnh trong tam giác phụ rồi dùng định lí sin tính cạnh ngắm; nhân $\\sin 45^\\circ$ ra phần thân tháp trên tầm mắt và cộng chiều cao giác kế.",
-      "sampleStemLatex": "Đặt giác kế cao $1{,}5\\text{ m}$ tại hai điểm $A, B$ thẳng hàng với chân tháp $D$ ($B$ giữa $A, D$, $AB=50\\text{ m}$), đo góc nâng lên đỉnh $C$ lần lượt là $30^\\circ$ và $45^\\circ$. Tính chiều cao $CD$ (làm tròn hàng phần mười).",
-      "commonTraps": "Quên cộng chiều cao chân giác kế $1{,}5\\text{ m}$ ở bước cuối cùng hoặc làm tròn số quá sớm.",
-      "sceneKey": "do_thap_giac_ke",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwq_8",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "TRAC_DIA_HAI_COT_MOC_SONG",
-      "title": "Bài toán trắc địa đo khoảng cách hai cột mốc bên kia sông bằng định lí sin – côsin",
-      "methodSummary": "Áp dụng định lí sin trong hai tam giác $MAB, NAB$ tính $AM, AN$; lấy hiệu góc tại $A$ để có $\\widehat{MAN}$; dùng định lí côsin trong tam giác $MAN$ tìm $MN$.",
-      "sampleStemLatex": "Từ hai trạm $A, B$ cách nhau $100\\text{ m}$ trên bờ sông thẳng, ngắm hai cột mốc $M, N$ cùng phía bên kia sông đo được $\\widehat{MAB}=75^\\circ, \\widehat{NAB}=45^\\circ, \\widehat{MBA}=45^\\circ, \\widehat{NBA}=105^\\circ$. Tính khoảng cách $MN$ (làm tròn hàng phần mười).",
-      "commonTraps": "Cộng nhầm thay vì trừ hai góc $\\widehat{MAB}, \\widehat{NAB}$ khi hai điểm cùng phía so với $AB$, hoặc làm tròn sớm $AM, AN$.",
-      "sceneKey": "trac_dia_hai_moc",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwt_9",
-      "grade": "12",
-      "chapterId": "T12_C4",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "VECTO_TOA_DO_TICH_VO_HUONG_CONG",
-      "title": "Tọa độ vectơ dịch chuyển, kiểm tra vuông góc và công cơ học của hợp lực",
-      "methodSummary": "Tính tọa độ $\\overrightarrow{AB}, \\overrightarrow{BC}$ và độ dài; kiểm tra vuông góc qua $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=0$; cộng tọa độ lực thành hợp lực $\\overrightarrow{F}$ rồi tính công $A = \\overrightarrow{F}\\cdot\\overrightarrow{BC}$.",
-      "sampleStemLatex": "Trên sân Robotics gắn hệ trục $Oxy$, robot đi từ $A(1;2)$ đến $B(5;5)$ rồi tới $C(8;1)$. Trên đoạn $BC$, robot chịu hai lực $\\overrightarrow{F}_1=(20;-15)$ và $\\overrightarrow{F}_2=(-5;-5)$ (N). Tính công sinh bởi hợp lực trên đoạn $BC$.",
-      "commonTraps": "Trừ ngược điểm đầu trừ điểm cuối khi tìm vectơ dịch chuyển, hoặc sai dấu tích hai tung độ âm.",
-      "sceneKey": "robot_lo_trinh_oxy",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiww_10",
-      "grade": "12",
-      "chapterId": "T12_C4",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "TONG_HOP_LUC_VA_CAN_BANG_TREO",
-      "title": "Tổng hợp hai lực đồng quy và bài toán cân bằng ba lực treo dây cáp",
-      "methodSummary": "Dùng bình phương vô hướng $|\\overrightarrow{F}_1+\\overrightarrow{F}_2|^2 = F_1^2+F_2^2+2F_1F_2\\cos\\alpha$ cho bài kéo vật; với vật treo cân bằng dùng $\\overrightarrow{T}_1+\\overrightarrow{T}_2=-\\overrightarrow{P}$ rồi chiếu theo góc vuông giữa hai dây.",
-      "sampleStemLatex": "Một chiếc đèn sân khấu nặng $P=120\\text{ N}$ treo cân bằng vào trần nhà nằm ngang bởi hai dây cáp $OA, OB$ hợp với trần lần lượt các góc $30^\\circ$ và $60^\\circ$. Tính độ lớn lực căng $T_2$ của dây $OB$ (làm tròn hàng phần mười).",
-      "commonTraps": "Dùng dấu trừ thay vì dấu cộng trong công thức tổng hai vectơ lực, hoặc nhầm góc giữa dây $OB$ với phương thẳng đứng là $60^\\circ$ thay vì $30^\\circ$.",
-      "sceneKey": "can_bang_den_treo",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2mpiwz_11",
-      "grade": "12",
-      "chapterId": "T12_C5",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "NGOAI_LAI_IQR_VA_PHUONG_SAI_GOP_MAU",
-      "title": "Phát hiện giá trị bất thường theo IQR và tính phương sai mẫu số liệu gộp hai nhóm",
-      "methodSummary": "Tìm $Q_1, Q_3, \\Delta_Q$ để lọc ngoại lai vượt $Q_3+1{,}5\\Delta_Q$; với mẫu gộp hai tổ, tính $\\sum x_k = n_k\\bar{x}_k$ và $\\sum x_k^2 = n_k(s_k^2+\\bar{x}_k^2)$ rồi suy ra phương sai chung.",
-      "sampleStemLatex": "Tổ $1$ ($6$ bạn) làm trung bình $12$ móc khóa với phương sai $4$; Tổ $2$ ($4$ bạn) làm trung bình $17$ móc khóa với phương sai $9$. Gộp chung cả $10$ bạn thành một mẫu duy nhất thì phương sai của mẫu gộp bằng bao nhiêu?",
-      "commonTraps": "Lấy trung bình cộng hai phương sai thay vì cộng tổng bình phương $\\sum x_i^2$, hoặc quên giảm cỡ mẫu khi loại giá trị bất thường.",
-      "sceneKey": "thong_ke_gop_mau",
-      "createdAt": "25/12/2026"
-    }
-  ],
-  "runtimePatches": [
-    {
-      "id": "RP_my1ukt44",
-      "fileType": "app",
-      "summary": "Bổ sung bộ tiền/hậu xử lý MathType chuẩn hóa (sửa dấu phẩy thập phân, \\vectơ, mũ dấu, căn thức & dấu $ lẻ) • Tối ưu nén nhẹ thêm 47 KB (-3.3%)",
-      "code": "window._otapMathTypePreHooks = window._otapMathTypePreHooks || [];\nwindow._otapMathTypePreHooks.push(function (str) {\n    if (typeof str !== \"string\") return str;\n    var t = str\n        .replace(/(\\d)\\s*\\{\\s*,\\s*\\}\\s*(\\d)/g, \"$1,$2\")\n        .replace(/\\\\{1,2}vectơ/gi, \"vectơ\")\n        .replace(/\\\\{1,2}vec\\s+tơ/gi, \"vectơ\")\n        .replace(/\\\\{1,2}sqrt\\s*\\(([^()]+)\\)/g, \"\\\\sqrt{$1}\")\n        .replace(/([0-9a-zA-Z])\\s*\\^\\s*([+−-])(?![0-9a-zA-Z{])/g, \"$1^{$2}\");\n    var dc = (t.match(/\\$/g) || []).length;\n    if (dc % 2 === 1) t = t.replace(/\\$([^$]*)$/, \"$1\");\n    return t;\n});\n(window._otapAppliedAppPatches||window._otapAppliedIndexPatches||[]).push({ id: \"MT_AUTO_HEAL_STD\", at: \"2026-12-24T17:39:45.725Z\" });",
-      "createdAt": "00:40:35"
-    },
-    {
-      "id": "RP_my1v95vn",
-      "fileType": "vehinh",
-      "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG + Bổ sung scene travel_revenue và sửa triệt để NaN/undefined trong cot_dien_va_day_cap cho cả đề bài lẫn lời giải tô màu • Tối ưu nén nhẹ thêm 3 KB (-0.6%)",
-      "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-24T17:56:58.958Z\" });\n(function(){\n  if(typeof global === 'undefined') return;\n  var E = global.MATH_SVG_ENGINE = global.MATH_SVG_ENGINE || {};\n  \n  function safeNum(v, fallback){\n    var n = Number(v);\n    return (typeof n === 'number' && isFinite(n)) ? n : (fallback || 0);\n  }\n\n  E.createFallbackSvg = function(title, isSolution){\n    var bg = isSolution ? '#f0fdf4' : '#f8fafc';\n    var stroke = isSolution ? '#16a34a' : '#0284c7';\n    var textCol = isSolution ? '#15803d' : '#0369a1';\n    var label = String(title || 'Hình vẽ thực tế');\n    return '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 300\" width=\"100%\" height=\"100%\">' +\n      '<rect width=\"500\" height=\"300\" rx=\"8\" fill=\"' + bg + '\" stroke=\"' + stroke + '\" stroke-width=\"2\"/>' +\n      '<path d=\"M50 230 Q250 70 450 230\" fill=\"none\" stroke=\"' + stroke + '\" stroke-width=\"3\" stroke-dasharray=\"' + (isSolution ? 'none' : '6,6') + '\"/>' +\n      '<circle cx=\"250\" cy=\"150\" r=\"6\" fill=\"' + stroke + '\"/>' +\n      '<text x=\"250\" y=\"265\" text-anchor=\"middle\" fill=\"' + textCol + '\" font-size=\"14\" font-weight=\"bold\">' + label + (isSolution ? ' (Lời giải chi tiết)' : '') + '</text>' +\n      '</svg>';\n  };\n\n  E.renderTravelRevenue = function(opts, isSolution){\n    var bg = isSolution ? '#f0fdf4' : '#ffffff';\n    var strokeColor = isSolution ? '#16a34a' : '#2563eb';\n    var fillColor = isSolution ? 'rgba(34,197,94,0.2)' : 'rgba(37,99,235,0.08)';\n    return '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 300\" width=\"100%\" height=\"100%\">' +\n      '<rect width=\"500\" height=\"300\" rx=\"8\" fill=\"' + bg + '\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>' +\n      '<line x1=\"60\" y1=\"240\" x2=\"460\" y2=\"240\" stroke=\"#475569\" stroke-width=\"2\"/>' +\n      '<line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"240\" stroke=\"#475569\" stroke-width=\"2\"/>' +\n      '<path d=\"M60 220 Q 180 60, 280 120 T 440 70 L 440 240 L 60 240 Z\" fill=\"' + fillColor + '\"/>' +\n      '<path d=\"M60 220 Q 180 60, 280 120 T 440 70\" fill=\"none\" stroke=\"' + strokeColor + '\" stroke-width=\"3\"/>' +\n      (isSolution ? '<circle cx=\"280\" cy=\"120\" r=\"5\" fill=\"#dc2626\"/><text x=\"285\" y=\"115\" fill=\"#dc2626\" font-size=\"12\" font-weight=\"bold\">Cực đại R(x)</text>' : '') +\n      '<text x=\"260\" y=\"275\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"13\">Số lượng khách (x)</text>' +\n      '<text x=\"25\" y=\"30\" fill=\"#1e293b\" font-size=\"13\">Doanh thu R(x)</text>' +\n      '</svg>';\n  };\n\n  E.renderCotDienVaDayCap = function(opts, isSolution){\n    var o = opts || {};\n    var h1 = safeNum(o.h1, 12);\n    var h2 = safeNum(o.h2, 20);\n    var d = safeNum(o.d, 30);\n    if(d <= 0) d = 30;\n    var x = safeNum(o.x, (d * h1) / Math.max(0.001, h1 + h2));\n    \n    var mainColor = isSolution ? '#059669' : '#0284c7';\n    var wireColor = isSolution ? '#dc2626' : '#ea580c';\n    var bg = isSolution ? '#f0fdf4' : '#fafafa';\n    var ptX = safeNum(70 + (x / d) * 340, 220);\n\n    return '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 320\" width=\"100%\" height=\"100%\">' +\n      '<rect width=\"500\" height=\"320\" fill=\"' + bg + '\" rx=\"8\"/>' +\n      '<line x1=\"40\" y1=\"260\" x2=\"460\" y2=\"260\" stroke=\"#334155\" stroke-width=\"3\"/>' +\n      '<line x1=\"70\" y1=\"260\" x2=\"70\" y2=\"140\" stroke=\"#475569\" stroke-width=\"4\"/>' +\n      '<line x1=\"410\" y1=\"260\" x2=\"410\" y2=\"70\" stroke=\"#475569\" stroke-width=\"4\"/>' +\n      '<line x1=\"70\" y1=\"140\" x2=\"' + ptX + '\" y2=\"260\" stroke=\"' + wireColor + '\" stroke-width=\"2.5\"/>' +\n      '<line x1=\"410\" y1=\"70\" x2=\"' + ptX + '\" y2=\"260\" stroke=\"' + wireColor + '\" stroke-width=\"2.5\"/>' +\n      '<circle cx=\"' + ptX + '\" cy=\"260\" r=\"5\" fill=\"' + mainColor + '\"/>' +\n      (isSolution ? '<path d=\"M70 140 L' + ptX + ' 260 L410 70 Z\" fill=\"rgba(16,185,129,0.15)\" stroke=\"none\"/>' : '') +\n      '<text x=\"70\" y=\"285\" text-anchor=\"middle\" fill=\"#334155\" font-size=\"12\" font-weight=\"bold\">A</text>' +\n      '<text x=\"410\" y=\"285\" text-anchor=\"middle\" fill=\"#334155\" font-size=\"12\" font-weight=\"bold\">B</text>' +\n      '<text x=\"' + ptX + '\" y=\"285\" text-anchor=\"middle\" fill=\"' + mainColor + '\" font-size=\"12\" font-weight=\"bold\">S (Điểm nối)</text>' +\n      '</svg>';\n  };\n\n  var oldRealWorld = E.renderDualModeRealWorldSvg;\n  E.renderDualModeRealWorldSvg = function(sceneId, options, isSolution){\n    var id = String(sceneId || '');\n    var isSol = !!isSolution || id.indexOf('RW_SOL') !== -1 || id.indexOf('_sol') !== -1;\n    var cleanId = id.replace(/^RW_SOL:/, '').replace(/_sol$/, '');\n    \n    if(cleanId === 'travel_revenue'){\n      return E.renderTravelRevenue(options, isSol);\n    }\n    if(cleanId === 'cot_dien_va_day_cap'){\n      return E.renderCotDienVaDayCap(options, isSol);\n    }\n    \n    if(typeof oldRealWorld === 'function'){\n      try {\n        var res = oldRealWorld.call(this, sceneId, options, isSolution);\n        if(res && typeof res === 'string' && res.trim().length > 0 && res.indexOf('NaN') === -1 && res.indexOf('undefined') === -1 && res.indexOf('Infinity') === -1){\n          return res;\n        }\n      } catch(e) {}\n    }\n    return E.createFallbackSvg(cleanId || sceneId, isSol);\n  };\n})();",
-      "createdAt": "00:59:31"
-    },
-    {
-      "id": "RP_my1vavu1",
-      "fileType": "vehinh",
-      "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG + Bổ sung scene travel_revenue, sửa triệt để lỗi NaN/undefined trong cot_dien_va_day_cap và tối ưu tô màu chi tiết ở lời giải • Tối ưu nén nhẹ thêm 3 KB (-0.6%)",
-      "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-24T18:00:13.123Z\" });\n(function() {\n  var E = global.MATH_SVG_ENGINE || (global.MATH_SVG_ENGINE = {});\n  function safeNum(v, def) {\n    return (typeof v === 'number' && !isNaN(v) && isFinite(v)) ? v : (def || 0);\n  }\n  if (!E.scenes) E.scenes = {};\n  E.scenes['travel_revenue'] = function(params, mode) {\n    var isSol = mode === 'sol' || mode === 'solution' || mode === 'detail';\n    var w = 400, h = 240;\n    var strokeCol = isSol ? '#1e40af' : '#374151';\n    var fillCol = isSol ? 'rgba(59, 130, 246, 0.3)' : 'rgba(209, 213, 219, 0.4)';\n    var data = [80, 120, 150, 110, 170];\n    var svg = '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ' + w + ' ' + h + '\" width=\"100%\" height=\"100%\">';\n    svg += '<rect width=\"' + w + '\" height=\"' + h + '\" fill=\"#f9fafb\" rx=\"8\"/>';\n    svg += '<line x1=\"50\" y1=\"200\" x2=\"360\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"2\"/>';\n    svg += '<line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"2\"/>';\n    for (var i = 0; i < data.length; i++) {\n      var x = 75 + i * 55;\n      var barH = data[i];\n      var y = 200 - barH;\n      var color = (isSol && i === 4) ? '#ef4444' : fillCol;\n      svg += '<rect x=\"' + x + '\" y=\"' + y + '\" width=\"35\" height=\"' + barH + '\" fill=\"' + color + '\" stroke=\"' + strokeCol + '\" stroke-width=\"1.5\" rx=\"3\"/>';\n      if (isSol) {\n        svg += '<text x=\"' + (x + 17) + '\" y=\"' + (y - 6) + '\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1e1b4b\" font-weight=\"bold\">' + data[i] + '</text>';\n      }\n    }\n    svg += '<text x=\"205\" y=\"225\" font-size=\"12\" text-anchor=\"middle\" fill=\"#4b5563\">Thời gian</text>';\n    svg += '<text x=\"30\" y=\"20\" font-size=\"12\" text-anchor=\"middle\" fill=\"#4b5563\">Doanh thu</text>';\n    svg += '</svg>';\n    return svg;\n  };\n  E.scenes['cot_dien_va_day_cap'] = function(params, mode) {\n    var p = params || {};\n    var h1 = safeNum(p.h1, 120);\n    var h2 = safeNum(p.h2, 150);\n    var dist = safeNum(p.dist, 200);\n    var isSol = mode === 'sol' || mode === 'solution' || mode === 'detail';\n    var w = 420, h = 260;\n    var groundY = 220;\n    var x1 = 80, x2 = Math.min(380, x1 + dist);\n    var y1 = Math.max(20, groundY - h1);\n    var y2 = Math.max(20, groundY - h2);\n    var cx = (x1 + x2) / 2;\n    var cy = Math.min(groundY - 10, Math.max(y1, y2) + 30);\n    var pathD = 'M ' + x1 + ' ' + y1 + ' Q ' + cx + ' ' + cy + ' ' + x2 + ' ' + y2;\n    var svg = '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ' + w + ' ' + h + '\" width=\"100%\" height=\"100%\">';\n    svg += '<rect width=\"' + w + '\" height=\"' + h + '\" fill=\"#ffffff\" rx=\"6\"/>';\n    svg += '<line x1=\"30\" y1=\"' + groundY + '\" x2=\"390\" y2=\"' + groundY + '\" stroke=\"#15803d\" stroke-width=\"3\"/>';\n    if (isSol) {\n      var polyD = pathD + ' L ' + x2 + ' ' + groundY + ' L ' + x1 + ' ' + groundY + ' Z';\n      svg += '<path d=\"' + polyD + '\" fill=\"rgba(239, 68, 68, 0.15)\" stroke=\"none\"/>';\n    }\n    svg += '<line x1=\"' + x1 + '\" y1=\"' + groundY + '\" x2=\"' + x1 + '\" y2=\"' + y1 + '\" stroke=\"#4b5563\" stroke-width=\"4\"/>';\n    svg += '<line x1=\"' + x2 + '\" y1=\"' + groundY + '\" x2=\"' + x2 + '\" y2=\"' + y2 + '\" stroke=\"#4b5563\" stroke-width=\"4\"/>';\n    svg += '<path d=\"' + pathD + '\" stroke=\"' + (isSol ? '#dc2626' : '#2563eb') + '\" stroke-width=\"2.5\" fill=\"none\"/>';\n    if (isSol) {\n      svg += '<circle cx=\"' + cx + '\" cy=\"' + cy + '\" r=\"4\" fill=\"#dc2626\"/>';\n      svg += '<text x=\"' + cx + '\" y=\"' + (cy + 18) + '\" font-size=\"11\" text-anchor=\"middle\" fill=\"#b91c1c\" font-weight=\"bold\">Đỉnh võng f(x)</text>';\n    }\n    svg += '</svg>';\n    return svg;\n  };\n  var origRW = E.renderDualModeRealWorldSvg;\n  E.renderDualModeRealWorldSvg = function(sceneKey, params, mode) {\n    if (E.scenes && E.scenes[sceneKey]) {\n      return E.scenes[sceneKey](params, mode);\n    }\n    if (typeof origRW === 'function') {\n      var res = origRW.call(E, sceneKey, params, mode);\n      if (res && typeof res === 'string' && res.trim().length > 0) return res;\n    }\n    return E.scenes['travel_revenue'](params, mode);\n  };\n})();",
-      "createdAt": "01:00:51"
-    },
-    {
-      "id": "RP_my1vc00g",
-      "fileType": "vehinh",
-      "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
-      "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-24T18:01:40.284Z\" });",
-      "createdAt": "01:01:43"
-    },
-    {
-      "id": "RP_my1vct85",
-      "fileType": "vehinh",
-      "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
-      "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-24T18:02:17.992Z\" });",
-      "createdAt": "01:02:21"
-    },
-    {
-      "id": "RP_my2d9xns",
-      "fileType": "vehinh",
-      "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
-      "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-25T02:23:55.572Z\" });",
-      "createdAt": "09:24:00"
-    },
-    {
-      "id": "RP_my2dcm5y",
-      "fileType": "app",
-      "summary": "Khắc phục lỗi trùng bối cảnh thực tế force_vectors_2d trong cùng một đề thi toán 10. • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
-      "code": "(function() {\n  if (!window._otapQuestionRepairHooks) {\n    window._otapQuestionRepairHooks = [];\n  }\n  window._otapQuestionRepairHooks.push(function(questions) {\n    if (!Array.isArray(questions)) return questions;\n    var seenContexts = new Set();\n    return questions.map(function(q, index) {\n      if (q && q.context_id === 'force_vectors_2d') {\n        if (seenContexts.has('force_vectors_2d')) {\n          q.context_id = 'force_vectors_2d_alt_' + index;\n          if (q.content) {\n            q.content = q.content.replace(/hệ lực đồng phẳng/g, 'hệ lực tương đương thứ ' + index);\n          }\n        } else {\n          seenContexts.add('force_vectors_2d');\n        }\n      }\n      return q;\n    });\n  });\n})();",
-      "createdAt": "09:26:05"
-    },
-    {
-      "id": "RP_my2de1kl",
-      "fileType": "app",
-      "summary": "Loại bỏ hoặc đánh lại mã bối cảnh thực tế trùng lặp trong pipeline Toán 10 • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
-      "code": "(function() {\n  if (!window._otapQuestionRepairHooks) {\n    window._otapQuestionRepairHooks = [];\n  }\n  window._otapQuestionRepairHooks.push(function(questions) {\n    if (!Array.isArray(questions)) return questions;\n    var seenContexts = {};\n    for (var i = 0; i < questions.length; i++) {\n      var q = questions[i];\n      if (q && q.context_id === 'force_vectors_2d') {\n        if (seenContexts['force_vectors_2d']) {\n          q.context_id = 'force_vectors_2d_' + (i + 1);\n        } else {\n          seenContexts['force_vectors_2d'] = true;\n        }\n      }\n    }\n    return questions;\n  });\n})();",
-      "createdAt": "09:27:12"
-    },
-    {
-      "id": "RP_my2dfe7d",
-      "fileType": "app",
-      "summary": "Khắc phục lỗi trùng bối cảnh thực tế force_vectors_2d trong cùng một đề Toán 10 bằng cách lọc và tái gán ngữ cảnh. • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
-      "code": "(function() {\n  if (!window._otapQuestionRepairHooks) {\n    window._otapQuestionRepairHooks = [];\n  }\n  window._otapQuestionRepairHooks.push(function(questions) {\n    if (!Array.isArray(questions)) return questions;\n    var seenContexts = new Set();\n    return questions.map(function(q) {\n      if (q && q.context === 'force_vectors_2d') {\n        if (seenContexts.has('force_vectors_2d')) {\n          q.context = 'force_vectors_2d_alt_' + Math.random().toString(36).substring(2, 7);\n        } else {\n          seenContexts.add('force_vectors_2d');\n        }\n      }\n      return q;\n    });\n  });\n})();",
-      "createdAt": "09:28:15"
-    },
-    {
-      "id": "RP_my2dgval",
-      "fileType": "app",
-      "summary": "Khắc phục lỗi trùng bối cảnh thực tế force_vectors_2d trong cùng đề thi Toán 10 bằng cách lọc và đổi ID ngữ cảnh tự động. • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
-      "code": "(function() {\n  if (!window._otapQuestionRepairHooks) {\n    window._otapQuestionRepairHooks = [];\n  }\n  window._otapQuestionRepairHooks.push(function(questions) {\n    if (!Array.isArray(questions)) return questions;\n    var seenContexts = Object.create(null);\n    return questions.map(function(q, idx) {\n      if (q && q.context === 'force_vectors_2d') {\n        if (seenContexts['force_vectors_2d']) {\n          q.context = 'force_vectors_2d_' + (idx + 1);\n        } else {\n          seenContexts['force_vectors_2d'] = true;\n        }\n      }\n      return q;\n    });\n  });\n})();",
-      "createdAt": "09:29:23"
     }
   ]
 }
