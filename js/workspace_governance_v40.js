@@ -414,3 +414,192 @@ global.OTAP_GOV_V40={
   resetAdminGovernanceDefaults
 };
 })(window);
+
+// === OTAP_V41_ROSTER_LOCK_EXTENSION ===
+(function(global){
+  "use strict";
+  const ROSTER_LOCKS_KEY = "OTAP_ROSTER_LOCKS_V41";
+  const PRIVATE_ROOMS_KEY = "OTAP_PRIVATE_ROOMS_V41";
+  const PRIVATE_ASSIGNS_KEY = "OTAP_PRIVATE_ASSIGNS_V41";
+
+  function readJson(k, defVal){
+    try{ const r = JSON.parse(localStorage.getItem(k)||"null"); return r ?? defVal; }catch(_){ return defVal; }
+  }
+  function writeJson(k, v){
+    try{
+      if(typeof global.safeLocalSet === "function") global.safeLocalSet(k, JSON.stringify(v), true);
+      else localStorage.setItem(k, JSON.stringify(v));
+    }catch(_){}
+  }
+  function normContact(val){
+    const s = String(val||"").trim().toLowerCase();
+    if(!s) return "";
+    if(s.includes("@")) return "gmail:"+s;
+    const d = s.replace(/\D+/g,"");
+    if(d.length>=9) return "phone:"+(d.startsWith("84")&&d.length>=11 ? "0"+d.slice(2) : d);
+    return "";
+  }
+  async function hashPin(pin){
+    const clean = String(pin||"").trim();
+    if(!clean) return "";
+    if(global.crypto && global.crypto.subtle){
+      const buf = await global.crypto.subtle.digest("SHA-256", new TextEncoder().encode("OTAP_PIN:"+clean));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+    return "plain:"+clean;
+  }
+  function getDeviceSig(){
+    let sig = "";
+    try{ sig = localStorage.getItem("OTAP_DEVICE_SIG_V41") || ""; }catch(_){}
+    if(!sig){
+      sig = "DEV_" + Math.random().toString(36).slice(2,10).toUpperCase();
+      try{ localStorage.setItem("OTAP_DEVICE_SIG_V41", sig); }catch(_){}
+    }
+    return sig;
+  }
+  function rosterKey(cls, name){
+    return String(cls||"").trim().toUpperCase() + "::" + String(name||"").trim().toLowerCase();
+  }
+  function getRosterLock(cls, name){
+    const locks = readJson(ROSTER_LOCKS_KEY, {});
+    return locks[rosterKey(cls, name)] || null;
+  }
+  async function claimOrVerifyRosterLock(cls, name, contact, pin, isRegister){
+    const k = rosterKey(cls, name);
+    const ck = normContact(contact);
+    const locks = readJson(ROSTER_LOCKS_KEY, {});
+    const existing = locks[k];
+    const pinHash = await hashPin(pin);
+
+    if(!existing){
+      if(!isRegister) return { ok:true, tier:"GUEST", reason:"Chưa liên kết (chỉ xem đề chung)" };
+      if(!ck) return { ok:false, reason:"Vui lòng nhập Gmail hoặc SĐT hợp lệ để liên kết." };
+      if(!/^\d{4,6}$/.test(String(pin||"").trim())) return { ok:false, reason:"Vui lòng đặt mã PIN gồm 4–6 chữ số." };
+      locks[k] = { cls:String(cls).toUpperCase(), name, contactKey:ck, contactRaw:String(contact).trim(), pinHash, verified:true, updatedAt:new Date().toISOString() };
+      writeJson(ROSTER_LOCKS_KEY, locks);
+      const sUrl = global.siteConfig && global.siteConfig.sheetsUrl;
+      if(sUrl){
+        fetch(sUrl, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify({ action:"bindStudentRoster", lock:locks[k] }) }).catch(()=>{});
+      }
+      return { ok:true, tier:"VERIFIED", lock:locks[k] };
+    }
+
+    const contactMatch = ck && ck === existing.contactKey;
+    const pinMatch = pinHash && pinHash === existing.pinHash;
+    if(contactMatch || pinMatch){
+      return { ok:true, tier:"VERIFIED", lock:existing };
+    }
+    return { ok:false, reason:"Tên này đã được khóa 1–1 với tài khoản khác. Vui lòng nhập đúng Gmail/SĐT hoặc mã PIN của em (hoặc báo GV/Admin đặt lại PIN)." };
+  }
+  function resetRosterLockPin(cls, name){
+    const k = rosterKey(cls, name);
+    const locks = readJson(ROSTER_LOCKS_KEY, {});
+    if(!locks[k]) return false;
+    delete locks[k];
+    writeJson(ROSTER_LOCKS_KEY, locks);
+    return true;
+  }
+  function listRosterLocks(){
+    return Object.values(readJson(ROSTER_LOCKS_KEY, {}));
+  }
+  async function pullAccountsFromSheets(){
+    const sUrl = global.siteConfig && global.siteConfig.sheetsUrl;
+    if(!sUrl) return { ok:false, reason:"Chưa cấu hình sheetsUrl" };
+    try{
+      const sep = sUrl.includes("?") ? "&" : "?";
+      const r = await fetch(sUrl + sep + "action=getAccounts&t=" + Date.now(), { cache:"no-store" });
+      if(!r.ok) return { ok:false, reason:"HTTP " + r.status };
+      const data = await r.json();
+      const rows = Array.isArray(data.accounts) ? data.accounts : (Array.isArray(data) ? data : []);
+      if(!rows.length) return { ok:true, count:0 };
+      const st = loadGovState();
+      const map = new Map(st.accounts.map(a=>[normEmail(a.email), a]));
+      rows.forEach(row=>{
+        const em = normEmail(row.email || row.Email);
+        if(!em) return;
+        const prev = map.get(em);
+        const remoteTs = Number(row.updatedTs || 0);
+        const localTs = Number((prev && prev.updatedTs) || 0);
+        if(!prev || remoteTs >= localTs){
+          map.set(em, {
+            email: em,
+            name: row.name || row.Name || (prev && prev.name) || em,
+            role: row.role || row.Role || (prev && prev.role) || "teacher",
+            cls: row.cls || row.Class || (prev && prev.cls) || "",
+            status: row.status || row.Status || (prev && prev.status) || "pending",
+            adminNote: row.adminNote || (prev && prev.adminNote) || "",
+            createdAt: row.createdAt || (prev && prev.createdAt) || new Date().toLocaleString("vi-VN"),
+            updatedTs: remoteTs || Date.now()
+          });
+        }
+      });
+      st.accounts = [...map.values()];
+      saveGovState(st);
+      if(typeof renderAdminAccountsTable === "function") renderAdminAccountsTable();
+      return { ok:true, count:rows.length };
+    }catch(err){
+      return { ok:false, reason:err.message };
+    }
+  }
+  function syncAccountStatusToSheets(account){
+    const sUrl = global.siteConfig && global.siteConfig.sheetsUrl;
+    if(!sUrl || !account) return;
+    fetch(sUrl, {
+      method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify({ action:"updateAccountStatus", account })
+    }).catch(()=>{});
+  }
+  function getPrivateRooms(){ return readJson(PRIVATE_ROOMS_KEY, []); }
+  function savePrivateRooms(rooms){ writeJson(PRIVATE_ROOMS_KEY, rooms); }
+  function addVerifiedStudentToRoom(roomId, studentRosterKey){
+    const locks = readJson(ROSTER_LOCKS_KEY, {});
+    const lk = locks[studentRosterKey];
+    if(!lk || !lk.verified){
+      return { ok:false, reason:"Chỉ được thêm học sinh đã liên kết Gmail/SĐT và khóa danh tính vào phòng riêng GV." };
+    }
+    const rooms = getPrivateRooms();
+    const room = rooms.find(r=>r.id === roomId);
+    if(!room) return { ok:false, reason:"Không tìm thấy phòng riêng." };
+    room.members = Array.from(new Set([...(room.members||[]), studentRosterKey]));
+    savePrivateRooms(rooms);
+    return { ok:true };
+  }
+  function getPrivateAssignments(){ return readJson(PRIVATE_ASSIGNS_KEY, []); }
+  function addPrivateAssignment(targetRosterKey, cls, examIds, note){
+    const locks = readJson(ROSTER_LOCKS_KEY, {});
+    if(targetRosterKey && (!locks[targetRosterKey] || !locks[targetRosterKey].verified)){
+      return { ok:false, reason:"Học sinh chưa liên kết Gmail/SĐT — không thể giao riêng." };
+    }
+    const list = getPrivateAssignments();
+    list.unshift({ id:"PA_"+Date.now(), targetRosterKey:targetRosterKey||"", cls:String(cls||"").toUpperCase(), examIds:examIds||[], note:note||"", createdAt:new Date().toLocaleString("vi-VN") });
+    writeJson(PRIVATE_ASSIGNS_KEY, list);
+    return { ok:true };
+  }
+  function detectDuplicateDeviceInRoom(records, currentRec){
+    if(!currentRec || !currentRec.deviceSig || !currentRec.exam) return false;
+    return (records||[]).some(r =>
+      r && r !== currentRec &&
+      r.exam === currentRec.exam &&
+      r.deviceSig === currentRec.deviceSig &&
+      (r.name !== currentRec.name || r.cls !== currentRec.cls)
+    );
+  }
+
+  const prevGov = global.OTAP_GOV_V40 || {};
+  global.OTAP_GOV_V40 = Object.assign({}, prevGov, {
+    rosterKey,
+    getRosterLock,
+    claimOrVerifyRosterLock,
+    resetRosterLockPin,
+    listRosterLocks,
+    pullAccountsFromSheets,
+    syncAccountStatusToSheets,
+    getDeviceSig,
+    getPrivateRooms,
+    savePrivateRooms,
+    addVerifiedStudentToRoom,
+    getPrivateAssignments,
+    addPrivateAssignment,
+    detectDuplicateDeviceInRoom
+  });
+})(window);

@@ -12190,3 +12190,52 @@ if(typeof window!=="undefined"&&!window._otapMoreMenuDocBound){
 /* === OTAP_AI_PATCH_SLOT_APP_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_APP_END === */
+
+// === OTAP_V41_APPS_SCRIPT_ACCOUNTS_PATCH ===
+window.OTAP_V41_RECOMMENDED_APPS_SCRIPT_PATCH = `
+// Thêm vào doGet(e) và doPost(e) trên Google Apps Script của trường:
+// Sheet "TaiKhoan": email | name | role | cls | status | adminNote | createdAt | updatedTs
+// Sheet "RosterLocks": rosterKey | cls | name | contactKey | pinHash | updatedAt
+function handleAccountActionsGet(e) {
+  var action = (e && e.parameter && e.parameter.action) || "";
+  if (action === "getAccounts") {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName("TaiKhoan");
+    if (!sh) return ContentService.createTextOutput(JSON.stringify({accounts:[]})).setMimeType(ContentService.MimeType.JSON);
+    var vals = sh.getDataRange().getValues();
+    var rows = [];
+    for (var i = 1; i < vals.length; i++) {
+      if (!vals[i][0]) continue;
+      rows.push({email:vals[i][0], name:vals[i][1], role:vals[i][2], cls:vals[i][3], status:vals[i][4], adminNote:vals[i][5], createdAt:vals[i][6], updatedTs:Number(vals[i][7]||0)});
+    }
+    return ContentService.createTextOutput(JSON.stringify({accounts:rows})).setMimeType(ContentService.MimeType.JSON);
+  }
+  return null;
+}
+function handleAccountActionsPost(data) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (data.action === "registerAccount" || data.action === "updateAccountStatus") {
+    var acc = data.account || {};
+    var sh = ss.getSheetByName("TaiKhoan") || ss.insertSheet("TaiKhoan");
+    if (sh.getLastRow() === 0) sh.appendRow(["email","name","role","cls","status","adminNote","createdAt","updatedTs"]);
+    var vals = sh.getDataRange().getValues();
+    var foundRow = -1;
+    for (var i = 1; i < vals.length; i++) {
+      if (String(vals[i][0]).trim().toLowerCase() === String(acc.email||"").trim().toLowerCase()) { foundRow = i + 1; break; }
+    }
+    var rowData = [acc.email||"", acc.name||"", acc.role||"teacher", acc.cls||"", acc.status||"pending", acc.adminNote||"", acc.createdAt||new Date().toLocaleString("vi-VN"), Number(acc.updatedTs||Date.now())];
+    if (foundRow > 0) sh.getRange(foundRow, 1, 1, 8).setValues([rowData]);
+    else sh.appendRow(rowData);
+    return true;
+  }
+  if (data.action === "bindStudentRoster" && data.lock) {
+    var lk = data.lock;
+    var shL = ss.getSheetByName("RosterLocks") || ss.insertSheet("RosterLocks");
+    if (shL.getLastRow() === 0) shL.appendRow(["rosterKey","cls","name","contactKey","pinHash","updatedAt"]);
+    var rk = String(lk.cls||"").toUpperCase() + "::" + String(lk.name||"").toLowerCase();
+    shL.appendRow([rk, lk.cls||"", lk.name||"", lk.contactKey||"", lk.pinHash||"", lk.updatedAt||new Date().toISOString()]);
+    return true;
+  }
+  return false;
+}
+`;
