@@ -1,6 +1,6 @@
 {
   "version": "40.0",
-  "updatedAt": "2026-12-25T13:43:25.325Z",
+  "updatedAt": "2026-12-25T13:43:40.431Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -29,11 +29,11 @@
       "cls": "TỔ TOÁN",
       "phone": "",
       "note": "Toán",
-      "status": "pending",
+      "status": "approved",
       "adminNote": "",
       "customLimits": null,
       "createdAt": "20:43:25 25/12/2026",
-      "updatedTs": 1798206205325
+      "updatedTs": 1798206220431
     },
     {
       "id": "ACC_my31hfuw",
