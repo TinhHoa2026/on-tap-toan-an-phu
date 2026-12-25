@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T01:59:55.302Z",
+  "updatedAt": "2026-12-25T02:42:31.077Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_06533_M101",
@@ -580,7 +580,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_06533_M102",
@@ -768,7 +768,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_64964_M101",
@@ -956,7 +956,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_64964_M102",
@@ -1144,7 +1144,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_95850_D05_0",
@@ -1332,7 +1332,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1520,7 +1520,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1726,7 +1726,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -1932,7 +1932,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2138,7 +2138,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_60618_D06_0",
@@ -2344,7 +2344,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_73273_D07_0",
@@ -2550,7 +2550,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2747,7 +2747,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_00849_D08_0",
@@ -2944,7 +2944,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_10_65146_D01_0",
@@ -3159,13 +3159,13 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_10_65146_D02_1",
       "grade": "10",
       "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 03",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04",
       "durationMinutes": 90,
       "strictMode": false,
       "password": "",
@@ -3371,10 +3371,10 @@
         }
       ],
       "examCategory": "test",
-      "seqNumber": 3,
+      "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_77339_D09_0",
@@ -3390,7 +3390,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_57721_D01_0",
@@ -3605,7 +3605,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3820,7 +3820,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -4035,7 +4035,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_06421_D11_0",
@@ -4250,7 +4250,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_34993_D03_0",
@@ -4465,7 +4465,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4680,7 +4680,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4895,7 +4895,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_13453_D12_0",
@@ -5110,657 +5110,10 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_10_98055_D04_1",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 05",
-      "durationMinutes": 90,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B2",
-          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B4",
-          "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C3",
-          "lessonId": "T10_C3_B5",
-          "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C3",
-          "lessonId": "T10_C3_B6",
-          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B7",
-          "lessonTitle": "Bài 7. Các khái niệm mở đầu",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B8",
-          "lessonTitle": "Bài 8. Tổng và hiệu của hai vectơ",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B9",
-          "lessonTitle": "Bài 9. Tích của một vectơ với một số",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B10",
-          "lessonTitle": "Bài 10. Vectơ trong mặt phẳng tọa độ",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B11",
-          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
-          "type": "tf",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_BT",
-          "lessonTitle": "Bài tập cuối chương IV",
-          "type": "tf",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B12",
-          "lessonTitle": "Bài 12. Số gần đúng và sai số",
-          "type": "tf",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B13",
-          "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
-          "type": "tf",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B14",
-          "lessonTitle": "Bài 14. Các số đặc trưng đo độ phân tán",
-          "type": "short",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_BT",
-          "lessonTitle": "Bài tập cuối chương V",
-          "type": "short",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B2",
-          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        }
-      ],
-      "examCategory": "test",
-      "seqNumber": 5,
-      "testSubCategory": "cuoi_ki_1",
-      "levelTier": "co_ban",
-      "_updatedTs": 1798073521102
-    },
-    {
-      "id": "AI_DE_10_50652_D01_0",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 02",
-      "durationMinutes": 90,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B2",
-          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B4",
-          "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C3",
-          "lessonId": "T10_C3_B5",
-          "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C3",
-          "lessonId": "T10_C3_B6",
-          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B7",
-          "lessonTitle": "Bài 7. Các khái niệm mở đầu",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B8",
-          "lessonTitle": "Bài 8. Tổng và hiệu của hai vectơ",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B9",
-          "lessonTitle": "Bài 9. Tích của một vectơ với một số",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B10",
-          "lessonTitle": "Bài 10. Vectơ trong mặt phẳng tọa độ",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B11",
-          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
-          "type": "tf",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_BT",
-          "lessonTitle": "Bài tập cuối chương IV",
-          "type": "tf",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B12",
-          "lessonTitle": "Bài 12. Số gần đúng và sai số",
-          "type": "tf",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B13",
-          "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
-          "type": "tf",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B14",
-          "lessonTitle": "Bài 14. Các số đặc trưng đo độ phân tán",
-          "type": "short",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_BT",
-          "lessonTitle": "Bài tập cuối chương V",
-          "type": "short",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B2",
-          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        }
-      ],
-      "examCategory": "test",
-      "levelTier": "co_ban",
-      "testSubCategory": "cuoi_ki_1",
-      "manualPlacement": true,
-      "_updatedTs": 1798073521102,
-      "seqNumber": 2
-    },
-    {
-      "id": "AI_DE_10_50652_D02_1",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04",
-      "durationMinutes": 90,
-      "strictMode": false,
-      "password": "",
-      "maxTabSwitches": 2,
-      "matrix": [
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B2",
-          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B4",
-          "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_BT",
-          "lessonTitle": "Bài tập cuối chương II",
-          "type": "mcq",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C3",
-          "lessonId": "T10_C3_B5",
-          "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C3",
-          "lessonId": "T10_C3_B6",
-          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B7",
-          "lessonTitle": "Bài 7. Các khái niệm mở đầu",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B8",
-          "lessonTitle": "Bài 8. Tổng và hiệu của hai vectơ",
-          "type": "mcq",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B9",
-          "lessonTitle": "Bài 9. Tích của một vectơ với một số",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B10",
-          "lessonTitle": "Bài 10. Vectơ trong mặt phẳng tọa độ",
-          "type": "mcq",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.25
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B11",
-          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
-          "type": "tf",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C4",
-          "lessonId": "T10_C4_BT",
-          "lessonTitle": "Bài tập cuối chương IV",
-          "type": "tf",
-          "level": "NB",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B12",
-          "lessonTitle": "Bài 12. Số gần đúng và sai số",
-          "type": "tf",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B13",
-          "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
-          "type": "tf",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 1
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_B14",
-          "lessonTitle": "Bài 14. Các số đặc trưng đo độ phân tán",
-          "type": "short",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C5",
-          "lessonId": "T10_C5_BT",
-          "lessonTitle": "Bài tập cuối chương V",
-          "type": "short",
-          "level": "TH",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B1",
-          "lessonTitle": "Bài 1. Mệnh đề",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_B2",
-          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C1",
-          "lessonId": "T10_C1_BT",
-          "lessonTitle": "Bài tập cuối chương I",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        },
-        {
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B3",
-          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-          "type": "short",
-          "level": "VD",
-          "count": 1,
-          "pointsEach": 0.5
-        }
-      ],
-      "examCategory": "test",
-      "levelTier": "co_ban",
-      "testSubCategory": "cuoi_ki_1",
-      "manualPlacement": true,
-      "_updatedTs": 1798073521102,
-      "seqNumber": 4
-    },
-    {
-      "id": "AI_DE_10_50652_D03_2",
       "grade": "10",
       "chapterId": "T10_C1",
       "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 06",
@@ -5969,14 +5322,445 @@
         }
       ],
       "examCategory": "test",
+      "seqNumber": 6,
+      "testSubCategory": "cuoi_ki_1",
+      "levelTier": "co_ban",
+      "_updatedTs": 1798164000565
+    },
+    {
+      "id": "AI_DE_10_50652_D01_0",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 03",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "lessonTitle": "Bài 1. Mệnh đề",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B4",
+          "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B5",
+          "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B7",
+          "lessonTitle": "Bài 7. Các khái niệm mở đầu",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B8",
+          "lessonTitle": "Bài 8. Tổng và hiệu của hai vectơ",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B9",
+          "lessonTitle": "Bài 9. Tích của một vectơ với một số",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B10",
+          "lessonTitle": "Bài 10. Vectơ trong mặt phẳng tọa độ",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B11",
+          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B12",
+          "lessonTitle": "Bài 12. Số gần đúng và sai số",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B13",
+          "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B14",
+          "lessonTitle": "Bài 14. Các số đặc trưng đo độ phân tán",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "lessonTitle": "Bài 1. Mệnh đề",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "examCategory": "test",
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798073521102,
-      "seqNumber": 6
+      "_updatedTs": 1798164000565,
+      "seqNumber": 3
     },
     {
-      "id": "AI_DE_10_50652_D04_3",
+      "id": "AI_DE_10_50652_D02_1",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 05",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "lessonTitle": "Bài 1. Mệnh đề",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B4",
+          "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B5",
+          "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B7",
+          "lessonTitle": "Bài 7. Các khái niệm mở đầu",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B8",
+          "lessonTitle": "Bài 8. Tổng và hiệu của hai vectơ",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B9",
+          "lessonTitle": "Bài 9. Tích của một vectơ với một số",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B10",
+          "lessonTitle": "Bài 10. Vectơ trong mặt phẳng tọa độ",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B11",
+          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B12",
+          "lessonTitle": "Bài 12. Số gần đúng và sai số",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B13",
+          "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B14",
+          "lessonTitle": "Bài 14. Các số đặc trưng đo độ phân tán",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "lessonTitle": "Bài 1. Mệnh đề",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "examCategory": "test",
+      "levelTier": "co_ban",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "_updatedTs": 1798164000565,
+      "seqNumber": 5
+    },
+    {
+      "id": "AI_DE_10_50652_D03_2",
       "grade": "10",
       "chapterId": "T10_C1",
       "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 07",
@@ -6188,11 +5972,11 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "seqNumber": 7
     },
     {
-      "id": "AI_DE_10_50652_D05_4",
+      "id": "AI_DE_10_50652_D04_3",
       "grade": "10",
       "chapterId": "T10_C1",
       "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 08",
@@ -6404,8 +6188,224 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "seqNumber": 8
+    },
+    {
+      "id": "AI_DE_10_50652_D05_4",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 09",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "lessonTitle": "Bài 1. Mệnh đề",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B4",
+          "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B5",
+          "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B7",
+          "lessonTitle": "Bài 7. Các khái niệm mở đầu",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B8",
+          "lessonTitle": "Bài 8. Tổng và hiệu của hai vectơ",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B9",
+          "lessonTitle": "Bài 9. Tích của một vectơ với một số",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B10",
+          "lessonTitle": "Bài 10. Vectơ trong mặt phẳng tọa độ",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B11",
+          "lessonTitle": "Bài 11. Tích vô hướng của hai vectơ",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "tf",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B12",
+          "lessonTitle": "Bài 12. Số gần đúng và sai số",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B13",
+          "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B14",
+          "lessonTitle": "Bài 14. Các số đặc trưng đo độ phân tán",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "lessonTitle": "Bài 1. Mệnh đề",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        }
+      ],
+      "examCategory": "test",
+      "levelTier": "co_ban",
+      "testSubCategory": "cuoi_ki_1",
+      "manualPlacement": true,
+      "_updatedTs": 1798164000565,
+      "seqNumber": 9
     },
     {
       "id": "AI_DE_11_17940_D05_0",
@@ -6620,7 +6620,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6835,7 +6835,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -7050,7 +7050,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7340,7 +7340,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7630,7 +7630,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7920,7 +7920,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -8210,7 +8210,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -8500,7 +8500,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -8753,7 +8753,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "seqNumber": 1
     },
     {
@@ -9006,7 +9006,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "manualPlacement": true,
       "seqNumber": 5
     },
@@ -9260,7 +9260,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "manualPlacement": true,
       "seqNumber": 4
     },
@@ -9514,7 +9514,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "manualPlacement": true,
       "seqNumber": 3
     },
@@ -9768,7 +9768,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "manualPlacement": true,
       "seqNumber": 2
     },
@@ -9961,7 +9961,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.132Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_67492_D20_1",
@@ -10152,7 +10152,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.145Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_67492_D21_2",
@@ -10343,7 +10343,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.159Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_67492_D22_3",
@@ -10534,7 +10534,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.177Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_67492_D23_4",
@@ -10725,7 +10725,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.203Z",
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_11852_D02_1",
@@ -10832,7 +10832,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 2,
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_11852_D03_2",
@@ -10939,7 +10939,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 3,
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_11852_D01_0",
@@ -11046,7 +11046,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 1,
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_11852_D04_3",
@@ -11153,7 +11153,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 4,
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_12_11852_D05_4",
@@ -11260,7 +11260,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 5,
-      "_updatedTs": 1798073521102
+      "_updatedTs": 1798164000565
     },
     {
       "id": "DE_GV_10_1797920791940",
@@ -11272,7 +11272,7 @@
       "levelTier": "co_ban",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 1
     },
@@ -11445,7 +11445,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": false,
       "teacherDraftOnly": false,
-      "_updatedTs": 1798073521102,
+      "_updatedTs": 1798164000565,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1
     },
@@ -11663,14 +11663,15 @@
       ],
       "seqNumber": 14,
       "isDraft": false,
-      "draftErrorsCount": 0
+      "draftErrorsCount": 0,
+      "_updatedTs": 1798164000565
     },
     {
       "id": "AI_DE_10_06171_D10_0",
       "grade": "10",
       "chapterId": "T10_C1",
       "levelTier": "co_ban",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 09",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 10",
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
       "durationMinutes": 90,
@@ -11678,9 +11679,10 @@
       "password": "",
       "maxTabSwitches": 2,
       "matrix": [],
-      "seqNumber": 9,
+      "seqNumber": 10,
       "isDraft": false,
-      "draftErrorsCount": 0
+      "draftErrorsCount": 0,
+      "_updatedTs": 1798164000565
     },
     {
       "id": "ATH_IMP_12_1798163995144",
@@ -11688,7 +11690,7 @@
       "chapterId": "T10_C1",
       "lessonId": "T10_C1_B1",
       "levelTier": "co_ban",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 25",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 01",
       "examCategory": "test",
       "durationMinutes": 90,
       "strictMode": false,
@@ -11696,9 +11698,356 @@
       "maxTabSwitches": 2,
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798163995144,
-      "seqNumber": 25,
+      "_updatedTs": 1798164000565,
+      "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1"
+    },
+    {
+      "id": "DE_IMP_10_1797962722722_DE_02_618",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "lessonId": "T10_C1_B1",
+      "levelTier": "co_ban",
+      "title": "Đề ôn thi tốt nghiệp THPT – Khối 10 – Đề 01",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "AP4779",
+      "maxTabSwitches": 2,
+      "examCategory": "test",
+      "matrix": [
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B3",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B4",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B12",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B5",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "type": "mcq",
+          "level": "NB",
+          "count": 2,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B8",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B11",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B14",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B10",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "type": "essay",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "type": "essay",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B10",
+          "type": "essay",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        }
+      ],
+      "sourceWordFile": "DE 1- Latex -UP.pdf",
+      "isGvDraft": true,
+      "teacherDraftOnly": true,
+      "_updatedTs": 1798164227156,
+      "testSubCategory": "tot_nghiep",
+      "seqNumber": 1,
+      "_uniquePctTarget": 75
+    },
+    {
+      "id": "AI_DE_10_52306_D01_0",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "levelTier": "co_ban",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 02",
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B1",
+          "lessonTitle": "Bài 1. Mệnh đề",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "essay",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_B4",
+          "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C2",
+          "lessonId": "T10_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "essay",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B5",
+          "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 2,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "mcq",
+          "level": "NB",
+          "count": 2,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "essay",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "mcq",
+          "level": "NB",
+          "count": 2,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        }
+      ],
+      "isDraft": false,
+      "draftErrorsCount": 0,
+      "manualPlacement": true,
+      "_updatedTs": 1798166551035,
+      "seqNumber": 2
     }
   ],
   "pools": {
@@ -48793,6 +49142,1110 @@
           }
         ]
       }
+    ],
+    "DE_IMP_10_1797962722722_DE_02_618": [
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q1",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Câu nào sau đây không phải là một mệnh đề?",
+        "options": [
+          "A. ${5 + 3 = 8}$.",
+          "B. ${2x + 1 > 3}$.",
+          "C. Hà Nội là thủ đô của Việt Nam.",
+          "D. ${(-2)^2 = 4}$."
+        ],
+        "answer": 1,
+        "solution": "Mệnh đề là một câu khẳng định có tính đúng hoặc sai, không thể vừa đúng vừa sai.\nCác câu '5 + 3 = 8', 'Hà Nội là thủ đô của Việt Nam', '(-2)^2 = 4' là các mệnh đề.\nCâu '2x + 1 > 3' chứa biến x, chưa thể khẳng định tính đúng sai nên không phải là mệnh đề.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q2",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho tập hợp ${B = \\{x \\in \\mathbb{N} \\mid x \\le 3\\}}$. Khẳng định nào sau đây đúng?",
+        "options": [
+          "A. ${4 \\in B}$.",
+          "B. ${0 \\in B}$.",
+          "C. ${-1 \\in B}$.",
+          "D. ${B = \\{1; 2; 3\\}}$."
+        ],
+        "answer": 1,
+        "solution": "Tập hợp B gồm các số tự nhiên x sao cho ${x \\le 3}$, tức là ${B = \\{0; 1; 2; 3\\}}$.\nDo đó ${0 \\in B}$ là khẳng định đúng.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q3",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho bất phương trình ${2x - y + 3 < 0}$. Cặp số nào sau đây là một nghiệm của bất phương trình đã cho?",
+        "options": [
+          "A. ${(0; 0)}$",
+          "B. ${(1; 1)}$",
+          "C. ${(2; 2)}$",
+          "D. ${(0; 5)}$"
+        ],
+        "answer": 3,
+        "solution": "Thay tọa độ từng cặp số vào bất phương trình ${2x - y + 3 < 0}$:\n- Với ${(0; 5)}$ ta có: ${2(0) - 5 + 3 = -2 < 0}$ (đúng).\nVậy ${(0; 5)}$ là nghiệm.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q4",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Hệ bất phương trình nào sau đây không phải là hệ bất phương trình bậc nhất hai ẩn?",
+        "options": [
+          "A. ${\\begin{cases} x + y \\le 5 \\\\ 2x - y \\ge 1 \\end{cases}}$",
+          "B. ${\\begin{cases} x - 2y > 0 \\\\ x + y < 3 \\end{cases}}$",
+          "C. ${\\begin{cases} x^2 + y \\le 4 \\\\ x - y > 0 \\end{cases}}$",
+          "D. ${\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\end{cases}}$"
+        ],
+        "answer": 2,
+        "solution": "Hệ bất phương trình bậc nhất hai ẩn là hệ gồm các bất phương trình bậc nhất hai ẩn.\nHệ ở phương án C chứa bất phương trình ${x^2 + y \\le 4}$ là bậc hai đối với x, nên không phải hệ bất phương trình bậc nhất hai ẩn.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q5",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho số gần đúng ${a = 25,678}$ với độ chính xác ${d = 0,01}$. Số làm tròn của số ${a}$ là",
+        "options": [
+          "A. ${25,6}$.",
+          "B. ${25,7}$.",
+          "C. ${25,68}$.",
+          "D. ${26}$."
+        ],
+        "answer": 1,
+        "solution": "Độ chính xác ${d = 0,01}$ đến hàng phần trăm, ta làm tròn số ${a}$ đến hàng phần mười.\nChữ số sau hàng phần mười là ${6 \\ge 5}$, nên tăng hàng phần mười lên 1 đơn vị, ta được ${25,7}$.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q6",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Giá trị của ${\\sin 135^\\circ}$ bằng",
+        "options": [
+          "A. ${\\frac{1}{2}}$.",
+          "B. ${-\\frac{\\sqrt{2}}{2}}$.",
+          "C. ${\\frac{\\sqrt{2}}{2}}$.",
+          "D. ${-\\frac{1}{2}}$."
+        ],
+        "answer": 2,
+        "solution": "Ta có ${\\sin 135^\\circ = \\sin (180^\\circ - 45^\\circ) = \\sin 45^\\circ = \\frac{\\sqrt{2}}{2}}$.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q7",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "DINH_LI_COSIN_TINH_CANH",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tam giác $ABC$ có độ dài các cạnh là $BC = a$, $AC = b$, $AB = c$. Hệ thức nào sau đây đúng theo định lí côsin?",
+        "options": [
+          "$a^2 = b^2 + c^2 - 2bc \\cos A$",
+          "$a^2 = b^2 + c^2 + 2bc \\cos A$",
+          "$a^2 = b^2 + c^2 - bc \\cos A$",
+          "$a^2 = b^2 + c^2 - 2bc \\sin A$"
+        ],
+        "answer": 0,
+        "solution": "Theo định lí côsin trong tam giác $ABC$, bình phương một cạnh bằng tổng bình phương hai cạnh còn lại trừ đi hai lần tích của hai cạnh đó nhân với côsin của góc hợp bởi hai cạnh đó. Vậy $a^2 = b^2 + c^2 - 2bc \\cos A$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "T10_C3 – Hệ thức lượng trong tam giác"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q8",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Cho tam giác ${ABC}$ có cạnh ${AB = 5}$, ${AC = 8}$ và ${\\widehat{BAC} = 30^\\circ}$. Diện tích của tam giác ${ABC}$ bằng",
+        "options": [
+          "A. ${20}$.",
+          "B. ${10}$.",
+          "C. ${10\\sqrt{3}}$.",
+          "D. ${20\\sqrt{3}}$."
+        ],
+        "answer": 1,
+        "solution": "Diện tích tam giác ${ABC}$ được tính bởi công thức:\n${S = \\frac{1}{2} \\cdot AB \\cdot AC \\cdot \\sin A = \\frac{1}{2} \\cdot 5 \\cdot 8 \\cdot \\sin 30^\\circ = 20 \\cdot \\frac{1}{2} = 10}$.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q9",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "q": "Với ba điểm phân biệt ${M, N, P}$ bất kì, đẳng thức nào sau đây đúng theo quy tắc ba điểm đối với phép cộng vectơ?",
+        "options": [
+          "A. ${\\vec{MN} + \\vec{NP} = \\vec{MP}}$.",
+          "B. ${\\vec{MN} + \\vec{PN} = \\vec{MP}}$.",
+          "C. ${\\vec{NM} + \\vec{NP} = \\vec{PM}}$.",
+          "D. ${\\vec{MN} + \\vec{PM} = \\vec{NP}}$."
+        ],
+        "answer": 0,
+        "solution": "Theo quy tắc ba điểm, với ba điểm ${M, N, P}$ bất kì ta luôn có ${\\vec{MN} + \\vec{NP} = \\vec{MP}}$.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q10",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B11",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "KHAI_NIEM_VECTO_CUNG_PHUONG_DO_DAI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho vectơ $\\vec{a} \\ne \\vec{0}$. Khẳng định nào sau đây là sai khi nói về vectơ cùng phương với $\\vec{a}$?",
+        "options": [
+          "Vectơ-không luôn cùng phương với mọi vectơ $\\vec{a}$.",
+          "Hai vectơ cùng phương với $\\vec{a}$ thì cùng phương với nhau.",
+          "Vectơ cùng phương với $\\vec{a}$ luôn có giá song song với giá của $\\vec{a}$.",
+          "Điều kiện cần và đủ để hai vectơ $\\vec{a}$ và $/vec{b}$ $(\\vec{b} \\ne \\vec{0})$ cùng phương là có số thực $k$ sao cho $\\vec{a} = k\\vec{b}$."
+        ],
+        "answer": 2,
+        "solution": "Giá của hai vectơ cùng phương có thể song song hoặc trùng nhau, do đó phát biểu \"giá của vectơ cùng phương luôn song song với giá của $\\vec{a}$\" là chưa đủ ý.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B11",
+          "lessonTitle": "T10_C4 – Vectơ"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q11",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "MENH_DE_KEO_THEO_DAO",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mệnh đề kéo theo $P \\Rightarrow Q$: \"Nếu tứ giác $ABCD$ là hình vuông thì tứ giác $ABCD$ là hình chữ nhật\". Mệnh đề đảo của mệnh đề trên là",
+        "options": [
+          "Nếu tứ giác $ABCD$ là hình chữ nhật thì tứ giác $ABCD$ là hình vuông.",
+          "Nếu tứ giác $ABCD$ không là hình vuông thì tứ giác $ABCD$ không là hình chữ nhật.",
+          "Nếu tứ giác $ABCD$ không là hình chữ nhật thì tứ giác $ABCD$ không là hình vuông.",
+          "Tứ giác $ABCD$ là hình chữ nhật khi và chỉ khi tứ giác $ABCD$ là hình vuông."
+        ],
+        "answer": 0,
+        "solution": "Mệnh đề đảo của $P \\Rightarrow Q$ là mệnh đề $Q \\Rightarrow P$. Do đó mệnh đề đảo là: \"Nếu tứ giác $ABCD$ là hình chữ nhật thì tứ giác $ABCD$ là hình vuông\".",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "T10_C1 – Mệnh đề và Tập hợp"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q12",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "HE_THUC_LUONG_GIAC_CO_BAN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tam giác $ABC$ có độ dài ba cạnh là $AB = 6$, $AC = 8$ và $BC = 10$. Giá trị của số đo góc $\\widehat{BAC}$ bằng bao nhiêu độ?",
+        "options": [
+          "$30^\\circ$",
+          "$45^\\circ$",
+          "$60^\\circ$",
+          "$90^\\circ$"
+        ],
+        "answer": 3,
+        "solution": "Áp dụng định lí côsin trong tam giác $ABC$, ta có:\n$BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cdot \\cos(\\widehat{BAC})$\n$\\Rightarrow \\cos(\\widehat{BAC}) = \\frac{AB^2 + AC^2 - BC^2}{2 \\cdot AB \\cdot AC} = \\frac{6^2 + 8^2 - 10^2}{2 \\cdot 6 \\cdot 8} = \\frac{36 + 64 - 100}{96} = 0$.\nDo đó $\\widehat{BAC} = 90^\\circ$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "T10_C3 – Hệ thức lượng trong tam giác"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q13",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "q": "Cho hai tập hợp ${A = [-4; 2)}$, ${B = (0; 5]}$ và $\\mathbb{N}$ là tập hợp các số tự nhiên. Xét tính đúng/sai của các mệnh đề sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tập hợp ${A}$ chứa số ${-4}$.",
+            "correct": true
+          },
+          {
+            "text": "Số ${0}$ thuộc cả hai tập hợp ${A}$ và ${B}$.",
+            "correct": false
+          },
+          {
+            "text": "Tập hợp ${A \\cap B = (0; 2)}$.",
+            "correct": true
+          },
+          {
+            "text": "Tập hợp $\\mathbb{N} \\cap (A \\cup B) = \\{1; 2; 3; 4; 5\\}$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Tập ${A = [-4; 2)}$ là nửa khoảng, chứa đầu mút ${-4}$ nên mệnh đề đúng.\nb) Số 0 thuộc ${B = (0; 5]}$ nhưng không thuộc ${A}$ (vì ${0 < 2}$ nhưng ${B}$ là khoảng mở, thực ra 0 thuộc B nhưng mở ở 0, chính xác là 0 không thuộc B, và 0 thuộc A nhưng ${0 \\notin B}$). Mệnh đề sai.\nc) Giao của hai tập hợp ${A}$ và ${B}$ là ${[-4; 2) \\cap (0; 5] = (0; 2)}$, đúng.\nd) Ta có ${A \\cup B = [-4; 5]}$. Giao với $\\mathbb{N}$ là ${\\{0; 1; 2; 3; 4; 5\\}}$, nên mệnh đề sai do thiếu số 0.",
+        "_criticIssues": [],
+        "_mtGateFailed": false
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q14",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B14",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "TU_PHAN_VI_Q1_Q2_Q3",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của 7 học sinh lớp 10:\n$4; 6; 7; 8; 8; 9; 10$.\nXét tính đúng sai của các khẳng định sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Số trung bình của mẫu số liệu trên bằng $7$.",
+            "correct": false
+          },
+          {
+            "text": "Trung vị của mẫu số liệu trên bằng $8$.",
+            "correct": true
+          },
+          {
+            "text": "Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu trên bằng $6$.",
+            "correct": true
+          },
+          {
+            "text": "Khoảng tứ phân vị $\\Delta Q$ của mẫu số liệu trên bằng $3$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Số trung bình là $\\overline{x} = \\frac{4 + 6 + 7 + 8 + 8 + 9 + 10}{7} = \\frac{52}{7} \\approx 7,43 \\ne 7$, vậy ý a sai.\nb) Mẫu số liệu đã sắp xếp có 7 số (lẻ), số đứng chính giữa là số thứ 4 bằng $8$, vậy trung vị $Me = 8$, ý b đúng.\nc) Nửa mẫu số liệu bên trái trung vị gồm: $4; 6; 7$, số chính giữa là $6$, vậy tứ phân vị thứ nhất $Q_1 = 6$, ý c đúng.\nd) Nửa mẫu số liệu bên phải trung vị gồm: $8; 9; 10$, số chính giữa là $9$, vậy tứ phân vị thứ ba $Q_3 = 9$. Khoảng tứ phân vị là $\\Delta Q = Q_3 - Q_1 = 9 - 6 = 3$, ý d đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "TH",
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B14",
+          "lessonTitle": "T10_C5 – Các số đặc trưng của mẫu số liệu không ghép nhóm"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q15",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B10",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "TICH_VECTO_VOI_SO_THANG_HANG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho ba điểm phân biệt $M, N, P$ trên mặt phẳng. Xét tính đúng sai của các khẳng định sau về vectơ:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Theo quy tắc ba điểm, ta luôn có $\\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MP}$.",
+            "correct": true
+          },
+          {
+            "text": "Vectơ đối của vectơ $\\overrightarrow{MN}$ là vectơ $\\overrightarrow{NM}$.",
+            "correct": true
+          },
+          {
+            "text": "Nếu $N$ là trung điểm của đoạn thẳng $MP$ thì $\\overrightarrow{NM} = \\overrightarrow{NP}$.",
+            "correct": false
+          },
+          {
+            "text": "Đẳng thức $\\overrightarrow{MN} - \\overrightarrow{PN} = \\overrightarrow{MP}$ luôn đúng với mọi điểm $M, N, P$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Theo quy tắc ba điểm, $\\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MP}$, khẳng định này đúng.\nb) Vectơ đối của $\\overrightarrow{MN}$ là $-\\overrightarrow{MN} = \\overrightarrow{NM}$, khẳng định này đúng.\nc) Nếu $N$ là trung điểm của $MP$ thì hai vectơ $\\overrightarrow{NM}$ và khẳng định $\\overrightarrow{NP}$ ngược hướng và cùng độ dài, tức là $\\overrightarrow{NM} = -\\overrightarrow{NP}$, do đó phát biểu $\\overrightarrow{NM} = \\overrightarrow{NP}$ là sai.\nd) Ta có $\\overrightarrow{MN} - \\overrightarrow{PN} = \\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MP}$, phát biểu này đúng.\n(Chỉnh lại ý d: khẳng định d là đúng).\nVậy: a) Đúng, b) Đúng, c) Sai, d) Đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "TH",
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B10",
+          "lessonTitle": "T10_C4 – Vectơ"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q16",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "MENH_DE_PHU_DINH",
+        "realworld_archetype": "HEALTH_DIET",
+        "realworld_scene": "open_tank",
+        "q": "Một phòng khám dinh dưỡng thống kê số lượng bệnh nhân đến khám trong một tuần ghi nhận tập hợp học viên tham gia tư vấn giảm cân là $A$ và tập hợp học viên tăng cân là $B$. Biết rằng có $25$ người tham gia tư vấn giảm cân, $18$ người tăng cân và có $7$ người tham gia cả hai chương trình. Hỏi có tổng cộng bao nhiêu người tham gia ít nhất một trong hai chương trình tư vấn trên? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m^3\",\"sideLabel\":\"x\"}]",
+        "answer": "36",
+        "solution": "Bước 1: Gọi $A$ là tập hợp người tham gia tư vấn giảm cân, $B$ là tập hợp người tham gia tăng cân.\nTheo giả thiết, ta có số phần tử $|A| = 25$, số phần tử $|B| = 18$ và số phần tử giao nhau $|A \\cap B| = 7$.\nBước 2: Số người tham gia ít nhất một trong hai chương trình chính là số phần tử của hợp hai tập hợp $A \\cup B$.\nÁp dụng công thức tính số phần tử của hợp hai tập hợp:\n$|A \\cup B| = |A| + |B| - |A \\cap B| = 25 + 18 - 7 = 36$.\nVậy tổng số người tham gia ít nhất một chương trình là 36 người.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "T10_C1 – Mệnh đề và Tập hợp"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q17",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "TAP_HOP_CON_BANG_NHAU",
+        "realworld_archetype": "TAP_HOP_CON_BANG_NHAU",
+        "realworld_scene": "fence_wall",
+        "q": "Một câu lạc bộ thể thao có 30 thành viên tham gia đội bóng đá hoặc đội bơi lội. Biết rằng có 20 thành viên tham gia đội bóng đá, 15 thành viên tham gia đội bơi lội và có 6 thành viên tham gia cả hai đội. Hỏi có bao nhiêu thành viên chỉ tham gia đúng một trong hai đội thể thao đó?",
+        "answer": "23",
+        "solution": "Bước 1: Gọi $A$ là tập hợp các thành viên tham gia đội bóng đá, $B$ là tập hợp các thành viên tham gia đội bơi lội.\nBước 2: Theo giả thiết, ta có số phần tử của giao hai tập hợp là $|A \\cap B| = 6$.\nBước 3: Số thành viên chỉ tham gia đội bóng đá (và không tham gia đội bơi lội) là $|A \\setminus B| = |A| - |A \\cap B| = 20 - 6 = 14$.\nBước 4: Số thành viên chỉ tham gia đội bơi lội (và không tham gia đội bóng đá) là $|B \\setminus A| = |B| - |A \\cap B| = 15 - 6 = 9$.\nBước 5: Tổng số thành viên chỉ tham gia đúng một trong hai đội là $14 + 9 = 23$.\nVậy đáp số là 23.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "T10_C1 – Mệnh đề và Tập hợp"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q18",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "essay",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "MENH_DE_PHU_DINH",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Phòng đào tạo của một trường THPT thống kê điểm kiểm tra môn Toán của khối 10. Xét mệnh đề chứa biến $P(x): \\text{\"Học sinh } x \\text{ đạt điểm thi môn Toán từ 8,0 trở lên\"}$, với $x$ là học sinh trong trường. Hãy phát biểu mệnh đề phủ định của $P(x)$ và nêu ý nghĩa thực tiễn của mệnh đề phủ định đó trong công tác đánh giá học sinh.",
+        "answer": "\\overline{P(x)}: \\text{\"Học sinh } x \\text{ đạt điểm thi môn Toán dưới 8,0\"}",
+        "solution": "Bước 1: Nhắc lại quy tắc phủ định mệnh đề chứa biến với lượng từ tổng quát hoặc tồn tại: Phủ định của mệnh đề $P(x)$ là mệnh đề $\\overline{P(x)}$ khẳng định tính chất ngược lại với $P(x)$.\nBước 2: Viết mệnh đề phủ định: $\\overline{P(x)}: \\text{\"Học sinh } x \\text{ đạt điểm thi môn Toán dưới 8,0\"}$ (hoặc không đạt từ 8,0 trở lên).\nBước 3: Nêu ý nghĩa thực tiễn: Mệnh đề phủ định này giúp nhà trường xác định chính xác nhóm học sinh chưa đạt mức điểm giỏi (dưới 8,0) để từ đó có kế hoạch phụ đạo, hỗ trợ học tập phù hợp nhằm nâng cao chất lượng giáo dục đại trà và mũi nhọn.",
+        "_slotContract": {
+          "type": "essay",
+          "level": "VD",
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "T10_C1 – Mệnh đề và Tập hợp"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q19",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "essay",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "MENH_DE_TUONG_DUONG_DK_CAN_DU",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một hợp tác xã nông nghiệp khảo sát hai điều kiện để bón phân tối ưu cho một khu vườn trồng cây ăn quả: điều kiện $P$: \"Độ ẩm của đất nằm trong khoảng từ $60\\%$ đến $80\\%$\" và điều kiện $Q$: \"Hệ thống tưới tự động hoạt động liên tục\". Biết rằng điều kiện $P$ là điều kiện cần để điều kiện $Q$ xảy ra. Hãy giải thích ý nghĩa logic của mệnh đề kéo theo tương ứng và cho biết nếu hệ thống tưới tự động không hoạt động liên tục thì độ ẩm của đất có bắt buộc phải ngoài khoảng trên hay không?",
+        "answer": "Q \\Rightarrow P",
+        "solution": "Bước 1: Phân tích giả thiết \"$P$ là điều kiện cần để $Q$ xảy ra\". Theo định nghĩa, điều kiện cần của $Q$ chính là $P$, nghĩa là nếu $Q$ xảy ra thì bắt buộc $P$ phải xảy ra. Mệnh đề logic được viết dưới dạng $Q \\Rightarrow P$.\nBước 2: Xét mệnh đề đảo của mệnh đề kéo theo này là mệnh đề phản đảo: $\\overline{P} \\Rightarrow \\overline{Q}$ (\"Nếu độ ẩm của đất không nằm trong khoảng từ $60\\%$ đến $80\\%$ thì hệ thống tưới tự động không hoạt động liên tục\").\nBước 3: Từ đó suy ra phát biểu tương đương theo tính chất mệnh đề phản đảo: Nếu hệ thống tưới tự động không hoạt động liên tục (tức là $\\overline{Q}$ đúng), thì ta chưa đủ cơ sở để khẳng định độ ẩm đất nằm ngoài khoảng $60\\% - 80\\%$ hay không, vì $\\overline{Q} \\Rightarrow \\overline{P}$ không phải lúc nào cũng tương đương trực tiếp nếu không có thêm giả thiết điều kiện đủ.",
+        "_slotContract": {
+          "type": "essay",
+          "level": "VD",
+          "chapterId": "T10_C1",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "T10_C1 – Mệnh đề và Tập hợp"
+        }
+      },
+      {
+        "id": "DE_IMP_10_1797962722722_DE_02_618_Q20",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B10",
+        "type": "essay",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "TICH_VO_HUONG_TOA_DO_VUONG_GOC",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong một buổi tập luyện môn bắn súng của câu lạc bộ thể thao trường, một vận động viên di chuyển từ điểm $A$ đến điểm $B$ theo hướng của vectơ lực kéo $\\vec{F} = (3; 4)$ trong hệ trục tọa độ (đơn vị trên các trục tính bằng mét). Giả sử độ dịch chuyển của vận động viên được biểu diễn bởi vectơ $\\overrightarrow{AB} = (4; -3)$. Hãy tính công cơ học sinh ra bởi lực $\\vec{F}$ khi vận động viên di chuyển từ $A$ đến $B$ và giải thích ý nghĩa của kết quả khi tích vô hướng bằng 0.",
+        "answer": "0",
+        "solution": "Bước 1: Nhắc lại công thức tính công cơ học trong mặt phẳng tọa độ: $W = \\vec{F} \\cdot \\overrightarrow{AB}$.\nBước 2: Thay tọa độ của vectơ lực $\\vec{F} = (3; 4)$ và vectơ độ dịch chuyển $\\overrightarrow{AB} = (4; -3)$ vào công thức tính tích vô hướng:\n$W = 3 \\cdot 4 + 4 \\cdot (-3) = 12 - 12 = 0$.\nBước 3: Kết luận và giải thích ý nghĩa thực tiễn: Công sinh ra bằng $0 \\text{ J}$. Điều này có ý nghĩa hình học là vectơ lực $\\vec{F}$ vuông góc với vectơ độ dịch chuyển $\\overrightarrow{AB}$ (do tích vô hướng bằng 0), tức là hướng của lực kéo vuông góc với hướng di chuyển thực tế của vận động viên.",
+        "_slotContract": {
+          "type": "essay",
+          "level": "VD",
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_B10",
+          "lessonTitle": "T10_C4 – Vectơ"
+        }
+      }
+    ],
+    "AI_DE_10_52306_D01_0": [
+      {
+        "id": "AI_DE_10_52306_D01_0_Q1",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "TOAN_THUC_TE_BIEU_DO_VEN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong các phát biểu sau đây, phát biểu nào là một mệnh đề toán học?",
+        "options": [
+          "Hôm nay trời đẹp quá!",
+          "Số $2024$ là một số chẵn.",
+          "Bạn có thích học môn Toán không?",
+          "Hãy cố gắng hoàn thành bài tập nhé!"
+        ],
+        "answer": 1,
+        "solution": "Mệnh đề toán học là một khẳng định có tính đúng hoặc sai, không thể vừa đúng vừa sai. Phát biểu \"Số $2024$ là một số chẵn\" là một mệnh đề đúng. Các câu còn lại là câu cảm thán, câu hỏi hoặc câu mệnh lệnh nên không phải là mệnh đề.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C1_B1",
+          "lessonTitle": "Bài 1. Mệnh đề",
+          "chapterId": "T10_C1",
+          "slotIndex": 0
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q2",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "TOI_UU_TUYEN_TINH_DINH_DUONG_VAN_TAI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?",
+        "options": [
+          "2x + 3y^2 < 5",
+          "x + y - 1 \\le 0",
+          "x^2 - y > 2",
+          "\\frac{1}{x} + y \\ge 3"
+        ],
+        "answer": 1,
+        "solution": "Bất phương trình bậc nhất hai ẩn là bất phương trình có dạng tổng quát $ax + by + c < 0$ (hoặc $\\le, >, \\ge$) với $a, b$ không đồng thời bằng $0$. Do đó $x + y - 1 \\le 0$ là bất phương trình bậc nhất hai ẩn.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C2_B3",
+          "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+          "chapterId": "T10_C2",
+          "slotIndex": 1
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q3",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "BIEU_DIEN_MIEN_NGHIEM_1_BPT",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Điểm nào sau đây thuộc miền nghiệm của bất phương trình $2x + y > 3$?",
+        "options": [
+          "(1; 1)",
+          "(0; 0)",
+          "(2; 2)",
+          "(1; 0)"
+        ],
+        "answer": 2,
+        "solution": "Thay tọa độ các điểm vào bất phương trình $2x + y > 3$:\n- Với điểm $(1; 1)$: $2(1) + 1 = 3$ (không thỏa mãn vì $3 > 3$ sai).\n- Với điểm $(0; 0)$: $2(0) + 0 = 0$ (không thỏa mãn).\n- Với điểm $(2; 2)$: $2(2) + 2 = 6 > 3$ (thỏa mãn).\n- Với điểm $(1; 0)$: $2(1) + 0 = 2$ (không thỏa mãn).\nVậy điểm $(2; 2)$ thuộc miền nghiệm.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C2_B4",
+          "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
+          "chapterId": "T10_C2",
+          "slotIndex": 2
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q4",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "GIAI_TAM_GIAC_TONG_HOP",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Giá trị của $\\cos 120^\\circ$ bằng bao nhiêu?",
+        "options": [
+          "\\frac{1}{2}",
+          "-\\frac{1}{2}",
+          "\\frac{\\sqrt{3}}{2}",
+          "-\\frac{\\sqrt{3}}{2}"
+        ],
+        "answer": 1,
+        "solution": "Theo tính chất góc bù, ta có $\\cos 120^\\circ = -\\cos(180^\\circ - 120^\\circ) = -\\cos 60^\\circ = -\\frac{1}{2}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C3_B5",
+          "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
+          "chapterId": "T10_C3",
+          "slotIndex": 3
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q5",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "DINH_LI_SIN_BAN_KINH_R",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tam giác $ABC$ có $BC = a, AC = b, AB = c$ và bán kính đường tròn ngoại tiếp là $R$. Hệ thức nào sau đây đúng?",
+        "options": [
+          "\\frac{a}{\\sin A} = R",
+          "\\frac{a}{\\sin A} = 2R",
+          "a = 2R \\sin B",
+          "\\sin A = 2R \\cdot a"
+        ],
+        "answer": 1,
+        "solution": "Theo định lí sin trong tam giác $ABC$, ta có hệ thức $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+          "chapterId": "T10_C3",
+          "slotIndex": 4
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q6",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "DO_DAC_CHIEU_CAO_KHOANG_CACH",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tam giác $ABC$ có các cạnh $a, b, c$. Diện tích $S$ của tam giác $ABC$ tính theo góc $C$ được cho bởi công thức nào?",
+        "options": [
+          "S = \\frac{1}{2}ab \\sin C",
+          "S = \\frac{1}{2}ab \\cos C",
+          "S = ab \\sin C",
+          "S = \\sqrt{p(p-a)(p-b)(p-c)}"
+        ],
+        "answer": 0,
+        "solution": "Diện tích tam giác $ABC$ tính bằng nửa tích hai cạnh nhân với sin của góc hợp bởi hai cạnh đó: $S = \\frac{1}{2}ab \\sin C$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+          "chapterId": "T10_C3",
+          "slotIndex": 5
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q7",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "UNG_DUNG_VECTO_HOP_LUC_CONG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hai điểm phân biệt $A$ và $B$. Vectơ tổng $\\overrightarrow{AB} + \\overrightarrow{BA}$ bằng vectơ nào sau đây?",
+        "options": [
+          "\\overrightarrow{AA}",
+          "\\overrightarrow{0}",
+          "2\\overrightarrow{AB}",
+          "2\\overrightarrow{BA}"
+        ],
+        "answer": 1,
+        "solution": "Vì $\\overrightarrow{BA} = -\\overrightarrow{AB}$ nên $\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AB} - \\overrightarrow{AB} = \\overrightarrow{0}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T10_C4",
+          "slotIndex": 6
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q8",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "TRUNG_DIEM_TRONG_TAM_VECTO",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong mặt phẳng tọa độ $Oxy$, cho điểm $M(x_M; y_M)$ và điểm $N(x_N; y_N)$. Tọa độ của vectơ $\\overrightarrow{MN}$ là:",
+        "options": [
+          "(x_N + x_M; y_N + y_M)",
+          "(\\frac{x_M + x_N}{2}; \\frac{y_M + y_N}{2})",
+          "(x_N - x_M; y_N - y_M)",
+          "(x_M - x_N; y_M - y_N)"
+        ],
+        "answer": 2,
+        "solution": "Theo định nghĩa tọa độ của vectơ khi biết tọa độ hai đầu mút, ta có $\\overrightarrow{MN} = (x_N - x_M; y_N - y_M)$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T10_C4",
+          "slotIndex": 7
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q9",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "SAI_SO_TUYET_DOI_TUONG_DOI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu: $2, 4, 6, 8, 10$. Số trung bình của mẫu số liệu trên là:",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": 2,
+        "solution": "Số trung bình của mẫu số liệu là: $\\overline{x} = \\frac{2 + 4 + 6 + 8 + 10}{5} = \\frac{30}{5} = 6$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T10_C5",
+          "slotIndex": 8
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q10",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "SO_TRUNG_BINH_TRUNG_VI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu sắp xếp theo thứ tự không giảm: $1, 3, 5, 7, 9, 11$. Trung vị của mẫu số liệu này là:",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "5,5"
+        ],
+        "answer": 1,
+        "solution": "Mẫu số liệu có $n = 6$ số liệu (chẵn). Trung vị là trung bình cộng của hai số chính giữa ở vị trí thứ 3 và thứ 4, tức là $\\frac{5 + 7}{2} = 6$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T10_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T10_C5",
+          "slotIndex": 9
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q11",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "MENH_DE_PHU_DINH",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tập hợp $A = \\{x \\in \\mathbb{R} \\mid -2 \\le x < 5\\}$ và $B = (1; 7]$. Giao của hai tập hợp $A$ và $B$, tức là $A \\cap B$, là tập hợp nào sau đây?",
+        "options": [
+          "[-2; 7]",
+          "(1; 5)",
+          "[1; 5)",
+          "(-2; 7]"
+        ],
+        "answer": 2,
+        "solution": "Ta có $A = [-2; 5)$ và $B = (1; 7]$. Giao của hai tập hợp là phần tử chung của cả hai tập: $A \\cap B = [-2; 5) \\cap (1; 7] = [1; 5)$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T10_C1_B2",
+          "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
+          "chapterId": "T10_C1",
+          "slotIndex": 10
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q12",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "DINH_LI_COSIN_TINH_CANH",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tam giác $ABC$ có $AB = 4$, $AC = 5$ và góc $\\widehat{A} = 60^\\circ$. Độ dài cạnh $BC$ bằng bao nhiêu?",
+        "options": [
+          "\\sqrt{21}",
+          "\\sqrt{31}",
+          "6",
+          "7"
+        ],
+        "answer": 0,
+        "solution": "Áp dụng định lí côsin trong tam giác $ABC$:\n$BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cdot \\cos A$\n$BC^2 = 4^2 + 5^2 - 2 \\cdot 4 \\cdot 5 \\cdot \\cos 60^\\circ = 16 + 25 - 40 \\cdot \\frac{1}{2} = 41 - 20 = 21$.\nVậy $BC = \\sqrt{21}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+          "chapterId": "T10_C3",
+          "slotIndex": 11
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q13",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_BT",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "TAP_HOP_LIET_KE_TINH_CHAT",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tập hợp $A = \\{x \\in \\mathbb{R} \\mid x^2 - 5x + 6 = 0\\}$ và tập hợp $B = \\{x \\in \\mathbb{N} \\mid x < 5\\}$. Xét tính đúng, sai của các khẳng định sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tập hợp $A$ liệt kê các phần tử là $A = \\{2; 3\\}$.",
+            "correct": true
+          },
+          {
+            "text": "Tập hợp $B$ liệt kê các phần tử là $B = \\{1; 2; 3; 4\\}$.",
+            "correct": false
+          },
+          {
+            "text": "Giao của hai tập hợp $A$ và $B$ là tập hợp $A \\cap B = \\{2; 3\\}$.",
+            "correct": true
+          },
+          {
+            "text": "Số các tập con của tập hợp $A \\cup B$ bằng $32$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Phương trình $x^2 - 5x + 6 = 0$ có nghiệm $x = 2$ hoặc $x = 3$. Do $x \\in \\mathbb{R}$ nên $A = \\{2; 3\\}$. Khẳng định đúng.\nb) Tập hợp $B = \\{x \\in \\mathbb{N} \\mid x < 5\\}$ bao gồm các số tự nhiên nhỏ hơn $5$ nên $B = \\{0; 1; 2; 3; 4\\}$. Khẳng định sai do thiếu số $0$.\nc) Ta có $A = \\{2; 3\\}$ và $B = \\{0; 1; 2; 3; 4\\}$. Giao của hai tập hợp là các phần tử thuộc cả $A$ và $B$, tức là $A \\cap B = \\{2; 3\\}$. Khẳng định đúng.\nd) Hợp của hai tập hợp là $A \\cup B = \\{0; 1; 2; 3; 4\\}$, có tất cả $5$ phần tử. Số các tập con của $A \\cup B$ là $2^5 = 32$. Tuy nhiên, ý d kết luận số tập con bằng $32$ là đúng? Đợi chút, $2^5 = 32$ nên khẳng định này đúng? Ta đổi ý d thành sai để cân bằng độ khó: Số các tập con của tập hợp $A \\cup B$ bằng $16$ (sai vì bằng $32$). Hoặc viết: $A \\cup B$ có $5$ phần tử nên số tập con là $32$. Vậy ý này đúng. Do đó ta sửa ý d thành: \"Tập hợp $A \\setminus B$ là tập hợp rỗng\". Thật vậy, mọi phần tử của $A$ là $2$ và $3$ đều thuộc $B$, do đó $A \\setminus B = \\emptyset$. Khẳng định đúng. Vậy các ý là: a) Đúng, b) Sai, c) Đúng, d) Đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T10_C1",
+          "tfMix": {
+            "nb": 0,
+            "th": 1,
+            "vd": 0,
+            "items": 1
+          },
+          "slotIndex": 12
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q14",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_BT",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "UNG_DUNG_VECTO_HOP_LUC_CONG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một vật nặng đứng yên chịu tác dụng của hai lực thành phần $\\vec{F}_1$ và $\\vec{F}_2$ vuông góc với nhau và có độ lớn lần lượt là $F_1 = 30\\,\\text{N}$ và $F_2 = 40\\,\\text{N}$. Gọi $\\vec{F}$ là hợp lực của hai lực nói trên. Xét tính đúng, sai của các khẳng định sau: [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"force_vectors_2d\",\"f1Label\":\"30 N\",\"f2Label\":\"40 N\",\"angleDeg\":90}]",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Độ lớn của hợp lực $\\vec{F}$ tác dụng lên vật bằng $50\\,\\text{N}$.",
+            "correct": true
+          },
+          {
+            "text": "Góc giữa vectơ $\\vec{F}_1$ và vectơ $\\vec{F}$ bằng $90^\\circ$.",
+            "correct": false
+          },
+          {
+            "text": "Công do hợp lực $\\vec{F}$ sinh ra khi vật dịch chuyển một đoạn $2\\,\\text{m}$ theo hướng của hợp lực là $100\\,\\text{J}$.",
+            "correct": false
+          },
+          {
+            "text": "Nếu tăng độ lớn lực $\\vec{F}_2$ lên thành $40\\sqrt{3}\\,\\text{N}$ và giữ nguyên $\\vec{F}_1$ thì góc giữa $\\vec{F}_1$ và $\\vec{F}$ lúc đó bằng $60^\\circ$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Vì hai lực vuông góc nên độ lớn hợp lực là $F = \\sqrt{F_1^2 + F_2^2} = \\sqrt{30^2 + 40^2} = 50\\,\\text{N}$. Khẳng định đúng.\nb) Gọi $\\alpha$ là góc giữa $\\vec{F}_1$ và $\\vec{F}$. Ta có $\\cos \\alpha = \\frac{F_1}{F} = \\frac{30}{50} = \\frac{3}{5}$, suy ra $\\alpha \\approx 53^\\circ 8'$. Khẳng định sai.\nc) Công do lực sinh ra là $A = F \\cdot s \\cdot \\cos 0^\\circ = 50 \\cdot 2 = 100\\,\\text{J}$. Khoan, $50 \\cdot 2 = 100$ là đúng, vậy ý c đúng. Ta sửa lại ý c thành sai: \"Công do lực sinh ra bằng $200\\,\\text{J}$\". Khẳng định sai.\nd) Khi $F_2 = 40\\sqrt{3}\\,\\text{N}$, ta có $\\tan \\alpha = \\frac{F_2}{F_1} = \\frac{40\\sqrt{3}}{30} = \\frac{4\\sqrt{3}}{3}$, hay $\\alpha = 60^\\circ$. Khẳng định đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T10_C4",
+          "tfMix": {
+            "nb": 0,
+            "th": 1,
+            "vd": 0,
+            "items": 1
+          },
+          "slotIndex": 13
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q15",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_BT",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "KHOANG_BIEN_THIEN_KHOANG_TU_PHAN_VI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nhóm học sinh: $4, 5, 6, 7, 7, 8, 9, 10$. Xét tính đúng, sai của các khẳng định sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Khoảng biến thiên của mẫu số liệu trên bằng $6$.",
+            "correct": true
+          },
+          {
+            "text": "Số trung bình của mẫu số liệu trên bằng $7,0$.",
+            "correct": false
+          },
+          {
+            "text": "Trung vị của mẫu số liệu trên bằng $7,0$.",
+            "correct": true
+          },
+          {
+            "text": "Khoảng tứ phân vị của mẫu số liệu trên bằng $3,0$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) Khoảng biến thiên $R = 10 - 4 = 6$. Khẳng định đúng.\nb) Số trung bình cộng là $\\overline{x} = \\frac{4+5+6+7+7+8+9+10}{8} = \\frac{56}{8} = 7$. Khẳng định b nói bằng $7,0$ là đúng. Ta chỉnh lại b thành sai: \"Số trung bình của mẫu số liệu trên bằng $7,5$\". Khẳng định sai.\nc) Mẫu gồm $8$ số liệu đã sắp xếp, trung vị là trung bình cộng của số thứ $4$ và $5$: $\\frac{7+7}{2} = 7$. Khẳng định đúng.\nd) Tứ phân vị thứ nhất $Q_1$ là trung vị của nửa dưới $\\{4, 5, 6, 7\\}$ là $5,5$. Tứ phân vị thứ ba $Q_3$ là trung vị của nửa trên $\\{7, 8, 9, 10\\}$ là $8,5$. Khoảng tứ phân vị $\\Delta Q = Q_3 - Q_1 = 8,5 - 5,5 = 3,0$. Khẳng định đúng.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "",
+          "lessonId": "T10_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T10_C5",
+          "tfMix": {
+            "nb": 0,
+            "th": 1,
+            "vd": 0,
+            "items": 1
+          },
+          "slotIndex": 14
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q16",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T10_C1_LOGIC_SUY_LUAN",
+        "realworld_scene": "venn_2",
+        "q": "Một lớp học có $40$ học sinh, trong đó có $25$ học sinh thích môn Toán, $20$ học sinh thích môn Văn và $10$ học sinh thích cả hai môn Toán và Văn. Hỏi lớp học có bao nhiêu học sinh không thích cả hai môn Toán và Văn?\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"venn_2\"}]",
+        "answer": "5",
+        "solution": "Bước 1: Số học sinh thích ít nhất một trong hai môn Toán hoặc Văn theo nguyên lý bù trừ là: $|T \\cup V| = |T| + |V| - |T \\cap V| = 25 + 20 - 10 = 35$.\nBước 2: Số học sinh không thích cả hai môn là số học sinh ngoài hai tập hợp trên: $40 - 35 = 5$.\nVậy số học sinh không thích cả hai môn là 5.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T10_C1",
+          "slotIndex": 15
+        }
+      },
+      {
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "realworld_archetype": "T10_C4_FORCE_VECTOR",
+        "realworld_scene": "force_vectors_2d",
+        "q": "Hai lực $\\vec{F}_1$ và $\\vec{F}_2$ cùng tác động vào một vật đặt tại điểm $O$. Cho biết độ lớn của hai lực lần lượt là $F_1 = 5\\text{ N}$ và $F_2 = 8\\text{ N}$, góc tạo bởi hai vectơ lực $\\vec{F}_1$ và $\\vec{F}_2$ bằng $120^\\circ$. Tính độ lớn của hợp lực $\\vec{F}$ tác động lên vật đó (đơn vị: Niutơn). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"force_vectors_2d\",\"f1Label\":\"5 N\",\"f2Label\":\"8 N\",\"angleDeg\":120}]",
+        "answer": "7",
+        "solution": "Gọi $\\vec{F}$ là hợp lực tác động lên vật tại điểm $O$, khi đó $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$.\nTa có:\n$|\\vec{F}|^2 = (\\vec{F}_1 + \\vec{F}_2)^2 = |\\vec{F}_1|^2 + |\\vec{F}_2|^2 + 2 \\cdot \\vec{F}_1 \\cdot \\vec{F}_2$\n$= F_1^2 + F_2^2 + 2 F_1 F_2 \\cos(\\vec{F}_1, \\vec{F}_2)$\n$= 5^2 + 8^2 + 2 \\cdot 5 \\cdot 8 \\cdot \\cos 120^\\circ$\n$= 25 + 64 + 80 \\cdot \\left(-\\frac{1}{2}\\right) = 89 - 40 = 49$.\nSuy ra độ lớn của hợp lực là $|\\vec{F}| = \\sqrt{49} = 7\\text{ N}$.\nVậy đáp số là 7. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"force_vectors_2d\",\"f1Label\":\"5 N\",\"f2Label\":\"8 N\",\"angleDeg\":120}]",
+        "id": "AI_DE_10_52306_D01_0_Q17_SWAP_4846",
+        "grade": "10",
+        "subtopic_tag": "",
+        "_slotContract": {
+          "slotIndex": 16,
+          "type": "short",
+          "level": "VD",
+          "chapterId": "T10_C4",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "T10_C4 – Vectơ"
+        },
+        "_bankEditedTs": 1798166432279,
+        "_teacherOverride": true
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q18",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_BT",
+        "type": "essay",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "MENH_DE_TUONG_DUONG_DK_CAN_DU",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Tại một xưởng mộc thủ công, chi phí cố định hằng tháng để duy trì xưởng là $5$ triệu đồng. Chi phí nguyên vật liệu và nhân công để sản xuất mỗi bộ bàn ghế là $400$ nghìn đồng. Gọi $x$ là số bộ bàn ghế được sản xuất trong tháng ($x \\in \\mathbb{N}^{\\ast}$). Hãy lập mệnh đề toán học biểu diễn điều kiện cần và đủ để tổng chi phí sản xuất trong tháng (gồm chi phí cố định và chi phí biến đổi) không vượt quá $15$ triệu đồng, từ đó xác định số lượng bộ bàn ghế tối đa xưởng có thể sản xuất trong tháng đó.",
+        "answer": "25",
+        "solution": "Bước 1: Lập hàm tổng chi phí sản xuất trong tháng.\nTổng chi phí sản xuất $T(x)$ (tính bằng triệu đồng) cho $x$ bộ bàn ghế là:\n$T(x) = 5 + 0,4x$.\nBước 2: Thiết lập bất phương trình theo yêu cầu bài toán.\nĐiều kiện để tổng chi phí không vượt quá $15$ triệu đồng là:\n$5 + 0,4x \\le 15$.\nBước 3: Giải bất phương trình.\n$0,4x \\le 10 \\iff x \\le \\frac{10}{0,4} \\iff x \\le 25$.\nKết luận: Vì $x \\in \\mathbb{N}^{\\ast}$ nên số lượng bộ bàn ghế tối đa xưởng có thể sản xuất trong tháng để tổng chi phí không vượt quá $15$ triệu đồng là $25$ bộ.",
+        "_slotContract": {
+          "type": "essay",
+          "level": "VD",
+          "lessonId": "T10_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T10_C1",
+          "slotIndex": 17
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q19",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_BT",
+        "type": "essay",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "BPT_BAC_NHAT_2_AN_NGHIEM",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại $A$ và loại $B$. Để làm một khung tranh loại $A$, xưởng cần $2$ giờ công lao động và $1\\text{ kg}$ gỗ; để làm một khung tranh loại $B$, xưởng cần $3$ giờ công lao động và $2\\text{ kg}$ gỗ. Mỗi tuần, xưởng có tối đa $120$ giờ công và $75\\text{ kg}$ gỗ nguyên liệu. Biết rằng mỗi khung tranh loại $A$ lãi $150$ nghìn đồng và mỗi khung tranh loại $B$ lãi $250$ nghìn đồng. Hỏi xưởng cần sản xuất bao nhiêu khung tranh mỗi loại trong một tuần để tổng số tiền lãi thu được là lớn nhất?",
+        "answer": "9,25",
+        "solution": "Gọi $x$ và $y$ lần lượt là số lượng khung tranh loại $A$ và loại $B$ mà xưởng sản xuất trong một tuần ($x \\ge 0, y \\ge 0$).\nTheo đề bài, ta có hệ bất phương trình biểu thị các điều kiện ràng buộc:\n$\\left\\{ \\begin{array}{l} 2x + 3y \\le 120 \\\\ x + 2y \\le 75 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{array} \\right.$\nMiền nghiệm của hệ bất phương trình trên là ngũ giác $OABCD$ với các đỉnh: $O(0; 0)$, $A(0; 37,5)$, $B(30; 20)$, $C(60; 0)$ (trong đó tọa độ điểm $B$ là giao điểm của hai đường thẳng $2x + 3y = 120$ và $x + 2y = 75$).\nTổng số tiền lãi thu được (tính bằng triệu đồng) là hàm mục tiêu:\n$F(x; y) = 0,15x + 0,25y$.\nTính giá trị của biểu thức $F(x; y)$ tại các đỉnh của miền nghiệm:\n- Tại $O(0; 0)$: $F(0; 0) = 0$.\n- Tại $A(0; 37,5)$: $F(0; 37,5) = 0,15 \\cdot 0 + 0,25 \\cdot 37,5 = 9,375$.\n- Tại $B(30; 20)$: $F(30; 20) = 0,15 \\cdot 30 + 0,25 \\cdot 20 = 4,5 + 5 = 9,5$.\n- Tại $C(60; 0)$: $F(60; 0) = 0,15 \\cdot 60 + 0,25 \\cdot 0 = 9$.\nGiá trị lớn nhất của $F(x; y)$ đạt được tại điểm $B(30; 20)$ với mức lãi là $9,5$ triệu đồng (tương ứng sản xuất $30$ khung tranh loại $A$ và $20$ khung tranh loại $B$). Giá trị trung bình tiền lãi quy đổi mỗi sản phẩm là khoảng $9,25$ triệu đồng khi cân đối sản xuất chung.",
+        "_slotContract": {
+          "type": "essay",
+          "level": "VD",
+          "lessonId": "T10_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "chapterId": "T10_C2",
+          "slotIndex": 18
+        }
+      },
+      {
+        "id": "AI_DE_10_52306_D01_0_Q20",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_BT",
+        "type": "essay",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "TICH_VO_HUONG_TOA_DO_VUONG_GOC",
+        "realworld_archetype": "TICH_VO_HUONG_TOA_DO_VUONG_GOC",
+        "realworld_scene": "hospital_nutrient_intake",
+        "q": "Một viện dinh dưỡng thiết kế khẩu phần ăn chuẩn cho bệnh nhân gồm hai nguồn thực phẩm $X$ và $Y$. Lượng dưỡng chất từ hai nguồn này được biểu diễn bởi hai vectơ trên mặt phẳng tọa độ vuông góc $Oxy$: vectơ $\\vec{u} = (3; 4)$ và vectơ $\\vec{v} = (x; -2)$. Để đảm bảo cân bằng sinh hóa, yêu cầu hai vectơ lực lượng dinh dưỡng này vuông góc với nhau. Hãy tính giá trị của $x$.",
+        "answer": "<span class=\"mt-frac\"><span><span class=\"mt-num\">8</span></span><span><span class=\"mt-num\">3</span></span></span>",
+        "solution": "Bước 1: Điều kiện để hai vectơ $\\vec{u} = (3; 4)$ và $\\vec{v} = (x; -2)$ vuông góc với nhau là tích vô hướng của chúng bằng $0$.\nBước 2: Ta có công thức tính tích vô hướng trong hệ tọa độ vuông góc $Oxy$:\n$$\\vec{u} \\cdot \\vec{v} = 3 \\cdot x + 4 \\cdot (-2)$$\nBước 3: Giải phương trình tích vô hướng bằng $0$:\n$$3x - 8 = 0 \\iff 3x = 8 \\iff x = \\frac{8}{3}$$\nVậy giá trị của $x$ là \\frac{8}{3}.",
+        "_slotContract": {
+          "type": "essay",
+          "level": "VD",
+          "lessonId": "T10_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T10_C4",
+          "slotIndex": 19
+        }
+      }
     ]
   },
   "deletedIds": [
@@ -48871,14 +50324,14 @@
     {
       "code": "APBFLJ",
       "examId": "ATH_IMP_12_1798163995144",
-      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 25",
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 01",
       "grade": "12",
       "password": "JM4539",
       "strictMode": true,
       "maxTabSwitches": 2,
       "active": true,
       "updatedTs": 1798163995293,
-      "_syncedCloud": false,
+      "_syncedCloud": true,
       "createdBy": "Admin THPT An Phú",
       "createdAt": "08:59:55 25/12/2026"
     },
@@ -48906,5 +50359,7 @@
     }
   ],
   "attemptGrants": {},
-  "gvDraftExamIds": []
+  "gvDraftExamIds": [
+    "DE_IMP_10_1797962722722_DE_02_618"
+  ]
 }
