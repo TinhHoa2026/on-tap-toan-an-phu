@@ -1,6 +1,6 @@
 {
   "version": "40.0",
-  "updatedAt": "2026-12-25T13:43:40.431Z",
+  "updatedAt": "2026-12-25T10:55:00.000Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -20,34 +20,5 @@
     "defaultTeacherVisibility": "private",
     "blockSystemFilePush": true
   },
-  "accounts": [
-    {
-      "id": "ACC_my31jo25",
-      "email": "toanonlinehoatinh@gmail.com",
-      "role": "teacher",
-      "fullName": "L H Tinh",
-      "cls": "TỔ TOÁN",
-      "phone": "",
-      "note": "Toán",
-      "status": "approved",
-      "adminNote": "",
-      "customLimits": null,
-      "createdAt": "20:43:25 25/12/2026",
-      "updatedTs": 1798206220431
-    },
-    {
-      "id": "ACC_my31hfuw",
-      "email": "c3anphu.tinh@angiang.edu.vn",
-      "role": "teacher",
-      "fullName": "T Tinh",
-      "cls": "TỔ TOÁN",
-      "phone": "",
-      "note": "Toán",
-      "status": "approved",
-      "adminNote": "",
-      "customLimits": null,
-      "createdAt": "20:41:41 25/12/2026",
-      "updatedTs": 1798206134658
-    }
-  ]
+  "accounts": []
 }
