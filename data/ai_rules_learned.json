@@ -1,61 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T09:18:54.600Z",
+  "updatedAt": "2026-12-25T09:19:00.988Z",
   "acceptedRules": [
-    {
-      "id": "ACC_my2epv7b_trm",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "trong hệ tọa độ oxy các kỹ sư định vị ba mốc khảo sát địa hình qua sông đặt tại ba điểm a 1 2 b 4 6 và c 7 2 đ",
-      "reasonKey": "Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\vectơ, \\sqrt, ký tự ẩn hoặc",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn ký hiệu lỗi (^-, {,}, \\ve): \"Trong hệ tọa độ Oxy, các kỹ sư định vị ba mốc khảo sát địa...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lk8xo_xdk",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho hệ bất phương trình bậc nhất hai ẩn left begin array l x ge 0 y ge 0 x + y le 4 2x + y le 6 end array righ",
-      "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hệ bất phương trình bậc nhất hai ẩn: $$ \\left\\{ \\begin...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lkbtp_4po",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "một xưởng thủ công thiết kế khung giằng kim loại định vị hai thanh xà gỗ gắn tại góc tường o hai thanh giằng đ",
-      "reasonKey": "Lỗi MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu $ chưa đó",
-      "label": "GV chấp nhận câu (Lỗi MathType: q còn lệnh LaTeX thô chưa chuyển MathType): \"Một xưởng thủ công thiết kế khung giằng kim loại định vị h...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lqwq8_n7i",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "cho mẫu số liệu về thời gian phút hoàn thành bài tập của 7 học sinh 10 12 15 15 18 20 25",
-      "reasonKey": "Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa render (2); solution còn ",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa ): \"Cho mẫu số liệu về thời gian (phút) hoàn thành bài tập của...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lr0c1_0on",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "trong mặt phẳng tọa độ oxy cho hai điểm a 4 1 và b 7 5 xét tính đúng sai của các khẳng định sau",
-      "reasonKey": "Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa render (6); solution còn ",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa ): \"Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(4; 1)$ và $B...\"",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "ACC_my2lrbfr_1x8",
-      "code": "GENERAL_ACCEPTED",
-      "generalize": false,
-      "qFp": "khảo sát một nhóm gồm 60 học sinh khối 10 tham gia hai câu lạc bộ ngoại ngữ và thể thao có 38 học sinh tham gi",
-      "reasonKey": "Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa render (8); solution còn ",
-      "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn sót dấu $ chưa đóng/chưa ): \"Khảo sát một nhóm gồm $60$ học sinh khối 10 tham gia hai c...\"",
-      "createdAt": "25/12/2026"
-    },
     {
       "id": "ACC_DRAFT_TWO_TIER",
       "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi.",
