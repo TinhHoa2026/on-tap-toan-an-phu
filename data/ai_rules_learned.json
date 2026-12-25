@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T10:01:59.297Z",
+  "updatedAt": "2026-12-25T10:02:04.299Z",
   "acceptedRules": [
     {
       "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
@@ -572,20 +572,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fia_8",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "TRAC_DIA_HAI_COT_MOC_SONG",
-      "title": "Bài toán trắc địa đo khoảng cách hai cột mốc bên kia sông bằng định lí sin – côsin",
-      "methodSummary": "Áp dụng định lí sin trong hai tam giác $MAB, NAB$ tính $AM, AN$; lấy hiệu góc tại $A$ để có $\\widehat{MAN}$; dùng định lí côsin trong tam giác $MAN$ tìm $MN$.",
-      "sampleStemLatex": "Từ hai trạm $A, B$ cách nhau $100\\text{ m}$ trên bờ sông thẳng, ngắm hai cột mốc $M, N$ cùng phía bên kia sông đo được $\\widehat{MAB}=75^\\circ, \\widehat{NAB}=45^\\circ, \\widehat{MBA}=45^\\circ, \\widehat{NBA}=105^\\circ$. Tính khoảng cách $MN$ (làm tròn hàng phần mười).",
-      "commonTraps": "Cộng nhầm thay vì trừ hai góc $\\widehat{MAB}, \\widehat{NAB}$ khi hai điểm cùng phía so với $AB$, hoặc làm tròn sớm $AM, AN$.",
-      "sceneKey": "trac_dia_hai_moc",
       "createdAt": "25/12/2026"
     },
     {
