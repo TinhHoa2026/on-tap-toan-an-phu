@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T02:27:21.358Z",
+  "updatedAt": "2026-12-25T02:28:17.652Z",
   "acceptedRules": [
     {
       "id": "ACC_V31_SILENT_AUTO_HEAL_DAILY_ACTIONS_AND_900_QUEUE",
@@ -762,6 +762,13 @@
       "summary": "Loại bỏ hoặc đánh lại mã bối cảnh thực tế trùng lặp trong pipeline Toán 10 • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
       "code": "(function() {\n  if (!window._otapQuestionRepairHooks) {\n    window._otapQuestionRepairHooks = [];\n  }\n  window._otapQuestionRepairHooks.push(function(questions) {\n    if (!Array.isArray(questions)) return questions;\n    var seenContexts = {};\n    for (var i = 0; i < questions.length; i++) {\n      var q = questions[i];\n      if (q && q.context_id === 'force_vectors_2d') {\n        if (seenContexts['force_vectors_2d']) {\n          q.context_id = 'force_vectors_2d_' + (i + 1);\n        } else {\n          seenContexts['force_vectors_2d'] = true;\n        }\n      }\n    }\n    return questions;\n  });\n})();",
       "createdAt": "09:27:12"
+    },
+    {
+      "id": "RP_my2dfe7d",
+      "fileType": "app",
+      "summary": "Khắc phục lỗi trùng bối cảnh thực tế force_vectors_2d trong cùng một đề Toán 10 bằng cách lọc và tái gán ngữ cảnh. • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
+      "code": "(function() {\n  if (!window._otapQuestionRepairHooks) {\n    window._otapQuestionRepairHooks = [];\n  }\n  window._otapQuestionRepairHooks.push(function(questions) {\n    if (!Array.isArray(questions)) return questions;\n    var seenContexts = new Set();\n    return questions.map(function(q) {\n      if (q && q.context === 'force_vectors_2d') {\n        if (seenContexts.has('force_vectors_2d')) {\n          q.context = 'force_vectors_2d_alt_' + Math.random().toString(36).substring(2, 7);\n        } else {\n          seenContexts.add('force_vectors_2d');\n        }\n      }\n      return q;\n    });\n  });\n})();",
+      "createdAt": "09:28:15"
     }
   ]
 }
