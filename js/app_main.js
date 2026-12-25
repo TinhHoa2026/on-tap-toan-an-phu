@@ -4808,6 +4808,13 @@ try{window._otapMathTypePreHooks=window._otapMathTypePreHooks||[];window._otapMa
 .replace(/\\{1,2}sqrt\s*\(([^()]+)\)/g,"\\sqrt{$1}")
 .replace(/([0-9a-zA-Z])\s*\^\s*([+−-])(?![0-9a-zA-Z{])/g,"$1^{$2}");var dc=(t.match(/\$/g)||[]).length;if(dc%2===1)t=t.replace(/\$([^$]*)$/,"$1");return t});(window._otapAppliedAppPatches||window._otapAppliedIndexPatches||[]).push({id:"MT_AUTO_HEAL_STD",at:"2026-12-24T17:39:45.725Z"})}catch(_patchErr_MT_AUTO_HEAL_STD){console.warn("Patch MT_AUTO_HEAL_STD:",_patchErr_MT_AUTO_HEAL_STD)}
 /* @PATCH_END:MT_AUTO_HEAL_STD */
+/* @PATCH_BEGIN:FIX_DUP_CONTEXT_FORCE_VECTORS */
+try{(function(){if(!window._otapQuestionRepairHooks){window._otapQuestionRepairHooks=[]}
+window._otapQuestionRepairHooks.push(function(questions){if(!Array.isArray(questions))return questions;var seenContexts=new Set();return questions.map(function(q,index){if(q&&q.context_id==='force_vectors_2d'){if(seenContexts.has('force_vectors_2d')){q.context_id='force_vectors_2d_alt_'+index;if(q.content){q.content=q.content.replace(/hệ lực đồng phẳng/g,'hệ lực tương đương thứ '+index)}
+}else{seenContexts.add('force_vectors_2d')}
+}
+return q})})})()}catch(_patchErr_FIX_DUP_CONTEXT_FORCE_VECTORS){console.warn("Patch FIX_DUP_CONTEXT_FORCE_VECTORS:",_patchErr_FIX_DUP_CONTEXT_FORCE_VECTORS)}
+/* @PATCH_END:FIX_DUP_CONTEXT_FORCE_VECTORS */
 /* === OTAP_AI_PATCH_SLOT_APP_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_APP_END === */
