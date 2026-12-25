@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-25T06:16:01.026Z",
+  "updatedAt": "2026-12-25T06:16:04.770Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V34_PASTE_TEACH_REALWORLD_SVG_AND_VISUAL_EXAM_ROOM",
-      "directive": "Bổ sung mô-đun tải lười js/paste_teach_studio.js ngay trong hộp Sửa câu hỏi cho phép GV dán câu hỏi nguồn ngoài (tự rã MathType/LaTeX/KaTeX sang ngôn ngữ web, vẽ lại ảnh dán bằng SVG giống nguyên bản và lưu làm bài mẫu thực tế để AI học diễn đạt tiếng Việt chuẩn, hợp tâm lý HS); thiết kế lại Phòng thi với bộ chọn đề trực quan (lọc Nguồn Tự do/Nghiêm túc/GV soạn, hiện mã #ID ngắn & xem trước Câu 1, nút 👁️ Xem đề/▶ Thi thử/✏️ Sửa đề ngay trên từng phòng đang mở)."
-    },
     {
       "id": "ACC_V35_ONE_PASTE_RTF_HTML_MATHTYPE_FIGURES_AND_COMPACT_UI",
       "directive": "Nâng cấp khung dán câu nguồn ngoài sang vùng contenteditable đa luồng (text/html + text/rtf + kéo-thả .docx/.pdf/ảnh): tự giải mã MathType OLE (objdata -> MTEF v5 -> LaTeX) và bóc ảnh PNG/JPEG trực tiếp từ RTF clipboard, tự phân tách ảnh Đề bài (Hình a/giả thuyết) vs ảnh Lời giải (Hình b/lời giải), hỗ trợ vẽ lại toàn bộ hình sang SVG và tinh gọn thanh nút lệnh thành 1 hàng gọn mắt."
@@ -301,6 +297,15 @@
       "reasonKey": "Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn ký hiệu",
       "label": "GV chấp nhận câu (Lỗi công thức MathType: q còn lệnh LaTeX thô chưa chuyể): \"Cho hệ bất phương trình bậc nhất hai ẩn: $$ \\left\\{ \\begin...\"",
       "createdAt": "25/12/2026"
+    },
+    {
+      "id": "ACC_my2lkbtp_4po",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "một xưởng thủ công thiết kế khung giằng kim loại định vị hai thanh xà gỗ gắn tại góc tường o hai thanh giằng đ",
+      "reasonKey": "Lỗi MathType: q còn lệnh LaTeX thô chưa chuyển MathType; q còn sót dấu $ chưa đó",
+      "label": "GV chấp nhận câu (Lỗi MathType: q còn lệnh LaTeX thô chưa chuyển MathType): \"Một xưởng thủ công thiết kế khung giằng kim loại định vị h...\"",
+      "createdAt": "25/12/2026"
     }
   ],
   "errorRules": [
@@ -399,7 +404,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 436,
+      "count": 470,
       "updatedAt": "25/12/2026"
     },
     {
