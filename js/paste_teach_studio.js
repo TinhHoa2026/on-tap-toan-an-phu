@@ -755,9 +755,13 @@ function saveTeacherRealworldExemplar(qObj,noteLabel){
       hasCustomSvg:hasSvg,
       updatedAt:new Date().toLocaleDateString("vi-VN")
     };
-    mem.learnedPatterns=mem.learnedPatterns.filter(p=>p&&p.title!==entry.title);
-    mem.learnedPatterns.push(entry);
-    if(mem.learnedPatterns.length>45)mem.learnedPatterns=mem.learnedPatterns.slice(-45);
+    if(typeof global.otapUpsertLearnedPattern==="function"){
+      global.otapUpsertLearnedPattern(mem,entry,{explicitGrade:entry.grade,chapterId:entry.chapterId,lessonId:entry.lessonId});
+    }else{
+      mem.learnedPatterns=mem.learnedPatterns.filter(p=>p&&p.title!==entry.title);
+      mem.learnedPatterns.push(entry);
+    }
+    if(mem.learnedPatterns.length>60)mem.learnedPatterns=mem.learnedPatterns.slice(-60);
     global.otapSaveSelfLearnMemory(mem);
     if(typeof global.otapHasSavedGitHubToken==="function"&&global.otapHasSavedGitHubToken()&&typeof global.otapPushSelfLearnKnowledgeToGitHub==="function"){
       global.otapPushSelfLearnKnowledgeToGitHub(true).catch(()=>{});

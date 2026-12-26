@@ -400,10 +400,15 @@ async function importAvlGproBatchJson(){
           sceneKey:sKey,
           createdAt:new Date().toLocaleDateString("vi-VN")
         };
-        mem.learnedPatterns=mem.learnedPatterns.filter(x=>x&&x.title!==pat.title);
-        mem.learnedPatterns.push(pat);
-        addedPatterns.push(pat);
-        patCnt++;
+        if(typeof global.otapUpsertLearnedPattern==="function"){
+          const upRes=global.otapUpsertLearnedPattern(mem,pat,{explicitGrade:grade,chapterId:pat.chapterId});
+          if(upRes&&upRes.status==="added"){addedPatterns.push(upRes.pattern);patCnt++;}
+        }else{
+          mem.learnedPatterns=mem.learnedPatterns.filter(x=>x&&x.title!==pat.title);
+          mem.learnedPatterns.push(pat);
+          addedPatterns.push(pat);
+          patCnt++;
+        }
       }
       if(sRaw&&Array.isArray(sRaw.elements)&&sRaw.elements.length>0&&global.MATH_SVG_ENGINE&&typeof global.MATH_SVG_ENGINE.registerCustomScene==="function"){
         const sceneDef={

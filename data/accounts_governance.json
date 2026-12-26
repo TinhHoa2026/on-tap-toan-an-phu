@@ -1,6 +1,6 @@
 {
   "version": "41.1-pro",
-  "updatedAt": "2026-12-26T11:50:56.087Z",
+  "updatedAt": "2026-12-25T22:00:00.000Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -21,51 +21,6 @@
     "blockSystemFilePush": true,
     "requireStudentEmailGlobal": false
   },
-  "examVisibilityOverrides": {
-    "AI_DE_10_65146_D02_1": {
-      "visibility": "shared",
-      "ownerId": "admin",
-      "updatedTs": 1798282377473
-    },
-    "AI_DE_12_74311_D24_0": {
-      "visibility": "private",
-      "ownerId": "admin",
-      "updatedTs": 1798284770992
-    },
-    "AI_DE_12_01262_D05_2": {
-      "visibility": "private",
-      "ownerId": "admin",
-      "updatedTs": 1798285856087
-    }
-  },
-  "accounts": [
-    {
-      "id": "ACC_my31jo25",
-      "email": "toanonlinehoatinh@gmail.com",
-      "role": "teacher",
-      "fullName": "L H Tinh",
-      "cls": "TỔ TOÁN",
-      "phone": "",
-      "note": "Toán",
-      "status": "approved",
-      "adminNote": "",
-      "customLimits": null,
-      "createdAt": "20:43:25 25/12/2026",
-      "updatedTs": 1798206220431
-    },
-    {
-      "id": "ACC_my31hfuw",
-      "email": "c3anphu.tinh@angiang.edu.vn",
-      "role": "teacher",
-      "fullName": "T Tinh",
-      "cls": "TỔ TOÁN",
-      "phone": "",
-      "note": "Toán",
-      "status": "approved",
-      "adminNote": "",
-      "customLimits": null,
-      "createdAt": "20:41:41 25/12/2026",
-      "updatedTs": 1798206134658
-    }
-  ]
+  "examVisibilityOverrides": {},
+  "accounts": []
 }
