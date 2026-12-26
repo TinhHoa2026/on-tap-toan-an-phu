@@ -3525,9 +3525,9 @@ const CURRICULUM_YCCD={"T10_C1":"Nhận biết mệnh đề, mệnh đề phủ 
 };let uploadedAiSpecText="";let uploadedAiSpecFileName="";function openAiExamGeneratorView(){if(!hasStaffCapability('useAiGenerator')){alert('⛔ Quyền Tạo đề AI đang bị Admin tạm khóa đối với vai trò Giáo viên.');return;}if(typeof otapEnsureCompleteKnttCurriculumTree==='function')otapEnsureCompleteKnttCurriculumTree();otapPushNavSnapshot();hideAllPortalViews();if(typeof athRestoreSharedAiMatrixHome==='function')athRestoreSharedAiMatrixHome();document.getElementById('view-ai-exam-generator').classList.remove('hidden');document.getElementById('ai-exam-preview-box').classList.add('hidden');document.getElementById('ai-clone-result-box').classList.add('hidden');const _mw=document.getElementById('ai-matrix-table-wrap');const _curG=document.getElementById('ai-grade')?.value||'10';if(!_mw||!_mw.querySelector('.ai-mat-inp')||_mw.dataset.renderedGrade!==String(_curG)){renderAiMatrixBuilderTable();}else{updateAiMatrixTotalsSummary();}
 renderAiDedupReferenceList();populateAiCloneSourceSelect();loadGeminiApiKeyToInput();}
 function populateAiCloneSourceSelect(){const sel=document.getElementById('ai-clone-source-exam');if(!sel)return;const prev=sel.value;const exams=getAllExamsList(true);sel.innerHTML=exams.map(ex=>{const tag=(typeof isExamInGvDraftArchive==="function"&&isExamInGvDraftArchive(ex))?"[🗂️ GV soạn] ":"";const qCnt=getQuestionsForExamEditor(ex).length;return`<option value="${otapEscapeHtmlAttr(ex.id)}">${tag}[Khối ${ex.grade} • ${qCnt} câu] ${otapEscapeHtmlAttr(ex.title)}</option>`;}).join('');if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;}
-async function handleAiSpecFileUpload(event){const file=event.target.files[0];if(!file)return;const statusEl=document.getElementById('ai-spec-status');statusEl.innerText="⏳ Đang đọc nội dung Ma trận / Bản đặc tả...";try{if(file.name.toLowerCase().endsWith(".docx")&&typeof mammoth!=="undefined"){const ab=await file.arrayBuffer();const res=await mammoth.extractRawText({arrayBuffer:ab});uploadedAiSpecText=(res.value||"").trim();}else{uploadedAiSpecText=(await file.text()).trim();}
-uploadedAiSpecFileName=file.name;const detectSource=(file.name+" "+uploadedAiSpecText.slice(0,300)).toUpperCase();const gradeMatch=detectSource.match(/TO[ÁA]N\s*(10|11|12)|KH[ỐO]I\s*(10|11|12)/);const detectedGrade=gradeMatch?(gradeMatch[1]||gradeMatch[2]):"";if(detectedGrade&&document.getElementById('ai-grade')){document.getElementById('ai-grade').value=detectedGrade;renderAiMatrixBuilderTable();}
-statusEl.innerText=`✔ Đã nạp bản đặc tả "${file.name}" (${uploadedAiSpecText.length} ký tự)${detectedGrade?` – Tự chọn Toán ${detectedGrade}`:""}. Có thể bấm tạo đề hoặc xuất lệnh AI ngay!`;}catch(err){uploadedAiSpecText="";uploadedAiSpecFileName="";statusEl.innerText="❌ Lỗi đọc file đặc tả: "+err.message;}}
+async function handleAiSpecFileUpload(event){const file=event.target.files[0];if(!file)return;const statusEl=document.getElementById('ai-spec-status');statusEl.innerText="⏳ Đang đọc nội dung Ma trận / Bản đặc tả...";try{let readMeta=null;if(typeof window.otapReadDocumentFileUniversal==="function"){readMeta=await window.otapReadDocumentFileUniversal(file,{maxPages:16,onStatus:(msg)=>{if(statusEl)statusEl.innerText=msg;}});uploadedAiSpecText=String(readMeta.text||"").trim();}else if(file.name.toLowerCase().endsWith(".docx")&&typeof mammoth!=="undefined"){const ab=await file.arrayBuffer();const res=await mammoth.extractRawText({arrayBuffer:ab});uploadedAiSpecText=(res.value||"").trim();}else{uploadedAiSpecText=(await file.text()).trim();}
+if(!uploadedAiSpecText)throw new Error("Không đọc được nội dung chữ trong file (nếu là PDF scan ảnh, thầy nhập Gemini API Key trước để AI tự nhận diện chữ).");uploadedAiSpecFileName=file.name;const detectSource=(file.name+" "+uploadedAiSpecText.slice(0,400)).toUpperCase();const gradeMatch=detectSource.match(/TO[ÁA]N\s*(10|11|12)|KH[ỐO]I\s*(10|11|12)/);const detectedGrade=gradeMatch?(gradeMatch[1]||gradeMatch[2]):"";if(detectedGrade&&document.getElementById('ai-grade')){document.getElementById('ai-grade').value=detectedGrade;renderAiMatrixBuilderTable();if(typeof renderAiDedupReferenceList==="function")renderAiDedupReferenceList();}
+const pdfTag=readMeta&&readMeta.ext==="pdf"?` • PDF ${readMeta.numPages||""} trang${readMeta.usedVision?" (AI OCR)":""}`:"";statusEl.innerText=`✔ Đã nạp bản đặc tả "${file.name}" (${uploadedAiSpecText.length} ký tự${pdfTag})${detectedGrade?` – Tự chọn Toán ${detectedGrade}`:""}. Có thể bấm tạo đề hoặc xuất lệnh AI ngay!`;}catch(err){uploadedAiSpecText="";uploadedAiSpecFileName="";statusEl.innerText="❌ Lỗi đọc file đặc tả: "+err.message;}}
 function clearAiSpecFile(){uploadedAiSpecText="";uploadedAiSpecFileName="";const f=document.getElementById('ai-spec-file');const st=document.getElementById('ai-spec-status');if(f)f.value="";if(st)st.innerText="";}
 function fmtVnNum(val,dec){return Number(val||0).toFixed(dec).replace(".",",");}
 function onAiDedupModePresetChange(){
@@ -6153,10 +6153,9 @@ async function handleExamAuditSpecFileUpload(event){
   const st=document.getElementById('eam-spec-status');
   if(st)st.textContent="⏳ Đang đọc...";
   try{
-    const lower=file.name.toLowerCase();let text="";
-    if(lower.endsWith(".docx")&&typeof mammoth!=="undefined"){const ab=await file.arrayBuffer();text=((await mammoth.extractRawText({arrayBuffer:ab})).value||"").trim();}
-    else if((lower.endsWith(".xlsx")||lower.endsWith(".xls"))&&typeof XLSX!=="undefined"){const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array"});text=(wb.SheetNames||[]).slice(0,3).map(sn=>`[${sn}]\n`+XLSX.utils.sheet_to_csv(wb.Sheets[sn])).join("\n").trim();}
-    else{text=(await file.text()).trim();}
+    let text="";
+    if(typeof window.otapReadDocumentFileUniversal==="function"){const rr=await window.otapReadDocumentFileUniversal(file,{maxPages:16,onStatus:(m)=>{if(st)st.textContent=m;}});text=String(rr.text||"").trim();}
+    else{const lower=file.name.toLowerCase();if(lower.endsWith(".docx")&&typeof mammoth!=="undefined"){const ab=await file.arrayBuffer();text=((await mammoth.extractRawText({arrayBuffer:ab})).value||"").trim();}else if((lower.endsWith(".xlsx")||lower.endsWith(".xls"))&&typeof XLSX!=="undefined"){const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array"});text=(wb.SheetNames||[]).slice(0,3).map(sn=>`[${sn}]\n`+XLSX.utils.sheet_to_csv(wb.Sheets[sn])).join("\n").trim();}else{text=(await file.text()).trim();}}
     window._eamAttachedSpecText=text.slice(0,12000);window._eamAttachedSpecName=file.name;
     if(st)st.textContent=`✔ ${file.name}`;
     const exId=document.getElementById('eam-exam-id')?.value;
@@ -6327,13 +6326,17 @@ function renderAiSelfLearnRulesModalBody(){
     :`<div style="font-size:0.81rem;color:#64748b;padding:6px;">Chưa có bản vá runtime bổ sung.</div>`;
   box.innerHTML=`<div style="font-weight:800;color:#5b21b6;font-size:0.86rem;margin-bottom:5px;">1. Dạng toán mới &amp; Hình vẽ SVG AI đã học từ ảnh (${(mem.learnedPatterns||[]).length}):</div>${patHtml}<div style="font-weight:800;color:#065f46;font-size:0.86rem;margin:10px 0 5px;">2. Quy tắc giáo viên đã chấp nhận (${mem.acceptedRules.length}):</div>${accHtml}<div style="font-weight:800;color:#92400e;font-size:0.86rem;margin:10px 0 5px;">3. Ràng buộc chống tái lỗi AI tự học (${mem.errorRules.length}):</div>${errHtml}<div style="font-weight:800;color:#1e3a8a;font-size:0.86rem;margin:10px 0 5px;">4. Bản vá tự động đã áp dụng (${(mem.runtimePatches||[]).length}):</div>${patchHtml}`;
 }
-function otapDeleteSelfLearnRule(kind,idx){
+function otapDeleteSelfLearnRule(kind,idx,ev){
+  if(ev){try{ev.preventDefault();ev.stopPropagation();}catch(_){}}
+  if(typeof window.otapCaptureAslmUiState==="function")window.otapCaptureAslmUiState();
   const mem=otapLoadSelfLearnMemory();
   if(kind==="accepted")mem.acceptedRules.splice(idx,1);
   else if(kind==="pattern")mem.learnedPatterns.splice(idx,1);
   else if(kind==="patch")mem.runtimePatches.splice(idx,1);
   else mem.errorRules.splice(idx,1);
   otapSaveSelfLearnMemory(mem);
+  const m=document.getElementById('ai-self-learn-modal');
+  if(m)m.classList.remove('hidden');
   renderAiSelfLearnRulesModalBody();
   const lcEl=document.getElementById('eam-learned-cnt');
   if(lcEl)lcEl.innerText=String(otapGetSelfLearnRuleCount());
@@ -8365,7 +8368,7 @@ const chChips=Object.entries(snap.chCounts).slice(0,5).map(([cid,cnt])=>{const s
 +(chChips?`<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${chChips}</div>`:"");}
 function athOnTask1MatrixModeChange(userTriggered){const mode=document.getElementById("ath-t1-matrix-mode")?.value||"auto_ai";document.getElementById("ath-t1-auto-box")?.classList.toggle("hidden",mode!=="auto_ai");document.getElementById("ath-t1-pick-box")?.classList.toggle("hidden",mode!=="pick_matrix");document.getElementById("ath-t1-file-box")?.classList.toggle("hidden",mode!=="file_spec");document.getElementById("ath-t1-existing-box")?.classList.toggle("hidden",!(mode==="from_existing_exam"||mode==="clone_existing"));document.getElementById("ath-t1-clone-extra")?.classList.toggle("hidden",mode!=="clone_existing");document.getElementById("ath-t1-attached-exam-box")?.classList.toggle("hidden",mode!=="from_attached_exam");if(mode==="from_existing_exam"||mode==="clone_existing")athRefreshTask1ExistingExamSelect();if(mode==="pick_matrix"){athEnsureSharedAiMatrixForGrade(document.getElementById("ath-t1-grade")?.value||"12");athUpdatePickMatrixSummary();if(userTriggered===true){openAthMatrixModal();}}else{athUpdatePickMatrixSummary();}}
 async function athHandleSpecFileUpload(event){const file=event?.target?.files?.[0];if(!file)return;const st=document.getElementById("ath-t1-file-status");if(st){st.style.color="#1d4ed8";st.textContent="⏳ Đang đọc file ma trận / bản đặc tả...";}
-try{const lower=file.name.toLowerCase();let text="";if(lower.endsWith(".docx")&&typeof mammoth!=="undefined"){const ab=await file.arrayBuffer();const res=await mammoth.extractRawText({arrayBuffer:ab});text=(res.value||"").trim();}else if((lower.endsWith(".xlsx")||lower.endsWith(".xls"))&&typeof XLSX!=="undefined"){const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array"});const parts=[];(wb.SheetNames||[]).slice(0,3).forEach(sn=>{parts.push(`[${sn}]\n`+XLSX.utils.sheet_to_csv(wb.Sheets[sn]));});text=parts.join("\n").trim();}else{text=(await file.text()).trim();}
+try{let text="";if(typeof window.otapReadDocumentFileUniversal==="function"){const rr=await window.otapReadDocumentFileUniversal(file,{maxPages:16,onStatus:(m)=>{if(st)st.textContent=m;}});text=String(rr.text||"").trim();}else{const lower=file.name.toLowerCase();if(lower.endsWith(".docx")&&typeof mammoth!=="undefined"){const ab=await file.arrayBuffer();const res=await mammoth.extractRawText({arrayBuffer:ab});text=(res.value||"").trim();}else if((lower.endsWith(".xlsx")||lower.endsWith(".xls"))&&typeof XLSX!=="undefined"){const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array"});const parts=[];(wb.SheetNames||[]).slice(0,3).forEach(sn=>{parts.push(`[${sn}]\n`+XLSX.utils.sheet_to_csv(wb.Sheets[sn]));});text=parts.join("\n").trim();}else{text=(await file.text()).trim();}}
 if(!text)throw new Error("File không có nội dung văn bản.");window._athState.specFileText=text.slice(0,12000);window._athState.specFileName=file.name;const detectSrc=(file.name+" "+text.slice(0,400)).toUpperCase();const gm=detectSrc.match(/TO[ÁA]N\s*(10|11|12)|KH[ỐO]I\s*(10|11|12)/);if(gm&&document.getElementById("ath-t1-grade")){document.getElementById("ath-t1-grade").value=gm[1]||gm[2];athOnTask1GradeOrTypeChange();}
 if(st){st.style.color="#059669";st.textContent=`✔ Đã nạp "${file.name}" (${text.length.toLocaleString("vi-VN")} ký tự)${gm?" • Tự nhận diện Toán "+(gm[1]||gm[2]):""}.`;}}catch(err){window._athState.specFileText="";window._athState.specFileName="";if(st){st.style.color="#dc2626";st.textContent="❌ Lỗi đọc file: "+err.message;}}}
 function athClearSpecFile(){window._athState.specFileText="";window._athState.specFileName="";const inp=document.getElementById("ath-t1-spec-file");const st=document.getElementById("ath-t1-file-status");if(inp)inp.value="";if(st){st.style.color="#64748b";st.textContent="Chưa chọn file đính kèm.";}}
@@ -8417,14 +8420,20 @@ async function athHandleTask4SpecFileUpload(event){
   const st=document.getElementById("ath-t4-file-status");
   if(st){st.style.color="#1d4ed8";st.textContent="⏳ Đang đọc file Ma trận cho Tác vụ 4...";}
   try{
-    const lower=file.name.toLowerCase();let text="";
-    if(lower.endsWith(".docx")&&typeof mammoth!=="undefined"){
-      const ab=await file.arrayBuffer();const res=await mammoth.extractRawText({arrayBuffer:ab});text=(res.value||"").trim();
-    }else if((lower.endsWith(".xlsx")||lower.endsWith(".xls"))&&typeof XLSX!=="undefined"){
-      const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array"});const parts=[];
-      (wb.SheetNames||[]).slice(0,3).forEach(sn=>{parts.push(`[${sn}]\n`+XLSX.utils.sheet_to_csv(wb.Sheets[sn]));});
-      text=parts.join("\n").trim();
-    }else{text=(await file.text()).trim();}
+    let text="";
+    if(typeof window.otapReadDocumentFileUniversal==="function"){
+      const rr=await window.otapReadDocumentFileUniversal(file,{maxPages:16,onStatus:(m)=>{if(st)st.textContent=m;}});
+      text=String(rr.text||"").trim();
+    }else{
+      const lower=file.name.toLowerCase();
+      if(lower.endsWith(".docx")&&typeof mammoth!=="undefined"){
+        const ab=await file.arrayBuffer();const res=await mammoth.extractRawText({arrayBuffer:ab});text=(res.value||"").trim();
+      }else if((lower.endsWith(".xlsx")||lower.endsWith(".xls"))&&typeof XLSX!=="undefined"){
+        const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array"});const parts=[];
+        (wb.SheetNames||[]).slice(0,3).forEach(sn=>{parts.push(`[${sn}]\n`+XLSX.utils.sheet_to_csv(wb.Sheets[sn]));});
+        text=parts.join("\n").trim();
+      }else{text=(await file.text()).trim();}
+    }
     if(!text)throw new Error("File không có nội dung văn bản.");
     window._athState.t4SpecFileText=text.slice(0,12000);
     window._athState.t4SpecFileName=file.name;

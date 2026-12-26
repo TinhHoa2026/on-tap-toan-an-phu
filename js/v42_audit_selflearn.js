@@ -442,10 +442,11 @@
     }
     const res={beforeCount,afterCount:consolidated.length,fixedCurriculumCount,mergedDupCount,patterns:consolidated};
     if(!o.silent&&typeof global.renderAiSelfLearnRulesModalBody==="function"){
+      global._aslmUiState=global._aslmUiState||{gradeFilter:"ALL",search:"",editingIdx:-1,openMap:{},lastBanner:""};
+      global._aslmUiState.lastBanner=`🧹 Đã rà soát ${beforeCount} mục → chuẩn hóa Khối/Chương/Bài ${fixedCurriculumCount} mục, gom gọn ${mergedDupCount} mục trùng → còn ${consolidated.length} dạng đặc trưng chung.`;
       global.renderAiSelfLearnRulesModalBody();
       const lcEl=document.getElementById("eam-learned-cnt");
       if(lcEl&&typeof global.otapGetSelfLearnRuleCount==="function")lcEl.innerText=String(global.otapGetSelfLearnRuleCount());
-      alert(`🧹 Hoàn tất Rà soát & Gom gọn Bộ nhớ AI tự học!\n• Tổng mục trước khi rà soát: ${beforeCount}\n• Đã chuẩn hóa lại Khối / Chương / Bài: ${fixedCurriculumCount} mục\n• Đã gom gọn trùng dạng: ${mergedDupCount} mục trùng\n• Còn lại: ${consolidated.length} dạng đặc trưng chung (phân rõ Toán 10 – 11 – 12).`);
     }
     return res;
   }
@@ -453,7 +454,7 @@
   /* --------------------------------------------------------------------------
    * 2. GIAO DIỆN QUY TẮC AI TỰ HỌC PHÂN TẦNG KHỐI → CHƯƠNG → BÀI (DỄ NHÌN)
    * -------------------------------------------------------------------------- */
-  global._aslmUiState=global._aslmUiState||{gradeFilter:"ALL",search:"",editingIdx:-1};
+  global._aslmUiState=global._aslmUiState||{gradeFilter:"ALL",search:"",editingIdx:-1,openMap:{},lastBanner:""};
 
   function escHtml(s){
     return typeof global.otapEscapeHtmlAttr==="function"
@@ -461,14 +462,59 @@
       :String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
 
+  function otapCaptureAslmUiState(){
+    const st=global._aslmUiState=global._aslmUiState||{gradeFilter:"ALL",search:"",editingIdx:-1,openMap:{},lastBanner:""};
+    st.openMap=st.openMap||{};
+    const box=document.getElementById("aslm-body");
+    if(box){
+      st.bodyScrollTop=box.scrollTop;
+      box.querySelectorAll("details[data-aslm-key]").forEach(d=>{
+        st.openMap[d.dataset.aslmKey]=Boolean(d.open);
+      });
+    }
+    const mb=document.querySelector("#ai-self-learn-modal .modal-box");
+    if(mb)st.modalScrollTop=mb.scrollTop;
+  }
+
+  function otapRestoreAslmUiState(){
+    const st=global._aslmUiState||{};
+    const applyScroll=()=>{
+      const box=document.getElementById("aslm-body");
+      if(box&&typeof st.bodyScrollTop==="number")box.scrollTop=st.bodyScrollTop;
+      const mb=document.querySelector("#ai-self-learn-modal .modal-box");
+      if(mb&&typeof st.modalScrollTop==="number")mb.scrollTop=st.modalScrollTop;
+    };
+    applyScroll();
+    if(typeof requestAnimationFrame==="function")requestAnimationFrame(applyScroll);
+  }
+
+  function otapBindAslmDetailsState(){
+    const box=document.getElementById("aslm-body");
+    if(!box)return;
+    const st=global._aslmUiState=global._aslmUiState||{gradeFilter:"ALL",search:"",editingIdx:-1,openMap:{},lastBanner:""};
+    st.openMap=st.openMap||{};
+    box.querySelectorAll("details[data-aslm-key]").forEach(d=>{
+      d.addEventListener("toggle",()=>{
+        st.openMap[d.dataset.aslmKey]=Boolean(d.open);
+      });
+    });
+  }
+
+  function isAslmDetailsOpen(key, defaultOpen){
+    const map=(global._aslmUiState&&global._aslmUiState.openMap)||{};
+    return Object.prototype.hasOwnProperty.call(map,key)?Boolean(map[key]):Boolean(defaultOpen);
+  }
+
   function otapRenderSelfLearnModalV42(){
     const box=document.getElementById("aslm-body");
     if(!box||typeof global.otapLoadSelfLearnMemory!=="function")return;
+    otapCaptureAslmUiState();
     const mem=global.otapLoadSelfLearnMemory();
     const rawPats=Array.isArray(mem.learnedPatterns)?mem.learnedPatterns:[];
     const pats=rawPats.map((p,origIdx)=>({norm:normalizeSingleLearnedPattern(p),origIdx,raw:p}));
 
     const st=global._aslmUiState;
+    if(st.editingIdx>=rawPats.length)st.editingIdx=-1;
     const cntByG={"10":0,"11":0,"12":0};
     pats.forEach(item=>{if(cntByG[item.norm.grade]!==undefined)cntByG[item.norm.grade]++;});
 
@@ -499,25 +545,25 @@
       const chs=tree[gNow]||[];
       const chObj=chs.find(c=>c.id===item.norm.chapterId)||chs[0];
       const lss=(chObj&&chObj.lessons)||[];
-      return `<div class="aslm-edit-inline" id="aslm-edit-row-${item.origIdx}">
-        <div style="font-weight:700;color:#1e3a8a;font-size:0.78rem;margin-bottom:5px;">✏️ Điều chỉnh Khối / Chương / Bài / Tên dạng đặc trưng:</div>
-        <div style="display:grid;grid-template-columns:100px 1fr 1fr;gap:6px;margin-bottom:6px;">
-          <select id="aslm-ed-g-${item.origIdx}" onchange="otapAslmEditGradeChanged(${item.origIdx})" style="font-size:0.78rem;padding:4px 6px;">
+      return `<div class="aslm-edit-inline" id="aslm-edit-row-${item.origIdx}" onclick="event.stopPropagation()">
+        <div style="font-weight:700;color:#1e3a8a;font-size:0.78rem;margin-bottom:6px;">✏️ Điều chỉnh Khối / Chương / Bài / Tên dạng đặc trưng:</div>
+        <div class="aslm-edit-grid">
+          <select id="aslm-ed-g-${item.origIdx}" onchange="otapAslmEditGradeChanged(${item.origIdx})" style="font-size:0.79rem;padding:5px 7px;">
             <option value="10" ${gNow==="10"?"selected":""}>Toán 10</option>
             <option value="11" ${gNow==="11"?"selected":""}>Toán 11</option>
             <option value="12" ${gNow==="12"?"selected":""}>Toán 12</option>
           </select>
-          <select id="aslm-ed-ch-${item.origIdx}" onchange="otapAslmEditChapterChanged(${item.origIdx})" style="font-size:0.78rem;padding:4px 6px;">
+          <select id="aslm-ed-ch-${item.origIdx}" onchange="otapAslmEditChapterChanged(${item.origIdx})" style="font-size:0.79rem;padding:5px 7px;">
             ${chs.map(c=>`<option value="${escHtml(c.id)}" ${c.id===item.norm.chapterId?"selected":""}>${escHtml(c.id)} – ${escHtml(c.title)}</option>`).join("")}
           </select>
-          <select id="aslm-ed-ls-${item.origIdx}" style="font-size:0.78rem;padding:4px 6px;">
+          <select id="aslm-ed-ls-${item.origIdx}" style="font-size:0.79rem;padding:5px 7px;">
             ${lss.map(l=>`<option value="${escHtml(l.id)}" ${l.id===item.norm.lessonId?"selected":""}>${escHtml(l.title)}</option>`).join("")}
           </select>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <input type="text" id="aslm-ed-title-${item.origIdx}" value="${escHtml(item.norm.canonicalTitle)}" style="flex:1;font-size:0.79rem;padding:4px 8px;" placeholder="Tên dạng đặc trưng chung...">
-          <button type="button" class="btn btn-success btn-sm" style="padding:4px 10px;font-size:0.76rem;" onclick="otapAslmSavePatternEdit(${item.origIdx})">💾 Lưu</button>
-          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:0.76rem;" onclick="otapAslmToggleEdit(-1)">Hủy</button>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="aslm-ed-title-${item.origIdx}" value="${escHtml(item.norm.canonicalTitle)}" style="flex:1;min-width:200px;font-size:0.8rem;padding:5px 9px;" placeholder="Tên dạng đặc trưng chung...">
+          <button type="button" class="btn btn-success btn-sm" style="padding:4px 11px;font-size:0.77rem;" onclick="event.stopPropagation();otapAslmSavePatternEdit(${item.origIdx})">💾 Lưu</button>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:0.77rem;" onclick="event.stopPropagation();otapAslmToggleEdit(-1)">Hủy</button>
         </div>
       </div>`;
     };
@@ -534,97 +580,115 @@
       });
       if(!chKeys.length)return;
       const gTotal=chKeys.reduce((acc,k)=>acc+chMap[k].items.length,0);
-      groupedHtml+=`<div class="aslm-grade-block">
-        <div class="aslm-grade-hdr" style="background:${gradeBgs[g]};color:${gradeColors[g]};">
-          <span>📚 TOÁN ${g}</span>
+      const gKey=`grade-${g}`;
+      const gOpen=isAslmDetailsOpen(gKey,true);
+      groupedHtml+=`<details class="aslm-grade-block" data-aslm-key="${gKey}" ${gOpen?"open":""}>
+        <summary class="aslm-grade-hdr" style="background:${gradeBgs[g]};color:${gradeColors[g]};">
+          <span class="aslm-grade-title"><span class="aslm-chev">▾</span>📚 TOÁN ${g}</span>
           <span class="aslm-count-pill" style="background:${gradeColors[g]};color:#fff;">${gTotal} dạng đặc trưng • ${chKeys.length} chương</span>
-        </div>
-        ${chKeys.map(ck=>{
-          const grp=chMap[ck];
-          return `<details class="aslm-ch-group" open>
-            <summary class="aslm-ch-sum">
-              <span><b>${escHtml(grp.chId)}</b> — ${escHtml(grp.chTitle)}</span>
-              <span class="aslm-ch-cnt">${grp.items.length} dạng</span>
-            </summary>
-            <div class="aslm-ch-list">
-              ${grp.items.map(item=>{
-                const n=item.norm;
-                const svgs=(n.sceneKeys||[]).filter(Boolean);
-                const svgChips=svgs.length
-                  ?svgs.map(sk=>`<span class="aslm-svg-chip">SVG: ${escHtml(sk)}</span>`).join("")
-                  :"";
-                const mergedBadge=n.mergedCount>1?`<span class="aslm-merged-chip" title="Đã gom từ ${n.mergedCount} bài cùng dạng">🔗 Đã gom ×${n.mergedCount}</span>`:"";
-                const lsChip=n.lessonTitle?`<span class="aslm-ls-chip">${escHtml(n.lessonTitle)}</span>`:"";
-                const isEditing=st.editingIdx===item.origIdx;
-                return `<div class="aslm-pat-card">
-                  <div class="aslm-pat-main">
-                    <div class="aslm-pat-title">${escHtml(n.canonicalTitle)}</div>
-                    <div class="aslm-pat-meta">
-                      ${lsChip}
-                      <span class="aslm-lv-chip">${escHtml(lvShort(n.levelTier))}</span>
-                      ${mergedBadge}
-                      ${svgChips}
+        </summary>
+        <div class="aslm-grade-body">
+          ${chKeys.map(ck=>{
+            const grp=chMap[ck];
+            const cKey=`ch-${ck}`;
+            const cOpen=isAslmDetailsOpen(cKey,true);
+            return `<details class="aslm-ch-group" data-aslm-key="${cKey}" ${cOpen?"open":""}>
+              <summary class="aslm-ch-sum">
+                <span class="aslm-ch-title"><span class="aslm-chev">▾</span><b>${escHtml(grp.chId)}</b> — ${escHtml(grp.chTitle)}</span>
+                <span class="aslm-ch-cnt">${grp.items.length} dạng</span>
+              </summary>
+              <div class="aslm-ch-list">
+                ${grp.items.map(item=>{
+                  const n=item.norm;
+                  const svgs=(n.sceneKeys||[]).filter(Boolean);
+                  const svgChips=svgs.length
+                    ?svgs.map(sk=>`<span class="aslm-svg-chip">SVG: ${escHtml(sk)}</span>`).join("")
+                    :"";
+                  const mergedBadge=n.mergedCount>1?`<span class="aslm-merged-chip" title="Đã gom từ ${n.mergedCount} bài cùng dạng">🔗 Đã gom ×${n.mergedCount}</span>`:"";
+                  const lsChip=n.lessonTitle?`<span class="aslm-ls-chip">${escHtml(n.lessonTitle)}</span>`:"";
+                  const isEditing=st.editingIdx===item.origIdx;
+                  return `<div class="aslm-pat-card">
+                    <div class="aslm-pat-main">
+                      <div class="aslm-pat-title">${escHtml(n.canonicalTitle)}</div>
+                      <div class="aslm-pat-meta">
+                        ${lsChip}
+                        <span class="aslm-lv-chip">${escHtml(lvShort(n.levelTier))}</span>
+                        ${mergedBadge}
+                        ${svgChips}
+                      </div>
                     </div>
-                  </div>
-                  <div class="aslm-pat-actions">
-                    <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.73rem;" title="Đổi Khối / Chương / Bài" onclick="otapAslmToggleEdit(${isEditing?-1:item.origIdx})">✏️</button>
-                    <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.74rem;color:#dc2626;" title="Xóa dạng này" onclick="otapDeleteSelfLearnRule('pattern',${item.origIdx})">✖</button>
-                  </div>
-                </div>${isEditing?buildInlineEditor(item):""}`;
-              }).join("")}
-            </div>
-          </details>`;
-        }).join("")}
-      </div>`;
+                    <div class="aslm-pat-actions">
+                      <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:0.75rem;" title="Đổi Khối / Chương / Bài" onclick="event.stopPropagation();otapAslmToggleEdit(${isEditing?-1:item.origIdx})">✏️</button>
+                      <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 8px;font-size:0.76rem;color:#dc2626;" title="Xóa dạng này" onclick="otapDeleteSelfLearnRule('pattern',${item.origIdx},event)">✖</button>
+                    </div>
+                  </div>${isEditing?buildInlineEditor(item):""}`;
+                }).join("")}
+              </div>
+            </details>`;
+          }).join("")}
+        </div>
+      </details>`;
     });
 
     if(!groupedHtml){
-      groupedHtml=`<div style="font-size:0.82rem;color:#64748b;padding:12px;text-align:center;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;">Không có dạng toán nào khớp bộ lọc hiện tại${st.gradeFilter!=="ALL"?" (Toán "+st.gradeFilter+")":""}. Bấm <b>🖼️ Học dạng toán & hình từ ảnh</b> để bổ sung dạng mới.</div>`;
+      groupedHtml=`<div style="font-size:0.83rem;color:#64748b;padding:14px;text-align:center;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;margin-bottom:8px;">Không có dạng toán nào khớp bộ lọc hiện tại${st.gradeFilter!=="ALL"?" (Toán "+st.gradeFilter+")":""}. Bấm <b>🖼️ Học dạng toán &amp; hình từ ảnh</b> để bổ sung dạng mới.</div>`;
     }
+
+    const bannerHtml=st.lastBanner
+      ?`<div class="aslm-banner"><span>${escHtml(st.lastBanner)}</span><button type="button" class="btn btn-ghost btn-sm" style="padding:1px 6px;font-size:0.74rem;" onclick="event.stopPropagation();otapAslmClearBanner()">✖</button></div>`
+      :"";
 
     const toolbarHtml=`<div class="aslm-toolbar">
       <div class="aslm-tabs">
-        <button type="button" class="aslm-tab ${st.gradeFilter==="ALL"?"active":""}" onclick="otapAslmSetGradeFilter('ALL')">Tất cả (${pats.length})</button>
-        <button type="button" class="aslm-tab ${st.gradeFilter==="10"?"active":""}" onclick="otapAslmSetGradeFilter('10')">Toán 10 (${cntByG["10"]})</button>
-        <button type="button" class="aslm-tab ${st.gradeFilter==="11"?"active":""}" onclick="otapAslmSetGradeFilter('11')">Toán 11 (${cntByG["11"]})</button>
-        <button type="button" class="aslm-tab ${st.gradeFilter==="12"?"active":""}" onclick="otapAslmSetGradeFilter('12')">Toán 12 (${cntByG["12"]})</button>
+        <button type="button" class="aslm-tab ${st.gradeFilter==="ALL"?"active":""}" onclick="event.stopPropagation();otapAslmSetGradeFilter('ALL')">Tất cả (${pats.length})</button>
+        <button type="button" class="aslm-tab ${st.gradeFilter==="10"?"active":""}" onclick="event.stopPropagation();otapAslmSetGradeFilter('10')">Toán 10 (${cntByG["10"]})</button>
+        <button type="button" class="aslm-tab ${st.gradeFilter==="11"?"active":""}" onclick="event.stopPropagation();otapAslmSetGradeFilter('11')">Toán 11 (${cntByG["11"]})</button>
+        <button type="button" class="aslm-tab ${st.gradeFilter==="12"?"active":""}" onclick="event.stopPropagation();otapAslmSetGradeFilter('12')">Toán 12 (${cntByG["12"]})</button>
       </div>
       <div class="aslm-tools-row">
-        <input type="text" id="aslm-search-inp" value="${escHtml(st.search||"")}" placeholder="🔍 Lọc nhanh dạng toán, chương, bài, SVG..." oninput="otapAslmSetSearch(this.value)" style="flex:1;min-width:180px;font-size:0.8rem;padding:5px 9px;border:1px solid #cbd5e1;border-radius:7px;">
-        <button type="button" class="btn btn-sm" style="background:#0284c7;color:#fff;white-space:nowrap;" onclick="otapAuditAndConsolidateLearnedPatterns({silent:false})">🧹 Rà soát &amp; Gom gọn dạng trùng</button>
+        <input type="text" id="aslm-search-inp" value="${escHtml(st.search||"")}" placeholder="🔍 Lọc nhanh dạng toán, chương, bài, SVG..." oninput="otapAslmSetSearch(this.value)" style="flex:1;min-width:190px;font-size:0.81rem;padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;">
+        <button type="button" class="btn btn-sm" style="background:#0284c7;color:#fff;white-space:nowrap;" onclick="event.stopPropagation();otapAuditAndConsolidateLearnedPatterns({silent:false})">🧹 Rà soát &amp; Gom gọn dạng trùng</button>
       </div>
+      ${bannerHtml}
     </div>`;
 
+    const sec2Open=isAslmDetailsOpen("sec-2",false);
+    const sec3Open=isAslmDetailsOpen("sec-3",false);
+    const sec4Open=isAslmDetailsOpen("sec-4",false);
+
     const accHtml=(mem.acceptedRules||[]).length>0
-      ?(mem.acceptedRules||[]).map((r,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:7px;margin-bottom:4px;font-size:0.8rem;"><span><b>✅ ${r.generalize?"[Tổng quát] ":"[Câu đã duyệt] "}</b>${escHtml(r.label||r.directive||"")} <small style="color:#64748b;">(${escHtml(r.createdAt||"")})</small></span><button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.74rem;" onclick="otapDeleteSelfLearnRule('accepted',${i})">✖</button></div>`).join("")
-      :`<div style="font-size:0.8rem;color:#64748b;padding:6px;">Chưa có quy tắc nào từ nút ✅ Chấp nhận của giáo viên.</div>`;
+      ?(mem.acceptedRules||[]).map((r,i)=>`<div class="aslm-rule-row aslm-rule-acc"><span><b>✅ ${r.generalize?"[Tổng quát] ":"[Câu đã duyệt] "}</b>${escHtml(r.label||r.directive||"")} ${r.createdAt?`<small style="color:#64748b;">(${escHtml(r.createdAt)})</small>`:""}</span><button type="button" class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:0.75rem;flex-shrink:0;" onclick="otapDeleteSelfLearnRule('accepted',${i},event)">✖</button></div>`).join("")
+      :`<div style="font-size:0.81rem;color:#64748b;padding:6px;">Chưa có quy tắc nào từ nút ✅ Chấp nhận của giáo viên.</div>`;
     const errHtml=(mem.errorRules||[]).length>0
-      ?(mem.errorRules||[]).map((r,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border:1px solid #fde68a;background:#fffbeb;border-radius:7px;margin-bottom:4px;font-size:0.8rem;"><span><b>🛡️ [×${r.count||1}]</b> ${escHtml(r.directive||"")}</span><button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.74rem;" onclick="otapDeleteSelfLearnRule('error',${i})">✖</button></div>`).join("")
-      :`<div style="font-size:0.8rem;color:#64748b;padding:6px;">AI sẽ tự động rút kinh nghiệm khi phát hiện lỗi.</div>`;
+      ?(mem.errorRules||[]).map((r,i)=>`<div class="aslm-rule-row aslm-rule-err"><span><b>🛡️ [×${r.count||1}]</b> ${escHtml(r.directive||"")}</span><button type="button" class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:0.75rem;flex-shrink:0;" onclick="otapDeleteSelfLearnRule('error',${i},event)">✖</button></div>`).join("")
+      :`<div style="font-size:0.81rem;color:#64748b;padding:6px;">AI sẽ tự động rút kinh nghiệm khi phát hiện lỗi.</div>`;
     const patchHtml=(mem.runtimePatches||[]).length>0
-      ?(mem.runtimePatches||[]).map((rp,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:7px;margin-bottom:4px;font-size:0.8rem;"><span><b>🛠️ [Bản vá nóng]</b> ${escHtml(rp.summary||rp.id)} <small style="color:#64748b;">(${escHtml(rp.createdAt||"")})</small></span><button type="button" class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.74rem;" onclick="otapDeleteSelfLearnRule('patch',${i})">✖</button></div>`).join("")
-      :`<div style="font-size:0.8rem;color:#64748b;padding:6px;">Chưa có bản vá runtime bổ sung.</div>`;
+      ?(mem.runtimePatches||[]).map((rp,i)=>`<div class="aslm-rule-row aslm-rule-pat"><span><b>🛠️ [Bản vá nóng]</b> ${escHtml(rp.summary||rp.id)} ${rp.createdAt?`<small style="color:#64748b;">(${escHtml(rp.createdAt)})</small>`:""}</span><button type="button" class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:0.75rem;flex-shrink:0;" onclick="otapDeleteSelfLearnRule('patch',${i},event)">✖</button></div>`).join("")
+      :`<div style="font-size:0.81rem;color:#64748b;padding:6px;">Chưa có bản vá runtime bổ sung.</div>`;
 
     box.innerHTML=`
-      <div style="font-weight:800;color:#5b21b6;font-size:0.88rem;margin-bottom:6px;">1. Kho Dạng toán đặc trưng &amp; Hình vẽ SVG đã học (phân theo Khối → Chương → Bài):</div>
+      <div style="font-weight:800;color:#5b21b6;font-size:0.88rem;margin-bottom:7px;">1. Kho Dạng toán đặc trưng &amp; Hình vẽ SVG đã học (phân theo Khối → Chương → Bài):</div>
       ${toolbarHtml}
       <div class="aslm-grouped-wrap">${groupedHtml}</div>
-      <details class="aslm-sec-details" style="margin-top:10px;">
-        <summary style="font-weight:800;color:#065f46;font-size:0.84rem;cursor:pointer;padding:6px 8px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;">2. Quy tắc giáo viên đã chấp nhận (${(mem.acceptedRules||[]).length})</summary>
-        <div style="padding-top:6px;">${accHtml}</div>
+      <details class="aslm-sec-details" data-aslm-key="sec-2" ${sec2Open?"open":""} style="margin-top:10px;">
+        <summary class="aslm-sec-sum" style="color:#065f46;background:#f0fdf4;border-color:#bbf7d0;"><span><span class="aslm-chev">▾</span>2. Quy tắc giáo viên đã chấp nhận (${(mem.acceptedRules||[]).length})</span></summary>
+        <div class="aslm-sec-body">${accHtml}</div>
       </details>
-      <details class="aslm-sec-details" style="margin-top:7px;">
-        <summary style="font-weight:800;color:#92400e;font-size:0.84rem;cursor:pointer;padding:6px 8px;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;">3. Ràng buộc chống tái lỗi AI tự học (${(mem.errorRules||[]).length})</summary>
-        <div style="padding-top:6px;">${errHtml}</div>
+      <details class="aslm-sec-details" data-aslm-key="sec-3" ${sec3Open?"open":""} style="margin-top:8px;">
+        <summary class="aslm-sec-sum" style="color:#92400e;background:#fffbeb;border-color:#fde68a;"><span><span class="aslm-chev">▾</span>3. Ràng buộc chống tái lỗi AI tự học (${(mem.errorRules||[]).length})</span></summary>
+        <div class="aslm-sec-body">${errHtml}</div>
       </details>
-      <details class="aslm-sec-details" style="margin-top:7px;">
-        <summary style="font-weight:800;color:#1e3a8a;font-size:0.84rem;cursor:pointer;padding:6px 8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;">4. Bản vá tự động đã áp dụng (${(mem.runtimePatches||[]).length})</summary>
-        <div style="padding-top:6px;">${patchHtml}</div>
+      <details class="aslm-sec-details" data-aslm-key="sec-4" ${sec4Open?"open":""} style="margin-top:8px;">
+        <summary class="aslm-sec-sum" style="color:#1e3a8a;background:#eff6ff;border-color:#bfdbfe;"><span><span class="aslm-chev">▾</span>4. Bản vá tự động đã áp dụng (${(mem.runtimePatches||[]).length})</span></summary>
+        <div class="aslm-sec-body">${patchHtml}</div>
       </details>
     `;
+    otapBindAslmDetailsState();
+    otapRestoreAslmUiState();
   }
 
-  function otapAslmSetGradeFilter(g){global._aslmUiState.gradeFilter=g;global._aslmUiState.editingIdx=-1;otapRenderSelfLearnModalV42();}
+  function otapAslmClearBanner(){if(global._aslmUiState)global._aslmUiState.lastBanner="";otapRenderSelfLearnModalV42();}
+  function otapAslmSetGradeFilter(g){global._aslmUiState.gradeFilter=g;global._aslmUiState.editingIdx=-1;global._aslmUiState.bodyScrollTop=0;otapRenderSelfLearnModalV42();}
   function otapAslmSetSearch(val){
     global._aslmUiState.search=String(val||"");
     otapRenderSelfLearnModalV42();
@@ -671,6 +735,7 @@
     global.otapSaveSelfLearnMemory(mem);
     if(typeof global.otapInjectLearnedPatternsIntoTaxonomy==="function")global.otapInjectLearnedPatternsIntoTaxonomy([updated]);
     global._aslmUiState.editingIdx=-1;
+    global._aslmUiState.lastBanner=`✅ Đã lưu chỉnh sửa: "${updated.canonicalTitle}" → Toán ${updated.grade} (${updated.chapterId}).`;
     otapRenderSelfLearnModalV42();
   }
 
@@ -1054,7 +1119,7 @@
   async function otapBlindAiSolveBatchCheck(questions, examMeta, apiKey, onProgress){
     const findings={};
     if(!apiKey||!Array.isArray(questions)||!questions.length)return findings;
-    if(typeof global.callGeminiJsonWithFallback!=="function")return findings;
+    if(typeof global.otapCallGeminiWithFallback!=="function")return findings;
     const chunkSize=6;
     for(let start=0;start<questions.length;start+=chunkSize){
       const chunk=questions.slice(start,start+chunkSize);
@@ -1090,7 +1155,11 @@ CHỈ trả về JSON đúng dạng:
 DANH SÁCH CÂU HỎI:
 ${JSON.stringify(payload)}`;
       try{
-        const rawRes=await global.callGeminiJsonWithFallback(apiKey,prompt,0.05);
+        const callRes=await global.otapCallGeminiWithFallback(apiKey,{contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.05,maxOutputTokens:4096,responseMimeType:"application/json"}},{maxModels:6});
+        let cleaned=String((callRes&&callRes.text)||"").trim().replace(/^```(?:json)?/i,"").replace(/```$/i,"").trim();
+        const fb=cleaned.indexOf("{"),lb=cleaned.lastIndexOf("}");
+        if(fb!==-1&&lb>fb)cleaned=cleaned.slice(fb,lb+1);
+        const rawRes=JSON.parse(cleaned);
         const flagged=Array.isArray(rawRes&&rawRes.flagged)?rawRes.flagged:[];
         flagged.forEach(f=>{
           const qi=Number(f&&f.qIndex);
@@ -1102,6 +1171,407 @@ ${JSON.stringify(payload)}`;
       }catch(_){}
     }
     return findings;
+  }
+
+
+  /* --------------------------------------------------------------------------
+   * 4. BỘ ĐỌC FILE ĐA ĐỊNH DẠNG (PDF + PDF SCAN VISION + DOCX + XLSX + TXT + TEX)
+   * -------------------------------------------------------------------------- */
+  function arrayBufferToBase64(ab){
+    const bytes=new Uint8Array(ab);
+    const chunk=0x8000;
+    let bin="";
+    for(let i=0;i<bytes.length;i+=chunk){
+      bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
+    }
+    return btoa(bin);
+  }
+
+  async function extractTextFromPdfArrayBuffer(ab, opts){
+    const o=opts||{};
+    if(typeof global.otapEnsureVendorLib==="function"){
+      await global.otapEnsureVendorLib("pdfjs");
+    }
+    const pdfjsLib=global.pdfjsLib;
+    if(!pdfjsLib)throw new Error("Không tải được thư viện đọc PDF (PDF.js). Kiểm tra kết nối mạng.");
+    let pdf=null;
+    try{
+      pdf=await pdfjsLib.getDocument({data:new Uint8Array(ab.slice(0)),isEvalSupported:false}).promise;
+    }catch(_wErr){
+      if(pdfjsLib.GlobalWorkerOptions)pdfjsLib.GlobalWorkerOptions.workerSrc="";
+      pdf=await pdfjsLib.getDocument({data:new Uint8Array(ab.slice(0)),disableWorker:true,isEvalSupported:false}).promise;
+    }
+    const maxPages=Math.min(pdf.numPages||0, o.maxPages||20);
+    const pagesText=[];
+    for(let pn=1;pn<=maxPages;pn++){
+      if(typeof o.onStatus==="function")o.onStatus(`⏳ Đang đọc trang ${pn}/${maxPages} của file PDF...`);
+      const page=await pdf.getPage(pn);
+      const tc=await page.getTextContent();
+      const items=(tc&&Array.isArray(tc.items))?tc.items:[];
+      // Group text items by Y coordinate to preserve line/table structure cleanly
+      const rows=[];
+      items.forEach(it=>{
+        const s=String(it&&it.str||"").trim();
+        if(!s)return;
+        const tr=it.transform||[1,0,0,1,0,0];
+        const x=tr[4]||0, y=tr[5]||0;
+        let row=rows.find(r=>Math.abs(r.y-y)<4.5);
+        if(!row){row={y,cells:[]};rows.push(row);}
+        row.cells.push({x,s});
+      });
+      rows.sort((a,b)=>b.y-a.y);
+      const pageLines=rows.map(r=>{
+        r.cells.sort((a,b)=>a.x-b.x);
+        return r.cells.map(c=>c.s).join(" ").replace(/\s+/g," ").trim();
+      }).filter(Boolean);
+      if(pageLines.length)pagesText.push(`--- Trang ${pn} ---\n`+pageLines.join("\n"));
+    }
+    let text=pagesText.join("\n\n").trim();
+    let usedVision=false;
+    const apiKey=o.apiKey||(typeof global.athGetGeminiApiKey==="function"?global.athGetGeminiApiKey():"")||(document.getElementById("ai-gemini-key")?.value||localStorage.getItem("GEMINI_API_KEY_CFG")||"").trim();
+    const isScanned=text.replace(/---\s*Trang\s*\d+\s*---/g,"").trim().length<80;
+    // If scanned PDF (or rich math PDF where text layer is empty) and API key exists, OCR with Gemini inline PDF!
+    if(isScanned&&apiKey&&ab.byteLength<=8*1024*1024&&typeof global.otapCallGeminiWithFallback==="function"){
+      if(typeof o.onStatus==="function")o.onStatus("🔍 PDF dạng ảnh scan → đang nhờ AI trích xuất chữ & công thức Toán...");
+      try{
+        const b64=arrayBufferToBase64(ab);
+        const ocrPrompt="Hãy đọc chính xác toàn bộ nội dung văn bản, bảng ma trận, câu hỏi, công thức toán (dạng LaTeX $...$) và đáp án trong file PDF này. Chỉ trả về nội dung đã trích xuất rõ ràng theo đúng thứ tự, không giải thích thêm.";
+        const resp=await global.otapCallGeminiWithFallback(apiKey,{
+          contents:[{parts:[{text:ocrPrompt},{inlineData:{mimeType:"application/pdf",data:b64}}]}],
+          generationConfig:{temperature:0.1,maxOutputTokens:8192}
+        },{maxModels:6});
+        const ocrTxt=String((resp&&resp.text)||"").trim();
+        if(ocrTxt.length>40){text=ocrTxt;usedVision=true;}
+      }catch(_){}
+    }
+    return{
+      text,
+      numPages:pdf.numPages||0,
+      usedVision,
+      isScanned,
+      pdfBase64:ab.byteLength<=6*1024*1024?arrayBufferToBase64(ab):""
+    };
+  }
+
+  async function otapReadDocumentFileUniversal(file, opts){
+    const o=opts||{};
+    if(!file)throw new Error("Chưa chọn file.");
+    const lower=String(file.name||"").toLowerCase();
+    if(lower.endsWith(".pdf")){
+      const ab=await file.arrayBuffer();
+      const res=await extractTextFromPdfArrayBuffer(ab, o);
+      return{fileName:file.name,ext:"pdf",text:res.text,numPages:res.numPages,usedVision:res.usedVision,isScanned:res.isScanned,pdfBase64:res.pdfBase64,size:file.size};
+    }
+    if(lower.endsWith(".docx")){
+      if(typeof global.otapEnsureVendorLib==="function")await global.otapEnsureVendorLib("mammoth");
+      if(typeof global.mammoth==="undefined")throw new Error("Không tải được thư viện đọc Word (.docx).");
+      const ab=await file.arrayBuffer();
+      const res=await global.mammoth.extractRawText({arrayBuffer:ab});
+      return{fileName:file.name,ext:"docx",text:String((res&&res.value)||"").trim(),size:file.size};
+    }
+    if(lower.endsWith(".xlsx")||lower.endsWith(".xls")){
+      if(typeof global.otapEnsureVendorLib==="function")await global.otapEnsureVendorLib("xlsx");
+      if(typeof global.XLSX==="undefined")throw new Error("Không tải được thư viện đọc Excel (.xlsx).");
+      const ab=await file.arrayBuffer();
+      const wb=global.XLSX.read(ab,{type:"array"});
+      const parts=(wb.SheetNames||[]).slice(0,4).map(sn=>`[${sn}]\n`+global.XLSX.utils.sheet_to_csv(wb.Sheets[sn]));
+      return{fileName:file.name,ext:"xlsx",text:parts.join("\n\n").trim(),size:file.size};
+    }
+    const txt=(await file.text()).trim();
+    return{fileName:file.name,ext:lower.split(".").pop()||"txt",text:txt,size:file.size};
+  }
+
+  /* --------------------------------------------------------------------------
+   * 5. SINH ĐỀ TƯƠNG TỰ TỪ ĐỀ MẪU ĐÍNH KÈM (PDF / WORD .DOCX / .TEX) TRONG TẠO ĐỀ AI
+   * -------------------------------------------------------------------------- */
+  global._aiRefExamState={fileName:"",ext:"",text:"",pdfBase64:"",numPages:0,detectedGrade:"",estimatedQCount:0};
+
+  function estimateExamStructureFromText(txt){
+    const s=String(txt||"");
+    const qMatches=s.match(/(?:^|\n)\s*(?:Câu|Bài)\s+\d+\s*[\.:]/gi)||[];
+    const hasMcq=/\bA\s*[\.\)]\s*[\s\S]{1,120}\bB\s*[\.\)]/i.test(s);
+    const hasTf=/(?:PHẦN\s*II|ĐÚNG\s*[-\/]\s*SAI|\ba\)\s*[\s\S]{1,160}\bb\))/i.test(s);
+    const hasShort=/(?:PHẦN\s*III|TRẢ\s*LỜI\s*NGẮN|\\shortans)/i.test(s);
+    const hasEssay=/(?:PHẦN\s*IV|TỰ\s*LUẬN)/i.test(s);
+    const mG=(s.slice(0,800)).toUpperCase().match(/TO[ÁA]N\s*(10|11|12)|KH[ỐO]I\s*(10|11|12)|L[ỚO]P\s*(10|11|12)/);
+    const grade=mG?(mG[1]||mG[2]||mG[3]):"";
+    return{qCount:qMatches.length,hasMcq,hasTf,hasShort,hasEssay,grade};
+  }
+
+  async function handleAiRefExamFileUpload(event){
+    const file=event&&event.target&&event.target.files?event.target.files[0]:null;
+    if(!file)return;
+    const st=document.getElementById("ai-ref-exam-status");
+    const badge=document.getElementById("ai-ref-exam-badge");
+    if(st){st.style.color="#1d4ed8";st.textContent=`⏳ Đang đọc đề mẫu "${file.name}"...`;}
+    try{
+      const res=await otapReadDocumentFileUniversal(file,{
+        maxPages:16,
+        onStatus:(msg)=>{if(st)st.textContent=msg;}
+      });
+      const textClean=String(res.text||"").trim();
+      if(!textClean&&!res.pdfBase64){
+        throw new Error("Không trích xuất được nội dung từ file đính kèm.");
+      }
+      const meta=estimateExamStructureFromText((file.name||"")+"\n"+textClean);
+      global._aiRefExamState={
+        fileName:res.fileName,
+        ext:res.ext,
+        text:textClean.slice(0,22000),
+        pdfBase64:res.pdfBase64||"",
+        numPages:res.numPages||0,
+        detectedGrade:meta.grade,
+        estimatedQCount:meta.qCount
+      };
+      if(meta.grade&&document.getElementById("ai-grade")){
+        document.getElementById("ai-grade").value=meta.grade;
+        if(typeof global.renderAiMatrixBuilderTable==="function")global.renderAiMatrixBuilderTable();
+        if(typeof global.renderAiDedupReferenceList==="function")global.renderAiDedupReferenceList();
+      }
+      const parts=[];
+      if(meta.qCount>0)parts.push(`~${meta.qCount} câu`);
+      if(res.numPages>0)parts.push(`${res.numPages} trang PDF`);
+      if(meta.grade)parts.push(`Toán ${meta.grade}`);
+      if(res.pdfBase64)parts.push("kèm PDF gốc cho AI đọc công thức & hình");
+      const summary=`✔ Đã nạp đề mẫu "${file.name}" (${parts.join(" • ")||textClean.length+" ký tự"}). Sẵn sàng bấm 🧬 Sinh đề tương tự!`;
+      if(st){st.style.color="#059669";st.textContent=summary;}
+      if(badge)badge.textContent=`Đã nạp: ${file.name.slice(0,28)}`;
+    }catch(err){
+      clearAiRefExamFile();
+      if(st){st.style.color="#dc2626";st.textContent="❌ Lỗi đọc đề mẫu: "+err.message;}
+    }
+  }
+
+  function clearAiRefExamFile(){
+    global._aiRefExamState={fileName:"",ext:"",text:"",pdfBase64:"",numPages:0,detectedGrade:"",estimatedQCount:0};
+    const inp=document.getElementById("ai-ref-exam-file");
+    if(inp)inp.value="";
+    const st=document.getElementById("ai-ref-exam-status");
+    if(st){st.style.color="#64748b";st.textContent="Chưa đính kèm đề mẫu (hỗ trợ Word .docx, PDF .pdf, LaTeX .tex, .txt).";}
+    const badge=document.getElementById("ai-ref-exam-badge");
+    if(badge)badge.textContent="PDF / Word → Đề mới";
+  }
+
+  function buildSimilarExamPromptFromRef(grade, examType, levelMeta, variationMode, examIdx, totalCount, priorStems){
+    const ref=global._aiRefExamState||{};
+    const extraNote=typeof global.collectCombinedTeacherNotes==="function"?global.collectCombinedTeacherNotes():(document.getElementById("ai-extra-note")?.value||"").trim();
+    const varRule=variationMode==="fresh"
+      ?"ĐỔI MỚI MẠNH BỐI CẢNH & CÁCH HỎI: Giữ đúng số lượng câu, thứ tự 4 phần (TN/ĐS/TLN/TL), đúng chương/bài và đúng mức độ nhận thức (NB/TH/VD) của từng câu trong đề mẫu, nhưng thay mới hoàn toàn bối cảnh thực tế, số liệu, hàm số và phương án nhiễu."
+      :"ĐẲNG CẤU SÁT ĐỀ MẪU (ISOMORPHIC): Giữ nguyên chính xác cấu trúc từng câu (Câu 1..N), cùng dạng câu (mcq/tf/short/essay), cùng dạng toán, cùng mức độ NB/TH/VD và cùng kỹ năng kiến thức như đề mẫu; nhưng THAY MỚI 100% hệ số, hàm số, tọa độ, bảng số liệu, bối cảnh thực tế và phương án nhiễu (tuyệt đối không sao chép y nguyên đề mẫu).";
+    const avoidBlock=(Array.isArray(priorStems)&&priorStems.length>0)
+      ?`\n--- CÁC CÂU ĐÃ SINH Ở CÁC ĐỀ TRƯỚC TRONG ĐỢT NÀY (CẤM LẶP LẠI HÀM SỐ / BỐI CẢNH / SỐ LIỆU) ---\n${priorStems.slice(0,40).join("\n")}\n`
+      :"";
+
+    return `Bạn là HỘI ĐỒNG 30 CHUYÊN GIA TOÁN THPT (GDPT 2018 – Kết nối tri thức).
+NHIỆM VỤ: Phân tích ĐỀ MẪU ĐÍNH KÈM (${ref.fileName||"Đề mẫu"}) và SINH MỚI 01 ĐỀ THI TƯƠNG TỰ (Đề số ${examIdx+1}/${totalCount}) cho Toán ${grade} – ${examType} – ${levelMeta.label||"Level 2"}.
+
+QUY TẮC BẮT BUỘC (VI PHẠM LÀ KHÔNG ĐẠT):
+1. ${varRule}
+2. CHÍNH XÁC TOÁN HỌC 100% (LUẬT THÉP V42):
+   - Bảng biến thiên & đồ thị ([DIAGRAM:...]) PHẢI khớp 100% dấu f'(x), chiều mũi tên, phương án đúng và lời giải (CẤM ngược dấu).
+   - Câu Trả lời ngắn (short): tự tính từng bước, đổi đơn vị chuẩn và LÀM TRÒN CHÍNH XÁC (VD 14,8 làm tròn hàng đơn vị = 15, CẤM = 14); trường "answer" là 1 giá trị số ngắn gọn (<= 4 ký tự nếu có thể, dùng dấu phẩy cho thập phân VD "14,8").
+   - Câu Đúng/Sai (tf): 4 ý a,b,c,d chuẩn a,b:NB • c:TH • d:VD; trường "correct" (true/false) phải khớp 100% kết luận trong lời giải.
+   - Câu Trắc nghiệm (mcq): 4 phương án phân biệt, duy nhất 1 đáp án đúng, trường "answer" là chỉ số 0|1|2|3 (0=A, 1=B, 2=C, 3=D); KHÔNG viết "Chọn A/B/C/D" trong lời giải.
+   - CẤM TUYỆT ĐỐI chèn câu chú thích ngoặc đơn tự mâu thuẫn/ép đáp án (như "(hoặc tính theo dữ liệu chuẩn...)").
+3. CÔNG THỨC & HÌNH VẼ:
+   - Mọi công thức toán viết bằng LaTeX chuẩn đặt trong $...$ (thoát 2 dấu gạch chéo \\\\ trong JSON).
+   - Câu có bảng biến thiên dùng thẻ [DIAGRAM:{"diagramType":"variation","x":[...],"yp":[...],"y":[...]}] trong trường q; câu có đồ thị dùng [DIAGRAM:{"diagramType":"graph",...}]; câu có bảng tần số ghép nhóm dùng [DIAGRAM:{"diagramType":"freq_table","groups":[...],"freqs":[...]}].
+   - Gắn đúng "grade":"${grade}", "chapterId":"T${grade}_C...", "lessonId":"T${grade}_C..._B...", "type":"mcq"|"tf"|"short"|"essay", "level":"NB"|"TH"|"VD".
+${extraNote?`4. YÊU CẦU RIÊNG CỦA GIÁO VIÊN: ${extraNote}\n`:""}${avoidBlock}
+CHỈ TRẢ VỀ JSON HỢP LỆ THEO ĐÚNG MẪU:
+{
+  "title": "Tên đề tương tự gọn đẹp",
+  "grade": "${grade}",
+  "questions": [
+    {"type":"mcq","level":"NB","chapterId":"T${grade}_C1","lessonId":"T${grade}_C1_B1","points":0.25,"q":"...","options":["...","...","...","..."],"answer":0,"solution":"..."},
+    {"type":"tf","level":"TH","chapterId":"T${grade}_C1","lessonId":"T${grade}_C1_B1","points":1.0,"q":"...","statements":[{"text":"...","correct":true,"level":"NB"},{"text":"...","correct":false,"level":"NB"},{"text":"...","correct":true,"level":"TH"},{"text":"...","correct":false,"level":"VD"}],"solution":"..."},
+    {"type":"short","level":"VD","chapterId":"T${grade}_C2","lessonId":"T${grade}_C2_B8","points":0.5,"q":"...","answer":"15","solution":"..."}
+  ]
+}
+
+--- NỘI DUNG ĐỀ MẪU ĐÍNH KÈM (${ref.fileName||"File"}) ---
+${(ref.text||"(Xem chi tiết trong file PDF đính kèm)").slice(0,18000)}`;
+  }
+
+  function copyAiSimilarExamPrompt(){
+    const ref=global._aiRefExamState||{};
+    if(!ref.text&&!ref.pdfBase64){
+      alert("Thầy vui lòng chọn file Đề mẫu (.pdf, .docx, .tex, .txt) trước khi sao chép lệnh.");
+      return;
+    }
+    const grade=document.getElementById("ai-grade")?.value||ref.detectedGrade||"12";
+    const examType=document.getElementById("ai-exam-type")?.value||"Đề kiểm tra";
+    const levelTier=typeof global.otapNormalizeExamLevelTier==="function"?global.otapNormalizeExamLevelTier(document.getElementById("ai-region-level")?.value||"chuan"):"chuan";
+    const levelMeta=typeof global.otapGetLevelTierMeta==="function"?global.otapGetLevelTierMeta(levelTier):{label:"Level 2"};
+    const variationMode=document.getElementById("ai-ref-variation-mode")?.value||"isomorphic";
+    const prompt=buildSimilarExamPromptFromRef(grade,examType,levelMeta,variationMode,0,1,[]);
+    const box=document.getElementById("ai-exam-preview-box");
+    const ta=document.getElementById("ai-exam-preview-text");
+    if(box)box.classList.remove("hidden");
+    if(ta)ta.value=prompt;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(prompt).then(()=>alert("✅ Đã sao chép lệnh sinh đề tương tự từ đề mẫu! Thầy có thể dán sang Gemini Pro nếu muốn.")).catch(()=>alert("Đã xuất lệnh vào khung bên dưới để thầy sao chép."));
+    }
+  }
+
+  function safeParseJsonFromAiText(rawText){
+    let s=String(rawText||"").trim().replace(/^```(?:json)?/i,"").replace(/```$/i,"").trim();
+    const fb=s.indexOf("{"),lb=s.lastIndexOf("}");
+    if(fb!==-1&&lb>fb)s=s.slice(fb,lb+1);
+    try{return JSON.parse(s);}catch(_){
+      // Heal single unescaped backslashes in LaTeX commands before parsing
+      const healed=s.replace(/\\(?!["\\/bfnrtu])/g,"\\\\");
+      return JSON.parse(healed);
+    }
+  }
+
+  async function runAiSimilarExamFromUploadedFile(){
+    const ref=global._aiRefExamState||{};
+    if(!ref.text&&!ref.pdfBase64){
+      alert("Thầy vui lòng đính kèm file Đề mẫu (PDF hoặc Word .docx) trước khi bấm sinh đề tương tự.");
+      return;
+    }
+    const apiKey=(typeof global.athGetGeminiApiKey==="function"?global.athGetGeminiApiKey():"")||(document.getElementById("ai-gemini-key")?.value||localStorage.getItem("GEMINI_API_KEY_CFG")||"").trim();
+    if(!apiKey){
+      alert("Thầy chưa nhập Gemini API Key ở ô màu vàng phía trên. Vui lòng dán & lưu API Key trước khi sinh đề tương tự.");
+      document.getElementById("ai-gemini-key")?.focus();
+      return;
+    }
+    const examCount=Math.min(10,Math.max(1,parseInt(document.getElementById("ai-ref-exam-count")?.value,10)||1));
+    if(typeof global.otapEnforceTeacherQuotaSync==="function"&&!global.otapEnforceTeacherQuotaSync("ai_exam",examCount))return;
+    if(typeof global.otapRecordTeacherQuotaUsageSync==="function")global.otapRecordTeacherQuotaUsageSync("ai_exam",examCount);
+
+    const grade=document.getElementById("ai-grade")?.value||ref.detectedGrade||"12";
+    const examType=document.getElementById("ai-exam-type")?.value||"Đề kiểm tra";
+    const duration=Math.max(5,parseInt(document.getElementById("ai-duration")?.value,10)||45);
+    const strictMode=String(document.getElementById("ai-strict")?.value||"false")==="true";
+    const levelTier=typeof global.otapNormalizeExamLevelTier==="function"?global.otapNormalizeExamLevelTier(document.getElementById("ai-region-level")?.value||"chuan"):"chuan";
+    const levelMeta=typeof global.otapGetLevelTierMeta==="function"?global.otapGetLevelTierMeta(levelTier):{label:"Level 2"};
+    const variationMode=document.getElementById("ai-ref-variation-mode")?.value||"isomorphic";
+
+    const btn=document.getElementById("btn-ai-run-similar-ref");
+    if(btn){btn.disabled=true;btn.textContent="⏳ Đang sinh đề tương tự...";}
+    const generatedBatch=[];
+    const priorStems=[];
+
+    try{
+      for(let exIdx=0;exIdx<examCount;exIdx++){
+        const pctStart=Math.round((exIdx/examCount)*88)+6;
+        if(typeof global.updateAiProgressUI==="function"){
+          global.updateAiProgressUI(pctStart,`🧬 Đang phân tích đề mẫu "${ref.fileName}" & sinh Đề tương tự ${exIdx+1}/${examCount}...`,"Giữ chuẩn cấu trúc đề mẫu • Thay mới 100% số liệu & bối cảnh • Kiểm định 5 tầng V42");
+        }
+        const prompt=buildSimilarExamPromptFromRef(grade,examType,levelMeta,variationMode,exIdx,examCount,priorStems);
+        const parts=[{text:prompt}];
+        if(ref.ext==="pdf"&&ref.pdfBase64){
+          parts.push({inlineData:{mimeType:"application/pdf",data:ref.pdfBase64}});
+        }
+        const callRes=await global.otapCallGeminiWithFallback(apiKey,{
+          contents:[{parts}],
+          generationConfig:{temperature:exIdx===0?0.45:0.68,maxOutputTokens:8192,responseMimeType:"application/json"}
+        },{maxModels:7});
+        const parsed=safeParseJsonFromAiText(callRes&&callRes.text);
+        const rawQs=Array.isArray(parsed&&parsed.questions)?parsed.questions:[];
+        if(!rawQs.length)throw new Error(`AI không trả về danh sách câu hỏi hợp lệ cho Đề ${exIdx+1}.`);
+
+        const baseTitle=(parsed&&parsed.title)?String(parsed.title).trim():`${examType} (Tương tự ${ref.fileName.replace(/\.[^.]+$/,"")})`;
+        const codeLabel=String(101+exIdx);
+        const examObj={
+          id:`AI_SIM_${grade}_${Date.now().toString(36)}_${exIdx+1}`,
+          grade:String(grade),
+          title:examCount>1?`${baseTitle} – Mã đề ${codeLabel}`:baseTitle,
+          examType,
+          durationMinutes:duration,
+          strictMode,
+          levelTier,
+          source:"ai_similar_from_file",
+          sourceFileName:ref.fileName,
+          matrix:[],
+          createdAt:new Date().toLocaleString("vi-VN")
+        };
+
+        let qs=rawQs.map((cand,qi)=>{
+          let qObj=typeof global.otapNormalizeAiRawQuestionForSlot==="function"
+            ?global.otapNormalizeAiRawQuestionForSlot(cand,{type:cand.type,level:cand.level,chapterId:cand.chapterId,lessonId:cand.lessonId},examObj,`${examObj.id}_Q${qi+1}`)
+            :{...cand,id:`${examObj.id}_Q${qi+1}`,grade:String(grade)};
+          otapTryDeterministicSafeRepair(qObj);
+          if(typeof global.otapAutoHealQuestionMathType==="function")qObj=global.otapAutoHealQuestionMathType(qObj);
+          if(typeof global.otapEnsureDualModeSolutionVisual==="function")qObj=global.otapEnsureDualModeSolutionVisual(qObj);
+          return qObj;
+        });
+
+        // Build synthetic matrix summary from generated questions so downstream tools know counts
+        const matMap={};
+        qs.forEach(q=>{
+          const k=`${q.chapterId||"T"+grade+"_C1"}|${q.lessonId||""}|${q.type||"mcq"}|${q.level||""}`;
+          if(!matMap[k])matMap[k]={chapterId:q.chapterId||`T${grade}_C1`,lessonId:q.lessonId||"",lessonTitle:q.lessonId||q.chapterId||"",type:q.type||"mcq",level:q.level||"",count:0,pointsEach:q.points||(q.type==="tf"?1:q.type==="short"?0.5:0.25)};
+          matMap[k].count++;
+        });
+        examObj.matrix=Object.values(matMap);
+
+        // V42 5-layer audit & up to 2 auto-repair cycles
+        global._otapActiveAuditFlags={checkBbt:true,checkMath:true};
+        const auditOpts={enforceCrossExam:false,existingExamAudit:true,enforceMatrix:false,inferStandardBlueprint:false};
+        let integrity=typeof global.otapAuditExamFullIntegrity==="function"
+          ?global.otapAuditExamFullIntegrity(qs,examObj,null,auditOpts)
+          :{passed:true,totalErrors:0,rejectedIndices:[],reasonsByIndex:{},missingSlots:[],summaryText:"Đạt chuẩn"};
+
+        for(let rc=1;rc<=2&&integrity.rejectedIndices&&integrity.rejectedIndices.length>0;rc++){
+          if(typeof global.repairRejectedQuestionsWithGroup1!=="function")break;
+          if(typeof global.updateAiProgressUI==="function"){
+            global.updateAiProgressUI(Math.min(96,pctStart+Math.round(80/examCount*0.6)),`🔧 Hội đồng V42 đang tự sửa ${integrity.rejectedIndices.length} câu lỗi ở Đề ${exIdx+1}/${examCount} (Vòng ${rc}/2)...`,"Khóa chặt BBT, làm tròn, đáp án & MathType");
+          }
+          const rep=await global.repairRejectedQuestionsWithGroup1(qs,integrity.rejectedIndices,integrity.reasonsByIndex||{},examObj,null,apiKey,null,{cycle:rc,auditOpts});
+          if(rep&&rep.repairedCount>0&&Array.isArray(rep.questions)){
+            qs=rep.questions.map(q=>{otapTryDeterministicSafeRepair(q);return q;});
+          }
+          integrity=global.otapAuditExamFullIntegrity(qs,examObj,null,auditOpts);
+        }
+
+        if(typeof global.otapBalanceMcqAnswerDistribution==="function")global.otapBalanceMcqAnswerDistribution(qs,true);
+
+        qs.forEach((q,qi)=>{
+          const pTxt=stripHtmlClean((q._rawSource&&q._rawSource.q)||q.q||"").slice(0,90);
+          if(pTxt)priorStems.push(`Đề ${exIdx+1} - Câu ${qi+1}: ${pTxt}`);
+        });
+
+        generatedBatch.push({
+          codeLabel:examCount>1?`Mã ${codeLabel}`:"Tương tự",
+          examObj,
+          questions:qs,
+          zeroErrorCertified:Boolean(integrity.totalErrors===0),
+          totalRemainingErrors:Number(integrity.totalErrors||0),
+          integrity,
+          councilReport:{overlapPct:0,passed:integrity.totalErrors===0,verdict:`Sinh tương tự từ "${ref.fileName}" • ${qs.length} câu • ${integrity.totalErrors===0?"0 lỗi":"còn "+integrity.totalErrors+" lỗi"}`}
+        });
+      }
+
+      global._lastAiGeneratedBatch=generatedBatch;
+      global._lastAiGeneratedExam={examObj:generatedBatch[0].examObj,questions:generatedBatch[0].questions};
+      if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
+        const pools=global.otapReadJson("AI_CLONED_EXAM_POOLS",{});
+        generatedBatch.forEach(item=>{pools[item.examObj.id]=item.questions;});
+        global.otapWriteJson("AI_CLONED_EXAM_POOLS",pools);
+      }
+      if(typeof global.revealPostGenerationSaveBar==="function")global.revealPostGenerationSaveBar(generatedBatch);
+      const okCnt=generatedBatch.filter(b=>b.zeroErrorCertified).length;
+      if(typeof global.updateAiProgressUI==="function"){
+        global.updateAiProgressUI(100,
+          okCnt===examCount
+            ?`✅ HOÀN TẤT ${examCount}/${examCount} ĐỀ TƯƠNG TỰ TỪ "${ref.fileName}" (${generatedBatch[0].questions.length} câu/đề • 0 LỖI)!`
+            :`⚠️ Đã sinh ${examCount} đề tương tự từ "${ref.fileName}" (Đạt 0 lỗi: ${okCnt}/${examCount} đề).`,
+          "Thầy có thể xem trước, sửa từng câu, xuất Word hoặc bấm Lưu đề / Xuất bản ngay bên dưới."
+        );
+      }
+      if(typeof global.renderAiGeneratedReviewBox==="function")global.renderAiGeneratedReviewBox(generatedBatch);
+    }catch(err){
+      if(typeof global.updateAiProgressUI==="function"){
+        global.updateAiProgressUI(100,"❌ Lỗi sinh đề tương tự: "+err.message,"Kiểm tra Gemini API Key hoặc thử lại với file .pdf / .docx rõ nét hơn.");
+      }else{
+        alert("❌ Lỗi sinh đề tương tự: "+err.message);
+      }
+    }finally{
+      if(btn){btn.disabled=false;btn.textContent="🧬 Sinh đề tương tự ngay";}
+    }
   }
 
   global.OTAP_V42={
@@ -1131,4 +1601,12 @@ ${JSON.stringify(payload)}`;
   global.otapVerifyDeepMathAndVisualIntegrity=otapVerifyDeepMathAndVisualIntegrity;
   global.otapTryDeterministicSafeRepair=otapTryDeterministicSafeRepair;
   global.otapBlindAiSolveBatchCheck=otapBlindAiSolveBatchCheck;
+  global.otapAslmClearBanner=otapAslmClearBanner;
+  global.otapCaptureAslmUiState=otapCaptureAslmUiState;
+  global.otapRestoreAslmUiState=otapRestoreAslmUiState;
+  global.otapReadDocumentFileUniversal=otapReadDocumentFileUniversal;
+  global.handleAiRefExamFileUpload=handleAiRefExamFileUpload;
+  global.clearAiRefExamFile=clearAiRefExamFile;
+  global.copyAiSimilarExamPrompt=copyAiSimilarExamPrompt;
+  global.runAiSimilarExamFromUploadedFile=runAiSimilarExamFromUploadedFile;
 })(window);
