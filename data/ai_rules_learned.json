@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T13:23:25.244Z",
+  "updatedAt": "2026-12-26T13:25:34.688Z",
   "acceptedRules": [
     {
       "id": "ACC_V23_ZERO_TOUCH_3FILE_SELF_HEAL_AND_DEAD_CODE_PRUNE",
@@ -413,6 +413,29 @@
   ],
   "learnedPatterns": [
     {
+      "id": "PAT_PDF_my293fc6_5",
+      "grade": "10",
+      "chapterId": "T10_C7",
+      "levelTier": "co_ban",
+      "source": "gemini_pro_pdf_batch",
+      "subtopic_tag": "B7_DIEM_CACH_DEU_3_DIEM_OXY",
+      "title": "Tìm điểm thuộc mặt phẳng tọa độ (Oxy) cách đều các điểm cho trước",
+      "methodSummary": "Đặt M(x;y;0) ∈ (Oxy), lập MA²=MB² và MA²=MC² (tự triệt tiêu x², y²) thu được hệ bậc nhất 2 ẩn giải tìm (x;y), sau đó tính khoảng cách MA=√((x-xA)²+(y-yA)²+zA²).",
+      "sampleStemLatex": "Ba cảm biến đặt tại $A(5;8;6)$, $B(0;7;6)$, $C(9;3;3)$. Tìm khoảng cách từ trạm thu $M\\in(Oxy)$ cách đều $A, B, C$ tới mỗi cảm biến (m).",
+      "commonTraps": "Quên khai triển hằng đẳng thức khi triệt tiêu x², y²; dừng lại ở MA²=49 mà quên lấy căn bậc hai.",
+      "sceneKey": "b2_c2_equidistant_sensors_oxy",
+      "createdAt": "25/12/2026",
+      "lessonId": "T10_C7_B19",
+      "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
+      "lessonTitle": "Bài 19. Phương trình đường thẳng",
+      "archetypeKey": "T10_C7__CACH_DEU_DIEM_DO_MAT_OXY",
+      "canonicalTitle": "Tìm điểm thuộc mặt phẳng tọa độ (Oxy) cách đều các điểm cho trước",
+      "sceneKeys": [
+        "b2_c2_equidistant_sensors_oxy"
+      ],
+      "mergedCount": 1
+    },
+    {
       "id": "PAT_EDIT_my4bin7w",
       "_fp": "trong một nhà xưởng công nghiệp hệ thống định vị mặt phẳng được thiết lập trên sàn nhà trùng với mặt phẳng oxy",
       "grade": "10",
@@ -651,29 +674,6 @@
       "chapterTitle": "Chương 2. Vectơ và hệ tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
       "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc6_5",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B7_DIEM_CACH_DEU_3_DIEM_OXY",
-      "title": "Tìm điểm thuộc mặt phẳng tọa độ (Oxy) cách đều các điểm cho trước",
-      "methodSummary": "Đặt M(x;y;0) ∈ (Oxy), lập MA²=MB² và MA²=MC² (tự triệt tiêu x², y²) thu được hệ bậc nhất 2 ẩn giải tìm (x;y), sau đó tính khoảng cách MA=√((x-xA)²+(y-yA)²+zA²).",
-      "sampleStemLatex": "Ba cảm biến đặt tại $A(5;8;6)$, $B(0;7;6)$, $C(9;3;3)$. Tìm khoảng cách từ trạm thu $M\\in(Oxy)$ cách đều $A, B, C$ tới mỗi cảm biến (m).",
-      "commonTraps": "Quên khai triển hằng đẳng thức khi triệt tiêu x², y²; dừng lại ở MA²=49 mà quên lấy căn bậc hai.",
-      "sceneKey": "b2_c2_equidistant_sensors_oxy",
-      "createdAt": "25/12/2026",
-      "lessonId": "T12_C2_B7",
-      "chapterTitle": "Chương 2. Vectơ và hệ tọa độ trong không gian",
-      "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
-      "archetypeKey": "T12_C2_DIEM_CACH_DEU_OXY",
-      "canonicalTitle": "Tìm điểm thuộc mặt phẳng tọa độ (Oxy) cách đều các điểm cho trước",
-      "sceneKeys": [
-        "b2_c2_equidistant_sensors_oxy"
-      ],
-      "mergedCount": 1
     },
     {
       "id": "PAT_PDF_T12_C2_LASER_MIRROR",
