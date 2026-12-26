@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:17:07.669Z",
+  "updatedAt": "2026-12-26T13:17:15.902Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1798190063693,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -582,7 +582,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1798190091929,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -772,7 +772,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1798190093815,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -962,7 +962,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1798190060452,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1152,7 +1152,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1798190058986,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1342,7 +1342,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1530,7 +1530,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1736,7 +1736,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -1942,7 +1942,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2148,7 +2148,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798285856086,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "ownerId": "admin",
       "ownerName": "Admin THPT An Phú",
@@ -2358,7 +2358,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798190090385,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2566,7 +2566,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2763,7 +2763,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798181529975,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2962,7 +2962,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798181539256,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3179,7 +3179,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3394,7 +3394,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798204619785,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3412,7 +3412,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798181562115,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3629,7 +3629,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3844,7 +3844,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -4059,7 +4059,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798181810524,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4276,7 +4276,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798190052932,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4493,7 +4493,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4708,7 +4708,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4923,7 +4923,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798190054725,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5140,7 +5140,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798190062015,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5357,7 +5357,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798190012057,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -6662,7 +6662,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6877,7 +6877,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -7092,7 +7092,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7382,7 +7382,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7672,7 +7672,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7962,7 +7962,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -8252,7 +8252,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -8542,7 +8542,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -8795,7 +8795,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798291032592,
       "seqNumber": 1
     },
     {
@@ -9560,7 +9560,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798291032592,
       "manualPlacement": true,
       "seqNumber": 3
     },
@@ -9814,7 +9814,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798291032592,
       "manualPlacement": true,
       "seqNumber": 2
     },
@@ -10007,7 +10007,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.132Z",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_67492_D20_1",
@@ -10198,7 +10198,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.145Z",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_67492_D21_2",
@@ -10389,7 +10389,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.159Z",
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_67492_D22_3",
@@ -10580,7 +10580,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.177Z",
-      "_updatedTs": 1798190111382,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10773,7 +10773,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.203Z",
-      "_updatedTs": 1798190109954,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10882,7 +10882,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 2,
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_11852_D03_2",
@@ -10989,7 +10989,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 3,
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_11852_D01_0",
@@ -11096,7 +11096,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 1,
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_11852_D04_3",
@@ -11203,7 +11203,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 4,
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "AI_DE_12_11852_D05_4",
@@ -11310,7 +11310,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 5,
-      "_updatedTs": 1798284759962
+      "_updatedTs": 1798291032592
     },
     {
       "id": "DE_GV_10_1797920791940",
@@ -11322,7 +11322,7 @@
       "levelTier": "co_ban",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798291032592,
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 1
     },
@@ -11495,7 +11495,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": false,
       "teacherDraftOnly": false,
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798291032592,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1
     },
@@ -11714,7 +11714,7 @@
       "seqNumber": 14,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798190065377,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -11734,7 +11734,7 @@
       "seqNumber": 10,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798190024019,
+      "_updatedTs": 1798291032592,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -11752,7 +11752,7 @@
       "maxTabSwitches": 2,
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798291032592,
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1"
     },
@@ -11925,7 +11925,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798291032592,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1,
       "_uniquePctTarget": 75
@@ -12315,7 +12315,8 @@
           "pointsEach": 1
         }
       ],
-      "seqNumber": 13
+      "seqNumber": 13,
+      "_updatedTs": 1798291032592
     }
   ],
   "pools": {
@@ -51642,7 +51643,7 @@
       "endTime": "",
       "active": true,
       "updatedTs": 1798291027644,
-      "_syncedCloud": false,
+      "_syncedCloud": true,
       "ownerId": "admin",
       "createdBy": "Admin THPT An Phú",
       "createdAt": "20:17:07 26/12/2026"
