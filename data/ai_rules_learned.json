@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:27:26.188Z",
+  "updatedAt": "2026-12-26T11:27:30.947Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -741,20 +741,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fhw_5",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_THUE_XE",
-      "title": "Tối ưu chi phí thuê đội xe kết hợp ràng buộc tải trọng và giới hạn số xe",
-      "methodSummary": "Thiết lập hệ gồm hai cận trên $0 \\le x \\le 10, 0 \\le y \\le 9$ và hai bất phương trình tải trọng $\\ge$; xác định 4 đỉnh tứ giác miền nghiệm $KMNP$ rồi so sánh chi phí $F(x;y)$.",
-      "sampleStemLatex": "Nhà trường cần chở $240$ học sinh và $12$ tấn thiết bị bằng tối đa $10$ xe A (chở $30$ người, $1$ tấn, $4$ triệu) và $9$ xe B (chở $20$ người, $2$ tấn, $3$ triệu). Chi phí thuê xe ít nhất là bao nhiêu triệu đồng?",
-      "commonTraps": "Quên ràng buộc giới hạn số lượng xe có sẵn ($x \\le 10, y \\le 9$) hoặc xác định nhầm giao điểm biên.",
-      "sceneKey": "mien_nghiem_thue_xe",
       "createdAt": "25/12/2026"
     },
     {
