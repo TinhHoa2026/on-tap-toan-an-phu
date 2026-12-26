@@ -1,12 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:42:09.795Z",
+  "updatedAt": "2026-12-26T11:45:26.725Z",
   "acceptedRules": [
-    {
-      "id": "ACC_MT_INLINE_SVG_SEPARATION_AND_RIVER_ABC_V12",
-      "directive": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định).",
-      "label": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định)."
-    },
     {
       "id": "ACC_REPAIR_AND_SWAP_CONVERGENCE_V13",
       "directive": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'.",
@@ -208,6 +203,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. Ban quả\"",
       "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "TOVR_my4crsu8",
+      "qFp": "trong không gian oxyz với đơn vị trên các trục tọa độ tính bằng kilômét một trạm ra-đa quan sát không lưu đặt ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C2_B6 → T12_C2_B8",
+      "updatedAt": "26/12/2026"
     }
   ],
   "errorRules": [
@@ -396,6 +398,14 @@
       "id": "OVR_my4cnkvy",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. Ban quả\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "OVR_my4crsu8",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C2_B6 → T12_C2_B8",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "26/12/2026"
@@ -851,6 +861,21 @@
       "exemplarStem": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tính bằng phút) của $40$ thành viên và thu được bảng tần số ghép nhóm như dưới đây. Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm này (làm tr",
       "methodSummary": "Cỡ mẫu $n = 40$. Gọi $x_1, x_2, \\dots, x_{40}$ là mẫu số liệu gốc xếp theo thứ tự không giảm. - Tứ phân vị thứ nhất $Q_1$ là $x_{10}$, nằm trong nhóm $[20; 30)$. Do đó: $Q_1 = 20 + \\frac{10 - 4}{8} \\cdot (30 - 20) = 27{,",
       "sceneKey": "",
+      "createdAt": "26/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my4cnm12",
+      "_fp": "một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả ban quản lý nhận thấy nếu giá vé là x nghìn",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "lessonId": "T12_C1_B5",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "B1_TINH_Y_PHAY_BAC3_PHAN_THUC",
+      "title": "Dạng GV chuẩn hóa (T12_C1 · VD): Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. ",
+      "exemplarStem": "Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. Ban quản lý nhận thấy nếu giá vé là $x$ (nghìn đồng) thì số lượng vé bán ra mỗi suất chiếu được ước tính bởi hàm số $n(x) = 240 - 2x$ với $60 \\le x \\le ",
+      "methodSummary": "Gọi $x$ (nghìn đồng) là giá vé của một suất chiếu, với $60 \\le x \\le 120$. Số lượng vé bán ra là $n(x) = 240 - 2x$. Tổng doanh thu $R(x)$ của mỗi suất chiếu là hàm số: $R(x) = x \\cdot n(x) = x(240 - 2x) = -2x^2 + 240x$. ",
+      "sceneKey": "b2_c1_movie_ticket_rev",
       "createdAt": "26/12/2026"
     }
   ]
