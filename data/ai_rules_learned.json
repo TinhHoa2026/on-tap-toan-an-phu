@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:31:17.131Z",
+  "updatedAt": "2026-12-26T11:31:26.242Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -760,20 +760,6 @@
     {
       "id": "PAT_PDF_my2t9fij_11",
       "grade": "12",
-      "chapterId": "T12_C5",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "NGOAI_LAI_IQR_VA_PHUONG_SAI_GOP_MAU",
-      "title": "Phát hiện giá trị bất thường theo IQR và tính phương sai mẫu số liệu gộp hai nhóm",
-      "methodSummary": "Tìm $Q_1, Q_3, \\Delta_Q$ để lọc ngoại lai vượt $Q_3+1{,}5\\Delta_Q$; với mẫu gộp hai tổ, tính $\\sum x_k = n_k\\bar{x}_k$ và $\\sum x_k^2 = n_k(s_k^2+\\bar{x}_k^2)$ rồi suy ra phương sai chung.",
-      "sampleStemLatex": "Tổ $1$ ($6$ bạn) làm trung bình $12$ móc khóa với phương sai $4$; Tổ $2$ ($4$ bạn) làm trung bình $17$ móc khóa với phương sai $9$. Gộp chung cả $10$ bạn thành một mẫu duy nhất thì phương sai của mẫu gộp bằng bao nhiêu?",
-      "commonTraps": "Lấy trung bình cộng hai phương sai thay vì cộng tổng bình phương $\\sum x_i^2$, hoặc quên giảm cỡ mẫu khi loại giá trị bất thường.",
-      "sceneKey": "thong_ke_gop_mau",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top1s_11",
-      "grade": "10",
       "chapterId": "T12_C5",
       "levelTier": "co_ban",
       "source": "gemini_pro_pdf_batch",
