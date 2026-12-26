@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:27:35.719Z",
+  "updatedAt": "2026-12-26T11:27:38.438Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -741,20 +741,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fi6_7",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "DO_CHIEU_CAO_THAP_GIAC_KE",
-      "title": "Đo chiều cao tháp thẳng đứng từ hai góc nâng cùng phương có tính chiều cao giác kế",
-      "methodSummary": "Kẻ đường tầm ngắm ngang ở cao độ giác kế; tính góc đỉnh trong tam giác phụ rồi dùng định lí sin tính cạnh ngắm; nhân $\\sin 45^\\circ$ ra phần thân tháp trên tầm mắt và cộng chiều cao giác kế.",
-      "sampleStemLatex": "Đặt giác kế cao $1{,}5\\text{ m}$ tại hai điểm $A, B$ thẳng hàng với chân tháp $D$ ($B$ giữa $A, D$, $AB=50\\text{ m}$), đo góc nâng lên đỉnh $C$ lần lượt là $30^\\circ$ và $45^\\circ$. Tính chiều cao $CD$ (làm tròn hàng phần mười).",
-      "commonTraps": "Quên cộng chiều cao chân giác kế $1{,}5\\text{ m}$ ở bước cuối cùng hoặc làm tròn số quá sớm.",
-      "sceneKey": "do_thap_giac_ke",
       "createdAt": "25/12/2026"
     },
     {
