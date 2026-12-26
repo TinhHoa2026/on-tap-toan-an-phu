@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:55:00.631Z",
+  "updatedAt": "2026-12-26T12:14:42.553Z",
   "acceptedRules": [
     {
       "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
@@ -423,20 +423,6 @@
       "sampleStemLatex": "Flycam bay thẳng đều từ $A(10;20;0)$ đến $B(22;36;15)$ trong 5 s. Xét tốc độ bay và khả năng nằm trong vùng phủ sóng bán kính 20 m quanh $I(22;20;0)$.",
       "commonTraps": "Nhầm hình chiếu lên (Oxy) thành (0;0;z), tính sai tỉ lệ thời gian t₁/t hoặc nhầm khoảng cách với bình phương khoảng cách.",
       "sceneKey": "c2_flycam_stadium_xyz",
-      "createdAt": "24/12/2026"
-    },
-    {
-      "id": "PAT_PDF_T12_C2_STAGE_LAMP",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "chuan",
-      "source": "pdf_kntt_2026",
-      "subtopic_tag": "B6_LUC_CANG_3_DAY_TRONG_TAM",
-      "title": "Cân bằng lực hệ 3 dây cáp treo cụm đèn sân khấu (trọng tâm G)",
-      "methodSummary": "Dùng tính chất trọng tâm SA⃗+SB⃗+SC⃗=3SG⃗. Với dây dài l và cao độ SG=h, lực căng T mỗi dây thỏa (3T/l)·h = P ⟹ T = P·l/(3h).",
-      "sampleStemLatex": "Cụm đèn nặng $P=360$ N treo bằng 3 dây $SA=SB=SC=5$ m vào đỉnh tam giác đều trên trần, cách trần 4 m. Tính lực căng mỗi dây (N).",
-      "commonTraps": "Chia đều P/3 mà quên góc nghiêng h/l của dây cáp, tính nhầm đường cao SG thành bán kính ngoại tiếp đáy.",
-      "sceneKey": "c2_stage_lamp_3cables",
       "createdAt": "24/12/2026"
     },
     {
