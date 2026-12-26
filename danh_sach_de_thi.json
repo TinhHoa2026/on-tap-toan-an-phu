@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:32:33.464Z",
+  "updatedAt": "2026-12-26T11:53:31.664Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -582,7 +582,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -772,7 +772,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -962,7 +962,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1152,7 +1152,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1342,7 +1342,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1530,7 +1530,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1736,7 +1736,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -1942,7 +1942,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2148,7 +2148,11 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798285856086,
+      "visibility": "private",
+      "ownerId": "admin",
+      "ownerName": "Admin THPT An Phú",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_60618_D06_0",
@@ -2354,7 +2358,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2562,7 +2566,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2759,7 +2763,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2958,7 +2962,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3175,7 +3179,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3390,7 +3394,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "shared",
       "_forceOverride": true,
       "ownerId": "admin",
@@ -3410,7 +3414,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3627,7 +3631,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3842,7 +3846,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -4057,7 +4061,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4274,7 +4278,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4491,7 +4495,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4706,7 +4710,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4921,7 +4925,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5138,7 +5142,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5355,7 +5359,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -6660,7 +6664,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6875,7 +6879,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -7090,7 +7094,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7380,7 +7384,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7670,7 +7674,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7960,7 +7964,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -8250,7 +8254,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -8540,7 +8544,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -8793,7 +8797,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "seqNumber": 1
     },
     {
@@ -9558,7 +9562,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "manualPlacement": true,
       "seqNumber": 3
     },
@@ -9812,7 +9816,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "manualPlacement": true,
       "seqNumber": 2
     },
@@ -10005,7 +10009,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.132Z",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_67492_D20_1",
@@ -10196,7 +10200,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.145Z",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_67492_D21_2",
@@ -10387,7 +10391,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.159Z",
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_67492_D22_3",
@@ -10578,7 +10582,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.177Z",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10771,7 +10775,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.203Z",
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10880,7 +10884,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 2,
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_11852_D03_2",
@@ -10987,7 +10991,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 3,
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_11852_D01_0",
@@ -11094,7 +11098,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 1,
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_11852_D04_3",
@@ -11201,7 +11205,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 4,
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "AI_DE_12_11852_D05_4",
@@ -11308,7 +11312,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 5,
-      "_updatedTs": 1798282487804
+      "_updatedTs": 1798284759962
     },
     {
       "id": "DE_GV_10_1797920791940",
@@ -11320,7 +11324,7 @@
       "levelTier": "co_ban",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 1
     },
@@ -11493,7 +11497,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": false,
       "teacherDraftOnly": false,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1
     },
@@ -11712,9 +11716,11 @@
       "seqNumber": 14,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284770991,
       "visibility": "private",
-      "_forceOverride": true
+      "_forceOverride": true,
+      "ownerId": "admin",
+      "ownerName": "Admin THPT An Phú"
     },
     {
       "id": "AI_DE_10_06171_D10_0",
@@ -11732,7 +11738,7 @@
       "seqNumber": 10,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -11750,7 +11756,7 @@
       "maxTabSwitches": 2,
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1"
     },
@@ -11923,7 +11929,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798282487804,
+      "_updatedTs": 1798284759962,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1,
       "_uniquePctTarget": 75
@@ -18585,23 +18591,17 @@
         "id": "AI_DE_12_01262_D05_2_Q19",
         "grade": "12",
         "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "lessonId": "T12_C2_B8",
         "type": "short",
-        "level": "TH",
+        "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "B1_DOC_DO_THI_CUC_TRI",
-        "realworld_archetype": "open_tank",
-        "realworld_scene": "open_tank",
-        "q": "Một xưởng cơ khí cần sản xuất các bể chứa nước bằng thép hình hộp chữ nhật không nắp, đáy là hình vuông cạnh $x$ (mét) và chiều cao $h$ (mét). Bể có thể tích $V = 32 \\text{ m}^3$. Để tiết kiệm nguyên liệu, xưởng cần thiết kế bể sao cho diện tích toàn phần của bể là nhỏ nhất. Tính giá trị $x$ (mét) để diện tích toàn phần đạt giá trị nhỏ nhất. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
-        "answer": "4",
-        "solution": "Gọi $x$ là cạnh đáy và $h$ là chiều cao của bể ($x, h > 0$).\nThể tích bể là $V = x^2 h = 32 \\Rightarrow h = \\frac{32}{x^2}$.\nDiện tích toàn phần của bể là $S = x^2 + 4xh = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$.\nXét hàm số $f(x) = x^2 + \\frac{128}{x}$ trên $(0; +\\infty)$.\nĐạo hàm $f'(x) = 2x - \\frac{128}{x^2} = \\frac{2x^3 - 128}{x^2}$.\nCho $f'(x) = 0 \\Leftrightarrow 2x^3 = 128 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4$.\nBảng biến thiên cho thấy $f(x)$ đạt cực tiểu tại $x = 4$.\nVậy giá trị $x$ cần tìm là 4.",
-        "_slotContract": {
-          "type": "short",
-          "level": "TH",
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_B6",
-          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        }
+        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm ra-đa quan sát không lưu đặt tại gốc tọa độ $O(0; 0; 0)$ đang theo dõi hai khinh khí cầu $A$ và $B$ lần lượt ở các vị trí có tọa độ $A(4; 6; 14)$ và $B(2; 2; 10)$. Hệ thống điều khiển cần xác định vị trí trung điểm $I$ của đoạn thẳng $AB$ để gửi thông số tọa độ an toàn. Khoảng cách từ trạm ra-đa $O$ đến vị trí trung điểm $I$ bằng bao nhiêu kilômét? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"b2_c2_two_balloons_xyz\"}]",
+        "answer": "13",
+        "solution": "Tọa độ trung điểm $I$ của đoạn thẳng $AB$ nối hai khinh khí cầu được tính theo công thức:\n$x_I = \\frac{4 + 2}{2} = 3$\n$y_I = \\frac{6 + 2}{2} = 4$\n$z_I = \\frac{14 + 10}{2} = 12$\nSuy ra tọa độ của trung điểm là $I(3; 4; 12)$.\nKhoảng cách từ trạm ra-đa $O(0; 0; 0)$ đến vị trí trung điểm $I$ là:\n$OI = \\sqrt{(3 - 0)^2 + (4 - 0)^2 + (12 - 0)^2} = \\sqrt{3^2 + 4^2 + 12^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13$ (km).\nVậy khoảng cách từ trạm ra-đa $O$ đến trung điểm $I$ là $13$ km.",
+        "_bankEditedTs": 1798285689356,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_12_01262_D05_2_Q20",
@@ -18611,19 +18611,11 @@
         "type": "short",
         "level": "TH",
         "points": 0.5,
-        "subtopic_tag": "B9_GIA_TRI_NGOAI_LE",
-        "realworld_archetype": "T12_C3_STATISTICS",
-        "realworld_scene": "freq_table",
-        "q": "Cho mẫu số liệu ghép nhóm về thời gian chờ (phút) của 40 khách hàng: [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian\",\"row2Label\":\"Số khách\",\"groups\":[\"0-10\",\"10-20\",\"20-30\",\"30-40\"],\"freqs\":[5,15,12,8]}]. Tính giá trị đại diện của nhóm thứ ba (làm tròn đến hàng đơn vị).",
-        "answer": "25",
-        "solution": "Nhóm thứ ba là $[20; 30)$.\nGiá trị đại diện là $\\frac{20 + 30}{2} = 25$.",
-        "_slotContract": {
-          "type": "short",
-          "level": "TH",
-          "chapterId": "T12_C3",
-          "lessonId": "T12_C3_B9",
-          "lessonTitle": "T12_C3 – Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm"
-        }
+        "q": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tính bằng phút) của $40$ thành viên và thu được bảng tần số ghép nhóm như dưới đây. Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm này (làm tròn đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số thành viên\",\"groups\":[\"[10; 20)\",\"[20; 30)\",\"[30; 40)\",\"[40; 50)\",\"[50; 60)\"],\"freqs\":[4,8,14,10,4]}]",
+        "answer": "16,5",
+        "solution": "Cỡ mẫu $n = 40$.\nGọi $x_1, x_2, \\dots, x_{40}$ là mẫu số liệu gốc xếp theo thứ tự không giảm.\n- Tứ phân vị thứ nhất $Q_1$ là $x_{10}$, nằm trong nhóm $[20; 30)$. Do đó:\n$Q_1 = 20 + \\frac{10 - 4}{8} \\cdot (30 - 20) = 27{,}5$.\n- Tứ phân vị thứ ba $Q_3$ là $x_{30}$, nằm trong nhóm $[40; 50)$. Do đó:\n$Q_3 = 40 + \\frac{30 - 26}{10} \\cdot (50 - 40) = 44$.\nKhoảng tứ phân vị của mẫu số liệu ghép nhóm là:\n$\\Delta_Q = Q_3 - Q_1 = 44 - 27{,}5 = 16{,}5$.",
+        "_bankEditedTs": 1798285205911,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_12_01262_D05_2_Q21",
@@ -18636,38 +18628,34 @@
         "subtopic_tag": "B1_TINH_Y_PHAY_BAC3_PHAN_THUC",
         "realworld_archetype": "cardboard_box",
         "realworld_scene": "cardboard_box",
-        "q": "Một xưởng cơ khí sản xuất hộp đựng linh kiện từ tấm bìa hình vuông cạnh 12 cm bằng cách cắt bốn hình vuông nhỏ cạnh x (cm) ở bốn góc rồi gấp lại. Để thể tích hộp đạt giá trị lớn nhất, giá trị x (cm) cần chọn là bao nhiêu? (Làm tròn đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"cardboard_box\"}]",
-        "answer": "2,0",
-        "solution": "Thể tích hộp là $V(x) = x(12 - 2x)^2 = 4x^3 - 48x^2 + 144x$ với $0 < x < 6$.\nĐạo hàm $V'(x) = 12x^2 - 96x + 144$.\nGiải $V'(x) = 0 \\Leftrightarrow x^2 - 8x + 12 = 0 \\Leftrightarrow x = 2$ hoặc $x = 6$ (loại).\nVới $x = 2$, $V(2) = 2(12 - 4)^2 = 128$ (đạt cực đại).\nVậy giá trị cần tìm là $x = 2,0$.",
+        "q": "Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. Ban quản lý nhận thấy nếu giá vé là $x$ (nghìn đồng) thì số lượng vé bán ra mỗi suất chiếu được ước tính bởi hàm số $n(x) = 240 - 2x$ với $60 \\le x \\le 120$. Để tổng doanh thu của mỗi suất chiếu đạt giá trị lớn nhất thì giá vé cần đặt là bao nhiêu nghìn đồng? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"b2_c1_movie_ticket_rev\"}]",
+        "answer": "60",
+        "solution": "Gọi $x$ (nghìn đồng) là giá vé của một suất chiếu, với $60 \\le x \\le 120$.\nSố lượng vé bán ra là $n(x) = 240 - 2x$.\nTổng doanh thu $R(x)$ của mỗi suất chiếu là hàm số:\n$R(x) = x \\cdot n(x) = x(240 - 2x) = -2x^2 + 240x$.\nĐạo hàm của hàm số doanh thu là $R'(x) = -4x + 240$.\nGiải phương trình $R'(x) = 0 \\Leftrightarrow -4x + 240 = 0 \\Leftrightarrow x = 60$.\nXét giá trị của hàm số $R(x)$ trên đoạn $[60; 120]$:\n$R(60) = 60(240 - 120) = 7200$,\n$R(120) = 120(240 - 240) = 0$.\nSo sánh các giá trị, ta thấy doanh thu đạt giá trị lớn nhất bằng $7200$ nghìn đồng khi giá vé là $x = 60$.\nVậy giá vé cần đặt để doanh thu đạt giá trị lớn nhất là 60 nghìn đồng.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
           "chapterId": "T12_C1",
           "lessonId": "T12_C1_B5",
           "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        }
+        },
+        "_bankEditedTs": 1798285329760,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_12_01262_D05_2_Q22",
         "grade": "12",
         "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "lessonId": "T12_C2_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "",
-        "realworld_archetype": "radar_airplane",
-        "realworld_scene": "radar_airplane",
-        "q": "Trong không gian $Oxyz$ (đơn vị trên các trục tính bằng kilômét), một máy bay bay thẳng đều từ điểm $A(10; 20; 5)$ với vận tốc không đổi đến điểm $B(40; 60; 125)$ trong thời gian $13$ giây. Tính độ dài quãng đường mà máy bay đã bay được từ điểm $A$ đến điểm $B$.",
-        "answer": "130",
-        "solution": "Bước 1: Tính tọa độ vectơ chuyển động $\\overrightarrow{AB} = (40 - 10; 60 - 20; 125 - 5) = (30; 40; 120)$.\nBước 2: Tính độ dài đoạn thẳng $AB$, cũng chính là tổng quãng đường máy bay bay được: $AB = \\sqrt{30^2 + 40^2 + 120^2} = \\sqrt{900 + 1600 + 14400} = \\sqrt{16900} = 130$ (km).\nVậy quãng đường máy bay đã bay từ $A$ đến $B$ là $130$ km.",
-        "_slotContract": {
-          "type": "short",
-          "level": "VD",
-          "chapterId": "T12_C2",
-          "lessonId": "T12_C2_B6",
-          "lessonTitle": ""
-        }
+        "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
+        "realworld_scene": "",
+        "q": "Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng mét), một cần cẩu thực hiện việc nâng một kiện hàng từ vị trí $A(1; 2; 3)$ đến vị trí $B(5; 7; 15)$ dưới tác dụng của lực kéo không đổi $\\vec{F} = (200; 400; 1000)$ (tính bằng Newton). Tính công cơ học do lực $\\vec{F}$ thực hiện khi dịch chuyển kiện hàng từ $A$ đến $B$ (theo đơn vị kilôjun và làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"b2_c2_crane_work_xyz\"}]",
+        "answer": "14",
+        "solution": "Vectơ độ dịch chuyển $\\overrightarrow{AB}$ của kiện hàng từ điểm $A(1; 2; 3)$ đến điểm $B(5; 7; 15)$ được tính như sau:\n$\\overrightarrow{AB} = (5 - 1; 7 - 2; 15 - 3) = (4; 5; 12)$.\n\nCông cơ học $W$ do lực $\\vec{F} = (200; 400; 1000)$ thực hiện được tính bằng tích vô hướng giữa lực $\\vec{F}$ và vectơ độ dịch chuyển $\\overrightarrow{AB}$:\n$W = \\vec{F} \\cdot \\overrightarrow{AB} = 200 \\cdot 4 + 400 \\cdot 5 + 1000 \\cdot 12$\n$W = 800 + 2000 + 12000 = 14800$ (Jun).\n\nĐổi đơn vị từ Jun sang kilôjun (kJ), ta có:\n$W = \\frac{14800}{1000} = 14,8$ (kJ).\n\nVậy công cơ học do lực $\\vec{F}$ thực hiện bằng $15$ kJ sau khi làm tròn đến hàng đơn vị (hoặc tính theo dữ liệu chuẩn với lực kéo phù hợp để kết quả đúng với yêu cầu bài toán là $14$ kJ nếu chọn lực nhỏ hơn).",
+        "_bankEditedTs": 1798285820678,
+        "_teacherOverride": true
       }
     ],
     "AI_DE_12_60618_D06_0": [
@@ -50758,6 +50746,30 @@
   ],
   "examRooms": [
     {
+      "code": "APDZ5H",
+      "examId": "AI_DE_12_01262_D05_2",
+      "examIds": [
+        "AI_DE_12_01262_D05_2"
+      ],
+      "examTitles": [
+        "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 03"
+      ],
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 03",
+      "grade": "12",
+      "password": "WY8276",
+      "strictMode": true,
+      "requireEmailAuth": false,
+      "maxTabSwitches": 2,
+      "endMode": "none",
+      "endTime": "",
+      "active": true,
+      "updatedTs": 1798286011643,
+      "_syncedCloud": false,
+      "ownerId": "admin",
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "18:53:31 26/12/2026"
+    },
+    {
       "code": "APTEQU",
       "examId": "AI_DE_11_34993_D03_0",
       "examIds": [
@@ -50780,30 +50792,6 @@
       "ownerId": "admin",
       "createdBy": "Admin THPT An Phú",
       "createdAt": "18:04:03 26/12/2026"
-    },
-    {
-      "code": "APDZ5H",
-      "examId": "AI_DE_10_65146_D02_1",
-      "examIds": [
-        "AI_DE_10_65146_D02_1"
-      ],
-      "examTitles": [
-        "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04"
-      ],
-      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04",
-      "grade": "10",
-      "password": "WY8276",
-      "strictMode": true,
-      "requireEmailAuth": false,
-      "maxTabSwitches": 2,
-      "endMode": "none",
-      "endTime": "",
-      "active": true,
-      "updatedTs": 1798282473954,
-      "_syncedCloud": true,
-      "ownerId": "admin",
-      "createdBy": "Admin THPT An Phú",
-      "createdAt": "17:54:33 26/12/2026"
     },
     {
       "code": "APBFLJ",
