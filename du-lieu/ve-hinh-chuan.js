@@ -467,6 +467,11 @@ engine.scenes['travel_revenue']=function(opts,isSol){var w=(opts&&Number(opts.wi
 }}
 })})()}catch(_patchErr_PATCH_MATH_SVG_2025_01){console.warn("Patch PATCH_MATH_SVG_2025_01:",_patchErr_PATCH_MATH_SVG_2025_01)}
 /* @PATCH_END:PATCH_MATH_SVG_2025_01 */
+/* @PATCH_BEGIN:VH_SVG_GUARD_STD */
+try{var _eng=global.MATH_SVG_ENGINE;var _cleanSvg=function(html){if(!html||typeof html!=="string")return "";return html.replace(/\bNaN\b/g,"0").replace(/\bInfinity\b/g,"100").replace(/\bundefined\b/g,"")};["renderDualModePolygon2D","renderDualModeSolid3D","renderDualModeRealWorldSvg","renderWebModelForExam"].forEach(function(fnName){if(typeof _eng[fnName]==="function"&&!_eng[fnName]._otapGuarded){var orig=_eng[fnName];
+var wrapped=function(){return _cleanSvg(orig.apply(this,arguments))};wrapped._otapGuarded=true;_eng[fnName]=wrapped}
+});_eng._appliedPatches.push({id:"VH_SVG_GUARD_STD",at:"2026-12-26T12:37:05.887Z"})}catch(_patchErr_VH_SVG_GUARD_STD){console.warn("Patch VH_SVG_GUARD_STD:",_patchErr_VH_SVG_GUARD_STD)}
+/* @PATCH_END:VH_SVG_GUARD_STD */
 /* === OTAP_AI_PATCH_SLOT_VEHINH_BODY === */
 })();
 /* === OTAP_AI_PATCH_SLOT_VEHINH_END === */
