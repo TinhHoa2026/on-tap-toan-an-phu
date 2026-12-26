@@ -1,15 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:32:19.462Z",
+  "updatedAt": "2026-12-26T11:40:05.929Z",
   "acceptedRules": [
-    {
-      "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
-      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
-    },
-    {
-      "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
-      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
-    },
     {
       "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
       "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán.",
@@ -198,6 +190,20 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [VD] cho câu \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp \"",
       "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "AUTO_ED_my4caylm",
+      "generalize": true,
+      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật c\" phải gắn đúng T12_C1/T12_C1_B5 mức VD.",
+      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật c\" phải gắn đúng T12_C1/T12_C1_B5 mức VD.",
+      "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "TOVR_my4ckxb7",
+      "qFp": "một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày tính bằng phút của 40 thành viên và thu được b",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C3_BT → T12_C3_B9",
+      "updatedAt": "26/12/2026"
     }
   ],
   "errorRules": [
@@ -370,6 +376,14 @@
       "id": "OVR_my4caxds",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [VD] cho câu \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "OVR_my4ckxb7",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C3_BT → T12_C3_B9",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "26/12/2026"
@@ -795,6 +809,21 @@
       "exemplarStem": "Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thiết lập trên sàn nhà trùng với mặt phẳng $(Oxy)$. Ba cảm biến sóng siêu thanh được lắp đặt tại các vị trí trong không gian có tọa độ $A(2; 7; 3)$, $B(5; ",
       "methodSummary": "Vì thiết bị $M$ nằm trên sàn nhà trùng với mặt phẳng $(Oxy)$ nên tọa độ của $M$ có dạng $M(x; y; 0)$. Khoảng cách bình phương từ $M$ đến các cảm biến $A(2; 7; 3)$, $B(5; 3; 4)$, $C(2; 0; 4)$ lần lượt là: $MA^2 = (x - 2)^",
       "sceneKey": "b2_c2_equidistant_sensors_oxy",
+      "createdAt": "26/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my4caylm",
+      "_fp": "một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh ",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "lessonId": "T12_C1_B5",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T12_C1_EDIT_034",
+      "title": "Dạng GV chuẩn hóa (T12_C1 · VD): Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hì",
+      "exemplarStem": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh $x$ m và thể tích bằng $32\\text{ m}^3$. Tìm độ dài cạnh đáy $x$ (tính theo mét) sao cho diện tích bề mặt của b",
+      "methodSummary": "Gọi $x$ (m) là độ dài cạnh đáy hình vuông của bể chứa ($x > 0$) và $h$ (m) là chiều cao của bể chứa ($h > 0$). Thể tích của bể chứa là $V = x^2 h = 32\\text{ m}^3$, suy ra $h = \\frac{32}{x^2}$. Diện tích bề mặt bể chứa kh",
+      "sceneKey": "open_tank",
       "createdAt": "26/12/2026"
     }
   ]
