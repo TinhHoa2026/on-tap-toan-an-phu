@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:04:13.689Z",
+  "updatedAt": "2026-12-26T11:32:33.464Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -582,7 +582,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -772,7 +772,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -962,7 +962,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1152,7 +1152,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1342,7 +1342,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1530,7 +1530,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1736,7 +1736,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -1942,7 +1942,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -2148,7 +2148,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_60618_D06_0",
@@ -2354,7 +2354,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2562,7 +2562,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2759,7 +2759,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2958,7 +2958,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3175,7 +3175,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3390,7 +3390,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "shared",
       "_forceOverride": true,
       "ownerId": "admin",
@@ -3410,7 +3410,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3627,7 +3627,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3842,7 +3842,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -4057,7 +4057,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4274,7 +4274,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4491,7 +4491,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4706,7 +4706,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4921,7 +4921,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5138,7 +5138,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5355,7 +5355,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -6660,7 +6660,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6875,7 +6875,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -7090,7 +7090,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7380,7 +7380,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7670,7 +7670,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7960,7 +7960,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -8250,7 +8250,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -8540,7 +8540,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -8793,7 +8793,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "seqNumber": 1
     },
     {
@@ -9558,7 +9558,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "manualPlacement": true,
       "seqNumber": 3
     },
@@ -9812,7 +9812,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "manualPlacement": true,
       "seqNumber": 2
     },
@@ -10005,7 +10005,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.132Z",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_67492_D20_1",
@@ -10196,7 +10196,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.145Z",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_67492_D21_2",
@@ -10387,7 +10387,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.159Z",
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_67492_D22_3",
@@ -10578,7 +10578,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.177Z",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10771,7 +10771,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.203Z",
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10880,7 +10880,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 2,
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_11852_D03_2",
@@ -10987,7 +10987,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 3,
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_11852_D01_0",
@@ -11094,7 +11094,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 1,
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_11852_D04_3",
@@ -11201,7 +11201,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 4,
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "AI_DE_12_11852_D05_4",
@@ -11308,7 +11308,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 5,
-      "_updatedTs": 1798283050799
+      "_updatedTs": 1798282487804
     },
     {
       "id": "DE_GV_10_1797920791940",
@@ -11320,7 +11320,7 @@
       "levelTier": "co_ban",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 1
     },
@@ -11493,7 +11493,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": false,
       "teacherDraftOnly": false,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1
     },
@@ -11712,7 +11712,7 @@
       "seqNumber": 14,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -11732,7 +11732,7 @@
       "seqNumber": 10,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -11750,7 +11750,7 @@
       "maxTabSwitches": 2,
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1"
     },
@@ -11923,7 +11923,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798283050799,
+      "_updatedTs": 1798282487804,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1,
       "_uniquePctTarget": 75
@@ -15997,23 +15997,25 @@
         "id": "AI_DE_12_64964_M102_Q19",
         "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "lessonId": "T12_C1_B5",
         "type": "short",
-        "level": "TH",
+        "level": "VD",
         "points": 0.5,
         "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Một kỹ sư đo đạc khoảng cách giữa hai cọc tiêu $A$ và $B$ ở hai bên bờ một khúc sông. Biết khoảng cách từ trạm quan sát $C$ đến $A$ là 40 m, đến $B$ là 50 m và góc giữa hai hướng nhìn $CAB$ bằng $60^\\circ$. Tính khoảng cách giữa hai cọc tiêu $A$ và $B$, làm tròn kết quả đến hàng đơn vị.",
-        "answer": "46",
-        "solution": "Bước 1: Áp dụng định lý côsin trong tam giác $ABC$ với $CA = 40$, $CB = 50$ và $\\widehat{C} = 60^\\circ$ (hoặc góc giữa hai cạnh tương ứng).\nTheo định lý côsin:\n$AB^2 = CA^2 + CB^2 - 2 \\cdot CA \\cdot CB \\cdot \\cos 60^\\circ$.\nBước 2: Thay số vào công thức:\n$AB^2 = 40^2 + 50^2 - 2 \\cdot 40 \\cdot 50 \\cdot \\frac{1}{2} = 1600 + 2500 - 2000 = 2100$.\nBước 3: Tính độ dài $AB$:\n$AB = \\sqrt{2100} \\approx 45,83$ m.\nLàm tròn đến hàng đơn vị ta được 46.",
+        "q": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh $x$ m và thể tích bằng $32\\text{ m}^3$. Tìm độ dài cạnh đáy $x$ (tính theo mét) sao cho diện tích bề mặt của bể chứa (gồm mặt đáy và bốn mặt xung quanh) đạt giá trị nhỏ nhất.[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
+        "answer": "4",
+        "solution": "Gọi $x$ (m) là độ dài cạnh đáy hình vuông của bể chứa ($x > 0$) và $h$ (m) là chiều cao của bể chứa ($h > 0$).\nThể tích của bể chứa là $V = x^2 h = 32\\text{ m}^3$, suy ra $h = \\frac{32}{x^2}$.\n\nDiện tích bề mặt bể chứa không nắp gồm diện tích một mặt đáy và bốn mặt xung quanh:\n$S(x) = x^2 + 4xh = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$ với $x \\in (0; +\\infty)$.\n\nXét hàm số $S(x) = x^2 + \\frac{128}{x}$ trên $(0; +\\infty)$:\nĐạo hàm $S'(x) = 2x - \\frac{128}{x^2} = \\frac{2(x^3 - 64)}{x^2}$.\nCho $S'(x) = 0 \\iff x^3 - 64 = 0 \\iff x = 4$.\n\nBảng biến thiên của hàm số $S(x)$ trên khoảng $(0; +\\infty)$:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"4\",\"+∞\"],\"yp\":[\"-\",\"0\",\"+\"],\"y\":[\"+∞\",\"48\",\"+∞\"],\"yPos\":[\"high\",\"low\",\"high\"]}]\n\nCăn cứ bảng biến thiên, hàm số $S(x)$ đạt giá trị nhỏ nhất trên khoảng $(0; +\\infty)$ tại $x = 4$.\nVậy độ dài cạnh đáy $x = 4$ m thì diện tích bề mặt của bể chứa đạt giá trị nhỏ nhất.",
         "_slotContract": {
           "type": "short",
           "level": "TH",
           "chapterId": "T12_C1",
           "lessonId": "T12_C1_B1",
           "lessonTitle": ""
-        }
+        },
+        "_bankEditedTs": 1798284739432,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_12_64964_M102_Q20",
@@ -16038,40 +16040,51 @@
         }
       },
       {
-        "id": "AI_DE_12_64964_M102_Q21",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_BT",
         "type": "short",
-        "level": "TH",
+        "level": "VD",
         "points": 0.5,
+        "realworld_archetype": "T12_C2_CAN_BANG_LUC_3D",
+        "realworld_scene": "chandelier_force",
+        "q": "Một chiếc đèn trần được giữ cân bằng bởi ba sợi dây cáp giống nhau nối từ điểm treo $S$ trên đèn đến ba móc treo $A, B, C$ trên trần nhà nằm ngang. Ba móc treo $A, B, C$ tạo thành một tam giác đều có khoảng cách từ mỗi đỉnh đến tâm $O$ của tam giác bằng $3\\text{ m}$. Biết mỗi sợi dây cáp có độ dài $5\\text{ m}$ và tổng trọng lượng của đèn là $240\\text{ N}$. Lực căng của mỗi sợi dây cáp bằng bao nhiêu Newton? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"chandelier_force\",\"cables\":3,\"angleLabel\":\"30°\",\"weightLabel\":\"P = 240 N\"}]",
+        "answer": "100",
+        "solution": "Gọi $O$ là tâm của tam giác đều $ABC$ trên trần nhà. Vì hệ đèn cân bằng nên đường thẳng $SO$ vuông góc với mặt phẳng $(ABC)$.\nTrong tam giác vuông $SOA$, ta tính được khoảng cách $SO$ là:\n$SO = \\sqrt{SA^2 - OA^2} = \\sqrt{5^2 - 3^2} = 4\\text{ m}$.\nGọi $T$ là độ lớn lực căng của mỗi sợi dây cáp ($T = |\\overrightarrow{T}_A| = |\\overrightarrow{T}_B| = |\\overrightarrow{T}_C|$).\nThành phần lực căng chiếu theo phương thẳng đứng $SO$ của mỗi dây là:\n$T_z = T \\cdot \\cos\\widehat{ASO} = T \\cdot \\frac{SO}{SA} = \\frac{4}{5} T$.\nDo các thành phần lực căng theo phương nằm ngang triệt tiêu lẫn nhau, điều kiện cân bằng theo phương thẳng đứng với trọng lực $\\vec{P}$ là:\n$3 T_z = P \\iff 3 \\cdot \\frac{4}{5} T = 240 \\iff \\frac{12}{5} T = 240 \\implies T = 100\\text{ N}$.\nVậy lực căng của mỗi sợi dây cáp bằng $100\\text{ N}$.",
+        "id": "AI_DE_12_64964_M102_Q21_SWAP_2362",
+        "grade": "12",
         "subtopic_tag": "B1_TINH_Y_PHAY_BAC3_PHAN_THUC",
-        "realworld_scene": "",
-        "q": "Tìm giá trị cực đại $y_{\\text{CĐ}}$ của hàm số $y = -x^3 + 3x + 2$.",
-        "answer": "4",
-        "solution": "Bước 1: Ta có $y' = -3x^2 + 3$. Cho $y' = 0 \\Leftrightarrow x^2 = 1 \\Leftrightarrow x = 1$ hoặc $x = -1$.\nBước 2: Bảng xét dấu $y'$: qua $x = 1$, $y'$ đổi dấu từ dương sang âm nên $x = 1$ là điểm cực đại của hàm số. Giá trị cực đại là $y(1) = -(1)^3 + 3(1) + 2 = 4$."
+        "_slotContract": {
+          "slotIndex": 20,
+          "type": "short",
+          "level": "VD",
+          "chapterId": "T12_C2",
+          "lessonId": "T12_C2_BT",
+          "lessonTitle": "T12_C2 – Vectơ và hệ tọa độ trong không gian"
+        }
       },
       {
         "id": "AI_DE_12_64964_M102_Q22",
         "grade": "12",
         "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "lessonId": "T12_C2_B7",
         "type": "short",
         "level": "VD",
         "points": 0.5,
         "subtopic_tag": "B4_NHAN_DANG_DO_THI_3_HO",
         "realworld_archetype": "open_tank",
         "realworld_scene": "open_tank",
-        "q": "Một xưởng sản xuất cần làm các bể chứa nước hình hộp đáy vuông không nắp, thể tích $V = 32 \\text{ m}^3$. Để tiết kiệm vật liệu, xưởng muốn thiết kế bể có diện tích toàn phần nhỏ nhất. Tính chiều dài cạnh đáy $x$ (mét) của bể khi đó.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"open_tank\",\"volume\":\"V = 32 m³\",\"sideLabel\":\"x\"}]",
-        "answer": "4",
-        "solution": "Gọi $x$ là cạnh đáy, $h$ là chiều cao ($x, h > 0$). Thể tích $V = x^2 h = 32 \\Rightarrow h = \\frac{32}{x^2}$. Diện tích toàn phần $S = x^2 + 4xh = x^2 + 4x \\cdot \\frac{32}{x^2} = x^2 + \\frac{128}{x}$. Đạo hàm $S'(x) = 2x - \\frac{128}{x^2} = 0 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4$. Vậy cạnh đáy là 4.",
+        "q": "Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thiết lập trên sàn nhà trùng với mặt phẳng $(Oxy)$. Ba cảm biến sóng siêu thanh được lắp đặt tại các vị trí trong không gian có tọa độ $A(2; 7; 3)$, $B(5; 3; 4)$ và $C(2; 0; 4)$ (đơn vị đo là mét). Một thiết bị thu tín hiệu tự động $M$ di chuyển trên sàn nhà sao cho khoảng cách từ $M$ đến cả ba cảm biến $A, B, C$ luôn bằng nhau. Tính khoảng cách từ thiết bị $M$ đến các cảm biến theo đơn vị mét. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"b2_c2_equidistant_sensors_oxy\"}]",
+        "answer": "5",
+        "solution": "Vì thiết bị $M$ nằm trên sàn nhà trùng với mặt phẳng $(Oxy)$ nên tọa độ của $M$ có dạng $M(x; y; 0)$.\nKhoảng cách bình phương từ $M$ đến các cảm biến $A(2; 7; 3)$, $B(5; 3; 4)$, $C(2; 0; 4)$ lần lượt là:\n$MA^2 = (x - 2)^2 + (y - 7)^2 + (0 - 3)^2 = x^2 + y^2 - 4x - 14y + 62$\n$MB^2 = (x - 5)^2 + (y - 3)^2 + (0 - 4)^2 = x^2 + y^2 - 10x - 6y + 50$\n$MC^2 = (x - 2)^2 + (y - 0)^2 + (0 - 4)^2 = x^2 + y^2 - 4x + 20$.\n\nDo $M$ cách đều ba cảm biến $A, B, C$ nên $MA^2 = MB^2 = MC^2$. Ta lập hệ phương trình:\n$\\left\\{ \\begin{array}{l} MA^2 = MC^2 \\\\ MB^2 = MC^2 \\end{array} \\right. \\Leftrightarrow \\left\\{ \\begin{array}{l} x^2 + y^2 - 4x - 14y + 62 = x^2 + y^2 - 4x + 20 \\\\ x^2 + y^2 - 10x - 6y + 50 = x^2 + y^2 - 4x + 20 \\end{array} \\right.$\n$\\Leftrightarrow \\left\\{ \\begin{array}{l} -14y + 62 = 20 \\\\ -6x - 6y + 30 = 0 \\end{array} \\right. \\Leftrightarrow \\left\\{ \\begin{array}{l} 14y = 42 \\\\ x + y = 5 \\end{array} \\right. \\Leftrightarrow \\left\\{ \\begin{array}{l} y = 3 \\\\ x = 2. \\end{array} \\right.$\n\nSuy ra tọa độ vị trí của thiết bị là $M(2; 3; 0)$.\nKhoảng cách từ $M$ đến các cảm biến là:\n$MA = \\sqrt{(2 - 2)^2 + (3 - 7)^2 + (0 - 3)^2} = \\sqrt{0 + 16 + 9} = \\sqrt{25} = 5\\text{ m}$.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
           "chapterId": "T12_C2",
           "lessonId": "T12_C2_B6",
           "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
-        }
+        },
+        "_bankEditedTs": 1798283418605,
+        "_teacherOverride": true
       }
     ],
     "AI_DE_12_95850_D05_0": [
