@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:28:21.987Z",
+  "updatedAt": "2026-12-26T11:28:25.975Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -769,20 +769,6 @@
       "sampleStemLatex": "Tổ $1$ ($6$ bạn) làm trung bình $12$ móc khóa với phương sai $4$; Tổ $2$ ($4$ bạn) làm trung bình $17$ móc khóa với phương sai $9$. Gộp chung cả $10$ bạn thành một mẫu duy nhất thì phương sai của mẫu gộp bằng bao nhiêu?",
       "commonTraps": "Lấy trung bình cộng hai phương sai thay vì cộng tổng bình phương $\\sum x_i^2$, hoặc quên giảm cỡ mẫu khi loại giá trị bất thường.",
       "sceneKey": "thong_ke_gop_mau",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top1i_8",
-      "grade": "10",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "TRAC_DIA_HAI_COT_MOC_SONG",
-      "title": "Bài toán trắc địa đo khoảng cách hai cột mốc bên kia sông bằng định lí sin – côsin",
-      "methodSummary": "Áp dụng định lí sin trong hai tam giác $MAB, NAB$ tính $AM, AN$; lấy hiệu góc tại $A$ để có $\\widehat{MAN}$; dùng định lí côsin trong tam giác $MAN$ tìm $MN$.",
-      "sampleStemLatex": "Từ hai trạm $A, B$ cách nhau $100\\text{ m}$ trên bờ sông thẳng, ngắm hai cột mốc $M, N$ cùng phía bên kia sông đo được $\\widehat{MAB}=75^\\circ, \\widehat{NAB}=45^\\circ, \\widehat{MBA}=45^\\circ, \\widehat{NBA}=105^\\circ$. Tính khoảng cách $MN$ (làm tròn hàng phần mười).",
-      "commonTraps": "Cộng nhầm thay vì trừ hai góc $\\widehat{MAB}, \\widehat{NAB}$ khi hai điểm cùng phía so với $AB$, hoặc làm tròn sớm $AM, AN$.",
-      "sceneKey": "trac_dia_hai_moc",
       "createdAt": "25/12/2026"
     },
     {
