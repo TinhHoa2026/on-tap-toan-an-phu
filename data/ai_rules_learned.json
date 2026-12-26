@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:11:21.617Z",
+  "updatedAt": "2026-12-26T11:12:14.615Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -265,8 +265,8 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 9061,
-      "updatedAt": "25/12/2026"
+      "count": 9062,
+      "updatedAt": "26/12/2026"
     },
     {
       "id": "ERR_ERR_LEVEL_DRIFT",
@@ -279,7 +279,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 7155,
+      "count": 7160,
       "updatedAt": "26/12/2026"
     },
     {
