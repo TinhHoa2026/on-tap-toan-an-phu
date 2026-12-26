@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:50:24.550Z",
+  "updatedAt": "2026-12-26T11:55:00.631Z",
   "acceptedRules": [
     {
       "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
@@ -316,11 +316,11 @@
       "updatedAt": "25/12/2026"
     },
     {
-      "id": "PIPE_my2dbdbf",
+      "id": "PIPE_my4bwf52",
       "code": "PIPE_HEAL",
-      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 10]: Trùng bối cảnh thực tế (force_vectors_2d) trong cùng đề",
+      "directive": "Kiểm khớp 100% hình vẽ với giả thuyết và chỉ vẽ đường phụ khi lời giải thực sự sử dụng.",
       "count": 1,
-      "updatedAt": "25/12/2026"
+      "updatedAt": "26/12/2026"
     },
     {
       "id": "AUTO_HEAL_5PY4",
@@ -337,12 +337,12 @@
       "updatedAt": "21/12/2026"
     },
     {
-      "id": "OVR_my2dv6zn",
+      "id": "OVR_my4cy3on",
       "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động vào một vật đặt tại điểm O. Cho biết độ lớn \"",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng mét), một \"",
       "count": 1,
       "source": "teacher_override",
-      "updatedAt": "25/12/2026"
+      "updatedAt": "26/12/2026"
     },
     {
       "id": "IMP_my2cd0k7",
@@ -366,69 +366,6 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "OVR_my4bim8l",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C2_B6 → T12_C2_B7",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "PIPE_my4bwf52",
-      "code": "PIPE_HEAL",
-      "directive": "Kiểm khớp 100% hình vẽ với giả thuyết và chỉ vẽ đường phụ khi lời giải thực sự sử dụng.",
-      "count": 1,
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "OVR_my4caxds",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [VD] cho câu \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "OVR_my4ckxb7",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C3_BT → T12_C3_B9",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "OVR_my4cnkvy",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. Ban quả\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "OVR_my4crsu8",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C2_B6 → T12_C2_B8",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "OVR_my4cvacs",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [VD] cho câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng kilômét), \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "OVR_my4cy3on",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng mét), một \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
     }
   ],
   "learnedPatterns": [
