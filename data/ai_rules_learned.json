@@ -1,12 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:45:26.725Z",
+  "updatedAt": "2026-12-26T11:48:09.394Z",
   "acceptedRules": [
-    {
-      "id": "ACC_REPAIR_AND_SWAP_CONVERGENCE_V13",
-      "directive": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'.",
-      "label": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'."
-    },
     {
       "id": "ACC_GRADE11_SPATIAL_DUAL_MODE_V14",
       "directive": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian.",
@@ -210,6 +205,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C2_B6 → T12_C2_B8",
       "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "AUTO_ED_my4cru86",
+      "generalize": true,
+      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm\" phải gắn đúng T12_C2/T12_C2_B8 mức VD.",
+      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm\" phải gắn đúng T12_C2/T12_C2_B8 mức VD.",
+      "updatedAt": "26/12/2026"
     }
   ],
   "errorRules": [
@@ -406,6 +408,14 @@
       "id": "OVR_my4crsu8",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C2_B6 → T12_C2_B8",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "OVR_my4cvacs",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [VD] cho câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng kilômét), \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "26/12/2026"
@@ -876,6 +886,21 @@
       "exemplarStem": "Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. Ban quản lý nhận thấy nếu giá vé là $x$ (nghìn đồng) thì số lượng vé bán ra mỗi suất chiếu được ước tính bởi hàm số $n(x) = 240 - 2x$ với $60 \\le x \\le ",
       "methodSummary": "Gọi $x$ (nghìn đồng) là giá vé của một suất chiếu, với $60 \\le x \\le 120$. Số lượng vé bán ra là $n(x) = 240 - 2x$. Tổng doanh thu $R(x)$ của mỗi suất chiếu là hàm số: $R(x) = x \\cdot n(x) = x(240 - 2x) = -2x^2 + 240x$. ",
       "sceneKey": "b2_c1_movie_ticket_rev",
+      "createdAt": "26/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my4cru86",
+      "_fp": "trong không gian oxyz với đơn vị trên các trục tọa độ tính bằng kilômét một trạm ra-đa quan sát không lưu đặt ",
+      "grade": "12",
+      "chapterId": "T12_C2",
+      "lessonId": "T12_C2_B8",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T12_C2_EDIT_518",
+      "title": "Dạng GV chuẩn hóa (T12_C2 · VD): Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng k",
+      "exemplarStem": "Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm ra-đa quan sát không lưu đặt tại gốc tọa độ $O(0; 0; 0)$ đang theo dõi hai khinh khí cầu $A$ và $B$. Tại một thời điểm, tọa độ của hai",
+      "methodSummary": "Tọa độ trung điểm $I$ của đoạn thẳng $AB$ nối hai khinh khí cầu được tính theo công thức: $x_I = \\frac{4 + 2}{2} = 3$ $y_I = \\frac{2 + 6}{2} = 4$ $z_I = \\frac{15 + 9}{2} = 12$ Suy ra $I(3; 4; 12)$. Khoảng cách từ trạm ra",
+      "sceneKey": "b2_c2_two_balloons_xyz",
       "createdAt": "26/12/2026"
     }
   ]
