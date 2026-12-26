@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T12:36:58.623Z",
+  "updatedAt": "2026-12-26T12:37:23.613Z",
   "acceptedRules": [
     {
       "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
@@ -284,7 +284,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 9269,
+      "count": 9277,
       "updatedAt": "26/12/2026"
     },
     {
@@ -298,14 +298,14 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 7285,
+      "count": 7293,
       "updatedAt": "26/12/2026"
     },
     {
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4867,
+      "count": 4868,
       "updatedAt": "26/12/2026"
     },
     {
@@ -936,6 +936,13 @@
       "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
       "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-26T12:36:21.093Z\" });",
       "createdAt": "19:36:38"
+    },
+    {
+      "id": "RP_my4emjql",
+      "fileType": "vehinh",
+      "summary": "Bổ sung lớp bọc chống NaN/undefined/Infinity & đảm bảo viewBox chuẩn cho toàn bộ hàm vẽ SVG • Tối ưu nén nhẹ thêm 0 KB (-0.0%)",
+      "code": "var _eng = global.MATH_SVG_ENGINE;\nvar _cleanSvg = function (html) {\n    if (!html || typeof html !== \"string\") return \"\";\n    return html.replace(/\\bNaN\\b/g, \"0\").replace(/\\bInfinity\\b/g, \"100\").replace(/\\bundefined\\b/g, \"\");\n};\n[\"renderDualModePolygon2D\", \"renderDualModeSolid3D\", \"renderDualModeRealWorldSvg\", \"renderWebModelForExam\"].forEach(function (fnName) {\n    if (typeof _eng[fnName] === \"function\" && !_eng[fnName]._otapGuarded) {\n        var orig = _eng[fnName];\n        var wrapped = function () { return _cleanSvg(orig.apply(this, arguments)); };\n        wrapped._otapGuarded = true;\n        _eng[fnName] = wrapped;\n    }\n});\n_eng._appliedPatches.push({ id: \"VH_SVG_GUARD_STD\", at: \"2026-12-26T12:37:05.887Z\" });",
+      "createdAt": "19:37:20"
     }
   ]
 }
