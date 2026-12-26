@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T13:09:09.060Z",
+  "updatedAt": "2026-12-26T13:18:48.436Z",
   "acceptedRules": [
     {
       "id": "ACC_TF_CHAPTER_CONSOLIDATION_AND_CLEAN_PREVIEW_V16",
@@ -343,9 +343,9 @@
       "updatedAt": "21/12/2026"
     },
     {
-      "id": "OVR_my4cy3on",
+      "id": "OVR_my4fpzlo",
       "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng mét), một \"",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Tại một cảng biển, mực nước h (m) được tính theo thời gian t (giờ) trong mộ\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "26/12/2026"
@@ -372,14 +372,6 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "OVR_my4fpzlo",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Tại một cảng biển, mực nước h (m) được tính theo thời gian t (giờ) trong mộ\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
     }
   ],
   "learnedPatterns": [
