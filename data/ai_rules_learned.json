@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:28:25.975Z",
+  "updatedAt": "2026-12-26T11:28:30.026Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -769,20 +769,6 @@
       "sampleStemLatex": "Tổ $1$ ($6$ bạn) làm trung bình $12$ móc khóa với phương sai $4$; Tổ $2$ ($4$ bạn) làm trung bình $17$ móc khóa với phương sai $9$. Gộp chung cả $10$ bạn thành một mẫu duy nhất thì phương sai của mẫu gộp bằng bao nhiêu?",
       "commonTraps": "Lấy trung bình cộng hai phương sai thay vì cộng tổng bình phương $\\sum x_i^2$, hoặc quên giảm cỡ mẫu khi loại giá trị bất thường.",
       "sceneKey": "thong_ke_gop_mau",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top1l_9",
-      "grade": "10",
-      "chapterId": "T12_C4",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "VECTO_TOA_DO_TICH_VO_HUONG_CONG",
-      "title": "Tọa độ vectơ dịch chuyển, kiểm tra vuông góc và công cơ học của hợp lực",
-      "methodSummary": "Tính tọa độ $\\overrightarrow{AB}, \\overrightarrow{BC}$ và độ dài; kiểm tra vuông góc qua $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=0$; cộng tọa độ lực thành hợp lực $\\overrightarrow{F}$ rồi tính công $A = \\overrightarrow{F}\\cdot\\overrightarrow{BC}$.",
-      "sampleStemLatex": "Trên sân Robotics gắn hệ trục $Oxy$, robot đi từ $A(1;2)$ đến $B(5;5)$ rồi tới $C(8;1)$. Trên đoạn $BC$, robot chịu hai lực $\\overrightarrow{F}_1=(20;-15)$ và $\\overrightarrow{F}_2=(-5;-5)$ (N). Tính công sinh bởi hợp lực trên đoạn $BC$.",
-      "commonTraps": "Trừ ngược điểm đầu trừ điểm cuối khi tìm vectơ dịch chuyển, hoặc sai dấu tích hai tung độ âm.",
-      "sceneKey": "robot_lo_trinh_oxy",
       "createdAt": "25/12/2026"
     },
     {
