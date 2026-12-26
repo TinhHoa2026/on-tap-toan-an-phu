@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T02:42:31.077Z",
+  "updatedAt": "2026-12-26T10:54:33.975Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -392,7 +392,9 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190063693,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_06533_M101",
@@ -580,7 +582,9 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190091929,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_06533_M102",
@@ -768,7 +772,9 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190093815,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_64964_M101",
@@ -956,7 +962,9 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190060452,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_64964_M102",
@@ -1144,7 +1152,9 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190058986,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_95850_D05_0",
@@ -2344,7 +2354,9 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190090385,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_73273_D07_0",
@@ -2747,7 +2759,9 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798181529975,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_00849_D08_0",
@@ -2944,7 +2958,9 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798181539256,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_10_65146_D01_0",
@@ -3374,7 +3390,11 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798282377469,
+      "visibility": "shared",
+      "_forceOverride": true,
+      "ownerId": "admin",
+      "ownerName": "Admin THPT An Phú"
     },
     {
       "id": "AI_DE_12_77339_D09_0",
@@ -3390,7 +3410,9 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798181562115,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_11_57721_D01_0",
@@ -4035,7 +4057,9 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798181810524,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_06421_D11_0",
@@ -4250,7 +4274,9 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190052932,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_11_34993_D03_0",
@@ -4895,7 +4921,9 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190054725,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_13453_D12_0",
@@ -5110,7 +5138,9 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190062015,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_10_98055_D04_1",
@@ -5325,7 +5355,9 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190012057,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_10_50652_D01_0",
@@ -5756,8 +5788,10 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798164000565,
-      "seqNumber": 5
+      "_updatedTs": 1798190009613,
+      "seqNumber": 5,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_10_50652_D03_2",
@@ -5972,8 +6006,10 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798164000565,
-      "seqNumber": 7
+      "_updatedTs": 1798190016662,
+      "seqNumber": 7,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_10_50652_D04_3",
@@ -6188,8 +6224,10 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798164000565,
-      "seqNumber": 8
+      "_updatedTs": 1798190018320,
+      "seqNumber": 8,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_10_50652_D05_4",
@@ -6404,8 +6442,10 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798164000565,
-      "seqNumber": 9
+      "_updatedTs": 1798190019893,
+      "seqNumber": 9,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_11_17940_D05_0",
@@ -9006,9 +9046,11 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798164000565,
+      "_updatedTs": 1798190103809,
       "manualPlacement": true,
-      "seqNumber": 5
+      "seqNumber": 5,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_08169_D03_2",
@@ -9260,9 +9302,11 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798164000565,
+      "_updatedTs": 1798190102441,
       "manualPlacement": true,
-      "seqNumber": 4
+      "seqNumber": 4,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_08169_D04_3",
@@ -10534,7 +10578,9 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.177Z",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190111382,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_67492_D23_4",
@@ -10725,7 +10771,9 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.203Z",
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190109954,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_11852_D02_1",
@@ -11664,7 +11712,9 @@
       "seqNumber": 14,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190065377,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_10_06171_D10_0",
@@ -11682,7 +11732,9 @@
       "seqNumber": 10,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798164000565
+      "_updatedTs": 1798190024019,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "ATH_IMP_12_1798163995144",
@@ -48285,66 +48337,437 @@
       {
         "id": "AI_DE_10_06171_D10_0_Q1",
         "grade": "10",
-        "chapterId": "T10_C2",
-        "lessonId": "T10_C2_B4",
-        "type": "tf",
-        "level": "TH",
-        "points": 1,
-        "subtopic_tag": "MIEN_DA_GIAC_DINH_HE_BPT",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Cho hệ bất phương trình bậc nhất hai ẩn:\n$$ \\left\\{ \\begin{array}{l} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 4 \\\\ 2x + y \\le 6 \\end{array} \\right. $$\nGọi $S$ là miền nghiệm của hệ bất phương trình đã cho trên mặt phẳng tọa độ $Oxy$. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"lp_region\"}]",
-        "answer": "",
-        "statements": [
-          {
-            "text": "Điểm $M(1; 1)$ thuộc miền nghiệm $S$ của hệ bất phương trình.",
-            "correct": true
-          },
-          {
-            "text": "Điểm $N(2; 3)$ thuộc miền nghiệm $S$ của hệ bất phương trình.",
-            "correct": false
-          },
-          {
-            "text": "Giá trị lớn nhất của biểu thức $F(x; y) = 3x + 2y$ trên miền nghiệm $S$ bằng $10$.",
-            "correct": true
-          },
-          {
-            "text": "Có tất cả $2$ giá trị nguyên của tham số $m \\in [-5; 5]$ để bất phương trình $x + y \\le m$ thỏa mãn với mọi điểm $(x; y) \\in S$.",
-            "correct": true
-          }
+        "q": "Trong các phát biểu sau, phát biểu nào là một mệnh đề toán học?",
+        "options": [
+          "Hôm nay trời đẹp quá!",
+          "Bạn có chăm chỉ học Toán không?",
+          "Số $2$ là số nguyên tố chẵn duy nhất.",
+          "Hãy giải phương trình $x^{2} - 1 = 0$!"
         ],
-        "solution": "a) Thay $x = 1, y = 1$ vào hệ bất phương trình ta được:\n$$ \\left\\{ \\begin{array}{l} 1 \\ge 0 \\\\ 1 \\ge 0 \\\\ 1 + 1 = 2 \\le 4 \\\\ 2 \\cdot 1 + 1 = 3 \\le 6 \\end{array} \\right. $$\nTất cả các bất phương trình đều đúng, nên điểm $M(1; 1)$ thuộc miền nghiệm $S$. Do đó ý a) ĐÚNG.\nb) Thay $x = 2, y = 3$ vào hệ bất phương trình:\n$2 + 3 = 5 > 4$ (không thỏa mãn bất phương trình $x + y \\le 4$).\nDo đó điểm $N(2; 3)$ không thuộc miền nghiệm $S$. Do đó ý b) SAI.\nc) Miền nghiệm $S$ là miền tứ giác $OABC$ (bao gồm cả biên) với tọa độ các đỉnh lần lượt là $O(0; 0)$, $A(3; 0)$, $B(2; 2)$, $C(0; 4)$.\nGiá trị của biểu thức $F(x; y) = 3x + 2y$ tại các đỉnh:\n- $F(O) = F(0; 0) = 3 \\cdot 0 + 2 \\cdot 0 = 0$;\n- $F(A) = F(3; 0) = 3 \\cdot 3 + 2 \\cdot 0 = 9$;\n- $F(B) = F(2; 2) = 3 \\cdot 2 + 2 \\cdot 2 = 10$;\n- $F(C) = F(0; 4) = 3 \\cdot 0 + 2 \\cdot 4 = 8$.\nDo đó giá trị lớn nhất của $F(x; y)$ trên miền $S$ bằng $10$ (đạt được tại đỉnh $B(2; 2)$). Do đó ý c) ĐÚNG.\nd) Bất phương trình $x + y \\le m$ thỏa mãn với mọi điểm $(x; y) \\in S$ khi và chỉ khi $m \\ge \\max_{(x; y) \\in S} (x + y)$.\nXét biểu thức $G(x; y) = x + y$ tại các đỉnh của miền nghiệm $S$:\n- $G(O) = 0 + 0 = 0$;\n- $G(A) = 3 + 0 = 3$;\n- $G(B) = 2 + 2 = 4$;\n- $G(C) = 0 + 4 = 4$.\nSuy ra $\\max_{(x; y) \\in S} G(x; y) = 4$.\nDo đó điều kiện của $m$ là $m \\ge 4$.\nKết hợp điều kiện $m \\in [-5; 5]$ và $m \\in \\mathbb{Z}$, ta tìm được các giá trị nguyên của $m$ là $m \\in \\{4; 5\\}$.\nVậy có đúng $2$ giá trị nguyên của tham số $m$ thỏa mãn yêu cầu bài toán. Do đó ý d) ĐÚNG.",
-        "_slotContract": {
-          "type": "tf",
-          "level": "TH",
-          "chapterId": "T10_C2",
-          "lessonId": "T10_C2_B4",
-          "lessonTitle": "T10_C2 – Bất phương trình và hệ BPT bậc nhất 2 ẩn"
-        }
+        "answer": 2,
+        "solution": "Mệnh đề toán học là một câu khẳng định có tính đúng hoặc sai.\n- Phát biểu 'Hôm nay trời đẹp quá!' là câu cảm thán.\n- Phát biểu 'Bạn có chăm chỉ học Toán không?' là câu hỏi.\n- Phát biểu 'Số $2$ là số nguyên tố chẵn duy nhất.' là một mệnh đề đúng.\n- Phát biểu 'Hãy giải phương trình $x^{2} - 1 = 0$!' là câu cầu khiến."
       },
       {
         "id": "AI_DE_10_06171_D10_0_Q2",
         "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tập hợp $A = \\{1; 2; 3; 4\\}$. Số phần tử của tập hợp $A$ là",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 3,
+        "solution": "Quan sát tập hợp $A = \\{1; 2; 3; 4\\}$, ta thấy tập hợp này có $4$ phần tử."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q3",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hai tập hợp $A = \\{1; 3; 5\\}$ và $B = \\{1; 2; 3; 4; 5\\}$. Khẳng định nào sau đây đúng?",
+        "options": [
+          "A \\subset B",
+          "B \\subset A",
+          "A = B",
+          "3 \\in A"
+        ],
+        "answer": 0,
+        "solution": "Mọi phần tử của tập hợp $A$ (gồm $1, 3, 5$) đều thuộc tập hợp $B$ (gồm $1, 2, 3, 4, 5$). Do đó $A$ là tập con của $B$, ký hiệu là $A \\subset B$."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q4",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?",
+        "options": [
+          "x + 2y^{2} > 3",
+          "2x - y \\le 5",
+          "x^{2} + y < 0",
+          "xy + 1 \\ge 0"
+        ],
+        "answer": 1,
+        "solution": "Bất phương trình bậc nhất hai ẩn có dạng tổng quát là $ax + by \\le c$ (hoặc $<$, $>$, $\\ge$), trong đó $a, b$ không đồng thời bằng $0$.\n- $2x - y \\le 5$ là bất phương trình bậc nhất hai ẩn $x$ và $y$.\n- Các bất phương trình còn lại chứa bậc hai hoặc tích $xy$, không phải là bậc nhất hai ẩn."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q5",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B4",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cặp số $(1; 2)$ là nghiệm của hệ bất phương trình nào sau đây?",
+        "options": [
+          "\\left\\{ \\begin{array}{l} x + y > 3 \\\\ 2x - y \\le 1 \\end{array} \\right.",
+          "\\left\\{ \\begin{array}{l} x + y \\le 3 \\\\ 2x - y > 1 \\end{array} \\right.",
+          "\\left\\{ \\begin{array}{l} x + y \\le 3 \\\\ 2x - y \\le 1 \\end{array} \\right.",
+          "\\left\\{ \\begin{array}{l} x + y > 3 \\\\ 2x - y > 1 \\end{array} \\right."
+        ],
+        "answer": 2,
+        "solution": "Thay $x = 1$ và $y = 2$ vào từng hệ bất phương trình:\n- Với hệ $\\left\\{ \\begin{array}{l} x + y \\le 3 \\\\ 2x - y \\le 1 \\end{array} \\right.$ ta có: $\\left\\{ \\begin{array}{l} 1 + 2 = 3 \\le 3 \\text{ (đúng)} \\\\ 2(1) - 2 = 0 \\le 1 \\text{ (đúng)} \\end{array} \\right.$\nDo đó cặp số $(1; 2)$ là nghiệm của hệ này."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q6",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?",
+        "options": [
+          "$2x + 3y < 5$",
+          "$x^2 + y \\le 4$",
+          "$xy + y > 1$",
+          "$2x - y^3 \\ge 0$"
+        ],
+        "answer": 0,
+        "solution": "Bất phương trình bậc nhất hai ẩn là bất phương trình có dạng tổng quát $ax + by < c$ (hoặc $\\le, >, \\ge$), trong đó $a, b$ không đồng thời bằng $0$ và các ẩn $x, y$ chỉ có mũ nhất (mũ 1).\nQuan sát các phương án:\n- Phương án $2x + 3y < 5$ là bất phương trình bậc nhất hai ẩn $x$ và $y$.\n- Phương án $x^2 + y \\le 4$ chứa $x^2$ nên là bất phương trình bậc hai.\n- Phương án $xy + y > 1$ chứa tích $xy$ nên không phải bậc nhất hai ẩn.\n- Phương án $2x - y^3 \\ge 0$ chứa $y^3$ nên không phải bậc nhất hai ẩn.\nVậy phương trình đúng là $2x + 3y < 5$."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q7",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B5",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Giá trị của biểu thức $P = \\sin^2 60^\\circ + \\cos^2 60^\\circ + \\tan 45^\\circ$ là",
+        "options": [
+          "$1$",
+          "$2$",
+          "$\\frac{3}{2}$",
+          "$\\sqrt{3}$"
+        ],
+        "answer": 1,
+        "solution": "Áp dụng các giá trị lượng giác đặc biệt của các góc từ $0^\\circ$ đến $180^\\circ$:\n- $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2} \\implies \\sin^2 60^\\circ = \\frac{3}{4}$\n- $\\cos 60^\\circ = \\frac{1}{2} \\implies \\cos^2 60^\\circ = \\frac{1}{4}$\n- $\\tan 45^\\circ = 1$\nThay vào biểu thức $P$, ta có:\n$P = \\sin^2 60^\\circ + \\cos^2 60^\\circ + \\tan 45^\\circ = \\frac{3}{4} + \\frac{1}{4} + 1 = 1 + 1 = 2$\nVậy giá trị của biểu thức là $2$."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q8",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tam giác $ABC$ có $AB = 4$, $AC = 6$ và góc $\\widehat{BAC} = 60^\\circ$. Độ dài cạnh $BC$ của tam giác là",
+        "options": [
+          "$2\\,\\text{cm}$",
+          "$2\\sqrt{7}\\,\\text{cm}$",
+          "$2\\sqrt{19}\\,\\text{cm}$",
+          "$\\sqrt{37}\\,\\text{cm}$"
+        ],
+        "answer": 1,
+        "solution": "Áp dụng định lí côsin trong tam giác $ABC$:\n$BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cdot \\cos \\widehat{BAC}$\nThay số vào công thức, ta được:\n$BC^2 = 4^2 + 6^2 - 2 \\cdot 4 \\cdot 6 \\cdot \\cos 60^\\circ$\n$BC^2 = 16 + 36 - 48 \\cdot \\frac{1}{2} = 52 - 24 = 28$\nSuy ra $BC = \\sqrt{28} = 2\\sqrt{7}$.\nVậy độ dài cạnh $BC$ là $2\\sqrt{7}\\,\\text{cm}$."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q9",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B7",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho tam giác đều $ABC$ có cạnh bằng $a$. Độ dài của vectơ $\\overrightarrow{AB}$ là",
+        "options": [
+          "$a$",
+          "$a\\sqrt{3}$",
+          "$\\frac{a\\sqrt{3}}{2}$",
+          "$2a$"
+        ],
+        "answer": 0,
+        "solution": "Độ dài của vectơ $\\overrightarrow{AB}$ chính là khoảng cách giữa hai điểm đầu và cuối $A$ và $B$.\nVì tam giác $ABC$ đều cạnh bằng $a$ nên độ dài đoạn thẳng $AB$ bằng $a$.\nDo đó, $|\\overrightarrow{AB}| = AB = a$."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q10",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho ba điểm phân biệt $M, N, P$. Đẳng thức nào sau đây luôn đúng?",
+        "options": [
+          "$\\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{PM}$",
+          "$\\overrightarrow{MN} + \\overrightarrow{PN} = \\overrightarrow{MP}$",
+          "$\\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MP}$",
+          "$\\overrightarrow{MN} + \\overrightarrow{MP} = \\overrightarrow{NP}$"
+        ],
+        "answer": 2,
+        "solution": "Áp dụng quy tắc cộng vectơ (quy tắc ba điểm), với ba điểm phân biệt $M, N, P$ bất kỳ, ta luôn có:\n$\\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MP}$.\nDo đó khẳng định đúng là $\\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MP}$."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q11",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B9",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "force_vectors_2d",
+        "realworld_scene": "force_vectors_2d",
+        "q": "Một sợi dây cáp chịu lực căng được neo giữ trên mặt phẳng ngang bởi hai lực thành phần $\\vec{F}_1$ và $\\vec{F}_2$ vuông góc với nhau và có độ lớn tương ứng là $30~\\text{N}$ và $40~\\text{N}$. Hợp lực $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$ tác dụng lên hệ thống có độ lớn bằng bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"force_vectors_2d\",\"f1Label\":\"30 N\",\"f2Label\":\"40 N\",\"angleDeg\":90}]",
+        "options": [
+          "$50~\\text{N}$",
+          "$70~\\text{N}$",
+          "$10~\\text{N}$",
+          "$25~\\text{N}$"
+        ],
+        "answer": 0,
+        "solution": "Bước 1: Hai lực thành phần $\\vec{F}_1$ và $\\vec{F}_2$ vuông góc với nhau nên góc giữa chúng là $90^\\circ$.\nBước 2: Độ lớn của hợp lực $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$ được tính theo định lý Pythagore:\n$$|\\vec{F}| = \\sqrt{|\\vec{F}_1|^2 + |\\vec{F}_2|^2} = \\sqrt{30^2 + 40^2} = \\sqrt{900 + 1600} = \\sqrt{2500} = 50~\\text{N}.$$\nVậy hợp lực có độ lớn bằng $50~\\text{N}$. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"force_vectors_2d\",\"f1Label\":\"30 N\",\"f2Label\":\"40 N\",\"angleDeg\":90}]"
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q12",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B10",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "",
+        "realworld_archetype": "river_survey_ab",
+        "realworld_scene": "river_survey_ab",
+        "q": "Trong hệ tọa độ Oxy, các kỹ sư định vị ba mốc khảo sát địa hình qua sông đặt tại ba điểm $A(1; 2)$, $B(4; 6)$ và $C(7; 2)$. Để đặt một trạm quan sát trung tâm $M$ sao cho tứ giác $ABCM$ là một hình bình hành, tọa độ của trạm $M$ là [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"river_triangle_abc\"}]",
+        "options": [
+          "$M(4; -2)$",
+          "$M(10; 6)$",
+          "$M(4; 2)$",
+          "$M(6; 10)$"
+        ],
+        "answer": 0,
+        "solution": "Bước 1: Giả sử tứ giác $ABCM$ là hình bình hành theo đúng thứ tự đỉnh các điểm đã cho.\nBước 2: Theo tính chất hình bình hành, ta có tổng vectơ $\\overrightarrow{AB} = \\overrightarrow{MC}$ hoặc áp dụng công thức trung điểm đường chéo.\nTa có $\\overrightarrow{AB} = (4 - 1; 6 - 2) = (3; 4)$.\nGọi tọa độ điểm $M$ là $(x_M; y_M)$. Vectơ $\\overrightarrow{MC} = (7 - x_M; 2 - y_M)$.\nVì $\\overrightarrow{MC} = \\overrightarrow{AB}$, suy ra:\n$$\\left\\{ \\begin{array}{l} 7 - x_M = 3 \\\\ 2 - y_M = 4 \\end{array} \\right. \\iff \\left\\{ \\begin{array}{l} x_M = 4 \\\\ y_M = -2 \\end{array} \\right.$$\nVậy tọa độ điểm $M$ là $(4; -2)$."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q13",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "MOT_MAU_SO_LIEU",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho mẫu số liệu về thời gian (phút) hoàn thành bài tập của 7 học sinh: $10, 12, 15, 15, 18, 20, 25$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Số trung bình của mẫu số liệu là $17,8$.",
+            "correct": false
+          },
+          {
+            "text": "Trung vị của mẫu số liệu là $15$.",
+            "correct": true
+          },
+          {
+            "text": "Tứ phân vị thứ nhất $Q_1$ là $12$.",
+            "correct": true
+          },
+          {
+            "text": "Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu là $8$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Tổng: $10+12+15+15+18+20+25 = 125$. Trung bình: $125/7 \\approx 17,86$ (Sai).\nb) Dãy đã sắp xếp: $10, 12, 15, 15, 18, 20, 25$. Trung vị là số thứ 4: $15$ (Đúng).\nc) $Q_1$ là trung vị của nửa đầu $10, 12, 15$ là $12$ (Đúng).\nd) $Q_3$ là trung vị của nửa sau $18, 20, 25$ là $20$. $\\Delta_Q = 20 - 12 = 8$. (Đúng - Sửa lại đề: ý d là Sai nếu $\\Delta_Q$ tính ra khác 8, ở đây $\\Delta_Q = 8$ nên ý d là Đúng. Để ý d Sai, ta cho $\\Delta_Q = 10$). [Sửa ý d thành: Khoảng tứ phân vị là 10 -> Sai]",
+        "_slotContract": {
+          "type": "tf",
+          "level": "TH",
+          "chapterId": "T10_C5",
+          "lessonId": "T10_C5_B12",
+          "lessonTitle": "T10_C5 – Các số đặc trưng của mẫu số liệu không ghép nhóm"
+        }
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q14",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "q": "Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(4; 1)$ và $B(7; 5)$. Xét tính đúng sai của các khẳng định sau:",
+        "statements": [
+          {
+            "text": "Tọa độ vectơ $\\overrightarrow{AB}$ là $(3; 4)$.",
+            "correct": true
+          },
+          {
+            "text": "Độ dài đoạn thẳng $AB$ bằng $5$.",
+            "correct": true
+          },
+          {
+            "text": "Hoành độ trung điểm $M$ của $AB$ bằng $6$.",
+            "correct": false
+          },
+          {
+            "text": "Vectơ $\\overrightarrow{n} = (4; -3)$ vuông góc với $\\overrightarrow{AB}$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) $\\overrightarrow{AB} = (7-4; 5-1) = (3; 4)$ (Đúng).\nb) $AB = \\sqrt{3^2 + 4^2} = 5$ (Đúng).\nc) $x_M = \\frac{4+7}{2} = 5.5 \\ne 6$ (Sai).\nd) $\\overrightarrow{n}\\cdot\\overrightarrow{AB} = 4\\cdot 3 - 3\\cdot 4 = 0$ (Đúng).",
+        "_slotContract": {
+          "slotIndex": 12,
+          "type": "tf",
+          "level": "TH",
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B6",
+          "lessonTitle": "T10_C3 – Hệ thức lượng trong tam giác"
+        }
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q15",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B14",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "textile_factory",
+        "realworld_scene": "textile_factory",
+        "q": "Điểm số bài kiểm tra giữa kì môn Toán của một nhóm gồm $5$ học sinh lớp 10 lần lượt là: $6, 7, 8, 9, 10$. Tính phương sai $s^2$ của mẫu số liệu trên.",
+        "answer": "2",
+        "solution": "Bước 1: Tính số trung bình của mẫu số liệu:\n$$\\overline{x} = \\frac{6 + 7 + 8 + 9 + 10}{5} = \\frac{40}{5} = 8.$$\nBước 2: Tính phương sai $s^2$ theo công thức:\n$$s^2 = \\frac{(6 - 8)^2 + (7 - 8)^2 + (8 - 8)^2 + (9 - 8)^2 + (10 - 8)^2}{5}$$\n$$s^2 = \\frac{(-2)^2 + (-1)^2 + 0^2 + 1^2 + 2^2}{5} = \\frac{4 + 1 + 0 + 1 + 4}{5} = \\frac{10}{5} = 2.$$\nVậy phương sai của mẫu số liệu là $2$."
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q16",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_BT",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "vehicle_motion",
+        "realworld_scene": "vehicle_motion",
+        "q": "Thống kê số lượng khách hàng ghé thăm một cửa hàng tiện lợi trong $6$ ngày gần nhất thu được mẫu số liệu: $25, 30, 35, 40, 45, 55$. Tính khoảng biến thiên $R$ của mẫu số liệu trên.",
+        "answer": "30",
+        "solution": "Bước 1: Xác định giá trị lớn nhất và giá trị nhỏ nhất của mẫu số liệu.\nGiá trị lớn nhất là $x_{\\max} = 55$.\nGiá trị nhỏ nhất là $x_{\\min} = 25$.\nBước 2: Tính khoảng biến thiên $R$ của mẫu số liệu theo công thức:\n$$R = x_{\\max} - x_{\\min} = 55 - 25 = 30.$$\nVậy khoảng biến thiên của mẫu số liệu là $30$."
+      },
+      {
         "chapterId": "T10_C4",
         "lessonId": "T10_C4_B11",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "subtopic_tag": "TICH_VO_HUONG_TOA_DO_VUONG_GOC",
         "realworld_archetype": "TICH_VO_HUONG_TOA_DO_VUONG_GOC",
-        "realworld_scene": "sun_shadow",
-        "q": "Một xưởng thủ công thiết kế khung giằng kim loại định vị hai thanh xà gỗ gắn tại góc tường $O$. Hai thanh giằng được cố định từ điểm mốc $O$ đến hai vị trí điểm $A(3; 4)$ và điểm $B(-4; 3)$ trên hai thanh xà. Hãy tính góc tạo bởi hai vectơ $\\overrightarrow{OA}$ và $\\overrightarrow{OB}$ (tính theo độ, kết quả làm tròn đến hàng đơn vị).\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 270\" width=\"100%\" style=\"max-width:440px;display:block;margin:10px auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;font-family:'Times New Roman',serif;\">\n  <defs>\n    <marker id=\"arr-axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#475569\"/>\n    </marker>\n    <marker id=\"arr-oa\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1d4ed8\"/>\n    </marker>\n    <marker id=\"arr-ob\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n\n  <!-- Lưới tọa độ nhẹ -->\n  <g stroke=\"#f1f5f9\" stroke-width=\"1\">\n    <line x1=\"78\" y1=\"28\" x2=\"78\" y2=\"245\"/><line x1=\"116\" y1=\"28\" x2=\"116\" y2=\"245\"/>\n    <line x1=\"154\" y1=\"28\" x2=\"154\" y2=\"245\"/><line x1=\"192\" y1=\"28\" x2=\"192\" y2=\"245\"/>\n    <line x1=\"268\" y1=\"28\" x2=\"268\" y2=\"245\"/><line x1=\"306\" y1=\"28\" x2=\"306\" y2=\"245\"/>\n    <line x1=\"344\" y1=\"28\" x2=\"344\" y2=\"245\"/><line x1=\"382\" y1=\"28\" x2=\"382\" y2=\"245\"/>\n    <line x1=\"36\" y1=\"187\" x2=\"405\" y2=\"187\"/><line x1=\"36\" y1=\"149\" x2=\"405\" y2=\"149\"/>\n    <line x1=\"36\" y1=\"111\" x2=\"405\" y2=\"111\"/><line x1=\"36\" y1=\"73\" x2=\"405\" y2=\"73\"/>\n    <line x1=\"36\" y1=\"35\" x2=\"405\" y2=\"35\"/>\n  </g>\n\n  <!-- Mô phỏng 2 thanh xà gỗ gắn tại góc tường O -->\n  <line x1=\"230\" y1=\"225\" x2=\"365\" y2=\"45\" stroke=\"#fde68a\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n  <line x1=\"230\" y1=\"225\" x2=\"52\" y2=\"91.5\" stroke=\"#fde68a\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n\n  <!-- Hệ trục tọa độ Oxy -->\n  <line x1=\"30\" y1=\"225\" x2=\"412\" y2=\"225\" stroke=\"#475569\" stroke-width=\"1.5\" marker-end=\"url(#arr-axis)\"/>\n  <line x1=\"230\" y1=\"252\" x2=\"230\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\" marker-end=\"url(#arr-axis)\"/>\n  <text x=\"415\" y=\"230\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#334155\">x</text>\n  <text x=\"237\" y=\"24\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#334155\">y</text>\n\n  <!-- Đường gióng tọa độ nét đứt -->\n  <g stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\">\n    <line x1=\"344\" y1=\"73\" x2=\"344\" y2=\"225\"/>\n    <line x1=\"344\" y1=\"73\" x2=\"230\" y2=\"73\"/>\n    <line x1=\"78\" y1=\"111\" x2=\"78\" y2=\"225\"/>\n    <line x1=\"78\" y1=\"111\" x2=\"230\" y2=\"111\"/>\n  </g>\n\n  <!-- Vạch chia & số trên trục -->\n  <g fill=\"#475569\" font-size=\"13\" text-anchor=\"middle\">\n    <line x1=\"344\" y1=\"221\" x2=\"344\" y2=\"229\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n    <text x=\"344\" y=\"243\">3</text>\n    <line x1=\"78\" y1=\"221\" x2=\"78\" y2=\"229\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n    <text x=\"78\" y=\"243\">−4</text>\n    <line x1=\"226\" y1=\"73\" x2=\"234\" y2=\"73\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n    <text x=\"218\" y=\"77\" text-anchor=\"end\">4</text>\n    <line x1=\"226\" y1=\"111\" x2=\"234\" y2=\"111\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n    <text x=\"242\" y=\"115\" text-anchor=\"start\">3</text>\n  </g>\n\n  <!-- Cung góc cần tìm (?) -->\n  <path d=\"M 248 201 A 30 30 0 0 0 206 207\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/>\n  <text x=\"225\" y=\"189\" font-size=\"14\" font-weight=\"bold\" fill=\"#7c3aed\" text-anchor=\"middle\">?</text>\n\n  <!-- Hai vectơ thanh giằng OA và OB -->\n  <line x1=\"230\" y1=\"225\" x2=\"341\" y2=\"77\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" marker-end=\"url(#arr-oa)\"/>\n  <line x1=\"230\" y1=\"225\" x2=\"82\" y2=\"114\" stroke=\"#dc2626\" stroke-width=\"2.6\" marker-end=\"url(#arr-ob)\"/>\n\n  <!-- Các điểm mốc O, A, B -->\n  <circle cx=\"230\" cy=\"225\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"344\" cy=\"73\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"78\" cy=\"111\" r=\"4\" fill=\"#dc2626\"/>\n\n  <!-- Nhãn điểm -->\n  <text x=\"221\" y=\"242\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"end\">O</text>\n  <text x=\"352\" y=\"69\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">A(3; 4)</text>\n  <text x=\"72\" y=\"102\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">B(−4; 3)</text>\n</svg>",
-        "answer": "90",
-        "solution": "Bước 1: Tọa độ hai vectơ là $\\overrightarrow{OA} = (3; 4)$ và $\\overrightarrow{OB} = (-4; 3)$.\nBước 2: Tính tích vô hướng $\\overrightarrow{OA} \\cdot \\overrightarrow{OB} = 3 \\cdot (-4) + 4 \\cdot 3 = -12 + 12 = 0$.\nBước 3: Vì tích vô hướng bằng $0$ và các vectơ $\\overrightarrow{OA}$, $\\overrightarrow{OB}$ đều khác vectơ-không nên hai vectơ vuông góc với nhau.\nBước 4: Suy ra góc giữa hai vectơ $\\overrightarrow{OA}$ và $\\overrightarrow{OB}$ bằng $90^\\circ$.\nVậy đáp số là 90.\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 270\" width=\"100%\" style=\"max-width:440px;display:block;margin:10px auto;background:#ffffff;border:1px solid #bbf7d0;border-radius:10px;font-family:'Times New Roman',serif;\">\n  <defs>\n    <marker id=\"arr-axis-s\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#475569\"/>\n    </marker>\n    <marker id=\"arr-oa-s\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1d4ed8\"/>\n    </marker>\n    <marker id=\"arr-ob-s\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n\n  <!-- Lưới tọa độ nhẹ -->\n  <g stroke=\"#f1f5f9\" stroke-width=\"1\">\n    <line x1=\"78\" y1=\"28\" x2=\"78\" y2=\"245\"/><line x1=\"116\" y1=\"28\" x2=\"116\" y2=\"245\"/>\n    <line x1=\"154\" y1=\"28\" x2=\"154\" y2=\"245\"/><line x1=\"192\" y1=\"28\" x2=\"192\" y2=\"245\"/>\n    <line x1=\"268\" y1=\"28\" x2=\"268\" y2=\"245\"/><line x1=\"306\" y1=\"28\" x2=\"306\" y2=\"245\"/>\n    <line x1=\"344\" y1=\"28\" x2=\"344\" y2=\"245\"/><line x1=\"382\" y1=\"28\" x2=\"382\" y2=\"245\"/>\n    <line x1=\"36\" y1=\"187\" x2=\"405\" y2=\"187\"/><line x1=\"36\" y1=\"149\" x2=\"405\" y2=\"149\"/>\n    <line x1=\"36\" y1=\"111\" x2=\"405\" y2=\"111\"/><line x1=\"36\" y1=\"73\" x2=\"405\" y2=\"73\"/>\n    <line x1=\"36\" y1=\"35\" x2=\"405\" y2=\"35\"/>\n  </g>\n\n  <!-- Hệ trục tọa độ Oxy -->\n  <line x1=\"30\" y1=\"225\" x2=\"412\" y2=\"225\" stroke=\"#475569\" stroke-width=\"1.5\" marker-end=\"url(#arr-axis-s)\"/>\n  <line x1=\"230\" y1=\"252\" x2=\"230\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\" marker-end=\"url(#arr-axis-s)\"/>\n  <text x=\"415\" y=\"230\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#334155\">x</text>\n  <text x=\"237\" y=\"24\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#334155\">y</text>\n\n  <!-- Đường gióng tọa độ nét đứt -->\n  <g stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\">\n    <line x1=\"344\" y1=\"73\" x2=\"344\" y2=\"225\"/>\n    <line x1=\"344\" y1=\"73\" x2=\"230\" y2=\"73\"/>\n    <line x1=\"78\" y1=\"111\" x2=\"78\" y2=\"225\"/>\n    <line x1=\"78\" y1=\"111\" x2=\"230\" y2=\"111\"/>\n  </g>\n\n  <!-- Vạch chia & số trên trục -->\n  <g fill=\"#475569\" font-size=\"13\" text-anchor=\"middle\">\n    <line x1=\"344\" y1=\"221\" x2=\"344\" y2=\"229\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n    <text x=\"344\" y=\"243\">3</text>\n    <line x1=\"78\" y1=\"221\" x2=\"78\" y2=\"229\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n    <text x=\"78\" y=\"243\">−4</text>\n    <line x1=\"226\" y1=\"73\" x2=\"234\" y2=\"73\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n    <text x=\"218\" y=\"77\" text-anchor=\"end\">4</text>\n    <line x1=\"226\" y1=\"111\" x2=\"234\" y2=\"111\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n    <text x=\"242\" y=\"115\" text-anchor=\"start\">3</text>\n  </g>\n\n  <!-- Ký hiệu góc vuông 90° chuẩn hình học -->\n  <polygon points=\"230,225 239.6,212.2 226.8,202.6 217.2,215.4\" fill=\"#dcfce7\" opacity=\"0.85\"/>\n  <polyline points=\"239.6,212.2 226.8,202.6 217.2,215.4\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <text x=\"225\" y=\"191\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#059669\" text-anchor=\"middle\">90°</text>\n\n  <!-- Hai vectơ OA và OB -->\n  <line x1=\"230\" y1=\"225\" x2=\"341\" y2=\"77\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" marker-end=\"url(#arr-oa-s)\"/>\n  <line x1=\"230\" y1=\"225\" x2=\"82\" y2=\"114\" stroke=\"#dc2626\" stroke-width=\"2.6\" marker-end=\"url(#arr-ob-s)\"/>\n\n  <!-- Các điểm mốc O, A, B -->\n  <circle cx=\"230\" cy=\"225\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"344\" cy=\"73\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"78\" cy=\"111\" r=\"4\" fill=\"#dc2626\"/>\n\n  <!-- Nhãn điểm -->\n  <text x=\"221\" y=\"242\" font-size=\"15\" font-style=\"italic\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"end\">O</text>\n  <text x=\"352\" y=\"69\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">A(3; 4)</text>\n  <text x=\"72\" y=\"102\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">B(−4; 3)</text>\n</svg>",
+        "realworld_scene": "force_vectors_2d",
+        "q": "Một xưởng thủ công thiết kế khung giằng kim loại định vị hai thanh xà gỗ gắn tại góc tường $O$. Hai thanh giằng được cố định từ điểm mốc $O$ đến hai vị trí điểm $A(2; 5)$ và điểm $B(-3; 4)$ trên hai thanh xà. Tính giá trị tích vô hướng của hai vectơ $\\overrightarrow{OA}$ và $\\overrightarrow{OB}$.\n[DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"force_vectors_2d\",\"f1Label\":\"\\vec{OA}\",\"f2Label\":\"\\vec{OB}\",\"angleDeg\":90}]",
+        "answer": "14",
+        "solution": "Bước 1: Xác định tọa độ hai vectơ từ gốc tọa độ $O(0; 0)$ đến các điểm $A(2; 5)$ và $B(-3; 4)$ lần lượt là $\\overrightarrow{OA} = (2; 5)$ và $\\overrightarrow{OB} = (-3; 4)$.\nBước 2: Áp dụng công thức tính tích vô hướng của hai vectơ trong hệ tọa độ $Oxy$ ta có:\n$\\overrightarrow{OA} \\cdot \\overrightarrow{OB} = 2 \\cdot (-3) + 5 \\cdot 4 = -6 + 20 = 14$.\nVậy tích vô hướng của hai vectơ là $14$.",
+        "id": "AI_DE_10_06171_D10_0_Q17_SWAP_2669",
+        "grade": "10",
+        "subtopic_tag": "TICH_VO_HUONG_TOA_DO_VUONG_GOC",
         "_slotContract": {
+          "slotIndex": 16,
           "type": "short",
           "level": "VD",
           "chapterId": "T10_C4",
-          "lessonId": "T10_C4_B2",
+          "lessonId": "T10_C4_B11",
           "lessonTitle": "T10_C4 – Vectơ"
-        },
-        "_bankEditedTs": 1798163061796,
-        "_teacherOverride": true
+        }
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q18",
+        "grade": "10",
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_B2",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "set_operations",
+        "realworld_scene": "venn_2",
+        "q": "Khảo sát một lớp học 10A gồm $45$ học sinh, ghi nhận có $28$ học sinh đăng ký tham gia câu lạc bộ Bóng đá, $20$ học sinh đăng ký tham gia câu lạc bộ Cầu lông, và $5$ học sinh không đăng ký tham gia câu lạc bộ nào. Hỏi có bao nhiêu học sinh của lớp 10A đăng ký tham gia cả hai câu lạc bộ Bóng đá và Cầu lông?",
+        "answer": "8",
+        "solution": "Gọi $A$ là tập hợp các học sinh đăng ký câu lạc bộ Bóng đá, $B$ là tập hợp các học sinh đăng ký câu lạc bộ Cầu lông.\nSố học sinh đăng ký ít nhất một trong hai câu lạc bộ là:\n$n(A \\cup B) = 45 - 5 = 40$ (học sinh).\nÁp dụng công thức số phần tử của hợp hai tập hợp:\n$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$\nSuy ra:\n$40 = 28 + 20 - n(A \\cap B) \\implies n(A \\cap B) = 48 - 40 = 8$.\nVậy có $8$ học sinh đăng ký tham gia cả hai câu lạc bộ."
+      },
+      {
+        "chapterId": "T10_C1",
+        "lessonId": "T10_C1_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "realworld_archetype": "set_operations_practical",
+        "realworld_scene": "venn_2",
+        "q": "Khảo sát một nhóm gồm $60$ học sinh khối 10 tham gia hai câu lạc bộ Ngoại ngữ và Thể thao, có $38$ học sinh tham gia câu lạc bộ Ngoại ngữ và $28$ học sinh tham gia câu lạc bộ Thể thao. Biết rằng có $12$ học sinh tham gia cả hai câu lạc bộ. Hỏi có bao nhiêu học sinh không tham gia câu lạc bộ nào trong cả hai câu lạc bộ trên?",
+        "answer": "6",
+        "solution": "Bước 1: Tính số học sinh chỉ tham gia ít nhất một trong hai câu lạc bộ bằng công thức hợp của hai tập hợp: $|A \\cup B| = |A| + |B| - |A \\cap B| = 38 + 28 - 12 = 54$.\nBước 2: Tính số học sinh không tham gia câu lạc bộ nào bằng cách lấy tổng số học sinh trừ đi số học sinh tham gia ít nhất một câu lạc bộ: $60 - 54 = 6$.\nVậy số học sinh không tham gia câu lạc bộ nào là 6.",
+        "id": "AI_DE_10_06171_D10_0_Q19",
+        "grade": "10",
+        "subtopic_tag": "LUONG_TU_VOI_MOI_TON_TAI",
+        "_slotContract": {
+          "slotIndex": 18,
+          "type": "short",
+          "level": "VD",
+          "chapterId": "T10_C3",
+          "lessonId": "T10_C3_B5",
+          "lessonTitle": "T10_C3 – Hệ thức lượng trong tam giác"
+        }
+      },
+      {
+        "id": "AI_DE_10_06171_D10_0_Q20",
+        "grade": "10",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B3",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "linear_programming",
+        "realworld_scene": "production_planning",
+        "q": "Một xưởng thủ công sản xuất hai loại sản phẩm A và B. Để làm $1\\text{ kg}$ sản phẩm A cần $2\\text{ kg}$ nguyên liệu I và $1\\text{ kg}$ nguyên liệu II. Để làm $1\\text{ kg}$ sản phẩm B cần $1\\text{ kg}$ nguyên liệu I và $2\\text{ kg}$ nguyên liệu II. Kho hiện có $10\\text{ kg}$ nguyên liệu I và $8\\text{ kg}$ nguyên liệu II. Biết $1\\text{ kg}$ sản phẩm A lãi $40$ nghìn đồng và $1\\text{ kg}$ sản phẩm B lãi $30$ nghìn đồng. Số tiền lãi lớn nhất xưởng có thể thu được là bao nhiêu nghìn đồng?",
+        "answer": "220",
+        "solution": "Gọi $x, y$ lần lượt là số kilôgam sản phẩm A và B mà xưởng sản xuất ($x \\ge 0, y \\ge 0$).\nTừ giả thiết, ta có hệ bất phương trình biểu diễn miền nghiệm:\n$$\\left\\{\\begin{array}{l} x \\ge 0 \\\\ y \\ge 0 \\\\ 2x + y \\le 10 \\\\ x + 2y \\le 8 \\end{array}\\right.$$\nHàm số tiền lãi cần tối ưu là $F(x; y) = 40x + 30y$ (nghìn đồng).\nMiền nghiệm của hệ là tứ giác $OACB$ với các đỉnh:\n$O(0; 0)$,\n$A(5; 0)$,\n$B(0; 4)$,\n$C(4; 2)$ (là giao điểm của hai đường thẳng $2x + y = 10$ và $x + 2y = 8$).\nTính giá trị của $F(x; y)$ tại các đỉnh:\n$F(0; 0) = 0$,\n$F(5; 0) = 40 \\cdot 5 + 30 \\cdot 0 = 200$,\n$F(0; 4) = 40 \\cdot 0 + 30 \\cdot 4 = 120$,\n$F(4; 2) = 40 \\cdot 4 + 30 \\cdot 2 = 220$.\nSo sánh các giá trị, tiền lãi lớn nhất thu được là $220$ nghìn đồng."
       }
     ],
     "ATH_IMP_12_1798163995144": [
@@ -50321,6 +50744,30 @@
     "ATH_IMP_12_1798163995144"
   ],
   "examRooms": [
+    {
+      "code": "APDZ5H",
+      "examId": "AI_DE_10_65146_D02_1",
+      "examIds": [
+        "AI_DE_10_65146_D02_1"
+      ],
+      "examTitles": [
+        "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04"
+      ],
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 04",
+      "grade": "10",
+      "password": "WY8276",
+      "strictMode": true,
+      "requireEmailAuth": false,
+      "maxTabSwitches": 2,
+      "endMode": "none",
+      "endTime": "",
+      "active": true,
+      "updatedTs": 1798282473954,
+      "_syncedCloud": false,
+      "ownerId": "admin",
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "17:54:33 26/12/2026"
+    },
     {
       "code": "APBFLJ",
       "examId": "ATH_IMP_12_1798163995144",
