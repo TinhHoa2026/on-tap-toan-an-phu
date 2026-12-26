@@ -1,12 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:48:09.394Z",
+  "updatedAt": "2026-12-26T11:50:20.716Z",
   "acceptedRules": [
-    {
-      "id": "ACC_GRADE11_SPATIAL_DUAL_MODE_V14",
-      "directive": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian.",
-      "label": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian."
-    },
     {
       "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
       "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ.",
@@ -212,6 +207,13 @@
       "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm\" phải gắn đúng T12_C2/T12_C2_B8 mức VD.",
       "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm\" phải gắn đúng T12_C2/T12_C2_B8 mức VD.",
       "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "TOVR_my4cy3on",
+      "qFp": "trong không gian oxyz với đơn vị trên các trục tọa độ tính bằng mét một cần cẩu thực hiện việc nâng một kiện h",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng mét), một \"",
+      "updatedAt": "26/12/2026"
     }
   ],
   "errorRules": [
@@ -416,6 +418,14 @@
       "id": "OVR_my4cvacs",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [VD] cho câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng kilômét), \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "OVR_my4cy3on",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng mét), một \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "26/12/2026"
