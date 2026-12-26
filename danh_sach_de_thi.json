@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:54:42.871Z",
+  "updatedAt": "2026-12-26T11:04:03.597Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -50744,6 +50744,30 @@
     "ATH_IMP_12_1798163995144"
   ],
   "examRooms": [
+    {
+      "code": "APTEQU",
+      "examId": "AI_DE_11_34993_D03_0",
+      "examIds": [
+        "AI_DE_11_34993_D03_0"
+      ],
+      "examTitles": [
+        "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 03"
+      ],
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 03",
+      "grade": "11",
+      "password": "FL4738",
+      "strictMode": true,
+      "requireEmailAuth": false,
+      "maxTabSwitches": 2,
+      "endMode": "none",
+      "endTime": "",
+      "active": true,
+      "updatedTs": 1798283043574,
+      "_syncedCloud": false,
+      "ownerId": "admin",
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "18:04:03 26/12/2026"
+    },
     {
       "code": "APDZ5H",
       "examId": "AI_DE_10_65146_D02_1",
