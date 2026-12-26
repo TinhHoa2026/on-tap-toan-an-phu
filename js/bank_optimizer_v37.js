@@ -215,104 +215,148 @@ async function exportExamRoomExcelWithSync(roomCode){
 
   setRm(`⏳ Đang tải thư viện Excel & kéo điểm mới nhất từ Google Sheets cho phòng <b>${escH(code)}</b>...`);
   const okX=typeof global.otapEnsureVendorLib==="function"?await global.otapEnsureVendorLib("xlsx"):Boolean(global.XLSX);
-  if(!okX||typeof global.XLSX==="undefined"){alert("Không tải được thư viện xuất Excel (XLSX).");return;}
+  if(!okX||typeof global.XLSX==="undefined"){alert("Không tải được thư viện xuất Excel (XLSX). Vui lòng kiểm tra kết nối mạng.");return;}
 
-  const sheetsUrl=(global.siteConfig&&global.siteConfig.sheetsUrl)||"";
+  let sheetsUrl=(global.siteConfig&&global.siteConfig.sheetsUrl)||"";
+  if(!sheetsUrl){
+    try{const sc=JSON.parse(localStorage.getItem("OTAP_SITE_CONFIG")||localStorage.getItem("AN_PHU_SITE_CONFIG")||"{}");sheetsUrl=sc.sheetsUrl||"";}catch(_){}
+  }
   let sheetDiag="";
   let addedNow=0;
+  let fetchedCount=0;
   if(sheetsUrl){
     try{
       const sep=sheetsUrl.includes("?")?"&":"?";
-      const resp=await fetch(`${sheetsUrl}${sep}action=getScores&t=${Date.now()}`);
+      const resp=await fetch(`${sheetsUrl}${sep}action=getScores&t=${Date.now()}`,{cache:"no-store"});
       const rawTxt=await resp.text();
-      let data=null;
-      try{data=JSON.parse(rawTxt);}catch(_){sheetDiag="Google Sheets chưa trả về JSON (cần kiểm tra quyền Web App: 'Bất kỳ ai' & triển khai lại phiên bản mới).";}
-      if(Array.isArray(data)){
+      let parsed=null;
+      try{parsed=JSON.parse(rawTxt);}catch(_){sheetDiag="Google Sheets chưa trả về JSON (cần bật doGet trong Apps Script, quyền 'Bất kỳ ai' & triển khai phiên bản mới).";}
+      const rows=Array.isArray(parsed)?parsed:(parsed&&(Array.isArray(parsed.data)?parsed.data:(Array.isArray(parsed.rows)?parsed.rows:(Array.isArray(parsed.records)?parsed.records:null))));
+      if(Array.isArray(rows)){
+        fetchedCount=rows.length;
         if(typeof global.loadExamRecordsFromStorage==="function")global.loadExamRecordsFromStorage();
         const curRecs=Array.isArray(global.examRecords)?global.examRecords:[];
-        const existingKeys=new Set(curRecs.map(r=>`${r.time}_${r.cls}_${r.name}_${r.exam}`));
-        data.forEach(row=>{
-          const key=`${row.time}_${row.cls}_${row.name}_${row.exam}`;
-          if(!existingKeys.has(key)){
-            curRecs.push({
-              time:row.time||"",name:row.name||"",cls:row.cls||"",exam:row.exam||"",
-              score:parseFloat(row.score)||0,detail:row.detail||"",
-              tabSwitches:parseInt((String(row.detail||"").match(/Tab:(\d+)/)||[0,0])[1],10)||0,
-              status:"DONE"
-            });
+        const normKey=r=>`${String(r.time||"").trim()}|${String(r.cls||"").trim().toUpperCase()}|${String(r.name||"").trim().toLowerCase()}|${String(r.exam||"").trim().toUpperCase()}`;
+        const existingKeys=new Set(curRecs.map(normKey));
+        rows.forEach(row=>{
+          if(!row||typeof row!=="object")return;
+          const rec={
+            time:row.time||row.timestamp||row.thoiGian||"",
+            name:row.name||row.studentName||row.hoTen||"",
+            cls:row.cls||row.className||row.lop||"",
+            exam:row.exam||row.examId||row.roomCode||code,
+            roomCode:row.roomCode||code,
+            score:Number(parseFloat(row.score!=null?row.score:(row.diem!=null?row.diem:0))||0),
+            detail:row.detail||row.chiTiet||"",
+            tabSwitches:parseInt((String(row.detail||"").match(/Tab[:\s]*(\d+)/i)||[0,0])[1])||0,
+            status:"DONE"
+          };
+          const k=normKey(rec);
+          if(!existingKeys.has(k)){
+            existingKeys.add(k);
+            curRecs.push(rec);
             addedNow++;
           }
         });
-        if(addedNow>0&&typeof global.saveExamRecordsToStorage==="function")global.saveExamRecordsToStorage();
-        if(data.length===0)sheetDiag="Google Sheets hiện có 0 dòng điểm (học sinh có thể đang làm dở chưa bấm 'Nộp bài').";
+        global.examRecords=curRecs;
+        if(typeof global.saveExamRecordsToStorage==="function")global.saveExamRecordsToStorage();
       }
-    }catch(netErr){
-      sheetDiag=`Không kết nối được Google Sheets (${netErr.message}) — đang dùng dữ liệu tạm trên máy.`;
+    }catch(err){
+      sheetDiag=`Không kéo được từ Google Sheets (${err&&err.message?err.message:err}).`;
     }
   }else{
-    sheetDiag="Chưa cấu hình URL Google Sheets trong Quản trị.";
+    sheetDiag="Chưa cấu hình URL Google Sheets trong Quản trị (đang xuất dữ liệu lưu cục bộ trên máy này).";
   }
 
-  const allEx=typeof global.getAllExamsList==="function"?global.getAllExamsList(true):[];
-  const poolIds=Array.isArray(room.examIds)&&room.examIds.length>0?room.examIds:[room.examId];
-  const matchSet=new Set();
-  const titleById=new Map();
-  poolIds.forEach(eid=>{
-    if(!eid)return;
-    matchSet.add(String(eid));
-    const exObj=allEx.find(x=>x&&x.id===eid);
-    if(exObj&&exObj.title){matchSet.add(String(exObj.title));titleById.set(String(eid),exObj.title);}
+  if(typeof global.loadExamRecordsFromStorage==="function")global.loadExamRecordsFromStorage();
+  const allRecs=Array.isArray(global.examRecords)?global.examRecords:[];
+  const roomExamIds=new Set([
+    String(room.examId||"").trim().toUpperCase(),
+    ...(Array.isArray(room.examIds)?room.examIds.map(x=>String(x||"").trim().toUpperCase()):[])
+  ].filter(Boolean));
+  const roomTitleNorm=String(room.examTitle||"").trim().toLowerCase();
+
+  const matched=allRecs.filter(r=>{
+    if(!r)return false;
+    const st=String(r.status||"DONE").toUpperCase();
+    if(st==="DOING")return false;
+    const rCode=String(r.roomCode||"").trim().toUpperCase();
+    const rExam=String(r.exam||"").trim().toUpperCase();
+    if(rCode&&rCode===code)return true;
+    if(rExam===code)return true;
+    if(roomExamIds.size&&roomExamIds.has(rExam))return true;
+    if(roomTitleNorm&&rExam&&rExam.toLowerCase()===roomTitleNorm)return true;
+    return false;
   });
-  (Array.isArray(room.examTitles)?room.examTitles:[]).forEach(t=>{if(t)matchSet.add(String(t));});
-  if(room.examTitle)matchSet.add(String(room.examTitle));
 
-  const doneRecs=(Array.isArray(global.examRecords)?global.examRecords:[]).filter(r=>
-    r&&r.status==="DONE"&&matchSet.has(String(r.exam||""))
-  );
-  if(doneRecs.length===0){
-    const msg=`Chưa có học sinh nào nộp bài cho phòng "${code}" (${poolIds.length} đề).${sheetDiag?`\n\n📌 Nguyên nhân: ${sheetDiag}`:""}\n\nLưu ý: học sinh phải bấm nút "Nộp bài" thì điểm mới được ghi vào Google Sheets.`;
-    setRm(`⚠️ Phòng <b>${escH(code)}</b>: 0 bài đã nộp. ${escH(sheetDiag)}`,true);
-    alert(msg);
-    return;
-  }
-
-  const rows=doneRecs.map((r,idx)=>({
-    "STT":idx+1,
+  const wb=global.XLSX.utils.book_new();
+  const detailRows=matched.map((r,i)=>({
+    "STT":i+1,
+    "Thời gian nộp":r.time||"",
     "Họ và tên":r.name||"",
     "Lớp":r.cls||"",
-    "Đề đã làm":titleById.get(String(r.exam))||r.exam||"",
-    "Thời gian nộp":r.time||"",
-    "Điểm số":isNaN(Number(r.score))?r.score:Number(r.score),
+    "Mã phòng":code,
+    "Mã đề / Đề":r.exam||room.examTitle||room.examId||"",
+    "Điểm số":Number(isFinite(Number(r.score))?Number(r.score):0),
     "Chi tiết":r.detail||"",
     "Số lần chuyển tab":Number(r.tabSwitches||0)
   }));
-  const byCls={};
-  rows.forEach(rw=>{
-    const c=rw["Lớp"]||"Chưa rõ";
-    if(!byCls[c])byCls[c]=[];
-    const sc=Number(rw["Điểm số"]);
-    if(isFinite(sc))byCls[c].push(sc);
-  });
-  const summaryRows=Object.keys(byCls).sort().map(c=>{
-    const arr=byCls[c];
-    const avg=arr.length?(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(2):"0.00";
-    return{"Lớp":c,"Số HS đã nộp":arr.length,"Điểm TB":Number(avg),"Cao nhất":arr.length?Math.max(...arr):0,"Thấp nhất":arr.length?Math.min(...arr):0};
-  });
+  global.XLSX.utils.book_append_sheet(
+    wb,
+    global.XLSX.utils.json_to_sheet(detailRows.length?detailRows:[{"Ghi chú":`Chưa có bài nộp khớp phòng ${code}`}]),
+    "Bang_Diem_Chi_Tiet"
+  );
 
-  const safeSheetName=`Diem_${code.replace(/[:\\/?*\[\]]/g,"_").slice(0,22)}`;
-  const wb=global.XLSX.utils.book_new();
-  const ws1=global.XLSX.utils.json_to_sheet(rows);
-  ws1["!cols"]=[{wch:5},{wch:25},{wch:9},{wch:30},{wch:19},{wch:9},{wch:20},{wch:14}];
-  global.XLSX.utils.book_append_sheet(wb,ws1,safeSheetName);
-  const ws2=global.XLSX.utils.json_to_sheet(summaryRows.length?summaryRows:[{"Ghi chú":"Không có"}]);
-  ws2["!cols"]=[{wch:12},{wch:14},{wch:10},{wch:10},{wch:10}];
-  global.XLSX.utils.book_append_sheet(wb,ws2,"Tong_Hop_Lop");
-  global.XLSX.writeFile(wb,`Diem_PhongThi_${code}_${new Date().toISOString().slice(0,10)}.xlsx`);
+  // Best-score summary per student
+  const bestMap=new Map();
+  matched.forEach(r=>{
+    const key=`${String(r.cls||"").trim().toUpperCase()}|${String(r.name||"").trim().toLowerCase()}`;
+    const sc=Number(r.score)||0;
+    const prev=bestMap.get(key);
+    if(!prev||sc>prev.bestScore||(!prev.lastTime&&r.time)){
+      bestMap.set(key,{name:r.name||"",cls:r.cls||"",attempts:prev?prev.attempts+1:1,bestScore:prev?Math.max(prev.bestScore,sc):sc,lastTime:r.time||prev?.lastTime||"",detail:r.detail||""});
+    }else{
+      prev.attempts++;
+    }
+  });
+  const summaryRows=[...bestMap.values()].sort((a,b)=>String(a.cls).localeCompare(String(b.cls),"vi")||String(a.name).localeCompare(String(b.name),"vi")).map((s,i)=>({
+    "STT":i+1,"Họ và tên":s.name,"Lớp":s.cls,"Số lượt nộp":s.attempts,"Điểm cao nhất":s.bestScore,"Lần nộp cuối":s.lastTime,"Chi tiết":s.detail
+  }));
+  global.XLSX.utils.book_append_sheet(
+    wb,
+    global.XLSX.utils.json_to_sheet(summaryRows.length?summaryRows:[{"Ghi chú":"Chưa có học sinh nộp bài"}]),
+    "Tong_Hop_Hoc_Sinh"
+  );
 
-  setRm(`✅ Đã xuất Excel phòng <b>${escH(code)}</b> gồm <b>${rows.length} bài đã nộp</b>${addedNow?` (vừa đồng bộ thêm +${addedNow} bài từ Sheets)`:""}!`);
-  if(typeof global.refreshStatsDashboard==="function")global.refreshStatsDashboard();
+  const scoresNum=matched.map(r=>Number(r.score)||0);
+  const avgScore=scoresNum.length?+(scoresNum.reduce((a,b)=>a+b,0)/scoresNum.length).toFixed(2):0;
+  const maxScore=scoresNum.length?Math.max(...scoresNum):0;
+  const minScore=scoresNum.length?Math.min(...scoresNum):0;
+  const metaRows=[
+    {"Mục":"Mã phòng thi","Giá trị":code},
+    {"Mục":"Tên đề thi","Giá trị":room.examTitle||room.examId||""},
+    {"Mục":"Khối","Giá trị":room.grade||""},
+    {"Mục":"Số lượt nộp khớp phòng","Giá trị":matched.length},
+    {"Mục":"Số học sinh đã nộp","Giá trị":summaryRows.length},
+    {"Mục":"Điểm trung bình","Giá trị":avgScore},
+    {"Mục":"Điểm cao nhất","Giá trị":maxScore},
+    {"Mục":"Điểm thấp nhất","Giá trị":minScore},
+    {"Mục":"Lượt mới kéo từ Sheets","Giá trị":addedNow},
+    {"Mục":"Tổng dòng đọc từ Sheets","Giá trị":fetchedCount},
+    {"Mục":"Ghi chú chẩn đoán","Giá trị":sheetDiag||"OK"}
+  ];
+  global.XLSX.utils.book_append_sheet(wb,global.XLSX.utils.json_to_sheet(metaRows),"Thong_Tin_Phong");
+
+  const stamp=new Date().toISOString().slice(0,10);
+  const fname=`Bang_Diem_Phong_${code}_${stamp}.xlsx`;
+  global.XLSX.writeFile(wb,fname);
+
+  if(matched.length>0){
+    setRm(`✅ Đã xuất <b>${escH(fname)}</b> (${matched.length} lượt nộp, ${summaryRows.length} HS${addedNow?`, +${addedNow} mới từ Sheets`:""}).`);
+  }else{
+    setRm(`⚠️ Đã xuất file chẩn đoán <b>${escH(fname)}</b> nhưng chưa có bài nộp khớp phòng <b>${escH(code)}</b>. ${escH(sheetDiag||"Kiểm tra học sinh đã bấm Nộp bài và khớp mã đề/phòng.")}`,true);
+  }
 }
-
 /* --- 4. AI VISION LEARN: PDF BATCH LEARNING VIA GEMINI PRO (0đ API!) --- */
 function getAvlBatchPrompt(){
   const g=document.getElementById("avl-grade")?.value||"12";
