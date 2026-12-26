@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:27:30.947Z",
+  "updatedAt": "2026-12-26T11:27:35.719Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -741,20 +741,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fi0_6",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "DINH_LI_COSIN_DUONG_CAO_HO_NUOC",
-      "title": "Đo khoảng cách vượt hồ bằng định lí côsin và tính khoảng cách ngắn nhất tới đường thẳng",
-      "methodSummary": "Dùng định lí côsin tính cạnh $BC$; tính diện tích $S = \\frac{1}{2}AB\\cdot AC\\sin A$; kiểm tra hai góc $B, C$ nhọn để khẳng định khoảng cách ngắn nhất từ $A$ đến đoạn $BC$ là đường cao $AH = \\frac{2S}{BC}$.",
-      "sampleStemLatex": "Từ điểm quan sát $A$ bên bờ hồ đo được $AB=60\\text{ m}, AC=100\\text{ m}$ và $\\widehat{BAC}=120^\\circ$. Tính khoảng cách $BC$ giữa hai bến thuyền và khoảng cách ngắn nhất từ $A$ tới ca nô chạy thẳng từ $B$ đến $C$.",
-      "commonTraps": "Nhầm dấu $\\cos 120^\\circ = \\frac{1}{2}$ thay vì $-\\frac{1}{2}$, hoặc dùng đường cao $AH$ mà không kiểm tra chân đường cao $H$ có thuộc đoạn $BC$.",
-      "sceneKey": "ho_sinh_thai_cosin",
       "createdAt": "25/12/2026"
     },
     {
