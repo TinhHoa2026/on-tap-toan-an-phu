@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:28:30.026Z",
+  "updatedAt": "2026-12-26T11:31:17.131Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -769,20 +769,6 @@
       "sampleStemLatex": "Tổ $1$ ($6$ bạn) làm trung bình $12$ móc khóa với phương sai $4$; Tổ $2$ ($4$ bạn) làm trung bình $17$ móc khóa với phương sai $9$. Gộp chung cả $10$ bạn thành một mẫu duy nhất thì phương sai của mẫu gộp bằng bao nhiêu?",
       "commonTraps": "Lấy trung bình cộng hai phương sai thay vì cộng tổng bình phương $\\sum x_i^2$, hoặc quên giảm cỡ mẫu khi loại giá trị bất thường.",
       "sceneKey": "thong_ke_gop_mau",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top1p_10",
-      "grade": "10",
-      "chapterId": "T12_C4",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "TONG_HOP_LUC_VA_CAN_BANG_TREO",
-      "title": "Tổng hợp hai lực đồng quy và bài toán cân bằng ba lực treo dây cáp",
-      "methodSummary": "Dùng bình phương vô hướng $|\\overrightarrow{F}_1+\\overrightarrow{F}_2|^2 = F_1^2+F_2^2+2F_1F_2\\cos\\alpha$ cho bài kéo vật; với vật treo cân bằng dùng $\\overrightarrow{T}_1+\\overrightarrow{T}_2=-\\overrightarrow{P}$ rồi chiếu theo góc vuông giữa hai dây.",
-      "sampleStemLatex": "Một chiếc đèn sân khấu nặng $P=120\\text{ N}$ treo cân bằng vào trần nhà nằm ngang bởi hai dây cáp $OA, OB$ hợp với trần lần lượt các góc $30^\\circ$ và $60^\\circ$. Tính độ lớn lực căng $T_2$ của dây $OB$ (làm tròn hàng phần mười).",
-      "commonTraps": "Dùng dấu trừ thay vì dấu cộng trong công thức tổng hai vectơ lực, hoặc nhầm góc giữa dây $OB$ với phương thẳng đứng là $60^\\circ$ thay vì $30^\\circ$.",
-      "sceneKey": "can_bang_den_treo",
       "createdAt": "25/12/2026"
     },
     {
