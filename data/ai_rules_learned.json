@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:27:16.645Z",
+  "updatedAt": "2026-12-26T11:27:20.980Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -741,20 +741,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fho_3",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_MAX_DOANH_THU",
-      "title": "Tối ưu doanh thu gian hàng bằng hệ bất phương trình bậc nhất hai ẩn",
-      "methodSummary": "Gọi $x, y \\in \\mathbb{N}$ là số ly mỗi loại; lập hệ bất phương trình ràng buộc nguyên liệu và thời gian; vẽ miền nghiệm đa giác $OABC$ rồi tính hàm mục tiêu tại các đỉnh để tìm GTLN.",
-      "sampleStemLatex": "Gian hàng lớp $10\\text{A}2$ pha $x$ ly trà sữa ($100\\text{ ml}$ trà, $2$ phút, giá $24$ nghìn) và $y$ ly trà trái cây ($200\\text{ ml}$ trà, $3$ phút, giá $40$ nghìn) với tối đa $8000\\text{ ml}$ trà và $130$ phút. Tìm tổng doanh thu lớn nhất.",
-      "commonTraps": "Quên đổi $8$ lít sang $8000\\text{ ml}$, hoặc chỉ tính doanh thu ở hai đỉnh trên trục tọa độ mà bỏ sót giao điểm hai đường biên.",
-      "sceneKey": "mien_nghiem_doanh_thu",
       "createdAt": "25/12/2026"
     },
     {
