@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:27:13.646Z",
+  "updatedAt": "2026-12-26T11:27:16.645Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -741,20 +741,6 @@
       "sampleStemLatex": "Khối lượng (gam) của 40 quả cam gồm 5 nhóm từ $[150;170)$ đến $[230;250)$ với tần số 4, x, 14, y, 4 và $Q_1=182$ gam. Khôi phục x, y và tính phương sai $s^2$.",
       "commonTraps": "Nhầm nhóm chứa Q₁, tính sai độ dài nhóm L=20, hoặc bấm nhầm độ lệch chuẩn s thay vì phương sai s²=499.",
       "sceneKey": "b2_c3_orange_q1_variance",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2t9fhk_2",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "BIEU_DO_VEN_BA_TAP_HOP",
-      "title": "Phân hoạch 7 miền rời nhau của ba tập hợp để tìm số phần tử thuộc đúng một tập",
-      "methodSummary": "Đặt ẩn $x = n(T \\cap E \\cap C)$ ở lõi giao ba; biểu diễn 3 miền giao đôi thuần túy và 3 miền đơn lẻ theo $x$; cộng đủ 7 miền bằng tổng số học sinh để tìm $x$.",
-      "sampleStemLatex": "Lớp $10\\text{A}1$ có $45$ học sinh đều dùng ít nhất một trong ba nền tảng Toán ($T$), Tiếng Anh ($E$), Lập trình ($C$). Biết $n(T)=24, n(E)=22, n(C)=18$ và số bạn dùng cả $T$ và $E$, $E$ và $C$, $T$ và $C$ lần lượt là $9, 7, 8$. Có bao nhiêu bạn dùng đúng một nền tảng?",
-      "commonTraps": "Trừ trùng phần giao ba $x$ nhiều lần khi biểu diễn miền chỉ thuộc một tập hợp, dẫn đến sai hệ số của $x$.",
-      "sceneKey": "ven_ba_nen_tang",
       "createdAt": "25/12/2026"
     },
     {
