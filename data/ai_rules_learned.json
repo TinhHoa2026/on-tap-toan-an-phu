@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T13:29:17.572Z",
+  "updatedAt": "2026-12-26T13:30:03.591Z",
   "acceptedRules": [
     {
       "id": "ACC_V23_ZERO_TOUCH_3FILE_SELF_HEAL_AND_DEAD_CODE_PRUNE",
@@ -113,13 +113,6 @@
       "generalize": true,
       "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật c\" phải gắn đúng T12_C1/T12_C1_B5 mức VD.",
       "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật c\" phải gắn đúng T12_C1/T12_C1_B5 mức VD.",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "TOVR_my4ckxb7",
-      "qFp": "một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày tính bằng phút của 40 thành viên và thu được b",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C3_BT → T12_C3_B9",
       "updatedAt": "26/12/2026"
     },
     {
