@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:53:31.664Z",
+  "updatedAt": "2026-12-26T13:17:07.669Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190063693,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -582,7 +582,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190091929,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -772,7 +772,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190093815,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -962,7 +962,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190060452,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1152,7 +1152,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190058986,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2358,7 +2358,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190090385,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2763,7 +2763,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798181529975,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2962,7 +2962,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798181539256,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3394,11 +3394,9 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
-      "visibility": "shared",
-      "_forceOverride": true,
-      "ownerId": "admin",
-      "ownerName": "Admin THPT An Phú"
+      "_updatedTs": 1798204619785,
+      "visibility": "private",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_77339_D09_0",
@@ -3414,7 +3412,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798181562115,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4061,7 +4059,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798181810524,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4278,7 +4276,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190052932,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4925,7 +4923,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190054725,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5142,7 +5140,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190062015,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5359,7 +5357,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190012057,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10582,7 +10580,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.177Z",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190111382,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10775,7 +10773,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.203Z",
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190109954,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -11716,11 +11714,9 @@
       "seqNumber": 14,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798284770991,
+      "_updatedTs": 1798190065377,
       "visibility": "private",
-      "_forceOverride": true,
-      "ownerId": "admin",
-      "ownerName": "Admin THPT An Phú"
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_10_06171_D10_0",
@@ -11738,7 +11734,7 @@
       "seqNumber": 10,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798284759962,
+      "_updatedTs": 1798190024019,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -12106,6 +12102,220 @@
       "manualPlacement": true,
       "_updatedTs": 1798166551035,
       "seqNumber": 2
+    },
+    {
+      "id": "AI_DE_11_15568_D13_0",
+      "grade": "11",
+      "chapterId": "T11_C1",
+      "levelTier": "co_ban",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 13",
+      "examCategory": "test",
+      "testSubCategory": "cuoi_ki_1",
+      "durationMinutes": 90,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C1",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "tf",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C2",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C3",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "type": "short",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C4",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "type": "short",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "type": "mcq",
+          "level": "NB",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "type": "mcq",
+          "level": "VD",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "type": "short",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.5
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "mcq",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 0.25
+        },
+        {
+          "chapterId": "T11_C5",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "type": "tf",
+          "level": "TH",
+          "count": 1,
+          "pointsEach": 1
+        }
+      ],
+      "seqNumber": 13
     }
   ],
   "pools": {
@@ -50670,6 +50880,674 @@
           "slotIndex": 19
         }
       }
+    ],
+    "AI_DE_11_15568_D13_0": [
+      {
+        "id": "AI_DE_11_15568_D13_0_Q1",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B1",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "DOI_DO_RADIAN_DO_DAI_CUNG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trên đường tròn bán kính $R = 10\\text{ cm}$, độ dài cung tròn có số đo $\\alpha = \\frac{\\pi}{5}\\text{ rad}$ bằng",
+        "options": [
+          "$5\\pi\\text{ cm}$",
+          "$2\\pi\\text{ cm}$",
+          "$\\frac{\\pi}{2}\\text{ cm}$",
+          "$10\\pi\\text{ cm}$"
+        ],
+        "answer": 1,
+        "solution": "Độ dài cung tròn có số đo $\\alpha$ radian trên đường tròn bán kính $R$ là:\n$$l = R\\alpha = 10 \\cdot \\frac{\\pi}{5} = 2\\pi\\text{ cm}.$$",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B1",
+          "lessonTitle": "Bài 1. Giá trị lượng giác của góc lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 0
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q2",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "GIA_TRI_LG_GOC_LIEN_QUAN",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Tập xác định của hàm số $y = \\tan x$ là",
+        "options": [
+          "$\\mathbb{R} \\setminus \\left\\{ \\frac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z} \\right\\}$",
+          "$\\mathbb{R} \\setminus \\{ k\\pi \\mid k \\in \\mathbb{Z} \\}$",
+          "$\\mathbb{R}$",
+          "$\\mathbb{R} \\setminus \\left\\{ \\frac{\\pi}{4} + k\\pi \\mid k \\in \\mathbb{Z} \\right\\}$"
+        ],
+        "answer": 0,
+        "solution": "Hàm số $y = \\tan x = \\frac{\\sin x}{\\cos x}$ xác định khi và chỉ khi:\n$$\\cos x \\ne 0 \\Leftrightarrow x \\ne \\frac{\\pi}{2} + k\\pi \\quad (k \\in \\mathbb{Z}).$$\nVậy tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\left\\{ \\frac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z} \\right\\}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 1
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q3",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B5",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "CSN_SO_HANG_TONG_QUAT_CONG_BOI",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho dãy số $(u_n)$ xác định bởi công thức số hạng tổng quát $u_n = 3n - 1$ với mọi $n \\ge 1$. Số hạng $u_3$ của dãy số bằng",
+        "options": [
+          "$10$",
+          "$5$",
+          "$8$",
+          "$7$"
+        ],
+        "answer": 2,
+        "solution": "Thay $n = 3$ vào công thức số hạng tổng quát của dãy số $(u_n)$, ta được:\n$$u_3 = 3 \\cdot 3 - 1 = 8.$$",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C2_B5",
+          "lessonTitle": "Bài 5. Dãy số",
+          "chapterId": "T11_C2",
+          "slotIndex": 2
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q4",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_BT",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "TRUNG_BINH_MAU_GHEP_NHOM_11",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Khảo sát thời gian tự học (đơn vị: giờ/ngày) của một số học sinh được ghi lại ở bảng tần số ghép nhóm sau:\n\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (giờ)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[1; 3)\",\"[3; 5)\",\"[5; 7)\"],\"freqs\":[6,10,4]}]\n\nGiá trị đại diện của nhóm $[3; 5)$ là",
+        "options": [
+          "$3$",
+          "$4$",
+          "$5$",
+          "$2$"
+        ],
+        "answer": 1,
+        "solution": "Giá trị đại diện của nhóm $[a; b)$ được tính theo công thức $\\frac{a + b}{2}$.\nĐối với nhóm $[3; 5)$, giá trị đại diện là:\n$$\\frac{3 + 5}{2} = 4.$$",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "chapterId": "T11_C3",
+          "slotIndex": 3
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q5",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B10",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "PHEP_CHIEU_SONG_SONG_BONG_DO",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Trong không gian, qua phép chiếu song song lên mặt phẳng $(P)$ theo phương chiếu $d$ ($d$ cắt $(P)$), tính chất nào sau đây **không** được bảo toàn?",
+        "options": [
+          "Độ lớn của góc giữa hai đường thẳng cắt nhau",
+          "Thứ tự của ba điểm thẳng hàng",
+          "Tính thẳng hàng của ba điểm thẳng hàng",
+          "Tính song song của hai đường thẳng song song"
+        ],
+        "answer": 0,
+        "solution": "Theo các tính chất của phép chiếu song song:\n- Biến ba điểm thẳng hàng thành ba điểm thẳng hàng và bảo toàn thứ tự giữa các điểm đó.\n- Biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau.\n- Tỉ số độ dài của hai đoạn thẳng cùng nằm trên một đường thẳng hoặc trên hai đường thẳng song song được giữ nguyên.\nPhép chiếu song song không bảo toàn độ lớn của góc giữa hai đường thẳng cắt nhau (ví dụ: góc vuông có thể bị chiếu thành góc nhọn hoặc góc tù).",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C4_B10",
+          "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian",
+          "chapterId": "T11_C4",
+          "slotIndex": 4
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q6",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B13",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "DUONG_SONG_SONG_MAT_PHANG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hai mặt phẳng phân biệt $(P)$ và $(Q)$ cùng song song với mặt phẳng $(R)$. Mệnh đề nào sau đây đúng?",
+        "options": [
+          "$(P)$ trùng $(Q)$",
+          "$(P)$ cắt $(Q)$",
+          "$(P) \\parallel (Q)$",
+          "$(P)$ vuông góc $(Q)$"
+        ],
+        "answer": 2,
+        "solution": "Theo tính chất hai mặt phẳng song song: Hai mặt phẳng phân biệt cùng song song với một mặt phẳng thứ ba thì chúng song song với nhau. Do đó $(P) \\parallel (Q)$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C4_B13",
+          "lessonTitle": "Bài 13. Hai mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 5
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q7",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B15",
+        "type": "mcq",
+        "level": "NB",
+        "points": 0.25,
+        "subtopic_tag": "GIOI_HAN_MOT_BEN_VO_CUC",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Giới hạn $\\lim \\frac{2}{n + 3}$ bằng",
+        "options": [
+          "$\\frac{2}{3}$",
+          "$2$",
+          "$0$",
+          "$+\\infty$"
+        ],
+        "answer": 2,
+        "solution": "Áp dụng định lí về giới hạn dãy số, khi $n \\to +\\infty$ thì $n + 3 \\to +\\infty$, suy ra:\n$$\\lim \\frac{2}{n + 3} = 0.$$",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "NB",
+          "lessonId": "T11_C5_B15",
+          "lessonTitle": "Bài 15. Giới hạn của dãy số",
+          "chapterId": "T11_C5",
+          "slotIndex": 6
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q8",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B12",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 5$ và công sai $d = 4$. Số hạng $u_3$ bằng:",
+        "options": [
+          "$20$",
+          "$17$",
+          "$9$",
+          "$13$"
+        ],
+        "answer": 3,
+        "solution": "$u_3 = u_1 + 2d = 5 + 2\\cdot4 = 13$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C4_B12",
+          "lessonTitle": "Bài 12. Đường thẳng và mặt phẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 7
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q9",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_BT",
+        "type": "mcq",
+        "level": "TH",
+        "points": 0.25,
+        "subtopic_tag": "HAM_SO_LIEN_TUC_TAI_DIEM_KHOANG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $f(x) = \\begin{cases} \\frac{x^2 - 5x + 6}{x - 3} & \\text{khi } x \\ne 3 \\\\ a & \\text{khi } x = 3 \\end{cases}$. Tìm giá trị của tham số $a$ để hàm số $f(x)$ liên tục tại điểm $x = 3$.",
+        "options": [
+          "$a = 1$.",
+          "$a = 3$.",
+          "$a = -1$.",
+          "$a = 0$."
+        ],
+        "answer": 0,
+        "solution": "Tập xác định của hàm số là $\\mathbb{R}$.\nTa có $\\lim_{x \\to 3} f(x) = \\lim_{x \\to 3} \\frac{x^2 - 5x + 6}{x - 3} = \\lim_{x \\to 3} \\frac{(x - 3)(x - 2)}{x - 3} = \\lim_{x \\to 3} (x - 2) = 3 - 2 = 1$.\nTheo định nghĩa, hàm số $f(x)$ liên tục tại điểm $x = 3$ khi và chỉ khi $\\lim_{x \\to 3} f(x) = f(3) \\iff a = 1$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "TH",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T11_C5",
+          "slotIndex": 8
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q10",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B6",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "THUC_TE_CSC_CSN_TANG_TRUONG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một công ty vận tải đường bộ có đội xe tải chuyên chở nông sản. Ngày thứ nhất công ty chở được $120\\text{ tấn}$ hàng. Nhờ cải tiến quy trình vận hành, mỗi ngày tiếp theo khối lượng hàng chở được tăng thêm $15\\text{ tấn}$ so với ngày trước đó. Hỏi tính từ ngày thứ nhất đến hết ngày thứ $10$, tổng khối lượng hàng mà đội xe đó chở được là bao nhiêu tấn?",
+        "options": [
+          "$255\\text{ tấn}$.",
+          "$1650\\text{ tấn}$.",
+          "$2025\\text{ tấn}$.",
+          "$1875\\text{ tấn}$."
+        ],
+        "answer": 3,
+        "solution": "Khối lượng hàng chở được mỗi ngày lập thành một cấp số cộng $(u_n)$ với số hạng đầu $u_1 = 120$ và công sai $d = 15$.\nTổng khối lượng hàng chở được sau $10$ ngày là tổng $10$ số hạng đầu của cấp số cộng:\n$S_{10} = \\frac{10}{2} \\cdot [2u_1 + (10 - 1)d] = 5 \\cdot [2 \\cdot 120 + 9 \\cdot 15] = 5 \\cdot [240 + 135] = 5 \\cdot 375 = 1875\\text{ tấn}$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C2_B6",
+          "lessonTitle": "Bài 6. Cấp số cộng",
+          "chapterId": "T11_C2",
+          "slotIndex": 9
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q11",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_B7",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "DAY_SO_SO_HANG_TANG_GIAM_BI_CHAN",
+        "realworld_archetype": "T11_C2_CSN_TAI_CHINH",
+        "realworld_scene": "",
+        "q": "Một hợp tác xã nông nghiệp đầu tư hệ thống tưới nhỏ giọt tự động. Năm đầu tiên tiết kiệm được $40$ triệu đồng chi phí tưới tiêu. Nhờ nâng cấp công nghệ, các năm tiếp theo lượng tiền tiết kiệm được luôn tăng $10\\%$ mỗi năm so với năm liền trước. Tổng số tiền hợp tác xã tiết kiệm được sau $4$ năm đầu tiên (làm tròn đến hàng phần mười của triệu đồng) là",
+        "options": [
+          "$175,2$ triệu đồng",
+          "$185,6$ triệu đồng",
+          "$192,4$ triệu đồng",
+          "$160,0$ triệu đồng"
+        ],
+        "answer": 1,
+        "solution": "Số tiền tiết kiệm qua từng năm lập thành một cấp số nhân có số hạng đầu $u_1 = 40$ (triệu đồng) và công bội $q = 1 + 0,1 = 1,1$.\nTổng số tiền tiết kiệm được sau $4$ năm đầu tiên là:\n$$S_4 = u_1 \\frac{1 - q^4}{1 - q} = 40 \\cdot \\frac{1 - 1,1^4}{1 - 1,1} = 40 \\cdot \\frac{1 - 1,4641}{-0,1} = 40 \\cdot 4,641 = 185,64 \\text{ triệu đồng}.$$\nLàm tròn đến hàng phần mười, ta được $185,6$ triệu đồng.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C2_B7",
+          "lessonTitle": "Bài 7. Cấp số nhân",
+          "chapterId": "T11_C2",
+          "slotIndex": 10
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q12",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B16",
+        "type": "mcq",
+        "level": "VD",
+        "points": 0.25,
+        "subtopic_tag": "HAM_SO_LIEN_TUC_TAI_DIEM_KHOANG",
+        "realworld_archetype": "T11_C5_TONG_QUANG_DUONG_NAY",
+        "realworld_scene": "",
+        "q": "Một công ty logistics tính cước vận chuyển kiện hàng $T(x)$ (đơn vị: nghìn đồng) theo khối lượng $x\\text{ kg}$ ($x > 0$) bởi hàm số:\n$$T(x) = \\begin{cases} 30x + 10 & \\text{khi } 0 < x \\le 5 \\\\ ax + 60 & \\text{khi } x > 5 \\end{cases}$$\nĐể cước phí vận chuyển không bị thay đổi đột ngột (tức hàm số $T(x)$ liên tục tại điểm $x = 5$), giá trị của tham số $a$ phải bằng",
+        "options": [
+          "$30$",
+          "$15$",
+          "$25$",
+          "$20$"
+        ],
+        "answer": 3,
+        "solution": "Hàm số $T(x)$ liên tục tại $x = 5$ khi và chỉ khi:\n$$\\lim_{x \\to 5^{+}} T(x) = \\lim_{x \\to 5^{-}} T(x) = T(5).$$\nTa có:\n- $T(5) = 30 \\cdot 5 + 10 = 160$.\n- $\\lim_{x \\to 5^{-}} T(x) = \\lim_{x \\to 5^{-}} (30x + 10) = 160$.\n- $\\lim_{x \\to 5^{+}} T(x) = \\lim_{x \\to 5^{+}} (ax + 60) = 5a + 60$.\nDo đó: $5a + 60 = 160 \\Leftrightarrow 5a = 100 \\Leftrightarrow a = 20$.",
+        "_slotContract": {
+          "type": "mcq",
+          "level": "VD",
+          "lessonId": "T11_C5_B16",
+          "lessonTitle": "Bài 16. Giới hạn của hàm số",
+          "chapterId": "T11_C5",
+          "slotIndex": 11
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q13",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_BT",
+        "type": "tf",
+        "level": "VD",
+        "points": 1,
+        "subtopic_tag": "TXD_CHAN_LE_CHU_KI_HAM_LG",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số lượng giác $f(x) = 2\\cos\\left(2x - \\frac{\\pi}{3}\\right) + 1$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số $f(x)$ là $D = \\mathbb{R}$.",
+            "correct": true
+          },
+          {
+            "text": "Hàm số $f(x)$ là một hàm số chẵn trên $\\mathbb{R}$.",
+            "correct": false
+          },
+          {
+            "text": "Chu kì tuần hoàn của hàm số $f(x)$ là $T = \\pi$.",
+            "correct": true
+          },
+          {
+            "text": "Phương trình $f(x) = 3$ có nghiệm lớn nhất trong đoạn $[0; \\pi]$ bằng $\\frac{5\\pi}{6}$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Hàm số côsin xác định với mọi $x \\in \\mathbb{R}$, do đó tập xác định của $f(x)$ là $\\mathbb{R}$. Khẳng định đúng.\nb) Ta có $f(0) = 2\\cos\\left(-\\frac{\\pi}{3}\\right) + 1 = 2 \\cdot \\frac{1}{2} + 1 = 2$.\n$f\\left(\\frac{\\pi}{3}\\right) = 2\\cos\\left(\\frac{\\pi}{3}\\right) + 1 = 2$, nhưng $f\\left(-\\frac{\\pi}{3}\\right) = 2\\cos\\left(-\\pi\\right) + 1 = -2 + 1 = -1 \\ne f\\left(\\frac{\\pi}{3}\\right)$. Do đó hàm số không chẵn. Khẳng định sai.\nc) Hàm số $y = \\cos(ax + b)$ tuần hoàn với chu kì $T = \\frac{2\\pi}{|a|}$. Ở đây $a = 2$ nên $T = \\frac{2\\pi}{2} = \\pi$. Khẳng định đúng.\nd) Xét phương trình $f(x) = 3$:\n$$2\\cos\\left(2x - \\frac{\\pi}{3}\\right) + 1 = 3 \\Leftrightarrow \\cos\\left(2x - \\frac{\\pi}{3}\\right) = 1 \\Leftrightarrow 2x - \\frac{\\pi}{3} = k2\\pi \\Leftrightarrow x = \\frac{\\pi}{6} + k\\pi \\quad (k \\in \\mathbb{Z}).$$\nTrong đoạn $[0; \\pi]$, với $k = 0$ ta được $x = \\frac{\\pi}{6}$; với $k = 1$ ta được $x = \\frac{7\\pi}{6} > \\pi$. Do đó chỉ có duy nhất nghiệm $x = \\frac{\\pi}{6}$ trong đoạn $[0; \\pi]$. Khẳng định sai.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "",
+          "lessonId": "T11_C1_BT",
+          "lessonTitle": "Bài tập cuối chương I",
+          "chapterId": "T11_C1",
+          "tfMix": {
+            "nb": 0,
+            "th": 0,
+            "vd": 1,
+            "items": 1
+          },
+          "slotIndex": 12
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q14",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_BT",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "q": "Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 4$. Xét tính đúng sai của các mệnh đề sau:",
+        "statements": [
+          {
+            "text": "Số hạng thứ hai là $u_2 = 6$.",
+            "correct": true
+          },
+          {
+            "text": "Số hạng thứ năm là $u_5 = 18$.",
+            "correct": true
+          },
+          {
+            "text": "Số hạng tổng quát là $u_n = 4n + 2$.",
+            "correct": false
+          },
+          {
+            "text": "Tổng $5$ số hạng đầu tiên là $S_5 = 50$.",
+            "correct": true
+          }
+        ],
+        "solution": "a) $u_2 = 2+4 = 6$ (Đúng).\nb) $u_5 = 2+4\\cdot4 = 18$ (Đúng).\nc) $u_n = 2+(n-1)4 = 4n + -2$ (Sai).\nd) $S_5 = \\frac{5(2+18)}{2} = 50$ (Đúng).",
+        "_slotContract": {
+          "type": "tf",
+          "level": "",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "chapterId": "T11_C2",
+          "tfMix": {
+            "nb": 0,
+            "th": 0,
+            "vd": 1,
+            "items": 1
+          },
+          "slotIndex": 13
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q15",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_BT",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "TRUNG_BINH_MAU_GHEP_NHOM_11",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Khảo sát khối lượng (đơn vị: gam) của $40$ quả cà chua thu hoạch tại một vườn rau công nghệ cao được ghi lại ở bảng tần số ghép nhóm sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Khối lượng (gam)\",\"row2Label\":\"Số quả cà chua\",\"groups\":[\"[60; 70)\",\"[70; 80)\",\"[80; 90)\",\"[90; 100)\"],\"freqs\":[6,14,12,8]}]\nXét tính đúng hoặc sai của các khẳng định sau:",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Cỡ mẫu của mẫu số liệu ghép nhóm là $n = 40$.",
+            "correct": true
+          },
+          {
+            "text": "Giá trị đại diện của nhóm $[70; 80)$ là $75$.",
+            "correct": true
+          },
+          {
+            "text": "Số trung bình của mẫu số liệu ghép nhóm bằng $80,5\\text{ g}$.",
+            "correct": true
+          },
+          {
+            "text": "Mốt của mẫu số liệu ghép nhóm bằng $75\\text{ g}$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Đúng vì tổng số quả cà chua được khảo sát là $n = 6 + 14 + 12 + 8 = 40$.\nb) Đúng vì giá trị đại diện của nhóm $[70; 80)$ là $c_2 = \\frac{70 + 80}{2} = 75$.\nc) Đúng vì giá trị đại diện của bốn nhóm lần lượt là $c_1 = 65$, $c_2 = 75$, $c_3 = 85$, $c_4 = 95$. Số trung bình là:\n$$\\bar{x} = \\frac{6 \\cdot 65 + 14 \\cdot 75 + 12 \\cdot 85 + 8 \\cdot 95}{40} = \\frac{390 + 1050 + 1020 + 760}{40} = \\frac{3220}{40} = 80,5\\text{ g}.$$\nd) Sai vì nhóm có tần số lớn nhất là nhóm $[70; 80)$ với tần số $m_2 = 14$.\nTa có: $u_2 = 70$, độ dài khoảng $h = 10$, $m_1 = 6$, $m_3 = 12$.\nÁp dụng công thức tính mốt cho mẫu số liệu ghép nhóm:\n$$M_o = 70 + \\frac{14 - 6}{(14 - 6) + (14 - 12)} \\cdot 10 = 70 + \\frac{8}{8 + 2} \\cdot 10 = 70 + 8 = 78\\text{ g}.$$",
+        "_slotContract": {
+          "type": "tf",
+          "level": "",
+          "lessonId": "T11_C3_BT",
+          "lessonTitle": "Bài tập cuối chương III",
+          "chapterId": "T11_C3",
+          "tfMix": {
+            "nb": 0,
+            "th": 1,
+            "vd": 0,
+            "items": 1
+          },
+          "slotIndex": 14
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q16",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_BT",
+        "type": "tf",
+        "level": "TH",
+        "points": 1,
+        "subtopic_tag": "GIOI_HAN_HAM_SO_VO_DINH",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Cho hàm số $f(x) = \\frac{\\sqrt{x + 7} - 3}{x - 2}$ xác định trên $[ -7; +\\infty) \\setminus \\{2\\}$.",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Tập xác định của hàm số $f(x)$ chứa điểm $x = 2$.",
+            "correct": false
+          },
+          {
+            "text": "Khi $x \\to 2$, biểu thức $\\sqrt{x + 7} - 3$ tiến về $0$.",
+            "correct": true
+          },
+          {
+            "text": "Biến đổi nhân liên hợp ta có $f(x) = \\frac{1}{\\sqrt{x + 7} + 3}$ với mọi $x \\ne 2$.",
+            "correct": true
+          },
+          {
+            "text": "Giới hạn $\\lim_{x \\to 2} f(x) = \\frac{1}{3}$.",
+            "correct": false
+          }
+        ],
+        "solution": "a) Tại $x = 2$, mẫu số bằng $0$ nên $x = 2$ không thuộc tập xác định của $f(x)$. Do đó khẳng định sai.\nb) Khi $x \\to 2$, $\\lim_{x \\to 2} (\\sqrt{x + 7} - 3) = \\sqrt{9} - 3 = 0$. Khẳng định đúng.\nc) Với $x \\ne 2$, nhân cả tử và mẫu với lượng liên hợp $(\\sqrt{x + 7} + 3)$:\n$$f(x) = \\frac{(\\sqrt{x + 7} - 3)(\\sqrt{x + 7} + 3)}{(x - 2)(\\sqrt{x + 7} + 3)} = \\frac{x + 7 - 9}{(x - 2)(\\sqrt{x + 7} + 3)} = \\frac{x - 2}{(x - 2)(\\sqrt{x + 7} + 3)} = \\frac{1}{\\sqrt{x + 7} + 3}.$$\nKhẳng định đúng.\nd) Giới hạn của hàm số khi $x \\to 2$ là:\n$$\\lim_{x \\to 2} f(x) = \\lim_{x \\to 2} \\frac{1}{\\sqrt{x + 7} + 3} = \\frac{1}{\\sqrt{2 + 7} + 3} = \\frac{1}{6}.$$\nVì $\\frac{1}{6} \\ne \\frac{1}{3}$ nên khẳng định sai.",
+        "_slotContract": {
+          "type": "tf",
+          "level": "",
+          "lessonId": "T11_C5_BT",
+          "lessonTitle": "Bài tập cuối chương V",
+          "chapterId": "T11_C5",
+          "tfMix": {
+            "nb": 0,
+            "th": 1,
+            "vd": 0,
+            "items": 1
+          },
+          "slotIndex": 15
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q17",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B11",
+        "type": "short",
+        "level": "NB",
+        "points": 0.5,
+        "subtopic_tag": "PHEP_CHIEU_SONG_SONG_BONG_DO",
+        "realworld_archetype": "PHEP_CHIEU_SONG_SONG_BONG_DO",
+        "realworld_scene": "ladder_wall",
+        "q": "Trên sân tập thể dục của trường, một thanh xà đơn $AB$ có độ dài $2\\text{ m}$ được đặt song song với mặt sân nằm ngang. Dưới ánh nắng mặt trời buổi trưa (các tia nắng song song chiếu xuống sân), bóng của thanh xà đơn in trên mặt sân là đoạn thẳng $A'B'$. Biết phép chiếu song song bảo toàn độ dài của đoạn thẳng song song với mặt phẳng chiếu, độ dài của bóng $A'B'$ bằng bao nhiêu mét?",
+        "answer": "2",
+        "solution": "Theo tính chất của phép chiếu song song:\nPhép chiếu song song lên một mặt phẳng bảo toàn độ dài của đoạn thẳng nằm trên đường thẳng song song với mặt phẳng chiếu đó.\nVì thanh xà $AB$ song song với mặt sân nên hình chiếu song song của $AB$ là đoạn thẳng $A'B'$ có độ dài bằng $AB$.\nDo đó $A'B' = AB = 2\\text{ m}$.\nVậy đáp số là 2.",
+        "_slotContract": {
+          "type": "short",
+          "level": "NB",
+          "lessonId": "T11_C4_B11",
+          "lessonTitle": "Bài 11. Hai đường thẳng song song",
+          "chapterId": "T11_C4",
+          "slotIndex": 16
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q18",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B4",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "DOI_DO_RADIAN_DO_DAI_CUNG",
+        "realworld_archetype": "DOI_DO_RADIAN_DO_DAI_CUNG",
+        "realworld_scene": "general_math",
+        "q": "Trong phòng thực hành STEM, câu lạc bộ Thiên văn học lập trình mô phỏng góc quét lệch của một kính viễn vọng theo thời gian. Góc lệch pha $x$ (rad) thỏa mãn phương trình $\\sin\\left(2x - \\frac{\\pi}{4}\\right) = 0$. Hỏi trên đoạn $[0; \\pi]$, có bao nhiêu giá trị của $x$ thỏa mãn phương trình đã cho?",
+        "answer": "2",
+        "solution": "Bước 1: Giải phương trình lượng giác cơ bản:\n$$\\sin\\left(2x - \\frac{\\pi}{4}\\right) = 0 \\Leftrightarrow 2x - \\frac{\\pi}{4} = k\\pi \\Leftrightarrow 2x = \\frac{\\pi}{4} + k\\pi \\Leftrightarrow x = \\frac{\\pi}{8} + \\frac{k\\pi}{2} \\quad (k \\in \\mathbb{Z}).$$\nBước 2: Tìm các nghiệm thuộc đoạn $[0; \\pi]$:\n$$0 \\le \\frac{\\pi}{8} + \\frac{k\\pi}{2} \\le \\pi \\Leftrightarrow -\\frac{\\pi}{8} \\le \\frac{k\\pi}{2} \\le \\frac{7\\pi}{8} \\Leftrightarrow -\\frac{1}{4} \\le k \\le \\frac{7}{4}.$$\nVì $k \\in \\mathbb{Z}$ nên $k \\in \\{0; 1\\}$.\nỨng với hai giá trị $k$, ta được hai nghiệm phân biệt $x_1 = \\frac{\\pi}{8}$ và $x_2 = \\frac{5\\pi}{8}$.\nVậy có 2 giá trị thỏa mãn.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C1_B4",
+          "lessonTitle": "Bài 4. Phương trình lượng giác cơ bản",
+          "chapterId": "T11_C1",
+          "slotIndex": 17
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q19",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
+        "type": "short",
+        "level": "TH",
+        "points": 0.5,
+        "subtopic_tag": "GIOI_HAN_MOT_BEN_VO_CUC",
+        "realworld_archetype": "continuous_motion_athlete",
+        "realworld_scene": "swimmer_speed",
+        "q": "Trong buổi tập bơi cự ly ngắn, tốc độ bơi trung bình của một vận động viên (đơn vị: $\\text{m/s}$) được biểu diễn qua thời gian $t$ (giây, $t \\ge 0$) bởi hàm số:\n$$v(t) = \\begin{cases} \\frac{t^2 - 16}{t - 4} & \\text{khi } 0 \\le t < 4 \\\\ 2m + 2 & \\text{khi } t \\ge 4 \\end{cases}$$\nTìm giá trị của tham số $m$ để tốc độ của vận động viên biến thiên liên tục tại thời điểm $t = 4$.",
+        "answer": "3",
+        "solution": "Bước 1: Tính giới hạn một bên bên trái của hàm số khi $t \\to 4^{-}$:\n$$\\lim_{t \\to 4^{-}} v(t) = \\lim_{t \\to 4^{-}} \\frac{t^2 - 16}{t - 4} = \\lim_{t \\to 4^{-}} \\frac{(t - 4)(t + 4)}{t - 4} = \\lim_{t \\to 4^{-}} (t + 4) = 4 + 4 = 8.$$\nBước 2: Xác định giá trị của hàm số tại $t = 4$:\n$$v(4) = 2m + 2.$$\nĐồng thời $\\lim_{t \\to 4^{+}} v(t) = 2m + 2$.\nBước 3: Để tốc độ thay đổi liên tục tại $t = 4$, hàm số $v(t)$ phải liên tục tại điểm $t = 4$, tức là:\n$$\\lim_{t \\to 4^{-}} v(t) = \\lim_{t \\to 4^{+}} v(t) = v(4) \\iff 2m + 2 = 8 \\iff 2m = 6 \\iff m = 3.$$\nVậy tham số cần tìm là 3.",
+        "_slotContract": {
+          "type": "short",
+          "level": "TH",
+          "lessonId": "T11_C5_B17",
+          "lessonTitle": "Bài 17. Hàm số liên tục",
+          "chapterId": "T11_C5",
+          "slotIndex": 18
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q20",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "q": "Tại một cảng biển, mực nước $h$ (m) được tính theo thời gian $t$ (giờ) trong một ngày ($0 \\le t \\le 24$) bởi công thức $h(t) = 3\\cos\\left(\\frac{\\pi t}{6} + \\frac{\\pi}{3}\\right) + 12$. Một con tàu lớn chỉ có thể ra vào cảng an toàn khi mực nước cao từ $13,5$ m trở lên. Hỏi trong khoảng thời gian từ $0$ giờ đến $12$ giờ trưa, con tàu đó có thể ở trong cảng an toàn trong tổng cộng bao nhiêu giờ? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"tidal_wave\"}]",
+        "answer": "4",
+        "solution": "Để con tàu ra vào cảng an toàn, mực nước $h(t)$ phải thỏa mãn điều kiện: \n$3\\cos\\left(\\frac{\\pi t}{6} + \\frac{\\pi}{3}\\right) + 12 \\ge 13,5$ \n$\\Leftrightarrow 3\\cos\\left(\\frac{\\pi t}{6} + \\frac{\\pi}{3}\\right) \\ge 1,5$ \n$\\Leftrightarrow \\cos\\left(\\frac{\\pi t}{6} + \\frac{\\pi}{3}\\right) \\ge \\frac{1}{2}$ \nSử dụng tính chất hàm số cosin, ta có: \n$-\\frac{\\pi}{3} + k2\\pi \\le \\frac{\\pi t}{6} + \\frac{\\pi}{3} \\le \\frac{\\pi}{3} + k2\\pi$ \n$\\Leftrightarrow -\\frac{2\\pi}{3} + k2\\pi \\le \\frac{\\pi t}{6} \\le k2\\pi$ \n$\\Leftrightarrow -4 + 12k \\le t \\le 12k$ ($k \\in \\mathbb{Z}$) \nXét trong khoảng thời gian từ $0$ giờ đến $12$ giờ ($0 \\le t \\le 12$): \n- Với $k = 0$: $-4 \\le t \\le 0$, kết hợp điều kiện ta được $t = 0$. \n- Với $k = 1$: $8 \\le t \\le 12$. \nNhư vậy, trong nửa ngày đầu tiên, mực nước đạt độ cao an toàn tại thời điểm $t = 0$ và trong khoảng thời gian từ $8$ giờ đến $12$ giờ. \nTổng thời gian an toàn là: $12 - 8 = 4$ giờ.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C1_B3",
+          "lessonTitle": "Bài 3. Hàm số lượng giác",
+          "chapterId": "T11_C1",
+          "slotIndex": 19
+        },
+        "_bankEditedTs": 1798290480999,
+        "_teacherOverride": true
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q21",
+        "grade": "11",
+        "chapterId": "T11_C2",
+        "lessonId": "T11_C2_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "CSC_SO_HANG_TONG_QUAT_CONG_SAI",
+        "realworld_archetype": "T11_C2_CSN_TAI_CHINH",
+        "realworld_scene": "",
+        "q": "Một học sinh tham gia phong trào nuôi heo đất giúp bạn nghèo trong $30$ ngày. Ngày đầu tiên bạn bỏ vào heo $2$ nghìn đồng, các ngày tiếp theo mỗi ngày bỏ nhiều hơn ngày trước $1$ nghìn đồng. Tổng số tiền (đơn vị: nghìn đồng) bạn học sinh đó tiết kiệm được sau $30$ ngày là bao nhiêu?",
+        "answer": "495",
+        "solution": "Số tiền bỏ vào heo đất mỗi ngày lập thành một cấp số cộng với số hạng đầu $u_1 = 2$ và công sai $d = 1$.\nSố ngày tiết kiệm là $n = 30$.\nTổng số tiền tiết kiệm được sau $30$ ngày là:\n$$S_{30} = \\frac{30}{2} \\left[ 2u_1 + (30 - 1)d \\right] = 15 \\cdot \\left[ 2 \\cdot 2 + 29 \\cdot 1 \\right] = 15 \\cdot (4 + 29) = 15 \\cdot 33 = 495 \\text{ nghìn đồng}.$$\nVậy đáp số là 495.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C2_BT",
+          "lessonTitle": "Bài tập cuối chương II",
+          "chapterId": "T11_C2",
+          "slotIndex": 20
+        }
+      },
+      {
+        "id": "AI_DE_11_15568_D13_0_Q22",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_BT",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "PHEP_CHIEU_SONG_SONG_BONG_DO",
+        "realworld_archetype": "PHEP_CHIEU_SONG_SONG_BONG_DO",
+        "realworld_scene": "sun_shadow",
+        "q": "Trên công trường xây dựng, chiếc cọc thẳng đứng $AB$ có chiều cao $4\\text{ m}$ vuông góc với mặt đất phẳng. Dưới ánh nắng mặt trời theo các tia chiếu song song, bóng của cọc $AB$ trên mặt đất là đoạn $A'B'$ dài $3\\text{ m}$. Cùng thời điểm đó, một cột đỡ mái nhà $CD$ song song với cọc $AB$ có bóng trên mặt đất $C'D'$ dài $6\\text{ m}$. Tính chiều cao của cột $CD$ theo đơn vị mét. <svg viewBox='0 0 320 140' xmlns='http://www.w3.org/2000/svg' style='background:#fff;'><line x1='20' y1='110' x2='300' y2='110' stroke='#333' stroke-width='1.5'/><line x1='60' y1='110' x2='60' y2='50' stroke='#000' stroke-width='3'/><line x1='60' y1='50' x2='120' y2='110' stroke='#f59e0b' stroke-dasharray='4,4'/><line x1='180' y1='110' x2='180' y2='20' stroke='#000' stroke-width='3'/><line x1='180' y1='20' x2='270' y2='110' stroke='#f59e0b' stroke-dasharray='4,4'/><text x='60' y='125' font-size='11' text-anchor='middle'>A</text><text x='60' y='42' font-size='11' text-anchor='middle'>B</text><text x='180' y='125' font-size='11' text-anchor='middle'>C</text><text x='180' y='15' font-size='11' text-anchor='middle'>D</text></svg>",
+        "answer": "8",
+        "solution": "Theo tính chất của phép chiếu song song, tỉ số độ dài của hai đoạn thẳng song song bằng tỉ số độ dài các hình chiếu (bóng) tương ứng của chúng trên mặt phẳng chiếu:\n$\\frac{CD}{AB} = \\frac{C'D'}{A'B'}$\nThay số $AB = 4\\text{ m}$, $A'B' = 3\\text{ m}$, $C'D' = 6\\text{ m}$, ta được:\n$\\frac{CD}{4} = \\frac{6}{3} = 2 \\implies CD = 4 \\cdot 2 = 8\\text{ m}$.\nVậy chiều cao của cột $CD$ là 8 m.",
+        "_slotContract": {
+          "type": "short",
+          "level": "VD",
+          "lessonId": "T11_C4_BT",
+          "lessonTitle": "Bài tập cuối chương IV",
+          "chapterId": "T11_C4",
+          "slotIndex": 21
+        }
+      }
     ]
   },
   "deletedIds": [
@@ -50746,6 +51624,30 @@
   ],
   "examRooms": [
     {
+      "code": "APYYUZ",
+      "examId": "AI_DE_10_65146_D01_0",
+      "examIds": [
+        "AI_DE_10_65146_D01_0"
+      ],
+      "examTitles": [
+        "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 01"
+      ],
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 01",
+      "grade": "10",
+      "password": "RZ9467",
+      "strictMode": true,
+      "requireEmailAuth": false,
+      "maxTabSwitches": 2,
+      "endMode": "none",
+      "endTime": "",
+      "active": true,
+      "updatedTs": 1798291027644,
+      "_syncedCloud": false,
+      "ownerId": "admin",
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "20:17:07 26/12/2026"
+    },
+    {
       "code": "APDZ5H",
       "examId": "AI_DE_12_01262_D05_2",
       "examIds": [
@@ -50764,7 +51666,7 @@
       "endTime": "",
       "active": true,
       "updatedTs": 1798286011643,
-      "_syncedCloud": false,
+      "_syncedCloud": true,
       "ownerId": "admin",
       "createdBy": "Admin THPT An Phú",
       "createdAt": "18:53:31 26/12/2026"
