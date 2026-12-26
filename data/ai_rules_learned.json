@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:19:46.616Z",
+  "updatedAt": "2026-12-26T11:21:05.616Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -265,7 +265,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 9114,
+      "count": 9126,
       "updatedAt": "26/12/2026"
     },
     {
@@ -279,7 +279,7 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 7184,
+      "count": 7198,
       "updatedAt": "26/12/2026"
     },
     {
@@ -354,6 +354,13 @@
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chuyển nhãn bài T12_C2_B6 → T12_C2_B7",
       "count": 1,
       "source": "teacher_override",
+      "updatedAt": "26/12/2026"
+    },
+    {
+      "id": "PIPE_my4bwf52",
+      "code": "PIPE_HEAL",
+      "directive": "Kiểm khớp 100% hình vẽ với giả thuyết và chỉ vẽ đường phụ khi lời giải thực sự sử dụng.",
+      "count": 1,
       "updatedAt": "26/12/2026"
     }
   ],
