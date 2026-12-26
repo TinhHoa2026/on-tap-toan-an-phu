@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:27:57.193Z",
+  "updatedAt": "2026-12-26T11:28:08.975Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -769,48 +769,6 @@
       "sampleStemLatex": "Tổ $1$ ($6$ bạn) làm trung bình $12$ móc khóa với phương sai $4$; Tổ $2$ ($4$ bạn) làm trung bình $17$ móc khóa với phương sai $9$. Gộp chung cả $10$ bạn thành một mẫu duy nhất thì phương sai của mẫu gộp bằng bao nhiêu?",
       "commonTraps": "Lấy trung bình cộng hai phương sai thay vì cộng tổng bình phương $\\sum x_i^2$, hoặc quên giảm cỡ mẫu khi loại giá trị bất thường.",
       "sceneKey": "thong_ke_gop_mau",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top08_0",
-      "grade": "10",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "KHOANG_THOI_GIAN_TAP_HOP_THAM_SO",
-      "title": "Giao, hợp, hiệu tập hợp số và tham số đầu mút trong bài toán khung giờ hoạt động",
-      "methodSummary": "Biểu diễn khung giờ bằng đoạn hoặc nửa khoảng trên trục số; tìm giao, hợp, hiệu; lập điều kiện bao hàm chú ý đầu mút đóng/mở để tìm giá trị nguyên của tham số.",
-      "sampleStemLatex": "Phòng Lab STEM mở cửa theo khung giờ $A=[7;15]$ và Phòng Tin học mở cửa theo khung giờ $B=(10;18]$. Có bao nhiêu giá trị nguyên của $m$ để khung giờ hội thảo $C=[m;m+3]$ nằm hoàn toàn trong khoảng thời gian cả hai phòng cùng mở cửa?",
-      "commonTraps": "Nhầm đầu mút ngoặc tròn ở $(10;15]$ thành ngoặc vuông nên lấy nhầm $m=10$, hoặc bỏ sót phần tử $10$ khi tính hiệu $A \\setminus B$.",
-      "sceneKey": "khung_gio_tap_hop",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top0d_1",
-      "grade": "10",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "BIEU_DO_VEN_HAI_TAP_HOP",
-      "title": "Đếm số phần tử giao của hai tập hợp khảo sát đăng kí câu lạc bộ",
-      "methodSummary": "Tính số học sinh tham gia ít nhất một CLB bằng $n(A \\cup B) = N - n_0$; áp dụng công thức $n(A \\cap B) = n(A) + n(B) - n(A \\cup B)$.",
-      "sampleStemLatex": "Khảo sát $120$ học sinh về nguyện vọng đăng kí hai CLB Nhiếp ảnh và Robotics: có $68$ bạn chọn Nhiếp ảnh, $54$ bạn chọn Robotics và $19$ bạn không đăng kí CLB nào trong hai CLB trên. Hỏi có bao nhiêu học sinh đăng kí cả hai CLB?",
-      "commonTraps": "Quên trừ $19$ học sinh không đăng kí CLB nào trước khi áp dụng công thức hợp hai tập hợp.",
-      "sceneKey": "ven_hai_clb",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top0j_2",
-      "grade": "10",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "BIEU_DO_VEN_BA_TAP_HOP",
-      "title": "Phân hoạch 7 miền rời nhau của ba tập hợp để tìm số phần tử thuộc đúng một tập",
-      "methodSummary": "Đặt ẩn $x = n(T \\cap E \\cap C)$ ở lõi giao ba; biểu diễn 3 miền giao đôi thuần túy và 3 miền đơn lẻ theo $x$; cộng đủ 7 miền bằng tổng số học sinh để tìm $x$.",
-      "sampleStemLatex": "Lớp $10\\text{A}1$ có $45$ học sinh đều dùng ít nhất một trong ba nền tảng Toán ($T$), Tiếng Anh ($E$), Lập trình ($C$). Biết $n(T)=24, n(E)=22, n(C)=18$ và số bạn dùng cả $T$ và $E$, $E$ và $C$, $T$ và $C$ lần lượt là $9, 7, 8$. Có bao nhiêu bạn dùng đúng một nền tảng?",
-      "commonTraps": "Trừ trùng phần giao ba $x$ nhiều lần khi biểu diễn miền chỉ thuộc một tập hợp, dẫn đến sai hệ số của $x$.",
-      "sceneKey": "ven_ba_nen_tang",
       "createdAt": "25/12/2026"
     },
     {
