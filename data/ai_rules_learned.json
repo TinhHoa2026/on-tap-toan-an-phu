@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T11:28:15.772Z",
+  "updatedAt": "2026-12-26T11:28:21.987Z",
   "acceptedRules": [
     {
       "id": "ACC_LEVEL_TIER_FOLDERS_123",
@@ -769,48 +769,6 @@
       "sampleStemLatex": "Tổ $1$ ($6$ bạn) làm trung bình $12$ móc khóa với phương sai $4$; Tổ $2$ ($4$ bạn) làm trung bình $17$ móc khóa với phương sai $9$. Gộp chung cả $10$ bạn thành một mẫu duy nhất thì phương sai của mẫu gộp bằng bao nhiêu?",
       "commonTraps": "Lấy trung bình cộng hai phương sai thay vì cộng tổng bình phương $\\sum x_i^2$, hoặc quên giảm cỡ mẫu khi loại giá trị bất thường.",
       "sceneKey": "thong_ke_gop_mau",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top10_5",
-      "grade": "10",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_THUE_XE",
-      "title": "Tối ưu chi phí thuê đội xe kết hợp ràng buộc tải trọng và giới hạn số xe",
-      "methodSummary": "Thiết lập hệ gồm hai cận trên $0 \\le x \\le 10, 0 \\le y \\le 9$ và hai bất phương trình tải trọng $\\ge$; xác định 4 đỉnh tứ giác miền nghiệm $KMNP$ rồi so sánh chi phí $F(x;y)$.",
-      "sampleStemLatex": "Nhà trường cần chở $240$ học sinh và $12$ tấn thiết bị bằng tối đa $10$ xe A (chở $30$ người, $1$ tấn, $4$ triệu) và $9$ xe B (chở $20$ người, $2$ tấn, $3$ triệu). Chi phí thuê xe ít nhất là bao nhiêu triệu đồng?",
-      "commonTraps": "Quên ràng buộc giới hạn số lượng xe có sẵn ($x \\le 10, y \\le 9$) hoặc xác định nhầm giao điểm biên.",
-      "sceneKey": "mien_nghiem_thue_xe",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top15_6",
-      "grade": "10",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "DINH_LI_COSIN_DUONG_CAO_HO_NUOC",
-      "title": "Đo khoảng cách vượt hồ bằng định lí côsin và tính khoảng cách ngắn nhất tới đường thẳng",
-      "methodSummary": "Dùng định lí côsin tính cạnh $BC$; tính diện tích $S = \\frac{1}{2}AB\\cdot AC\\sin A$; kiểm tra hai góc $B, C$ nhọn để khẳng định khoảng cách ngắn nhất từ $A$ đến đoạn $BC$ là đường cao $AH = \\frac{2S}{BC}$.",
-      "sampleStemLatex": "Từ điểm quan sát $A$ bên bờ hồ đo được $AB=60\\text{ m}, AC=100\\text{ m}$ và $\\widehat{BAC}=120^\\circ$. Tính khoảng cách $BC$ giữa hai bến thuyền và khoảng cách ngắn nhất từ $A$ tới ca nô chạy thẳng từ $B$ đến $C$.",
-      "commonTraps": "Nhầm dấu $\\cos 120^\\circ = \\frac{1}{2}$ thay vì $-\\frac{1}{2}$, hoặc dùng đường cao $AH$ mà không kiểm tra chân đường cao $H$ có thuộc đoạn $BC$.",
-      "sceneKey": "ho_sinh_thai_cosin",
-      "createdAt": "25/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my2top1b_7",
-      "grade": "10",
-      "chapterId": "T12_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "DO_CHIEU_CAO_THAP_GIAC_KE",
-      "title": "Đo chiều cao tháp thẳng đứng từ hai góc nâng cùng phương có tính chiều cao giác kế",
-      "methodSummary": "Kẻ đường tầm ngắm ngang ở cao độ giác kế; tính góc đỉnh trong tam giác phụ rồi dùng định lí sin tính cạnh ngắm; nhân $\\sin 45^\\circ$ ra phần thân tháp trên tầm mắt và cộng chiều cao giác kế.",
-      "sampleStemLatex": "Đặt giác kế cao $1{,}5\\text{ m}$ tại hai điểm $A, B$ thẳng hàng với chân tháp $D$ ($B$ giữa $A, D$, $AB=50\\text{ m}$), đo góc nâng lên đỉnh $C$ lần lượt là $30^\\circ$ và $45^\\circ$. Tính chiều cao $CD$ (làm tròn hàng phần mười).",
-      "commonTraps": "Quên cộng chiều cao chân giác kế $1{,}5\\text{ m}$ ở bước cuối cùng hoặc làm tròn số quá sớm.",
-      "sceneKey": "do_thap_giac_ke",
       "createdAt": "25/12/2026"
     },
     {
