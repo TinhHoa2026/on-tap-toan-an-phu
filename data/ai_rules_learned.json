@@ -1,7 +1,91 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-27T00:22:43.720Z",
+  "updatedAt": "2026-12-26T13:07:00.000Z",
   "acceptedRules": [
+    {
+      "id": "ACC_DRAFT_TWO_TIER",
+      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
+    },
+    {
+      "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
+      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
+    },
+    {
+      "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
+      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
+    },
+    {
+      "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
+      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
+    },
+    {
+      "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
+      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
+    },
+    {
+      "id": "ACC_LEVEL_TIER_FOLDERS_123",
+      "directive": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level."
+    },
+    {
+      "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
+      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
+    },
+    {
+      "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
+      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
+    },
+    {
+      "id": "ACC_ENTITY_BOUND_DIAGRAMS_V10",
+      "directive": "Khóa chéo thực thể Đồ họa ↔ Giả thuyết ↔ Lời giải (Entity Binding): Cấm vẽ hình chữ nhật/hình bình hành ABCD rỗng cho bài toán hợp lực F1, F2 (bắt buộc dùng force_vectors_2d kèm đủ nhãn lực & góc); tự động bắt lỗi & gỡ/thay thế nếu tên đỉnh trên SVG không xuất hiện trong bài toán."
+    },
+    {
+      "id": "ACC_GRADE10_NO_3D_OXYZ_AND_AUTO_SCENE_REMAP_V11",
+      "directive": "Khóa cứng Toán 10 chỉ học mặt phẳng Oxy (cấm tuyệt đối không gian Oxyz, tọa độ 3 thành phần (x;y;z) và các scene 3D như drone_xyz, two_objects_xyz, drone_sphere, chandelier_force); giữ nguyên token công thức khi tách thẻ HTML để không lọt Oxyz; tự chuyển đổi thẻ scene sai ngữ cảnh (như engineer_canal_pump trên bài lực) sang scene đúng (force_vectors_2d) để đề luôn hiển thị đúng hình."
+    },
+    {
+      "id": "ACC_MT_INLINE_SVG_SEPARATION_AND_RIVER_ABC_V12",
+      "directive": "Phân tách tuyệt đối SVG ký hiệu MathType (mt-sqrt-svg, mt-hat-svg, mt-cases-brace, mt-delim-svg) với hình vẽ minh họa thực sự (otapHasRealVisualMedia) để lời giải có căn thức/góc luôn dựng đầy đủ hình màu trực quan; thêm mô hình river_triangle_abc cho bài đo sông 3 điểm A, B, C và khóa chặt tương thích cho venn_2, lp_region, circle_coverage (cấm trả về true mặc định)."
+    },
+    {
+      "id": "ACC_REPAIR_AND_SWAP_CONVERGENCE_V13",
+      "directive": "Khử thiên kiến lớp 12 trong schemaGuide gọi Gemini; truyền đầy đủ auditOpts (existingExamAudit) và tường lửa chương trình theo khối vào repairRejectedQuestionsWithGroup1 & Đổi câu; cho phép đổi câu vượt chương trình linh hoạt trong phạm vi các chương hợp lệ của đề và có phương án dự phòng KNTT 0 lỗi để không bao giờ kẹt ở 'Đã sửa 0 câu' hay 'Không thể đổi câu khác'."
+    },
+    {
+      "id": "ACC_GRADE11_SPATIAL_DUAL_MODE_V14",
+      "directive": "Hình học không gian Toán 11: Tách bạch hình chóp S.ABCD không vuông góc (pyramid_quad — cấm vẽ góc vuông tại A) với hình chóp có SA ⊥ đáy (pyramid_sa_perp — chỉ 1 ký hiệu góc vuông); vẽ điểm trung điểm giả thuyết M, N ngay ở đề bài; ở lời giải dựng đủ đường song song/mặt cắt tô màu (chặn vẽ nhầm vectơ AC' Toán 12 trên hình hộp Toán 11); bổ sung sơ đồ 4 ô lines_3d_relations minh họa 3 đường thẳng trong không gian."
+    },
+    {
+      "id": "ACC_GRADE11_STRICT_SCOPE_AND_FREQ_TABLE_V14",
+      "directive": "Toán 11 KNTT: Mọi câu mẫu số liệu ghép nhóm (kể cả có tần số ẩn x) bắt buộc hiển thị dạng Bảng tần số ghép nhóm; cấm lạc bài giải tam giác hải đăng Toán 10; cấm giới hạn sin(x)/x ngoài SGK KNTT 11 và cấm câu [VD] giả mạo chỉ tính giới hạn/thay số 1 bước; lời giải từng ý a,b,c,d phải lập luận chi tiết bám theo hình vẽ trực quan và đồng nhất cỡ chữ."
+    },
+    {
+      "id": "ACC_STRICT_BANK_CROSS_GRADE_LABELING_AND_LIVE_SYNC_V15",
+      "directive": "Mọi câu hỏi nạp vào Ngân hàng (từ AI, từ Đề thi hoặc từ Word) bắt buộc qua bộ phân loại xuyên khối otapResolveStrictQuestionLabel để gắn đúng Khối/Chương/Bài/Mức độ (chặn tuyệt đối câu Khảo sát/Đạo hàm Toán 12 chạy nhầm vào Toán 10 Chương 6); chỉnh sửa, đổi hoặc xóa câu hỏi trong Đề thi sẽ đồng bộ cập nhật/xóa ngay trong Ngân hàng câu hỏi."
+    },
+    {
+      "id": "ACC_TF_CHAPTER_CONSOLIDATION_AND_CLEAN_PREVIEW_V16",
+      "directive": "Gộp các ý Đúng/Sai trong cùng chương thành 1 câu Đúng/Sai (2 NB – 1 TH – 1 VD), không tách thành nhiều câu Đúng/Sai riêng biệt; không tự ý gắn hình minh họa vào Xem thử khi câu hỏi gốc không có hình/bảng; chống nhầm tọa độ 2D với force_vectors_2d và chuẩn hóa ^\\circ trong bảng."
+    },
+    {
+      "id": "ACC_V17_EXACT_LABELS_MAX_BASELINE_AND_Y0_INTERSECTIONS",
+      "directive": "Không gắn lighthouse_ships cho bài khảo sát hàm phân thức; vẽ river_cable đầy đủ điểm A, B, C (đảo), H (hình chiếu) và độ dài theo giả thuyết; hỗ trợ đổi nhãn đỉnh hình hộp thành OABC.O'A'B'C' kèm trục Oxyz; căn chỉnh chữ max/min ngang hàng dấu = và thu nhỏ đoạn dưới chữ max; minh họa đường thẳng y = 0 cắt đồ thị tại 3 điểm cho câu đếm nghiệm."
+    },
+    {
+      "id": "ACC_V18_G12_REALWORLD_VD_CATALOG_AND_SCENE_RENDER",
+      "directive": "Mở khóa hiển thị trực tiếp cho các mô hình thực tế travel_revenue (sơ đồ tối ưu doanh thu/giá vé), textile_factory (sản xuất/lợi nhuận), vehicle_motion (vận tốc/quãng đường) mà không yêu cầu cụm 'hình vẽ bên'; khôi phục kiểm khớp river_cable đúng vị trí; tích hợp bộ quy tắc chọn lọc bài toán thực tế [VD] đủ 6 chương Toán 12 KNTT kèm menu chọn nhanh 1 chạm trong hộp AI tự sửa & bổ sung."
+    },
+    {
+      "id": "ACC_V19_EXACT_CYLINDER_VS_BOX_FORMULA_AND_SVG",
+      "directive": "Tách biệt tuyệt đối Hình hộp chữ nhật đáy vuông không nắp (scene: open_tank, S=x²+4xh ⇒ x=∛(2V)) với Hình trụ không nắp (scene: open_cylinder, openTop:true, S=πr²+2πrh ⇒ r=∛(V/π)) và Hình trụ có nắp (openTop:false, S=2πr²+2πrh ⇒ r=∛(V/(2π))); cấm vẽ open_tank cho bài hình trụ và tự động kiểm định công thức/đáp số."
+    },
+    {
+      "id": "ACC_V20_VISUAL_VS_ALGEBRAIC_RW_RULE_AND_5_NEW_SCENES",
+      "directive": "Phân biệt rõ câu thực tế BẮT BUỘC vẽ hình (hình học tối ưu, vật lí/không gian Oxyz, tích phân tròn xoay, đo đạc, bảng ghép nhóm/Ven/miền nghiệm) với câu thực tế KHÔNG cần vẽ hình ở đề (chi phí sản xuất, lợi nhuận, doanh thu thuần đại số, lãi suất, tăng trưởng, Bayes thuần lời văn); mở rộng kho đồ họa SVG thêm 5 mô hình mới: window_semicircle, tripod_force_3d, suspension_bridge, revolving_vase, tree_prob_bayes."
+    },
+    {
+      "id": "ACC_V21_ZERO_BBT_LEAK_AND_ASYMPTOTE_STRICT",
+      "directive": "Cấm tuyệt đối xuất BBT dạng ký tự Markdown/LaTeX (x|-∞ & -1 & 1 ---|---); bắt buộc dùng thẻ [DIAGRAM:{\"diagramType\":\"variation\",...}] với hàng x chỉ chứa số/±∞ (không chứa dấu +), có dấu || khi hỏi tiệm cận đứng và đủ giá trị hai đầu mũi tên."
+    },
     {
       "id": "ACC_V21_STRICT_TERM1_SCOPE_AND_VERTEX_BINDING",
       "directive": "Chặn tuyệt đối kiến thức Toán 12 HK2 (mặt phẳng (P):ax+by+cz+d=0, đường thẳng/mặt cầu Oxyz, tích phân, Bayes) trong đề HK1 bằng đối chiếu chương thực tế; khóa khớp 100% tên đỉnh trên hình SVG với đề bài (cấm vẽ thừa đỉnh D trên hình OABC, cấm vẽ river_survey_ab cho bài kéo cáp ngầm)."
@@ -109,127 +193,15 @@
     {
       "id": "ACC_V41_FOLDER_LOCK_COMPACT_ACTIONS_STRICT_GV_SCOPE_UPLOAD_GUIDE",
       "directive": "Bảo toàn trạng thái mở thư mục & vị trí cuộn trên toàn web (renderExamsPanel, renderLecturesTreePanel, renderPracticePanel, renderQuestionBankTreePanel) không tự nhảy ra thư mục ngoài khi thu hồi/xóa/chuyển; gom gọn thanh nút đề thi thành 1 hàng gọn sắc nét + menu ⋯ (không cắt chữ S.../C.../Ri...); khóa chặt phạm vi GV ở Phòng thi, Kho phòng thi, Thống kê, Xóa hết, Bài giảng & Ngân hàng; bổ sung hướng dẫn 4 bước gọn nhẹ khi nạp Word/PDF."
-    },
-    {
-      "id": "AUTO_ED_my4bin7w",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thiết lập trên sàn n\" phải gắn đúng T12_C2/T12_C2_B7 mức VD.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thiết lập trên sàn n\" phải gắn đúng T12_C2/T12_C2_B7 mức VD.",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "TOVR_my4caxds",
-      "qFp": "một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [VD] cho câu \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp \"",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "AUTO_ED_my4caylm",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật c\" phải gắn đúng T12_C1/T12_C1_B5 mức VD.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật c\" phải gắn đúng T12_C1/T12_C1_B5 mức VD.",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "AUTO_ED_my4ckz0d",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tính bằng phút) của \" phải gắn đúng T12_C3/T12_C3_B9 mức TH.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tính bằng phút) của \" phải gắn đúng T12_C3/T12_C3_B9 mức TH.",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "TOVR_my4cnkvx",
-      "qFp": "một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả ban quản lý nhận thấy nếu giá vé là x nghìn",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. Ban quả\"",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "TOVR_my4crsu8",
-      "qFp": "trong không gian oxyz với đơn vị trên các trục tọa độ tính bằng kilômét một trạm ra-đa quan sát không lưu đặt ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C2_B6 → T12_C2_B8",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "AUTO_ED_my4cru86",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm\" phải gắn đúng T12_C2/T12_C2_B8 mức VD.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm\" phải gắn đúng T12_C2/T12_C2_B8 mức VD.",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "TOVR_my4cy3on",
-      "qFp": "trong không gian oxyz với đơn vị trên các trục tọa độ tính bằng mét một cần cẩu thực hiện việc nâng một kiện h",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng mét), một \"",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "TOVR_my4fpzlo",
-      "qFp": "tại một cảng biển mực nước h m được tính theo thời gian t giờ trong một ngày 0 le t le 24 bởi công thức h t = ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Tại một cảng biển, mực nước h (m) được tính theo thời gian t (giờ) trong mộ\"",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "ACC_my4frdmh_b2w",
-      "code": "SCOPE_OK",
-      "generalize": false,
-      "qFp": "cho cấp số cộng u_n có u_1 = 5 và công sai d = 4 số hạng u_3 bằng",
-      "reasonKey": "Lạc chương: ô Ma trận thuộc T11_C4 (Quan hệ song song trong không gian)",
-      "label": "GV chấp nhận câu (Lạc chương: ô Ma trận thuộc T11_C4 (Quan hệ song song t): \"Cho cấp số cộng $(u_n)$ có $u_1 = 5$ và công sai $d = 4$. ...\"",
-      "createdAt": "26/12/2026"
-    },
-    {
-      "id": "ACC_DRAFT_TWO_TIER",
-      "directive": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi.",
-      "label": "Cho phép lưu bản nháp đề AI (isDraft=true, ẩn hoàn toàn với học sinh và không đồng bộ lên GitHub/Sheets) ngay cả khi còn lỗi để GV sửa sau; chỉ xuất bản và đồng bộ ngân hàng khi đạt chuẩn 0 lỗi."
-    },
-    {
-      "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
-      "directive": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi.",
-      "label": "Đồng bộ kích thước chữ tương đương giữa đề bài, phương án và lời giải (Times New Roman 16.5px, tỉ lệ MathType 1.04em); luôn kèm tên Chương phía sau mã chương (ví dụ T10_C2 – BPT và hệ BPT bậc nhất hai ẩn) và bố cục gọn nhóm nút Xem/Sửa/Đổi câu tách biệt khỏi nút Chấp nhận trên dải lỗi."
-    },
-    {
-      "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
-      "directive": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets.",
-      "label": "Tự động chuẩn hóa tên đề theo mẫu 'Loại đề – Khối X – Đề Y' tương ứng khối và số đề trong kho; khi xóa hoặc di chuyển đề phải tự động đánh số lại liên tục 01, 02, 03... và đồng bộ sang phòng thi, thống kê và GitHub/Sheets."
-    },
-    {
-      "id": "ACC_STRICT_REVIEW_AND_ATTEMPT_GRANTS",
-      "directive": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh.",
-      "label": "Đề kiểm tra nghiêm túc: học sinh được xem lại đề, bài làm và lời giải chi tiết sau khi đã làm xong và hết lượt thi; giáo viên có thể bổ sung số lượt thi cho 1 học sinh, nhiều học sinh hoặc tất cả học sinh và đồng bộ lên máy học sinh."
-    },
-    {
-      "id": "ACC_STUDENT_GRADE_ACCESS_HIERARCHY",
-      "directive": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10.",
-      "label": "Phân quyền xem và làm đề theo khối lớp học sinh: Khối 12 được truy cập Khối 12-11-10; Khối 11 được truy cập Khối 11-10; Khối 10 chỉ được truy cập Khối 10."
-    },
-    {
-      "id": "ACC_LEVEL_TIER_FOLDERS_123",
-      "directive": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level.",
-      "label": "Phân chia mỗi mục đề kiểm tra thành 3 thư mục cấp độ: Level 1 (Cơ bản THPT An Phú), Level 2 (Chuẩn TN THPT), Level 3 (Khá – Giỏi 9+); tự động gán levelTier khi tạo đề AI, soạn đề ma trận, giao việc AI và cho phép di chuyển giữa các Level."
-    },
-    {
-      "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
-      "directive": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc.",
-      "label": "Hội đồng 30 chuyên gia hỗ trợ học dạng toán mới và hình vẽ SVG 2 chế độ từ ảnh giáo viên cung cấp; khi phát sinh lỗi trong Tạo đề AI / Giao việc AI / Đổi câu, tự đề xuất vá lỗi & tiếp tục chỉ với 1 chạm mà không làm gián đoạn công việc."
-    },
-    {
-      "id": "ACC_UNIVERSAL_SELECTIVE_MOVE_AND_ANTI_STALE_CDN",
-      "directive": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển.",
-      "label": "Chức năng Di chuyển đề cho phép tích chọn từng đề cụ thể (không ép chuyển hết) và chuyển đến mọi vị trí Khối/Khu vực/Mục/Level/Chương-Bài/Kho phòng thi; đồng thời khóa bảo vệ chống CDN GitHub Pages cũ ghi đè lại vị trí vừa di chuyển."
     }
   ],
   "errorRules": [
     {
       "id": "ERR_MATRIX_LOCK",
       "code": "ERR_MATRIX_LOCK",
-      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
-      "count": 1,
-      "updatedAt": "19/12/2026"
+      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Khối (10/11/12), Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
+      "count": 3,
+      "updatedAt": "20/12/2026"
     },
     {
       "id": "ERR_GRADE_FIREWALL",
@@ -300,431 +272,29 @@
       "directive": "AI tự học PHẢI gán chính xác Khối (10/11/12) → Chương → Bài theo cây chương trình KNTT và chỉ tiếp nhận DẠNG TOÁN KHÁC (trùng dạng thì gom gọn vào dạng đặc trưng chung, không lặp lại nhiều dòng theo từng bài cụ thể).",
       "count": 1,
       "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "ERR_ERR_INTRA_DUP",
-      "code": "ERR_INTRA_DUP",
-      "directive": "Mỗi câu trong cùng 1 đề PHẢI khác hẳn dạng câu hỏi & động từ yêu cầu (không lặp lại cùng mẫu câu như hai câu cùng hỏi 'Tính giá trị đạo hàm y'(x0)').",
-      "count": 1517,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "ERR_ERR_VISUAL_MISMATCH",
-      "code": "ERR_VISUAL_MISMATCH",
-      "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 563,
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "ERR_ERR_OUT_OF_SCOPE",
-      "code": "ERR_OUT_OF_SCOPE",
-      "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 9283,
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "ERR_ERR_LEVEL_DRIFT",
-      "code": "ERR_LEVEL_DRIFT",
-      "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 909,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "ERR_ERR_SHORT_LEN",
-      "code": "ERR_SHORT_LEN",
-      "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 7294,
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "ERR_ERR_ANSWER_MISMATCH",
-      "code": "ERR_ANSWER_MISMATCH",
-      "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4868,
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "ERR_ERR_MATHTYPE",
-      "code": "ERR_MATHTYPE",
-      "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 571,
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "PIPE_my4bwf52",
-      "code": "PIPE_HEAL",
-      "directive": "Kiểm khớp 100% hình vẽ với giả thuyết và chỉ vẽ đường phụ khi lời giải thực sự sử dụng.",
-      "count": 1,
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "AUTO_HEAL_5PY4",
-      "code": "AUTO_HEAL_5PY4",
-      "directive": "Bắt buộc xuất JSON sạch chuẩn RFC, escape kép mọi lệnh LaTeX và không kèm chữ thừa ngoài mảng JSON.",
-      "count": 1,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "AUTO_HEAL_NYKF",
-      "code": "AUTO_HEAL_NYKF",
-      "directive": "Tránh tái diễn lỗi tại [AI học từ ảnh]: Image input modality is not enabled for this model",
-      "count": 1,
-      "updatedAt": "21/12/2026"
-    },
-    {
-      "id": "OVR_my4fpzlo",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Tại một cảng biển, mực nước h (m) được tính theo thời gian t (giờ) trong mộ\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "26/12/2026"
-    },
-    {
-      "id": "IMP_my2cd0k7",
-      "code": "IMPORT_MISSING_META",
-      "directive": "File \"DE 1- Latex -UP.docx\": nhắc GV bổ sung (⚠️ 1 câu thiếu nhãn [NB/TH/VD], ⚠️ 13 câu chưa rõ đáp án)",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "IMP_mxz0j1fe",
-      "code": "TYPE_CORRECT",
-      "directive": "GV đổi Câu 16 từ mcq sang short",
-      "count": 1,
-      "source": "word_pdf_import",
-      "updatedAt": "23/12/2026"
-    },
-    {
-      "id": "AUTO_HEAL_4963",
-      "code": "AUTO_HEAL_4963",
-      "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
-      "count": 1,
-      "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "OVR_my53to8w",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz (với đơn vị trên các trục tọa độ tính bằng mét), một \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "27/12/2026"
     }
   ],
   "learnedPatterns": [
     {
-      "id": "PAT_PDF_my4gobrr_1",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "BIEU_DO_VEN_HAI_TAP_HOP",
-      "title": "Đếm số phần tử giao của hai tập hợp khảo sát đăng kí câu lạc bộ",
-      "methodSummary": "Tính số học sinh tham gia ít nhất một CLB bằng $n(A \\cup B) = N - n_0$; áp dụng công thức $n(A \\cap B) = n(A) + n(B) - n(A \\cup B)$.",
-      "sampleStemLatex": "Khảo sát $120$ học sinh về nguyện vọng đăng kí hai CLB Nhiếp ảnh và Robotics: có $68$ bạn chọn Nhiếp ảnh, $54$ bạn chọn Robotics và $19$ bạn không đăng kí CLB nào trong hai CLB trên. Hỏi có bao nhiêu học sinh đăng kí cả hai CLB?",
-      "commonTraps": "Quên trừ $19$ học sinh không đăng kí CLB nào trước khi áp dụng công thức hợp hai tập hợp.",
-      "sceneKey": "ven_hai_clb",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C1_B1",
-      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
-      "lessonTitle": "Bài 1. Mệnh đề",
-      "archetypeKey": "T10_C1__BO_CAU_DEM_GIAO_HOP_KHAO",
-      "canonicalTitle": "Đếm số phần tử giao của hai tập hợp khảo sát đăng kí câu lạc bộ",
-      "sceneKeys": [
-        "ven_hai_clb"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobrm_0",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "KHOANG_THOI_GIAN_TAP_HOP_THAM_SO",
-      "title": "Giao, hợp, hiệu tập hợp số và tham số đầu mút trong bài toán khung giờ hoạt động",
-      "methodSummary": "Biểu diễn khung giờ bằng đoạn hoặc nửa khoảng trên trục số; tìm giao, hợp, hiệu; lập điều kiện bao hàm chú ý đầu mút đóng/mở để tìm giá trị nguyên của tham số.",
-      "sampleStemLatex": "Phòng Lab STEM mở cửa theo khung giờ $A=[7;15]$ và Phòng Tin học mở cửa theo khung giờ $B=(10;18]$. Có bao nhiêu giá trị nguyên của $m$ để khung giờ hội thảo $C=[m;m+3]$ nằm hoàn toàn trong khoảng thời gian cả hai phòng cùng mở cửa?",
-      "commonTraps": "Nhầm đầu mút ngoặc tròn ở $(10;15]$ thành ngoặc vuông nên lấy nhầm $m=10$, hoặc bỏ sót phần tử $10$ khi tính hiệu $A \\setminus B$.",
-      "sceneKey": "khung_gio_tap_hop",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C1_B1",
-      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
-      "lessonTitle": "Bài 1. Mệnh đề",
-      "archetypeKey": "T10_C1__DAU_DONG_GIAO_GIO_HIEU_HOAT",
-      "canonicalTitle": "Giao, hợp, hiệu tập hợp số và tham số đầu mút trong bài toán khung giờ hoạt động",
-      "sceneKeys": [
-        "khung_gio_tap_hop"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobru_2",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "BIEU_DO_VEN_BA_TAP_HOP",
-      "title": "Phân hoạch 7 miền rời nhau của ba tập hợp để tìm số phần tử thuộc đúng một tập",
-      "methodSummary": "Đặt ẩn $x = n(T \\cap E \\cap C)$ ở lõi giao ba; biểu diễn 3 miền giao đôi thuần túy và 3 miền đơn lẻ theo $x$; cộng đủ 7 miền bằng tổng số học sinh để tìm $x$.",
-      "sampleStemLatex": "Lớp $10\\text{A}1$ có $45$ học sinh đều dùng ít nhất một trong ba nền tảng Toán ($T$), Tiếng Anh ($E$), Lập trình ($C$). Biết $n(T)=24, n(E)=22, n(C)=18$ và số bạn dùng cả $T$ và $E$, $E$ và $C$, $T$ và $C$ lần lượt là $9, 7, 8$. Có bao nhiêu bạn dùng đúng một nền tảng?",
-      "commonTraps": "Trừ trùng phần giao ba $x$ nhiều lần khi biểu diễn miền chỉ thuộc một tập hợp, dẫn đến sai hệ số của $x$.",
-      "sceneKey": "ven_ba_nen_tang",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C1_B1",
-      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
-      "lessonTitle": "Bài 1. Mệnh đề",
-      "archetypeKey": "T10_C1__DE_DUNG_HOACH_HOP_MIEN_NHAU",
-      "canonicalTitle": "Phân hoạch 7 miền rời nhau của ba tập hợp để tìm số phần tử thuộc đúng một tập",
-      "sceneKeys": [
-        "ven_ba_nen_tang"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobry_3",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_MAX_DOANH_THU",
-      "title": "Bài toán tối ưu tuyến tính bằng hệ bất phương trình bậc nhất hai ẩn",
-      "methodSummary": "Gọi $x, y \\in \\mathbb{N}$ là số ly mỗi loại; lập hệ bất phương trình ràng buộc nguyên liệu và thời gian; vẽ miền nghiệm đa giác $OABC$ rồi tính hàm mục tiêu tại các đỉnh để tìm GTLN.",
-      "sampleStemLatex": "Gian hàng lớp $10\\text{A}2$ pha $x$ ly trà sữa ($100\\text{ ml}$ trà, $2$ phút, giá $24$ nghìn) và $y$ ly trà trái cây ($200\\text{ ml}$ trà, $3$ phút, giá $40$ nghìn) với tối đa $8000\\text{ ml}$ trà và $130$ phút. Tìm tổng doanh thu lớn nhất.",
-      "commonTraps": "Quên đổi $8$ lít sang $8000\\text{ ml}$, hoặc chỉ tính doanh thu ở hai đỉnh trên trục tọa độ mà bỏ sót giao điểm hai đường biên.",
-      "sceneKey": "mien_nghiem_doanh_thu",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C2_B4",
-      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-      "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-      "archetypeKey": "T10_C2_TOI_UU_HE_BPT_2_AN",
-      "canonicalTitle": "Bài toán tối ưu tuyến tính bằng hệ bất phương trình bậc nhất hai ẩn",
-      "sceneKeys": [
-        "mien_nghiem_doanh_thu"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobs2_4",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_MIN_DINH_DUONG",
-      "title": "Tối thiểu hóa chi phí khẩu phần dinh dưỡng trên miền nghiệm không bị chặn",
-      "methodSummary": "Rút gọn hệ bất phương trình dạng $\\ge$; xác định 3 đỉnh góc của miền nghiệm không bị chặn ở góc phần tư thứ nhất; tính chi phí tại các đỉnh và đối chiếu điều kiện nguyên $x, y \\in \\mathbb{N}$.",
-      "sampleStemLatex": "Một vận động viên cần tối thiểu $700\\text{ kcal}$ và $32\\text{ g}$ đạm từ $x$ thanh loại A ($200\\text{ kcal}, 6\\text{ g}$ đạm, $25$ nghìn) và $y$ thanh loại B ($150\\text{ kcal}, 10\\text{ g}$ đạm, $22$ nghìn). Chi phí mua thấp nhất là bao nhiêu nghìn đồng?",
-      "commonTraps": "Gạch nhầm nửa mặt phẳng khi bất phương trình mang dấu $\\ge$ hoặc bỏ qua việc kiểm tra tọa độ đỉnh có nguyên hay không.",
-      "sceneKey": "mien_nghiem_dinh_duong",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C2_B4",
-      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-      "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-      "archetypeKey": "T10_C2__BI_CHAN_CHI_DINH_DUONG_KHONG",
-      "canonicalTitle": "Tối thiểu hóa chi phí khẩu phần dinh dưỡng trên miền nghiệm không bị chặn",
-      "sceneKeys": [
-        "mien_nghiem_dinh_duong"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobs6_5",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_THUE_XE",
-      "title": "Tối ưu chi phí thuê đội xe kết hợp ràng buộc tải trọng và giới hạn số xe",
-      "methodSummary": "Thiết lập hệ gồm hai cận trên $0 \\le x \\le 10, 0 \\le y \\le 9$ và hai bất phương trình tải trọng $\\ge$; xác định 4 đỉnh tứ giác miền nghiệm $KMNP$ rồi so sánh chi phí $F(x;y)$.",
-      "sampleStemLatex": "Nhà trường cần chở $240$ học sinh và $12$ tấn thiết bị bằng tối đa $10$ xe A (chở $30$ người, $1$ tấn, $4$ triệu) và $9$ xe B (chở $20$ người, $2$ tấn, $3$ triệu). Chi phí thuê xe ít nhất là bao nhiêu triệu đồng?",
-      "commonTraps": "Quên ràng buộc giới hạn số lượng xe có sẵn ($x \\le 10, y \\le 9$) hoặc xác định nhầm giao điểm biên.",
-      "sceneKey": "mien_nghiem_thue_xe",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C2_B4",
-      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-      "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-      "archetypeKey": "T10_C2__BUOC_CHI_DOI_GIOI_HAN_HOP",
-      "canonicalTitle": "Tối ưu chi phí thuê đội xe kết hợp ràng buộc tải trọng và giới hạn số xe",
-      "sceneKeys": [
-        "mien_nghiem_thue_xe"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobsg_8",
-      "grade": "10",
-      "chapterId": "T10_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "TRAC_DIA_HAI_COT_MOC_SONG",
-      "title": "Bài toán trắc địa đo khoảng cách hai cột mốc bên kia sông bằng định lí sin – côsin",
-      "methodSummary": "Áp dụng định lí sin trong hai tam giác $MAB, NAB$ tính $AM, AN$; lấy hiệu góc tại $A$ để có $\\widehat{MAN}$; dùng định lí côsin trong tam giác $MAN$ tìm $MN$.",
-      "sampleStemLatex": "Từ hai trạm $A, B$ cách nhau $100\\text{ m}$ trên bờ sông thẳng, ngắm hai cột mốc $M, N$ cùng phía bên kia sông đo được $\\widehat{MAB}=75^\\circ, \\widehat{NAB}=45^\\circ, \\widehat{MBA}=45^\\circ, \\widehat{NBA}=105^\\circ$. Tính khoảng cách $MN$ (làm tròn hàng phần mười).",
-      "commonTraps": "Cộng nhầm thay vì trừ hai góc $\\widehat{MAB}, \\widehat{NAB}$ khi hai điểm cùng phía so với $AB$, hoặc làm tròn sớm $AM, AN$.",
-      "sceneKey": "trac_dia_hai_moc",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C3_B6",
-      "chapterTitle": "Chương 3. Hệ thức lượng trong tam giác",
-      "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
-      "archetypeKey": "T10_C3__BANG_BEN_CACH_COSIN_COT_DIA",
-      "canonicalTitle": "Bài toán trắc địa đo khoảng cách hai cột mốc bên kia sông bằng định lí sin – côsin",
-      "sceneKeys": [
-        "trac_dia_hai_moc"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobs9_6",
-      "grade": "10",
-      "chapterId": "T10_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "DINH_LI_COSIN_DUONG_CAO_HO_NUOC",
-      "title": "Đo khoảng cách vượt hồ bằng định lí côsin và tính khoảng cách ngắn nhất tới đường thẳng",
-      "methodSummary": "Dùng định lí côsin tính cạnh $BC$; tính diện tích $S = \\frac{1}{2}AB\\cdot AC\\sin A$; kiểm tra hai góc $B, C$ nhọn để khẳng định khoảng cách ngắn nhất từ $A$ đến đoạn $BC$ là đường cao $AH = \\frac{2S}{BC}$.",
-      "sampleStemLatex": "Từ điểm quan sát $A$ bên bờ hồ đo được $AB=60\\text{ m}, AC=100\\text{ m}$ và $\\widehat{BAC}=120^\\circ$. Tính khoảng cách $BC$ giữa hai bến thuyền và khoảng cách ngắn nhất từ $A$ tới ca nô chạy thẳng từ $B$ đến $C$.",
-      "commonTraps": "Nhầm dấu $\\cos 120^\\circ = \\frac{1}{2}$ thay vì $-\\frac{1}{2}$, hoặc dùng đường cao $AH$ mà không kiểm tra chân đường cao $H$ có thuộc đoạn $BC$.",
-      "sceneKey": "ho_sinh_thai_cosin",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C3_B6",
-      "chapterTitle": "Chương 3. Hệ thức lượng trong tam giác",
-      "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
-      "archetypeKey": "T10_C3__BANG_CACH_COSIN_DINH_DO_DUONG",
-      "canonicalTitle": "Đo khoảng cách vượt hồ bằng định lí côsin và tính khoảng cách ngắn nhất tới đường thẳng",
-      "sceneKeys": [
-        "ho_sinh_thai_cosin"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobsc_7",
-      "grade": "10",
-      "chapterId": "T10_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "DO_CHIEU_CAO_THAP_GIAC_KE",
-      "title": "Ứng dụng định lí sin, côsin đo khoảng cách & chiều cao thực tế",
-      "methodSummary": "Kẻ đường tầm ngắm ngang ở cao độ giác kế; tính góc đỉnh trong tam giác phụ rồi dùng định lí sin tính cạnh ngắm; nhân $\\sin 45^\\circ$ ra phần thân tháp trên tầm mắt và cộng chiều cao giác kế.",
-      "sampleStemLatex": "Đặt giác kế cao $1{,}5\\text{ m}$ tại hai điểm $A, B$ thẳng hàng với chân tháp $D$ ($B$ giữa $A, D$, $AB=50\\text{ m}$), đo góc nâng lên đỉnh $C$ lần lượt là $30^\\circ$ và $45^\\circ$. Tính chiều cao $CD$ (làm tròn hàng phần mười).",
-      "commonTraps": "Quên cộng chiều cao chân giác kế $1{,}5\\text{ m}$ ở bước cuối cùng hoặc làm tròn số quá sớm.",
-      "sceneKey": "do_thap_giac_ke",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C3_B6",
-      "chapterTitle": "Chương 3. Hệ thức lượng trong tam giác",
-      "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
-      "archetypeKey": "T10_C3__CACH_CAO_CHIEU_COSIN_DINH_DO",
-      "canonicalTitle": "Ứng dụng định lí sin, côsin đo khoảng cách & chiều cao thực tế",
-      "sceneKeys": [
-        "do_thap_giac_ke"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc6_5",
-      "grade": "10",
-      "chapterId": "T10_C7",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B7_DIEM_CACH_DEU_3_DIEM_OXY",
-      "title": "Tìm điểm thuộc mặt phẳng tọa độ (Oxy) cách đều các điểm cho trước",
-      "methodSummary": "Đặt M(x;y;0) ∈ (Oxy), lập MA²=MB² và MA²=MC² (tự triệt tiêu x², y²) thu được hệ bậc nhất 2 ẩn giải tìm (x;y), sau đó tính khoảng cách MA=√((x-xA)²+(y-yA)²+zA²).",
-      "sampleStemLatex": "Ba cảm biến đặt tại $A(5;8;6)$, $B(0;7;6)$, $C(9;3;3)$. Tìm khoảng cách từ trạm thu $M\\in(Oxy)$ cách đều $A, B, C$ tới mỗi cảm biến (m).",
-      "commonTraps": "Quên khai triển hằng đẳng thức khi triệt tiêu x², y²; dừng lại ở MA²=49 mà quên lấy căn bậc hai.",
-      "sceneKey": "b2_c2_equidistant_sensors_oxy",
-      "createdAt": "25/12/2026",
-      "lessonId": "T10_C7_B19",
-      "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
-      "lessonTitle": "Bài 19. Phương trình đường thẳng",
-      "archetypeKey": "T10_C7__CACH_DEU_DIEM_DO_MAT_OXY",
-      "canonicalTitle": "Tìm điểm thuộc mặt phẳng tọa độ (Oxy) cách đều các điểm cho trước",
-      "sceneKeys": [
-        "b2_c2_equidistant_sensors_oxy"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobsj_9",
-      "grade": "10",
-      "chapterId": "T10_C7",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "VECTO_TOA_DO_TICH_VO_HUONG_CONG",
-      "title": "Tọa độ vectơ dịch chuyển, kiểm tra vuông góc và công cơ học của hợp lực",
-      "methodSummary": "Tính tọa độ $\\overrightarrow{AB}, \\overrightarrow{BC}$ và độ dài; kiểm tra vuông góc qua $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=0$; cộng tọa độ lực thành hợp lực $\\overrightarrow{F}$ rồi tính công $A = \\overrightarrow{F}\\cdot\\overrightarrow{BC}$.",
-      "sampleStemLatex": "Trên sân Robotics gắn hệ trục $Oxy$, robot đi từ $A(1;2)$ đến $B(5;5)$ rồi tới $C(8;1)$. Trên đoạn $BC$, robot chịu hai lực $\\overrightarrow{F}_1=(20;-15)$ và $\\overrightarrow{F}_2=(-5;-5)$ (N). Tính công sinh bởi hợp lực trên đoạn $BC$.",
-      "commonTraps": "Trừ ngược điểm đầu trừ điểm cuối khi tìm vectơ dịch chuyển, hoặc sai dấu tích hai tung độ âm.",
-      "sceneKey": "robot_lo_trinh_oxy",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C7_B19",
-      "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
-      "lessonTitle": "Bài 19. Phương trình đường thẳng",
-      "archetypeKey": "T10_C7__CHUYEN_CONG_DICH_DO_GOC_HOP",
-      "canonicalTitle": "Tọa độ vectơ dịch chuyển, kiểm tra vuông góc và công cơ học của hợp lực",
-      "sceneKeys": [
-        "robot_lo_trinh_oxy"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my4bin7w",
-      "_fp": "trong một nhà xưởng công nghiệp hệ thống định vị mặt phẳng được thiết lập trên sàn nhà trùng với mặt phẳng oxy",
-      "grade": "10",
-      "chapterId": "T10_C7",
-      "lessonId": "T10_C7_B19",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "B4_NHAN_DANG_DO_THI_3_HO",
-      "title": "Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thi",
-      "exemplarStem": "Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thiết lập trên sàn nhà trùng với mặt phẳng $(Oxy)$. Ba cảm biến sóng siêu thanh được lắp đặt tại các vị trí trong không gian có tọa độ $A(2; 7; 3)$, $B(5; ",
-      "methodSummary": "Vì thiết bị $M$ nằm trên sàn nhà trùng với mặt phẳng $(Oxy)$ nên tọa độ của $M$ có dạng $M(x; y; 0)$. Khoảng cách bình phương từ $M$ đến các cảm biến $A(2; 7; 3)$, $B(5; 3; 4)$, $C(2; 0; 4)$ lần lượt là: $MA^2 = (x - 2)^",
-      "sceneKey": "b2_c2_equidistant_sensors_oxy",
-      "createdAt": "26/12/2026",
-      "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
-      "lessonTitle": "Bài 19. Phương trình đường thẳng",
-      "archetypeKey": "T10_C7__CONG_DINH_HE_MAT_PHANG_THI",
-      "canonicalTitle": "Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thi",
-      "sceneKeys": [
-        "b2_c2_equidistant_sensors_oxy"
-      ],
-      "mergedCount": 2,
+      "id": "PAT_PDF_T12_C1_NOTEBOOK_AVG",
+      "grade": "12",
+      "chapterId": "T12_C1",
       "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my4fq0wt",
-      "_fp": "tại một cảng biển mực nước h m được tính theo thời gian t giờ trong một ngày 0 le t le 24 bởi công thức h t = ",
-      "grade": "11",
-      "chapterId": "T11_C1",
-      "lessonId": "T11_C1_B3",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "T11_C1_EDIT_717",
-      "title": "Tại một cảng biển, mực nước $h$ (m) được tính theo thời gian $t$ (gi",
-      "exemplarStem": "Tại một cảng biển, mực nước $h$ (m) được tính theo thời gian $t$ (giờ) trong một ngày ($0 \\le t \\le 24$) bởi công thức $h(t) = 3\\cos\\left(\\frac{\\pi t}{6} + \\frac{\\pi}{3}\\right) + 12$. Một con tàu lớn chỉ có thể ra vào cả",
-      "methodSummary": "Để con tàu ra vào cảng an toàn, mực nước $h(t)$ phải thỏa mãn điều kiện: $3\\cos\\left(\\frac{\\pi t}{6} + \\frac{\\pi}{3}\\right) + 12 \\ge 13,5$ $\\Leftrightarrow 3\\cos\\left(\\frac{\\pi t}{6} + \\frac{\\pi}{3}\\right) \\ge 1,5$ $\\Lef",
-      "sceneKey": "tidal_wave",
-      "createdAt": "26/12/2026",
-      "chapterTitle": "Chương 1. Hàm số lượng giác và phương trình lượng giác",
-      "lessonTitle": "Bài 3. Hàm số lượng giác",
-      "archetypeKey": "T11_C1__CANG_GI_GIAN_MUC_NUOC_THOI",
-      "canonicalTitle": "Tại một cảng biển, mực nước $h$ (m) được tính theo thời gian $t$ (gi",
+      "source": "pdf_kntt_2026",
+      "subtopic_tag": "B5_CHI_PHI_TRUNG_BINH_TCX",
+      "title": "Chi phí trung bình & đường tiệm cận (đứng/ngang/xiên) thực tiễn",
+      "methodSummary": "Lập hàm chi phí trung bình C̄(x) = C(x)/x trên (0;100], tìm tiệm cận xiên y = ax+b, đạo hàm C̄'(x)=0 tìm cực tiểu và lập hàm lợi nhuận L(x)=R(x)-C(x) tìm GTLN.",
+      "sampleStemLatex": "Tổng chi phí sản xuất x cuốn sổ tay là $C(x)=0,5x^2+20x+800$ (nghìn đồng). Xét chi phí trung bình $\\overline{C}(x)=\\frac{C(x)}{x}$ trên $(0;100]$.",
+      "commonTraps": "Nhầm dấu đồng biến/nghịch biến trên (0;40), quên điều kiện x>0 khi chọn nghiệm C̄'(x)=0, nhầm giá bán 100 thành doanh thu cố định.",
+      "sceneKey": "c1_notebook_avg_cost",
+      "createdAt": "24/12/2026",
+      "lessonId": "T12_C1_B3",
+      "archetypeKey": "T12_C1_CHI_PHI_TRUNG_BINH_TCX",
+      "canonicalTitle": "Chi phí trung bình & đường tiệm cận (đứng/ngang/xiên) thực tiễn",
       "sceneKeys": [
-        "tidal_wave"
+        "c1_notebook_avg_cost"
       ],
-      "mergedCount": 2,
-      "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1
     },
     {
       "id": "PAT_PDF_T12_C1_SOLAR_CAR",
@@ -740,137 +310,12 @@
       "sceneKey": "c1_solar_car_stem",
       "createdAt": "24/12/2026",
       "lessonId": "T12_C1_B2",
-      "chapterTitle": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
-      "lessonTitle": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
       "archetypeKey": "T12_C1_VAN_TOC_GIA_TOC_CUC_TRI",
       "canonicalTitle": "Vận tốc tức thời, gia tốc & cực trị chuyển động bằng đạo hàm",
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 11,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_T12_C1_NOTEBOOK_AVG",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "chuan",
-      "source": "pdf_kntt_2026",
-      "subtopic_tag": "B5_CHI_PHI_TRUNG_BINH_TCX",
-      "title": "Chi phí trung bình & đường tiệm cận (đứng/ngang/xiên) thực tiễn",
-      "methodSummary": "Lập hàm chi phí trung bình C̄(x) = C(x)/x trên (0;100], tìm tiệm cận xiên y = ax+b, đạo hàm C̄'(x)=0 tìm cực tiểu và lập hàm lợi nhuận L(x)=R(x)-C(x) tìm GTLN.",
-      "sampleStemLatex": "Tổng chi phí sản xuất x cuốn sổ tay là $C(x)=0,5x^2+20x+800$ (nghìn đồng). Xét chi phí trung bình $\\overline{C}(x)=\\frac{C(x)}{x}$ trên $(0;100]$.",
-      "commonTraps": "Nhầm dấu đồng biến/nghịch biến trên (0;40), quên điều kiện x>0 khi chọn nghiệm C̄'(x)=0, nhầm giá bán 100 thành doanh thu cố định.",
-      "sceneKey": "c1_notebook_avg_cost",
-      "createdAt": "24/12/2026",
-      "lessonId": "T12_C1_B3",
-      "chapterTitle": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
-      "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-      "archetypeKey": "T12_C1_CHI_PHI_TRUNG_BINH_TCX",
-      "canonicalTitle": "Chi phí trung bình & đường tiệm cận (đứng/ngang/xiên) thực tiễn",
-      "sceneKeys": [
-        "c1_notebook_avg_cost"
-      ],
-      "mergedCount": 11,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fby_0",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B3_NONG_DO_THUY_CANH_TCN",
-      "title": "Nồng độ dung dịch bể rau thủy canh & ý nghĩa tiệm cận ngang",
-      "methodSummary": "Lập hàm nồng độ C(t)=(c₀·q·t)/(V₀+q·t), tính đạo hàm C'(t)>0 để kết luận đồng biến, tìm tiệm cận ngang y=lim C(t) giải thích ngưỡng không vượt quá và giải C(t)=k kết hợp tính tốc độ tăng C'(t₀).",
-      "sampleStemLatex": "Bể có sẵn 200 lít nước tinh khiết, bơm thêm dung dịch 25 g/lít với lưu lượng 10 lít/phút. Nồng độ sau $t$ phút là $C(t)=\\frac{25t}{t+20}$ (g/lít). Xét giá trị, đạo hàm, tiệm cận ngang và tốc độ tăng nồng độ.",
-      "commonTraps": "Nhầm rằng hàm luôn tăng thì nồng độ sẽ vượt qua tiệm cận ngang y=25; tính sai đạo hàm thương C'(t).",
-      "sceneKey": "b2_c1_hydroponic_conc",
-      "createdAt": "25/12/2026",
-      "lessonId": "T12_C1_B3",
-      "chapterTitle": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
-      "lessonTitle": "Bài 3. Đường tiệm cận của đồ thị hàm số",
-      "archetypeKey": "T12_C1__BE_CAN_CANH_DICH_DO_DUNG",
-      "canonicalTitle": "Nồng độ dung dịch bể rau thủy canh & ý nghĩa tiệm cận ngang",
-      "sceneKeys": [
-        "b2_c1_hydroponic_conc"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc0_1",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B5_TOI_UU_GIA_VE_DOANH_THU",
-      "title": "Lập hàm doanh thu theo giá vé & tìm giá vé tối ưu (Tuần lễ phim)",
-      "methodSummary": "Gọi x là giá vé (nghìn đồng), chuyển quy luật giảm giá → tăng lượng vé thành hàm bậc nhất n(x), đặt điều kiện n(x)>0, lập hàm bậc hai R(x)=x·n(x) và giải R'(x)=0 tìm đỉnh cực đại.",
-      "sampleStemLatex": "Rạp chiếu phim định giá 60 nghìn/vé bán được 160 vé/suất. Cứ giảm 5 nghìn/vé thì tăng 20 vé/suất. Tìm giá vé niêm yết $x$ (nghìn đồng) để doanh thu mỗi suất lớn nhất.",
-      "commonTraps": "Quên đổi mức giảm 5 nghìn thành tỉ lệ 4 vé mỗi 1 nghìn đồng; trả lời mức giảm giá (10) thay vì giá vé niêm yết (50).",
-      "sceneKey": "b2_c1_movie_ticket_rev",
-      "createdAt": "25/12/2026",
-      "lessonId": "T12_C1_B5",
-      "chapterTitle": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
-      "lessonTitle": "Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
-      "archetypeKey": "T12_C1__DOANH_GIA_HAM_LAP_LE_PHIM",
-      "canonicalTitle": "Lập hàm doanh thu theo giá vé & tìm giá vé tối ưu (Tuần lễ phim)",
-      "sceneKeys": [
-        "b2_c1_movie_ticket_rev"
-      ],
-      "mergedCount": 2,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my4caylm",
-      "_fp": "một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh ",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "lessonId": "T12_C1_B5",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "T12_C1_EDIT_034",
-      "title": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hì",
-      "exemplarStem": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh $x$ m và thể tích bằng $32\\text{ m}^3$. Tìm độ dài cạnh đáy $x$ (tính theo mét) sao cho diện tích bề mặt của b",
-      "methodSummary": "Gọi $x$ (m) là độ dài cạnh đáy hình vuông của bể chứa ($x > 0$) và $h$ (m) là chiều cao của bể chứa ($h > 0$). Thể tích của bể chứa là $V = x^2 h = 32\\text{ m}^3$, suy ra $h = \\frac{32}{x^2}$. Diện tích bề mặt bể chứa kh",
-      "sceneKey": "open_tank",
-      "createdAt": "26/12/2026",
-      "chapterTitle": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
-      "lessonTitle": "Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
-      "archetypeKey": "T12_C1__BE_CHUA_DINH_DOANH_DU_HI",
-      "canonicalTitle": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hì",
-      "sceneKeys": [
-        "open_tank"
-      ],
-      "mergedCount": 2,
-      "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my4cnm12",
-      "_fp": "một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả ban quản lý nhận thấy nếu giá vé là x nghìn",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "lessonId": "T12_C1_B5",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "B1_TINH_Y_PHAY_BAC3_PHAN_THUC",
-      "title": "Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả.",
-      "exemplarStem": "Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả. Ban quản lý nhận thấy nếu giá vé là $x$ (nghìn đồng) thì số lượng vé bán ra mỗi suất chiếu được ước tính bởi hàm số $n(x) = 240 - 2x$ với $60 \\le x \\le ",
-      "methodSummary": "Gọi $x$ (nghìn đồng) là giá vé của một suất chiếu, với $60 \\le x \\le 120$. Số lượng vé bán ra là $n(x) = 240 - 2x$. Tổng doanh thu $R(x)$ của mỗi suất chiếu là hàm số: $R(x) = x \\cdot n(x) = x(240 - 2x) = -2x^2 + 240x$. ",
-      "sceneKey": "b2_c1_movie_ticket_rev",
-      "createdAt": "26/12/2026",
-      "chapterTitle": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
-      "lessonTitle": "Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
-      "archetypeKey": "T12_C1__CHIEU_CHUC_GIA_KHAN_KHAO_LE",
-      "canonicalTitle": "Một rạp chiếu phim tổ chức tuần lễ phim và khảo sát lượng khán giả.",
-      "sceneKeys": [
-        "b2_c1_movie_ticket_rev"
-      ],
-      "mergedCount": 2,
-      "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1
     },
     {
       "id": "PAT_PDF_T12_C1_RIVER_CABLE",
@@ -886,16 +331,33 @@
       "sceneKey": "c1_river_fiber_cable",
       "createdAt": "24/12/2026",
       "lessonId": "T12_C1_B5",
-      "chapterTitle": "Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
-      "lessonTitle": "Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
       "archetypeKey": "T12_C1_TOI_UU_DUONG_DI_CHI_PHI",
       "canonicalTitle": "Tối ưu chi phí / thời gian kéo tuyến đường qua 2 môi trường",
       "sceneKeys": [
-        "c1_river_fiber_cable",
-        "b2_c1_glass_tank_2x"
+        "c1_river_fiber_cable"
       ],
-      "mergedCount": 13,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1
+    },
+    {
+      "id": "PAT_PDF_T12_C2_FLYCAM_OXYZ",
+      "grade": "12",
+      "chapterId": "T12_C2",
+      "levelTier": "chuan",
+      "source": "pdf_kntt_2026",
+      "subtopic_tag": "B8_FLYCAM_PHU_SONG_OXYZ",
+      "title": "Chuyển động thẳng đều, hình chiếu & vùng phủ sóng trong Oxyz",
+      "methodSummary": "Tính AB⃗=B-A, hình chiếu lên (Oxy) giữ (x;y;0), tốc độ v=|AB⃗|/t. Sau t₁ giây: AM⃗=(t₁/t)AB⃗ tìm M, rồi so sánh khoảng cách IM với bán kính phủ sóng R.",
+      "sampleStemLatex": "Flycam bay thẳng đều từ $A(10;20;0)$ đến $B(22;36;15)$ trong 5 s. Xét tốc độ bay và khả năng nằm trong vùng phủ sóng bán kính 20 m quanh $I(22;20;0)$.",
+      "commonTraps": "Nhầm hình chiếu lên (Oxy) thành (0;0;z), tính sai tỉ lệ thời gian t₁/t hoặc nhầm khoảng cách với bình phương khoảng cách.",
+      "sceneKey": "c2_flycam_stadium_xyz",
+      "createdAt": "24/12/2026",
+      "lessonId": "T12_C2_B8",
+      "archetypeKey": "T12_C2_CHUYEN_DONG_OXYZ_PHU_SONG",
+      "canonicalTitle": "Chuyển động thẳng đều, hình chiếu & vùng phủ sóng trong Oxyz",
+      "sceneKeys": [
+        "c2_flycam_stadium_xyz"
+      ],
+      "mergedCount": 1
     },
     {
       "id": "PAT_PDF_T12_C2_STAGE_LAMP",
@@ -914,13 +376,9 @@
       "archetypeKey": "T12_C2_CAN_BANG_3_LUC_DAY_CAP",
       "canonicalTitle": "Tổng hợp lực & cân bằng hệ 3 dây cáp treo vật trong không gian",
       "sceneKeys": [
-        "c2_stage_lamp_3cables",
-        "can_bang_den_treo"
+        "c2_stage_lamp_3cables"
       ],
-      "mergedCount": 15,
-      "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-      "lessonTitle": "Bài 6. Vectơ trong không gian",
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1
     },
     {
       "id": "PAT_PDF_T12_C2_LASER_MIRROR",
@@ -936,87 +394,12 @@
       "sceneKey": "c2_laser_mirror_oxy",
       "createdAt": "24/12/2026",
       "lessonId": "T12_C2_B7",
-      "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-      "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
       "archetypeKey": "T12_C2_PHAN_XA_DOI_XUNG_OXY",
       "canonicalTitle": "Tối ưu tổng khoảng cách & phản xạ gương phẳng qua mặt phẳng tọa độ Oxyz",
       "sceneKeys": [
         "c2_laser_mirror_oxy"
       ],
-      "mergedCount": 11,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_T12_C2_FLYCAM_OXYZ",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "chuan",
-      "source": "pdf_kntt_2026",
-      "subtopic_tag": "B8_FLYCAM_PHU_SONG_OXYZ",
-      "title": "Chuyển động thẳng đều, hình chiếu & vùng phủ sóng trong Oxyz",
-      "methodSummary": "Tính AB⃗=B-A, hình chiếu lên (Oxy) giữ (x;y;0), tốc độ v=|AB⃗|/t. Sau t₁ giây: AM⃗=(t₁/t)AB⃗ tìm M, rồi so sánh khoảng cách IM với bán kính phủ sóng R.",
-      "sampleStemLatex": "Flycam bay thẳng đều từ $A(10;20;0)$ đến $B(22;36;15)$ trong 5 s. Xét tốc độ bay và khả năng nằm trong vùng phủ sóng bán kính 20 m quanh $I(22;20;0)$.",
-      "commonTraps": "Nhầm hình chiếu lên (Oxy) thành (0;0;z), tính sai tỉ lệ thời gian t₁/t hoặc nhầm khoảng cách với bình phương khoảng cách.",
-      "sceneKey": "c2_flycam_stadium_xyz",
-      "createdAt": "24/12/2026",
-      "lessonId": "T12_C2_B8",
-      "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-      "lessonTitle": "Bài 8. Biểu thức tọa độ của các phép toán vectơ",
-      "archetypeKey": "T12_C2_CHUYEN_DONG_OXYZ_PHU_SONG",
-      "canonicalTitle": "Chuyển động thẳng đều, hình chiếu & vùng phủ sóng trong Oxyz",
-      "sceneKeys": [
-        "c2_flycam_stadium_xyz"
-      ],
-      "mergedCount": 11,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc4_3",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B8_HAI_KHINH_KHI_CAU_OXYZ",
-      "title": "Khoảng cách, trung điểm & góc giữa hai vectơ/vật thể trong Oxyz",
-      "methodSummary": "Từ tọa độ A, B tính OA=|OA⃗|, OB=|OB⃗|, trung điểm I=((xA+xB)/2; (yA+yB)/2; (zA+zB)/2), khoảng cách AB=|AB⃗| và cos(AOB)=(OA⃗·OB⃗)/(OA·OB).",
-      "sampleStemLatex": "Hai khinh khí cầu ở $A(10;40;80)$ và $B(20;-40;40)$ trong $Oxyz$ (1 đơn vị = 1 m). Xét khoảng cách $OA$, trung điểm $I$ của $AB$, độ dài $AB$ và $\\cos\\widehat{AOB}$.",
-      "commonTraps": "Quên dấu âm của tung độ yB=-40 khi tính trung điểm I hoặc tích vô hướng OA⃗·OB⃗.",
-      "sceneKey": "b2_c2_two_balloons_xyz",
-      "createdAt": "25/12/2026",
-      "lessonId": "T12_C2_B8",
-      "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-      "lessonTitle": "Bài 8. Biểu thức tọa độ của các phép toán vectơ",
-      "archetypeKey": "T12_C2_KHOANG_CACH_TRUNG_DIEM_GOC_OXYZ",
-      "canonicalTitle": "Khoảng cách, trung điểm & góc giữa hai vectơ/vật thể trong Oxyz",
-      "sceneKeys": [
-        "b2_c2_two_balloons_xyz"
-      ],
-      "mergedCount": 4,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my293fc5_4",
-      "grade": "12",
-      "chapterId": "T12_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "B8_CONG_CO_HOC_CAU_TRUC_OXYZ",
-      "title": "Tính công cơ học của lực không đổi trong không gian Oxyz (W = F·AB)",
-      "methodSummary": "Tính vectơ độ dịch chuyển AB⃗=(xB-xA; yB-yA; zB-zA) rồi áp dụng công thức công cơ học bằng tích vô hướng W = F⃗·AB⃗ = Fx·Δx + Fy·Δy + Fz·Δz (Jun).",
-      "sampleStemLatex": "Cần cẩu tác dụng lực $\\vec{F}=(40;30;50)$ (N) dịch chuyển kiện hàng từ $A(2;1;0)$ đến $B(10;7;4)$ (m). Tính công sinh ra (Jun).",
-      "commonTraps": "Nhầm lấy tọa độ điểm B thay vì hiệu tọa độ AB⃗=B-A; tính tích độ dài |F⃗|·|AB⃗| mà quên cos góc.",
-      "sceneKey": "b2_c2_crane_work_xyz",
-      "createdAt": "25/12/2026",
-      "lessonId": "T12_C2_B8",
-      "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-      "lessonTitle": "Bài 8. Biểu thức tọa độ của các phép toán vectơ",
-      "archetypeKey": "T12_C2_CONG_CO_HOC_OXYZ",
-      "canonicalTitle": "Tính công cơ học của lực không đổi trong không gian Oxyz (W = F·AB)",
-      "sceneKeys": [
-        "b2_c2_crane_work_xyz"
-      ],
-      "mergedCount": 4,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1
     },
     {
       "id": "PAT_PDF_T12_C3_OUTLIER_HIST",
@@ -1032,68 +415,13 @@
       "sceneKey": "c3_histogram_outlier_12a",
       "createdAt": "24/12/2026",
       "lessonId": "T12_C3_B9",
-      "chapterTitle": "Chương 3. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
-      "lessonTitle": "Bài 9. Khoảng biến thiên và khoảng tứ phân vị",
       "archetypeKey": "T12_C3_IQR_NGOAI_LE_GHEP_NHOM",
       "canonicalTitle": "Khoảng biến thiên, khoảng tứ phân vị (IQR) & phát hiện giá trị bất thường mẫu ghép nhóm",
       "sceneKeys": [
         "c3_histogram_outlier_12a",
-        "c3_outlier_hist",
-        "b2_c3_electric_50_homes",
-        "b2_c3_cycling_iqr_hist",
-        "thong_ke_gop_mau"
+        "c3_outlier_hist"
       ],
-      "mergedCount": 19,
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my4ckz0d",
-      "_fp": "một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày tính bằng phút của 40 thành viên và thu được b",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "lessonId": "T12_C3_B9",
-      "level": "TH",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "T12_C3_EDIT_125",
-      "title": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
-      "exemplarStem": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tính bằng phút) của $40$ thành viên và thu được bảng tần số ghép nhóm như dưới đây. Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm này (làm tr",
-      "methodSummary": "Cỡ mẫu $n = 40$. Gọi $x_1, x_2, \\dots, x_{40}$ là mẫu số liệu gốc xếp theo thứ tự không giảm. - Tứ phân vị thứ nhất $Q_1$ là $x_{10}$, nằm trong nhóm $[20; 30)$. Do đó: $Q_1 = 20 + \\frac{10 - 4}{8} \\cdot (30 - 20) = 27{,",
-      "sceneKey": "",
-      "createdAt": "26/12/2026",
-      "chapterTitle": "Chương 3. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
-      "lessonTitle": "Bài 9. Khoảng biến thiên và khoảng tứ phân vị",
-      "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
-      "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
-      "sceneKeys": [],
-      "mergedCount": 2,
-      "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
-    },
-    {
-      "id": "PAT_PDF_T12_C3_MISSING_FREQ",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "levelTier": "kha_gioi",
-      "source": "pdf_kntt_2026",
-      "subtopic_tag": "B10_KHOI_PHUC_TAN_SO_PHUONG_SAI",
-      "title": "Khôi phục tần số bị mờ từ trung bình/tứ phân vị & tính phương sai mẫu ghép nhóm",
-      "methodSummary": "Lập hệ 2 phương trình bậc nhất: (1) tổng tần số Σnᵢ = n tìm a+b; (2) công thức trung bình Σnᵢcᵢ/n = x̄. Giải tìm a, b nguyên dương rồi tính s².",
-      "sampleStemLatex": "Chạy 100 m của 50 HS gồm 5 nhóm từ $[11;12)$ đến $[15;16)$ với tần số 5, a, 18, b, 5 và $\\overline{x}=13,3$ s. Khôi phục a, b và tính phương sai $s^2$.",
-      "commonTraps": "Quên điều kiện a, b nguyên dương, nhầm dấu khi thay a=22-b vào phương trình trung bình, hoặc bấm nhầm độ lệch chuẩn s thay vì s².",
-      "sceneKey": "c3_missing_freq_bars",
-      "createdAt": "24/12/2026",
-      "lessonId": "T12_C3_B10",
-      "chapterTitle": "Chương 3. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
-      "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
-      "archetypeKey": "T12_C3_KHOI_PHUC_TAN_SO_PHUONG_SAI",
-      "canonicalTitle": "Khôi phục tần số bị mờ từ trung bình/tứ phân vị & tính phương sai mẫu ghép nhóm",
-      "sceneKeys": [
-        "c3_missing_freq_bars",
-        "c3_missing_freq",
-        "b2_c3_orange_q1_variance"
-      ],
-      "mergedCount": 13,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1
     },
     {
       "id": "PAT_PDF_T12_C3_BATTERY_STDDEV",
@@ -1109,16 +437,35 @@
       "sceneKey": "c3_battery_stddev_hist",
       "createdAt": "24/12/2026",
       "lessonId": "T12_C3_B10",
-      "chapterTitle": "Chương 3. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
-      "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
       "archetypeKey": "T12_C3_PHUONG_SAI_DO_LECH_CHUAN_GHEP_NHOM",
       "canonicalTitle": "Số trung bình, phương sai & độ lệch chuẩn mẫu số liệu ghép nhóm (đơn & gộp mẫu)",
       "sceneKeys": [
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 11,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1
+    },
+    {
+      "id": "PAT_PDF_T12_C3_MISSING_FREQ",
+      "grade": "12",
+      "chapterId": "T12_C3",
+      "levelTier": "kha_gioi",
+      "source": "pdf_kntt_2026",
+      "subtopic_tag": "B10_KHOI_PHUC_TAN_SO_PHUONG_SAI",
+      "title": "Khôi phục tần số bị mờ từ trung bình/tứ phân vị & tính phương sai mẫu ghép nhóm",
+      "methodSummary": "Lập hệ 2 phương trình bậc nhất: (1) tổng tần số Σnᵢ = n tìm a+b; (2) công thức trung bình Σnᵢcᵢ/n = x̄. Giải tìm a, b nguyên dương rồi tính s².",
+      "sampleStemLatex": "Chạy 100 m của 50 HS gồm 5 nhóm từ $[11;12)$ đến $[15;16)$ với tần số 5, a, 18, b, 5 và $\\overline{x}=13,3$ s. Khôi phục a, b và tính phương sai $s^2$.",
+      "commonTraps": "Quên điều kiện a, b nguyên dương, nhầm dấu khi thay a=22-b vào phương trình trung bình, hoặc bấm nhầm độ lệch chuẩn s thay vì s².",
+      "sceneKey": "c3_missing_freq_bars",
+      "createdAt": "24/12/2026",
+      "lessonId": "T12_C3_B10",
+      "archetypeKey": "T12_C3_KHOI_PHUC_TAN_SO_PHUONG_SAI",
+      "canonicalTitle": "Khôi phục tần số bị mờ từ trung bình/tứ phân vị & tính phương sai mẫu ghép nhóm",
+      "sceneKeys": [
+        "c3_missing_freq_bars",
+        "c3_missing_freq"
+      ],
+      "mergedCount": 1
     }
   ]
 }
