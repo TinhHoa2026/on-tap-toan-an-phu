@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-27T13:34:40.822Z",
+  "updatedAt": "2026-12-27T13:35:29.829Z",
   "acceptedRules": [
     {
       "id": "ACC_V21_STRICT_TERM1_SCOPE_AND_VERTEX_BINDING",
@@ -326,8 +326,8 @@
       "id": "ERR_ERR_LEVEL_DRIFT",
       "code": "ERR_LEVEL_DRIFT",
       "directive": "Khóa chặt độ khó từng câu theo ô Ma trận: NB = 1 bước đọc/công thức, TH = 2 bước biến đổi, VD >= 3 bước hoặc mô hình hóa.",
-      "count": 909,
-      "updatedAt": "25/12/2026"
+      "count": 911,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "ERR_ERR_SHORT_LEN",
