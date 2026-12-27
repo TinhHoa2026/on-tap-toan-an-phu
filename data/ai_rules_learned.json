@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-26T15:48:12.384Z",
+  "updatedAt": "2026-12-27T00:11:40.653Z",
   "acceptedRules": [
     {
       "id": "ACC_V21_STRICT_TERM1_SCOPE_AND_VERTEX_BINDING",
@@ -425,7 +425,8 @@
       "sceneKeys": [
         "ven_hai_clb"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobrm_0",
@@ -448,7 +449,8 @@
       "sceneKeys": [
         "khung_gio_tap_hop"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobru_2",
@@ -471,7 +473,8 @@
       "sceneKeys": [
         "ven_ba_nen_tang"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobry_3",
@@ -494,7 +497,8 @@
       "sceneKeys": [
         "mien_nghiem_doanh_thu"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobs2_4",
@@ -517,7 +521,8 @@
       "sceneKeys": [
         "mien_nghiem_dinh_duong"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobs6_5",
@@ -540,7 +545,8 @@
       "sceneKeys": [
         "mien_nghiem_thue_xe"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobsg_8",
@@ -563,7 +569,8 @@
       "sceneKeys": [
         "trac_dia_hai_moc"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobs9_6",
@@ -586,7 +593,8 @@
       "sceneKeys": [
         "ho_sinh_thai_cosin"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobsc_7",
@@ -609,7 +617,8 @@
       "sceneKeys": [
         "do_thap_giac_ke"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my293fc6_5",
@@ -632,7 +641,8 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobsj_9",
@@ -655,7 +665,8 @@
       "sceneKeys": [
         "robot_lo_trinh_oxy"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_EDIT_my4bin7w",
@@ -678,8 +689,9 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 1,
-      "levelTier": "chuan"
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_EDIT_my4fq0wt",
@@ -702,8 +714,9 @@
       "sceneKeys": [
         "tidal_wave"
       ],
-      "mergedCount": 1,
-      "levelTier": "chuan"
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C1_SOLAR_CAR",
@@ -726,8 +739,8 @@
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 5,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 10,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C1_NOTEBOOK_AVG",
@@ -750,8 +763,8 @@
       "sceneKeys": [
         "c1_notebook_avg_cost"
       ],
-      "mergedCount": 5,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 10,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my293fby_0",
@@ -774,7 +787,8 @@
       "sceneKeys": [
         "b2_c1_hydroponic_conc"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my293fc0_1",
@@ -797,7 +811,8 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 1
+      "mergedCount": 2,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_EDIT_my4caylm",
@@ -820,8 +835,9 @@
       "sceneKeys": [
         "open_tank"
       ],
-      "mergedCount": 1,
-      "levelTier": "chuan"
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_EDIT_my4cnm12",
@@ -844,8 +860,9 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 1,
-      "levelTier": "chuan"
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C1_RIVER_CABLE",
@@ -869,8 +886,8 @@
         "c1_river_fiber_cable",
         "b2_c1_glass_tank_2x"
       ],
-      "mergedCount": 6,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 12,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C2_STAGE_LAMP",
@@ -892,10 +909,10 @@
         "c2_stage_lamp_3cables",
         "can_bang_den_treo"
       ],
-      "mergedCount": 7,
+      "mergedCount": 14,
       "chapterTitle": "Chương 2. Vectơ và hệ tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
-      "updatedAt": "26/12/2026"
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C2_LASER_MIRROR",
@@ -918,8 +935,8 @@
       "sceneKeys": [
         "c2_laser_mirror_oxy"
       ],
-      "mergedCount": 5,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 10,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C2_FLYCAM_OXYZ",
@@ -942,8 +959,8 @@
       "sceneKeys": [
         "c2_flycam_stadium_xyz"
       ],
-      "mergedCount": 5,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 10,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my293fc4_3",
@@ -966,8 +983,8 @@
       "sceneKeys": [
         "b2_c2_two_balloons_xyz"
       ],
-      "mergedCount": 2,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 4,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_my293fc5_4",
@@ -990,8 +1007,8 @@
       "sceneKeys": [
         "b2_c2_crane_work_xyz"
       ],
-      "mergedCount": 2,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 4,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C3_OUTLIER_HIST",
@@ -1018,8 +1035,8 @@
         "b2_c3_cycling_iqr_hist",
         "thong_ke_gop_mau"
       ],
-      "mergedCount": 9,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 18,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_EDIT_my4ckz0d",
@@ -1040,8 +1057,9 @@
       "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
       "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
       "sceneKeys": [],
-      "mergedCount": 1,
-      "levelTier": "chuan"
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C3_MISSING_FREQ",
@@ -1066,8 +1084,8 @@
         "c3_missing_freq",
         "b2_c3_orange_q1_variance"
       ],
-      "mergedCount": 6,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 12,
+      "updatedAt": "27/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C3_BATTERY_STDDEV",
@@ -1091,8 +1109,8 @@
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 5,
-      "updatedAt": "26/12/2026"
+      "mergedCount": 10,
+      "updatedAt": "27/12/2026"
     }
   ],
   "runtimePatches": [
