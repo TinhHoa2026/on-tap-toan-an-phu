@@ -83,6 +83,220 @@ window.REGISTER_QUESTIONS=function(qArray,opts){if(!Array.isArray(qArray))return
 function downloadEmbeddedWordTemplate(){const a=document.createElement("a");a.href="tai-nguyen/Mau_Cau_Hoi_Toan_4_Dang_Chuan_V6.docx";a.download="Mau_Cau_Hoi_Toan_4_Dang_Chuan_V6.docx";document.body.appendChild(a);a.click();document.body.removeChild(a);}
 let currentUser={name:"",cls:"",grade:"",role:"student",email:""};let gmailModalRole="student";let selectedFolderGrade="10";let expandedLessonDrawerKey="";let pendingPasswordExam=null;let activeExamMeta=null;let preparedQuestions=[];let timeLeft=15*60;let timerInterval;let tabSwitchCount=0;let isSubmitted=false;let examRecords=[];let currentStatTab="students";let wordUploadDrafts={};function loadExamRecordsFromStorage(){try{examRecords=otapReadJson('AN_PHU_EXAM_RECORDS',[]);}catch(e){examRecords=[];}}
 function saveExamRecordsToStorage(){otapWriteJson('AN_PHU_EXAM_RECORDS',examRecords);}
+const OTAP_DEFAULT_SHEETS_URL="https://script.google.com/macros/s/AKfycbzcfIJe4hJbIu9DbWye9duvuMCAc9WaNZReL54GM1NORxjQqmr0NVUsERgI38S7rCUT/exec";
+function otapNormalizeViText(s){
+  const raw=String(s==null?"":s);
+  try{return raw.normalize("NFC").replace(/\s+/g," ").trim();}catch(_){return raw.replace(/\s+/g," ").trim();}
+}
+function otapNormalizeExamKey(s){
+  return otapNormalizeViText(s).toUpperCase();
+}
+function otapNormalizeClassKey(s){
+  return otapNormalizeViText(s).toUpperCase().replace(/\s+/g,"");
+}
+function otapNormalizeScoreNumber(v){
+  if(typeof v==="number")return isFinite(v)?v:0;
+  const txt=String(v==null?"":v).trim().replace(",",".");
+  const num=parseFloat(txt);
+  return isFinite(num)?num:0;
+}
+function otapFormatSheetTime(t){
+  const raw=String(t==null?"":t).trim();
+  if(!raw)return "";
+  if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(raw)){
+    const d=new Date(raw);
+    if(!isNaN(d.getTime()))return d.toLocaleString("vi-VN");
+  }
+  return raw;
+}
+function otapIsValidExamRecord(r){
+  if(!r||typeof r!=="object")return false;
+  return Boolean(otapNormalizeViText(r.name)||otapNormalizeViText(r.exam));
+}
+function otapGetSiteConfig(){
+  if(siteConfig&&typeof siteConfig==="object")return siteConfig;
+  try{
+    const saved=JSON.parse(localStorage.getItem("SITE_CONFIG_CFG")||"null");
+    if(saved&&typeof saved==="object")return saved;
+  }catch(_){}
+  return {sheetsUrl:OTAP_DEFAULT_SHEETS_URL};
+}
+function otapGetSheetsUrl(){
+  if(siteConfig&&siteConfig.sheetsUrl&&String(siteConfig.sheetsUrl).trim()){
+    return String(siteConfig.sheetsUrl).trim();
+  }
+  try{
+    const saved=JSON.parse(localStorage.getItem("SITE_CONFIG_CFG")||"null");
+    if(saved&&saved.sheetsUrl&&String(saved.sheetsUrl).trim()){
+      if(siteConfig&&typeof siteConfig==="object")siteConfig.sheetsUrl=String(saved.sheetsUrl).trim();
+      return String(saved.sheetsUrl).trim();
+    }
+  }catch(_){}
+  try{
+    const inp=document.getElementById("adm-sheets-url");
+    if(inp&&inp.value&&String(inp.value).trim())return String(inp.value).trim();
+  }catch(_){}
+  return OTAP_DEFAULT_SHEETS_URL;
+}
+function otapGetExamRecords(){
+  if(!Array.isArray(examRecords)||examRecords.length===0){
+    try{loadExamRecordsFromStorage();}catch(_){}
+  }
+  if(!Array.isArray(examRecords)){
+    examRecords=[];
+    return examRecords;
+  }
+  const cleaned=examRecords.filter(otapIsValidExamRecord);
+  if(cleaned.length!==examRecords.length){
+    examRecords=cleaned;
+    try{saveExamRecordsToStorage();}catch(_){}
+  }
+  return examRecords;
+}
+function otapSetExamRecords(arr){
+  examRecords=Array.isArray(arr)?arr.filter(otapIsValidExamRecord):[];
+  saveExamRecordsToStorage();
+  return examRecords;
+}
+function otapBuildExamRecordDedupKey(r){
+  if(!r)return "";
+  return [
+    otapFormatSheetTime(r.time),
+    otapNormalizeClassKey(r.cls),
+    otapNormalizeViText(r.name).toLowerCase(),
+    otapNormalizeExamKey(r.exam)
+  ].join("|");
+}
+function otapParseScoresResponsePayload(rawTxt){
+  let parsed=null;
+  try{parsed=JSON.parse(rawTxt);}catch(_){return null;}
+  if(Array.isArray(parsed))return parsed;
+  if(parsed&&typeof parsed==="object"){
+    if(Array.isArray(parsed.data))return parsed.data;
+    if(Array.isArray(parsed.rows))return parsed.rows;
+    if(Array.isArray(parsed.records))return parsed.records;
+    if(Array.isArray(parsed.scores))return parsed.scores;
+    if(Array.isArray(parsed.items))return parsed.items;
+    if(Array.isArray(parsed.result))return parsed.result;
+    if(Array.isArray(parsed.values))return parsed.values;
+  }
+  return null;
+}
+function otapNormalizeSheetRowToRecord(row){
+  if(!row)return null;
+  let timeVal="",nameVal="",clsVal="",examVal="",scoreVal=0,detailVal="",roomCodeVal="";
+  if(Array.isArray(row)){
+    timeVal=row[0];
+    nameVal=row[1];
+    clsVal=row[2];
+    examVal=row[3];
+    scoreVal=row[4];
+    detailVal=row[5];
+    roomCodeVal=row[6]||"";
+    const h0=String(timeVal||"").toLowerCase();
+    const h1=String(nameVal||"").toLowerCase();
+    if((h0.indexOf("thời gian")!==-1||h0==="time"||h0==="timestamp")&&(h1.indexOf("họ")!==-1||h1==="name")){
+      return null;
+    }
+  }else if(typeof row==="object"){
+    timeVal=row.time!==undefined?row.time:(row.timestamp!==undefined?row.timestamp:(row.thoiGian!==undefined?row.thoiGian:""));
+    nameVal=row.name!==undefined?row.name:(row.studentName!==undefined?row.studentName:(row.hoTen!==undefined?row.hoTen:""));
+    clsVal=row.cls!==undefined?row.cls:(row.className!==undefined?row.className:(row.lop!==undefined?row.lop:""));
+    examVal=row.exam!==undefined?row.exam:(row.examId!==undefined?row.examId:(row.maDe!==undefined?row.maDe:""));
+    scoreVal=row.score!==undefined?row.score:(row.diem!==undefined?row.diem:0);
+    detailVal=row.detail!==undefined?row.detail:(row.chiTiet!==undefined?row.chiTiet:"");
+    roomCodeVal=row.roomCode!==undefined?row.roomCode:(row.maPhong!==undefined?row.maPhong:"");
+  }else{
+    return null;
+  }
+  const cleanName=otapNormalizeViText(nameVal);
+  const cleanCls=otapNormalizeClassKey(clsVal);
+  const cleanExam=otapNormalizeViText(examVal);
+  const cleanRoom=otapNormalizeExamKey(roomCodeVal);
+  if(!cleanName&&!cleanExam)return null;
+  const cleanTime=otapFormatSheetTime(timeVal);
+  const cleanDetail=otapNormalizeViText(detailVal);
+  const tabMatch=cleanDetail.match(/Tab[:\s]*(\d+)/i);
+  const tabNum=tabMatch?parseInt(tabMatch[1],10)||0:0;
+  return {
+    time:cleanTime,
+    name:cleanName,
+    cls:cleanCls,
+    exam:cleanExam,
+    roomCode:cleanRoom,
+    score:otapNormalizeScoreNumber(scoreVal),
+    detail:cleanDetail,
+    tabSwitches:tabNum,
+    status:"DONE"
+  };
+}
+async function otapPullScoresFromGoogleSheets(options){
+  const opts=options&&typeof options==="object"?options:{};
+  const sheetsEndpoint=otapGetSheetsUrl();
+  if(!sheetsEndpoint){
+    return {ok:false,fetchedTotal:0,validRows:0,skippedEmpty:0,added:0,total:otapGetExamRecords().length,error:"Chưa cấu hình URL Google Sheets trong Quản trị.",rawNotJson:false,sheetsUrl:""};
+  }
+  const curRecs=otapGetExamRecords();
+  try{
+    const sep=sheetsEndpoint.indexOf("?")!==-1?"&":"?";
+    const resp=await fetch(sheetsEndpoint+sep+"action=getScores&t="+Date.now());
+    const rawTxt=await resp.text();
+    const rows=otapParseScoresResponsePayload(rawTxt);
+    if(!Array.isArray(rows)){
+      return {ok:false,fetchedTotal:0,validRows:0,skippedEmpty:0,added:0,total:curRecs.length,error:"Google Sheets trả về trang không phải JSON (kiểm tra quyền Web App: 'Bất kỳ ai' & triển khai phiên bản mới).",rawNotJson:true,sheetsUrl:sheetsEndpoint};
+    }
+    const existingKeys=new Set();
+    for(let i=0;i<curRecs.length;i++){
+      const k=otapBuildExamRecordDedupKey(curRecs[i]);
+      if(k)existingKeys.add(k);
+    }
+    let validRows=0;
+    let skippedEmpty=0;
+    let added=0;
+    for(let j=0;j<rows.length;j++){
+      const rec=otapNormalizeSheetRowToRecord(rows[j]);
+      if(!rec){skippedEmpty++;continue;}
+      validRows++;
+      const k=otapBuildExamRecordDedupKey(rec);
+      if(!existingKeys.has(k)){
+        existingKeys.add(k);
+        curRecs.push(rec);
+        added++;
+      }
+    }
+    examRecords=curRecs;
+    if(added>0||opts.forceSave)saveExamRecordsToStorage();
+    window._otapLastScoresSyncTs=Date.now();
+    return {ok:true,fetchedTotal:rows.length,validRows:validRows,skippedEmpty:skippedEmpty,added:added,total:curRecs.length,error:"",rawNotJson:false,sheetsUrl:sheetsEndpoint};
+  }catch(err){
+    return {ok:false,fetchedTotal:0,validRows:0,skippedEmpty:0,added:0,total:curRecs.length,error:String(err&&err.message?err.message:err),rawNotJson:false,sheetsUrl:sheetsEndpoint};
+  }
+}
+function otapExposeGlobalBridges(){
+  try{
+    Object.defineProperty(window,"siteConfig",{
+      get:function(){return siteConfig;},
+      set:function(v){if(v&&typeof v==="object")siteConfig=v;},
+      configurable:true
+    });
+  }catch(_){}
+  try{
+    Object.defineProperty(window,"examRecords",{
+      get:function(){return examRecords;},
+      set:function(v){examRecords=Array.isArray(v)?v:[];},
+      configurable:true
+    });
+  }catch(_){}
+  try{
+    Object.defineProperty(window,"currentUser",{
+      get:function(){return currentUser;},
+      set:function(v){if(v&&typeof v==="object")currentUser=v;},
+      configurable:true
+    });
+  }catch(_){}
+}
+otapExposeGlobalBridges();
+
 function loadSavedCustomQuestions(){try{const delSet=getDeletedBankQuestionIdsSet();if(delSet.size>0&&Array.isArray(window.ALL_QUESTIONS)){window.ALL_QUESTIONS=window.ALL_QUESTIONS.filter(q=>q&&!delSet.has(q.id));}const saved=otapReadJson('CUSTOM_WORD_QUESTIONS',[]);if(Array.isArray(saved)&&saved.length>0){window.REGISTER_QUESTIONS(saved,{overrideExisting:true});}}catch(e){}}
 let _lastPopulatedClass="";let _otapBootstrapped=false;function getStudentRosterMap(){if(typeof window.STUDENT_ROSTER!=="undefined"&&window.STUDENT_ROSTER&&typeof window.STUDENT_ROSTER==="object"){return window.STUDENT_ROSTER;}
 try{if(typeof STUDENT_ROSTER!=="undefined"&&STUDENT_ROSTER&&typeof STUDENT_ROSTER==="object"){return STUDENT_ROSTER;}}catch(_){}
@@ -6851,16 +7065,160 @@ html+=`
 ${bodyHtml}
 </div></div>
 `;});html+=`</div></div>`;panel.innerHTML=html;otapRestorePanelOpenState(panel,_v41Snap);}
-function openStatsDashboard(){if(!hasStaffCapability('viewStats'))return;otapPushNavSnapshot();hideAllPortalViews();document.getElementById('view-stats-dashboard').classList.remove('hidden');const examSel=document.getElementById('stat-exam-filter');const allExams=getAllExamsList();const extraIds=[...new Set(examRecords.map(r=>r.exam))].filter(id=>!allExams.some(e=>e.id===id));let opts=`<option value="ALL">-- Tất cả đề --</option>`;allExams.forEach(ex=>{opts+=`<option value="${ex.id}">${ex.title}</option>`;});extraIds.forEach(id=>{opts+=`<option value="${id}">${id}</option>`;});examSel.innerHTML=opts;const clsSel=document.getElementById('stat-class-filter');const allClasses=Object.keys(STUDENT_ROSTER);clsSel.innerHTML=`<option value="ALL">-- Tất cả 45 lớp --</option>`+allClasses.map(c=>`<option value="${c}">Lớp ${c}</option>`).join('');refreshStatsDashboard();}
-async function syncFromGoogleSheets(){const sheetsEndpoint=siteConfig.sheetsUrl||"";if(!sheetsEndpoint){const m0=document.getElementById('sheets-sync-msg');if(m0)m0.innerText="⚠️ Chưa cấu hình link Google Sheets trong Quản trị.";return;}const btn=document.getElementById('btn-sync-sheets');const msg=document.getElementById('sheets-sync-msg');if(btn){btn.disabled=true;btn.innerText="⏳ Đang đồng bộ...";}if(msg)msg.innerText="Đang kết nối tới Google Sheets...";try{const sep=sheetsEndpoint.includes("?")?"&":"?";const resp=await fetch(sheetsEndpoint+sep+"action=getScores&t="+Date.now());const rawTxt=await resp.text();let data=null;try{data=JSON.parse(rawTxt);}catch(_){if(msg)msg.innerText="⚠️ Google Sheets trả về trang không phải JSON (kiểm tra quyền Web App: 'Bất kỳ ai' & triển khai lại phiên bản mới).";if(btn){btn.disabled=false;btn.innerText="🔄 Tải từ Google Sheets";}return;}const rowsArr=Array.isArray(data)?data:(data&&(Array.isArray(data.data)?data.data:(Array.isArray(data.rows)?data.rows:(Array.isArray(data.records)?data.records:[]))));if(Array.isArray(rowsArr)&&rowsArr.length>0){data=rowsArr;const existingKeys=new Set(examRecords.map(r=>`${r.time}_${r.cls}_${r.name}_${r.exam}`));let added=0;data.forEach(row=>{const key=`${row.time}_${row.cls}_${row.name}_${row.exam}`;if(!existingKeys.has(key)){examRecords.push({time:row.time||"",name:row.name||"",cls:row.cls||"",exam:row.exam||"",score:parseFloat(row.score)||0,detail:row.detail||"",tabSwitches:parseInt((String(row.detail).match(/Tab:(\d+)/)||[0,0])[1])||0,status:"DONE"});added++;}});saveExamRecordsToStorage();if(msg)msg.innerText=`✔ Đã tải thêm ${added} lượt nộp bài mới từ Sheets (Tổng: ${examRecords.length}).`;}else{if(msg)msg.innerText=`ℹ️ Google Sheets hiện có 0 dòng bài đã nộp (lưu trên máy: ${examRecords.length} lượt — HS cần bấm 'Nộp bài' để ghi lên Sheets).`;}}catch(err){if(msg)msg.innerText=`⚠️ Lỗi kết nối Google Sheets (${err.message||err}) — đang hiển thị ${examRecords.length} lượt lưu trên máy.`;}
-if(btn){btn.disabled=false;btn.innerText="🔄 Tải từ Google Sheets";}refreshStatsDashboard();}
-function getFilteredRecords(){const examId=document.getElementById('stat-exam-filter').value;const clsFilter=document.getElementById('stat-class-filter').value;const visibleExIds=(currentUser.role==="teacher")?new Set(getAllExamsList(true).flatMap(e=>[String(e.id),String(e.title||"")])):null;return examRecords.filter(r=>{if(visibleExIds&&!visibleExIds.has(String(r.exam||"")))return false;const matchExam=examId==="ALL"||r.exam===examId;const matchCls=clsFilter==="ALL"||r.cls===clsFilter;return matchExam&&matchCls;});}
+function otapRefreshStatExamFilterOptions(){
+  const examSel=document.getElementById('stat-exam-filter');
+  if(!examSel)return;
+  const prevVal=examSel.value||"ALL";
+  const allExams=typeof getAllExamsList==="function"?getAllExamsList(true):[];
+  const knownIds=new Set(allExams.map(function(e){return e&&e.id?otapNormalizeExamKey(e.id):"";}).filter(Boolean));
+  const extraList=[];
+  const seenExtra=new Set();
+  const recs=otapGetExamRecords();
+  for(let i=0;i<recs.length;i++){
+    const exId=otapNormalizeViText(recs[i]&&recs[i].exam);
+    if(!exId)continue;
+    const norm=exId.toUpperCase();
+    if(!knownIds.has(norm)&&!seenExtra.has(norm)){
+      seenExtra.add(norm);
+      extraList.push(exId);
+    }
+  }
+  let opts='<option value="ALL">-- Tất cả đề --</option>';
+  allExams.forEach(function(ex){
+    if(ex&&ex.id)opts+='<option value="'+otapEscapeHtmlAttr(ex.id)+'">'+otapEscapeHtmlAttr(ex.title||ex.id)+'</option>';
+  });
+  extraList.forEach(function(id){
+    opts+='<option value="'+otapEscapeHtmlAttr(id)+'">'+otapEscapeHtmlAttr(id)+'</option>';
+  });
+  examSel.innerHTML=opts;
+  const hasPrev=Array.from(examSel.options).some(function(o){return o.value===prevVal;});
+  examSel.value=hasPrev?prevVal:"ALL";
+}
+function openStatsDashboard(){
+  if(!hasStaffCapability('viewStats'))return;
+  otapPushNavSnapshot();
+  hideAllPortalViews();
+  document.getElementById('view-stats-dashboard').classList.remove('hidden');
+  loadExamRecordsFromStorage();
+  otapRefreshStatExamFilterOptions();
+  const clsSel=document.getElementById('stat-class-filter');
+  const roster=typeof getStudentRosterMap==="function"?getStudentRosterMap():(typeof STUDENT_ROSTER!=="undefined"?STUDENT_ROSTER:{});
+  const allClasses=Object.keys(roster);
+  clsSel.innerHTML='<option value="ALL">-- Tất cả '+allClasses.length+' lớp --</option>'+allClasses.map(function(c){return '<option value="'+c+'">Lớp '+c+'</option>';}).join('');
+  refreshStatsDashboard();
+  const doneCount=otapGetExamRecords().filter(function(r){return r&&r.status==="DONE"&&(r.name||r.exam);}).length;
+  const lastSync=Number(window._otapLastScoresSyncTs||0);
+  if(otapGetSheetsUrl()&&(doneCount===0||(Date.now()-lastSync>15000))){
+    syncFromGoogleSheets();
+  }
+}
+async function syncFromGoogleSheets(){
+  const btn=document.getElementById('btn-sync-sheets');
+  const msg=document.getElementById('sheets-sync-msg');
+  if(btn){btn.disabled=true;btn.innerText="⏳ Đang đồng bộ...";}
+  if(msg)msg.innerText="Đang kết nối tới Google Sheets...";
+  const res=await otapPullScoresFromGoogleSheets();
+  if(res.ok){
+    if(res.validRows>0){
+      const skipNote=res.skippedEmpty>0?(" • bỏ qua "+res.skippedEmpty+" dòng trống"):"";
+      if(msg)msg.innerText="✔ Đã tải "+res.validRows+" bài hợp lệ (+"+res.added+" mới) từ Google Sheets (Tổng lưu: "+res.total+skipNote+").";
+    }else{
+      if(msg)msg.innerText="ℹ️ Google Sheets hiện có 0 bài hợp lệ (lưu trên máy: "+res.total+" lượt — HS cần bấm 'Nộp bài' để ghi lên Sheets).";
+    }
+  }else{
+    if(msg)msg.innerText="⚠️ "+res.error+" (đang hiển thị "+res.total+" lượt lưu trên máy).";
+  }
+  if(btn){btn.disabled=false;btn.innerText="🔄 Tải từ Google Sheets";}
+  otapRefreshStatExamFilterOptions();
+  refreshStatsDashboard();
+  return res;
+}
+function getFilteredRecords(){
+  const examSel=document.getElementById('stat-exam-filter');
+  const clsSel=document.getElementById('stat-class-filter');
+  const examId=examSel?examSel.value:"ALL";
+  const clsFilter=clsSel?clsSel.value:"ALL";
+  const examNorm=otapNormalizeExamKey(examId);
+  const clsNorm=otapNormalizeClassKey(clsFilter);
+  const allEx=typeof getAllExamsList==="function"?getAllExamsList(true):[];
+  const selectedExObj=examId!=="ALL"?allEx.find(function(e){return e&&otapNormalizeExamKey(e.id)===examNorm;}):null;
+  const selectedTitleNorm=selectedExObj&&selectedExObj.title?otapNormalizeExamKey(selectedExObj.title):"";
+  const visibleExIds=(currentUser&&currentUser.role==="teacher")?new Set(allEx.flatMap(function(e){return [otapNormalizeExamKey(e.id),otapNormalizeExamKey(e.title||"")];}).filter(Boolean)):null;
+  return otapGetExamRecords().filter(function(r){
+    if(!r)return false;
+    const rName=otapNormalizeViText(r.name);
+    const rExamNorm=otapNormalizeExamKey(r.exam);
+    if(!rName&&!rExamNorm)return false;
+    if(visibleExIds&&rExamNorm&&!visibleExIds.has(rExamNorm))return false;
+    const matchExam=examId==="ALL"||rExamNorm===examNorm||(selectedTitleNorm&&rExamNorm===selectedTitleNorm);
+    const matchCls=clsFilter==="ALL"||otapNormalizeClassKey(r.cls)===clsNorm;
+    return matchExam&&matchCls;
+  });
+}
 function refreshStatsDashboard(){const recs=getFilteredRecords();const doneRecs=recs.filter(r=>r.status==="DONE");const uniqueStudents=new Set(doneRecs.map(r=>`${r.cls}_${r.name}`));const uniqueExams=new Set(doneRecs.map(r=>r.exam));const totalSub=doneRecs.length;const avgScore=totalSub>0?(doneRecs.reduce((s,r)=>s+Number(r.score),0)/totalSub):0;const avgPct=(avgScore*10).toFixed(2);document.getElementById('kpi-sessions').innerText=uniqueExams.size||(doneRecs.length>0?1:0);document.getElementById('kpi-students').innerText=uniqueStudents.size;document.getElementById('kpi-submissions').innerText=totalSub;document.getElementById('kpi-accuracy').innerText=avgPct+"%";document.getElementById('kpi-avg-score').innerText=avgScore.toFixed(2);renderStatTabContent();}
 function switchStatTab(tab){currentStatTab=tab;['students','doing','violations','scores','distribution','ranking','essay'].forEach(t=>{const el=document.getElementById('snav-'+t);if(el)el.classList.toggle('active',t===tab);});document.getElementById('stat-filter-bar').classList.toggle('hidden',['distribution','ranking','essay'].includes(tab));renderStatTabContent();}
-function buildStudentRosterStatusRows(){const examId=document.getElementById('stat-exam-filter').value;const clsFilter=document.getElementById('stat-class-filter').value;const statusFilter=document.getElementById('stat-status-filter').value;const searchName=document.getElementById('stat-search-name').value.trim().toLowerCase();let targetClasses=[];if(clsFilter!=="ALL"){targetClasses=[clsFilter];}else if(examId!=="ALL"){const exObj=getAllExamsList().find(e=>e.id===examId);const g=exObj?exObj.grade:(examId.includes("11")?"11":(examId.includes("12")?"12":"10"));targetClasses=Object.keys(STUDENT_ROSTER).filter(c=>c.startsWith(g));}else{targetClasses=Object.keys(STUDENT_ROSTER);}
-const relevantRecs=examRecords.filter(r=>examId==="ALL"||r.exam===examId);let rows=[];let stt=1;targetClasses.forEach(cls=>{const list=STUDENT_ROSTER[cls]||[];list.forEach(name=>{if(searchName&&!name.toLowerCase().includes(searchName))return;const stuRecs=relevantRecs.filter(r=>r.cls===cls&&r.name===name);const doneList=stuRecs.filter(r=>r.status==="DONE");const doingList=stuRecs.filter(r=>r.status==="DOING");let statusCode="NONE";let statusText="Chưa làm";let bestScore="-";let lastTime="-";if(doneList.length>0){statusCode="DONE";statusText="Đã làm";bestScore=Math.max(...doneList.map(r=>Number(r.score))).toFixed(2);lastTime=doneList[doneList.length-1].time;}else if(doingList.length>0){statusCode="DOING";statusText="Đang làm";lastTime=doingList[doingList.length-1].time;}
-if(statusFilter!=="ALL"&&statusCode!==statusFilter)return;rows.push({stt:stt++,name,cls,statusCode,statusText,attempts:`${doneList.length}/1`,bestScore,lastTime
-});});});return rows;}
+function buildStudentRosterStatusRows(){
+  const examId=document.getElementById('stat-exam-filter').value;
+  const clsFilter=document.getElementById('stat-class-filter').value;
+  const statusFilter=document.getElementById('stat-status-filter').value;
+  const searchName=otapNormalizeViText(document.getElementById('stat-search-name').value).toLowerCase();
+  const roster=typeof getStudentRosterMap==="function"?getStudentRosterMap():(typeof STUDENT_ROSTER!=="undefined"?STUDENT_ROSTER:{});
+  const examNorm=otapNormalizeExamKey(examId);
+  const allEx=typeof getAllExamsList==="function"?getAllExamsList(true):[];
+  const exObj=examId!=="ALL"?allEx.find(function(e){return e&&otapNormalizeExamKey(e.id)===examNorm;}):null;
+  const exTitleNorm=exObj&&exObj.title?otapNormalizeExamKey(exObj.title):"";
+  let targetClasses=[];
+  if(clsFilter!=="ALL"){
+    targetClasses=[clsFilter];
+  }else if(examId!=="ALL"){
+    const g=exObj&&exObj.grade?String(exObj.grade):(examNorm.indexOf("11")!==-1?"11":(examNorm.indexOf("12")!==-1?"12":"10"));
+    targetClasses=Object.keys(roster).filter(function(c){return c.indexOf(g)===0;});
+  }else{
+    targetClasses=Object.keys(roster);
+  }
+  const relevantRecs=otapGetExamRecords().filter(function(r){
+    if(!r)return false;
+    const rExamNorm=otapNormalizeExamKey(r.exam);
+    return examId==="ALL"||rExamNorm===examNorm||(exTitleNorm&&rExamNorm===exTitleNorm);
+  });
+  const rows=[];
+  let stt=1;
+  targetClasses.forEach(function(cls){
+    const clsKey=otapNormalizeClassKey(cls);
+    const list=roster[cls]||[];
+    list.forEach(function(name){
+      const nameNorm=otapNormalizeViText(name).toLowerCase();
+      if(searchName&&nameNorm.indexOf(searchName)===-1)return;
+      const stuRecs=relevantRecs.filter(function(r){
+        return otapNormalizeClassKey(r.cls)===clsKey&&otapNormalizeViText(r.name).toLowerCase()===nameNorm;
+      });
+      const doneList=stuRecs.filter(function(r){return String(r.status||"DONE").toUpperCase()==="DONE";});
+      const doingList=stuRecs.filter(function(r){return String(r.status||"").toUpperCase()==="DOING";});
+      let statusCode="NONE";
+      let statusText="Chưa làm";
+      let bestScore="-";
+      let lastTime="-";
+      if(doneList.length>0){
+        statusCode="DONE";
+        statusText="Đã làm";
+        let mx=0;
+        for(let d=0;d<doneList.length;d++){
+          const sc=otapNormalizeScoreNumber(doneList[d].score);
+          if(d===0||sc>mx)mx=sc;
+        }
+        bestScore=mx.toFixed(2);
+        lastTime=doneList[doneList.length-1].time||"-";
+      }else if(doingList.length>0){
+        statusCode="DOING";
+        statusText="Đang làm";
+        lastTime=doingList[doingList.length-1].time||"-";
+      }
+      if(statusFilter!=="ALL"&&statusCode!==statusFilter)return;
+      rows.push({stt:stt++,name:name,cls:cls,statusCode:statusCode,statusText:statusText,attempts:doneList.length+"/1",bestScore:bestScore,lastTime:lastTime});
+    });
+  });
+  return rows;
+}
 function renderStatTabContent(){const body=document.getElementById('stat-tab-body');const recs=getFilteredRecords();const doneRecs=recs.filter(r=>r.status==="DONE");if(currentStatTab==="students"){const rows=buildStudentRosterStatusRows();const displayRows=rows.slice(0,200);body.innerHTML=`
 <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">
 Hiển thị <b>${displayRows.length}</b> / <b>${rows.length}</b> học sinh.
@@ -6889,10 +7247,69 @@ ${buckets.map(b=>{const cnt=doneRecs.filter(r=>Number(r.score)>=b.min&&Number(r.
 `;}else if(currentStatTab==="ranking"){const total=doneRecs.length;const gioi=doneRecs.filter(r=>Number(r.score)>=8.0).length;const kha=doneRecs.filter(r=>Number(r.score)>=6.5&&Number(r.score)<8.0).length;const tb=doneRecs.filter(r=>Number(r.score)>=5.0&&Number(r.score)<6.5).length;const yeu=doneRecs.filter(r=>Number(r.score)<5.0).length;const pct=(n)=>total>0?((n/total)*100).toFixed(2)+"%":"0.00%";body.innerHTML=`
 <table class="data-table"><thead><tr><th>Mức xếp loại</th><th>Thang điểm</th><th>Số lượng</th><th>Tỷ lệ</th></tr></thead><tbody><tr><td class="status-done">Giỏi</td><td>8.00 – 10.0</td><td><b>${gioi}</b></td><td><b>${pct(gioi)}</b></td></tr><tr><td style="color:var(--primary); font-weight:700;">Khá</td><td>6.50 – 7.99</td><td><b>${kha}</b></td><td><b>${pct(kha)}</b></td></tr><tr><td class="status-doing">Trung bình</td><td>5.00 – 6.49</td><td><b>${tb}</b></td><td><b>${pct(tb)}</b></td></tr><tr><td class="status-none">Chưa đạt</td><td>Dưới 5.00</td><td><b>${yeu}</b></td><td><b>${pct(yeu)}</b></td></tr><tr style="background:#f1f5f9;"><td><b>TỔNG CỘNG</b></td><td>0.00 – 10.0</td><td><b>${total}</b></td><td><b>100%</b></td></tr></tbody></table>
 `;}else if(currentStatTab==="essay"){body.innerHTML=`<div style="padding:14px;color:#1d4ed8;font-weight:700;">⏳ Đang nạp mô-đun Chấm tự luận (tải lười)...</div>`;otapEnsureEssayGraderLoaded().then(ok=>{if(ok&&window.OTAP_ESSAY_GRADER)window.OTAP_ESSAY_GRADER.renderTeacherDashboard();else body.innerHTML=`<div style="padding:14px;color:#dc2626;">❌ Không tải được tệp js/essay_grader.js — hãy kiểm tra đã tải đủ file lên GitHub.</div>`;});}}
-function exportCurrentViewToExcel(){if(typeof XLSX==='undefined'){alert("Đang tải thư viện xuất Excel, vui lòng thử lại sau 2 giây.");return;}
-const examId=document.getElementById('stat-exam-filter').value;const clsFilter=document.getElementById('stat-class-filter').value;const wb=XLSX.utils.book_new();const studentRows=buildStudentRosterStatusRows().map(r=>({"STT":r.stt,"Họ và tên":r.name,"Lớp":r.cls,"Trạng thái":r.statusText,"Số lượt làm":r.attempts,"Điểm cao nhất":r.bestScore==="-"?"":Number(r.bestScore),"Thời gian nộp":r.lastTime
-}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(studentRows),"Danh_Sach_Hoc_Sinh");const doneRecs=getFilteredRecords().filter(r=>r.status==="DONE");const scoreRows=doneRecs.map((r,idx)=>({"STT":idx+1,"Thời gian nộp":r.time,"Họ và tên":r.name,"Lớp":r.cls,"Mã đề":r.exam,"Điểm số":Number(r.score),"Chi tiết":r.detail,"Số lần chuyển tab":r.tabSwitches||0
-}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(scoreRows.length>0?scoreRows:[{"Ghi chú":"Chưa có bài nộp"}]),"Bang_Diem");const total=doneRecs.length;const gioi=doneRecs.filter(r=>Number(r.score)>=8.0).length;const kha=doneRecs.filter(r=>Number(r.score)>=6.5&&Number(r.score)<8.0).length;const tb=doneRecs.filter(r=>Number(r.score)>=5.0&&Number(r.score)<6.5).length;const yeu=doneRecs.filter(r=>Number(r.score)<5.0).length;const rankRows=[{"Xếp loại":"Giỏi","Số lượng":gioi,"Tỷ lệ (%)":total?+(gioi*100/total).toFixed(2):0},{"Xếp loại":"Khá","Số lượng":kha,"Tỷ lệ (%)":total?+(kha*100/total).toFixed(2):0},{"Xếp loại":"Trung bình","Số lượng":tb,"Tỷ lệ (%)":total?+(tb*100/total).toFixed(2):0},{"Xếp loại":"Chưa đạt","Số lượng":yeu,"Tỷ lệ (%)":total?+(yeu*100/total).toFixed(2):0},{"Xếp loại":"TỔNG CỘNG","Số lượng":total,"Tỷ lệ (%)":total?100:0}];XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rankRows),"Xep_Loai");const fileName=`Bang_Diem_Toan_THPT_An_Phu_${clsFilter}_${examId}_${new Date().toISOString().slice(0,10)}.xlsx`;XLSX.writeFile(wb,fileName);}
+async function exportCurrentViewToExcel(){
+  const okX=typeof otapEnsureVendorLib==="function"?await otapEnsureVendorLib("xlsx"):(typeof XLSX!=="undefined");
+  if(!okX||typeof XLSX==="undefined"){
+    alert("Không thể tải thư viện xuất Excel (XLSX). Vui lòng kiểm tra kết nối mạng rồi thử lại.");
+    return;
+  }
+  const doneBefore=otapGetExamRecords().filter(function(r){return r&&r.status==="DONE"&&(r.name||r.exam);}).length;
+  const lastSync=Number(window._otapLastScoresSyncTs||0);
+  if(otapGetSheetsUrl()&&(doneBefore===0||(Date.now()-lastSync>30000))){
+    const msgEl=document.getElementById('sheets-sync-msg');
+    if(msgEl)msgEl.innerText="⏳ Đang đồng bộ điểm mới nhất từ Google Sheets trước khi xuất Excel...";
+    await syncFromGoogleSheets();
+  }
+  const examId=document.getElementById('stat-exam-filter').value;
+  const clsFilter=document.getElementById('stat-class-filter').value;
+  const wb=XLSX.utils.book_new();
+  const studentRows=buildStudentRosterStatusRows().map(function(r){
+    return {
+      "STT":r.stt,
+      "Họ và tên":r.name,
+      "Lớp":r.cls,
+      "Trạng thái":r.statusText,
+      "Số lượt làm":r.attempts,
+      "Điểm cao nhất":r.bestScore==="-"?"":Number(r.bestScore),
+      "Thời gian nộp":r.lastTime
+    };
+  });
+  const wsStu=XLSX.utils.json_to_sheet(studentRows.length>0?studentRows:[{"Ghi chú":"Không có học sinh trong bộ lọc"}]);
+  wsStu["!cols"]=[{wch:6},{wch:26},{wch:10},{wch:13},{wch:12},{wch:14},{wch:20}];
+  XLSX.utils.book_append_sheet(wb,wsStu,"Danh_Sach_Hoc_Sinh");
+  const doneRecs=getFilteredRecords().filter(function(r){return r&&String(r.status||"DONE").toUpperCase()==="DONE";});
+  const scoreRows=doneRecs.map(function(r,idx){
+    return {
+      "STT":idx+1,
+      "Thời gian nộp":r.time||"",
+      "Họ và tên":r.name||"",
+      "Lớp":r.cls||"",
+      "Mã đề":r.exam||"",
+      "Điểm số":otapNormalizeScoreNumber(r.score),
+      "Chi tiết":r.detail||"",
+      "Số lần chuyển tab":Number(r.tabSwitches||0)
+    };
+  });
+  const wsScore=XLSX.utils.json_to_sheet(scoreRows.length>0?scoreRows:[{"Ghi chú":"Chưa có bài nộp"}]);
+  wsScore["!cols"]=[{wch:6},{wch:20},{wch:26},{wch:10},{wch:24},{wch:10},{wch:20},{wch:16}];
+  XLSX.utils.book_append_sheet(wb,wsScore,"Bang_Diem");
+  const total=doneRecs.length;
+  const gioi=doneRecs.filter(function(r){return otapNormalizeScoreNumber(r.score)>=8.0;}).length;
+  const kha=doneRecs.filter(function(r){const sc=otapNormalizeScoreNumber(r.score);return sc>=6.5&&sc<8.0;}).length;
+  const tb=doneRecs.filter(function(r){const sc=otapNormalizeScoreNumber(r.score);return sc>=5.0&&sc<6.5;}).length;
+  const yeu=doneRecs.filter(function(r){return otapNormalizeScoreNumber(r.score)<5.0;}).length;
+  const rankRows=[
+    {"Xếp loại":"Giỏi","Số lượng":gioi,"Tỷ lệ (%)":total?+(gioi*100/total).toFixed(2):0},
+    {"Xếp loại":"Khá","Số lượng":kha,"Tỷ lệ (%)":total?+(kha*100/total).toFixed(2):0},
+    {"Xếp loại":"Trung bình","Số lượng":tb,"Tỷ lệ (%)":total?+(tb*100/total).toFixed(2):0},
+    {"Xếp loại":"Chưa đạt","Số lượng":yeu,"Tỷ lệ (%)":total?+(yeu*100/total).toFixed(2):0},
+    {"Xếp loại":"TỔNG CỘNG","Số lượng":total,"Tỷ lệ (%)":total?100:0}
+  ];
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rankRows),"Xep_Loai");
+  const safeExam=String(examId||"ALL").replace(/[^a-zA-Z0-9_-]+/g,"_").slice(0,40);
+  const fileName="Bang_Diem_Toan_THPT_An_Phu_"+clsFilter+"_"+safeExam+"_"+new Date().toISOString().slice(0,10)+".xlsx";
+  XLSX.writeFile(wb,fileName);
+}
 function clearOldExamDataModal(){if(confirm("Xóa bộ nhớ tạm các lượt làm bài đã lưu trên trình duyệt này?")){examRecords=[];saveExamRecordsToStorage();refreshStatsDashboard();alert("Đã làm sạch bộ nhớ thống kê trên trình duyệt.");}}
 function launchMatrixExamById(examId){const targetId=String(examId??"").trim();const ex=getAllExamsList().find(e=>e&&String(e.id??"").trim()===targetId);if(!ex){alert("Không tìm thấy dữ liệu đề thi này. Vui lòng bấm '🔄 Cập nhật đề' rồi thử lại.");return;}
 if(ex.grade&&!otapCanStudentAccessGrade(ex.grade)){alert(otapStudentGradeRuleMessage(ex.grade));return;}
@@ -9444,31 +9861,41 @@ async function exportSingleExamSubmittedExcel(examId) {
     alert("Không thể tải thư viện xuất Excel (XLSX). Vui lòng kiểm tra kết nối mạng.");
     return;
   }
-  if (typeof loadExamRecordsFromStorage === "function") loadExamRecordsFromStorage();
-  const ex = (typeof getAllExamsList === "function" ? getAllExamsList(true) : []).find(item => item && item.id === examId);
+  const syncRes = await otapPullScoresFromGoogleSheets();
+  const exNorm = otapNormalizeExamKey(examId);
+  const ex = (typeof getAllExamsList === "function" ? getAllExamsList(true) : []).find(function (item) {
+    return item && otapNormalizeExamKey(item.id) === exNorm;
+  });
   const exTitle = ex ? ex.title : examId;
-  const doneRecs = (Array.isArray(examRecords) ? examRecords : []).filter(r =>
-    r && r.status === "DONE" && (String(r.exam) === String(examId) || (ex && String(r.exam) === String(ex.title)))
-  );
+  const exTitleNorm = ex && ex.title ? otapNormalizeExamKey(ex.title) : "";
+  const doneRecs = otapGetExamRecords().filter(function (r) {
+    if (!r || String(r.status || "DONE").toUpperCase() === "DOING") return false;
+    const rExamNorm = otapNormalizeExamKey(r.exam);
+    if (!rExamNorm) return false;
+    return rExamNorm === exNorm || (exTitleNorm && rExamNorm === exTitleNorm);
+  });
   if (doneRecs.length === 0) {
-    alert(`Chưa có học sinh nào hoàn thành đề "${exTitle}".\n(Nếu học sinh làm trên máy khác, thầy hãy vào mục 📊 Thống kê → bấm 🔄 Tải từ Google Sheets để đồng bộ trước).`);
+    const diag = !syncRes.ok ? ("\n\n📌 Nguyên nhân đồng bộ: " + syncRes.error) : ("\n(Đã đọc " + syncRes.validRows + " bài hợp lệ trên Google Sheets nhưng chưa có bài khớp mã đề \"" + examId + "\").");
+    alert("Chưa có học sinh nào hoàn thành đề \"" + exTitle + "\"." + diag);
     return;
   }
-  const rows = doneRecs.map((r, idx) => ({
-    "STT": idx + 1,
-    "Họ và tên": r.name || "",
-    "Lớp": r.cls || "",
-    "Thời gian nộp": r.time || "",
-    "Điểm số": isNaN(Number(r.score)) ? r.score : Number(r.score),
-    "Chi tiết bài làm": r.detail || "",
-    "Số lần chuyển tab": Number(r.tabSwitches || 0)
-  }));
+  const rows = doneRecs.map(function (r, idx) {
+    return {
+      "STT": idx + 1,
+      "Họ và tên": r.name || "",
+      "Lớp": r.cls || "",
+      "Thời gian nộp": r.time || "",
+      "Điểm số": otapNormalizeScoreNumber(r.score),
+      "Chi tiết bài làm": r.detail || "",
+      "Số lần chuyển tab": Number(r.tabSwitches || 0)
+    };
+  });
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.json_to_sheet(rows);
   ws["!cols"] = [{ wch: 6 }, { wch: 26 }, { wch: 10 }, { wch: 20 }, { wch: 10 }, { wch: 22 }, { wch: 16 }];
   XLSX.utils.book_append_sheet(wb, ws, "HS_Da_Lam");
   const safeName = String(exTitle || examId).replace(/[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF_-]+/g, "_").slice(0, 48);
-  XLSX.writeFile(wb, `DS_HS_Da_Lam_${safeName}.xlsx`);
+  XLSX.writeFile(wb, "DS_HS_Da_Lam_" + safeName + ".xlsx");
 }
 
 // 2. Bổ sung câu hỏi thiếu theo ma trận (cho cả Tạo đề AI & Sửa đề)
@@ -11240,7 +11667,7 @@ function otapEnsureWordExamLoaded(){
   if(window._otapWordExamPromise)return window._otapWordExamPromise;
   window._otapWordExamPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/word_exam_builder.js?v=20261225v41pro";
+    sc.src="js/word_exam_builder.js?v=20261227v45";
     sc.onload=()=>resolve(Boolean(window.OTAP_WORD_EXAM));
     sc.onerror=()=>{window._otapWordExamPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11396,7 +11823,7 @@ function otapEnsureEssayGraderLoaded(){
   if(window._otapEssayGraderPromise)return window._otapEssayGraderPromise;
   window._otapEssayGraderPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/essay_grader.js?v=20261225v41pro";
+    sc.src="js/essay_grader.js?v=20261227v45";
     sc.onload=()=>resolve(Boolean(window.OTAP_ESSAY_GRADER));
     sc.onerror=()=>{window._otapEssayGraderPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11906,7 +12333,7 @@ function otapEnsureOneClickUpdaterLoaded(){
   if(window._otapOcuPromise)return window._otapOcuPromise;
   window._otapOcuPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/one_click_updater.js?v=20261225v41pro";
+    sc.src="js/one_click_updater.js?v=20261227v45";
     sc.onload=()=>resolve(Boolean(window.OTAP_ONE_CLICK_UPDATER));
     sc.onerror=()=>{window._otapOcuPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11922,7 +12349,7 @@ function otapEnsureExTestStudioLoaded(){
   if(window._otapExTestPromise)return window._otapExTestPromise;
   window._otapExTestPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/extest_studio.js?v=20261225v41pro";
+    sc.src="js/extest_studio.js?v=20261227v45";
     sc.onload=()=>resolve(Boolean(window.OTAP_EXTEST_STUDIO));
     sc.onerror=()=>{window._otapExTestPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -11959,7 +12386,7 @@ function otapEnsurePasteTeachLoaded(){
   if(window._otapPasteTeachPromise)return window._otapPasteTeachPromise;
   window._otapPasteTeachPromise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/paste_teach_studio.js?v=20261225v41pro";
+    sc.src="js/paste_teach_studio.js?v=20261227v45";
     sc.onload=()=>resolve(Boolean(window.OTAP_PASTE_TEACH));
     sc.onerror=()=>{window._otapPasteTeachPromise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -12021,7 +12448,7 @@ function otapEnsureBankOptV37Loaded(){
   if(window._otapBankOptV37Promise)return window._otapBankOptV37Promise;
   window._otapBankOptV37Promise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/bank_optimizer_v37.js?v=20261225v41pro";
+    sc.src="js/bank_optimizer_v37.js?v=20261227v45";
     sc.onload=()=>resolve(Boolean(window.OTAP_BANK_OPT_V37));
     sc.onerror=()=>{window._otapBankOptV37Promise=null;resolve(false);};
     document.head.appendChild(sc);
@@ -12102,6 +12529,7 @@ const OTAP_KNTT_CANONICAL_CHAPTERS={
     {id:"T12_C6",roman:"VI",title:"Chương 6. Xác suất có điều kiện",lessons:[{id:"T12_C6_B18",n:18,title:"Bài 18. Xác suất có điều kiện"},{id:"T12_C6_B19",n:19,title:"Bài 19. Công thức xác suất toàn phần và công thức Bayes"},{id:"T12_C6_BTCC",btcc:true,title:"Bài tập cuối chương VI"}]}
   ]
 };
+window.OTAP_KNTT_CANONICAL_CHAPTERS=OTAP_KNTT_CANONICAL_CHAPTERS;
 
 function otapEnsureCompleteKnttCurriculumTree(){
   if(typeof CURRICULUM_TREE==="undefined"||!CURRICULUM_TREE)return 0;
@@ -12149,7 +12577,7 @@ function otapEnsureGovV40Loaded(){
   if(window._otapGovV40Promise)return window._otapGovV40Promise;
   window._otapGovV40Promise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/workspace_governance_v40.js?v=20261225v41pro";
+    sc.src="js/workspace_governance_v40.js?v=20261227v45";
     sc.onload=()=>resolve(Boolean(window.OTAP_GOV_V40));
     sc.onerror=()=>{window._otapGovV40Promise=null;resolve(false);};
     document.head.appendChild(sc);
