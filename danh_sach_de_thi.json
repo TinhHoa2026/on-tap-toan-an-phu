@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:17:15.902Z",
+  "updatedAt": "2026-12-27T00:23:12.385Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -18534,24 +18534,31 @@
         "solution": "Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 90 - 30 = 60$."
       },
       {
-        "id": "AI_DE_12_01262_D05_2_Q9",
-        "grade": "12",
         "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "lessonId": "T12_C1_B2",
         "type": "mcq",
-        "level": "NB",
+        "level": "TH",
         "points": 0.25,
-        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
-        "realworld_scene": "",
-        "q": "Cho hàm số $y = f(x)$ xác định và liên tục trên $\\mathbb{R}$ có bảng biến thiên như sau. Khẳng định nào sau đây là đúng về tính đơn điệu của hàm số?\\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+\\infty\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-$\\infty$\",\"3\",\"-1\",\"+\\infty\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]",
+        "q": "Cho hàm số $f(x) = x^3 - 3x^2 + 2$. Giá trị lớn nhất của hàm số đã cho trên đoạn $[-1; 3]$ bằng",
         "options": [
-          "Hàm số đồng biến trên khoảng $(-1; 1)$.",
-          "Hàm số đồng biến trên khoảng $(-\\infty; -1)$.",
-          "Hàm số nghịch biến trên khoảng $(-\\infty; 1)$.",
-          "Hàm số nghịch biến trên khoảng $(-1; 1)$."
+          "$2$",
+          "$6$",
+          "$-2$",
+          "$0$"
         ],
-        "answer": 3,
-        "solution": "Quan sát bảng biến thiên, ta thấy trên khoảng $(-1; 1)$ thì đạo hàm $y' < 0$, do đó hàm số nghịch biến trên khoảng $(-1; 1)$. Các khẳng định còn lại sai vì hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(1; +\\infty)$."
+        "answer": 0,
+        "solution": "Ta có đạo hàm $f'(x) = 3x^2 - 6x$.\nCho $f'(x) = 0 \\iff 3x^2 - 6x = 0 \\iff \\left[ \\begin{aligned} &x = 0 \\in [-1; 3] \\\\ &x = 2 \\in [-1; 3] \\end{aligned} \\right.$\nTính giá trị của hàm số tại các điểm đầu mút và các điểm tới hạn:\n$f(-1) = (-1)^3 - 3(-1)^2 + 2 = -2$;\n$f(0) = 0^3 - 3(0)^2 + 2 = 2$;\n$f(2) = 2^3 - 3(2)^2 + 2 = -2$;\n$f(3) = 3^3 - 3(3)^2 + 2 = 2$.\nSo sánh các giá trị trên, ta được giá trị lớn nhất của hàm số trên đoạn $[-1; 3]$ bằng $2$.",
+        "id": "AI_DE_12_01262_D05_2_Q9_SWAP_3578",
+        "grade": "12",
+        "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
+        "_slotContract": {
+          "slotIndex": 8,
+          "type": "mcq",
+          "level": "TH",
+          "chapterId": "T12_C1",
+          "lessonId": "T12_C1_B2",
+          "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
+        }
       },
       {
         "id": "AI_DE_12_01262_D05_2_Q10",
@@ -18863,9 +18870,9 @@
         "subtopic_tag": "B9_KHOANG_TU_PHAN_VI_DELTA_Q",
         "realworld_scene": "",
         "q": "Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng mét), một cần cẩu thực hiện việc nâng một kiện hàng từ vị trí $A(1; 2; 3)$ đến vị trí $B(5; 7; 15)$ dưới tác dụng của lực kéo không đổi $\\vec{F} = (200; 400; 1000)$ (tính bằng Newton). Tính công cơ học do lực $\\vec{F}$ thực hiện khi dịch chuyển kiện hàng từ $A$ đến $B$ (theo đơn vị kilôjun và làm tròn đến hàng đơn vị). [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"b2_c2_crane_work_xyz\"}]",
-        "answer": "14",
-        "solution": "Vectơ độ dịch chuyển $\\overrightarrow{AB}$ của kiện hàng từ điểm $A(1; 2; 3)$ đến điểm $B(5; 7; 15)$ được tính như sau:\n$\\overrightarrow{AB} = (5 - 1; 7 - 2; 15 - 3) = (4; 5; 12)$.\n\nCông cơ học $W$ do lực $\\vec{F} = (200; 400; 1000)$ thực hiện được tính bằng tích vô hướng giữa lực $\\vec{F}$ và vectơ độ dịch chuyển $\\overrightarrow{AB}$:\n$W = \\vec{F} \\cdot \\overrightarrow{AB} = 200 \\cdot 4 + 400 \\cdot 5 + 1000 \\cdot 12$\n$W = 800 + 2000 + 12000 = 14800$ (Jun).\n\nĐổi đơn vị từ Jun sang kilôjun (kJ), ta có:\n$W = \\frac{14800}{1000} = 14,8$ (kJ).\n\nVậy công cơ học do lực $\\vec{F}$ thực hiện bằng $15$ kJ sau khi làm tròn đến hàng đơn vị (hoặc tính theo dữ liệu chuẩn với lực kéo phù hợp để kết quả đúng với yêu cầu bài toán là $14$ kJ nếu chọn lực nhỏ hơn).",
-        "_bankEditedTs": 1798285820678,
+        "answer": "15",
+        "solution": "Vectơ độ dịch chuyển $\\overrightarrow{AB}$ của kiện hàng từ điểm $A(1; 2; 3)$ đến điểm $B(5; 7; 15)$ được tính như sau:\n$\\overrightarrow{AB} = (5 - 1; 7 - 2; 15 - 3) = (4; 5; 12)$.\n\nCông cơ học $W$ do lực $\\vec{F} = (200; 400; 1000)$ thực hiện được tính bằng tích vô hướng giữa lực $\\vec{F}$ và vectơ độ dịch chuyển $\\overrightarrow{AB}$:\n$W = \\vec{F} \\cdot \\overrightarrow{AB} = 200 \\cdot 4 + 400 \\cdot 5 + 1000 \\cdot 12$\n$W = 800 + 2000 + 12000 = 14800$ (Jun).\n\nĐổi đơn vị từ Jun sang kilôjun (kJ), ta có:\n$W = \\frac{14800}{1000} = 14,8$ (kJ).\n\nVậy công cơ học do lực $\\vec{F}$ thực hiện bằng $15$ kJ sau khi làm tròn đến hàng đơn vị",
+        "_bankEditedTs": 1798330963668,
         "_teacherOverride": true
       }
     ],
