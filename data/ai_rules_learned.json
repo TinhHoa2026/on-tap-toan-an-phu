@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-27T17:13:57.819Z",
+  "updatedAt": "2026-12-27T17:14:02.816Z",
   "acceptedRules": [
     {
       "id": "ACC_V22_SVG_MATH_FRAC_AND_BBT_EXACT_DOMAIN_VALUES",
@@ -318,7 +318,7 @@
       "id": "ERR_ERR_VISUAL_MISMATCH",
       "code": "ERR_VISUAL_MISMATCH",
       "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 660,
+      "count": 662,
       "updatedAt": "28/12/2026"
     },
     {
