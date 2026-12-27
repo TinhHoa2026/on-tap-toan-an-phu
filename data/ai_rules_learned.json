@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-27T13:52:47.826Z",
+  "updatedAt": "2026-12-27T13:53:13.876Z",
   "acceptedRules": [
     {
       "id": "ACC_V21_STRICT_TERM1_SCOPE_AND_VERTEX_BINDING",
@@ -312,7 +312,7 @@
       "id": "ERR_ERR_VISUAL_MISMATCH",
       "code": "ERR_VISUAL_MISMATCH",
       "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 572,
+      "count": 574,
       "updatedAt": "27/12/2026"
     },
     {
@@ -347,7 +347,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 607,
+      "count": 608,
       "updatedAt": "27/12/2026"
     },
     {
