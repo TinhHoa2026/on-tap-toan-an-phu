@@ -84,6 +84,110 @@ function downloadEmbeddedWordTemplate(){const a=document.createElement("a");a.hr
 let currentUser={name:"",cls:"",grade:"",role:"student",email:""};let gmailModalRole="student";let selectedFolderGrade="10";let expandedLessonDrawerKey="";let pendingPasswordExam=null;let activeExamMeta=null;let preparedQuestions=[];let timeLeft=15*60;let timerInterval;let tabSwitchCount=0;let isSubmitted=false;let examRecords=[];let currentStatTab="students";let wordUploadDrafts={};function loadExamRecordsFromStorage(){try{examRecords=otapReadJson('AN_PHU_EXAM_RECORDS',[]);}catch(e){examRecords=[];}}
 function saveExamRecordsToStorage(){otapWriteJson('AN_PHU_EXAM_RECORDS',examRecords);}
 const OTAP_DEFAULT_SHEETS_URL="https://script.google.com/macros/s/AKfycbzcfIJe4hJbIu9DbWye9duvuMCAc9WaNZReL54GM1NORxjQqmr0NVUsERgI38S7rCUT/exec";
+const OTAP_DEFAULT_SPREADSHEET_ID="1aLpd5kjLcP2UGcuVlAvkvmsjJkCez92VP3tpO6oUMD8";
+const OTAP_DEFAULT_SHEET_NAME="KetQua";
+function otapExtractSpreadsheetId(raw){
+  const s=String(raw||"").trim();
+  if(!s)return "";
+  const m=s.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]{20,})/);
+  if(m)return m[1];
+  if(/^[a-zA-Z0-9_-]{20,}$/.test(s))return s;
+  return "";
+}
+function otapGetSpreadsheetId(){
+  if(siteConfig&&siteConfig.spreadsheetId){
+    const id=otapExtractSpreadsheetId(siteConfig.spreadsheetId);
+    if(id)return id;
+  }
+  try{
+    const saved=JSON.parse(localStorage.getItem("SITE_CONFIG_CFG")||"null");
+    if(saved&&saved.spreadsheetId){
+      const id=otapExtractSpreadsheetId(saved.spreadsheetId);
+      if(id)return id;
+    }
+  }catch(_){}
+  return OTAP_DEFAULT_SPREADSHEET_ID;
+}
+function otapFormatGvizDateCell(cell){
+  if(!cell)return "";
+  if(cell.f!==undefined&&cell.f!==null&&String(cell.f).trim()!==""){
+    return String(cell.f).trim();
+  }
+  const v=cell.v;
+  if(typeof v==="string"){
+    const m=v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)$/);
+    if(m){
+      const pad=function(n){return String(n).padStart(2,"0");};
+      const y=parseInt(m[1],10),mo=parseInt(m[2],10)+1,d=parseInt(m[3],10);
+      const hh=m[4]!==undefined?parseInt(m[4],10):0;
+      const mm=m[5]!==undefined?parseInt(m[5],10):0;
+      const ss=m[6]!==undefined?parseInt(m[6],10):0;
+      return pad(d)+"/"+pad(mo)+"/"+y+" "+pad(hh)+":"+pad(mm)+":"+pad(ss);
+    }
+    return v.trim();
+  }
+  return v!==undefined&&v!==null?String(v):"";
+}
+function otapFetchSheetRowsViaGvizJsonp(spreadsheetId,sheetName,timeoutMs){
+  return new Promise(function(resolve,reject){
+    const sid=otapExtractSpreadsheetId(spreadsheetId)||OTAP_DEFAULT_SPREADSHEET_ID;
+    const sname=String(sheetName||OTAP_DEFAULT_SHEET_NAME).trim()||OTAP_DEFAULT_SHEET_NAME;
+    const cbName="__otapGvizCb_"+Date.now()+"_"+Math.floor(Math.random()*100000);
+    let settled=false;
+    let sc=null;
+    const cleanup=function(){
+      try{delete window[cbName];}catch(_){window[cbName]=undefined;}
+      if(sc&&sc.parentNode){try{sc.parentNode.removeChild(sc);}catch(_){}}
+    };
+    const timer=setTimeout(function(){
+      if(settled)return;
+      settled=true;
+      cleanup();
+      reject(new Error("Hết thời gian chờ kết nối Google Sheets (GVIZ timeout)."));
+    },Number(timeoutMs)||12000);
+    window[cbName]=function(payload){
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      cleanup();
+      try{
+        if(!payload||payload.status==="error"||!payload.table||!Array.isArray(payload.table.rows)){
+          const errMsg=(payload&&payload.errors&&payload.errors[0]&&payload.errors[0].detailed_message)||"Dữ liệu GVIZ không hợp lệ.";
+          reject(new Error(errMsg));
+          return;
+        }
+        const out=[];
+        const gRows=payload.table.rows;
+        for(let i=0;i<gRows.length;i++){
+          const r=gRows[i];
+          const c=r&&Array.isArray(r.c)?r.c:[];
+          const timeStr=otapFormatGvizDateCell(c[0]);
+          const nameStr=c[1]&&c[1].v!==undefined&&c[1].v!==null?String(c[1].v):(c[1]&&c[1].f?String(c[1].f):"");
+          const clsStr=c[2]&&c[2].v!==undefined&&c[2].v!==null?String(c[2].v):(c[2]&&c[2].f?String(c[2].f):"");
+          const examStr=c[3]&&c[3].v!==undefined&&c[3].v!==null?String(c[3].v):(c[3]&&c[3].f?String(c[3].f):"");
+          const scoreVal=c[4]&&c[4].v!==undefined&&c[4].v!==null?c[4].v:(c[4]&&c[4].f?c[4].f:0);
+          const detailStr=c[5]?(c[5].f!==undefined&&c[5].f!==null&&String(c[5].f).trim()!==""?String(c[5].f):(c[5].v!==undefined&&c[5].v!==null?String(c[5].v):"")):"";
+          const roomStr=c[6]&&c[6].v!==undefined&&c[6].v!==null?String(c[6].v):"";
+          out.push([timeStr,nameStr,clsStr,examStr,scoreVal,detailStr,roomStr]);
+        }
+        resolve(out);
+      }catch(parseErr){
+        reject(parseErr);
+      }
+    };
+    sc=document.createElement("script");
+    sc.async=true;
+    sc.src="https://docs.google.com/spreadsheets/d/"+encodeURIComponent(sid)+"/gviz/tq?tqx="+encodeURIComponent("out:json;responseHandler:"+cbName)+"&sheet="+encodeURIComponent(sname)+"&t="+Date.now();
+    sc.onerror=function(){
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      cleanup();
+      reject(new Error("Không tải được luồng dữ liệu Google Sheets (kiểm tra kết nối mạng hoặc quyền chia sẻ bảng tính)."));
+    };
+    (document.head||document.documentElement).appendChild(sc);
+  });
+}
 function otapNormalizeViText(s){
   const raw=String(s==null?"":s);
   try{return raw.normalize("NFC").replace(/\s+/g," ").trim();}catch(_){return raw.replace(/\s+/g," ").trim();}
@@ -233,44 +337,76 @@ function otapNormalizeSheetRowToRecord(row){
 async function otapPullScoresFromGoogleSheets(options){
   const opts=options&&typeof options==="object"?options:{};
   const sheetsEndpoint=otapGetSheetsUrl();
-  if(!sheetsEndpoint){
-    return {ok:false,fetchedTotal:0,validRows:0,skippedEmpty:0,added:0,total:otapGetExamRecords().length,error:"Chưa cấu hình URL Google Sheets trong Quản trị.",rawNotJson:false,sheetsUrl:""};
-  }
+  const spreadsheetId=otapGetSpreadsheetId();
   const curRecs=otapGetExamRecords();
-  try{
-    const sep=sheetsEndpoint.indexOf("?")!==-1?"&":"?";
-    const resp=await fetch(sheetsEndpoint+sep+"action=getScores&t="+Date.now());
-    const rawTxt=await resp.text();
-    const rows=otapParseScoresResponsePayload(rawTxt);
-    if(!Array.isArray(rows)){
-      return {ok:false,fetchedTotal:0,validRows:0,skippedEmpty:0,added:0,total:curRecs.length,error:"Google Sheets trả về trang không phải JSON (kiểm tra quyền Web App: 'Bất kỳ ai' & triển khai phiên bản mới).",rawNotJson:true,sheetsUrl:sheetsEndpoint};
+  let rows=null;
+  let sourceUsed="";
+  let lastError="";
+
+  // Tier 1: Direct CORS-free Google Sheets GVIZ JSONP (instant, works even if Apps Script lacks doGet)
+  if(spreadsheetId){
+    try{
+      rows=await otapFetchSheetRowsViaGvizJsonp(spreadsheetId,OTAP_DEFAULT_SHEET_NAME,12000);
+      if(Array.isArray(rows))sourceUsed="Google Sheets (GVIZ)";
+    }catch(gvizErr){
+      lastError=String(gvizErr&&gvizErr.message?gvizErr.message:gvizErr);
     }
-    const existingKeys=new Set();
-    for(let i=0;i<curRecs.length;i++){
-      const k=otapBuildExamRecordDedupKey(curRecs[i]);
-      if(k)existingKeys.add(k);
-    }
-    let validRows=0;
-    let skippedEmpty=0;
-    let added=0;
-    for(let j=0;j<rows.length;j++){
-      const rec=otapNormalizeSheetRowToRecord(rows[j]);
-      if(!rec){skippedEmpty++;continue;}
-      validRows++;
-      const k=otapBuildExamRecordDedupKey(rec);
-      if(!existingKeys.has(k)){
-        existingKeys.add(k);
-        curRecs.push(rec);
-        added++;
-      }
-    }
-    examRecords=curRecs;
-    if(added>0||opts.forceSave)saveExamRecordsToStorage();
-    window._otapLastScoresSyncTs=Date.now();
-    return {ok:true,fetchedTotal:rows.length,validRows:validRows,skippedEmpty:skippedEmpty,added:added,total:curRecs.length,error:"",rawNotJson:false,sheetsUrl:sheetsEndpoint};
-  }catch(err){
-    return {ok:false,fetchedTotal:0,validRows:0,skippedEmpty:0,added:0,total:curRecs.length,error:String(err&&err.message?err.message:err),rawNotJson:false,sheetsUrl:sheetsEndpoint};
   }
+
+  // Tier 2: Apps Script Web App doGet fallback (if GVIZ unavailable or custom private sheet with doGet)
+  if(!Array.isArray(rows)&&sheetsEndpoint){
+    try{
+      const sep=sheetsEndpoint.indexOf("?")!==-1?"&":"?";
+      const resp=await fetch(sheetsEndpoint+sep+"action=getScores&t="+Date.now());
+      const rawTxt=await resp.text();
+      const parsedRows=otapParseScoresResponsePayload(rawTxt);
+      if(Array.isArray(parsedRows)){
+        rows=parsedRows;
+        sourceUsed="Apps Script (doGet)";
+      }else{
+        lastError=lastError||"Apps Script trả về HTML thay vì JSON (thiếu hàm doGet).";
+      }
+    }catch(err){
+      lastError=lastError||String(err&&err.message?err.message:err);
+    }
+  }
+
+  if(!Array.isArray(rows)){
+    return {
+      ok:false,fetchedTotal:0,validRows:0,skippedEmpty:0,added:0,
+      total:curRecs.length,
+      error:lastError||"Không kết nối được Google Sheets.",
+      rawNotJson:false,sheetsUrl:sheetsEndpoint,source:""
+    };
+  }
+
+  const existingKeys=new Set();
+  for(let i=0;i<curRecs.length;i++){
+    const k=otapBuildExamRecordDedupKey(curRecs[i]);
+    if(k)existingKeys.add(k);
+  }
+  let validRows=0;
+  let skippedEmpty=0;
+  let added=0;
+  for(let j=0;j<rows.length;j++){
+    const rec=otapNormalizeSheetRowToRecord(rows[j]);
+    if(!rec){skippedEmpty++;continue;}
+    validRows++;
+    const k=otapBuildExamRecordDedupKey(rec);
+    if(!existingKeys.has(k)){
+      existingKeys.add(k);
+      curRecs.push(rec);
+      added++;
+    }
+  }
+  examRecords=curRecs;
+  if(added>0||opts.forceSave)saveExamRecordsToStorage();
+  window._otapLastScoresSyncTs=Date.now();
+  return {
+    ok:true,fetchedTotal:rows.length,validRows:validRows,skippedEmpty:skippedEmpty,
+    added:added,total:curRecs.length,error:"",rawNotJson:false,
+    sheetsUrl:sheetsEndpoint,source:sourceUsed
+  };
 }
 function otapExposeGlobalBridges(){
   try{
@@ -12448,7 +12584,7 @@ function otapEnsureBankOptV37Loaded(){
   if(window._otapBankOptV37Promise)return window._otapBankOptV37Promise;
   window._otapBankOptV37Promise=new Promise((resolve)=>{
     const sc=document.createElement("script");
-    sc.src="js/bank_optimizer_v37.js?v=20261227v45";
+    sc.src="js/bank_optimizer_v37.js?v=20261227v46";
     sc.onload=()=>resolve(Boolean(window.OTAP_BANK_OPT_V37));
     sc.onerror=()=>{window._otapBankOptV37Promise=null;resolve(false);};
     document.head.appendChild(sc);

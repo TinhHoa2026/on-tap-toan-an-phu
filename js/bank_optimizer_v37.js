@@ -344,8 +344,20 @@ async function exportExamRoomExcelWithSync(roomCode){
     }
   }
 
-  const rows=exportRecs.map(function(r,idx){
+  const sortedExportRecs=exportRecs.slice().sort(function(a,b){
+    return normKey(a.cls).localeCompare(normKey(b.cls),"vi")
+      ||normText(a.name).localeCompare(normText(b.name),"vi")
+      ||String(a.time||"").localeCompare(String(b.time||""));
+  });
+  const rankLabel=function(sc){
+    if(sc>=8.0)return "Giỏi";
+    if(sc>=6.5)return "Khá";
+    if(sc>=5.0)return "Đạt";
+    return "Chưa đạt";
+  };
+  const rows=sortedExportRecs.map(function(r,idx){
     const nk=normKey(r.exam);
+    const sc=normScore(r.score);
     return {
       "STT":idx+1,
       "Họ và tên":normText(r.name),
@@ -353,7 +365,8 @@ async function exportExamRoomExcelWithSync(roomCode){
       "Đề đã làm":titleByNormId.get(nk)||normText(r.exam),
       "Mã đề gốc":normText(r.exam),
       "Thời gian nộp":r.time||"",
-      "Điểm số":normScore(r.score),
+      "Điểm số":sc,
+      "Xếp loại":rankLabel(sc),
       "Chi tiết":normText(r.detail),
       "Số lần chuyển tab":Number(r.tabSwitches||0)
     };
@@ -386,6 +399,7 @@ async function exportExamRoomExcelWithSync(roomCode){
         "Mã đề (điểm cao nhất)":s.exam,
         "Số lượt nộp":s.attempts,
         "Điểm cao nhất":s.bestScore,
+        "Xếp loại":rankLabel(s.bestScore),
         "Thời gian nộp cuối":s.lastTime,
         "Chi tiết":s.detail
       };
@@ -422,11 +436,11 @@ async function exportExamRoomExcelWithSync(roomCode){
     : ("Diem_"+code.replace(/[:\\/?*\[\]]/g,"_").slice(0,22));
   const wb=global.XLSX.utils.book_new();
   const ws1=global.XLSX.utils.json_to_sheet(rows);
-  ws1["!cols"]=[{wch:5},{wch:25},{wch:9},{wch:30},{wch:22},{wch:19},{wch:9},{wch:20},{wch:14}];
+  ws1["!cols"]=[{wch:5},{wch:25},{wch:9},{wch:30},{wch:22},{wch:19},{wch:9},{wch:11},{wch:20},{wch:14}];
   global.XLSX.utils.book_append_sheet(wb,ws1,safeSheetName);
 
   const ws2=global.XLSX.utils.json_to_sheet(studentSummaryRows.length?studentSummaryRows:[{"Ghi chú":"Không có"}]);
-  ws2["!cols"]=[{wch:5},{wch:25},{wch:9},{wch:22},{wch:12},{wch:13},{wch:19},{wch:20}];
+  ws2["!cols"]=[{wch:5},{wch:25},{wch:9},{wch:22},{wch:12},{wch:13},{wch:11},{wch:19},{wch:20}];
   global.XLSX.utils.book_append_sheet(wb,ws2,"Tong_Hop_HS");
 
   const ws3=global.XLSX.utils.json_to_sheet(classSummaryRows.length?classSummaryRows:[{"Ghi chú":"Không có"}]);
@@ -575,7 +589,7 @@ async function importAvlGproBatchJson(){
 }
 
 global.OTAP_BANK_OPT_V37={
-  version:"1.2-v39-resilient-json",
+  version:"1.3-v46-gviz-zero-error",
   runBankMediaPurgeAndCompress,
   buildSplitBankFilesMap,
   exportSplitBankZipByGradeChapter,

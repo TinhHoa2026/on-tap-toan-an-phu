@@ -26,46 +26,22 @@ function openStatsDashboard() {
 }
 
 async function syncFromGoogleSheets() {
-    const sheetsEndpoint = siteConfig.sheetsUrl || "";
-    if (!sheetsEndpoint) return;
     const btn = document.getElementById('btn-sync-sheets');
     const msg = document.getElementById('sheets-sync-msg');
-    btn.disabled = true;
-    btn.innerText = "⏳ Đang đồng bộ...";
-    msg.innerText = "Đang kết nối tới Google Sheets...";
+    if (btn) { btn.disabled = true; btn.innerText = "⏳ Đang đồng bộ..."; }
+    if (msg) msg.innerText = "Đang kết nối tới Google Sheets...";
 
-    try {
-        const resp = await fetch(sheetsEndpoint + "?action=getScores&t=" + Date.now());
-        const data = await resp.json();
-        if (Array.isArray(data) && data.length > 0) {
-            const existingKeys = new Set(examRecords.map(r => `${r.time}_${r.cls}_${r.name}_${r.exam}`));
-            let added = 0;
-            data.forEach(row => {
-                const key = `${row.time}_${row.cls}_${row.name}_${row.exam}`;
-                if (!existingKeys.has(key)) {
-                    examRecords.push({
-                        time: row.time || "",
-                        name: row.name || "",
-                        cls: row.cls || "",
-                        exam: row.exam || "",
-                        score: parseFloat(row.score) || 0,
-                        detail: row.detail || "",
-                        tabSwitches: parseInt((String(row.detail).match(/Tab:(\d+)/) || [0,0])[1]) || 0,
-                        status: "DONE"
-                    });
-                    added++;
-                }
-            });
-            saveExamRecordsToStorage();
-            msg.innerText = `✔ Đã tải thêm ${added} lượt nộp bài mới (Tổng: ${examRecords.length}).`;
-        } else {
-            msg.innerText = "ℹ️ Đang hiển thị dữ liệu đã lưu trên trình duyệt.";
+    if (typeof otapPullScoresFromGoogleSheets === "function") {
+        const res = await otapPullScoresFromGoogleSheets();
+        if (msg) {
+            msg.innerText = res.ok
+                ? `✔ Đã tải ${res.validRows} bài hợp lệ (+${res.added} mới) từ ${res.source || "Google Sheets"} (Tổng: ${res.total}).`
+                : `⚠️ ${res.error} (đang hiển thị ${res.total} lượt lưu trên máy).`;
         }
-    } catch (err) {
+    } else if (msg) {
         msg.innerText = "ℹ️ Đang hiển thị dữ liệu điểm lưu trên máy hiện tại (" + examRecords.length + " lượt nộp).";
     }
-    btn.disabled = false;
-    btn.innerText = "🔄 Tải từ Google Sheets";
+    if (btn) { btn.disabled = false; btn.innerText = "🔄 Tải từ Google Sheets"; }
     refreshStatsDashboard();
 }
 
