@@ -527,10 +527,13 @@ function runSiteImprovementAuditNow(){
     }
   });
 
-  // Identify weakest lessons from CURRICULUM_TREE
+  // Identify weakest lessons from CURRICULUM_TREE (filtered by selected grade)
+  const gradeFilterEl=document.getElementById("v47-imp-grade-filter");
+  const selGrade=gradeFilterEl?String(gradeFilterEl.value||"ALL"):"ALL";
   const weakLessons=[];
   const tree=global.CURRICULUM_TREE||{};
   ["10","11","12"].forEach(function(g){
+    if(selGrade!=="ALL"&&selGrade!==g)return;
     const chs=(tree[g]&&Array.isArray(tree[g].chapters))?tree[g].chapters:[];
     chs.forEach(function(ch){
       const lsList=Array.isArray(ch.lessons)?ch.lessons:[];
@@ -543,6 +546,7 @@ function runSiteImprovementAuditNow(){
   });
   weakLessons.sort(function(a,b){return (a.vd-b.vd)||(a.total-b.total);});
   const topWeak=weakLessons.slice(0,6);
+  global._v47LastTopWeak=topWeak;
 
   const examsCnt=typeof global.getAllExamsList==="function"?global.getAllExamsList(true).length:0;
   const recsCnt=typeof global.otapGetExamRecords==="function"?global.otapGetExamRecords().length:0;
@@ -569,6 +573,39 @@ function runSiteImprovementAuditNow(){
         +"</div>";
       }).join("")
     +"</div>";
+}
+
+function copyBatchWebLearnPromptNow(){
+  const list=Array.isArray(global._v47LastTopWeak)&&global._v47LastTopWeak.length?global._v47LastTopWeak:[];
+  if(!list.length){
+    runSiteImprovementAuditNow();
+    return;
+  }
+  const perLesson=3;
+  const totalQ=list.length*perLesson;
+  const lines=list.map(function(w,i){
+    return (i+1)+". [Toán "+w.grade+"] chapterId=\""+w.chapterId+"\", lessonId=\""+w.lessonId+"\" — "+w.lessonTitle+" (soạn "+perLesson+" câu: 1 mcq TH, 1 tf VD, 1 short thực tế VD)";
+  });
+  const prompt=[
+    "Hãy dùng khả năng tìm kiếm web của bạn để tham khảo đề minh họa TN THPT 2025–2026 & đề thi thử trường chuyên Toán Việt Nam (GDPT 2018 – Kết nối tri thức).",
+    "Soạn HÀNG LOẠT đúng "+totalQ+" câu Toán THỰC TẾ HAY, ĐỘC ĐÁO, SỐ ĐẸP cho "+list.length+" bài sau:",
+    lines.join("\n"),
+    "",
+    "QUY TẮC BẮT BUỘC:",
+    "- Mỗi phần tử ghi chính xác \"grade\", \"chapterId\", \"lessonId\" đúng như danh sách trên.",
+    "- Câu Trả lời ngắn (\"short\"): 1 SỐ DUY NHẤT tối đa 4 ký tự (dấu phẩy thập phân, VD: \"12,5\").",
+    "- Câu Đúng/Sai (\"tf\"): đủ 4 ý a–d, không toàn Đúng hoặc toàn Sai.",
+    "- Không dùng thẻ <svg> tự do. Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). Đáp án khớp 100% lời giải.",
+    "CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm đủ "+totalQ+" câu."
+  ].join("\n");
+  const ta=document.getElementById("v47-weblearn-io");
+  const msg=document.getElementById("v47-weblearn-msg");
+  const topMsg=document.getElementById("v47-top-action-msg");
+  if(ta){ta.value=prompt;ta.focus();}
+  try{navigator.clipboard.writeText(prompt);}catch(_){}
+  const okTxt="🚀 Đã copy Prompt HÀNG LOẠT cho "+list.length+" bài ("+totalQ+" câu / 1 lần dán)! Dán sang Gemini Pro → copy JSON dán lại ô dưới → bấm 📥 Nạp vào Ngân hàng.";
+  if(msg){msg.style.color="#0f766e";msg.innerHTML=okTxt;}
+  if(topMsg){topMsg.style.color="#0f766e";topMsg.innerHTML=okTxt;}
 }
 
 function copyWebLearnPromptForLesson(grade,chapterId,lessonId,lessonTitle){
@@ -693,9 +730,16 @@ function mountV47UiPanels(){
         +"<span class='q-badge' style='background:#10b981;color:#fff;'>V47 • Theo yêu cầu</span>"
       +"</div>"
       +"<div id='v47-improve-body' class='adm-sec-body hidden' style='padding:16px 20px;'>"
-        +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;'>"
-          +"<button type='button' class='btn btn-success btn-sm' onclick='window.OTAP_V47.runSiteImprovementAuditNow()'>🔎 Quét lỗ hổng Kho đề &amp; Ngân hàng</button>"
-          +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0f766e;color:#0f766e;' onclick='window.OTAP_V47.autoFixAllBankLatexNow()'>🔧 Tự sửa lỗi LaTeX &amp; chuẩn hóa (1 chạm)</button>"
+        +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;'>"
+          +"<select id='v47-imp-grade-filter' onchange='window.OTAP_V47.runSiteImprovementAuditNow()' style='width:auto;padding:5px 8px;font-size:0.82rem;font-weight:700;'>"
+            +"<option value='ALL'>Tất cả 3 khối</option>"
+            +"<option value='10'>Chỉ Toán 10</option>"
+            +"<option value='11'>Chỉ Toán 11</option>"
+            +"<option value='12'>Chỉ Toán 12</option>"
+          +"</select>"
+          +"<button type='button' class='btn btn-success btn-sm' onclick='window.OTAP_V47.runSiteImprovementAuditNow()'>🔎 Quét lỗ hổng</button>"
+          +"<button type='button' class='btn btn-sm' style='background:#7c3aed;color:#fff;' onclick='window.OTAP_V47.copyBatchWebLearnPromptNow()'>🚀 Tạo Prompt HÀNG LOẠT 6 bài (18 câu / 1 lần)</button>"
+          +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0f766e;color:#0f766e;' onclick='window.OTAP_V47.autoFixAllBankLatexNow()'>🔧 Tự sửa lỗi LaTeX (1 chạm)</button>"
         +"</div>"
         +"<div id='v47-top-action-msg' style='font-size:0.82rem;font-weight:700;color:#0f766e;margin-bottom:10px;'></div>"
         +"<div id='v47-improve-results' style='margin-bottom:10px;'></div>"
@@ -733,6 +777,7 @@ global.OTAP_V47={
   importLeanGeminiProExamJson,
   savePassingQuestionsToBank,
   runSiteImprovementAuditNow,
+  copyBatchWebLearnPromptNow,
   copyWebLearnPromptForLesson,
   importWebLearnedQuestionsJson,
   autoFixAllBankLatexNow,
