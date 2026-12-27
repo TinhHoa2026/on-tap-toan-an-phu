@@ -313,6 +313,16 @@ function collectCurrentAiMatrixSpec(){
   return {grade,examType,duration,levelTier,strictMode,matrixRows};
 }
 
+const V48_NB_TH_VD_RUBRIC=[
+  "KHUNG ĐỊNH LƯỢNG 3 MỨC ĐỘ GDPT 2018 (KHÓA CỨNG — KHÔNG LỆCH MỨC ĐỘ):",
+  "- NB (Nhận biết): 1 bước đọc trực tiếp từ định nghĩa/công thức/BBT/đồ thị; ≤ 25 từ; KHÔNG dùng bài toán thực tế dài dòng.",
+  "- TH (Thông hiểu): 2 bước biến đổi; 25–55 từ; nếu là bài toán thực tế thì CHO SẴN công thức hàm số (HS chỉ thay số/đạo hàm/tìm đỉnh 1 bước).",
+  "- VD (Vận dụng): ≥ 3 bước & HS phải TỰ MÔ HÌNH HÓA từ tình huống thực tế (KHÔNG cho sẵn công thức cuối); 55–90 từ, tối đa 4 câu đơn ngắn gọn, ngôn ngữ tự nhiên phù hợp tâm lý HS THPT; mọi dữ kiện số đều được dùng, không thừa/thiếu giả thuyết.",
+  "QUY TẮC VẼ HÌNH CÓ ĐIỀU KIỆN (2 NHÓM):",
+  "- Nhóm A (NÊN có hình/bảng): Hình học không gian/Oxyz, Parabol/cầu vòm, Đo đạc góc–khoảng cách, Đồ thị/BBT, Mẫu ghép nhóm → dùng bảng số liệu hoặc [DIAGRAM:...] tham số chuẩn.",
+  "- Nhóm B (KHÔNG ÉP vẽ hình): Tổ hợp–Xác suất, Lãi suất–Tài chính–Kinh doanh, Cấp số, Mũ–Logarit, Quy hoạch tuyến tính → trình bày văn bản ngắn + bảng số liệu nhỏ nếu cần. CẤM tự viết thẻ <svg> tự do."
+].join("\n");
+
 function buildLean4ExpertPrompt(){
   const spec=collectCurrentAiMatrixSpec();
   const lvlText=spec.levelTier==="kha_gioi"
@@ -344,10 +354,10 @@ function buildLean4ExpertPrompt(){
     "",
     "QUY TẮC 0 LỖI (NGẮN GỌN – BẮT BUỘC):",
     "1. Đúng 100% phạm vi Toán "+spec.grade+" (KNTT). Cấm vượt lớp (Toán 10 không dùng đạo hàm/Oxyz; Toán 11 không dùng Oxyz/tích phân).",
-    "2. Hình vẽ: KHÔNG tự viết thẻ <svg> tự do, KHÔNG chèn hình thực tế không liên quan. Chỉ dùng [DIAGRAM:...] cho đồ thị hàm số/bảng biến thiên/bảng tần số khi thật sự cần thiết.",
-    "3. Phần Đúng/Sai (tf): đủ 4 ý a, b, c, d; KHÔNG toàn Đúng hoặc toàn Sai; lời giải ghi rõ a) ...(Đúng/Sai), b) ..., c) ..., d) ....",
-    "4. Phần Trả lời ngắn (short): câu thực tế tự nhiên, hay, gắn đời sống Việt Nam; đáp án là 1 SỐ DUY NHẤT tối đa 4 ký tự (dùng dấu phẩy thập phân, VD: \"12,5\" hoặc \"-3\").",
-    "5. LaTeX trong JSON phải escape 2 dấu gạch chéo (\\\\frac{1}{2}, \\\\sqrt{2}, \\\\le, \\\\ge). Tự kiểm tra lại phép tính để đáp án khớp 100% lời giải.",
+    V48_NB_TH_VD_RUBRIC,
+    "2. Phần Đúng/Sai (tf): đủ 4 ý a, b, c, d; KHÔNG toàn Đúng hoặc toàn Sai; lời giải ghi rõ a) ...(Đúng/Sai), b) ..., c) ..., d) ....",
+    "3. Phần Trả lời ngắn (short): câu thực tế tự nhiên, hay, gắn đời sống Việt Nam; đáp án là 1 SỐ DUY NHẤT tối đa 4 ký tự (dùng dấu phẩy thập phân, VD: \"12,5\" hoặc \"-3\").",
+    "4. LaTeX trong JSON phải escape 2 dấu gạch chéo (\\\\frac{1}{2}, \\\\sqrt{2}, \\\\le, \\\\ge). Tự kiểm tra lại phép tính để đáp án khớp 100% lời giải.",
     "",
     "CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] (không lời chào, không giải thích ngoài JSON):",
     "[{\"chapterId\":\"T"+spec.grade+"_C1\",\"lessonId\":\"T"+spec.grade+"_C1_B1\",\"type\":\"mcq\",\"level\":\"NB\",\"points\":0.25,\"q\":\"Đề bài...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":0,\"solution\":\"Lời giải...\"}]"
@@ -402,6 +412,20 @@ function auditAndNormalizeQuestionsPureJs(rawList,grade){
       if(q.type==="short"&&String(q.answer||"").trim().length>4){
         issues.push({index:idx,reason:"Đáp án Trả lời ngắn \""+q.answer+"\" vượt quá 4 ký tự."});
       }
+    }
+    // V48.2 Cognitive-level & student-readability guard (0đ JS check)
+    const plainStem=String(q.q||"")
+      .replace(/\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ")
+      .replace(/<[^>]+>/g," ")
+      .replace(/\$[^$]*\$/g," X ")
+      .replace(/\s+/g," ").trim();
+    const wordCount=plainStem?plainStem.split(" ").length:0;
+    if(q.level==="NB"&&wordCount>45){
+      issues.push({index:idx,reason:"Nghi lệch mức độ: gắn nhãn NB nhưng dài "+wordCount+" từ (giống TH/VD)."});
+    }else if(q.level==="VD"&&q.type==="short"&&wordCount<22){
+      issues.push({index:idx,reason:"Nghi lệch mức độ: gắn nhãn VD thực tế nhưng quá ngắn ("+wordCount+" từ, giống NB/TH)."});
+    }else if(wordCount>115){
+      issues.push({index:idx,reason:"Câu dẫn quá dài ("+wordCount+" từ > 115), nên rút gọn cho phù hợp tâm lý HS."});
     }
     if(typeof global.applyMathTypeConversionToQuestion==="function"){
       try{global.applyMathTypeConversionToQuestion(q);}catch(_){}
@@ -593,9 +617,10 @@ function copyBatchWebLearnPromptNow(){
     "",
     "QUY TẮC BẮT BUỘC:",
     "- Mỗi phần tử ghi chính xác \"grade\", \"chapterId\", \"lessonId\" đúng như danh sách trên.",
+    V48_NB_TH_VD_RUBRIC,
     "- Câu Trả lời ngắn (\"short\"): 1 SỐ DUY NHẤT tối đa 4 ký tự (dấu phẩy thập phân, VD: \"12,5\").",
     "- Câu Đúng/Sai (\"tf\"): đủ 4 ý a–d, không toàn Đúng hoặc toàn Sai.",
-    "- Không dùng thẻ <svg> tự do. Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). Đáp án khớp 100% lời giải.",
+    "- Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). Đáp án khớp 100% lời giải.",
     "CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm đủ "+totalQ+" câu."
   ].join("\n");
   const ta=document.getElementById("v47-weblearn-io");
@@ -613,7 +638,8 @@ function copyWebLearnPromptForLesson(grade,chapterId,lessonId,lessonTitle){
     "Hãy dùng khả năng tìm kiếm web của bạn để tham khảo các đề minh họa TN THPT 2025–2026 và đề thi thử các trường chuyên Toán Việt Nam (chương trình GDPT 2018 – Kết nối tri thức).",
     "Soạn giúp tôi 5 bài toán THỰC TẾ HAY, ĐỘC ĐÁO, SỐ ĐẸP cho bài: \""+lessonTitle+"\" (Toán "+grade+", chapterId=\""+chapterId+"\", lessonId=\""+lessonId+"\").",
     "- Gồm: 2 câu Trắc nghiệm 4 phương án (type=\"mcq\", level=\"TH\"), 1 câu Đúng/Sai 4 ý (type=\"tf\", level=\"VD\"), 2 câu Trả lời ngắn thực tế (type=\"short\", level=\"VD\", đáp án 1 số duy nhất <= 4 ký tự).",
-    "- Không dùng thẻ <svg> tự do. Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). Lời giải chi tiết từng bước, đáp án khớp 100% lời giải.",
+    V48_NB_TH_VD_RUBRIC,
+    "- Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). Lời giải chi tiết từng bước, đáp án khớp 100% lời giải.",
     "CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] hợp lệ."
   ].join("\n");
   const ta=document.getElementById("v47-weblearn-io");
@@ -636,9 +662,12 @@ function importWebLearnedQuestionsJson(){
     if(!list.length)throw new Error("Danh sách câu hỏi rỗng.");
     const audited=auditAndNormalizeQuestionsPureJs(list,String(list[0].grade||"12"));
     const added=savePassingQuestionsToBank(audited.valid);
+    const warnTxt=audited.issues.length>0
+      ?("<br><span style='color:#b45309;'>⚠️ Cảnh báo mức độ/độ dài ("+audited.issues.length+" câu): "+audited.issues.slice(0,4).map(function(x){return "Câu "+(x.index+1)+" ("+escH(x.reason)+")";}).join("; ")+"</span>")
+      :" • <b>100% chuẩn mức độ NB–TH–VD!</b>";
     if(msg){
       msg.style.color="#059669";
-      msg.innerHTML="🎉 Đã kiểm định 0đ và nạp thêm <b>+"+added+" câu toán thực tế mới</b> vào Ngân hàng câu hỏi!";
+      msg.innerHTML="🎉 Đã kiểm định 0đ và nạp thêm <b>+"+added+" câu toán thực tế mới</b> vào Ngân hàng câu hỏi!"+warnTxt;
     }
     runSiteImprovementAuditNow();
   }catch(err){
@@ -770,7 +799,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V47={
-  version:"47.0-lean-pro-core",
+  version:"48.2-rubric-nb-th-vd",
   buildLean4ExpertPrompt,
   copyLean4ExpertPrompt,
   auditAndNormalizeQuestionsPureJs,
