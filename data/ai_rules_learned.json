@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-27T13:30:45.819Z",
+  "updatedAt": "2026-12-27T13:30:55.824Z",
   "acceptedRules": [
     {
       "id": "ACC_V21_STRICT_TERM1_SCOPE_AND_VERTEX_BINDING",
@@ -347,7 +347,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 572,
+      "count": 573,
       "updatedAt": "27/12/2026"
     },
     {
