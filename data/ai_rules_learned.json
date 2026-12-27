@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-27T14:16:19.587Z",
+  "updatedAt": "2026-12-27T14:16:34.817Z",
   "acceptedRules": [
     {
       "id": "ACC_V21_STRICT_TERM1_SCOPE_AND_VERTEX_BINDING",
@@ -312,14 +312,14 @@
       "id": "ERR_ERR_VISUAL_MISMATCH",
       "code": "ERR_VISUAL_MISMATCH",
       "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 577,
+      "count": 599,
       "updatedAt": "27/12/2026"
     },
     {
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 9305,
+      "count": 9316,
       "updatedAt": "27/12/2026"
     },
     {
@@ -333,21 +333,21 @@
       "id": "ERR_ERR_SHORT_LEN",
       "code": "ERR_SHORT_LEN",
       "directive": "Đáp án Trả lời ngắn BẮT BUỘC là 1 số duy nhất <= 4 ký tự (có ghi quy tắc làm tròn nếu thập phân).",
-      "count": 7361,
+      "count": 7367,
       "updatedAt": "27/12/2026"
     },
     {
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 4887,
+      "count": 4897,
       "updatedAt": "27/12/2026"
     },
     {
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 685,
+      "count": 689,
       "updatedAt": "27/12/2026"
     },
     {
