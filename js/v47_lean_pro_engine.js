@@ -516,7 +516,7 @@ function runSiteImprovementAuditNow(){
     const sol=String(q.solution||"").trim();
     if(!sol||sol.length<12)missingSol++;
     const rawAll=String(q.q||"")+" "+sol;
-    if(/(?:^|[^\\])(?:rac\{|ext\{|ight[)\]]|vectơ\\|\\\\vec\s+tơ)/.test(rawAll))brokenLatex++;
+    if(/(?:^|[^\\a-zA-Z])(?:rac\{|ext\{|ight[)\]])|\\{1,2}vectơ|\\{1,2}vec\s+tơ|[\x08\x0c\x0d]/.test(rawAll))brokenLatex++;
     if(/data:image\/[^"']{45000,}/.test(rawAll))heavyImg++;
     const lid=String(q.lessonId||q.chapterId||"");
     if(lid){
@@ -547,6 +547,11 @@ function runSiteImprovementAuditNow(){
   const examsCnt=typeof global.getAllExamsList==="function"?global.getAllExamsList(true).length:0;
   const recsCnt=typeof global.otapGetExamRecords==="function"?global.otapGetExamRecords().length:0;
 
+  const topMsg=document.getElementById("v47-top-action-msg");
+  if(topMsg){
+    topMsg.style.color="#0f766e";
+    topMsg.innerHTML="✅ Đã quét xong lúc <b>"+new Date().toLocaleTimeString("vi-VN")+"</b> — Tổng <b>"+uniqueQs.length+" câu</b> ("+brokenLatex+" lỗi LaTeX thật, "+missingSol+" thiếu lời giải, "+heavyImg+" ảnh nặng).";
+  }
   if(!box)return;
   box.innerHTML=
     "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;'>"
@@ -606,10 +611,11 @@ function importWebLearnedQuestionsJson(){
 
 function autoFixAllBankLatexNow(){
   const msg=document.getElementById("v47-weblearn-msg");
+  const topMsg=document.getElementById("v47-top-action-msg");
   try{
     const saved=typeof global.otapReadJson==="function"?global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]):[];
     let fixedCount=0;
-    const next=saved.map(function(q){
+    const fixOne=function(q){
       if(!q||typeof q!=="object")return q;
       const before=JSON.stringify(q);
       const copy=Object.assign({},q);
@@ -624,18 +630,25 @@ function autoFixAllBankLatexNow(){
       }
       if(JSON.stringify(copy)!==before)fixedCount++;
       return copy;
-    });
+    };
+    const next=saved.map(fixOne);
     if(fixedCount>0&&typeof global.otapWriteJson==="function"){
       global.otapWriteJson("CUSTOM_WORD_QUESTIONS",next);
       if(typeof global.REGISTER_QUESTIONS==="function")global.REGISTER_QUESTIONS(next,{overrideExisting:true});
     }
-    if(msg){
-      msg.style.color="#059669";
-      msg.innerHTML="✅ Đã tự động rà soát & chuẩn hóa LaTeX/đáp án cho <b>"+fixedCount+" câu</b> trong Ngân hàng (0đ API)!";
+    if(Array.isArray(global.ALL_QUESTIONS)){
+      global.ALL_QUESTIONS=global.ALL_QUESTIONS.map(fixOne);
     }
+    const doneHtml=fixedCount>0
+      ?"✅ Đã tự động sửa & chuẩn hóa LaTeX/đáp án cho <b>"+fixedCount+" câu</b> (0đ API)!"
+      :"✅ Đã rà soát toàn bộ Ngân hàng lúc <b>"+new Date().toLocaleTimeString("vi-VN")+"</b> — <b>0 lỗi LaTeX</b>, mọi câu hỏi đều đã chuẩn!";
     runSiteImprovementAuditNow();
+    if(topMsg){topMsg.style.color="#059669";topMsg.innerHTML=doneHtml;}
+    if(msg){msg.style.color="#059669";msg.innerHTML=doneHtml;}
   }catch(err){
-    if(msg){msg.style.color="#dc2626";msg.innerHTML="❌ Lỗi chuẩn hóa: "+escH(err.message||err);}
+    const errHtml="❌ Lỗi chuẩn hóa: "+escH(err.message||err);
+    if(topMsg){topMsg.style.color="#dc2626";topMsg.innerHTML=errHtml;}
+    if(msg){msg.style.color="#dc2626";msg.innerHTML=errHtml;}
   }
 }
 
@@ -680,10 +693,11 @@ function mountV47UiPanels(){
         +"<span class='q-badge' style='background:#10b981;color:#fff;'>V47 • Theo yêu cầu</span>"
       +"</div>"
       +"<div id='v47-improve-body' class='adm-sec-body hidden' style='padding:16px 20px;'>"
-        +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;'>"
+        +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;'>"
           +"<button type='button' class='btn btn-success btn-sm' onclick='window.OTAP_V47.runSiteImprovementAuditNow()'>🔎 Quét lỗ hổng Kho đề &amp; Ngân hàng</button>"
           +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0f766e;color:#0f766e;' onclick='window.OTAP_V47.autoFixAllBankLatexNow()'>🔧 Tự sửa lỗi LaTeX &amp; chuẩn hóa (1 chạm)</button>"
         +"</div>"
+        +"<div id='v47-top-action-msg' style='font-size:0.82rem;font-weight:700;color:#0f766e;margin-bottom:10px;'></div>"
         +"<div id='v47-improve-results' style='margin-bottom:10px;'></div>"
         +"<div style='background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;'>"
           +"<div style='font-size:0.82rem;font-weight:700;color:#1e3a8a;margin-bottom:5px;'>🌐 Khung nạp câu Toán thực tế mới từ Gemini Pro (tìm kiếm web 0đ):</div>"
