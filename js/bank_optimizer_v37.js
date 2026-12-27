@@ -414,21 +414,59 @@ async function exportExamRoomExcelWithSync(roomCode){
   });
   const classSummaryRows=Object.keys(byCls).sort().map(function(c){
     const arr=byCls[c].scores;
-    let sum=0,mx=0,mn=0;
+    let sum=0,mx=0,mn=0,passCnt=0,goodCnt=0;
     for(let i=0;i<arr.length;i++){
       sum+=arr[i];
       if(i===0||arr[i]>mx)mx=arr[i];
       if(i===0||arr[i]<mn)mn=arr[i];
+      if(arr[i]>=5.0)passCnt++;
+      if(arr[i]>=8.0)goodCnt++;
     }
     const avg=arr.length?Number((sum/arr.length).toFixed(2)):0;
+    const passPct=arr.length?Number(((passCnt/arr.length)*100).toFixed(1))+"%":"0%";
+    const goodPct=arr.length?Number(((goodCnt/arr.length)*100).toFixed(1))+"%":"0%";
     return {
       "Lớp":c,
       "Số HS đã nộp":byCls[c].students.size,
       "Số lượt nộp":arr.length,
       "Điểm TB":avg,
       "Cao nhất":arr.length?mx:0,
-      "Thấp nhất":arr.length?mn:0
+      "Thấp nhất":arr.length?mn:0,
+      "Tỷ lệ Đạt (≥5)":passPct,
+      "Tỷ lệ Giỏi (≥8)":goodPct
     };
+  });
+
+  // 4th sheet: Chua_Nop_Bai (compare against STUDENT_ROSTER for participating classes)
+  const roster=(typeof global.getStudentRosterMap==="function"?global.getStudentRosterMap():(typeof global.STUDENT_ROSTER!=="undefined"?global.STUDENT_ROSTER:{}))||{};
+  const submittedKeySet=new Set();
+  const participatingClasses=new Set();
+  exportRecs.forEach(function(r){
+    const c=normKey(r.cls);
+    const n=normText(r.name).toLowerCase();
+    if(c){
+      participatingClasses.add(c);
+      if(n)submittedKeySet.add(c+"|"+n);
+    }
+  });
+  const missingRows=[];
+  let missStt=1;
+  Object.keys(roster).sort().forEach(function(cls){
+    const ck=normKey(cls);
+    if(participatingClasses.size>0&&!participatingClasses.has(ck))return;
+    const list=Array.isArray(roster[cls])?roster[cls]:[];
+    list.forEach(function(stuName){
+      const nk=normText(stuName).toLowerCase();
+      if(!submittedKeySet.has(ck+"|"+nk)){
+        missingRows.push({
+          "STT":missStt++,
+          "Họ và tên":normText(stuName),
+          "Lớp":ck,
+          "Trạng thái":"Chưa nộp bài",
+          "Mã phòng":code
+        });
+      }
+    });
   });
 
   const safeSheetName=isFallbackExport
@@ -444,8 +482,12 @@ async function exportExamRoomExcelWithSync(roomCode){
   global.XLSX.utils.book_append_sheet(wb,ws2,"Tong_Hop_HS");
 
   const ws3=global.XLSX.utils.json_to_sheet(classSummaryRows.length?classSummaryRows:[{"Ghi chú":"Không có"}]);
-  ws3["!cols"]=[{wch:10},{wch:14},{wch:12},{wch:10},{wch:10},{wch:10}];
+  ws3["!cols"]=[{wch:10},{wch:14},{wch:12},{wch:10},{wch:10},{wch:10},{wch:15},{wch:15}];
   global.XLSX.utils.book_append_sheet(wb,ws3,"Tong_Hop_Lop");
+
+  const ws4=global.XLSX.utils.json_to_sheet(missingRows.length?missingRows:[{"Ghi chú":"Tất cả học sinh trong các lớp tham gia đều đã nộp bài!"}]);
+  ws4["!cols"]=[{wch:6},{wch:26},{wch:10},{wch:16},{wch:12}];
+  global.XLSX.utils.book_append_sheet(wb,ws4,"Chua_Nop_Bai");
 
   const dateTag=new Date().toISOString().slice(0,10);
   const outName=isFallbackExport
@@ -589,7 +631,7 @@ async function importAvlGproBatchJson(){
 }
 
 global.OTAP_BANK_OPT_V37={
-  version:"1.3-v46-gviz-zero-error",
+  version:"1.4-v47-excel-4sheets",
   runBankMediaPurgeAndCompress,
   buildSplitBankFilesMap,
   exportSplitBankZipByGradeChapter,
