@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:23:12.385Z",
+  "updatedAt": "2026-12-27T11:16:21.096Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -12108,7 +12108,7 @@
       "grade": "11",
       "chapterId": "T11_C1",
       "levelTier": "co_ban",
-      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 13",
+      "title": "Đề kiểm tra cuối kì 1 – Khối 11 – Đề 08",
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
       "durationMinutes": 90,
@@ -12315,7 +12315,7 @@
           "pointsEach": 1
         }
       ],
-      "seqNumber": 13,
+      "seqNumber": 8,
       "_updatedTs": 1798291032592
     }
   ],
