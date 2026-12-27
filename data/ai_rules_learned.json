@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-27T12:04:58.423Z",
+  "updatedAt": "2026-12-27T12:05:57.158Z",
   "acceptedRules": [
     {
       "id": "ACC_V21_STRICT_TERM1_SCOPE_AND_VERTEX_BINDING",
@@ -401,6 +401,13 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "PIPE_my5sxyz7",
+      "code": "PIPE_HEAL",
+      "directive": "Tránh tái diễn lỗi tại [task1_gen_exam]: ⏹ Đã dừng sinh đề theo yêu cầu của giáo viên.",
+      "count": 1,
+      "updatedAt": "27/12/2026"
     }
   ],
   "learnedPatterns": [
