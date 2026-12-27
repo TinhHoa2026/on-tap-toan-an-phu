@@ -1415,13 +1415,58 @@ ${(ref.text||"(Xem chi tiết trong file PDF đính kèm)").slice(0,18000)}`;
   }
 
   function safeParseJsonFromAiText(rawText){
-    let s=String(rawText||"").trim().replace(/^```(?:json)?/i,"").replace(/```$/i,"").trim();
-    const fb=s.indexOf("{"),lb=s.lastIndexOf("}");
-    if(fb!==-1&&lb>fb)s=s.slice(fb,lb+1);
-    try{return JSON.parse(s);}catch(_){
-      // Heal single unescaped backslashes in LaTeX commands before parsing
-      const healed=s.replace(/\\(?!["\\/bfnrtu])/g,"\\\\");
-      return JSON.parse(healed);
+    let s=String(rawText||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/i,"").trim();
+    const firstObj=s.indexOf("{"),firstArr=s.indexOf("[");
+    let startIdx=-1,endChar="}";
+    if(firstArr!==-1&&(firstObj===-1||firstArr<firstObj)){startIdx=firstArr;endChar="]";}
+    else if(firstObj!==-1){startIdx=firstObj;endChar="}";}
+    if(startIdx!==-1){
+      const lastEnd=s.lastIndexOf(endChar);
+      s=lastEnd>startIdx?s.slice(startIdx,lastEnd+1):s.slice(startIdx);
+    }
+    const wrapIfArray=function(val){
+      if(Array.isArray(val))return {title:"",questions:val};
+      return val;
+    };
+    try{return wrapIfArray(JSON.parse(s));}catch(_){}
+    // Paired-backslash-safe LaTeX JSON healer (never corrupts \\sqrt into \\\sqrt, fixes \underline, \frac, \text, etc.)
+    const healLatexJson=function(str){
+      return str
+        .replace(/\\(\\|"|\/|u[0-9a-fA-F]{4}|n(?!eq\b|e\b|otin\b|abla\b|eg\b|exists\b|mid\b)|r(?!ight|ho\b|angle\b)|t(?!ext\b|an\b|imes\b|heta\b|frac\b|o\b|riangle\b|au\b|ilde\b)|f(?!rac\b|orall\b)|b(?!eta\b|inom\b|ar\b|egin\b|ot\b|matrix\b|ig|ullet\b))|\\(.)/g,function(_,validEsc,badEsc){
+          if(validEsc!==undefined)return "\\"+validEsc;
+          return "\\\\"+badEsc;
+        })
+        .replace(/,\s*([}\]])/g,"$1");
+    };
+    const healed=healLatexJson(s);
+    try{return wrapIfArray(JSON.parse(healed));}catch(e2){
+      // Fallback: recover every complete question object {...} if output was truncated
+      const recovered=[];
+      let depth=0,objStart=-1,inStr=false,esc=false;
+      for(let i=0;i<healed.length;i++){
+        const ch=healed[i];
+        if(inStr){
+          if(esc)esc=false;
+          else if(ch==="\\")esc=true;
+          else if(ch==='"')inStr=false;
+          continue;
+        }
+        if(ch==='"'){inStr=true;continue;}
+        if(ch==="{"){if(depth===0)objStart=i;depth++;}
+        else if(ch==="}"){
+          depth--;
+          if(depth===0&&objStart!==-1){
+            try{
+              const cand=JSON.parse(healed.slice(objStart,i+1));
+              if(cand&&typeof cand==="object"&&cand.q)recovered.push(cand);
+              else if(cand&&Array.isArray(cand.questions))cand.questions.forEach(q=>{if(q&&q.q)recovered.push(q);});
+            }catch(_){}
+            objStart=-1;
+          }
+        }
+      }
+      if(recovered.length>0)return {title:"",questions:recovered};
+      throw e2;
     }
   }
 
@@ -1467,7 +1512,7 @@ ${(ref.text||"(Xem chi tiết trong file PDF đính kèm)").slice(0,18000)}`;
         }
         const callRes=await global.otapCallGeminiWithFallback(apiKey,{
           contents:[{parts}],
-          generationConfig:{temperature:exIdx===0?0.45:0.68,maxOutputTokens:8192,responseMimeType:"application/json"}
+          generationConfig:{temperature:exIdx===0?0.45:0.68,maxOutputTokens:16384,responseMimeType:"application/json"}
         },{maxModels:7});
         const parsed=safeParseJsonFromAiText(callRes&&callRes.text);
         const rawQs=Array.isArray(parsed&&parsed.questions)?parsed.questions:[];
