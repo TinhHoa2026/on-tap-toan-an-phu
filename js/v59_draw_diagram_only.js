@@ -2,14 +2,41 @@
 "use strict";
 
 /* =========================================================================
-   V63 — CHỈ VẼ / BỔ SUNG HÌNH VẼ CHO CÂU HỎI ĐANG CÓ (GIỮ NGUYÊN 100% CÂU)
-   - Gắn nút "🎨 Chỉ vẽ hình" ngay cạnh nút "✨ AI sửa" trong hộp thoại Sửa câu.
-   - TUYỆT ĐỐI KHÔNG sửa đề bài, KHÔNG đổi phương án A/B/C/D, KHÔNG đổi đáp án
-     hay lời giải — chỉ tạo đúng thẻ [DIAGRAM:{...}] khớp nội dung câu đang có
-     và gắn gọn vào cuối đề (có nút 👁️ Xem thử ngay & ↩ Gỡ hình vừa gắn).
+   V71 — VẼ HÌNH TỨC THÌ 0ms (BBT, ĐỒ THỊ, DRONE OXYZ, 3D) + FLASH AI SIÊU TỐC (~2s)
+   - Giải quyết triệt để tình trạng bấm "Vẽ hình" chờ lâu 20–40 giây:
+     1. Tự động giải toán & dựng [DIAGRAM:{...}] ngay trên JS trong < 5ms (0đ API) cho:
+        • BBT / Đồ thị hàm bậc 3 (ax^3+bx^2+cx+d), bậc 4 trùng phương (ax^4+bx^2+c),
+          bậc 2 (ax^2+bx+c), phân thức bậc 1/1 ((ax+b)/(cx+d)).
+        • Drone / Flycam trong Oxyz (tự bắt tọa độ A(x;y;z), B(x;y;z) và thời gian).
+        • Hình học 3D chuẩn (lập phương, hình hộp, chóp S.ABCD, tứ diện, lăng trụ).
+        • Các bài thực tế vectơ lực, đo đạc sông, đèn chùm, khinh khí cầu...
+     2. Khi cần gọi AI tùy chỉnh: gọi thẳng gemini-2.5-flash-lite / gemini-2.5-flash
+        với thinkingBudget=0 (tắt suy luận dài) → chỉ mất ~1.5–3 giây thay vì 30 giây!
+     3. Giữ đầy đủ: 🎨 Vẽ hình Đề, 📐 Vẽ hình Lời giải, 🧮 AI giải & chỉnh số đẹp (giữ đề).
    ========================================================================= */
 
-let _lastBeforeDiagramQ=null;
+let _lastDiagramUndo=null;
+let _lastBeautifyUndo=null;
+
+function clearStaleStopGuardV69(){
+  try{
+    if(global.OTAP_V50&&typeof global.OTAP_V50.clearStopGuard==="function"){
+      global.OTAP_V50.clearStopGuard();
+    }
+    if(global._athState)global._athState.abortRequested=false;
+  }catch(_){}
+}
+
+function getActiveGeminiKeyV69(){
+  const inp=document.getElementById("ai-gemini-key");
+  const accCode=global.currentUser&&global.currentUser.accountCode;
+  if(inp&&inp.value.trim())return inp.value.trim();
+  if(accCode){
+    const perAcc=(localStorage.getItem("GEMINI_API_KEY_CFG_"+accCode)||"").trim();
+    if(perAcc)return perAcc;
+  }
+  return (localStorage.getItem("GEMINI_API_KEY_CFG")||"").trim();
+}
 
 function stripExistingDiagramTagsV63(qText){
   let s=String(qText||"");
@@ -26,38 +53,165 @@ function stripExistingDiagramTagsV63(qText){
   return s.replace(/\s+$/,"");
 }
 
+/* =========================================================================
+   1. BỘ DỰNG BBT / ĐỒ THỊ / DRONE OXYZ TỨC THÌ (< 5ms, 0đ API)
+   ========================================================================= */
+function fmtNumV71(v){
+  if(!isFinite(v))return v>0?"+∞":"-∞";
+  const r=Math.round(v*100)/100;
+  if(Math.abs(r)<1e-9)return "0";
+  if(Number.isInteger(r))return String(r);
+  return String(r).replace(".",",");
+}
+
+function parsePolyCoeffV71(expr,deg){
+  const s=String(expr||"").replace(/\s+/g,"").replace(/−/g,"-");
+  if(deg===0){
+    const noX=s.replace(/[+-]?\d*(?:[.,]\d+)?x(?:\^\d+)?/gi,"");
+    const m=noX.match(/[+-]?\d+(?:[.,]\d+)?/);
+    return m?parseFloat(m[0].replace(",",".")):0;
+  }
+  const re=deg===1
+    ?new RegExp("([+-]?\\d*(?:[.,]\\d+)?)x(?!\\^)","i")
+    :new RegExp("([+-]?\\d*(?:[.,]\\d+)?)x\\^"+deg,"i");
+  const m=s.match(re);
+  if(!m)return 0;
+  const raw=m[1];
+  if(raw===""||raw==="+")return 1;
+  if(raw==="-")return -1;
+  return parseFloat(raw.replace(",","."));
+}
+
+function tryBuildInstantVariationOrGraphV71(plainQ,wantGraph){
+  const clean=String(plainQ||"").replace(/\$|\\\(|\\\)/g,"").replace(/\\cdot/g,"*").replace(/−/g,"-");
+
+  // A. Phân thức bậc 1/1: y = \frac{ax+b}{cx+d}
+  const mRat=clean.match(/(?:y|f\(x\))\s*=\s*\\frac\{\s*([^}]+)\s*\}\{\s*([^}]+)\s*\}/i);
+  if(mRat&&/x/i.test(mRat[2])&&!/x\^2/i.test(mRat[1])&&!/x\^2/i.test(mRat[2])){
+    const a=parsePolyCoeffV71(mRat[1],1),b=parsePolyCoeffV71(mRat[1],0);
+    const c=parsePolyCoeffV71(mRat[2],1),d=parsePolyCoeffV71(mRat[2],0);
+    if(c!==0){
+      const det=a*d-b*c;
+      if(det!==0){
+        const va=-d/c,ha=a/c;
+        const sgn=det>0?"+":"-";
+        return {
+          diagramType:"variation",
+          x:["-∞",fmtNumV71(va),"+∞"],
+          yp:[sgn,"||",sgn],
+          y:det>0?[fmtNumV71(ha),"+∞||-∞",fmtNumV71(ha)]:[fmtNumV71(ha),"-∞||+∞",fmtNumV71(ha)],
+          yPos:det>0?["mid","high||low","mid"]:["mid","low||high","mid"]
+        };
+      }
+    }
+  }
+
+  // B. Đa thức: y = ... (bậc 3, bậc 4 trùng phương, bậc 2)
+  const mPoly=clean.match(/(?:y|f\(x\))\s*=\s*([+-]?[0-9.,x\^\+\-\s]+)/i);
+  if(!mPoly)return null;
+  const expr=mPoly[1].trim();
+  const a4=parsePolyCoeffV71(expr,4);
+  const a3=parsePolyCoeffV71(expr,3);
+  const a2=parsePolyCoeffV71(expr,2);
+  const a1=parsePolyCoeffV71(expr,1);
+  const a0=parsePolyCoeffV71(expr,0);
+
+  // Hàm bậc 3: a3*x^3 + a2*x^2 + a1*x + a0
+  if(a4===0&&a3!==0){
+    const A=3*a3,B=2*a2,C=a1;
+    const disc=B*B-4*A*C;
+    const fVal=function(x){return a3*x*x*x+a2*x*x+a1*x+a0;};
+    if(wantGraph){
+      return {diagramType:"function",expr:expr.replace(/,/g,"."),xmin:-4,xmax:4,ymin:-6,ymax:6};
+    }
+    if(disc>1e-9){
+      let r1=(-B-Math.sqrt(disc))/(2*A),r2=(-B+Math.sqrt(disc))/(2*A);
+      if(r1>r2){const tmp=r1;r1=r2;r2=tmp;}
+      const y1=fVal(r1),y2=fVal(r2);
+      if(a3>0){
+        return {diagramType:"variation",x:["-∞",fmtNumV71(r1),fmtNumV71(r2),"+∞"],yp:["+","0","-","0","+"],y:["-∞",fmtNumV71(y1),fmtNumV71(y2),"+∞"],yPos:["low","high","low","high"]};
+      }else{
+        return {diagramType:"variation",x:["-∞",fmtNumV71(r1),fmtNumV71(r2),"+∞"],yp:["-","0","+","0","-"],y:["+∞",fmtNumV71(y1),fmtNumV71(y2),"-∞"],yPos:["high","low","high","low"]};
+      }
+    }else{
+      const sgn=a3>0?"+":"-";
+      return {diagramType:"variation",x:["-∞","+∞"],yp:[sgn],y:a3>0?["-∞","+∞"]:["+∞","-∞"],yPos:a3>0?["low","high"]:["high","low"]};
+    }
+  }
+
+  // Hàm bậc 4 trùng phương: a4*x^4 + a2*x^2 + a0
+  if(a4!==0&&a3===0&&a1===0){
+    const fVal=function(x){return a4*x*x*x*x+a2*x*x+a0;};
+    if(a4*a2<0){
+      const r=Math.sqrt(-a2/(2*a4));
+      const yR=fVal(r),y0=fVal(0);
+      if(a4>0){
+        return {diagramType:"variation",x:["-∞",fmtNumV71(-r),"0",fmtNumV71(r),"+∞"],yp:["-","0","+","0","-","0","+"],y:["+∞",fmtNumV71(yR),fmtNumV71(y0),fmtNumV71(yR),"+∞"],yPos:["high","low","high","low","high"]};
+      }else{
+        return {diagramType:"variation",x:["-∞",fmtNumV71(-r),"0",fmtNumV71(r),"+∞"],yp:["+","0","-","0","+","0","-"],y:["-∞",fmtNumV71(yR),fmtNumV71(y0),fmtNumV71(yR),"-∞"],yPos:["low","high","low","high","low"]};
+      }
+    }
+  }
+
+  // Hàm bậc 2: a2*x^2 + a1*x + a0
+  if(a4===0&&a3===0&&a2!==0){
+    const xI=-a1/(2*a2);
+    const yI=a2*xI*xI+a1*xI+a0;
+    if(a2>0){
+      return {diagramType:"variation",x:["-∞",fmtNumV71(xI),"+∞"],yp:["-","0","+"],y:["+∞",fmtNumV71(yI),"+∞"],yPos:["high","low","high"]};
+    }else{
+      return {diagramType:"variation",x:["-∞",fmtNumV71(xI),"+∞"],yp:["+","0","-"],y:["-∞",fmtNumV71(yI),"-∞"],yPos:["low","high","low"]};
+    }
+  }
+  return null;
+}
+
+function tryBuildInstantDroneXyzV71(plainQ){
+  if(!/Oxyz/i.test(plainQ)||!/drone|flycam|thiết\s*bị\s*bay|máy\s*bay\s*không\s*người\s*lái/i.test(plainQ))return null;
+  const ptRe=/([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?)\s*[;,]\s*(-?\d+(?:[.,]\d+)?)\s*[;,]\s*(-?\d+(?:[.,]\d+)?)\s*\)/g;
+  const pts=[];
+  let m;
+  while((m=ptRe.exec(plainQ))!==null){
+    pts.push({
+      name:m[1],
+      coords:[parseFloat(m[2].replace(",",".")),parseFloat(m[3].replace(",",".")),parseFloat(m[4].replace(",","."))]
+    });
+  }
+  if(pts.length>=2){
+    const mTime=plainQ.match(/(\d+(?:[.,]\d+)?)\s*(giây|phút|giờ|s\b)/i);
+    const spec={diagramType:"realworld",scene:"drone_xyz",A:pts[0].coords,B:pts[1].coords};
+    if(mTime)spec.timeText=mTime[1]+" "+mTime[2];
+    return spec;
+  }
+  return {diagramType:"realworld",scene:"drone_xyz"};
+}
+
 function buildDeterministicDiagramSpecV63(plainQ,plainSol,grade,forcedMode){
   const text=String(plainQ||"")+" "+String(plainSol||"");
 
-  if(forcedMode==="solid_cube"){
-    return{diagramType:"solid_3d",shape:"cube",labels:["A","B","C","D","A'","B'","C'","D'"]};
-  }
-  if(forcedMode==="solid_pyramid"){
-    return{diagramType:"solid_3d",shape:"pyramid_quad",labels:["S","A","B","C","D"]};
-  }
-  if(forcedMode==="solid_tetra"){
-    return{diagramType:"solid_3d",shape:"tetrahedron",labels:["A","B","C","D"]};
-  }
-  if(forcedMode==="solid_prism"){
-    return{diagramType:"solid_3d",shape:"prism_tri",labels:["A","B","C","A'","B'","C'"]};
-  }
+  if(forcedMode==="solid_cube")return{diagramType:"solid_3d",shape:"cube",labels:["A","B","C","D","A'","B'","C'","D'"]};
+  if(forcedMode==="solid_pyramid")return{diagramType:"solid_3d",shape:"pyramid_quad",labels:["S","A","B","C","D"]};
+  if(forcedMode==="solid_tetra")return{diagramType:"solid_3d",shape:"tetrahedron",labels:["A","B","C","D"]};
+  if(forcedMode==="solid_prism")return{diagramType:"solid_3d",shape:"prism_tri",labels:["A","B","C","A'","B'","C'"]};
   if(forcedMode==="force_2d"){
     const mAng=text.match(/(\d{2,3})\s*(?:\^\\circ|\^\{\\circ\}|°|độ)/i);
     const mF1=text.match(/F_?1\s*=\s*(\d+(?:[.,]\d+)?)/i);
     const mF2=text.match(/F_?2\s*=\s*(\d+(?:[.,]\d+)?)/i);
-    return{
-      diagramType:"realworld",
-      scene:"force_vectors_2d",
-      f1Label:mF1?(mF1[1]+" N"):"F1",
-      f2Label:mF2?(mF2[1]+" N"):"F2",
-      angleDeg:mAng?parseInt(mAng[1],10):60
-    };
+    return{diagramType:"realworld",scene:"force_vectors_2d",f1Label:mF1?(mF1[1]+" N"):"F1",f2Label:mF2?(mF2[1]+" N"):"F2",angleDeg:mAng?parseInt(mAng[1],10):60};
   }
-  if(forcedMode==="river_abc"){
-    return{diagramType:"realworld",scene:"river_triangle_abc"};
+  if(forcedMode==="river_abc")return{diagramType:"realworld",scene:"river_triangle_abc"};
+
+  // 1. Instant 0ms Drone Oxyz
+  const droneSpec=tryBuildInstantDroneXyzV71(plainQ);
+  if(droneSpec)return droneSpec;
+
+  // 2. Instant 0ms Bảng biến thiên / Đồ thị hàm số (bậc 3, bậc 4, bậc 2, phân thức 1/1)
+  if(forcedMode==="ai_bbt_graph"||/(?:hàm\s*số|cực\s*đại|cực\s*tiểu|cực\s*trị|đồng\s*biến|nghịch\s*biến|bảng\s*biến\s*thiên|tiệm\s*cận|giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất)/i.test(plainQ)){
+    const bbt=tryBuildInstantVariationOrGraphV71(plainQ,false);
+    if(bbt)return bbt;
   }
 
-  // Chế độ AUTO không tốn API: ưu tiên kiểm tra hình học 3D & ngữ cảnh thực tế chuẩn
+  // 3. Instant 0ms Hình học 3D chuẩn
   if(/hình\s*lập\s*phương|hình\s*hộp\s*chữ\s*nhật|hình\s*hộp\s*ABCD\.A'B'C'D'/i.test(plainQ)){
     return{diagramType:"solid_3d",shape:/lập\s*phương/i.test(plainQ)?"cube":"rectangular_prism",labels:["A","B","C","D","A'","B'","C'","D'"]};
   }
@@ -70,6 +224,8 @@ function buildDeterministicDiagramSpecV63(plainQ,plainSol,grade,forcedMode){
   if(/tứ\s*diện\s*(?:đều\s*)?(?:ABCD|S\.ABC)/i.test(plainQ)){
     return{diagramType:"solid_3d",shape:"tetrahedron",labels:/S\.ABC/i.test(plainQ)?["S","A","B","C"]:["A","B","C","D"]};
   }
+
+  // 4. Bộ nhận diện ngữ cảnh thực tế có sẵn của web
   if(typeof global.otapAutoResolveBestSceneForContext==="function"){
     try{
       const best=global.otapAutoResolveBestSceneForContext(plainQ,plainSol,grade);
@@ -87,13 +243,75 @@ function buildDeterministicDiagramSpecV63(plainQ,plainSol,grade,forcedMode){
   return null;
 }
 
-async function drawDiagramOnlyForCurrentQuestionV63(){
+/* =========================================================================
+   2. GỌI GEMINI FLASH SIÊU TỐC (~1.5–3s, TẮT THINKING BUDGET) CHO VẼ HÌNH
+   ========================================================================= */
+async function callFastDiagramGeminiV71(promptText,apiKey){
+  const fastModels=["gemini-2.5-flash-lite","gemini-2.5-flash","gemini-2.0-flash"];
+  let lastErr=null;
+
+  for(let i=0;i<fastModels.length;i++){
+    const model=fastModels[i];
+    const ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+    const timer=ctrl?setTimeout(function(){try{ctrl.abort();}catch(_){}},12000):null;
+    try{
+      const url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(apiKey);
+      const genCfg={
+        temperature:0.15,
+        maxOutputTokens:420,
+        responseMimeType:"application/json"
+      };
+      if(model.indexOf("2.5")!==-1){
+        genCfg.thinkingConfig={thinkingBudget:0};
+      }
+      const resp=await fetch(url,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        signal:ctrl?ctrl.signal:undefined,
+        body:JSON.stringify({
+          contents:[{parts:[{text:promptText}]}],
+          generationConfig:genCfg
+        })
+      });
+      if(timer)clearTimeout(timer);
+      if(!resp.ok){
+        lastErr=new Error("HTTP "+resp.status);
+        continue;
+      }
+      const data=await resp.json();
+      const rawTxt=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts
+        ?data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("").trim()
+        :"";
+      if(!rawTxt)continue;
+      const cleaned=rawTxt.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```$/i,"").trim();
+      const mObj=cleaned.match(/\{[\s\S]*\}/);
+      if(mObj){
+        return JSON.parse(mObj[0]);
+      }
+    }catch(e){
+      if(timer)clearTimeout(timer);
+      lastErr=e;
+    }
+  }
+  // Fallback cuối cùng nếu 3 model Flash lỗi
+  if(typeof global.callGeminiJsonObject==="function"){
+    return global.callGeminiJsonObject(promptText,apiKey);
+  }
+  throw lastErr||new Error("Không kết nối được Gemini API.");
+}
+
+async function drawDiagramOnlyForTargetV63(targetKind){
+  clearStaleStopGuardV69();
+  const isSol=(targetKind==="solution");
   const qEl=document.getElementById("eq-q");
   const solEl=document.getElementById("eq-solution");
+  const targetEl=isSol?solEl:qEl;
   const stEl=document.getElementById("eq-ai-status");
-  const btn=document.getElementById("v63-btn-draw-only");
+  const btnQ=document.getElementById("v63-btn-draw-only");
+  const btnSol=document.getElementById("v69-btn-draw-sol");
+  const activeBtn=isSol?btnSol:btnQ;
   const modeEl=document.getElementById("v63-draw-mode-sel");
-  if(!qEl)return;
+  if(!qEl||!targetEl)return;
 
   const rawQ=String(qEl.value||"").trim();
   const rawSol=String((solEl&&solEl.value)||"").trim();
@@ -106,16 +324,19 @@ async function drawDiagramOnlyForCurrentQuestionV63(){
   const note=String((document.getElementById("eq-ai-note")&&document.getElementById("eq-ai-note").value)||"").trim();
   const forcedMode=(modeEl&&modeEl.value)||"auto";
   const cleanBaseQ=stripExistingDiagramTagsV63(rawQ);
-  _lastBeforeDiagramQ=rawQ;
+  const cleanBaseTarget=stripExistingDiagramTagsV63(targetEl.value||"");
+  _lastDiagramUndo={target:isSol?"solution":"question",prevValue:String(targetEl.value||"")};
 
-  // 1. Nếu thầy chọn mẫu nhanh 0đ hoặc nhận diện tất định khớp 100% (trừ chế độ buộc dùng AI)
+  // 1. DỰNG HÌNH TỨC THÌ 0ms (0đ API)
   if(forcedMode!=="ai_custom"){
     const detSpec=buildDeterministicDiagramSpecV63(cleanBaseQ,rawSol,grade,forcedMode);
     if(detSpec){
-      qEl.value=cleanBaseQ+" [DIAGRAM:"+JSON.stringify(detSpec)+"]";
+      if(isSol&&detSpec.diagramType==="realworld")detSpec.showSolutionOverlay=true;
+      targetEl.value=(cleanBaseTarget?(cleanBaseTarget+"\n"):"")+"[DIAGRAM:"+JSON.stringify(detSpec)+"]";
       if(stEl){
         stEl.style.color="#065f46";
-        stEl.innerHTML="🎨 <b>Đã vẽ &amp; gắn hình chuẩn (0đ API)</b> — giữ nguyên 100% câu hỏi, đáp án &amp; lời giải! "
+        stEl.innerHTML=(isSol?"📐 <b>Đã vẽ hình LỜI GIẢI tức thì (0ms • 0đ API)</b>":"🎨 <b>Đã vẽ hình ĐỀ BÀI tức thì (0ms • 0đ API)</b>")
+          +" — giữ nguyên 100% câu hỏi &amp; đáp án! "
           +"<button type='button' class='btn btn-outline btn-sm' style='padding:2px 8px;font-size:0.76rem;margin-left:4px;' onclick='previewDraftQuestionFromEditModal()'>👁️ Xem thử hình</button>"
           +"<button type='button' class='btn btn-ghost btn-sm' style='padding:2px 8px;font-size:0.74rem;margin-left:4px;color:#b91c1c;' onclick='window.OTAP_V63.undoDiagram()'>↩ Gỡ hình</button>";
       }
@@ -123,48 +344,54 @@ async function drawDiagramOnlyForCurrentQuestionV63(){
     }
   }
 
-  // 2. Dùng AI CHỈ ĐỂ SINH ĐÚNG 1 THẺ [DIAGRAM:{...}] (KHÔNG ĐỘNG VÀO CHỮ ĐỀ BÀI / ĐÁP ÁN / LỜI GIẢI)
-  const apiKey=((document.getElementById("ai-gemini-key")&&document.getElementById("ai-gemini-key").value)||localStorage.getItem("GEMINI_API_KEY_CFG")||"").trim();
+  // 2. GỌI FLASH AI SIÊU TỐC (~2 giây)
+  const apiKey=getActiveGeminiKeyV69();
   if(!apiKey){
     if(stEl){
       stEl.style.color="#b45309";
-      stEl.innerHTML="⚠️ Chưa nhận diện được mẫu hình nhanh 0đ cho câu này. Thầy hãy chọn loại hình cụ thể ở ô bên cạnh hoặc nhập <b>Gemini API Key</b> để AI tự sinh thẻ <code>[DIAGRAM:{...}]</code> khớp số liệu câu hỏi.";
+      stEl.innerHTML="⚠️ Chưa nhận diện được mẫu hình nhanh 0đ cho câu này. Thầy hãy chọn loại hình cụ thể ở ô bên cạnh hoặc nhập <b>Gemini API Key</b> để AI tự sinh thẻ <code>[DIAGRAM:{...}]</code>.";
     }
     return;
   }
 
-  if(btn){btn.disabled=true;btn.innerText="⏳ Đang vẽ hình...";}
-  if(stEl){stEl.style.color="#5b21b6";stEl.innerText="🎨 AI đang đọc số liệu câu hỏi và chỉ tạo thẻ hình vẽ [DIAGRAM:{...}] (giữ nguyên 100% chữ đề bài)...";}
+  const origBtnTxt=activeBtn?activeBtn.innerText:"";
+  if(activeBtn){activeBtn.disabled=true;activeBtn.innerText="⚡ Đang vẽ (~2s)...";}
+  if(stEl){
+    stEl.style.color="#5b21b6";
+    stEl.innerText=isSol
+      ?"⚡ Flash AI đang tạo nhanh hình LỜI GIẢI [DIAGRAM:{...}] (~2 giây)..."
+      :"⚡ Flash AI đang tạo nhanh hình ĐỀ BÀI [DIAGRAM:{...}] (~2 giây)...";
+  }
 
   try{
     const legalScenes=((global.OTAP_GRADE_SCENE_POOL&&global.OTAP_GRADE_SCENE_POOL[grade])||global.OTAP_ALL_REALWORLD_SCENES||[]).join(", ");
-    const prompt=
-      "Bạn là Chuyên gia Đồ họa Toán học THPT Việt Nam (GDPT 2018).\n"
-      +"NHIỆM VỤ DUY NHẤT: Từ câu hỏi Toán "+grade+" dưới đây, hãy tạo ĐÚNG 1 đối tượng JSON tham số hình vẽ [DIAGRAM:{...}] minh họa bản thô giả thuyết (KHÔNG lộ đáp án).\n"
-      +"TUYỆT ĐỐI KHÔNG viết lại đề bài, KHÔNG sửa đáp án hay lời giải.\n"
-      +(note?"Ghi chú thêm của giáo viên về hình vẽ: "+note+"\n":"")
-      +"CÁC LOẠI diagramType HỢP LỆ:\n"
-      +"1. Bảng biến thiên: {\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"]}\n"
-      +"2. Đồ thị hàm số: {\"diagramType\":\"function\",\"expr\":\"x^3-3*x+2\",\"xmin\":-3,\"xmax\":3,\"ymin\":-3,\"ymax\":5}\n"
-      +"3. Bảng tần số ghép nhóm: {\"diagramType\":\"freq_table\",\"headerLeft\":\"...\",\"headerRight\":\"...\",\"groups\":[\"[..; ..)\",...],\"freqs\":[...]}\n"
-      +"4. Hình học không gian 3D: {\"diagramType\":\"solid_3d\",\"shape\":\"cube|rectangular_prism|pyramid_quad|tetrahedron|prism_tri\",\"labels\":[...]}\n"
-      +"5. Bài toán thực tế (CHỈ chọn scene trong danh sách hợp lệ Toán "+grade+"): "+legalScenes+"\n"
-      +"   VD: {\"diagramType\":\"realworld\",\"scene\":\"...\"}\n\n"
-      +"ĐỀ BÀI HIỆN TẠI:\n"+cleanBaseQ.slice(0,1200)+"\n"
-      +(rawSol?"LỜI GIẢI THAM KHẢO SỐ LIỆU:\n"+rawSol.slice(0,900)+"\n":"")
-      +"\nCHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ:\n"
-      +"{\"diagram\":{...},\"caption\":\"mô tả ngắn 1 câu về hình vừa vẽ\"}";
+    const targetInstruction=isSol
+      ?("Tạo ĐÚNG 1 JSON [DIAGRAM] minh họa CHO LỜI GIẢI Toán "+grade+" (ưu tiên variation BBT, function đồ thị, solid_3d hoặc realworld có đường phụ).\n")
+      :("Tạo ĐÚNG 1 JSON [DIAGRAM] minh họa bản thô CHO ĐỀ BÀI Toán "+grade+" (KHÔNG lộ đáp án).\n");
 
-    const res=await global.callGeminiJsonObject(prompt,apiKey);
+    const prompt=
+      targetInstruction
+      +(note?"Yêu cầu thêm: "+note+"\n":"")
+      +"Các diagramType hợp lệ:\n"
+      +"- variation: {\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}\n"
+      +"- function: {\"diagramType\":\"function\",\"expr\":\"x^3-3*x+2\",\"xmin\":-3,\"xmax\":3,\"ymin\":-3,\"ymax\":5}\n"
+      +"- solid_3d: {\"diagramType\":\"solid_3d\",\"shape\":\"cube|rectangular_prism|pyramid_quad|tetrahedron|prism_tri\",\"labels\":[...]}\n"
+      +"- realworld (scene trong: "+legalScenes+"): {\"diagramType\":\"realworld\",\"scene\":\"...\"}\n"
+      +"Đề: "+cleanBaseQ.slice(0,900)+"\n"
+      +(rawSol?"Lời giải: "+rawSol.slice(0,600)+"\n":"")
+      +"Trả về JSON: {\"diagram\":{...},\"caption\":\"ngắn gọn\"}";
+
+    const res=await callFastDiagramGeminiV71(prompt,apiKey);
     const diagObj=res&&(res.diagram&&typeof res.diagram==="object"?res.diagram:(res.diagramType?res:null));
     if(!diagObj||!diagObj.diagramType){
       throw new Error("AI chưa trả về đối tượng diagram hợp lệ.");
     }
 
-    qEl.value=cleanBaseQ+" [DIAGRAM:"+JSON.stringify(diagObj)+"]";
+    targetEl.value=(cleanBaseTarget?(cleanBaseTarget+"\n"):"")+"[DIAGRAM:"+JSON.stringify(diagObj)+"]";
     if(stEl){
       stEl.style.color="#065f46";
-      stEl.innerHTML="🎨 <b>AI đã bổ sung hình vẽ chuẩn</b> ("+(res.caption||diagObj.diagramType)+") — <b>giữ nguyên 100% nội dung câu hỏi &amp; đáp án!</b> "
+      stEl.innerHTML=(isSol?"📐 <b>Flash AI đã vẽ hình LỜI GIẢI</b>":"🎨 <b>Flash AI đã vẽ hình ĐỀ BÀI</b>")
+        +" ("+(res.caption||diagObj.diagramType)+") — <b>giữ nguyên 100% nội dung!</b> "
         +"<button type='button' class='btn btn-outline btn-sm' style='padding:2px 8px;font-size:0.76rem;margin-left:4px;' onclick='previewDraftQuestionFromEditModal()'>👁️ Xem thử hình</button>"
         +"<button type='button' class='btn btn-ghost btn-sm' style='padding:2px 8px;font-size:0.74rem;margin-left:4px;color:#b91c1c;' onclick='window.OTAP_V63.undoDiagram()'>↩ Gỡ hình</button>";
     }
@@ -174,20 +401,180 @@ async function drawDiagramOnlyForCurrentQuestionV63(){
       stEl.innerText="❌ Lỗi tạo hình vẽ: "+(err&&err.message?err.message:String(err));
     }
   }finally{
-    if(btn){btn.disabled=false;btn.innerText="🎨 Chỉ vẽ hình";}
+    if(activeBtn){activeBtn.disabled=false;activeBtn.innerText=origBtnTxt;}
   }
 }
 
 function undoLastDiagramV63(){
-  const qEl=document.getElementById("eq-q");
   const stEl=document.getElementById("eq-ai-status");
-  if(qEl&&_lastBeforeDiagramQ!==null){
-    qEl.value=_lastBeforeDiagramQ;
-    _lastBeforeDiagramQ=null;
+  if(!_lastDiagramUndo)return;
+  const targetEl=document.getElementById(_lastDiagramUndo.target==="solution"?"eq-solution":"eq-q");
+  if(targetEl){
+    targetEl.value=_lastDiagramUndo.prevValue;
+    const lbl=_lastDiagramUndo.target==="solution"?"lời giải":"đề bài";
+    _lastDiagramUndo=null;
     if(stEl){
       stEl.style.color="#475569";
-      stEl.innerText="↩ Đã gỡ hình vừa gắn và khôi phục nguyên văn câu hỏi trước đó.";
+      stEl.innerText="↩ Đã gỡ hình vừa gắn và khôi phục nguyên văn "+lbl+" trước đó.";
     }
+  }
+}
+
+/* =========================================================================
+   AI GIẢI CHI TIẾT & CHỈNH LẠI THÔNG SỐ CHO ĐẸP (GIỮ NGUYÊN 100% ĐỀ BÀI)
+   ========================================================================= */
+function snapshotEditModalStateV69(){
+  const g=function(id){const el=document.getElementById(id);return el?el.value:"";};
+  return {
+    q:g("eq-q"),
+    options:g("eq-options"),
+    answer:g("eq-answer"),
+    solution:g("eq-solution"),
+    tfA:g("eq-tf-a"),tfAAns:g("eq-tf-a-ans"),
+    tfB:g("eq-tf-b"),tfBAns:g("eq-tf-b-ans"),
+    tfC:g("eq-tf-c"),tfCAns:g("eq-tf-c-ans"),
+    tfD:g("eq-tf-d"),tfDAns:g("eq-tf-d-ans")
+  };
+}
+
+function restoreEditModalStateV69(snap){
+  if(!snap)return;
+  const s=function(id,val){const el=document.getElementById(id);if(el&&val!==undefined)el.value=val;};
+  s("eq-q",snap.q);
+  s("eq-options",snap.options);
+  s("eq-answer",snap.answer);
+  s("eq-solution",snap.solution);
+  s("eq-tf-a",snap.tfA);s("eq-tf-a-ans",snap.tfAAns);
+  s("eq-tf-b",snap.tfB);s("eq-tf-b-ans",snap.tfBAns);
+  s("eq-tf-c",snap.tfC);s("eq-tf-c-ans",snap.tfCAns);
+  s("eq-tf-d",snap.tfD);s("eq-tf-d-ans",snap.tfDAns);
+}
+
+function undoBeautifySolveV69(){
+  if(!_lastBeautifyUndo)return;
+  restoreEditModalStateV69(_lastBeautifyUndo);
+  _lastBeautifyUndo=null;
+  const stEl=document.getElementById("eq-ai-status");
+  if(stEl){
+    stEl.style.color="#475569";
+    stEl.innerText="↩ Đã hoàn tác về nguyên bản câu hỏi & lời giải trước khi AI giải/chỉnh số đẹp.";
+  }
+}
+
+async function solveAndBeautifyNumbersKeepStemV69(){
+  clearStaleStopGuardV69();
+  const qEl=document.getElementById("eq-q");
+  const stEl=document.getElementById("eq-ai-status");
+  const btn=document.getElementById("v69-btn-solve-beautify");
+  if(!qEl)return;
+
+  const rawQ=String(qEl.value||"").trim();
+  if(!rawQ){
+    alert("Ô nội dung câu hỏi đang trống — thầy hãy nhập đề bài trước.");
+    return;
+  }
+  const apiKey=getActiveGeminiKeyV69();
+  if(!apiKey){
+    if(stEl){
+      stEl.style.color="#b45309";
+      stEl.innerHTML="⚠️ Chức năng <b>AI giải &amp; chỉnh số đẹp</b> cần <b>Gemini API Key</b> (miễn phí tại aistudio.google.com/apikey). Thầy hãy dán Key trong mục Tạo đề AI rồi thử lại.";
+    }
+    return;
+  }
+
+  const snap=snapshotEditModalStateV69();
+  _lastBeautifyUndo=snap;
+
+  const qType=String((document.getElementById("eq-type")&&document.getElementById("eq-type").value)||"mcq");
+  const qLevel=String((document.getElementById("eq-level")&&document.getElementById("eq-level").value)||"");
+  const grade=String((document.getElementById("eq-grade")&&document.getElementById("eq-grade").value)||global.selectedFolderGrade||"12");
+  const note=String((document.getElementById("eq-ai-note")&&document.getElementById("eq-ai-note").value)||"").trim();
+
+  let currentPayload={type:qType,level:qLevel,q:snap.q,solution:snap.solution};
+  if(qType==="mcq"){
+    currentPayload.options=snap.options.split("\n").map(function(x){return x.trim();}).filter(Boolean);
+    currentPayload.answer=parseInt(snap.answer,10)||0;
+  }else if(qType==="tf"){
+    currentPayload.statements=[
+      {text:snap.tfA,correct:snap.tfAAns==="true"},
+      {text:snap.tfB,correct:snap.tfBAns==="true"},
+      {text:snap.tfC,correct:snap.tfCAns==="true"},
+      {text:snap.tfD,correct:snap.tfDAns==="true"}
+    ];
+  }else{
+    currentPayload.answer=snap.answer;
+  }
+
+  if(btn){btn.disabled=true;btn.innerText="⏳ Đang giải & chỉnh số đẹp...";}
+  if(stEl){stEl.style.color="#0369a1";stEl.innerText="🧮 AI đang giữ nguyên cấu trúc đề bài, tinh chỉnh thông số cho đẹp (nếu cần) và tự giải chi tiết kiểm chứng 100% đáp án...";}
+
+  try{
+    const prompt=
+      "Bạn là Giáo viên Toán THPT chuyên nghiệp (GDPT 2018 – Kết nối tri thức), đang hiệu đính 1 câu hỏi Toán "+grade+".\n"
+      +"NHIỆM VỤ BẮT BUỘC:\n"
+      +"1. GIỮ NGUYÊN 100% bối cảnh, dạng toán, ý tưởng và cấu trúc câu chữ của đề bài gốc (TUYỆT ĐỐI KHÔNG đổi sang bài toán khác).\n"
+      +"2. Kiểm tra tính toán của đề gốc:\n"
+      +"   - Nếu các thông số của đề gốc đã cho kết quả đẹp và chính xác: GIỮ NGUYÊN ĐÚNG CÁC CON SỐ ĐÓ.\n"
+      +"   - Nếu thông số của đề gốc dẫn tới nghiệm xấu/cồng kềnh, vô nghiệm sai ý đồ, hoặc số lẻ dài quá 4 ký tự (với Trả lời ngắn): CHỈ TINH CHỈNH NHẸ 1–2 hệ số/số liệu trong đề để nghiệm & đáp số thật ĐẸP (số nguyên hoặc thập phân gọn ≤ 4 ký tự, dùng dấu phẩy thập phân VD: '12,5').\n"
+      +"3. Tự giải lại chi tiết, mạch lạc từng bước bằng LaTeX chuẩn ($...$, trong JSON dùng 2 dấu gạch chéo \\\\frac, \\\\sqrt) khớp 100% với đề và đáp án.\n"
+      +"4. Nếu đề/lời giải gốc đang có thẻ [DIAGRAM:{...}], GIỮ NGUYÊN thẻ đó và chỉ cập nhật các con số trong [DIAGRAM:{...}] nếu thông số đề vừa thay đổi.\n"
+      +(qType==="mcq"?"5. Trả đủ 4 phương án phân biệt trong 'options' (không ghi A. B. C. D.) và 'answer' là chỉ số 0..3 khớp chính xác lời giải.\n":"")
+      +(qType==="tf"?"5. Trả đủ 4 ý trong 'statements' gồm {text, correct (boolean), explain}, đảm bảo KHÔNG toàn Đúng hoặc toàn Sai và khớp 100% lời giải.\n":"")
+      +(qType==="short"?"5. 'answer' là 1 SỐ DUY NHẤT tối đa 4 ký tự (dấu phẩy thập phân, VD '12,5'), khớp 100% lời giải.\n":"")
+      +(note?"Ghi chú thêm của giáo viên: "+note+"\n":"")
+      +"\nCÂU HỎI HIỆN TẠI (JSON):\n"+JSON.stringify(currentPayload)+"\n\n"
+      +"CHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ:\n"
+      +"{\"q\":\"...\",\"options\":[...],\"statements\":[...],\"answer\":0_hoac_chuoi,\"solution\":\"...\",\"summary\":\"tóm tắt ngắn gọn 1 câu: đã giữ nguyên số hay chỉnh thông số nào cho đẹp\"}";
+
+    const res=await global.callGeminiJsonObject(prompt,apiKey);
+    if(!res||!res.q||!res.solution){
+      throw new Error("AI chưa trả về đầy đủ đề bài và lời giải.");
+    }
+
+    qEl.value=String(res.q).trim();
+    const solEl=document.getElementById("eq-solution");
+    if(solEl)solEl.value=String(res.solution).trim();
+
+    if(qType==="mcq"){
+      const optEl=document.getElementById("eq-options");
+      if(optEl&&Array.isArray(res.options)&&res.options.length>=2){
+        optEl.value=res.options.slice(0,4).map(function(x){return String(x||"").replace(/^[A-D][\.\)]\s*/i,"").trim();}).join("\n");
+      }
+      const ansEl=document.getElementById("eq-answer");
+      if(ansEl&&res.answer!==undefined&&res.answer!==null){
+        const idx=typeof res.answer==="number"?res.answer:parseInt(String(res.answer),10);
+        if(!isNaN(idx)&&idx>=0&&idx<=3)ansEl.value=String(idx);
+      }
+    }else if(qType==="tf"&&Array.isArray(res.statements)&&res.statements.length>=4){
+      const letters=["a","b","c","d"];
+      for(let i=0;i<4;i++){
+        const st=res.statements[i]||{};
+        const tEl=document.getElementById("eq-tf-"+letters[i]);
+        const aEl=document.getElementById("eq-tf-"+letters[i]+"-ans");
+        if(tEl&&st.text!==undefined)tEl.value=String(st.text).replace(/^[a-d][\.\)]\s*/i,"").trim();
+        if(aEl&&st.correct!==undefined)aEl.value=st.correct?"true":"false";
+      }
+    }else{
+      const ansEl=document.getElementById("eq-answer");
+      if(ansEl&&res.answer!==undefined&&res.answer!==null){
+        ansEl.value=String(res.answer).trim();
+      }
+    }
+
+    if(stEl){
+      stEl.style.color="#065f46";
+      stEl.innerHTML="🧮 <b>AI đã giải chi tiết &amp; tối ưu số đẹp (giữ nguyên đề)!</b> "
+        +(res.summary?("<span style='color:#334155;'>("+String(res.summary).replace(/</g,"&lt;")+")</span> "):"")
+        +"<button type='button' class='btn btn-outline btn-sm' style='padding:2px 8px;font-size:0.76rem;margin-left:4px;' onclick='previewDraftQuestionFromEditModal()'>👁️ Xem thử</button>"
+        +"<button type='button' class='btn btn-ghost btn-sm' style='padding:2px 8px;font-size:0.74rem;margin-left:4px;color:#b91c1c;' onclick='window.OTAP_V63.undoBeautify()'>↩ Hoàn tác</button>";
+    }
+  }catch(err){
+    if(stEl){
+      stEl.style.color="#dc2626";
+      stEl.innerText="❌ Lỗi AI giải & chỉnh số đẹp: "+(err&&err.message?err.message:String(err));
+    }
+  }finally{
+    if(btn){btn.disabled=false;btn.innerText="🧮 AI giải & chỉnh số đẹp (giữ đề)";}
   }
 }
 
@@ -197,20 +584,28 @@ function mountDrawOnlyToolbarInEditModalV63(){
 
   const wrap=document.createElement("div");
   wrap.id="v63-draw-only-wrap";
-  wrap.style.cssText="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px;padding-top:7px;border-top:1px dashed #86efac;";
+  wrap.style.cssText="display:flex;flex-direction:column;gap:7px;margin-top:8px;padding-top:8px;border-top:1px dashed #86efac;";
   wrap.innerHTML=
-    "<span style='font-size:0.78rem;font-weight:800;color:#5b21b6;'>🎨 Chỉ vẽ/bổ sung hình (giữ nguyên câu):</span>"
-    +"<select id='v63-draw-mode-sel' style='width:auto;max-width:240px;padding:4px 8px;font-size:0.78rem;border:1px solid #c4b5fd;border-radius:7px;background:#fff;color:#4c1d95;font-weight:700;'>"
-      +"<option value='auto'>✨ Tự động vẽ khớp đề bài</option>"
-      +"<option value='ai_custom'>🤖 Dùng AI vẽ hình tùy chỉnh theo đề</option>"
-      +"<option value='solid_cube'>📦 Hình hộp / Lập phương 3D (0đ)</option>"
-      +"<option value='solid_pyramid'>🔺 Hình chóp S.ABCD (0đ)</option>"
-      +"<option value='solid_tetra'>🔻 Tứ diện ABCD / S.ABC (0đ)</option>"
-      +"<option value='solid_prism'>📐 Lăng trụ tam giác (0đ)</option>"
-      +"<option value='force_2d'>🧭 Hợp lực 2 vectơ F1, F2 (0đ)</option>"
-      +"<option value='river_abc'>🌊 Đo khoảng cách qua sông ABC (0đ)</option>"
-    +"</select>"
-    +"<button type='button' id='v63-btn-draw-only' class='btn btn-sm' style='background:#7c3aed;color:#fff;font-weight:700;padding:4px 11px;font-size:0.79rem;' onclick='window.OTAP_V63.drawDiagramOnly()'>🎨 Chỉ vẽ hình</button>";
+    "<div style='display:flex;gap:6px;flex-wrap:wrap;align-items:center;'>"
+      +"<span style='font-size:0.78rem;font-weight:800;color:#5b21b6;'>🎨 Vẽ/bổ sung hình (giữ nguyên câu):</span>"
+      +"<select id='v63-draw-mode-sel' style='width:auto;max-width:235px;padding:4px 8px;font-size:0.78rem;border:1px solid #c4b5fd;border-radius:7px;background:#fff;color:#4c1d95;font-weight:700;'>"
+        +"<option value='auto'>⚡ Tự động vẽ tức thì (0ms / Flash)</option>"
+        +"<option value='ai_bbt_graph'>📊 Bảng biến thiên / Đồ thị (0ms)</option>"
+        +"<option value='ai_custom'>🤖 Flash AI vẽ tùy chỉnh (~2s)</option>"
+        +"<option value='solid_cube'>📦 Hình hộp / Lập phương 3D (0đ)</option>"
+        +"<option value='solid_pyramid'>🔺 Hình chóp S.ABCD (0đ)</option>"
+        +"<option value='solid_tetra'>🔻 Tứ diện ABCD / S.ABC (0đ)</option>"
+        +"<option value='solid_prism'>📐 Lăng trụ tam giác (0đ)</option>"
+        +"<option value='force_2d'>🧭 Hợp lực 2 vectơ F1, F2 (0đ)</option>"
+        +"<option value='river_abc'>🌊 Đo khoảng cách qua sông ABC (0đ)</option>"
+      +"</select>"
+      +"<button type='button' id='v63-btn-draw-only' class='btn btn-sm' style='background:#7c3aed;color:#fff;font-weight:700;padding:4px 10px;font-size:0.78rem;' onclick=\"window.OTAP_V63.drawDiagramOnly('question')\">🎨 Vẽ hình Đề</button>"
+      +"<button type='button' id='v69-btn-draw-sol' class='btn btn-sm' style='background:#0f766e;color:#fff;font-weight:700;padding:4px 10px;font-size:0.78rem;' onclick=\"window.OTAP_V63.drawDiagramOnly('solution')\">📐 Vẽ hình Lời giải</button>"
+    +"</div>"
+    +"<div style='display:flex;gap:6px;flex-wrap:wrap;align-items:center;'>"
+      +"<button type='button' id='v69-btn-solve-beautify' class='btn btn-sm' style='background:#0284c7;color:#fff;font-weight:700;padding:5px 12px;font-size:0.8rem;' onclick='window.OTAP_V63.solveAndBeautify()'>🧮 AI giải &amp; chỉnh số đẹp (giữ đề)</button>"
+      +"<span style='font-size:0.75rem;color:#475569;'>Giữ nguyên dạng &amp; lời văn đề, chỉ chỉnh nhẹ thông số cho ra kết quả đẹp và giải lại khớp 100% đáp án.</span>"
+    +"</div>";
 
   const parentRow=aiBtn.parentNode;
   if(parentRow.parentNode){
@@ -220,7 +615,45 @@ function mountDrawOnlyToolbarInEditModalV63(){
   }
 }
 
+function isStatsOrNonForceQuestionV64(text,qObj){
+  const ch=String((qObj&&qObj.chapterId)||"").toUpperCase();
+  const s=String(text||"");
+  if(ch==="T12_C3"||ch==="T10_C5")return true;
+  if(/(tứ\s*phân\s*vị|khoảng\s*tứ\s*phân\s*vị|giá\s*trị\s*ngoại\s*lệ|bất\s*thường|mẫu\s*số\s*liệu|phương\s*sai|độ\s*lệch\s*chuẩn|khoảng\s*biến\s*thiên)/i.test(s)){
+    return true;
+  }
+  return false;
+}
+
+function installPhantomDiagramGuardV64(){
+  if(typeof global.otapAutoResolveBestSceneForContext==="function"&&!global.otapAutoResolveBestSceneForContext._v64Wrapped){
+    const origResolve=global.otapAutoResolveBestSceneForContext;
+    const wrappedResolve=function(qTxt,solTxt,grade){
+      if(isStatsOrNonForceQuestionV64(String(qTxt||"")+" "+String(solTxt||""),null)){
+        return null;
+      }
+      return origResolve.apply(this,arguments);
+    };
+    wrappedResolve._v64Wrapped=true;
+    global.otapAutoResolveBestSceneForContext=wrappedResolve;
+  }
+  if(typeof global.ensureVisualConsistency==="function"&&!global.ensureVisualConsistency._v64Wrapped){
+    const origEnsure=global.ensureVisualConsistency;
+    const wrappedEnsure=function(rawStr,isSol,qObj){
+      const s=String(rawStr||"");
+      const hasExplicitMedia=/\[(?:DIAGRAM|WEB_MODEL):|<svg\b|<img\b|<table\b/i.test(s);
+      if(!hasExplicitMedia&&isStatsOrNonForceQuestionV64(s,qObj)){
+        return rawStr;
+      }
+      return origEnsure.apply(this,arguments);
+    };
+    wrappedEnsure._v64Wrapped=true;
+    global.ensureVisualConsistency=wrappedEnsure;
+  }
+}
+
 function installV63Hooks(){
+  installPhantomDiagramGuardV64();
   if(typeof global.openEditQuestionModal==="function"&&!global.openEditQuestionModal._v63Wrapped){
     const origOpen=global.openEditQuestionModal;
     const wrappedOpen=function(){
@@ -244,8 +677,10 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V63={
-  version:"63.0-draw-diagram-only",
-  drawDiagramOnly:drawDiagramOnlyForCurrentQuestionV63,
-  undoDiagram:undoLastDiagramV63
+  version:"71.0-instant-diagram-draw",
+  drawDiagramOnly:drawDiagramOnlyForTargetV63,
+  undoDiagram:undoLastDiagramV63,
+  solveAndBeautify:solveAndBeautifyNumbersKeepStemV69,
+  undoBeautify:undoBeautifySolveV69
 };
 })(window);

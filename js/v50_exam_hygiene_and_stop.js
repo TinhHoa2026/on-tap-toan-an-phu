@@ -383,8 +383,9 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V50={
-  version:"50.0-exam-hygiene-global-stop",
+  version:"50.1-exam-hygiene-global-stop",
   stopAllAiGenerationNow,
+  clearStopGuard:function(){_stopGuardUntil=0;if(global._athState)global._athState.abortRequested=false;},
   cleanAndSyncAllExamNamesNow,
   refreshCompactTask4ExamList,
   formatCompactExamLabel
