@@ -478,6 +478,13 @@ function collectAnswersV81(items,prefixId){
 }
 
 function startMasterySessionV81(grade,modeKey,targetId){
+  if(global.OTAP_V83&&typeof global.OTAP_V83.canCurrentUserAccessMastery==="function"){
+    const acc=global.OTAP_V83.canCurrentUserAccessMastery();
+    if(!acc.allowed){
+      alert("🔒 "+acc.reason);
+      return;
+    }
+  }
   const g=String(grade||getActiveGradeV81());
   const mk=String(modeKey||"chapter");
   const tid=String(targetId||"ALL");
@@ -847,14 +854,39 @@ function mountMasteryBannerInPracticePanelV81(){
   const card=document.createElement("div");
   card.id="v79-practice-mastery-card";
   card.className="card";
+
+  const access=(global.OTAP_V83&&typeof global.OTAP_V83.canCurrentUserAccessMastery==="function")
+    ?global.OTAP_V83.canCurrentUserAccessMastery()
+    :{allowed:true,reason:"",mode:"all"};
+
+  if(!access.allowed&&global.OTAP_V83&&typeof global.OTAP_V83.renderLockedMasteryCardHtml==="function"){
+    card.style.cssText="margin-bottom:12px;padding:14px 18px;background:#fef2f2;border:1.5px solid #fca5a5;";
+    card.innerHTML=global.OTAP_V83.renderLockedMasteryCardHtml(g,access);
+    panel.prepend(card);
+    return;
+  }
+
   card.style.cssText="margin-bottom:12px;padding:14px 18px;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1.5px solid #34d399;";
 
   const tnOption=(g==="12")?"<option value='tot_nghiep'>🎓 Theo Tốt nghiệp THPT (3 dạng thức)</option>":"";
+  const isAdm=Boolean(global.currentUser&&global.currentUser.role==="admin");
+  const isStaff=Boolean(global.currentUser&&(global.currentUser.role==="admin"||global.currentUser.role==="teacher"));
+  const shareBadge=(isAdm&&global.OTAP_V83&&typeof global.OTAP_V83.getShareSummaryBadge==="function")
+    ?global.OTAP_V83.getShareSummaryBadge():null;
+  const shareBadgeHtml=shareBadge
+    ?("<span style='display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;background:"+shareBadge.bg+";border:1px solid "+shareBadge.bd+";color:"+shareBadge.fg+";'>"+escV81(shareBadge.txt)+"</span>")
+    :"";
+  const adminShareBtn=isAdm
+    ?"<button type='button' class='btn btn-sm' style='background:#0f766e;color:#fff;font-weight:700;' onclick='window.OTAP_V83&&window.OTAP_V83.openMasteryShareModal()'>🔐 Chia sẻ Tháp</button>"
+    :"";
+  const staffGroupBtn=isStaff
+    ?"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0284c7;color:#0369a1;font-weight:700;' onclick='window.OTAP_V83&&window.OTAP_V83.openGroupsModal()'>👥 Nhóm HS</button>"
+    :"";
 
   card.innerHTML=
     "<div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;'>"
       +"<div style='flex:1;min-width:250px;'>"
-        +"<div style='font-size:1rem;font-weight:900;color:#065f46;'>🏆 THÁP NĂNG LỰC 10 CẤP — TOÁN "+escV81(g)+" (LEVEL 1 → 10)</div>"
+        +"<div style='font-size:1rem;font-weight:900;color:#065f46;'>🏆 THÁP NĂNG LỰC 10 CẤP — TOÁN "+escV81(g)+" (LEVEL 1 → 10)"+shareBadgeHtml+"</div>"
         +"<div id='v81-banner-sub' style='font-size:0.82rem;color:#334155;margin-top:2px;'></div>"
       +"</div>"
       +"<div style='display:flex;gap:6px;flex-wrap:wrap;align-items:center;'>"
@@ -868,6 +900,8 @@ function mountMasteryBannerInPracticePanelV81(){
         +"<select id='v81-target-sel' onchange='window.OTAP_V79.refreshBanner()' style='max-width:220px;padding:5px 8px;border:1px solid #93c5fd;border-radius:7px;font-size:0.8rem;font-weight:700;background:#fff;'></select>"
         +"<button type='button' id='v81-btn-start-ladder' class='btn btn-success btn-sm' style='font-weight:800;' onclick=\"window.OTAP_V79.startSession(window.OTAP_V79.getActiveGrade(), document.getElementById('v81-mode-sel').value, document.getElementById('v81-target-sel').value)\">🚀 Luyện Level 1/10</button>"
         +"<button type='button' class='btn btn-outline btn-sm' onclick=\"window.OTAP_V79.openEvidenceModal(window.OTAP_V79.getActiveGrade(), document.getElementById('v81-mode-sel').value, document.getElementById('v81-target-sel').value)\">📜 Phiếu Minh chứng</button>"
+        +staffGroupBtn
+        +adminShareBtn
       +"</div>"
     +"</div>"
     +"<div id='v81-banner-ladder'></div>";
@@ -910,10 +944,11 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V79={
-  version:"81.0-mastery-ladder-3grades-4modes",
+  version:"83.0-mastery-ladder-3grades-4modes-access",
   getActiveGrade:getActiveGradeV81,
   onModeChange:onBannerModeChangeV81,
   refreshBanner:refreshBannerStateDisplayV81,
+  remountBanner:mountMasteryBannerInPracticePanelV81,
   startSession:startMasterySessionV81,
   submitPack:submitPackV81,
   startRemediation:startRemediationV81,
