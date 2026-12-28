@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T11:28:41.346Z",
+  "updatedAt": "2026-12-28T11:38:42.791Z",
   "acceptedRules": [
     {
       "id": "ACC_V35_ONE_PASTE_RTF_HTML_MATHTYPE_FIGURES_AND_COMPACT_UI",
@@ -845,7 +845,7 @@
     {
       "id": "PAT_PDF_my4gobsj_9",
       "grade": "10",
-      "chapterId": "T10_C7",
+      "chapterId": "T10_C4",
       "levelTier": "co_ban",
       "source": "gemini_pro_pdf_batch",
       "subtopic_tag": "VECTO_TOA_DO_TICH_VO_HUONG_CONG",
@@ -855,7 +855,7 @@
       "commonTraps": "Trừ ngược điểm đầu trừ điểm cuối khi tìm vectơ dịch chuyển, hoặc sai dấu tích hai tung độ âm.",
       "sceneKey": "robot_lo_trinh_oxy",
       "createdAt": "26/12/2026",
-      "lessonId": "T10_C7_B19",
+      "lessonId": "T10_C4_BT",
       "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
       "lessonTitle": "Bài 19. Phương trình đường thẳng",
       "archetypeKey": "T10_C7__CHUYEN_CONG_DICH_DO_GOC_HOP",
@@ -891,8 +891,8 @@
       "id": "PAT_EDIT_my70kzn5",
       "_fp": "trong mặt phẳng tọa độ oxy cho tam giác abc có a 1 1 b 4 1 và c 1 5 xét tính đúng sai của các khẳng định sau",
       "grade": "10",
-      "chapterId": "T10_C7",
-      "lessonId": "T10_C7_B19",
+      "chapterId": "T10_C4",
+      "lessonId": "T10_C4_B10",
       "level": "TH",
       "source": "teacher_pasted_realworld",
       "subtopic_tag": "T10_C4_EDIT_081",
