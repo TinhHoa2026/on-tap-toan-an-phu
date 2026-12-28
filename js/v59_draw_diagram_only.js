@@ -201,7 +201,12 @@ function buildDeterministicDiagramSpecV63(plainQ,plainSol,grade,forcedMode){
   }
   if(forcedMode==="river_abc")return{diagramType:"realworld",scene:"river_triangle_abc"};
 
-  // 1. Instant 0ms Drone Oxyz
+  // 1. Instant 0ms Cổng vòm / Cầu vòm Parabol
+  if(/(?:cổng\s*vòm|cầu\s*vòm|vòm\s*parabol)/i.test(plainQ)){
+    return{diagramType:"realworld",scene:"parabolic_bridge"};
+  }
+
+  // 1b. Instant 0ms Drone Oxyz
   const droneSpec=tryBuildInstantDroneXyzV71(plainQ);
   if(droneSpec)return droneSpec;
 
@@ -401,22 +406,38 @@ async function drawDiagramOnlyForTargetV63(targetKind){
     const prompt=
       targetInstruction
       +(note?"Yêu cầu thêm: "+note+"\n":"")
-      +"Các diagramType hợp lệ:\n"
+      +"Các diagramType hợp lệ (CHỈ DÙNG ĐÚNG TÊN NÀY):\n"
       +"- variation: {\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}\n"
-      +"- function: {\"diagramType\":\"function\",\"expr\":\"x^3-3*x+2\",\"xmin\":-3,\"xmax\":3,\"ymin\":-3,\"ymax\":5}\n"
+      +"- graph: {\"diagramType\":\"graph\",\"kind\":\"cubic_pos|cubic_neg|quartic_w|quartic_m|rational_1_1|oblique_rational|parabola_up|parabola_down\"}\n"
       +"- solid_3d: {\"diagramType\":\"solid_3d\",\"shape\":\"cube|rectangular_prism|pyramid_quad|tetrahedron|prism_tri\",\"labels\":[...]}\n"
+      +"- polygon_2d: {\"diagramType\":\"polygon_2d\",\"shape\":\"triangle|right_triangle|trapezoid|parallelogram|rectangle|regular_hexagon|circle_chord\"}\n"
       +"- realworld (scene trong: "+legalScenes+"): {\"diagramType\":\"realworld\",\"scene\":\"...\"}\n"
       +"Đề: "+cleanBaseQ.slice(0,900)+"\n"
       +(rawSol?"Lời giải: "+rawSol.slice(0,600)+"\n":"")
       +"Trả về JSON: {\"diagram\":{...},\"caption\":\"ngắn gọn\"}";
 
     const res=await callFastDiagramGeminiV71(prompt,apiKey);
-    const diagObj=res&&(res.diagram&&typeof res.diagram==="object"?res.diagram:(res.diagramType?res:null));
+    let diagObj=res&&(res.diagram&&typeof res.diagram==="object"?res.diagram:(res.diagramType?res:null));
     if(!diagObj||!diagObj.diagramType){
       throw new Error("AI chưa trả về đối tượng diagram hợp lệ.");
     }
+    // Chuẩn hóa nếu AI lỡ trả diagramType="function" -> chuyển sang "graph" hoặc "realworld" tương thích
+    if(diagObj.diagramType==="function"){
+      if(/parabol/i.test(cleanBaseQ))diagObj={diagramType:"realworld",scene:"parabolic_bridge"};
+      else diagObj={diagramType:"graph",kind:"cubic_pos"};
+    }
 
-    targetEl.value=(cleanBaseTarget?(cleanBaseTarget+"\n"):"")+"[DIAGRAM:"+JSON.stringify(diagObj)+"]";
+    // KIỂM CHỨNG RENDER THỰC TẾ TRƯỚC KHI BÁO THÀNH CÔNG (tránh báo vẽ xong nhưng trắng trơn!)
+    const candidateTag="[DIAGRAM:"+JSON.stringify(diagObj)+"]";
+    if(typeof global.ensureVisualConsistency==="function"){
+      const testRendered=global.ensureVisualConsistency(candidateTag,isSol,{grade:grade,q:cleanBaseQ});
+      const hasSvgOrImg=/<svg\b|<img\b/i.test(String(testRendered||""));
+      if(!hasSvgOrImg){
+        throw new Error("Thẻ hình vẽ '"+diagObj.diagramType+"' chưa tương thích bộ vẽ của khối "+grade+". Thầy hãy chọn mẫu hình 0đ ở danh sách bên cạnh để vẽ tức thì!");
+      }
+    }
+
+    targetEl.value=(cleanBaseTarget?(cleanBaseTarget+"\n"):"")+candidateTag;
     if(stEl){
       stEl.style.color="#065f46";
       stEl.innerHTML=(isSol?"📐 <b>Flash AI đã vẽ hình LỜI GIẢI</b>":"🎨 <b>Flash AI đã vẽ hình ĐỀ BÀI</b>")

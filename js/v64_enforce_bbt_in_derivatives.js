@@ -15,11 +15,11 @@
    ========================================================================= */
 
 const BBT_ENFORCE_PROMPT_CLAUSE=
-  "\n[RÀNG BUỘC BẢNG BIẾN THIÊN (BBT) BẮT BUỘC — V76]: "
-  +"Đối với MỌI câu thuộc Chương Ứng dụng đạo hàm (T12_C1) hoặc câu tìm khoảng đơn điệu, cực đại, cực tiểu, GTLN/GTNN, bài toán tối ưu (chi phí, lợi nhuận, doanh thu, diện tích, thể tích...): "
-  +"trường \"solution\" BẮT BUỘC phải kèm đúng 1 thẻ Bảng biến thiên dạng "
-  +"[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"...\",...],\"yp\":[\"...\",...],\"y\":[\"...\",...],\"yPos\":[\"low\"|\"high\"|\"mid\",...]}] "
-  +"khớp chính xác 100% miền xác định, nghiệm y'=0, dấu y' và chiều mũi tên tăng/giảm.\n";
+  "\n[RÀNG BUỘC BẢNG BIẾN THIÊN & ĐỒ HỌA CHỐNG LỘ ĐÁP ÁN — V77]:\n"
+  +"1. Đối với MỌI câu thuộc Chương Ứng dụng đạo hàm (T12_C1) hoặc câu tìm khoảng đơn điệu, cực trị, GTLN/GTNN, bài toán tối ưu: "
+  +"trường \"solution\" BẮT BUỘC phải kèm đúng 1 thẻ Bảng biến thiên [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[...],\"yp\":[...],\"y\":[...],\"yPos\":[...]}] khớp 100% nghiệm y'=0, dấu y' và chiều mũi tên.\n"
+  +"2. TUYỆT ĐỐI KHÔNG dùng đạo hàm cấp 2 (y'') để kết luận cực trị — theo GDPT 2018 (Kết nối tri thức) luôn xét dấu y' qua Bảng biến thiên.\n"
+  +"3. CHỐNG LỘ ĐÁP ÁN Ở ĐỀ BÀI: Nếu đề bài ĐÃ CHO SẴN công thức hàm số (VD: y = ..., C(x) = ...) và hỏi tìm tiệm cận / cực trị / GTLN-GTNN ở mức TH–VD thì KHÔNG vẽ đồ thị hay BBT ghi sẵn số tiệm cận/cực trị vào ĐỀ BÀI (tránh biến câu TH thành NB nhìn hình đọc đáp án); chỉ đặt BBT/đồ thị trong LỜI GIẢI.\n";
 
 function stripHtmlV72(s){
   return String(s||"").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<[^>]+>/gi," ").replace(/\s+/g," ").trim();
@@ -52,10 +52,33 @@ function isDerivativeBbtQuestionV72(qObj){
 
 function fmtBbtValV72(v){
   if(!isFinite(v))return v>0?"+∞":"-∞";
-  const r=Math.round(v*100)/100;
+  const r=Math.round(v*1000)/1000;
   if(Math.abs(r)<1e-9)return "0";
   if(Number.isInteger(r))return String(r);
-  return String(r).replace(".",",");
+  // Ưu tiên hiển thị phân số gọn mẫu 2, 3, 4, 6 (VD: 19/3)
+  const dens=[2,3,4,6];
+  for(let i=0;i<dens.length;i++){
+    const d=dens[i];
+    const num=Math.round(r*d);
+    if(Math.abs(r-num/d)<1e-3){
+      return num+"/"+d;
+    }
+  }
+  return String(Math.round(r*100)/100).replace(".",",");
+}
+
+function normalizeFractionsInPolyV77(rawStr){
+  // Chuyển \frac{a}{b} hoặc HTML phân số thành số thập phân trước khi tách hệ số đa thức
+  let s=String(rawStr||"")
+    .replace(/\\frac\{\s*([+-]?\d+(?:[.,]\d+)?)\s*\}\{\s*([+-]?\d+(?:[.,]\d+)?)\s*\}/gi,function(_,n,d){
+      const nv=parseFloat(n.replace(",",".")),dv=parseFloat(d.replace(",","."));
+      return (isFinite(nv)&&isFinite(dv)&&dv!==0)?String(nv/dv):"0";
+    })
+    .replace(/([+-]?\d+)\s*\/\s*(\d+)(?=\s*x)/gi,function(_,n,d){
+      const nv=parseFloat(n),dv=parseFloat(d);
+      return (isFinite(nv)&&isFinite(dv)&&dv!==0)?String(nv/dv):"0";
+    });
+  return s;
 }
 
 function parsePolyCoeffV72(expr,deg){
@@ -120,8 +143,16 @@ function buildSmartBbtSpecForDerivativeV72(qObj){
     }
   }
 
-  // 2. Đa thức bậc 3, bậc 4 trùng phương, bậc 2
-  const mPoly=cleanAll.match(/(?:y|f\(x\)|P\(x\)|R\(x\)|L\(x\)|V\(x\)|S\(x\))\s*=\s*([+-]?[0-9.,x\^\+\-\s]+)/i);
+  // 2. Đa thức bậc 3, bậc 4 trùng phương, bậc 2 (hỗ trợ cả hệ số phân số như \frac{1}{3}x^3!)
+  const rawMathSource=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"")
+    .replace(/<span[^>]*class="mt-frac"[^>]*><span>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/span>/gi,function(_,n,d){
+      const nc=stripHtmlV72(n).replace(/\s+/g,""),dc=stripHtmlV72(d).replace(/\s+/g,"");
+      return "\\frac{"+nc+"}{"+dc+"}";
+    });
+  const polyScanText=normalizeFractionsInPolyV77(
+    stripHtmlV72(rawMathSource).replace(/\$|\\\(|\\\)/g,"").replace(/\\cdot/g,"*").replace(/−/g,"-")
+  )+" "+normalizeFractionsInPolyV77(cleanAll);
+  const mPoly=polyScanText.match(/(?:y|f\(x\)|P\(x\)|R\(x\)|L\(x\)|V\(x\)|S\(x\))\s*=\s*([+-]?[0-9.,x\^\+\-\s]+)/i);
   if(mPoly){
     const expr=mPoly[1].trim();
     const a4=parsePolyCoeffV72(expr,4),a3=parsePolyCoeffV72(expr,3),a2=parsePolyCoeffV72(expr,2),a1=parsePolyCoeffV72(expr,1),a0=parsePolyCoeffV72(expr,0);
@@ -184,25 +215,28 @@ function buildSmartBbtSpecForDerivativeV72(qObj){
     }
   }
 
-  // 3. Suy luận BBT từ điểm cực trị x = x0 & bài toán GTLN / GTNN trong lời giải
-  const mRoot=solPlain.match(/(?:nghiệm[^0-9-]{0,35}|tại|đạt[^0-9-]{0,25})\s*[a-z]\s*=\s*(-?\d+(?:[.,]\d+)?)/i)
-    ||solPlain.match(/\b[xt]\s*=\s*(-?\d+(?:[.,]\d+)?)\b/);
-  if(mRoot){
-    const x0=parseFloat(mRoot[1].replace(",","."));
-    if(isFinite(x0)&&x0>dom.left&&x0<dom.right){
-      const isMin=/nhỏ\s*nhất|tối\s*thiểu|cực\s*tiểu|ít\s*nhất|thấp\s*nhất/i.test(qPlain+" "+solPlain);
-      const isMax=/lớn\s*nhất|tối\s*đa|cực\s*đại|nhiều\s*nhất|cao\s*nhất/i.test(qPlain+" "+solPlain);
-      let y0Str=isMin?"y_min":"y_max";
-      if(qObj.type==="short"&&qObj.answer)y0Str=String(qObj.answer).trim();
-      else{
-        const mVal=solPlain.match(/=\s*(-?\d+(?:[.,]\d+)?)\s*(?:triệu|nghìn|đồng|m|cm|km|giờ|phút|\.)/i);
-        if(mVal)y0Str=mVal[1];
-      }
-      if(isMin&&!isMax){
-        return {diagramType:"variation",x:[dom.leftStr,fmtBbtValV72(x0),dom.rightStr],yp:["-","0","+"],y:[dom.left===-Infinity?"+∞":"f("+dom.leftStr+")",y0Str,dom.right===Infinity?"+∞":"f("+dom.rightStr+")"],yPos:["high","low","high"]};
-      }
-      if(isMax){
-        return {diagramType:"variation",x:[dom.leftStr,fmtBbtValV72(x0),dom.rightStr],yp:["+","0","-"],y:[dom.left===-Infinity?"-∞":"f("+dom.leftStr+")",y0Str,dom.right===Infinity?"-∞":"f("+dom.rightStr+")"],yPos:["low","high","low"]};
+  // 3. Suy luận BBT từ điểm cực trị DUY NHẤT cho bài tối ưu GTLN / GTNN trên [a; b] hoặc (0; +∞)
+  //    CẤM dùng fallback 1 nghiệm nếu đề/lời giải nhắc cả cực đại lẫn cực tiểu hoặc có từ 2 nghiệm x = ... trở lên!
+  const allXRoots=solPlain.match(/\b[xt]\s*=\s*-?\d+(?:[.,]\d+)?/g)||[];
+  const uniqXRoots=new Set(allXRoots.map(function(s){return s.replace(/\s+/g,"");}));
+  const mentionsBothExtrema=/cực\s*đại/i.test(qPlain+" "+solPlain)&&/cực\s*tiểu/i.test(qPlain+" "+solPlain);
+  const asksExpression=/giá\s*trị\s*của\s*biểu\s*thức|P\s*=/i.test(qPlain);
+  if(uniqXRoots.size===1&&!mentionsBothExtrema&&!asksExpression){
+    const mRoot=solPlain.match(/(?:nghiệm[^0-9-]{0,35}|tại|đạt[^0-9-]{0,25})\s*[a-z]\s*=\s*(-?\d+(?:[.,]\d+)?)/i)
+      ||solPlain.match(/\b[xt]\s*=\s*(-?\d+(?:[.,]\d+)?)\b/);
+    if(mRoot){
+      const x0=parseFloat(mRoot[1].replace(",","."));
+      if(isFinite(x0)&&x0>dom.left&&x0<dom.right){
+        const isMin=/nhỏ\s*nhất|tối\s*thiểu|cực\s*tiểu|ít\s*nhất|thấp\s*nhất/i.test(qPlain+" "+solPlain);
+        const isMax=/lớn\s*nhất|tối\s*đa|cực\s*đại|nhiều\s*nhất|cao\s*nhất/i.test(qPlain+" "+solPlain);
+        let y0Str=isMin?"y_min":"y_max";
+        if(qObj.type==="short"&&qObj.answer)y0Str=String(qObj.answer).trim();
+        if(isMin&&!isMax){
+          return {diagramType:"variation",x:[dom.leftStr,fmtBbtValV72(x0),dom.rightStr],yp:["-","0","+"],y:[dom.left===-Infinity?"+∞":"f("+dom.leftStr+")",y0Str,dom.right===Infinity?"+∞":"f("+dom.rightStr+")"],yPos:["high","low","high"]};
+        }
+        if(isMax&&!isMin){
+          return {diagramType:"variation",x:[dom.leftStr,fmtBbtValV72(x0),dom.rightStr],yp:["+","0","-"],y:[dom.left===-Infinity?"-∞":"f("+dom.leftStr+")",y0Str,dom.right===Infinity?"-∞":"f("+dom.rightStr+")"],yPos:["low","high","low"]};
+        }
       }
     }
   }
@@ -331,6 +365,7 @@ function openBatchBbtHubModalV76(gradeFilter){
           +"<button type='button' id='v76-btn-auto-0ms' class='btn btn-success btn-sm' onclick='window.OTAP_V72.runInstantBatch0ms()'>⚡ 1. Tự động vẽ BBT tức thì (0ms • 0đ API)</button>"
           +"<button type='button' id='v76-btn-copy-gpro' class='btn btn-sm' style='background:#0284c7;color:#fff;font-weight:700;' onclick='window.OTAP_V72.copyGeminiProBatchPrompt()'>📋 2. Copy Prompt 15 câu còn sót (Gemini Pro 0đ)</button>"
           +"<button type='button' id='v76-btn-ai-auto' class='btn btn-sm' style='background:#7c3aed;color:#fff;font-weight:700;' onclick='window.OTAP_V72.runAiBatchRemaining()'>🤖 3. Chạy AI tự động (theo lô)</button>"
+          +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#b91c1c;font-weight:700;' onclick='window.OTAP_V72.cleanSpoilerGraphsInStems()'>🧹 4. Gỡ đồ thị lộ đáp án ở Đề (TH/VD)</button>"
         +"</div>"
         +"<div id='v76-bbt-progress' style='font-size:0.82rem;font-weight:600;color:#0369a1;margin-bottom:8px;'></div>"
         +"<div style='background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;'>"
@@ -676,13 +711,61 @@ if(document.readyState==="loading"){
   compactBankToolbarAndMountBbtV76();
 }
 
+function isSpoilerGraphInFormulaStemV77(qObj){
+  if(!qObj||typeof qObj!=="object")return false;
+  const qHtml=String(qObj.q||"");
+  if(!/<svg\b[^>]*svg-gr-|data-bbt-spec/i.test(qHtml))return false;
+  const qPlain=stripHtmlV72(qHtml);
+  // Nếu đề bài ĐÃ ghi rõ công thức hàm số tường minh và KHÔNG nói "như hình vẽ / đồ thị sau / bảng biến thiên sau"
+  const hasFormula=/(?:y|f\(x\)|C\(x\)|P\(x\)|g\(x\))\s*=/.test(qPlain);
+  const asksToReadPicture=/như\s*hình\s*(?:vẽ|bên)|đồ\s*thị\s*(?:như\s*hình|bên\s*dưới|sau)|bảng\s*biến\s*thiên\s*(?:như\s*hình|sau|dưới)/i.test(qPlain);
+  return hasFormula&&!asksToReadPicture;
+}
+
+function cleanSpoilerGraphsInStemsV77(){
+  const modal=document.getElementById("v76-batch-bbt-modal");
+  const progEl=document.getElementById("v76-bbt-progress");
+  const g=(modal&&modal.dataset.grade)||global.selectedFolderGrade||"12";
+  const allQs=(global.ALL_QUESTIONS||[]).filter(function(q){return q&&String(q.grade)===String(g);});
+  let cleaned=0;
+  const stripGraphFromQ=function(q){
+    if(!isSpoilerGraphInFormulaStemV77(q))return false;
+    const before=String(q.q||"");
+    const next=before.replace(/<div\b[^>]*class=["'][^"']*ms-svg-wrap[^"']*["'][^>]*>[\s\S]*?<\/svg>[\s\S]*?<\/div>/gi,"").trim();
+    if(next!==before){
+      q.q=next;
+      if(q._rawSource&&q._rawSource.q){
+        q._rawSource.q=String(q._rawSource.q).replace(/\[DIAGRAM\s*:[\s\S]*?\]/gi,"").trim();
+      }
+      q._bankEditedTs=Date.now();
+      return true;
+    }
+    return false;
+  };
+  allQs.forEach(function(q){if(stripGraphFromQ(q))cleaned++;});
+  const pools=global.PUBLISHED_EXAM_POOLS||{};
+  Object.keys(pools).forEach(function(eid){
+    (pools[eid]||[]).forEach(function(q){if(q&&String(q.grade)===String(g)&&stripGraphFromQ(q))cleaned++;});
+  });
+  if(typeof global.renderQuestionBankTreePanel==="function"){
+    const bp=document.getElementById("panel-bank");
+    if(bp&&!bp.classList.contains("hidden"))global.renderQuestionBankTreePanel();
+  }
+  if(progEl){
+    progEl.style.color="#065f46";
+    progEl.textContent="🧹 Đã gỡ "+cleaned+" đồ thị/BBT lộ số đáp án ra khỏi Đề bài (Toán "+g+") để giữ đúng mức độ TH/VD!";
+  }
+  alert("🧹 Đã gỡ "+cleaned+" đồ thị/BBT lộ đáp án (như số tiệm cận/cực trị) khỏi phần ĐỀ BÀI của các câu đã cho sẵn công thức!");
+}
+
 global.OTAP_V72={
-  version:"76.0-batch-bbt-hub-clean-toolbar",
+  version:"77.0-fix-bbt-math-and-no-spoiler",
   openBatchBbtHub:openBatchBbtHubModalV76,
   runInstantBatch0ms:runInstantBatch0msV76,
   copyGeminiProBatchPrompt:copyGeminiProBatchPromptV76,
   applyGeminiProBatchJson:applyGeminiProBatchJsonV76,
   runAiBatchRemaining:runAiBatchRemainingV76,
+  cleanSpoilerGraphsInStems:cleanSpoilerGraphsInStemsV77,
   buildBbtSpec:buildSmartBbtSpecForDerivativeV72
 };
 })(window);
