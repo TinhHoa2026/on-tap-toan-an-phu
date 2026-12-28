@@ -1,4 +1,4 @@
-(function(global){
+﻿(function(global){
 "use strict";
 
 function escH(s){
@@ -96,7 +96,7 @@ function auditSingleQuestion6Gates(q){
   const wordCount=plainQ?plainQ.replace(/\$[^$]*\$/g," X ").split(/\s+/).filter(Boolean).length:0;
 
   // Gate 1: Solution presence
-  if(!solStr.trim()||stripToPlain(solStr).length<12){
+  const _minSolLen=String(q.level||"").toUpperCase()==="NB"?4:10;if(!solStr.trim()||stripToPlain(solStr).length<_minSolLen){
     errs.push("Thiếu lời giải chi tiết");
   }
   // Gate 2: Answer validity by type
