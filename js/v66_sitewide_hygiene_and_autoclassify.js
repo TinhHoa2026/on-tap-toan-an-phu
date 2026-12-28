@@ -188,8 +188,10 @@ function sanitizeSingleQuestionV78(q){
     if(stripFakeBbtFromSolutionV78(q))stats.fakeBbt++;
   }
 
-  // 3. Tự động chuyển câu lạc khối (10 / 11 đang nằm nhầm ở 12) về đúng Khối/Chương/Bài
-  const trueLoc=detectTrueGradeLessonV78(q);
+  // 3. Tự động chuyển câu lạc khối theo chuẩn YCCD GDPT 2018 (V84 ưu tiên, fallback V78)
+  const trueLoc=(global.OTAP_V84&&typeof global.OTAP_V84.isQuestionTrulyMisplaced==="function")
+    ?global.OTAP_V84.isQuestionTrulyMisplaced(q)
+    :detectTrueGradeLessonV78(q);
   if(trueLoc&&String(q.grade)!==String(trueLoc.grade)){
     q.grade=trueLoc.grade;
     q.chapterId=trueLoc.chapterId;
