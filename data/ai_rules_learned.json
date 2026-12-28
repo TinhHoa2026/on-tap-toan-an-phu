@@ -1,15 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-28T08:27:30.668Z",
+  "updatedAt": "2026-12-28T08:28:17.065Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V30_TYPOGRAPHY_KATEX_MATHTYPE_AND_UNIT_VN",
-      "directive": "Đồng nhất font Be Vietnam Pro (15.8px, đều nét) cho văn bản + KaTeX_Main/KaTeX_Math (1.05em) cho công thức toán; sửa dứt điểm lỗi \\uE01A trong \\setminus, tích hợp đủ 31 ký hiệu toán 10-11-12 từ otap_mathtype_font_patch, đổi đơn vị km/min -> km/phút, xóa dấu chấm lạc sau hình vẽ và chuẩn hóa Q1/Q3/ΔQ."
-    },
-    {
-      "id": "ACC_V30_VISUAL_HYGIENE_FAST_EXAM_AND_FULL_AI_CLONE",
-      "directive": "Cấm tuyệt đối chèn sơ đồ hộp sản xuất/lợi nhuận và cấm chèn 2 hình (đề + giải) vào câu hỏi; đẩy lệch nhãn drone_xyz kèm viền trắng chống che vectơ; tăng tốc mở Thi thử (<30ms, bỏ quét lại toàn kho); nhân bản AI lấy đủ 100% số câu đề gốc kể cả trong Đề GV soạn kèm chọn tỉ lệ không trùng & chế độ lưu; cho sửa trực tiếp S1-S4 và gợi ý không lộ đáp án khi thi online."
-    },
     {
       "id": "ACC_V31_SILENT_AUTO_HEAL_DAILY_ACTIONS_AND_900_QUEUE",
       "directive": "Bật bảo trì ngầm không làm phiền GV (otapRunSilentAutoMaintenance) + workflow GitHub Actions chạy tự động hằng ngày lúc 02:00 VN; triển khai hàng đợi nộp điểm chống nghẽn 900 HS đồng loạt (jitter 0-8s + retry + mã biên lai + Apps Script LockService & CacheService)."
@@ -268,6 +260,20 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có A(1; 1), B(4; 1) và C(1; 5)\"",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "AUTO_ED_my70kzn5",
+      "generalize": true,
+      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4; 1)$ và $C(1; 5)$\" phải gắn đúng T10_C4/T10_C4_B10 mức ĐS.",
+      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4; 1)$ và $C(1; 5)$\" phải gắn đúng T10_C4/T10_C4_B10 mức ĐS.",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "TOVR_my70lyco",
+      "qFp": "hai lực overrightarrow f_1 và overrightarrow f_2 cùng tác động lên một vật tại điểm o theo hai phương vuông gó",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động lên một vật tại điểm O theo hai phương vuông\"",
+      "updatedAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -461,6 +467,14 @@
       "id": "OVR_my70kyju",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [ĐS] cho câu \"Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có A(1; 1), B(4; 1) và C(1; 5)\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "OVR_my70lyco",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động lên một vật tại điểm O theo hai phương vuông\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
@@ -1342,6 +1356,21 @@
       "title": "Dạng GV chuẩn hóa (T10_C1): Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậ",
       "exemplarStem": "Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. Xét tính đúng sai của các mệnh đề sau:",
       "methodSummary": "a) Đúng. Biểu thức $2x+1=5$ chưa xác định được tính đúng sai ngay, khi gán cho $x$ một giá trị số thực cụ thể thì nó trở thành một mệnh đề đúng hoặc sai. b) Đúng. Thêm cụm từ \"không phải\" vào trước vị ngữ của mệnh đề khẳ",
+      "sceneKey": "",
+      "createdAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my70kzn5",
+      "_fp": "trong mặt phẳng tọa độ oxy cho tam giác abc có a 1 1 b 4 1 và c 1 5 xét tính đúng sai của các khẳng định sau",
+      "grade": "10",
+      "chapterId": "T10_C4",
+      "lessonId": "T10_C4_B10",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C4_EDIT_081",
+      "title": "Dạng GV chuẩn hóa (T10_C4): Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4;",
+      "exemplarStem": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4; 1)$ và $C(1; 5)$. Xét tính đúng sai của các khẳng định sau:",
+      "methodSummary": "a) Đúng; b) Đúng; c) Sai (Chu vi $= 3+4+5 = 12$); d) Đúng.",
       "sceneKey": "",
       "createdAt": "28/12/2026"
     }
