@@ -1,15 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-28T08:26:06.222Z",
+  "updatedAt": "2026-12-28T08:27:30.668Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V28_LAZY_WORD_EXAM_BUILDER_WITH_4TYPE_TAGGING",
-      "directive": "Tách mô-đun tải lười js/word_exam_builder.js cho chức năng Tạo đề từ file Word (.docx): tự nạp JSZip + Mammoth đa CDN (có dự phòng đọc XML trực tiếp chống lỗi PK binary), tự giải mã MathType/OMML + nén nhẹ ảnh, tách đủ 4 dạng câu hỏi (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận) để GV định dạng nhãn từng câu, lưu đề chuẩn theo quy trình web (Mục/Level/Đề GV soạn/Thi thử) và tự động nạp câu hỏi đã gắn nhãn vào Ngân hàng."
-    },
-    {
-      "id": "ACC_V29_4PART_DOCX_PDF_UNDERLINE_AND_STEP_ESSAY_RULES",
-      "directive": "Chuẩn hóa úp đề & chấm 4 phần (.docx & .pdf): (1) TN: dọc/ngang/bảng, bảo toàn gạch chân Word <w:u>/màu đỏ và vector gạch chân PDF (tách phương án an toàn không cắt đôi thẻ <u>), nhắc nếu thiếu [NB/TH/VD] hoặc ĐA; (2) Đ/S: gạch chân = ĐÚNG, đối chiếu lời giải a) ĐÚNG/SAI, giữ nhãn riêng từng ý; (3) TLN: tự rút đáp số cuối lời giải (Vậy a = 25); (4) TL: hỏi & chấm 4 ý × 0,25đ = 1đ (online từng bước/chụp ảnh, giấy quét WebP); PDF scan/lỗi font chuyển sang AI Vision."
-    },
     {
       "id": "ACC_V30_TYPOGRAPHY_KATEX_MATHTYPE_AND_UNIT_VN",
       "directive": "Đồng nhất font Be Vietnam Pro (15.8px, đều nét) cho văn bản + KaTeX_Main/KaTeX_Math (1.05em) cho công thức toán; sửa dứt điểm lỗi \\uE01A trong \\setminus, tích hợp đủ 31 ký hiệu toán 10-11-12 từ otap_mathtype_font_patch, đổi đơn vị km/min -> km/phút, xóa dấu chấm lạc sau hình vẽ và chuẩn hóa Q1/Q3/ΔQ."
@@ -262,6 +254,20 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [NB] → [ĐS] cho câu \"Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. \"",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "AUTO_ED_my70j6k7",
+      "generalize": true,
+      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. Xét tính đ\" phải gắn đúng T10_C1/T10_C1_B1 mức ĐS.",
+      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. Xét tính đ\" phải gắn đúng T10_C1/T10_C1_B1 mức ĐS.",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "TOVR_my70kyju",
+      "qFp": "trong mặt phẳng tọa độ oxy cho tam giác abc có a 1 1 b 4 1 và c 1 5 xét tính đúng sai của các khẳng định sau",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có A(1; 1), B(4; 1) và C(1; 5)\"",
+      "updatedAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -447,6 +453,14 @@
       "id": "OVR_my70j5e4",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [NB] → [ĐS] cho câu \"Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "OVR_my70kyju",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [ĐS] cho câu \"Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có A(1; 1), B(4; 1) và C(1; 5)\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
@@ -1315,6 +1329,21 @@
       ],
       "mergedCount": 7372800,
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my70j6k7",
+      "_fp": "cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai xét tính đúng sai của các mệnh đề sa",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "lessonId": "T10_C1_B1",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C1_EDIT_735",
+      "title": "Dạng GV chuẩn hóa (T10_C1): Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậ",
+      "exemplarStem": "Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. Xét tính đúng sai của các mệnh đề sau:",
+      "methodSummary": "a) Đúng. Biểu thức $2x+1=5$ chưa xác định được tính đúng sai ngay, khi gán cho $x$ một giá trị số thực cụ thể thì nó trở thành một mệnh đề đúng hoặc sai. b) Đúng. Thêm cụm từ \"không phải\" vào trước vị ngữ của mệnh đề khẳ",
+      "sceneKey": "",
+      "createdAt": "28/12/2026"
     }
   ]
 }
