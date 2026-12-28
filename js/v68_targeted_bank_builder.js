@@ -1,0 +1,398 @@
+(function(global){
+"use strict";
+
+/* =========================================================================
+   V80 — SOẠN BỔ SUNG CÂU HỎI CÒN THIẾU CHO NGÂN HÀNG THEO CHƯƠNG / BÀI / MỨC ĐỘ / SỐ CÂU
+   - Hiển thị trực quan số câu hiện có (NB / TH / VD) của từng bài (tô đỏ mức < 3 câu)
+     để GV/Admin biết ngay chỗ nào thiếu cho Tháp Năng Lực 10 Cấp và Tạo đề theo Ma trận.
+   - Cho phép chọn chính xác: Khối → Chương → Bài → Dạng câu (MCQ / TF / Short / Hỗn hợp)
+     → Mức độ (NB / TH / VD) → Số câu (1..15) + ghi chú tùy chọn.
+   - Hỗ trợ cả 2 chế độ:
+       1. ⚡ Sinh trực tiếp bằng Gemini API Key (1 chạm vào thẳng Ngân hàng).
+       2. 📋 Copy Prompt 0đ (Gemini Pro Web) + ô dán JSON nạp thẳng vào Ngân hàng.
+   ========================================================================= */
+
+function escV80(s){
+  return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function isStaffV80(){
+  return Boolean(global.currentUser&&(global.currentUser.role==="admin"||global.currentUser.role==="teacher"));
+}
+
+function getLessonStatsV80(grade,chapterId,lessonId){
+  const g=String(grade||"12");
+  const list=(global.ALL_QUESTIONS||[]).filter(function(q){
+    if(!q||String(q.grade)!==g)return false;
+    if(lessonId&&lessonId!=="ALL")return q.lessonId===lessonId;
+    if(chapterId&&chapterId!=="ALL")return q.chapterId===chapterId;
+    return true;
+  });
+  let nb=0,th=0,vd=0,tf=0;
+  list.forEach(function(q){
+    if(q.type==="tf")tf++;
+    const lv=String(q.level||"").toUpperCase();
+    if(lv==="NB")nb++;
+    else if(lv==="TH")th++;
+    else if(lv==="VD"||lv==="VDC")vd++;
+    else if(q.type==="tf")vd++;
+    else th++;
+  });
+  return {total:list.length,nb:nb,th:th,vd:vd,tf:tf};
+}
+
+function openTargetedBankBuilderModalV80(defaultGrade){
+  if(!isStaffV80()){
+    alert("Chức năng này dành cho Giáo viên và Admin.");
+    return;
+  }
+  const g=String(defaultGrade||global.selectedFolderGrade||"12");
+  let modal=document.getElementById("v80-targeted-builder-modal");
+  if(!modal){
+    modal=document.createElement("div");
+    modal.id="v80-targeted-builder-modal";
+    modal.className="modal-backdrop hidden";
+    modal.style.zIndex="1410";
+    modal.onclick=function(ev){if(ev.target===modal)modal.classList.add("hidden");};
+    modal.innerHTML=
+      "<div class='modal-box' style='max-width:780px;width:96vw;max-height:90vh;overflow-y:auto;padding:18px 20px;'>"
+        +"<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;'>"
+          +"<h3 style='margin:0;color:#1d4ed8;font-size:1.02rem;'>✨ SOẠN BỔ SUNG CÂU HỎI THIẾU CHO NGÂN HÀNG (THEO CHƯƠNG / BÀI / MỨC ĐỘ / SỐ CÂU)</h3>"
+          +"<button type='button' class='btn btn-outline btn-sm' onclick=\"document.getElementById('v80-targeted-builder-modal').classList.add('hidden')\">✖ Đóng</button>"
+        +"</div>"
+        +"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px;'>"
+          +"<div><label style='font-size:0.8rem;font-weight:700;'>1. Khối lớp:</label>"
+            +"<select id='v80-grade' onchange='window.OTAP_V80.onGradeChange()'>"
+              +"<option value='10'>Toán 10</option><option value='11'>Toán 11</option><option value='12'>Toán 12</option>"
+            +"</select></div>"
+          +"<div><label style='font-size:0.8rem;font-weight:700;'>2. Chương:</label>"
+            +"<select id='v80-chapter' onchange='window.OTAP_V80.onChapterChange()'></select></div>"
+          +"<div><label style='font-size:0.8rem;font-weight:700;'>3. Bài học:</label>"
+            +"<select id='v80-lesson' onchange='window.OTAP_V80.updateStatsBanner()'></select></div>"
+        +"</div>"
+        +"<div id='v80-stats-banner' style='padding:8px 12px;border-radius:8px;background:#f8fafc;border:1px solid #cbd5e1;font-size:0.83rem;margin-bottom:10px;'></div>"
+        +"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;'>"
+          +"<div><label style='font-size:0.8rem;font-weight:700;'>4. Dạng câu hỏi:</label>"
+            +"<select id='v80-type'>"
+              +"<option value='mcq'>Trắc nghiệm 4 lựa chọn (MCQ)</option>"
+              +"<option value='short'>Trả lời ngắn (Short)</option>"
+              +"<option value='tf'>Đúng / Sai (4 ý a–d)</option>"
+              +"<option value='mix'>Hỗn hợp (MCQ + ĐS + Short)</option>"
+            +"</select></div>"
+          +"<div><label style='font-size:0.8rem;font-weight:700;'>5. Mức độ:</label>"
+            +"<select id='v80-level'>"
+              +"<option value='NB'>NB – Nhận biết (≤ 25 từ, 1 bước)</option>"
+              +"<option value='TH'>TH – Thông hiểu (25–55 từ, 2 bước)</option>"
+              +"<option value='VD'>VD – Vận dụng thực tế (55–90 từ, ≥ 3 bước)</option>"
+            +"</select></div>"
+          +"<div><label style='font-size:0.8rem;font-weight:700;'>6. Số câu cần soạn (1–15):</label>"
+            +"<input type='number' id='v80-count' min='1' max='15' value='5' style='width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font-weight:700;'></div>"
+        +"</div>"
+        +"<div style='margin-bottom:10px;'>"
+          +"<label style='font-size:0.8rem;font-weight:700;'>7. Yêu cầu thêm (tùy chọn):</label>"
+          +"<input type='text' id='v80-note' placeholder='VD: Số đẹp, ưu tiên bài toán thực tế ngắn gọn, kèm BBT trong lời giải...' style='width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:0.84rem;'>"
+        +"</div>"
+        +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;'>"
+          +"<button type='button' id='v80-btn-gen-api' class='btn btn-success btn-sm' style='font-weight:800;' onclick='window.OTAP_V80.generateViaApi()'>⚡ Cách 1: AI sinh &amp; nạp thẳng vào Ngân hàng</button>"
+          +"<button type='button' class='btn btn-sm' style='background:#0284c7;color:#fff;font-weight:800;' onclick='window.OTAP_V80.copyPrompt0d()'>📋 Cách 2: Copy Prompt 0đ (Gemini Pro Web)</button>"
+        +"</div>"
+        +"<div id='v80-status' style='font-size:0.83rem;font-weight:700;color:#0369a1;margin-bottom:8px;'></div>"
+        +"<div style='background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;'>"
+          +"<div style='font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:5px;'>📥 Dán mảng JSON [...] từ Gemini Pro (Cách 2) để nạp thẳng vào đúng Chương / Bài / Mức độ:</div>"
+          +"<textarea id='v80-json-input' rows='4' placeholder='Dán mảng JSON [...] vào đây rồi bấm Nạp vào Ngân hàng...' style='width:100%;font-family:monospace;font-size:0.78rem;padding:8px;border:1px solid #94a3b8;border-radius:6px;'></textarea>"
+          +"<div style='display:flex;justify-content:flex-end;margin-top:6px;'>"
+            +"<button type='button' class='btn btn-success btn-sm' onclick='window.OTAP_V80.importJsonToBank()'>📥 Nạp JSON vào Ngân hàng</button>"
+          +"</div>"
+        +"</div>"
+      +"</div>";
+    document.body.appendChild(modal);
+  }
+
+  const gSel=document.getElementById("v80-grade");
+  if(gSel)gSel.value=g;
+  onGradeChangeV80();
+  modal.classList.remove("hidden");
+}
+
+function onGradeChangeV80(){
+  const g=(document.getElementById("v80-grade")&&document.getElementById("v80-grade").value)||"12";
+  const chSel=document.getElementById("v80-chapter");
+  const chs=(global.CURRICULUM_TREE&&global.CURRICULUM_TREE[g]&&global.CURRICULUM_TREE[g].chapters)||[];
+  if(chSel){
+    chSel.innerHTML=chs.map(function(c){
+      const st=getLessonStatsV80(g,c.id,"ALL");
+      return "<option value='"+escV80(c.id)+"'>"+escV80(c.title)+" ("+st.total+" câu)</option>";
+    }).join("");
+  }
+  onChapterChangeV80();
+}
+
+function onChapterChangeV80(){
+  const g=(document.getElementById("v80-grade")&&document.getElementById("v80-grade").value)||"12";
+  const chId=(document.getElementById("v80-chapter")&&document.getElementById("v80-chapter").value)||"";
+  const lsSel=document.getElementById("v80-lesson");
+  const chs=(global.CURRICULUM_TREE&&global.CURRICULUM_TREE[g]&&global.CURRICULUM_TREE[g].chapters)||[];
+  const chObj=chs.find(function(c){return c.id===chId;})||chs[0];
+  const lessons=(chObj&&chObj.lessons)||[];
+  if(lsSel){
+    lsSel.innerHTML=lessons.map(function(l){
+      const st=getLessonStatsV80(g,chId,l.id);
+      return "<option value='"+escV80(l.id)+"'>"+escV80(l.title)+" (NB:"+st.nb+" · TH:"+st.th+" · VD:"+st.vd+")</option>";
+    }).join("");
+  }
+  updateStatsBannerV80();
+}
+
+function updateStatsBannerV80(){
+  const g=(document.getElementById("v80-grade")&&document.getElementById("v80-grade").value)||"12";
+  const chId=(document.getElementById("v80-chapter")&&document.getElementById("v80-chapter").value)||"";
+  const lsId=(document.getElementById("v80-lesson")&&document.getElementById("v80-lesson").value)||"";
+  const el=document.getElementById("v80-stats-banner");
+  if(!el)return;
+  const st=getLessonStatsV80(g,chId,lsId);
+  const badge=function(lbl,cnt,minGood){
+    const low=cnt<minGood;
+    return "<span style='display:inline-block;padding:2px 8px;border-radius:999px;margin-right:6px;font-weight:800;background:"+(low?"#fef2f2":"#ecfdf5")+";border:1px solid "+(low?"#fca5a5":"#6ee7b7")+";color:"+(low?"#b91c1c":"#065f46")+";'>"+lbl+": "+cnt+(low?" (Thiếu)":" ✓")+"</span>";
+  };
+  el.innerHTML="<b>📊 Tồn kho hiện tại của bài đang chọn ("+st.total+" câu):</b> "
+    +badge("NB",st.nb,4)+badge("TH",st.th,3)+badge("VD",st.vd,3)
+    +"<div style='font-size:0.76rem;color:#64748b;margin-top:4px;'>💡 Gợi ý cho <b>Tháp Năng Lực 10 Cấp</b>: mỗi bài nên có tối thiểu <b>4 NB, 3 TH, 3 VD</b> để khi HS sai có sẵn câu cùng dạng bù lỗ hổng.</div>";
+}
+
+function buildTargetedPromptV80(){
+  const g=(document.getElementById("v80-grade")&&document.getElementById("v80-grade").value)||"12";
+  const chSel=document.getElementById("v80-chapter");
+  const lsSel=document.getElementById("v80-lesson");
+  const chId=(chSel&&chSel.value)||"";
+  const lsId=(lsSel&&lsSel.value)||"";
+  const lsTitle=(lsSel&&lsSel.options[lsSel.selectedIndex]&&lsSel.options[lsSel.selectedIndex].text)||lsId;
+  const qType=(document.getElementById("v80-type")&&document.getElementById("v80-type").value)||"mcq";
+  const qLevel=(document.getElementById("v80-level")&&document.getElementById("v80-level").value)||"NB";
+  const count=Math.max(1,Math.min(15,parseInt((document.getElementById("v80-count")&&document.getElementById("v80-count").value)||"5",10)||5));
+  const note=((document.getElementById("v80-note")&&document.getElementById("v80-note").value)||"").trim();
+
+  const typeDesc=qType==="mix"
+    ?"hỗn hợp gồm Trắc nghiệm (\"mcq\"), Đúng/Sai (\"tf\") và Trả lời ngắn (\"short\")"
+    :(qType==="mcq"?"Trắc nghiệm 4 phương án (\"mcq\", answer là 0..3)"
+      :(qType==="tf"?"Đúng/Sai 4 ý a–d (\"tf\", không toàn Đúng hoặc toàn Sai)":"Trả lời ngắn (\"short\", answer là 1 số duy nhất ≤ 4 ký tự, dấu phẩy thập phân)"));
+
+  const prompt=
+    "Bạn là Giáo viên Toán THPT chuyên nghiệp (GDPT 2018 – Kết nối tri thức).\n"
+    +"NHIỆM VỤ: Soạn ĐÚNG "+count+" câu hỏi Toán "+g+" cho bài: "+lsTitle+"\n"
+    +"BẮT BUỘC ghi chính xác: \"grade\":\""+g+"\", \"chapterId\":\""+chId+"\", \"lessonId\":\""+lsId+"\".\n"
+    +"- Dạng câu: "+typeDesc+".\n"
+    +"- Mức độ: \""+qLevel+"\" (NB: 1 bước, ≤ 25 từ; TH: 2 bước, 25–55 từ; VD: ≥ 3 bước tự mô hình hóa thực tế, 55–90 từ).\n"
+    +"- Số liệu ĐẸP, giải chi tiết từng bước khớp 100% đáp án. Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt).\n"
+    +"- KHÔNG dùng đạo hàm cấp 2 (y''). Với câu Ứng dụng đạo hàm (T12_C1) cần BBT, gắn [DIAGRAM:{\"diagramType\":\"variation\",...}] vào lời giải (KHÔNG gắn đồ thị lộ số đáp án ở đề bài khi đã cho công thức).\n"
+    +(note?"- Yêu cầu thêm của giáo viên: "+note+"\n":"")
+    +"\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm đủ "+count+" câu hợp lệ:\n"
+    +"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"mcq|tf|short\",\"level\":\""+qLevel+"\",\"q\":\"...\",\"options\":[...],\"statements\":[...],\"answer\":0,\"solution\":\"...\"}]";
+
+  return {prompt:prompt,grade:g,chapterId:chId,lessonId:lsId,qLevel:qLevel,count:count};
+}
+
+function registerGeneratedQuestionsToBankV80(arr,meta){
+  if(!Array.isArray(arr)||!arr.length)return 0;
+  const now=Date.now();
+  const oid=(typeof global.otapGetCurrentUserOwnerId==="function")?global.otapGetCurrentUserOwnerId():"";
+  const prepared=arr.filter(function(q){return q&&typeof q==="object"&&q.q;}).map(function(q,idx){
+    const copy=Object.assign({},q,{
+      id:String(q.id||("V80_"+meta.grade+"_"+meta.lessonId+"_"+meta.qLevel+"_"+now+"_"+(idx+1))),
+      grade:String(q.grade||meta.grade),
+      chapterId:String(q.chapterId||meta.chapterId),
+      lessonId:String(q.lessonId||meta.lessonId),
+      type:String(q.type||"mcq"),
+      level:String(q.type==="tf"?"":(q.level||meta.qLevel)),
+      _bankEditedTs:now,
+      _ownerId:oid
+    });
+    if(typeof global.applyMathTypeConversionToQuestion==="function"){
+      try{global.applyMathTypeConversionToQuestion(copy,false);}catch(_){}
+    }
+    return copy;
+  });
+
+  if(!prepared.length)return 0;
+  if(typeof global.REGISTER_QUESTIONS==="function"){
+    global.REGISTER_QUESTIONS(prepared,{overrideExisting:true});
+  }
+  try{
+    if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
+      const saved=global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]);
+      const existIds=new Set(saved.map(function(x){return x&&x.id;}));
+      prepared.forEach(function(it){if(!existIds.has(it.id))saved.push(it);});
+      global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
+    }
+  }catch(_){}
+
+  updateStatsBannerV80();
+  if(typeof global.renderQuestionBankTreePanel==="function"){
+    const bp=document.getElementById("panel-bank");
+    if(bp&&!bp.classList.contains("hidden"))global.renderQuestionBankTreePanel();
+  }
+  return prepared.length;
+}
+
+function copyPrompt0dV80(){
+  const info=buildTargetedPromptV80();
+  const stEl=document.getElementById("v80-status");
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+    navigator.clipboard.writeText(info.prompt).then(function(){
+      if(stEl){
+        stEl.style.color="#0369a1";
+        stEl.textContent="📋 Đã sao chép Prompt soạn "+info.count+" câu ("+info.qLevel+")! Thầy dán sang Gemini Pro (0đ) rồi dán mảng JSON trả về vào ô bên dưới.";
+      }
+    },function(){window.prompt("Ctrl+C để sao chép:",info.prompt);});
+  }else{
+    window.prompt("Ctrl+C để sao chép:",info.prompt);
+  }
+}
+
+function importJsonToBankV80(){
+  const inp=document.getElementById("v80-json-input");
+  const stEl=document.getElementById("v80-status");
+  const raw=(inp&&inp.value||"").trim();
+  if(!raw){alert("Thầy hãy dán mảng JSON [...] vào ô trước khi bấm Nạp.");return;}
+  try{
+    const cleaned=raw.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```$/i,"").trim();
+    const mArr=cleaned.match(/\[[\s\S]*\]/);
+    if(!mArr)throw new Error("Không tìm thấy mảng JSON [...] hợp lệ.");
+    const arr=JSON.parse(mArr[0]);
+    const info=buildTargetedPromptV80();
+    const added=registerGeneratedQuestionsToBankV80(arr,info);
+    if(inp)inp.value="";
+    if(stEl){
+      stEl.style.color="#065f46";
+      stEl.textContent="✅ Đã nạp thành công +"+added+" câu hỏi mới vào Ngân hàng (Toán "+info.grade+" · "+info.lessonId+")!";
+    }
+    alert("✅ Đã nạp thành công +"+added+" câu hỏi mới vào Ngân hàng!");
+  }catch(err){
+    alert("❌ Lỗi đọc JSON: "+(err&&err.message?err.message:String(err)));
+  }
+}
+
+async function generateViaApiV80(){
+  const info=buildTargetedPromptV80();
+  const stEl=document.getElementById("v80-status");
+  const btn=document.getElementById("v80-btn-gen-api");
+  const accCode=global.currentUser&&global.currentUser.accountCode;
+  const apiKey=((document.getElementById("ai-gemini-key")&&document.getElementById("ai-gemini-key").value)
+    ||(accCode&&localStorage.getItem("GEMINI_API_KEY_CFG_"+accCode))
+    ||localStorage.getItem("GEMINI_API_KEY_CFG")||"").trim();
+
+  if(!apiKey){
+    alert("⚠️ Chưa có Gemini API Key. Thầy có thể bấm '📋 Cách 2: Copy Prompt 0đ (Gemini Pro Web)' — hoàn toàn miễn phí không cần Key!");
+    return;
+  }
+  if(global.OTAP_V50&&typeof global.OTAP_V50.clearStopGuard==="function")global.OTAP_V50.clearStopGuard();
+
+  if(btn){btn.disabled=true;btn.textContent="⏳ AI đang soạn "+info.count+" câu...";}
+  if(stEl){stEl.style.color="#5b21b6";stEl.textContent="⏳ AI đang soạn "+info.count+" câu mức "+info.qLevel+" cho "+info.lessonId+"...";}
+
+  try{
+    const objPrompt=info.prompt+"\n(Bọc mảng kết quả trong object JSON: {\"questions\":[...]})";
+    const res=await global.callGeminiJsonObject(objPrompt,apiKey);
+    const arr=Array.isArray(res)?res:(Array.isArray(res&&res.questions)?res.questions:[]);
+    if(!arr.length)throw new Error("AI chưa trả về danh sách câu hỏi hợp lệ.");
+    const added=registerGeneratedQuestionsToBankV80(arr,info);
+    if(stEl){
+      stEl.style.color="#065f46";
+      stEl.textContent="✅ AI đã soạn & nạp thành công +"+added+" câu mới vào Ngân hàng (Toán "+info.grade+" · "+info.lessonId+")!";
+    }
+    alert("✅ Đã soạn & nạp thành công +"+added+" câu mới vào Ngân hàng!");
+  }catch(err){
+    if(stEl){stEl.style.color="#dc2626";stEl.textContent="❌ Lỗi AI: "+(err&&err.message?err.message:String(err));}
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent="⚡ Cách 1: AI sinh & nạp thẳng vào Ngân hàng";}
+  }
+}
+
+/* =========================================================================
+   GẮN NÚT "✨ Soạn câu thiếu" VÀO TAB NGÂN HÀNG & THẺ THÁP NĂNG LỰC
+   ========================================================================= */
+function mountTargetedBuilderButtonsV80(){
+  if(!isStaffV80())return;
+
+  // 1. Trong tab Ngân hàng (đưa vào ngay thanh nút chính cạnh Bổ sung BBT)
+  const bankPanel=document.getElementById("panel-bank");
+  if(bankPanel&&!bankPanel.classList.contains("hidden")){
+    const actions=bankPanel.querySelector(".panel-actions");
+    if(actions&&!document.getElementById("v80-btn-bank-builder")){
+      const btn=document.createElement("button");
+      btn.id="v80-btn-bank-builder";
+      btn.type="button";
+      btn.className="btn btn-sm";
+      btn.style.cssText="background:#2563eb;color:#fff;font-weight:700;";
+      btn.textContent="✨ Soạn câu thiếu";
+      btn.title="Soạn bổ sung câu hỏi còn thiếu theo Khối / Chương / Bài / Mức độ / Số câu";
+      btn.onclick=function(){openTargetedBankBuilderModalV80(global.selectedFolderGrade||"12");};
+      const bbtBtn=document.getElementById("v72-btn-bank-bbt");
+      if(bbtBtn&&bbtBtn.parentNode===actions){
+        actions.insertBefore(btn,bbtBtn);
+      }else{
+        actions.appendChild(btn);
+      }
+    }
+  }
+
+  // 2. Trong thẻ Tháp Năng Lực 10 Cấp (chỉ hiện cho GV/Admin để bổ sung kho nhanh)
+  const masteryCard=document.getElementById("v79-practice-mastery-card");
+  if(masteryCard&&!document.getElementById("v80-btn-mastery-builder")){
+    const evBtn=masteryCard.querySelector("button[onclick*='openEvidenceModal']");
+    if(evBtn&&evBtn.parentNode){
+      const btn=document.createElement("button");
+      btn.id="v80-btn-mastery-builder";
+      btn.type="button";
+      btn.className="btn btn-sm";
+      btn.style.cssText="background:#2563eb;color:#fff;font-weight:700;";
+      btn.textContent="✨ Soạn bổ sung câu";
+      btn.onclick=function(){openTargetedBankBuilderModalV80(global.selectedFolderGrade||"12");};
+      evBtn.parentNode.appendChild(btn);
+    }
+  }
+}
+
+function installV80Hooks(){
+  if(typeof global.renderQuestionBankTreePanel==="function"&&!global.renderQuestionBankTreePanel._v80Wrapped){
+    const origB=global.renderQuestionBankTreePanel;
+    const wrapB=function(){
+      const r=origB.apply(this,arguments);
+      setTimeout(mountTargetedBuilderButtonsV80,70);
+      return r;
+    };
+    wrapB._v80Wrapped=true;
+    global.renderQuestionBankTreePanel=wrapB;
+  }
+  if(typeof global.renderPracticePanel==="function"&&!global.renderPracticePanel._v80Wrapped){
+    const origP=global.renderPracticePanel;
+    const wrapP=function(){
+      const r=origP.apply(this,arguments);
+      setTimeout(mountTargetedBuilderButtonsV80,70);
+      return r;
+    };
+    wrapP._v80Wrapped=true;
+    global.renderPracticePanel=wrapP;
+  }
+}
+
+installV80Hooks();
+if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",function(){
+    installV80Hooks();
+    mountTargetedBuilderButtonsV80();
+  });
+}else{
+  mountTargetedBuilderButtonsV80();
+}
+
+global.OTAP_V80={
+  version:"80.0-targeted-bank-builder",
+  openModal:openTargetedBankBuilderModalV80,
+  onGradeChange:onGradeChangeV80,
+  onChapterChange:onChapterChangeV80,
+  updateStatsBanner:updateStatsBannerV80,
+  generateViaApi:generateViaApiV80,
+  copyPrompt0d:copyPrompt0dV80,
+  importJsonToBank:importJsonToBankV80
+};
+})(window);
