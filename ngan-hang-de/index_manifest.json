@@ -1,14 +1,14 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-28T13:55:25.134Z",
-  "totalQuestions": 1203,
+  "updatedAt": "2026-12-28T14:03:01.518Z",
+  "totalQuestions": 1191,
   "grades": {
     "10": [
       {
         "chapterId": "T10_C1",
         "path": "ngan-hang-de/khoi-10/T10_C1.json",
-        "count": 56,
-        "kb": 76
+        "count": 49,
+        "kb": 57
       },
       {
         "chapterId": "T10_C2",
@@ -25,8 +25,8 @@
       {
         "chapterId": "T10_C4",
         "path": "ngan-hang-de/khoi-10/T10_C4.json",
-        "count": 75,
-        "kb": 85
+        "count": 71,
+        "kb": 82
       },
       {
         "chapterId": "T10_C5",
@@ -63,7 +63,7 @@
       {
         "chapterId": "T11_C1",
         "path": "ngan-hang-de/khoi-11/T11_C1.json",
-        "count": 61,
+        "count": 60,
         "kb": 65
       },
       {
