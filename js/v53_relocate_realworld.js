@@ -53,11 +53,28 @@ function suggestRealworldTargetV53(qObj){
   const plainSol=stripPlainV53(rawSol);
   const combined=plainQ+" "+plainSol;
 
-  const hasDerivative=/(đạo hàm|y'\s*=|f'\(|S'\(|V'\(|C'\(|L'\(|cực đại|cực tiểu|cực trị|tiệm cận|bảng biến thiên|giá trị lớn nhất|giá trị nhỏ nhất|tối ưu|tiết kiệm vật liệu)/i.test(combined);
+  const isStatsContext=/(mẫu\s*số\s*liệu|khoảng\s*biến\s*thiên|khoảng\s*tứ\s*phân\s*vị|tứ\s*phân\s*vị|số\s*trung\s*bình|trung\s*vị|mốt\s*của\s*mẫu|phương\s*sai|độ\s*lệch\s*chuẩn)/i.test(combined);
+  const hasGroupedStats=/(mẫu\s*số\s*liệu\s*ghép\s*nhóm|bảng\s*tần\s*số\s*ghép\s*nhóm|tần\s*số\s*bị\s*mờ|khôi\s*phục\s*tần\s*số)/i.test(combined)
+    ||(/ghép\s*nhóm/i.test(combined)&&!/không\s*ghép\s*nhóm/i.test(combined));
+  const hasUngroupedStatsT10=/(mẫu\s*số\s*liệu\s*không\s*ghép\s*nhóm)/i.test(combined)
+    ||(isStatsContext&&!hasGroupedStats&&!/\[\s*-?\d+\s*;\s*-?\d+\s*\)/.test(rawQ));
+
+  const hasDerivative=(/(đạo hàm|y'\s*=|f'\(|S'\(|V'\(|C'\(|L'\(|cực đại|cực tiểu|cực trị|tiệm cận|bảng biến thiên|tối ưu|tiết kiệm vật liệu)/i.test(combined))
+    ||(!isStatsContext&&/(giá trị lớn nhất|giá trị nhỏ nhất)/i.test(combined)&&/(hàm số|trên đoạn|y\s*=|f\s*\(|đồ thị)/i.test(combined));
   const hasIntegral=/(tích phân|nguyên hàm|\\int|diện tích hình phẳng|thể tích vật thể tròn xoay)/i.test(combined);
   const hasOxyz=/(Oxyz|tọa độ không gian|mặt phẳng\s*\([A-Z]\)|mặt cầu\s*\(S\)|vectơ.*\(\s*-?\d+\s*;\s*-?\d+\s*;\s*-?\d+\s*\)|đèn chùm|ba dây|3 dây|flycam|drone|khinh khí cầu|radar)/i.test(combined);
-  const hasGroupedStats=/(mẫu số liệu ghép nhóm|bảng tần số ghép nhóm|tần số bị mờ|khôi phục tần số|khoảng tứ phân vị|phương sai|độ lệch chuẩn)/i.test(combined);
   const hasBayes=/(xác suất có điều kiện|công thức bayes|xác suất toàn phần|độ nhạy|độ đặc hiệu|dương tính giả)/i.test(combined);
+
+  // 0. Toán 10 - Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm (KHÔNG được nhận nhầm sang T12_C1!)
+  if(hasUngroupedStatsT10&&!hasDerivative&&!hasIntegral&&!hasOxyz){
+    return{
+      grade:"10",
+      chapterId:"T10_C5",
+      lessonId:findFirstLessonInChapterV53("10","T10_C5"),
+      level:/(phương sai|độ lệch chuẩn|tứ phân vị|giá trị bất thường)/i.test(combined)?"TH":"NB",
+      reason:"Bài toán mẫu số liệu không ghép nhóm thuộc Toán 10 – Chương 5."
+    };
+  }
 
   // 1. Toán 10 - Chương 3: Hệ thức lượng trong tam giác (xe cứu hỏa, thang nghiêng, góc nâng, đo chiều cao, qua sông)
   const isGrade10Trig=/(xe cứu hỏa|thang dài|góc nghiêng|góc nâng|góc hạ|giác kế|đo chiều cao|bóng nắng|bóng đổ|qua sông|hai bờ sông|tam giác vuông|định lí côsin|định lí sin|định lý côsin|định lý sin|phương vị|hải đăng.*góc)/i.test(combined);
