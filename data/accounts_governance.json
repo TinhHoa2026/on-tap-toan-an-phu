@@ -1,6 +1,6 @@
 {
   "version": "41.1-pro",
-  "updatedAt": "2026-12-28T09:46:27.006Z",
+  "updatedAt": "2026-12-28T09:46:29.020Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -43,9 +43,9 @@
       "updatedTs": 1798451187006
     },
     "AI_DE_12_01262_D04_1": {
-      "visibility": "private",
+      "visibility": "shared",
       "ownerId": "admin",
-      "updatedTs": 1798451141078
+      "updatedTs": 1798451189020
     },
     "AI_DE_12_08169_D01_0": {
       "visibility": "private",
