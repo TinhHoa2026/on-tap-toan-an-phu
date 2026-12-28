@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T09:40:43.687Z",
+  "updatedAt": "2026-12-28T09:49:57.080Z",
   "acceptedRules": [
     {
       "id": "ACC_V31_MULTI_EXAM_ROOM_TASK1_SOURCES_STRICT_VD_AND_SVG_PRO",
@@ -479,7 +479,7 @@
       "archetypeKey": "T10_C1__BIEU_DE_LIEN_MENH_PHAT_PHUONG",
       "canonicalTitle": "Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậ",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -504,7 +504,7 @@
       "sceneKeys": [
         "ven_hai_clb"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -528,7 +528,7 @@
       "sceneKeys": [
         "khung_gio_tap_hop"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -552,7 +552,7 @@
       "sceneKeys": [
         "ven_ba_nen_tang"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -571,7 +571,7 @@
       "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
       "archetypeKey": "T10_C2__CONG_DINH_DU_KH_LOAI_MY",
       "sceneKeys": [],
-      "mergedCount": 32,
+      "mergedCount": 64,
       "levelTier": "chuan"
     },
     {
@@ -593,7 +593,7 @@
       "archetypeKey": "T10_C2__CONG_DINH_DU_KHUNG_LOAI_MY",
       "canonicalTitle": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh tra",
       "sceneKeys": [],
-      "mergedCount": 32,
+      "mergedCount": 64,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -618,7 +618,7 @@
       "sceneKeys": [
         "mien_nghiem_doanh_thu"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -642,7 +642,7 @@
       "sceneKeys": [
         "mien_nghiem_dinh_duong"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -666,7 +666,7 @@
       "sceneKeys": [
         "mien_nghiem_thue_xe"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -690,7 +690,7 @@
       "sceneKeys": [
         "trac_dia_hai_moc"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -714,7 +714,7 @@
       "sceneKeys": [
         "ho_sinh_thai_cosin"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -738,7 +738,7 @@
       "sceneKeys": [
         "do_thap_giac_ke"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -760,7 +760,7 @@
       "archetypeKey": "T10_C5__DIEM_GHEP_KHONG_KIEM_LIEU_MON",
       "canonicalTitle": "Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nh",
       "sceneKeys": [],
-      "mergedCount": 32,
+      "mergedCount": 64,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -780,7 +780,7 @@
       "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
       "archetypeKey": "T10_C5__GHEP_KHONG_LIEU_NHOM",
       "sceneKeys": [],
-      "mergedCount": 64,
+      "mergedCount": 128,
       "levelTier": "chuan"
     },
     {
@@ -802,7 +802,7 @@
       "archetypeKey": "T10_C5__GHEP_KHOANG_KHONG_LIEU_NHOM_THIEN",
       "canonicalTitle": "Cho mẫu số liệu không ghép nhóm: $2, 4, 6, 8, 10$. Khoảng biến thiên",
       "sceneKeys": [],
-      "mergedCount": 64,
+      "mergedCount": 128,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -827,13 +827,13 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobsj_9",
       "grade": "10",
-      "chapterId": "T10_C4",
+      "chapterId": "T10_C7",
       "levelTier": "co_ban",
       "source": "gemini_pro_pdf_batch",
       "subtopic_tag": "VECTO_TOA_DO_TICH_VO_HUONG_CONG",
@@ -843,7 +843,7 @@
       "commonTraps": "Trừ ngược điểm đầu trừ điểm cuối khi tìm vectơ dịch chuyển, hoặc sai dấu tích hai tung độ âm.",
       "sceneKey": "robot_lo_trinh_oxy",
       "createdAt": "26/12/2026",
-      "lessonId": "T10_C4_BT",
+      "lessonId": "T10_C7_B19",
       "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
       "lessonTitle": "Bài 19. Phương trình đường thẳng",
       "archetypeKey": "T10_C7__CHUYEN_CONG_DICH_DO_GOC_HOP",
@@ -851,7 +851,7 @@
       "sceneKeys": [
         "robot_lo_trinh_oxy"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026",
       "level": "TH",
       "manualOverride": true
@@ -872,15 +872,15 @@
       "lessonTitle": "Bài 19. Phương trình đường thẳng",
       "archetypeKey": "T10_C7__MAT_OVERRIGHTARROW_OXY_PHANG_VECTO",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan"
     },
     {
       "id": "PAT_EDIT_my70kzn5",
       "_fp": "trong mặt phẳng tọa độ oxy cho tam giác abc có a 1 1 b 4 1 và c 1 5 xét tính đúng sai của các khẳng định sau",
       "grade": "10",
-      "chapterId": "T10_C4",
-      "lessonId": "T10_C4_B10",
+      "chapterId": "T10_C7",
+      "lessonId": "T10_C7_B19",
       "level": "TH",
       "source": "teacher_pasted_realworld",
       "subtopic_tag": "T10_C4_EDIT_081",
@@ -894,7 +894,7 @@
       "archetypeKey": "T10_C7__ABC_DO_GIAC_MAT_OXY_PHANG",
       "canonicalTitle": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4;",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026",
       "manualOverride": true
@@ -920,7 +920,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -945,7 +945,7 @@
       "sceneKeys": [
         "tidal_wave"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -970,7 +970,7 @@
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 117964800,
+      "mergedCount": 235929600,
       "updatedAt": "28/12/2026"
     },
     {
@@ -994,7 +994,7 @@
       "sceneKeys": [
         "c1_notebook_avg_cost"
       ],
-      "mergedCount": 117964800,
+      "mergedCount": 235929600,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1018,7 +1018,7 @@
       "sceneKeys": [
         "b2_c1_hydroponic_conc"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1042,7 +1042,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1066,7 +1066,7 @@
       "sceneKeys": [
         "open_tank"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1091,7 +1091,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1117,7 +1117,7 @@
         "c1_river_fiber_cable",
         "b2_c1_glass_tank_2x"
       ],
-      "mergedCount": 136839168,
+      "mergedCount": 273678336,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1140,7 +1140,7 @@
         "c2_stage_lamp_3cables",
         "can_bang_den_treo"
       ],
-      "mergedCount": 155713536,
+      "mergedCount": 311427072,
       "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
       "updatedAt": "28/12/2026"
@@ -1166,7 +1166,7 @@
       "sceneKeys": [
         "c2_laser_mirror_oxy"
       ],
-      "mergedCount": 117964800,
+      "mergedCount": 235929600,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1190,7 +1190,7 @@
       "sceneKeys": [
         "c2_flycam_stadium_xyz"
       ],
-      "mergedCount": 117964800,
+      "mergedCount": 235929600,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1214,7 +1214,7 @@
       "sceneKeys": [
         "b2_c2_two_balloons_xyz"
       ],
-      "mergedCount": 37748736,
+      "mergedCount": 75497472,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1238,7 +1238,7 @@
       "sceneKeys": [
         "b2_c2_crane_work_xyz"
       ],
-      "mergedCount": 37748736,
+      "mergedCount": 75497472,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1260,7 +1260,7 @@
       "archetypeKey": "T12_C2__GIAN_KHONG_OXYZ_VEC_VECTO",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -3)$ và $ve",
       "sceneKeys": [],
-      "mergedCount": 49152,
+      "mergedCount": 98304,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1289,7 +1289,7 @@
         "b2_c3_cycling_iqr_hist",
         "thong_ke_gop_mau"
       ],
-      "mergedCount": 193462272,
+      "mergedCount": 386924544,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1311,7 +1311,7 @@
       "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
       "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
       "sceneKeys": [],
-      "mergedCount": 18874368,
+      "mergedCount": 37748736,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1336,7 +1336,7 @@
       "sceneKeys": [
         "c3_missing_freq_bars"
       ],
-      "mergedCount": 49152,
+      "mergedCount": 98304,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1363,7 +1363,7 @@
         "c3_missing_freq",
         "b2_c3_orange_q1_variance"
       ],
-      "mergedCount": 136839168,
+      "mergedCount": 273678336,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1388,7 +1388,7 @@
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 117964800,
+      "mergedCount": 235929600,
       "updatedAt": "28/12/2026"
     }
   ],
