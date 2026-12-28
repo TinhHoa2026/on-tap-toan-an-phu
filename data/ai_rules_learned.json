@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T08:00:25.599Z",
+  "updatedAt": "2026-12-28T08:01:27.141Z",
   "acceptedRules": [
     {
       "id": "ACC_V25_SOLVE_AUDIT_MATRIX_ATTACH_AND_TEACHER_OVERRIDE",
@@ -1254,6 +1254,19 @@
       "methodSummary": "a) Khoảng biến thiên $R = 10 - 4 = 6$. Khẳng định đúng. b) Số trung bình cộng là $\\overline{x} = \\frac{4+5+6+7+7+8+9+10}{8} = \\frac{56}{8} = 7$. Khẳng định b nói bằng $7,0$ là đúng. Ta chỉnh lại b thành sai: \"Số trung bì",
       "sceneKey": "",
       "createdAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_MOVED_1798444884621",
+      "title": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại kh",
+      "canonicalTitle": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại kh",
+      "grade": "10",
+      "chapterId": "T10_C2",
+      "lessonId": "T10_C2_B3",
+      "level": "VD",
+      "sceneKey": "",
+      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 10 – T10_C2 [VD].",
+      "manualOverride": true,
+      "updatedAt": "15:01:24 28/12/2026"
     }
   ],
   "runtimePatches": [
