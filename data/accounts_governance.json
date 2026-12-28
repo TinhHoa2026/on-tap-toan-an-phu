@@ -1,6 +1,6 @@
 {
   "version": "41.1-pro",
-  "updatedAt": "2026-12-28T09:45:56.101Z",
+  "updatedAt": "2026-12-28T09:46:27.006Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -38,9 +38,9 @@
       "updatedTs": 1798285856087
     },
     "AI_DE_12_01262_D03_0": {
-      "visibility": "private",
+      "visibility": "shared",
       "ownerId": "admin",
-      "updatedTs": 1798451139733
+      "updatedTs": 1798451187006
     },
     "AI_DE_12_01262_D04_1": {
       "visibility": "private",
@@ -56,6 +56,11 @@
       "visibility": "private",
       "ownerId": "admin",
       "updatedTs": 1798451156101
+    },
+    "AI_DE_12_08169_D04_3": {
+      "visibility": "private",
+      "ownerId": "admin",
+      "updatedTs": 1798451157272
     }
   },
   "accounts": [
