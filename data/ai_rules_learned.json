@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T14:47:16.797Z",
+  "updatedAt": "2026-12-28T14:51:42.790Z",
   "acceptedRules": [
     {
       "id": "AUTO_ED_my4ckz0d",
@@ -1567,6 +1567,19 @@
       ],
       "mergedCount": 139156940390400,
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_MOVED_1798469500277",
+      "title": "Tìm giá trị lớn nhất của $f(x) = -x^2 + 4x + 5$ trên $[",
+      "canonicalTitle": "Tìm giá trị lớn nhất của $f(x) = -x^2 + 4x + 5$ trên $[",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "lessonId": "T12_C1_BT",
+      "level": "TH",
+      "sceneKey": "",
+      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 12 – T12_C1 [TH].",
+      "manualOverride": true,
+      "updatedAt": "21:51:40 28/12/2026"
     }
   ],
   "runtimePatches": [
