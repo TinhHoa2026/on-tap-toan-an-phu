@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T06:58:41.577Z",
+  "updatedAt": "2026-12-28T06:59:01.585Z",
   "acceptedRules": [
     {
       "id": "ACC_V22_SVG_MATH_FRAC_AND_BBT_EXACT_DOMAIN_VALUES",
@@ -325,7 +325,7 @@
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 9445,
+      "count": 9449,
       "updatedAt": "28/12/2026"
     },
     {
@@ -407,6 +407,13 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "PIPE_my6xf3x3",
+      "code": "PIPE_HEAL",
+      "directive": "Tránh tái diễn lỗi tại [Pipeline Toán 10]: Lệch khối lớp: đề Toán 10 nhưng câu hỏi thuộc Toán 12 – T12_C1 (Bài toán ứng dụng đạo hàm thuộc Toán 12 – Chương 1.).",
+      "count": 1,
+      "updatedAt": "28/12/2026"
     }
   ],
   "learnedPatterns": [
