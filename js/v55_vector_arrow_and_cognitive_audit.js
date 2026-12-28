@@ -87,18 +87,75 @@ function applyFastNewGenDefaultAndPruneDupsV56(){
   }catch(_){}
 }
 
+function stripTfDuplicatePrefixV60(txt){
+  if(typeof txt!=="string"||!txt)return txt;
+  return txt.replace(/^\s*(?:<(?:b|strong|span)[^>]*>\s*)*(?:[a-dA-D]\s*[\)\.]\s*(?:<\/(?:b|strong|span)>\s*)*)+/i,"").trim();
+}
+
+function cleanTfStatementsInQuestionV60(q){
+  if(!q||typeof q!=="object"||q.type!=="tf"||!Array.isArray(q.statements))return q;
+  q.statements=q.statements.map(function(st){
+    if(!st||typeof st!=="object")return st;
+    return Object.assign({},st,{text:stripTfDuplicatePrefixV60(String(st.text||""))});
+  });
+  if(q._rawSource&&Array.isArray(q._rawSource.statements)){
+    q._rawSource.statements=q._rawSource.statements.map(function(st){
+      if(!st||typeof st!=="object")return st;
+      return Object.assign({},st,{text:stripTfDuplicatePrefixV60(String(st.text||""))});
+    });
+  }
+  return q;
+}
+
+function installTfPrefixCleanHooksV60(){
+  if(typeof global.applyMathTypeConversionToQuestion==="function"&&!global.applyMathTypeConversionToQuestion._v60TfWrapped){
+    const origMt=global.applyMathTypeConversionToQuestion;
+    const wrappedMt=function(q){
+      if(q&&q.type==="tf")cleanTfStatementsInQuestionV60(q);
+      const out=origMt.apply(this,arguments);
+      if(out&&out.type==="tf")cleanTfStatementsInQuestionV60(out);
+      return out;
+    };
+    wrappedMt._v60TfWrapped=true;
+    global.applyMathTypeConversionToQuestion=wrappedMt;
+  }
+  if(typeof global.otapFastSanitizeQuestionForDisplay==="function"&&!global.otapFastSanitizeQuestionForDisplay._v60TfWrapped){
+    const origSan=global.otapFastSanitizeQuestionForDisplay;
+    const wrappedSan=function(q){
+      const out=origSan.apply(this,arguments);
+      if(out&&out.type==="tf")cleanTfStatementsInQuestionV60(out);
+      return out;
+    };
+    wrappedSan._v60TfWrapped=true;
+    global.otapFastSanitizeQuestionForDisplay=wrappedSan;
+  }
+  if(typeof global.openPreviewQuestionModal==="function"&&!global.openPreviewQuestionModal._v60TfWrapped){
+    const origPrev=global.openPreviewQuestionModal;
+    const wrappedPrev=function(q){
+      if(q&&q.type==="tf")cleanTfStatementsInQuestionV60(q);
+      return origPrev.apply(this,arguments);
+    };
+    wrappedPrev._v60TfWrapped=true;
+    global.openPreviewQuestionModal=wrappedPrev;
+  }
+}
+
 injectCrispVectorArrowCssV55();
 applyFastNewGenDefaultAndPruneDupsV56();
+installTfPrefixCleanHooksV60();
 if(document.readyState==="loading"){
   document.addEventListener("DOMContentLoaded",function(){
     injectCrispVectorArrowCssV55();
     applyFastNewGenDefaultAndPruneDupsV56();
+    installTfPrefixCleanHooksV60();
   });
 }
 
 global.OTAP_V55={
-  version:"56.0-dedup-preview-and-fast-default",
+  version:"60.0-complete-fix",
   injectCrispVectorArrowCss:injectCrispVectorArrowCssV55,
-  applyFastNewGenDefaultAndPruneDups:applyFastNewGenDefaultAndPruneDupsV56
+  applyFastNewGenDefaultAndPruneDups:applyFastNewGenDefaultAndPruneDupsV56,
+  stripTfDuplicatePrefix:stripTfDuplicatePrefixV60,
+  cleanTfStatementsInQuestion:cleanTfStatementsInQuestionV60
 };
 })(window);

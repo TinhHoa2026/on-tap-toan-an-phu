@@ -484,8 +484,10 @@ function runWorkbenchAuditNow(){
     const fp=buildStemFingerprint(it.q);
     let isDup=false;
     if(fp&&fp.length>20){
-      if(fpMap.has(fp)){isDup=true;dupCnt++;}
-      else fpMap.set(fp,it);
+      // Chỉ báo trùng trong CÙNG Ngân hàng hoặc trong CÙNG 1 Đề (KHÔNG báo trùng khi đề rút câu từ Ngân hàng!)
+      const scopeFp=(it.sourceType==="exam"?"EXAM:"+String(it.examId||""):"BANK")+"|"+fp;
+      if(fpMap.has(scopeFp)){isDup=true;dupCnt++;}
+      else fpMap.set(scopeFp,it);
     }
     if(au.errs.some(function(e){return e.indexOf("THIẾU hình")!==-1;}))missingVisCnt++;
     if(au.errs.length>0)errCnt++;
@@ -746,14 +748,32 @@ function applyGeminiProFixedQuestionsJson(){
     }
 
     const pools=typeof global.otapReadJson==="function"?global.otapReadJson("AI_CLONED_EXAM_POOLS",{}):{};
-    Object.keys(pools).forEach(function(eid){
-      if(!Array.isArray(pools[eid]))return;
-      pools[eid]=pools[eid].map(function(q){
-        if(q&&byId.has(String(q.id))){updExams++;return Object.assign({},q,byId.get(String(q.id)));}
+    const pubPools=(global.PUBLISHED_EXAM_POOLS&&typeof global.PUBLISHED_EXAM_POOLS==="object")?global.PUBLISHED_EXAM_POOLS:{};
+    const allPoolIds=new Set(Object.keys(pools).concat(Object.keys(pubPools)));
+    let poolsDirty=false;
+    allPoolIds.forEach(function(eid){
+      const srcArr=Array.isArray(pools[eid])&&pools[eid].length>0?pools[eid]:(Array.isArray(pubPools[eid])?pubPools[eid]:null);
+      if(!srcArr)return;
+      let hitExam=false;
+      const nextArr=srcArr.map(function(q){
+        if(q&&byId.has(String(q.id))){
+          hitExam=true;
+          updExams++;
+          let merged=Object.assign({},q,byId.get(String(q.id)),{_mtNormalized:false});
+          if(typeof global.applyMathTypeConversionToQuestion==="function"){
+            try{merged=global.applyMathTypeConversionToQuestion(merged,false);}catch(_){}
+          }
+          return merged;
+        }
         return q;
       });
+      if(hitExam){
+        pools[eid]=nextArr;
+        if(pubPools[eid])pubPools[eid]=nextArr;
+        poolsDirty=true;
+      }
     });
-    if(updExams>0&&typeof global.otapWriteJson==="function"){
+    if(poolsDirty&&typeof global.otapWriteJson==="function"){
       global.otapWriteJson("AI_CLONED_EXAM_POOLS",pools);
     }
 
