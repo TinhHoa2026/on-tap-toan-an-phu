@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-27T17:14:36.815Z",
+  "updatedAt": "2026-12-28T03:09:19.642Z",
   "acceptedRules": [
     {
       "id": "ACC_V22_SVG_MATH_FRAC_AND_BBT_EXACT_DOMAIN_VALUES",
@@ -318,14 +318,14 @@
       "id": "ERR_ERR_VISUAL_MISMATCH",
       "code": "ERR_VISUAL_MISMATCH",
       "directive": "CẤM gắn hình thực tế mẫu có sẵn (như park_lake_square, river_survey_ab...) nếu đề bài không có đủ đúng đối tượng, tên điểm và phương trình/số liệu trên hình. Nếu không khớp 100%, KHÔNG chèn thẻ hình thực tế mẫu.",
-      "count": 662,
+      "count": 664,
       "updatedAt": "28/12/2026"
     },
     {
       "id": "ERR_ERR_OUT_OF_SCOPE",
       "code": "ERR_OUT_OF_SCOPE",
       "directive": "Khóa cứng phạm vi chương–bài của Ma trận (Toán 12 HK1 tuyệt đối không đưa khối tròn xoay hay chương khác).",
-      "count": 9438,
+      "count": 9441,
       "updatedAt": "28/12/2026"
     },
     {
@@ -346,7 +346,7 @@
       "id": "ERR_ERR_ANSWER_MISMATCH",
       "code": "ERR_ANSWER_MISMATCH",
       "directive": "Tự giải độc lập lại từ đầu và đối chiếu 100% đáp án (answer / correct) với kết luận cuối cùng của lời giải.",
-      "count": 5005,
+      "count": 5009,
       "updatedAt": "28/12/2026"
     },
     {
@@ -431,8 +431,8 @@
       "sceneKeys": [
         "ven_hai_clb"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobrm_0",
@@ -455,8 +455,8 @@
       "sceneKeys": [
         "khung_gio_tap_hop"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobru_2",
@@ -479,8 +479,8 @@
       "sceneKeys": [
         "ven_ba_nen_tang"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobry_3",
@@ -503,8 +503,8 @@
       "sceneKeys": [
         "mien_nghiem_doanh_thu"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobs2_4",
@@ -527,8 +527,8 @@
       "sceneKeys": [
         "mien_nghiem_dinh_duong"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobs6_5",
@@ -551,8 +551,8 @@
       "sceneKeys": [
         "mien_nghiem_thue_xe"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobsg_8",
@@ -575,8 +575,8 @@
       "sceneKeys": [
         "trac_dia_hai_moc"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobs9_6",
@@ -599,8 +599,8 @@
       "sceneKeys": [
         "ho_sinh_thai_cosin"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobsc_7",
@@ -623,8 +623,8 @@
       "sceneKeys": [
         "do_thap_giac_ke"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my293fc6_5",
@@ -647,8 +647,8 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my4gobsj_9",
@@ -671,8 +671,8 @@
       "sceneKeys": [
         "robot_lo_trinh_oxy"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_EDIT_my4bin7w",
@@ -695,9 +695,9 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 768,
+      "mergedCount": 1536,
       "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_EDIT_my4fq0wt",
@@ -720,9 +720,9 @@
       "sceneKeys": [
         "tidal_wave"
       ],
-      "mergedCount": 768,
+      "mergedCount": 1536,
       "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C1_SOLAR_CAR",
@@ -745,8 +745,8 @@
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 4800,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 9600,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C1_NOTEBOOK_AVG",
@@ -769,8 +769,8 @@
       "sceneKeys": [
         "c1_notebook_avg_cost"
       ],
-      "mergedCount": 4800,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 9600,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my293fby_0",
@@ -793,8 +793,8 @@
       "sceneKeys": [
         "b2_c1_hydroponic_conc"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my293fc0_1",
@@ -817,8 +817,8 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 768,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 1536,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_EDIT_my4caylm",
@@ -841,9 +841,9 @@
       "sceneKeys": [
         "open_tank"
       ],
-      "mergedCount": 768,
+      "mergedCount": 1536,
       "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_EDIT_my4cnm12",
@@ -866,9 +866,9 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 768,
+      "mergedCount": 1536,
       "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C1_RIVER_CABLE",
@@ -892,8 +892,8 @@
         "c1_river_fiber_cable",
         "b2_c1_glass_tank_2x"
       ],
-      "mergedCount": 5568,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 11136,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C2_STAGE_LAMP",
@@ -915,10 +915,10 @@
         "c2_stage_lamp_3cables",
         "can_bang_den_treo"
       ],
-      "mergedCount": 6336,
+      "mergedCount": 12672,
       "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
-      "updatedAt": "27/12/2026"
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C2_LASER_MIRROR",
@@ -941,8 +941,8 @@
       "sceneKeys": [
         "c2_laser_mirror_oxy"
       ],
-      "mergedCount": 4800,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 9600,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C2_FLYCAM_OXYZ",
@@ -965,8 +965,8 @@
       "sceneKeys": [
         "c2_flycam_stadium_xyz"
       ],
-      "mergedCount": 4800,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 9600,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my293fc4_3",
@@ -989,8 +989,8 @@
       "sceneKeys": [
         "b2_c2_two_balloons_xyz"
       ],
-      "mergedCount": 1536,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 3072,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_my293fc5_4",
@@ -1013,8 +1013,8 @@
       "sceneKeys": [
         "b2_c2_crane_work_xyz"
       ],
-      "mergedCount": 1536,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 3072,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_EDIT_my60zmnb",
@@ -1035,9 +1035,9 @@
       "archetypeKey": "T12_C2__GIAN_KHONG_OXYZ_VEC_VECTO",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -3)$ và $ve",
       "sceneKeys": [],
-      "mergedCount": 2,
+      "mergedCount": 4,
       "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C3_OUTLIER_HIST",
@@ -1064,8 +1064,8 @@
         "b2_c3_cycling_iqr_hist",
         "thong_ke_gop_mau"
       ],
-      "mergedCount": 7872,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 15744,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_EDIT_my4ckz0d",
@@ -1086,9 +1086,9 @@
       "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
       "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
       "sceneKeys": [],
-      "mergedCount": 768,
+      "mergedCount": 1536,
       "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_EDIT_my622e76",
@@ -1111,9 +1111,9 @@
       "sceneKeys": [
         "c3_missing_freq_bars"
       ],
-      "mergedCount": 2,
+      "mergedCount": 4,
       "levelTier": "chuan",
-      "updatedAt": "27/12/2026"
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C3_MISSING_FREQ",
@@ -1138,8 +1138,8 @@
         "c3_missing_freq",
         "b2_c3_orange_q1_variance"
       ],
-      "mergedCount": 5568,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 11136,
+      "updatedAt": "28/12/2026"
     },
     {
       "id": "PAT_PDF_T12_C3_BATTERY_STDDEV",
@@ -1163,8 +1163,8 @@
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 4800,
-      "updatedAt": "27/12/2026"
+      "mergedCount": 9600,
+      "updatedAt": "28/12/2026"
     }
   ],
   "runtimePatches": [
