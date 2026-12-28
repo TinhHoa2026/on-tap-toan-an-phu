@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-28T14:33:59.324Z",
+  "updatedAt": "2026-12-28T14:38:33.779Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_my4caylm",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật c\" phải gắn đúng T12_C1/T12_C1_B5 mức VD.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật c\" phải gắn đúng T12_C1/T12_C1_B5 mức VD.",
-      "updatedAt": "26/12/2026"
-    },
     {
       "id": "AUTO_ED_my4ckz0d",
       "generalize": true,
@@ -310,6 +303,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một công ty du lịch tổ chức tour tham quan địa phương và xác định rằng nếu \"",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "TOVR_my7du4vj",
+      "qFp": "một câu lạc bộ bơi lội tổ chức giải đấu thường niên và khảo sát chi phí tổng cộng c x triệu đồng để vận hành c",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một câu lạc bộ bơi lội tổ chức giải đấu thường niên và khảo sát chi phí tổn\"",
+      "updatedAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -519,6 +519,14 @@
       "id": "OVR_my7do93t",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một công ty du lịch tổ chức tour tham quan địa phương và xác định rằng nếu \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "OVR_my7du4vj",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một câu lạc bộ bơi lội tổ chức giải đấu thường niên và khảo sát chi phí tổn\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
