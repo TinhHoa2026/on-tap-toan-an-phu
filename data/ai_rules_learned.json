@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-28T14:27:45.917Z",
+  "updatedAt": "2026-12-28T14:33:59.324Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_my4caxds",
-      "qFp": "một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [VD] cho câu \"Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp \"",
-      "updatedAt": "26/12/2026"
-    },
     {
       "id": "AUTO_ED_my4caylm",
       "generalize": true,
@@ -310,6 +303,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = f(x) có đạo hàm f'(x) = x2(x - 1) với mọi x ∈ ℝ. Số điểm cực\"",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "TOVR_my7do93t",
+      "qFp": "một công ty du lịch tổ chức tour tham quan địa phương và xác định rằng nếu giá vé là x triệu đồng cho một ngườ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một công ty du lịch tổ chức tour tham quan địa phương và xác định rằng nếu \"",
+      "updatedAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -511,6 +511,14 @@
       "id": "OVR_my7dg8zf",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = f(x) có đạo hàm f'(x) = x2(x - 1) với mọi x ∈ ℝ. Số điểm cực\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "OVR_my7do93t",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một công ty du lịch tổ chức tour tham quan địa phương và xác định rằng nếu \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
@@ -1558,6 +1566,21 @@
       "title": "Dạng GV chuẩn hóa (T12_C1 · TH): Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất",
       "exemplarStem": "Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là $12$ m và chiều cao là $h$. Giả sử phương trình parabol là $y = -ax^2 + 4$. Để chiều rộng tại chân cổng là $12$ m, giá trị của $a$ là bao nhiêu? [DI",
       "methodSummary": "Tại chân cổng, $y = 0$ và $x = 6$ (hoặc $x = -6$). Thay vào phương trình: $0 = -a(6)^2 + 4 \\Rightarrow 36a = 4 \\Rightarrow a = \\frac{4}{36} = \\frac{1}{9}$.",
+      "sceneKey": "",
+      "createdAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my7dgad2",
+      "_fp": "cho hàm số y = f x có đạo hàm f' x = x^2 x - 1 với mọi x in mathbb r số điểm cực trị của hàm số đã cho là",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "lessonId": "T12_C1_B1",
+      "level": "TH",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T12_C1_EDIT_702",
+      "title": "Dạng GV chuẩn hóa (T12_C1 · TH): Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2(x - 1)$ với mọi $x \\in",
+      "exemplarStem": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2(x - 1)$ với mọi $x \\in \\mathbb{R}$. Số điểm cực trị của hàm số đã cho là",
+      "methodSummary": "Ta có phương trình đạo hàm $f'(x) = 0 \\Leftrightarrow x^2(x - 1) = 0 \\Leftrightarrow \\left[\\begin{aligned} &x = 0 \\text{ (nghiệm kép)} \\\\ &x = 1 \\text{ (nghiệm đơn)} \\end{aligned}\\right.$. Khi qua điểm $x = 1$, đạo hàm $",
       "sceneKey": "",
       "createdAt": "28/12/2026"
     }
