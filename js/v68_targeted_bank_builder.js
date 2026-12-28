@@ -95,9 +95,15 @@ function openTargetedBankBuilderModalV80(defaultGrade){
           +"<div><label style='font-size:0.8rem;font-weight:700;'>6. Số câu cần soạn (1–15):</label>"
             +"<input type='number' id='v80-count' min='1' max='15' value='5' style='width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font-weight:700;'></div>"
         +"</div>"
-        +"<div style='margin-bottom:10px;'>"
+        +"<div style='margin-bottom:8px;'>"
           +"<label style='font-size:0.8rem;font-weight:700;'>7. Yêu cầu thêm (tùy chọn):</label>"
           +"<input type='text' id='v80-note' placeholder='VD: Số đẹp, ưu tiên bài toán thực tế ngắn gọn, kèm BBT trong lời giải...' style='width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:0.84rem;'>"
+        +"</div>"
+        +"<div style='margin-bottom:10px;padding:7px 10px;border-radius:7px;background:#f5f3ff;border:1px solid #ddd6fe;font-size:0.81rem;'>"
+          +"<label style='display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:700;color:#5b21b6;'>"
+            +"<input type='checkbox' id='v82-include-diagram' checked style='width:16px;height:16px;'>"
+            +"<span>🎨 Kèm mã vẽ hình SVG siêu nhẹ ([DIAGRAM:...]) cho bài hình học / BBT / đồ thị / thực tế (không làm nặng web, cấm vẽ thừa ở bài đại số/xác suất)</span>"
+          +"</label>"
         +"</div>"
         +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;'>"
           +"<button type='button' id='v80-btn-gen-api' class='btn btn-success btn-sm' style='font-weight:800;' onclick='window.OTAP_V80.generateViaApi()'>⚡ Cách 1: AI sinh &amp; nạp thẳng vào Ngân hàng</button>"
@@ -183,14 +189,28 @@ function buildTargetedPromptV80(){
     :(qType==="mcq"?"Trắc nghiệm 4 phương án (\"mcq\", answer là 0..3)"
       :(qType==="tf"?"Đúng/Sai 4 ý a–d (\"tf\", không toàn Đúng hoặc toàn Sai)":"Trả lời ngắn (\"short\", answer là 1 số duy nhất ≤ 4 ký tự, dấu phẩy thập phân)"));
 
+  const includeDiag=Boolean(!document.getElementById("v82-include-diagram")||document.getElementById("v82-include-diagram").checked);
+  const legalScenes=((global.OTAP_GRADE_SCENE_POOL&&global.OTAP_GRADE_SCENE_POOL[g])||[]).join(", ");
+  const diagramClause=includeDiag
+    ?("- QUY TẮC VẼ HÌNH SVG SIÊU NHẸ (2 NHÓM — KHÔNG LÀM NẶNG WEB):\n"
+      +"  • Nhóm A (NÊN gắn thẻ [DIAGRAM:{...}] tham số chuẩn): Hình học 2D/3D/Oxyz, Parabol/cầu vòm, Đo đạc góc–khoảng cách, Đồ thị/BBT, Mẫu ghép nhóm.\n"
+      +"  • Nhóm B (KHÔNG ép vẽ hình thừa): Mệnh đề, Tập hợp, Tổ hợp–Xác suất, Lãi suất–Kinh doanh, Cấp số, Mũ–Logarit → chỉ trình bày chữ + bảng số liệu HTML <table> gọn nếu cần. CẤM tự viết thẻ <svg> tự do.\n"
+      +"  • Các mẫu [DIAGRAM:{...}] hợp lệ của web:\n"
+      +"    + Bảng biến thiên (đặt trong 'solution'): [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]\n"
+      +"    + Hình 3D: [DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"cube|rectangular_prism|pyramid_quad|tetrahedron|prism_tri\",\"labels\":[...]}]\n"
+      +"    + Hình phẳng 2D: [DIAGRAM:{\"diagramType\":\"polygon_2d\",\"shape\":\"triangle|right_triangle|trapezoid|parallelogram|rectangle|regular_hexagon|circle_chord\"}]\n"
+      +(legalScenes?("    + Thực tế (CHỈ chọn scene Toán "+g+": "+legalScenes+"): [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"...\"}]\n"):"")
+      +"  • CHỐNG LỘ ĐÁP ÁN: Nếu đề đã cho sẵn công thức tường minh (y=..., C(x)=...) ở mức TH/VD thì KHÔNG gắn đồ thị/BBT ghi sẵn đáp số vào 'q', chỉ gắn vào 'solution'.\n")
+    :"- Chỉ trình bày văn bản & LaTeX chuẩn, KHÔNG gắn hình vẽ hay thẻ <svg>.\n";
+
   const prompt=
     "Bạn là Giáo viên Toán THPT chuyên nghiệp (GDPT 2018 – Kết nối tri thức).\n"
     +"NHIỆM VỤ: Soạn ĐÚNG "+count+" câu hỏi Toán "+g+" cho bài: "+lsTitle+"\n"
     +"BẮT BUỘC ghi chính xác: \"grade\":\""+g+"\", \"chapterId\":\""+chId+"\", \"lessonId\":\""+lsId+"\".\n"
     +"- Dạng câu: "+typeDesc+".\n"
     +"- Mức độ: \""+qLevel+"\" (NB: 1 bước, ≤ 25 từ; TH: 2 bước, 25–55 từ; VD: ≥ 3 bước tự mô hình hóa thực tế, 55–90 từ).\n"
-    +"- Số liệu ĐẸP, giải chi tiết từng bước khớp 100% đáp án. Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt).\n"
-    +"- KHÔNG dùng đạo hàm cấp 2 (y''). Với câu Ứng dụng đạo hàm (T12_C1) cần BBT, gắn [DIAGRAM:{\"diagramType\":\"variation\",...}] vào lời giải (KHÔNG gắn đồ thị lộ số đáp án ở đề bài khi đã cho công thức).\n"
+    +"- Số liệu ĐẸP, giải chi tiết từng bước khớp 100% đáp án. Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). KHÔNG dùng đạo hàm cấp 2 (y'').\n"
+    +diagramClause
     +(note?"- Yêu cầu thêm của giáo viên: "+note+"\n":"")
     +"\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm đủ "+count+" câu hợp lệ:\n"
     +"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"mcq|tf|short\",\"level\":\""+qLevel+"\",\"q\":\"...\",\"options\":[...],\"statements\":[...],\"answer\":0,\"solution\":\"...\"}]";
@@ -213,6 +233,10 @@ function registerGeneratedQuestionsToBankV80(arr,meta){
       _bankEditedTs:now,
       _ownerId:oid
     });
+    if(global.OTAP_V66&&typeof global.OTAP_V66.fixLiteralNewlines==="function"){
+      copy.q=global.OTAP_V66.fixLiteralNewlines(copy.q);
+      if(copy.solution)copy.solution=global.OTAP_V66.fixLiteralNewlines(copy.solution);
+    }
     if(typeof global.applyMathTypeConversionToQuestion==="function"){
       try{global.applyMathTypeConversionToQuestion(copy,false);}catch(_){}
     }
@@ -393,7 +417,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V80={
-  version:"80.0-targeted-bank-builder",
+  version:"82.0-targeted-bank-builder-with-diagrams",
   openModal:openTargetedBankBuilderModalV80,
   onGradeChange:onGradeChangeV80,
   onChapterChange:onChapterChangeV80,
