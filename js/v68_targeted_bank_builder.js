@@ -41,12 +41,19 @@ function getLessonStatsV80(grade,chapterId,lessonId){
   return {total:list.length,nb:nb,th:th,vd:vd,tf:tf};
 }
 
+function getActiveGradeV80(){
+  if(global.OTAP_V79&&typeof global.OTAP_V79.getActiveGrade==="function")return global.OTAP_V79.getActiveGrade();
+  const bc=document.getElementById("bc-grade-name");
+  if(bc){const m=(bc.textContent||"").match(/\b(10|11|12)\b/);if(m)return m[1];}
+  return String(global.selectedFolderGrade||"12");
+}
+
 function openTargetedBankBuilderModalV80(defaultGrade){
   if(!isStaffV80()){
     alert("Chức năng này dành cho Giáo viên và Admin.");
     return;
   }
-  const g=String(defaultGrade||global.selectedFolderGrade||"12");
+  const g=String(defaultGrade||getActiveGradeV80());
   let modal=document.getElementById("v80-targeted-builder-modal");
   if(!modal){
     modal=document.createElement("div");
@@ -325,7 +332,7 @@ function mountTargetedBuilderButtonsV80(){
       btn.style.cssText="background:#2563eb;color:#fff;font-weight:700;";
       btn.textContent="✨ Soạn câu thiếu";
       btn.title="Soạn bổ sung câu hỏi còn thiếu theo Khối / Chương / Bài / Mức độ / Số câu";
-      btn.onclick=function(){openTargetedBankBuilderModalV80(global.selectedFolderGrade||"12");};
+      btn.onclick=function(){openTargetedBankBuilderModalV80(getActiveGradeV80());};
       const bbtBtn=document.getElementById("v72-btn-bank-bbt");
       if(bbtBtn&&bbtBtn.parentNode===actions){
         actions.insertBefore(btn,bbtBtn);
@@ -346,7 +353,7 @@ function mountTargetedBuilderButtonsV80(){
       btn.className="btn btn-sm";
       btn.style.cssText="background:#2563eb;color:#fff;font-weight:700;";
       btn.textContent="✨ Soạn bổ sung câu";
-      btn.onclick=function(){openTargetedBankBuilderModalV80(global.selectedFolderGrade||"12");};
+      btn.onclick=function(){openTargetedBankBuilderModalV80(getActiveGradeV80());};
       evBtn.parentNode.appendChild(btn);
     }
   }

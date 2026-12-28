@@ -2,57 +2,96 @@
 "use strict";
 
 /* =========================================================================
-   V79 — THÁP NĂNG LỰC 10 CẤP (ADAPTIVE MASTERY LADDER — LEVEL 1 → LEVEL 10)
-   - Học có kiểm soát – lấy minh chứng năng lực thay vì ép điểm:
-     • 10 cấp độ tăng dần độ khó (gói 5 câu/lượt):
-         L1: 5 NB                  | L6: 1 NB + 3 TH + 1 VD
-         L2: 4 NB + 1 TH           | L7: 1 NB + 2 TH + 2 VD
-         L3: 3 NB + 2 TH           | L8: 1 NB + 1 TH + 3 VD
-         L4: 2 NB + 3 TH           | L9: 2 TH + 3 VD
-         L5: 2 NB + 2 TH + 1 VD    | L10: 1 TH + 4 VD (Chốt chéo)
-     • Ngưỡng thăng cấp (Mastery Gate): Đúng ≥ 4/5 câu để mở khóa cấp kế tiếp.
-     • Vòng vá lỗ hổng (Remediation Loop): Sai câu nào tự động rút câu CÙNG BÀI /
-       CÙNG DẠNG (tối đa 2 lượt/lỗ hổng) kèm lời giải chi tiết để HS nắm vững
-       trước khi đi tiếp.
-     • Chống cày mò: Khóa nút chuyển tiếp 4 giây khi làm sai để HS đọc lời giải.
-     • Lưu trạng thái siêu nhẹ (~2 KB) + xuất Phiếu Minh chứng Năng lực (in PDF
-       hoặc gửi kết quả về Google Sheets cho GV làm minh chứng SKKN).
+   V81 — THÁP NĂNG LỰC 10 CẤP ĐỦ 3 KHỐI (10 – 11 – 12) & 4 CHẾ ĐỘ LUYỆN TẬP
+   1. Sửa triệt để lỗi nhận sai Khối (đọc chính xác Toán 10 / 11 / 12 từ
+      openGradeFolder & breadcrumb #bc-grade-name thay vì rơi về Khối 12).
+   2. Hỗ trợ đủ 4 chế độ trên cùng Tháp Năng Lực 10 Cấp:
+      • 📄 Theo Bài học (5 câu/level, đạt ≥ 4/5 lên cấp)
+      • 📂 Theo Chương (5 câu/level, đạt ≥ 4/5 lên cấp)
+      • 📅 Theo Học kì (HK1 / HK2 — chuẩn 3 dạng thức MCQ + ĐS + TLN,
+        tăng dần từ 8 → 10 → 12 → 16 → 22 câu, chấm thang điểm Bộ GD&ĐT)
+      • 🎓 Theo Tốt nghiệp THPT (tổng hợp 12 + liên thông 10/11, chuẩn 3
+        dạng thức 8 → 12 → 16 → 18 → 22 câu, chấm thang điểm ĐS 10/25/50/100%)
+   3. Vòng Vá Lỗ Hổng tự động rút câu cùng bài/dạng khi làm sai + Phiếu Minh chứng.
    ========================================================================= */
 
-const MASTERY_LEVELS=[
-  {lv:1, title:"Khởi động nền tảng",      badge:"Cơ bản 1",   recipe:{NB:5,TH:0,VD:0}, minPass:4},
-  {lv:2, title:"Nền tảng vững chắc",      badge:"Cơ bản 2",   recipe:{NB:4,TH:1,VD:0}, minPass:4},
-  {lv:3, title:"Đọc hiểu sơ cấp",         badge:"Thông hiểu 1",recipe:{NB:3,TH:2,VD:0}, minPass:4},
-  {lv:4, title:"Biến đổi cơ bản",         badge:"Thông hiểu 2",recipe:{NB:2,TH:3,VD:0}, minPass:4},
-  {lv:5, title:"Liên kết kiến thức",      badge:"Vận dụng 1", recipe:{NB:2,TH:2,VD:1}, minPass:4},
-  {lv:6, title:"Xử lý chuẩn xác",         badge:"Vận dụng 2", recipe:{NB:1,TH:3,VD:1}, minPass:4},
-  {lv:7, title:"Vận dụng ổn định",        badge:"Vận dụng 3", recipe:{NB:1,TH:2,VD:2}, minPass:4},
-  {lv:8, title:"Vận dụng nâng cao",       badge:"Nâng cao 1", recipe:{NB:1,TH:1,VD:3}, minPass:4},
-  {lv:9, title:"Làm chủ chuyên đề",       badge:"Nâng cao 2", recipe:{NB:2,TH:0,VD:3}, minPass:4},
-  {lv:10,title:"Chốt chéo toàn diện",     badge:"Master 10",  recipe:{NB:0,TH:1,VD:4}, minPass:4}
-];
-
+let _lastOpenedGradeV81="";
 let _activeSession=null;
 let _cooldownTimer=null;
 
-function escV79(s){
+const SEMESTER_CHAPTERS={
+  "10":{
+    hk1:["T10_C1","T10_C2","T10_C3","T10_C4","T10_C5"],
+    hk2:["T10_C6","T10_C7","T10_C8","T10_C9"]
+  },
+  "11":{
+    hk1:["T11_C1","T11_C2","T11_C3","T11_C4","T11_C5"],
+    hk2:["T11_C6","T11_C7","T11_C8","T11_C9"]
+  },
+  "12":{
+    hk1:["T12_C1","T12_C2","T12_C3"],
+    hk2:["T12_C4","T12_C5","T12_C6"]
+  }
+};
+
+// Công thức 10 Level cho chế độ Theo Bài / Theo Chương (gói 5 câu)
+const UNIT_LEVELS=[
+  {lv:1, title:"Khởi động nền tảng",  recipe:{NB:5,TH:0,VD:0}, minPass:4},
+  {lv:2, title:"Nền tảng vững chắc",  recipe:{NB:4,TH:1,VD:0}, minPass:4},
+  {lv:3, title:"Đọc hiểu sơ cấp",     recipe:{NB:3,TH:2,VD:0}, minPass:4},
+  {lv:4, title:"Biến đổi cơ bản",     recipe:{NB:2,TH:3,VD:0}, minPass:4},
+  {lv:5, title:"Liên kết kiến thức",  recipe:{NB:2,TH:2,VD:1}, minPass:4},
+  {lv:6, title:"Xử lý chuẩn xác",     recipe:{NB:1,TH:3,VD:1}, minPass:4},
+  {lv:7, title:"Vận dụng ổn định",    recipe:{NB:1,TH:2,VD:2}, minPass:4},
+  {lv:8, title:"Vận dụng nâng cao",   recipe:{NB:1,TH:1,VD:3}, minPass:4},
+  {lv:9, title:"Làm chủ chuyên đề",   recipe:{NB:2,TH:0,VD:3}, minPass:4},
+  {lv:10,title:"Chốt chéo toàn diện", recipe:{NB:0,TH:1,VD:4}, minPass:4}
+];
+
+// Công thức 10 Level chuẩn 3 Dạng thức (MCQ + ĐS + TLN) cho Học kì & Tốt nghiệp
+const EXAM3P_LEVELS=[
+  {lv:1, title:"Khởi động 3 phần",     mcq:{NB:5,TH:1,VD:0}, tf:1, short:{NB:1,TH:0,VD:0}, passScore:7.5, minShort:0},
+  {lv:2, title:"Nền tảng 3 phần",      mcq:{NB:4,TH:2,VD:0}, tf:1, short:{NB:0,TH:1,VD:0}, passScore:7.5, minShort:0},
+  {lv:3, title:"Củng cố Học kì/TN",    mcq:{NB:3,TH:3,VD:0}, tf:2, short:{NB:0,TH:2,VD:0}, passScore:7.5, minShort:1},
+  {lv:4, title:"Thông hiểu chuẩn",     mcq:{NB:2,TH:3,VD:1}, tf:2, short:{NB:0,TH:1,VD:1}, passScore:7.5, minShort:1},
+  {lv:5, title:"Tăng tốc 12 câu",      mcq:{NB:3,TH:4,VD:1}, tf:2, short:{NB:0,TH:1,VD:1}, passScore:8.0, minShort:1},
+  {lv:6, title:"Vận dụng 12 câu",      mcq:{NB:2,TH:4,VD:2}, tf:2, short:{NB:0,TH:0,VD:2}, passScore:8.0, minShort:1},
+  {lv:7, title:"Mô phỏng 16 câu",      mcq:{NB:3,TH:5,VD:2}, tf:3, short:{NB:0,TH:1,VD:2}, passScore:8.0, minShort:2},
+  {lv:8, title:"Chuyên sâu 16 câu",    mcq:{NB:2,TH:5,VD:3}, tf:3, short:{NB:0,TH:0,VD:3}, passScore:8.0, minShort:2},
+  {lv:9, title:"Đề chuẩn 22 câu (A)",  mcq:{NB:4,TH:5,VD:3}, tf:4, short:{NB:0,TH:2,VD:4}, passScore:8.0, minShort:4},
+  {lv:10,title:"Chốt chéo 22 câu (B)", mcq:{NB:3,TH:5,VD:4}, tf:4, short:{NB:0,TH:1,VD:5}, passScore:8.5, minShort:4}
+];
+
+function escV81(s){
   return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-function getUserStorageKeyV79(grade,scopeChapter){
-  const u=global.currentUser||{};
-  const who=String(u.email||u.accountCode||u.name||"guest").trim().toLowerCase().replace(/[^a-z0-9_@.-]/g,"_");
-  return "OTAP_MASTERY_V79_"+who+"_G"+String(grade||"12")+"_"+String(scopeChapter||"ALL");
+function getActiveGradeV81(){
+  const bc=document.getElementById("bc-grade-name");
+  if(bc){
+    const m=(bc.textContent||"").match(/\b(10|11|12)\b/);
+    if(m)return m[1];
+  }
+  if(_lastOpenedGradeV81)return _lastOpenedGradeV81;
+  if(global.selectedFolderGrade)return String(global.selectedFolderGrade);
+  return "12";
 }
 
-function loadMasteryStateV79(grade,scopeChapter){
-  const key=getUserStorageKeyV79(grade,scopeChapter);
+function getUserStorageKeyV81(grade,modeKey,targetId){
+  const u=global.currentUser||{};
+  const who=String(u.email||u.accountCode||u.name||"guest").trim().toLowerCase().replace(/[^a-z0-9_@.-]/g,"_");
+  return "OTAP_MASTERY_V81_"+who+"_G"+String(grade||"12")+"_"+String(modeKey||"chapter")+"_"+String(targetId||"ALL");
+}
+
+function loadMasteryStateV81(grade,modeKey,targetId){
+  const key=getUserStorageKeyV81(grade,modeKey,targetId);
   try{
     const raw=JSON.parse(localStorage.getItem(key)||"null");
     if(raw&&typeof raw==="object"){
       return Object.assign({
         grade:String(grade||"12"),
-        scopeChapter:String(scopeChapter||"ALL"),
+        modeKey:String(modeKey||"chapter"),
+        targetId:String(targetId||"ALL"),
         currentLevel:1,
         maxLevelReached:0,
         totalPacks:0,
@@ -67,7 +106,8 @@ function loadMasteryStateV79(grade,scopeChapter){
   }catch(_){}
   return {
     grade:String(grade||"12"),
-    scopeChapter:String(scopeChapter||"ALL"),
+    modeKey:String(modeKey||"chapter"),
+    targetId:String(targetId||"ALL"),
     currentLevel:1,
     maxLevelReached:0,
     totalPacks:0,
@@ -80,16 +120,15 @@ function loadMasteryStateV79(grade,scopeChapter){
   };
 }
 
-function saveMasteryStateV79(st){
+function saveMasteryStateV81(st){
   if(!st)return;
-  st.attemptedIds=Array.isArray(st.attemptedIds)?st.attemptedIds.slice(-300):[];
+  st.attemptedIds=Array.isArray(st.attemptedIds)?st.attemptedIds.slice(-400):[];
   st.history=Array.isArray(st.history)?st.history.slice(-20):[];
   st.updatedAt=new Date().toLocaleString("vi-VN");
-  const key=getUserStorageKeyV79(st.grade,st.scopeChapter);
-  try{localStorage.setItem(key,JSON.stringify(st));}catch(_){}
+  try{localStorage.setItem(getUserStorageKeyV81(st.grade,st.modeKey,st.targetId),JSON.stringify(st));}catch(_){}
 }
 
-function normalizeQuestionLevelV79(q){
+function normalizeLevelV81(q){
   const lv=String((q&&q.level)||"").toUpperCase().trim();
   if(lv==="NB"||lv==="TH"||lv==="VD")return lv;
   if(lv==="VDC")return "VD";
@@ -98,7 +137,7 @@ function normalizeQuestionLevelV79(q){
   return "TH";
 }
 
-function isAutoGradableQuestionV79(q){
+function isAutoGradableV81(q){
   if(!q||typeof q!=="object"||!q.id||!q.q)return false;
   if(q.type==="mcq")return Array.isArray(q.options)&&q.options.length>=2&&typeof q.answer==="number";
   if(q.type==="tf")return Array.isArray(q.statements)&&q.statements.length>=4;
@@ -106,7 +145,7 @@ function isAutoGradableQuestionV79(q){
   return false;
 }
 
-function shuffleArrV79(arr){
+function shuffleV81(arr){
   const a=arr.slice();
   for(let i=a.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
@@ -115,117 +154,216 @@ function shuffleArrV79(arr){
   return a;
 }
 
-function getLessonNameV79(grade,lessonId,chapterId){
+function getLessonNameV81(grade,lessonId,chapterId){
   if(typeof global.otapGetLessonDisplayName==="function"){
     try{return global.otapGetLessonDisplayName(grade,lessonId,chapterId);}catch(_){}
   }
   return String(lessonId||chapterId||("Toán "+grade));
 }
 
+function isExam3PartModeV81(modeKey){
+  return modeKey==="hk1"||modeKey==="hk2"||modeKey==="tot_nghiep";
+}
+
+function getModeDisplayLabelV81(grade,modeKey,targetId){
+  if(modeKey==="hk1")return "Học kì 1 – Toán "+grade+" (3 dạng thức)";
+  if(modeKey==="hk2")return "Học kì 2 – Toán "+grade+" (3 dạng thức)";
+  if(modeKey==="tot_nghiep")return "Ôn Tốt nghiệp THPT (3 dạng thức)";
+  if(modeKey==="lesson")return "Theo Bài: "+getLessonNameV81(grade,targetId,"");
+  if(targetId&&targetId!=="ALL")return "Theo Chương: "+getLessonNameV81(grade,"",targetId);
+  return "Toàn Khối "+grade;
+}
+
 /* =========================================================================
-   1. BỘ ĐIỀU PHỐI THÍCH ỨNG: RÚT GÓI 5 CÂU THEO LEVEL + RÚT CÂU BÙ CÙNG DẠNG
+   1. BỘ RÚT CÂU HỎI CHO CẢ 4 CHẾ ĐỘ (THEO BÀI / CHƯƠNG / HỌC KÌ / TỐT NGHIỆP)
    ========================================================================= */
-function buildNextMasteryPackV79(grade,scopeChapter,levelNum,attemptedIds){
+function getScopedPoolV81(grade,modeKey,targetId){
   const g=String(grade||"12");
-  const ch=String(scopeChapter||"ALL");
-  const meta=MASTERY_LEVELS[Math.max(0,Math.min(9,(levelNum||1)-1))];
+  const all=(global.ALL_QUESTIONS||[]).filter(isAutoGradableV81);
+
+  if(modeKey==="tot_nghiep"){
+    // Tốt nghiệp THPT: ưu tiên toàn bộ Toán 12 + liên thông Toán 10/11
+    return all;
+  }
+  const gradePool=all.filter(function(q){return String(q.grade)===g;});
+  if(modeKey==="hk1"||modeKey==="hk2"){
+    const allowed=(SEMESTER_CHAPTERS[g]&&SEMESTER_CHAPTERS[g][modeKey])||[];
+    if(allowed.length){
+      const set=new Set(allowed);
+      const sub=gradePool.filter(function(q){return set.has(q.chapterId);});
+      if(sub.length>=6)return sub;
+    }
+    return gradePool;
+  }
+  if(modeKey==="lesson"&&targetId&&targetId!=="ALL"){
+    const sub=gradePool.filter(function(q){return q.lessonId===targetId;});
+    return sub.length>0?sub:gradePool;
+  }
+  if(modeKey==="chapter"&&targetId&&targetId!=="ALL"){
+    const sub=gradePool.filter(function(q){return q.chapterId===targetId;});
+    return sub.length>0?sub:gradePool;
+  }
+  return gradePool;
+}
+
+function buildMasteryPackV81(grade,modeKey,targetId,levelNum,attemptedIds){
+  const g=String(grade||"12");
   const seenSet=new Set(Array.isArray(attemptedIds)?attemptedIds:[]);
-  const allPool=(global.ALL_QUESTIONS||[]).filter(function(q){
-    return q&&String(q.grade)===g&&isAutoGradableQuestionV79(q);
+  const scopedPool=getScopedPoolV81(g,modeKey,targetId);
+  const fallbackGradePool=(global.ALL_QUESTIONS||[]).filter(function(q){
+    return isAutoGradableV81(q)&&(modeKey==="tot_nghiep"||String(q.grade)===g);
   });
 
   const picked=[];
   const pickedIds=new Set();
 
-  function pickForLevel(targetLv,needCount){
+  function pickTyped(qType,targetLv,needCount){
     if(needCount<=0)return;
-    // Thứ tự ưu tiên: (1) Đúng chương + đúng mức + chưa làm → (2) Cùng khối + đúng mức + chưa làm → (3) Lân cận mức + chưa làm → (4) Làm lại câu cũ
     const adjOrder=targetLv==="NB"?["TH","VD"]:(targetLv==="VD"?["TH","NB"]:["NB","VD"]);
+    const isTn=(modeKey==="tot_nghiep");
     const tiers=[
-      function(q){return (ch==="ALL"||q.chapterId===ch)&&normalizeQuestionLevelV79(q)===targetLv&&!seenSet.has(q.id);},
-      function(q){return normalizeQuestionLevelV79(q)===targetLv&&!seenSet.has(q.id);},
-      function(q){return (ch==="ALL"||q.chapterId===ch)&&normalizeQuestionLevelV79(q)===adjOrder[0]&&!seenSet.has(q.id);},
-      function(q){return normalizeQuestionLevelV79(q)===adjOrder[0]&&!seenSet.has(q.id);},
-      function(q){return (ch==="ALL"||q.chapterId===ch)&&normalizeQuestionLevelV79(q)===targetLv;},
-      function(q){return true;}
+      function(q){return (!isTn||String(q.grade)==="12")&&(!qType||q.type===qType)&&(!targetLv||normalizeLevelV81(q)===targetLv)&&!seenSet.has(q.id);},
+      function(q){return (!qType||q.type===qType)&&(!targetLv||normalizeLevelV81(q)===targetLv)&&!seenSet.has(q.id);},
+      function(q){return (!qType||q.type===qType)&&(!targetLv||normalizeLevelV81(q)===adjOrder[0])&&!seenSet.has(q.id);},
+      function(q){return (!qType||q.type===qType)&&!seenSet.has(q.id);},
+      function(q){return (!qType||q.type===qType);}
     ];
     let got=0;
-    for(let t=0;t<tiers.length&&got<needCount;t++){
-      const cands=shuffleArrV79(allPool.filter(function(q){return !pickedIds.has(q.id)&&tiers[t](q);}));
-      for(let i=0;i<cands.length&&got<needCount;i++){
-        const q=cands[i];
-        pickedIds.add(q.id);
-        picked.push({
-          q:q,
-          fallbackNote:(t>=1&&(ch!=="ALL"&&q.chapterId!==ch))?"Mở rộng cùng khối":(t>=2&&normalizeQuestionLevelV79(q)!==targetLv?"Thay thế mức lân cận":"")
-        });
-        got++;
+    const poolsToTry=[scopedPool,fallbackGradePool];
+    for(let pIdx=0;pIdx<poolsToTry.length&&got<needCount;pIdx++){
+      const pool=poolsToTry[pIdx];
+      for(let t=0;t<tiers.length&&got<needCount;t++){
+        const cands=shuffleV81(pool.filter(function(q){return !pickedIds.has(q.id)&&tiers[t](q);}));
+        for(let i=0;i<cands.length&&got<needCount;i++){
+          const q=cands[i];
+          pickedIds.add(q.id);
+          picked.push({q:q,section:q.type});
+          got++;
+        }
       }
     }
   }
 
-  pickForLevel("NB",meta.recipe.NB);
-  pickForLevel("TH",meta.recipe.TH);
-  pickForLevel("VD",meta.recipe.VD);
-
-  return {meta:meta,items:picked};
+  if(isExam3PartModeV81(modeKey)){
+    const meta=EXAM3P_LEVELS[Math.max(0,Math.min(9,(levelNum||1)-1))];
+    // Phần I: Trắc nghiệm nhiều lựa chọn
+    pickTyped("mcq","NB",meta.mcq.NB);
+    pickTyped("mcq","TH",meta.mcq.TH);
+    pickTyped("mcq","VD",meta.mcq.VD);
+    // Phần II: Đúng / Sai
+    pickTyped("tf","",meta.tf);
+    // Phần III: Trả lời ngắn
+    pickTyped("short","NB",meta.short.NB);
+    pickTyped("short","TH",meta.short.TH);
+    pickTyped("short","VD",meta.short.VD);
+    return {is3Part:true,meta:meta,items:picked};
+  }else{
+    const meta=UNIT_LEVELS[Math.max(0,Math.min(9,(levelNum||1)-1))];
+    pickTyped("","NB",meta.recipe.NB);
+    pickTyped("","TH",meta.recipe.TH);
+    pickTyped("","VD",meta.recipe.VD);
+    return {is3Part:false,meta:meta,items:picked};
+  }
 }
 
-function findRemediationQuestionV79(wrongQ,excludeIdsSet){
+function findRemediationQuestionV81(wrongQ,excludeIdsSet){
   if(!wrongQ)return null;
   const g=String(wrongQ.grade||"12");
-  const allPool=(global.ALL_QUESTIONS||[]).filter(function(q){
-    return q&&String(q.grade)===g&&isAutoGradableQuestionV79(q)&&!excludeIdsSet.has(q.id);
+  const pool=(global.ALL_QUESTIONS||[]).filter(function(q){
+    return q&&String(q.grade)===g&&isAutoGradableV81(q)&&!excludeIdsSet.has(q.id);
   });
-  const targetLv=normalizeQuestionLevelV79(wrongQ);
+  const targetLv=normalizeLevelV81(wrongQ);
   const tiers=[
-    function(q){return q.lessonId===wrongQ.lessonId&&normalizeQuestionLevelV79(q)===targetLv&&q.type===wrongQ.type;},
-    function(q){return q.lessonId===wrongQ.lessonId&&normalizeQuestionLevelV79(q)===targetLv;},
+    function(q){return q.lessonId===wrongQ.lessonId&&normalizeLevelV81(q)===targetLv&&q.type===wrongQ.type;},
+    function(q){return q.lessonId===wrongQ.lessonId&&normalizeLevelV81(q)===targetLv;},
     function(q){return q.lessonId===wrongQ.lessonId;},
-    function(q){return q.chapterId===wrongQ.chapterId&&normalizeQuestionLevelV79(q)===targetLv;},
+    function(q){return q.chapterId===wrongQ.chapterId&&normalizeLevelV81(q)===targetLv;},
     function(q){return q.chapterId===wrongQ.chapterId;}
   ];
   for(let t=0;t<tiers.length;t++){
-    const cands=shuffleArrV79(allPool.filter(tiers[t]));
+    const cands=shuffleV81(pool.filter(tiers[t]));
     if(cands.length>0)return cands[0];
   }
   return null;
 }
 
 /* =========================================================================
-   2. CHẤM ĐIỂM TỰ ĐỘNG (MCQ / ĐÚNG-SAI / TRẢ LỜI NGẮN)
+   2. CHẤM ĐIỂM CHUẨN BỘ GD&ĐT (HỖ TRỢ ĐIỂM THÀNH PHẦN 10/25/50/100% CHO ĐS)
    ========================================================================= */
-function normalizeShortAnsV79(val){
+function normShortV81(val){
   return String(val||"").trim().replace(/\s+/g,"").replace(/,/g,".").toLowerCase();
 }
 
-function checkQuestionAnswerV79(q,userAns){
-  if(!q)return false;
+function gradeSingleQuestionV81(q,userAns){
+  if(!q)return {fullCorrect:false,ratio:0};
   if(q.type==="mcq"){
-    return userAns!==null&&userAns!==undefined&&Number(userAns)===Number(q.answer);
+    const ok=(userAns!==null&&userAns!==undefined&&Number(userAns)===Number(q.answer));
+    return {fullCorrect:ok,ratio:ok?1:0};
   }
   if(q.type==="short"){
-    const u=normalizeShortAnsV79(userAns);
-    const a=normalizeShortAnsV79(q.answer);
-    if(!u||!a)return false;
-    if(u===a)return true;
-    const un=parseFloat(u),an=parseFloat(a);
-    return isFinite(un)&&isFinite(an)&&Math.abs(un-an)<1e-3;
+    const u=normShortV81(userAns),a=normShortV81(q.answer);
+    if(!u||!a)return {fullCorrect:false,ratio:0};
+    let ok=(u===a);
+    if(!ok){
+      const un=parseFloat(u),an=parseFloat(a);
+      ok=isFinite(un)&&isFinite(an)&&Math.abs(un-an)<1e-3;
+    }
+    return {fullCorrect:ok,ratio:ok?1:0};
   }
   if(q.type==="tf"&&Array.isArray(q.statements)){
-    if(!Array.isArray(userAns))return false;
+    if(!Array.isArray(userAns))return {fullCorrect:false,ratio:0};
+    let rightSub=0;
     for(let i=0;i<Math.min(4,q.statements.length);i++){
-      if(Boolean(userAns[i])!==Boolean(q.statements[i].correct))return false;
+      if(userAns[i]!==null&&userAns[i]!==undefined&&Boolean(userAns[i])===Boolean(q.statements[i].correct)){
+        rightSub++;
+      }
     }
-    return true;
+    // Quy chế TN THPT 2025-2026: 1 ý=10%, 2 ý=25%, 3 ý=50%, 4 ý=100%
+    const ratioMap=[0,0.1,0.25,0.5,1.0];
+    return {fullCorrect:rightSub===4,ratio:ratioMap[rightSub]||0,rightSub:rightSub};
   }
-  return false;
+  return {fullCorrect:false,ratio:0};
+}
+
+function computePackEvaluationV81(pack,gradedResults){
+  if(!pack.is3Part){
+    const rightCnt=gradedResults.filter(function(r){return r.fullCorrect;}).length;
+    const passed=rightCnt>=pack.meta.minPass;
+    const score10=pack.items.length?Math.round((rightCnt/pack.items.length)*100)/10:0;
+    return {passed:passed,rightCnt:rightCnt,totalCnt:pack.items.length,score10:score10,shortRight:0,shortTotal:0};
+  }
+  // Chế độ 3 dạng thức: trọng số chuẩn Bộ GD&ĐT (MCQ: 0.25, ĐS: 1.0, Short: 0.5) quy đổi về thang 10
+  let maxPts=0,gotPts=0,shortRight=0,shortTotal=0,rightCnt=0;
+  pack.items.forEach(function(it,idx){
+    const q=it.q;
+    const gr=gradedResults[idx]||{fullCorrect:false,ratio:0};
+    const w=(q.type==="tf")?1.0:(q.type==="short"?0.5:0.25);
+    maxPts+=w;
+    gotPts+=w*gr.ratio;
+    if(gr.fullCorrect)rightCnt++;
+    if(q.type==="short"){
+      shortTotal++;
+      if(gr.fullCorrect)shortRight++;
+    }
+  });
+  const score10=maxPts>0?Math.round((gotPts/maxPts)*100)/10:0;
+  const needShort=Math.min(shortTotal,pack.meta.minShort||0);
+  const passed=(score10>=pack.meta.passScore)&&(shortRight>=needShort);
+  return {
+    passed:passed,
+    rightCnt:rightCnt,
+    totalCnt:pack.items.length,
+    score10:score10,
+    shortRight:shortRight,
+    shortTotal:shortTotal,
+    needShort:needShort
+  };
 }
 
 /* =========================================================================
-   3. GIAO DIỆN MODAL THÁP NĂNG LỰC 10 CẤP (LÀM BÀI + VÁ LỖ HỔNG + MINH CHỨNG)
+   3. GIAO DIỆN MODAL THÁP NĂNG LỰC (HỖ TRỢ ĐỦ 3 PHẦN + VÁ LỖ HỔNG + MINH CHỨNG)
    ========================================================================= */
-function ensureMasteryModalV79(){
+function ensureModalV81(){
   let modal=document.getElementById("v79-mastery-modal");
   if(!modal){
     modal=document.createElement("div");
@@ -233,9 +371,9 @@ function ensureMasteryModalV79(){
     modal.className="modal-backdrop hidden";
     modal.style.zIndex="1400";
     modal.innerHTML=
-      "<div class='modal-box' style='max-width:860px;width:96vw;max-height:90vh;overflow-y:auto;padding:18px 20px;'>"
+      "<div class='modal-box' style='max-width:880px;width:96vw;max-height:90vh;overflow-y:auto;padding:18px 20px;'>"
         +"<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;'>"
-          +"<div id='v79-modal-header-title' style='font-size:1.05rem;font-weight:800;color:#0f766e;'>🏆 THÁP NĂNG LỰC 10 CẤP</div>"
+          +"<div id='v79-modal-header-title' style='font-size:1.02rem;font-weight:800;color:#0f766e;'>🏆 THÁP NĂNG LỰC 10 CẤP</div>"
           +"<button type='button' class='btn btn-outline btn-sm' onclick='window.OTAP_V79.closeModal()'>✖ Đóng</button>"
         +"</div>"
         +"<div id='v79-modal-body'></div>"
@@ -245,9 +383,10 @@ function ensureMasteryModalV79(){
   return modal;
 }
 
-function buildLevelLadderBarHtmlV79(curLv,maxLv){
+function buildLadderBarHtmlV81(curLv,maxLv,is3Part){
+  const list=is3Part?EXAM3P_LEVELS:UNIT_LEVELS;
   return "<div style='display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0 12px;'>"
-    +MASTERY_LEVELS.map(function(m){
+    +list.map(function(m){
       const passed=m.lv<=maxLv;
       const isCur=m.lv===curLv;
       const bg=passed?"#10b981":(isCur?"#2563eb":"#e2e8f0");
@@ -258,10 +397,11 @@ function buildLevelLadderBarHtmlV79(curLv,maxLv){
     +"</div>";
 }
 
-function renderQuestionCardHtmlV79(q,idx,prefixId,submitted,userAns,isCorrect){
-  const lv=normalizeQuestionLevelV79(q);
-  const borderCol=submitted?(isCorrect?"#10b981":"#ef4444"):"#cbd5e1";
-  const bgCol=submitted?(isCorrect?"#f0fdf4":"#fef2f2"):"#fff";
+function renderQuestionCardV81(q,idx,prefixId,submitted,userAns,gr){
+  const lv=normalizeLevelV81(q);
+  const isOk=Boolean(gr&&gr.fullCorrect);
+  const borderCol=submitted?(isOk?"#10b981":"#ef4444"):"#cbd5e1";
+  const bgCol=submitted?(isOk?"#f0fdf4":"#fef2f2"):"#fff";
   let inputHtml="";
 
   if(q.type==="mcq"){
@@ -280,7 +420,7 @@ function renderQuestionCardHtmlV79(q,idx,prefixId,submitted,userAns,isCorrect){
     inputHtml="<div style='display:grid;gap:6px;margin-top:8px;'>"
       +(q.statements||[]).slice(0,4).map(function(st,sIdx){
         const curVal=Array.isArray(userAns)?userAns[sIdx]:null;
-        const okMark=submitted?(Boolean(curVal)===Boolean(st.correct)?" ✅":" ❌ (Đáp án: "+(st.correct?"Đúng":"Sai")+")"):"";
+        const okMark=submitted?(curVal!==null&&Boolean(curVal)===Boolean(st.correct)?" ✅":" ❌ (Đáp án: "+(st.correct?"Đúng":"Sai")+")"):"";
         return "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;'>"
           +"<div style='flex:1;min-width:220px;'><b>"+"abcd"[sIdx]+")</b> "+st.text+okMark+"</div>"
           +"<div style='display:flex;gap:8px;font-weight:700;font-size:0.84rem;'>"
@@ -292,23 +432,24 @@ function renderQuestionCardHtmlV79(q,idx,prefixId,submitted,userAns,isCorrect){
       +"</div>";
   }else{
     inputHtml="<div style='margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;'>"
-      +"<input type='text' id='"+prefixId+"_short_"+idx+"' value='"+escV79(userAns||"")+"' placeholder='Nhập đáp số (VD: 12,5)...' "+(submitted?"disabled":"")+" style='max-width:220px;padding:7px 10px;border:1.5px solid #94a3b8;border-radius:7px;font-weight:700;'>"
-      +(submitted?("<span style='font-weight:800;color:#059669;'>Đáp án chuẩn: "+escV79(q.answer)+"</span>"):"")
+      +"<input type='text' id='"+prefixId+"_short_"+idx+"' value='"+escV81(userAns||"")+"' placeholder='Nhập đáp số (VD: 12,5)...' "+(submitted?"disabled":"")+" style='max-width:220px;padding:7px 10px;border:1.5px solid #94a3b8;border-radius:7px;font-weight:700;'>"
+      +(submitted?("<span style='font-weight:800;color:#059669;'>Đáp án chuẩn: "+escV81(q.answer)+"</span>"):"")
       +"</div>";
   }
 
   let solHtml="";
   if(submitted){
     const rawSol=typeof global.formatSolutionHtml==="function"?global.formatSolutionHtml(q.solution||"",q):(q.solution||"");
-    solHtml="<div style='margin-top:8px;padding:8px 10px;background:#fff;border-left:3px solid "+(isCorrect?"#10b981":"#ef4444")+";border-radius:6px;font-size:0.86rem;'>"
-      +"<div style='font-weight:800;color:"+(isCorrect?"#065f46":"#b91c1c")+";margin-bottom:4px;'>"+(isCorrect?"✅ Chính xác!":"❌ Chưa chính xác — Hãy xem kỹ lời giải:")+"</div>"
+    const tfNote=(q.type==="tf"&&gr)?(" — Đúng "+gr.rightSub+"/4 ý ("+Math.round(gr.ratio*100)+"% điểm)"):"";
+    solHtml="<div style='margin-top:8px;padding:8px 10px;background:#fff;border-left:3px solid "+(isOk?"#10b981":"#ef4444")+";border-radius:6px;font-size:0.86rem;'>"
+      +"<div style='font-weight:800;color:"+(isOk?"#065f46":"#b91c1c")+";margin-bottom:4px;'>"+(isOk?"✅ Chính xác hoàn toàn!":"❌ Chưa trọn vẹn"+tfNote+" — Hãy xem kỹ lời giải:")+"</div>"
       +(rawSol||"<i>Chưa có lời giải chi tiết.</i>")
       +"</div>";
   }
 
   return "<div style='padding:12px 14px;border:1.5px solid "+borderCol+";border-radius:10px;background:"+bgCol+";margin-bottom:10px;'>"
     +"<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:0.8rem;'>"
-      +"<div><span class='badge' style='background:#eff6ff;color:#1d4ed8;'>Câu "+(idx+1)+"</span> <span class='badge'>"+lv+"</span> <span style='color:#64748b;'>"+escV79(getLessonNameV79(q.grade,q.lessonId,q.chapterId))+"</span></div>"
+      +"<div><span class='badge' style='background:#eff6ff;color:#1d4ed8;'>Câu "+(idx+1)+"</span> <span class='badge'>"+lv+"</span> <span style='color:#64748b;'>"+escV81(getLessonNameV81(q.grade,q.lessonId,q.chapterId))+"</span></div>"
     +"</div>"
     +"<div style='font-size:0.93rem;line-height:1.5;'>"+q.q+"</div>"
     +inputHtml
@@ -316,7 +457,7 @@ function renderQuestionCardHtmlV79(q,idx,prefixId,submitted,userAns,isCorrect){
   +"</div>";
 }
 
-function collectPackAnswersFromDomV79(items,prefixId){
+function collectAnswersV81(items,prefixId){
   return items.map(function(item,idx){
     const q=item.q||item;
     if(q.type==="mcq"){
@@ -336,82 +477,101 @@ function collectPackAnswersFromDomV79(items,prefixId){
   });
 }
 
-function startMasterySessionV79(grade,scopeChapter){
-  const g=String(grade||global.selectedFolderGrade||"12");
-  const ch=String(scopeChapter||"ALL");
-  // Đảm bảo kho dùng chung đã nạp
+function startMasterySessionV81(grade,modeKey,targetId){
+  const g=String(grade||getActiveGradeV81());
+  const mk=String(modeKey||"chapter");
+  const tid=String(targetId||"ALL");
   if(global.OTAP_V60&&typeof global.OTAP_V60.hydrateAdminPools==="function"){
     try{global.OTAP_V60.hydrateAdminPools(false);}catch(_){}
   }
-  const st=loadMasteryStateV79(g,ch);
-  const pack=buildNextMasteryPackV79(g,ch,st.currentLevel,st.attemptedIds);
+  const st=loadMasteryStateV81(g,mk,tid);
+  const pack=buildMasteryPackV81(g,mk,tid,st.currentLevel,st.attemptedIds);
   if(!pack.items.length){
-    alert("⚠️ Ngân hàng Khối "+g+" hiện chưa có đủ câu hỏi trắc nghiệm/ĐS/TLN cho phạm vi này.");
+    alert("⚠️ Ngân hàng Khối "+g+" chưa có đủ câu hỏi cho chế độ này. Thầy/cô hãy dùng nút ✨ Soạn bổ sung câu để nạp thêm!");
     return;
   }
   _activeSession={
-    mode:"pack", // "pack" | "remediation"
+    mode:"pack",
     state:st,
     pack:pack,
     submitted:false,
     userAnswers:[],
-    results:[],
+    graded:[],
+    evalRes:null,
     remediationQueue:[],
     remIndex:0,
     remSubmitted:false,
     remUserAns:null,
-    remCorrect:false,
+    remGraded:null,
     remRetryCount:0
   };
-  renderActiveMasterySessionV79();
+  renderSessionV81();
 }
 
-function renderActiveMasterySessionV79(){
+function renderSessionV81(){
   if(!_activeSession)return;
-  const modal=ensureMasteryModalV79();
+  const modal=ensureModalV81();
   const body=document.getElementById("v79-modal-body");
   const titleEl=document.getElementById("v79-modal-header-title");
   const s=_activeSession;
   const st=s.state;
-  const meta=s.pack.meta;
+  const pack=s.pack;
+  const meta=pack.meta;
+  const modeLbl=getModeDisplayLabelV81(st.grade,st.modeKey,st.targetId);
 
   if(titleEl){
-    titleEl.textContent="🏆 THÁP NĂNG LỰC 10 CẤP — TOÁN "+st.grade+" (LEVEL "+meta.lv+"/10: "+meta.title+")";
+    titleEl.textContent="🏆 THÁP 10 CẤP ("+modeLbl+") — LEVEL "+meta.lv+"/10: "+meta.title;
   }
 
-  let html=buildLevelLadderBarHtmlV79(meta.lv,st.maxLevelReached);
+  let html=buildLadderBarHtmlV81(meta.lv,st.maxLevelReached,pack.is3Part);
 
   if(s.mode==="pack"){
-    html+="<div style='padding:8px 12px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;font-size:0.83rem;color:#1e3a8a;margin-bottom:10px;'>"
-      +"🎯 <b>Mục tiêu Level "+meta.lv+":</b> Cấu trúc <b>"+meta.recipe.NB+" NB + "+meta.recipe.TH+" TH + "+meta.recipe.VD+" VD</b> • Đạt từ <b>"+meta.minPass+"/"+s.pack.items.length+" câu đúng</b> để mở khóa <b>Level "+Math.min(10,meta.lv+1)+"</b>. Câu làm sai sẽ được luyện bù câu cùng dạng ngay sau khi nộp!"
-      +"</div>";
+    if(pack.is3Part){
+      const mcqCnt=pack.items.filter(function(x){return x.q.type==="mcq";}).length;
+      const tfCnt=pack.items.filter(function(x){return x.q.type==="tf";}).length;
+      const shCnt=pack.items.filter(function(x){return x.q.type==="short";}).length;
+      html+="<div style='padding:9px 12px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;font-size:0.83rem;color:#1e3a8a;margin-bottom:10px;'>"
+        +"🎓 <b>Quy chuẩn vượt Level "+meta.lv+"/10 (3 Dạng thức — "+pack.items.length+" câu):</b> "
+        +"Phần I: <b>"+mcqCnt+" TN</b> • Phần II: <b>"+tfCnt+" Đúng/Sai</b> (chấm 10/25/50/100%) • Phần III: <b>"+shCnt+" Trả lời ngắn</b>.<br>"
+        +"✅ <b>Điều kiện lên Level "+Math.min(10,meta.lv+1)+":</b> Đạt từ <b>"+meta.passScore.toFixed(1).replace(".",",")+"/10 điểm</b>"
+        +(meta.minShort>0?(" VÀ Phần III (TLN) đúng tối thiểu <b>"+Math.min(shCnt,meta.minShort)+"/"+shCnt+" câu</b>"):"")
+        +". Câu sai sẽ được luyện bù cùng dạng ngay sau khi nộp!"
+        +"</div>";
+    }else{
+      html+="<div style='padding:8px 12px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;font-size:0.83rem;color:#1e3a8a;margin-bottom:10px;'>"
+        +"🎯 <b>Quy chuẩn vượt Level "+meta.lv+"/10:</b> Gói 5 câu (<b>"+meta.recipe.NB+" NB + "+meta.recipe.TH+" TH + "+meta.recipe.VD+" VD</b>) • Đạt từ <b>"+meta.minPass+"/"+pack.items.length+" câu đúng</b> để mở khóa Level "+Math.min(10,meta.lv+1)+"!"
+        +"</div>";
+    }
 
-    html+=s.pack.items.map(function(it,idx){
-      return renderQuestionCardHtmlV79(it.q,idx,"v79p",s.submitted,s.userAnswers[idx],s.results[idx]);
-    }).join("");
+    // Nhóm hiển thị rõ 3 phần nếu là chế độ Học kì / Tốt nghiệp
+    let lastSec="";
+    pack.items.forEach(function(it,idx){
+      if(pack.is3Part&&it.q.type!==lastSec){
+        lastSec=it.q.type;
+        const secTitle=lastSec==="mcq"?"PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN":(lastSec==="tf"?"PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI":"PHẦN III. TRẢ LỜI NGẮN");
+        html+="<div style='margin:10px 0 6px;padding:6px 10px;border-radius:7px;background:#1e3a8a;color:#fff;font-size:0.82rem;font-weight:800;'>"+secTitle+"</div>";
+      }
+      html+=renderQuestionCardV81(it.q,idx,"v79p",s.submitted,s.userAnswers[idx],s.graded[idx]);
+    });
 
     if(!s.submitted){
       html+="<div style='display:flex;justify-content:flex-end;gap:8px;margin-top:12px;'>"
-        +"<button type='button' class='btn btn-success' style='font-weight:800;' onclick='window.OTAP_V79.submitPack()'>✅ Nộp bài &amp; Kiểm tra Năng lực</button>"
+        +"<button type='button' class='btn btn-success' style='font-weight:800;' onclick='window.OTAP_V79.submitPack()'>✅ Nộp bài &amp; Xét vượt Level "+meta.lv+"</button>"
         +"</div>";
     }else{
-      const rightCnt=s.results.filter(Boolean).length;
-      const totalCnt=s.pack.items.length;
-      const passed=rightCnt>=meta.minPass;
-      const wrongCount=totalCnt-rightCnt;
-
-      html+="<div style='padding:12px 14px;border-radius:10px;background:"+(passed?"#ecfdf5":"#fffbeb")+";border:1.5px solid "+(passed?"#34d399":"#fbbf24")+";margin-top:10px;'>"
-        +"<div style='font-size:0.96rem;font-weight:800;color:"+(passed?"#065f46":"#92400e")+";'>"
-          +(passed
-            ?("🎉 CHÚC MỪNG! Bạn đạt "+rightCnt+"/"+totalCnt+" câu — ĐÃ MỞ KHÓA LEVEL "+st.currentLevel+"/10 (Mức đạt cao nhất: Level "+st.maxLevelReached+"/10)!")
-            :("📌 Bạn đạt "+rightCnt+"/"+totalCnt+" câu (cần ≥ "+meta.minPass+"/"+totalCnt+" để lên cấp). Đừng lo — hãy xem kỹ lời giải và luyện bù câu cùng dạng để nắm chắc kiến thức!"))
+      const ev=s.evalRes;
+      html+="<div style='padding:12px 14px;border-radius:10px;background:"+(ev.passed?"#ecfdf5":"#fffbeb")+";border:1.5px solid "+(ev.passed?"#34d399":"#fbbf24")+";margin-top:10px;'>"
+        +"<div style='font-size:0.95rem;font-weight:800;color:"+(ev.passed?"#065f46":"#92400e")+";'>"
+          +(ev.passed
+            ?("🎉 VƯỢT CẤP THÀNH CÔNG! Điểm chuẩn: "+String(ev.score10).replace(".",",")+"/10 ("+ev.rightCnt+"/"+ev.totalCnt+" câu trọn vẹn) — ĐÃ MỞ KHÓA LEVEL "+st.currentLevel+"/10!")
+            :("📌 Điểm chuẩn: "+String(ev.score10).replace(".",",")+"/10 ("+ev.rightCnt+"/"+ev.totalCnt+" câu trọn vẹn"+(pack.is3Part?(", TLN: "+ev.shortRight+"/"+ev.shortTotal):"")+"). Chưa đạt ngưỡng lên cấp — hãy xem lời giải & vá lỗ hổng cùng dạng!"))
         +"</div>"
         +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;'>"
-          +(wrongCount>0&&s.remediationQueue.length>0
-            ?("<button type='button' id='v79-btn-start-rem' class='btn btn-sm' style='background:#d97706;color:#fff;font-weight:800;' onclick='window.OTAP_V79.startRemediation()'>🛠️ Luyện bù "+s.remediationQueue.length+" câu cùng dạng (Vá lỗ hổng)</button>")
+          +(s.remediationQueue.length>0
+            ?("<button type='button' class='btn btn-sm' style='background:#d97706;color:#fff;font-weight:800;' onclick='window.OTAP_V79.startRemediation()'>🛠️ Luyện bù "+s.remediationQueue.length+" câu cùng dạng (Vá lỗ hổng)</button>")
             :"")
           +"<button type='button' id='v79-btn-next-pack' class='btn btn-success btn-sm' style='font-weight:800;' onclick='window.OTAP_V79.nextPack()'>"
-            +(passed?("🚀 Chinh phục Level "+st.currentLevel+"/10 tiếp theo"):"🔄 Làm gói mới ở Level "+st.currentLevel)
+            +(ev.passed?("🚀 Chinh phục Level "+st.currentLevel+"/10 tiếp theo"):"🔄 Làm gói mới ở Level "+st.currentLevel)
           +"</button>"
           +"<button type='button' class='btn btn-outline btn-sm' onclick='window.OTAP_V79.openEvidenceModal()'>📜 Xem Phiếu Minh chứng</button>"
         +"</div>"
@@ -419,32 +579,22 @@ function renderActiveMasterySessionV79(){
     }
   }else if(s.mode==="remediation"){
     const curRem=s.remediationQueue[s.remIndex];
-    if(!curRem){
-      s.mode="pack";
-      startMasterySessionV79(st.grade,st.scopeChapter);
-      return;
-    }
+    if(!curRem){startMasterySessionV81(st.grade,st.modeKey,st.targetId);return;}
     html+="<div style='padding:10px 12px;border-radius:8px;background:#fff7ed;border:1.5px solid #fb923c;font-size:0.84rem;color:#9a3412;margin-bottom:10px;'>"
-      +"🛠️ <b>VÒNG VÁ LỖ HỔNG ("+(s.remIndex+1)+"/"+s.remediationQueue.length+"):</b> Bạn vừa làm nhầm câu thuộc <b>"+escV79(getLessonNameV79(curRem.origQ.grade,curRem.origQ.lessonId,curRem.origQ.chapterId))+"</b>. Hãy làm câu <b>cùng dạng</b> dưới đây để khẳng định đã nắm vững kiến thức này!"
+      +"🛠️ <b>VÒNG VÁ LỖ HỔNG ("+(s.remIndex+1)+"/"+s.remediationQueue.length+"):</b> Luyện lại câu <b>cùng dạng</b> thuộc bài <b>"+escV81(getLessonNameV81(curRem.origQ.grade,curRem.origQ.lessonId,curRem.origQ.chapterId))+"</b>."
       +"</div>";
-
-    html+=renderQuestionCardHtmlV79(curRem.remQ,0,"v79r",s.remSubmitted,s.remUserAns,s.remCorrect);
+    html+=renderQuestionCardV81(curRem.remQ,0,"v79r",s.remSubmitted,s.remUserAns,s.remGraded);
 
     if(!s.remSubmitted){
-      html+="<div style='display:flex;justify-content:flex-end;gap:8px;margin-top:10px;'>"
-        +"<button type='button' class='btn btn-success' style='font-weight:800;' onclick='window.OTAP_V79.submitRemediation()'>✅ Kiểm tra câu vá lỗ hổng</button>"
-        +"</div>";
+      html+="<div style='display:flex;justify-content:flex-end;margin-top:10px;'><button type='button' class='btn btn-success' style='font-weight:800;' onclick='window.OTAP_V79.submitRemediation()'>✅ Kiểm tra câu vá lỗ hổng</button></div>";
     }else{
+      const ok=Boolean(s.remGraded&&s.remGraded.fullCorrect);
       html+="<div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;'>"
-        +"<div style='font-weight:800;color:"+(s.remCorrect?"#065f46":"#b91c1c")+";'>"
-          +(s.remCorrect?"✅ Tuyệt vời! Bạn đã vá xong lỗ hổng kiến thức này!":"⚠️ Vẫn chưa chính xác — hãy đọc kỹ lời giải trên rồi thử thêm 1 câu cùng dạng nhé!")
-        +"</div>"
+        +"<div style='font-weight:800;color:"+(ok?"#065f46":"#b91c1c")+";'>"+(ok?"✅ Đã vá xong lỗ hổng kiến thức này!":"⚠️ Chưa chính xác — hãy đọc kỹ lời giải trên!")+"</div>"
         +"<div style='display:flex;gap:8px;'>"
-          +(!s.remCorrect&&s.remRetryCount<1
-            ?("<button type='button' class='btn btn-sm' style='background:#d97706;color:#fff;font-weight:700;' onclick='window.OTAP_V79.retryRemediation()'>🔄 Thử thêm 1 câu cùng dạng</button>")
-            :"")
+          +(!ok&&s.remRetryCount<1?"<button type='button' class='btn btn-sm' style='background:#d97706;color:#fff;font-weight:700;' onclick='window.OTAP_V79.retryRemediation()'>🔄 Thử thêm 1 câu cùng dạng</button>":"")
           +"<button type='button' class='btn btn-success btn-sm' onclick='window.OTAP_V79.nextRemediationOrPack()'>"
-            +(s.remIndex+1<s.remediationQueue.length?"➡ Sang câu vá tiếp theo":("🚀 Tiếp tục lên Level "+st.currentLevel+"/10"))
+            +(s.remIndex+1<s.remediationQueue.length?"➡ Câu vá tiếp theo":("🚀 Tiếp tục Level "+st.currentLevel+"/10"))
           +"</button>"
         +"</div>"
       +"</div>";
@@ -456,279 +606,322 @@ function renderActiveMasterySessionV79(){
   if(typeof global.renderMath==="function")global.renderMath();
 }
 
-function submitMasteryPackV79(){
+function submitPackV81(){
   if(!_activeSession||_activeSession.submitted)return;
   const s=_activeSession;
   const st=s.state;
-  const answers=collectPackAnswersFromDomV79(s.pack.items,"v79p");
-  const results=s.pack.items.map(function(it,idx){return checkQuestionAnswerV79(it.q,answers[idx]);});
-  const rightCnt=results.filter(Boolean).length;
-  const passed=rightCnt>=s.pack.meta.minPass;
+  const answers=collectAnswersV81(s.pack.items,"v79p");
+  const graded=s.pack.items.map(function(it,idx){return gradeSingleQuestionV81(it.q,answers[idx]);});
+  const evalRes=computePackEvaluationV81(s.pack,graded);
 
   s.submitted=true;
   s.userAnswers=answers;
-  s.results=results;
+  s.graded=graded;
+  s.evalRes=evalRes;
 
-  // Cập nhật thống kê & lịch sử minh chứng nhẹ
   st.totalPacks++;
-  st.totalCorrect+=rightCnt;
-  st.totalAnswered+=s.pack.items.length;
+  st.totalCorrect+=evalRes.rightCnt;
+  st.totalAnswered+=evalRes.totalCnt;
   s.pack.items.forEach(function(it){
     if(it.q&&it.q.id&&st.attemptedIds.indexOf(it.q.id)===-1)st.attemptedIds.push(it.q.id);
   });
-
-  if(passed){
+  if(evalRes.passed){
     st.maxLevelReached=Math.max(st.maxLevelReached,s.pack.meta.lv);
     st.currentLevel=Math.min(10,s.pack.meta.lv+1);
   }
   st.history.push({
     ts:new Date().toLocaleString("vi-VN"),
     lv:s.pack.meta.lv,
-    right:rightCnt,
-    total:s.pack.items.length,
-    passed:passed
+    right:evalRes.rightCnt,
+    total:evalRes.totalCnt,
+    score10:evalRes.score10,
+    passed:evalRes.passed
   });
-  saveMasteryStateV79(st);
+  saveMasteryStateV81(st);
 
-  // Xây dựng hàng chờ vá lỗ hổng cho các câu làm sai (tối đa 3 câu bù mỗi lượt)
+  // Hàng chờ vá lỗ hổng (tối đa 3 câu đại diện cho các câu sai)
   const excludeSet=new Set(st.attemptedIds);
   const remQueue=[];
   s.pack.items.forEach(function(it,idx){
-    if(!results[idx]&&remQueue.length<3){
-      const remQ=findRemediationQuestionV79(it.q,excludeSet);
-      if(remQ){
-        excludeSet.add(remQ.id);
-        remQueue.push({origQ:it.q,remQ:remQ});
-      }
+    if(!graded[idx].fullCorrect&&remQueue.length<3){
+      const remQ=findRemediationQuestionV81(it.q,excludeSet);
+      if(remQ){excludeSet.add(remQ.id);remQueue.push({origQ:it.q,remQ:remQ});}
     }
   });
   s.remediationQueue=remQueue;
 
-  renderActiveMasterySessionV79();
-  mountMasteryBannerInPracticePanelV79();
+  renderSessionV81();
+  mountMasteryBannerInPracticePanelV81();
 
-  // Chống cày mò: nếu chưa đạt thì khóa nút làm gói mới 4 giây để HS xem lời giải
-  if(!passed){
+  if(!evalRes.passed){
     const nextBtn=document.getElementById("v79-btn-next-pack");
     if(nextBtn){
       let sec=4;
       nextBtn.disabled=true;
       const origTxt=nextBtn.textContent;
-      nextBtn.textContent="📖 Hãy đọc lời giải ("+sec+"s)...";
+      nextBtn.textContent="📖 Đọc lời giải ("+sec+"s)...";
       if(_cooldownTimer)clearInterval(_cooldownTimer);
       _cooldownTimer=setInterval(function(){
         sec--;
-        if(sec<=0){
-          clearInterval(_cooldownTimer);
-          _cooldownTimer=null;
-          nextBtn.disabled=false;
-          nextBtn.textContent=origTxt;
-        }else{
-          nextBtn.textContent="📖 Hãy đọc lời giải ("+sec+"s)...";
-        }
+        if(sec<=0){clearInterval(_cooldownTimer);_cooldownTimer=null;nextBtn.disabled=false;nextBtn.textContent=origTxt;}
+        else nextBtn.textContent="📖 Đọc lời giải ("+sec+"s)...";
       },1000);
     }
   }
 }
 
-function startRemediationV79(){
+function startRemediationV81(){
   if(!_activeSession||!_activeSession.remediationQueue.length)return;
   _activeSession.mode="remediation";
   _activeSession.remIndex=0;
   _activeSession.remSubmitted=false;
   _activeSession.remUserAns=null;
-  _activeSession.remCorrect=false;
+  _activeSession.remGraded=null;
   _activeSession.remRetryCount=0;
-  renderActiveMasterySessionV79();
+  renderSessionV81();
 }
 
-function submitRemediationV79(){
+function submitRemediationV81(){
   if(!_activeSession||_activeSession.remSubmitted)return;
   const s=_activeSession;
   const cur=s.remediationQueue[s.remIndex];
   if(!cur)return;
-  const ans=collectPackAnswersFromDomV79([cur.remQ],"v79r")[0];
-  const ok=checkQuestionAnswerV79(cur.remQ,ans);
+  const ans=collectAnswersV81([cur.remQ],"v79r")[0];
+  const gr=gradeSingleQuestionV81(cur.remQ,ans);
   s.remSubmitted=true;
   s.remUserAns=ans;
-  s.remCorrect=ok;
-  if(cur.remQ.id&&s.state.attemptedIds.indexOf(cur.remQ.id)===-1){
-    s.state.attemptedIds.push(cur.remQ.id);
-  }
-  if(ok){
-    s.state.remediatedCount++;
-  }
-  saveMasteryStateV79(s.state);
-  renderActiveMasterySessionV79();
+  s.remGraded=gr;
+  if(cur.remQ.id&&s.state.attemptedIds.indexOf(cur.remQ.id)===-1)s.state.attemptedIds.push(cur.remQ.id);
+  if(gr.fullCorrect)s.state.remediatedCount++;
+  saveMasteryStateV81(s.state);
+  renderSessionV81();
 }
 
-function retryRemediationV79(){
+function retryRemediationV81(){
   if(!_activeSession)return;
   const s=_activeSession;
   const cur=s.remediationQueue[s.remIndex];
   if(!cur)return;
-  const excludeSet=new Set(s.state.attemptedIds);
-  const nextRem=findRemediationQuestionV79(cur.origQ,excludeSet);
+  const nextRem=findRemediationQuestionV81(cur.origQ,new Set(s.state.attemptedIds));
   if(nextRem){
-    cur.remQ=nextRem;
-    s.remSubmitted=false;
-    s.remUserAns=null;
-    s.remCorrect=false;
-    s.remRetryCount++;
-    renderActiveMasterySessionV79();
+    cur.remQ=nextRem;s.remSubmitted=false;s.remUserAns=null;s.remGraded=null;s.remRetryCount++;
+    renderSessionV81();
   }else{
-    nextRemediationOrPackV79();
+    nextRemediationOrPackV81();
   }
 }
 
-function nextRemediationOrPackV79(){
+function nextRemediationOrPackV81(){
   if(!_activeSession)return;
   const s=_activeSession;
   if(s.remIndex+1<s.remediationQueue.length){
-    s.remIndex++;
-    s.remSubmitted=false;
-    s.remUserAns=null;
-    s.remCorrect=false;
-    s.remRetryCount=0;
-    renderActiveMasterySessionV79();
+    s.remIndex++;s.remSubmitted=false;s.remUserAns=null;s.remGraded=null;s.remRetryCount=0;
+    renderSessionV81();
   }else{
-    startMasterySessionV79(s.state.grade,s.state.scopeChapter);
+    startMasterySessionV81(s.state.grade,s.state.modeKey,s.state.targetId);
   }
 }
 
-function nextMasteryPackV79(){
-  if(!_activeSession)return;
-  startMasterySessionV79(_activeSession.state.grade,_activeSession.state.scopeChapter);
-}
-
-/* =========================================================================
-   4. PHIẾU MINH CHỨNG NĂNG LỰC (IN PDF / GỬI GOOGLE SHEETS CHO GV)
-   ========================================================================= */
-function openEvidenceModalV79(grade,scopeChapter){
-  const g=String(grade||(_activeSession&&_activeSession.state.grade)||global.selectedFolderGrade||"12");
-  const ch=String(scopeChapter||(_activeSession&&_activeSession.state.scopeChapter)||"ALL");
-  const st=loadMasteryStateV79(g,ch);
+function openEvidenceModalV81(grade,modeKey,targetId){
+  const g=String(grade||(_activeSession&&_activeSession.state.grade)||getActiveGradeV81());
+  const mk=String(modeKey||(_activeSession&&_activeSession.state.modeKey)||"chapter");
+  const tid=String(targetId||(_activeSession&&_activeSession.state.targetId)||"ALL");
+  const st=loadMasteryStateV81(g,mk,tid);
   const u=global.currentUser||{name:"Học sinh",cls:"—"};
-  const lvInfo=st.maxLevelReached>0?MASTERY_LEVELS[st.maxLevelReached-1]:null;
+  const is3P=isExam3PartModeV81(mk);
+  const list=is3P?EXAM3P_LEVELS:UNIT_LEVELS;
+  const lvInfo=st.maxLevelReached>0?list[st.maxLevelReached-1]:null;
   const accPct=st.totalAnswered>0?Math.round((st.totalCorrect/st.totalAnswered)*100):0;
 
-  const modal=ensureMasteryModalV79();
+  const modal=ensureModalV81();
   const titleEl=document.getElementById("v79-modal-header-title");
   const body=document.getElementById("v79-modal-body");
-  if(titleEl)titleEl.textContent="📜 HỒ SƠ MINH CHỨNG NĂNG LỰC HỌC TẬP (THÁP 10 CẤP)";
+  if(titleEl)titleEl.textContent="📜 PHIẾU MINH CHỨNG NĂNG LỰC — "+getModeDisplayLabelV81(g,mk,tid);
 
   const histRows=(st.history||[]).slice().reverse().map(function(h,i){
     return "<tr>"
       +"<td style='padding:5px 8px;border:1px solid #cbd5e1;text-align:center;'>"+(i+1)+"</td>"
-      +"<td style='padding:5px 8px;border:1px solid #cbd5e1;'>"+escV79(h.ts)+"</td>"
+      +"<td style='padding:5px 8px;border:1px solid #cbd5e1;'>"+escV81(h.ts)+"</td>"
       +"<td style='padding:5px 8px;border:1px solid #cbd5e1;text-align:center;font-weight:700;'>Level "+h.lv+"</td>"
-      +"<td style='padding:5px 8px;border:1px solid #cbd5e1;text-align:center;'>"+h.right+"/"+h.total+"</td>"
-      +"<td style='padding:5px 8px;border:1px solid #cbd5e1;text-align:center;color:"+(h.passed?"#059669":"#d97706")+";font-weight:700;'>"+(h.passed?"✅ Lên cấp":"🛠️ Cần vá")+"</td>"
+      +"<td style='padding:5px 8px;border:1px solid #cbd5e1;text-align:center;'>"+h.right+"/"+h.total+(h.score10!==undefined?(" ("+String(h.score10).replace(".",",")+"đ)"):"")+"</td>"
+      +"<td style='padding:5px 8px;border:1px solid #cbd5e1;text-align:center;color:"+(h.passed?"#059669":"#d97706")+";font-weight:700;'>"+(h.passed?"✅ Vượt cấp":"🛠️ Cần vá")+"</td>"
     +"</tr>";
   }).join("");
 
   body.innerHTML=
-    "<div id='v79-cert-print-area' style='padding:16px;border:2px solid #0f766e;border-radius:12px;background:#f0fdfa;'>"
+    "<div style='padding:16px;border:2px solid #0f766e;border-radius:12px;background:#f0fdfa;'>"
       +"<div style='text-align:center;margin-bottom:10px;'>"
         +"<div style='font-size:0.82rem;font-weight:700;color:#0f766e;'>TRƯỜNG THPT AN PHÚ – TỔ TOÁN</div>"
-        +"<div style='font-size:1.15rem;font-weight:900;color:#134e4a;margin:2px 0;'>PHIẾU MINH CHỨNG NĂNG LỰC TOÁN "+escV79(g)+"</div>"
+        +"<div style='font-size:1.12rem;font-weight:900;color:#134e4a;'>PHIẾU MINH CHỨNG NĂNG LỰC — "+escV81(getModeDisplayLabelV81(g,mk,tid))+"</div>"
       +"</div>"
-      +"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px;font-size:0.86rem;'>"
-        +"<div style='background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;'><b>Học sinh:</b> "+escV79(u.name||"Khách")+"<br><b>Lớp:</b> "+escV79(u.cls||"—")+"</div>"
-        +"<div style='background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;'><b>Cấp độ đạt được:</b> <span style='font-size:1.08rem;font-weight:900;color:#059669;'>Level "+st.maxLevelReached+"/10</span><br><small>"+(lvInfo?lvInfo.title:"Chưa hoàn thành Level 1")+"</small></div>"
-        +"<div style='background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;'><b>Số lượt luyện:</b> "+st.totalPacks+" gói<br><b>Tỉ lệ chính xác:</b> "+accPct+"% ("+st.totalCorrect+"/"+st.totalAnswered+")</div>"
-        +"<div style='background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;'><b>Lỗ hổng đã vá:</b> <b style='color:#0284c7;'>"+st.remediatedCount+" kỹ năng</b><br><b>Điểm quy đổi tham khảo:</b> "+st.maxLevelReached+",0/10</div>"
+      +"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px;font-size:0.85rem;'>"
+        +"<div style='background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;'><b>Học sinh:</b> "+escV81(u.name||"Khách")+"<br><b>Lớp:</b> "+escV81(u.cls||"—")+"</div>"
+        +"<div style='background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;'><b>Cấp độ đạt:</b> <span style='font-size:1.08rem;font-weight:900;color:#059669;'>Level "+st.maxLevelReached+"/10</span><br><small>"+(lvInfo?lvInfo.title:"Chưa vượt Level 1")+"</small></div>"
+        +"<div style='background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;'><b>Số lượt luyện:</b> "+st.totalPacks+" lượt<br><b>Chính xác:</b> "+accPct+"% ("+st.totalCorrect+"/"+st.totalAnswered+")</div>"
+        +"<div style='background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;'><b>Lỗ hổng đã vá:</b> <b style='color:#0284c7;'>"+st.remediatedCount+" kỹ năng</b><br><b>Quy đổi tham khảo:</b> "+st.maxLevelReached+",0/10</div>"
       +"</div>"
-      +buildLevelLadderBarHtmlV79(st.currentLevel,st.maxLevelReached)
+      +buildLadderBarHtmlV81(st.currentLevel,st.maxLevelReached,is3P)
       +(histRows
-        ?("<table style='width:100%;border-collapse:collapse;font-size:0.82rem;background:#fff;margin-top:8px;'>"
-          +"<thead><tr style='background:#ccfbf1;'><th style='padding:6px;border:1px solid #cbd5e1;'>#</th><th style='padding:6px;border:1px solid #cbd5e1;'>Thời gian</th><th style='padding:6px;border:1px solid #cbd5e1;'>Cấp độ</th><th style='padding:6px;border:1px solid #cbd5e1;'>Kết quả</th><th style='padding:6px;border:1px solid #cbd5e1;'>Trạng thái</th></tr></thead>"
-          +"<tbody>"+histRows+"</tbody></table>")
-        :"<div style='text-align:center;color:#64748b;font-size:0.84rem;padding:10px;'>Chưa có lượt luyện nào. Hãy bấm Vào luyện để bắt đầu chinh phục Level 1!</div>")
+        ?("<table style='width:100%;border-collapse:collapse;font-size:0.82rem;background:#fff;margin-top:8px;'><thead><tr style='background:#ccfbf1;'><th style='padding:6px;border:1px solid #cbd5e1;'>#</th><th style='padding:6px;border:1px solid #cbd5e1;'>Thời gian</th><th style='padding:6px;border:1px solid #cbd5e1;'>Level</th><th style='padding:6px;border:1px solid #cbd5e1;'>Kết quả</th><th style='padding:6px;border:1px solid #cbd5e1;'>Trạng thái</th></tr></thead><tbody>"+histRows+"</tbody></table>")
+        :"<div style='text-align:center;color:#64748b;font-size:0.84rem;padding:10px;'>Chưa có lượt luyện nào ở chế độ này.</div>")
     +"</div>"
     +"<div style='display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px;'>"
       +"<button type='button' class='btn btn-outline btn-sm' onclick='window.print()'>🖨️ In / Lưu PDF Minh chứng</button>"
-      +"<button type='button' class='btn btn-success btn-sm' onclick=\"window.OTAP_V79.startSession('"+g+"','"+ch+"')\">🚀 Tiếp tục luyện Level "+st.currentLevel+"</button>"
+      +"<button type='button' class='btn btn-success btn-sm' onclick=\"window.OTAP_V79.startSession('"+g+"','"+mk+"','"+tid+"')\">🚀 Luyện tiếp Level "+st.currentLevel+"</button>"
     +"</div>";
   modal.classList.remove("hidden");
 }
 
-function closeMasteryModalV79(){
+function closeModalV81(){
   const m=document.getElementById("v79-mastery-modal");
   if(m)m.classList.add("hidden");
   if(_cooldownTimer){clearInterval(_cooldownTimer);_cooldownTimer=null;}
 }
 
 /* =========================================================================
-   5. GẮN THẺ "🏆 THÁP NĂNG LỰC 10 CẤP" VÀO ĐẦU TAB ÔN LUYỆN
+   4. THẺ THÁP NĂNG LỰC TRONG TAB ÔN LUYỆN (ĐÚNG KHỐI 10/11/12 + 4 CHẾ ĐỘ)
    ========================================================================= */
-function mountMasteryBannerInPracticePanelV79(){
+function onBannerModeChangeV81(){
+  const g=getActiveGradeV81();
+  const modeSel=document.getElementById("v81-mode-sel");
+  const targetSel=document.getElementById("v81-target-sel");
+  const startBtn=document.getElementById("v81-btn-start-ladder");
+  const ladderBox=document.getElementById("v81-banner-ladder");
+  const subTxt=document.getElementById("v81-banner-sub");
+  if(!modeSel||!targetSel)return;
+
+  const mk=modeSel.value||"chapter";
+  const chapters=(global.CURRICULUM_TREE&&global.CURRICULUM_TREE[g]&&global.CURRICULUM_TREE[g].chapters)||[];
+
+  if(mk==="chapter"){
+    targetSel.style.display="";
+    targetSel.innerHTML="<option value='ALL'>📚 Toàn Khối "+g+" (tất cả chương)</option>"
+      +chapters.map(function(c){return "<option value='"+escV81(c.id)+"'>📂 "+escV81(c.title)+"</option>";}).join("");
+  }else if(mk==="lesson"){
+    targetSel.style.display="";
+    let opts="";
+    chapters.forEach(function(c){
+      (c.lessons||[]).forEach(function(l){
+        opts+="<option value='"+escV81(l.id)+"'>📄 "+escV81(c.title.split(".")[0])+" – "+escV81(l.title)+"</option>";
+      });
+    });
+    targetSel.innerHTML=opts||"<option value='ALL'>Tất cả bài</option>";
+  }else{
+    targetSel.style.display="none";
+    targetSel.innerHTML="<option value='ALL'>ALL</option>";
+  }
+
+  refreshBannerStateDisplayV81();
+}
+
+function refreshBannerStateDisplayV81(){
+  const g=getActiveGradeV81();
+  const modeSel=document.getElementById("v81-mode-sel");
+  const targetSel=document.getElementById("v81-target-sel");
+  const startBtn=document.getElementById("v81-btn-start-ladder");
+  const ladderBox=document.getElementById("v81-banner-ladder");
+  const subTxt=document.getElementById("v81-banner-sub");
+  if(!modeSel)return;
+
+  const mk=modeSel.value||"chapter";
+  const tid=(targetSel&&targetSel.value)||"ALL";
+  const st=loadMasteryStateV81(g,mk,tid);
+  const is3P=isExam3PartModeV81(mk);
+
+  if(startBtn)startBtn.textContent="🚀 Luyện Level "+st.currentLevel+"/10";
+  if(ladderBox)ladderBox.innerHTML=buildLadderBarHtmlV81(st.currentLevel,st.maxLevelReached,is3P);
+  if(subTxt){
+    subTxt.innerHTML=is3P
+      ?("Chế độ <b>3 Dạng thức (MCQ + Đúng/Sai + Trả lời ngắn)</b>: 8 → 12 → 16 → 22 câu chuẩn Bộ GD&amp;ĐT • Đạt <b>Level "+st.maxLevelReached+"/10</b> (đã vá <b>"+st.remediatedCount+"</b> lỗ hổng).")
+      :("Gói <b>5 câu tăng dần NB → TH → VD</b> • Sai câu nào tự rút câu cùng dạng vá lỗ hổng • Đạt <b>Level "+st.maxLevelReached+"/10</b> (đã vá <b>"+st.remediatedCount+"</b> lỗ hổng).");
+  }
+}
+
+function mountMasteryBannerInPracticePanelV81(){
   const panel=document.getElementById("panel-practice");
   if(!panel||panel.classList.contains("hidden"))return;
-  const g=String(global.selectedFolderGrade||"12");
-  const chapters=(global.CURRICULUM_TREE&&global.CURRICULUM_TREE[g]&&global.CURRICULUM_TREE[g].chapters)||[];
+  const g=getActiveGradeV81();
   const old=document.getElementById("v79-practice-mastery-card");
   if(old)old.remove();
 
-  const st=loadMasteryStateV79(g,"ALL");
   const card=document.createElement("div");
   card.id="v79-practice-mastery-card";
   card.className="card";
   card.style.cssText="margin-bottom:12px;padding:14px 18px;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1.5px solid #34d399;";
 
-  const chOpts="<option value='ALL'>📚 Toàn bộ Khối "+g+" (tất cả chương)</option>"
-    +chapters.map(function(c){return "<option value='"+escV79(c.id)+"'>📂 "+escV79(c.title)+"</option>";}).join("");
+  const tnOption=(g==="12")?"<option value='tot_nghiep'>🎓 Theo Tốt nghiệp THPT (3 dạng thức)</option>":"";
 
   card.innerHTML=
-    "<div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;'>"
-      +"<div style='flex:1;min-width:260px;'>"
-        +"<div style='font-size:1rem;font-weight:900;color:#065f46;'>🏆 THÁP NĂNG LỰC 10 CẤP — HỌC CÓ KIỂM SOÁT (LEVEL 1 → 10)</div>"
-        +"<div style='font-size:0.82rem;color:#334155;margin-top:2px;'>Làm gói 5 câu tăng dần <b>NB → TH → VD</b> • Sai câu nào <b>tự rút câu cùng dạng</b> để vá lỗ hổng • Đạt <b>Level "+st.maxLevelReached+"/10</b> (đã vá <b>"+st.remediatedCount+"</b> lỗ hổng).</div>"
+    "<div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;'>"
+      +"<div style='flex:1;min-width:250px;'>"
+        +"<div style='font-size:1rem;font-weight:900;color:#065f46;'>🏆 THÁP NĂNG LỰC 10 CẤP — TOÁN "+escV81(g)+" (LEVEL 1 → 10)</div>"
+        +"<div id='v81-banner-sub' style='font-size:0.82rem;color:#334155;margin-top:2px;'></div>"
       +"</div>"
-      +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;'>"
-        +"<select id='v79-scope-ch-sel' style='max-width:230px;padding:5px 8px;border:1px solid #6ee7b7;border-radius:7px;font-size:0.81rem;font-weight:700;background:#fff;'>"+chOpts+"</select>"
-        +"<button type='button' class='btn btn-success btn-sm' style='font-weight:800;' onclick=\"window.OTAP_V79.startSession('"+g+"', document.getElementById('v79-scope-ch-sel').value)\">🚀 Luyện Level "+st.currentLevel+"/10</button>"
-        +"<button type='button' class='btn btn-outline btn-sm' onclick=\"window.OTAP_V79.openEvidenceModal('"+g+"', document.getElementById('v79-scope-ch-sel').value)\">📜 Phiếu Minh chứng</button>"
+      +"<div style='display:flex;gap:6px;flex-wrap:wrap;align-items:center;'>"
+        +"<select id='v81-mode-sel' onchange='window.OTAP_V79.onModeChange()' style='max-width:210px;padding:5px 8px;border:1px solid #34d399;border-radius:7px;font-size:0.8rem;font-weight:700;background:#fff;'>"
+          +"<option value='chapter'>📂 Theo Chương (Toán "+g+")</option>"
+          +"<option value='lesson'>📄 Theo Bài học (Toán "+g+")</option>"
+          +"<option value='hk1'>📅 Theo Học kì 1 (3 dạng thức)</option>"
+          +"<option value='hk2'>📅 Theo Học kì 2 (3 dạng thức)</option>"
+          +tnOption
+        +"</select>"
+        +"<select id='v81-target-sel' onchange='window.OTAP_V79.refreshBanner()' style='max-width:220px;padding:5px 8px;border:1px solid #93c5fd;border-radius:7px;font-size:0.8rem;font-weight:700;background:#fff;'></select>"
+        +"<button type='button' id='v81-btn-start-ladder' class='btn btn-success btn-sm' style='font-weight:800;' onclick=\"window.OTAP_V79.startSession(window.OTAP_V79.getActiveGrade(), document.getElementById('v81-mode-sel').value, document.getElementById('v81-target-sel').value)\">🚀 Luyện Level 1/10</button>"
+        +"<button type='button' class='btn btn-outline btn-sm' onclick=\"window.OTAP_V79.openEvidenceModal(window.OTAP_V79.getActiveGrade(), document.getElementById('v81-mode-sel').value, document.getElementById('v81-target-sel').value)\">📜 Phiếu Minh chứng</button>"
       +"</div>"
     +"</div>"
-    +buildLevelLadderBarHtmlV79(st.currentLevel,st.maxLevelReached);
+    +"<div id='v81-banner-ladder'></div>";
 
   panel.prepend(card);
+  onBannerModeChangeV81();
 }
 
-function installV79Hooks(){
-  if(typeof global.renderPracticePanel==="function"&&!global.renderPracticePanel._v79Wrapped){
+function installV81Hooks(){
+  if(typeof global.openGradeFolder==="function"&&!global.openGradeFolder._v81GradeTracked){
+    const origOpen=global.openGradeFolder;
+    const wrapOpen=function(grade){
+      _lastOpenedGradeV81=String(grade||"12");
+      return origOpen.apply(this,arguments);
+    };
+    wrapOpen._v81GradeTracked=true;
+    global.openGradeFolder=wrapOpen;
+  }
+
+  if(typeof global.renderPracticePanel==="function"&&!global.renderPracticePanel._v81Wrapped){
     const origPrac=global.renderPracticePanel;
-    const wrappedPrac=function(){
+    const wrapPrac=function(){
       const r=origPrac.apply(this,arguments);
-      setTimeout(mountMasteryBannerInPracticePanelV79,30);
+      setTimeout(mountMasteryBannerInPracticePanelV81,30);
       return r;
     };
-    wrappedPrac._v79Wrapped=true;
-    global.renderPracticePanel=wrappedPrac;
+    wrapPrac._v81Wrapped=true;
+    global.renderPracticePanel=wrapPrac;
   }
 }
 
-installV79Hooks();
+installV81Hooks();
 if(document.readyState==="loading"){
   document.addEventListener("DOMContentLoaded",function(){
-    installV79Hooks();
-    mountMasteryBannerInPracticePanelV79();
+    installV81Hooks();
+    mountMasteryBannerInPracticePanelV81();
   });
 }else{
-  mountMasteryBannerInPracticePanelV79();
+  mountMasteryBannerInPracticePanelV81();
 }
 
 global.OTAP_V79={
-  version:"79.0-adaptive-mastery-ladder",
-  startSession:startMasterySessionV79,
-  submitPack:submitMasteryPackV79,
-  startRemediation:startRemediationV79,
-  submitRemediation:submitRemediationV79,
-  retryRemediation:retryRemediationV79,
-  nextRemediationOrPack:nextRemediationOrPackV79,
-  nextPack:nextMasteryPackV79,
-  openEvidenceModal:openEvidenceModalV79,
-  closeModal:closeMasteryModalV79
+  version:"81.0-mastery-ladder-3grades-4modes",
+  getActiveGrade:getActiveGradeV81,
+  onModeChange:onBannerModeChangeV81,
+  refreshBanner:refreshBannerStateDisplayV81,
+  startSession:startMasterySessionV81,
+  submitPack:submitPackV81,
+  startRemediation:startRemediationV81,
+  submitRemediation:submitRemediationV81,
+  retryRemediation:retryRemediationV81,
+  nextRemediationOrPack:nextRemediationOrPackV81,
+  nextPack:function(){if(_activeSession)startMasterySessionV81(_activeSession.state.grade,_activeSession.state.modeKey,_activeSession.state.targetId);},
+  openEvidenceModal:openEvidenceModalV81,
+  closeModal:closeModalV81
 };
 })(window);
