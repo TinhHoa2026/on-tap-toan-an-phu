@@ -14,7 +14,10 @@ function stripToPlain(s){
     .replace(/\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi," ")
     .replace(/<svg\b[\s\S]*?<\/svg>/gi," ")
     .replace(/<img\b[^>]*>/gi," ")
+    .replace(/<table\b[\s\S]*?<\/table>/gi," ")
+    .replace(/<\/?(?:span|i|b|em|strong|sub|sup|u|mark|font)\b[^>]*>/gi,"")
     .replace(/<[^>]+>/g," ")
+    .replace(/&nbsp;/gi," ")
     .replace(/\s+/g," ").trim();
 }
 
@@ -109,11 +112,22 @@ function auditSingleQuestion6Gates(q){
   if(isGeomVisual&&!hasSolVisual){
     warns.push("Có hình thô hình học nhưng chưa có hình lời giải");
   }
-  // Gate 6: Cognitive level check
+  // Gate 6: Cognitive level check theo BƯỚC GIẢI & TƯ DUY TOÁN HỌC (KHÔNG đánh giá theo số ký tự/số từ!)
   const lv=String(q.level||"").toUpperCase();
-  if(lv==="NB"&&wordCount>45)warns.push("Gắn nhãn NB nhưng dài "+wordCount+" từ (nghi TH/VD)");
-  else if(lv==="VD"&&tp==="short"&&wordCount<22)warns.push("Gắn nhãn VD thực tế nhưng ngắn ("+wordCount+" từ)");
-  else if(wordCount>115)warns.push("Câu dẫn dài ("+wordCount+" từ > 115)");
+  const plainSol=stripToPlain((q._rawSource&&q._rawSource.solution)||solStr);
+  const rawPlainQ=stripToPlain((q._rawSource&&q._rawSource.q)||qStr);
+  const isComplexVdContent=/(tối\s*ưu|chi\s*phí\s*nhỏ\s*nhất|lợi\s*nhuận\s*lớn\s*nhất|doanh\s*thu\s*lớn\s*nhất|cắt\s*bỏ\s*4\s*góc|hệ\s*phương\s*trình|tần\s*số\s*bị\s*mờ|khôi\s*phục\s*tần\s*số|tìm\s*(?:tất\s*cả\s*)?(?:các\s*)?giá\s*trị.*tham\s*số\s*m|chứa\s*tham\s*số\s*m)/i.test(rawPlainQ);
+  const isPureOneStepNb=/(công\s*thức\s*nào\s*dưới\s*đây|khẳng\s*định\s*nào\s*sau\s*đây\s*đúng|bảng\s*biến\s*thiên\s*như\s*sau|đồ\s*thị\s*(?:như\s*)?hình\s*vẽ\s*bên|hình\s*chiếu\s*vuông\s*góc|tọa\s*độ\s*vectơ|cỡ\s*mẫu\s*bằng|khoảng\s*biến\s*thiên\s*của\s*mẫu\s*số\s*liệu|số\s*vectơ\s*khác\s*vectơ)/i.test(rawPlainQ)
+    &&!isComplexVdContent&&!/(đạo\s*hàm|y'\s*=|f'\(|tích\s*phân|nguyên\s*hàm|hệ\s*phương\s*trình)/i.test(plainSol);
+  if(lv==="NB"&&isComplexVdContent){
+    warns.push("Gắn nhãn NB nhưng nội dung là bài tối ưu/tham số/nhiều bước (nghi TH/VD)");
+  }else if(lv==="VD"&&isPureOneStepNb){
+    warns.push("Gắn nhãn VD nhưng chỉ là nhận diện 1 bước cơ bản (nghi NB/TH)");
+  }
+  const trueWordCount=rawPlainQ?rawPlainQ.replace(/\$[^$]*\$/g," X ").split(/\s+/).filter(Boolean).length:0;
+  if(trueWordCount>180){
+    warns.push("Câu dẫn quá dài ("+trueWordCount+" từ > 180)");
+  }
 
   const qualityScore=Math.max(0,100-errs.length*30-warns.length*10)+(solStr.length>80?10:0)+(hasVisualInQ?5:0);
   return {errs,warns,score:qualityScore};
@@ -500,6 +514,9 @@ function autoRepairBankAndExamsNow(){
       if(typeof copy.solution==="string")copy.solution=global.repairBrokenLatexEscapes(copy.solution);
       if(Array.isArray(copy.options))copy.options=copy.options.map(function(o){return typeof o==="string"?global.repairBrokenLatexEscapes(o):o;});
       if(Array.isArray(copy.statements))copy.statements=copy.statements.map(function(st){return st&&typeof st.text==="string"?Object.assign({},st,{text:global.repairBrokenLatexEscapes(st.text)}):st;});
+    }
+    if(global.OTAP_V52&&typeof global.OTAP_V52.healBrokenLatexInQuestion==="function"){
+      try{global.OTAP_V52.healBrokenLatexInQuestion(copy);}catch(_){}
     }
     if(typeof global.reconcileQuestionAnswerWithSolution==="function"){
       try{global.reconcileQuestionAnswerWithSolution(copy);}catch(_){}
