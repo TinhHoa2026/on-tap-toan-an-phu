@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T08:02:19.221Z",
+  "updatedAt": "2026-12-28T08:09:58.827Z",
   "acceptedRules": [
     {
       "id": "ACC_V27_LAZY_ESSAY_GRADER_ONLINE_AND_PAPER_DUAL_MODE",
@@ -410,9 +410,9 @@
       "updatedAt": "21/12/2026"
     },
     {
-      "id": "OVR_my6ybwka",
+      "id": "OVR_my6zo8bb",
       "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [NB] cho câu \"Cho mẫu số liệu không ghép nhóm: 2, 4, 6, 8, 10. Khoảng biến thiên của mẫu \"",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
@@ -439,22 +439,6 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "OVR_my6zlx01",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [ĐS] cho câu \"Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nhóm học \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "28/12/2026"
-    },
-    {
-      "id": "OVR_my6zo8bb",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "28/12/2026"
     }
   ],
   "learnedPatterns": [
@@ -479,7 +463,7 @@
       "sceneKeys": [
         "ven_hai_clb"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -503,7 +487,7 @@
       "sceneKeys": [
         "khung_gio_tap_hop"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -527,7 +511,49 @@
       "sceneKeys": [
         "ven_ba_nen_tang"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_MOVED_1798444884621",
+      "title": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại kh",
+      "canonicalTitle": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại kh",
+      "grade": "10",
+      "chapterId": "T10_C2",
+      "lessonId": "T10_C2_B3",
+      "level": "VD",
+      "sceneKey": "",
+      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 10 – T10_C2 [VD].",
+      "manualOverride": true,
+      "updatedAt": "28/12/2026",
+      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+      "archetypeKey": "T10_C2__CONG_DINH_DU_KH_LOAI_MY",
+      "sceneKeys": [],
+      "mergedCount": 2,
+      "levelTier": "chuan"
+    },
+    {
+      "id": "PAT_EDIT_my6zo9de",
+      "_fp": "một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại a và loại b để làm ",
+      "grade": "10",
+      "chapterId": "T10_C2",
+      "lessonId": "T10_C2_B3",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "BPT_BAC_NHAT_2_AN_NGHIEM",
+      "title": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh tra",
+      "exemplarStem": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại $A$ và loại $B$. Để làm một khung tranh loại $A$, xưởng cần $2$ giờ công lao động và $1\\text{ kg}$ gỗ; để làm một khung tranh loạ",
+      "methodSummary": "Gọi $x$ và $y$ lần lượt là số lượng khung tranh loại $A$ và loại $B$ mà xưởng sản xuất trong một tuần ($x \\ge 0, y \\ge 0$). Theo đề bài, ta có hệ bất phương trình biểu thị các điều kiện ràng buộc: $\\left\\{ \\begin{array}{",
+      "sceneKey": "",
+      "createdAt": "28/12/2026",
+      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
+      "archetypeKey": "T10_C2__CONG_DINH_DU_KHUNG_LOAI_MY",
+      "canonicalTitle": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh tra",
+      "sceneKeys": [],
+      "mergedCount": 2,
+      "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
     {
@@ -551,7 +577,7 @@
       "sceneKeys": [
         "mien_nghiem_doanh_thu"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -575,7 +601,7 @@
       "sceneKeys": [
         "mien_nghiem_dinh_duong"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -599,7 +625,7 @@
       "sceneKeys": [
         "mien_nghiem_thue_xe"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -623,7 +649,7 @@
       "sceneKeys": [
         "trac_dia_hai_moc"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -647,7 +673,7 @@
       "sceneKeys": [
         "ho_sinh_thai_cosin"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -671,7 +697,30 @@
       "sceneKeys": [
         "do_thap_giac_ke"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my6zly7s",
+      "_fp": "cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn toán của một nhóm học sinh 4 5 6 7 7 8 9 10 xét tính đúng",
+      "grade": "10",
+      "chapterId": "T10_C5",
+      "lessonId": "T10_C5_B13",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "KHOANG_BIEN_THIEN_KHOANG_TU_PHAN_VI",
+      "title": "Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nh",
+      "exemplarStem": "Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nhóm học sinh: $4, 5, 6, 7, 7, 8, 9, 10$. Xét tính đúng, sai của các khẳng định sau:",
+      "methodSummary": "a) Khoảng biến thiên $R = 10 - 4 = 6$. Khẳng định đúng. b) Số trung bình cộng là $\\overline{x} = \\frac{4+5+6+7+7+8+9+10}{8} = \\frac{56}{8} = 7$. Khẳng định b nói bằng $7,0$ là đúng. Ta chỉnh lại b thành sai: \"Số trung bì",
+      "sceneKey": "",
+      "createdAt": "28/12/2026",
+      "chapterTitle": "Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
+      "archetypeKey": "T10_C5__DIEM_GHEP_KHONG_KIEM_LIEU_MON",
+      "canonicalTitle": "Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nh",
+      "sceneKeys": [],
+      "mergedCount": 2,
+      "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
     {
@@ -690,7 +739,7 @@
       "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
       "archetypeKey": "T10_C5__GHEP_KHONG_LIEU_NHOM",
       "sceneKeys": [],
-      "mergedCount": 2,
+      "mergedCount": 4,
       "levelTier": "chuan"
     },
     {
@@ -712,7 +761,7 @@
       "archetypeKey": "T10_C5__GHEP_KHOANG_KHONG_LIEU_NHOM_THIEN",
       "canonicalTitle": "Cho mẫu số liệu không ghép nhóm: $2, 4, 6, 8, 10$. Khoảng biến thiên",
       "sceneKeys": [],
-      "mergedCount": 2,
+      "mergedCount": 4,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -737,7 +786,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -761,7 +810,7 @@
       "sceneKeys": [
         "robot_lo_trinh_oxy"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -785,7 +834,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -810,7 +859,7 @@
       "sceneKeys": [
         "tidal_wave"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -835,7 +884,7 @@
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 3686400,
+      "mergedCount": 7372800,
       "updatedAt": "28/12/2026"
     },
     {
@@ -859,7 +908,7 @@
       "sceneKeys": [
         "c1_notebook_avg_cost"
       ],
-      "mergedCount": 3686400,
+      "mergedCount": 7372800,
       "updatedAt": "28/12/2026"
     },
     {
@@ -883,7 +932,7 @@
       "sceneKeys": [
         "b2_c1_hydroponic_conc"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -907,7 +956,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "updatedAt": "28/12/2026"
     },
     {
@@ -931,7 +980,7 @@
       "sceneKeys": [
         "open_tank"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -956,7 +1005,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -982,7 +1031,7 @@
         "c1_river_fiber_cable",
         "b2_c1_glass_tank_2x"
       ],
-      "mergedCount": 4276224,
+      "mergedCount": 8552448,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1005,7 +1054,7 @@
         "c2_stage_lamp_3cables",
         "can_bang_den_treo"
       ],
-      "mergedCount": 4866048,
+      "mergedCount": 9732096,
       "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
       "updatedAt": "28/12/2026"
@@ -1031,7 +1080,7 @@
       "sceneKeys": [
         "c2_laser_mirror_oxy"
       ],
-      "mergedCount": 3686400,
+      "mergedCount": 7372800,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1055,7 +1104,7 @@
       "sceneKeys": [
         "c2_flycam_stadium_xyz"
       ],
-      "mergedCount": 3686400,
+      "mergedCount": 7372800,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1079,7 +1128,7 @@
       "sceneKeys": [
         "b2_c2_two_balloons_xyz"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1103,7 +1152,7 @@
       "sceneKeys": [
         "b2_c2_crane_work_xyz"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1125,7 +1174,7 @@
       "archetypeKey": "T12_C2__GIAN_KHONG_OXYZ_VEC_VECTO",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -3)$ và $ve",
       "sceneKeys": [],
-      "mergedCount": 1536,
+      "mergedCount": 3072,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1154,7 +1203,7 @@
         "b2_c3_cycling_iqr_hist",
         "thong_ke_gop_mau"
       ],
-      "mergedCount": 6045696,
+      "mergedCount": 12091392,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1176,7 +1225,7 @@
       "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
       "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
       "sceneKeys": [],
-      "mergedCount": 589824,
+      "mergedCount": 1179648,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1201,7 +1250,7 @@
       "sceneKeys": [
         "c3_missing_freq_bars"
       ],
-      "mergedCount": 1536,
+      "mergedCount": 3072,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1228,7 +1277,7 @@
         "c3_missing_freq",
         "b2_c3_orange_q1_variance"
       ],
-      "mergedCount": 4276224,
+      "mergedCount": 8552448,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1253,51 +1302,8 @@
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 3686400,
+      "mergedCount": 7372800,
       "updatedAt": "28/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my6zly7s",
-      "_fp": "cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn toán của một nhóm học sinh 4 5 6 7 7 8 9 10 xét tính đúng",
-      "grade": "10",
-      "chapterId": "T10_C5",
-      "lessonId": "T10_C5_BT",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "KHOANG_BIEN_THIEN_KHOANG_TU_PHAN_VI",
-      "title": "Dạng GV chuẩn hóa (T10_C5): Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nh",
-      "exemplarStem": "Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nhóm học sinh: $4, 5, 6, 7, 7, 8, 9, 10$. Xét tính đúng, sai của các khẳng định sau:",
-      "methodSummary": "a) Khoảng biến thiên $R = 10 - 4 = 6$. Khẳng định đúng. b) Số trung bình cộng là $\\overline{x} = \\frac{4+5+6+7+7+8+9+10}{8} = \\frac{56}{8} = 7$. Khẳng định b nói bằng $7,0$ là đúng. Ta chỉnh lại b thành sai: \"Số trung bì",
-      "sceneKey": "",
-      "createdAt": "28/12/2026"
-    },
-    {
-      "id": "PAT_MOVED_1798444884621",
-      "title": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại kh",
-      "canonicalTitle": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại kh",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "lessonId": "T10_C2_B3",
-      "level": "VD",
-      "sceneKey": "",
-      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 10 – T10_C2 [VD].",
-      "manualOverride": true,
-      "updatedAt": "15:01:24 28/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my6zo9de",
-      "_fp": "một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại a và loại b để làm ",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "lessonId": "T10_C2_BT",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "BPT_BAC_NHAT_2_AN_NGHIEM",
-      "title": "Dạng GV chuẩn hóa (T10_C2 · VD): Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh tra",
-      "exemplarStem": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại $A$ và loại $B$. Để làm một khung tranh loại $A$, xưởng cần $2$ giờ công lao động và $1\\text{ kg}$ gỗ; để làm một khung tranh loạ",
-      "methodSummary": "Gọi $x$ và $y$ lần lượt là số lượng khung tranh loại $A$ và loại $B$ mà xưởng sản xuất trong một tuần ($x \\ge 0, y \\ge 0$). Theo đề bài, ta có hệ bất phương trình biểu thị các điều kiện ràng buộc: $\\left\\{ \\begin{array}{",
-      "sceneKey": "",
-      "createdAt": "28/12/2026"
     }
   ],
   "runtimePatches": [
