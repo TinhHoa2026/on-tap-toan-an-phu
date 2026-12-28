@@ -56,13 +56,49 @@ function injectCrispVectorArrowCssV55(){
   (document.head||document.documentElement).appendChild(st);
 }
 
+function applyFastNewGenDefaultAndPruneDupsV56(){
+  // 1. Mặc định toàn bộ chế độ sinh đề là "Tự sinh mới (nhanh)" (value="none")
+  ["ai-dedup-mode-preset","ai-quick-gen-mode","ath-t1-dedup"].forEach(function(id){
+    const el=document.getElementById(id);
+    if(el&&el.querySelector("option[value='none']")){
+      el.value="none";
+    }
+  });
+  if(typeof global.otapNormalizeDedupConfig==="function"&&!global.otapNormalizeDedupConfig._v56Wrapped){
+    const origNorm=global.otapNormalizeDedupConfig;
+    const wrappedNorm=function(cfg){
+      if(!cfg||cfg==="")return origNorm.call(this,"none");
+      if(typeof cfg==="object"&&!cfg.dedupMode){
+        return origNorm.call(this,Object.assign({},cfg,{dedupMode:"none"}));
+      }
+      return origNorm.apply(this,arguments);
+    };
+    wrappedNorm._v56Wrapped=true;
+    global.otapNormalizeDedupConfig=wrappedNorm;
+  }
+
+  // 2. Tự động lọc bỏ các ID câu trùng đã bị giáo viên xóa trước đó khỏi ALL_QUESTIONS khi nạp trang
+  try{
+    const hiddenArr=typeof global.otapReadJson==="function"?global.otapReadJson("OTAP_DEDUP_HIDDEN_Q_IDS",[]):[];
+    if(Array.isArray(hiddenArr)&&hiddenArr.length>0&&Array.isArray(global.ALL_QUESTIONS)){
+      const hSet=new Set(hiddenArr.map(String));
+      global.ALL_QUESTIONS=global.ALL_QUESTIONS.filter(function(q){return q&&q.id&&!hSet.has(String(q.id));});
+    }
+  }catch(_){}
+}
+
 injectCrispVectorArrowCssV55();
+applyFastNewGenDefaultAndPruneDupsV56();
 if(document.readyState==="loading"){
-  document.addEventListener("DOMContentLoaded",injectCrispVectorArrowCssV55);
+  document.addEventListener("DOMContentLoaded",function(){
+    injectCrispVectorArrowCssV55();
+    applyFastNewGenDefaultAndPruneDupsV56();
+  });
 }
 
 global.OTAP_V55={
-  version:"55.0-crisp-vector-arrow-and-cognitive-audit",
-  injectCrispVectorArrowCss:injectCrispVectorArrowCssV55
+  version:"56.0-dedup-preview-and-fast-default",
+  injectCrispVectorArrowCss:injectCrispVectorArrowCssV55,
+  applyFastNewGenDefaultAndPruneDups:applyFastNewGenDefaultAndPruneDupsV56
 };
 })(window);
