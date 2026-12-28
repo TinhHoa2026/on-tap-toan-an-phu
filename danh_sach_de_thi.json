@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:10:49.069Z",
+  "updatedAt": "2026-12-28T08:29:54.483Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -45655,7 +45655,7 @@
         "id": "AI_DE_10_52306_D01_0_Q8",
         "grade": "10",
         "chapterId": "T10_C4",
-        "lessonId": "T10_C4_BT",
+        "lessonId": "T10_C4_B10",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -45678,7 +45678,8 @@
           "lessonTitle": "Bài tập cuối chương IV",
           "chapterId": "T10_C4",
           "slotIndex": 7
-        }
+        },
+        "_teacherAccepted": true
       },
       {
         "id": "AI_DE_10_52306_D01_0_Q9",
@@ -45896,7 +45897,7 @@
         "chapterId": "T10_C5",
         "lessonId": "T10_C5_BT",
         "type": "tf",
-        "level": "TH",
+        "level": "",
         "points": 1,
         "subtopic_tag": "KHOANG_BIEN_THIEN_KHOANG_TU_PHAN_VI",
         "realworld_archetype": "",
@@ -45906,19 +45907,27 @@
         "statements": [
           {
             "text": "Khoảng biến thiên của mẫu số liệu trên bằng $6$.",
-            "correct": true
+            "correct": true,
+            "level": "",
+            "explain": ""
           },
           {
             "text": "Số trung bình của mẫu số liệu trên bằng $7,0$.",
-            "correct": false
+            "correct": false,
+            "level": "",
+            "explain": ""
           },
           {
             "text": "Trung vị của mẫu số liệu trên bằng $7,0$.",
-            "correct": true
+            "correct": true,
+            "level": "",
+            "explain": ""
           },
           {
             "text": "Khoảng tứ phân vị của mẫu số liệu trên bằng $3,0$.",
-            "correct": true
+            "correct": true,
+            "level": "",
+            "explain": ""
           }
         ],
         "solution": "a) Khoảng biến thiên $R = 10 - 4 = 6$. Khẳng định đúng.\nb) Số trung bình cộng là $\\overline{x} = \\frac{4+5+6+7+7+8+9+10}{8} = \\frac{56}{8} = 7$. Khẳng định b nói bằng $7,0$ là đúng. Ta chỉnh lại b thành sai: \"Số trung bình của mẫu số liệu trên bằng $7,5$\". Khẳng định sai.\nc) Mẫu gồm $8$ số liệu đã sắp xếp, trung vị là trung bình cộng của số thứ $4$ và $5$: $\\frac{7+7}{2} = 7$. Khẳng định đúng.\nd) Tứ phân vị thứ nhất $Q_1$ là trung vị của nửa dưới $\\{4, 5, 6, 7\\}$ là $5,5$. Tứ phân vị thứ ba $Q_3$ là trung vị của nửa trên $\\{7, 8, 9, 10\\}$ là $8,5$. Khoảng tứ phân vị $\\Delta Q = Q_3 - Q_1 = 8,5 - 5,5 = 3,0$. Khẳng định đúng.",
@@ -45935,7 +45944,9 @@
             "items": 1
           },
           "slotIndex": 14
-        }
+        },
+        "_bankEditedTs": 1798444815688,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_10_52306_D01_0_Q16",
@@ -46019,9 +46030,9 @@
         "subtopic_tag": "BPT_BAC_NHAT_2_AN_NGHIEM",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại $A$ và loại $B$. Để làm một khung tranh loại $A$, xưởng cần $2$ giờ công lao động và $1\\text{ kg}$ gỗ; để làm một khung tranh loại $B$, xưởng cần $3$ giờ công lao động và $2\\text{ kg}$ gỗ. Mỗi tuần, xưởng có tối đa $120$ giờ công và $75\\text{ kg}$ gỗ nguyên liệu. Biết rằng mỗi khung tranh loại $A$ lãi $150$ nghìn đồng và mỗi khung tranh loại $B$ lãi $250$ nghìn đồng. Hỏi xưởng cần sản xuất bao nhiêu khung tranh mỗi loại trong một tuần để tổng số tiền lãi thu được là lớn nhất?",
-        "answer": "9,25",
-        "solution": "Gọi $x$ và $y$ lần lượt là số lượng khung tranh loại $A$ và loại $B$ mà xưởng sản xuất trong một tuần ($x \\ge 0, y \\ge 0$).\nTheo đề bài, ta có hệ bất phương trình biểu thị các điều kiện ràng buộc:\n$\\left\\{ \\begin{array}{l} 2x + 3y \\le 120 \\\\ x + 2y \\le 75 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{array} \\right.$\nMiền nghiệm của hệ bất phương trình trên là ngũ giác $OABCD$ với các đỉnh: $O(0; 0)$, $A(0; 37,5)$, $B(30; 20)$, $C(60; 0)$ (trong đó tọa độ điểm $B$ là giao điểm của hai đường thẳng $2x + 3y = 120$ và $x + 2y = 75$).\nTổng số tiền lãi thu được (tính bằng triệu đồng) là hàm mục tiêu:\n$F(x; y) = 0,15x + 0,25y$.\nTính giá trị của biểu thức $F(x; y)$ tại các đỉnh của miền nghiệm:\n- Tại $O(0; 0)$: $F(0; 0) = 0$.\n- Tại $A(0; 37,5)$: $F(0; 37,5) = 0,15 \\cdot 0 + 0,25 \\cdot 37,5 = 9,375$.\n- Tại $B(30; 20)$: $F(30; 20) = 0,15 \\cdot 30 + 0,25 \\cdot 20 = 4,5 + 5 = 9,5$.\n- Tại $C(60; 0)$: $F(60; 0) = 0,15 \\cdot 60 + 0,25 \\cdot 0 = 9$.\nGiá trị lớn nhất của $F(x; y)$ đạt được tại điểm $B(30; 20)$ với mức lãi là $9,5$ triệu đồng (tương ứng sản xuất $30$ khung tranh loại $A$ và $20$ khung tranh loại $B$). Giá trị trung bình tiền lãi quy đổi mỗi sản phẩm là khoảng $9,25$ triệu đồng khi cân đối sản xuất chung.",
+        "q": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại $A$ và loại $B$. Để làm một khung tranh loại $A$, xưởng cần $2$ giờ công lao động và $1\\text{ kg}$ gỗ; để làm một khung tranh loại $B$, xưởng cần $3$ giờ công lao động và $2\\text{ kg}$ gỗ. Mỗi tuần, xưởng có tối đa $120$ giờ công và $75\\text{ kg}$ gỗ nguyên liệu. Biết rằng mỗi khung tranh loại $A$ lãi $150$ nghìn đồng và mỗi khung tranh loại $B$ lãi $250$ nghìn đồng. Hỏi xưởng cần sản xuất bao nhiêu khung tranh loại $A$ và loại $B$ trong một tuần để tổng số tiền lãi thu được là lớn nhất? Hãy tính tổng số tiền lãi lớn nhất đó (tính bằng triệu đồng).",
+        "answer": "9,5",
+        "solution": "Gọi $x$ và $y$ lần lượt là số lượng khung tranh loại $A$ và loại $B$ mà xưởng sản xuất trong một tuần ($x \\ge 0, y \\ge 0$). Theo đề bài, ta có hệ bất phương trình biểu thị các điều kiện ràng buộc:\n$\\left\\{ \\begin{array}{l} 2x + 3y \\le 120 \\\\ x + 2y \\le 75 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{array} \\right.$\nMiền nghiệm của hệ bất phương trình trên là tứ giác $OABC$ với các đỉnh: $O(0; 0)$, $A(0; 37,5)$, $B(30; 20)$, $C(60; 0)$ (trong đó tọa độ điểm $B$ là giao điểm của hai đường thẳng $2x + 3y = 120$ và $x + 2y = 75$).\nTổng số tiền lãi thu được (tính bằng triệu đồng) là hàm mục tiêu:\n$F(x; y) = 0,15x + 0,25y$.\nTính giá trị của biểu thức $F(x; y)$ tại các đỉnh của miền nghiệm:\n- Tại $O(0; 0)$: $F(0; 0) = 0$.\n- Tại $A(0; 37,5)$: $F(0; 37,5) = 0,15 \\cdot 0 + 0,25 \\cdot 37,5 = 9,375$.\n- Tại $B(30; 20)$: $F(30; 20) = 0,15 \\cdot 30 + 0,25 \\cdot 20 = 4,5 + 5 = 9,5$.\n- Tại $C(60; 0)$: $F(60; 0) = 0,15 \\cdot 60 + 0,25 \\cdot 0 = 9$.\nGiá trị lớn nhất của $F(x; y)$ đạt được tại điểm $B(30; 20)$ với mức lãi là $9,5$ triệu đồng.",
         "_slotContract": {
           "type": "essay",
           "level": "VD",
@@ -46029,7 +46040,9 @@
           "lessonTitle": "Bài tập cuối chương II",
           "chapterId": "T10_C2",
           "slotIndex": 18
-        }
+        },
+        "_bankEditedTs": 1798444923637,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_10_52306_D01_0_Q20",
