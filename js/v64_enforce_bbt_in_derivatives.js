@@ -2,27 +2,24 @@
 "use strict";
 
 /* =========================================================================
-   V72 — RÀNG BUỘC BẢNG BIẾN THIÊN CHO CÂU ỨNG DỤNG ĐẠO HÀM & CÔNG CỤ BỔ SUNG BBT
-   1. Ràng buộc AI sinh lời giải:
-      - Tự động chèn luật thép vào mọi prompt gọi Gemini (sinh đề, AI sửa, AI giải):
-        mọi câu Ứng dụng đạo hàm (T12_C1 / đơn điệu / cực trị / GTLN-GTNN / tối ưu)
-        BẮT BUỘC phải có Bảng biến thiên [DIAGRAM:{"diagramType":"variation",...}]
-        trong trường "solution" khớp 100% nghiệm đạo hàm, dấu y' và chiều mũi tên.
-   2. Bộ tự dựng BBT thông minh 0ms (0đ API):
-      - Hỗ trợ đầy đủ: bậc 3, bậc 4 trùng phương, bậc 2, phân thức 1/1, hàm tối ưu
-        ax^2+bx+c+k/x, ax+b+k/x trên [a; b], và suy luận BBT từ miền khảo sát +
-        điểm cực trị/GTLN-GTNN trong lời giải.
-   3. Công cụ 1 chạm "📊 Bổ sung BBT thiếu":
-      - Có ngay trong Sửa đề (bên cạnh nút 🎨 Bổ sung hình) và trên thanh công cụ
-        tab Ngân hàng để quét & bổ sung BBT hàng loạt cho các câu còn thiếu.
+   V76 — BỔ SUNG BBT HÀNG LOẠT SIÊU TỐC (KHÔNG PHẢI DÒ TỪNG CÂU) + GOM GỌN NÚT
+   1. Ràng buộc CỨNG prompt AI sinh/sửa/giải câu Ứng dụng đạo hàm phải kèm BBT.
+   2. Hộp công cụ "📊 Bổ sung BBT hàng loạt" (3 chế độ không cần dò từng câu):
+      • Tầng 1 (0ms • 0đ API): 1 chạm tự vẽ & gắn BBT cho hàng trăm câu + đồng bộ
+        sang cả Ngân hàng lẫn toàn bộ Đề thi.
+      • Tầng 2 (0đ Gemini Pro Web): Copy Prompt 1 chạm cho lô 15 câu hàm đặc biệt
+        còn sót → dán JSON trả về → áp dụng đồng loạt vào Ngân hàng & Đề thi.
+      • Tầng 3 (Tự động bằng Gemini API): tự chạy theo lô 6 câu/lần cho đến hết.
+   3. Gom gọn thanh công cụ tab Ngân hàng từ 7 nút dài thành đúng 3 nút gọn đẹp:
+      [📂 Mở tất cả] [📊 Bổ sung BBT] [⚙️ Công cụ ▾]
    ========================================================================= */
 
 const BBT_ENFORCE_PROMPT_CLAUSE=
-  "\n[RÀNG BUỘC BẢNG BIẾN THIÊN (BBT) BẮT BUỘC — V72]: "
+  "\n[RÀNG BUỘC BẢNG BIẾN THIÊN (BBT) BẮT BUỘC — V76]: "
   +"Đối với MỌI câu thuộc Chương Ứng dụng đạo hàm (T12_C1) hoặc câu tìm khoảng đơn điệu, cực đại, cực tiểu, GTLN/GTNN, bài toán tối ưu (chi phí, lợi nhuận, doanh thu, diện tích, thể tích...): "
   +"trường \"solution\" BẮT BUỘC phải kèm đúng 1 thẻ Bảng biến thiên dạng "
   +"[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"...\",...],\"yp\":[\"...\",...],\"y\":[\"...\",...],\"yPos\":[\"low\"|\"high\"|\"mid\",...]}] "
-  +"khớp chính xác 100% miền xác định, nghiệm y'=0, dấu y' và chiều mũi tên tăng/giảm để học sinh dễ quan sát.\n";
+  +"khớp chính xác 100% miền xác định, nghiệm y'=0, dấu y' và chiều mũi tên tăng/giảm.\n";
 
 function stripHtmlV72(s){
   return String(s||"").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<[^>]+>/gi," ").replace(/\s+/g," ").trim();
@@ -41,7 +38,6 @@ function isDerivativeBbtQuestionV72(qObj){
   const solPlain=stripHtmlV72(qObj.solution||"");
   const combined=qPlain+" "+solPlain;
 
-  // Bỏ qua câu thống kê / xác suất / hình học không liên quan đạo hàm
   if(/^(T12_C2|T12_C3|T12_C5|T12_C6|T10_C5|T10_C8|T10_C9)$/.test(ch))return false;
   if(/(tứ\s*phân\s*vị|mẫu\s*số\s*liệu|xác\s*suất|Oxyz|vectơ|phương\s*sai)/i.test(qPlain)&&ch!=="T12_C1")return false;
 
@@ -82,13 +78,11 @@ function parsePolyCoeffV72(expr,deg){
 
 function extractDomainIntervalV72(text){
   const s=String(text||"").replace(/−/g,"-").replace(/,/g,".");
-  // Tìm [a; b] hoặc (a; b)
   const mBr=s.match(/[\[\(]\s*(-?\d+(?:\.\d+)?)\s*;\s*(-?\d+(?:\.\d+)?)\s*[\]\)]/);
   if(mBr){
     const a=parseFloat(mBr[1]),b=parseFloat(mBr[2]);
     if(isFinite(a)&&isFinite(b)&&a<b)return {left:a,right:b,leftStr:fmtBbtValV72(a),rightStr:fmtBbtValV72(b)};
   }
-  // Tìm a <= x <= b
   const mIneq=s.match(/(-?\d+(?:\.\d+)?)\s*(?:≤|<=|\\le)\s*[a-z]\s*(?:≤|<=|\\le)\s*(-?\d+(?:\.\d+)?)/i);
   if(mIneq){
     const a=parseFloat(mIneq[1]),b=parseFloat(mIneq[2]);
@@ -106,7 +100,7 @@ function buildSmartBbtSpecForDerivativeV72(qObj){
   const cleanAll=(qPlain+" "+solPlain).replace(/\$|\\\(|\\\)/g,"").replace(/\\cdot/g,"*").replace(/−/g,"-");
   const dom=extractDomainIntervalV72(cleanAll);
 
-  // 1. Thử phân thức bậc 1/1: y = \frac{ax+b}{cx+d}
+  // 1. Phân thức bậc 1/1
   const mRat=cleanAll.match(/(?:y|f\(x\))\s*=\s*\\frac\{\s*([^}]+)\s*\}\{\s*([^}]+)\s*\}/i);
   if(mRat&&/x/i.test(mRat[2])&&!/x\^2/i.test(mRat[1])&&!/x\^2/i.test(mRat[2])){
     const a=parsePolyCoeffV72(mRat[1],1),b=parsePolyCoeffV72(mRat[1],0);
@@ -126,7 +120,7 @@ function buildSmartBbtSpecForDerivativeV72(qObj){
     }
   }
 
-  // 2. Thử đa thức tường minh: bậc 3, bậc 4 trùng phương, bậc 2 (trên toàn R hoặc đoạn [L; R])
+  // 2. Đa thức bậc 3, bậc 4 trùng phương, bậc 2
   const mPoly=cleanAll.match(/(?:y|f\(x\)|P\(x\)|R\(x\)|L\(x\)|V\(x\)|S\(x\))\s*=\s*([+-]?[0-9.,x\^\+\-\s]+)/i);
   if(mPoly){
     const expr=mPoly[1].trim();
@@ -175,16 +169,12 @@ function buildSmartBbtSpecForDerivativeV72(qObj){
         }
         return fmtBbtValV72(evalF(xv));
       });
-      // Xác định yPos (high/low) từ chiều dấu ypArr
       const yPos=[];
       for(let i=0;i<xNodes.length;i++){
-        if(i===0){
-          yPos.push(ypArr[0]==="+"?"low":"high");
-        }else if(i===xNodes.length-1){
-          yPos.push(ypArr[ypArr.length-1]==="+"?"high":"low");
-        }else{
-          const leftSgn=ypArr[(i-1)*2];
-          const rightSgn=ypArr[i*2];
+        if(i===0)yPos.push(ypArr[0]==="+"?"low":"high");
+        else if(i===xNodes.length-1)yPos.push(ypArr[ypArr.length-1]==="+"?"high":"low");
+        else{
+          const leftSgn=ypArr[(i-1)*2],rightSgn=ypArr[i*2];
           if(leftSgn==="+"&&rightSgn==="-")yPos.push("high");
           else if(leftSgn==="-"&&rightSgn==="+")yPos.push("low");
           else yPos.push("mid");
@@ -194,7 +184,7 @@ function buildSmartBbtSpecForDerivativeV72(qObj){
     }
   }
 
-  // 3. Suy luận BBT chuẩn từ điểm cực trị x = x0 & bài toán GTLN / GTNN trong lời giải
+  // 3. Suy luận BBT từ điểm cực trị x = x0 & bài toán GTLN / GTNN trong lời giải
   const mRoot=solPlain.match(/(?:nghiệm[^0-9-]{0,35}|tại|đạt[^0-9-]{0,25})\s*[a-z]\s*=\s*(-?\d+(?:[.,]\d+)?)/i)
     ||solPlain.match(/\b[xt]\s*=\s*(-?\d+(?:[.,]\d+)?)\b/);
   if(mRoot){
@@ -202,55 +192,34 @@ function buildSmartBbtSpecForDerivativeV72(qObj){
     if(isFinite(x0)&&x0>dom.left&&x0<dom.right){
       const isMin=/nhỏ\s*nhất|tối\s*thiểu|cực\s*tiểu|ít\s*nhất|thấp\s*nhất/i.test(qPlain+" "+solPlain);
       const isMax=/lớn\s*nhất|tối\s*đa|cực\s*đại|nhiều\s*nhất|cao\s*nhất/i.test(qPlain+" "+solPlain);
-      // Lấy giá trị cực trị (từ đáp án nếu có)
       let y0Str=isMin?"y_min":"y_max";
-      if(qObj.type==="short"&&qObj.answer){
-        y0Str=String(qObj.answer).trim();
-      }else{
+      if(qObj.type==="short"&&qObj.answer)y0Str=String(qObj.answer).trim();
+      else{
         const mVal=solPlain.match(/=\s*(-?\d+(?:[.,]\d+)?)\s*(?:triệu|nghìn|đồng|m|cm|km|giờ|phút|\.)/i);
         if(mVal)y0Str=mVal[1];
       }
       if(isMin&&!isMax){
-        return {
-          diagramType:"variation",
-          x:[dom.leftStr,fmtBbtValV72(x0),dom.rightStr],
-          yp:["-","0","+"],
-          y:[dom.left===-Infinity?"+∞":"f("+dom.leftStr+")",y0Str,dom.right===Infinity?"+∞":"f("+dom.rightStr+")"],
-          yPos:["high","low","high"]
-        };
+        return {diagramType:"variation",x:[dom.leftStr,fmtBbtValV72(x0),dom.rightStr],yp:["-","0","+"],y:[dom.left===-Infinity?"+∞":"f("+dom.leftStr+")",y0Str,dom.right===Infinity?"+∞":"f("+dom.rightStr+")"],yPos:["high","low","high"]};
       }
       if(isMax){
-        return {
-          diagramType:"variation",
-          x:[dom.leftStr,fmtBbtValV72(x0),dom.rightStr],
-          yp:["+","0","-"],
-          y:[dom.left===-Infinity?"-∞":"f("+dom.leftStr+")",y0Str,dom.right===Infinity?"-∞":"f("+dom.rightStr+")"],
-          yPos:["low","high","low"]
-        };
+        return {diagramType:"variation",x:[dom.leftStr,fmtBbtValV72(x0),dom.rightStr],yp:["+","0","-"],y:[dom.left===-Infinity?"-∞":"f("+dom.leftStr+")",y0Str,dom.right===Infinity?"-∞":"f("+dom.rightStr+")"],yPos:["low","high","low"]};
       }
     }
   }
   return null;
 }
 
-function attachBbtToQuestionSolutionV72(qObj){
-  if(!qObj||typeof qObj!=="object")return false;
-  if(!isDerivativeBbtQuestionV72(qObj))return false;
+function applyBbtSpecToQuestionObjV76(qObj,spec){
+  if(!qObj||!spec||spec.diagramType!=="variation")return false;
   if(hasBbtVisualV72(qObj.solution||""))return false;
-
-  const spec=buildSmartBbtSpecForDerivativeV72(qObj);
-  if(!spec)return false;
-
   const tag="[DIAGRAM:"+JSON.stringify(spec)+"]";
   let renderedBlock="";
   if(typeof global.drawVariationTablePng==="function"){
     try{renderedBlock=global.drawVariationTablePng(spec)||"";}catch(_){}
   }
-
   const wrapHtml=renderedBlock
     ?("<div class=\"otap-sol-vis-wrap\" style=\"margin:6px 0 8px;\"><div style=\"font-size:0.8rem;font-weight:700;color:#059669;margin-bottom:3px;\">📊 Bảng biến thiên minh họa lời giải:</div>"+renderedBlock+"</div>")
     :(tag+"<br>");
-
   qObj.solution=wrapHtml+String(qObj.solution||"");
   if(qObj._rawSource&&typeof qObj._rawSource==="object"){
     if(!hasBbtVisualV72(qObj._rawSource.solution||"")){
@@ -259,6 +228,284 @@ function attachBbtToQuestionSolutionV72(qObj){
   }
   qObj._bankEditedTs=Date.now();
   return true;
+}
+
+function attachBbtToQuestionSolutionV72(qObj){
+  if(!qObj||typeof qObj!=="object")return false;
+  if(!isDerivativeBbtQuestionV72(qObj))return false;
+  if(hasBbtVisualV72(qObj.solution||""))return false;
+  const spec=buildSmartBbtSpecForDerivativeV72(qObj);
+  if(!spec)return false;
+  return applyBbtSpecToQuestionObjV76(qObj,spec);
+}
+
+function syncBbtChangesAcrossAllStoresV76(changedMap){
+  if(!changedMap||changedMap.size===0)return;
+  // 1. ALL_QUESTIONS
+  if(Array.isArray(global.ALL_QUESTIONS)){
+    global.ALL_QUESTIONS.forEach(function(q){
+      if(q&&q.id&&changedMap.has(String(q.id))&&!hasBbtVisualV72(q.solution||"")){
+        applyBbtSpecToQuestionObjV76(q,changedMap.get(String(q.id)));
+      }
+    });
+  }
+  // 2. CUSTOM_WORD_QUESTIONS
+  try{
+    if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
+      const saved=global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]);
+      let hit=false;
+      saved.forEach(function(q){
+        if(q&&q.id&&changedMap.has(String(q.id))&&!hasBbtVisualV72(q.solution||"")){
+          if(applyBbtSpecToQuestionObjV76(q,changedMap.get(String(q.id))))hit=true;
+        }
+      });
+      if(hit)global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
+    }
+  }catch(_){}
+  // 3. PUBLISHED_EXAM_POOLS + AI_CLONED_EXAM_POOLS
+  try{
+    const pools=global.PUBLISHED_EXAM_POOLS||{};
+    const localPools=(typeof global.otapReadJson==="function")?global.otapReadJson("AI_CLONED_EXAM_POOLS",{}):{};
+    let localHit=false;
+    Object.keys(pools).forEach(function(eid){
+      const arr=pools[eid];
+      if(!Array.isArray(arr))return;
+      let exHit=false;
+      arr.forEach(function(q){
+        if(q&&q.id&&changedMap.has(String(q.id))&&!hasBbtVisualV72(q.solution||"")){
+          if(applyBbtSpecToQuestionObjV76(q,changedMap.get(String(q.id))))exHit=true;
+        }
+      });
+      if(exHit){localPools[eid]=arr;localHit=true;}
+    });
+    if(localHit&&typeof global.otapWriteJson==="function"){
+      global.otapWriteJson("AI_CLONED_EXAM_POOLS",localPools);
+    }
+  }catch(_){}
+}
+
+/* =========================================================================
+   HỘP CÔNG CỤ BỔ SUNG BBT HÀNG LOẠT (KHÔNG CẦN DÒ TỪNG CÂU)
+   ========================================================================= */
+function collectAllMissingBbtQuestionsV76(gradeFilter){
+  const gStr=String(gradeFilter||"ALL");
+  const out=[];
+  const seen=new Set();
+
+  function inspect(q){
+    if(!q||typeof q!=="object"||!q.id)return;
+    if(gStr!=="ALL"&&String(q.grade||"")!==gStr)return;
+    const id=String(q.id);
+    if(seen.has(id))return;
+    if(isDerivativeBbtQuestionV72(q)&&!hasBbtVisualV72(q.solution||"")){
+      seen.add(id);
+      out.push(q);
+    }
+  }
+
+  (global.ALL_QUESTIONS||[]).forEach(inspect);
+  const pools=global.PUBLISHED_EXAM_POOLS||{};
+  Object.keys(pools).forEach(function(eid){
+    (pools[eid]||[]).forEach(inspect);
+  });
+  return out;
+}
+
+function openBatchBbtHubModalV76(gradeFilter){
+  const g=String(gradeFilter||global.selectedFolderGrade||"12");
+  let modal=document.getElementById("v76-batch-bbt-modal");
+  if(!modal){
+    modal=document.createElement("div");
+    modal.id="v76-batch-bbt-modal";
+    modal.className="modal-backdrop hidden";
+    modal.style.zIndex="1390";
+    modal.onclick=function(ev){if(ev.target===modal)modal.classList.add("hidden");};
+    modal.innerHTML=
+      "<div class='modal-box' style='max-width:780px;width:96vw;max-height:88vh;overflow-y:auto;padding:18px 20px;'>"
+        +"<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;'>"
+          +"<h3 style='margin:0;color:#065f46;font-size:1.02rem;'>📊 BỔ SUNG BẢNG BIẾN THIÊN (BBT) HÀNG LOẠT — KHÔNG CẦN DÒ TỪNG CÂU</h3>"
+          +"<button type='button' class='btn btn-outline btn-sm' onclick=\"document.getElementById('v76-batch-bbt-modal').classList.add('hidden')\">✖ Đóng</button>"
+        +"</div>"
+        +"<div id='v76-bbt-summary' style='padding:10px 12px;border-radius:8px;background:#f0fdf4;border:1px solid #86efac;font-size:0.85rem;color:#14532d;margin-bottom:12px;'></div>"
+        +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;'>"
+          +"<button type='button' id='v76-btn-auto-0ms' class='btn btn-success btn-sm' onclick='window.OTAP_V72.runInstantBatch0ms()'>⚡ 1. Tự động vẽ BBT tức thì (0ms • 0đ API)</button>"
+          +"<button type='button' id='v76-btn-copy-gpro' class='btn btn-sm' style='background:#0284c7;color:#fff;font-weight:700;' onclick='window.OTAP_V72.copyGeminiProBatchPrompt()'>📋 2. Copy Prompt 15 câu còn sót (Gemini Pro 0đ)</button>"
+          +"<button type='button' id='v76-btn-ai-auto' class='btn btn-sm' style='background:#7c3aed;color:#fff;font-weight:700;' onclick='window.OTAP_V72.runAiBatchRemaining()'>🤖 3. Chạy AI tự động (theo lô)</button>"
+        +"</div>"
+        +"<div id='v76-bbt-progress' style='font-size:0.82rem;font-weight:600;color:#0369a1;margin-bottom:8px;'></div>"
+        +"<div style='background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;'>"
+          +"<div style='font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:5px;'>📥 Dán JSON BBT trả về từ Gemini Pro (0đ) để gắn đồng loạt vào Ngân hàng &amp; Đề thi:</div>"
+          +"<textarea id='v76-gpro-json-input' rows='4' placeholder='Bấm nút 2 (Copy Prompt) → dán sang Gemini Pro web → dán mảng JSON [{\"id\":\"...\",\"variation\":{...}}, ...] vào đây rồi bấm Áp dụng...' style='width:100%;font-family:monospace;font-size:0.78rem;padding:8px;border:1px solid #94a3b8;border-radius:6px;'></textarea>"
+          +"<div style='display:flex;justify-content:flex-end;margin-top:6px;'>"
+            +"<button type='button' class='btn btn-success btn-sm' onclick='window.OTAP_V72.applyGeminiProBatchJson()'>✅ Áp dụng BBT hàng loạt</button>"
+          +"</div>"
+        +"</div>"
+      +"</div>";
+    document.body.appendChild(modal);
+  }
+  modal.dataset.grade=g;
+  modal.classList.remove("hidden");
+  refreshBatchBbtHubSummaryV76();
+}
+
+function refreshBatchBbtHubSummaryV76(){
+  const modal=document.getElementById("v76-batch-bbt-modal");
+  const sumEl=document.getElementById("v76-bbt-summary");
+  if(!modal||!sumEl)return;
+  const g=modal.dataset.grade||"12";
+  const missing=collectAllMissingBbtQuestionsV76(g);
+  const autoReady=missing.filter(function(q){return Boolean(buildSmartBbtSpecForDerivativeV72(q));}).length;
+  const needAi=missing.length-autoReady;
+  global._v76MissingBbtList=missing;
+
+  if(missing.length===0){
+    sumEl.innerHTML="🎉 <b>Tuyệt vời!</b> Toàn bộ câu Ứng dụng đạo hàm (Toán "+g+" — cả Ngân hàng &amp; Đề thi) đều đã có đầy đủ Bảng biến thiên trong lời giải!";
+  }else{
+    sumEl.innerHTML="Phát hiện <b>"+missing.length+" câu Ứng dụng đạo hàm (Toán "+g+")</b> chưa có Bảng biến thiên trong lời giải:<br>"
+      +"• <b>"+autoReady+" câu</b> tự vẽ tức thì <b>0ms • 0đ API</b> (bấm nút 1).<br>"
+      +"• <b>"+needAi+" câu</b> hàm đặc biệt có thể xử lý hàng loạt <b>15 câu/lần bằng Gemini Pro 0đ</b> (nút 2) hoặc <b>chạy AI tự động theo lô</b> (nút 3) — <b>không cần dò từng câu!</b>";
+  }
+}
+
+function runInstantBatch0msV76(){
+  const modal=document.getElementById("v76-batch-bbt-modal");
+  const progEl=document.getElementById("v76-bbt-progress");
+  const g=(modal&&modal.dataset.grade)||global.selectedFolderGrade||"12";
+  const missing=collectAllMissingBbtQuestionsV76(g);
+  const changedMap=new Map();
+  missing.forEach(function(q){
+    const spec=buildSmartBbtSpecForDerivativeV72(q);
+    if(spec&&applyBbtSpecToQuestionObjV76(q,spec)){
+      changedMap.set(String(q.id),spec);
+    }
+  });
+  syncBbtChangesAcrossAllStoresV76(changedMap);
+  refreshBatchBbtHubSummaryV76();
+  if(typeof global.renderQuestionBankTreePanel==="function"){
+    const bp=document.getElementById("panel-bank");
+    if(bp&&!bp.classList.contains("hidden"))global.renderQuestionBankTreePanel();
+  }
+  if(progEl){
+    progEl.style.color="#065f46";
+    progEl.textContent="✅ Đã tự động vẽ & đồng bộ "+changedMap.size+" Bảng biến thiên (0ms • 0đ API) vào cả Ngân hàng & Đề thi!";
+  }
+}
+
+function copyGeminiProBatchPromptV76(){
+  const modal=document.getElementById("v76-batch-bbt-modal");
+  const progEl=document.getElementById("v76-bbt-progress");
+  const g=(modal&&modal.dataset.grade)||"12";
+  const missing=collectAllMissingBbtQuestionsV76(g).slice(0,15);
+  if(!missing.length){
+    alert("✅ Không còn câu nào thiếu Bảng biến thiên!");
+    return;
+  }
+  const compactItems=missing.map(function(q){
+    return {
+      id:q.id,
+      q:stripHtmlV72(q.q||"").slice(0,320),
+      solution:stripHtmlV72(q.solution||"").slice(0,360)
+    };
+  });
+  const prompt=
+    "NHIỆM VỤ BỔ SUNG BẢNG BIẾN THIÊN (BBT) HÀNG LOẠT CHO "+compactItems.length+" CÂU TOÁN "+g+":\n"
+    +"Với mỗi câu bên dưới, hãy tạo đúng 1 đối tượng JSON Bảng biến thiên khớp 100% miền xác định, nghiệm y'=0, dấu y' và chiều mũi tên tăng/giảm.\n"
+    +"CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON HỢP LỆ:\n"
+    +"[{\"id\":\"...\",\"variation\":{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}}, ...]\n\n"
+    +"DANH SÁCH CÂU:\n"+JSON.stringify(compactItems);
+
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+    navigator.clipboard.writeText(prompt).then(function(){
+      if(progEl){
+        progEl.style.color="#0369a1";
+        progEl.textContent="📋 Đã sao chép Prompt cho "+compactItems.length+" câu thiếu BBT! Thầy dán sang Gemini Pro (0đ) rồi dán mảng JSON trả về vào ô bên dưới.";
+      }
+    },function(){prompt("Ctrl+C để sao chép:",prompt);});
+  }else{
+    window.prompt("Ctrl+C để sao chép:",prompt);
+  }
+}
+
+function applyGeminiProBatchJsonV76(){
+  const inp=document.getElementById("v76-gpro-json-input");
+  const progEl=document.getElementById("v76-bbt-progress");
+  const raw=(inp&&inp.value||"").trim();
+  if(!raw){alert("Thầy hãy dán mảng JSON trả về từ Gemini Pro trước.");return;}
+  try{
+    const cleaned=raw.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```$/i,"").trim();
+    const mArr=cleaned.match(/\[[\s\S]*\]/);
+    if(!mArr)throw new Error("Không tìm thấy mảng JSON [...] hợp lệ.");
+    const arr=JSON.parse(mArr[0]);
+    if(!Array.isArray(arr)||!arr.length)throw new Error("Mảng JSON trống.");
+    const changedMap=new Map();
+    arr.forEach(function(item){
+      if(!item||!item.id)return;
+      const spec=item.variation||item.diagram||item;
+      if(spec&&spec.diagramType==="variation"&&Array.isArray(spec.x)&&Array.isArray(spec.yp)){
+        changedMap.set(String(item.id),spec);
+      }
+    });
+    syncBbtChangesAcrossAllStoresV76(changedMap);
+    if(inp)inp.value="";
+    refreshBatchBbtHubSummaryV76();
+    if(progEl){
+      progEl.style.color="#065f46";
+      progEl.textContent="✅ Đã gắn thành công "+changedMap.size+" Bảng biến thiên vào cả Ngân hàng & toàn bộ Đề thi!";
+    }
+  }catch(err){
+    alert("❌ Lỗi đọc JSON BBT: "+(err&&err.message?err.message:String(err)));
+  }
+}
+
+async function runAiBatchRemainingV76(){
+  const modal=document.getElementById("v76-batch-bbt-modal");
+  const progEl=document.getElementById("v76-bbt-progress");
+  const btn=document.getElementById("v76-btn-ai-auto");
+  const g=(modal&&modal.dataset.grade)||"12";
+  const apiKey=((document.getElementById("ai-gemini-key")&&document.getElementById("ai-gemini-key").value)||localStorage.getItem("GEMINI_API_KEY_CFG")||"").trim();
+  if(!apiKey){
+    alert("⚠️ Chưa có Gemini API Key. Thầy có thể dùng nút 2 (Copy Prompt → Gemini Pro 0đ) không cần API Key!");
+    return;
+  }
+  const missing=collectAllMissingBbtQuestionsV76(g);
+  if(!missing.length){alert("✅ Không còn câu nào thiếu BBT!");return;}
+  if(global.OTAP_V50&&typeof global.OTAP_V50.clearStopGuard==="function")global.OTAP_V50.clearStopGuard();
+
+  if(btn){btn.disabled=true;btn.textContent="⏳ Đang chạy AI theo lô...";}
+  let totalAdded=0;
+  try{
+    const batchSize=6;
+    const maxBatches=Math.min(Math.ceil(missing.length/batchSize),5);
+    for(let b=0;b<maxBatches;b++){
+      const slice=missing.slice(b*batchSize,(b+1)*batchSize);
+      if(!slice.length)break;
+      if(progEl){progEl.style.color="#5b21b6";progEl.textContent="🤖 Đang xử lý lô "+(b+1)+"/"+maxBatches+" ("+slice.length+" câu)...";}
+      const compactItems=slice.map(function(q){
+        return {id:q.id,q:stripHtmlV72(q.q||"").slice(0,280),solution:stripHtmlV72(q.solution||"").slice(0,320)};
+      });
+      const prompt=
+        "Tạo Bảng biến thiên JSON cho "+compactItems.length+" câu Toán "+g+".\n"
+        +"CHỈ TRẢ VỀ 1 OBJECT JSON: {\"items\":[{\"id\":\"...\",\"variation\":{\"diagramType\":\"variation\",\"x\":[...],\"yp\":[...],\"y\":[...],\"yPos\":[...]}}]}\n"
+        +JSON.stringify(compactItems);
+      const res=await global.callGeminiJsonObject(prompt,apiKey);
+      const items=res&&(Array.isArray(res.items)?res.items:(Array.isArray(res)?res:[]));
+      const changedMap=new Map();
+      items.forEach(function(it){
+        const spec=it&&(it.variation||it.diagram);
+        if(it&&it.id&&spec&&spec.diagramType==="variation"){
+          changedMap.set(String(it.id),spec);
+        }
+      });
+      syncBbtChangesAcrossAllStoresV76(changedMap);
+      totalAdded+=changedMap.size;
+      refreshBatchBbtHubSummaryV76();
+    }
+    if(progEl){progEl.style.color="#065f46";progEl.textContent="✅ Đã chạy AI bổ sung xong +"+totalAdded+" Bảng biến thiên (đồng bộ cả Ngân hàng & Đề thi)!";}
+  }catch(err){
+    if(progEl){progEl.style.color="#dc2626";progEl.textContent="⚠️ Đã bổ sung "+totalAdded+" BBT, tạm dừng do: "+(err&&err.message?err.message:String(err));}
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent="🤖 3. Chạy AI tự động (theo lô)";}
+  }
 }
 
 /* =========================================================================
@@ -270,7 +517,7 @@ function installAiBbtPromptEnforcementV72(){
     const wrappedCallObj=function(promptText,apiKey){
       let p=String(promptText||"");
       const needBbt=/(T12_C1|đồng\s*biến|nghịch\s*biến|cực\s*đại|cực\s*tiểu|cực\s*trị|giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất|chi\s*phí\s*trung\s*bình|lợi\s*nhuận\s*lớn\s*nhất|tối\s*ưu|đạo\s*hàm)/i.test(p);
-      if(needBbt&&p.indexOf("RÀNG BUỘC BẢNG BIẾN THIÊN")===-1&&p.indexOf("NHIỆM VỤ DUY NHẤT")===-1){
+      if(needBbt&&p.indexOf("RÀNG BUỘC BẢNG BIẾN THIÊN")===-1&&p.indexOf("NHIỆM VỤ DUY NHẤT")===-1&&p.indexOf("Tạo Bảng biến thiên JSON")===-1){
         p=p+BBT_ENFORCE_PROMPT_CLAUSE;
       }
       return origCallObj.call(this,p,apiKey);
@@ -278,117 +525,73 @@ function installAiBbtPromptEnforcementV72(){
     wrappedCallObj._v72BbtWrapped=true;
     global.callGeminiJsonObject=wrappedCallObj;
   }
-
-  if(typeof global.callGeminiApi==="function"&&!global.callGeminiApi._v72BbtWrapped){
-    const origCallApi=global.callGeminiApi;
-    const wrappedCallApi=function(promptText){
-      const args=Array.prototype.slice.call(arguments);
-      let p=String(args[0]||"");
-      const needBbt=/(T12_C1|đồng\s*biến|nghịch\s*biến|cực\s*đại|cực\s*tiểu|cực\s*trị|giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất|tối\s*ưu|đạo\s*hàm)/i.test(p);
-      if(needBbt&&p.indexOf("RÀNG BUỘC BẢNG BIẾN THIÊN")===-1){
-        args[0]=p+BBT_ENFORCE_PROMPT_CLAUSE;
-      }
-      return origCallApi.apply(this,args);
-    };
-    wrappedCallApi._v72BbtWrapped=true;
-    global.callGeminiApi=wrappedCallApi;
-  }
 }
 
 /* =========================================================================
-   2. CÔNG CỤ 1 CHẠM: BỔ SUNG BBT THIẾU CHO ĐỀ THI & NGÂN HÀNG
+   2. GOM GỌN THANH NÚT TAB NGÂN HÀNG THÀNH 3 NÚT GỌN ĐẸP + NÚT SỬA ĐỀ & QUẢN TRỊ
    ========================================================================= */
-function supplementMissingBbtInExamV72(examId){
-  const eid=examId||(document.getElementById("eem-exam-id")&&document.getElementById("eem-exam-id").value)||"";
-  if(!eid){alert("Không tìm thấy mã đề thi đang mở.");return;}
-  const ex=(typeof global.getAllExamsList==="function"?global.getAllExamsList(true):[]).find(function(e){return e&&e.id===eid;});
-  if(!ex){alert("Không tìm thấy dữ liệu đề thi.");return;}
-  const qs=typeof global.getQuestionsForExamEditor==="function"?global.getQuestionsForExamEditor(ex):[];
-  if(!Array.isArray(qs)||!qs.length){alert("Đề thi này chưa có câu hỏi cố định.");return;}
+function compactBankToolbarAndMountBbtV76(){
+  // A. Tab Ngân hàng: gom 7 nút thành đúng 3 nút gọn đẹp: [📂 Mở tất cả] [📊 Bổ sung BBT] [⚙️ Công cụ ▾]
+  const bankPanel=document.getElementById("panel-bank");
+  if(bankPanel&&!bankPanel.classList.contains("hidden")){
+    const actions=bankPanel.querySelector(".panel-actions");
+    if(actions&&!actions.dataset.v76Compacted){
+      actions.dataset.v76Compacted="1";
+      const origBtns=Array.from(actions.querySelectorAll("button"));
+      const secondaryBtns=[];
+      let expandBtn=null;
 
-  let added=0,missingNeedAi=0;
-  const details=[];
-  const updated=qs.map(function(q,idx){
-    const copy=Object.assign({},q);
-    if(isDerivativeBbtQuestionV72(copy)&&!hasBbtVisualV72(copy.solution||"")){
-      if(attachBbtToQuestionSolutionV72(copy)){
-        added++;
-        details.push("• Câu "+(idx+1)+": đã bổ sung Bảng biến thiên trong lời giải");
-      }else{
-        missingNeedAi++;
-        details.push("• Câu "+(idx+1)+": hàm đặc biệt (thầy bấm Sửa câu → 📐 Vẽ hình Lời giải)");
-      }
-    }
-    return copy;
-  });
-
-  if(added>0){
-    if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
-      const pools=global.otapReadJson("AI_CLONED_EXAM_POOLS",{});
-      pools[eid]=updated;
-      global.otapWriteJson("AI_CLONED_EXAM_POOLS",pools);
-    }
-    if(global.PUBLISHED_EXAM_POOLS&&Array.isArray(global.PUBLISHED_EXAM_POOLS[eid])){
-      global.PUBLISHED_EXAM_POOLS[eid]=updated;
-    }
-    if(typeof global.openExamEditorModal==="function")global.openExamEditorModal(eid);
-    alert("✅ Đã tự động bổ sung "+added+" Bảng biến thiên (BBT) vào lời giải các câu Ứng dụng đạo hàm!"
-      +(missingNeedAi>0?"\n⚠️ Còn "+missingNeedAi+" câu hàm đặc biệt cần bấm 📐 Vẽ hình Lời giải trong Sửa câu.":"")
-      +"\n\n"+details.slice(0,12).join("\n"));
-  }else if(missingNeedAi>0){
-    alert("⚠️ Có "+missingNeedAi+" câu Ứng dụng đạo hàm thiếu BBT nhưng hàm số dạng đặc biệt.\nThầy bấm vào từng câu → Sửa câu → chọn '📊 Bảng biến thiên / Đồ thị' → bấm '📐 Vẽ hình Lời giải' nhé!\n\n"+details.slice(0,10).join("\n"));
-  }else{
-    alert("✅ Tất cả các câu Ứng dụng đạo hàm trong đề này đều đã có Bảng biến thiên trong lời giải!");
-  }
-}
-
-function supplementMissingBbtInBankV72(grade){
-  const g=String(grade||global.selectedFolderGrade||"12");
-  const allQs=Array.isArray(global.ALL_QUESTIONS)?global.ALL_QUESTIONS:[];
-  const targets=allQs.filter(function(q){
-    return q&&String(q.grade)===g&&isDerivativeBbtQuestionV72(q)&&!hasBbtVisualV72(q.solution||"");
-  });
-  if(!targets.length){
-    alert("✅ Ngân hàng Toán "+g+": tất cả câu Ứng dụng đạo hàm đã có đầy đủ Bảng biến thiên!");
-    return;
-  }
-  if(!confirm("📊 Tìm thấy "+targets.length+" câu Ứng dụng đạo hàm (Toán "+g+") chưa có Bảng biến thiên trong lời giải.\n\nBấm OK để tự động vẽ & bổ sung Bảng biến thiên chuẩn (0ms • 0đ API) vào lời giải ngay!"))return;
-
-  let added=0;
-  const changedIds=new Set();
-  targets.forEach(function(q){
-    if(attachBbtToQuestionSolutionV72(q)){
-      added++;
-      if(q.id)changedIds.add(String(q.id));
-    }
-  });
-
-  if(added>0){
-    try{
-      if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
-        const saved=global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]);
-        const byId=new Map(allQs.map(function(x){return [String(x.id),x];}));
-        let hit=false;
-        for(let i=0;i<saved.length;i++){
-          if(saved[i]&&changedIds.has(String(saved[i].id))){
-            saved[i]=byId.get(String(saved[i].id));
-            hit=true;
-          }
+      origBtns.forEach(function(b){
+        if(b.id==="v72-btn-bank-bbt"){b.remove();return;}
+        const txt=(b.textContent||"").trim();
+        if(/Mở tất cả|Thu gọn/i.test(txt)){
+          expandBtn=b;
+        }else if(b.style.display!=="none"){
+          secondaryBtns.push(b);
         }
-        if(hit)global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
-      }
-    }catch(_){}
-    if(typeof global.renderQuestionBankTreePanel==="function")global.renderQuestionBankTreePanel();
-  }
-  alert("✅ Đã tự động bổ sung "+added+" / "+targets.length+" Bảng biến thiên vào lời giải Ngân hàng Toán "+g+"!"
-    +(added<targets.length?("\nℹ️ Còn "+(targets.length-added)+" câu hàm đặc biệt thầy có thể bấm ✏️ Sửa → 📐 Vẽ hình Lời giải."):""));
-}
+      });
 
-/* =========================================================================
-   3. GẮN NÚT "📊 Bổ sung BBT thiếu" VÀO SỬA ĐỀ & TAB NGÂN HÀNG
-   ========================================================================= */
-function mountBbtButtonsV72(){
-  // 1. Trong Sửa đề (ngay cạnh nút 🎨 Bổ sung hình)
+      // Tạo nút chính "📊 Bổ sung BBT" (mở hộp bổ sung hàng loạt)
+      const bbtBtn=document.createElement("button");
+      bbtBtn.id="v72-btn-bank-bbt";
+      bbtBtn.type="button";
+      bbtBtn.className="btn btn-sm";
+      bbtBtn.style.cssText="background:#059669;color:#fff;font-weight:700;";
+      bbtBtn.textContent="📊 Bổ sung BBT";
+      bbtBtn.onclick=function(){openBatchBbtHubModalV76(global.selectedFolderGrade||"12");};
+      actions.appendChild(bbtBtn);
+
+      // Gom các nút phụ vào 1 menu thả xuống "⚙️ Công cụ ▾"
+      if(secondaryBtns.length>0){
+        const wrap=document.createElement("div");
+        wrap.className="exam-more-wrap";
+        wrap.style.position="relative";
+        const toggleBtn=document.createElement("button");
+        toggleBtn.type="button";
+        toggleBtn.className="btn btn-outline btn-sm";
+        toggleBtn.style.fontWeight="700";
+        toggleBtn.textContent="⚙️ Công cụ ▾";
+        toggleBtn.onclick=function(ev){
+          ev.stopPropagation();
+          if(typeof global.otapToggleExamMoreMenu==="function")global.otapToggleExamMoreMenu(toggleBtn);
+          else menu.classList.toggle("hidden");
+        };
+        const menu=document.createElement("div");
+        menu.className="exam-more-menu hidden";
+        menu.style.cssText="min-width:230px;padding:6px;display:flex;flex-direction:column;gap:4px;";
+        secondaryBtns.forEach(function(b){
+          b.style.cssText="width:100%;justify-content:flex-start;text-align:left;background:#fff;color:#1e293b;border:1px solid #e2e8f0;font-weight:600;";
+          menu.appendChild(b);
+        });
+        wrap.appendChild(toggleBtn);
+        wrap.appendChild(menu);
+        actions.appendChild(wrap);
+      }
+      if(expandBtn)actions.insertBefore(expandBtn,actions.firstChild);
+    }
+  }
+
+  // B. Trong Sửa đề (ngay cạnh nút 🎨 Bổ sung hình)
   const suppBtn=document.getElementById("btn-eem-supplement-diagrams");
   if(suppBtn&&suppBtn.parentNode&&!document.getElementById("v72-btn-eem-bbt")){
     const btn=document.createElement("button");
@@ -397,29 +600,15 @@ function mountBbtButtonsV72(){
     btn.className="btn btn-sm";
     btn.style.cssText="background:#059669;color:#fff;font-weight:700;";
     btn.textContent="📊 Bổ sung BBT";
-    btn.title="Quét & tự động bổ sung Bảng biến thiên vào lời giải các câu Ứng dụng đạo hàm còn thiếu";
-    btn.onclick=function(){supplementMissingBbtInExamV72();};
+    btn.onclick=function(){
+      const eid=(document.getElementById("eem-exam-id")&&document.getElementById("eem-exam-id").value)||"";
+      const ex=(typeof global.getAllExamsList==="function"?global.getAllExamsList(true):[]).find(function(e){return e&&e.id===eid;});
+      openBatchBbtHubModalV76((ex&&ex.grade)||global.selectedFolderGrade||"12");
+    };
     suppBtn.parentNode.insertBefore(btn,suppBtn.nextSibling);
   }
 
-  // 2. Trong tab Ngân hàng
-  const bankPanel=document.getElementById("panel-bank");
-  if(bankPanel&&!bankPanel.classList.contains("hidden")){
-    const actions=bankPanel.querySelector(".panel-actions");
-    if(actions&&!document.getElementById("v72-btn-bank-bbt")){
-      const btn=document.createElement("button");
-      btn.id="v72-btn-bank-bbt";
-      btn.type="button";
-      btn.className="btn btn-sm";
-      btn.style.cssText="background:#059669;color:#fff;font-weight:700;";
-      btn.textContent="📊 Bổ sung BBT thiếu";
-      btn.title="Tự động vẽ & gắn Bảng biến thiên vào lời giải các câu Ứng dụng đạo hàm còn thiếu";
-      btn.onclick=function(){supplementMissingBbtInBankV72(global.selectedFolderGrade||"12");};
-      actions.appendChild(btn);
-    }
-  }
-
-  // 3. Trong trang Quản trị -> mục 3. QUẢN LÝ CÂU HỎI (ngay cạnh nút Đặt lại nhãn & đồng bộ / Xuất .js)
+  // C. Trong trang Quản trị -> 3. QUẢN LÝ CÂU HỎI
   const admPanel=document.getElementById("view-admin-panel");
   if(admPanel&&!document.getElementById("v75-btn-adm-bbt")){
     const anchorBtn=admPanel.querySelector("button[onclick*='resetAndSyncBankLabelsSitewide']")||admPanel.querySelector("button[onclick*='exportQuestionBankJsCode']");
@@ -429,12 +618,11 @@ function mountBbtButtonsV72(){
       btnBbt.type="button";
       btnBbt.className="btn btn-sm";
       btnBbt.style.cssText="background:#059669;color:#fff;font-weight:700;";
-      btnBbt.textContent="📊 Bổ sung BBT thiếu";
-      btnBbt.title="Quét & tự động bổ sung Bảng biến thiên cho các câu Ứng dụng đạo hàm còn thiếu";
+      btnBbt.textContent="📊 Bổ sung BBT";
       btnBbt.onclick=function(){
         const gSel=document.getElementById("adm-q-grade");
         const gVal=(gSel&&gSel.value&&gSel.value!=="ALL")?gSel.value:"12";
-        supplementMissingBbtInBankV72(gVal);
+        openBatchBbtHubModalV76(gVal);
       };
       anchorBtn.parentNode.insertBefore(btnBbt,anchorBtn.nextSibling);
     }
@@ -448,7 +636,7 @@ function installV72Hooks(){
     const origOpenAdm=global.openAdminManagementView;
     const wrappedOpenAdm=function(){
       const r=origOpenAdm.apply(this,arguments);
-      setTimeout(mountBbtButtonsV72,60);
+      setTimeout(compactBankToolbarAndMountBbtV76,60);
       return r;
     };
     wrappedOpenAdm._v75Wrapped=true;
@@ -459,7 +647,7 @@ function installV72Hooks(){
     const origOpenEem=global.openExamEditorModal;
     const wrappedOpenEem=function(){
       const r=origOpenEem.apply(this,arguments);
-      setTimeout(mountBbtButtonsV72,40);
+      setTimeout(compactBankToolbarAndMountBbtV76,40);
       return r;
     };
     wrappedOpenEem._v72Wrapped=true;
@@ -470,36 +658,11 @@ function installV72Hooks(){
     const origRenderBank=global.renderQuestionBankTreePanel;
     const wrappedRenderBank=function(){
       const r=origRenderBank.apply(this,arguments);
-      setTimeout(mountBbtButtonsV72,30);
+      setTimeout(compactBankToolbarAndMountBbtV76,40);
       return r;
     };
     wrappedRenderBank._v72Wrapped=true;
     global.renderQuestionBankTreePanel=wrappedRenderBank;
-  }
-
-  // Tự động nâng cấp nút 🎨 Bổ sung hình hiện có để đồng thời bổ sung BBT cho câu đạo hàm thiếu BBT
-  if(typeof global.otapAuditAndSupplementMissingDiagrams==="function"&&!global.otapAuditAndSupplementMissingDiagrams._v72BbtWrapped){
-    const origAudit=global.otapAuditAndSupplementMissingDiagrams;
-    const wrappedAudit=async function(examId){
-      const r=await origAudit.apply(this,arguments);
-      try{
-        if(examId&&global.PUBLISHED_EXAM_POOLS&&Array.isArray(global.PUBLISHED_EXAM_POOLS[examId])){
-          const qs=global.PUBLISHED_EXAM_POOLS[examId];
-          let bbtAdded=0;
-          qs.forEach(function(q){
-            if(attachBbtToQuestionSolutionV72(q))bbtAdded++;
-          });
-          if(bbtAdded>0&&typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
-            const pools=global.otapReadJson("AI_CLONED_EXAM_POOLS",{});
-            pools[examId]=qs;
-            global.otapWriteJson("AI_CLONED_EXAM_POOLS",pools);
-          }
-        }
-      }catch(_){}
-      return r;
-    };
-    wrappedAudit._v72BbtWrapped=true;
-    global.otapAuditAndSupplementMissingDiagrams=wrappedAudit;
   }
 }
 
@@ -507,16 +670,19 @@ installV72Hooks();
 if(document.readyState==="loading"){
   document.addEventListener("DOMContentLoaded",function(){
     installV72Hooks();
-    mountBbtButtonsV72();
+    compactBankToolbarAndMountBbtV76();
   });
 }else{
-  mountBbtButtonsV72();
+  compactBankToolbarAndMountBbtV76();
 }
 
 global.OTAP_V72={
-  version:"72.0-enforce-bbt-derivatives",
-  supplementExamBbt:supplementMissingBbtInExamV72,
-  supplementBankBbt:supplementMissingBbtInBankV72,
+  version:"76.0-batch-bbt-hub-clean-toolbar",
+  openBatchBbtHub:openBatchBbtHubModalV76,
+  runInstantBatch0ms:runInstantBatch0msV76,
+  copyGeminiProBatchPrompt:copyGeminiProBatchPromptV76,
+  applyGeminiProBatchJson:applyGeminiProBatchJsonV76,
+  runAiBatchRemaining:runAiBatchRemainingV76,
   buildBbtSpec:buildSmartBbtSpecForDerivativeV72
 };
 })(window);
