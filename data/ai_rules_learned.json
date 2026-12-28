@@ -1,6 +1,6 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-28T14:38:33.779Z",
+  "updatedAt": "2026-12-28T14:39:32.094Z",
   "acceptedRules": [
     {
       "id": "AUTO_ED_my4ckz0d",
@@ -527,6 +527,14 @@
       "id": "OVR_my7du4vj",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một câu lạc bộ bơi lội tổ chức giải đấu thường niên và khảo sát chi phí tổn\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "OVR_my7dvdvf",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Giá trị lớn nhất của hàm số f(x) = -x3 + 3x + 2 trên đoạn [0; 2] bằng\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
