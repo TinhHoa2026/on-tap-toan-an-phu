@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:37:07.129Z",
+  "updatedAt": "2026-12-28T11:03:44.626Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -1471,7 +1471,11 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798448329218
+      "_updatedTs": 1798451187005,
+      "visibility": "shared",
+      "ownerId": "admin",
+      "ownerName": "Admin THPT An Phú",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_01262_D04_1",
@@ -1677,7 +1681,11 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798448329218
+      "_updatedTs": 1798451189019,
+      "visibility": "shared",
+      "ownerId": "admin",
+      "ownerName": "Admin THPT An Phú",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_01262_D05_2",
@@ -8180,8 +8188,12 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798391490103,
-      "seqNumber": 1
+      "_updatedTs": 1798451197984,
+      "seqNumber": 1,
+      "visibility": "shared",
+      "ownerId": "admin",
+      "ownerName": "Admin THPT An Phú",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_08169_D02_1",
@@ -8910,9 +8922,13 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798448329218,
+      "_updatedTs": 1798451200402,
       "manualPlacement": true,
-      "seqNumber": 3
+      "seqNumber": 3,
+      "visibility": "shared",
+      "ownerId": "admin",
+      "ownerName": "Admin THPT An Phú",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_08169_D05_4",
@@ -9104,9 +9120,13 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798391523108,
+      "_updatedTs": 1798451199302,
       "manualPlacement": true,
-      "seqNumber": 2
+      "seqNumber": 2,
+      "visibility": "shared",
+      "ownerId": "admin",
+      "ownerName": "Admin THPT An Phú",
+      "_forceOverride": true
     },
     {
       "id": "AI_DE_12_67492_D19_0",
@@ -19554,9 +19574,9 @@
         "subtopic_tag": "B7_TOA_DO_DIEM_HINH_CHIEU_DOI_XUNG",
         "realworld_archetype": "B7_TOA_DO_DIEM_HINH_CHIEU_DOI_XUNG",
         "realworld_scene": "drone_xyz",
-        "q": "Trong không gian $Oxyz$, một thiết bị bay đang ở vị trí $M(2; 3; 5)$. Tìm tọa độ hình chiếu vuông góc $H$ của $M$ lên trục $Oz$. Tổng các tọa độ của $H$ là bao nhiêu? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\",\"A\":[2,3,5],\"B\":[0,0,5]}]",
-        "answer": "5",
-        "solution": "Hình chiếu của $M(2; 3; 5)$ lên trục $Oz$ là $H(0; 0; 5)$. Tổng các tọa độ là 0 + 0 + 5 = 5. Vậy đáp số là 5.",
+        "q": "Trong không gian $Oxyz$ (đơn vị trên mỗi trục là $\\text{km}$, mặt phẳng $(Oxy)$ là mặt đất), hai thiết bị bay không người lái đang ở các vị trí $A(1; 2; 3)$ và $B(5; 6; 5)$. Trạm điều khiển cần đặt một điểm tiếp sóng $M(a; b; 0)$ trên mặt đất sao cho tổng khoảng cách $MA + MB$ nhỏ nhất. Tính giá trị biểu thức $P = a + 2b$. [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"drone_xyz\",\"A\":[1,2,3],\"B\":[5,6,5]}]",
+        "answer": "9,5",
+        "solution": "Do $z_A = 3 > 0$ và $z_B = 5 > 0$ nên $A, B$ nằm cùng phía đối với mặt phẳng $(Oxy)$.\\nGọi $A'(1; 2; -3)$ là điểm đối xứng của $A$ qua $(Oxy)$, khi đó $MA = MA'$ với mọi $M \\in (Oxy)$.\\nTa có $MA + MB = MA' + MB \\ge A'B$, dấu bằng xảy ra khi và chỉ khi $M$ là giao điểm của đoạn thẳng $A'B$ với $(Oxy)$, tức là $\\overrightarrow{A'M} = k\\overrightarrow{A'B}$.\\nTa có $\\overrightarrow{A'B} = (4; 4; 8)$ và $\\overrightarrow{A'M} = (a - 1; b - 2; 3)$.\\nTừ cao độ: $3 = 8k \\Rightarrow k = \\frac{3}{8}$.\\nSuy ra $a = 1 + 4 \\cdot \\frac{3}{8} = 2,5$ và $b = 2 + 4 \\cdot \\frac{3}{8} = 3,5$.\\nVậy $P = a + 2b = 2,5 + 2 \\cdot 3,5 = 9,5$.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
@@ -44534,7 +44554,7 @@
         "subtopic_tag": "B6_QUY_TAC_HINH_HOP_VECTO_3D",
         "realworld_archetype": "",
         "realworld_scene": "",
-        "q": "Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1; 0; 0)$, $B(2; 0; 0)$, $D(1; 3; 0)$ và $A'(1; 0; 4)$. Tọa độ của đỉnh $C'$ là:",
+        "q": "Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1; 0; 0)$, $B(2; 0; 0)$, $D(1; 3; 0)$ và $A'(1; 0; 4)$. Tọa độ của đỉnh $C'$ là: [DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"cube\",\"labels\":[\"A\",\"B\",\"C\",\"D\",\"A'\",\"B'\",\"C'\",\"D'\"]}]",
         "options": [
           "$(3; 3; 4)$",
           "$(1; 3; 4)$",
@@ -44550,7 +44570,9 @@
           "lessonTitle": "Bài 7. Hệ trục tọa độ trong không gian",
           "chapterId": "T12_C2",
           "slotIndex": 8
-        }
+        },
+        "_bankEditedTs": 1798451906366,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_12_74311_D24_0_Q10",
@@ -44895,9 +44917,9 @@
         "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
         "realworld_archetype": "T12_C1_OPTIMAL_GEOMETRY",
         "realworld_scene": "fence_wall",
-        "q": "Một trường học xây dựng một sân tập thể thao hình chữ nhật tiếp giáp với một bức tường rào thẳng có sẵn (không cần làm hàng rào phía bờ tường). Ban quản lý sử dụng đúng $40\\text{ m}$ lưới thép để rào ba cạnh còn lại của sân tập. Diện tích lớn nhất của sân tập thể thao đó bằng bao nhiêu mét vuông? [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"fence_wall\",\"totalLabel\":\"40 m lưới thép\"}]",
-        "answer": "200",
-        "solution": "Gọi $x$ (m) là độ dài mỗi cạnh của sân tập vuông góc với bức tường, điều kiện $0 < x < 20$.\nKhi đó, cạnh song song với bức tường có độ dài là $40 - 2x$ (m).\nDiện tích của sân tập thể thao là hàm số:\n$$S(x) = x(40 - 2x) = -2x^2 + 40x \\quad (0 < x < 20)$$\nTa có đạo hàm: $S'(x) = -4x + 40$.\nCho $S'(x) = 0 \\Leftrightarrow -4x + 40 = 0 \\Leftrightarrow x = 10$ (thỏa mãn $0 < x < 20$).\nBảng biến thiên của hàm số $S(x)$ trên khoảng $(0; 20)$:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"10\",\"20\"],\"yp\":[\"+\",\"0\",\"-\"],\"y\":[\"0\",\"200\",\"0\"],\"yPos\":[\"low\",\"high\",\"low\"]}]\nCăn cứ vào bảng biến thiên, hàm số đạt giá trị lớn nhất trên khoảng $(0; 20)$ tại $x = 10$, với $S(10) = 200$.\nVậy diện tích lớn nhất của sân tập thể thao đó là $200\\text{ m}^2$.",
+        "q": "Một rạp chiếu phim tổ chức tuần lễ điện ảnh và tiến hành khảo sát lượng khán giả. Ban quản lý nhận thấy nếu giá bán mỗi vé là $x$ nghìn đồng ($50 \\le x \\le 110$) thì số lượng vé bán ra trong mỗi suất chiếu được ước tính bởi công thức $n(x) = 320 - 2x$ (vé). Để doanh thu từ tiền bán vé của mỗi suất chiếu đạt giá trị lớn nhất thì rạp chiếu phim nên ấn định giá bán mỗi vé là bao nhiêu nghìn đồng? [WEB_MODEL:{\"scene\":\"b2_c1_movie_ticket_rev\"}]",
+        "answer": "80",
+        "solution": "Gọi $x$ (nghìn đồng) là giá bán của một vé xem phim, với $50 \\le x \\le 110$.\nSố lượng vé bán ra trong mỗi suất chiếu là $n(x) = 320 - 2x$ (vé).\nTổng doanh thu từ tiền bán vé của mỗi suất chiếu là hàm số:\n$$R(x) = x \\cdot n(x) = x(320 - 2x) = -2x^2 + 320x \\quad (50 \\le x \\le 110)$$\nTa có đạo hàm: $R'(x) = -4x + 320$.\nCho $R'(x) = 0 \\Leftrightarrow -4x + 320 = 0 \\Leftrightarrow x = 80$ (thỏa mãn $50 \\le x \\le 110$).\n\nTính giá trị của hàm số tại các điểm đầu mút và điểm cực trị:\n- Tại $x = 50$: $R(50) = 50 \\cdot (320 - 2 \\cdot 50) = 11\\,000$ (nghìn đồng).\n- Tại $x = 80$: $R(80) = 80 \\cdot (320 - 2 \\cdot 80) = 12\\,800$ (nghìn đồng).\n- Tại $x = 110$: $R(110) = 110 \\cdot (320 - 2 \\cdot 110) = 11\\,000$ (nghìn đồng).\n\nBảng biến thiên của hàm số $R(x)$ trên đoạn $[50; 110]$:\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"50\",\"80\",\"110\"],\"yp\":[\"+\",\"0\",\"-\"],\"y\":[\"11000\",\"12800\",\"11000\"],\"yPos\":[\"low\",\"high\",\"low\"]}]\n\nSo sánh các giá trị trên, ta có $\\max_{[50; 110]} R(x) = 12\\,800$ đạt được tại $x = 80$.\nVậy để doanh thu mỗi suất chiếu đạt giá trị lớn nhất thì rạp chiếu phim cần ấn định giá bán mỗi vé là $80$ nghìn đồng.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
@@ -44905,7 +44927,9 @@
           "lessonTitle": "Bài 5. Ứng dụng đạo hàm giải quyết bài toán thực tiễn",
           "chapterId": "T12_C1",
           "slotIndex": 18
-        }
+        },
+        "_bankEditedTs": 1798455246477,
+        "_teacherOverride": true
       },
       {
         "id": "AI_DE_12_74311_D24_0_Q21",
@@ -44931,13 +44955,13 @@
         "id": "AI_DE_12_74311_D24_0_Q22",
         "grade": "12",
         "chapterId": "T12_C3",
-        "lessonId": "T12_C3_BT",
+        "lessonId": "T12_C3_B10",
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Khảo sát thời gian tự học hàng ngày (phút) của $40$ học sinh lớp 12A thu được bảng tần số ghép nhóm sau. Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm trên bằng bao nhiêu (làm tròn đến hàng phần mười)? [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số học sinh\",\"groups\":[\"[0; 20)\",\"[20; 40)\",\"[40; 60)\",\"[60; 80)\",\"[80; 100)\"],\"freqs\":[4,12,16,6,2]}]",
-        "answer": "27,5",
-        "solution": "Tổng số học sinh là $n = 4 + 12 + 16 + 6 + 2 = 40$.\nTứ phân vị thứ nhất $Q_1$:\n- Vị trí của $Q_1$ là $\\frac{n}{4} = 10$.\n- Tần số tích lũy của các nhóm lần lượt là: $cf_1 = 4$, $cf_2 = 16$, $cf_3 = 32$, $cf_4 = 38$, $cf_5 = 40$.\n- Do $4 < 10 \\le 16$ nên nhóm chứa $Q_1$ là $[20; 40)$.\n- Ta có $L_1 = 20$, $h_1 = 20$, $n_1 = 12$, $cf_1 = 4$.\n- $Q_1 = 20 + \\frac{10 - 4}{12} \\cdot 20 = 20 + 10 = 30$.\nTứ phân vị thứ ba $Q_3$:\n- Vị trí của $Q_3$ là $\\frac{3n}{4} = 30$.\n- Do $16 < 30 \\le 32$ nên nhóm chứa $Q_3$ là $[40; 60)$.\n- Ta có $L_3 = 40$, $h_3 = 20$, $n_3 = 16$, $cf_2 = 16$.\n- $Q_3 = 40 + \\frac{30 - 16}{16} \\cdot 20 = 40 + 17,5 = 57,5$.\nKhoảng tứ phân vị của mẫu số liệu ghép nhóm là:\n$\\Delta_Q = Q_3 - Q_1 = 57,5 - 30 = 27,5$.\n(Kiểm tra giá trị ngoại lệ: Ngưỡng trên $Q_3 + 1,5\\Delta_Q = 57,5 + 1,5 \\cdot 27,5 = 98,75$; Ngưỡng dưới $Q_1 - 1,5\\Delta_Q = 30 - 1,5 \\cdot 27,5 = -11,25$).",
+        "q": "Một giáo viên thống kê thời gian tự học mỗi ngày (tính bằng phút) của $40$ học sinh trong một lớp học. Bảng tần số ghép nhóm thu được bị mờ mất hai tần số $a$ và $b$ như bên dưới. Biết rằng thời gian tự học trung bình của mẫu số liệu này là $18,5$ phút. Tính phương sai $s^2$ của mẫu số liệu ghép nhóm đó (làm tròn kết quả đến hàng phần mười). [DIAGRAM:{\"diagramType\":\"freq_table\",\"headerLeft\":\"Thời gian (phút)\",\"headerRight\":\"Số học sinh\",\"groups\":[\"[0; 10)\",\"[10; 20)\",\"[20; 30)\",\"[30; 40)\"],\"freqs\":[6,\"a\",\"b\",4]}]",
+        "answer": "72,8",
+        "solution": "Tổng số học sinh là $n = 40$, do đó:\n$6 + a + b + 4 = 40 \\Rightarrow a + b = 30$.\n\nGiá trị đại diện của các nhóm lần lượt là:\n$c_1 = 5$, $c_2 = 15$, $c_3 = 25$, $c_4 = 35$.\n\nThời gian tự học trung bình là $\\bar{x} = 18,5$ phút, nên ta có phương trình:\n$\\frac{6 \\cdot 5 + 15a + 25b + 4 \\cdot 35}{40} = 18,5$\n$\\Rightarrow 30 + 15a + 25b + 140 = 740$\n$\\Rightarrow 15a + 25b = 570 \\Rightarrow 3a + 5b = 114$.\n\nGiải hệ phương trình bậc nhất hai ẩn:\n$\\begin{cases} a + b = 30 \\\\ 3a + 5b = 114 \\end{cases} \\Rightarrow \\begin{cases} a = 18 \\\\ b = 12 \\end{cases}$\n\nPhương sai của mẫu số liệu ghép nhóm là:\n$s^2 = \\frac{1}{40} \\left[ 6 \\cdot (5 - 18,5)^2 + 18 \\cdot (15 - 18,5)^2 + 12 \\cdot (25 - 18,5)^2 + 4 \\cdot (35 - 18,5)^2 \\right]$\n$s^2 = \\frac{1}{40} \\left[ 6 \\cdot 182,25 + 18 \\cdot 12,25 + 12 \\cdot 42,25 + 4 \\cdot 272,25 \\right]$\n$s^2 = \\frac{1}{40} \\left[ 1093,5 + 220,5 + 507 + 1089 \\right] = \\frac{2910}{40} = 72,75$.\n\nLàm tròn kết quả đến hàng phần mười ta được $s^2 \\approx 72,8$.",
         "_slotContract": {
           "type": "short",
           "level": "VD",
@@ -44946,7 +44970,7 @@
           "chapterId": "T12_C3",
           "slotIndex": 20
         },
-        "_bankEditedTs": 1798155978924,
+        "_bankEditedTs": 1798453397027,
         "_teacherOverride": true
       }
     ],
@@ -47134,6 +47158,30 @@
     "ATH_IMP_12_1798163995144"
   ],
   "examRooms": [
+    {
+      "code": "APWAQ9",
+      "examId": "AI_DE_12_74311_D24_0",
+      "examIds": [
+        "AI_DE_12_74311_D24_0"
+      ],
+      "examTitles": [
+        "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 19"
+      ],
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 19",
+      "grade": "12",
+      "password": "DZ5927",
+      "strictMode": true,
+      "requireEmailAuth": false,
+      "maxTabSwitches": 2,
+      "endMode": "none",
+      "endTime": "",
+      "active": true,
+      "updatedTs": 1798455824618,
+      "_syncedCloud": false,
+      "ownerId": "admin",
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "18:03:44 28/12/2026"
+    },
     {
       "code": "AP3X5J",
       "examId": "AI_DE_10_50652_D05_4",
