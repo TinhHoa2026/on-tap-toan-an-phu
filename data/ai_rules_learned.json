@@ -1,11 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-28T14:19:53.940Z",
+  "updatedAt": "2026-12-28T14:25:22.615Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V41_FOLDER_LOCK_COMPACT_ACTIONS_STRICT_GV_SCOPE_UPLOAD_GUIDE",
-      "directive": "Bảo toàn trạng thái mở thư mục & vị trí cuộn trên toàn web (renderExamsPanel, renderLecturesTreePanel, renderPracticePanel, renderQuestionBankTreePanel) không tự nhảy ra thư mục ngoài khi thu hồi/xóa/chuyển; gom gọn thanh nút đề thi thành 1 hàng gọn sắc nét + menu ⋯ (không cắt chữ S.../C.../Ri...); khóa chặt phạm vi GV ở Phòng thi, Kho phòng thi, Thống kê, Xóa hết, Bài giảng & Ngân hàng; bổ sung hướng dẫn 4 bước gọn nhẹ khi nạp Word/PDF."
-    },
     {
       "id": "AUTO_ED_my4bin7w",
       "generalize": true,
@@ -307,6 +303,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một phòng khám dinh dưỡng thống kê số lượng bệnh nhân đến khám trong một tu\"",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "TOVR_my7dd6er",
+      "qFp": "một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 m và chiều cao là h giả sử phương t",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 \"",
+      "updatedAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -492,6 +495,14 @@
       "id": "OVR_my7d64sx",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một phòng khám dinh dưỡng thống kê số lượng bệnh nhân đến khám trong một tu\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "OVR_my7dd6er",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
