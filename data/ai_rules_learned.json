@@ -1,11 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-28T12:44:40.505Z",
+  "updatedAt": "2026-12-28T12:54:03.601Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V38_MULTI_CHAPTER_PDF_LEARN_AND_PERSIST_FIX",
-      "directive": "Cho phép chọn 'ALL – Tất cả chương' trong AI Học từ ảnh/PDF (giữ đúng chapterId từng bài trong JSON thay vì ghi đè T12_C1); sửa lỗi otapLoadLearnedRulesFromGitHub & otapPushLearnedRulesToGitHubSilent làm mất learnedPatterns; nâng giới hạn nạp bài mẫu vào prompt AI (.slice(-18)); nạp sẵn trọn bộ 9 bài toán thực tế Toán 12 KNTT (C1–C2–C3) và 9 hình vẽ SVG 2 chế độ."
-    },
     {
       "id": "ACC_V39_GENERAL_24CH_VERIFIED_ESSAY_ENGINE_AND_LEARN_LOOP",
       "directive": "Xây dựng bộ quy tắc sinh & kiểm chứng câu hỏi dẫn dắt Tự luận tổng quát cho đủ 24 chương Toán 10–11–12 trực tiếp từ nội dung câu hỏi, chương/bài và mức độ (NB 2 ý, TH 3 ý, VD 4 ý) kèm tường lửa 5 lớp chống lệch chương (cấm tuyệt đối bài Mệnh đề hỏi hệ BPT/đạo hàm); tự làm sạch câu tiếng Việt bị kẹt trong $...$; nối Bộ nhớ tự học vào AI Sửa câu + chip chọn nhanh + tự vá JSON True/False khi nạp lô PDF."
@@ -298,6 +294,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x3 - 3x + 2. Điểm cực đại của hàm số đã cho là:\"",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "TOVR_my7a3qry",
+      "qFp": "trong không gian oxyz một thiết bị bay không người lái drone cất cánh từ điểm a 1 2 0 và bay thẳng đều đến điể",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz, một thiết bị bay không người lái (drone) cất cánh từ\"",
+      "updatedAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -483,6 +486,14 @@
       "id": "OVR_my79roaf",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = x3 - 3x + 2. Điểm cực đại của hàm số đã cho là:\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "OVR_my7a3qry",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian Oxyz, một thiết bị bay không người lái (drone) cất cánh từ\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
