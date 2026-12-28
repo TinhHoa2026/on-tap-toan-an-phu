@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T08:00:19.778Z",
+  "updatedAt": "2026-12-28T08:00:25.599Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V25_GV_DRAFT_ARCHIVE_AND_ROOM_CASCADE",
-      "directive": "Mỗi mục đề kiểm tra có thư mục Đề GV soạn nằm trên Level 1 (ẩn hoàn toàn với học sinh trên mọi thiết bị, hỗ trợ gom đề và Lưu & chuyển đi sang Level 1/2/3); Phòng thi chọn dần theo Khối → Mục → Level → Đề, liệt kê phòng theo Khối và hỗ trợ thời gian kết thúc hoặc không giới hạn."
-    },
     {
       "id": "ACC_V25_SOLVE_AUDIT_MATRIX_ATTACH_AND_TEACHER_OVERRIDE",
       "directive": "Giao việc AI hỗ trợ Giải đề / Giải & sửa đề cho 1, nhiều hoặc tất cả đề kèm sổ lưu sai sót cho GV sửa lần lượt; Soạn đề ma trận hỗ trợ đính kèm đề Word/Excel, mã hóa MathType + nén ảnh nhẹ và gắn nhãn từng câu vào Ngân hàng; Khi GV sửa mức độ/nội dung bị quy tắc ràng buộc, hệ thống tạm chấp nhận & học ngay lệnh của GV."
@@ -246,6 +242,15 @@
       "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nhóm học sinh: $4, \" phải gắn đúng T10_C5/T10_C5_BT mức ĐS.",
       "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nhóm học sinh: $4, \" phải gắn đúng T10_C5/T10_C5_BT mức ĐS.",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "ACC_my6zm2pd_ehg",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn toán của một nhóm học sinh 4 5 6 7 7 8 9 10 xét tính đúng",
+      "reasonKey": "Lệch khối lớp: đề Toán 10 nhưng câu hỏi thuộc Toán 12 – T12_C3 (Bài toán mẫu số ",
+      "label": "GV chấp nhận câu (Lệch khối lớp: đề Toán 10 nhưng câu hỏi thuộc Toán 12 –): \"Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán ...\"",
+      "createdAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -372,7 +377,7 @@
       "id": "ERR_ERR_MATHTYPE",
       "code": "ERR_MATHTYPE",
       "directive": "Mọi công thức toán phải bọc đủ cặp $...$ chuẩn MathType (cấm \\vectơ, 1{,}5, sót dấu $, Unicode toán).",
-      "count": 748,
+      "count": 766,
       "updatedAt": "28/12/2026"
     },
     {
