@@ -47,11 +47,29 @@ function findFirstLessonInChapterV53(grade,chapterId){
    ========================================================================= */
 function suggestRealworldTargetV53(qObj){
   if(!qObj||typeof qObj!=="object")return null;
+  // Ưu tiên #1: Quy tắc do giáo viên trực tiếp dạy lại (V59)
+  if(global.OTAP_V59&&typeof global.OTAP_V59.matchTeacherScopeRule==="function"){
+    const taught=global.OTAP_V59.matchTeacherScopeRule(qObj);
+    if(taught)return taught;
+  }
   const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
   const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
   const plainQ=stripPlainV53(rawQ);
   const plainSol=stripPlainV53(rawSol);
   const combined=plainQ+" "+plainSol;
+
+  // 0A. Toán 10 - Chương 2: BPT & Hệ BPT bậc nhất 2 ẩn (Quy hoạch tuyến tính: 2 loại sản phẩm x, y; x >= 0, y >= 0; miền nghiệm)
+  const isLinearProgT10C2=/(hệ\s*bất\s*phương\s*trình|bất\s*phương\s*trình\s*bậc\s*nhất\s*hai\s*ẩn|miền\s*nghiệm|x\s*(?:\\ge|≥|>=)\s*0\s*[,;]\s*y\s*(?:\\ge|≥|>=)\s*0|các\s*đỉnh\s*của\s*miền|hai\s*loại\s*(?:sản\s*phẩm|khung\s*tranh|bánh|thức\s*ăn|máy|cây|ghế|bàn|áo))/i.test(combined)
+    &&!/(đạo\s*hàm|y'\s*=|f'\(|tích\s*phân|Oxyz)/i.test(combined);
+  if(isLinearProgT10C2){
+    return{
+      grade:"10",
+      chapterId:"T10_C2",
+      lessonId:findFirstLessonInChapterV53("10","T10_C2"),
+      level:/(lớn\s*nhất|nhỏ\s*nhất|tối\s*đa|tối\s*thiểu|lợi\s*nhuận|chi\s*phí|doanh\s*thu)/i.test(combined)?"VD":"TH",
+      reason:"Bài toán hệ bất phương trình bậc nhất hai ẩn / miền nghiệm (quy hoạch tuyến tính) thuộc Toán 10 – Chương 2."
+    };
+  }
 
   const isStatsContext=/(mẫu\s*số\s*liệu|khoảng\s*biến\s*thiên|khoảng\s*tứ\s*phân\s*vị|tứ\s*phân\s*vị|số\s*trung\s*bình|trung\s*vị|mốt\s*của\s*mẫu|phương\s*sai|độ\s*lệch\s*chuẩn)/i.test(combined);
   const hasGroupedStats=/(mẫu\s*số\s*liệu\s*ghép\s*nhóm|bảng\s*tần\s*số\s*ghép\s*nhóm|tần\s*số\s*bị\s*mờ|khôi\s*phục\s*tần\s*số)/i.test(combined)
@@ -59,8 +77,9 @@ function suggestRealworldTargetV53(qObj){
   const hasUngroupedStatsT10=/(mẫu\s*số\s*liệu\s*không\s*ghép\s*nhóm)/i.test(combined)
     ||(isStatsContext&&!hasGroupedStats&&!/\[\s*-?\d+\s*;\s*-?\d+\s*\)/.test(rawQ));
 
-  const hasDerivative=(/(đạo hàm|y'\s*=|f'\(|S'\(|V'\(|C'\(|L'\(|cực đại|cực tiểu|cực trị|tiệm cận|bảng biến thiên|tối ưu|tiết kiệm vật liệu)/i.test(combined))
-    ||(!isStatsContext&&/(giá trị lớn nhất|giá trị nhỏ nhất)/i.test(combined)&&/(hàm số|trên đoạn|y\s*=|f\s*\(|đồ thị)/i.test(combined));
+  // CHỈ coi là ứng dụng đạo hàm Toán 12 khi có dấu hiệu giải tích thực thụ (KHÔNG suy đoán mơ hồ từ chữ "tối ưu")
+  const hasDerivative=(/(đạo\s*hàm|y'\s*=|f'\(|S'\(|V'\(|C'\(|L'\(|R'\(|P'\(|cực\s*đại|cực\s*tiểu|cực\s*trị|tiệm\s*cận|bảng\s*biến\s*thiên)/i.test(combined))
+    ||(!isStatsContext&&!isLinearProgT10C2&&/(giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất)/i.test(combined)&&/(hàm\s*số|trên\s*đoạn|y\s*=|f\s*\(|đồ\s*thị)/i.test(combined));
   const hasIntegral=/(tích phân|nguyên hàm|\\int|diện tích hình phẳng|thể tích vật thể tròn xoay)/i.test(combined);
   const hasOxyz=/(Oxyz|tọa độ không gian|mặt phẳng\s*\([A-Z]\)|mặt cầu\s*\(S\)|vectơ.*\(\s*-?\d+\s*;\s*-?\d+\s*;\s*-?\d+\s*\)|đèn chùm|ba dây|3 dây|flycam|drone|khinh khí cầu|radar)/i.test(combined);
   const hasBayes=/(xác suất có điều kiện|công thức bayes|xác suất toàn phần|độ nhạy|độ đặc hiệu|dương tính giả)/i.test(combined);
