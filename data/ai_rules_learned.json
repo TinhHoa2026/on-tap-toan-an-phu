@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T07:25:55.862Z",
+  "updatedAt": "2026-12-28T07:32:03.613Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V23_ZERO_TOUCH_3FILE_SELF_HEAL_AND_DEAD_CODE_PRUNE",
-      "directive": "Hoàn thiện quy trình AI tự động khép kín không cần thao tác tay trên đủ 3 file nguồn (js/app_main.js, du-lieu/ve-hinh-chuan.js, index.html): tự nhận diện lỗi MathType/SVG/câu hỏi -> tự đề xuất và chèn mã vá vào Khe An Toàn -> lặp kiểm định 20/20 vòng đến khi đạt 0 lỗi -> tự chạy 6 vòng tối ưu xóa lệnh rỗng, dấu chấm phẩy thừa, patch trùng (kiểm định 20/20 sau mỗi vòng để không lỗi chức năng) -> nạp nóng & tự đẩy lên GitHub."
-    },
     {
       "id": "ACC_V24_6LAYER_SEMANTIC_MATH_VISUAL_DEDUP_3GRADES",
       "directive": "Áp dụng bộ lọc trùng sâu 6 lớp cho cả 3 khối 10–11–12 (Ngân hàng, Tác vụ 3, Đồng bộ, Thẩm định Tier-1, Đổi câu AI): băm nội dung thật của BBT (x, y', y), đồ thị, bảng tần số, SVG và ảnh Word <img>; phân biệt cặp ý hỏi đối lập/khác đích; bảo toàn chữ số đơn/biểu thức/đáp án; gom cụm theo neo không bắc cầu."
@@ -234,6 +230,15 @@
       "qFp": "cho mẫu số liệu không ghép nhóm 2 4 6 8 10 khoảng biến thiên của mẫu số liệu này là",
       "reasonKey": "Lệch khối lớp: đề Toán 10 nhưng câu hỏi thuộc Toán 12 – T12_C1 (Bài toán ứng dụn",
       "label": "GV chấp nhận câu (Lệch khối lớp: đề Toán 10 nhưng câu hỏi thuộc Toán 12 –): \"Cho mẫu số liệu không ghép nhóm: $2, 4, 6, 8, 10$. Khoảng ...\"",
+      "createdAt": "28/12/2026"
+    },
+    {
+      "id": "ACC_my6ylk7g_yg2",
+      "code": "GENERAL_ACCEPTED",
+      "generalize": false,
+      "qFp": "cho mẫu số liệu không ghép nhóm về điểm kiểm tra của một nhóm học sinh 4 6 7 8 10 khoảng biến thiên của mẫu số",
+      "reasonKey": "Lệch khối lớp: đề Toán 10 nhưng câu hỏi thuộc Toán 12 – T12_C1 (Bài toán ứng dụn",
+      "label": "GV chấp nhận câu (Lệch khối lớp: đề Toán 10 nhưng câu hỏi thuộc Toán 12 –): \"Cho mẫu số liệu không ghép nhóm về điểm kiểm tra của một n...\"",
       "createdAt": "28/12/2026"
     }
   ],
