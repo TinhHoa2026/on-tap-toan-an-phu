@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-28T14:25:22.615Z",
+  "updatedAt": "2026-12-28T14:27:45.917Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_my4bin7w",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thiết lập trên sàn n\" phải gắn đúng T12_C2/T12_C2_B7 mức VD.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong một nhà xưởng công nghiệp, hệ thống định vị mặt phẳng được thiết lập trên sàn n\" phải gắn đúng T12_C2/T12_C2_B7 mức VD.",
-      "updatedAt": "26/12/2026"
-    },
     {
       "id": "TOVR_my4caxds",
       "qFp": "một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh ",
@@ -310,6 +303,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 \"",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "TOVR_my7dg8zf",
+      "qFp": "cho hàm số y = f x có đạo hàm f' x = x^2 x - 1 với mọi x in mathbb r số điểm cực trị của hàm số đã cho là",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = f(x) có đạo hàm f'(x) = x2(x - 1) với mọi x ∈ ℝ. Số điểm cực\"",
+      "updatedAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -503,6 +503,14 @@
       "id": "OVR_my7dd6er",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "OVR_my7dg8zf",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = f(x) có đạo hàm f'(x) = x2(x - 1) với mọi x ∈ ℝ. Số điểm cực\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
@@ -1537,6 +1545,21 @@
       ],
       "mergedCount": 34789235097600,
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my7dd7o6",
+      "_fp": "một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 m và chiều cao là h giả sử phương t",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "lessonId": "T12_C1_B4",
+      "level": "TH",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "B1_DOC_BBT_DON_DIEU",
+      "title": "Dạng GV chuẩn hóa (T12_C1 · TH): Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất",
+      "exemplarStem": "Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là $12$ m và chiều cao là $h$. Giả sử phương trình parabol là $y = -ax^2 + 4$. Để chiều rộng tại chân cổng là $12$ m, giá trị của $a$ là bao nhiêu? [DI",
+      "methodSummary": "Tại chân cổng, $y = 0$ và $x = 6$ (hoặc $x = -6$). Thay vào phương trình: $0 = -a(6)^2 + 4 \\Rightarrow 36a = 4 \\Rightarrow a = \\frac{4}{36} = \\frac{1}{9}$.",
+      "sceneKey": "",
+      "createdAt": "28/12/2026"
     }
   ]
 }
