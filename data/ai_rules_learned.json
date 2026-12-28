@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T14:14:46.096Z",
+  "updatedAt": "2026-12-28T14:19:44.819Z",
   "acceptedRules": [
     {
       "id": "ACC_V40_FULL_KNTT_MATRIX_GOV_ACCOUNTS_STRICT_SWAP_AUTOLEARN",
@@ -1075,10 +1075,10 @@
     {
       "id": "PAT_EDIT_my4caylm",
       "_fp": "một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh ",
-      "grade": "12",
-      "chapterId": "T12_C1",
-      "lessonId": "T12_C1_B5",
-      "level": "VD",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "lessonId": "T10_C1_B2",
+      "level": "TH",
       "source": "teacher_pasted_realworld",
       "subtopic_tag": "T12_C1_EDIT_034",
       "title": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hì",
@@ -1095,7 +1095,8 @@
       ],
       "mergedCount": 5566277615616,
       "levelTier": "chuan",
-      "updatedAt": "28/12/2026"
+      "updatedAt": "28/12/2026",
+      "manualOverride": true
     },
     {
       "id": "PAT_EDIT_my75til3",
