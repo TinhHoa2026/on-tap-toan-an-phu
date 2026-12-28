@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T02:00:00.578Z",
+  "updatedAt": "2026-12-28T06:09:22.638Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -47121,6 +47121,30 @@
     "ATH_IMP_12_1798163995144"
   ],
   "examRooms": [
+    {
+      "code": "AP3X5J",
+      "examId": "AI_DE_10_50652_D05_4",
+      "examIds": [
+        "AI_DE_10_50652_D05_4"
+      ],
+      "examTitles": [
+        "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 09"
+      ],
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 10 – Đề 09",
+      "grade": "10",
+      "password": "NX2385",
+      "strictMode": true,
+      "requireEmailAuth": false,
+      "maxTabSwitches": 2,
+      "endMode": "none",
+      "endTime": "",
+      "active": true,
+      "updatedTs": 1798438162621,
+      "_syncedCloud": false,
+      "ownerId": "admin",
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "13:09:22 28/12/2026"
+    },
     {
       "code": "APYYUZ",
       "examId": "AI_DE_10_65146_D01_0",
