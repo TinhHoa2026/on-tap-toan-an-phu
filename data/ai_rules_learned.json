@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T06:06:58.014Z",
+  "updatedAt": "2026-12-28T06:11:50.496Z",
   "acceptedRules": [
     {
       "id": "ACC_V22_SVG_MATH_FRAC_AND_BBT_EXACT_DOMAIN_VALUES",
@@ -431,7 +431,7 @@
       "sceneKeys": [
         "ven_hai_clb"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -455,7 +455,7 @@
       "sceneKeys": [
         "khung_gio_tap_hop"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -479,7 +479,7 @@
       "sceneKeys": [
         "ven_ba_nen_tang"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -503,7 +503,7 @@
       "sceneKeys": [
         "mien_nghiem_doanh_thu"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -527,7 +527,7 @@
       "sceneKeys": [
         "mien_nghiem_dinh_duong"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -551,7 +551,7 @@
       "sceneKeys": [
         "mien_nghiem_thue_xe"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -575,7 +575,7 @@
       "sceneKeys": [
         "trac_dia_hai_moc"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -599,7 +599,7 @@
       "sceneKeys": [
         "ho_sinh_thai_cosin"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -623,7 +623,7 @@
       "sceneKeys": [
         "do_thap_giac_ke"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -647,7 +647,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -671,7 +671,7 @@
       "sceneKeys": [
         "robot_lo_trinh_oxy"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -695,7 +695,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -720,7 +720,7 @@
       "sceneKeys": [
         "tidal_wave"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -745,7 +745,7 @@
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 153600,
+      "mergedCount": 307200,
       "updatedAt": "28/12/2026"
     },
     {
@@ -769,7 +769,7 @@
       "sceneKeys": [
         "c1_notebook_avg_cost"
       ],
-      "mergedCount": 153600,
+      "mergedCount": 307200,
       "updatedAt": "28/12/2026"
     },
     {
@@ -793,7 +793,7 @@
       "sceneKeys": [
         "b2_c1_hydroponic_conc"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -817,7 +817,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "updatedAt": "28/12/2026"
     },
     {
@@ -841,7 +841,7 @@
       "sceneKeys": [
         "open_tank"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -866,7 +866,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -892,7 +892,7 @@
         "c1_river_fiber_cable",
         "b2_c1_glass_tank_2x"
       ],
-      "mergedCount": 178176,
+      "mergedCount": 356352,
       "updatedAt": "28/12/2026"
     },
     {
@@ -915,7 +915,7 @@
         "c2_stage_lamp_3cables",
         "can_bang_den_treo"
       ],
-      "mergedCount": 202752,
+      "mergedCount": 405504,
       "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
       "updatedAt": "28/12/2026"
@@ -941,7 +941,7 @@
       "sceneKeys": [
         "c2_laser_mirror_oxy"
       ],
-      "mergedCount": 153600,
+      "mergedCount": 307200,
       "updatedAt": "28/12/2026"
     },
     {
@@ -965,7 +965,7 @@
       "sceneKeys": [
         "c2_flycam_stadium_xyz"
       ],
-      "mergedCount": 153600,
+      "mergedCount": 307200,
       "updatedAt": "28/12/2026"
     },
     {
@@ -989,7 +989,7 @@
       "sceneKeys": [
         "b2_c2_two_balloons_xyz"
       ],
-      "mergedCount": 49152,
+      "mergedCount": 98304,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1013,7 +1013,7 @@
       "sceneKeys": [
         "b2_c2_crane_work_xyz"
       ],
-      "mergedCount": 49152,
+      "mergedCount": 98304,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1035,7 +1035,7 @@
       "archetypeKey": "T12_C2__GIAN_KHONG_OXYZ_VEC_VECTO",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -3)$ và $ve",
       "sceneKeys": [],
-      "mergedCount": 64,
+      "mergedCount": 128,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1064,7 +1064,7 @@
         "b2_c3_cycling_iqr_hist",
         "thong_ke_gop_mau"
       ],
-      "mergedCount": 251904,
+      "mergedCount": 503808,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1086,7 +1086,7 @@
       "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
       "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
       "sceneKeys": [],
-      "mergedCount": 24576,
+      "mergedCount": 49152,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1111,7 +1111,7 @@
       "sceneKeys": [
         "c3_missing_freq_bars"
       ],
-      "mergedCount": 64,
+      "mergedCount": 128,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1138,7 +1138,7 @@
         "c3_missing_freq",
         "b2_c3_orange_q1_variance"
       ],
-      "mergedCount": 178176,
+      "mergedCount": 356352,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1163,7 +1163,7 @@
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 153600,
+      "mergedCount": 307200,
       "updatedAt": "28/12/2026"
     }
   ],
