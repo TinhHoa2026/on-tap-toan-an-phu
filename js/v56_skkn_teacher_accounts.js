@@ -95,6 +95,15 @@ function installSkknTeacherLoginV57(){
           }
           const lbl=document.getElementById("portal-user-label");
           if(lbl)lbl.innerText=skknAcc.label;
+          // Cách ly ô API Key của GV1..GV10 khỏi khóa Admin trên máy dùng chung
+          try{
+            const keyInp=document.getElementById("ai-gemini-key");
+            const perAccKey=localStorage.getItem("GEMINI_API_KEY_CFG_"+skknAcc.code)||"";
+            if(keyInp){
+              keyInp.value=perAccKey;
+              keyInp.type="password";
+            }
+          }catch(_){}
           if(typeof global.showLoginInlineMessage==="function")global.showLoginInlineMessage("");
           if(typeof global.applyRolePermissions==="function")global.applyRolePermissions();
           const ls=document.getElementById("login-screen");if(ls)ls.classList.add("hidden");

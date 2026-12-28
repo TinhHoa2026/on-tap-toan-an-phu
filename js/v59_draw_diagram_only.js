@@ -225,6 +225,29 @@ function buildDeterministicDiagramSpecV63(plainQ,plainSol,grade,forcedMode){
     return{diagramType:"solid_3d",shape:"tetrahedron",labels:/S\.ABC/i.test(plainQ)?["S","A","B","C"]:["A","B","C","D"]};
   }
 
+  // 3b. Instant 0ms Hình học phẳng 2D chuẩn (hình bình hành, chữ nhật, hình vuông, hình thang, lục giác đều, tam giác, đường tròn)
+  if(/hình\s*bình\s*hành|hình\s*thoi/i.test(plainQ)){
+    return{diagramType:"polygon_2d",shape:"parallelogram"};
+  }
+  if(/hình\s*chữ\s*nhật|hình\s*vuông/i.test(plainQ)){
+    return{diagramType:"polygon_2d",shape:"rectangle"};
+  }
+  if(/hình\s*thang/i.test(plainQ)){
+    return{diagramType:"polygon_2d",shape:"trapezoid"};
+  }
+  if(/lục\s*giác\s*đều/i.test(plainQ)){
+    return{diagramType:"polygon_2d",shape:"regular_hexagon"};
+  }
+  if(/tam\s*giác\s*vuông/i.test(plainQ)){
+    return{diagramType:"polygon_2d",shape:"right_triangle"};
+  }
+  if(/tam\s*giác/i.test(plainQ)){
+    return{diagramType:"polygon_2d",shape:"triangle"};
+  }
+  if(/đường\s*tròn|dây\s*cung/i.test(plainQ)&&!/Oxyz/i.test(plainQ)){
+    return{diagramType:"polygon_2d",shape:"circle_chord"};
+  }
+
   // 4. Bộ nhận diện ngữ cảnh thực tế có sẵn của web
   if(typeof global.otapAutoResolveBestSceneForContext==="function"){
     try{
@@ -247,13 +270,14 @@ function buildDeterministicDiagramSpecV63(plainQ,plainSol,grade,forcedMode){
    2. GỌI GEMINI FLASH SIÊU TỐC (~1.5–3s, TẮT THINKING BUDGET) CHO VẼ HÌNH
    ========================================================================= */
 async function callFastDiagramGeminiV71(promptText,apiKey){
-  const fastModels=["gemini-2.5-flash-lite","gemini-2.5-flash","gemini-2.0-flash"];
+  const isVertexKey=/^AQ\./i.test(String(apiKey||"").trim());
+  const fastModels=isVertexKey?[]:["gemini-2.5-flash-lite","gemini-2.5-flash"];
   let lastErr=null;
 
   for(let i=0;i<fastModels.length;i++){
     const model=fastModels[i];
     const ctrl=typeof AbortController!=="undefined"?new AbortController():null;
-    const timer=ctrl?setTimeout(function(){try{ctrl.abort();}catch(_){}},12000):null;
+    const timer=ctrl?setTimeout(function(){try{ctrl.abort();}catch(_){}},6500):null;
     try{
       const url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(apiKey);
       const genCfg={
@@ -293,9 +317,14 @@ async function callFastDiagramGeminiV71(promptText,apiKey){
       lastErr=e;
     }
   }
-  // Fallback cuối cùng nếu 3 model Flash lỗi
+  // Fallback có giới hạn thời gian cứng 12s để không bao giờ bị treo vô hạn
   if(typeof global.callGeminiJsonObject==="function"){
-    return global.callGeminiJsonObject(promptText,apiKey);
+    return Promise.race([
+      global.callGeminiJsonObject(promptText,apiKey),
+      new Promise(function(_,reject){
+        setTimeout(function(){reject(new Error("Quá thời gian phản hồi AI (12s). Thầy chọn mẫu hình 0đ ở danh sách bên cạnh để vẽ tức thì nhé!"));},12000);
+      })
+    ]);
   }
   throw lastErr||new Error("Không kết nối được Gemini API.");
 }
