@@ -210,6 +210,10 @@ function scanMisplacedQuestionsAndPatternsV54(){
 }
 
 function openBatchScopeRelocateModalV54(){
+  if(global.OTAP_V84&&typeof global.OTAP_V84.openAuditModal==="function"){
+    global.OTAP_V84.openAuditModal("all");
+    return;
+  }
   let modal=document.getElementById("v54-batch-reloc-modal");
   if(!modal){
     modal=document.createElement("div");

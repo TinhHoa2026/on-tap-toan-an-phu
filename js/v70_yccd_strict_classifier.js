@@ -683,11 +683,80 @@ function resetAllV59RulesV84(){
   openYccdAuditModalV84("all");
 }
 
+function mountYccdDirectButtonsV84(){
+  const isStaff=Boolean(global.currentUser&&(global.currentUser.role==="admin"||global.currentUser.role==="teacher"));
+  if(!isStaff)return;
+
+  // 1. Nút trực tiếp trong tab Ngân hàng (cạnh nút Bổ sung BBT)
+  const bankPanel=document.getElementById("panel-bank");
+  if(bankPanel&&!bankPanel.classList.contains("hidden")){
+    const actions=bankPanel.querySelector(".panel-actions");
+    if(actions&&!document.getElementById("v84-btn-bank-yccd")){
+      const btn=document.createElement("button");
+      btn.id="v84-btn-bank-yccd";
+      btn.type="button";
+      btn.className="btn btn-sm";
+      btn.style.cssText="background:#ea580c;color:#fff;font-weight:700;white-space:nowrap;flex-shrink:0;";
+      btn.textContent="🎯 Rà soát nhãn YCCD";
+      btn.title="Rà soát & chuyển nhãn chuẩn Yêu cầu cần đạt GDPT 2018 (lọc Lệch khối / Lệch chương + nút Giữ nguyên)";
+      btn.onclick=function(){openYccdAuditModalV84("all");};
+      const toolsWrap=actions.querySelector(".v85-bank-tools-wrap,.exam-more-wrap");
+      if(toolsWrap&&toolsWrap.parentNode===actions)actions.insertBefore(btn,toolsWrap);
+      else actions.appendChild(btn);
+    }
+  }
+
+  // 2. Nút trực tiếp trong Quản trị -> 3. Quản lý chuyên sâu Ngân hàng (cạnh nút Bổ sung BBT)
+  const admBbt=document.getElementById("v76-btn-admin-bbt")||document.getElementById("v78-btn-sitewide-hygiene");
+  if(admBbt&&admBbt.parentNode&&!document.getElementById("v84-btn-admin-yccd")){
+    const btn=document.createElement("button");
+    btn.id="v84-btn-admin-yccd";
+    btn.type="button";
+    btn.className="btn btn-sm";
+    btn.style.cssText="background:#ea580c;color:#fff;font-weight:700;white-space:nowrap;";
+    btn.textContent="🎯 Rà soát nhãn YCCD";
+    btn.onclick=function(){openYccdAuditModalV84("all");};
+    admBbt.parentNode.insertBefore(btn,admBbt.nextSibling);
+  }
+}
+
+function installV84UiHooks(){
+  if(typeof global.renderQuestionBankTreePanel==="function"&&!global.renderQuestionBankTreePanel._v84UiWrapped){
+    const orig=global.renderQuestionBankTreePanel;
+    const wrap=function(){
+      const r=orig.apply(this,arguments);
+      setTimeout(mountYccdDirectButtonsV84,90);
+      return r;
+    };
+    wrap._v84UiWrapped=true;
+    global.renderQuestionBankTreePanel=wrap;
+  }
+  if(typeof global.openAdminManagementView==="function"&&!global.openAdminManagementView._v84UiWrapped){
+    const origA=global.openAdminManagementView;
+    const wrapA=function(){
+      const r=origA.apply(this,arguments);
+      setTimeout(mountYccdDirectButtonsV84,120);
+      return r;
+    };
+    wrapA._v84UiWrapped=true;
+    global.openAdminManagementView=wrapA;
+  }
+}
+
 patchLegacyClassifiersV84();
+installV84UiHooks();
 if(document.readyState==="loading"){
-  document.addEventListener("DOMContentLoaded",patchLegacyClassifiersV84);
+  document.addEventListener("DOMContentLoaded",function(){
+    patchLegacyClassifiersV84();
+    installV84UiHooks();
+    mountYccdDirectButtonsV84();
+  });
 }else{
-  setTimeout(patchLegacyClassifiersV84,120);
+  setTimeout(function(){
+    patchLegacyClassifiersV84();
+    installV84UiHooks();
+    mountYccdDirectButtonsV84();
+  },120);
 }
 
 global.OTAP_V84={

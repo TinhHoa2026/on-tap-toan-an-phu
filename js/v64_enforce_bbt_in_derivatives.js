@@ -596,26 +596,31 @@ function compactBankToolbarAndMountBbtV76(){
       bbtBtn.onclick=function(){openBatchBbtHubModalV76(global.selectedFolderGrade||"12");};
       actions.appendChild(bbtBtn);
 
-      // Gom các nút phụ vào 1 menu thả xuống "⚙️ Công cụ ▾"
+      // Gom các nút phụ vào 1 menu thả xuống "⚙️ Công cụ ▾" (1 dòng gọn đẹp, xổ xuống không che tiêu đề)
       if(secondaryBtns.length>0){
         const wrap=document.createElement("div");
-        wrap.className="exam-more-wrap";
-        wrap.style.position="relative";
+        wrap.className="v85-bank-tools-wrap";
+        wrap.style.cssText="position:relative;display:inline-flex;flex-shrink:0;";
         const toggleBtn=document.createElement("button");
         toggleBtn.type="button";
         toggleBtn.className="btn btn-outline btn-sm";
-        toggleBtn.style.fontWeight="700";
+        toggleBtn.style.cssText="font-weight:700;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;color:#1e293b;";
         toggleBtn.textContent="⚙️ Công cụ ▾";
+        const menu=document.createElement("div");
+        menu.className="v85-bank-tools-menu hidden";
+        menu.style.cssText="position:absolute;left:0;top:calc(100% + 6px);min-width:255px;padding:7px;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,0.16);z-index:260;display:flex;flex-direction:column;gap:5px;";
         toggleBtn.onclick=function(ev){
           ev.stopPropagation();
-          if(typeof global.otapToggleExamMoreMenu==="function")global.otapToggleExamMoreMenu(toggleBtn);
-          else menu.classList.toggle("hidden");
+          menu.classList.toggle("hidden");
         };
-        const menu=document.createElement("div");
-        menu.className="exam-more-menu hidden";
-        menu.style.cssText="min-width:230px;padding:6px;display:flex;flex-direction:column;gap:4px;";
+        if(!global._v85ToolsDocClickBound){
+          global._v85ToolsDocClickBound=true;
+          document.addEventListener("click",function(){
+            document.querySelectorAll(".v85-bank-tools-menu").forEach(function(m){m.classList.add("hidden");});
+          });
+        }
         secondaryBtns.forEach(function(b){
-          b.style.cssText="width:100%;justify-content:flex-start;text-align:left;background:#fff;color:#1e293b;border:1px solid #e2e8f0;font-weight:600;";
+          b.style.cssText="width:100%;justify-content:flex-start;text-align:left;white-space:nowrap;background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;font-weight:600;font-size:0.82rem;";
           menu.appendChild(b);
         });
         wrap.appendChild(toggleBtn);
