@@ -1,11 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-28T08:28:57.206Z",
+  "updatedAt": "2026-12-28T08:59:49.089Z",
   "acceptedRules": [
-    {
-      "id": "ACC_V31_SILENT_AUTO_HEAL_DAILY_ACTIONS_AND_900_QUEUE",
-      "directive": "Bật bảo trì ngầm không làm phiền GV (otapRunSilentAutoMaintenance) + workflow GitHub Actions chạy tự động hằng ngày lúc 02:00 VN; triển khai hàng đợi nộp điểm chống nghẽn 900 HS đồng loạt (jitter 0-8s + retry + mã biên lai + Apps Script LockService & CacheService)."
-    },
     {
       "id": "ACC_V31_MULTI_EXAM_ROOM_TASK1_SOURCES_STRICT_VD_AND_SVG_PRO",
       "directive": "Phòng thi hỗ trợ nạp nhiều đề trong 1 mã phòng để tự phát xoay vòng cố định theo tên HS chống copy; Tác vụ 1 Giao việc AI hỗ trợ tạo đề từ đề có sẵn, từ file Word/PDF đính kèm (mã hóa trực tiếp OMML->Web HTML không cần LaTeX) và từ nhân bản; khóa bắt buộc 100% câu [VD] là bài toán thực tế; nâng cấp đồ họa SVG Pro (gradient/bóng mềm) + nén WebP tự động cho ảnh Nano Banana 3."
@@ -274,6 +270,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động lên một vật tại điểm O theo hai phương vuông\"",
       "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "TOVR_my70mtsv",
+      "qFp": "trong mặt phẳng oxy cho hai vectơ overrightarrow u = 2 -1 và overrightarrow v = m 6 tìm tham số m để overright",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong mặt phẳng Oxy, cho hai vectơ u = (2; -1) và v = (m; 6). Tìm tham số m\"",
+      "updatedAt": "28/12/2026"
     }
   ],
   "errorRules": [
@@ -425,9 +428,9 @@
       "updatedAt": "21/12/2026"
     },
     {
-      "id": "OVR_my6zo8bb",
+      "id": "OVR_my70mtsv",
       "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí \"",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong mặt phẳng Oxy, cho hai vectơ u = (2; -1) và v = (m; 6). Tìm tham số m\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "28/12/2026"
@@ -454,33 +457,32 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "OVR_my70j5e4",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [NB] → [ĐS] cho câu \"Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "28/12/2026"
-    },
-    {
-      "id": "OVR_my70kyju",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [ĐS] cho câu \"Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có A(1; 1), B(4; 1) và C(1; 5)\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "28/12/2026"
-    },
-    {
-      "id": "OVR_my70lyco",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Hai lực F1 và F2 cùng tác động lên một vật tại điểm O theo hai phương vuông\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "28/12/2026"
     }
   ],
   "learnedPatterns": [
+    {
+      "id": "PAT_EDIT_my70j6k7",
+      "_fp": "cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai xét tính đúng sai của các mệnh đề sa",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "lessonId": "T10_C1_B1",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C1_EDIT_735",
+      "title": "Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậ",
+      "exemplarStem": "Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. Xét tính đúng sai của các mệnh đề sau:",
+      "methodSummary": "a) Đúng. Biểu thức $2x+1=5$ chưa xác định được tính đúng sai ngay, khi gán cho $x$ một giá trị số thực cụ thể thì nó trở thành một mệnh đề đúng hoặc sai. b) Đúng. Thêm cụm từ \"không phải\" vào trước vị ngữ của mệnh đề khẳ",
+      "sceneKey": "",
+      "createdAt": "28/12/2026",
+      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
+      "lessonTitle": "Bài 1. Mệnh đề",
+      "archetypeKey": "T10_C1__BIEU_DE_LIEN_MENH_PHAT_PHUONG",
+      "canonicalTitle": "Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậ",
+      "sceneKeys": [],
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "28/12/2026"
+    },
     {
       "id": "PAT_PDF_my4gobrr_1",
       "grade": "10",
@@ -502,7 +504,7 @@
       "sceneKeys": [
         "ven_hai_clb"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -526,7 +528,7 @@
       "sceneKeys": [
         "khung_gio_tap_hop"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -550,7 +552,7 @@
       "sceneKeys": [
         "ven_ba_nen_tang"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -569,7 +571,7 @@
       "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
       "archetypeKey": "T10_C2__CONG_DINH_DU_KH_LOAI_MY",
       "sceneKeys": [],
-      "mergedCount": 2,
+      "mergedCount": 4,
       "levelTier": "chuan"
     },
     {
@@ -591,7 +593,7 @@
       "archetypeKey": "T10_C2__CONG_DINH_DU_KHUNG_LOAI_MY",
       "canonicalTitle": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh tra",
       "sceneKeys": [],
-      "mergedCount": 2,
+      "mergedCount": 4,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -616,7 +618,7 @@
       "sceneKeys": [
         "mien_nghiem_doanh_thu"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -640,7 +642,7 @@
       "sceneKeys": [
         "mien_nghiem_dinh_duong"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -664,7 +666,7 @@
       "sceneKeys": [
         "mien_nghiem_thue_xe"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -688,7 +690,7 @@
       "sceneKeys": [
         "trac_dia_hai_moc"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -712,7 +714,7 @@
       "sceneKeys": [
         "ho_sinh_thai_cosin"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -736,7 +738,7 @@
       "sceneKeys": [
         "do_thap_giac_ke"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -758,7 +760,7 @@
       "archetypeKey": "T10_C5__DIEM_GHEP_KHONG_KIEM_LIEU_MON",
       "canonicalTitle": "Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nh",
       "sceneKeys": [],
-      "mergedCount": 2,
+      "mergedCount": 4,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -778,7 +780,7 @@
       "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
       "archetypeKey": "T10_C5__GHEP_KHONG_LIEU_NHOM",
       "sceneKeys": [],
-      "mergedCount": 4,
+      "mergedCount": 8,
       "levelTier": "chuan"
     },
     {
@@ -800,7 +802,7 @@
       "archetypeKey": "T10_C5__GHEP_KHOANG_KHONG_LIEU_NHOM_THIEN",
       "canonicalTitle": "Cho mẫu số liệu không ghép nhóm: $2, 4, 6, 8, 10$. Khoảng biến thiên",
       "sceneKeys": [],
-      "mergedCount": 4,
+      "mergedCount": 8,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -825,7 +827,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -849,7 +851,49 @@
       "sceneKeys": [
         "robot_lo_trinh_oxy"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
+      "updatedAt": "28/12/2026"
+    },
+    {
+      "id": "PAT_MOVED_1798446530583",
+      "title": "Trong mặt phẳng $Oxy$, cho hai vectơ $\\overrightarrow{u",
+      "canonicalTitle": "Trong mặt phẳng $Oxy$, cho hai vectơ $\\overrightarrow{u",
+      "grade": "10",
+      "chapterId": "T10_C7",
+      "lessonId": "T10_C7_B19",
+      "level": "TH",
+      "sceneKey": "",
+      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 10 – T10_C4 [TH].",
+      "manualOverride": true,
+      "updatedAt": "28/12/2026",
+      "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
+      "lessonTitle": "Bài 19. Phương trình đường thẳng",
+      "archetypeKey": "T10_C7__MAT_OVERRIGHTARROW_OXY_PHANG_VECTO",
+      "sceneKeys": [],
+      "mergedCount": 2,
+      "levelTier": "chuan"
+    },
+    {
+      "id": "PAT_EDIT_my70kzn5",
+      "_fp": "trong mặt phẳng tọa độ oxy cho tam giác abc có a 1 1 b 4 1 và c 1 5 xét tính đúng sai của các khẳng định sau",
+      "grade": "10",
+      "chapterId": "T10_C7",
+      "lessonId": "T10_C7_B19",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C4_EDIT_081",
+      "title": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4;",
+      "exemplarStem": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4; 1)$ và $C(1; 5)$. Xét tính đúng sai của các khẳng định sau:",
+      "methodSummary": "a) Đúng; b) Đúng; c) Sai (Chu vi $= 3+4+5 = 12$); d) Đúng.",
+      "sceneKey": "",
+      "createdAt": "28/12/2026",
+      "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
+      "lessonTitle": "Bài 19. Phương trình đường thẳng",
+      "archetypeKey": "T10_C7__ABC_DO_GIAC_MAT_OXY_PHANG",
+      "canonicalTitle": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4;",
+      "sceneKeys": [],
+      "mergedCount": 2,
+      "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
     {
@@ -873,7 +917,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -898,7 +942,7 @@
       "sceneKeys": [
         "tidal_wave"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -923,7 +967,7 @@
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 7372800,
+      "mergedCount": 14745600,
       "updatedAt": "28/12/2026"
     },
     {
@@ -947,7 +991,7 @@
       "sceneKeys": [
         "c1_notebook_avg_cost"
       ],
-      "mergedCount": 7372800,
+      "mergedCount": 14745600,
       "updatedAt": "28/12/2026"
     },
     {
@@ -971,7 +1015,7 @@
       "sceneKeys": [
         "b2_c1_hydroponic_conc"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -995,7 +1039,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1019,7 +1063,7 @@
       "sceneKeys": [
         "open_tank"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1044,7 +1088,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1070,7 +1114,7 @@
         "c1_river_fiber_cable",
         "b2_c1_glass_tank_2x"
       ],
-      "mergedCount": 8552448,
+      "mergedCount": 17104896,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1093,7 +1137,7 @@
         "c2_stage_lamp_3cables",
         "can_bang_den_treo"
       ],
-      "mergedCount": 9732096,
+      "mergedCount": 19464192,
       "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
       "updatedAt": "28/12/2026"
@@ -1119,7 +1163,7 @@
       "sceneKeys": [
         "c2_laser_mirror_oxy"
       ],
-      "mergedCount": 7372800,
+      "mergedCount": 14745600,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1143,7 +1187,7 @@
       "sceneKeys": [
         "c2_flycam_stadium_xyz"
       ],
-      "mergedCount": 7372800,
+      "mergedCount": 14745600,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1167,7 +1211,7 @@
       "sceneKeys": [
         "b2_c2_two_balloons_xyz"
       ],
-      "mergedCount": 2359296,
+      "mergedCount": 4718592,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1191,7 +1235,7 @@
       "sceneKeys": [
         "b2_c2_crane_work_xyz"
       ],
-      "mergedCount": 2359296,
+      "mergedCount": 4718592,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1213,7 +1257,7 @@
       "archetypeKey": "T12_C2__GIAN_KHONG_OXYZ_VEC_VECTO",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -3)$ và $ve",
       "sceneKeys": [],
-      "mergedCount": 3072,
+      "mergedCount": 6144,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1242,7 +1286,7 @@
         "b2_c3_cycling_iqr_hist",
         "thong_ke_gop_mau"
       ],
-      "mergedCount": 12091392,
+      "mergedCount": 24182784,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1264,7 +1308,7 @@
       "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
       "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
       "sceneKeys": [],
-      "mergedCount": 1179648,
+      "mergedCount": 2359296,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1289,7 +1333,7 @@
       "sceneKeys": [
         "c3_missing_freq_bars"
       ],
-      "mergedCount": 3072,
+      "mergedCount": 6144,
       "levelTier": "chuan",
       "updatedAt": "28/12/2026"
     },
@@ -1316,7 +1360,7 @@
         "c3_missing_freq",
         "b2_c3_orange_q1_variance"
       ],
-      "mergedCount": 8552448,
+      "mergedCount": 17104896,
       "updatedAt": "28/12/2026"
     },
     {
@@ -1341,51 +1385,8 @@
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 7372800,
+      "mergedCount": 14745600,
       "updatedAt": "28/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my70j6k7",
-      "_fp": "cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai xét tính đúng sai của các mệnh đề sa",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "lessonId": "T10_C1_B1",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "T10_C1_EDIT_735",
-      "title": "Dạng GV chuẩn hóa (T10_C1): Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậ",
-      "exemplarStem": "Cho các mệnh đề và phát biểu liên quan đến số học và phương trình bậc hai. Xét tính đúng sai của các mệnh đề sau:",
-      "methodSummary": "a) Đúng. Biểu thức $2x+1=5$ chưa xác định được tính đúng sai ngay, khi gán cho $x$ một giá trị số thực cụ thể thì nó trở thành một mệnh đề đúng hoặc sai. b) Đúng. Thêm cụm từ \"không phải\" vào trước vị ngữ của mệnh đề khẳ",
-      "sceneKey": "",
-      "createdAt": "28/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my70kzn5",
-      "_fp": "trong mặt phẳng tọa độ oxy cho tam giác abc có a 1 1 b 4 1 và c 1 5 xét tính đúng sai của các khẳng định sau",
-      "grade": "10",
-      "chapterId": "T10_C4",
-      "lessonId": "T10_C4_B10",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "T10_C4_EDIT_081",
-      "title": "Dạng GV chuẩn hóa (T10_C4): Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4;",
-      "exemplarStem": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4; 1)$ và $C(1; 5)$. Xét tính đúng sai của các khẳng định sau:",
-      "methodSummary": "a) Đúng; b) Đúng; c) Sai (Chu vi $= 3+4+5 = 12$); d) Đúng.",
-      "sceneKey": "",
-      "createdAt": "28/12/2026"
-    },
-    {
-      "id": "PAT_MOVED_1798446530583",
-      "title": "Trong mặt phẳng $Oxy$, cho hai vectơ $\\overrightarrow{u",
-      "canonicalTitle": "Trong mặt phẳng $Oxy$, cho hai vectơ $\\overrightarrow{u",
-      "grade": "10",
-      "chapterId": "T10_C4",
-      "lessonId": "T10_C4_B11",
-      "level": "TH",
-      "sceneKey": "",
-      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 10 – T10_C4 [TH].",
-      "manualOverride": true,
-      "updatedAt": "15:28:50 28/12/2026"
     }
   ],
   "runtimePatches": [
