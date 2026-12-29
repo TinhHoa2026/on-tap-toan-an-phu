@@ -77,6 +77,25 @@ function hasRealVisualMarkupV88(str){
   return false;
 }
 
+function extractExplicitSvgBlockV90(str){
+  const s=String(str||"");
+  if(!s)return "";
+  const mWrap=s.match(/<div\b[^>]*class=["'][^"']*(?:ms-svg-wrap|otap-sol-vis-wrap)[^"']*["'][^>]*>[\s\S]*?<\/svg>[\s\S]*?<\/div>/i);
+  if(mWrap)return mWrap[0];
+  const mSvg=s.match(/<svg\b(?![^>]*class=["'][^"']*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)[\s\S]*?<\/svg>/i);
+  if(mSvg)return "<div class=\"ms-svg-wrap\" data-gemini-sol=\"1\">"+mSvg[0]+"</div>";
+  return "";
+}
+
+function stripAllVisualsExceptMathV90(str){
+  return String(str||"")
+    .replace(/<div\b[^>]*class=["'][^"']*(?:ms-svg-wrap|otap-sol-vis-wrap)[^"']*["'][^>]*>[\s\S]*?<\/svg>[\s\S]*?<\/div>/gi,"")
+    .replace(/<svg\b(?![^>]*class=["'][^"']*\bmt-(?:sqrt-svg|hat-svg|cases-brace|delim-svg)\b)[\s\S]*?<\/svg>/gi,"")
+    .replace(/<img\b[^>]+src=["']data:image\/[^"']+["'][^>]*>/gi,"")
+    .replace(/\[(?:DIAGRAM|WEB_MODEL)\s*:[\s\S]*?\]/gi,"")
+    .trim();
+}
+
 function installAntiPhantomDiagramGuardV88(){
   // 1A. Khóa cứng ensureVisualConsistency: KHÔNG tự chế hình nếu chuỗi không có mã hình tường minh
   if(typeof global.ensureVisualConsistency==="function"&&!global.ensureVisualConsistency._v88Strict){
@@ -95,7 +114,7 @@ function installAntiPhantomDiagramGuardV88(){
     global.ensureVisualConsistency=strictEnsure;
   }
 
-  // 1B. Khóa otapAutoResolveBestSceneForContext khi gọi ngầm ở tầng render (chỉ cho phép gọi chủ động khi bấm nút Vẽ hình)
+  // 1B. Khóa otapAutoResolveBestSceneForContext khi gọi ngầm ở tầng render
   if(typeof global.otapAutoResolveBestSceneForContext==="function"&&!global.otapAutoResolveBestSceneForContext._v88Guarded){
     const origRes=global.otapAutoResolveBestSceneForContext;
     const guardedRes=function(){
@@ -108,44 +127,113 @@ function installAntiPhantomDiagramGuardV88(){
     global.otapAutoResolveBestSceneForContext=guardedRes;
   }
 
-  // 1C. Khi bấm "Lưu thay đổi" trong Modal Sửa câu: nếu GV đã xóa sạch hình ở #eq-q / #eq-sol, XÓA HẲN luôn hình cũ (không tự khôi phục lại!)
-  if(typeof global.saveEditedQuestionFromModal==="function"&&!global.saveEditedQuestionFromModal._v88Wrapped){
-    const origSave=global.saveEditedQuestionFromModal;
+  // 1B2. Chặn otapStripMismatchedRealworldVisual xóa nhầm SVG mà GV vừa dán từ Gemini Web
+  if(typeof global.otapStripMismatchedRealworldVisual==="function"&&!global.otapStripMismatchedRealworldVisual._v90Safe){
+    const origStrip=global.otapStripMismatchedRealworldVisual;
+    const safeStrip=function(qObj){
+      if(qObj&&(/data-gemini-sol/i.test(String(qObj.q||""))||/data-gemini-sol/i.test(String(qObj.solution||"")))){
+        return qObj;
+      }
+      return origStrip.apply(this,arguments);
+    };
+    safeStrip._v90Safe=true;
+    global.otapStripMismatchedRealworldVisual=safeStrip;
+  }
+
+  // 1C. BẢO TOÀN 100% HÌNH SVG DÁN TỪ GEMINI WEB & XÓA SẠCH HÌNH KHI BẤM "💾 Lưu thay đổi" (saveEditedQuestionInBank)
+  if(typeof global.saveEditedQuestionInBank==="function"&&!global.saveEditedQuestionInBank._v90Wrapped){
+    const origSave=global.saveEditedQuestionInBank;
     const wrappedSave=function(){
-      const qEl=document.getElementById("eq-q");
-      const solEl=document.getElementById("eq-sol");
-      const qHas=hasRealVisualMarkupV88(qEl&&qEl.value);
-      const sHas=hasRealVisualMarkupV88(solEl&&solEl.value);
+      const qId=String((document.getElementById("eq-id")&&document.getElementById("eq-id").value)||"").trim();
+      const qVal=String((document.getElementById("eq-q")&&document.getElementById("eq-q").value)||"");
+      const sVal=String((document.getElementById("eq-solution")&&document.getElementById("eq-solution").value)||"");
+      const qHas=hasRealVisualMarkupV88(qVal);
+      const sHas=hasRealVisualMarkupV88(sVal);
+      const pastedQSvg=extractExplicitSvgBlockV90(qVal);
+      const pastedSolSvg=extractExplicitSvgBlockV90(sVal);
+
       const r=origSave.apply(this,arguments);
-      // Nếu người dùng đã xóa hình ở ô nhập -> xóa luôn _rawSource và không giữ hình ma
+
       try{
-        const qId=(document.getElementById("eq-id")&&document.getElementById("eq-id").value)||"";
         if(qId&&Array.isArray(global.ALL_QUESTIONS)){
-          const qObj=global.ALL_QUESTIONS.find(function(x){return x&&x.id===qId;});
+          const qObj=global.ALL_QUESTIONS.find(function(x){return x&&String(x.id||"")===qId;});
           if(qObj){
-            if(!qHas&&qObj.q){
-              qObj.q=String(qObj.q)
-                .replace(/<div\b[^>]*class=["'][^"']*(?:ms-svg-wrap|otap-sol-vis-wrap)[^"']*["'][^>]*>[\s\S]*?<\/svg>[\s\S]*?<\/div>/gi,"")
-                .replace(/<svg\b(?![^>]*class=["'][^"']*\bmt-)[\s\S]*?<\/svg>/gi,"")
-                .replace(/<img\b[^>]+src=["']data:image\/[^"']+["'][^>]*>/gi,"")
-                .trim();
-              if(qObj._rawSource)qObj._rawSource.q=String(qObj._rawSource.q||"").replace(/\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi,"").trim();
+            let touched=false;
+            // Đề bài: nếu có dán SVG mà origSave làm mất -> gắn lại nguyên vẹn; nếu GV đã xóa hình -> xóa sạch!
+            if(pastedQSvg&&!hasRealVisualMarkupV88(qObj.q)){
+              qObj.q=String(qObj.q||"").trim()+" "+pastedQSvg;
+              if(qObj._rawSource)qObj._rawSource.q=stripAllVisualsExceptMathV90(qObj._rawSource.q)+"\n"+pastedQSvg;
+              touched=true;
+            }else if(!qHas&&hasRealVisualMarkupV88(qObj.q)){
+              qObj.q=stripAllVisualsExceptMathV90(qObj.q);
+              if(qObj._rawSource)qObj._rawSource.q=stripAllVisualsExceptMathV90(qObj._rawSource.q);
+              touched=true;
             }
-            if(!sHas&&qObj.solution){
-              qObj.solution=String(qObj.solution)
-                .replace(/<div\b[^>]*class=["'][^"']*(?:ms-svg-wrap|otap-sol-vis-wrap)[^"']*["'][^>]*>[\s\S]*?<\/svg>[\s\S]*?<\/div>/gi,"")
-                .replace(/<svg\b(?![^>]*class=["'][^"']*\bmt-)[\s\S]*?<\/svg>/gi,"")
-                .replace(/<img\b[^>]+src=["']data:image\/[^"']+["'][^>]*>/gi,"")
-                .trim();
-              if(qObj._rawSource)qObj._rawSource.solution=String(qObj._rawSource.solution||"").replace(/\[(?:DIAGRAM|WEB_MODEL):[\s\S]*?\]/gi,"").trim();
+            // Lời giải: nếu có dán SVG mà origSave làm mất -> gắn lại nguyên vẹn; nếu GV đã xóa hình -> xóa sạch!
+            if(pastedSolSvg&&!hasRealVisualMarkupV88(qObj.solution)){
+              qObj.solution=String(qObj.solution||"").trim()+" "+pastedSolSvg;
+              if(qObj._rawSource)qObj._rawSource.solution=stripAllVisualsExceptMathV90(qObj._rawSource.solution)+"\n"+pastedSolSvg;
+              touched=true;
+            }else if(!sHas&&hasRealVisualMarkupV88(qObj.solution)){
+              qObj.solution=stripAllVisualsExceptMathV90(qObj.solution);
+              if(qObj._rawSource)qObj._rawSource.solution=stripAllVisualsExceptMathV90(qObj._rawSource.solution);
+              touched=true;
+            }
+            if(touched){
+              qObj._bankEditedTs=Date.now();
+              if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
+                const saved=global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]);
+                const sIdx=saved.findIndex(function(x){return x&&String(x.id||"")===qId;});
+                if(sIdx>=0)saved[sIdx]=qObj;else saved.push(qObj);
+                global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
+              }
+              setTimeout(function(){
+                try{
+                  const ap=document.getElementById("view-admin-panel");
+                  if(ap&&!ap.classList.contains("hidden")&&typeof global.renderAdminQuestionManager==="function"){
+                    global.renderAdminQuestionManager(true);
+                  }
+                  const bp=document.getElementById("panel-bank");
+                  if(bp&&!bp.classList.contains("hidden")&&typeof global.renderQuestionBankTreePanel==="function"){
+                    global.renderQuestionBankTreePanel();
+                  }
+                }catch(_){}
+              },60);
             }
           }
         }
       }catch(_){}
       return r;
     };
-    wrappedSave._v88Wrapped=true;
-    global.saveEditedQuestionFromModal=wrappedSave;
+    wrappedSave._v90Wrapped=true;
+    global.saveEditedQuestionInBank=wrappedSave;
+  }
+
+  // 1D. Bảo đảm nút "👁️ Xem thử" trong Sửa câu cũng hiển thị nguyên vẹn SVG Lời giải vừa dán
+  if(typeof global.previewDraftQuestionFromEditModal==="function"&&!global.previewDraftQuestionFromEditModal._v90Wrapped){
+    const origPrev=global.previewDraftQuestionFromEditModal;
+    const wrappedPrev=function(){
+      const sVal=String((document.getElementById("eq-solution")&&document.getElementById("eq-solution").value)||"");
+      const pastedSolSvg=extractExplicitSvgBlockV90(sVal);
+      const r=origPrev.apply(this,arguments);
+      if(pastedSolSvg){
+        setTimeout(function(){
+          const body=document.getElementById("preview-q-body")||document.querySelector("#preview-question-modal .modal-box");
+          if(body&&body.innerHTML.indexOf("data-gemini-sol")===-1){
+            const solBox=body.querySelector("div[style*='background:#eff6ff'], div[style*='border-left']");
+            if(solBox){
+              const holder=document.createElement("div");
+              holder.style.marginTop="8px";
+              holder.innerHTML=pastedSolSvg;
+              solBox.appendChild(holder);
+            }
+          }
+        },40);
+      }
+      return r;
+    };
+    wrappedPrev._v90Wrapped=true;
+    global.previewDraftQuestionFromEditModal=wrappedPrev;
   }
 }
 
