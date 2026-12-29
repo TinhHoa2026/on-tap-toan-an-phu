@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-29T07:04:43.728Z",
+  "updatedAt": "2026-12-29T10:15:28.467Z",
   "acceptedRules": [
     {
       "id": "TOVR_my4fpzlo",
@@ -1592,10 +1592,10 @@
     {
       "id": "PAT_EDIT_my74pvc9",
       "_fp": "một giáo viên thống kê thời gian tự học mỗi ngày tính bằng phút của 40 học sinh trong một lớp học bảng tần số ",
-      "grade": "12",
-      "chapterId": "T12_C3",
-      "lessonId": "T12_C3_B10",
-      "level": "VD",
+      "grade": "11",
+      "chapterId": "T11_C3",
+      "lessonId": "T11_C3_B8",
+      "level": "TH",
       "source": "teacher_pasted_realworld",
       "subtopic_tag": "T12_C3_EDIT_249",
       "title": "Một giáo viên thống kê thời gian tự học mỗi ngày (tính bằng phút) củ",
@@ -1610,7 +1610,8 @@
       "sceneKeys": [],
       "mergedCount": 1855425871872,
       "levelTier": "chuan",
-      "updatedAt": "29/12/2026"
+      "updatedAt": "29/12/2026",
+      "manualOverride": true
     },
     {
       "id": "PAT_PDF_T12_C3_BATTERY_STDDEV",
