@@ -179,7 +179,8 @@ function renderFullQuestionHtml(qObj){
     try{ stem = global.convertLatexToMathTypeFormat(stem, false, qCopy); }catch(_){}
   }
   let body = `<div style="font-size:0.94rem;line-height:1.65;color:#0f172a;margin-bottom:8px;">${stem}</div>`;
-  if(qCopy.type === "mcq" && Array.isArray(qCopy.options)){
+  otapReconcileMcqAnswerAndSolution(qCopy);
+if(qCopy.type === "mcq" && Array.isArray(qCopy.options)){
     body += `<div style="display:grid;gap:4px;margin-bottom:8px;">` +
       qCopy.options.map((op, i) => {
         const isAns = Number(qCopy.answer) === i;
@@ -210,6 +211,51 @@ function cleanOrphanLatex(str){
     .replace(/\\left\./g, "")
     .replace(/\s{2,}/g, " ")
     .trim();
+}
+
+
+function otapReconcileMcqAnswerAndSolution(qObj){
+  if(!qObj || typeof qObj !== "object" || qObj.type !== "mcq") return qObj;
+  const opts = Array.isArray(qObj.options) ? qObj.options : [];
+  if(opts.length !== 4) return qObj;
+  const norm = (s) => String(s ?? "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\$/g, "")
+    .replace(/^[A-Da-d][\.\)\s]+/, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  const letters = ["A", "B", "C", "D"];
+  let ansIdx = (typeof qObj.answer === "number" && qObj.answer >= 0 && qObj.answer < 4) ? qObj.answer : -1;
+  const solStr = String(qObj.solution || "");
+
+  // Nếu lời giải nhắc rõ tọa độ/biểu thức thỏa mãn (vd: điểm M(1; 0) thuộc miền nghiệm...) thì ưu tiên khớp với phương án tương ứng
+  const mPoint = solStr.match(/(?:điểm|giá trị|đáp số|kết quả)\s+([A-Za-z0-9_]+\s*\([^)]+\)|[^\s.,;]+)\s+(?:thuộc|thỏa mãn|đúng|là)/i);
+  if(mPoint){
+    const targetNorm = norm(mPoint[1]);
+    if(targetNorm.length >= 2){
+      const hitIdx = opts.findIndex(o => {
+        const on = norm(o);
+        return on && (on === targetNorm || on.includes(targetNorm) || targetNorm.includes(on));
+      });
+      if(hitIdx !== -1 && hitIdx !== ansIdx){
+        ansIdx = hitIdx;
+        qObj.answer = hitIdx;
+        if(qObj._rawSource) qObj._rawSource.answer = hitIdx;
+      }
+    }
+  }
+  if(ansIdx < 0 || ansIdx > 3) ansIdx = 0;
+  const curLetter = letters[ansIdx];
+
+  // Chuẩn hóa mọi câu chốt "phương án X" / "đáp án X" / "chọn X" trong lời giải về đúng chữ cái theo vị trí hiện tại
+  const fixLetter = (txt) => String(txt || "")
+    .replace(/((?:phương án|đáp án(?:\s*đúng)?(?:\s*là)?|chọn)\s*[:\s]*)\b[A-D]\b/gi, `$1${curLetter}`);
+  qObj.solution = fixLetter(qObj.solution);
+  if(qObj._rawSource && qObj._rawSource.solution){
+    qObj._rawSource.solution = fixLetter(qObj._rawSource.solution);
+  }
+  return qObj;
 }
 
 function quickMathAuditQuestion(q){
@@ -413,7 +459,7 @@ async function runAiBlindSolveBatch(){
     statements: Array.isArray(q.statements) ? q.statements.map(s => String((s&&s.text)||"").replace(/<[^>]+>/g," ").trim()) : undefined
   }));
   const prompt = `Bạn là Chuyên gia Toán THPT GDPT 2018 – KNTT. Hãy GIẢI ĐỘC LẬP từng câu sau (tính toán thật kỹ số học, kiểm tra yêu cầu làm tròn).
-Chỉ trả về JSON mảng: [{"id":"...","answer":"kết quả","solution":"lời giải ngắn gọn chính xác","note":"cảnh báo nếu thiếu yêu cầu làm tròn"}]
+QUY TẮC CHỐNG XUNG ĐỘT KHI TRỘN ĐÁP ÁN: KHÔNG gắn cố định chữ cái A/B/C/D theo thứ tự sinh nháp; khi nêu đáp án/điểm/giá trị đúng trong lời giải phải khớp đúng phương án thực tế (vd: M(1; 0) thì lấy đúng chỉ số/nội dung phương án chứa M(1; 0)). Chỉ trả về JSON mảng: [{"id":"...","answer":"kết quả","solution":"lời giải ngắn gọn chính xác","note":"cảnh báo nếu thiếu yêu cầu làm tròn"}]
 DANH SÁCH:
 ${JSON.stringify(blindItems)}`;
   try{
@@ -813,6 +859,20 @@ if(typeof global.otapIsWarningSuppressedByTeacher === "function"){
   global.otapIsWarningSuppressedByTeacher = function(qObj, reasonStr){
     if(isQuestionCertified(qObj)) return true;
     return _origSup.apply(this, arguments);
+  };
+}
+
+
+if (typeof global.otapReconcileMcqAnswerAndSolution !== "function") {
+  global.otapReconcileMcqAnswerAndSolution = otapReconcileMcqAnswerAndSolution;
+}
+// Tự động đồng bộ đáp án & chữ cái lời giải khi nạp/hiển thị câu MCQ từ JSON
+if (typeof global.applyMathTypeConversionToQuestion === "function" && !global._v94_2_mtHooked) {
+  global._v94_2_mtHooked = true;
+  const _origMt = global.applyMathTypeConversionToQuestion;
+  global.applyMathTypeConversionToQuestion = function(qObj, forceReconvert) {
+    const res = _origMt.apply(this, arguments);
+    return otapReconcileMcqAnswerAndSolution(res);
   };
 }
 
