@@ -1,6 +1,6 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-29T05:49:37.620Z",
+  "updatedAt": "2026-12-29T05:52:47.102Z",
   "acceptedRules": [
     {
       "id": "AUTO_ED_my4cru86",
@@ -1628,6 +1628,21 @@
       ],
       "mergedCount": 109437470945103050000,
       "updatedAt": "29/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my8adt4w",
+      "_fp": "cho tam giác abc có trọng tâm g biểu thị vectơ overrightarrow ag theo hai vectơ overrightarrow ab và overright",
+      "grade": "10",
+      "chapterId": "T10_C4",
+      "lessonId": "T10_C4_B9",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C4_EDIT_392",
+      "title": "Dạng GV chuẩn hóa (T10_C4 · VD): Cho tam giác $ABC$ có trọng tâm $G$. Biểu thị vectơ $\\overrightarrow",
+      "exemplarStem": "Cho tam giác $ABC$ có trọng tâm $G$. Biểu thị vectơ $\\overrightarrow{AG}$ theo hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$.",
+      "methodSummary": "$\\overrightarrow{AG} = \\frac{1}{3}\\overrightarrow{AB} + \\frac{1}{3}\\overrightarrow{AC}$.",
+      "sceneKey": "",
+      "createdAt": "29/12/2026"
     }
   ]
 }
