@@ -424,11 +424,58 @@ ${JSON.stringify(blindItems)}`;
     const m = String(res.text || "").match(/\[[\s\S]*\]/);
     if(!m) throw new Error("AI không trả về JSON mảng hợp lệ.");
     const arr = JSON.parse(m[0]);
+    const normCmpVal = (s) => String(s ?? "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\$/g, "")
+      .replace(/^[A-Da-d][\.\)\s]+/, "")
+      .replace(/\s+/g, "")
+      .replace(",", ".")
+      .toLowerCase()
+      .trim();
+
     const rows = batch.map(q => {
       const aiR = arr.find(x => x && x.id === q.id) || null;
       const iss = quickMathAuditQuestion(q);
-      if(aiR && String(aiR.answer || "").trim() !== String(q.answer ?? "").trim()){
-        iss.push({ code:"AI_DIFF", msg:`Lệch chuyên gia AI: Ngân hàng ghi '${q.answer}' vs AI giải '${aiR.answer}'` });
+      if(aiR && aiR.answer !== undefined && aiR.answer !== null){
+        const aiRaw = String(aiR.answer).trim();
+        const aiNorm = normCmpVal(aiRaw);
+        let isMatch = false;
+
+        if(q.type === "mcq" && Array.isArray(q.options) && q.options.length > 0){
+          const ansIdx = Number(q.answer);
+          const ansLetter = ["A","B","C","D"][ansIdx] || "";
+          const ansOptText = q.options[ansIdx] !== undefined ? String(q.options[ansIdx]) : "";
+          const ansOptNorm = normCmpVal(ansOptText);
+          // Khớp theo chỉ số 0..3, theo chữ cái A..D, hoặc theo nội dung phương án (vd: 0 -> "2")
+          if(aiNorm === String(ansIdx) || aiRaw.toUpperCase() === ansLetter || (ansOptNorm && aiNorm === ansOptNorm)){
+            isMatch = true;
+          }
+          if(!isMatch){
+            iss.push({
+              code:"AI_DIFF",
+              msg:`Lệch chuyên gia AI: Ngân hàng chọn ${ansLetter || ansIdx} (${ansOptText.replace(/<[^>]+>/g,"").replace(/\$/g,"").trim()}) vs AI giải '${aiRaw}'`
+            });
+          }
+        }else if(q.type === "tf" && Array.isArray(q.statements)){
+          const bankTf = q.statements.map(s => (s && s.correct) ? "D" : "S").join("");
+          const aiTf = aiRaw.toUpperCase().replace(/[^ĐDSFTRUEFALSE]/g, "").replace(/Đ/g,"D").replace(/TRUE/g,"D").replace(/FALSE/g,"S").replace(/F/g,"S");
+          if(normCmpVal(aiRaw) === normCmpVal(q.answer) || (aiTf && aiTf === bankTf)){
+            isMatch = true;
+          }
+          if(!isMatch){
+            iss.push({ code:"AI_DIFF", msg:`Lệch chuyên gia AI (Đúng/Sai): Ngân hàng ghi '${bankTf}' vs AI giải '${aiRaw}'` });
+          }
+        }else{
+          const bankNorm = normCmpVal(q.answer);
+          const aiNum = parseFloat(aiNorm);
+          const bankNum = parseFloat(bankNorm);
+          if(aiNorm === bankNorm || (isFinite(aiNum) && isFinite(bankNum) && Math.abs(aiNum - bankNum) <= 0.01)){
+            isMatch = true;
+          }
+          if(!isMatch){
+            iss.push({ code:"AI_DIFF", msg:`Lệch chuyên gia AI: Ngân hàng ghi '${q.answer}' vs AI giải '${aiRaw}'` });
+          }
+        }
       }
       return { q, issues: iss, aiResult: aiR };
     });
