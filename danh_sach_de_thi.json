@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:55:33.463Z",
+  "updatedAt": "2026-12-29T10:22:57.295Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -12010,6 +12010,21 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 24,
       "_updatedTs": 1798538023317
+    },
+    {
+      "id": "AI_DE_11_81290_D01_0",
+      "grade": "11",
+      "chapterId": "T11_C1",
+      "levelTier": "co_ban",
+      "title": "Đề ôn luyện – Khối 11 – Đề 01",
+      "examCategory": "practice",
+      "testSubCategory": "",
+      "durationMinutes": 15,
+      "strictMode": false,
+      "password": "",
+      "maxTabSwitches": 2,
+      "matrix": [],
+      "seqNumber": 1
     }
   ],
   "pools": {
@@ -47567,6 +47582,68 @@
           "slotIndex": 5
         }
       }
+    ],
+    "AI_DE_11_81290_D01_0": [
+      {
+        "id": "AI_DE_11_81290_D01_0_Q1",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
+        "type": "tf",
+        "level": "",
+        "points": 1,
+        "subtopic_tag": "",
+        "realworld_archetype": "",
+        "realworld_scene": "",
+        "q": "Một giáo viên thống kê thời gian tự học mỗi ngày (tính bằng phút) của $40$ học sinh lớp 11A. Kết quả được ghi lại trong bảng tần số ghép nhóm sau:\n[DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (phút)\",\"row2Label\":\"Số HS\",\"groups\":[\"60-80\",\"80-100\",\"100-120\",\"120-140\"],\"freqs\":[8,12,14,6]}]",
+        "answer": "",
+        "statements": [
+          {
+            "text": "Nhóm chứa trung vị của mẫu số liệu là [80; 100).",
+            "correct": false,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Số học sinh có thời gian tự học dưới 100 phút là 20 học sinh.",
+            "correct": true,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Giá trị đại diện của nhóm [100; 120) là 110.",
+            "correct": true,
+            "level": "",
+            "explain": ""
+          },
+          {
+            "text": "Số trung bình của mẫu số liệu trên là 102 phút.",
+            "correct": false,
+            "level": "",
+            "explain": ""
+          }
+        ],
+        "solution": "a) Cỡ mẫu $n=40$. Trung vị $M_e$ thuộc nhóm chứa giá trị thứ 20 và 21, tức nhóm [100; 120). Ý a sai.\nb) Số HS dưới 100 phút là $8 + 12 = 20$. Ý b đúng.\nc) Giá trị đại diện nhóm [100; 120) là $(100+120)/2 = 110$. Ý c đúng.\nd) Số trung bình $\\bar{x} = \\frac{8\\cdot 70 + 12\\cdot 90 + 14\\cdot 110 + 6\\cdot 130}{40} = \\frac{560 + 1080 + 1540 + 780}{40} = \\frac{3960}{40} = 99$. Ý d sai.",
+        "_v91FastCleaned": true,
+        "_bankEditedTs": 1798539336305,
+        "_teacherOverride": true
+      },
+      {
+        "id": "AI_DE_11_81290_D01_0_Q2",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B2",
+        "type": "short",
+        "level": "VD",
+        "points": 0.5,
+        "subtopic_tag": "",
+        "realworld_archetype": "T11_C5_LIMIT_GEOMETRIC_SERIES",
+        "realworld_scene": "bouncing_ball_sum",
+        "q": "Một quả bóng cao su được thả từ độ cao $10$ m so với mặt đất. Mỗi lần chạm đất, nó nảy lên độ cao bằng $\\frac{2}{3}$ độ cao trước đó. Tổng quãng đường quả bóng đã đi được từ lúc thả đến khi dừng hẳn là bao nhiêu mét? (Làm tròn đến hàng đơn vị)",
+        "answer": "50",
+        "solution": "Quãng đường bóng đi là $S = 10 + 2\\cdot \\left( 10\\cdot \\frac{2}{3} + 10\\cdot \\left(\\frac{2}{3}\\right)^2 + ... \\right)$.\nĐây là tổng cấp số nhân lùi vô hạn với $u_1 = \\frac{20}{3}$ và $q = \\frac{2}{3}$.\nTổng $S = 10 + 2\\cdot \\frac{20/3}{1 - 2/3} = 10 + 2\\cdot \\frac{20/3}{1/3} = 10 + 2\\cdot 20 = 50$ m.",
+        "_teacherAccepted": true
+      }
     ]
   },
   "deletedIds": [
@@ -47657,7 +47734,7 @@
       "maxTabSwitches": 2,
       "active": true,
       "updatedTs": 1798536331457,
-      "_syncedCloud": false,
+      "_syncedCloud": true,
       "createdBy": "Admin THPT An Phú",
       "createdAt": "16:25:31 29/12/2026"
     },
@@ -47680,7 +47757,7 @@
       "endTime": "",
       "active": true,
       "updatedTs": 1798455927719,
-      "_syncedCloud": false,
+      "_syncedCloud": true,
       "ownerId": "admin",
       "createdBy": "Admin THPT An Phú",
       "createdAt": "18:05:27 28/12/2026"
