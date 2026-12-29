@@ -538,7 +538,7 @@ async function aiAutoFixQuestionInEditModalV52(){
         +"\nCÂU HỎI HIỆN TẠI:\n"+JSON.stringify({grade:grade,type:draft.type,level:lockedLevel,chapterId:draft.chapterId,lessonId:draft.lessonId,q:draft._rawSource.q,options:draft._rawSource.options,statements:draft._rawSource.statements,answer:draft._rawSource.answer,solution:draft._rawSource.solution})
         +"\nDANH SÁCH BÀI HỌC HỢP LỆ:\n"+lessonCatalog.slice(0,2400)
         +"\nCHỈ TRẢ VỀ ĐÚNG 1 OBJECT JSON HỢP LỆ:\n"
-        +"{\"chapterId\":\"...\",\"lessonId\":\"...\",\"type\":\""+draft.type+"\",\"level\":\""+(draft.type==="tf"?"":lockedLevel)+"\",\"q\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"statements\":[{\"text\":\"...\",\"correct\":true},{\"text\":\"...\",\"correct\":false},{\"text\":\"...\",\"correct\":true},{\"text\":\"...\",\"correct\":false}],\"answer\":"+(draft.type==="mcq"?"0":"\"...\"")+",\"solution\":\"...\"}";
+        +"{\"chapterId\":\"...\",\"lessonId\":\"...\",\"type\":\""+draft.type+"\",\"level\":\""+lockedLevel+"\",\"q\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"statements\":[{\"text\":\"...\",\"correct\":true},{\"text\":\"...\",\"correct\":false},{\"text\":\"...\",\"correct\":true},{\"text\":\"...\",\"correct\":false}],\"answer\":"+(draft.type==="mcq"?"0":"\"...\"")+",\"solution\":\"...\"}";
 
       const fixed=await global.callGeminiJsonObject(fixPrompt,apiKey);
       if(!fixed||!fixed.q)continue;
@@ -565,7 +565,7 @@ async function aiAutoFixQuestionInEditModalV52(){
         chapterId:lockedSlotCh||fixed.chapterId||draft.chapterId||"",
         lessonId:lockedSlotLs||fixed.lessonId||draft.lessonId||"",
         type:fType,
-        level:fType==="tf"?"":lockedLevel,
+        level:lockedLevel,
         q:cleanQ,
         solution:cleanSol,
         options:fType==="mcq"?(Array.isArray(fixed.options)?fixed.options.map(healBrokenLatexTextV52):(draft.options||[])):undefined,
@@ -622,7 +622,7 @@ async function aiAutoFixQuestionInEditModalV52(){
     if(!bestCand)throw new Error("AI không trả về dữ liệu câu hỏi hợp lệ.");
 
     document.getElementById("eq-type").value=bestCand.type;
-    if(bestCand.type!=="tf")document.getElementById("eq-level").value=lockedLevel;
+    if(document.getElementById("eq-level"))document.getElementById("eq-level").value=lockedLevel;
     const chosenLs=lockedSlotLs||bestCand.lessonId;
     if(eqLsEl&&chosenLs&&eqLsEl.querySelector("option[value=\""+chosenLs+"\"]")){
       eqLsEl.value=chosenLs;

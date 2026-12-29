@@ -74,9 +74,11 @@ function otapConsolidateTfMatrixRowsV51(matrixRows){
     const preservedTf=rawTfRows.map(function(r){
       const subItems=Number(r.tfSubItems||0)>=r.count*4?Number(r.tfSubItems):r.count*4;
       const chKey=String(r.chapterId||(r.lessonId?String(r.lessonId).split("_").slice(0,2).join("_"):"")||"CH").toUpperCase();
+      const rLvRaw=String(r.level||"").toUpperCase().trim();
+      const rLvNorm=(rLvRaw==="NB"||rLvRaw==="TH"||rLvRaw==="VD")?rLvRaw:(rLvRaw==="VDC"?"VD":"");
       return Object.assign({},r,{
         type:"tf",
-        level:"",
+        level:rLvNorm,
         chapterId:chKey,
         count:r.count,
         tfSubItems:subItems,
@@ -163,7 +165,7 @@ function buildSlotsFromQuestionsV51(qs,aiObj){
   return (qs||[]).map(function(q,idx){
     const t=(q&&q.type)||"mcq";
     const rawL=String((q&&q.level)||"").toUpperCase().trim();
-    const normL=["NB","TH","VD"].includes(rawL)?rawL:(rawL==="VDC"?"VD":(t==="tf"?"":"TH"));
+    const normL=["NB","TH","VD"].includes(rawL)?rawL:(rawL==="VDC"?"VD":"TH");
     const ch=String((q&&(q.chapterId||(q.lessonId?String(q.lessonId).split("_").slice(0,2).join("_"):"")))||(aiObj&&aiObj.chapterId)||("T"+grade+"_C1")).toUpperCase();
     return{
       slotIndex:idx,
@@ -184,7 +186,7 @@ function rebuildCleanMatrixFromQuestionsV51(qs,aiObj){
     if(!q)return;
     const t=q.type||"mcq";
     const rawL=String(q.level||"").toUpperCase().trim();
-    const normL=t==="tf"?"":(["NB","TH","VD"].includes(rawL)?rawL:(rawL==="VDC"?"VD":"TH"));
+    const normL=["NB","TH","VD"].includes(rawL)?rawL:(rawL==="VDC"?"VD":"TH");
     const ch=String(q.chapterId||(q.lessonId?String(q.lessonId).split("_").slice(0,2).join("_"):"")||fallbackCh).toUpperCase();
     const ls=q.lessonId||(ch+"_B1");
     const key=ch+"|"+ls+"|"+t+"|"+normL;
@@ -244,7 +246,9 @@ function buildStandardGdptSlotsV51(grade,title,standardCount){
   pushType("mcq","NB",counts.mcqNb);
   pushType("mcq","TH",counts.mcqTh);
   pushType("mcq","VD",counts.mcqVd);
-  pushType("tf","",counts.tfNb+counts.tfTh+counts.tfVd);
+  pushType("tf","NB",counts.tfNb);
+  pushType("tf","TH",counts.tfTh);
+  pushType("tf","VD",counts.tfVd);
   pushType("short","NB",counts.shNb);
   pushType("short","TH",counts.shTh);
   pushType("short","VD",counts.shVd);

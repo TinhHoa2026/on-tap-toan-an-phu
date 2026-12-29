@@ -294,7 +294,7 @@ function executeBatchRelocateV54(){
       q.chapterId=f.targetCh;
       if(f.targetLs)q.lessonId=f.targetLs;
       else q.lessonId=f.targetCh+"_B1";
-      if(q.type!=="tf"&&f.targetLevel)q.level=f.targetLevel;
+      if(f.targetLevel)q.level=f.targetLevel;
       if(global.OTAP_V52&&typeof global.OTAP_V52.healBrokenLatexInQuestion==="function"){
         global.OTAP_V52.healBrokenLatexInQuestion(q);
       }

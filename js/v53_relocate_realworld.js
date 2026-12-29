@@ -323,7 +323,7 @@ function relocateQuestionToBankAndMemoryV53(qObj,targetGrade,targetCh,targetLs,t
     grade:String(targetGrade),
     chapterId:String(targetCh).toUpperCase(),
     lessonId:String(targetLs||findFirstLessonInChapterV53(targetGrade,targetCh)),
-    level:qObj.type==="tf"?"":String(targetLevel||"TH").toUpperCase(),
+    level:String(targetLevel||qObj.level||"TH").toUpperCase(),
     _mtNormalized:false
   });
   if(global.OTAP_V52&&typeof global.OTAP_V52.healBrokenLatexInQuestion==="function"){
@@ -439,7 +439,7 @@ function executeV53RelocateOnly(){
   const eqLs=document.getElementById("eq-lesson");
   if(eqLs&&tLs&&eqLs.querySelector("option[value='"+tLs+"']")){eqLs.value=tLs;}
   const eqLv=document.getElementById("eq-level");
-  if(eqLv&&draft.type!=="tf"){eqLv.value=tLv;}
+  if(eqLv){eqLv.value=tLv;}
   const eqQ=document.getElementById("eq-q");
   if(eqQ&&res.question&&res.question._rawSource&&res.question._rawSource.q){
     eqQ.value=res.question._rawSource.q;

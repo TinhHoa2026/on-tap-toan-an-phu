@@ -316,7 +316,7 @@ function registerSharedQuestionsCleanlyV60(rawList,fallbackGrade,sourceTag,paren
       chapterId:target.chapterId,
       lessonId:target.lessonId,
       type:String(raw.type||"mcq"),
-      level:(String(raw.type||"mcq")==="tf")?"":String(raw.level||"TH"),
+      level:(global.OTAP_V92&&typeof global.OTAP_V92.normalizeLevel==="function")?global.OTAP_V92.normalizeLevel(raw.level,raw,"TH"):(["NB","TH","VD"].indexOf(String(raw.level||"").toUpperCase().trim())>=0?String(raw.level).toUpperCase().trim():(String(raw.level||"").toUpperCase().trim()==="VDC"?"VD":"TH")),
       _sharedFromAdminBank:true,
       _sharedSource:sourceTag||"admin_shared"
     });

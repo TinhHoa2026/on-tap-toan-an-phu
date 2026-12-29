@@ -132,7 +132,7 @@ function normalizeLevelV81(q){
   const lv=String((q&&q.level)||"").toUpperCase().trim();
   if(lv==="NB"||lv==="TH"||lv==="VD")return lv;
   if(lv==="VDC")return "VD";
-  if(q&&q.type==="tf")return "VD";
+  if(q&&q.type==="tf"){const _tfl=String(q.level||"").toUpperCase().trim();return (_tfl==="NB"||_tfl==="TH"||_tfl==="VD")?_tfl:(_tfl==="VDC"?"VD":"TH");}
   if(q&&q.type==="short")return "VD";
   return "TH";
 }

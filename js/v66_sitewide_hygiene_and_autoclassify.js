@@ -356,10 +356,11 @@ function sanitizeSingleQuestionV78(q){
   const trueLoc=(global.OTAP_V84&&typeof global.OTAP_V84.isQuestionTrulyMisplaced==="function")
     ?global.OTAP_V84.isQuestionTrulyMisplaced(q)
     :detectTrueGradeLessonV78(q);
+  const _keepBtcc=Boolean(q._lockedLesson||(q.lessonId&&/_BTCC$|_BT$/i.test(String(q.lessonId))));
   if(trueLoc){
     const oldG=String(q.grade||"");
     const oldCh=String(q.chapterId||"").toUpperCase();
-    if(oldG!==String(trueLoc.grade)||oldCh!==String(trueLoc.chapterId).toUpperCase()){
+    if((oldG!==String(trueLoc.grade)||oldCh!==String(trueLoc.chapterId).toUpperCase())&&!(_keepBtcc&&oldG===String(trueLoc.grade)&&oldCh===String(trueLoc.chapterId).toUpperCase())){
       q.grade=trueLoc.grade;
       q.chapterId=trueLoc.chapterId;
       q.lessonId=trueLoc.lessonId;

@@ -231,16 +231,25 @@ function runHybridBankFirstDraft(){
     const rLv=String(row.level||"TH").toUpperCase();
 
     for(let k=0;k<need;k++){
-      // Match priority: exact lesson+type+level -> chapter+type+level -> exact lesson+type (for tf)
+      const sameLsV92=function(a,b){
+        const ua=String(a||"").trim().toUpperCase(),ub=String(b||"").trim().toUpperCase();
+        return ua===ub||ua.replace(/_BTCC$/,"_BT")===ub.replace(/_BTCC$/,"_BT");
+      };
+      const normLvV92=function(q){
+        if(global.OTAP_V92&&typeof global.OTAP_V92.normalizeLevel==="function")return global.OTAP_V92.normalizeLevel(q.level,q,"TH");
+        const l=String(q.level||"TH").toUpperCase().trim();
+        return (l==="NB"||l==="TH"||l==="VD")?l:(l==="VDC"?"VD":"TH");
+      };
       let match=scoredBank.find(function(x){
         if(usedIds.has(x.q.id)||usedFps.has(x.fp))return false;
         const qCh=String(x.q.chapterId||"").toUpperCase();
         const qLs=String(x.q.lessonId||"");
         const qTp=String(x.q.type||"mcq").toLowerCase();
-        const qLv=String(x.q.level||"TH").toUpperCase();
+        const qLv=normLvV92(x.q);
         if(qTp!==rTp)return false;
-        if(rLs&&qLs===rLs&&(rTp==="tf"||qLv===rLv))return true;
-        if(!rLs&&rCh&&qCh===rCh&&(rTp==="tf"||qLv===rLv))return true;
+        const lvOk=(!rLv||rLv==="ANY"||qLv===rLv);
+        if(rLs&&sameLsV92(qLs,rLs)&&lvOk)return true;
+        if(!rLs&&rCh&&qCh===rCh&&lvOk)return true;
         return false;
       });
       if(!match&&rLs&&rCh){
@@ -248,8 +257,9 @@ function runHybridBankFirstDraft(){
           if(usedIds.has(x.q.id)||usedFps.has(x.fp))return false;
           const qCh=String(x.q.chapterId||"").toUpperCase();
           const qTp=String(x.q.type||"mcq").toLowerCase();
-          const qLv=String(x.q.level||"TH").toUpperCase();
-          return qTp===rTp&&qCh===rCh&&(rTp==="tf"||qLv===rLv);
+          const qLv=normLvV92(x.q);
+          const lvOk=(!rLv||rLv==="ANY"||qLv===rLv);
+          return qTp===rTp&&qCh===rCh&&lvOk;
         });
       }
       if(match){
@@ -297,7 +307,7 @@ function runHybridBankFirstDraft(){
     "KHUNG ĐỊNH LƯỢNG NB–TH–VD (GDPT 2018 – KNTT):",
     "- NB: 1 bước đọc trực tiếp, ≤ 25 từ. TH: 2 bước biến đổi, 25–55 từ. VD: ≥ 3 bước tự mô hình hóa thực tế (không cho sẵn công thức cuối), 55–90 từ, câu ngắn gọn dễ hiểu.",
     "- Hình vẽ: Nhóm A (hình học/đồ thị/BBT/bảng ghép nhóm) dùng bảng hoặc [DIAGRAM:...] chuẩn; Nhóm B (Xác suất/Tài chính/Cấp số/Mũ–Logarit) KHÔNG ép vẽ hình. Cấm viết <svg> tự do.",
-    "- Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). Trả lời ngắn ≤ 4 ký tự. Đáp án khớp 100% lời giải.",
+    "- Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). Trả lời ngắn ≤ 4 ký tự. Câu Đúng/Sai (type=\"tf\") BẮT BUỘC giữ đúng \"level\":\"NB|TH|VD\", có đủ 4 ý trong \"statements\":[{\"text\":\"...\",\"correct\":true/false,\"explain\":\"...\"}], KHÔNG để level rỗng và KHÔNG đổi lessonId Bài tập cuối chương (_BTCC). Đáp án khớp 100% lời giải.",
     avoidList?("\nCẤM TRÙNG Ý VỚI CÁC CÂU ĐÃ RÚT TỪ NGÂN HÀNG:\n"+avoidList):"",
     "\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm đủ "+missing.length+" câu."
   ].join("\n");
@@ -326,9 +336,30 @@ function mergeHybridAiJsonAndSave(){
     const list=Array.isArray(parsed)?parsed:(Array.isArray(parsed&&parsed.questions)?parsed.questions:[]);
     if(!list.length)throw new Error("Mảng JSON rỗng.");
 
+    const preNormList=list.map(function(q,idx){
+      const slot=_hybridState.missingSlots&&_hybridState.missingSlots[idx];
+      const out=Object.assign({},q);
+      if(slot){
+        out.grade=String(out.grade||_hybridState.spec.grade);
+        out.chapterId=String(slot.chapterId||out.chapterId||"");
+        if(slot.lessonId)out.lessonId=slot.lessonId;
+        if(!out.type)out.type=slot.type;
+        const oLv=String(out.level||"").toUpperCase().trim();
+        out.level=(oLv==="NB"||oLv==="TH"||oLv==="VD")?oLv:(slot.level||"TH");
+        out._lockedLesson=Boolean(slot.lessonId);
+        out._lockedLevel=true;
+      }
+      return out;
+    });
     const audited=global.OTAP_V47&&typeof global.OTAP_V47.auditAndNormalizeQuestionsPureJs==="function"
-      ?global.OTAP_V47.auditAndNormalizeQuestionsPureJs(list,_hybridState.spec.grade)
-      :{valid:list,issues:[]};
+      ?global.OTAP_V47.auditAndNormalizeQuestionsPureJs(preNormList,_hybridState.spec.grade)
+      :{valid:preNormList,issues:[]};
+    audited.valid.forEach(function(q,idx){
+      if(!q)return;
+      const src=preNormList[idx];
+      if(q.type==="tf"&&!q.level)q.level=(src&&src.level)||"TH";
+      if(src&&src._lockedLesson&&src.lessonId)q.lessonId=src.lessonId;
+    });
 
     // Auto-save ONLY new non-duplicate questions straight into the Question Bank
     const existingFps=new Set(getAllUniqueBankQuestions().map(buildStemFingerprint));

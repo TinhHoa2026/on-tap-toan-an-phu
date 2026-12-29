@@ -138,7 +138,7 @@ function buildExistingFingerprintsV91(){
 }
 
 function needsVisualInSolutionForThVdV91(qObj){
-  const lv=String(qObj.level||(qObj.type==="tf"?"VD":"TH")).toUpperCase();
+  const lv=(global.OTAP_V92&&typeof global.OTAP_V92.normalizeLevel==="function")?global.OTAP_V92.normalizeLevel(qObj.level,qObj,"TH"):String(qObj.level||"TH").toUpperCase();
   if(lv==="NB")return false;
   const ch=String(qObj.chapterId||"").toUpperCase();
   const raw=((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"")+" "+((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
@@ -162,7 +162,7 @@ function auditSingleQuestion8GatesV91(qObj,opts){
   const plainQ=stripPlainV91(rawQ);
   const plainSol=stripPlainV91(rawSol);
   const tp=String(qObj.type||"mcq").toLowerCase();
-  const lv=tp==="tf"?"VD":String(qObj.level||"TH").toUpperCase();
+  const lv=(global.OTAP_V92&&typeof global.OTAP_V92.normalizeLevel==="function")?global.OTAP_V92.normalizeLevel(qObj.level,qObj,"TH"):String(qObj.level||"TH").toUpperCase();
 
   // CHỐT 1: Cấu trúc trường bắt buộc
   if(!qObj.grade||!qObj.chapterId||!qObj.lessonId)errors.push("Chốt 1: Thiếu nhãn grade / chapterId / lessonId");
@@ -287,7 +287,8 @@ function autoHealCandidateBeforeAuditV91(qObj,targetMeta){
     qObj.grade=String(qObj.grade||targetMeta.grade);
     qObj.chapterId=String(qObj.chapterId||targetMeta.chapterId);
     qObj.lessonId=String(qObj.lessonId||targetMeta.lessonId);
-    if(qObj.type!=="tf"&&!qObj.level)qObj.level=targetMeta.level||"TH";
+    if(!qObj.level||!["NB","TH","VD"].includes(String(qObj.level).toUpperCase()))qObj.level=String(targetMeta.level||"TH").toUpperCase();
+    if(global.OTAP_V92&&typeof global.OTAP_V92.resolveCanonicalLesson==="function"){const _cLoc=global.OTAP_V92.resolveCanonicalLesson(qObj.grade,qObj.chapterId,qObj.lessonId);qObj.grade=_cLoc.grade;qObj.chapterId=_cLoc.chapterId;qObj.lessonId=_cLoc.lessonId;}
   }
   // Sửa \n, độc thoại, công thức & ký hiệu vectơ
   if(global.OTAP_V66&&typeof global.OTAP_V66.fixLiteralNewlines==="function"){
@@ -332,7 +333,7 @@ function scanDeficitLessonsV91(gradeFilter){
     if(!q||!q.lessonId)return;
     const lid=String(q.lessonId);
     if(!counts[lid])counts[lid]={NB:0,TH:0,VD:0,total:0};
-    const lv=q.type==="tf"?"VD":String(q.level||"TH").toUpperCase();
+    const lv=(global.OTAP_V92&&typeof global.OTAP_V92.normalizeLevel==="function")?global.OTAP_V92.normalizeLevel(q.level,q,"TH"):String(q.level||"TH").toUpperCase();
     if(lv==="NB")counts[lid].NB++;
     else if(lv==="VD"||lv==="VDC")counts[lid].VD++;
     else counts[lid].TH++;
@@ -609,10 +610,15 @@ function importDailyJsonThrough8GatesV91(){
   const raw=String((ta&&ta.value)||"").trim();
   if(!raw){alert("Thầy hãy dán mảng JSON [...] từ Gemini Web vào ô trước.");return;}
   try{
-    const cleaned=raw.replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/i,"").trim();
-    const m=cleaned.match(/\[[\s\S]*\]/);
-    if(!m)throw new Error("Không tìm thấy mảng JSON [...] hợp lệ.");
-    const arr=JSON.parse(m[0]);
+    let arr=[];
+    if(global.OTAP_V92&&typeof global.OTAP_V92.parseResilientQuestionJson==="function"){
+      arr=global.OTAP_V92.parseResilientQuestionJson(raw);
+    }else{
+      const cleaned=raw.replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/i,"").trim().replace(/:\s*True\b/g,":true").replace(/:\s*False\b/g,":false").replace(/,\s*([}\]])/g,"$1");
+      const m=cleaned.match(/\[[\s\S]*\]/);
+      if(!m)throw new Error("Không tìm thấy mảng JSON [...] hợp lệ.");
+      arr=JSON.parse(m[0]);
+    }
     const fpSet=buildExistingFingerprintsV91();
     const passed=[],rejected=[];
 
@@ -652,6 +658,7 @@ function importDailyJsonThrough8GatesV91(){
       });
       if(ta)ta.value="";
       renderV91CommandCenter();
+      if(typeof global.renderMatrixBuilderTable==="function"){const _mb=document.getElementById("view-matrix-builder");if(_mb&&!_mb.classList.contains("hidden"))global.renderMatrixBuilderTable();}
     }
 
     alert(

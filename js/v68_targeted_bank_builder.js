@@ -20,25 +20,46 @@ function isStaffV80(){
   return Boolean(global.currentUser&&(global.currentUser.role==="admin"||global.currentUser.role==="teacher"));
 }
 
+function normLessonMatchV92(qLs,targetLs){
+  if(!targetLs||targetLs==="ALL")return true;
+  const a=String(qLs||"").trim().toUpperCase();
+  const b=String(targetLs||"").trim().toUpperCase();
+  if(a===b)return true;
+  return a.replace(/_BTCC$/,"_BT")===b.replace(/_BTCC$/,"_BT");
+}
+
+function resolveQuestionLevelV92Local(q){
+  if(global.OTAP_V92&&typeof global.OTAP_V92.normalizeLevel==="function"){
+    return global.OTAP_V92.normalizeLevel(q&&q.level,q,"TH");
+  }
+  const lv=String((q&&q.level)||"").toUpperCase().trim();
+  if(lv==="NB"||lv==="TH"||lv==="VD")return lv;
+  if(lv==="VDC")return "VD";
+  return "TH";
+}
+
 function getLessonStatsV80(grade,chapterId,lessonId){
   const g=String(grade||"12");
   const list=(global.ALL_QUESTIONS||[]).filter(function(q){
     if(!q||String(q.grade)!==g)return false;
-    if(lessonId&&lessonId!=="ALL")return q.lessonId===lessonId;
-    if(chapterId&&chapterId!=="ALL")return q.chapterId===chapterId;
+    if(lessonId&&lessonId!=="ALL")return normLessonMatchV92(q.lessonId,lessonId);
+    if(chapterId&&chapterId!=="ALL")return String(q.chapterId||"").toUpperCase()===String(chapterId||"").toUpperCase();
     return true;
   });
-  let nb=0,th=0,vd=0,tf=0;
+  let nb=0,th=0,vd=0,tf=0,tfNb=0,tfTh=0,tfVd=0;
   list.forEach(function(q){
-    if(q.type==="tf")tf++;
-    const lv=String(q.level||"").toUpperCase();
+    const lv=resolveQuestionLevelV92Local(q);
+    if(q.type==="tf"){
+      tf++;
+      if(lv==="NB")tfNb++;
+      else if(lv==="VD")tfVd++;
+      else tfTh++;
+    }
     if(lv==="NB")nb++;
-    else if(lv==="TH")th++;
-    else if(lv==="VD"||lv==="VDC")vd++;
-    else if(q.type==="tf")vd++;
+    else if(lv==="VD")vd++;
     else th++;
   });
-  return {total:list.length,nb:nb,th:th,vd:vd,tf:tf};
+  return {total:list.length,nb:nb,th:th,vd:vd,tf:tf,tfNb:tfNb,tfTh:tfTh,tfVd:tfVd};
 }
 
 function getActiveGradeV80(){
@@ -167,9 +188,13 @@ function updateStatsBannerV80(){
     const low=cnt<minGood;
     return "<span style='display:inline-block;padding:2px 8px;border-radius:999px;margin-right:6px;font-weight:800;background:"+(low?"#fef2f2":"#ecfdf5")+";border:1px solid "+(low?"#fca5a5":"#6ee7b7")+";color:"+(low?"#b91c1c":"#065f46")+";'>"+lbl+": "+cnt+(low?" (Thiếu)":" ✓")+"</span>";
   };
-  el.innerHTML="<b>📊 Tồn kho hiện tại của bài đang chọn ("+st.total+" câu):</b> "
+  el.innerHTML="<b>📊 Tồn kho bài đang chọn ("+st.total+" câu):</b> "
     +badge("NB",st.nb,4)+badge("TH",st.th,3)+badge("VD",st.vd,3)
-    +"<div style='font-size:0.76rem;color:#64748b;margin-top:4px;'>💡 Gợi ý cho <b>Tháp Năng Lực 10 Cấp</b>: mỗi bài nên có tối thiểu <b>4 NB, 3 TH, 3 VD</b> để khi HS sai có sẵn câu cùng dạng bù lỗ hổng.</div>";
+    +"<div style='font-size:0.78rem;color:#1e3a8a;margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;'>"
+      +"<span>🧩 <b>Riêng Đúng/Sai ("+st.tf+" câu):</b> NB: <b>"+st.tfNb+"</b> · TH: <b>"+st.tfTh+"</b> · VD: <b>"+st.tfVd+"</b></span>"
+      +"<button type='button' class='btn btn-outline btn-xs' style='padding:2px 8px;font-size:0.74rem;border-color:#2563eb;color:#1d4ed8;' onclick='window.OTAP_V92&&window.OTAP_V92.repairLegacyTfLevelsInBank(true)'>🔧 Chuẩn hóa mức ĐS cũ</button>"
+    +"</div>"
+    +"<div style='font-size:0.75rem;color:#64748b;margin-top:3px;'>💡 Gợi ý cho <b>Tháp Năng Lực &amp; Ma trận</b>: mỗi bài (kể cả Bài tập cuối chương) nên có đủ <b>NB, TH, VD</b> cho cả Trắc nghiệm &amp; Đúng/Sai.</div>";
 }
 
 function buildTargetedPromptV80(){
@@ -184,10 +209,27 @@ function buildTargetedPromptV80(){
   const count=Math.max(1,Math.min(15,parseInt((document.getElementById("v80-count")&&document.getElementById("v80-count").value)||"5",10)||5));
   const note=((document.getElementById("v80-note")&&document.getElementById("v80-note").value)||"").trim();
 
+  const isBtcc=/_BTCC$|_BT$/i.test(lsId)||/cuối\s*chương|ôn\s*tập\s*chương/i.test(lsTitle);
   const typeDesc=qType==="mix"
     ?"hỗn hợp gồm Trắc nghiệm (\"mcq\"), Đúng/Sai (\"tf\") và Trả lời ngắn (\"short\")"
-    :(qType==="mcq"?"Trắc nghiệm 4 phương án (\"mcq\", answer là 0..3)"
-      :(qType==="tf"?"Đúng/Sai 4 ý a–d (\"tf\", không toàn Đúng hoặc toàn Sai)":"Trả lời ngắn (\"short\", answer là 1 số duy nhất ≤ 4 ký tự, dấu phẩy thập phân)"));
+    :(qType==="mcq"?"Trắc nghiệm 4 phương án (\"mcq\", answer là số nguyên 0..3)"
+      :(qType==="tf"?"Đúng/Sai 4 ý a–d (\"tf\", BẮT BUỘC giữ \"level\":\""+qLevel+"\", đủ 4 mệnh đề trong \"statements\", KHÔNG toàn Đúng hoặc toàn Sai)":"Trả lời ngắn (\"short\", answer là 1 số duy nhất ≤ 4 ký tự, dấu phẩy thập phân)"));
+
+  const tfLevelRule=qType==="tf"
+    ?(qLevel==="NB"
+      ?"- CHUẨN CÂU ĐÚNG/SAI MỨC NB: Đề dẫn ngắn gọn, cả 4 ý a–d kiểm tra nhận biết trực tiếp định nghĩa/tính chất/công thức/đọc dữ liệu (≤ 1 bước, KHÔNG đòi hỏi biến đổi phức tạp hay bài toán thực tế dài).\n"
+      :(qLevel==="TH"
+        ?"- CHUẨN CÂU ĐÚNG/SAI MỨC TH: Ý a, b mức NB; ý c, d mức TH (tính toán/biến đổi 2 bước quen thuộc trong bài học).\n"
+        :"- CHUẨN CÂU ĐÚNG/SAI MỨC VD: Ý a, b mức NB–TH; ý c, d mức VD (tổng hợp / bài toán thực tế ≥ 3 bước).\n"))
+    :"";
+
+  const jsonSchemaLine=qType==="tf"
+    ?"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"tf\",\"level\":\""+qLevel+"\",\"q\":\"Đề dẫn...\",\"statements\":[{\"text\":\"Mệnh đề a\",\"correct\":true,\"explain\":\"Giải thích a\"},{\"text\":\"Mệnh đề b\",\"correct\":false,\"explain\":\"Giải thích b\"},{\"text\":\"Mệnh đề c\",\"correct\":true,\"explain\":\"Giải thích c\"},{\"text\":\"Mệnh đề d\",\"correct\":false,\"explain\":\"Giải thích d\"}],\"solution\":\"a) Đúng: ...\\nb) Sai: ...\\nc) Đúng: ...\\nd) Sai: ...\"}]"
+    :(qType==="mcq"
+      ?"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"mcq\",\"level\":\""+qLevel+"\",\"q\":\"Đề bài...\",\"options\":[\"PA A\",\"PA B\",\"PA C\",\"PA D\"],\"answer\":0,\"solution\":\"Lời giải chi tiết...\"}]"
+      :(qType==="short"
+        ?"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"short\",\"level\":\""+qLevel+"\",\"q\":\"Đề bài...\",\"answer\":\"12,5\",\"solution\":\"Lời giải chi tiết...\"}]"
+        :"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"mcq|tf|short\",\"level\":\""+qLevel+"\",\"q\":\"...\",\"options\":[...],\"statements\":[{\"text\":\"...\",\"correct\":true,\"explain\":\"...\"}],\"answer\":0,\"solution\":\"...\"}]"));
 
   const includeDiag=Boolean(!document.getElementById("v82-include-diagram")||document.getElementById("v82-include-diagram").checked);
   const legalScenes=((global.OTAP_GRADE_SCENE_POOL&&global.OTAP_GRADE_SCENE_POOL[g])||[]).join(", ");
@@ -206,40 +248,104 @@ function buildTargetedPromptV80(){
   const prompt=
     "Bạn là Giáo viên Toán THPT chuyên nghiệp (GDPT 2018 – Kết nối tri thức).\n"
     +"NHIỆM VỤ: Soạn ĐÚNG "+count+" câu hỏi Toán "+g+" cho bài: "+lsTitle+"\n"
-    +"BẮT BUỘC ghi chính xác: \"grade\":\""+g+"\", \"chapterId\":\""+chId+"\", \"lessonId\":\""+lsId+"\".\n"
+    +"KHÓA CỨNG NHÃN JSON (TUYỆT ĐỐI KHÔNG TỰ ĐỔI): \"grade\":\""+g+"\", \"chapterId\":\""+chId+"\", \"lessonId\":\""+lsId+"\", \"level\":\""+qLevel+"\""+(qType!=="mix"?", \"type\":\""+qType+"\"":"")+".\n"
+    +(isBtcc?"- ĐÂY LÀ BÀI TẬP CUỐI CHƯƠNG: tổng hợp kiến thức trọng tâm của cả "+chId+" nhưng BẮT BUỘC giữ nguyên \"lessonId\":\""+lsId+"\" (CẤM đổi sang B1/B2).\n":"")
     +"- Dạng câu: "+typeDesc+".\n"
     +"- Mức độ: \""+qLevel+"\" (NB: 1 bước, ≤ 25 từ; TH: 2 bước, 25–55 từ; VD: ≥ 3 bước tự mô hình hóa thực tế, 55–90 từ).\n"
-    +"- Số liệu ĐẸP, giải chi tiết từng bước khớp 100% đáp án. Mọi LaTeX trong JSON dùng 2 dấu gạch chéo (\\\\frac, \\\\sqrt). KHÔNG dùng đạo hàm cấp 2 (y'').\n"
+    +tfLevelRule
+    +"- Số liệu ĐẸP, giải chi tiết từng bước khớp 100% đáp án. JSON thuần chuẩn (true/false viết thường, không dấu phẩy thừa, mọi LaTeX dùng 2 dấu gạch chéo \\\\frac, \\\\sqrt, KHÔNG nhét câu tiếng Việt vào $...$). KHÔNG dùng y''.\n"
     +diagramClause
     +(note?"- Yêu cầu thêm của giáo viên: "+note+"\n":"")
-    +"\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm đủ "+count+" câu hợp lệ:\n"
-    +"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"mcq|tf|short\",\"level\":\""+qLevel+"\",\"q\":\"...\",\"options\":[...],\"statements\":[...],\"answer\":0,\"solution\":\"...\"}]";
+    +"\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm đủ "+count+" câu đúng cấu trúc sau:\n"
+    +jsonSchemaLine;
 
-  return {prompt:prompt,grade:g,chapterId:chId,lessonId:lsId,qLevel:qLevel,count:count};
+  return {prompt:prompt,grade:g,chapterId:chId,lessonId:lsId,qType:qType,qLevel:qLevel,count:count};
+}
+
+function normalizeTfStatementsV92Local(rawStmts){
+  if(!Array.isArray(rawStmts))return [];
+  return rawStmts.slice(0,4).map(function(st){
+    if(typeof st==="string")return {text:st.trim(),correct:false,explain:""};
+    if(!st||typeof st!=="object")return {text:"",correct:false,explain:""};
+    let corr=st.correct;
+    if(typeof corr!=="boolean"){
+      const s=String(corr==null?(st.isCorrect!=null?st.isCorrect:st.ans):corr).trim().toLowerCase();
+      corr=(s==="true"||s==="1"||s==="đúng"||s==="dung"||s==="đ"||s==="d");
+    }
+    return {
+      text:String(st.text||st.statement||st.content||"").trim(),
+      correct:Boolean(corr),
+      explain:String(st.explain||st.explanation||"").trim(),
+      level:st.level?String(st.level).toUpperCase().trim():""
+    };
+  });
 }
 
 function registerGeneratedQuestionsToBankV80(arr,meta){
   if(!Array.isArray(arr)||!arr.length)return 0;
   const now=Date.now();
   const oid=(typeof global.otapGetCurrentUserOwnerId==="function")?global.otapGetCurrentUserOwnerId():"";
+  const targetG=String(meta.grade||"12");
+  const targetCh=String(meta.chapterId||"");
+  const targetLs=String(meta.lessonId||"");
+  const targetLvRaw=String(meta.qLevel||"TH").toUpperCase().trim();
+  const targetLv=(targetLvRaw==="NB"||targetLvRaw==="TH"||targetLvRaw==="VD")?targetLvRaw:(targetLvRaw==="VDC"?"VD":"TH");
+
   const prepared=arr.filter(function(q){return q&&typeof q==="object"&&q.q;}).map(function(q,idx){
+    const rawTp=String(q.type||(meta.qType&&meta.qType!=="mix"?meta.qType:"mcq")).toLowerCase().trim();
+    const normTp=["mcq","tf","short","essay"].indexOf(rawTp)>=0?rawTp:(Array.isArray(q.statements)&&q.statements.length>=2?"tf":"mcq");
+
+    // V92 FIX: Giữ nguyên & chuẩn hóa level (NB / TH / VD) cho CẢ câu Đúng/Sai ("tf") — KHÔNG xóa về ""!
+    const qLvRaw=String(q.level||"").toUpperCase().trim();
+    const qLvNorm=(qLvRaw==="NB"||qLvRaw==="TH"||qLvRaw==="VD")?qLvRaw:(qLvRaw==="VDC"?"VD":"");
+    const finalLv=(meta.qType==="mix"&&qLvNorm)?qLvNorm:(targetLv||qLvNorm||"TH");
+
+    // V92 FIX: Khóa đúng grade/chapterId/lessonId người dùng đã chọn (đặc biệt Bài tập cuối chương _BTCC/_BT!)
+    const canonLoc=(global.OTAP_V92&&typeof global.OTAP_V92.resolveCanonicalLesson==="function")
+      ?global.OTAP_V92.resolveCanonicalLesson(targetG,targetCh||q.chapterId,targetLs&&targetLs!=="ALL"?targetLs:q.lessonId)
+      :{grade:targetG,chapterId:targetCh||String(q.chapterId||""),lessonId:(targetLs&&targetLs!=="ALL")?targetLs:String(q.lessonId||"")};
+
     const copy=Object.assign({},q,{
-      id:String(q.id||("V80_"+meta.grade+"_"+meta.lessonId+"_"+meta.qLevel+"_"+now+"_"+(idx+1))),
-      grade:String(q.grade||meta.grade),
-      chapterId:String(q.chapterId||meta.chapterId),
-      lessonId:String(q.lessonId||meta.lessonId),
-      type:String(q.type||"mcq"),
-      level:String(q.type==="tf"?"":(q.level||meta.qLevel)),
+      id:String(q.id||("V92_"+canonLoc.grade+"_"+canonLoc.lessonId+"_"+normTp.toUpperCase()+"_"+finalLv+"_"+now+"_"+(idx+1))),
+      grade:canonLoc.grade,
+      chapterId:canonLoc.chapterId,
+      lessonId:canonLoc.lessonId,
+      type:normTp,
+      level:finalLv,
+      _lockedLesson:Boolean(targetLs&&targetLs!=="ALL"),
+      _lockedLevel:true,
+      _fromTargetedBuilder:true,
       _bankEditedTs:now,
       _ownerId:oid
     });
+    if(normTp==="tf"){
+      copy.statements=normalizeTfStatementsV92Local(copy.statements);
+      delete copy.options;
+    }
     if(global.OTAP_V66&&typeof global.OTAP_V66.fixLiteralNewlines==="function"){
       copy.q=global.OTAP_V66.fixLiteralNewlines(copy.q);
       if(copy.solution)copy.solution=global.OTAP_V66.fixLiteralNewlines(copy.solution);
+      if(Array.isArray(copy.statements)){
+        copy.statements.forEach(function(st){
+          if(st&&st.text)st.text=global.OTAP_V66.fixLiteralNewlines(st.text);
+          if(st&&st.explain)st.explain=global.OTAP_V66.fixLiteralNewlines(st.explain);
+        });
+      }
     }
+    copy._rawSource={
+      q:copy.q,
+      options:Array.isArray(copy.options)?copy.options.slice():undefined,
+      statements:Array.isArray(copy.statements)?copy.statements.map(function(s){return Object.assign({},s);}):undefined,
+      answer:copy.answer,
+      solution:copy.solution||""
+    };
     if(typeof global.applyMathTypeConversionToQuestion==="function"){
       try{global.applyMathTypeConversionToQuestion(copy,false);}catch(_){}
     }
+    copy.level=finalLv;
+    copy.grade=canonLoc.grade;
+    copy.chapterId=canonLoc.chapterId;
+    copy.lessonId=canonLoc.lessonId;
     return copy;
   });
 
@@ -250,16 +356,23 @@ function registerGeneratedQuestionsToBankV80(arr,meta){
   try{
     if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
       const saved=global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]);
-      const existIds=new Set(saved.map(function(x){return x&&x.id;}));
-      prepared.forEach(function(it){if(!existIds.has(it.id))saved.push(it);});
+      const byId=new Map(saved.map(function(x,i){return [x&&x.id,i];}));
+      prepared.forEach(function(it){
+        if(byId.has(it.id))saved[byId.get(it.id)]=it;
+        else saved.push(it);
+      });
       global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
     }
   }catch(_){}
 
-  updateStatsBannerV80();
+  onChapterChangeV80();
   if(typeof global.renderQuestionBankTreePanel==="function"){
     const bp=document.getElementById("panel-bank");
     if(bp&&!bp.classList.contains("hidden"))global.renderQuestionBankTreePanel();
+  }
+  if(typeof global.renderMatrixBuilderTable==="function"){
+    const mb=document.getElementById("view-matrix-builder");
+    if(mb&&!mb.classList.contains("hidden"))global.renderMatrixBuilderTable();
   }
   return prepared.length;
 }
@@ -285,18 +398,25 @@ function importJsonToBankV80(){
   const raw=(inp&&inp.value||"").trim();
   if(!raw){alert("Thầy hãy dán mảng JSON [...] vào ô trước khi bấm Nạp.");return;}
   try{
-    const cleaned=raw.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```$/i,"").trim();
-    const mArr=cleaned.match(/\[[\s\S]*\]/);
-    if(!mArr)throw new Error("Không tìm thấy mảng JSON [...] hợp lệ.");
-    const arr=JSON.parse(mArr[0]);
+    let arr=[];
+    if(global.OTAP_V92&&typeof global.OTAP_V92.parseResilientQuestionJson==="function"){
+      arr=global.OTAP_V92.parseResilientQuestionJson(raw);
+    }else{
+      const cleaned=raw.replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/i,"").trim()
+        .replace(/:\s*True\b/g,":true").replace(/:\s*False\b/g,":false").replace(/:\s*None\b/g,":null")
+        .replace(/,\s*([}\]])/g,"$1");
+      const mArr=cleaned.match(/\[[\s\S]*\]/);
+      const mObj=cleaned.match(/\{[\s\S]*\}/);
+      const parsed=mArr?JSON.parse(mArr[0]):(mObj?JSON.parse(mObj[0]):null);
+      arr=Array.isArray(parsed)?parsed:(Array.isArray(parsed&&parsed.questions)?parsed.questions:(parsed?[parsed]:[]));
+    }
+    if(!Array.isArray(arr)||!arr.length)throw new Error("Không tìm thấy câu hỏi nào trong dữ liệu JSON vừa dán.");
     const info=buildTargetedPromptV80();
     const added=registerGeneratedQuestionsToBankV80(arr,info);
     if(inp)inp.value="";
-    if(stEl){
-      stEl.style.color="#065f46";
-      stEl.textContent="✅ Đã nạp thành công +"+added+" câu hỏi mới vào Ngân hàng (Toán "+info.grade+" · "+info.lessonId+")!";
-    }
-    alert("✅ Đã nạp thành công +"+added+" câu hỏi mới vào Ngân hàng!");
+    const summary="✅ Đã nạp thành công +"+added+" câu mới vào Ngân hàng (Toán "+info.grade+" · "+info.lessonId+" · Mức "+info.qLevel+")!";
+    if(stEl){stEl.style.color="#065f46";stEl.textContent=summary;}
+    alert(summary);
   }catch(err){
     alert("❌ Lỗi đọc JSON: "+(err&&err.message?err.message:String(err)));
   }
@@ -417,7 +537,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V80={
-  version:"82.0-targeted-bank-builder-with-diagrams",
+  version:"92.0-tf-level-btcc-strict-json",
   openModal:openTargetedBankBuilderModalV80,
   onGradeChange:onGradeChangeV80,
   onChapterChange:onChapterChangeV80,
