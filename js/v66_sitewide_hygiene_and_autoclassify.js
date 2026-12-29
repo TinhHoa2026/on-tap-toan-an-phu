@@ -152,23 +152,88 @@ function stripFakeBbtFromSolutionV78(qObj){
   return changed;
 }
 
+function hasVietnameseProseV87(txt){
+  const viWords=String(txt||"").match(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]*/g);
+  return Boolean(viWords&&viWords.length>=3);
+}
+
+function repairBrokenMathInRawLatexV87(raw){
+  if(typeof raw!=="string"||!raw)return raw;
+  let s=raw;
+
+  // 1. Gỡ <br> bị kẹt bên trong $...$
+  s=s.replace(/\$([^$]+)\$/g,function(m,inner){
+    let fixed=inner.replace(/<br\s*\/?>/gi," ").replace(/\s{2,}/g," ").trim();
+    // Nếu 1 cặp $...$ nuốt trọn câu tiếng Việt dài (>=3 từ có dấu) -> gỡ dấu $ bao quanh đoạn văn bản
+    if(hasVietnameseProseV87(fixed)&&!/\\text\{[^}]*$/.test(fixed)){
+      // Tách bỏ cặp $ bị lệch để tiếng Việt không bị nghiêng toàn câu
+      return fixed;
+    }
+    return "$"+fixed+"$";
+  });
+
+  // 2. Xóa ngoặc nhọn { } thừa rò rỉ ra ngoài công thức quanh văn bản tiếng Việt
+  s=s.replace(/\$\s*\}\s*(?=[A-ZÀ-Ỹa-zà-ỹđĐ])/g,"$ ")
+     .replace(/([A-Za-z0-9])\s*\}\s+(?=(?:đều|được|là|có|nên|và|với|ta|suy|thì|khi|cho)\b)/gi,"$1 ")
+     .replace(/(^|[:\s])\{\s*(?=\\vec|\\overrightarrow|S\s*=|[A-Z]\s*=|\$)/gm,"$1")
+     .replace(/\{\s*\$/g,"$");
+
+  // 3. Nếu tổng số dấu $ không phải \$ là số lẻ -> xóa dấu $ đứng mồ côi ở cuối chuỗi để tránh nuốt chữ
+  const unescapedDollars=(s.match(/(?<!\\)\$/g)||[]).length;
+  if(unescapedDollars%2===1){
+    const lastIdx=s.lastIndexOf("$");
+    if(lastIdx>=0)s=s.slice(0,lastIdx)+s.slice(lastIdx+1);
+  }
+  return s;
+}
+
+function repairBrokenRenderedMtEqV87(html){
+  if(typeof html!=="string"||html.indexOf("mt-eq")===-1)return html;
+  let s=html;
+  // Gỡ <br> nằm lọt trong thẻ <span class="mt-eq">
+  s=s.replace(/<span\b[^>]*class="[^"]*mt-eq[^"]*"[^>]*>[\s\S]*?<\/span>/gi,function(block){
+    let b=block.replace(/<br\s*\/?>/gi," ");
+    // Gỡ dấu { hoặc } thừa đứng sát đầu/cuối span mt-eq
+    b=b.replace(/(<span\b[^>]*class="[^"]*mt-eq[^"]*"[^>]*>)\s*\{+/i,"$1")
+       .replace(/\}+(<\/span>)$/i,"$1");
+    const plain=b.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+    // Nếu toàn bộ span mt-eq chứa >= 3 từ tiếng Việt (bị nghiêng cả câu) và không có phân số/căn/vectơ phức tạp -> trả về chữ thường sạch đẹp
+    if(hasVietnameseProseV87(plain)&&!/mt-frac|mt-sqrt|mt-vec|mt-hat|<svg/i.test(b)){
+      return plain.replace(/^\{\s*|\s*\}$/g,"");
+    }
+    return b;
+  });
+  return s;
+}
+
 function sanitizeSingleQuestionV78(q){
-  const stats={nl:0,moved10:0,moved11:0,fakeBbt:0};
+  const stats={nl:0,mathFix:0,moved10:0,moved11:0,moved12:0,movedCh:0,fakeBbt:0};
   if(!q||typeof q!=="object")return stats;
 
   // 1. Sửa \n thô trong q, options, statements, solution và _rawSource
   function fixField(obj,key){
-    if(obj&&typeof obj[key]==="string"&&obj[key].indexOf("\\n")!==-1){
-      const next=fixLiteralNewlinesInStringV78(obj[key]);
-      if(next!==obj[key]){obj[key]=next;stats.nl++;}
+    if(obj&&typeof obj[key]==="string"){
+      let cur=obj[key];
+      if(cur.indexOf("\\n")!==-1){
+        const nextNl=fixLiteralNewlinesInStringV78(cur);
+        if(nextNl!==cur){cur=nextNl;stats.nl++;}
+      }
+      const nextM=repairBrokenRenderedMtEqV87(repairBrokenMathInRawLatexV87(cur));
+      if(nextM!==cur){cur=nextM;stats.mathFix++;}
+      obj[key]=cur;
     }
   }
   fixField(q,"q");
   fixField(q,"solution");
   if(Array.isArray(q.options)){
     for(let i=0;i<q.options.length;i++){
-      const next=fixLiteralNewlinesInStringV78(q.options[i]);
-      if(next!==q.options[i]){q.options[i]=next;stats.nl++;}
+      if(typeof q.options[i]!=="string")continue;
+      let cur=q.options[i];
+      const nextNl=fixLiteralNewlinesInStringV78(cur);
+      if(nextNl!==cur){cur=nextNl;stats.nl++;}
+      const nextM=repairBrokenRenderedMtEqV87(repairBrokenMathInRawLatexV87(cur));
+      if(nextM!==cur){cur=nextM;stats.mathFix++;}
+      q.options[i]=cur;
     }
   }
   if(Array.isArray(q.statements)){
@@ -188,19 +253,28 @@ function sanitizeSingleQuestionV78(q){
     if(stripFakeBbtFromSolutionV78(q))stats.fakeBbt++;
   }
 
-  // 3. Tự động chuyển câu lạc khối theo chuẩn YCCD GDPT 2018 (V84 ưu tiên, fallback V78)
+  // 3. Tự động chuyển câu lạc khối / lạc chương theo chuẩn YCCD GDPT 2018 (V84/V87 ưu tiên)
   const trueLoc=(global.OTAP_V84&&typeof global.OTAP_V84.isQuestionTrulyMisplaced==="function")
     ?global.OTAP_V84.isQuestionTrulyMisplaced(q)
     :detectTrueGradeLessonV78(q);
-  if(trueLoc&&String(q.grade)!==String(trueLoc.grade)){
-    q.grade=trueLoc.grade;
-    q.chapterId=trueLoc.chapterId;
-    q.lessonId=trueLoc.lessonId;
-    if(trueLoc.grade==="10")stats.moved10++;
-    else if(trueLoc.grade==="11")stats.moved11++;
+  if(trueLoc){
+    const oldG=String(q.grade||"");
+    const oldCh=String(q.chapterId||"").toUpperCase();
+    if(oldG!==String(trueLoc.grade)||oldCh!==String(trueLoc.chapterId).toUpperCase()){
+      q.grade=trueLoc.grade;
+      q.chapterId=trueLoc.chapterId;
+      q.lessonId=trueLoc.lessonId;
+      if(oldG!==String(trueLoc.grade)){
+        if(trueLoc.grade==="10")stats.moved10++;
+        else if(trueLoc.grade==="11")stats.moved11++;
+        else stats.moved12++;
+      }else{
+        stats.movedCh++;
+      }
+    }
   }
 
-  if(stats.nl||stats.moved10||stats.moved11||stats.fakeBbt){
+  if(stats.nl||stats.mathFix||stats.moved10||stats.moved11||stats.moved12||stats.movedCh||stats.fakeBbt){
     q._bankEditedTs=Date.now();
   }
   return stats;
@@ -209,9 +283,9 @@ function sanitizeSingleQuestionV78(q){
 function runOneClickSitewideHygieneV78(){
   if(!confirm("⚡ QUÉT & SỬA HÀNG LOẠT TOÀN BỘ NGÂN HÀNG + ĐỀ THI (0ms • 0đ API):\n\n1. Sửa 100% lỗi hiện chữ '\\n' thành ngắt dòng chuẩn.\n2. Tự động chuyển hàng loạt câu Toán 10 (Tập hợp, BPT 2 ẩn, Parabol) và Toán 11 (Lượng giác, Giới hạn/Liên tục, CSC/CSN, Đạo hàm cơ bản) đang nằm nhầm Khối 12 về đúng Khối/Chương/Bài.\n3. Gỡ bỏ toàn bộ BBT giả gắn nhầm vào câu không dùng đạo hàm.\n\nBấm OK để chạy ngay!"))return;
 
-  const tot={nl:0,moved10:0,moved11:0,fakeBbt:0,scanned:0};
+  const tot={nl:0,mathFix:0,moved10:0,moved11:0,moved12:0,movedCh:0,fakeBbt:0,scanned:0};
   const acc=function(st){
-    tot.nl+=st.nl;tot.moved10+=st.moved10;tot.moved11+=st.moved11;tot.fakeBbt+=st.fakeBbt;tot.scanned++;
+    tot.nl+=st.nl;tot.mathFix+=(st.mathFix||0);tot.moved10+=st.moved10;tot.moved11+=st.moved11;tot.moved12+=(st.moved12||0);tot.movedCh+=(st.movedCh||0);tot.fakeBbt+=st.fakeBbt;tot.scanned++;
   };
 
   // 1. ALL_QUESTIONS
@@ -267,10 +341,13 @@ function runOneClickSitewideHygieneV78(){
   alert(
     "✅ HOÀN TẤT QUÉT & SỬA HÀNG LOẠT ("+tot.scanned+" câu)!\n"
     +"• Đã sửa lỗi '\\n' thành xuống dòng: "+tot.nl+" vị trí\n"
+    +"• Đã sửa lỗi công thức Toán (chữ nghiêng / dấu $ / ngoặc {} / <br>): "+tot.mathFix+" vị trí\n"
     +"• Đã chuyển câu lạc khối về Toán 10: "+tot.moved10+" câu\n"
     +"• Đã chuyển câu lạc khối về Toán 11: "+tot.moved11+" câu\n"
+    +"• Đã chuyển câu lạc khối về Toán 12: "+tot.moved12+" câu\n"
+    +"• Đã chuyển câu lạc chương cùng khối (chuẩn YCCD): "+tot.movedCh+" câu\n"
     +"• Đã gỡ BBT giả (câu không dùng đạo hàm): "+tot.fakeBbt+" câu\n\n"
-    +"(Thầy bấm '🔄 Cập nhật chia sẻ đến hiện tại' hoặc đồng bộ GitHub nếu muốn lưu bản sạch cho toàn tổ.)"
+    +"(Thầy bấm '🔄 Cập nhật chia sẻ đến hiện tại' để lưu bản sạch lên GitHub cho toàn tổ.)"
   );
 }
 

@@ -263,10 +263,76 @@ function classifyQuestionByYccdV84(qObj){
     };
   }
 
-  // --- YCCD 6: Toán 11 – Chương 1 (Hàm số lượng giác & Phương trình lượng giác) ---
+  // --- YCCD 6A: Toán 10 – Chương 7 (Phương pháp tọa độ trong mặt phẳng Oxy — CHẠY TRƯỚC T11_C1!) ---
+  const isT10Oxy=/(phương\s*trình\s*(?:tổng\s*quát|tham\s*số)\s*của\s*đường\s*thẳng|vectơ\s*(?:pháp\s*tuyến|chỉ\s*phương)\s*của\s*đường\s*thẳng|phương\s*trình\s*đường\s*tròn|phương\s*trình\s*chính\s*tắc\s*của\s*(?:elip|hypebol|parabol)|độ\s*dài\s*trục\s*lớn|tiêu\s*cự\s*của\s*(?:elip|hypebol)|đường\s*chuẩn\s*của\s*parabol)/i.test(full)
+    ||(/\bOxy\b/i.test(full)&&/(?:d_?1\s*:|d_?2\s*:|đường\s*thẳng\s*d|hai\s*(?:tuyến\s*)?đường\s*thẳng|d\s*\(\s*[A-Z]\s*[,;]\s*d|góc\s*giữa\s*hai\s*đường\s*thẳng)/i.test(full)&&!/bất\s*phương\s*trình|miền\s*nghiệm/i.test(full));
+  if(isT10Oxy&&!has3DCoord&&!isExplicitLinearIneq){
+    return{
+      grade:"10",chapterId:"T10_C7",lessonId:getCurriculumLessonV84("10","T10_C7",/đường tròn/i.test(full)?["đường tròn"]:(/elip|hypebol|conic/i.test(full)?["conic"]:["đường thẳng"])),
+      level:curLv||"TH",
+      yccdCode:"YCCD-T10_C7",
+      reason:"YCCD Toán 10 – Chương 7: Phương pháp tọa độ trong mặt phẳng Oxy (Đường thẳng, Đường tròn, Ba đường Conic).",
+      validChapters:["T10_C7"]
+    };
+  }
+
+  // --- YCCD 6B: Toán 10 – Chương 4 (Vectơ phẳng 2D & Hợp lực — CHẠY TRƯỚC T11_C1 để tránh bị \cos kéo nhầm!) ---
+  const isT10Vec2d=/(hợp\s*lực|hai\s*lực|lực\s*kéo|trọng\s*lực.*(?:mặt\s*dốc|phương\s*ngang)|công\s*(?:của|do)\s*lực|tích\s*vô\s*hướng|vectơ\s*khác\s*vectơ-?không|hai\s*vectơ.*(?:cùng\s*phương|vuông\s*góc|đều\s*khác)|quy\s*tắc\s*(?:ba\s*điểm|hình\s*bình\s*hành)|\\vec\{[A-Za-z]+\}\s*(?:\\cdot|·|\\perp|⊥))/i.test(full);
+  if(isT10Vec2d&&!has3DCoord&&!hasRealDerivative){
+    return{
+      grade:"10",chapterId:"T10_C4",lessonId:getCurriculumLessonV84("10","T10_C4",/tích vô hướng/i.test(full)?["tích vô hướng"]:["vectơ"]),
+      level:curLv||"TH",
+      yccdCode:"YCCD-T10_C4",
+      reason:"YCCD Toán 10 – Chương 4: Vectơ trong mặt phẳng, Tích vô hướng & ứng dụng hợp lực 2D.",
+      validChapters:["T10_C4"]
+    };
+  }
+
+  // --- YCCD 6C: Toán 10 – Chương 3 (Giá trị lượng giác góc 0°..180° & Hệ thức lượng tam giác — CHẠY TRƯỚC T11_C1!) ---
+  const isT10TrigAngle0to180=/(góc\s*tù|góc\s*bù|0\s*(?:\^\{?\\circ\}?|°)\s*(?:<|\\le|≤)\s*[^0-9]{1,8}\s*(?:<|\\le|≤)\s*180|90\s*(?:\^\{?\\circ\}?|°)\s*<\s*[^0-9]{1,8}\s*<\s*180|giá\s*trị\s*của\s*(?:\\?sin|\\?cos|\\?tan|\\?cot)\s*\(?\s*(?:120|135|150|30|45|60|90|180)\s*(?:\^\{?\\circ\}?|°))/i.test(full)
+    &&!/radian|\\pi|phương\s*trình\s*lượng\s*giác|hàm\s*số\s*lượng\s*giác|tuần\s*hoàn/i.test(full);
+  const isT10TrigTriangle=/(định\s*l[íý]\s*côsin|định\s*l[íý]\s*cosin|định\s*l[íý]\s*sin|công\s*thức\s*hê-?rông|diện\s*tích\s*(?:của\s*)?(?:tam\s*giác|khu\s*đất\s*hình\s*tam\s*giác)|xe\s*cứu\s*hỏa|thang\s*dài|góc\s*(?:nghiêng|nâng|hạ)|giác\s*kế|đo\s*chiều\s*cao|hai\s*bờ\s*sông)/i.test(full)
+    ||(/tam\s*giác\s*\$?ABC\$?/i.test(stem)&&/(\\widehat|góc\s*[ABC]\s*=|\^\{\\circ\}|°|\bAB\s*=|\bAC\s*=|\bBC\s*=)/i.test(stem)&&!/hình\s*chóp|lăng\s*trụ|Oxyz|đạo\s*hàm|vectơ/i.test(full));
+  if((isT10TrigAngle0to180||isT10TrigTriangle)&&!hasRealDerivative&&!has3DCoord){
+    const lsPref=isT10TrigAngle0to180?["giá trị lượng giác"]:["hệ thức lượng"];
+    return{
+      grade:"10",chapterId:"T10_C3",lessonId:getCurriculumLessonV84("10","T10_C3",lsPref),
+      level:curLv||"TH",
+      yccdCode:"YCCD-T10_C3",
+      reason:"YCCD Toán 10 – Chương 3: "+(isT10TrigAngle0to180?"Giá trị lượng giác của góc từ 0° đến 180°":"Hệ thức lượng trong tam giác (Côsin, Sin, Diện tích tam giác)")+".",
+      validChapters:["T10_C3"]
+    };
+  }
+
+  // --- YCCD 6D: Toán 11 – Chương 5 (Giới hạn & Hàm số liên tục — CHẠY TRƯỚC T11_C1!) ---
+  if(/(\\lim\b|giới\s*hạn\s*của\s*(?:dãy\s*số|hàm\s*số)|hàm\s*số\s*(?:nào\s*sau\s*đây\s*)?liên\s*tục\s*(?:tại|trên)|liên\s*tục\s*trên\s*(?:toàn\s*bộ|khoảng|đoạn|\\mathbb\{R\}|ℝ))/i.test(full)&&!hasT12AnalysisSignals&&!hasRealDerivative){
+    return{
+      grade:"11",chapterId:"T11_C5",lessonId:getCurriculumLessonV84("11","T11_C5",/liên tục/i.test(full)?["liên tục"]:["giới hạn"]),
+      level:curLv||"TH",
+      yccdCode:"YCCD-T11_C5",
+      reason:"YCCD Toán 11 – Chương 5: Giới hạn và Hàm số liên tục.",
+      validChapters:["T11_C5"]
+    };
+  }
+
+  // --- YCCD 6E: Quy tắc cộng xác suất / Giản đồ Ven (T11_C8 / T10_C1) ---
+  if(/(P\s*\(\s*A\s*(?:\\cap|∩|\\cup|∪)\s*B\s*\)|giản\s*đồ\s*(?:tập\s*hợp|ven)|biểu\s*đồ\s*ven)/i.test(full)&&!hasBayes){
+    const isProbStyle=/P\s*\(\s*A\s*(?:\\cap|∩|\\cup|∪)\s*B\s*\)|xác\s*suất/i.test(full);
+    const g=isProbStyle?"11":"10";
+    const ch=isProbStyle?"T11_C8":"T10_C1";
+    return{
+      grade:g,chapterId:ch,lessonId:getCurriculumLessonV84(g,ch,[]),
+      level:curLv||"VD",
+      yccdCode:"YCCD-"+ch,
+      reason:"YCCD Toán "+g+" – "+ch+": "+(isProbStyle?"Quy tắc cộng xác suất (biến cố hợp, giao)":"Tập hợp và các phép toán trên tập hợp (biểu đồ Ven)")+".",
+      validChapters:["T11_C8","T10_C1"]
+    };
+  }
+
+  // --- YCCD 6F: Toán 11 – Chương 1 (Hàm số lượng giác & Phương trình lượng giác) ---
   const hasTrigFunc=/(\\sin|\\cos|\\tan|\\cot|\bsin\s*\(|\bcos\s*\(|\btan\s*\(|\bcot\s*\(|\bsin\s*x|\bcos\s*x|\btan\s*x|\bcot\s*x)/i.test(full);
   const isT11Trig=/(phương\s*trình\s*lượng\s*giác|hàm\s*số\s*lượng\s*giác|công\s*thức\s*(?:cộng|nhân\s*đôi|biến\s*đổi)|vòng\s*quay|đu\s*quay|thủy\s*triều|mực\s*nước.*(?:sin|cos)|dao\s*động\s*điều\s*hòa|tuần\s*hoàn\s*với\s*chu\s*k[ìỳ])/i.test(full)
-    ||(hasTrigFunc&&!hasRealDerivative&&!/tam\s*giác\s*ABC|định\s*l[íý]\s*(?:sin|côsin)|góc\s*(?:nâng|hạ|nghiêng)|xe\s*cứu\s*hỏa|thang\s*dài/i.test(full));
+    ||(hasTrigFunc&&!hasRealDerivative&&!/tam\s*giác\s*ABC|định\s*l[íý]\s*(?:sin|côsin|cosin)|góc\s*(?:nâng|hạ|nghiêng)|xe\s*cứu\s*hỏa|thang\s*dài/i.test(full));
   if(isT11Trig&&!hasRealDerivative){
     const ls=getCurriculumLessonV84("11","T11_C1",/phương trình lượng giác|\\sin\s*x\s*=|\\cos\s*x\s*=/i.test(full)?["phương trình lượng giác"]:["hàm số lượng giác"]);
     return{
@@ -336,42 +402,7 @@ function classifyQuestionByYccdV84(qObj){
     };
   }
 
-  // --- YCCD 9: Toán 10 – Chương 3 (Hệ thức lượng trong tam giác) ---
-  const isT10TrigTriangle=/(định\s*l[íý]\s*côsin|định\s*l[íý]\s*sin|công\s*thức\s*hê-?rông|xe\s*cứu\s*hỏa|thang\s*dài|góc\s*(?:nghiêng|nâng|hạ)|giác\s*kế|đo\s*chiều\s*cao|hai\s*bờ\s*sông)/i.test(full)
-    ||(/tam\s*giác\s*\$?ABC\$?/i.test(stem)&&/(\\widehat|góc\s*[ABC]\s*=|\^\{\\circ\}|°)/i.test(stem)&&!/hình\s*chóp|lăng\s*trụ|Oxyz|đạo\s*hàm|vectơ/i.test(full));
-  if(isT10TrigTriangle&&!hasRealDerivative&&!has3DCoord){
-    return{
-      grade:"10",chapterId:"T10_C3",lessonId:getCurriculumLessonV84("10","T10_C3",["hệ thức lượng"]),
-      level:curLv||"TH",
-      yccdCode:"YCCD-T10_C3",
-      reason:"YCCD Toán 10 – Chương 3: Hệ thức lượng trong tam giác (Định lí Côsin, Định lí Sin, đo đạc thực tế).",
-      validChapters:["T10_C3"]
-    };
-  }
-
-  // --- YCCD 10: Toán 10 – Chương 4 (Vectơ phẳng 2D & Hợp lực) ---
-  const isT10Vec2d=/(hợp\s*lực|hai\s*lực\s*\$?\\vec\{?F|lực\s*kéo.*phương\s*ngang|công\s*của\s*lực|vectơ\s*khác\s*vectơ-?không|quy\s*tắc\s*(?:ba\s*điểm|hình\s*bình\s*hành)|tích\s*vô\s*hướng\s*của\s*hai\s*vectơ)/i.test(full);
-  if(isT10Vec2d&&!has3DCoord&&!hasRealDerivative){
-    return{
-      grade:"10",chapterId:"T10_C4",lessonId:getCurriculumLessonV84("10","T10_C4",[]),
-      level:curLv||"TH",
-      yccdCode:"YCCD-T10_C4",
-      reason:"YCCD Toán 10 – Chương 4: Vectơ trong mặt phẳng & ứng dụng hợp lực 2D.",
-      validChapters:["T10_C4"]
-    };
-  }
-
-  // --- YCCD 11: Toán 10 – Chương 7 (Phương pháp tọa độ trong mặt phẳng Oxy) ---
-  const isT10Oxy=/(phương\s*trình\s*(?:tổng\s*quát|tham\s*số)\s*của\s*đường\s*thẳng|vectơ\s*(?:pháp\s*tuyến|chỉ\s*phương)\s*của\s*đường\s*thẳng|phương\s*trình\s*đường\s*tròn|phương\s*trình\s*chính\s*tắc\s*của\s*(?:elip|hypebol|parabol)|độ\s*dài\s*trục\s*lớn|tiêu\s*cự\s*của\s*(?:elip|hypebol)|đường\s*chuẩn\s*của\s*parabol)/i.test(full);
-  if(isT10Oxy&&!has3DCoord&&!isExplicitLinearIneq){
-    return{
-      grade:"10",chapterId:"T10_C7",lessonId:getCurriculumLessonV84("10","T10_C7",/đường tròn/i.test(full)?["đường tròn"]:(/elip|hypebol|conic/i.test(full)?["conic"]:["đường thẳng"])),
-      level:curLv||"TH",
-      yccdCode:"YCCD-T10_C7",
-      reason:"YCCD Toán 10 – Chương 7: Phương pháp tọa độ trong mặt phẳng Oxy (Đường thẳng, Đường tròn, Ba đường Conic).",
-      validChapters:["T10_C7"]
-    };
-  }
+  // (YCCD T10_C3, T10_C4, T10_C7 đã được kiểm tra ở ưu tiên cao phía trên trước T11_C1)
 
   // --- YCCD 12: Toán 10 – Chương 6 (Hàm số bậc hai, Tam thức bậc hai) ---
   const isT10Quad=/(tam\s*thức\s*bậc\s*hai|dấu\s*của\s*tam\s*thức|bất\s*phương\s*trình\s*bậc\s*hai\s*một\s*ẩn|phương\s*trình\s*quy\s*về\s*phương\s*trình\s*bậc\s*hai|hoành\s*độ\s*đỉnh\s*của\s*parabol|trục\s*đối\s*xứng\s*của\s*parabol)/i.test(full);
