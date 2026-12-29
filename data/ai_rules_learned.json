@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-29T06:47:03.843Z",
+  "updatedAt": "2026-12-29T06:50:14.380Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_my4cru86",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm\" phải gắn đúng T12_C2/T12_C2_B8 mức VD.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Trong không gian $Oxyz$ (với đơn vị trên các trục tọa độ tính bằng kilômét), một trạm\" phải gắn đúng T12_C2/T12_C2_B8 mức VD.",
-      "updatedAt": "26/12/2026"
-    },
     {
       "id": "TOVR_my4cy3on",
       "qFp": "trong không gian oxyz với đơn vị trên các trục tọa độ tính bằng mét một cần cẩu thực hiện việc nâng một kiện h",
@@ -310,6 +303,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho tam giác ABC có trọng tâm G. Biểu thị vectơ AG theo hai vectơ AB và AC \"",
       "updatedAt": "29/12/2026"
+    },
+    {
+      "id": "TOVR_my8cjpwm",
+      "qFp": "một xưởng sản xuất hai loại sản phẩm a và b để sản xuất một tấn sản phẩm a cần 2 giờ máy và 3 kg nguyên liệu s",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một xưởng sản xuất hai loại sản phẩm A và B. Để sản xuất một tấn sản phẩm A\"",
+      "updatedAt": "29/12/2026"
     }
   ],
   "errorRules": [
@@ -495,6 +495,14 @@
       "id": "OVR_my8c6q9j",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "29/12/2026"
+    },
+    {
+      "id": "OVR_my8cjpwm",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một xưởng sản xuất hai loại sản phẩm A và B. Để sản xuất một tấn sản phẩm A\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "29/12/2026"
