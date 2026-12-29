@@ -157,8 +157,8 @@ function extractMentionedPairsFromSolutionV70(solText,vertexMap){
 function enhanceSolutionSvgWithAuxLinesV70(htmlStr,solText){
   const s=String(htmlStr||"");
   if(!s||s.indexOf("<svg")===-1||s.indexOf("v70-sol-aux")!==-1)return s;
-  // Không can thiệp Bảng biến thiên hoặc đồ thị hàm số đã có mũi tên riêng
-  if(/data-bbt-spec|Bảng biến thiên|svg-gr-/i.test(s))return s;
+  // Không can thiệp Bảng biến thiên, đồ thị hàm số hoặc SVG lời giải do Gemini Web vẽ sẵn
+  if(/data-bbt-spec|data-gemini-sol|Bảng biến thiên|svg-gr-/i.test(s))return s;
 
   try{
     const host=document.createElement("div");

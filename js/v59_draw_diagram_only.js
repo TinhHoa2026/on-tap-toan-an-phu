@@ -630,7 +630,7 @@ async function solveAndBeautifyNumbersKeepStemV69(){
 
 function copyGeminiDiagramPromptV86(){
   const qEl=document.getElementById("eq-q");
-  const solEl=document.getElementById("eq-sol");
+  const solEl=document.getElementById("eq-solution");
   const stEl=document.getElementById("eq-ai-status");
   const rawQ=stripExistingDiagramTagsV63(String((qEl&&qEl.value)||"").trim());
   const rawSol=stripExistingDiagramTagsV63(String((solEl&&solEl.value)||"").trim());
@@ -678,7 +678,7 @@ function normalizeDiagramPayloadV86(val){
   if(/^\[DIAGRAM:/i.test(s))return s;
   if(/<svg\b[\s\S]*<\/svg>/i.test(s)){
     const m=s.match(/<svg\b[\s\S]*?<\/svg>/i);
-    return m?("<div class=\"ms-svg-wrap\">"+m[0]+"</div>"):"";
+    return m?("<div class=\"ms-svg-wrap\" data-gemini-sol=\"1\">"+m[0]+"</div>"):"";
   }
   if(/^\{[\s\S]*\}$/.test(s)){
     try{
@@ -699,7 +699,7 @@ function stripExistingVisualsV86(text){
 function applyPastedGeminiDiagramV86(targetMode){
   const box=document.getElementById("v86-json-diag-input");
   const qEl=document.getElementById("eq-q");
-  const solEl=document.getElementById("eq-sol");
+  const solEl=document.getElementById("eq-solution");
   const stEl=document.getElementById("eq-ai-status");
   const raw=String((box&&box.value)||"").trim();
   if(!raw){
