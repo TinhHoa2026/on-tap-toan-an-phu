@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-29T10:03:16.699Z",
-  "totalQuestions": 1786,
+  "updatedAt": "2026-12-29T10:07:08.836Z",
+  "totalQuestions": 1796,
   "grades": {
     "10": [
       {
@@ -63,8 +63,8 @@
       {
         "chapterId": "T11_C1",
         "path": "ngan-hang-de/khoi-11/T11_C1.json",
-        "count": 129,
-        "kb": 169
+        "count": 139,
+        "kb": 212
       },
       {
         "chapterId": "T11_C2",
