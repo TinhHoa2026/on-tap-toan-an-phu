@@ -152,21 +152,133 @@ function stripFakeBbtFromSolutionV78(qObj){
   return changed;
 }
 
+function countVietnameseDiacriticWordsV91(txt){
+  const m=String(txt||"").match(/[A-ZÀ-Ỹa-zà-ỹđĐ]*[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][A-ZÀ-Ỹa-zà-ỹđĐ]*/g);
+  return m?m.length:0;
+}
+
 function hasVietnameseProseV87(txt){
-  const viWords=String(txt||"").match(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]*/g);
-  return Boolean(viWords&&viWords.length>=3);
+  return countVietnameseDiacriticWordsV91(txt)>=2;
+}
+
+// Quét CÂN BẰNG độ sâu thẻ <span>...</span> để gỡ 100% đoạn văn tiếng Việt bị nghiêng trong <span class="mt-eq">
+function unwrapSingleCorruptedMtEqInnerV91(innerHtml){
+  // Bảo toàn các khối công thức cấu trúc thực sự (phân số, căn, vectơ, mũ, chỉ số dưới, góc) bằng token tạm
+  const kept=[];
+  let work=String(innerHtml||"");
+  const keepPatterns=[
+    /<span\b[^>]*class="[^"]*\b(?:mt-vec|mt-abs-vec)\b[^"]*"[^>]*>[\s\S]*?<\/span>(?:\s*<sub\b[^>]*>[\s\S]*?<\/sub>)?(?:\s*<sup\b[^>]*>[\s\S]*?<\/sup>)?/gi,
+    /<span\b[^>]*class="[^"]*\bmt-angle-hat\b[^"]*"[^>]*>[\s\S]*?<\/svg>\s*<span\b[^>]*>[\s\S]*?<\/span>\s*<\/span>/gi,
+    /<span\b[^>]*class="[^"]*\bmt-var\b[^"]*"[^>]*>[A-Za-z]<\/span>\s*(?:<sub\b[^>]*>[\s\S]*?<\/sub>|<sup\b[^>]*>[\s\S]*?<\/sup>)+/gi
+  ];
+  keepPatterns.forEach(function(rx){
+    work=work.replace(rx,function(m){
+      const id=kept.length;
+      kept.push("<span class=\"mt-eq mt-eq-nowrap\">"+m+"</span>");
+      return "\uE501"+id+"\uE502";
+    });
+  });
+
+  // Bóc toàn bộ các span chữ nghiêng đơn lẻ (<span class="mt-var">t</span>...) về chữ đứng bình thường
+  work=work
+    .replace(/<br\s*\/?>/gi," ")
+    .replace(/<\/?(?:span|i|em)\b[^>]*>/gi,"")
+    .replace(/&lt;/g,"<").replace(/&gt;/g,">")
+    .replace(/\s{2,}/g," ")
+    .trim();
+
+  // Gói lại gọn đẹp các biểu thức toán học ngắn nằm xen trong câu vừa bóc (VD: F₁ = 15 N, A(1; 2), 30°, MA + MB)
+  work=work
+    .replace(/\b([A-Z])\s*\(\s*(-?\d+(?:[.,]\d+)?|[a-z])\s*;\s*(-?\d+(?:[.,]\d+)?|[a-z])(?:\s*;\s*(-?\d+(?:[.,]\d+)?|[a-z]))?\s*\)/g,function(m){
+      return "<span class=\"mt-eq mt-eq-nowrap\">"+m+"</span>";
+    })
+    .replace(/\b(Oxy|Oxyz)\b/g,"<i>$1</i>");
+
+  // Khôi phục các khối công thức cấu trúc đã bảo toàn
+  work=work.replace(/\uE501(\d+)\uE502/g,function(_,i){return kept[Number(i)]||"";});
+  return work.replace(/^\{\s*|\s*\}$/g,"");
+}
+
+function repairBrokenRenderedMtEqV87(html){
+  if(typeof html!=="string"||html.indexOf("mt-eq")===-1)return html;
+  let out="",pos=0;
+  const openRe=/<span\b[^>]*class="[^"]*\bmt-eq\b[^"]*"[^>]*>/gi;
+  let m;
+  while((m=openRe.exec(html))!==null){
+    if(m.index<pos)continue;
+    out+=html.slice(pos,m.index);
+    const openTag=m[0];
+    const innerStart=m.index+openTag.length;
+    // Tìm thẻ đóng </span> cân bằng độ sâu (xử lý chính xác hàng trăm span con lồng bên trong!)
+    const tokRe=/<\/?span\b[^>]*>/gi;
+    tokRe.lastIndex=m.index;
+    let depth=0,endIdx=-1,closeStart=-1,sm;
+    while((sm=tokRe.exec(html))!==null){
+      if(/^<\/span/i.test(sm[0])){
+        depth--;
+        if(depth===0){
+          closeStart=sm.index;
+          endIdx=sm.index+sm[0].length;
+          break;
+        }
+      }else{
+        depth++;
+      }
+    }
+    if(endIdx===-1){
+      out+=openTag;
+      pos=innerStart;
+      openRe.lastIndex=pos;
+      continue;
+    }
+    let inner=html.slice(innerStart,closeStart);
+    // Luôn dọn <br> và ngoặc { } thừa rò rỉ sát mép mt-eq
+    inner=inner.replace(/<br\s*\/?>/gi," ").replace(/^\s*\{+|\}+\s*$/g,"");
+    const plain=inner.replace(/<svg\b[\s\S]*?<\/svg>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+    // Nếu khối mt-eq nuốt >= 2 từ tiếng Việt có dấu (và không chứa phân số/căn thức lớn) -> bóc trả về chữ tiếng Việt đứng chuẩn!
+    if(countVietnameseDiacriticWordsV91(plain)>=2&&!/\bmt-frac\b|\bmt-sqrt\b|\bmt-cases\b/i.test(inner)){
+      out+=unwrapSingleCorruptedMtEqInnerV91(inner);
+    }else{
+      out+=openTag+inner+"</span>";
+    }
+    pos=endIdx;
+    openRe.lastIndex=pos;
+  }
+  out+=html.slice(pos);
+  return out;
+}
+
+// Sửa chuẩn Toán học cho SVG Hợp lực 2D: CẤM viết vectơ F⃗₁ = 15 N (vectơ = vô hướng), đổi thành (F₁ = 15 N) và gỡ hình gắn nhầm bài Oxy!
+function repairForceVectorSvgMathNotationV91(str,contextPlain){
+  if(typeof str!=="string"||str.indexOf("<svg")===-1)return str;
+  // 1. Nếu là bài tọa độ Oxy thuần (không có đơn vị lực N / Niutơn) mà bị dính SVG force_vectors_2d cũ (= MA, MB) -> gỡ bỏ ngay!
+  const ctx=String(contextPlain||str).replace(/<[^>]+>/g," ");
+  const hasForceUnit=/(\b\d+\s*N\b|niutơn|newton|trọng\s*lực|lực\s*kéo|hai\s*lực\s*F)/i.test(ctx);
+  if((/>\s*=\s*MA\s*<\/text>/i.test(str)||(!hasForceUnit&&/\bOxy\b/i.test(ctx)&&/>\s*F<\/text>\s*<text[^>]*>1<\/text>/i.test(str)))){
+    return str
+      .replace(/<div\b[^>]*class=["'][^"']*ms-svg-wrap[^"']*["'][^>]*>[\s\S]*?<\/svg>\s*<\/div>/gi,"")
+      .replace(/<svg\b(?![^>]*class=["'][^"']*\bmt-)[\s\S]*?<\/svg>/gi,"")
+      .trim();
+  }
+  // 2. Đổi nhãn "= 15 N" / "= 30 N" đứng cạnh ký hiệu vectơ F⃗₁ thành "(F₁ = 15 N)" đúng chuẩn Toán học THPT
+  return str.replace(/(>1<\/text><\/g>\s*<text\b[^>]*>)\s*=\s*(\d+(?:[.,]\d+)?\s*N)\s*(<\/text>)/gi,"$1(F₁ = $2)$3");
+}
+
+function scrubAiSelfContradictionInTextV91(str){
+  if(typeof str!=="string"||!str)return str;
+  // Gỡ các câu độc thoại nháp AI tự sửa lưng kiểu "Khoan, 50.2 = 100 là đúng... Ta sửa lại ý c thành sai:"
+  return str.replace(/Khoan\s*,\s*[^.!?\n]{3,140}(?:Ta\s*sửa\s*lại[^:.\n]{0,80}[:.]\s*)?/gi,"").trim();
 }
 
 function repairBrokenMathInRawLatexV87(raw){
   if(typeof raw!=="string"||!raw)return raw;
-  let s=raw;
+  let s=scrubAiSelfContradictionInTextV91(raw);
 
-  // 1. Gỡ <br> bị kẹt bên trong $...$
-  s=s.replace(/\$([^$]+)\$/g,function(m,inner){
+  // 1. Gỡ <br> bị kẹt bên trong $...$ và tách câu tiếng Việt bị nuốt vào $...$
+  s=s.replace(/\$([^$\n]+)\$/g,function(m,inner){
     let fixed=inner.replace(/<br\s*\/?>/gi," ").replace(/\s{2,}/g," ").trim();
-    // Nếu 1 cặp $...$ nuốt trọn câu tiếng Việt dài (>=3 từ có dấu) -> gỡ dấu $ bao quanh đoạn văn bản
-    if(hasVietnameseProseV87(fixed)&&!/\\text\{[^}]*$/.test(fixed)){
-      // Tách bỏ cặp $ bị lệch để tiếng Việt không bị nghiêng toàn câu
+    const withoutTextCmd=fixed.replace(/\\(?:text|mathrm)\s*\{[^{}]*\}/g," ");
+    if(countVietnameseDiacriticWordsV91(withoutTextCmd)>=2&&!/\\(?:frac|sqrt|int|sum|begin|lim)/.test(fixed)){
       return fixed;
     }
     return "$"+fixed+"$";
@@ -178,31 +290,12 @@ function repairBrokenMathInRawLatexV87(raw){
      .replace(/(^|[:\s])\{\s*(?=\\vec|\\overrightarrow|S\s*=|[A-Z]\s*=|\$)/gm,"$1")
      .replace(/\{\s*\$/g,"$");
 
-  // 3. Nếu tổng số dấu $ không phải \$ là số lẻ -> xóa dấu $ đứng mồ côi ở cuối chuỗi để tránh nuốt chữ
+  // 3. Nếu tổng số dấu $ không phải \$ là số lẻ -> xóa dấu $ đứng mồ côi ở cuối chuỗi
   const unescapedDollars=(s.match(/(?<!\\)\$/g)||[]).length;
   if(unescapedDollars%2===1){
     const lastIdx=s.lastIndexOf("$");
     if(lastIdx>=0)s=s.slice(0,lastIdx)+s.slice(lastIdx+1);
   }
-  return s;
-}
-
-function repairBrokenRenderedMtEqV87(html){
-  if(typeof html!=="string"||html.indexOf("mt-eq")===-1)return html;
-  let s=html;
-  // Gỡ <br> nằm lọt trong thẻ <span class="mt-eq">
-  s=s.replace(/<span\b[^>]*class="[^"]*mt-eq[^"]*"[^>]*>[\s\S]*?<\/span>/gi,function(block){
-    let b=block.replace(/<br\s*\/?>/gi," ");
-    // Gỡ dấu { hoặc } thừa đứng sát đầu/cuối span mt-eq
-    b=b.replace(/(<span\b[^>]*class="[^"]*mt-eq[^"]*"[^>]*>)\s*\{+/i,"$1")
-       .replace(/\}+(<\/span>)$/i,"$1");
-    const plain=b.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
-    // Nếu toàn bộ span mt-eq chứa >= 3 từ tiếng Việt (bị nghiêng cả câu) và không có phân số/căn/vectơ phức tạp -> trả về chữ thường sạch đẹp
-    if(hasVietnameseProseV87(plain)&&!/mt-frac|mt-sqrt|mt-vec|mt-hat|<svg/i.test(b)){
-      return plain.replace(/^\{\s*|\s*\}$/g,"");
-    }
-    return b;
-  });
   return s;
 }
 
@@ -218,7 +311,10 @@ function sanitizeSingleQuestionV78(q){
         const nextNl=fixLiteralNewlinesInStringV78(cur);
         if(nextNl!==cur){cur=nextNl;stats.nl++;}
       }
-      const nextM=repairBrokenRenderedMtEqV87(repairBrokenMathInRawLatexV87(cur));
+      const nextM=repairForceVectorSvgMathNotationV91(
+        repairBrokenRenderedMtEqV87(repairBrokenMathInRawLatexV87(cur)),
+        q&&((q._rawSource&&q._rawSource.q)||q.q||"")
+      );
       if(nextM!==cur){cur=nextM;stats.mathFix++;}
       obj[key]=cur;
     }
@@ -231,7 +327,10 @@ function sanitizeSingleQuestionV78(q){
       let cur=q.options[i];
       const nextNl=fixLiteralNewlinesInStringV78(cur);
       if(nextNl!==cur){cur=nextNl;stats.nl++;}
-      const nextM=repairBrokenRenderedMtEqV87(repairBrokenMathInRawLatexV87(cur));
+      const nextM=repairForceVectorSvgMathNotationV91(
+        repairBrokenRenderedMtEqV87(repairBrokenMathInRawLatexV87(cur)),
+        q&&((q._rawSource&&q._rawSource.q)||q.q||"")
+      );
       if(nextM!==cur){cur=nextM;stats.mathFix++;}
       q.options[i]=cur;
     }
@@ -373,38 +472,104 @@ function mountHygieneButtonInAdminV78(){
   }
 }
 
+function fastCleanExistingQuestionsOnRenderV91(){
+  const qs=Array.isArray(global.ALL_QUESTIONS)?global.ALL_QUESTIONS:[];
+  for(let i=0;i<qs.length;i++){
+    const q=qs[i];
+    if(!q||q._v91FastCleaned)continue;
+    const ctx=(q._rawSource&&q._rawSource.q)||q.q||"";
+    if(typeof q.q==="string"){
+      q.q=repairForceVectorSvgMathNotationV91(repairBrokenRenderedMtEqV87(fixLiteralNewlinesInStringV78(q.q)),ctx);
+    }
+    if(typeof q.solution==="string"){
+      q.solution=repairForceVectorSvgMathNotationV91(
+        repairBrokenRenderedMtEqV87(scrubAiSelfContradictionInTextV91(fixLiteralNewlinesInStringV78(q.solution))),
+        ctx
+      );
+    }
+    q._v91FastCleaned=true;
+  }
+}
+
 function installV78Hooks(){
   injectCrispBbtCssV78();
 
-  // 1. Live fix \n + làm nét ký hiệu BBT ngay khi hiển thị lời giải
+  // 0. Gắn PostHook vào bộ chuyển đổi MathType gốc để chặn 100% chữ nghiêng & ký hiệu F⃗₁ = 15 N ngay từ nguồn
+  global._otapMathTypePostHooks=global._otapMathTypePostHooks||[];
+  if(!global._v91PostHookRegistered){
+    global._v91PostHookRegistered=true;
+    global._otapMathTypePostHooks.push(function(s,isSol,qObj){
+      const ctx=qObj&&((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
+      return repairForceVectorSvgMathNotationV91(repairBrokenRenderedMtEqV87(scrubAiSelfContradictionInTextV91(s)),ctx);
+    });
+  }
+
+  // 0B. Vá trực tiếp MATH_SVG_ENGINE.renderDualModeRealWorldSvg cho scene force_vectors_2d chuẩn Toán học THPT
+  if(global.MATH_SVG_ENGINE&&typeof global.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"&&!global.MATH_SVG_ENGINE.renderDualModeRealWorldSvg._v91Fixed){
+    const origRw=global.MATH_SVG_ENGINE.renderDualModeRealWorldSvg;
+    const fixedRw=function(scene,params,isSol){
+      const sc=String(scene||"").toLowerCase();
+      if(sc==="force_vectors_2d"){
+        const ctx=String((params&&params.contextText)||"").replace(/<[^>]+>/g," ");
+        if(/\bOxy\b/i.test(ctx)&&!/(\b\d+\s*N\b|niutơn|newton|trọng\s*lực|lực\s*kéo|hai\s*lực\s*F)/i.test(ctx)){
+          return "";
+        }
+      }
+      const svgOut=origRw.apply(this,arguments);
+      if(sc==="force_vectors_2d"&&typeof svgOut==="string"){
+        return repairForceVectorSvgMathNotationV91(svgOut,(params&&params.contextText)||"");
+      }
+      return svgOut;
+    };
+    fixedRw._v91Fixed=true;
+    global.MATH_SVG_ENGINE.renderDualModeRealWorldSvg=fixedRw;
+  }
+
+  // 1. Live fix \n + chữ nghiêng + làm nét ký hiệu BBT ngay khi hiển thị lời giải
   if(typeof global.formatSolutionHtml==="function"&&!global.formatSolutionHtml._v78Wrapped){
     const origFmt=global.formatSolutionHtml;
     const wrappedFmt=function(solStr,qObj){
-      const cleanIn=fixLiteralNewlinesInStringV78(solStr);
+      const cleanIn=scrubAiSelfContradictionInTextV91(fixLiteralNewlinesInStringV78(solStr));
       const out=origFmt.call(this,cleanIn,qObj);
-      return polishBbtSvgHtmlV78(fixLiteralNewlinesInStringV78(out));
+      return repairBrokenRenderedMtEqV87(polishBbtSvgHtmlV78(fixLiteralNewlinesInStringV78(out)));
     };
     wrappedFmt._v78Wrapped=true;
     global.formatSolutionHtml=wrappedFmt;
   }
 
-  // 2. Live fix \n khi chuẩn hóa câu hỏi
+  // 2. Live fix khi chuẩn hóa câu hỏi & khi hiển thị đề thi
   if(typeof global.applyMathTypeConversionToQuestion==="function"&&!global.applyMathTypeConversionToQuestion._v78Wrapped){
     const origMt=global.applyMathTypeConversionToQuestion;
     const wrappedMt=function(q){
       if(q&&typeof q==="object"){
         if(typeof q.q==="string")q.q=fixLiteralNewlinesInStringV78(q.q);
-        if(typeof q.solution==="string")q.solution=fixLiteralNewlinesInStringV78(q.solution);
+        if(typeof q.solution==="string")q.solution=scrubAiSelfContradictionInTextV91(fixLiteralNewlinesInStringV78(q.solution));
       }
       const r=origMt.apply(this,arguments);
       if(q&&typeof q==="object"){
-        if(typeof q.q==="string")q.q=polishBbtSvgHtmlV78(fixLiteralNewlinesInStringV78(q.q));
-        if(typeof q.solution==="string")q.solution=polishBbtSvgHtmlV78(fixLiteralNewlinesInStringV78(q.solution));
+        const ctx=(q._rawSource&&q._rawSource.q)||q.q||"";
+        if(typeof q.q==="string")q.q=repairForceVectorSvgMathNotationV91(repairBrokenRenderedMtEqV87(polishBbtSvgHtmlV78(fixLiteralNewlinesInStringV78(q.q))),ctx);
+        if(typeof q.solution==="string")q.solution=repairForceVectorSvgMathNotationV91(repairBrokenRenderedMtEqV87(polishBbtSvgHtmlV78(fixLiteralNewlinesInStringV78(q.solution))),ctx);
       }
       return r;
     };
     wrappedMt._v78Wrapped=true;
     global.applyMathTypeConversionToQuestion=wrappedMt;
+  }
+
+  if(typeof global.otapFastSanitizeQuestionForDisplay==="function"&&!global.otapFastSanitizeQuestionForDisplay._v91Wrapped){
+    const origFast=global.otapFastSanitizeQuestionForDisplay;
+    const wrappedFast=function(q){
+      const out=origFast.apply(this,arguments);
+      if(out&&typeof out==="object"){
+        const ctx=(out._rawSource&&out._rawSource.q)||out.q||"";
+        if(typeof out.q==="string")out.q=repairForceVectorSvgMathNotationV91(repairBrokenRenderedMtEqV87(out.q),ctx);
+        if(typeof out.solution==="string")out.solution=repairForceVectorSvgMathNotationV91(repairBrokenRenderedMtEqV87(scrubAiSelfContradictionInTextV91(out.solution)),ctx);
+      }
+      return out;
+    };
+    wrappedFast._v91Wrapped=true;
+    global.otapFastSanitizeQuestionForDisplay=wrappedFast;
   }
 
   // 3. Làm nét BBT ngay từ hàm vẽ gốc drawVariationTablePng
@@ -418,7 +583,20 @@ function installV78Hooks(){
     global.drawVariationTablePng=wrappedDraw;
   }
 
-  // 4. Gắn nút 1 chạm trong trang Quản trị
+  // 4. Tự động dọn nhanh chữ nghiêng & SVG vectơ ngay trước khi render danh sách Quản trị / Ngân hàng
+  ["renderAdminQuestionManager","renderQuestionBankTreePanel"].forEach(function(fnName){
+    if(typeof global[fnName]==="function"&&!global[fnName]._v91CleanWrapped){
+      const origFn=global[fnName];
+      const wrapFn=function(){
+        try{fastCleanExistingQuestionsOnRenderV91();}catch(_){}
+        return origFn.apply(this,arguments);
+      };
+      wrapFn._v91CleanWrapped=true;
+      global[fnName]=wrapFn;
+    }
+  });
+
+  // 5. Gắn nút 1 chạm trong trang Quản trị
   if(typeof global.openAdminManagementView==="function"&&!global.openAdminManagementView._v78Wrapped){
     const origAdm=global.openAdminManagementView;
     const wrappedAdm=function(){
@@ -442,8 +620,11 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V78={
-  version:"78.0-newline-bbt-font-reclassify",
+  version:"91.0-balanced-mteq-and-vector-notation-fix",
   runSitewideHygiene:runOneClickSitewideHygieneV78,
-  fixNewlines:fixLiteralNewlinesInStringV78
+  fixNewlines:fixLiteralNewlinesInStringV78,
+  repairBrokenRenderedMtEq:repairBrokenRenderedMtEqV87,
+  repairForceVectorSvg:repairForceVectorSvgMathNotationV91,
+  scrubAiSelfContradiction:scrubAiSelfContradictionInTextV91
 };
 })(window);
