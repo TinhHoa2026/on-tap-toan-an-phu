@@ -1,6 +1,6 @@
 {
   "version": "42.0",
-  "updatedAt": "2026-12-29T14:06:22.561Z",
+  "updatedAt": "2026-12-29T14:14:49.625Z",
   "acceptedRules": [
     {
       "id": "ACC_UNIFIED_TYPOGRAPHY_COMPACT_UI",
@@ -1659,6 +1659,21 @@
       "exemplarStem": "Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng định sau: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos\",\"a\":1,\"b\":-3,\"c\":0,\"d\":2}]",
       "methodSummary": "a) Tập xác định của hàm số là $\\mathbb{R} = (-\\infty; +\\infty)$ nên ý a đúng. b) Ta có $y' = 3x^2 - 6x$ với mọi $x \\in \\mathbb{R}$ nên ý b đúng. c) Cho $y' = 0 \\Leftrightarrow 3x^2 - 6x = 0 \\Leftrightarrow \\left[ \\begin{",
       "sceneKey": "",
+      "createdAt": "29/12/2026"
+    },
+    {
+      "id": "PAT_EDIT_my8sfgnr",
+      "_fp": "cho hàm số f x xác định trên mathbb r bởi f x = left begin array ll frac x^2 - 3x + 2 x - 1 & text khi x > 1 a",
+      "grade": "11",
+      "chapterId": "T11_C5",
+      "lessonId": "T11_C5_B17",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "HAM_SO_LIEN_TUC_TAI_DIEM_KHOANG",
+      "title": "Dạng GV chuẩn hóa (T11_C5 · VD): Cho hàm số $f(x)$ xác định trên $\\mathbb{R}$ bởi: $f(x) = \\left\\{ \\b",
+      "exemplarStem": "Cho hàm số $f(x)$ xác định trên $\\mathbb{R}$ bởi: $f(x) = \\left\\{ \\begin{array}{ll} \\frac{x^2 - 3x + 2}{x - 1} & \\text{khi } x > 1 \\\\ ax + b & \\text{khi } 0 \\le x \\le 1 \\\\ \\frac{\\sqrt{1 - x} - 1}{x} & \\text{khi } x < 0. ",
+      "methodSummary": "Hàm số liên tục trên các khoảng $(-\\infty; 0)$, $(0; 1)$ và $(1; +\\infty)$. Do đó, hàm số liên tục trên $\\mathbb{R}$ khi và chỉ khi nó liên tục tại $x = 1$ và $x = 0$. Bước 1: Xét tính liên tục tại $x = 1$. Ta có $f(1) =",
+      "sceneKey": "textile_factory",
       "createdAt": "29/12/2026"
     }
   ]
