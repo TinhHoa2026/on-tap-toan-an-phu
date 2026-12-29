@@ -543,7 +543,7 @@ async function solveAndBeautifyNumbersKeepStemV69(){
   let currentPayload={type:qType,level:qLevel,q:snap.q,solution:snap.solution};
   if(qType==="mcq"){
     currentPayload.options=snap.options.split("\n").map(function(x){return x.trim();}).filter(Boolean);
-    currentPayload.answer=parseInt(snap.answer,10)||0;
+    currentPayload.answer=(global.OTAP_V93&&typeof global.OTAP_V93.parseMcqAnswerIndex==="function")?Math.max(0,global.OTAP_V93.parseMcqAnswerIndex(snap.answer,currentPayload.options.length)):(parseInt(snap.answer,10)||0);
   }else if(qType==="tf"){
     currentPayload.statements=[
       {text:snap.tfA,correct:snap.tfAAns==="true"},
@@ -592,7 +592,7 @@ async function solveAndBeautifyNumbersKeepStemV69(){
       }
       const ansEl=document.getElementById("eq-answer");
       if(ansEl&&res.answer!==undefined&&res.answer!==null){
-        const idx=typeof res.answer==="number"?res.answer:parseInt(String(res.answer),10);
+        const idx=(global.OTAP_V93&&typeof global.OTAP_V93.parseMcqAnswerIndex==="function")?global.OTAP_V93.parseMcqAnswerIndex(res.answer,4):(typeof res.answer==="number"?res.answer:parseInt(String(res.answer),10));
         if(!isNaN(idx)&&idx>=0&&idx<=3)ansEl.value=String(idx);
       }
     }else if(qType==="tf"&&Array.isArray(res.statements)&&res.statements.length>=4){

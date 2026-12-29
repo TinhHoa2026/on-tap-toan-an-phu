@@ -321,6 +321,15 @@ function registerGeneratedQuestionsToBankV80(arr,meta){
     if(normTp==="tf"){
       copy.statements=normalizeTfStatementsV92Local(copy.statements);
       delete copy.options;
+    }else if(normTp==="mcq"){
+      if(Array.isArray(copy.options))copy.options=copy.options.map(function(o){return String(o||"").replace(/^[A-D][\.\)]\s*/i,"").trim();});
+      if(global.OTAP_V93&&typeof global.OTAP_V93.resolveVerifiedMcqAnswer==="function"){
+        global.OTAP_V93.resolveVerifiedMcqAnswer(copy,true);
+      }else if(typeof copy.answer==="string"){
+        const _mL=copy.answer.trim().toUpperCase();
+        if(/^[A-D]$/.test(_mL))copy.answer="ABCD".indexOf(_mL);
+        else if(/^[0-3]$/.test(_mL))copy.answer=parseInt(_mL,10);
+      }
     }
     if(global.OTAP_V66&&typeof global.OTAP_V66.fixLiteralNewlines==="function"){
       copy.q=global.OTAP_V66.fixLiteralNewlines(copy.q);

@@ -137,9 +137,31 @@ function normalizeLevelV81(q){
   return "TH";
 }
 
+function getSafeMcqAnswerIdxV93(q){
+  if(!q||!Array.isArray(q.options)||q.options.length<2)return -1;
+  if(global.OTAP_V93&&typeof global.OTAP_V93.resolveVerifiedMcqAnswer==="function"){
+    return global.OTAP_V93.resolveVerifiedMcqAnswer(q,true).index;
+  }
+  if(typeof q.answer==="number"&&isFinite(q.answer)&&q.answer>=0&&q.answer<q.options.length)return Math.round(q.answer);
+  const s=String(q.answer==null?"":q.answer).trim().toUpperCase();
+  if(/^[0-3]$/.test(s))return parseInt(s,10);
+  if(/^[A-D]$/.test(s))return "ABCD".indexOf(s);
+  return -1;
+}
+
+function getSafeBoolV93(v){
+  if(global.OTAP_V93&&typeof global.OTAP_V93.parseStrictBool==="function")return global.OTAP_V93.parseStrictBool(v);
+  if(typeof v==="boolean")return v;
+  const s=String(v==null?"":v).trim().toLowerCase();
+  return s==="true"||s==="1"||s==="đúng"||s==="dung"||s==="đ";
+}
+
 function isAutoGradableV81(q){
   if(!q||typeof q!=="object"||!q.id||!q.q)return false;
-  if(q.type==="mcq")return Array.isArray(q.options)&&q.options.length>=2&&typeof q.answer==="number";
+  if(q.type==="mcq"){
+    if(!Array.isArray(q.options)||q.options.length<2)return false;
+    return getSafeMcqAnswerIdxV93(q)>=0;
+  }
   if(q.type==="tf")return Array.isArray(q.statements)&&q.statements.length>=4;
   if(q.type==="short")return String(q.answer||"").trim().length>0;
   return false;
@@ -297,10 +319,16 @@ function normShortV81(val){
 function gradeSingleQuestionV81(q,userAns){
   if(!q)return {fullCorrect:false,ratio:0};
   if(q.type==="mcq"){
-    const ok=(userAns!==null&&userAns!==undefined&&Number(userAns)===Number(q.answer));
-    return {fullCorrect:ok,ratio:ok?1:0};
+    const rightIdx=getSafeMcqAnswerIdxV93(q);
+    const uIdx=(userAns!==null&&userAns!==undefined&&userAns!=="")?Number(userAns):-1;
+    const ok=(uIdx>=0&&rightIdx>=0&&uIdx===rightIdx);
+    return {fullCorrect:ok,ratio:ok?1:0,verifiedAnsIdx:rightIdx};
   }
   if(q.type==="short"){
+    if(global.OTAP_V93&&typeof global.OTAP_V93.isShortAnswerEquivalent==="function"){
+      const ok=global.OTAP_V93.isShortAnswerEquivalent(userAns,q.answer);
+      return {fullCorrect:ok,ratio:ok?1:0};
+    }
     const u=normShortV81(userAns),a=normShortV81(q.answer);
     if(!u||!a)return {fullCorrect:false,ratio:0};
     let ok=(u===a);
@@ -314,7 +342,8 @@ function gradeSingleQuestionV81(q,userAns){
     if(!Array.isArray(userAns))return {fullCorrect:false,ratio:0};
     let rightSub=0;
     for(let i=0;i<Math.min(4,q.statements.length);i++){
-      if(userAns[i]!==null&&userAns[i]!==undefined&&Boolean(userAns[i])===Boolean(q.statements[i].correct)){
+      const keyBool=getSafeBoolV93(q.statements[i]&&q.statements[i].correct);
+      if(userAns[i]!==null&&userAns[i]!==undefined&&Boolean(userAns[i])===keyBool){
         rightSub++;
       }
     }
@@ -405,14 +434,16 @@ function renderQuestionCardV81(q,idx,prefixId,submitted,userAns,gr){
   let inputHtml="";
 
   if(q.type==="mcq"){
+    const verifiedAnsIdx=(gr&&typeof gr.verifiedAnsIdx==="number")?gr.verifiedAnsIdx:getSafeMcqAnswerIdxV93(q);
     inputHtml="<div style='display:grid;gap:6px;margin-top:8px;'>"
       +(q.options||[]).map(function(opt,oIdx){
-        const checked=(userAns!==null&&userAns!==undefined&&Number(userAns)===oIdx)?"checked":"";
-        const isRightOpt=submitted&&Number(q.answer)===oIdx;
+        const cleanOpt=(global.OTAP_V93&&typeof global.OTAP_V93.cleanOptionPrefix==="function")?global.OTAP_V93.cleanOptionPrefix(opt):opt;
+        const checked=(userAns!==null&&userAns!==undefined&&userAns!==""&&Number(userAns)===oIdx)?"checked":"";
+        const isRightOpt=submitted&&verifiedAnsIdx===oIdx;
         const optBg=isRightOpt?"#dcfce7":(submitted&&checked&&!isRightOpt?"#fee2e2":"#f8fafc");
         return "<label style='display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;background:"+optBg+";cursor:pointer;'>"
           +"<input type='radio' name='"+prefixId+"_q_"+idx+"' value='"+oIdx+"' "+checked+(submitted?" disabled":"")+">"
-          +"<span><b>"+"ABCD"[oIdx]+".</b> "+opt+"</span>"
+          +"<span><b>"+"ABCD"[oIdx]+".</b> "+cleanOpt+"</span>"
         +"</label>";
       }).join("")
       +"</div>";
@@ -420,7 +451,8 @@ function renderQuestionCardV81(q,idx,prefixId,submitted,userAns,gr){
     inputHtml="<div style='display:grid;gap:6px;margin-top:8px;'>"
       +(q.statements||[]).slice(0,4).map(function(st,sIdx){
         const curVal=Array.isArray(userAns)?userAns[sIdx]:null;
-        const okMark=submitted?(curVal!==null&&Boolean(curVal)===Boolean(st.correct)?" ✅":" ❌ (Đáp án: "+(st.correct?"Đúng":"Sai")+")"):"";
+        const stCorrectBool=getSafeBoolV93(st&&st.correct);
+        const okMark=submitted?(curVal!==null&&Boolean(curVal)===stCorrectBool?" ✅":" ❌ (Đáp án: "+(stCorrectBool?"Đúng":"Sai")+")"):"";
         return "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;'>"
           +"<div style='flex:1;min-width:220px;'><b>"+"abcd"[sIdx]+")</b> "+st.text+okMark+"</div>"
           +"<div style='display:flex;gap:8px;font-weight:700;font-size:0.84rem;'>"
@@ -450,6 +482,8 @@ function renderQuestionCardV81(q,idx,prefixId,submitted,userAns,gr){
   return "<div style='padding:12px 14px;border:1.5px solid "+borderCol+";border-radius:10px;background:"+bgCol+";margin-bottom:10px;'>"
     +"<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:0.8rem;'>"
       +"<div><span class='badge' style='background:#eff6ff;color:#1d4ed8;'>Câu "+(idx+1)+"</span> <span class='badge'>"+lv+"</span> <span style='color:#64748b;'>"+escV81(getLessonNameV81(q.grade,q.lessonId,q.chapterId))+"</span></div>"
+      +(submitted&&global.currentUser&&(global.currentUser.role==="admin"||global.currentUser.role==="teacher")&&typeof global.openEditQuestionModal==="function"
+        ?("<button type='button' class='btn btn-ghost btn-xs' style='padding:2px 7px;font-size:0.74rem;' onclick=\"openEditQuestionModal('"+escV81(q.id)+"')\">✏️ Sửa câu</button>"):"")
     +"</div>"
     +"<div style='font-size:0.93rem;line-height:1.5;'>"+q.q+"</div>"
     +inputHtml
@@ -490,6 +524,9 @@ function startMasterySessionV81(grade,modeKey,targetId){
   const tid=String(targetId||"ALL");
   if(global.OTAP_V60&&typeof global.OTAP_V60.hydrateAdminPools==="function"){
     try{global.OTAP_V60.hydrateAdminPools(false);}catch(_){}
+  }
+  if(global.OTAP_V93&&typeof global.OTAP_V93.scanAndHealBankAnswers==="function"){
+    try{global.OTAP_V93.scanAndHealBankAnswers(false);}catch(_){}
   }
   const st=loadMasteryStateV81(g,mk,tid);
   const pack=buildMasteryPackV81(g,mk,tid,st.currentLevel,st.attemptedIds);
@@ -618,6 +655,16 @@ function submitPackV81(){
   const s=_activeSession;
   const st=s.state;
   const answers=collectAnswersV81(s.pack.items,"v79p");
+  let blankCnt=0;
+  s.pack.items.forEach(function(it,i){
+    const a=answers[i];
+    if(it.q.type==="mcq"&&(a===null||a===undefined))blankCnt++;
+    else if(it.q.type==="short"&&!String(a||"").trim())blankCnt++;
+    else if(it.q.type==="tf"&&(!Array.isArray(a)||a.some(function(x){return x===null||x===undefined;})))blankCnt++;
+  });
+  if(blankCnt>0&&!confirm("Em còn "+blankCnt+"/"+s.pack.items.length+" câu chưa chọn đủ đáp án.\nEm có chắc muốn nộp bài ngay không?")){
+    return;
+  }
   const graded=s.pack.items.map(function(it,idx){return gradeSingleQuestionV81(it.q,answers[idx]);});
   const evalRes=computePackEvaluationV81(s.pack,graded);
 
@@ -944,7 +991,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V79={
-  version:"83.0-mastery-ladder-3grades-4modes-access",
+  version:"93.0-mastery-ladder-verified-grading",
   getActiveGrade:getActiveGradeV81,
   onModeChange:onBannerModeChangeV81,
   refreshBanner:refreshBannerStateDisplayV81,
