@@ -1,6 +1,6 @@
 {
   "version": "41.1-pro",
-  "updatedAt": "2026-12-29T07:07:31.594Z",
+  "updatedAt": "2026-12-29T07:11:31.889Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -75,9 +75,13 @@
       "status": "approved",
       "adminNote": "",
       "passHash": "v41p:483238029a859314",
-      "customLimits": null,
+      "customLimits": {
+        "maxAiExamsPerDay": 10,
+        "maxAiEditsPerDay": 30,
+        "maxPrivateStorageKB": 1500
+      },
       "createdAt": "14:07:31 29/12/2026",
-      "updatedTs": 1798528051593
+      "updatedTs": 1798528291889
     },
     {
       "id": "ACC_my31jo25",
