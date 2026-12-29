@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:25:31.461Z",
+  "updatedAt": "2026-12-29T09:53:39.598Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -47646,6 +47646,30 @@
     "AI_DE_12_49029_D24_0"
   ],
   "examRooms": [
+    {
+      "code": "APKMZB",
+      "examId": "AI_DE_12_74311_D24_0",
+      "examIds": [
+        "AI_DE_12_74311_D24_0"
+      ],
+      "examTitles": [
+        "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 19"
+      ],
+      "examTitle": "Đề kiểm tra cuối kì 1 – Khối 12 – Đề 19",
+      "grade": "12",
+      "password": "DY9259",
+      "strictMode": true,
+      "requireEmailAuth": false,
+      "maxTabSwitches": 2,
+      "endMode": "none",
+      "endTime": "",
+      "active": true,
+      "updatedTs": 1798538019587,
+      "_syncedCloud": false,
+      "ownerId": "admin",
+      "createdBy": "Admin THPT An Phú",
+      "createdAt": "16:53:39 29/12/2026"
+    },
     {
       "code": "APCNER",
       "examId": "AI_DE_12_49029_D24_0",
