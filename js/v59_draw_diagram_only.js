@@ -628,6 +628,152 @@ async function solveAndBeautifyNumbersKeepStemV69(){
   }
 }
 
+function copyGeminiDiagramPromptV86(){
+  const qEl=document.getElementById("eq-q");
+  const solEl=document.getElementById("eq-sol");
+  const stEl=document.getElementById("eq-ai-status");
+  const rawQ=stripExistingDiagramTagsV63(String((qEl&&qEl.value)||"").trim());
+  const rawSol=stripExistingDiagramTagsV63(String((solEl&&solEl.value)||"").trim());
+  if(!rawQ){alert("Ô nội dung câu hỏi đang trống!");return;}
+  const grade=String((document.getElementById("eq-grade")&&document.getElementById("eq-grade").value)||global.selectedFolderGrade||"12");
+  const note=String((document.getElementById("eq-ai-note")&&document.getElementById("eq-ai-note").value)||"").trim();
+  const legalScenes=((global.OTAP_GRADE_SCENE_POOL&&global.OTAP_GRADE_SCENE_POOL[grade])||[]).join(", ");
+
+  const prompt=
+    "Bạn là chuyên gia vẽ hình Toán THPT (Toán "+grade+" – GDPT 2018).\n"
+    +"NHIỆM VỤ: Tạo hình vẽ minh họa cho ĐỀ BÀI (bản thô, không lộ đáp số) và cho LỜI GIẢI (có thêm đường phụ nét đứt màu đỏ/xanh lá, ký hiệu vuông góc, góc và số liệu giải).\n"
+    +(note?"Yêu cầu thêm của giáo viên: "+note+"\n":"")
+    +"\nĐỀ BÀI:\n"+rawQ.slice(0,1100)+"\n"
+    +(rawSol?"\nLỜI GIẢI:\n"+rawSol.slice(0,900)+"\n":"")
+    +"\nQUY TẮC ĐỊNH DẠNG:\n"
+    +"1. Nếu là BBT / Đồ thị chuẩn / Khối 3D chuẩn, ưu tiên dùng thẻ [DIAGRAM:{...}]:\n"
+    +"   - BBT: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]\n"
+    +"   - Đồ thị: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos|cubic_neg|quartic_w|quartic_m|rational_1_1|oblique_rational|parabola_up|parabola_down\"}]\n"
+    +"   - 3D: [DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"cube|rectangular_prism|pyramid_quad|tetrahedron|prism_tri\"}]\n"
+    +(legalScenes?("   - Thực tế (scene: "+legalScenes+"): [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"...\"}]\n"):"")
+    +"2. Với hình phẳng / hình học đặc thù (hai đường thẳng song song bị cắt bởi cát tuyến, góc, hình chiếu, đường tròn lượng giác, tam giác có số liệu riêng...), hãy xuất thẳng 1 thẻ <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" style=\"max-width:420px;width:100%;height:auto;background:#fff;border-radius:8px\">...</svg> vector gọn nhẹ, chữ Times New Roman cỡ 15–16px rõ nét, nền trắng, KHÔNG dùng script.\n"
+    +"\nCHỈ TRẢ VỀ ĐÚNG 1 ĐỐI TƯỢNG JSON HỢP LỆ:\n"
+    +"{\n  \"questionDiagram\": \"[DIAGRAM:{...}] hoặc <svg ...>...</svg>\",\n  \"solutionDiagram\": \"[DIAGRAM:{...}] hoặc <svg ...>...</svg>\"\n}";
+
+  const doneMsg=function(){
+    if(stEl){
+      stEl.style.color="#0369a1";
+      stEl.innerHTML="📋 <b>Đã sao chép Prompt vẽ hình 0đ!</b> Thầy dán sang tab <b>Google Gemini Web</b>, copy kết quả JSON rồi dán vào ô bên dưới và bấm <b>✨ Nạp cả 2</b>.";
+    }
+  };
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+    navigator.clipboard.writeText(prompt).then(doneMsg,function(){window.prompt("Ctrl+C để sao chép:",prompt);});
+  }else{
+    window.prompt("Ctrl+C để sao chép:",prompt);
+  }
+}
+
+function normalizeDiagramPayloadV86(val){
+  if(!val)return "";
+  if(typeof val==="object"&&val.diagramType){
+    return "[DIAGRAM:"+JSON.stringify(val)+"]";
+  }
+  const s=String(val).trim();
+  if(!s)return "";
+  if(/^\[DIAGRAM:/i.test(s))return s;
+  if(/<svg\b[\s\S]*<\/svg>/i.test(s)){
+    const m=s.match(/<svg\b[\s\S]*?<\/svg>/i);
+    return m?("<div class=\"ms-svg-wrap\">"+m[0]+"</div>"):"";
+  }
+  if(/^\{[\s\S]*\}$/.test(s)){
+    try{
+      const o=JSON.parse(s);
+      if(o&&o.diagramType)return "[DIAGRAM:"+JSON.stringify(o)+"]";
+    }catch(_){}
+  }
+  return "";
+}
+
+function stripExistingVisualsV86(text){
+  return stripExistingDiagramTagsV63(String(text||""))
+    .replace(/<div class="ms-svg-wrap">\s*<svg\b[\s\S]*?<\/svg>\s*<\/div>/gi,"")
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi,"")
+    .trim();
+}
+
+function applyPastedGeminiDiagramV86(targetMode){
+  const box=document.getElementById("v86-json-diag-input");
+  const qEl=document.getElementById("eq-q");
+  const solEl=document.getElementById("eq-sol");
+  const stEl=document.getElementById("eq-ai-status");
+  const raw=String((box&&box.value)||"").trim();
+  if(!raw){
+    alert("Thầy hãy dán mã JSON, [DIAGRAM:{...}] hoặc <svg>...</svg> từ Gemini Web vào ô trước.");
+    return;
+  }
+
+  const cleaned=raw.replace(/^```(?:json|svg|html|xml)?\s*/i,"").replace(/```\s*$/i,"").trim();
+  let qDiag="", sDiag="";
+
+  // 1. Thử parse JSON {questionDiagram, solutionDiagram} hoặc {diagram} hoặc {diagramType}
+  const mJson=cleaned.match(/\{[\s\S]*\}/);
+  if(mJson&&!/^<svg/i.test(cleaned)&&!/^\[DIAGRAM:/i.test(cleaned)){
+    try{
+      const obj=JSON.parse(mJson[0]);
+      if(obj.questionDiagram||obj.solutionDiagram||obj.qDiagram||obj.solDiagram){
+        qDiag=normalizeDiagramPayloadV86(obj.questionDiagram||obj.qDiagram||"");
+        sDiag=normalizeDiagramPayloadV86(obj.solutionDiagram||obj.solDiagram||"");
+      }else if(obj.diagram){
+        const one=normalizeDiagramPayloadV86(obj.diagram);
+        if(targetMode==="solution")sDiag=one;
+        else if(targetMode==="question")qDiag=one;
+        else{qDiag=one;sDiag=one;}
+      }else if(obj.diagramType){
+        const one=normalizeDiagramPayloadV86(obj);
+        if(targetMode==="solution")sDiag=one;
+        else if(targetMode==="question")qDiag=one;
+        else{qDiag=one;sDiag=one;}
+      }
+    }catch(_){}
+  }
+
+  // 2. Fallback nếu dán thẳng [DIAGRAM:...] hoặc <svg>...</svg>
+  if(!qDiag&&!sDiag){
+    const direct=normalizeDiagramPayloadV86(cleaned);
+    if(direct){
+      if(targetMode==="solution")sDiag=direct;
+      else if(targetMode==="question")qDiag=direct;
+      else{qDiag=direct;}
+    }
+  }
+
+  if(!qDiag&&!sDiag){
+    alert("❌ Không nhận diện được mã JSON {questionDiagram, solutionDiagram}, thẻ [DIAGRAM:{...}] hoặc <svg>...</svg> hợp lệ.");
+    return;
+  }
+
+  const applied=[];
+  if((targetMode==="both"||targetMode==="question")&&qDiag&&qEl){
+    _lastDiagramUndo={target:"question",prevValue:String(qEl.value||"")};
+    const baseQ=stripExistingVisualsV86(qEl.value);
+    qEl.value=(baseQ?(baseQ+"\n"):"")+qDiag;
+    applied.push("Hình Đề");
+  }
+  if((targetMode==="both"||targetMode==="solution")&&sDiag&&solEl){
+    _lastDiagramUndo={target:"solution",prevValue:String(solEl.value||"")};
+    const baseS=stripExistingVisualsV86(solEl.value);
+    solEl.value=(baseS?(baseS+"\n"):"")+sDiag;
+    applied.push("Hình Lời giải");
+  }
+
+  if(box)box.value="";
+  try{
+    if(global.OTAP_V70&&typeof global.OTAP_V70.refreshPreview==="function")global.OTAP_V70.refreshPreview();
+  }catch(_){}
+
+  if(stEl){
+    stEl.style.color="#065f46";
+    stEl.innerHTML="✅ <b>Đã dán thành công "+applied.join(" + ")+" từ Gemini Web (0ms • 0đ API)!</b> "
+      +"<button type='button' class='btn btn-outline btn-sm' style='padding:2px 8px;font-size:0.76rem;margin-left:4px;' onclick='previewDraftQuestionFromEditModal()'>👁️ Xem thử hình</button>"
+      +"<button type='button' class='btn btn-ghost btn-sm' style='padding:2px 8px;font-size:0.74rem;margin-left:4px;color:#b91c1c;' onclick='window.OTAP_V63.undoDiagram()'>↩ Hoàn tác</button>";
+  }
+}
+
 function mountDrawOnlyToolbarInEditModalV63(){
   const aiBtn=document.getElementById("btn-eq-ai-fix");
   if(!aiBtn||!aiBtn.parentNode||document.getElementById("v63-draw-only-wrap"))return;
@@ -651,6 +797,18 @@ function mountDrawOnlyToolbarInEditModalV63(){
       +"</select>"
       +"<button type='button' id='v63-btn-draw-only' class='btn btn-sm' style='background:#7c3aed;color:#fff;font-weight:700;padding:4px 10px;font-size:0.78rem;' onclick=\"window.OTAP_V63.drawDiagramOnly('question')\">🎨 Vẽ hình Đề</button>"
       +"<button type='button' id='v69-btn-draw-sol' class='btn btn-sm' style='background:#0f766e;color:#fff;font-weight:700;padding:4px 10px;font-size:0.78rem;' onclick=\"window.OTAP_V63.drawDiagramOnly('solution')\">📐 Vẽ hình Lời giải</button>"
+    +"</div>"
+    +"<div style='background:#f5f3ff;border:1px solid #c4b5fd;border-radius:9px;padding:8px 10px;'>"
+      +"<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;'>"
+        +"<span style='font-size:0.77rem;font-weight:800;color:#4c1d95;'>⚡ Vẽ siêu nhanh bằng Gemini Web (0đ • Không bao giờ lỗi/chậm):</span>"
+        +"<button type='button' class='btn btn-sm' style='background:#2563eb;color:#fff;font-weight:700;padding:3px 10px;font-size:0.76rem;' onclick='window.OTAP_V63.copyGeminiDiagramPrompt()'>📋 Copy Prompt vẽ hình 0đ</button>"
+      +"</div>"
+      +"<textarea id='v86-json-diag-input' rows='2' placeholder='Dán JSON {\"questionDiagram\":\"...\",\"solutionDiagram\":\"...\"} hoặc [DIAGRAM:...] hoặc <svg>...</svg> từ Gemini Web vào đây...' style='width:100%;padding:6px 8px;border:1px solid #c4b5fd;border-radius:6px;font-size:0.77rem;font-family:monospace;box-sizing:border-box;background:#fff;'></textarea>"
+      +"<div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;'>"
+        +"<button type='button' class='btn btn-success btn-sm' style='padding:3px 10px;font-size:0.76rem;font-weight:700;' onclick=\"window.OTAP_V63.applyPastedDiagram('both')\">✨ Nạp cả 2 (Đề + Lời giải)</button>"
+        +"<button type='button' class='btn btn-outline btn-sm' style='padding:3px 9px;font-size:0.75rem;border-color:#7c3aed;color:#6d28d9;font-weight:700;' onclick=\"window.OTAP_V63.applyPastedDiagram('question')\">🎨 Dán Hình Đề</button>"
+        +"<button type='button' class='btn btn-outline btn-sm' style='padding:3px 9px;font-size:0.75rem;border-color:#0f766e;color:#0f766e;font-weight:700;' onclick=\"window.OTAP_V63.applyPastedDiagram('solution')\">📐 Dán Hình Lời giải</button>"
+      +"</div>"
     +"</div>"
     +"<div style='display:flex;gap:6px;flex-wrap:wrap;align-items:center;'>"
       +"<button type='button' id='v69-btn-solve-beautify' class='btn btn-sm' style='background:#0284c7;color:#fff;font-weight:700;padding:5px 12px;font-size:0.8rem;' onclick='window.OTAP_V63.solveAndBeautify()'>🧮 AI giải &amp; chỉnh số đẹp (giữ đề)</button>"
@@ -727,10 +885,12 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V63={
-  version:"71.0-instant-diagram-draw",
+  version:"86.0-instant-diagram-and-gemini-json-paste",
   drawDiagramOnly:drawDiagramOnlyForTargetV63,
   undoDiagram:undoLastDiagramV63,
   solveAndBeautify:solveAndBeautifyNumbersKeepStemV69,
-  undoBeautify:undoBeautifySolveV69
+  undoBeautify:undoBeautifySolveV69,
+  copyGeminiDiagramPrompt:copyGeminiDiagramPromptV86,
+  applyPastedDiagram:applyPastedGeminiDiagramV86
 };
 })(window);
