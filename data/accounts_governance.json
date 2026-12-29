@@ -1,6 +1,6 @@
 {
   "version": "41.1-pro",
-  "updatedAt": "2026-12-29T07:11:31.889Z",
+  "updatedAt": "2026-12-29T12:23:16.222Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -64,6 +64,21 @@
     }
   },
   "accounts": [
+    {
+      "id": "ACC_my8ofzzy",
+      "email": "songlamtrinhhua96@gmail.com",
+      "role": "student",
+      "fullName": "Trịnh Hứa Song Lâm",
+      "cls": "11A12",
+      "phone": "",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:1ac6483343768633",
+      "customLimits": null,
+      "createdAt": "19:23:16 29/12/2026",
+      "updatedTs": 1798546996222
+    },
     {
       "id": "ACC_my8d5y89",
       "email": "tranconglinhap@gmail.com",
