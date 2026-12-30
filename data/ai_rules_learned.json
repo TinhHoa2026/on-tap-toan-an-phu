@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-30T03:31:35.763Z",
+  "updatedAt": "2026-12-30T05:07:54.648Z",
   "acceptedRules": [
     {
       "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
@@ -1759,6 +1759,42 @@
       "methodSummary": "Bước 1: Điểm $M(2; 3; 5)$ đối xứng qua mặt phẳng $(Oxy)$ có tọa độ $M'(x'; y'; z')$ với $x' = x = 2$, $y' = y = 3$, $z' = -z = -5$. Bước 2: Tổng các tọa độ của điểm $M'$ là $2 + 3 + (-5) = 0$. Vậy đáp số là 0.",
       "sceneKey": "drone_xyz",
       "createdAt": "30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798607272143_64",
+      "title": "Phương trình 2 x − 3 = x − 3 có điều kiện xác định của ẩn x ",
+      "canonicalTitle": "Phương trình 2 x − 3 = x − 3 có điều kiện xác định của ẩn x ",
+      "grade": "10",
+      "chapterId": "T10_C6",
+      "lessonId": "T10_C6_B18",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:06:14 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "12:06:14 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798607272143_62",
+      "title": "Bình phương hai vế của phương trình x + 2 = x − 2 ta được ph",
+      "canonicalTitle": "Bình phương hai vế của phương trình x + 2 = x − 2 ta được ph",
+      "grade": "10",
+      "chapterId": "T10_C6",
+      "lessonId": "T10_C6_B18",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:06:14 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "12:06:14 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798607272143_79",
+      "title": "Giá trị nào sau đây là nghiệm của phương trình x 2 − 4 = x −",
+      "canonicalTitle": "Giá trị nào sau đây là nghiệm của phương trình x 2 − 4 = x −",
+      "grade": "10",
+      "chapterId": "T10_C6",
+      "lessonId": "T10_C6_B18",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:06:14 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "12:06:14 30/12/2026"
     }
   ],
   "runtimePatches": [
