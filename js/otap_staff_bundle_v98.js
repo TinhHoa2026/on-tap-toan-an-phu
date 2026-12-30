@@ -10250,7 +10250,6 @@ function updateStatsBannerV80(){
     +badge("NB",st.nb,4)+badge("TH",st.th,3)+badge("VD",st.vd,3)
     +"<div style='font-size:0.78rem;color:#1e3a8a;margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;'>"
       +"<span>🧩 <b>Riêng Đúng/Sai ("+st.tf+" câu):</b> NB: <b>"+st.tfNb+"</b> · TH: <b>"+st.tfTh+"</b> · VD: <b>"+st.tfVd+"</b></span>"
-      +"<button type='button' class='btn btn-outline btn-xs' style='padding:2px 8px;font-size:0.74rem;border-color:#2563eb;color:#1d4ed8;' onclick='window.OTAP_V92&&window.OTAP_V92.repairLegacyTfLevelsInBank(true)'>🔧 Chuẩn hóa mức ĐS cũ</button>"
     +"</div>"
     +"<div style='font-size:0.75rem;color:#64748b;margin-top:3px;'>💡 Gợi ý cho <b>Tháp Năng Lực &amp; Ma trận</b>: mỗi bài (kể cả Bài tập cuối chương) nên có đủ <b>NB, TH, VD</b> cho cả Trắc nghiệm &amp; Đúng/Sai.</div>";
 }
@@ -11261,27 +11260,125 @@ function openYccdAuditModalV84(filterMode){
     list.innerHTML="<div style='text-align:center;color:#059669;padding:24px;font-weight:700;'>Toán 10 – 11 – 12 đều khớp Yêu cầu cần đạt GDPT 2018!</div>";
     if(applyBtn)applyBtn.disabled=true;
   }else{
-    sum.innerHTML="⚠️ Phát hiện <b>"+filtered.length+" câu thực sự lệch chuẩn YCCD</b> (đã lọc bỏ toàn bộ lỗi bắt nhầm). Thầy xem nhanh và bấm nút cam để di chuyển sạch về đúng Khối/Chương/Bài!";
+    const tree=global.CURRICULUM_TREE||{};
+    const buildChOpts=function(g,selCh){
+      const chs=(tree[g]&&tree[g].chapters)||[];
+      return chs.map(function(c){return "<option value='"+escV84(c.id)+"' "+(c.id===selCh?"selected":"")+">"+escV84(c.title)+"</option>";}).join("");
+    };
+    const buildLsOpts=function(g,chId,selLs){
+      const chObj=((tree[g]&&tree[g].chapters)||[]).find(function(c){return c.id===chId;})||((tree[g]&&tree[g].chapters)||[])[0];
+      const lss=(chObj&&chObj.lessons)||[];
+      return lss.map(function(l){return "<option value='"+escV84(l.id)+"' "+(l.id===selLs?"selected":"")+">"+escV84(l.title)+"</option>";}).join("");
+    };
+    const renderFullCardQ=function(qObj){
+      if(!qObj)return "";
+      let h="<div style='font-size:0.88rem;line-height:1.55;margin-bottom:6px;'>"+String(qObj.q||"")+"</div>";
+      if(qObj.type==="mcq"&&Array.isArray(qObj.options)){
+        h+="<div style='display:grid;gap:3px;margin-bottom:6px;'>"+qObj.options.map(function(o,oi){
+          const ok=Number(qObj.answer)===oi;
+          return "<div style='padding:3px 7px;border-radius:5px;background:"+(ok?"#dcfce7":"#fff")+";border:1px solid "+(ok?"#86efac":"#e2e8f0")+";'><b>"+"ABCD"[oi]+".</b> "+o+(ok?" ✓":"")+"</div>";
+        }).join("")+"</div>";
+      }else if(qObj.type==="tf"&&Array.isArray(qObj.statements)){
+        h+="<div style='display:grid;gap:3px;margin-bottom:6px;'>"+qObj.statements.slice(0,4).map(function(st,si){
+          return "<div style='padding:3px 7px;border-radius:5px;background:#fff;border:1px solid #e2e8f0;'><b>"+"abcd"[si]+")</b> "+(st&&st.text||"")+" — <b>"+(st&&st.correct?"Đúng":"Sai")+"</b></div>";
+        }).join("")+"</div>";
+      }else if(qObj.type==="short"){
+        h+="<div style='padding:4px 8px;background:#ecfdf5;border-radius:5px;font-weight:700;color:#065f46;margin-bottom:6px;'>Đáp án: "+escV84(qObj.answer??"")+"</div>";
+      }
+      if(qObj.solution){
+        h+="<div style='padding:6px 8px;background:#f8fafc;border-left:3px solid #2563eb;border-radius:4px;font-size:0.82rem;'><b>Lời giải:</b><br>"+qObj.solution+"</div>";
+      }
+      return h;
+    };
+
+    sum.innerHTML="⚠️ Phát hiện <b>"+filtered.length+" câu thực sự lệch chuẩn YCCD</b>. Thầy có thể bấm <b>👁️ Xem toàn câu</b>, chọn trực tiếp <b>Khối → Chương → Bài → Mức</b> ngay trên từng câu để chuyển nhãn tùy ý hoặc bấm nút cam để chuyển hàng loạt!";
     list.innerHTML=filtered.map(function(f,i){
-      return "<div style='display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid #e2e8f0;border-left:4px solid "+(f.isCrossGrade?"#dc2626":"#d97706")+";border-radius:8px;background:#fff;'>"
+      const q=f.ref||{};
+      const tg=String(f.targetGrade||q.grade||"12");
+      const tch=String(f.targetCh||q.chapterId||"");
+      const tls=String(f.targetLs||q.lessonId||"");
+      const curLv=String(q.level||"TH").toUpperCase();
+      return "<div data-qid='"+escV84(f.id)+"' style='display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid #cbd5e1;border-left:4px solid "+(f.isCrossGrade?"#dc2626":"#d97706")+";border-radius:8px;background:#fff;'>"
         +"<input type='checkbox' class='v84-item-chk' value='"+i+"' checked style='width:auto;margin-top:4px;'>"
         +"<div style='flex:1;min-width:0;'>"
-          +"<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;'>"
+          +"<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;'>"
             +"<div style='font-size:0.8rem;font-weight:700;'>"
               +"<span style='background:#fee2e2;color:#b91c1c;padding:2px 7px;border-radius:6px;'>Đang ở: Toán "+escV84(f.curGrade)+" • "+escV84(f.curCh)+"</span>"
               +" <span style='color:#64748b;'>→</span> "
-              +"<span style='background:#dcfce7;color:#166534;padding:2px 7px;border-radius:6px;'>Đích YCCD: Toán "+escV84(f.targetGrade)+" • "+escV84(f.targetCh)+" ("+escV84(f.targetLs)+")</span>"
+              +"<span style='background:#dcfce7;color:#166534;padding:2px 7px;border-radius:6px;'>Gợi ý YCCD: Toán "+escV84(tg)+" • "+escV84(tch)+" ("+escV84(tls)+")</span>"
             +"</div>"
-            +"<button type='button' class='btn btn-ghost btn-sm' style='font-size:0.72rem;padding:2px 7px;color:#475569;' onclick=\"window.OTAP_V84.keepOriginal('"+escV84(f.id)+"','"+mode+"')\">✓ Giữ nguyên</button>"
+            +"<div style='display:flex;gap:5px;flex-wrap:wrap;'>"
+              +"<button type='button' class='btn btn-sm' style='font-size:0.74rem;padding:2px 8px;' onclick=\"if(typeof openEditQuestionModal==='function')openEditQuestionModal('"+escV84(f.id)+"')\">✏️ Sửa câu</button>"
+              +"<button type='button' class='btn btn-ghost btn-sm' style='font-size:0.74rem;padding:2px 8px;color:#475569;' onclick=\"window.OTAP_V84.keepOriginal('"+escV84(f.id)+"','"+mode+"')\">✓ Giữ nguyên</button>"
+            +"</div>"
           +"</div>"
-          +"<div style='font-size:0.81rem;color:#1e293b;line-height:1.38;'>"+escV84(f.preview)+"</div>"
-          +"<div style='font-size:0.74rem;color:#0369a1;margin-top:2px;font-weight:600;'>📌 ["+escV84(f.yccdCode)+"] "+escV84(f.reason)+"</div>"
+          +"<div style='font-size:0.76rem;color:#0369a1;margin-bottom:5px;font-weight:600;'>📌 ["+escV84(f.yccdCode)+"] "+escV84(f.reason)+"</div>"
+          +"<details open style='margin-bottom:7px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:7px 9px;'>"
+            +"<summary style='cursor:pointer;font-size:0.8rem;font-weight:700;color:#1d4ed8;'>👁️ Xem toàn bộ nội dung câu hỏi &amp; lời giải (không cắt chữ)</summary>"
+            +"<div style='margin-top:6px;'>"+renderFullCardQ(q)+"</div>"
+          +"</details>"
+          +"<div style='display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:6px;border-top:1px dashed #cbd5e1;'>"
+            +"<span style='font-size:0.76rem;font-weight:700;color:#334155;'>Chuyển nhãn thủ công:</span>"
+            +"<select id='v84-g-"+i+"' onchange='window.OTAP_V84.onRowGradeChange("+i+")' style='padding:3px 6px;font-size:0.78rem;border-radius:5px;border:1px solid #cbd5e1;'>"
+              +"<option value='10' "+(tg==="10"?"selected":"")+">Toán 10</option><option value='11' "+(tg==="11"?"selected":"")+">Toán 11</option><option value='12' "+(tg==="12"?"selected":"")+">Toán 12</option>"
+            +"</select>"
+            +"<select id='v84-ch-"+i+"' onchange='window.OTAP_V84.onRowChapterChange("+i+")' style='padding:3px 6px;font-size:0.78rem;border-radius:5px;border:1px solid #cbd5e1;max-width:200px;'>"+buildChOpts(tg,tch)+"</select>"
+            +"<select id='v84-ls-"+i+"' style='padding:3px 6px;font-size:0.78rem;border-radius:5px;border:1px solid #cbd5e1;max-width:200px;'>"+buildLsOpts(tg,tch,tls)+"</select>"
+            +"<select id='v84-lv-"+i+"' style='padding:3px 6px;font-size:0.78rem;border-radius:5px;border:1px solid #cbd5e1;'>"
+              +"<option value='NB' "+(curLv==="NB"?"selected":"")+">NB</option><option value='TH' "+(curLv==="TH"?"selected":"")+">TH</option><option value='VD' "+(curLv==="VD"?"selected":"")+">VD</option>"
+            +"</select>"
+            +"<button type='button' class='btn btn-success btn-xs' onclick=\"window.OTAP_V84.applySingleRelocation("+i+",'"+mode+"')\">🏷️ Chuyển nhãn ngay</button>"
+          +"</div>"
         +"</div>"
       +"</div>";
     }).join("");
     if(applyBtn)applyBtn.disabled=false;
+    if(typeof global.renderMath==="function")global.renderMath();
   }
   modal.classList.remove("hidden");
+}
+
+function onRowGradeChangeV84(idx){
+  const g=document.getElementById("v84-g-"+idx)?.value||"12";
+  const chSel=document.getElementById("v84-ch-"+idx);
+  const tree=global.CURRICULUM_TREE||{};
+  const chs=(tree[g]&&tree[g].chapters)||[];
+  if(chSel)chSel.innerHTML=chs.map(function(c){return "<option value='"+escV84(c.id)+"'>"+escV84(c.title)+"</option>";}).join("");
+  onRowChapterChangeV84(idx);
+}
+
+function onRowChapterChangeV84(idx){
+  const g=document.getElementById("v84-g-"+idx)?.value||"12";
+  const chId=document.getElementById("v84-ch-"+idx)?.value||"";
+  const lsSel=document.getElementById("v84-ls-"+idx);
+  const tree=global.CURRICULUM_TREE||{};
+  const chObj=((tree[g]&&tree[g].chapters)||[]).find(function(c){return c.id===chId;})||((tree[g]&&tree[g].chapters)||[])[0];
+  const lss=(chObj&&chObj.lessons)||[];
+  if(lsSel)lsSel.innerHTML=lss.map(function(l){return "<option value='"+escV84(l.id)+"'>"+escV84(l.title)+"</option>";}).join("");
+}
+
+function applySingleRelocationV84(idx,mode){
+  const findings=Array.isArray(global._v84Findings)?global._v84Findings:[];
+  const f=findings[idx];
+  if(!f||!f.ref)return;
+  const g=document.getElementById("v84-g-"+idx)?.value||f.targetGrade;
+  const ch=document.getElementById("v84-ch-"+idx)?.value||f.targetCh;
+  const ls=document.getElementById("v84-ls-"+idx)?.value||f.targetLs;
+  const lv=document.getElementById("v84-lv-"+idx)?.value||f.ref.level||"TH";
+  const q=f.ref;
+  q.grade=String(g);q.chapterId=String(ch);q.lessonId=String(ls);q.level=String(lv);
+  q._lockedLesson=true;q._lockedLevel=true;q._bankEditedTs=Date.now();
+  try{
+    const saved=(typeof global.otapReadJson==="function")?global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]):[];
+    const sIdx=saved.findIndex(function(x){return x&&x.id===q.id;});
+    if(sIdx>=0)saved[sIdx]=q;else saved.push(q);
+    if(typeof global.otapWriteJson==="function")global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
+  }catch(_){}
+  if(typeof global.renderQuestionBankTreePanel==="function"){
+    const bp=document.getElementById("panel-bank");
+    if(bp&&!bp.classList.contains("hidden"))global.renderQuestionBankTreePanel();
+  }
+  openYccdAuditModalV84(mode||"all");
 }
 
 function keepOriginalV84(qId,mode){
@@ -11417,6 +11514,9 @@ global.OTAP_V84={
   openAuditModal:openYccdAuditModalV84,
   keepOriginal:keepOriginalV84,
   applySelectedRelocations:applySelectedRelocationsV84,
+  onRowGradeChange:onRowGradeChangeV84,
+  onRowChapterChange:onRowChapterChangeV84,
+  applySingleRelocation:applySingleRelocationV84,
   resetAllV59Rules:resetAllV59RulesV84
 };
 })(window);;
@@ -12373,16 +12473,18 @@ function buildBatchPrompt3ExpertsV91(batch){
     +"Trả về JSON object hợp lệ: {\"questions\":[{\"grade\":\""+g+"\",\"chapterId\":\""+batch.chapterId+"\",\"lessonId\":\""+batch.lessonId+"\",\"type\":\"mcq|tf|short\",\"level\":\"NB|TH|VD\",\"q\":\"...\",\"options\":[...],\"statements\":[...],\"answer\":0,\"solution\":\"...\"}]}";
 }
 
-async function runDailyAutoFillWithStrictLoopV91(){
+async function runDailyAutoFillWithStrictLoopV91(opts){
+  opts=opts||{};
   const apiKey=getApiKeyV91();
   const stBox=document.getElementById("v91-daily-log");
+  const stBox97=document.getElementById("v97-daily-run-status");
   const runBtn=document.getElementById("v91-btn-run-daily");
   if(!apiKey){
-    alert("⚠️ Chưa có Gemini API Key! Thầy có thể dán API Key hoặc bấm nút '📋 Copy Prompt Lô Hằng ngày (0đ Gemini Web)' ngay bên cạnh.");
+    alert("⚠️ Chưa có Gemini API Key! Thầy có thể dán API Key trong mục Giao việc AI hoặc bấm nút '📋 Copy Prompt Lô Hằng ngày (0đ Gemini Web)'.");
     return;
   }
-  const quota=Number((document.getElementById("v91-daily-quota")&&document.getElementById("v91-daily-quota").value)||12);
-  const gFilter=(document.getElementById("v91-daily-grade")&&document.getElementById("v91-daily-grade").value)||"ALL";
+  const quota=Number(opts.quota||(document.getElementById("v91-daily-quota")&&document.getElementById("v91-daily-quota").value)||12);
+  const gFilter=String(opts.gradeFilter||(document.getElementById("v91-daily-grade")&&document.getElementById("v91-daily-grade").value)||"ALL");
   saveDailyCfgV91({quota:quota,gradeFilter:gFilter});
 
   const plan=buildDailyAllocationPlanV91(quota,gFilter);
@@ -12396,7 +12498,9 @@ async function runDailyAutoFillWithStrictLoopV91(){
   const logs=[];
   const pushLog=function(line){
     logs.push(line);
-    if(stBox){stBox.style.display="block";stBox.innerHTML=logs.map(function(l){return "<div style='margin:2px 0;'>"+l+"</div>";}).join("");}
+    const html=logs.map(function(l){return "<div style='margin:2px 0;'>"+l+"</div>";}).join("");
+    if(stBox){stBox.style.display="block";stBox.innerHTML=html;}
+    if(stBox97){stBox97.style.display="block";stBox97.innerHTML=html;}
   };
 
   pushLog("🏛️ <b>Bắt đầu Giao việc Hằng ngày:</b> Mục tiêu <b>"+plan.totalPlanned+" câu</b> chia làm <b>"+plan.batches.length+" lô nhỏ</b> (còn "+plan.deficitsCount+" bài thiếu câu).");
@@ -12951,7 +13055,12 @@ function auditStatisticsCurriculumPlacement(q){
   const ch = String(q.chapterId||"").toUpperCase();
   const txt = ((q._rawSource&&q._rawSource.q)||q.q||"") + " " + ((q._rawSource&&q._rawSource.solution)||q.solution||"");
   const plain = txt.replace(/<[^>]+>/g," ");
-  const hasGrouped = /ghép\s*nhóm|khoảng\s*biến\s*thiên|khoảng\s*tứ\s*phân\s*vị|nhóm\s*chứa\s*mốt|\[[\d\s,]+;\s*[\d\s,]+\)/i.test(plain);
+  const hasExplicitUngrouped = /không\s+ghép\s*nhóm/i.test(plain);
+  const plainNoNeg = plain.replace(/không\s+ghép\s*nhóm/gi, " ");
+  // Chỉ coi là thống kê ghép nhóm khi thực sự có cụm "ghép nhóm" (không phải "không ghép nhóm") hoặc có bảng lớp khoảng [a; b)
+  const hasGrouped = !hasExplicitUngrouped && (
+    /mẫu\s*số\s*liệu\s*ghép\s*nhóm|bảng\s*tần\s*số\s*ghép\s*nhóm|nhóm\s*chứa\s*mốt|\[[\d\s,.]+;\s*[\d\s,.]+\)/i.test(plainNoNeg)
+  );
   const hasGrade12Topic = /đạo\s*hàm|cực\s*trị|tiệm\s*cận|tích\s*phân|nguyên\s*hàm|oxyz|mặt\s*cầu|bayes|xác\s*suất\s*có\s*điều\s*kiện/i.test(plain);
   const hasGrade11Topic = /giới\s*hạn|lôgarit|logarit|cấp\s*số|lượng\s*giác|quan\s*hệ\s*song\s*song|vuông\s*góc/i.test(plain);
 
@@ -12961,7 +13070,7 @@ function auditStatisticsCurriculumPlacement(q){
   if(g==="10" && (ch==="T10_C5" || /thống\s*kê/i.test(plain)) && hasGrouped){
     return {status:"MISPLACED_GROUPED_IN_10", targetGrade:"12", targetChapter:"T12_C3", note:"Thống kê ghép nhóm không thuộc T10_C5 → chuyển 12/T12_C3 (hoặc 11/T11_C3)"};
   }
-  if((g==="11"||g==="12") && (ch==="T11_C3"||ch==="T12_C3") && !hasGrouped && /số\s*gần\s*đúng|sai\s*số|ngoại\s*lệ.*không\s*ghép/i.test(plain) && !hasGrade12Topic){
+  if((g==="11"||g==="12") && (ch==="T11_C3"||ch==="T12_C3") && !hasGrouped && (hasExplicitUngrouped || /số\s*gần\s*đúng|sai\s*số/i.test(plain)) && !hasGrade12Topic){
     return {status:"MISPLACED_UNGROUPED_IN_11_12", targetGrade:"10", targetChapter:"T10_C5", note:"Thống kê không ghép nhóm → chuyển 10/T10_C5"};
   }
   return {status:"OK", targetGrade:g, targetChapter:ch, note:"Đúng chuẩn"};
@@ -13095,8 +13204,9 @@ function renderV97Body(){
         <label style="font-size:0.83rem;font-weight:700;">Số câu mỗi lượt:</label>
         <input id="v97-run-qty" type="number" min="4" max="60" value="18" style="width:76px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;">
         <button type="button" class="btn btn-success btn-sm" onclick="OTAP_V97.runMoreDaily()">▶ Chạy tiếp (vượt mốc 18 câu)</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="if(global.OTAP_V95)global.OTAP_V95.openMasteryAuditorModal()">🛡️ Mở Trạm Rà Soát</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="OTAP_V97.openMasteryAuditorFromControl()">🛡️ Mở Trạm Rà Soát</button>
       </div>
+      <div id="v97-daily-run-status" style="font-size:0.82rem;font-weight:700;color:#0f766e;margin-bottom:8px;"></div>
       ${items}`;
     return;
   }
@@ -13128,7 +13238,28 @@ function renderV97Body(){
   if(_v97Tab==="rooms"){
     const cfg = getCfg();
     const exams = (typeof global.getAllExamsList==="function") ? global.getAllExamsList(true) : [];
-    const owners = [...new Set(exams.map(e=>e && (e.ownerName||e.ownerId)).filter(Boolean))];
+    const govAccs = (global.OTAP_GOV_V40 && typeof global.OTAP_GOV_V40.loadGovState==="function")
+      ? (global.OTAP_GOV_V40.loadGovState().accounts||[]).filter(a=>a&&a.role==="teacher") : [];
+    const teacherEntries = [];
+    const seenKey = new Set();
+    // 1. Đưa 10 tài khoản GV1..GV10 sẵn có
+    for(let i=1;i<=10;i++){
+      const code="GV"+i;
+      const label="Giáo viên thực nghiệm "+String(i).padStart(2,"0")+" ("+code+")";
+      const k=code.toLowerCase();
+      seenKey.add(k);
+      const cnt=exams.filter(e=>e&&(String(e.ownerId||"").toLowerCase().includes(k)||String(e.ownerName||"").toLowerCase().includes(k))).length;
+      teacherEntries.push({id:code, name:label, email:"", code:code, count:cnt});
+    }
+    // 2. Đưa các GV đăng ký bằng Email
+    govAccs.forEach(a=>{
+      const em=String(a.email||"").trim().toLowerCase();
+      if(!em||seenKey.has(em))return;
+      seenKey.add(em);
+      const cnt=exams.filter(e=>e&&(String(e.ownerId||"").toLowerCase()===em||String(e.ownerName||"").toLowerCase()===String(a.fullName||"").toLowerCase())).length;
+      teacherEntries.push({id:em, name:(a.fullName||em)+" ("+em+")", email:em, code:"", count:cnt});
+    });
+
     body.innerHTML = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;background:#f8fafc;padding:12px;border-radius:8px;margin-bottom:12px;">
         <label style="font-size:0.82rem;">Hạn mức Tháp 10 tầng HS/ngày (0=vô hạn):<input id="v97-lim-stu" type="number" min="0" value="${cfg.masteryStudentDailyLimit}" style="width:100%;padding:5px;border:1px solid #cbd5e1;border-radius:6px;"></label>
@@ -13136,15 +13267,15 @@ function renderV97Body(){
         <label style="font-size:0.82rem;">Ngưỡng cảnh báo hạn mức GV (%):<input id="v97-warn-pct" type="number" min="50" max="100" value="${cfg.teacherQuotaWarnPct}" style="width:100%;padding:5px;border:1px solid #cbd5e1;border-radius:6px;"></label>
         <div style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-success btn-sm btn-full" onclick="OTAP_V97.saveLimits()">💾 Lưu hạn mức</button></div>
       </div>
-      <div style="font-weight:700;margin-bottom:6px;">🏫 Vào kiểm soát phòng/đề của từng GV (${owners.length} GV):</div>
-      ${owners.map(ow=>{
-        const cnt = exams.filter(e=>e && (e.ownerName||e.ownerId)===ow).length;
-        return `<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #e2e8f0;padding:8px 11px;border-radius:8px;margin-bottom:6px;background:#fff;">
-          <span><b>${esc(ow)}</b> — ${cnt} đề/phòng</span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="OTAP_V97.inspectOwner('${esc(ow)}')">👁️ Vào kiểm soát</button>
-        </div>`;
-      }).join("") || `<div style="color:#64748b;">Chưa có phòng riêng của GV.</div>`}
-      <div id="v97-owner-detail" style="margin-top:10px;"></div>`;
+      <div style="font-weight:800;color:#1e3a8a;margin-bottom:6px;">🏫 Vào thẳng giao diện phòng riêng của từng Giáo viên (${teacherEntries.length} GV):</div>
+      <div style="font-size:0.79rem;color:#475569;margin-bottom:8px;">Bấm <b>🚀 Vào thẳng phòng GV</b> để mở đúng giao diện làm việc của giáo viên đó (xem đề, phòng thi, nhóm HS, ngân hàng riêng). Luôn có thanh <b>↩ Quay lại quyền Admin</b> ở trên cùng.</div>
+      <div style="display:grid;gap:6px;max-height:360px;overflow-y:auto;">
+      ${teacherEntries.map(t=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #cbd5e1;padding:8px 12px;border-radius:8px;background:#fff;">
+          <div><b>${esc(t.name)}</b> <span class="badge" style="background:#eff6ff;color:#1d4ed8;">${t.count} đề/phòng</span></div>
+          <button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;font-weight:700;" onclick="OTAP_V97.enterTeacherWorkspace('${esc(t.name)}','${esc(t.email)}','${esc(t.code)}')">🚀 Vào thẳng phòng GV</button>
+        </div>`).join("")}
+      </div>`;
     return;
   }
 
@@ -13179,19 +13310,39 @@ function renderV97Body(){
 }
 
 function mountCompactEntry(){
-  if(document.getElementById("v97-compact-fab")) return;
   const role = (global.currentUser && global.currentUser.role) || "";
-  if(role!=="admin" && role!=="teacher") return;
   const oldFab = document.getElementById("v94-floating-tools");
   if(oldFab) oldFab.style.display = "none";
-  const btn = document.createElement("button");
-  btn.id = "v97-compact-fab";
-  btn.type = "button";
-  btn.className = "btn btn-sm";
-  btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:990;background:#0f172a;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,0.22);";
-  btn.textContent = "🎛️ Điều hành V97";
-  btn.onclick = ()=>openControlModal("daily");
-  document.body.appendChild(btn);
+  // Xóa mọi nút nổi góc dưới-phải cũ để không bao giờ đè lên Ma trận hay nút Dừng AI
+  const strayFab = document.getElementById("v97-compact-fab");
+  if(strayFab && strayFab.parentNode === document.body) strayFab.remove();
+
+  if(role!=="admin" && role!=="teacher"){
+    const topBtn = document.getElementById("v97-top-control-btn");
+    if(topBtn) topBtn.classList.add("hidden");
+    return;
+  }
+
+  // Gắn thẳng hàng vào thanh điều hướng chính trên cùng (#staff-topbar-actions)
+  const bar = document.getElementById("staff-topbar-actions");
+  if(bar){
+    let btn = document.getElementById("v97-top-control-btn");
+    if(!btn){
+      btn = document.createElement("button");
+      btn.id = "v97-top-control-btn";
+      btn.type = "button";
+      btn.className = "btn btn-sm";
+      btn.style.cssText = "background:#1e293b;color:#fff;font-weight:800;";
+      btn.textContent = "🎛️ Điều hành";
+      btn.title = "Trung tâm Điều hành: Câu AI sinh • YCCĐ Thống kê • Vào phòng GV • Video • AI học ngầm";
+      btn.onclick = ()=>openControlModal("daily");
+      const adminBtn = document.getElementById("btn-top-admin");
+      if(adminBtn && adminBtn.parentNode === bar) bar.insertBefore(btn, adminBtn);
+      else bar.appendChild(btn);
+    }
+    btn.classList.remove("hidden");
+    return;
+  }
 }
 
 if(typeof global.buildMasteryPackV81==="function" && !global.buildMasteryPackV81._v97){
@@ -13229,11 +13380,88 @@ global.OTAP_V97 = {
   version: "97.0-control-center",
   open: openControlModal,
   tab: (t)=>{_v97Tab=t;renderV97Body();},
-  runMoreDaily: async ()=>{
-    const qty = Math.max(4, Number(document.getElementById("v97-run-qty")?.value||18));
-    if(typeof global.runDailyAutoFillWithStrictLoopV91==="function"){
-      await global.runDailyAutoFillWithStrictLoopV91({quota:qty, _v97BypassCap:true});
+  openMasteryAuditorFromControl: ()=>{
+    document.getElementById("v97-control-modal")?.classList.add("hidden");
+    if(global.OTAP_V95 && typeof global.OTAP_V95.openMasteryAuditorModal==="function"){
+      global.OTAP_V95.openMasteryAuditorModal();
+    }else{
+      alert("Trạm Rà Soát đang nạp, thầy thử bấm lại sau 1 giây.");
     }
+  },
+  runMoreDaily: async ()=>{
+    const qty = Math.max(4, Math.min(60, Number(document.getElementById("v97-run-qty")?.value||18)));
+    const stEl = document.getElementById("v97-daily-run-status");
+    // Bổ sung option số lượng vượt 18 vào select #v91-daily-quota nếu có
+    const qSel = document.getElementById("v91-daily-quota");
+    if(qSel){
+      if(![...qSel.options].some(o=>Number(o.value)===qty)){
+        const opt=document.createElement("option");opt.value=String(qty);opt.textContent=qty+" câu/lượt";qSel.appendChild(opt);
+      }
+      qSel.value=String(qty);
+    }
+    const runner = (global.OTAP_V91 && typeof global.OTAP_V91.runDailyAutoFill==="function")
+      ? global.OTAP_V91.runDailyAutoFill
+      : global.runDailyAutoFillWithStrictLoopV91;
+    if(typeof runner==="function"){
+      if(stEl){stEl.style.color="#0369a1";stEl.textContent="⏳ Đang chạy Hội đồng AI soạn bổ sung "+qty+" câu vào Ngân hàng...";}
+      try{
+        // Mở Giao việc AI ở nền hoặc chạy trực tiếp runner
+        await runner({quota:qty, _v97BypassCap:true});
+        if(stEl){stEl.style.color="#059669";stEl.textContent="✅ Đã hoàn tất lượt chạy bổ sung "+qty+" câu!";}
+        renderV97Body();
+      }catch(err){
+        if(stEl){stEl.style.color="#dc2626";stEl.textContent="❌ Lỗi chạy AI: "+(err&&err.message||err);}
+      }
+    }else{
+      alert("Chức năng Hội đồng AI (V91) chưa sẵn sàng. Thầy hãy mở mục ⚡ Giao việc AI trước.");
+    }
+  },
+  enterTeacherWorkspace: (name, email, code)=>{
+    if(!global.currentUser || global.currentUser.role!=="admin"){
+      alert("Chỉ Admin mới có quyền vào thẳng phòng làm việc của Giáo viên.");
+      return;
+    }
+    if(!global._otapAdminImpersonateBackup){
+      global._otapAdminImpersonateBackup = Object.assign({}, global.currentUser);
+    }
+    document.getElementById("v97-control-modal")?.classList.add("hidden");
+    global.currentUser = {
+      name: name || code || email || "Giáo viên",
+      cls: "Tổ Toán",
+      grade: "12",
+      role: "teacher",
+      email: email || "",
+      accountCode: code || ""
+    };
+    const uLbl = document.getElementById("portal-user-label");
+    if(uLbl) uLbl.innerText = global.currentUser.name + (email ? (" ("+email+")") : "");
+    if(typeof global.applyRolePermissions==="function") global.applyRolePermissions();
+    if(typeof global.showRootFolders==="function") global.showRootFolders();
+
+    // Hiển thị thanh màu cam ở đỉnh màn hình để Admin quay lại quyền Admin 1 chạm
+    let bar = document.getElementById("v99-impersonate-banner");
+    if(!bar){
+      bar = document.createElement("div");
+      bar.id = "v99-impersonate-banner";
+      bar.style.cssText = "position:sticky;top:0;z-index:1600;background:linear-gradient(90deg,#b45309,#d97706);color:#fff;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.86rem;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,0.2);";
+      if(document.body && typeof document.body.prepend==="function") document.body.prepend(bar);
+      else if(document.body && typeof document.body.appendChild==="function") document.body.appendChild(bar);
+    }
+    bar.innerHTML = `<span>🛡️ ADMIN ĐANG VÀO THẲNG PHÒNG LÀM VIỆC CỦA: ${esc(global.currentUser.name)}</span>
+      <button type="button" class="btn btn-sm" style="background:#fff;color:#92400e;font-weight:900;" onclick="OTAP_V97.exitTeacherWorkspace()">↩ Quay lại giao diện Admin</button>`;
+    if(typeof global.scrollTo==="function") global.scrollTo(0,0);
+  },
+  exitTeacherWorkspace: ()=>{
+    const bk = global._otapAdminImpersonateBackup;
+    if(bk){
+      global.currentUser = Object.assign({}, bk);
+      global._otapAdminImpersonateBackup = null;
+      const uLbl = document.getElementById("portal-user-label");
+      if(uLbl) uLbl.innerText = global.currentUser.name || "Admin THPT An Phú";
+    }
+    document.getElementById("v99-impersonate-banner")?.remove();
+    if(typeof global.applyRolePermissions==="function") global.applyRolePermissions();
+    if(typeof global.showRootFolders==="function") global.showRootFolders();
   },
   moveStatQuestion: (qid, tg, tch)=>{
     const q = (global.ALL_QUESTIONS||[]).find(x=>x&&x.id===qid);
@@ -13439,7 +13667,8 @@ if(typeof global.OTAP_V63==="object"&&global.OTAP_V63&&typeof global.OTAP_V63.ap
 // V98 PERF: Không chạy setInterval(1500ms) vì mỗi thẻ câu hỏi trong Tháp 10 Tầng đã có sẵn nút '🚩 Báo lỗi câu này'!
 
 if(global.OTAP_V97){
-  global.OTAP_V97.version="97.1-full-control-and-guard";
+  global.OTAP_V97.version="99.0-ui-zindex-teacher-room-matrix-yccd";
+  global.OTAP_V97.auditStatisticsCurriculumPlacement=auditStatisticsCurriculumPlacement;
   global.OTAP_V97.sanitizePrompt0dDiagramOutput=otapSanitizePrompt0dDiagramOutput;
   global.OTAP_V97.repairBankComprehensive=otapRepairBankComprehensive;
   global.OTAP_V97.openMasteryBugReport=injectMasteryBugButtonHooksV97;

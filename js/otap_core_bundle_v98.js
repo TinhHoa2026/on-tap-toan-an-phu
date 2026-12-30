@@ -7711,7 +7711,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261230v98";
+    sc.src="js/otap_staff_bundle_v98.js?v=20261230v99b";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -7764,12 +7764,44 @@ function installPerformanceOptimizationsV98(){
     global.applyRolePermissions=wrapAp;
   }
 
-  // 1C. Bọc các nút mở Ma trận / Ngân hàng để gắn thanh công cụ V98 tức thì
+  // 1C. Bọc các nút mở Ma trận / Ngân hàng + Đẩy nổi toàn cục cửa sổ Sửa câu & Xem thử lên trên cùng (z-index 1900+)
+  if(typeof global.openEditQuestionModal==="function"&&!global.openEditQuestionModal._v99TopZ){
+    const origOpenEdit=global.openEditQuestionModal;
+    const wrapOpenEdit=function(){
+      const r=origOpenEdit.apply(this,arguments);
+      const eqm=document.getElementById("edit-question-modal");
+      if(eqm){
+        eqm.classList.remove("hidden");
+        eqm.style.zIndex="1900";
+      }
+      return r;
+    };
+    wrapOpenEdit._v99TopZ=true;
+    global.openEditQuestionModal=wrapOpenEdit;
+  }
+  if(typeof global.openPreviewQuestionModal==="function"&&!global.openPreviewQuestionModal._v99TopZ){
+    const origOpenPrev=global.openPreviewQuestionModal;
+    const wrapOpenPrev=function(){
+      const r=origOpenPrev.apply(this,arguments);
+      const pqm=document.getElementById("preview-question-modal");
+      if(pqm){
+        pqm.classList.remove("hidden");
+        pqm.style.zIndex="1950";
+      }
+      return r;
+    };
+    wrapOpenPrev._v99TopZ=true;
+    global.openPreviewQuestionModal=wrapOpenPrev;
+  }
+
   if(typeof global.renderMatrixBuilderTable==="function"&&!global.renderMatrixBuilderTable._v98Wrapped){
     const origMat=global.renderMatrixBuilderTable;
     const wrapMat=function(){
       const r=origMat.apply(this,arguments);
-      setTimeout(mountMatrixBankQuickBarV98,30);
+      setTimeout(function(){
+        mountMatrixBankQuickBarV98();
+        unlockMatrixCellInputsV99();
+      },30);
       return r;
     };
     wrapMat._v98Wrapped=true;
@@ -7829,6 +7861,38 @@ function getBankInventoryByGradeV98(grade){
     byLesson[lid][tp][lvKey].push(q);
   });
   return {total:all.length,mcq:mcq,tf:tf,short:sh,nb:nb,th:th,vd:vd,byLesson:byLesson,all:all};
+}
+
+function unlockMatrixCellInputsV99(){
+  const tbl=document.getElementById("mb-table-container");
+  if(!tbl)return;
+  tbl.querySelectorAll("input.mb-cell, input[type='number']").forEach(function(inp){
+    const origMax=inp.getAttribute("max");
+    if(origMax!==null&&!inp.dataset.origAvail){
+      inp.dataset.origAvail=origMax;
+    }
+    // Mở khóa gõ số tự do (không bị kẹt max="0" khi ô ghi (/0))
+    inp.removeAttribute("disabled");
+    inp.removeAttribute("readonly");
+    inp.setAttribute("max","50");
+    if(!inp._v99FocusSelect){
+      inp._v99FocusSelect=true;
+      inp.addEventListener("focus",function(){try{this.select();}catch(_){}});
+      inp.addEventListener("input",function(){
+        const av=parseInt(this.dataset.origAvail||"99",10);
+        const cur=parseInt(this.value||"0",10);
+        if(cur>av){
+          this.style.borderColor="#d97706";
+          this.style.background="#fffbeb";
+          this.title="Đang nhập "+cur+" câu (vượt tồn kho hiện tại "+av+" câu) — khi Bốc đề từ NH hệ thống sẽ tự bù từ cùng chương hoặc thầy bấm ⚡ Nạp nhanh NH.";
+        }else{
+          this.style.borderColor="";
+          this.style.background="";
+          this.title="";
+        }
+      });
+    }
+  });
 }
 
 function mountMatrixBankQuickBarV98(){
