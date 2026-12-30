@@ -1,14 +1,14 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-29T10:10:41.086Z",
-  "totalQuestions": 1801,
+  "updatedAt": "2026-12-30T02:03:30.410Z",
+  "totalQuestions": 1839,
   "grades": {
     "10": [
       {
         "chapterId": "T10_C1",
         "path": "ngan-hang-de/khoi-10/T10_C1.json",
-        "count": 82,
-        "kb": 103
+        "count": 86,
+        "kb": 106
       },
       {
         "chapterId": "T10_C2",
@@ -20,19 +20,19 @@
         "chapterId": "T10_C3",
         "path": "ngan-hang-de/khoi-10/T10_C3.json",
         "count": 91,
-        "kb": 101
+        "kb": 102
       },
       {
         "chapterId": "T10_C4",
         "path": "ngan-hang-de/khoi-10/T10_C4.json",
         "count": 86,
-        "kb": 104
+        "kb": 105
       },
       {
         "chapterId": "T10_C5",
         "path": "ngan-hang-de/khoi-10/T10_C5.json",
         "count": 66,
-        "kb": 86
+        "kb": 87
       },
       {
         "chapterId": "T10_C6",
@@ -50,21 +50,27 @@
         "chapterId": "T10_C8",
         "path": "ngan-hang-de/khoi-10/T10_C8.json",
         "count": 23,
-        "kb": 27
+        "kb": 28
       },
       {
         "chapterId": "T10_C9",
         "path": "ngan-hang-de/khoi-10/T10_C9.json",
         "count": 53,
-        "kb": 69
+        "kb": 70
+      },
+      {
+        "chapterId": "T10_CD",
+        "path": "ngan-hang-de/khoi-10/T10_CD.json",
+        "count": 7,
+        "kb": 5
       }
     ],
     "11": [
       {
         "chapterId": "T11_C1",
         "path": "ngan-hang-de/khoi-11/T11_C1.json",
-        "count": 144,
-        "kb": 237
+        "count": 169,
+        "kb": 320
       },
       {
         "chapterId": "T11_C2",
@@ -75,8 +81,8 @@
       {
         "chapterId": "T11_C3",
         "path": "ngan-hang-de/khoi-11/T11_C3.json",
-        "count": 73,
-        "kb": 97
+        "count": 74,
+        "kb": 99
       },
       {
         "chapterId": "T11_C4",
@@ -87,8 +93,8 @@
       {
         "chapterId": "T11_C5",
         "path": "ngan-hang-de/khoi-11/T11_C5.json",
-        "count": 50,
-        "kb": 61
+        "count": 51,
+        "kb": 62
       },
       {
         "chapterId": "T11_C6",
@@ -112,7 +118,7 @@
         "chapterId": "T11_C9",
         "path": "ngan-hang-de/khoi-11/T11_C9.json",
         "count": 38,
-        "kb": 52
+        "kb": 53
       },
       {
         "chapterId": "T11_CD",
@@ -126,19 +132,19 @@
         "chapterId": "T12_C1",
         "path": "ngan-hang-de/khoi-12/T12_C1.json",
         "count": 454,
-        "kb": 694
+        "kb": 696
       },
       {
         "chapterId": "T12_C2",
         "path": "ngan-hang-de/khoi-12/T12_C2.json",
         "count": 186,
-        "kb": 247
+        "kb": 248
       },
       {
         "chapterId": "T12_C3",
         "path": "ngan-hang-de/khoi-12/T12_C3.json",
         "count": 98,
-        "kb": 173
+        "kb": 174
       },
       {
         "chapterId": "T12_C4",
