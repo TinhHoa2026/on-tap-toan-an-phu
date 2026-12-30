@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-30T01:58:50.018Z",
+  "updatedAt": "2026-12-30T02:08:29.607Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -154,6 +154,21 @@
       "customLimits": null,
       "createdAt": "19:23:16 29/12/2026",
       "updatedTs": 1798546996222
+    },
+    {
+      "id": "ACC_my8n0xu3",
+      "email": "nhuquynh2011.797@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Thị Như Quỳnh",
+      "cls": "10A1",
+      "phone": "0797119075",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:7d6d0e97977fa726",
+      "createdAt": "18:43:33 29/12/2026",
+      "updatedTs": 1798544613963,
+      "_fromCloudSheets": true
     },
     {
       "id": "ACC_my8d5y89",
