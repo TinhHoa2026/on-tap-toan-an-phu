@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-30T13:37:24.167Z",
+  "updatedAt": "2026-12-30T13:37:50.475Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -77,8 +77,13 @@
       "adminNote": "",
       "passHash": "v41p:2466bf4bf3ca938c",
       "createdAt": "18:40:50 30/12/2026",
-      "updatedTs": 1798637801608,
-      "_fromCloudSheets": true
+      "updatedTs": 1798637870475,
+      "_fromCloudSheets": true,
+      "customLimits": {
+        "maxAiExamsPerDay": 20,
+        "maxAiEditsPerDay": 40,
+        "maxPrivateStorageKB": 1500
+      }
     },
     {
       "id": "ACC_my9xnvwv",
