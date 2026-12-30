@@ -3,12 +3,33 @@
 
 const GOV_KEY="OTAP_GOVERNANCE_V40";
 const QUOTA_KEY="OTAP_TEACHER_QUOTA_V40";
+const DEFAULT_SHEETS_URL_V95="https://script.google.com/macros/s/AKfycbzcfIJe4hJbIu9DbWye9duvuMCAc9WaNZReL54GM1NORxjQqmr0NVUsERgI38S7rCUT/exec";
+const DEFAULT_SPREADSHEET_ID_V95="1aLpd5kjLcP2UGcuVlAvkvmsjJkCez92VP3tpO6oUMD8";
 
 function escH(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function todayIso(){return new Date().toISOString().slice(0,10);}
 function normEmail(e){return String(e||"").trim().toLowerCase();}
 function normName(n){return String(n||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();}
 function normCls(c){return String(c||"").trim().toUpperCase();}
+
+function getActiveSheetsUrl(){
+  if(typeof global.otapGetSheetsUrl==="function"){
+    const u=String(global.otapGetSheetsUrl()||"").trim();
+    if(u)return u;
+  }
+  if(global.siteConfig&&global.siteConfig.sheetsUrl&&String(global.siteConfig.sheetsUrl).trim()){
+    return String(global.siteConfig.sheetsUrl).trim();
+  }
+  return DEFAULT_SHEETS_URL_V95;
+}
+
+function getActiveSpreadsheetId(){
+  if(typeof global.otapGetSpreadsheetId==="function"){
+    const id=String(global.otapGetSpreadsheetId()||"").trim();
+    if(id)return id;
+  }
+  return DEFAULT_SPREADSHEET_ID_V95;
+}
 
 function hashPasswordSync(rawPw,email){
   const clean=String(rawPw||"").trim();
@@ -42,7 +63,7 @@ function maskEmailDisplay(email){
 
 function defaultGovState(){
   return{
-    version:"41.1-pro",
+    version:"95.0-pro-cloud",
     updatedAt:new Date().toISOString(),
     sharedScope:{grades:["10","11","12"],lectures:true,bank:true,exams:true,aiPatterns:true},
     teacherLimits:{
@@ -55,6 +76,7 @@ function defaultGovState(){
       requireStudentEmailGlobal:false
     },
     examVisibilityOverrides:{},
+    deletedAccountEmails:{},
     accounts:[]
   };
 }
@@ -65,11 +87,12 @@ function loadGovState(){
     const raw=JSON.parse(localStorage.getItem(GOV_KEY)||"null");
     if(raw&&typeof raw==="object"){
       return{
-        version:"41.1-pro",
+        version:"95.0-pro-cloud",
         updatedAt:raw.updatedAt||def.updatedAt,
         sharedScope:{...def.sharedScope,...(raw.sharedScope||{})},
         teacherLimits:{...def.teacherLimits,...(raw.teacherLimits||{})},
         examVisibilityOverrides:(raw.examVisibilityOverrides&&typeof raw.examVisibilityOverrides==="object")?{...raw.examVisibilityOverrides}:{},
+        deletedAccountEmails:(raw.deletedAccountEmails&&typeof raw.deletedAccountEmails==="object")?{...raw.deletedAccountEmails}:{},
         accounts:Array.isArray(raw.accounts)?raw.accounts:[]
       };
     }
@@ -78,9 +101,10 @@ function loadGovState(){
 }
 
 function saveGovState(st){
-  st.version="41.1-pro";
+  st.version="95.0-pro-cloud";
   st.updatedAt=new Date().toISOString();
   if(!st.examVisibilityOverrides||typeof st.examVisibilityOverrides!=="object")st.examVisibilityOverrides={};
+  if(!st.deletedAccountEmails||typeof st.deletedAccountEmails!=="object")st.deletedAccountEmails={};
   try{
     if(typeof global.safeLocalSet==="function")global.safeLocalSet(GOV_KEY,JSON.stringify(st),true);
     else localStorage.setItem(GOV_KEY,JSON.stringify(st));
@@ -133,51 +157,189 @@ async function fetchRemoteGovJson(){
   return null;
 }
 
-async function pullPendingAccountsFromSheets(){
+/* V95: Đẩy bản ghi tài khoản đăng ký từ điện thoại HS/GV lên Google Sheets KetQua
+   tương thích 100% với Apps Script lưu điểm hiện có (không cần sửa backend Apps Script!) */
+function postAccountToCloudSheetsV95(cleanAcc){
   try{
-    const sUrl=global.siteConfig&&global.siteConfig.sheetsUrl?String(global.siteConfig.sheetsUrl).trim():"";
-    if(!sUrl)return[];
-    const sep=sUrl.includes("?")?"&":"?";
-    const r=await fetch(`${sUrl}${sep}action=getAccounts&t=${Date.now()}`,{cache:"no-store"});
-    if(!r.ok)return[];
-    const data=await r.json();
-    if(data&&data.ok&&Array.isArray(data.accounts))return data.accounts;
+    const sUrl=getActiveSheetsUrl();
+    if(!sUrl||!cleanAcc||!cleanAcc.email)return Promise.resolve(false);
+    const compact={
+      id:cleanAcc.id||("ACC_"+Date.now().toString(36)),
+      em:normEmail(cleanAcc.email),
+      rl:cleanAcc.role||"student",
+      fn:cleanAcc.fullName||"",
+      cl:cleanAcc.cls||"",
+      ph:cleanAcc.phone||"",
+      nt:String(cleanAcc.note||"").slice(0,140),
+      st:cleanAcc.status||"approved",
+      an:String(cleanAcc.adminNote||"").slice(0,120),
+      pw:cleanAcc.passHash||"",
+      ca:cleanAcc.createdAt||new Date().toLocaleString("vi-VN"),
+      ts:Number(cleanAcc.updatedTs)||Date.now()
+    };
+    const payload={
+      action:"registerAccount",
+      account:cleanAcc,
+      receiptId:"ACC_"+compact.ts.toString(36).toUpperCase(),
+      name:"[OTAP_ACC]",
+      cls:cleanAcc.cls||cleanAcc.role||"HS",
+      exam:"__OTAP_ACC_V95__",
+      score:0,
+      detail:JSON.stringify(compact)
+    };
+    return fetch(sUrl,{
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(payload)
+    }).then(()=>true).catch(()=>false);
+  }catch(_){
+    return Promise.resolve(false);
+  }
+}
+
+function parseAccountFromSheetRowV95(row){
+  if(!row)return null;
+  let nameVal="",clsVal="",examVal="",detailVal="",timeVal="";
+  if(Array.isArray(row)){
+    timeVal=row[0];nameVal=row[1];clsVal=row[2];examVal=row[3];detailVal=row[5];
+  }else if(typeof row==="object"){
+    if(row.email&&row.fullName)return row;
+    timeVal=row.time||row.timestamp||"";
+    nameVal=row.name||row.studentName||"";
+    clsVal=row.cls||row.className||"";
+    examVal=row.exam||row.examId||"";
+    detailVal=row.detail||row.chiTiet||"";
+  }
+  const exStr=String(examVal||"").trim();
+  const nmStr=String(nameVal||"").trim();
+  if(exStr!=="__OTAP_ACC_V95__"&&nmStr!=="[OTAP_ACC]")return null;
+  try{
+    const d=typeof detailVal==="string"?JSON.parse(detailVal):detailVal;
+    if(!d||!d.em)return null;
+    if(d._deleted){
+      return {_deleted:true,email:normEmail(d.em),updatedTs:Number(d.ts)||0};
+    }
+    return {
+      id:d.id||("ACC_"+(d.ts||Date.now()).toString(36)),
+      email:normEmail(d.em),
+      role:d.rl||"student",
+      fullName:String(d.fn||"").trim(),
+      cls:normCls(d.cl||clsVal||""),
+      phone:String(d.ph||"").trim(),
+      note:String(d.nt||"").trim(),
+      status:d.st||"approved",
+      adminNote:String(d.an||"").trim(),
+      passHash:String(d.pw||""),
+      createdAt:String(d.ca||timeVal||new Date().toLocaleString("vi-VN")),
+      updatedTs:Number(d.ts)||0,
+      _fromCloudSheets:true
+    };
+  }catch(_){
+    return null;
+  }
+}
+
+async function pullPendingAccountsFromSheets(){
+  const found=[];
+  // Kênh 1 (CHỦ LỰC — ZERO-CORS 100%): Đọc trực tiếp từ Google Sheets KetQua qua GVIZ JSONP
+  try{
+    const sid=getActiveSpreadsheetId();
+    if(sid&&typeof global.otapFetchSheetRowsViaGvizJsonp==="function"){
+      const rows=await global.otapFetchSheetRowsViaGvizJsonp(sid,"KetQua",10000);
+      if(Array.isArray(rows)){
+        rows.forEach(r=>{
+          const acc=parseAccountFromSheetRowV95(r);
+          if(acc)found.push(acc);
+        });
+      }
+      // Đồng thời đẩy sang bộ đọc lỗi HS V95 nếu có cùng bảng KetQua
+      if(Array.isArray(rows)&&global.OTAP_V95&&typeof global.OTAP_V95.ingestBugRowsFromKetQua==="function"){
+        try{global.OTAP_V95.ingestBugRowsFromKetQua(rows);}catch(_){}
+      }
+    }
   }catch(_){}
-  return[];
+
+  // Kênh 2 (Dự phòng nếu Apps Script có cài thêm doGet action=getAccounts)
+  try{
+    const sUrl=getActiveSheetsUrl();
+    if(sUrl){
+      const sep=sUrl.includes("?")?"&":"?";
+      const r=await fetch(`${sUrl}${sep}action=getAccounts&t=${Date.now()}`,{cache:"no-store"});
+      if(r.ok){
+        const txt=await r.text();
+        if(txt&&txt.trim().startsWith("{")){
+          const data=JSON.parse(txt);
+          if(data&&data.ok&&Array.isArray(data.accounts)){
+            data.accounts.forEach(a=>{if(a&&a.email)found.push(a);});
+          }
+        }
+      }
+    }
+  }catch(_){}
+  return found;
 }
 
 async function bootstrapGovFromRepo(){
   try{
     const local=loadGovState();
-    const remote=await fetchRemoteGovJson();
-    const sheetsAccounts=await pullPendingAccountsFromSheets();
+    const [remote,sheetsAccounts]=await Promise.all([
+      fetchRemoteGovJson(),
+      pullPendingAccountsFromSheets()
+    ]);
     if(!remote&&(!sheetsAccounts||!sheetsAccounts.length))return local;
 
+    const delMap=mergeOverrides(remote&&remote.deletedAccountEmails,local.deletedAccountEmails);
+    (Array.isArray(sheetsAccounts)?sheetsAccounts:[]).forEach(item=>{
+      if(item&&item._deleted&&item.email){
+        const k=normEmail(item.email);
+        if(!delMap[k]||Number(item.updatedTs||0)>Number(delMap[k].updatedTs||0)){
+          delMap[k]={updatedTs:Number(item.updatedTs)||Date.now()};
+        }
+      }
+    });
+
     const accMap=new Map();
-    const ingest=(arr)=>{
+    let newCloudCount=0;
+    const localEmailSet=new Set((local.accounts||[]).map(a=>a&&normEmail(a.email)).filter(Boolean));
+
+    const ingest=(arr,isCloud)=>{
       (Array.isArray(arr)?arr:[]).forEach(a=>{
-        if(!a||!a.email)return;
+        if(!a||a._deleted||!a.email)return;
         const k=normEmail(a.email);
+        const delRec=delMap[k];
+        if(delRec&&Number(delRec.updatedTs||0)>=Number(a.updatedTs||0))return;
         const prev=accMap.get(k);
         if(!prev||Number(a.updatedTs||0)>=Number(prev.updatedTs||0)){
           accMap.set(k,{...(prev||{}),...a,email:k});
+          if(isCloud&&!localEmailSet.has(k))newCloudCount++;
         }
       });
     };
-    if(remote&&Array.isArray(remote.accounts))ingest(remote.accounts);
-    ingest(sheetsAccounts);
-    ingest(local.accounts);
+    if(remote&&Array.isArray(remote.accounts))ingest(remote.accounts,false);
+    ingest(local.accounts,false);
+    ingest(sheetsAccounts,true);
 
     const useRemoteCfg=Boolean(remote&&String(remote.updatedAt||"")>String(local.updatedAt||""));
     const merged={
-      version:"41.1-pro",
+      version:"95.0-pro-cloud",
       updatedAt:useRemoteCfg?(remote.updatedAt||local.updatedAt):local.updatedAt,
       sharedScope:useRemoteCfg?{...local.sharedScope,...(remote.sharedScope||{})}:local.sharedScope,
       teacherLimits:useRemoteCfg?{...local.teacherLimits,...(remote.teacherLimits||{})}:local.teacherLimits,
       examVisibilityOverrides:mergeOverrides(remote&&remote.examVisibilityOverrides,local.examVisibilityOverrides),
-      accounts:[...accMap.values()]
+      deletedAccountEmails:delMap,
+      accounts:[...accMap.values()].sort((a,b)=>Number(b.updatedTs||0)-Number(a.updatedTs||0))
     };
-    return saveGovState(merged);
+    const saved=saveGovState(merged);
+
+    // Nếu Admin đang mở và phát hiện tài khoản mới từ điện thoại HS qua Google Sheets -> tự lưu GitHub nếu có Token!
+    if(newCloudCount>0&&global.currentUser&&global.currentUser.role==="admin"){
+      try{
+        const cfg=JSON.parse(localStorage.getItem("GH_SYNC_CFG")||"{}");
+        if(cfg&&cfg.token){pushGovToGitHub(true).catch(()=>{});}
+      }catch(_){}
+    }
+    return saved;
   }catch(_){return loadGovState();}
 }
 
@@ -201,9 +363,9 @@ async function pushGovToGitHub(silent){
     const p=await fetch(apiUrl,{
       method:"PUT",
       headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},
-      body:JSON.stringify({message:"chore(gov): sync V41 Pro accounts, visibility locks & room limits",content:contentB64,sha})
+      body:JSON.stringify({message:"chore(gov): sync V95 accounts, student Gmail registrations & governance",content:contentB64,sha})
     });
-    if(!silent)alert(p.ok?"✅ Đã đồng bộ Tài khoản Email, Trạng thái Khóa đề & Giới hạn GV lên GitHub!":"⚠️ Chưa thể đồng bộ lên GitHub (HTTP "+p.status+").");
+    if(!silent)alert(p.ok?"✅ Đã đồng bộ Tài khoản Email ("+st.accounts.length+" TK), Trạng thái Khóa đề & Giới hạn GV lên GitHub!":"⚠️ Chưa thể đồng bộ lên GitHub (HTTP "+p.status+").");
     return{ok:p.ok};
   }catch(err){
     if(!silent)alert("❌ Lỗi đồng bộ quản trị: "+err.message);
@@ -243,6 +405,7 @@ function upsertAccountRecord(rec){
   const st=loadGovState();
   const k=normEmail(rec.email);
   if(!k)return null;
+  if(st.deletedAccountEmails&&st.deletedAccountEmails[k])delete st.deletedAccountEmails[k];
   const idx=st.accounts.findIndex(a=>a&&normEmail(a.email)===k);
   const prev=idx>=0?st.accounts[idx]:null;
   const now=Date.now();
@@ -265,12 +428,7 @@ function upsertAccountRecord(rec){
   if(idx>=0)st.accounts[idx]={...prev,...clean};
   else st.accounts.unshift(clean);
   saveGovState(st);
-  try{
-    const sUrl=global.siteConfig&&global.siteConfig.sheetsUrl;
-    if(sUrl){
-      fetch(sUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"registerAccount",account:clean})}).catch(()=>{});
-    }
-  }catch(_){}
+  postAccountToCloudSheetsV95(clean);
   pushGovToGitHub(true).catch(()=>{});
   return clean;
 }
@@ -369,6 +527,19 @@ function checkTeacherQuota(actionType,extraCountOrKB){
   return{ok:true,limits:lim,used};
 }
 
+async function syncCloudAccountsNowV95(showToast){
+  const beforeCnt=loadGovState().accounts.length;
+  const st=await bootstrapGovFromRepo();
+  renderAdminAccountsTable();
+  const afterCnt=st.accounts.length;
+  const stuCnt=st.accounts.filter(a=>a&&a.role==="student").length;
+  const gvCnt=st.accounts.filter(a=>a&&a.role==="teacher").length;
+  if(showToast){
+    alert(`✅ ĐỒNG BỘ TÀI KHOẢN EMAIL ĐA THIẾT BỊ HOÀN TẤT!\n• Tổng tài khoản hiện có: ${afterCnt} (${stuCnt} Học sinh • ${gvCnt} Giáo viên)\n• Phát hiện mới từ Cloud / Điện thoại HS: +${Math.max(0,afterCnt-beforeCnt)} tài khoản.`);
+  }
+  return st;
+}
+
 function renderAdminAccountsTable(){
   const host=document.getElementById("adm-accounts-table-wrap");
   const badge=document.getElementById("adm-accounts-badge");
@@ -377,8 +548,17 @@ function renderAdminAccountsTable(){
   const roleF=document.getElementById("adm-acc-role-filter")?.value||"ALL";
   const statusF=document.getElementById("adm-acc-status-filter")?.value||"ALL";
   const kw=(document.getElementById("adm-acc-search")?.value||"").trim().toLowerCase();
+  const stuCnt=st.accounts.filter(a=>a&&a.role==="student").length;
+  const gvCnt=st.accounts.filter(a=>a&&a.role==="teacher").length;
   const pendingCnt=st.accounts.filter(a=>a&&(a.status==="pending"||a.status==="need_info")).length;
-  if(badge)badge.textContent=`${st.accounts.length} tài khoản${pendingCnt?` • ${pendingCnt} cần duyệt`:""}`;
+  if(badge)badge.textContent=`${st.accounts.length} TK (${stuCnt} HS · ${gvCnt} GV)${pendingCnt?` • ${pendingCnt} cần duyệt`:""}`;
+
+  const syncBar=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 11px;margin-bottom:10px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;font-size:0.81rem;color:#065f46;">
+    <div>📱 <b>Đồng bộ đăng ký Email từ Điện thoại Học sinh &amp; Giáo viên:</b> Đang ghi nhận <b>${stuCnt} Học sinh</b> &amp; <b>${gvCnt} Giáo viên</b>.</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-success btn-xs" onclick="window.OTAP_GOV_V40.syncCloudAccountsNow(true)">🔄 Quét Email mới từ Điện thoại HS (Google Sheets)</button>
+    </div>
+  </div>`;
 
   const filtered=st.accounts.filter(a=>{
     if(!a)return false;
@@ -388,7 +568,7 @@ function renderAdminAccountsTable(){
     return true;
   });
   if(!filtered.length){
-    host.innerHTML=`<div style="padding:12px;color:#64748b;font-size:0.84rem;text-align:center;">Chưa có tài khoản Email nào khớp bộ lọc. Khi Học sinh hoặc Giáo viên đăng ký bằng Email ngoài màn hình đăng nhập (hoặc Admin bấm <b>➕ Thêm / Duyệt nhanh</b>), thông tin sẽ hiện ở đây.</div>`;
+    host.innerHTML=syncBar+`<div style="padding:12px;color:#64748b;font-size:0.84rem;text-align:center;">Chưa có tài khoản Email nào khớp bộ lọc. Bấm nút <b>🔄 Quét Email mới từ Điện thoại HS</b> phía trên để tải danh sách học sinh vừa đăng ký trên điện thoại (hoặc bấm <b>➕ Thêm / Duyệt nhanh</b>).</div>`;
     return;
   }
   const stMap={
@@ -397,13 +577,14 @@ function renderAdminAccountsTable(){
     need_info:`<span style="color:#7c3aed;font-weight:700;">📝 Cần bổ sung</span>`,
     locked:`<span style="color:#dc2626;font-weight:700;">🔒 Đã khóa</span>`
   };
-  host.innerHTML=`<div style="overflow-x:auto;"><table class="matrix-table" style="min-width:760px;margin:0;font-size:0.81rem;"><thead><tr><th>Email &amp; Họ tên</th><th>Vai trò / Lớp</th><th>Thông tin &amp; Mật khẩu</th><th>Trạng thái</th><th>Thao tác quản trị</th></tr></thead><tbody>${filtered.map(a=>{
+  host.innerHTML=syncBar+`<div style="overflow-x:auto;"><table class="matrix-table" style="min-width:760px;margin:0;font-size:0.81rem;"><thead><tr><th>Email &amp; Họ tên</th><th>Vai trò / Lớp</th><th>Thông tin &amp; Mật khẩu</th><th>Trạng thái</th><th>Thao tác quản trị</th></tr></thead><tbody>${filtered.map(a=>{
     const em=escH(a.email);
     const pwBadge=a.passHash?`<span style="color:#047857;font-size:0.74rem;font-weight:700;">🔑 Đã đặt MK riêng</span>`:`<span style="color:#b45309;font-size:0.74rem;font-weight:700;">⚠️ Chưa đặt MK</span>`;
+    const cloudTag=a._fromCloudSheets?` <span style="background:#dbeafe;color:#1d4ed8;padding:1px 6px;border-radius:999px;font-size:0.69rem;font-weight:800;">📱 ĐT/Cloud</span>`:"";
     const roomBadge=a.role==="teacher"?`<div style="font-size:0.73rem;color:#6d28d9;">🏠 Phòng riêng: <code>${em}</code></div>`:"";
     const limTxt=(a.role==="teacher"&&a.customLimits)?`<div style="font-size:0.74rem;color:#0369a1;">🎚️ Riêng: ${a.customLimits.maxAiExamsPerDay??"MĐ"} đề • ${a.customLimits.maxAiEditsPerDay??"MĐ"} sửa • ${a.customLimits.maxPrivateStorageKB??"MĐ"} KB</div>`:"";
     return`<tr>
-      <td class="left"><b>${escH(a.fullName||"(Chưa rõ)")}</b><br><code style="font-size:0.76rem;">${em}</code>${roomBadge}</td>
+      <td class="left"><b>${escH(a.fullName||"(Chưa rõ)")}</b>${cloudTag}<br><code style="font-size:0.76rem;">${em}</code>${roomBadge}</td>
       <td>${a.role==="teacher"?"🧑‍🏫 Giáo viên":(a.role==="admin"?"🛡️ Admin":"🎓 Học sinh")}${a.cls?`<br><b>${escH(a.cls)}</b>`:""}</td>
       <td class="left">${pwBadge}<br>${a.phone?`📞 ${escH(a.phone)}<br>`:""}${a.note?`💬 ${escH(a.note)}<br>`:""}${a.adminNote?`<span style="color:#7c3aed;font-weight:700;">📌 Admin nhắc: ${escH(a.adminNote)}</span>`:""}${limTxt}</td>
       <td>${stMap[a.status]||escH(a.status)}<br><small style="color:#64748b;">${escH(a.createdAt||"")}</small></td>
@@ -424,9 +605,9 @@ function quickAddAccountByAdmin(){
   if(rawEmail===null)return;
   const email=normEmail(rawEmail);
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Email không hợp lệ.");return;}
-  const roleAns=prompt("2) Vai trò tài khoản (nhập 'gv' cho Giáo viên, hoặc 'hs' cho Học sinh):","gv");
+  const roleAns=prompt("2) Vai trò tài khoản (nhập 'gv' cho Giáo viên, hoặc 'hs' cho Học sinh):","hs");
   if(roleAns===null)return;
-  const role=/^hs|hoc|stu/i.test(roleAns.trim())?"student":"teacher";
+  const role=/^gv|teach/i.test(roleAns.trim())?"teacher":"student";
   const fullName=prompt(`3) Họ và tên hiển thị (${role==="teacher"?"Giáo viên":"Học sinh"}):`,"");
   if(fullName===null||!fullName.trim())return;
   const cls=role==="student"?(prompt("4) Lớp của học sinh (VD: 12A1):","")||"").trim().toUpperCase():"Tổ Toán";
@@ -445,7 +626,7 @@ function quickAddAccountByAdmin(){
     rawPassword:rawPw.trim()
   });
   renderAdminAccountsTable();
-  alert(`✅ Đã thêm & duyệt ngay ${role==="teacher"?"Giáo viên":"Học sinh"} ${fullName.trim()} (${email})!\nHãy bấm '☁️ Đồng bộ GitHub' nếu chưa bật tự đẩy.`);
+  alert(`✅ Đã thêm & duyệt ngay ${role==="teacher"?"Giáo viên":"Học sinh"} ${fullName.trim()} (${email})!`);
 }
 
 function handleAdminAccountAction(email,action){
@@ -454,6 +635,7 @@ function handleAdminAccountAction(email,action){
   const idx=st.accounts.findIndex(a=>a&&normEmail(a.email)===k);
   if(idx<0)return;
   const acc=st.accounts[idx];
+  let syncToCloud=true;
   if(action==="approve"){
     acc.status="approved";acc.adminNote="";acc.updatedTs=Date.now();
   }else if(action==="reset_pw"){
@@ -489,9 +671,23 @@ function handleAdminAccountAction(email,action){
     acc.updatedTs=Date.now();
   }else if(action==="delete"){
     if(!confirm(`Xóa vĩnh viễn tài khoản ${acc.fullName} (${acc.email}) khỏi hệ thống?`))return;
+    const delTs=Date.now();
+    st.deletedAccountEmails=st.deletedAccountEmails||{};
+    st.deletedAccountEmails[k]={updatedTs:delTs};
     st.accounts.splice(idx,1);
+    syncToCloud=false;
+    try{
+      const sUrl=getActiveSheetsUrl();
+      if(sUrl){
+        fetch(sUrl,{
+          method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
+          body:JSON.stringify({name:"[OTAP_ACC]",cls:"DEL",exam:"__OTAP_ACC_V95__",score:0,detail:JSON.stringify({em:k,_deleted:true,ts:delTs})})
+        }).catch(()=>{});
+      }
+    }catch(_){}
   }
   saveGovState(st);
+  if(syncToCloud)postAccountToCloudSheetsV95(acc);
   renderAdminAccountsTable();
   pushGovToGitHub(true).catch(()=>{});
 }
@@ -516,6 +712,8 @@ function hydrateAdminGovernanceControls(){
   setChk("gov-lim-block-sys",l.blockSystemFilePush!==false);
   setChk("gov-lim-require-stu-email",Boolean(l.requireStudentEmailGlobal));
   renderAdminAccountsTable();
+  // Tự động đồng bộ tài khoản mới từ điện thoại HS trong nền mỗi khi Admin mở bảng quản trị
+  bootstrapGovFromRepo().then(()=>renderAdminAccountsTable()).catch(()=>{});
 }
 
 function saveAdminGovernanceControls(){
@@ -565,12 +763,15 @@ function resetAdminGovernanceDefaults(){
 }
 
 global.OTAP_GOV_V40={
-  version:"41.1-pro",
+  version:"95.0-pro-cloud",
   defaultGovState,
   loadGovState,
   saveGovState,
   bootstrapGovFromRepo,
   pushGovToGitHub,
+  postAccountToCloudSheetsV95,
+  parseAccountFromSheetRowV95,
+  syncCloudAccountsNow:syncCloudAccountsNowV95,
   setExamVisibilityOverride,
   hashPasswordSync,
   verifyAccountPassword,

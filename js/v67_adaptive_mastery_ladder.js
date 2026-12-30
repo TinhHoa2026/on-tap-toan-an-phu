@@ -50,16 +50,16 @@ const UNIT_LEVELS=[
 
 // Công thức 10 Level chuẩn 3 Dạng thức (MCQ + ĐS + TLN) cho Học kì & Tốt nghiệp
 const EXAM3P_LEVELS=[
-  {lv:1, title:"Khởi động 3 phần",     mcq:{NB:5,TH:1,VD:0}, tf:1, short:{NB:1,TH:0,VD:0}, passScore:7.5, minShort:0},
-  {lv:2, title:"Nền tảng 3 phần",      mcq:{NB:4,TH:2,VD:0}, tf:1, short:{NB:0,TH:1,VD:0}, passScore:7.5, minShort:0},
-  {lv:3, title:"Củng cố Học kì/TN",    mcq:{NB:3,TH:3,VD:0}, tf:2, short:{NB:0,TH:2,VD:0}, passScore:7.5, minShort:1},
-  {lv:4, title:"Thông hiểu chuẩn",     mcq:{NB:2,TH:3,VD:1}, tf:2, short:{NB:0,TH:1,VD:1}, passScore:7.5, minShort:1},
-  {lv:5, title:"Tăng tốc 12 câu",      mcq:{NB:3,TH:4,VD:1}, tf:2, short:{NB:0,TH:1,VD:1}, passScore:8.0, minShort:1},
-  {lv:6, title:"Vận dụng 12 câu",      mcq:{NB:2,TH:4,VD:2}, tf:2, short:{NB:0,TH:0,VD:2}, passScore:8.0, minShort:1},
-  {lv:7, title:"Mô phỏng 16 câu",      mcq:{NB:3,TH:5,VD:2}, tf:3, short:{NB:0,TH:1,VD:2}, passScore:8.0, minShort:2},
-  {lv:8, title:"Chuyên sâu 16 câu",    mcq:{NB:2,TH:5,VD:3}, tf:3, short:{NB:0,TH:0,VD:3}, passScore:8.0, minShort:2},
-  {lv:9, title:"Đề chuẩn 22 câu (A)",  mcq:{NB:4,TH:5,VD:3}, tf:4, short:{NB:0,TH:2,VD:4}, passScore:8.0, minShort:4},
-  {lv:10,title:"Chốt chéo 22 câu (B)", mcq:{NB:3,TH:5,VD:4}, tf:4, short:{NB:0,TH:1,VD:5}, passScore:8.5, minShort:4}
+  {lv:1, title:"Khởi động 3 phần",     mcq:{NB:5,TH:1,VD:0}, tf:{NB:1,TH:0,VD:0}, short:{NB:1,TH:0,VD:0}, passScore:7.5, minShort:0},
+  {lv:2, title:"Nền tảng 3 phần",      mcq:{NB:4,TH:2,VD:0}, tf:{NB:1,TH:0,VD:0}, short:{NB:0,TH:1,VD:0}, passScore:7.5, minShort:0},
+  {lv:3, title:"Củng cố Học kì/TN",    mcq:{NB:3,TH:3,VD:0}, tf:{NB:1,TH:1,VD:0}, short:{NB:0,TH:2,VD:0}, passScore:7.5, minShort:1},
+  {lv:4, title:"Thông hiểu chuẩn",     mcq:{NB:2,TH:3,VD:1}, tf:{NB:1,TH:1,VD:0}, short:{NB:0,TH:1,VD:1}, passScore:7.5, minShort:1},
+  {lv:5, title:"Tăng tốc 12 câu",      mcq:{NB:3,TH:4,VD:1}, tf:{NB:0,TH:2,VD:0}, short:{NB:0,TH:1,VD:1}, passScore:8.0, minShort:1},
+  {lv:6, title:"Vận dụng 12 câu",      mcq:{NB:2,TH:4,VD:2}, tf:{NB:0,TH:1,VD:1}, short:{NB:0,TH:0,VD:2}, passScore:8.0, minShort:1},
+  {lv:7, title:"Mô phỏng 16 câu",      mcq:{NB:3,TH:5,VD:2}, tf:{NB:1,TH:1,VD:1}, short:{NB:0,TH:1,VD:2}, passScore:8.0, minShort:2},
+  {lv:8, title:"Chuyên sâu 16 câu",    mcq:{NB:2,TH:5,VD:3}, tf:{NB:0,TH:2,VD:1}, short:{NB:0,TH:0,VD:3}, passScore:8.0, minShort:2},
+  {lv:9, title:"Đề chuẩn 22 câu (A)",  mcq:{NB:4,TH:5,VD:3}, tf:{NB:1,TH:2,VD:1}, short:{NB:0,TH:2,VD:4}, passScore:8.0, minShort:4},
+  {lv:10,title:"Chốt chéo 22 câu (B)", mcq:{NB:3,TH:5,VD:4}, tf:{NB:1,TH:1,VD:2}, short:{NB:0,TH:1,VD:5}, passScore:8.5, minShort:4}
 ];
 
 function escV81(s){
@@ -158,13 +158,58 @@ function getSafeBoolV93(v){
 
 function isAutoGradableV81(q){
   if(!q||typeof q!=="object"||!q.id||!q.q)return false;
+  if(global.OTAP_V95&&typeof global.OTAP_V95.isQuestionQuarantinedFromMastery==="function"){
+    if(global.OTAP_V95.isQuestionQuarantinedFromMastery(q))return false;
+  }
   if(q.type==="mcq"){
     if(!Array.isArray(q.options)||q.options.length<2)return false;
     return getSafeMcqAnswerIdxV93(q)>=0;
   }
   if(q.type==="tf")return Array.isArray(q.statements)&&q.statements.length>=4;
-  if(q.type==="short")return String(q.answer||"").trim().length>0;
+  if(q.type==="short"){
+    if(global.OTAP_V93&&typeof global.OTAP_V93.resolveVerifiedShortAnswer==="function"){
+      global.OTAP_V93.resolveVerifiedShortAnswer(q,true);
+    }
+    return String(q.answer==null?"":q.answer).trim().length>0;
+  }
   return false;
+}
+
+/* V95: Đóng gói câu hỏi với bản đồ trộn phương án bất biến (optMap) để
+   khi xáo trộn A/B/C/D cho học sinh thi KHÔNG BAO GIỜ lệch đáp án đúng! */
+function prepareMasteryItemV95(q,shouldShuffleMcq){
+  if(!q)return null;
+  if(q.type==="mcq"&&Array.isArray(q.options)&&q.options.length>=2){
+    const res=(global.OTAP_V93&&typeof global.OTAP_V93.resolveVerifiedMcqAnswer==="function")
+      ?global.OTAP_V93.resolveVerifiedMcqAnswer(q,true)
+      :{index:getSafeMcqAnswerIdxV93(q),multiCorrectIndices:[]};
+    const rightOrigIdx=res.index>=0?res.index:0;
+    const multiSet=new Set(Array.isArray(res.multiCorrectIndices)?res.multiCorrectIndices:[]);
+    multiSet.add(rightOrigIdx);
+    const baseMap=q.options.map(function(optTxt,oIdx){
+      return {
+        origIdx:oIdx,
+        text:optTxt,
+        isCorrect:multiSet.has(oIdx),
+        isPrimaryCorrect:oIdx===rightOrigIdx
+      };
+    });
+    const optMap=shouldShuffleMcq!==false?shuffleV81(baseMap):baseMap;
+    return {q:q,section:"mcq",optMap:optMap,origCorrectIdx:rightOrigIdx};
+  }
+  if(q.type==="tf"&&Array.isArray(q.statements)){
+    if(global.OTAP_V93&&typeof global.OTAP_V93.reconcileTfStatementsWithSolution==="function"){
+      global.OTAP_V93.reconcileTfStatementsWithSolution(q,true);
+    }
+    return {q:q,section:"tf"};
+  }
+  if(q.type==="short"){
+    if(global.OTAP_V93&&typeof global.OTAP_V93.resolveVerifiedShortAnswer==="function"){
+      global.OTAP_V93.resolveVerifiedShortAnswer(q,true);
+    }
+    return {q:q,section:"short"};
+  }
+  return {q:q,section:q.type};
 }
 
 function shuffleV81(arr){
@@ -259,7 +304,7 @@ function buildMasteryPackV81(grade,modeKey,targetId,levelNum,attemptedIds){
         for(let i=0;i<cands.length&&got<needCount;i++){
           const q=cands[i];
           pickedIds.add(q.id);
-          picked.push({q:q,section:q.type});
+          picked.push(prepareMasteryItemV95(q,true));
           got++;
         }
       }
@@ -272,8 +317,14 @@ function buildMasteryPackV81(grade,modeKey,targetId,levelNum,attemptedIds){
     pickTyped("mcq","NB",meta.mcq.NB);
     pickTyped("mcq","TH",meta.mcq.TH);
     pickTyped("mcq","VD",meta.mcq.VD);
-    // Phần II: Đúng / Sai
-    pickTyped("tf","",meta.tf);
+    // Phần II: Đúng / Sai (phân tầng chuẩn NB: 4 NB | TH: 2NB+2TH | VD: 2NB+1TH+1VD)
+    if(typeof meta.tf==="object"&&meta.tf){
+      pickTyped("tf","NB",meta.tf.NB||0);
+      pickTyped("tf","TH",meta.tf.TH||0);
+      pickTyped("tf","VD",meta.tf.VD||0);
+    }else{
+      pickTyped("tf","",Number(meta.tf)||1);
+    }
     // Phần III: Trả lời ngắn
     pickTyped("short","NB",meta.short.NB);
     pickTyped("short","TH",meta.short.TH);
@@ -316,17 +367,25 @@ function normShortV81(val){
   return String(val||"").trim().replace(/\s+/g,"").replace(/,/g,".").toLowerCase();
 }
 
-function gradeSingleQuestionV81(q,userAns){
-  if(!q)return {fullCorrect:false,ratio:0};
+function gradeSingleQuestionV81(itemOrQ,userAns){
+  const item=(itemOrQ&&itemOrQ.q)?itemOrQ:{q:itemOrQ};
+  const q=item.q;
+  if(!q)return {fullCorrect:false,ratio:0,rightSub:0};
   if(q.type==="mcq"){
+    const uIdx=(userAns!==null&&userAns!==undefined&&userAns!==""&&!isNaN(Number(userAns)))?Number(userAns):-1;
+    if(Array.isArray(item.optMap)&&item.optMap.length>=2){
+      const primaryDispIdx=item.optMap.findIndex(function(o){return o&&o.isPrimaryCorrect;});
+      const verifiedDispIdx=primaryDispIdx>=0?primaryDispIdx:item.optMap.findIndex(function(o){return o&&o.isCorrect;});
+      const ok=Boolean(uIdx>=0&&item.optMap[uIdx]&&item.optMap[uIdx].isCorrect);
+      return {fullCorrect:ok,ratio:ok?1:0,verifiedAnsIdx:verifiedDispIdx>=0?verifiedDispIdx:0};
+    }
     const rightIdx=getSafeMcqAnswerIdxV93(q);
-    const uIdx=(userAns!==null&&userAns!==undefined&&userAns!=="")?Number(userAns):-1;
     const ok=(uIdx>=0&&rightIdx>=0&&uIdx===rightIdx);
     return {fullCorrect:ok,ratio:ok?1:0,verifiedAnsIdx:rightIdx};
   }
   if(q.type==="short"){
     if(global.OTAP_V93&&typeof global.OTAP_V93.isShortAnswerEquivalent==="function"){
-      const ok=global.OTAP_V93.isShortAnswerEquivalent(userAns,q.answer);
+      const ok=global.OTAP_V93.isShortAnswerEquivalent(userAns,q.answer,q.q);
       return {fullCorrect:ok,ratio:ok?1:0};
     }
     const u=normShortV81(userAns),a=normShortV81(q.answer);
@@ -339,7 +398,7 @@ function gradeSingleQuestionV81(q,userAns){
     return {fullCorrect:ok,ratio:ok?1:0};
   }
   if(q.type==="tf"&&Array.isArray(q.statements)){
-    if(!Array.isArray(userAns))return {fullCorrect:false,ratio:0};
+    if(!Array.isArray(userAns))return {fullCorrect:false,ratio:0,rightSub:0};
     let rightSub=0;
     for(let i=0;i<Math.min(4,q.statements.length);i++){
       const keyBool=getSafeBoolV93(q.statements[i]&&q.statements[i].correct);
@@ -351,7 +410,7 @@ function gradeSingleQuestionV81(q,userAns){
     const ratioMap=[0,0.1,0.25,0.5,1.0];
     return {fullCorrect:rightSub===4,ratio:ratioMap[rightSub]||0,rightSub:rightSub};
   }
-  return {fullCorrect:false,ratio:0};
+  return {fullCorrect:false,ratio:0,rightSub:0};
 }
 
 function computePackEvaluationV81(pack,gradedResults){
@@ -426,21 +485,33 @@ function buildLadderBarHtmlV81(curLv,maxLv,is3Part){
     +"</div>";
 }
 
-function renderQuestionCardV81(q,idx,prefixId,submitted,userAns,gr){
+function renderQuestionCardV81(itemOrQ,idx,prefixId,submitted,userAns,gr){
+  const item=(itemOrQ&&itemOrQ.q)?itemOrQ:{q:itemOrQ};
+  const q=item.q;
   const lv=normalizeLevelV81(q);
   const isOk=Boolean(gr&&gr.fullCorrect);
   const borderCol=submitted?(isOk?"#10b981":"#ef4444"):"#cbd5e1";
   const bgCol=submitted?(isOk?"#f0fdf4":"#fef2f2"):"#fff";
   let inputHtml="";
+  let verifiedDispLetter="";
 
   if(q.type==="mcq"){
-    const verifiedAnsIdx=(gr&&typeof gr.verifiedAnsIdx==="number")?gr.verifiedAnsIdx:getSafeMcqAnswerIdxV93(q);
+    const optList=Array.isArray(item.optMap)&&item.optMap.length>=2
+      ?item.optMap
+      :(q.options||[]).map(function(o,oi){return {origIdx:oi,text:o,isCorrect:oi===getSafeMcqAnswerIdxV93(q),isPrimaryCorrect:oi===getSafeMcqAnswerIdxV93(q)};});
+    const verifiedAnsIdx=(gr&&typeof gr.verifiedAnsIdx==="number"&&gr.verifiedAnsIdx>=0)
+      ?gr.verifiedAnsIdx
+      :Math.max(0,optList.findIndex(function(o){return o&&o.isPrimaryCorrect;}));
+    verifiedDispLetter="ABCD"[verifiedAnsIdx]||"A";
+
     inputHtml="<div style='display:grid;gap:6px;margin-top:8px;'>"
-      +(q.options||[]).map(function(opt,oIdx){
-        const cleanOpt=(global.OTAP_V93&&typeof global.OTAP_V93.cleanOptionPrefix==="function")?global.OTAP_V93.cleanOptionPrefix(opt):opt;
-        const checked=(userAns!==null&&userAns!==undefined&&userAns!==""&&Number(userAns)===oIdx)?"checked":"";
-        const isRightOpt=submitted&&verifiedAnsIdx===oIdx;
-        const optBg=isRightOpt?"#dcfce7":(submitted&&checked&&!isRightOpt?"#fee2e2":"#f8fafc");
+      +optList.map(function(optObj,oIdx){
+        const rawOpt=optObj&&optObj.text!==undefined?optObj.text:optObj;
+        const cleanOpt=(global.OTAP_V93&&typeof global.OTAP_V93.cleanOptionPrefix==="function")?global.OTAP_V93.cleanOptionPrefix(rawOpt):rawOpt;
+        const isChecked=(userAns!==null&&userAns!==undefined&&userAns!==""&&Number(userAns)===oIdx);
+        const checked=isChecked?"checked":"";
+        const isRightOpt=submitted&&(Boolean(optObj&&optObj.isCorrect)||verifiedAnsIdx===oIdx);
+        const optBg=isRightOpt?"#dcfce7":(submitted&&isChecked&&!isRightOpt?"#fee2e2":"#f8fafc");
         return "<label style='display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;background:"+optBg+";cursor:pointer;'>"
           +"<input type='radio' name='"+prefixId+"_q_"+idx+"' value='"+oIdx+"' "+checked+(submitted?" disabled":"")+">"
           +"<span><b>"+"ABCD"[oIdx]+".</b> "+cleanOpt+"</span>"
@@ -452,9 +523,9 @@ function renderQuestionCardV81(q,idx,prefixId,submitted,userAns,gr){
       +(q.statements||[]).slice(0,4).map(function(st,sIdx){
         const curVal=Array.isArray(userAns)?userAns[sIdx]:null;
         const stCorrectBool=getSafeBoolV93(st&&st.correct);
-        const okMark=submitted?(curVal!==null&&Boolean(curVal)===stCorrectBool?" ✅":" ❌ (Đáp án: "+(stCorrectBool?"Đúng":"Sai")+")"):"";
+        const okMark=submitted?(curVal!==null&&curVal!==undefined&&Boolean(curVal)===stCorrectBool?" ✅":" ❌ (Đáp án: "+(stCorrectBool?"Đúng":"Sai")+")"):"";
         return "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;'>"
-          +"<div style='flex:1;min-width:220px;'><b>"+"abcd"[sIdx]+")</b> "+st.text+okMark+"</div>"
+          +"<div style='flex:1;min-width:220px;'><b>"+"abcd"[sIdx]+")</b> "+(st&&st.text||"")+okMark+"</div>"
           +"<div style='display:flex;gap:8px;font-weight:700;font-size:0.84rem;'>"
             +"<label style='cursor:pointer;'><input type='radio' name='"+prefixId+"_tf_"+idx+"_"+sIdx+"' value='true' "+(curVal===true?"checked":"")+(submitted?" disabled":"")+"> Đúng</label>"
             +"<label style='cursor:pointer;'><input type='radio' name='"+prefixId+"_tf_"+idx+"_"+sIdx+"' value='false' "+(curVal===false?"checked":"")+(submitted?" disabled":"")+"> Sai</label>"
@@ -471,24 +542,81 @@ function renderQuestionCardV81(q,idx,prefixId,submitted,userAns,gr){
 
   let solHtml="";
   if(submitted){
-    const rawSol=typeof global.formatSolutionHtml==="function"?global.formatSolutionHtml(q.solution||"",q):(q.solution||"");
-    const tfNote=(q.type==="tf"&&gr)?(" — Đúng "+gr.rightSub+"/4 ý ("+Math.round(gr.ratio*100)+"% điểm)"):"";
+    let rawSol=typeof global.formatSolutionHtml==="function"?global.formatSolutionHtml(q.solution||"",q):(q.solution||"");
+    // Đồng bộ hiển thị chữ cái chốt cuối lời giải (chỉ trên giao diện) theo đúng vị trí phương án đã xáo trộn trên màn hình học sinh
+    if(q.type==="mcq"&&verifiedDispLetter){
+      rawSol=String(rawSol||"").replace(/((?:vậy\s*)?(?:chọn(?:\s+đáp\s*án|\s+phương\s*án)?|đáp\s*án\s+đúng\s+là)\s*[:.]?\s*)[A-D](?=\s*(?:[\.\)\!<]|$))/gi,"$1"+verifiedDispLetter);
+    }
+    const rightSubNum=(q.type==="tf"&&gr&&typeof gr.rightSub==="number")?gr.rightSub:0;
+    const tfNote=(q.type==="tf"&&gr)?(" — Đúng "+rightSubNum+"/4 ý ("+Math.round((gr.ratio||0)*100)+"% điểm)"):"";
+    const dispKeyChip=(q.type==="mcq"&&verifiedDispLetter)
+      ?(" <span style='display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#dcfce7;color:#166534;font-size:0.76rem;'>Đáp án đúng: "+verifiedDispLetter+"</span>")
+      :"";
     solHtml="<div style='margin-top:8px;padding:8px 10px;background:#fff;border-left:3px solid "+(isOk?"#10b981":"#ef4444")+";border-radius:6px;font-size:0.86rem;'>"
-      +"<div style='font-weight:800;color:"+(isOk?"#065f46":"#b91c1c")+";margin-bottom:4px;'>"+(isOk?"✅ Chính xác hoàn toàn!":"❌ Chưa trọn vẹn"+tfNote+" — Hãy xem kỹ lời giải:")+"</div>"
+      +"<div style='font-weight:800;color:"+(isOk?"#065f46":"#b91c1c")+";margin-bottom:4px;'>"+(isOk?"✅ Chính xác hoàn toàn!":"❌ Chưa trọn vẹn"+tfNote+" — Hãy xem kỹ lời giải:")+dispKeyChip+"</div>"
       +(rawSol||"<i>Chưa có lời giải chi tiết.</i>")
       +"</div>";
   }
 
+  const isStaff=Boolean(global.currentUser&&(global.currentUser.role==="admin"||global.currentUser.role==="teacher"));
+  const bugBtn="<button type='button' class='btn btn-outline btn-xs' style='padding:2px 8px;font-size:0.74rem;border-color:#fca5a5;color:#b91c1c;background:#fff;' onclick=\"window.OTAP_V79.reportQuestionBug('"+prefixId+"',"+idx+")\" title='Báo cho Thầy/Cô nếu câu này lệch đáp án, thiếu làm tròn hoặc lỗi hiển thị'>🚩 Báo lỗi câu này</button>";
+  const editBtn=(isStaff&&typeof global.openEditQuestionModal==="function")
+    ?("<button type='button' class='btn btn-ghost btn-xs' style='padding:2px 7px;font-size:0.74rem;' onclick=\"openEditQuestionModal('"+escV81(q.id)+"')\">✏️ Sửa câu</button>")
+    :"";
+
   return "<div style='padding:12px 14px;border:1.5px solid "+borderCol+";border-radius:10px;background:"+bgCol+";margin-bottom:10px;'>"
     +"<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:0.8rem;'>"
       +"<div><span class='badge' style='background:#eff6ff;color:#1d4ed8;'>Câu "+(idx+1)+"</span> <span class='badge'>"+lv+"</span> <span style='color:#64748b;'>"+escV81(getLessonNameV81(q.grade,q.lessonId,q.chapterId))+"</span></div>"
-      +(submitted&&global.currentUser&&(global.currentUser.role==="admin"||global.currentUser.role==="teacher")&&typeof global.openEditQuestionModal==="function"
-        ?("<button type='button' class='btn btn-ghost btn-xs' style='padding:2px 7px;font-size:0.74rem;' onclick=\"openEditQuestionModal('"+escV81(q.id)+"')\">✏️ Sửa câu</button>"):"")
+      +"<div style='display:flex;gap:5px;align-items:center;'>"+bugBtn+editBtn+"</div>"
     +"</div>"
     +"<div style='font-size:0.93rem;line-height:1.5;'>"+q.q+"</div>"
     +inputHtml
     +solHtml
   +"</div>";
+}
+
+function reportMasteryQuestionBugV95(prefixId,idx){
+  if(!_activeSession||!global.OTAP_V94||typeof global.OTAP_V94.openBugReportModal!=="function")return;
+  const s=_activeSession;
+  let item=null,uAns=null,srcLbl="Tháp 10 Tầng";
+  if(prefixId==="v79r"){
+    const cur=s.remediationQueue[s.remIndex];
+    if(!cur)return;
+    item=cur.remItem||prepareMasteryItemV95(cur.remQ,false);
+    uAns=s.remSubmitted?s.remUserAns:collectAnswersV81([item],"v79r")[0];
+    srcLbl="Tháp 10 Tầng (Vòng Vá Lỗ Hổng)";
+  }else{
+    item=s.pack&&s.pack.items&&s.pack.items[idx];
+    if(!item)return;
+    uAns=s.submitted?s.userAnswers[idx]:collectAnswersV81(s.pack.items,"v79p")[idx];
+    srcLbl="Tháp 10 Tầng (Level "+(s.pack.meta&&s.pack.meta.lv||1)+"/10)";
+  }
+  const q=item.q||item;
+  const stripPlain=function(x){return String(x||"").replace(/<[^>]+>/g," ").replace(/\$/g,"").replace(/\s+/g," ").trim();};
+  let uTxt="",kTxt="";
+  if(q.type==="mcq"){
+    const opts=Array.isArray(item.optMap)?item.optMap:(q.options||[]).map(function(o,oi){return {text:o,isCorrect:oi===getSafeMcqAnswerIdxV93(q)};});
+    if(uAns!==null&&uAns!==undefined&&opts[uAns]){
+      uTxt=("ABCD"[uAns]||uAns)+". "+stripPlain(opts[uAns].text).slice(0,60);
+    }else uTxt="(Chưa chọn)";
+    const kIdx=opts.findIndex(function(o){return o&&o.isCorrect;});
+    if(kIdx>=0&&opts[kIdx])kTxt=("ABCD"[kIdx]||kIdx)+". "+stripPlain(opts[kIdx].text).slice(0,60);
+  }else if(q.type==="tf"){
+    const fmtTf=function(arr){return ["a","b","c","d"].map(function(l,i){const v=arr&&arr[i];return l+")"+(v===true?"Đ":(v===false?"S":"?"));}).join(" ");};
+    uTxt=Array.isArray(uAns)?fmtTf(uAns):"(Chưa chọn)";
+    kTxt=fmtTf((q.statements||[]).slice(0,4).map(function(st){return getSafeBoolV93(st&&st.correct);}));
+  }else{
+    uTxt=String(uAns||"(Trống)");
+    kTxt=String(q.answer??"");
+  }
+  global.OTAP_V94.openBugReportModal({
+    questionObj:q,
+    questionId:q.id,
+    grade:q.grade,
+    sourceMode:srcLbl,
+    userAnsText:uTxt,
+    systemAnsText:kTxt
+  });
 }
 
 function collectAnswersV81(items,prefixId){
@@ -595,7 +723,7 @@ function renderSessionV81(){
         const secTitle=lastSec==="mcq"?"PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN":(lastSec==="tf"?"PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI":"PHẦN III. TRẢ LỜI NGẮN");
         html+="<div style='margin:10px 0 6px;padding:6px 10px;border-radius:7px;background:#1e3a8a;color:#fff;font-size:0.82rem;font-weight:800;'>"+secTitle+"</div>";
       }
-      html+=renderQuestionCardV81(it.q,idx,"v79p",s.submitted,s.userAnswers[idx],s.graded[idx]);
+      html+=renderQuestionCardV81(it,idx,"v79p",s.submitted,s.userAnswers[idx],s.graded[idx]);
     });
 
     if(!s.submitted){
@@ -624,10 +752,11 @@ function renderSessionV81(){
   }else if(s.mode==="remediation"){
     const curRem=s.remediationQueue[s.remIndex];
     if(!curRem){startMasterySessionV81(st.grade,st.modeKey,st.targetId);return;}
+    if(!curRem.remItem)curRem.remItem=prepareMasteryItemV95(curRem.remQ,true);
     html+="<div style='padding:10px 12px;border-radius:8px;background:#fff7ed;border:1.5px solid #fb923c;font-size:0.84rem;color:#9a3412;margin-bottom:10px;'>"
       +"🛠️ <b>VÒNG VÁ LỖ HỔNG ("+(s.remIndex+1)+"/"+s.remediationQueue.length+"):</b> Luyện lại câu <b>cùng dạng</b> thuộc bài <b>"+escV81(getLessonNameV81(curRem.origQ.grade,curRem.origQ.lessonId,curRem.origQ.chapterId))+"</b>."
       +"</div>";
-    html+=renderQuestionCardV81(curRem.remQ,0,"v79r",s.remSubmitted,s.remUserAns,s.remGraded);
+    html+=renderQuestionCardV81(curRem.remItem,0,"v79r",s.remSubmitted,s.remUserAns,s.remGraded);
 
     if(!s.remSubmitted){
       html+="<div style='display:flex;justify-content:flex-end;margin-top:10px;'><button type='button' class='btn btn-success' style='font-weight:800;' onclick='window.OTAP_V79.submitRemediation()'>✅ Kiểm tra câu vá lỗ hổng</button></div>";
@@ -665,7 +794,7 @@ function submitPackV81(){
   if(blankCnt>0&&!confirm("Em còn "+blankCnt+"/"+s.pack.items.length+" câu chưa chọn đủ đáp án.\nEm có chắc muốn nộp bài ngay không?")){
     return;
   }
-  const graded=s.pack.items.map(function(it,idx){return gradeSingleQuestionV81(it.q,answers[idx]);});
+  const graded=s.pack.items.map(function(it,idx){return gradeSingleQuestionV81(it,answers[idx]);});
   const evalRes=computePackEvaluationV81(s.pack,graded);
 
   s.submitted=true;
@@ -699,7 +828,7 @@ function submitPackV81(){
   s.pack.items.forEach(function(it,idx){
     if(!graded[idx].fullCorrect&&remQueue.length<3){
       const remQ=findRemediationQuestionV81(it.q,excludeSet);
-      if(remQ){excludeSet.add(remQ.id);remQueue.push({origQ:it.q,remQ:remQ});}
+      if(remQ){excludeSet.add(remQ.id);remQueue.push({origQ:it.q,remQ:remQ,remItem:prepareMasteryItemV95(remQ,true)});}
     }
   });
   s.remediationQueue=remQueue;
@@ -740,12 +869,20 @@ function submitRemediationV81(){
   const s=_activeSession;
   const cur=s.remediationQueue[s.remIndex];
   if(!cur)return;
-  const ans=collectAnswersV81([cur.remQ],"v79r")[0];
-  const gr=gradeSingleQuestionV81(cur.remQ,ans);
+  if(!cur.remItem)cur.remItem=prepareMasteryItemV95(cur.remQ,true);
+  const ans=collectAnswersV81([cur.remItem],"v79r")[0];
+  const rq=cur.remItem.q||cur.remQ;
+  const isBlank=(rq.type==="mcq"&&(ans===null||ans===undefined))
+    ||(rq.type==="short"&&!String(ans||"").trim())
+    ||(rq.type==="tf"&&(!Array.isArray(ans)||ans.some(function(x){return x===null||x===undefined;})));
+  if(isBlank&&!confirm("Em chưa chọn/nhập đủ đáp án cho câu vá lỗ hổng này.\nEm có chắc muốn nộp kiểm tra ngay không?")){
+    return;
+  }
+  const gr=gradeSingleQuestionV81(cur.remItem,ans);
   s.remSubmitted=true;
   s.remUserAns=ans;
   s.remGraded=gr;
-  if(cur.remQ.id&&s.state.attemptedIds.indexOf(cur.remQ.id)===-1)s.state.attemptedIds.push(cur.remQ.id);
+  if(rq.id&&s.state.attemptedIds.indexOf(rq.id)===-1)s.state.attemptedIds.push(rq.id);
   if(gr.fullCorrect)s.state.remediatedCount++;
   saveMasteryStateV81(s.state);
   renderSessionV81();
@@ -758,7 +895,7 @@ function retryRemediationV81(){
   if(!cur)return;
   const nextRem=findRemediationQuestionV81(cur.origQ,new Set(s.state.attemptedIds));
   if(nextRem){
-    cur.remQ=nextRem;s.remSubmitted=false;s.remUserAns=null;s.remGraded=null;s.remRetryCount++;
+    cur.remQ=nextRem;cur.remItem=prepareMasteryItemV95(nextRem,true);s.remSubmitted=false;s.remUserAns=null;s.remGraded=null;s.remRetryCount++;
     renderSessionV81();
   }else{
     nextRemediationOrPackV81();
@@ -928,6 +1065,7 @@ function mountMasteryBannerInPracticePanelV81(){
     :"";
   const staffGroupBtn=isStaff
     ?"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0284c7;color:#0369a1;font-weight:700;' onclick='window.OTAP_V83&&window.OTAP_V83.openGroupsModal()'>👥 Nhóm HS</button>"
+      +"<button type='button' id='v95-btn-mastery-auditor' class='btn btn-sm' style='background:#7c3aed;color:#fff;font-weight:800;' onclick='window.OTAP_V95&&window.OTAP_V95.openMasteryAuditorModal()'>🛡️ Rà soát câu Tháp</button>"
     :"";
 
   card.innerHTML=
@@ -1002,6 +1140,9 @@ global.OTAP_V79={
   submitRemediation:submitRemediationV81,
   retryRemediation:retryRemediationV81,
   nextRemediationOrPack:nextRemediationOrPackV81,
+  reportQuestionBug:reportMasteryQuestionBugV95,
+  prepareMasteryItem:prepareMasteryItemV95,
+  gradeSingleQuestion:gradeSingleQuestionV81,
   nextPack:function(){if(_activeSession)startMasterySessionV81(_activeSession.state.grade,_activeSession.state.modeKey,_activeSession.state.targetId);},
   openEvidenceModal:openEvidenceModalV81,
   closeModal:closeModalV81

@@ -217,14 +217,15 @@ function buildTargetedPromptV80(){
 
   const tfLevelRule=qType==="tf"
     ?(qLevel==="NB"
-      ?"- CHUẨN CÂU ĐÚNG/SAI MỨC NB: Đề dẫn ngắn gọn, cả 4 ý a–d kiểm tra nhận biết trực tiếp định nghĩa/tính chất/công thức/đọc dữ liệu (≤ 1 bước, KHÔNG đòi hỏi biến đổi phức tạp hay bài toán thực tế dài).\n"
+      ?"- CHUẨN CÂU ĐÚNG/SAI MỨC NB (4 ý NB): Đề dẫn ngắn gọn, CẢ 4 Ý a, b, c, d ĐỀU Ở MỨC NHẬN BIẾT (4 câu NB — kiểm tra trực tiếp định nghĩa/tính chất/công thức/đọc bảng hoặc đồ thị ≤ 1 bước, mỗi statement gắn \"level\":\"NB\").\n"
       :(qLevel==="TH"
-        ?"- CHUẨN CÂU ĐÚNG/SAI MỨC TH: Ý a, b mức NB; ý c, d mức TH (tính toán/biến đổi 2 bước quen thuộc trong bài học).\n"
-        :"- CHUẨN CÂU ĐÚNG/SAI MỨC VD: Ý a, b mức NB–TH; ý c, d mức VD (tổng hợp / bài toán thực tế ≥ 3 bước).\n"))
+        ?"- CHUẨN CÂU ĐÚNG/SAI MỨC TH (2 NB + 2 TH): Đúng 2 ý a, b ở mức Nhận biết (\"level\":\"NB\") VÀ 2 ý c, d ở mức Thông hiểu (\"level\":\"TH\", biến đổi/tính toán 2 bước).\n"
+        :"- CHUẨN CÂU ĐÚNG/SAI MỨC VD (2 NB + 1 TH + 1 VD): Đúng 2 ý a, b ở mức Nhận biết (\"level\":\"NB\"), 1 ý c ở mức Thông hiểu (\"level\":\"TH\") VÀ 1 ý d ở mức Vận dụng (\"level\":\"VD\", tổng hợp/mô hình hóa ≥ 3 bước).\n"))
     :"";
 
+  const tfStmtLevels=qLevel==="NB"?["NB","NB","NB","NB"]:(qLevel==="TH"?["NB","NB","TH","TH"]:["NB","NB","TH","VD"]);
   const jsonSchemaLine=qType==="tf"
-    ?"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"tf\",\"level\":\""+qLevel+"\",\"q\":\"Đề dẫn...\",\"statements\":[{\"text\":\"Mệnh đề a\",\"correct\":true,\"explain\":\"Giải thích a\"},{\"text\":\"Mệnh đề b\",\"correct\":false,\"explain\":\"Giải thích b\"},{\"text\":\"Mệnh đề c\",\"correct\":true,\"explain\":\"Giải thích c\"},{\"text\":\"Mệnh đề d\",\"correct\":false,\"explain\":\"Giải thích d\"}],\"solution\":\"a) Đúng: ...\\nb) Sai: ...\\nc) Đúng: ...\\nd) Sai: ...\"}]"
+    ?"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"tf\",\"level\":\""+qLevel+"\",\"q\":\"Đề dẫn...\",\"statements\":[{\"text\":\"Mệnh đề a\",\"correct\":true,\"level\":\""+tfStmtLevels[0]+"\",\"explain\":\"Giải thích a\"},{\"text\":\"Mệnh đề b\",\"correct\":false,\"level\":\""+tfStmtLevels[1]+"\",\"explain\":\"Giải thích b\"},{\"text\":\"Mệnh đề c\",\"correct\":true,\"level\":\""+tfStmtLevels[2]+"\",\"explain\":\"Giải thích c\"},{\"text\":\"Mệnh đề d\",\"correct\":false,\"level\":\""+tfStmtLevels[3]+"\",\"explain\":\"Giải thích d\"}],\"solution\":\"a) Đúng: ...\\nb) Sai: ...\\nc) Đúng: ...\\nd) Sai: ...\"}]"
     :(qType==="mcq"
       ?"[{\"grade\":\""+g+"\",\"chapterId\":\""+chId+"\",\"lessonId\":\""+lsId+"\",\"type\":\"mcq\",\"level\":\""+qLevel+"\",\"q\":\"Đề bài...\",\"options\":[\"PA A\",\"PA B\",\"PA C\",\"PA D\"],\"answer\":0,\"solution\":\"Lời giải chi tiết...\"}]"
       :(qType==="short"

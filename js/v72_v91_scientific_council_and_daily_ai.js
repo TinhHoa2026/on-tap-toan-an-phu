@@ -414,7 +414,7 @@ function buildBatchPrompt3ExpertsV91(batch){
   return "HỘI ĐỒNG TINH GỌN 3 CHUYÊN GIA TOÁN THPT (GDPT 2018 – KẾT NỐI TRI THỨC):\n"
     +"• Chuyên gia 1 (Sư phạm & YCCD): Soạn ĐÚNG "+batch.slots.length+" câu Toán "+g+" cho bài \""+batch.lessonTitle+"\" (grade=\""+g+"\", chapterId=\""+batch.chapterId+"\", lessonId=\""+batch.lessonId+"\"). Ngôn ngữ tự nhiên, trong sáng, gần gũi học sinh THPT.\n"
     +"  Phân bổ bắt buộc:\n"+slotDesc+"\n"
-    +"  Khung mức độ: NB (1 bước trực tiếp, ≤ 25 từ); TH (2 bước biến đổi, 25–55 từ, giải rõ Bước 1, Bước 2); VD (≥ 3 bước thực tế tự mô hình hóa, 55–85 từ, số liệu ĐẸP để câu short ra số ≤ 4 ký tự dấu phẩy).\n"
+    +"  Khung mức độ: NB (1 bước trực tiếp, ≤ 25 từ); TH (2 bước biến đổi, 25–55 từ, giải rõ Bước 1, Bước 2); VD (≥ 3 bước thực tế tự mô hình hóa, 55–85 từ, số liệu ĐẸP để câu short ra số ≤ 4 ký tự dấu phẩy). Riêng câu Đúng/Sai (\"tf\"): mức NB gồm 4 ý NB; mức TH gồm 2 ý NB + 2 ý TH; mức VD gồm 2 ý NB + 1 ý TH + 1 ý VD.\n"
     +"• Chuyên gia 2 (Công thức Toán & Đồ họa Kép): Cặp dấu $...$ cân bằng chẵn 100%, TUYỆT ĐỐI CẤM nhét chữ tiếng Việt có dấu vào trong $...$. CẤM viết vectơ = số vô hướng (phải viết |\\vec{F}_1| = 15\\text{ N} hoặc F_1 = 15\\text{ N}). CẤM dùng y''. Mọi LaTeX trong JSON dùng 2 gạch chéo (\\\\frac, \\\\sqrt).\n"
     +"  Hình vẽ minh họa cho câu TH/VD:\n"
     +"  - Nếu bài khảo sát/cực trị/GTLN-GTNN đạo hàm mức TH/VD: BẮT BUỘC gắn BBT [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[...],\"yp\":[...],\"y\":[...],\"yPos\":[...]}] vào cuối 'solution' (KHÔNG gắn lộ đáp án ở 'q').\n"

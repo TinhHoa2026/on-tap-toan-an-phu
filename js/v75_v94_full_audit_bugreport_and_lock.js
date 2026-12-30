@@ -215,45 +215,21 @@ function cleanOrphanLatex(str){
 
 
 function otapReconcileMcqAnswerAndSolution(qObj){
-  if(!qObj || typeof qObj !== "object" || qObj.type !== "mcq") return qObj;
-  const opts = Array.isArray(qObj.options) ? qObj.options : [];
-  if(opts.length !== 4) return qObj;
-  const norm = (s) => String(s ?? "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\$/g, "")
-    .replace(/^[A-Da-d][\.\)\s]+/, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-  const letters = ["A", "B", "C", "D"];
-  let ansIdx = (typeof qObj.answer === "number" && qObj.answer >= 0 && qObj.answer < 4) ? qObj.answer : -1;
-  const solStr = String(qObj.solution || "");
-
-  // Nếu lời giải nhắc rõ tọa độ/biểu thức thỏa mãn (vd: điểm M(1; 0) thuộc miền nghiệm...) thì ưu tiên khớp với phương án tương ứng
-  const mPoint = solStr.match(/(?:điểm|giá trị|đáp số|kết quả)\s+([A-Za-z0-9_]+\s*\([^)]+\)|[^\s.,;]+)\s+(?:thuộc|thỏa mãn|đúng|là)/i);
-  if(mPoint){
-    const targetNorm = norm(mPoint[1]);
-    if(targetNorm.length >= 2){
-      const hitIdx = opts.findIndex(o => {
-        const on = norm(o);
-        return on && (on === targetNorm || on.includes(targetNorm) || targetNorm.includes(on));
-      });
-      if(hitIdx !== -1 && hitIdx !== ansIdx){
-        ansIdx = hitIdx;
-        qObj.answer = hitIdx;
-        if(qObj._rawSource) qObj._rawSource.answer = hitIdx;
-      }
+  if(!qObj || typeof qObj !== "object") return qObj;
+  // V95 FIX: TUYỆT ĐỐI KHÔNG lấy qObj.answer=0 mặc định để ghi đè ngược chữ cái đúng trong lời giải!
+  // Luôn dùng bộ đối chứng 6 lớp OTAP_V93 để sửa qObj.answer THEO lời giải toán học trước.
+  if(qObj.type === "mcq" && Array.isArray(qObj.options) && qObj.options.length >= 2){
+    if(global.OTAP_V93 && typeof global.OTAP_V93.resolveVerifiedMcqAnswer === "function"){
+      global.OTAP_V93.resolveVerifiedMcqAnswer(qObj, true);
+    }else if(typeof qObj.answer === "string"){
+      const s = qObj.answer.trim().toUpperCase();
+      if(/^[0-3]$/.test(s)) qObj.answer = parseInt(s, 10);
+      else if(/^[A-D]$/.test(s)) qObj.answer = "ABCD".indexOf(s);
     }
-  }
-  if(ansIdx < 0 || ansIdx > 3) ansIdx = 0;
-  const curLetter = letters[ansIdx];
-
-  // Chuẩn hóa mọi câu chốt "phương án X" / "đáp án X" / "chọn X" trong lời giải về đúng chữ cái theo vị trí hiện tại
-  const fixLetter = (txt) => String(txt || "")
-    .replace(/((?:phương án|đáp án(?:\s*đúng)?(?:\s*là)?|chọn)\s*[:\s]*)\b[A-D]\b/gi, `$1${curLetter}`);
-  qObj.solution = fixLetter(qObj.solution);
-  if(qObj._rawSource && qObj._rawSource.solution){
-    qObj._rawSource.solution = fixLetter(qObj._rawSource.solution);
+  }else if(qObj.type === "short" && global.OTAP_V93 && typeof global.OTAP_V93.resolveVerifiedShortAnswer === "function"){
+    global.OTAP_V93.resolveVerifiedShortAnswer(qObj, true);
+  }else if(qObj.type === "tf" && global.OTAP_V93 && typeof global.OTAP_V93.reconcileTfStatementsWithSolution === "function"){
+    global.OTAP_V93.reconcileTfStatementsWithSolution(qObj, true);
   }
   return qObj;
 }
@@ -594,15 +570,15 @@ function ensureBugModals(){
           <h3 style="margin:0;color:#b91c1c;font-size:1.05rem;">🚩 Báo câu hỏi bị lỗi</h3>
           <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('v94-bug-send-modal').classList.add('hidden')">✖</button>
         </div>
-        <div id="v94-bs-summary" style="font-size:0.84rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin-bottom:10px;max-height:110px;overflow:auto;"></div>
-        <label style="display:block;font-size:0.83rem;font-weight:700;margin-bottom:4px;">Nhóm lỗi (tùy chọn):</label>
+        <div id="v94-bs-summary" style="font-size:0.84rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin-bottom:10px;max-height:130px;overflow:auto;"></div>
+        <label style="display:block;font-size:0.83rem;font-weight:700;margin-bottom:4px;">Nhóm lỗi gặp phải:</label>
         <select id="v94-bs-reason" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid #cbd5e1;margin-bottom:8px;">
-          <option value="Báo nhanh (GV kiểm tra lại)">Báo nhanh — chưa chọn nhóm lỗi</option>
-          <option value="Tính toán sai">Tính toán sai</option>
-          <option value="Lệch đáp án / lời giải">Lệch đáp án / lời giải</option>
-          <option value="Thiếu yêu cầu làm tròn">Thiếu yêu cầu làm tròn</option>
-          <option value="Lỗi công thức / hình vẽ">Lỗi công thức / hình vẽ</option>
-          <option value="Sai nhãn / chương / bài">Sai nhãn / chương / bài</option>
+          <option value="Em làm đúng nhưng web chấm sai (lệch/xáo trộn đáp án)">Em làm đúng nhưng web chấm sai (lệch / xáo trộn đáp án)</option>
+          <option value="Lệch đáp án / lời giải tính sai">Đáp án chuẩn không khớp lời giải / tính sai</option>
+          <option value="Thiếu yêu cầu làm tròn">Đề thiếu quy tắc làm tròn số thập phân</option>
+          <option value="Lỗi công thức / thiếu hình vẽ">Lỗi hiển thị công thức toán / thiếu hoặc sai hình vẽ</option>
+          <option value="Có 2 đáp án đúng hoặc đề sai dữ kiện">Câu hỏi có 2 đáp án đúng hoặc sai dữ kiện</option>
+          <option value="Báo nhanh (GV kiểm tra lại)">Khác — Báo nhanh nhờ Thầy/Cô kiểm tra lại</option>
         </select>
         <label style="display:block;font-size:0.83rem;font-weight:700;margin-bottom:4px;">Ghi chú nội dung lỗi (có thể để trống):</label>
         <textarea id="v94-bs-note" rows="3" placeholder="Ví dụ: Em tính ra 43,0 nhưng đáp án là 44,5..." style="width:100%;padding:7px 9px;border-radius:6px;border:1px solid #cbd5e1;margin-bottom:10px;"></textarea>
@@ -621,8 +597,9 @@ function ensureBugModals(){
     d2.innerHTML = `
       <div class="modal-box" style="max-width:980px;width:96%;max-height:92vh;overflow-y:auto;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <h3 style="margin:0;color:#1e3a8a;">📋 Hộp thư câu hỏi học sinh báo lỗi</h3>
+          <h3 style="margin:0;color:#1e3a8a;">📋 Hộp thư câu hỏi học sinh báo lỗi (Đồng bộ Điện thoại &amp; PC)</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-success btn-sm" onclick="window.OTAP_V95&&window.OTAP_V95.syncCloudBugsAndAccounts(true)">🔄 Tải báo lỗi mới từ Điện thoại HS</button>
             <select id="v94-bi-status" onchange="OTAP_V94.renderBugInbox()" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;">
               <option value="OPEN">Chờ xử lý</option>
               <option value="ALL">Tất cả</option>
@@ -644,18 +621,30 @@ function openBugReportModal(ctx){
   const qObj = c.questionObj ||
     (Array.isArray(global.preparedQuestions) && typeof c.qIndex === "number" ? global.preparedQuestions[c.qIndex] : null) ||
     findQuestionById(c.questionId, c.examId, c.qIndex) || {};
+  const plain = String(qObj.q || "").replace(/<svg[\s\S]*?<\/svg>|<[^>]+>/gi," ").replace(/\s+/g," ").trim();
   _activeBugCtx = {
     questionId: qObj.id || c.questionId || ("Q_" + Date.now()),
     examId: c.examId || (global.activeExamMeta && global.activeExamMeta.id) || "",
     examTitle: c.examTitle || (global.activeExamMeta && global.activeExamMeta.title) || "",
+    sourceMode: c.sourceMode || "",
+    userAnsText: c.userAnsText || "",
+    systemAnsText: c.systemAnsText || "",
+    stemPreview: plain.slice(0, 180),
     qIndex: typeof c.qIndex === "number" ? c.qIndex : -1,
     grade: String(qObj.grade || c.grade || global.selectedFolderGrade || "12"),
     chapterId: qObj.chapterId || "",
     lessonId: qObj.lessonId || "",
-    snapshot: { q: qObj.q || "", options: qObj.options || [], statements: qObj.statements || [], answer: qObj.answer, solution: qObj.solution || "" }
+    snapshot: { q: qObj.q || "", type: qObj.type || "mcq", level: qObj.level || "", options: qObj.options || [], statements: qObj.statements || [], answer: qObj.answer, solution: qObj.solution || "" }
   };
-  const plain = String(qObj.q || "").replace(/<svg[\s\S]*?<\/svg>|<[^>]+>/gi," ").trim();
-  document.getElementById("v94-bs-summary").innerHTML = `<b>${escH(_activeBugCtx.questionId)}</b> — ${escH(plain.slice(0,220))}`;
+  let ansCmpHtml = "";
+  if(_activeBugCtx.userAnsText || _activeBugCtx.systemAnsText){
+    ansCmpHtml = `<div style="margin-top:6px;padding:5px 8px;border-radius:6px;background:#fff7ed;border:1px solid #fed7aa;font-size:0.8rem;color:#9a3412;">`
+      + `📝 <b>Bài chọn/nhập của em:</b> ${escH(_activeBugCtx.userAnsText || "(Chưa chọn)")}`
+      + (_activeBugCtx.systemAnsText ? ` &nbsp;|&nbsp; 🎯 <b>Web đang chấm:</b> ${escH(_activeBugCtx.systemAnsText)}` : "")
+      + `</div>`;
+  }
+  document.getElementById("v94-bs-summary").innerHTML =
+    `<div><span style="background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:4px;font-weight:700;font-size:0.76rem;">${escH(_activeBugCtx.sourceMode || _activeBugCtx.examTitle || "Câu hỏi")}</span> <b>${escH(_activeBugCtx.questionId)}</b> — ${escH(plain.slice(0,220))}</div>` + ansCmpHtml;
   document.getElementById("v94-bs-note").value = "";
   document.getElementById("v94-bug-send-modal").classList.remove("hidden");
 }
@@ -663,29 +652,53 @@ function openBugReportModal(ctx){
 function submitBugReport(isQuick){
   if(!_activeBugCtx) return;
   const user = (typeof global.currentUser === "object" && global.currentUser) ? global.currentUser : {};
-  const reason = isQuick ? "Báo nhanh (GV kiểm tra lại)" : (document.getElementById("v94-bs-reason")?.value || "Báo nhanh");
+  const reason = isQuick ? "Em làm đúng nhưng web chấm sai (Báo nhanh)" : (document.getElementById("v94-bs-reason")?.value || "Báo nhanh");
   const note = isQuick ? "" : String(document.getElementById("v94-bs-note")?.value || "").trim();
-  const list = readBugReports();
-  list.unshift({
+  const reportObj = {
     id: "BUG_" + Date.now() + "_" + Math.random().toString(36).slice(2,5),
     createdAt: new Date().toLocaleString("vi-VN"),
+    updatedTs: Date.now(),
     status: "OPEN",
     reporterName: user.name || "Học sinh",
     reporterClass: user.cls || "",
+    reporterEmail: user.email || "",
     reason,
     note,
     ..._activeBugCtx
-  });
+  };
+  const list = readBugReports();
+  list.unshift(reportObj);
   writeBugReports(list);
+  // V95: Đẩy báo lỗi từ điện thoại HS thẳng lên Google Sheets để Admin/GV trên máy khác nhận được ngay!
+  if(global.OTAP_V95 && typeof global.OTAP_V95.postBugReportToCloud === "function"){
+    try{ global.OTAP_V95.postBugReportToCloud(reportObj); }catch(_){}
+  }
   document.getElementById("v94-bug-send-modal").classList.add("hidden");
   _activeBugCtx = null;
-  alert("✔ Đã gửi báo lỗi câu hỏi cho giáo viên kiểm tra.");
+  refreshFloatingBugCounterV95();
+  alert("✔ Đã gửi báo lỗi câu hỏi về hộp thư của Thầy/Cô! Cảm ơn em đã phản hồi để hệ thống chính xác hơn.");
+}
+
+function refreshFloatingBugCounterV95(){
+  const openCnt = readBugReports().filter(r => r && r.status === "OPEN").length;
+  const btn1 = document.querySelector("#v94-floating-tools button[onclick*='openBugInboxModal']");
+  if(btn1) btn1.innerHTML = `🚩 Lỗi HS báo (${openCnt})`;
+  const btn2 = document.getElementById("v95-top-bug-btn");
+  if(btn2) btn2.innerHTML = `🚩 Lỗi HS báo (${openCnt})`;
+  const btn3 = document.getElementById("v95-mastery-bug-btn");
+  if(btn3) btn3.innerHTML = `🚩 Lỗi HS báo (${openCnt})`;
 }
 
 function openBugInboxModal(){
   ensureBugModals();
   document.getElementById("v94-bug-inbox-modal").classList.remove("hidden");
   renderBugInbox();
+  if(global.OTAP_V95 && typeof global.OTAP_V95.syncCloudBugsAndAccounts === "function"){
+    global.OTAP_V95.syncCloudBugsAndAccounts(false).then(() => {
+      renderBugInbox();
+      refreshFloatingBugCounterV95();
+    }).catch(() => {});
+  }
 }
 
 function renderBugInbox(){
@@ -713,11 +726,13 @@ function renderBugInbox(){
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <div>
             <b>${escH(r.questionId)}</b>
-            <span style="font-size:0.8rem;color:#475569;">• ${escH(r.reporterName)} (${escH(r.reporterClass)}) • ${escH(r.createdAt)}</span>
+            ${r.sourceMode ? `<span style="background:#dbeafe;color:#1d4ed8;padding:1px 7px;border-radius:999px;font-size:0.73rem;font-weight:800;">${escH(r.sourceMode)}</span>` : ""}
+            <span style="font-size:0.8rem;color:#475569;">• ${escH(r.reporterName)} (${escH(r.reporterClass || "HS")}) • ${escH(r.createdAt)}</span>
           </div>
           <span style="font-size:0.78rem;font-weight:700;color:#b91c1c;">${escH(r.reason)}</span>
         </div>
-        ${r.note ? `<div style="background:#fef2f2;border-left:3px solid #dc2626;padding:6px 9px;font-size:0.85rem;margin-bottom:6px;">HS ghi: ${escH(r.note)}</div>` : ""}
+        ${(r.userAnsText || r.systemAnsText) ? `<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:5px 9px;font-size:0.82rem;color:#9a3412;margin-bottom:6px;">📝 <b>HS chọn/nhập:</b> ${escH(r.userAnsText || "(Trống)")} &nbsp;|&nbsp; 🎯 <b>Web chấm lúc báo:</b> ${escH(r.systemAnsText || "—")}</div>` : ""}
+        ${r.note ? `<div style="background:#fef2f2;border-left:3px solid #dc2626;padding:6px 9px;font-size:0.85rem;margin-bottom:6px;">💬 HS ghi chú: ${escH(r.note)}</div>` : ""}
         <details open style="margin-bottom:8px;">
           <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:#1e3a8a;">👁️ Xem toàn câu</summary>
           <div style="margin-top:6px;">${renderFullQuestionHtml(q)}</div>
@@ -780,7 +795,12 @@ function setBugStatus(reportId, status){
   const r = list.find(x => x.id === reportId);
   if(!r) return;
   r.status = status;
+  r.updatedTs = Date.now();
   writeBugReports(list);
+  if(global.OTAP_V95 && typeof global.OTAP_V95.postBugStatusToCloud === "function"){
+    try{ global.OTAP_V95.postBugStatusToCloud(r.id, status); }catch(_){}
+  }
+  refreshFloatingBugCounterV95();
   renderBugInbox();
 }
 
@@ -895,6 +915,9 @@ global.OTAP_V94 = {
   submitBugReport,
   openBugInboxModal,
   renderBugInbox,
+  readBugReports,
+  writeBugReports,
+  refreshFloatingBugCounter: refreshFloatingBugCounterV95,
   syncBugLessons,
   saveBugLabel,
   certifyBugQuestion,

@@ -93,10 +93,10 @@ function inferTfLevelFromContentV92(qObj){
       else if(sl==="VD"||sl==="VDC")cVd++;
     });
     if(cNb+cTh+cVd>0){
-      if(cVd>=2)return "VD";
-      if(cNb>=3&&cVd===0)return "NB";
-      if(cVd>=1&&cTh>=1)return "VD";
-      return "TH";
+      // Chuẩn quy tắc GV: NB = 4 ý NB; TH = 2 NB + 2 TH; VD = 2 NB + 1 TH + 1 VD
+      if(cVd>=1)return "VD";
+      if(cTh>=1)return "TH";
+      return "NB";
     }
   }
 
