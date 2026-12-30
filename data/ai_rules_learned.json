@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-30T05:07:54.648Z",
+  "updatedAt": "2026-12-30T05:24:32.994Z",
   "acceptedRules": [
     {
       "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
@@ -1795,6 +1795,42 @@
       "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:06:14 30/12/2026).",
       "manualOverride": true,
       "updatedAt": "12:06:14 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798608270477_77",
+      "title": "Gieo một con xúc xắc cân đối và đồng chất một lần. Số phần t",
+      "canonicalTitle": "Gieo một con xúc xắc cân đối và đồng chất một lần. Số phần t",
+      "grade": "10",
+      "chapterId": "T10_C9",
+      "lessonId": "T10_C9_BT",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:17:46 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "12:17:46 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798608270477_16",
+      "title": "Cho biến cố A có xác suất P(A) = 0,3. Xác suất của biến cố đ",
+      "canonicalTitle": "Cho biến cố A có xác suất P(A) = 0,3. Xác suất của biến cố đ",
+      "grade": "10",
+      "chapterId": "T10_C9",
+      "lessonId": "T10_C9_BT",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:17:46 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "12:17:46 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798608270477_94",
+      "title": "Chọn ngẫu nhiên một số tự nhiên từ 1 đến 10. Xác suất để chọ",
+      "canonicalTitle": "Chọn ngẫu nhiên một số tự nhiên từ 1 đến 10. Xác suất để chọ",
+      "grade": "10",
+      "chapterId": "T10_C9",
+      "lessonId": "T10_C9_BT",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:17:46 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "12:17:46 30/12/2026"
     }
   ],
   "runtimePatches": [
