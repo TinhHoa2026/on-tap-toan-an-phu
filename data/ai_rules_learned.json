@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-30T13:32:20.187Z",
+  "updatedAt": "2026-12-30T14:03:30.000Z",
   "acceptedRules": [
     {
       "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
@@ -1745,6 +1745,42 @@
       ],
       "mergedCount": 3.5019990702432977e+21,
       "updatedAt": "30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798639407480_53",
+      "title": "Số các số hạng trong khai triển của nhị thức ( x + 2 ) 5 là ",
+      "canonicalTitle": "Số các số hạng trong khai triển của nhị thức ( x + 2 ) 5 là ",
+      "grade": "10",
+      "chapterId": "T10_CD",
+      "lessonId": "T10_CD2_B4",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (21:02:37 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "21:02:37 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798639407480_38",
+      "title": "Tìm hệ số của x 3 trong khai triển thành đa thức của biểu th",
+      "canonicalTitle": "Tìm hệ số của x 3 trong khai triển thành đa thức của biểu th",
+      "grade": "10",
+      "chapterId": "T10_CD",
+      "lessonId": "T10_CD2_B4",
+      "level": "TH",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (21:02:37 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "21:02:37 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798639407480_71",
+      "title": "Trong thực tiễn, thiết bị thu sóng của chảo vệ tinh (có mặt ",
+      "canonicalTitle": "Trong thực tiễn, thiết bị thu sóng của chảo vệ tinh (có mặt ",
+      "grade": "10",
+      "chapterId": "T10_CD",
+      "lessonId": "T10_CD2_B4",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (21:02:37 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "21:02:37 30/12/2026"
     }
   ],
   "runtimePatches": [
