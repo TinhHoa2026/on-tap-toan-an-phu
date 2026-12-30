@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-30T07:45:46.672Z",
+  "updatedAt": "2026-12-30T09:24:33.354Z",
   "acceptedRules": [
     {
       "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
@@ -495,75 +495,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_PDF_my4gobru_2",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "BIEU_DO_VEN_BA_TAP_HOP",
-      "title": "Phân hoạch 7 miền rời nhau của ba tập hợp để tìm số phần tử thuộc đúng một tập",
-      "methodSummary": "Đặt ẩn $x = n(T \\cap E \\cap C)$ ở lõi giao ba; biểu diễn 3 miền giao đôi thuần túy và 3 miền đơn lẻ theo $x$; cộng đủ 7 miền bằng tổng số học sinh để tìm $x$.",
-      "sampleStemLatex": "Lớp $10\\text{A}1$ có $45$ học sinh đều dùng ít nhất một trong ba nền tảng Toán ($T$), Tiếng Anh ($E$), Lập trình ($C$). Biết $n(T)=24, n(E)=22, n(C)=18$ và số bạn dùng cả $T$ và $E$, $E$ và $C$, $T$ và $C$ lần lượt là $9, 7, 8$. Có bao nhiêu bạn dùng đúng một nền tảng?",
-      "commonTraps": "Trừ trùng phần giao ba $x$ nhiều lần khi biểu diễn miền chỉ thuộc một tập hợp, dẫn đến sai hệ số của $x$.",
-      "sceneKey": "ven_ba_nen_tang",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C1_B1",
-      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
-      "lessonTitle": "Bài 1. Mệnh đề",
-      "archetypeKey": "T10_C1__DE_DUNG_HOACH_HOP_MIEN_NHAU",
-      "canonicalTitle": "Phân hoạch 7 miền rời nhau của ba tập hợp để tìm số phần tử thuộc đúng một tập",
-      "sceneKeys": [
-        "ven_ba_nen_tang"
-      ],
-      "mergedCount": 280159925619463800000,
-      "updatedAt": "30/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my4caylm",
-      "_fp": "một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh ",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "lessonId": "T10_C1_B2",
-      "level": "TH",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "T12_C1_EDIT_034",
-      "title": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hì",
-      "exemplarStem": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hình hộp chữ nhật có đáy là hình vuông cạnh $x$ m và thể tích bằng $32\\text{ m}^3$. Tìm độ dài cạnh đáy $x$ (tính theo mét) sao cho diện tích bề mặt của b",
-      "methodSummary": "Gọi $x$ (m) là độ dài cạnh đáy hình vuông của bể chứa ($x > 0$) và $h$ (m) là chiều cao của bể chứa ($h > 0$). Thể tích của bể chứa là $V = x^2 h = 32\\text{ m}^3$, suy ra $h = \\frac{32}{x^2}$. Diện tích bề mặt bể chứa kh",
-      "sceneKey": "open_tank",
-      "createdAt": "26/12/2026",
-      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
-      "lessonTitle": "Bài 2. Tập hợp và các phép toán trên tập hợp",
-      "archetypeKey": "T10_C1__BE_CHUA_DINH_DOANH_DU_HI",
-      "canonicalTitle": "Một doanh nghiệp dự định sản xuất một bể chứa nước không nắp dạng hì",
-      "sceneKeys": [
-        "open_tank"
-      ],
-      "mergedCount": 280159925619463800000,
-      "levelTier": "chuan",
-      "updatedAt": "30/12/2026",
-      "manualOverride": true
-    },
-    {
-      "id": "PAT_MOVED_1798444884621",
-      "title": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại kh",
-      "canonicalTitle": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại kh",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "lessonId": "T10_C2_B3",
-      "level": "VD",
-      "sceneKey": "",
-      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 10 – T10_C2 [VD].",
-      "manualOverride": true,
-      "updatedAt": "30/12/2026",
-      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-      "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-      "archetypeKey": "T10_C2__CONG_DINH_DU_KH_LOAI_MY",
-      "sceneKeys": [],
-      "mergedCount": 474989023199232,
-      "levelTier": "chuan"
-    },
     {
       "id": "PAT_EDIT_my6zo9de",
       "_fp": "một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại a và loại b để làm ",
@@ -1796,6 +1727,42 @@
       "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:40:33 30/12/2026).",
       "manualOverride": true,
       "updatedAt": "12:40:33 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798622670306_0",
+      "title": "Với cơ số a &gt; 0 , a ≠ 1 , giá trị của log a 1 bằng",
+      "canonicalTitle": "Với cơ số a &gt; 0 , a ≠ 1 , giá trị của log a 1 bằng",
+      "grade": "11",
+      "chapterId": "T11_C6",
+      "lessonId": "T11_C6_B19",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (15:49:51 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "15:49:51 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798622670306_14",
+      "title": "Với các số thực dương a , b , c thỏa mãn a ≠ 1 , khẳng định ",
+      "canonicalTitle": "Với các số thực dương a , b , c thỏa mãn a ≠ 1 , khẳng định ",
+      "grade": "11",
+      "chapterId": "T11_C6",
+      "lessonId": "T11_C6_B19",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (15:49:51 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "15:49:51 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798622670306_69",
+      "title": "Giá trị của log 2 8 bằng",
+      "canonicalTitle": "Giá trị của log 2 8 bằng",
+      "grade": "11",
+      "chapterId": "T11_C6",
+      "lessonId": "T11_C6_B19",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (15:49:51 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "15:49:51 30/12/2026"
     }
   ],
   "runtimePatches": [
