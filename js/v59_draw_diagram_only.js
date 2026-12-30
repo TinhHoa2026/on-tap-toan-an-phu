@@ -648,12 +648,14 @@ function copyGeminiDiagramPromptV86(){
     +"\nQUY TẮC ĐỊNH DẠNG:\n"
     +"1. Nếu là BBT / Đồ thị chuẩn / Khối 3D chuẩn, ưu tiên dùng thẻ [DIAGRAM:{...}]:\n"
     +"   - BBT: [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}]\n"
-    +"   - Đồ thị: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos|cubic_neg|quartic_w|quartic_m|rational_1_1|oblique_rational|parabola_up|parabola_down\"}]\n"
-    +"   - 3D: [DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"cube|rectangular_prism|pyramid_quad|tetrahedron|prism_tri\"}]\n"
+    +"   - Đồ thị: [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"cubic_pos|cubic_neg|rational|oblique_rational|parabola\"}] (KHÔNG dùng hàm trùng phương Toán 12)\n"
+    +"   - 3D: [DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"cube|hinh_hop|pyramid_quad|pyramid_sa_perp|regular_pyramid|tetrahedron|prism_tri|cone|cylinder|sphere\"}]\n"
     +(legalScenes?("   - Thực tế (scene: "+legalScenes+"): [DIAGRAM:{\"diagramType\":\"realworld\",\"scene\":\"...\"}]\n"):"")
-    +"2. Với hình phẳng / hình học đặc thù (hai đường thẳng song song bị cắt bởi cát tuyến, góc, hình chiếu, đường tròn lượng giác, tam giác có số liệu riêng...), hãy xuất thẳng 1 thẻ <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" style=\"max-width:420px;width:100%;height:auto;background:#fff;border-radius:8px\">...</svg> vector gọn nhẹ, chữ Times New Roman cỡ 15–16px rõ nét, nền trắng, KHÔNG dùng script.\n"
-    +"\nCHỈ TRẢ VỀ ĐÚNG 1 ĐỐI TƯỢNG JSON HỢP LỆ:\n"
-    +"{\n  \"questionDiagram\": \"[DIAGRAM:{...}] hoặc <svg ...>...</svg>\",\n  \"solutionDiagram\": \"[DIAGRAM:{...}] hoặc <svg ...>...</svg>\"\n}";
+    +"2. Với hình phẳng / Oxyz / hình học đặc thù, xuất thẳng 1 thẻ <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 265' style='max-width:420px;width:100%;height:auto;background:#fff;border-radius:8px'>...</svg>:\n"
+    +"   - BẮT BUỘC dùng DẤU NHÁY ĐƠN (') cho MỌI thuộc tính bên trong thẻ <svg ...> (cấm dùng nháy kép trong SVG), KHÔNG xuống dòng trong chuỗi JSON, KHÔNG dùng <script>.\n"
+    +"   - BẮT BUỘC có đủ phần tử vẽ thật (<line>, <path>, <polygon>, <circle>, <text>), chữ Times New Roman cỡ 14–16px, nền trắng #fff.\n"
+    +"\nQUY TẮC ĐẦU RA BẮT BUỘC: LUÔN LUÔN bọc kết quả trong ĐÚNG 1 khối mã Markdown ```json ... ``` (tuyệt đối KHÔNG viết chữ nào bên ngoài khối mã để tránh bị trình duyệt xóa thẻ <svg>):\n"
+    +"```json\n{\n  \"questionDiagram\": \"[DIAGRAM:{...}] hoặc <svg ...>...</svg>\",\n  \"solutionDiagram\": \"[DIAGRAM:{...}] hoặc <svg ...>...</svg>\"\n}\n```";
 
   const doneMsg=function(){
     if(stEl){
@@ -678,7 +680,9 @@ function normalizeDiagramPayloadV86(val){
   if(/^\[DIAGRAM:/i.test(s))return s;
   if(/<svg\b[\s\S]*<\/svg>/i.test(s)){
     const m=s.match(/<svg\b[\s\S]*?<\/svg>/i);
-    return m?("<div class=\"ms-svg-wrap\" data-gemini-sol=\"1\">"+m[0]+"</div>"):"";
+    if(!m)return "";
+    if(!/<(?:line|path|polygon|polyline|rect|circle|ellipse)\b/i.test(m[0]))return "";
+    return "<div class=\"ms-svg-wrap\" data-gemini-sol=\"1\">"+m[0]+"</div>";
   }
   if(/^\{[\s\S]*\}$/.test(s)){
     try{
