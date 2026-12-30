@@ -1,6 +1,6 @@
 {
   "version": "41.1-pro",
-  "updatedAt": "2026-12-30T00:51:34.245Z",
+  "updatedAt": "2026-12-30T00:56:04.364Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -64,6 +64,21 @@
     }
   },
   "accounts": [
+    {
+      "id": "ACC_my9fc3yk",
+      "email": "nguyentrongduc1602@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Trọng Đức",
+      "cls": "12A7",
+      "phone": "",
+      "note": "Admin cấp & duyệt trực tiếp",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:132c8143ae48e035",
+      "customLimits": null,
+      "createdAt": "07:56:04 30/12/2026",
+      "updatedTs": 1798592164364
+    },
     {
       "id": "ACC_my9f6bj8",
       "email": "leduy11102009@gmail.com",
