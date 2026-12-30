@@ -375,7 +375,7 @@ function scanDeficitLessonsV91(gradeFilter){
 
 function buildDailyAllocationPlanV91(quota,gradeFilter){
   const deficits=scanDeficitLessonsV91(gradeFilter);
-  const targetQuota=Math.max(3,Math.min(24,Number(quota)||12));
+  const targetQuota=Math.max(3,Math.min(120,Number(quota)||12));
   const batches=[];
   let allocated=0;
 
