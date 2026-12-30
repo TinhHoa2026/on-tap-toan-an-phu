@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-30T09:53:10.256Z",
+  "updatedAt": "2026-12-30T10:07:00.753Z",
   "acceptedRules": [
     {
       "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
@@ -495,80 +495,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_PDF_my4gobs6_5",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_THUE_XE",
-      "title": "Tối ưu chi phí thuê đội xe kết hợp ràng buộc tải trọng và giới hạn số xe",
-      "methodSummary": "Thiết lập hệ gồm hai cận trên $0 \\le x \\le 10, 0 \\le y \\le 9$ và hai bất phương trình tải trọng $\\ge$; xác định 4 đỉnh tứ giác miền nghiệm $KMNP$ rồi so sánh chi phí $F(x;y)$.",
-      "sampleStemLatex": "Nhà trường cần chở $240$ học sinh và $12$ tấn thiết bị bằng tối đa $10$ xe A (chở $30$ người, $1$ tấn, $4$ triệu) và $9$ xe B (chở $20$ người, $2$ tấn, $3$ triệu). Chi phí thuê xe ít nhất là bao nhiêu triệu đồng?",
-      "commonTraps": "Quên ràng buộc giới hạn số lượng xe có sẵn ($x \\le 10, y \\le 9$) hoặc xác định nhầm giao điểm biên.",
-      "sceneKey": "mien_nghiem_thue_xe",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C2_B4",
-      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-      "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-      "archetypeKey": "T10_C2__BUOC_CHI_DOI_GIOI_HAN_HOP",
-      "canonicalTitle": "Tối ưu chi phí thuê đội xe kết hợp ràng buộc tải trọng và giới hạn số xe",
-      "sceneKeys": [
-        "mien_nghiem_thue_xe"
-      ],
-      "mergedCount": 280159925619463800000,
-      "updatedAt": "30/12/2026"
-    },
-    {
-      "id": "PAT_EDIT_my87a6ik",
-      "_fp": "hai đường thẳng song song a và b có khoảng cách bằng 5 m đường thẳng c cắt a và b lần lượt tại a và b biết góc",
-      "grade": "10",
-      "chapterId": "T10_C3",
-      "lessonId": "T10_C3_B5",
-      "level": "TH",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "T11_C1_EDIT_260",
-      "title": "Hai đường thẳng song song $a$ và $b$ có khoảng cách bằng $5$ m. Đườn",
-      "exemplarStem": "Hai đường thẳng song song $a$ và $b$ có khoảng cách bằng $5$ m. Đường thẳng $c$ cắt $a$ và $b$ lần lượt tại $A$ và $B$. Biết góc giữa đường thẳng $c$ và đường thẳng $a$ bằng $30^\\circ$. Tính độ dài đoạn thẳng $AB$ (theo ",
-      "methodSummary": "Gọi $H$ là hình chiếu vuông góc của $A$ trên đường thẳng $b$. Khi đó $AH$ chính là khoảng cách giữa hai đường thẳng song song $a$ và $b$, do đó $AH = 5$ m. Xét tam giác $AHB$ vuông tại $H$, góc giữa đường thẳng $c$ và $a",
-      "sceneKey": "engineer_canal_pump",
-      "createdAt": "29/12/2026",
-      "manualOverride": true,
-      "chapterTitle": "Chương 3. Hệ thức lượng trong tam giác",
-      "lessonTitle": "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°",
-      "archetypeKey": "T10_C3__BANG_CACH_DUON_DUONG_KHOANG_SONG",
-      "canonicalTitle": "Hai đường thẳng song song $a$ và $b$ có khoảng cách bằng $5$ m. Đườn",
-      "sceneKeys": [
-        "engineer_canal_pump"
-      ],
-      "mergedCount": 256,
-      "levelTier": "chuan",
-      "updatedAt": "30/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobsg_8",
-      "grade": "10",
-      "chapterId": "T10_C3",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "TRAC_DIA_HAI_COT_MOC_SONG",
-      "title": "Bài toán trắc địa đo khoảng cách hai cột mốc bên kia sông bằng định lí sin – côsin",
-      "methodSummary": "Áp dụng định lí sin trong hai tam giác $MAB, NAB$ tính $AM, AN$; lấy hiệu góc tại $A$ để có $\\widehat{MAN}$; dùng định lí côsin trong tam giác $MAN$ tìm $MN$.",
-      "sampleStemLatex": "Từ hai trạm $A, B$ cách nhau $100\\text{ m}$ trên bờ sông thẳng, ngắm hai cột mốc $M, N$ cùng phía bên kia sông đo được $\\widehat{MAB}=75^\\circ, \\widehat{NAB}=45^\\circ, \\widehat{MBA}=45^\\circ, \\widehat{NBA}=105^\\circ$. Tính khoảng cách $MN$ (làm tròn hàng phần mười).",
-      "commonTraps": "Cộng nhầm thay vì trừ hai góc $\\widehat{MAB}, \\widehat{NAB}$ khi hai điểm cùng phía so với $AB$, hoặc làm tròn sớm $AM, AN$.",
-      "sceneKey": "trac_dia_hai_moc",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C3_B6",
-      "chapterTitle": "Chương 3. Hệ thức lượng trong tam giác",
-      "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
-      "archetypeKey": "T10_C3__BANG_BEN_CACH_COSIN_COT_DIA",
-      "canonicalTitle": "Bài toán trắc địa đo khoảng cách hai cột mốc bên kia sông bằng định lí sin – côsin",
-      "sceneKeys": [
-        "trac_dia_hai_moc"
-      ],
-      "mergedCount": 280159925619463800000,
-      "updatedAt": "30/12/2026"
-    },
     {
       "id": "PAT_PDF_my4gobs9_6",
       "grade": "10",
@@ -1727,6 +1653,42 @@
       "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (16:44:42 30/12/2026).",
       "manualOverride": true,
       "updatedAt": "16:44:42 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798625217384_95",
+      "title": "Cho vectơ a ≠ 0 và số thực k &lt; 0 . Khẳng định nào sau đây",
+      "canonicalTitle": "Cho vectơ a ≠ 0 và số thực k &lt; 0 . Khẳng định nào sau đây",
+      "grade": "10",
+      "chapterId": "T10_C4",
+      "lessonId": "T10_C4_B9",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (17:04:40 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "17:04:40 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798625217384_18",
+      "title": "Cho đoạn thẳng AB có trung điểm là I. Với điểm M bất kì, khẳ",
+      "canonicalTitle": "Cho đoạn thẳng AB có trung điểm là I. Với điểm M bất kì, khẳ",
+      "grade": "10",
+      "chapterId": "T10_C4",
+      "lessonId": "T10_C4_B9",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (17:04:40 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "17:04:40 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798625217384_7",
+      "title": "Cho tam giác ABC có trọng tâm G. Khẳng định nào sau đây đúng",
+      "canonicalTitle": "Cho tam giác ABC có trọng tâm G. Khẳng định nào sau đây đúng",
+      "grade": "10",
+      "chapterId": "T10_C4",
+      "lessonId": "T10_C4_B9",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (17:04:40 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "17:04:40 30/12/2026"
     }
   ],
   "runtimePatches": [
