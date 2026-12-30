@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-30T03:03:18.507Z",
+  "updatedAt": "2026-12-30T04:15:54.286Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -65,6 +65,21 @@
   },
   "deletedAccountEmails": {},
   "accounts": [
+    {
+      "id": "ACC_my9m135q",
+      "email": "trucphuon190209@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Thị Trúc Phương",
+      "cls": "12A11",
+      "phone": "0854188997",
+      "note": "học sinh khối 12",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:fb823ca183f81717",
+      "createdAt": "11:03:27 30/12/2026",
+      "updatedTs": 1798603407422,
+      "_fromCloudSheets": true
+    },
     {
       "id": "ACC_my9jkpmh",
       "email": "gialuan181209@gmail.com",
