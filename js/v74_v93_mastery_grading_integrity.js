@@ -171,29 +171,48 @@ function isShortAnswerEquivalentV93(userVal,keyVal,questionStem){
    BỘ TÍNH TOÁN & ĐỐI CHỨNG PHÉP TÍNH SỐ HỌC TRONG LỜI GIẢI (BẮT 2(2)+(-2)=4,
    860/20=43 vs 44,5, 8-5=3,0 vs 3,3)
    ========================================================================= */
+/* V96 STRICT ARITHMETIC + SQRT EVALUATOR: Hỗ trợ số ngăn cách hàng nghìn (11 000), căn thức √ / SQRT(...) và ký hiệu ≈ */
+function normalizeSpacedThousandsV96(str){
+  let s=String(str||"");
+  for(let k=0;k<3;k++){
+    const nx=s.replace(/(\b\d{1,3})\s+(\d{3})(?!\d)/g,"$1$2");
+    if(nx===s)break;
+    s=nx;
+  }
+  return s;
+}
+
 function evalPureArithmeticExprV95(exprRaw){
   if(!exprRaw)return NaN;
-  let e=String(exprRaw)
+  let e=normalizeSpacedThousandsV96(String(exprRaw))
+    .replace(/\$/g,"")
     .replace(/FRAC\(\s*([^()]+)\s*\)\(\s*([^()]+)\s*\)/gi,"(($1)/($2))")
     .replace(/\\(?:d|t)?frac\s*\{\s*([^{}]+)\s*\}\s*\{\s*([^{}]+)\s*\}/g,"(($1)/($2))")
+    .replace(/\\sqrt\s*\{((?:[^{}]|\{[^{}]*\})+)\}/g,"SQRT($1)")
+    .replace(/√\s*\(/g,"SQRT(")
+    .replace(/√\s*(\d+(?:[.,]\d+)?)/g,"SQRT($1)")
     .replace(/\\cdot\b|\\times\b|·|×/g,"*")
     .replace(/[−–—]/g,"-")
     .replace(/(\d),(\d)/g,"$1.$2")
-    .replace(/\^\(\s*(\d+)\s*\)/g,"**$1")
-    .replace(/\^\s*\{\s*(\d+)\s*\}/g,"**$1")
+    .replace(/\^\(\s*(-?\d+)\s*\)/g,"**($1)")
+    .replace(/\^\s*\{\s*(-?\d+)\s*\}/g,"**($1)")
     .replace(/\^\s*(\d+)/g,"**$1")
     .trim();
-  // Nếu chứa biến chữ cái (x, y, m, pi, sqrt...) thì không tính số học thuần
-  if(/[a-zA-Zà-ỹÀ-Ỹ√π∞]/.test(e))return NaN;
-  // Chỉ cho phép số, toán tử + - * / ( ) . và khoảng trắng
-  if(!/^[\d+\-*/().\s]+$/.test(e))return NaN;
-  // Phải có ít nhất 1 phép toán (+, -, *, /) ngoài dấu âm đơn lẻ ở đầu
-  const strippedSign=e.replace(/^\s*-\s*/,"");
-  if(!/[+\-*/]/.test(strippedSign)&&!/\d\s*\(/.test(e))return NaN;
-  // Chuyển nhân ngầm 2(2) -> 2*(2), )( -> )*(, )2 -> )*2
-  e=e.replace(/(\d)\s*\(/g,"$1*(")
+  const hasSqrt=/\bSQRT\s*\(/i.test(e);
+  // Tạm thay SQRT( thành token an toàn để kiểm tra không còn biến chữ cái (x, y, m, pi...)
+  const checkStr=e.replace(/\bSQRT\s*\(/gi,"(");
+  if(/[a-zA-Zà-ỹÀ-Ỹ√π∞]/.test(checkStr))return NaN;
+  if(!/^[\d+\-*/().\s]+$/.test(checkStr))return NaN;
+  const strippedSign=checkStr.replace(/^\s*-\s*/,"");
+  if(!hasSqrt&&!/[+\-*/]/.test(strippedSign)&&!/\d\s*\(/.test(checkStr))return NaN;
+  // Chuyển nhân ngầm 2(2) -> 2*(2), 2 SQRT(3) -> 2*SQRT(3), )( -> )*(, )2 -> )*2
+  e=e.replace(/\bSQRT\s*\(/gi,"__MSQRT__(")
+     .replace(/(\d)\s*__MSQRT__\(/g,"$1*__MSQRT__(")
+     .replace(/\)\s*__MSQRT__\(/g,")*__MSQRT__(")
+     .replace(/(\d)\s*\(/g,"$1*(")
      .replace(/\)\s*\(/g,")*(")
-     .replace(/\)\s*(\d)/g,")*$1");
+     .replace(/\)\s*(\d)/g,")*$1")
+     .replace(/__MSQRT__\(/g,"Math.sqrt(");
   try{
     const val=Function('"use strict"; return ('+e+');')();
     return (typeof val==="number"&&isFinite(val))?val:NaN;
@@ -205,65 +224,137 @@ function evalPureArithmeticExprV95(exprRaw){
 function formatCleanViNumberV95(num,preferDecimals){
   if(!isFinite(num))return "";
   if(Math.abs(num-Math.round(num))<1e-7)return String(Math.round(num));
-  const dec=(typeof preferDecimals==="number"&&preferDecimals>=0)?preferDecimals:2;
+  const dec=(typeof preferDecimals==="number"&&preferDecimals>=0)?preferDecimals:1;
   const rounded=Number(num.toFixed(dec));
   return String(rounded).replace(".",",");
 }
 
+function extractConclusionNumbersV96(plainSol){
+  const normSol=normalizeSpacedThousandsV96(String(plainSol||"")).replace(/\$/g," ");
+  const sents=normSol.split(/(?<=\.|!|\?)\s+(?=[A-ZÀ-Ỹ])|\n+/).map(function(s){return s.trim();}).filter(Boolean);
+  let concSent="";
+  for(let i=sents.length-1;i>=0;i--){
+    if(/^(?:vậy|do\s*đó|suy\s*ra|kết\s*luận|như\s*vậy|đáp\s*số|từ\s*đó)\b/i.test(sents[i])
+      ||/(?:vậy\s+để|vậy\s+giá|vậy\s+số|vậy\s+đáp|đạt\s+được\s+tại|giá\s+bán\s+mỗi\s+vé\s+là|kết\s*quả\s*(?:chuẩn|cần\s*tìm)?\s*(?:là|bằng))/i.test(sents[i])){
+      concSent=sents[i];
+      break;
+    }
+  }
+  if(!concSent&&sents.length>0)concSent=sents[sents.length-1];
+  const nums=[];
+  const addNum=function(rawTok){
+    const p=parseNumericExprV93(rawTok);
+    if(isFinite(p.num)&&!nums.some(function(n){return Math.abs(n-p.num)<1e-6;}))nums.push(p.num);
+  };
+  const rxList=[
+    /(?:là|bằng|tại\s*[a-zA-Z]\s*=|đáp\s*số\s*[:=]?|kết\s*quả\s*[:=]?)\s*(-?\d+(?:[.,]\d+)?(?:\s*\/\s*-?\d+(?:[.,]\d+)?)?)/gi,
+    /(?:≈|=)\s*(-?\d+(?:[.,]\d+)?)/g
+  ];
+  rxList.forEach(function(rx){
+    let m;
+    while((m=rx.exec(concSent))!==null)addNum(m[1]);
+  });
+  if(sents.length>=2){
+    const prevS=sents[sents.length-2];
+    const mAt=prevS.match(/đạt\s+(?:được\s+|giá\s+trị\s+(?:lớn|nhỏ)\s+nhất\s+)?tại\s*[a-zA-Z]\s*=\s*(-?\d+(?:[.,]\d+)?)/i);
+    if(mAt)addNum(mAt[1]);
+  }
+  return {conclusionText:concSent,nums:nums};
+}
+
 function inspectSolutionArithmeticV95(qObj){
-  if(!qObj)return {arithMismatches:[],finalValue:NaN,finalExpr:""};
+  if(!qObj)return {arithMismatches:[],finalValue:NaN,explicitFinalVal:NaN,finalExpr:"",conclusionNums:[],conclusionMatchesStored:false,isBoundaryOnly:false,confidence:"low"};
   const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
-  const plainSol=stripHtmlPlainV93(rawSol);
+  const plainSol=normalizeSpacedThousandsV96(stripHtmlPlainV93(rawSol));
   const arithMismatches=[];
   let lastComputedVal=NaN;
   let lastExpr="";
+  let lastWasBoundary=false;
+  let boundaryCalcCount=0;
+  let nonBoundaryCalcCount=0;
 
-  // Tách các chuỗi đẳng thức A = B = C theo dòng/câu
-  const chunks=plainSol.split(/[\n;]|(?<=\d)\.\s+/).map(function(c){return c.trim();}).filter(Boolean);
+  // VÒNG 1: Đọc câu kết luận cuối trước để KHÔNG BAO GIỜ suy diễn nhầm giá trị đầu mút (VD: R(110) = 11000) thành đáp án khi đề hỏi x = 80!
+  const concInfo=extractConclusionNumbersV96(plainSol);
+  const storedNumObj=parseNumericExprV93(qObj.answer);
+  const conclusionMatchesStored=isFinite(storedNumObj.num)&&concInfo.nums.some(function(v){
+    return Math.abs(v-storedNumObj.num)<=0.055;
+  });
+
+  // VÒNG 2: Kiểm tra toàn bộ chuỗi đẳng thức & xấp xỉ (= và ≈), kể cả căn thức √ / SQRT(...)
+  const chunks=plainSol.split(/[\n;]|(?<=\d|[)])\.\s+(?=[A-ZÀ-Ỹ\-•])/).map(function(c){return c.trim();}).filter(Boolean);
   chunks.forEach(function(chunk){
-    if(chunk.indexOf("=")===-1)return;
-    // Bỏ qua nếu là phương trình tìm nghiệm (⇔, ⇒, x =, y' =) trừ các biểu thức tính giá trị cuối P = ..., R = ..., x_bar = ..., Delta_Q = ...
-    const parts=chunk.split("=").map(function(p){return p.replace(/[.,!?]+$/,"").trim();});
-    if(parts.length<2)return;
-    for(let i=0;i<parts.length-1;i++){
-      const lhsVal=evalPureArithmeticExprV95(parts[i]);
+    if(chunk.indexOf("=")===-1&&chunk.indexOf("≈")===-1)return;
+    const isBoundaryChunk=/(?:^|\s)(?:tại|khi|với)\s*[a-zA-Z]\s*=|nhóm\s*\d+|[RfFgPh]\s*\(\s*-?\d+(?:[.,]\d+)?\s*\)\s*=/i.test(chunk);
+    const tokens=[];
+    const ops=[];
+    const splitRe=/([=≈])/g;
+    let lastIdx=0, sm;
+    while((sm=splitRe.exec(chunk))!==null){
+      tokens.push(chunk.slice(lastIdx,sm.index).replace(/[.,!?]+$/,"").trim());
+      ops.push(sm[1]);
+      lastIdx=sm.index+1;
+    }
+    tokens.push(chunk.slice(lastIdx).replace(/[.,!?]+$/,"").trim());
+    if(tokens.length<2)return;
+
+    for(let i=0;i<tokens.length-1;i++){
+      const lhsRaw=tokens[i].indexOf(":")!==-1?tokens[i].split(":").pop().trim():tokens[i];
+      const lhsVal=evalPureArithmeticExprV95(lhsRaw);
       if(!isFinite(lhsVal))continue;
-      lastComputedVal=lhsVal;
-      lastExpr=parts[i];
-      // Tìm vế kết quả số đứng ngay sau
-      const rhsClean=parts[i+1].replace(/\s*(?:triệu\s*đồng|nghìn\s*đồng|đồng|cm|m|km|giờ|phút|giây|%|\(.*?\)).*$/i,"").trim();
+      const opUsed=ops[i];
+      const rhsClean=tokens[i+1]
+        .replace(/\s*(?:triệu\s*đồng|nghìn\s*đồng|đồng|cm|dm|mm|km|mét|m|giờ|phút|giây|%|độ|rad|\(.*?\)).*$/i,"")
+        .replace(/[.,;!?]+$/,"")
+        .trim();
       const rhsNumObj=parseNumericExprV93(rhsClean);
-      if(isFinite(rhsNumObj.num)&&!/[+\-*/]/.test(rhsClean.replace(/^-/, ""))){
-        if(Math.abs(lhsVal-rhsNumObj.num)>0.06){
+      const isPureRhsNum=isFinite(rhsNumObj.num)&&!/[+\-*/√]|SQRT/i.test(rhsClean.replace(/^-/,""));
+      if(isPureRhsNum){
+        const tol=(opUsed==="≈")?0.08:0.06;
+        if(Math.abs(lhsVal-rhsNumObj.num)>tol){
           arithMismatches.push({
-            expr:parts[i].trim(),
+            expr:lhsRaw.trim(),
+            op:opUsed,
             trueVal:lhsVal,
             claimedVal:rhsNumObj.num,
             claimedRaw:rhsClean
           });
-        }else{
-          lastComputedVal=lhsVal;
         }
+      }
+      if(isBoundaryChunk){
+        boundaryCalcCount++;
+        if(nonBoundaryCalcCount===0){lastComputedVal=lhsVal;lastExpr=lhsRaw;lastWasBoundary=true;}
+      }else{
+        nonBoundaryCalcCount++;
+        lastComputedVal=lhsVal;
+        lastExpr=lhsRaw;
+        lastWasBoundary=false;
       }
     }
   });
 
-  // Kiểm tra thêm câu chốt tường minh ở cuối lời giải ("Kết quả chuẩn là 3,0", "Vậy đáp số là 43")
-  const mExplicitAns=plainSol.match(/(?:kết\s*quả\s*chuẩn\s*là|vậy\s*đáp\s*số\s*(?:là)?|đáp\s*án\s*chuẩn\s*(?:là)?)\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)/i);
   let explicitFinalVal=NaN;
+  const mExplicitAns=plainSol.match(/(?:kết\s*quả\s*chuẩn\s*là|vậy\s*đáp\s*số\s*(?:là)?|đáp\s*án\s*chuẩn\s*(?:là)?|vậy[^.\n]{0,75}(?:là|bằng))\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)/i);
   if(mExplicitAns){
     const p=parseNumericExprV93(mExplicitAns[1]);
     if(isFinite(p.num))explicitFinalVal=p.num;
   }
 
-  const bestVal=isFinite(arithMismatches.length?arithMismatches[arithMismatches.length-1].trueVal:NaN)
+  const hasProvenArithErr=arithMismatches.length>0;
+  const bestVal=hasProvenArithErr
     ?arithMismatches[arithMismatches.length-1].trueVal
     :(isFinite(explicitFinalVal)?explicitFinalVal:lastComputedVal);
+  const isBoundaryOnly=!hasProvenArithErr&&!isFinite(explicitFinalVal)&&(lastWasBoundary||boundaryCalcCount>=2);
+  const confidence=hasProvenArithErr?"high":((!isBoundaryOnly&&isFinite(explicitFinalVal))?"high":((!isBoundaryOnly&&nonBoundaryCalcCount>0&&concInfo.nums.length===0)?"medium":"low"));
 
   return {
     arithMismatches:arithMismatches,
     finalValue:bestVal,
     explicitFinalVal:explicitFinalVal,
+    conclusionNums:concInfo.nums,
+    conclusionText:concInfo.conclusionText,
+    conclusionMatchesStored:conclusionMatchesStored,
+    isBoundaryOnly:isBoundaryOnly,
+    confidence:confidence,
     finalExpr:lastExpr
   };
 }
@@ -498,18 +589,27 @@ function resolveVerifiedShortAnswerV95(qObj,applyHeal){
   let finalAns=rawAns;
   let reason="";
 
-  // Trường hợp 1: Lời giải có phép tính sai ở bước cộng/trừ cuối kiểu P = 2(2) + (-2) = 4 (loi 4.jpg)
+  // VÒNG 1 CHỐT CHẶN CHỐNG BÁO OAN (VD: Câu rạp chiếu phim R(110)=11000 nhưng kết luận chốt x=80 trùng ĐA 80):
+  if(arith.arithMismatches.length===0&&arith.conclusionMatchesStored){
+    return {answer:rawAns,healed:false,reason:"Khớp câu kết luận lời giải",arith:arith};
+  }
+
+  // Trường hợp 1 (CHẮC CHẮN 100%): Lời giải tính sai số học / căn thức kiểu 2(2)+(-2)=4 -> 2 hoặc √608 ≈ 14,1 -> 24,7
   if(arith.arithMismatches.length>0){
     const lastMis=arith.arithMismatches[arith.arithMismatches.length-1];
-    if(isFinite(parsedStored.num)&&Math.abs(parsedStored.num-lastMis.claimedVal)<=0.05){
-      const fixedStr=formatCleanViNumberV95(lastMis.trueVal);
+    if(isFinite(parsedStored.num)&&Math.abs(parsedStored.num-lastMis.claimedVal)<=0.08){
+      const decM=rawAns.match(/[.,](\d+)$/);
+      const prefDec=decM?decM[1].length:1;
+      let fixedStr=formatCleanViNumberV95(lastMis.trueVal,prefDec);
+      if(fixedStr.length>4)fixedStr=formatCleanViNumberV95(lastMis.trueVal,1);
       if(fixedStr&&fixedStr.length<=4){
         finalAns=fixedStr;
         healed=true;
-        reason="Sửa lỗi tính nhầm trong lời giải ("+lastMis.expr+" = "+fixedStr+" thay vì "+lastMis.claimedRaw+")";
+        const opSym=lastMis.op||"=";
+        reason="Sửa lỗi tính toán sai trong lời giải ("+lastMis.expr+" "+opSym+" "+fixedStr+" thay vì "+lastMis.claimedRaw+")";
         if(applyHeal){
           const escClaimed=lastMis.claimedRaw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-          const rxReplace=new RegExp("(=\\s*)"+escClaimed+"(?=\\s*(?:[.,;\\n<]|$))");
+          const rxReplace=new RegExp("([=≈]\\s*)"+escClaimed+"(?=\\s*(?:[.,;\\n<(]|\\s*mét|\\s*cm|\\s*m|$))");
           qObj.solution=String(qObj.solution||"").replace(rxReplace,"$1"+fixedStr);
           if(qObj._rawSource&&qObj._rawSource.solution){
             qObj._rawSource.solution=String(qObj._rawSource.solution).replace(rxReplace,"$1"+fixedStr);
@@ -518,16 +618,15 @@ function resolveVerifiedShortAnswerV95(qObj,applyHeal){
       }
     }
   }
-  // Trường hợp 2: Lời giải tính đúng (VD: 860/20 = 43 hoặc 8 - 5 = 3,0) nhưng q.answer lưu lệch (44,5 hoặc 3,3)
-  else if(isFinite(arith.finalValue)&&isFinite(parsedStored.num)&&Math.abs(arith.finalValue-parsedStored.num)>0.15){
-    // Chỉ tự sửa khi câu chốt rõ ràng hoặc phép tính cuối cùng khớp hoàn toàn cấu trúc tính kết quả
+  // Trường hợp 2 (CHỈ sửa khi có độ tin cậy CAO — không phải phép tính đầu mút R(50)/R(110) và không khớp câu kết luận!)
+  else if(arith.confidence==="high"&&!arith.isBoundaryOnly&&!arith.conclusionMatchesStored&&isFinite(arith.finalValue)&&isFinite(parsedStored.num)&&Math.abs(arith.finalValue-parsedStored.num)>0.15){
     const decMatch=rawAns.match(/[.,](\d+)$/);
     const preferDec=decMatch?decMatch[1].length:1;
     const fixedStr=formatCleanViNumberV95(arith.finalValue,preferDec);
     if(fixedStr&&fixedStr.length<=4){
       finalAns=fixedStr;
       healed=true;
-      reason="Khớp kết quả tính cuối lời giải ("+fixedStr+" thay vì "+rawAns+")";
+      reason="Khớp kết quả kết luận cuối lời giải ("+fixedStr+" thay vì "+rawAns+")";
     }
   }
 
@@ -760,7 +859,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V93={
-  version:"95.0-mastery-grading-and-6layer-truth-engine",
+  version:"96.0-strict-3loop-truth-engine",
   stripHtmlPlain:stripHtmlPlainV93,
   cleanOptionPrefix:cleanOptionPrefixV93,
   parseMcqAnswerIndex:parseMcqAnswerIndexV93,

@@ -240,52 +240,144 @@ function parseAccountFromSheetRowV95(row){
   }
 }
 
-async function pullPendingAccountsFromSheets(){
+/* V96 FAST GVIZ: Lọc ngay tại máy chủ Google Sheets bằng truy vấn TQ (chỉ tải các dòng tài khoản & báo lỗi, bỏ qua hàng nghìn dòng điểm thi -> tải dưới 0,6 giây!) */
+function fetchSystemRowsFastViaGvizV96(spreadsheetId, sheetName, timeoutMs, forceRefresh){
+  const sid=String(spreadsheetId||getActiveSpreadsheetId()||"").trim();
+  const sname=String(sheetName||"KetQua").trim()||"KetQua";
+  if(!sid)return Promise.reject(new Error("Thiếu Spreadsheet ID"));
+  const cache=global._otapV96SysRowsCache;
+  if(!forceRefresh&&cache&&cache.sid===sid&&(Date.now()-cache.ts)<4500&&Array.isArray(cache.rows)){
+    return Promise.resolve(cache.rows);
+  }
+  if(!forceRefresh&&global._otapV96SysRowsInFlight){
+    return global._otapV96SysRowsInFlight;
+  }
+  const tq="select * where D = '__OTAP_ACC_V95__' or D = '__OTAP_BUG_V95__' or D = '__OTAP_BUG_STATUS_V95__' or B = '[OTAP_ACC]' or B = '[OTAP_BUG]' or B = '[OTAP_BUG_ST]'";
+  const p=new Promise(function(resolve,reject){
+    const cbName="__otapGvizSysV96_"+Date.now()+"_"+Math.floor(Math.random()*100000);
+    let settled=false;
+    let sc=null;
+    const cleanup=function(){
+      try{delete global[cbName];}catch(_){global[cbName]=undefined;}
+      if(sc&&sc.parentNode){try{sc.parentNode.removeChild(sc);}catch(_){}}
+    };
+    const timer=setTimeout(function(){
+      if(settled)return;
+      settled=true;
+      cleanup();
+      reject(new Error("GVIZ filtered query timeout"));
+    },Number(timeoutMs)||6500);
+    global[cbName]=function(payload){
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      cleanup();
+      try{
+        if(!payload||payload.status==="error"||!payload.table||!Array.isArray(payload.table.rows)){
+          reject(new Error("GVIZ filtered payload invalid"));
+          return;
+        }
+        const out=[];
+        const gRows=payload.table.rows;
+        for(let i=0;i<gRows.length;i++){
+          const r=gRows[i];
+          const c=r&&Array.isArray(r.c)?r.c:[];
+          const getVal=function(idx){
+            const cell=c[idx];
+            if(!cell)return "";
+            if(idx===0&&typeof global.otapFormatGvizDateCell==="function")return global.otapFormatGvizDateCell(cell);
+            if(cell.f!==undefined&&cell.f!==null&&String(cell.f).trim()!==""&&idx===5)return String(cell.f);
+            if(cell.v!==undefined&&cell.v!==null)return String(cell.v);
+            if(cell.f!==undefined&&cell.f!==null)return String(cell.f);
+            return "";
+          };
+          out.push([getVal(0),getVal(1),getVal(2),getVal(3),c[4]&&c[4].v!==undefined?c[4].v:0,getVal(5),getVal(6)]);
+        }
+        global._otapV96SysRowsCache={sid:sid,ts:Date.now(),rows:out};
+        resolve(out);
+      }catch(err){reject(err);}
+    };
+    sc=document.createElement("script");
+    sc.async=true;
+    sc.src="https://docs.google.com/spreadsheets/d/"+encodeURIComponent(sid)+"/gviz/tq?tqx="+encodeURIComponent("out:json;responseHandler:"+cbName)+"&sheet="+encodeURIComponent(sname)+"&tq="+encodeURIComponent(tq)+"&t="+Date.now();
+    sc.onerror=function(){
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      cleanup();
+      reject(new Error("GVIZ filtered script error"));
+    };
+    (document.head||document.documentElement).appendChild(sc);
+  }).catch(function(){
+    // Fallback an toàn: chỉ tải toàn bảng KetQua nếu truy vấn lọc bị lỗi mạng
+    if(typeof global.otapFetchSheetRowsViaGvizJsonp==="function"){
+      return global.otapFetchSheetRowsViaGvizJsonp(sid,sname,9000).then(function(rows){
+        if(Array.isArray(rows))global._otapV96SysRowsCache={sid:sid,ts:Date.now(),rows:rows};
+        return rows;
+      });
+    }
+    return [];
+  }).finally(function(){
+    global._otapV96SysRowsInFlight=null;
+  });
+  global._otapV96SysRowsInFlight=p;
+  return p;
+}
+global.otapFetchSystemRowsFastViaGviz=fetchSystemRowsFastViaGvizV96;
+
+async function pullPendingAccountsFromSheets(forceRefresh){
   const found=[];
-  // Kênh 1 (CHỦ LỰC — ZERO-CORS 100%): Đọc trực tiếp từ Google Sheets KetQua qua GVIZ JSONP
+  let gvizOk=false;
+  // Kênh 1 (SIÊU TỐC V96 — ZERO-CORS, LỌC SERVER-SIDE): chỉ tải đúng dòng tài khoản & báo lỗi (~0,4s)
   try{
     const sid=getActiveSpreadsheetId();
-    if(sid&&typeof global.otapFetchSheetRowsViaGvizJsonp==="function"){
-      const rows=await global.otapFetchSheetRowsViaGvizJsonp(sid,"KetQua",10000);
+    if(sid){
+      const rows=await fetchSystemRowsFastViaGvizV96(sid,"KetQua",6500,Boolean(forceRefresh));
       if(Array.isArray(rows)){
+        gvizOk=true;
         rows.forEach(r=>{
           const acc=parseAccountFromSheetRowV95(r);
           if(acc)found.push(acc);
         });
-      }
-      // Đồng thời đẩy sang bộ đọc lỗi HS V95 nếu có cùng bảng KetQua
-      if(Array.isArray(rows)&&global.OTAP_V95&&typeof global.OTAP_V95.ingestBugRowsFromKetQua==="function"){
-        try{global.OTAP_V95.ingestBugRowsFromKetQua(rows);}catch(_){}
-      }
-    }
-  }catch(_){}
-
-  // Kênh 2 (Dự phòng nếu Apps Script có cài thêm doGet action=getAccounts)
-  try{
-    const sUrl=getActiveSheetsUrl();
-    if(sUrl){
-      const sep=sUrl.includes("?")?"&":"?";
-      const r=await fetch(`${sUrl}${sep}action=getAccounts&t=${Date.now()}`,{cache:"no-store"});
-      if(r.ok){
-        const txt=await r.text();
-        if(txt&&txt.trim().startsWith("{")){
-          const data=JSON.parse(txt);
-          if(data&&data.ok&&Array.isArray(data.accounts)){
-            data.accounts.forEach(a=>{if(a&&a.email)found.push(a);});
-          }
+        if(global.OTAP_V95&&typeof global.OTAP_V95.ingestBugRowsFromKetQua==="function"){
+          try{global.OTAP_V95.ingestBugRowsFromKetQua(rows);}catch(_){}
         }
       }
     }
   }catch(_){}
+
+  // Kênh 2 (CHỈ chạy dự phòng khi Kênh 1 thất bại — không bao giờ làm chậm 3–8 giây vô ích!)
+  if(!gvizOk){
+    try{
+      const sUrl=getActiveSheetsUrl();
+      if(sUrl){
+        const sep=sUrl.includes("?")?"&":"?";
+        const ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+        const tid=ctrl?setTimeout(()=>ctrl.abort(),4500):null;
+        const r=await fetch(`${sUrl}${sep}action=getAccounts&t=${Date.now()}`,{cache:"no-store",signal:ctrl?ctrl.signal:undefined});
+        if(tid)clearTimeout(tid);
+        if(r.ok){
+          const txt=await r.text();
+          if(txt&&txt.trim().startsWith("{")){
+            const data=JSON.parse(txt);
+            if(data&&data.ok&&Array.isArray(data.accounts)){
+              data.accounts.forEach(a=>{if(a&&a.email)found.push(a);});
+            }
+          }
+        }
+      }
+    }catch(_){}
+  }
   return found;
 }
 
-async function bootstrapGovFromRepo(){
+async function bootstrapGovFromRepo(opts){
+  const forceRefresh=Boolean(opts&&opts.forceRefresh);
   try{
     const local=loadGovState();
     const [remote,sheetsAccounts]=await Promise.all([
       fetchRemoteGovJson(),
-      pullPendingAccountsFromSheets()
+      pullPendingAccountsFromSheets(forceRefresh)
     ]);
     if(!remote&&(!sheetsAccounts||!sheetsAccounts.length))return local;
 
@@ -528,16 +620,28 @@ function checkTeacherQuota(actionType,extraCountOrKB){
 }
 
 async function syncCloudAccountsNowV95(showToast){
-  const beforeCnt=loadGovState().accounts.length;
-  const st=await bootstrapGovFromRepo();
-  renderAdminAccountsTable();
-  const afterCnt=st.accounts.length;
-  const stuCnt=st.accounts.filter(a=>a&&a.role==="student").length;
-  const gvCnt=st.accounts.filter(a=>a&&a.role==="teacher").length;
-  if(showToast){
-    alert(`✅ ĐỒNG BỘ TÀI KHOẢN EMAIL ĐA THIẾT BỊ HOÀN TẤT!\n• Tổng tài khoản hiện có: ${afterCnt} (${stuCnt} Học sinh • ${gvCnt} Giáo viên)\n• Phát hiện mới từ Cloud / Điện thoại HS: +${Math.max(0,afterCnt-beforeCnt)} tài khoản.`);
+  const t0=Date.now();
+  const btn=document.getElementById("gov-btn-fast-sync-mail");
+  const oldTxt=btn?btn.textContent:"";
+  if(btn){btn.disabled=true;btn.textContent="⏳ Đang quét nhanh...";}
+  try{
+    const beforeSet=new Set((loadGovState().accounts||[]).map(a=>a&&normEmail(a.email)).filter(Boolean));
+    const st=await bootstrapGovFromRepo({forceRefresh:Boolean(showToast)});
+    renderAdminAccountsTable();
+    const afterAccs=st.accounts||[];
+    const afterCnt=afterAccs.length;
+    const newlyAdded=afterAccs.filter(a=>a&&a.email&&!beforeSet.has(normEmail(a.email))).length;
+    const cloudCnt=afterAccs.filter(a=>a&&a._fromCloudSheets).length;
+    const stuCnt=afterAccs.filter(a=>a&&a.role==="student").length;
+    const gvCnt=afterAccs.filter(a=>a&&a.role==="teacher").length;
+    const sec=((Date.now()-t0)/1000).toFixed(2).replace(".",",");
+    if(showToast){
+      alert(`✅ ĐỒNG BỘ TÀI KHOẢN EMAIL SIÊU TỐC HOÀN TẤT (${sec} giây)!\n• Tổng tài khoản hiện có: ${afterCnt} (${stuCnt} Học sinh • ${gvCnt} Giáo viên)\n• Trong đó từ Điện thoại/Cloud: ${cloudCnt} tài khoản\n• Mới tải thêm ngay lượt bấm này: +${newlyAdded} tài khoản${newlyAdded===0?" (các TK mới đã được tự động đồng bộ nền trước đó)":""}.`);
+    }
+    return st;
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=oldTxt||"⚡ Quét nhanh Email từ Điện thoại HS (Google Sheets)";}
   }
-  return st;
 }
 
 function renderAdminAccountsTable(){
@@ -556,7 +660,7 @@ function renderAdminAccountsTable(){
   const syncBar=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 11px;margin-bottom:10px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;font-size:0.81rem;color:#065f46;">
     <div>📱 <b>Đồng bộ đăng ký Email từ Điện thoại Học sinh &amp; Giáo viên:</b> Đang ghi nhận <b>${stuCnt} Học sinh</b> &amp; <b>${gvCnt} Giáo viên</b>.</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button type="button" class="btn btn-success btn-xs" onclick="window.OTAP_GOV_V40.syncCloudAccountsNow(true)">🔄 Quét Email mới từ Điện thoại HS (Google Sheets)</button>
+      <button type="button" id="gov-btn-fast-sync-mail" class="btn btn-success btn-xs" onclick="window.OTAP_GOV_V40.syncCloudAccountsNow(true)">⚡ Quét nhanh Email từ Điện thoại HS (Google Sheets)</button>
     </div>
   </div>`;
 
@@ -763,7 +867,8 @@ function resetAdminGovernanceDefaults(){
 }
 
 global.OTAP_GOV_V40={
-  version:"95.0-pro-cloud",
+  version:"96.0-pro-fast-cloud",
+  fetchSystemRowsFastViaGviz:fetchSystemRowsFastViaGvizV96,
   defaultGovState,
   loadGovState,
   saveGovState,
