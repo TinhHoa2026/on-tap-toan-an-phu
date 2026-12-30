@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-30T02:08:29.607Z",
+  "updatedAt": "2026-12-30T02:38:42.713Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -65,6 +65,21 @@
   },
   "deletedAccountEmails": {},
   "accounts": [
+    {
+      "id": "ACC_my9i86ed",
+      "email": "hsu65872@gmail.com",
+      "role": "student",
+      "fullName": "Huỳnh Thanh Sử",
+      "cls": "10A1",
+      "phone": "0798705375",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:7010d88ea623dfd0",
+      "createdAt": "09:16:59 30/12/2026",
+      "updatedTs": 1798597019749,
+      "_fromCloudSheets": true
+    },
     {
       "id": "ACC_my9fc3yk",
       "email": "nguyentrongduc1602@gmail.com",
