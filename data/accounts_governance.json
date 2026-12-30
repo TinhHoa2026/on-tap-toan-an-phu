@@ -1,6 +1,6 @@
 {
-  "version": "41.1-pro",
-  "updatedAt": "2026-12-30T00:56:04.364Z",
+  "version": "95.0-pro-cloud",
+  "updatedAt": "2026-12-30T01:58:50.018Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -63,6 +63,7 @@
       "updatedTs": 1798451200402
     }
   },
+  "deletedAccountEmails": {},
   "accounts": [
     {
       "id": "ACC_my9fc3yk",
@@ -93,6 +94,51 @@
       "customLimits": null,
       "createdAt": "07:51:34 30/12/2026",
       "updatedTs": 1798591894244
+    },
+    {
+      "id": "ACC_my9di0up",
+      "email": "caothihuyentran190522@gmail.com",
+      "role": "student",
+      "fullName": "Cao Thị Huyền Trân",
+      "cls": "12A7",
+      "phone": "0974120540",
+      "note": "Học toán k12",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:72ac15eed7214005",
+      "createdAt": "07:04:41 30/12/2026",
+      "updatedTs": 1798589081041,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_my9dgb0m",
+      "email": "letrantq20000@gmail.com",
+      "role": "student",
+      "fullName": "Lê Trần Thảo Quyên",
+      "cls": "12A7",
+      "phone": "0352101243",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:ff6d5bd7fee9108f",
+      "createdAt": "07:03:20 30/12/2026",
+      "updatedTs": 1798589000902,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_my9dedxi",
+      "email": "huyentran070909@gmail.com",
+      "role": "student",
+      "fullName": "Trần Thị Mỹ Huyền",
+      "cls": "12A7",
+      "phone": "",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:67bbb9d901bc1088",
+      "createdAt": "07:01:51 30/12/2026",
+      "updatedTs": 1798588911366,
+      "_fromCloudSheets": true
     },
     {
       "id": "ACC_my8ofzzy",
