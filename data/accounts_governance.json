@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-30T12:23:09.291Z",
+  "updatedAt": "2026-12-30T13:29:32.250Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -1518,6 +1518,21 @@
       "passHash": "v41p:72ac15eed7214005",
       "createdAt": "07:04:41 30/12/2026",
       "updatedTs": 1798589081041,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_my9dgkfj",
+      "email": "baongoc391939@gmail.com",
+      "role": "student",
+      "fullName": "Đinh Đoàn Bảo Ngọc",
+      "cls": "12A7",
+      "phone": "0778638004",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:588d62ec7a40aaaf",
+      "createdAt": "07:03:33 30/12/2026",
+      "updatedTs": 1798589013103,
       "_fromCloudSheets": true
     },
     {
