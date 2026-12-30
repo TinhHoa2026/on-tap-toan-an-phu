@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-30T09:54:49.897Z",
+  "updatedAt": "2026-12-30T12:23:09.291Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -65,6 +65,21 @@
   },
   "deletedAccountEmails": {},
   "accounts": [
+    {
+      "id": "ACC_mya2dagg",
+      "email": "ntnyen.anphu@gmail.com",
+      "role": "teacher",
+      "fullName": "Nguyễn Thị Ngọc Yến",
+      "cls": "TỔ TOÁN",
+      "phone": "0333867416",
+      "note": "Toán",
+      "status": "pending",
+      "adminNote": "",
+      "passHash": "v41p:2466bf4bf3ca938c",
+      "createdAt": "18:40:50 30/12/2026",
+      "updatedTs": 1798630850608,
+      "_fromCloudSheets": true
+    },
     {
       "id": "ACC_my9xnvwv",
       "email": "duongthithuyduong111123@gmail.com",
