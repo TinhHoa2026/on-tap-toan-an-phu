@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2026-12-30T09:24:33.354Z",
+  "updatedAt": "2026-12-30T09:53:10.256Z",
   "acceptedRules": [
     {
       "id": "ACC_AUTO_STANDARD_EXAM_NAMING",
@@ -495,78 +495,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_EDIT_my6zo9de",
-      "_fp": "một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại a và loại b để làm ",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "lessonId": "T10_C2_B3",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "BPT_BAC_NHAT_2_AN_NGHIEM",
-      "title": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh tra",
-      "exemplarStem": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại $A$ và loại $B$. Để làm một khung tranh loại $A$, xưởng cần $2$ giờ công lao động và $1\\text{ kg}$ gỗ; để làm một khung tranh loạ",
-      "methodSummary": "Gọi $x$ và $y$ lần lượt là số lượng khung tranh loại $A$ và loại $B$ mà xưởng sản xuất trong một tuần ($x \\ge 0, y \\ge 0$). Theo đề bài, ta có hệ bất phương trình biểu thị các điều kiện ràng buộc: $\\left\\{ \\begin{array}{",
-      "sceneKey": "",
-      "createdAt": "28/12/2026",
-      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-      "lessonTitle": "Bài 3. Bất phương trình bậc nhất hai ẩn",
-      "archetypeKey": "T10_C2__CONG_DINH_DU_KHUNG_LOAI_MY",
-      "canonicalTitle": "Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh tra",
-      "sceneKeys": [],
-      "mergedCount": 474989023199232,
-      "levelTier": "chuan",
-      "updatedAt": "30/12/2026",
-      "manualOverride": true
-    },
-    {
-      "id": "PAT_PDF_my4gobry_3",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_MAX_DOANH_THU",
-      "title": "Bài toán tối ưu tuyến tính bằng hệ bất phương trình bậc nhất hai ẩn",
-      "methodSummary": "Gọi $x, y \\in \\mathbb{N}$ là số ly mỗi loại; lập hệ bất phương trình ràng buộc nguyên liệu và thời gian; vẽ miền nghiệm đa giác $OABC$ rồi tính hàm mục tiêu tại các đỉnh để tìm GTLN.",
-      "sampleStemLatex": "Gian hàng lớp $10\\text{A}2$ pha $x$ ly trà sữa ($100\\text{ ml}$ trà, $2$ phút, giá $24$ nghìn) và $y$ ly trà trái cây ($200\\text{ ml}$ trà, $3$ phút, giá $40$ nghìn) với tối đa $8000\\text{ ml}$ trà và $130$ phút. Tìm tổng doanh thu lớn nhất.",
-      "commonTraps": "Quên đổi $8$ lít sang $8000\\text{ ml}$, hoặc chỉ tính doanh thu ở hai đỉnh trên trục tọa độ mà bỏ sót giao điểm hai đường biên.",
-      "sceneKey": "mien_nghiem_doanh_thu",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C2_B4",
-      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-      "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-      "archetypeKey": "T10_C2_TOI_UU_HE_BPT_2_AN",
-      "canonicalTitle": "Bài toán tối ưu tuyến tính bằng hệ bất phương trình bậc nhất hai ẩn",
-      "sceneKeys": [
-        "mien_nghiem_doanh_thu"
-      ],
-      "mergedCount": 280159925619463800000,
-      "updatedAt": "30/12/2026"
-    },
-    {
-      "id": "PAT_PDF_my4gobs2_4",
-      "grade": "10",
-      "chapterId": "T10_C2",
-      "levelTier": "co_ban",
-      "source": "gemini_pro_pdf_batch",
-      "subtopic_tag": "QUY_HOACH_TUYEN_TINH_MIN_DINH_DUONG",
-      "title": "Tối thiểu hóa chi phí khẩu phần dinh dưỡng trên miền nghiệm không bị chặn",
-      "methodSummary": "Rút gọn hệ bất phương trình dạng $\\ge$; xác định 3 đỉnh góc của miền nghiệm không bị chặn ở góc phần tư thứ nhất; tính chi phí tại các đỉnh và đối chiếu điều kiện nguyên $x, y \\in \\mathbb{N}$.",
-      "sampleStemLatex": "Một vận động viên cần tối thiểu $700\\text{ kcal}$ và $32\\text{ g}$ đạm từ $x$ thanh loại A ($200\\text{ kcal}, 6\\text{ g}$ đạm, $25$ nghìn) và $y$ thanh loại B ($150\\text{ kcal}, 10\\text{ g}$ đạm, $22$ nghìn). Chi phí mua thấp nhất là bao nhiêu nghìn đồng?",
-      "commonTraps": "Gạch nhầm nửa mặt phẳng khi bất phương trình mang dấu $\\ge$ hoặc bỏ qua việc kiểm tra tọa độ đỉnh có nguyên hay không.",
-      "sceneKey": "mien_nghiem_dinh_duong",
-      "createdAt": "26/12/2026",
-      "lessonId": "T10_C2_B4",
-      "chapterTitle": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
-      "lessonTitle": "Bài 4. Hệ bất phương trình bậc nhất hai ẩn",
-      "archetypeKey": "T10_C2__BI_CHAN_CHI_DINH_DUONG_KHONG",
-      "canonicalTitle": "Tối thiểu hóa chi phí khẩu phần dinh dưỡng trên miền nghiệm không bị chặn",
-      "sceneKeys": [
-        "mien_nghiem_dinh_duong"
-      ],
-      "mergedCount": 280159925619463800000,
-      "updatedAt": "30/12/2026"
-    },
     {
       "id": "PAT_PDF_my4gobs6_5",
       "grade": "10",
@@ -1763,6 +1691,42 @@
       "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (15:49:51 30/12/2026).",
       "manualOverride": true,
       "updatedAt": "15:49:51 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798624387745_20",
+      "title": "Tập xác định của hàm số y = log 2 ( x − 3 ) là",
+      "canonicalTitle": "Tập xác định của hàm số y = log 2 ( x − 3 ) là",
+      "grade": "11",
+      "chapterId": "T11_C6",
+      "lessonId": "T11_C6_BT",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (16:44:42 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "16:44:42 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798624387745_96",
+      "title": "Nghiệm của phương trình 2 x + 1 = 8 là",
+      "canonicalTitle": "Nghiệm của phương trình 2 x + 1 = 8 là",
+      "grade": "11",
+      "chapterId": "T11_C6",
+      "lessonId": "T11_C6_BT",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (16:44:42 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "16:44:42 30/12/2026"
+    },
+    {
+      "id": "PAT_V91_1798624387745_81",
+      "title": "Tập nghiệm của bất phương trình log 3 x &lt; 2 là",
+      "canonicalTitle": "Tập nghiệm của bất phương trình log 3 x &lt; 2 là",
+      "grade": "11",
+      "chapterId": "T11_C6",
+      "lessonId": "T11_C6_BT",
+      "level": "NB",
+      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (16:44:42 30/12/2026).",
+      "manualOverride": true,
+      "updatedAt": "16:44:42 30/12/2026"
     }
   ],
   "runtimePatches": [
