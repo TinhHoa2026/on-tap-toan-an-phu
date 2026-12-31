@@ -9763,7 +9763,47 @@ function unwrapSingleCorruptedMtEqInnerV91(innerHtml){
 
   // Khôi phục các khối công thức cấu trúc đã bảo toàn
   work=work.replace(/\uE501(\d+)\uE502/g,function(_,i){return kept[Number(i)]||"";});
-  return work.replace(/^\{\s*|\s*\}$/g,"");
+  return stripOnlyUnmatchedEdgeBracesV105(work);
+}
+
+function stripOnlyUnmatchedEdgeBracesV105(str){
+  if(typeof str!=="string"||!str)return str;
+  let out=str;
+  // Chỉ gỡ ngoặc thừa ở mép ngoài khi SỐ NGOẶC MỞ != SỐ NGOẶC ĐÓNG (TUYỆT ĐỐI GIỮ NGUYÊN ℝ \ {0}, ℝ \ {kπ | k ∈ ℤ}!)
+  const countChar=function(s,c){let n=0;for(let i=0;i<s.length;i++)if(s[i]===c)n++;return n;};
+  let opens=countChar(out,"{"),closes=countChar(out,"}");
+  if(opens>closes&&/^\s*\{/.test(out)){
+    while(opens>closes&&/^\s*\{/.test(out)){out=out.replace(/^\s*\{/,"");opens--;}
+  }
+  if(closes>opens&&/\}\s*$/.test(out)){
+    while(closes>opens&&/\}\s*$/.test(out)){out=out.replace(/\}\s*$/,"");closes--;}
+  }
+  return out;
+}
+
+function autoHealUnclosedSetBracesV105(str){
+  if(typeof str!=="string"||str.indexOf("{")===-1)return str;
+  // Vá các biểu thức tập hợp kiểu ℝ \ {0 , ℝ \ {1. , ℝ \ {kπ | k ∈ ℤ . thiếu dấu '}' đóng
+  return str.replace(/((?:\\setminus|\\|[ℝℕℤℚ]\s*\\)\s*\{)([^{}<>]{1,120}?)(?=(?:<\/span>|\.\s|\.$|$|\s*(?:và|hoặc|với|nên|ta\s+có|khi|thì|\))))/g,function(full,prefix,body){
+    const cleanBody=body.replace(/\s+$/,"");
+    if(!cleanBody||cleanBody.indexOf("}")!==-1)return full;
+    const trail=body.slice(cleanBody.length);
+    return prefix+cleanBody+"}"+trail;
+  });
+}
+
+function isBrokenEmptyTfQuestionV105(q){
+  if(!q||String(q.type||"").toLowerCase()!=="tf")return false;
+  const sts=Array.isArray(q.statements)?q.statements:[];
+  if(sts.length<4)return true;
+  for(let i=0;i<4;i++){
+    const st=sts[i];
+    if(!st||typeof st!=="object")return true;
+    const raw=String(st.text||st.statement||st.content||"");
+    const plain=raw.replace(/<svg[\s\S]*?<\/svg>/gi,"[SVG]").replace(/<img[^>]*>/gi,"[IMG]").replace(/<[^>]+>/g," ").replace(/^\s*[a-d][\)\.\:\-]\s*/i,"").replace(/\s+/g," ").trim();
+    if(plain.length<3||/^(đúng|sai|true|false)$/i.test(plain))return true;
+  }
+  return false;
 }
 
 function repairBrokenRenderedMtEqV87(html){
@@ -9801,8 +9841,8 @@ function repairBrokenRenderedMtEqV87(html){
       continue;
     }
     let inner=html.slice(innerStart,closeStart);
-    // Luôn dọn <br> và ngoặc { } thừa rò rỉ sát mép mt-eq
-    inner=inner.replace(/<br\s*\/?>/gi," ").replace(/^\s*\{+|\}+\s*$/g,"");
+    // Luôn dọn <br> và CHỈ gỡ ngoặc { } thực sự lẻ/thừa ở mép mt-eq (V105: giữ nguyên 100% ngoặc cân bằng của tập hợp ℝ \ {0}, ℝ \ {kπ | k ∈ ℤ}!)
+    inner=stripOnlyUnmatchedEdgeBracesV105(inner.replace(/<br\s*\/?>/gi," "));
     const plain=inner.replace(/<svg\b[\s\S]*?<\/svg>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
     // Nếu khối mt-eq nuốt >= 2 từ tiếng Việt có dấu (và không chứa phân số/căn thức lớn) -> bóc trả về chữ tiếng Việt đứng chuẩn!
     if(countVietnameseDiacriticWordsV91(plain)>=2&&!/\bmt-frac\b|\bmt-sqrt\b|\bmt-cases\b/i.test(inner)){
@@ -9950,25 +9990,75 @@ function sanitizeSingleQuestionV78(q){
 }
 
 function runOneClickSitewideHygieneV78(){
-  if(!confirm("⚡ QUÉT & SỬA HÀNG LOẠT TOÀN BỘ NGÂN HÀNG + ĐỀ THI (0ms • 0đ API):\n\n1. Sửa 100% lỗi hiện chữ '\\n' thành ngắt dòng chuẩn.\n2. Tự động chuyển hàng loạt câu Toán 10 (Tập hợp, BPT 2 ẩn, Parabol) và Toán 11 (Lượng giác, Giới hạn/Liên tục, CSC/CSN, Đạo hàm cơ bản) đang nằm nhầm Khối 12 về đúng Khối/Chương/Bài.\n3. Gỡ bỏ toàn bộ BBT giả gắn nhầm vào câu không dùng đạo hàm.\n\nBấm OK để chạy ngay!"))return;
+  if(!confirm("⚡ QUÉT & SỬA HÀNG LOẠT TOÀN BỘ NGÂN HÀNG + ĐỀ THI (0ms • 0đ API):\n\n1. Sửa 100% lỗi hiện chữ '\\n' thành ngắt dòng chuẩn.\n2. Vá lỗi công thức tập hợp thiếu dấu đóng ngoặc '}' (ví dụ ℝ \\ {0 → ℝ \\ {0}).\n3. LOẠI BỎ toàn bộ câu Đúng/Sai bị rỗng nội dung các ý a) b) c) d).\n4. Tự động chuyển câu lạc khối về đúng Khối/Chương/Bài & gỡ BBT giả.\n\nBấm OK để chạy ngay!"))return;
 
-  const tot={nl:0,mathFix:0,moved10:0,moved11:0,moved12:0,movedCh:0,fakeBbt:0,scanned:0};
+  const tot={nl:0,mathFix:0,braceFix:0,removedEmptyTf:0,moved10:0,moved11:0,moved12:0,movedCh:0,fakeBbt:0,scanned:0};
   const acc=function(st){
     tot.nl+=st.nl;tot.mathFix+=(st.mathFix||0);tot.moved10+=st.moved10;tot.moved11+=st.moved11;tot.moved12+=(st.moved12||0);tot.movedCh+=(st.movedCh||0);tot.fakeBbt+=st.fakeBbt;tot.scanned++;
   };
+  const healBracesOnQ=function(q){
+    if(!q||typeof q!=="object")return;
+    const patchStr=function(s){
+      if(typeof s!=="string"||s.indexOf("{")===-1)return s;
+      const nx=autoHealUnclosedSetBracesV105(s);
+      if(nx!==s){tot.braceFix++;return nx;}
+      return s;
+    };
+    q.q=patchStr(q.q);
+    q.solution=patchStr(q.solution);
+    if(Array.isArray(q.options))q.options=q.options.map(patchStr);
+    if(Array.isArray(q.statements))q.statements.forEach(function(st){if(st&&st.text)st.text=patchStr(st.text);if(st&&st.explain)st.explain=patchStr(st.explain);});
+    if(q._rawSource&&typeof q._rawSource==="object"){
+      q._rawSource.q=patchStr(q._rawSource.q);
+      q._rawSource.solution=patchStr(q._rawSource.solution);
+      if(Array.isArray(q._rawSource.options))q._rawSource.options=q._rawSource.options.map(patchStr);
+      if(Array.isArray(q._rawSource.statements))q._rawSource.statements.forEach(function(st){if(st&&st.text)st.text=patchStr(st.text);});
+    }
+  };
 
-  // 1. ALL_QUESTIONS
+  // 1. ALL_QUESTIONS (kèm loại bỏ câu Đúng/Sai rỗng ý a-d & vá ngoặc '}')
+  const removedIds=new Set();
   const allQs=Array.isArray(global.ALL_QUESTIONS)?global.ALL_QUESTIONS:[];
-  allQs.forEach(function(q){acc(sanitizeSingleQuestionV78(q));});
+  const keptAll=[];
+  allQs.forEach(function(q){
+    if(!q)return;
+    if(isBrokenEmptyTfQuestionV105(q)){
+      if(q.id)removedIds.add(String(q.id));
+      tot.removedEmptyTf++;
+      tot.scanned++;
+      return;
+    }
+    healBracesOnQ(q);
+    acc(sanitizeSingleQuestionV78(q));
+    keptAll.push(q);
+  });
+  if(tot.removedEmptyTf>0&&Array.isArray(global.ALL_QUESTIONS)){
+    global.ALL_QUESTIONS=keptAll;
+  }
 
-  // 2. CUSTOM_WORD_QUESTIONS
+  // 2. CUSTOM_WORD_QUESTIONS & DELETED_BANK_QUESTION_IDS
   try{
     if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
       const saved=global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]);
       if(Array.isArray(saved)&&saved.length){
-        saved.forEach(function(q){sanitizeSingleQuestionV78(q);});
-        global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
+        const keptSaved=[];
+        saved.forEach(function(q){
+          if(!q)return;
+          if(isBrokenEmptyTfQuestionV105(q)||(q.id&&removedIds.has(String(q.id)))){
+            if(q.id)removedIds.add(String(q.id));
+            return;
+          }
+          healBracesOnQ(q);
+          sanitizeSingleQuestionV78(q);
+          keptSaved.push(q);
+        });
+        global.otapWriteJson("CUSTOM_WORD_QUESTIONS",keptSaved);
       }
+    }
+    if(removedIds.size>0&&typeof global.getDeletedBankQuestionIdsSet==="function"&&typeof global.saveDeletedBankQuestionIdsSet==="function"){
+      const delSet=global.getDeletedBankQuestionIdsSet();
+      removedIds.forEach(function(id){delSet.add(id);});
+      global.saveDeletedBankQuestionIdsSet(delSet);
     }
   }catch(_){}
 
@@ -10009,6 +10099,8 @@ function runOneClickSitewideHygieneV78(){
 
   alert(
     "✅ HOÀN TẤT QUÉT & SỬA HÀNG LOẠT ("+tot.scanned+" câu)!\n"
+    +"• Đã LOẠI BỎ câu Đúng/Sai rỗng ý a–d: "+tot.removedEmptyTf+" câu\n"
+    +"• Đã vá dấu đóng ngoặc tập hợp thiếu '}': "+tot.braceFix+" vị trí\n"
     +"• Đã sửa lỗi '\\n' thành xuống dòng: "+tot.nl+" vị trí\n"
     +"• Đã sửa lỗi công thức Toán (chữ nghiêng / dấu $ / ngoặc {} / <br>): "+tot.mathFix+" vị trí\n"
     +"• Đã chuyển câu lạc khối về Toán 10: "+tot.moved10+" câu\n"
@@ -10190,8 +10282,10 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V78={
-  version:"91.0-balanced-mteq-and-vector-notation-fix",
+  version:"105.0-brace-fix-and-tf-empty-cleanup",
   runSitewideHygiene:runOneClickSitewideHygieneV78,
+  isBrokenEmptyTfQuestion:isBrokenEmptyTfQuestionV105,
+  healUnclosedSetBraces:autoHealUnclosedSetBracesV105,
   fixNewlines:fixLiteralNewlinesInStringV78,
   repairBrokenRenderedMtEq:repairBrokenRenderedMtEqV87,
   repairForceVectorSvg:repairForceVectorSvgMathNotationV91,
@@ -10417,11 +10511,12 @@ function buildTargetedPromptV80(){
       :(qType==="tf"?"Đúng/Sai 4 ý a–d (\"tf\", BẮT BUỘC giữ \"level\":\""+qLevel+"\", đủ 4 mệnh đề trong \"statements\", KHÔNG toàn Đúng hoặc toàn Sai)":"Trả lời ngắn (\"short\", answer là 1 số duy nhất ≤ 4 ký tự, dấu phẩy thập phân)"));
 
   const tfLevelRule=qType==="tf"
-    ?(qLevel==="NB"
-      ?"- CHUẨN CÂU ĐÚNG/SAI MỨC NB (4 ý NB): Đề dẫn ngắn gọn, CẢ 4 Ý a, b, c, d ĐỀU Ở MỨC NHẬN BIẾT (4 câu NB — kiểm tra trực tiếp định nghĩa/tính chất/công thức/đọc bảng hoặc đồ thị ≤ 1 bước, mỗi statement gắn \"level\":\"NB\").\n"
-      :(qLevel==="TH"
-        ?"- CHUẨN CÂU ĐÚNG/SAI MỨC TH (2 NB + 2 TH): Đúng 2 ý a, b ở mức Nhận biết (\"level\":\"NB\") VÀ 2 ý c, d ở mức Thông hiểu (\"level\":\"TH\", biến đổi/tính toán 2 bước).\n"
-        :"- CHUẨN CÂU ĐÚNG/SAI MỨC VD (2 NB + 1 TH + 1 VD): Đúng 2 ý a, b ở mức Nhận biết (\"level\":\"NB\"), 1 ý c ở mức Thông hiểu (\"level\":\"TH\") VÀ 1 ý d ở mức Vận dụng (\"level\":\"VD\", tổng hợp/mô hình hóa ≥ 3 bước).\n"))
+    ?("- BẮT BUỘC VỚI CÂU ĐÚNG/SAI (\"type\":\"tf\"): Mảng \"statements\" PHẢI có ĐÚNG 4 phần tử tương ứng a), b), c), d). MỖI phần tử BẮT BUỘC có trường \"text\" ghi ĐẦY ĐỦ mệnh đề toán học cần xét Đúng/Sai (≥ 8 ký tự, ví dụ: \"Hàm số $y = \\\\sin x$ có tập giá trị là $[-1; 1]$.\"). TUYỆT ĐỐI CẤM để trống \"text\", TUYỆT ĐỐI CẤM chỉ ghi \"Đúng\"/\"Sai\", TUYỆT ĐỐI CẤM dồn nội dung mệnh đề sang \"solution\".\n"
+      +(qLevel==="NB"
+        ?"- CHUẨN CÂU ĐÚNG/SAI MỨC NB (4 ý NB): Đề dẫn ngắn gọn, CẢ 4 Ý a, b, c, d ĐỀU Ở MỨC NHẬN BIẾT (4 câu NB — kiểm tra trực tiếp định nghĩa/tính chất/công thức/đọc bảng hoặc đồ thị ≤ 1 bước, mỗi statement gắn \"level\":\"NB\").\n"
+        :(qLevel==="TH"
+          ?"- CHUẨN CÂU ĐÚNG/SAI MỨC TH (2 NB + 2 TH): Đúng 2 ý a, b ở mức Nhận biết (\"level\":\"NB\") VÀ 2 ý c, d ở mức Thông hiểu (\"level\":\"TH\", biến đổi/tính toán 2 bước).\n"
+          :"- CHUẨN CÂU ĐÚNG/SAI MỨC VD (2 NB + 1 TH + 1 VD): Đúng 2 ý a, b ở mức Nhận biết (\"level\":\"NB\"), 1 ý c ở mức Thông hiểu (\"level\":\"TH\") VÀ 1 ý d ở mức Vận dụng (\"level\":\"VD\", tổng hợp/mô hình hóa ≥ 3 bước).\n")))
     :"";
 
   const tfStmtLevels=qLevel==="NB"?["NB","NB","NB","NB"]:(qLevel==="TH"?["NB","NB","TH","TH"]:["NB","NB","TH","VD"]);
@@ -10523,6 +10618,10 @@ function registerGeneratedQuestionsToBankV80(arr,meta){
     if(normTp==="tf"){
       copy.statements=normalizeTfStatementsV92Local(copy.statements);
       delete copy.options;
+      // V105: Chặn tuyệt đối câu Đúng/Sai bị AI sinh rỗng nội dung các ý a) b) c) d)!
+      if(global.OTAP_V78&&typeof global.OTAP_V78.isBrokenEmptyTfQuestion==="function"&&global.OTAP_V78.isBrokenEmptyTfQuestion(copy)){
+        return null;
+      }
     }else if(normTp==="mcq"){
       if(Array.isArray(copy.options))copy.options=copy.options.map(function(o){return String(o||"").replace(/^[A-D][\.\)]\s*/i,"").trim();});
       if(global.OTAP_V93&&typeof global.OTAP_V93.resolveVerifiedMcqAnswer==="function"){
@@ -10558,7 +10657,7 @@ function registerGeneratedQuestionsToBankV80(arr,meta){
     copy.chapterId=canonLoc.chapterId;
     copy.lessonId=canonLoc.lessonId;
     return copy;
-  });
+  }).filter(Boolean);
 
   if(!prepared.length)return 0;
   if(typeof global.REGISTER_QUESTIONS==="function"){
@@ -12413,6 +12512,14 @@ function auditSingleQuestion8GatesV91(qObj,opts){
     if(!Array.isArray(qObj.statements)||qObj.statements.length!==4){
       errors.push("Chốt 4: Câu Đúng/Sai chưa đủ 4 mệnh đề a, b, c, d");
     }else{
+      const emptyTfIdx=[];
+      qObj.statements.forEach(function(s,si){
+        const stTxt=stripPlainV91((s&&s.text)||"").replace(/^[a-d][\)\.\:\-]\s*/i,"").trim();
+        if(stTxt.length<3||/^(đúng|sai|true|false)$/i.test(stTxt))emptyTfIdx.push("abcd"[si]||String(si+1));
+      });
+      if(emptyTfIdx.length>0){
+        errors.push("Chốt 4: Câu Đúng/Sai bị rỗng nội dung ở ý "+emptyTfIdx.join(", ")+")");
+      }
       const tCnt=qObj.statements.filter(function(s){return s&&s.correct===true;}).length;
       if(tCnt===0||tCnt===4)errors.push("Chốt 4: Câu Đúng/Sai bị toàn Đúng hoặc toàn Sai");
     }

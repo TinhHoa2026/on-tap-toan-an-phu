@@ -6715,6 +6715,14 @@ function auditQuestionForMastery10LevelsV95(q){
     if(sts.length<4){
       issues.push({code:"TF_COUNT",severity:"hard",msg:"Câu Đúng/Sai thiếu đủ 4 mệnh đề a, b, c, d"});
     }else{
+      const emptyIdx=[];
+      for(let ti=0;ti<4;ti++){
+        const stTxt=stripPlain((sts[ti]&&sts[ti].text)||"").replace(/^[a-d][\)\.\:\-]\s*/i,"").trim();
+        if(stTxt.length<3||/^(đúng|sai|true|false)$/i.test(stTxt))emptyIdx.push("abcd"[ti]);
+      }
+      if(emptyIdx.length>0){
+        issues.push({code:"TF_EMPTY_STATEMENT",severity:"hard",msg:"Câu Đúng/Sai bị RỖNG nội dung ý "+emptyIdx.join(", ")+") (cần xóa hoặc bổ sung mệnh đề)"});
+      }
       const bools=sts.slice(0,4).map(function(s){return global.OTAP_V93?global.OTAP_V93.parseStrictBool(s&&s.correct):Boolean(s&&s.correct);});
       const trueCnt=bools.filter(Boolean).length;
       if(trueCnt===0||trueCnt===4){
@@ -7754,7 +7762,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261231v104";
+    sc.src="js/otap_staff_bundle_v98.js?v=20261231v105";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -9023,7 +9031,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V98={
-  version:"104.0-matrix-zero-freeze",
+  version:"105.0-brace-fix-and-tf-hygiene",
   ensureStaffBundleLoaded:ensureStaffBundleLoadedV98,
   getBankInventoryByGrade:getBankInventoryByGradeV98,
   autoFillMatrixFromBank:autoFillMatrixFromBankV98,
