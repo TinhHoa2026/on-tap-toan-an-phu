@@ -8324,7 +8324,115 @@ function enhanceSolutionSvgWithAuxLinesV70(htmlStr,solText){
 /* =========================================================================
    2. HIỂN THỊ & BẢO TOÀN HÌNH VẼ TRONG HỘP THOẠI SỬA CÂU (KHÔNG BỊ MẤT HÌNH)
    ========================================================================= */
+function stripAllVisualsFromTextV106(str){
+  if(typeof str!=="string"||!str)return "";
+  let s=str;
+  s=s.replace(/<div\b[^>]*class=["'][^"']*(?:ms-svg-wrap|solution-vis-wrap|bbt-wrap|diag-wrap)[^"']*["'][^>]*>[\s\S]*?<\/div>/gi,"");
+  s=s.replace(/<svg\b[\s\S]*?<\/svg>/gi,"");
+  s=s.replace(/<img\b[^>]*>/gi,"");
+  s=s.replace(/\[(?:DIAGRAM|WEB_MODEL)\s*:\s*\{[\s\S]*?\}\s*\]/gi,"");
+  s=s.replace(/<div\b[^>]*>\s*🎨\s*Hình minh họa lời giải[\s\S]*?<\/div>/gi,"");
+  return s.replace(/(?:<br\s*\/?>\s*){3,}/gi,"<br><br>").replace(/\s{2,}/g," ").trim();
+}
+
+function mountAlwaysVisibleDeleteVisualButtonsV106(){
+  const addDelBtn=function(taId,btnId,label,kind){
+    const ta=document.getElementById(taId);
+    if(!ta||!ta.parentNode||document.getElementById(btnId))return;
+    const row=document.createElement("div");
+    row.id=btnId+"-wrap";
+    row.style.cssText="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;";
+    row.innerHTML="<button type='button' id='"+btnId+"' class='btn btn-outline btn-sm' style='padding:2px 9px;font-size:0.74rem;border-color:#dc2626;color:#dc2626;font-weight:700;' onclick=\"window.OTAP_V70.deleteAllVisualsFromEditor('"+kind+"')\">"+label+"</button>";
+    ta.parentNode.insertBefore(row,ta.nextSibling);
+  };
+  addDelBtn("eq-q","v106-del-q-vis","🗑️ Xóa hình Đề bài","question");
+  addDelBtn("eq-solution","v106-del-sol-vis","🗑️ Xóa hình Lời giải","solution");
+}
+
+function deleteAllVisualsFromEditorV106(kind){
+  const label=kind==="solution"?"Lời giải":"Đề bài";
+  const taId=kind==="solution"?"eq-solution":"eq-q";
+  const ta=document.getElementById(taId);
+  if(kind==="question"){
+    _v70Preserved.qVisualHtml="";
+  }else{
+    _v70Preserved.solVisualHtml="";
+  }
+  if(ta&&ta.value){
+    ta.value=stripAllVisualsFromTextV106(ta.value);
+  }
+  const qObj=global._editingQuestionBaseObj;
+  if(qObj){
+    const key=kind==="solution"?"solution":"q";
+    qObj[key]=stripAllVisualsFromTextV106(qObj[key]||"");
+    if(qObj._rawSource&&qObj._rawSource[key]){
+      qObj._rawSource[key]=stripAllVisualsFromTextV106(qObj._rawSource[key]);
+    }
+    qObj._bankEditedTs=Date.now();
+  }
+  renderPreservedVisualPreviewBoxesV70();
+  if(typeof global.otapShowToast==="function"){
+    global.otapShowToast("✅ Đã xóa hình vẽ của "+label+". Thầy có thể vẽ/dán hình mới rồi bấm Lưu.");
+  }
+}
+
+function deleteQuestionVisualDirectV106(qId,kind){
+  const targetId=String(qId||"").trim();
+  if(!targetId)return;
+  const label=kind==="solution"?"Lời giải":"Đề bài";
+  if(!confirm("🗑️ Xóa hình vẽ hiện có trong phần "+label+" của câu này?\n(Sau khi xóa thầy có thể bấm Sửa để vẽ hoặc dán hình mới.)"))return;
+  const key=kind==="solution"?"solution":"q";
+  const stripObj=function(obj){
+    if(!obj||String(obj.id)!==targetId)return false;
+    const before=String(obj[key]||"");
+    const after=stripAllVisualsFromTextV106(before);
+    let changed=(after!==before);
+    obj[key]=after;
+    if(obj._rawSource&&typeof obj._rawSource[key]==="string"){
+      const rb=obj._rawSource[key];
+      const ra=stripAllVisualsFromTextV106(rb);
+      if(ra!==rb){obj._rawSource[key]=ra;changed=true;}
+    }
+    if(changed)obj._bankEditedTs=Date.now();
+    return changed;
+  };
+  let anyChanged=false;
+  if(Array.isArray(global.ALL_QUESTIONS)){
+    global.ALL_QUESTIONS.forEach(function(q){if(stripObj(q))anyChanged=true;});
+  }
+  try{
+    if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
+      const saved=global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]);
+      let sHit=false;
+      saved.forEach(function(q){if(stripObj(q))sHit=true;});
+      if(sHit){global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);anyChanged=true;}
+      const pools=global.PUBLISHED_EXAM_POOLS||{};
+      const localPools=global.otapReadJson("AI_CLONED_EXAM_POOLS",{});
+      let pHit=false;
+      Object.keys(pools).forEach(function(eid){
+        let exHit=false;
+        (pools[eid]||[]).forEach(function(q){if(stripObj(q))exHit=true;});
+        if(exHit){localPools[eid]=pools[eid];pHit=true;anyChanged=true;}
+      });
+      if(pHit)global.otapWriteJson("AI_CLONED_EXAM_POOLS",localPools);
+    }
+  }catch(_){}
+  const pm=document.getElementById("preview-question-modal");
+  if(pm&&!pm.classList.contains("hidden")){
+    const qFresh=(global.ALL_QUESTIONS||[]).find(function(x){return x&&String(x.id)===targetId;});
+    if(qFresh&&typeof global.openPreviewQuestionModal==="function"){
+      global.openPreviewQuestionModal(qFresh);
+    }
+  }
+  const bp=document.getElementById("panel-bank");
+  if(bp&&!bp.classList.contains("hidden")&&typeof global.renderQuestionBankTreePanel==="function"){
+    global.renderQuestionBankTreePanel();
+  }
+  if(anyChanged)alert("✅ Đã xóa hình vẽ của "+label+"! Thầy có thể bấm Sửa để bổ sung hình mới.");
+}
+
 function renderPreservedVisualPreviewBoxesV70(){
+  mountAlwaysVisibleDeleteVisualButtonsV106();
   function mountBox(afterElId,boxId,label,html,kind){
     const anchor=document.getElementById(afterElId);
     const old=document.getElementById(boxId);
@@ -8336,7 +8444,7 @@ function renderPreservedVisualPreviewBoxesV70(){
     box.innerHTML=
       "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-size:0.78rem;'>"
         +"<b style='color:#0f766e;'>🖼️ "+label+" (được tự động giữ lại khi Xem thử &amp; Lưu)</b>"
-        +"<button type='button' class='btn btn-ghost btn-sm' style='padding:2px 8px;font-size:0.74rem;color:#dc2626;' onclick=\"window.OTAP_V70.removePreservedVisual('"+kind+"')\">🗑️ Gỡ hình này</button>"
+        +"<button type='button' class='btn btn-ghost btn-sm' style='padding:2px 8px;font-size:0.74rem;color:#dc2626;' onclick=\"window.OTAP_V70.deleteAllVisualsFromEditor('"+kind+"')\">🗑️ Xóa hình này</button>"
       +"</div>"
       +"<div style='max-width:340px;margin:0 auto;'>"+html+"</div>";
     if(anchor.parentNode){
@@ -8477,8 +8585,11 @@ if(document.readyState==="loading"){
 setTimeout(installVisualSyncHooksV70,600);
 
 global.OTAP_V70={
-  version:"70.0-visual-sync-and-sol-overlay",
+  version:"106.0-delete-visual-and-visual-sync",
   removePreservedVisual:removePreservedVisualV70,
+  deleteAllVisualsFromEditor:deleteAllVisualsFromEditorV106,
+  deleteQuestionVisualDirect:deleteQuestionVisualDirectV106,
+  stripAllVisuals:stripAllVisualsFromTextV106,
   enhanceSolutionSvg:enhanceSolutionSvgWithAuxLinesV70
 };
 })(window);;
@@ -8513,7 +8624,7 @@ function stripHtmlV72(s){
 
 function hasBbtVisualV72(htmlOrRaw){
   const s=String(htmlOrRaw||"");
-  return /data-bbt-spec|"diagramType"\s*:\s*"variation"|Bảng biến thiên/i.test(s);
+  return /data-bbt-spec|"diagramType"\s*:\s*"variation"|\[DIAGRAM\s*:\s*\{[^}]*"variation"/i.test(s);
 }
 
 function isDerivativeBbtQuestionV72(qObj){
@@ -8524,15 +8635,17 @@ function isDerivativeBbtQuestionV72(qObj){
   const solPlain=stripHtmlV72(qObj.solution||"");
   const combined=qPlain+" "+solPlain;
 
-  if(/^(T12_C2|T12_C3|T12_C5|T12_C6|T10_C5|T10_C8|T10_C9)$/.test(ch))return false;
-  if(/(tứ\s*phân\s*vị|mẫu\s*số\s*liệu|xác\s*suất|Oxyz|vectơ|phương\s*sai)/i.test(qPlain)&&ch!=="T12_C1")return false;
+  // V106: Loại trừ chặt chẽ tất cả các chương KHÔNG phải khảo sát hàm / ứng dụng đạo hàm (đặc biệt T11_C3 Thống kê, T10/T11/T12 phi đạo hàm!)
+  if(/^(T12_C2|T12_C3|T12_C4|T12_C5|T12_C6|T11_C1|T11_C2|T11_C3|T11_C4|T11_C5|T11_C6|T11_C7|T11_C8|T10_C1|T10_C2|T10_C3|T10_C4|T10_C5|T10_C6|T10_C7|T10_C8|T10_C9)$/.test(ch))return false;
+  if(/^(?:V92_)?(10|11)_T(10|11)_C[1-8]/i.test(String(qObj.id||"")))return false;
+  if(/(tứ\s*phân\s*vị|mẫu\s*số\s*liệu|ghép\s*nhóm|trung\s*vị|mốt|phương\s*sai|độ\s*lệch\s*chuẩn|xác\s*suất|Oxyz|vectơ|hình\s*chóp|lăng\s*trụ|cấp\s*số\s*(?:cộng|nhân))/i.test(qPlain)&&ch!=="T12_C1")return false;
 
   const isC1=(ch==="T12_C1"||ls.indexOf("T12_C1")===0);
-  const hasDerivKw=/(đồng\s*biến|nghịch\s*biến|đơn\s*điệu|cực\s*đại|cực\s*tiểu|cực\s*trị|giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất|lớn\s*nhất|nhỏ\s*nhất|tối\s*ưu|tối\s*đa|tối\s*thiểu|bảng\s*biến\s*thiên)/i.test(combined);
+  const hasDerivKw=/(đồng\s*biến|nghịch\s*biến|đơn\s*điệu|cực\s*đại|cực\s*tiểu|cực\s*trị|giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất|tiệm\s*cận|tối\s*ưu|bảng\s*biến\s*thiên)/i.test(combined);
   const hasDerivSym=/(f['′]\s*\(|y['′]\s*=|C['′]\s*\(|P['′]\s*\(|V['′]\s*\(|S['′]\s*\(|đạo\s*hàm)/i.test(combined);
 
   if(isC1&&(hasDerivKw||hasDerivSym))return true;
-  if(hasDerivKw&&hasDerivSym)return true;
+  if(hasDerivKw&&hasDerivSym&&ch==="T12_C1")return true;
   return false;
 }
 
@@ -8929,22 +9042,59 @@ function copyGeminiProBatchPromptV76(){
     };
   });
   const prompt=
-    "NHIỆM VỤ BỔ SUNG BẢNG BIẾN THIÊN (BBT) HÀNG LOẠT CHO "+compactItems.length+" CÂU TOÁN "+g+":\n"
-    +"Với mỗi câu bên dưới, hãy tạo đúng 1 đối tượng JSON Bảng biến thiên khớp 100% miền xác định, nghiệm y'=0, dấu y' và chiều mũi tên tăng/giảm.\n"
-    +"CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON HỢP LỆ:\n"
-    +"[{\"id\":\"...\",\"variation\":{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}}, ...]\n\n"
-    +"DANH SÁCH CÂU:\n"+JSON.stringify(compactItems);
+    "NHIỆM VỤ: Tạo JSON Bảng biến thiên (BBT) cho "+compactItems.length+" câu Ứng dụng đạo hàm Toán "+g+" bên dưới.\n"
+    +"QUY TẮC BẮT BUỘC (VI PHẠM LÀ WEB KHÔNG ĐỌC ĐƯỢC JSON):\n"
+    +"1. CHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON THUẦN [...] — KHÔNG giải thích ngoài JSON, KHÔNG bọc ```json, KHÔNG dùng dấu ngoặc kép cong (“”).\n"
+    +"2. GIỮ NGUYÊN CHÍNH XÁC từng \"id\" trong danh sách.\n"
+    +"3. Cấu trúc chuẩn của \"variation\":\n"
+    +"   • \"diagramType\": luôn là \"variation\".\n"
+    +"   • \"x\": mảng k phần tử tăng dần (VD: [\"-∞\",\"-1\",\"1\",\"+∞\"] hoặc [\"-∞\",\"1\",\"+∞\"]).\n"
+    +"   • \"yp\": mảng ĐÚNG (2*k - 1) phần tử xen kẽ [dấu, mốc, dấu, mốc, dấu].\n"
+    +"     - Mốc nghiệm đạo hàm dùng \"0\"; điểm không xác định / tiệm cận đứng dùng \"||\".\n"
+    +"     - VD hàm bậc 3 (k=4 -> yp 7 phần tử): \"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"], \"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"] hoặc đủ 7: [\"+\",\"0\",\"-\",\"0\",\"+\"] (chú ý: khoảng–mốc–khoảng–mốc–khoảng).\n"
+    +"     - VD hàm phân thức 1/1 (k=3 -> yp 3 phần tử): \"x\":[\"-∞\",\"1\",\"+∞\"], \"yp\":[\"-\",\"||\",\"-\"], \"y\":[\"2\",\"-∞||+∞\",\"2\"], \"yPos\":[\"mid\",\"low||high\",\"mid\"].\n"
+    +"   • \"y\": cùng số phần tử với \"x\". Tại tiệm cận đứng ghi \"-∞||+∞\" hoặc \"+∞||-∞\".\n"
+    +"   • \"yPos\": cùng số phần tử với \"x\", CHỈ dùng \"low\", \"mid\", \"high\" (hoặc \"low||high\", \"high||low\" tại \"||\").\n"
+    +"4. Nếu câu nào KHÔNG phải câu khảo sát hàm/đạo hàm (không lập được BBT), trả về: {\"id\":\"...\",\"skip\":true}.\n\n"
+    +"MẪU ĐẦU RA CHUẨN:\n"
+    +"[{\"id\":\"ID_1\",\"variation\":{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"4\",\"0\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low\",\"high\"]}},{\"id\":\"ID_2\",\"variation\":{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"1\",\"+∞\"],\"yp\":[\"-\",\"||\",\"-\"],\"y\":[\"2\",\"-∞||+∞\",\"2\"],\"yPos\":[\"mid\",\"low||high\",\"mid\"]}}]\n\n"
+    +"DANH SÁCH "+compactItems.length+" CÂU:\n"+JSON.stringify(compactItems);
 
   if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
     navigator.clipboard.writeText(prompt).then(function(){
       if(progEl){
         progEl.style.color="#0369a1";
-        progEl.textContent="📋 Đã sao chép Prompt cho "+compactItems.length+" câu thiếu BBT! Thầy dán sang Gemini Pro (0đ) rồi dán mảng JSON trả về vào ô bên dưới.";
+        progEl.textContent="📋 Đã sao chép Prompt CHUẨN JSON cho "+compactItems.length+" câu thiếu BBT! Thầy dán sang Gemini Pro (0đ) rồi dán mảng JSON trả về vào ô bên dưới.";
       }
-    },function(){prompt("Ctrl+C để sao chép:",prompt);});
+    },function(){window.prompt("Ctrl+C để sao chép:",prompt);});
   }else{
     window.prompt("Ctrl+C để sao chép:",prompt);
   }
+}
+
+function normalizeBbtSpecV106(spec){
+  if(!spec||typeof spec!=="object"||!Array.isArray(spec.x)||spec.x.length<2)return null;
+  const x=spec.x.map(function(v){return String(v==null?"":v).trim();});
+  let yp=Array.isArray(spec.yp)?spec.yp.map(function(v){return String(v==null?"":v).trim();}):[];
+  let y=Array.isArray(spec.y)?spec.y.map(function(v){return String(v==null?"":v).trim();}):[];
+  let yPos=Array.isArray(spec.yPos)?spec.yPos.map(function(v){return String(v==null?"":v).trim().toLowerCase();}):[];
+  // Chấp nhận cả dạng k (ví dụ ["+","||","+"]) hoặc dạng 2k-1 (xen kẽ dấu/mốc)
+  if(yp.length<3)return null;
+  if(y.length!==x.length){
+    y=x.map(function(_,i){return y[i]||"";});
+  }
+  const okPos=function(p){return /^(low|mid|high)(\|\|(low|mid|high))?$/.test(p);};
+  if(yPos.length!==x.length||yPos.some(function(p){return !okPos(p);})){
+    yPos=x.map(function(xv,i){
+      const yv=y[i]||"";
+      if(yv.indexOf("||")>=0)return yv.indexOf("-∞||+∞")>=0?"low||high":"high||low";
+      if(yPos[i]&&okPos(yPos[i]))return yPos[i];
+      if(yv==="-∞")return "low";
+      if(yv==="+∞")return "high";
+      return "mid";
+    });
+  }
+  return {diagramType:"variation",x:x,yp:yp,y:y,yPos:yPos};
 }
 
 function applyGeminiProBatchJsonV76(){
@@ -8953,25 +9103,43 @@ function applyGeminiProBatchJsonV76(){
   const raw=(inp&&inp.value||"").trim();
   if(!raw){alert("Thầy hãy dán mảng JSON trả về từ Gemini Pro trước.");return;}
   try{
-    const cleaned=raw.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```$/i,"").trim();
-    const mArr=cleaned.match(/\[[\s\S]*\]/);
-    if(!mArr)throw new Error("Không tìm thấy mảng JSON [...] hợp lệ.");
-    const arr=JSON.parse(mArr[0]);
-    if(!Array.isArray(arr)||!arr.length)throw new Error("Mảng JSON trống.");
-    const changedMap=new Map();
-    arr.forEach(function(item){
-      if(!item||!item.id)return;
-      const spec=item.variation||item.diagram||item;
-      if(spec&&spec.diagramType==="variation"&&Array.isArray(spec.x)&&Array.isArray(spec.yp)){
-        changedMap.set(String(item.id),spec);
+    const cleaned=raw.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/```json\s*/gi,"").replace(/```/g,"").trim();
+    let arr=null;
+    const startIdx=cleaned.indexOf("[");
+    if(startIdx>=0){
+      let depth=0,endIdx=-1;
+      for(let i=startIdx;i<cleaned.length;i++){
+        if(cleaned[i]==="[")depth++;
+        else if(cleaned[i]==="]"){depth--;if(depth===0){endIdx=i;break;}}
       }
+      if(endIdx>startIdx){
+        arr=JSON.parse(cleaned.slice(startIdx,endIdx+1));
+      }
+    }
+    if(!Array.isArray(arr)||!arr.length)throw new Error("Không tìm thấy mảng JSON [...] hợp lệ.");
+    const changedMap=new Map();
+    let skipped=0,invalid=0;
+    arr.forEach(function(item){
+      if(!item||!item.id){invalid++;return;}
+      if(item.skip===true){skipped++;return;}
+      const rawSpec=item.variation||item.diagram||item;
+      if(!rawSpec||rawSpec.diagramType!=="variation"){invalid++;return;}
+      const spec=normalizeBbtSpecV106(rawSpec);
+      if(!spec){invalid++;return;}
+      changedMap.set(String(item.id),spec);
     });
     syncBbtChangesAcrossAllStoresV76(changedMap);
     if(inp)inp.value="";
     refreshBatchBbtHubSummaryV76();
+    if(typeof global.renderQuestionBankTreePanel==="function"){
+      const bp=document.getElementById("panel-bank");
+      if(bp&&!bp.classList.contains("hidden"))global.renderQuestionBankTreePanel();
+    }
     if(progEl){
       progEl.style.color="#065f46";
-      progEl.textContent="✅ Đã gắn thành công "+changedMap.size+" Bảng biến thiên vào cả Ngân hàng & toàn bộ Đề thi!";
+      progEl.textContent="✅ Đã gắn thành công "+changedMap.size+" BBT vào Ngân hàng & Đề thi"
+        +(skipped?" • Bỏ qua "+skipped+" câu không phải đạo hàm":"")
+        +(invalid?" • "+invalid+" mục sai định dạng JSON":"")+"!";
     }
   }catch(err){
     alert("❌ Lỗi đọc JSON BBT: "+(err&&err.message?err.message:String(err)));

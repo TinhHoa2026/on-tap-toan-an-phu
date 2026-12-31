@@ -7762,7 +7762,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261231v105";
+    sc.src="js/otap_staff_bundle_v98.js?v=20261231v106";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -7853,9 +7853,32 @@ function installPerformanceOptimizationsV98(){
   }
   if(typeof global.openPreviewQuestionModal==="function"&&!global.openPreviewQuestionModal._v99TopZ){
     const origOpenPrev=global.openPreviewQuestionModal;
-    const wrapOpenPrev=function(){
+    const wrapOpenPrev=function(qArg){
       const r=origOpenPrev.apply(this,arguments);
-      elevateModalToBodyRootV101(document.getElementById("preview-question-modal"),100000);
+      const pqm=document.getElementById("preview-question-modal");
+      elevateModalToBodyRootV101(pqm,100000);
+      // V106: Thêm nút xóa nhanh hình vẽ ngay trong hộp Xem thử (chỉ dành cho GV/Admin)
+      try{
+        if(pqm&&isStaffV98()&&qArg&&typeof qArg==="object"&&qArg.id){
+          const oldBar=document.getElementById("v106-prev-del-vis-bar");
+          if(oldBar)oldBar.remove();
+          const hasQVis=/<svg\b|<img\b|\[DIAGRAM:/i.test(String(qArg.q||""));
+          const hasSolVis=/<svg\b|<img\b|\[DIAGRAM:/i.test(String(qArg.solution||""));
+          if(hasQVis||hasSolVis){
+            const box=pqm.querySelector(".modal-box")||pqm;
+            const bar=document.createElement("div");
+            bar.id="v106-prev-del-vis-bar";
+            bar.style.cssText="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:8px 0 4px;padding:6px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;";
+            const qidEsc=String(qArg.id).replace(/'/g,"\\'");
+            bar.innerHTML="<span style='font-size:0.78rem;color:#991b1b;font-weight:700;margin-right:auto;'>Hình sai? Xóa nhanh tại đây:</span>"
+              +(hasQVis?"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#dc2626;font-weight:700;padding:2px 9px;font-size:0.75rem;' onclick=\"window.OTAP_V70&&window.OTAP_V70.deleteQuestionVisualDirect('"+qidEsc+"','question')\">🗑️ Xóa hình Đề bài</button>":"")
+              +(hasSolVis?"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#dc2626;font-weight:700;padding:2px 9px;font-size:0.75rem;' onclick=\"window.OTAP_V70&&window.OTAP_V70.deleteQuestionVisualDirect('"+qidEsc+"','solution')\">🗑️ Xóa hình Lời giải</button>":"");
+            const footer=box.querySelector(".modal-footer");
+            if(footer&&footer.parentNode===box)box.insertBefore(bar,footer);
+            else box.appendChild(bar);
+          }
+        }
+      }catch(_){}
       return r;
     };
     wrapOpenPrev._v99TopZ=true;
@@ -9031,7 +9054,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V98={
-  version:"105.0-brace-fix-and-tf-hygiene",
+  version:"106.0-delete-visual-and-bbt-batch-fix",
   ensureStaffBundleLoaded:ensureStaffBundleLoadedV98,
   getBankInventoryByGrade:getBankInventoryByGradeV98,
   autoFillMatrixFromBank:autoFillMatrixFromBankV98,
