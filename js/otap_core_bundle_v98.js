@@ -6788,8 +6788,13 @@ function auditQuestionForMastery10LevelsV95(q){
 }
 
 function isQuestionQuarantinedFromMasteryV95(q){
+  if(!q||typeof q!=="object")return false;
+  const sig=(q._bankEditedTs||0)+":"+(q.grade||"")+":"+(q.type||"")+":"+(q.answer==null?"":String(q.answer))+":"+(q.q?String(q.q).length:0)+":"+(q.solution?String(q.solution).length:0);
+  if(q._v95QCacheSig===sig)return Boolean(q._v95QCacheVal);
   const res=auditQuestionForMastery10LevelsV95(q);
-  return Boolean(res.hardFail);
+  const hard=Boolean(res.hardFail);
+  try{q._v95QCacheSig=sig;q._v95QCacheVal=hard;}catch(_){}
+  return hard;
 }
 
 function autoFixSingleQuestionForMasteryV95(q){
@@ -7749,7 +7754,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261231v103";
+    sc.src="js/otap_staff_bundle_v98.js?v=20261231v104";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -7919,12 +7924,15 @@ function installPerformanceOptimizationsV98(){
 
   if(typeof global.renderMatrixBuilderTable==="function"&&!global.renderMatrixBuilderTable._v98Wrapped){
     const origMat=global.renderMatrixBuilderTable;
+    let _v104MatQuickTimer=null;
     const wrapMat=function(){
       const r=origMat.apply(this,arguments);
-      setTimeout(function(){
+      if(_v104MatQuickTimer)clearTimeout(_v104MatQuickTimer);
+      _v104MatQuickTimer=setTimeout(function(){
+        _v104MatQuickTimer=null;
         mountMatrixBankQuickBarV98();
         unlockMatrixCellInputsV99();
-      },30);
+      },80);
       return r;
     };
     wrapMat._v98Wrapped=true;
@@ -8097,9 +8105,16 @@ function cleanupRedundantButtonsV98(){
 /* ============================================================================
    PHẦN 2: SOẠN ĐỀ MA TRẬN LẤY NGUỒN TỪ NGÂN HÀNG CÓ SẴN CỦA WEB (1 CHẠM)
    ============================================================================ */
+const _v104InvCache={};
 function getBankInventoryByGradeV98(grade){
   const g=String(grade||"12");
-  const all=(global.ALL_QUESTIONS||[]).filter(function(q){
+  const srcArr=Array.isArray(global.ALL_QUESTIONS)?global.ALL_QUESTIONS:[];
+  const now=Date.now();
+  const hit=_v104InvCache[g];
+  if(hit&&hit.len===srcArr.length&&(now-hit.ts<2000)){
+    return hit.val;
+  }
+  const all=srcArr.filter(function(q){
     if(!q||!q.id||String(q.grade)!==g||q.type==="essay")return false;
     if(global.OTAP_V95&&typeof global.OTAP_V95.isQuestionQuarantinedFromMastery==="function"){
       if(global.OTAP_V95.isQuestionQuarantinedFromMastery(q))return false;
@@ -8118,7 +8133,9 @@ function getBankInventoryByGradeV98(grade){
     const lvKey=(lv==="NB"||lv==="VD")?lv:"TH";
     byLesson[lid][tp][lvKey].push(q);
   });
-  return {total:all.length,mcq:mcq,tf:tf,short:sh,nb:nb,th:th,vd:vd,byLesson:byLesson,all:all};
+  const res={total:all.length,mcq:mcq,tf:tf,short:sh,nb:nb,th:th,vd:vd,byLesson:byLesson,all:all};
+  _v104InvCache[g]={len:srcArr.length,ts:now,val:res};
+  return res;
 }
 
 function unlockMatrixCellInputsV99(){
@@ -9006,7 +9023,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V98={
-  version:"103.0-fix-redos-zero-freeze",
+  version:"104.0-matrix-zero-freeze",
   ensureStaffBundleLoaded:ensureStaffBundleLoadedV98,
   getBankInventoryByGrade:getBankInventoryByGradeV98,
   autoFillMatrixFromBank:autoFillMatrixFromBankV98,

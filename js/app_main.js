@@ -7464,30 +7464,34 @@ function renderMatrixBuilderTable(){
   if(typeof otapEnsureSplitBankLoadedForGrade==="function")otapEnsureSplitBankLoadedForGrade(grade);
   if(window.OTAP_WORD_EXAM&&Array.isArray(window._mbAttachedExamQuestions)&&window._mbAttachedExamQuestions.length>0){window.OTAP_WORD_EXAM.renderList();}
   const chapters=CURRICULUM_TREE[grade].chapters;
-  const gradeQs=window.ALL_QUESTIONS.filter(q=>q.grade===grade);
+  const gradeQs=window.ALL_QUESTIONS.filter(q=>q&&String(q.grade)===String(grade));
+  const chCountMap=Object.create(null);
+  const lsStatsMap=Object.create(null);
+  for(let i=0;i<gradeQs.length;i++){
+    const q=gradeQs[i];
+    const cid=q.chapterId||"";
+    chCountMap[cid]=(chCountMap[cid]||0)+1;
+    const lid=q.lessonId||"";
+    let st=lsStatsMap[lid];
+    if(!st){st={total:0,mcq:{NB:0,TH:0,VD:0},tf:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0}};lsStatsMap[lid]=st;}
+    st.total++;
+    const tp=st[q.type]?q.type:null;
+    if(tp){
+      const lv=(q.level==="NB"||q.level==="VD")?q.level:"TH";
+      st[tp][lv]++;
+    }
+  }
   let rows="";
   chapters.forEach(ch=>{
-    const chQs=gradeQs.filter(q=>q.chapterId===ch.id);
+    const chCnt=chCountMap[ch.id]||0;
     rows+=`
-<tr class="matrix-ch-row" style="background:#eff6ff;" onclick="toggleMatrixChapterRows('mb', '${ch.id}')"><td colspan="13" class="left" style="color:#1e3a8a; padding:9px 10px;"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"><span style="display:inline-flex; align-items:center; gap:6px;"><span class="collapse-chevron" id="mat-chev-mb-${ch.id}">▸</span><span>📂 ${ch.title}</span></span><span style="display:inline-flex; align-items:center; gap:6px;"><span class="q-badge">${ch.lessons.length} bài</span><span class="q-badge">Kho: ${chQs.length} câu</span><span class="q-badge" id="mb-ch-cnt-${ch.id}" style="background:#fff; color:#1e3a8a; border:1px solid #93c5fd;">Đã chọn: 0</span></span></div></td></tr>
+<tr class="matrix-ch-row" style="background:#eff6ff;" onclick="toggleMatrixChapterRows('mb', '${ch.id}')"><td colspan="13" class="left" style="color:#1e3a8a; padding:9px 10px;"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"><span style="display:inline-flex; align-items:center; gap:6px;"><span class="collapse-chevron" id="mat-chev-mb-${ch.id}">▸</span><span>📂 ${ch.title}</span></span><span style="display:inline-flex; align-items:center; gap:6px;"><span class="q-badge">${ch.lessons.length} bài</span><span class="q-badge">Kho: ${chCnt} câu</span><span class="q-badge" id="mb-ch-cnt-${ch.id}" style="background:#fff; color:#1e3a8a; border:1px solid #93c5fd;">Đã chọn: 0</span></span></div></td></tr>
 `;
     ch.lessons.forEach(ls=>{
-      const lQs=gradeQs.filter(q=>q.lessonId===ls.id);
-      const cMcqNB=lQs.filter(q=>q.type==='mcq'&&q.level==='NB').length;
-      const cMcqTH=lQs.filter(q=>q.type==='mcq'&&q.level==='TH').length;
-      const cMcqVD=lQs.filter(q=>q.type==='mcq'&&q.level==='VD').length;
-      const cTfNB=lQs.filter(q=>q.type==='tf'&&q.level==='NB').length;
-      const cTfTH=lQs.filter(q=>q.type==='tf'&&(q.level==='TH'||!q.level)).length;
-      const cTfVD=lQs.filter(q=>q.type==='tf'&&q.level==='VD').length;
-      const cShortNB=lQs.filter(q=>q.type==='short'&&q.level==='NB').length;
-      const cShortTH=lQs.filter(q=>q.type==='short'&&(q.level==='TH'||!q.level)).length;
-      const cShortVD=lQs.filter(q=>q.type==='short'&&q.level==='VD').length;
-      const cEssayNB=lQs.filter(q=>q.type==='essay'&&q.level==='NB').length;
-      const cEssayTH=lQs.filter(q=>q.type==='essay'&&(q.level==='TH'||!q.level)).length;
-      const cEssayVD=lQs.filter(q=>q.type==='essay'&&q.level==='VD').length;
+      const st=lsStatsMap[ls.id]||{total:0,mcq:{NB:0,TH:0,VD:0},tf:{NB:0,TH:0,VD:0},short:{NB:0,TH:0,VD:0},essay:{NB:0,TH:0,VD:0}};
       const cell=(tp,lv,mx,bg)=>`<td${bg?` style="background:${bg};"`:""}><input type="number" class="mb-cell" data-ch="${ch.id}" data-lesson="${ls.id}" data-type="${tp}" data-level="${lv}" min="0" max="${mx}" value="0" oninput="updateManualMatrixChapterBadge('${ch.id}')" onchange="updateManualMatrixChapterBadge('${ch.id}')"><br><small>(/${mx})</small></td>`;
       rows+=`
-<tr class="mat-ls-row hidden" data-mat-ch="mb_${ch.id}"><td class="left" style="padding-left:20px;min-width:190px;">📄 ${ls.title} <span class="q-badge">Kho: ${lQs.length}</span></td>${cell("mcq","NB",cMcqNB)}${cell("mcq","TH",cMcqTH)}${cell("mcq","VD",cMcqVD)}${cell("tf","NB",cTfNB,"#eff6ff")}${cell("tf","TH",cTfTH,"#eff6ff")}${cell("tf","VD",cTfVD,"#eff6ff")}${cell("short","NB",cShortNB,"#ecfdf5")}${cell("short","TH",cShortTH,"#ecfdf5")}${cell("short","VD",cShortVD,"#ecfdf5")}${cell("essay","NB",cEssayNB,"#f5f3ff")}${cell("essay","TH",cEssayTH,"#f5f3ff")}${cell("essay","VD",cEssayVD,"#f5f3ff")}</tr>
+<tr class="mat-ls-row hidden" data-mat-ch="mb_${ch.id}"><td class="left" style="padding-left:20px;min-width:190px;">📄 ${ls.title} <span class="q-badge">Kho: ${st.total}</span></td>${cell("mcq","NB",st.mcq.NB)}${cell("mcq","TH",st.mcq.TH)}${cell("mcq","VD",st.mcq.VD)}${cell("tf","NB",st.tf.NB,"#eff6ff")}${cell("tf","TH",st.tf.TH,"#eff6ff")}${cell("tf","VD",st.tf.VD,"#eff6ff")}${cell("short","NB",st.short.NB,"#ecfdf5")}${cell("short","TH",st.short.TH,"#ecfdf5")}${cell("short","VD",st.short.VD,"#ecfdf5")}${cell("essay","NB",st.essay.NB,"#f5f3ff")}${cell("essay","TH",st.essay.TH,"#f5f3ff")}${cell("essay","VD",st.essay.VD,"#f5f3ff")}</tr>
 `;
     });
   });

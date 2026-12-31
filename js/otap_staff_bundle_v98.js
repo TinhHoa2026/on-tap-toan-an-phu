@@ -6733,18 +6733,23 @@ async function loadExtraChapterJsonForGradeV60(grade){
   return p;
 }
 
+let _v104RefreshTimer=null;
 function refreshBankOrMatrixUiIfVisibleV60(){
-  try{
-    const bp=document.getElementById("panel-bank");
-    if(bp&&!bp.classList.contains("hidden")&&typeof global.renderQuestionBankTreePanel==="function"){
-      global.renderQuestionBankTreePanel();
-    }
-    const mb=document.getElementById("view-matrix-builder");
-    if(mb&&!mb.classList.contains("hidden")&&typeof global.renderMatrixBuilderTable==="function"){
-      global.renderMatrixBuilderTable();
-    }
-    renderAdminShareControlBarsV60();
-  }catch(_){}
+  if(_v104RefreshTimer)clearTimeout(_v104RefreshTimer);
+  _v104RefreshTimer=setTimeout(function(){
+    _v104RefreshTimer=null;
+    try{
+      const bp=document.getElementById("panel-bank");
+      if(bp&&!bp.classList.contains("hidden")&&typeof global.renderQuestionBankTreePanel==="function"){
+        global.renderQuestionBankTreePanel();
+      }
+      const mb=document.getElementById("view-matrix-builder");
+      if(mb&&!mb.classList.contains("hidden")&&typeof global.renderMatrixBuilderTable==="function"){
+        global.renderMatrixBuilderTable();
+      }
+      renderAdminShareControlBarsV60();
+    }catch(_){}
+  },180);
 }
 
 async function ensureFullAdminSharedBankV60(grade){
@@ -7157,8 +7162,10 @@ function installHooksV60(){
     const origMatrix=global.openTeacherMatrixModal;
     const wrappedMatrix=function(){
       const r=origMatrix.apply(this,arguments);
-      fetchRemoteShareConfigV60(true).then(function(){
-        return Promise.all(["10","11","12"].map(function(g){return ensureFullAdminSharedBankV60(g);}));
+      // V104 ZERO-FREEZE: Chỉ nạp khối đang chọn trên bảng Ma trận (không kéo đồng thời cả 3 khối gây treo)
+      const activeG=String((document.getElementById("mb-grade")&&document.getElementById("mb-grade").value)||global.selectedFolderGrade||"12");
+      fetchRemoteShareConfigV60(false).then(function(){
+        return ensureFullAdminSharedBankV60(activeG);
       }).catch(function(){});
       return r;
     };
