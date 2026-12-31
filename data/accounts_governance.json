@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-30T13:37:50.475Z",
+  "updatedAt": "2026-12-31T00:13:51.204Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -61,6 +61,11 @@
       "visibility": "shared",
       "ownerId": "admin",
       "updatedTs": 1798451200402
+    },
+    "DE_MT_12_3285": {
+      "visibility": "private",
+      "ownerId": "admin",
+      "updatedTs": 1798676031204
     }
   },
   "deletedAccountEmails": {},
@@ -84,6 +89,26 @@
         "maxAiEditsPerDay": 40,
         "maxPrivateStorageKB": 1500
       }
+    },
+    {
+      "id": "ACC_my8d5y89",
+      "email": "tranconglinhap@gmail.com",
+      "role": "teacher",
+      "fullName": "Trần Công Lĩnh",
+      "cls": "TỔ TOÁN",
+      "phone": "",
+      "note": "Admin cấp & duyệt trực tiếp",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:483238029a859314",
+      "customLimits": {
+        "maxAiExamsPerDay": 20,
+        "maxAiEditsPerDay": 40,
+        "maxPrivateStorageKB": 1500
+      },
+      "createdAt": "14:07:31 29/12/2026",
+      "updatedTs": 1798637844167,
+      "_fromCloudSheets": true
     },
     {
       "id": "ACC_my9xnvwv",
@@ -1704,25 +1729,6 @@
       "createdAt": "18:30:43 29/12/2026",
       "updatedTs": 1798543843360,
       "_fromCloudSheets": true
-    },
-    {
-      "id": "ACC_my8d5y89",
-      "email": "tranconglinhap@gmail.com",
-      "role": "teacher",
-      "fullName": "Trần Công Lĩnh",
-      "cls": "TỔ TOÁN",
-      "phone": "",
-      "note": "Admin cấp & duyệt trực tiếp",
-      "status": "approved",
-      "adminNote": "",
-      "passHash": "v41p:483238029a859314",
-      "customLimits": {
-        "maxAiExamsPerDay": 20,
-        "maxAiEditsPerDay": 40,
-        "maxPrivateStorageKB": 1500
-      },
-      "createdAt": "14:07:31 29/12/2026",
-      "updatedTs": 1798637844167
     },
     {
       "id": "ACC_my86jop8",
