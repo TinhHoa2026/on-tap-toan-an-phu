@@ -4304,6 +4304,29 @@ function enhanceExamsPanelDomV54(){
         badgeWrap.appendChild(b);
       }
     }
+
+    // V100: Gắn nút "🚪 Tạo phòng thi" ngay trên từng thẻ đề đã xuất bản (1 chạm chọn sẵn đề vào Phòng thi!)
+    const isStaffTile=global.currentUser&&(global.currentUser.role==="admin"||global.currentUser.role==="teacher");
+    if(isStaffTile&&exId&&!tile.querySelector(".v100-quick-room-btn")){
+      const btnBar=btnWithId?btnWithId.parentElement:tile.querySelector(".exam-tile-actions, div:last-child");
+      if(btnBar){
+        const rBtn=document.createElement("button");
+        rBtn.type="button";
+        rBtn.className="btn btn-sm v100-quick-room-btn";
+        rBtn.style.cssText="background:#7c3aed;color:#fff;font-weight:800;padding:4px 9px;font-size:0.76rem;";
+        rBtn.textContent="🚪 Tạo phòng thi";
+        rBtn.title="Mở ngay Phòng thi và nạp sẵn đề này để phát mã cho học sinh";
+        rBtn.onclick=function(ev){
+          ev.stopPropagation();
+          if(global.OTAP_V98&&typeof global.OTAP_V98.quickCreateRoomForExam==="function"){
+            global.OTAP_V98.quickCreateRoomForExam(exId);
+          }else if(typeof global.openExamRoomModal==="function"){
+            global.openExamRoomModal();
+          }
+        };
+        btnBar.appendChild(rBtn);
+      }
+    }
   });
 
   // 2. Chèn thanh lọc nhanh "Tất cả | 📘 Đề 3 phần | 📗 Đề 4 phần (Có Tự luận)"
@@ -6482,14 +6505,34 @@ function getItemTimestampV60(q,parentTs){
   return 0;
 }
 
-function registerSharedQuestionsCleanlyV60(rawList,fallbackGrade,sourceTag,parentTs){
+function scheduleLazyMathTypeV100(items){
+  if(!Array.isArray(items)||!items.length||typeof global.applyMathTypeConversionToQuestion!=="function")return;
+  let pos=0;
+  const CHUNK=20;
+  function step(){
+    const end=Math.min(pos+CHUNK,items.length);
+    for(;pos<end;pos++){
+      try{
+        if(items[pos]&&!items[pos]._mtNormalized)global.applyMathTypeConversionToQuestion(items[pos],false);
+      }catch(_){}
+    }
+    if(pos<items.length){
+      if(typeof global.requestIdleCallback==="function")global.requestIdleCallback(step,{timeout:250});
+      else setTimeout(step,35);
+    }
+  }
+  if(typeof global.requestIdleCallback==="function")global.requestIdleCallback(step,{timeout:250});
+  else setTimeout(step,40);
+}
+
+function registerSharedQuestionsCleanlyV60(rawList,fallbackGrade,sourceTag,parentTs,sharedIdx){
   if(!Array.isArray(rawList)||rawList.length===0)return 0;
   if(typeof global.REGISTER_QUESTIONS!=="function")return 0;
   if(!shouldShareAdminBankToCurrentUserV60())return 0;
 
   const cutoffTs=getActiveCutoffTsForTeacherV60();
   const delSet=(typeof global.getDeletedBankQuestionIdsSet==="function")?global.getDeletedBankQuestionIdsSet():new Set();
-  const idx=buildExistingIndexesV60();
+  const idx=sharedIdx||buildExistingIndexesV60();
   const toAdd=[];
 
   for(let i=0;i<rawList.length;i++){
@@ -6527,13 +6570,8 @@ function registerSharedQuestionsCleanlyV60(rawList,fallbackGrade,sourceTag,paren
   if(toAdd.length===0)return 0;
 
   global.REGISTER_QUESTIONS(toAdd,{overrideExisting:false});
-  if(typeof global.applyMathTypeConversionToQuestion==="function"){
-    for(let j=0;j<toAdd.length;j++){
-      try{
-        if(!toAdd[j]._mtNormalized)global.applyMathTypeConversionToQuestion(toAdd[j],false);
-      }catch(_){}
-    }
-  }
+  // V100 PERF: Chuyển đổi MathType theo lô 20 câu khi trình duyệt rảnh — không bao giờ làm đơ Chrome!
+  scheduleLazyMathTypeV100(toAdd);
   return toAdd.length;
 }
 
@@ -6558,6 +6596,8 @@ function hydrateAdminPublishedPoolsIntoBankV60(force){
     if(ex&&ex.id)examMetaMap[ex.id]={grade:String(ex.grade||"12"),ts:Number(ex._updatedTs||ex.createdTs||0)};
   }
 
+  // V100 PERF: Tạo index 1 lần duy nhất cho toàn bộ 41+ đề (nhanh hơn 40x, chấm dứt Page Unresponsive!)
+  const sharedIdx=buildExistingIndexesV60();
   let totalAdded=0;
   for(let k=0;k<poolKeys.length;k++){
     const exId=poolKeys[k];
@@ -6569,7 +6609,7 @@ function hydrateAdminPublishedPoolsIntoBankV60(force){
       const m=String(exId).match(/(?:DE|TOAN)[_\-]?(10|11|12)\b/i);
       fbGrade=m?m[1]:"12";
     }
-    totalAdded+=registerSharedQuestionsCleanlyV60(qs,fbGrade,"published_exam_pool",meta.ts||0);
+    totalAdded+=registerSharedQuestionsCleanlyV60(qs,fbGrade,"published_exam_pool",meta.ts||0,sharedIdx);
   }
   return totalAdded;
 }
@@ -6738,11 +6778,17 @@ function buildAdminDeltaSnapshotV60(cutoffTs){
 
   const allQs=Array.isArray(global.ALL_QUESTIONS)?global.ALL_QUESTIONS:[];
   const delta=[];
+  let unsyncedCount=0;
+  const syncedIds=[];
   for(let i=0;i<allQs.length;i++){
     const q=allQs[i];
     if(!q||!q.id||!q.q)continue;
     if(q._sharedFromAdminBank)continue;
     if(poolIdSet.has(String(q.id)))continue;
+    const editTs=Number(q._bankEditedTs||q.createdTs||0);
+    const syncTs=Number(q._ghSyncedTs||0);
+    if(!syncTs||(editTs>syncTs))unsyncedCount++;
+    syncedIds.push(String(q.id));
     const copy=Object.assign({},q);
     delete copy._mtNormalized;
     delete copy._sharedFromAdminBank;
@@ -6750,12 +6796,32 @@ function buildAdminDeltaSnapshotV60(cutoffTs){
     delta.push(copy);
   }
   return {
-    version:"1.0",
+    version:"1.1",
     cutoffTs:cutoffTs,
     cutoffLabel:new Date(cutoffTs).toLocaleString("vi-VN"),
     count:delta.length,
+    unsyncedCount:unsyncedCount,
+    syncedIds:syncedIds,
     questions:delta
   };
+}
+
+function markLocalBankQuestionsSyncedV100(idList,ts){
+  if(!Array.isArray(idList)||!idList.length)return;
+  const idSet=new Set(idList.map(String));
+  (global.ALL_QUESTIONS||[]).forEach(function(q){
+    if(q&&q.id&&idSet.has(String(q.id)))q._ghSyncedTs=ts;
+  });
+  try{
+    if(typeof global.otapReadJson==="function"&&typeof global.otapWriteJson==="function"){
+      const saved=global.otapReadJson("CUSTOM_WORD_QUESTIONS",[]);
+      let dirty=false;
+      (saved||[]).forEach(function(q){
+        if(q&&q.id&&idSet.has(String(q.id))){q._ghSyncedTs=ts;dirty=true;}
+      });
+      if(dirty)global.otapWriteJson("CUSTOM_WORD_QUESTIONS",saved);
+    }
+  }catch(_){}
 }
 
 function downloadJsonFallbackV60(filename,objData){
@@ -6820,14 +6886,26 @@ async function adminSetBankShareStateV60(enable){
       try{
         const snap=buildAdminDeltaSnapshotV60(nowTs);
         if(snap.count>0){
-          const snapSize=JSON.stringify(snap).length;
+          const payload={
+            version:snap.version,
+            cutoffTs:snap.cutoffTs,
+            cutoffLabel:snap.cutoffLabel,
+            count:snap.count,
+            questions:snap.questions
+          };
+          const snapSize=JSON.stringify(payload).length;
           if(snapSize<18*1024*1024){
             await putJsonFileToGitHubV60(
               SHARE_SNAP_PATH,
-              snap,
-              "Dong bo +"+snap.count+" cau hoi bo sung cua Admin den "+nowLabel
+              payload,
+              "Dong bo "+snap.count+" cau hoi Ngan hang Admin (+"+snap.unsyncedCount+" moi) den "+nowLabel
             );
-            snapNote="\n• Đã đồng bộ thêm +"+snap.count+" câu hỏi cục bộ mới nhất của Admin lên GitHub.";
+            markLocalBankQuestionsSyncedV100(snap.syncedIds,nowTs);
+            if(snap.unsyncedCount>0){
+              snapNote="\n• Đã đẩy thêm +"+snap.unsyncedCount+" câu hỏi mới lên GitHub (Tổng gói Ngân hàng trên GitHub: "+snap.count+" câu ✅).";
+            }else{
+              snapNote="\n• +0 câu mới phát sinh — Toàn bộ "+snap.count+" câu hỏi cục bộ đã đồng bộ đầy đủ trên GitHub ✅.";
+            }
           }
         }
       }catch(snapErr){

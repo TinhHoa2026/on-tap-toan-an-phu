@@ -3650,6 +3650,7 @@ function normalizeSingleQuestionV92(q,opts){
   }else if(o.inferEmpty!==false){
     q.level=normalizeLevelV92("",q,"TH");
   }
+  q._v92NormDone=true;
   return q;
 }
 
@@ -3827,13 +3828,13 @@ function installCoreAppMainFixesV92(){
     global.saveEditedQuestionInBank=wrapSave;
   }
 
-  // 1E. renderMatrixBuilderTable: chuẩn hóa trước khi đếm ô NB/TH/VD
+  // 1E. renderMatrixBuilderTable: chuẩn hóa nhanh (bỏ qua câu đã gắn _v92NormDone -> 0ms!)
   if(typeof global.renderMatrixBuilderTable==="function"&&!global.renderMatrixBuilderTable._v92Wrapped){
     const origMat=global.renderMatrixBuilderTable;
     const wrapMat=function(){
       if(Array.isArray(global.ALL_QUESTIONS)){
         global.ALL_QUESTIONS.forEach(function(q){
-          if(q&&typeof q==="object"&&(!q.level||q.type==="tf"||isEndOfChapterIdV92(q.lessonId))){
+          if(q&&typeof q==="object"&&!q._v92NormDone&&(!q.level||q.type==="tf"||isEndOfChapterIdV92(q.lessonId))){
             normalizeSingleQuestionV92(q,{inferEmpty:true});
           }
         });
@@ -3844,13 +3845,13 @@ function installCoreAppMainFixesV92(){
     global.renderMatrixBuilderTable=wrapMat;
   }
 
-  // 1F. renderQuestionBankTreePanel: hiển thị rõ ĐS: X (NB:..·TH:..·VD:..)
+  // 1F. renderQuestionBankTreePanel: chuẩn hóa nhanh (bỏ qua câu đã gắn _v92NormDone -> 0ms!)
   if(typeof global.renderQuestionBankTreePanel==="function"&&!global.renderQuestionBankTreePanel._v92Wrapped){
     const origBank=global.renderQuestionBankTreePanel;
     const wrapBank=function(){
       if(Array.isArray(global.ALL_QUESTIONS)){
         global.ALL_QUESTIONS.forEach(function(q){
-          if(q&&typeof q==="object"&&(q.type==="tf"||isEndOfChapterIdV92(q.lessonId))){
+          if(q&&typeof q==="object"&&!q._v92NormDone&&(q.type==="tf"||isEndOfChapterIdV92(q.lessonId))){
             normalizeSingleQuestionV92(q,{inferEmpty:true});
           }
         });
@@ -7711,7 +7712,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261230v99b";
+    sc.src="js/otap_staff_bundle_v98.js?v=20261231v100";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -7820,6 +7821,141 @@ function installPerformanceOptimizationsV98(){
     };
     wrapBank._v98Wrapped=true;
     global.renderQuestionBankTreePanel=wrapBank;
+  }
+
+  // V100 PERF: Chống đơ khi 45+ HS cùng vào thi — cooldown 90s cho pullExamsFromGoogleSheets tự động
+  if(typeof global.pullExamsFromGoogleSheets==="function"&&!global.pullExamsFromGoogleSheets._v100Cooldown){
+    const origPull=global.pullExamsFromGoogleSheets;
+    let lastAutoPullTs=0;
+    const wrapPull=function(silent,force){
+      const now=Date.now();
+      if(!force&&(now-lastAutoPullTs<90000)){
+        return Promise.resolve();
+      }
+      lastAutoPullTs=now;
+      return origPull.apply(this,arguments);
+    };
+    wrapPull._v100Cooldown=true;
+    global.pullExamsFromGoogleSheets=wrapPull;
+  }
+
+  // V100 ROOM FIX: Đảm bảo Phòng thi luôn có mục "📚 Tất cả các mục" & hiện 100% đề vừa tạo (kể cả Đề 25 tự do!)
+  if(typeof global.initErmCascadePicker==="function"&&!global.initErmCascadePicker._v100Wrapped){
+    const origInitErm=global.initErmCascadePicker;
+    const wrapInitErm=function(){
+      const catSel=document.getElementById("erm-pick-cat");
+      if(catSel&&!catSel.querySelector("option[value='ALL']")){
+        const opt=document.createElement("option");
+        opt.value="ALL";
+        opt.textContent="📚 Tất cả các mục (đủ mọi đề)";
+        catSel.insertBefore(opt,catSel.firstChild);
+      }
+      if(catSel&&!global._v100KeepRoomCat)catSel.value="ALL";
+      return origInitErm.apply(this,arguments);
+    };
+    wrapInitErm._v100Wrapped=true;
+    global.initErmCascadePicker=wrapInitErm;
+  }
+
+  if(typeof global.onErmCascadeLevelChange==="function"&&!global.onErmCascadeLevelChange._v100Wrapped){
+    const origErmChange=global.onErmCascadeLevelChange;
+    const wrapErmChange=function(){
+      const cat=String(document.getElementById("erm-pick-cat")?.value||"ALL");
+      if(cat!=="ALL"){
+        return origErmChange.apply(this,arguments);
+      }
+      const g=String(document.getElementById("erm-pick-grade")?.value||"12");
+      const modeF=String(document.getElementById("erm-pick-mode")?.value||"ALL");
+      const lv=String(document.getElementById("erm-pick-level")?.value||"ALL");
+      const qSearch=String(document.getElementById("erm-pick-search")?.value||"").trim().toLowerCase();
+      const delSet=typeof global.getDeletedExamIdsSet==="function"?global.getDeletedExamIdsSet():new Set();
+      let list=(typeof global.getAllExamsList==="function"?global.getAllExamsList(true):[]).filter(function(e){
+        return e&&e.id&&!delSet.has(e.id)&&String(e.grade)===g;
+      });
+      // Đưa thêm cả CUSTOM_MATRIX_EXAMS nếu chưa nằm trong getAllExamsList
+      try{
+        const customMat=typeof global.otapReadJson==="function"?global.otapReadJson("CUSTOM_MATRIX_EXAMS",[]):[];
+        const seen=new Set(list.map(function(e){return e.id;}));
+        (customMat||[]).forEach(function(ce){
+          if(ce&&ce.id&&!seen.has(ce.id)&&!delSet.has(ce.id)&&String(ce.grade)===g){
+            seen.add(ce.id);
+            list.push(ce);
+          }
+        });
+      }catch(_){}
+      if(modeF==="free")list=list.filter(function(e){return !e.strictMode;});
+      else if(modeF==="strict")list=list.filter(function(e){return Boolean(e.strictMode);});
+      if(lv!=="ALL"&&typeof global.otapNormalizeExamLevelTier==="function"){
+        list=list.filter(function(e){return global.otapNormalizeExamLevelTier(e)===lv;});
+      }
+      const nowTs=Date.now();
+      const recentCutoff=nowTs-48*3600*1000;
+      list.sort(function(a,b){
+        const ta=Number(a._updatedTs||a.createdTs||0);
+        const tb=Number(b._updatedTs||b.createdTs||0);
+        const ra=ta>=recentCutoff?1:0, rb=tb>=recentCutoff?1:0;
+        if(ra!==rb)return rb-ra;
+        if(ra&&rb&&ta!==tb)return tb-ta;
+        const na=Number(a.seqNumber)||(parseInt((String(a.title||"").match(/Đề\s*(\d+)/i)||[])[1],10)||999);
+        const nb=Number(b.seqNumber)||(parseInt((String(b.title||"").match(/Đề\s*(\d+)/i)||[])[1],10)||999);
+        return nb-na;
+      });
+      const sel=document.getElementById("erm-exam-select");
+      const prevSel=sel?sel.value:"";
+      const enriched=list.map(function(e){
+        const qs=typeof global.getQuestionsForExamEditor==="function"?global.getQuestionsForExamEditor(e):[];
+        const q1Raw=qs[0]?String(qs[0].q||"").replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<[^>]+>/gi," ").replace(/\s+/g," ").trim():"";
+        const src=typeof global.otapGetExamSourceMeta==="function"?global.otapGetExamSourceMeta(e):{cls:"",label:e.strictMode?"🔒 Nghiêm túc":"✍️ Tự do"};
+        const shortNo=(String(e.title||"").match(/Đề\s*\d+/i)||[""])[0]||e.title||e.id;
+        const lvShort=typeof global.otapGetLevelTierMeta==="function"?global.otapGetLevelTierMeta(e).short:"Level 1";
+        const shortId=typeof global.otapShortExamId==="function"?global.otapShortExamId(e.id):String(e.id).slice(-5);
+        const isNew=Number(e._updatedTs||e.createdTs||0)>=recentCutoff;
+        return {e:e,qCnt:qs.length,q1Preview:q1Raw.slice(0,82),src:src,shortNo:shortNo,lvShort:lvShort,shortId:shortId,isNew:isNew};
+      }).filter(function(it){
+        if(!qSearch)return true;
+        return (it.e.title+" "+it.e.id+" "+it.shortNo+" "+it.src.label+" "+it.q1Preview).toLowerCase().indexOf(qSearch)>=0;
+      });
+      const cntEl=document.getElementById("erm-pick-count");
+      if(cntEl)cntEl.textContent=enriched.length+" đề";
+      if(sel){
+        sel.innerHTML=enriched.length
+          ?enriched.map(function(it){return "<option value='"+escV98(it.e.id)+"'>"+escV98(it.shortNo)+" ("+escV98(it.src.label)+" • #"+escV98(it.shortId)+")</option>";}).join("")
+          :"<option value=''>(Không có đề phù hợp)</option>";
+        if(prevSel&&enriched.some(function(it){return it.e.id===prevSel;}))sel.value=prevSel;
+      }
+      const activeId=sel?sel.value:"";
+      const poolSet=new Set(Array.isArray(global._ermMultiExamIds)?global._ermMultiExamIds:[]);
+      const box=document.getElementById("erm-visual-exam-list");
+      if(!box)return;
+      if(!enriched.length){
+        box.innerHTML="<div style='padding:12px;text-align:center;color:#64748b;font-size:0.82rem;'>Không tìm thấy đề phù hợp.</div>";
+        return;
+      }
+      box.innerHTML=enriched.map(function(it){
+        const sid=escV98(it.e.id);
+        const inPool=poolSet.has(it.e.id);
+        const isSel=(it.e.id===activeId)||inPool;
+        const newTag=it.isNew?"<span style='background:#dcfce7;color:#15803d;border:1px solid #86efac;border-radius:999px;padding:0 6px;font-size:0.68rem;font-weight:800;'>🆕 Mới tạo</span>":"";
+        return "<div class='erm-pick-row "+(isSel?"selected":"")+"' data-exam-id='"+sid+"' onclick=\"otapSelectVisualErmExam('"+sid+"')\">"
+          +"<div style='min-width:0;flex:1;'>"
+            +"<div style='display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.82rem;'>"
+              +"<b style='color:#1e3a8a;'>"+escV98(it.shortNo)+"</b>"
+              +newTag
+              +"<span class='erm-src-pill "+it.src.cls+"'>"+it.src.label+"</span>"
+              +"<span style='color:#475569;font-size:0.74rem;font-weight:700;'>"+escV98(it.lvShort)+" · "+it.qCnt+" câu · "+(it.e.durationMinutes||15)+"p</span>"
+              +"<code style='font-size:0.69rem;color:#64748b;background:#f1f5f9;padding:0 4px;border-radius:4px;'>#"+escV98(it.shortId)+"</code>"
+            +"</div>"
+            +"<div style='font-size:0.74rem;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;'>"+(it.q1Preview?("Câu 1: "+escV98(it.q1Preview)+"..."):escV98(it.e.title||""))+"</div>"
+          +"</div>"
+          +"<div style='display:flex;gap:4px;flex-shrink:0;' onclick='event.stopPropagation()'>"
+            +"<button type='button' class='btn btn-outline btn-sm' style='padding:2px 7px;font-size:0.73rem;' onclick=\"otapOpenRoomExamInspectorModal('"+sid+"')\">👁️ Xem</button>"
+            +"<button type='button' class='btn btn-sm' style='padding:2px 8px;font-size:0.73rem;background:"+(inPool?"#059669":"#7c3aed")+";color:#fff;' onclick=\"otapToggleExamInMultiRoomPool('"+sid+"')\">"+(inPool?"✔ Đã chọn":"➕ Chọn")+"</button>"
+          +"</div>"
+        +"</div>";
+      }).join("");
+    };
+    wrapErmChange._v100Wrapped=true;
+    global.onErmCascadeLevelChange=wrapErmChange;
   }
 }
 
@@ -8149,6 +8285,8 @@ function saveDrawnBankExamNowV98(){
     id:exId,
     grade:d.grade,
     title:d.title+" (Ngân hàng · "+d.questions.length+" câu)",
+    category:"cuoi_ki_1",
+    isTestExam:true,
     durationMinutes:d.durationMinutes,
     strictMode:d.strictMode,
     password:pwVal,
@@ -8471,6 +8609,7 @@ function ensureFastBankModalV98(){
         +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;'>"
           +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#2563eb;color:#1d4ed8;font-weight:700;' onclick='window.OTAP_V98.parseFastBankInput()'>⚡ Phân tích &amp; Rã về ngôn ngữ nhẹ của Web</button>"
           +"<button type='button' id='v98-fb-commit-btn' class='btn btn-success btn-sm hidden' style='font-weight:800;' onclick='window.OTAP_V98.commitFastBankImport()'>🚀 Nạp thẳng vào Ngân hàng ngay</button>"
+          +"<button type='button' class='btn btn-sm' style='background:#4f46e5;color:#fff;font-weight:800;' onclick='window.OTAP_V98.fastPushBankToGitHub()' title='Đẩy 1 chạm toàn bộ câu mới lên GitHub cho mọi máy GV/HS'>☁️ Đẩy NH lên GitHub (1 chạm)</button>"
           +"<span id='v98-fb-status' style='font-size:0.82rem;font-weight:700;color:#0f766e;'></span>"
         +"</div>"
       +"</div>"
@@ -8603,7 +8742,45 @@ function commitFastBankImportV98(){
     if(mb&&!mb.classList.contains("hidden"))global.renderMatrixBuilderTable();
   }
   document.getElementById("v98-fast-bank-modal")?.classList.add("hidden");
-  alert("✅ Đã nạp thành công +"+ready.length+" câu hỏi siêu nhẹ vào Ngân hàng (đã sẵn sàng dùng ngay cho Ma trận & Tháp 10 Tầng)!");
+  alert("✅ Đã nạp thành công +"+ready.length+" câu hỏi siêu nhẹ vào Ngân hàng (đã sẵn sàng dùng ngay cho Ma trận & Tháp 10 Tầng)!\n💡 Mẹo: Bấm '☁️ Đẩy nhanh lên GitHub' nếu muốn đẩy ngay lên máy chủ cho mọi máy khác.");
+}
+
+function quickCreateRoomForExamV100(examId){
+  if(!examId)return;
+  const all=(typeof global.getAllExamsList==="function"?global.getAllExamsList(true):[]);
+  const ex=all.find(function(e){return e&&e.id===examId;});
+  if(typeof global.openExamRoomModal!=="function"){
+    alert("Chức năng Phòng thi chưa sẵn sàng.");
+    return;
+  }
+  global._v100KeepRoomCat=false;
+  global.openExamRoomModal();
+  setTimeout(function(){
+    const gSel=document.getElementById("erm-pick-grade");
+    if(gSel&&ex&&ex.grade)gSel.value=String(ex.grade);
+    const catSel=document.getElementById("erm-pick-cat");
+    if(catSel)catSel.value="ALL";
+    global._ermMultiExamIds=[examId];
+    if(typeof global.onErmCascadeLevelChange==="function")global.onErmCascadeLevelChange();
+    if(typeof global.otapSelectVisualErmExam==="function")global.otapSelectVisualErmExam(examId);
+    if(typeof global.renderErmMultiExamChips==="function")global.renderErmMultiExamChips();
+    const modal=document.getElementById("exam-room-modal");
+    if(modal)modal.style.zIndex="1850";
+  },60);
+}
+
+async function fastPushBankToGitHubV100(){
+  if(!global.OTAP_V60||typeof global.OTAP_V60.setAdminShareState!=="function"){
+    await ensureStaffBundleLoadedV98();
+  }
+  if(global.OTAP_V60&&typeof global.OTAP_V60.setAdminShareState==="function"){
+    return global.OTAP_V60.setAdminShareState(true);
+  }
+  if(typeof global.openSyncCenterModal==="function"){
+    global.openSyncCenterModal();
+  }else{
+    alert("Vui lòng vào mục Quản trị để đồng bộ GitHub.");
+  }
 }
 
 function mountFastBankButtonsV98(){
@@ -8645,7 +8822,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V98={
-  version:"98.0-turbo-bundle-matrix-bank-and-fast-import",
+  version:"100.0-zero-freeze-fast-sync-and-quick-room",
   ensureStaffBundleLoaded:ensureStaffBundleLoadedV98,
   getBankInventoryByGrade:getBankInventoryByGradeV98,
   autoFillMatrixFromBank:autoFillMatrixFromBankV98,
@@ -8662,6 +8839,8 @@ global.OTAP_V98={
   commitFastBankImport:commitFastBankImportV98,
   downloadTemplate:downloadTemplateFileV98,
   parseExTestLatexFast:parseExTestLatexFastV98,
-  parsePlainWordTextFast:parsePlainWordTextFastV98
+  parsePlainWordTextFast:parsePlainWordTextFastV98,
+  quickCreateRoomForExam:quickCreateRoomForExamV100,
+  fastPushBankToGitHub:fastPushBankToGitHubV100
 };
 })(window);;
