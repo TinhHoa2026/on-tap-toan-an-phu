@@ -7749,7 +7749,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261231v102";
+    sc.src="js/otap_staff_bundle_v98.js?v=20261231v103";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -9006,7 +9006,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V98={
-  version:"102.0-fix-admin-login-freeze",
+  version:"103.0-fix-redos-zero-freeze",
   ensureStaffBundleLoaded:ensureStaffBundleLoadedV98,
   getBankInventoryByGrade:getBankInventoryByGradeV98,
   autoFillMatrixFromBank:autoFillMatrixFromBankV98,
