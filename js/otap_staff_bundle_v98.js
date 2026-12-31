@@ -6505,24 +6505,68 @@ function getItemTimestampV60(q,parentTs){
   return 0;
 }
 
+const _v102MtQueue=[];
+const _v102MtQueuedSet=(typeof WeakSet==="function")?new WeakSet():null;
+let _v102MtRunning=false;
+
 function scheduleLazyMathTypeV100(items){
   if(!Array.isArray(items)||!items.length||typeof global.applyMathTypeConversionToQuestion!=="function")return;
-  let pos=0;
-  const CHUNK=20;
-  function step(){
-    const end=Math.min(pos+CHUNK,items.length);
-    for(;pos<end;pos++){
-      try{
-        if(items[pos]&&!items[pos]._mtNormalized)global.applyMathTypeConversionToQuestion(items[pos],false);
-      }catch(_){}
+  for(let i=0;i<items.length;i++){
+    const q=items[i];
+    if(!q||q._mtNormalized)continue;
+    if(_v102MtQueuedSet){
+      if(_v102MtQueuedSet.has(q))continue;
+      _v102MtQueuedSet.add(q);
     }
-    if(pos<items.length){
-      if(typeof global.requestIdleCallback==="function")global.requestIdleCallback(step,{timeout:250});
-      else setTimeout(step,35);
+    _v102MtQueue.push(q);
+  }
+  if(_v102MtRunning||_v102MtQueue.length===0)return;
+  _v102MtRunning=true;
+  function step(){
+    const t0=Date.now();
+    while(_v102MtQueue.length>0&&(Date.now()-t0<8)){
+      const q=_v102MtQueue.shift();
+      if(q&&!q._mtNormalized){
+        try{global.applyMathTypeConversionToQuestion(q,false);}catch(_){}
+        finally{q._mtNormalized=true;}
+      }
+    }
+    if(_v102MtQueue.length>0){
+      setTimeout(step,35);
+    }else{
+      _v102MtRunning=false;
     }
   }
-  if(typeof global.requestIdleCallback==="function")global.requestIdleCallback(step,{timeout:250});
-  else setTimeout(step,40);
+  setTimeout(step,50);
+}
+
+const _v102RegQueue=[];
+let _v102RegRunning=false;
+function enqueueRegisterQuestionsChunkedV102(items){
+  if(!Array.isArray(items)||items.length===0)return;
+  if(items.length<=80){
+    global.REGISTER_QUESTIONS(items,{overrideExisting:false});
+    scheduleLazyMathTypeV100(items);
+    return;
+  }
+  for(let i=0;i<items.length;i++)_v102RegQueue.push(items[i]);
+  if(_v102RegRunning)return;
+  _v102RegRunning=true;
+  function pump(){
+    const batch=_v102RegQueue.splice(0,80);
+    if(batch.length>0){
+      try{
+        global.REGISTER_QUESTIONS(batch,{overrideExisting:false});
+        scheduleLazyMathTypeV100(batch);
+      }catch(_){}
+    }
+    if(_v102RegQueue.length>0){
+      setTimeout(pump,25);
+    }else{
+      _v102RegRunning=false;
+    }
+  }
+  setTimeout(pump,20);
 }
 
 function registerSharedQuestionsCleanlyV60(rawList,fallbackGrade,sourceTag,parentTs,sharedIdx){
@@ -6569,9 +6613,8 @@ function registerSharedQuestionsCleanlyV60(rawList,fallbackGrade,sourceTag,paren
 
   if(toAdd.length===0)return 0;
 
-  global.REGISTER_QUESTIONS(toAdd,{overrideExisting:false});
-  // V100 PERF: Chuyển đổi MathType theo lô 20 câu khi trình duyệt rảnh — không bao giờ làm đơ Chrome!
-  scheduleLazyMathTypeV100(toAdd);
+  // V102 ZERO-FREEZE: Chia lô nạp 80 câu/lượt + nhường main thread 25ms để Admin đăng nhập không bao giờ bị Page Unresponsive
+  enqueueRegisterQuestionsChunkedV102(toAdd);
   return toAdd.length;
 }
 
@@ -6663,16 +6706,24 @@ async function loadExtraChapterJsonForGradeV60(grade){
   const p=(async function(){
     let totalAdded=0;
     const ts=Date.now();
+    const fetchedBatches=[];
     await Promise.all(paths.map(async function(relPath){
       try{
         const r=await fetch(relPath+"?v="+ts,{cache:"no-store"});
         if(!r.ok)return;
         const arr=await r.json();
         if(Array.isArray(arr)&&arr.length>0){
-          totalAdded+=registerSharedQuestionsCleanlyV60(arr,g,"github_chapter_json",0);
+          fetchedBatches.push(arr);
         }
       }catch(_){}
     }));
+    // V102 ZERO-FREEZE: Xây index 1 lần duy nhất cho tất cả file JSON chương trong khối thay vì lặp N lần!
+    if(fetchedBatches.length>0){
+      const sharedIdx=buildExistingIndexesV60();
+      for(let b=0;b<fetchedBatches.length;b++){
+        totalAdded+=registerSharedQuestionsCleanlyV60(fetchedBatches[b],g,"github_chapter_json",0,sharedIdx);
+      }
+    }
     _extraJsonLoadedGrades[g]=true;
     delete _extraJsonInFlight[g];
     return totalAdded;
@@ -7119,18 +7170,24 @@ function installHooksV60(){
     const origEnter=global.enterStaffPortal;
     const wrappedEnter=function(){
       const r=origEnter.apply(this,arguments);
+      // V102 ZERO-FREEZE: Trì hoãn nạp nền ngân hàng & nạp tuần tự theo khối (ưu tiên khối đang mở) để tránh đơ khi Admin vừa đăng nhập!
       setTimeout(function(){
         if(isStaffRoleV60()){
-          fetchRemoteShareConfigV60(true).then(function(){
+          fetchRemoteShareConfigV60(true).then(async function(){
             if(shouldShareAdminBankToCurrentUserV60()){
-              return Promise.all(["10","11","12"].map(function(g){return ensureFullAdminSharedBankV60(g);}));
+              const activeG=String(global.selectedFolderGrade||"12");
+              const order=[activeG].concat(["12","11","10"].filter(function(x){return x!==activeG;}));
+              for(let i=0;i<order.length;i++){
+                try{await ensureFullAdminSharedBankV60(order[i]);}catch(_){}
+                await new Promise(function(res){setTimeout(res,250);});
+              }
             }else if(isTeacherRoleV60()){
               stripAdminSharedQuestionsFromRamV60();
               refreshBankOrMatrixUiIfVisibleV60();
             }
           }).catch(function(){});
         }
-      },250);
+      },1200);
       return r;
     };
     wrappedEnter._v60Wrapped=true;
@@ -9706,8 +9763,9 @@ function repairBrokenRenderedMtEqV87(html){
   if(typeof html!=="string"||html.indexOf("mt-eq")===-1)return html;
   let out="",pos=0;
   const openRe=/<span\b[^>]*class="[^"]*\bmt-eq\b[^"]*"[^>]*>/gi;
-  let m;
+  let m,_outerGuard=0;
   while((m=openRe.exec(html))!==null){
+    if(++_outerGuard>2000){out+=html.slice(pos);return out;}
     if(m.index<pos)continue;
     out+=html.slice(pos,m.index);
     const openTag=m[0];
@@ -9715,8 +9773,9 @@ function repairBrokenRenderedMtEqV87(html){
     // Tìm thẻ đóng </span> cân bằng độ sâu (xử lý chính xác hàng trăm span con lồng bên trong!)
     const tokRe=/<\/?span\b[^>]*>/gi;
     tokRe.lastIndex=m.index;
-    let depth=0,endIdx=-1,closeStart=-1,sm;
+    let depth=0,endIdx=-1,closeStart=-1,sm,_innerGuard=0;
     while((sm=tokRe.exec(html))!==null){
+      if(++_innerGuard>5000)break;
       if(/^<\/span/i.test(sm[0])){
         depth--;
         if(depth===0){

@@ -3660,9 +3660,10 @@ function installCoreAppMainFixesV92(){
     const origReg=global.REGISTER_QUESTIONS;
     const wrappedReg=function(qArray,opts){
       if(Array.isArray(qArray)){
-        qArray.forEach(function(q){
-          if(q&&typeof q==="object")normalizeSingleQuestionV92(q,{inferEmpty:true});
-        });
+        for(let i=0;i<qArray.length;i++){
+          const q=qArray[i];
+          if(q&&typeof q==="object"&&!q._v92NormDone)normalizeSingleQuestionV92(q,{inferEmpty:true});
+        }
       }
       return origReg.call(this,qArray,opts);
     };
@@ -4800,19 +4801,55 @@ function scanAndHealBankAnswersV93(showAlert){
 function installV93IntegrityHooks(){
   if(typeof global.REGISTER_QUESTIONS==="function"&&!global.REGISTER_QUESTIONS._v93Wrapped){
     const origReg=global.REGISTER_QUESTIONS;
+    const _v93LazyQueue=[];
+    let _v93LazyRunning=false;
+    function verifySingleV93(q){
+      if(!q||typeof q!=="object"||q._v93VerifiedDone)return;
+      q._v93VerifiedDone=true;
+      if(q.type==="mcq"&&Array.isArray(q.options)&&q.options.length>=2){
+        resolveVerifiedMcqAnswerV93(q,true);
+      }else if(q.type==="short"){
+        resolveVerifiedShortAnswerV95(q,true);
+      }else if(q.type==="tf"&&Array.isArray(q.statements)){
+        q.statements.forEach(function(st){if(st)st.correct=parseStrictBoolV93(st.correct);});
+        reconcileTfStatementsWithSolutionV95(q,true);
+      }
+    }
+    function pumpV93Lazy(){
+      if(_v93LazyRunning)return;
+      _v93LazyRunning=true;
+      function step(){
+        const t0=Date.now();
+        while(_v93LazyQueue.length>0&&(Date.now()-t0<8)){
+          const q=_v93LazyQueue.shift();
+          try{verifySingleV93(q);}catch(_){}
+        }
+        if(_v93LazyQueue.length>0){
+          setTimeout(step,30);
+        }else{
+          _v93LazyRunning=false;
+        }
+      }
+      setTimeout(step,80);
+    }
     const wrapReg=function(qArray,opts){
       if(Array.isArray(qArray)){
-        qArray.forEach(function(q){
-          if(!q||typeof q!=="object")return;
-          if(q.type==="mcq"&&Array.isArray(q.options)&&q.options.length>=2){
-            resolveVerifiedMcqAnswerV93(q,true);
-          }else if(q.type==="short"){
-            resolveVerifiedShortAnswerV95(q,true);
-          }else if(q.type==="tf"&&Array.isArray(q.statements)){
-            q.statements.forEach(function(st){if(st)st.correct=parseStrictBoolV93(st.correct);});
-            reconcileTfStatementsWithSolutionV95(q,true);
+        // V102 ZERO-FREEZE: Nạp hàng loạt (>20 câu) đẩy xác thực regex/số học sang hàng đợi rảnh 8ms/khung hình
+        if(qArray.length>20){
+          for(let i=0;i<qArray.length;i++){
+            const q=qArray[i];
+            if(!q||typeof q!=="object"||q._v93VerifiedDone)continue;
+            if(q.type==="tf"&&Array.isArray(q.statements)){
+              for(let j=0;j<q.statements.length;j++){
+                if(q.statements[j])q.statements[j].correct=parseStrictBoolV93(q.statements[j].correct);
+              }
+            }
+            _v93LazyQueue.push(q);
           }
-        });
+          if(_v93LazyQueue.length>0)pumpV93Lazy();
+        }else{
+          qArray.forEach(function(q){verifySingleV93(q);});
+        }
       }
       return origReg.call(this,qArray,opts);
     };
@@ -7712,7 +7749,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261231v101";
+    sc.src="js/otap_staff_bundle_v98.js?v=20261231v102";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -7812,30 +7849,30 @@ function installPerformanceOptimizationsV98(){
     global.openPreviewQuestionModal=wrapOpenPrev;
   }
 
-  // V101 ZERO-FREEZE: Thay vòng lặp đồng bộ hàng nghìn câu trong loadQuestionBankForGrade bằng xử lý lô 12ms không đơ Chrome!
+  // V102 ZERO-FREEZE: Thay vòng lặp đồng bộ hàng nghìn câu trong loadQuestionBankForGrade bằng hàng đợi chống trùng 8ms không đơ Chrome!
   if(typeof global.loadQuestionBankForGrade==="function"&&!global.loadQuestionBankForGrade._v101NonBlocking){
     const _v101LazyQueue=[];
+    const _v101QueuedSet=(typeof WeakSet==="function")?new WeakSet():null;
     let _v101LazyRunning=false;
     function pumpLazyMathTypeV101(){
       if(_v101LazyRunning)return;
       _v101LazyRunning=true;
       function tick(){
         const t0=Date.now();
-        while(_v101LazyQueue.length>0&&(Date.now()-t0<12)){
+        while(_v101LazyQueue.length>0&&(Date.now()-t0<8)){
           const q=_v101LazyQueue.shift();
           if(q&&!q._mtNormalized&&typeof global.applyMathTypeConversionToQuestion==="function"){
             try{global.applyMathTypeConversionToQuestion(q,false);}catch(_){}
+            finally{q._mtNormalized=true;}
           }
         }
         if(_v101LazyQueue.length>0){
-          if(typeof global.requestIdleCallback==="function")global.requestIdleCallback(tick,{timeout:250});
-          else setTimeout(tick,35);
+          setTimeout(tick,35);
         }else{
           _v101LazyRunning=false;
         }
       }
-      if(typeof global.requestIdleCallback==="function")global.requestIdleCallback(tick,{timeout:250});
-      else setTimeout(tick,35);
+      setTimeout(tick,45);
     }
 
     const nonBlockingLoadBank=async function(grade,forceReload){
@@ -7858,10 +7895,17 @@ function installPerformanceOptimizationsV98(){
           });
         }));
       }
-      // KHÔNG chạy vòng lặp đồng bộ hàng nghìn câu! Đẩy sang hàng đợi rảnh 12ms/khung hình
+      // KHÔNG chạy vòng lặp đồng bộ hàng nghìn câu! Đẩy sang hàng đợi rảnh 8ms/khung hình (chống trùng bằng WeakSet)
       const allQs=Array.isArray(global.ALL_QUESTIONS)?global.ALL_QUESTIONS:[];
       for(let i=0;i<allQs.length;i++){
-        if(allQs[i]&&!allQs[i]._mtNormalized)_v101LazyQueue.push(allQs[i]);
+        const q=allQs[i];
+        if(q&&!q._mtNormalized){
+          if(_v101QueuedSet){
+            if(_v101QueuedSet.has(q))continue;
+            _v101QueuedSet.add(q);
+          }
+          _v101LazyQueue.push(q);
+        }
       }
       if(_v101LazyQueue.length>0)pumpLazyMathTypeV101();
       const bankPanel=document.getElementById("panel-bank");
@@ -8962,7 +9006,7 @@ if(document.readyState==="loading"){
 }
 
 global.OTAP_V98={
-  version:"100.0-zero-freeze-fast-sync-and-quick-room",
+  version:"102.0-fix-admin-login-freeze",
   ensureStaffBundleLoaded:ensureStaffBundleLoadedV98,
   getBankInventoryByGrade:getBankInventoryByGradeV98,
   autoFillMatrixFromBank:autoFillMatrixFromBankV98,
