@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-31T00:13:51.204Z",
+  "updatedAt": "2026-12-31T00:15:31.093Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -63,9 +63,9 @@
       "updatedTs": 1798451200402
     },
     "DE_MT_12_3285": {
-      "visibility": "private",
+      "visibility": "shared",
       "ownerId": "admin",
-      "updatedTs": 1798676031204
+      "updatedTs": 1798676131093
     }
   },
   "deletedAccountEmails": {},
