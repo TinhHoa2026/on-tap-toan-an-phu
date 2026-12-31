@@ -7712,7 +7712,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261231v100";
+    sc.src="js/otap_staff_bundle_v98.js?v=20261231v101";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -7765,16 +7765,37 @@ function installPerformanceOptimizationsV98(){
     global.applyRolePermissions=wrapAp;
   }
 
-  // 1C. Bọc các nút mở Ma trận / Ngân hàng + Đẩy nổi toàn cục cửa sổ Sửa câu & Xem thử lên trên cùng (z-index 1900+)
+  // 1C. Bọc các nút mở Ma trận / Ngân hàng + Đẩy nổi toàn cục cửa sổ Sửa câu & Xem thử lên trên cùng (z-index 99999 !important + body root)
+  if(!document.getElementById("v101-modal-top-css")){
+    const st=document.createElement("style");
+    st.id="v101-modal-top-css";
+    st.textContent=
+      "#edit-question-modal:not(.hidden){z-index:99999 !important;position:fixed !important;}"
+      +"#preview-question-modal:not(.hidden){z-index:100000 !important;position:fixed !important;}"
+      +"#exam-room-modal:not(.hidden){z-index:99990 !important;}"
+      +"#v101-more-menu-drop{position:absolute;top:calc(100% + 6px);right:0;min-width:230px;background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 28px rgba(15,23,42,0.22);padding:6px;z-index:5000;display:flex;flex-direction:column;gap:4px;}"
+      +"#v101-more-menu-drop button{width:100%;text-align:left;justify-content:flex-start;padding:7px 10px;border-radius:7px;font-size:0.83rem;font-weight:700;background:#f8fafc;color:#0f172a;border:1px solid #e2e8f0;cursor:pointer;}"
+      +"#v101-more-menu-drop button:hover{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;}";
+    if(document.head)document.head.appendChild(st);
+  }
+
+  function elevateModalToBodyRootV101(el,zVal){
+    if(!el)return;
+    try{
+      if(document.body&&el.parentNode!==document.body)document.body.appendChild(el);
+      el.classList.remove("hidden");
+      el.style.setProperty("z-index",String(zVal),"important");
+    }catch(_){}
+  }
+
   if(typeof global.openEditQuestionModal==="function"&&!global.openEditQuestionModal._v99TopZ){
     const origOpenEdit=global.openEditQuestionModal;
     const wrapOpenEdit=function(){
+      // Nếu Trung tâm Điều hành V97 đang mở, ẩn tạm để cửa sổ Sửa luôn thoáng rõ 100%
+      const cm=document.getElementById("v97-control-modal");
+      if(cm&&!cm.classList.contains("hidden"))cm.classList.add("hidden");
       const r=origOpenEdit.apply(this,arguments);
-      const eqm=document.getElementById("edit-question-modal");
-      if(eqm){
-        eqm.classList.remove("hidden");
-        eqm.style.zIndex="1900";
-      }
+      elevateModalToBodyRootV101(document.getElementById("edit-question-modal"),99999);
       return r;
     };
     wrapOpenEdit._v99TopZ=true;
@@ -7784,15 +7805,72 @@ function installPerformanceOptimizationsV98(){
     const origOpenPrev=global.openPreviewQuestionModal;
     const wrapOpenPrev=function(){
       const r=origOpenPrev.apply(this,arguments);
-      const pqm=document.getElementById("preview-question-modal");
-      if(pqm){
-        pqm.classList.remove("hidden");
-        pqm.style.zIndex="1950";
-      }
+      elevateModalToBodyRootV101(document.getElementById("preview-question-modal"),100000);
       return r;
     };
     wrapOpenPrev._v99TopZ=true;
     global.openPreviewQuestionModal=wrapOpenPrev;
+  }
+
+  // V101 ZERO-FREEZE: Thay vòng lặp đồng bộ hàng nghìn câu trong loadQuestionBankForGrade bằng xử lý lô 12ms không đơ Chrome!
+  if(typeof global.loadQuestionBankForGrade==="function"&&!global.loadQuestionBankForGrade._v101NonBlocking){
+    const _v101LazyQueue=[];
+    let _v101LazyRunning=false;
+    function pumpLazyMathTypeV101(){
+      if(_v101LazyRunning)return;
+      _v101LazyRunning=true;
+      function tick(){
+        const t0=Date.now();
+        while(_v101LazyQueue.length>0&&(Date.now()-t0<12)){
+          const q=_v101LazyQueue.shift();
+          if(q&&!q._mtNormalized&&typeof global.applyMathTypeConversionToQuestion==="function"){
+            try{global.applyMathTypeConversionToQuestion(q,false);}catch(_){}
+          }
+        }
+        if(_v101LazyQueue.length>0){
+          if(typeof global.requestIdleCallback==="function")global.requestIdleCallback(tick,{timeout:250});
+          else setTimeout(tick,35);
+        }else{
+          _v101LazyRunning=false;
+        }
+      }
+      if(typeof global.requestIdleCallback==="function")global.requestIdleCallback(tick,{timeout:250});
+      else setTimeout(tick,35);
+    }
+
+    const nonBlockingLoadBank=async function(grade,forceReload){
+      const g=String(grade||global.selectedFolderGrade||"12");
+      global._loadedBankGrades=global._loadedBankGrades||{};
+      if(!forceReload&&global._loadedBankGrades[g])return;
+      global._loadedBankGrades[g]=true;
+      try{if(typeof global.loadBankManifestOnce==="function")await global.loadBankManifestOnce();}catch(_){}
+      const folderPrefix="ngan-hang-de/khoi-"+g+"/";
+      const qFiles=Array.isArray(global.QUESTION_BANK_FILES)?global.QUESTION_BANK_FILES:[];
+      const defaultFiles=qFiles.filter(function(p){return String(p).indexOf("/khoi-"+g+"/")>=0;});
+      const manifestCache=(global._bankManifestCache&&Array.isArray(global._bankManifestCache[g]))?global._bankManifestCache[g]:[];
+      const manifestFiles=manifestCache.map(function(f){return (f.indexOf("ngan-hang-de/")===0||f.indexOf("./")===0)?f:(folderPrefix+f);});
+      const autoGradeBundle=folderPrefix+"ngan_hang_khoi_"+g+".js";
+      const allPaths=Array.from(new Set([].concat(defaultFiles,manifestFiles,[autoGradeBundle])));
+      if(typeof global.loadOptionalExternalScript==="function"){
+        await Promise.all(allPaths.map(function(path){
+          return new Promise(function(resolve){
+            global.loadOptionalExternalScript(path,function(){resolve(true);},function(){resolve(false);});
+          });
+        }));
+      }
+      // KHÔNG chạy vòng lặp đồng bộ hàng nghìn câu! Đẩy sang hàng đợi rảnh 12ms/khung hình
+      const allQs=Array.isArray(global.ALL_QUESTIONS)?global.ALL_QUESTIONS:[];
+      for(let i=0;i<allQs.length;i++){
+        if(allQs[i]&&!allQs[i]._mtNormalized)_v101LazyQueue.push(allQs[i]);
+      }
+      if(_v101LazyQueue.length>0)pumpLazyMathTypeV101();
+      const bankPanel=document.getElementById("panel-bank");
+      if(bankPanel&&!bankPanel.classList.contains("hidden")&&String(global.selectedFolderGrade)===g&&typeof global.renderQuestionBankTreePanel==="function"){
+        global.renderQuestionBankTreePanel();
+      }
+    };
+    nonBlockingLoadBank._v101NonBlocking=true;
+    global.loadQuestionBankForGrade=nonBlockingLoadBank;
   }
 
   if(typeof global.renderMatrixBuilderTable==="function"&&!global.renderMatrixBuilderTable._v98Wrapped){
@@ -8801,6 +8879,67 @@ function mountFastBankButtonsV98(){
   }
   const topBtn=document.getElementById("v98-top-fast-bank-btn");
   if(topBtn)topBtn.classList.remove("hidden");
+  compactStaffTopbarV101();
+}
+
+function compactStaffTopbarV101(){
+  if(!isStaffV98())return;
+  const bar=document.getElementById("staff-topbar-actions");
+  if(!bar)return;
+  // Gom các nút phụ (Giao việc AI, Điều hành, Nhóm HS, Thống kê, Bộ nhớ) vào 1 menu gọn "🧰 Tiện ích & AI ▾"
+  const secondaryTargets=[];
+  Array.from(bar.children).forEach(function(el){
+    if(!el||el.tagName!=="BUTTON")return;
+    if(el.id==="v101-more-menu-wrap"||el.id==="v101-more-menu-btn")return;
+    const txt=(el.textContent||"").trim();
+    if(/Giao việc AI|Điều hành|Nhóm HS|Thống kê|Bộ nhớ/i.test(txt)){
+      secondaryTargets.push(el);
+    }
+  });
+  if(secondaryTargets.length<2)return;
+
+  let wrap=document.getElementById("v101-more-menu-wrap");
+  if(!wrap){
+    wrap=document.createElement("div");
+    wrap.id="v101-more-menu-wrap";
+    wrap.style.cssText="position:relative;display:inline-flex;align-items:center;";
+    wrap.innerHTML=
+      "<button type='button' id='v101-more-menu-btn' class='btn btn-sm' style='background:#1e293b;color:#fff;font-weight:800;'>🧰 Tiện ích &amp; AI ▾</button>"
+      +"<div id='v101-more-menu-drop' class='hidden'></div>";
+    const adminBtn=document.getElementById("btn-top-admin");
+    if(adminBtn&&adminBtn.parentNode===bar)bar.insertBefore(wrap,adminBtn);
+    else bar.appendChild(wrap);
+
+    const toggleBtn=wrap.querySelector("#v101-more-menu-btn");
+    const drop=wrap.querySelector("#v101-more-menu-drop");
+    toggleBtn.onclick=function(ev){
+      ev.stopPropagation();
+      drop.classList.toggle("hidden");
+    };
+    if(!global._v101MoreMenuDocClick){
+      global._v101MoreMenuDocClick=true;
+      document.addEventListener("click",function(){
+        const d=document.getElementById("v101-more-menu-drop");
+        if(d)d.classList.add("hidden");
+      });
+    }
+  }
+  const drop=wrap.querySelector("#v101-more-menu-drop");
+  secondaryTargets.forEach(function(origBtn){
+    origBtn.style.display="none";
+    const key=(origBtn.id||origBtn.textContent||"").trim();
+    if(drop.querySelector("[data-v101-proxy='"+key.replace(/'/g,"")+"']"))return;
+    const item=document.createElement("button");
+    item.type="button";
+    item.setAttribute("data-v101-proxy",key.replace(/'/g,""));
+    item.textContent=(origBtn.textContent||"").trim();
+    item.onclick=function(ev){
+      ev.stopPropagation();
+      drop.classList.add("hidden");
+      origBtn.click();
+    };
+    drop.appendChild(item);
+  });
 }
 
 function bootV98(){
@@ -8809,6 +8948,7 @@ function bootV98(){
     ensureStaffBundleLoadedV98().then(function(){
       mountFastBankButtonsV98();
       cleanupRedundantButtonsV98();
+      setTimeout(compactStaffTopbarV101,450);
     });
   }else{
     cleanupRedundantButtonsV98();

@@ -13273,7 +13273,7 @@ function renderV97Body(){
       return `<div style="border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;margin-bottom:7px;background:#fff;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <div style="flex:1;min-width:240px;"><b>${esc(item.id)}</b> <span class="badge">Toán ${esc(item.grade)} · ${esc(item.lessonId)} · ${esc(item.level||"")}</span><div style="font-size:0.82rem;color:#334155;margin-top:3px;">${esc(preview)}</div></div>
         <div style="display:flex;gap:5px;align-items:center;">
-          <button type="button" class="btn btn-sm" onclick="if(typeof openEditQuestionModal==='function')openEditQuestionModal('${esc(item.id)}')">✏️ Sửa đề/nhãn</button>
+          <button type="button" class="btn btn-sm" onclick="OTAP_V97.openEditFromControl('${esc(item.id)}')">✏️ Sửa đề/nhãn</button>
         </div>
       </div>`;
     }).join("") || `<div style="padding:14px;color:#64748b;">Chưa có câu AI mới trong phiên. Bấm <b>Chạy tiếp (không giới hạn 18 câu)</b> bên trên.</div>`;
@@ -13307,7 +13307,7 @@ function renderV97Body(){
           <div><b>${esc(q.id)}</b> · <span style="color:#b91c1c;font-weight:700;">${esc(r.note)}</span><div style="font-size:0.82rem;">${esc(String(q.q||"").replace(/<[^>]+>/g," ").slice(0,120))}</div></div>
           <div style="display:flex;gap:5px;">
             <button type="button" class="btn btn-outline btn-sm" onclick="OTAP_V97.moveStatQuestion('${esc(q.id)}','${esc(r.targetGrade)}','${esc(r.targetChapter||"")}')">🏷️ Chuyển đúng</button>
-            <button type="button" class="btn btn-sm" onclick="if(typeof openEditQuestionModal==='function')openEditQuestionModal('${esc(q.id)}')">✏️ Sửa</button>
+            <button type="button" class="btn btn-sm" onclick="OTAP_V97.openEditFromControl('${esc(q.id)}')">✏️ Sửa</button>
           </div>
         </div>`).join("") || `<div style="padding:14px;color:#059669;font-weight:700;">✅ Phân loại Thống kê 10–11–12 đã chuẩn.</div>`}`;
     return;
@@ -13464,6 +13464,20 @@ global.OTAP_V97 = {
       global.OTAP_V95.openMasteryAuditorModal();
     }else{
       alert("Trạm Rà Soát đang nạp, thầy thử bấm lại sau 1 giây.");
+    }
+  },
+  openEditFromControl: (qid)=>{
+    // V101: Ẩn ngay Trung tâm Điều hành & đẩy cửa sổ Sửa câu lên tầng 99999 để 100% nổi rõ trên cùng!
+    const cm = document.getElementById("v97-control-modal");
+    if(cm) cm.classList.add("hidden");
+    if(typeof global.openEditQuestionModal==="function"){
+      global.openEditQuestionModal(qid);
+      const eqm = document.getElementById("edit-question-modal");
+      if(eqm){
+        if(eqm.parentNode !== document.body) document.body.appendChild(eqm);
+        eqm.classList.remove("hidden");
+        eqm.style.setProperty("z-index","99999","important");
+      }
     }
   },
   runMoreDaily: async ()=>{
