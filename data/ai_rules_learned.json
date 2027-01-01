@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T16:56:07.134Z",
+  "updatedAt": "2027-01-01T16:59:18.523Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_mycg7bzd",
-      "qFp": "công ty viễn thông thực hiện khảo sát thời gian gián đoạn mạng giây của hai trạm phát sóng a và b trạm a có ph",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Công ty viễn thông thực hiện khảo sát thời gian gián đoạn mạng (giây) của h\"",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "AUTO_ED_mycg7d39",
       "generalize": true,
@@ -318,16 +311,16 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và \"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd8mjjt",
+      "qFp": "một doanh nghiệp có hàm lợi nhuận theo sản lượng x nghìn sản phẩm là p x = -x^2 + 50x - 100 triệu đồng sản lượ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng x (nghìn sản phẩm) là P(x)\"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
-    {
-      "id": "ERR_BBT_SIGN_MISMATCH",
-      "code": "ERR_BBT_SIGN_MISMATCH",
-      "directive": "BẮT BUỘC đối chiếu chéo 100% dấu f'(x) và chiều mũi tên trên Bảng biến thiên với phương án đúng và lời giải (tuyệt đối cấm BBT vẽ dấu '+' trên (a;b) nhưng đáp án/lời giải ghi nghịch biến hoặc ngược lại).",
-      "count": 1,
-      "updatedAt": "26/12/2026"
-    },
     {
       "id": "ERR_ROUNDING_MISMATCH",
       "code": "ERR_ROUNDING_MISMATCH",
@@ -582,6 +575,14 @@
       "id": "OVR_myd86r51",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd8mjjt",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một doanh nghiệp có hàm lợi nhuận theo sản lượng x (nghìn sản phẩm) là P(x)\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
