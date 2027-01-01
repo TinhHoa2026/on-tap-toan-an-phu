@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2027-01-01T03:13:38.256Z",
+  "updatedAt": "2027-01-01T06:22:43.016Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -68,8 +68,57 @@
       "updatedTs": 1798676131093
     }
   },
-  "deletedAccountEmails": {},
+  "deletedAccountEmails": {
+    "giaap2@gmail.com": {
+      "updatedTs": 1798773178251
+    }
+  },
   "accounts": [
+    {
+      "id": "ACC_my9i86ed",
+      "email": "hsu65872@gmail.com",
+      "role": "student",
+      "fullName": "Huỳnh Thanh Sử",
+      "cls": "10A1",
+      "phone": "0798705375",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:41fcc41587eae0b8",
+      "createdAt": "09:16:59 30/12/2026",
+      "updatedTs": 1798783834656,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_my9vk3a0",
+      "email": "huyentran5762012@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Thị Huyền Trân",
+      "cls": "10A1",
+      "phone": "0399645675",
+      "note": "Toán 10",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:78220ccd17c7f26a",
+      "createdAt": "15:30:10 30/12/2026",
+      "updatedTs": 1798783823521,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_myclanx0",
+      "email": "nguyenthithaonhi963@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Thị Thảo Nhi",
+      "cls": "10A1",
+      "phone": "0798441372",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:71cd62b2174454f7",
+      "createdAt": "13:06:13 1/1/2027",
+      "updatedTs": 1798783573140,
+      "_fromCloudSheets": true
+    },
     {
       "id": "ACC_mycf4q1c",
       "email": "giaap2@gmail.com",
@@ -83,7 +132,8 @@
       "passHash": "v41p:1f63cb9f85b31e50",
       "customLimits": null,
       "createdAt": "10:13:38 1/1/2027",
-      "updatedTs": 1798773218256
+      "updatedTs": 1798773218256,
+      "_fromCloudSheets": true
     },
     {
       "id": "ACC_my9dgzpx",
@@ -546,21 +596,6 @@
       "_fromCloudSheets": true
     },
     {
-      "id": "ACC_my9i86ed",
-      "email": "hsu65872@gmail.com",
-      "role": "student",
-      "fullName": "Huỳnh Thanh Sử",
-      "cls": "10A1",
-      "phone": "0798705375",
-      "note": "",
-      "status": "approved",
-      "adminNote": "",
-      "passHash": "v41p:41fcc41587eae0b8",
-      "createdAt": "09:16:59 30/12/2026",
-      "updatedTs": 1798619439420,
-      "_fromCloudSheets": true
-    },
-    {
       "id": "ACC_my9vkpgj",
       "email": "xly98659@gmail.com",
       "role": "student",
@@ -663,21 +698,6 @@
       "passHash": "v41p:b2549badb130ffad",
       "createdAt": "15:30:20 30/12/2026",
       "updatedTs": 1798619420454,
-      "_fromCloudSheets": true
-    },
-    {
-      "id": "ACC_my9vk3a0",
-      "email": "huyentran5762012@gmail.com",
-      "role": "student",
-      "fullName": "Nguyễn Thị Huyền Trân",
-      "cls": "10A1",
-      "phone": "0399645675",
-      "note": "Toán 10",
-      "status": "approved",
-      "adminNote": "",
-      "passHash": "v41p:78220ccd17c7f26a",
-      "createdAt": "15:30:10 30/12/2026",
-      "updatedTs": 1798619410584,
       "_fromCloudSheets": true
     },
     {
@@ -1748,6 +1768,21 @@
       "_fromCloudSheets": true
     },
     {
+      "id": "ACC_my9dhmm2",
+      "email": "khoa03303@gmail.com",
+      "role": "student",
+      "fullName": "Trần Đăng Khoa",
+      "cls": "12A7",
+      "phone": "",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:07f650b528739f82",
+      "createdAt": "07:04:22 30/12/2026",
+      "updatedTs": 1798589062586,
+      "_fromCloudSheets": true
+    },
+    {
       "id": "ACC_my9dhm0q",
       "email": "phuongphuongtoto72@gmail.com",
       "role": "student",
@@ -2120,6 +2155,21 @@
       "passHash": "v41p:67bbb9d901bc1088",
       "createdAt": "07:01:51 30/12/2026",
       "updatedTs": 1798588911366,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_my8t7xkj",
+      "email": "vy9655524@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Phương Vy",
+      "cls": "10A1",
+      "phone": "0824312224",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:bb9f81f88fad5429",
+      "createdAt": "21:36:57 29/12/2026",
+      "updatedTs": 1798555017907,
       "_fromCloudSheets": true
     },
     {
