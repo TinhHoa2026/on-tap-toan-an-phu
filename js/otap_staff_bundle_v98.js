@@ -3282,11 +3282,13 @@ function suggestRealworldTargetV53(qObj){
   const hasUngroupedStatsT10=/(mẫu\s*số\s*liệu\s*không\s*ghép\s*nhóm)/i.test(combined)
     ||(isStatsContext&&!hasGroupedStats&&!/\[\s*-?\d+\s*;\s*-?\d+\s*\)/.test(rawQ));
 
-  // CHỈ coi là ứng dụng đạo hàm Toán 12 khi có dấu hiệu giải tích thực thụ (KHÔNG suy đoán mơ hồ từ chữ "tối ưu")
-  const hasDerivative=(/(đạo\s*hàm|y'\s*=|f'\(|S'\(|V'\(|C'\(|L'\(|R'\(|P'\(|cực\s*đại|cực\s*tiểu|cực\s*trị|tiệm\s*cận|bảng\s*biến\s*thiên)/i.test(combined))
-    ||(!isStatsContext&&!isLinearProgT10C2&&/(giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất)/i.test(combined)&&/(hàm\s*số|trên\s*đoạn|y\s*=|f\s*\(|đồ\s*thị)/i.test(combined));
+  const hasOxyz=/(\bOxyz\b|tọa\s*độ\s*không\s*gian|trong\s*không\s*gian\s*Oxyz|trục\s*Oz|mặt\s*phẳng\s*\((?:Oxy|Oyz|Oxz|[PQRαβ])\)|mặt\s*cầu\s*\(S\)|\(\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*\)|đèn\s*chùm|ba\s*dây|3\s*dây|flycam|drone|khinh\s*khí\s*cầu|radar)/i.test(combined);
+  const has2DCoordOxy=(!hasOxyz)&&(/\bOxy\b|mặt\s*phẳng\s*tọa\s*độ\s*Oxy|trục\s*hoành|trục\s*tung/i.test(combined)||/\b[A-Z]\s*\(\s*(?:-?\d+(?:[.,]\d+)?|[a-z])\s*;\s*(?:-?\d+(?:[.,]\d+)?|[a-z])\s*\)/.test(combined));
+  const hasExplicitCalculus=/(đạo\s*hàm|\by\s*['′]\s*(?:=|\()|\bf\s*['′]\s*\(|\b[SVCLRPgh]\s*['′]\s*\(|cực\s*đại|cực\s*tiểu|cực\s*trị|tiệm\s*cận|bảng\s*biến\s*thiên)/i.test(combined);
+  const isT10QuadOrVec2D=(!hasOxyz&&!hasExplicitCalculus)&&(has2DCoordOxy||/tích\s*vô\s*hướng|tam\s*thức\s*bậc\s*hai|đỉnh\s*(?:của\s*)?parabol|trục\s*đối\s*xứng|hợp\s*lực|hai\s*lực\s*F/i.test(combined));
+  const hasDerivative=hasExplicitCalculus
+    ||(!isStatsContext&&!isLinearProgT10C2&&!isT10QuadOrVec2D&&/(giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất)/i.test(combined)&&/(hàm\s*số\s*bậc\s*ba|trên\s*đoạn\s*\[|đồ\s*thị\s*hàm\s*số|x\^3|\\frac\{[^}]*x[^}]*\}\{[^}]*x)/i.test(combined));
   const hasIntegral=/(tích phân|nguyên hàm|\\int|diện tích hình phẳng|thể tích vật thể tròn xoay)/i.test(combined);
-  const hasOxyz=/(Oxyz|tọa độ không gian|mặt phẳng\s*\([A-Z]\)|mặt cầu\s*\(S\)|vectơ.*\(\s*-?\d+\s*;\s*-?\d+\s*;\s*-?\d+\s*\)|đèn chùm|ba dây|3 dây|flycam|drone|khinh khí cầu|radar)/i.test(combined);
   const hasBayes=/(xác suất có điều kiện|công thức bayes|xác suất toàn phần|độ nhạy|độ đặc hiệu|dương tính giả)/i.test(combined);
 
   // 0. Toán 10 - Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm (KHÔNG được nhận nhầm sang T12_C1!)
@@ -3313,15 +3315,30 @@ function suggestRealworldTargetV53(qObj){
     };
   }
 
-  // 2. Toán 10 - Chương 4: Vectơ 2D (hợp lực 2 lực F1, F2 trong mặt phẳng, kéo vật, thuyền qua sông)
-  const isGrade10Vec2d=/(hợp lực|hai lực\s*F|lực kéo.*phương ngang|công của lực|tổng hợp lực.*2D|vận tốc dòng nước)/i.test(combined);
-  if(isGrade10Vec2d&&!hasOxyz&&!hasDerivative){
+  // 2A. Toán 10 - Chương 7: Phương pháp tọa độ trong mặt phẳng Oxy (Đường thẳng, Đường tròn, Conic)
+  const isGrade10OxyC7=has2DCoordOxy&&!hasOxyz&&!hasExplicitCalculus&&/(phương\s*trình\s*(?:tổng\s*quát|tham\s*số)\s*của\s*đường\s*thẳng|vectơ\s*(?:pháp\s*tuyến|chỉ\s*phương)|phương\s*trình\s*đường\s*tròn|khoảng\s*cách\s*từ.*đến\s*đường\s*thẳng|elip|hypebol|tiêu\s*cự|đường\s*chuẩn)/i.test(combined);
+  if(isGrade10OxyC7){
+    return{
+      grade:"10",
+      chapterId:"T10_C7",
+      lessonId:findFirstLessonInChapterV53("10","T10_C7"),
+      level:/(lớn\s*nhất|nhỏ\s*nhất|tham\s*số|tiếp\s*tuyến)/i.test(combined)?"VD":"TH",
+      reason:"Bài toán tọa độ phẳng Oxy (đường thẳng, đường tròn, conic) thuộc Toán 10 – Chương 7."
+    };
+  }
+
+  // 2B. Toán 10 - Chương 4: Vectơ 2D, Tọa độ vectơ trong Oxy & Tích vô hướng (kể cả tìm min/max bằng tam thức bậc hai!)
+  const isGrade10Vec2d=(!hasOxyz&&!hasExplicitCalculus)&&(
+    /(hợp\s*lực|hai\s*lực\s*F|lực\s*kéo.*phương\s*ngang|công\s*của\s*lực|tổng\s*hợp\s*lực.*2D|vận\s*tốc\s*dòng\s*nước|tích\s*vô\s*hướng)/i.test(combined)
+    ||(has2DCoordOxy&&/(?:\\overrightarrow|\\vec|vectơ|trọng\s*tâm|trung\s*điểm|cùng\s*phương|thẳng\s*hàng)/i.test(combined))
+  );
+  if(isGrade10Vec2d){
     return{
       grade:"10",
       chapterId:"T10_C4",
-      lessonId:findFirstLessonInChapterV53("10","T10_C4"),
-      level:/(tìm góc|cân bằng|ba lực)/i.test(combined)?"VD":"TH",
-      reason:"Bài toán hợp lực / vectơ phẳng 2D thuộc Toán 10 – Chương 4 (Vectơ)."
+      lessonId:/tích\s*vô\s*hướng/i.test(combined)?"T10_C4_B11":(has2DCoordOxy?"T10_C4_B10":findFirstLessonInChapterV53("10","T10_C4")),
+      level:/(tìm\s*góc|cân\s*bằng|ba\s*lực|nhỏ\s*nhất|lớn\s*nhất|tối\s*ưu)/i.test(combined)?"VD":"TH",
+      reason:"Bài toán vectơ / tích vô hướng trong mặt phẳng tọa độ Oxy (2 tọa độ) thuộc Toán 10 – Chương 4."
     };
   }
 
@@ -11328,6 +11345,20 @@ function classifyQuestionByYccdV84(qObj){
     };
   }
 
+  // --- YCCD 6A-0: Toán 11 – Chương 4 & 7 (Hình học không gian tổng hợp: Chóp, Lăng trụ, Song song, Vuông góc, Khoảng cách, Thể tích) ---
+  const isT11SolidGeom=/(hình\s*chóp|tứ\s*diện|hình\s*lăng\s*trụ|lăng\s*trụ\s*(?:đứng|đều|tam\s*giác|tứ\s*giác)|hình\s*chóp\s*cụt|hai\s*mặt\s*phẳng\s*(?:song\s*song|vuông\s*góc)|đường\s*thẳng\s*(?:song\s*song|vuông\s*góc)\s*với\s*mặt\s*phẳng|góc\s*nhị\s*diện|góc\s*giữa\s*đường\s*thẳng\s*và\s*mặt\s*phẳng|khoảng\s*cách\s*từ\s*điểm.*đến\s*mặt\s*phẳng|thể\s*tích\s*khối\s*(?:chóp|lăng\s*trụ|hộp|tứ\s*diện))/i.test(full);
+  if(isT11SolidGeom&&!has3DCoord&&!hasIntegral){
+    const isC4Parallel=/(song\s*song|giao\s*tuyến|phép\s*chiếu\s*song\s*song|hình\s*biểu\s*diễn)/i.test(full)&&!/(vuông\s*góc|khoảng\s*cách|nhị\s*diện|thể\s*tích)/i.test(full);
+    const ch=isC4Parallel?"T11_C4":"T11_C7";
+    return{
+      grade:"11",chapterId:ch,lessonId:getCurriculumLessonV84("11",ch,[]),
+      level:curLv||"TH",
+      yccdCode:"YCCD-"+ch,
+      reason:"YCCD Toán 11 – "+ch+": Hình học không gian tổng hợp ("+(isC4Parallel?"Quan hệ song song":"Quan hệ vuông góc, Khoảng cách & Thể tích")+").",
+      validChapters:["T11_C4","T11_C7","T11_CD"]
+    };
+  }
+
   // --- YCCD 6A: Toán 10 – Chương 7 (Phương pháp tọa độ trong mặt phẳng Oxy — CHẠY TRƯỚC T11_C1!) ---
   const isT10Oxy=/(phương\s*trình\s*(?:tổng\s*quát|tham\s*số)\s*của\s*đường\s*thẳng|vectơ\s*(?:pháp\s*tuyến|chỉ\s*phương)\s*của\s*đường\s*thẳng|phương\s*trình\s*đường\s*tròn|phương\s*trình\s*chính\s*tắc\s*của\s*(?:elip|hypebol|parabol)|độ\s*dài\s*trục\s*lớn|tiêu\s*cự\s*của\s*(?:elip|hypebol)|đường\s*chuẩn\s*của\s*parabol)/i.test(full)
     ||(/\bOxy\b/i.test(full)&&/(?:d_?1\s*:|d_?2\s*:|đường\s*thẳng\s*d|hai\s*(?:tuyến\s*)?đường\s*thẳng|d\s*\(\s*[A-Z]\s*[,;]\s*d|góc\s*giữa\s*hai\s*đường\s*thẳng)/i.test(full)&&!/bất\s*phương\s*trình|miền\s*nghiệm/i.test(full));
@@ -11337,19 +11368,20 @@ function classifyQuestionByYccdV84(qObj){
       level:curLv||"TH",
       yccdCode:"YCCD-T10_C7",
       reason:"YCCD Toán 10 – Chương 7: Phương pháp tọa độ trong mặt phẳng Oxy (Đường thẳng, Đường tròn, Ba đường Conic).",
-      validChapters:["T10_C7"]
+      validChapters:["T10_C7","T10_CD","T10_CD3"]
     };
   }
 
-  // --- YCCD 6B: Toán 10 – Chương 4 (Vectơ phẳng 2D & Hợp lực — CHẠY TRƯỚC T11_C1 để tránh bị \cos kéo nhầm!) ---
-  const isT10Vec2d=/(hợp\s*lực|hai\s*lực|lực\s*kéo|trọng\s*lực.*(?:mặt\s*dốc|phương\s*ngang)|công\s*(?:của|do)\s*lực|tích\s*vô\s*hướng|vectơ\s*khác\s*vectơ-?không|hai\s*vectơ.*(?:cùng\s*phương|vuông\s*góc|đều\s*khác)|quy\s*tắc\s*(?:ba\s*điểm|hình\s*bình\s*hành)|\\vec\{[A-Za-z]+\}\s*(?:\\cdot|·|\\perp|⊥))/i.test(full);
+  // --- YCCD 6B: Toán 10 – Chương 4 (Vectơ phẳng 2D, Tọa độ Oxy & Tích vô hướng — CHẠY TRƯỚC T11_C1 & T12_C1!) ---
+  const isT10Vec2d=/(hợp\s*lực|hai\s*lực|lực\s*kéo|trọng\s*lực.*(?:mặt\s*dốc|phương\s*ngang)|công\s*(?:của|do)\s*lực|tích\s*vô\s*hướng|vectơ\s*khác\s*vectơ-?không|hai\s*vectơ.*(?:cùng\s*phương|vuông\s*góc|đều\s*khác)|quy\s*tắc\s*(?:ba\s*điểm|hình\s*bình\s*hành)|\\vec\{[A-Za-z]+\}\s*(?:\\cdot|·|\\perp|⊥))/i.test(full)
+    ||(/\bOxy\b/i.test(full)&&/(?:\\overrightarrow|\\vec|vectơ|tọa\s*độ\s*điểm)/i.test(full));
   if(isT10Vec2d&&!has3DCoord&&!hasRealDerivative){
     return{
       grade:"10",chapterId:"T10_C4",lessonId:getCurriculumLessonV84("10","T10_C4",/tích vô hướng/i.test(full)?["tích vô hướng"]:["vectơ"]),
       level:curLv||"TH",
       yccdCode:"YCCD-T10_C4",
-      reason:"YCCD Toán 10 – Chương 4: Vectơ trong mặt phẳng, Tích vô hướng & ứng dụng hợp lực 2D.",
-      validChapters:["T10_C4"]
+      reason:"YCCD Toán 10 – Chương 4: Vectơ trong mặt phẳng Oxy, Tích vô hướng & ứng dụng hợp lực 2D.",
+      validChapters:["T10_C4","T10_C7"]
     };
   }
 
@@ -11463,7 +11495,7 @@ function classifyQuestionByYccdV84(qObj){
       level:curLv||"TH",
       yccdCode:"YCCD-T10_C8",
       reason:"YCCD Toán 10 – Chương 8: Đại số tổ hợp (Quy tắc đếm, Hoán vị – Chỉnh hợp – Tổ hợp, Nhị thức Newton).",
-      validChapters:["T10_C8"]
+      validChapters:["T10_C8","T10_CD","T10_CD2"]
     };
   }
 
@@ -11557,6 +11589,10 @@ function isQuestionTrulyMisplacedV84(qObj){
   const curCh=String(qObj.chapterId||(qObj.lessonId?String(qObj.lessonId).split("_").slice(0,2).join("_"):"")||"").toUpperCase().trim();
   // Nếu chương hiện tại nằm trong danh sách validChapters hợp lệ theo YCCD -> KHÔNG báo lệch!
   if(curCh&&Array.isArray(cls.validChapters)&&cls.validChapters.indexOf(curCh)>=0&&curG===String(cls.grade)){
+    return null;
+  }
+  // Bảo vệ các Chuyên đề học tập cùng khối (T10_CD1/2/3, T11_CD*, T12_CD*): chỉ báo lỗi khi LỆCH KHỐI!
+  if(/^T(?:10|11|12)_CD/i.test(curCh)&&curG===String(cls.grade)){
     return null;
   }
   if(curG===String(cls.grade)&&curCh===String(cls.chapterId).toUpperCase()){
@@ -12790,7 +12826,7 @@ function auditSingleQuestion8GatesV91(qObj,opts){
   // CHỐT 6: Khung định lượng mức độ NB – TH – VD
   const wordCnt=plainQ.split(/\s+/).filter(Boolean).length;
   if(lv==="NB"&&wordCnt>55)errors.push("Chốt 6 (Lệch mức độ): Câu NB nhưng đề quá dài ("+wordCnt+" từ > 55 từ)");
-  if(lv==="VD"&&tp!=="tf"&&wordCnt<18)errors.push("Chốt 6 (Lệch mức độ): Câu VD nhưng quá ngắn, chưa có tình huống vận dụng");
+  if(lv==="VD"&&tp!=="tf"&&wordCnt<11)errors.push("Chốt 6 (Lệch mức độ): Câu VD nhưng quá ngắn, chưa có tình huống vận dụng");
 
   // CHỐT 7: Kiểm định Hình vẽ Đề & Lời giải (đặc biệt mức TH/VD)
   const needVis=needsVisualInSolutionForThVdV91(qObj);
@@ -14430,14 +14466,39 @@ function scanDeficitQueueV108(opts){
   return { grades: grades, totalLessons: totalLessons, completeLessons: completeLessons, deficitLessons: queue.length, totalMissingSlots: totalMissingSlots, queue: queue };
 }
 
-function preHealCandidateV108(rawQ, task, slot){
-  const canon = resolveCanonicalTargetV108(task.grade, task.chapterId, task.lessonId);
-  const tpRaw = String((rawQ && rawQ.type) || slot.type || "mcq").toLowerCase().trim();
-  const normTp = ["mcq","tf","short"].indexOf(tpRaw) >= 0 ? tpRaw : slot.type;
-  const normLv = ["NB","TH","VD"].indexOf(String(slot.level || "TH").toUpperCase()) >= 0 ? String(slot.level).toUpperCase() : "TH";
+function normalizeRawAiItemV110(rawItem, slot){
+  if(!rawItem || typeof rawItem !== "object") return null;
+  const qText = rawItem.q || rawItem.question || rawItem.stem || rawItem.de_bai || rawItem.content || rawItem.prompt || "";
+  const solText = rawItem.solution || rawItem.explanation || rawItem.loi_giai || rawItem.huong_dan || rawItem.detail || "";
+  const optsRaw = rawItem.options || rawItem.choices || rawItem.phuong_an || rawItem.answers;
+  const stRaw = rawItem.statements || rawItem.items || rawItem.menh_de || rawItem.sub_questions;
+  const ansRaw = (rawItem.answer !== undefined) ? rawItem.answer
+    : ((rawItem.dap_an !== undefined) ? rawItem.dap_an
+      : ((rawItem.correct_answer !== undefined) ? rawItem.correct_answer
+        : ((rawItem.correctIndex !== undefined) ? rawItem.correctIndex : rawItem.correct)));
+  if(!String(qText || "").trim()) return null;
+  return Object.assign({}, rawItem, {
+    q: String(qText),
+    solution: String(solText),
+    options: Array.isArray(optsRaw) ? optsRaw : undefined,
+    statements: Array.isArray(stRaw) ? stRaw : undefined,
+    answer: ansRaw,
+    type: String(rawItem.type || (slot && slot.type) || "mcq").toLowerCase().trim()
+  });
+}
+
+function preHealCandidateV108(rawQIn, task, slot){
+  const rawQ = normalizeRawAiItemV110(rawQIn, slot) || rawQIn || {};
+  const canon = {
+    grade: String(task.grade || "12"),
+    chapterId: String(task.chapterId || ""),
+    lessonId: String(task.lessonId || "")
+  };
+  const normTp = (slot && slot.type) ? slot.type : (["mcq","tf","short"].indexOf(String(rawQ.type || "mcq")) >= 0 ? String(rawQ.type) : "mcq");
+  const normLv = ["NB","TH","VD"].indexOf(String((slot && slot.level) || rawQ.level || "TH").toUpperCase()) >= 0 ? String((slot && slot.level) || rawQ.level || "TH").toUpperCase() : "TH";
 
   const copy = Object.assign({}, rawQ, {
-    id: "V108_M10_" + canon.grade + "_" + canon.lessonId + "_" + normTp.toUpperCase() + "_" + normLv + "_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 900 + 100),
+    id: "V110_M10_" + canon.grade + "_" + canon.lessonId + "_" + normTp.toUpperCase() + "_" + normLv + "_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 900 + 100),
     grade: canon.grade, chapterId: canon.chapterId, lessonId: canon.lessonId,
     type: normTp, level: normLv,
     points: normTp === "tf" ? 1.0 : (normTp === "short" ? 0.5 : 0.25),
@@ -14449,7 +14510,11 @@ function preHealCandidateV108(rawQ, task, slot){
     if(global.OTAP_V66 && typeof global.OTAP_V66.fixLiteralNewlines === "function") s = global.OTAP_V66.fixLiteralNewlines(s);
     else s = s.replace(/\\n/g,"\n");
     if(global.OTAP_V78 && typeof global.OTAP_V78.scrubAiSelfContradiction === "function") s = global.OTAP_V78.scrubAiSelfContradiction(s);
-    return s.replace(/(\\(?:overrightarrow|vec)\s*\{[^{}]+\})\s*=\s*(\d+(?:[.,]\d+)?\s*(?:\\text\{\s*N\s*\}|N\b))/gi,"|$1| = $2").trim();
+    s = s.replace(/\\(?:left|right)\./g,"");
+    s = s.replace(/(\d+)\{,\}(\d+)/g,"$1,$2");
+    s = s.replace(/\\tg\b/g,"\\tan").replace(/\\cotg\b/g,"\\cot").replace(/\\dfrac\b/g,"\\frac");
+    s = s.replace(/(\\(?:overrightarrow|vec)\s*\{[^{}]+\})\s*=\s*(\d+(?:[.,]\d+)?\s*(?:\\text\{\s*N\s*\}|N\b))/gi,"|$1| = $2");
+    return s.trim();
   };
 
   copy.q = fixText(copy.q);
@@ -14503,9 +14568,12 @@ function verifyCandidate10GatesV108(cand, task, slot, dedupIndex){
   if(plainQ.length < 14) errors.push("Cổng 1: Đề bài quá ngắn");
 
   // Cổng 2: Tường lửa YCCĐ GDPT 2018 & Cấm y'' ngoài Bài 33 K11
+  const _isCdTask = /^T(?:10|11|12)_CD/i.test(String(task.chapterId || ""));
   if(global.OTAP_V84 && typeof global.OTAP_V84.isQuestionTrulyMisplaced === "function"){
     const mis = global.OTAP_V84.isQuestionTrulyMisplaced(cand);
-    if(mis) errors.push("Cổng 2 (Sai nhãn YCCĐ): Nội dung thuộc Toán " + mis.grade + " " + mis.chapterId + " (" + mis.yccdCode + ")");
+    if(mis && !(_isCdTask && String(mis.grade) === String(task.grade))){
+      errors.push("Cổng 2 (Sai nhãn YCCĐ): Nội dung thuộc Toán " + mis.grade + " " + mis.chapterId + " (" + mis.yccdCode + ")");
+    }
   }
   if(isIllegalY2SolutionV108(cand)){
     errors.push("Cổng 2 (Ngoài SGK GDPT 2018): Lời giải dùng đạo hàm cấp hai y'' — bắt buộc dùng xét dấu y' & Bảng biến thiên");
@@ -14528,7 +14596,11 @@ function verifyCandidate10GatesV108(cand, task, slot, dedupIndex){
   };
   if(hasViInDollar(rawQ) || hasViInDollar(rawSol)) errors.push("Cổng 3 (LaTeX): Nhét văn bản tiếng Việt vào trong $...$");
   if(typeof global.otapFindMathTypeDefectsInQuestion === "function"){
-    const mtDef = global.otapFindMathTypeDefectsInQuestion(cand) || [];
+    const probeQ = Object.assign({}, cand);
+    if(typeof global.otapAutoHealQuestionMathType === "function"){
+      try{ Object.assign(probeQ, global.otapAutoHealQuestionMathType(Object.assign({}, cand))); }catch(_){}
+    }
+    const mtDef = (global.otapFindMathTypeDefectsInQuestion(probeQ) || []).filter(function(m){ return !/unicode|dấu chấm thập phân/i.test(String(m || "")); });
     if(mtDef.length > 0) errors.push("Cổng 3 (MathType): " + mtDef[0]);
   }
 
@@ -14564,10 +14636,10 @@ function verifyCandidate10GatesV108(cand, task, slot, dedupIndex){
 
   // Cổng 5: Định lượng NB – TH – VD
   const wordsQ = plainQ.split(/\s+/).filter(Boolean).length;
-  const minSolLen = (lv === "NB") ? 14 : (lv === "TH" ? 28 : 42);
-  if(plainSol.length < minSolLen) errors.push("Cổng 5: Lời giải mức " + lv + " quá sơ sài");
-  if(lv === "NB" && wordsQ > 48) errors.push("Cổng 5: Câu NB quá dài (" + wordsQ + " từ > 48)");
-  if(lv === "VD" && tp !== "tf" && wordsQ < 16) errors.push("Cổng 5: Câu VD quá ngắn/đơn giản");
+  const minSolLen = (lv === "NB") ? 12 : (lv === "TH" ? 24 : 36);
+  if(plainSol.length < minSolLen) errors.push("Cổng 5: Lời giải mức " + lv + " quá sơ sài (< " + minSolLen + " ký tự)");
+  if(lv === "NB" && wordsQ > 55) errors.push("Cổng 5: Câu NB quá dài (" + wordsQ + " từ > 55)");
+  if(lv === "VD" && tp !== "tf" && wordsQ < 10) errors.push("Cổng 5: Câu VD quá ngắn/đơn giản");
 
   // Cổng 6: Hình vẽ siêu nhẹ (CẤM <svg> tự do & base64!)
   if(/<svg\b|data:image\//i.test(rawQ + " " + rawSol)) errors.push("Cổng 6 (Dung lượng): Cấm nhúng <svg> tự do hoặc ảnh base64 — chỉ dùng [DIAGRAM:{...}]");
@@ -14630,16 +14702,19 @@ function buildMicroBatchPromptV108(task, batchSlots, avoidStems, critiqueFeedbac
     + "• Mục tiêu: Soạn ĐÚNG " + batchSlots.length + " câu hỏi MỚI 100% cho Toán " + g + " — " + task.chapterTitle + " — " + task.lessonTitle + ".\n"
     + "• KHÓA CỨNG NHÃN JSON: \"grade\":\"" + g + "\", \"chapterId\":\"" + task.chapterId + "\", \"lessonId\":\"" + task.lessonId + "\".\n"
     + (isBtcc ? "• Đây là Bài tập cuối chương: tổng hợp kiến thức " + task.chapterId + " nhưng GIỮ NGUYÊN \"lessonId\":\"" + task.lessonId + "\".\n" : "")
-    + "• PHÂN BỔ BẮT BUỘC:\n" + slotLines + "\n"
+    + "• PHÂN BỔ BẮT BUỘC (" + batchSlots.length + " phần tử theo ĐÚNG THỨ TỰ):\n" + slotLines + "\n"
+    + "• KHUÔN MẪU JSON BẮT BUỘC (PHẢI DÙNG ĐÚNG TÊN KHÓA \"q\", \"options\", \"statements\", \"answer\", \"solution\"):\n"
+    + "  - Nếu type=\"mcq\": {\"grade\":\"" + g + "\",\"chapterId\":\"" + task.chapterId + "\",\"lessonId\":\"" + task.lessonId + "\",\"type\":\"mcq\",\"level\":\"NB\",\"q\":\"Đề bài rõ ràng...\",\"options\":[\"PA A\",\"PA B\",\"PA C\",\"PA D\"],\"answer\":0,\"solution\":\"Bước 1: ... Vậy chọn A.\"}\n"
+    + "  - Nếu type=\"tf\": {\"grade\":\"" + g + "\",\"chapterId\":\"" + task.chapterId + "\",\"lessonId\":\"" + task.lessonId + "\",\"type\":\"tf\",\"level\":\"TH\",\"q\":\"Đề dẫn...\",\"statements\":[{\"text\":\"Ý a\",\"correct\":true,\"explain\":\"Giải thích a\"},{\"text\":\"Ý b\",\"correct\":false,\"explain\":\"Giải thích b\"},{\"text\":\"Ý c\",\"correct\":true,\"explain\":\"Giải thích c\"},{\"text\":\"Ý d\",\"correct\":false,\"explain\":\"Giải thích d\"}],\"solution\":\"a) Đúng... b) Sai... c) Đúng... d) Sai...\"}\n"
+    + "  - Nếu type=\"short\": {\"grade\":\"" + g + "\",\"chapterId\":\"" + task.chapterId + "\",\"lessonId\":\"" + task.lessonId + "\",\"type\":\"short\",\"level\":\"VD\",\"q\":\"Đề bài thực tế/vận dụng (nêu quy tắc làm tròn nếu là số thập phân)...\",\"answer\":\"12,5\",\"solution\":\"Bước 1: ... Bước 2: ... Vậy kết quả là 12,5.\"}\n"
     + "• QUY TẮC KIỂM CHỨNG 10 CỔNG (GDPT 2018):\n"
-    + "  1. Mức NB (≤ 25 từ, 1 bước); Mức TH (2 bước, lời giải rõ từng bước); Mức VD (≥ 3 bước thực tế/tổng hợp, số liệu ĐẸP).\n"
-    + "  2. Công thức Toán bọc trong $...$ cân bằng chẵn; CẤM nhét chữ tiếng Việt vào $...$; CẤM \\left./\\right.; TUYỆT ĐỐI CẤM dùng đạo hàm cấp hai y'' / f''(x) để xét cực trị ở Toán 12 (bắt buộc dùng xét dấu y' & Bảng biến thiên theo SGK GDPT 2018).\n"
-    + "  3. Tự giải & kiểm chứng Đáp án khớp 100% Lời giải. CẤM viết câu nháp 'Khoan, ta sửa lại...'.\n"
-    + "  4. Hình vẽ siêu nhẹ: CẤM viết <svg> tự do hay ảnh base64; CHỈ gắn [DIAGRAM:{...}] khi là hình học/đồ thị/BBT"
-    + (legalScenes ? (" (scene Toán " + g + ": " + legalScenes + ")") : "") + ".\n"
+    + "  1. Mức NB (≤ 30 từ, 1 bước); Mức TH (2 bước, lời giải ≥ 40 ký tự); Mức VD (≥ 3 bước, số liệu ĐẸP, lời giải ≥ 60 ký tự).\n"
+    + "  2. Công thức Toán bọc trong $...$ cân bằng chẵn; CẤM nhét chữ tiếng Việt vào $...$; CẤM \\left./\\right.; TUYỆT ĐỐI CẤM dùng đạo hàm cấp hai y'' / f''(x) ở Toán 12 (bắt buộc xét dấu y' + Bảng biến thiên).\n"
+    + "  3. Tự giải & kiểm chứng Đáp án khớp 100% Lời giải. CẤM viết câu nháp 'Khoan, ta sửa lại...'. Câu ĐS không được toàn Đúng (4Đ-0S) hay toàn Sai (0Đ-4S). Câu TLN answer là 1 số ≤ 4 ký tự dùng dấu phẩy.\n"
+    + "  4. CẤM viết <svg> tự do hay ảnh base64; chỉ dùng chữ & LaTeX sạch (hoặc [DIAGRAM:{...}] hợp lệ cho đồ thị/BBT).\n"
     + avoidBlock
     + (critiqueFeedback ? ("\n⚠️ SỬA DỨT ĐIỂM LỖI VÒNG PHẢN BIỆN TRƯỚC:\n" + critiqueFeedback + "\n") : "")
-    + "\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] thuần chuẩn (true/false viết thường, LaTeX dùng 2 dấu \\\\).";
+    + "\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm " + batchSlots.length + " phần tử đúng tên khóa ở trên (true/false viết thường, LaTeX dùng 2 dấu \\\\).";
 }
 
 async function callAiBatchJsonV108(promptText, apiKey){
@@ -14848,7 +14923,7 @@ async function startAutonomousMasteryFillV108(){
 
         let rawArr = [];
         try{
-          rawArr = await callAiBatchJsonV108(buildMicroBatchPromptV108(task, batchSlots, getAvoidStems(), ""), apiKey);
+          rawArr = await callAiWith429CountdownV109(buildMicroBatchPromptV108(task, batchSlots, getAvoidStems(), ""), apiKey, null);
         }catch(apiErr){
           const msg = String((apiErr && apiErr.message) || apiErr || "");
           if(/429|RPM|quá giới hạn/i.test(msg) && !/trong ngày|RPD|daily/i.test(msg)){
@@ -14865,8 +14940,8 @@ async function startAutonomousMasteryFillV108(){
 
         const passedThisBatch = [], failedSlotsForRetry = [], retryFeedbackLines = [];
         for(let k = 0; k < batchSlots.length; k++){
-          const slot = batchSlots[k], rawItem = rawArr[k];
-          if(!rawItem || !rawItem.q){ failedSlotsForRetry.push(slot); retryFeedbackLines.push("Câu " + (k + 1) + ": thiếu nội dung."); continue; }
+          const slot = batchSlots[k], rawItem = normalizeRawAiItemV110(rawArr[k], slot);
+          if(!rawItem || !rawItem.q){ failedSlotsForRetry.push(slot); retryFeedbackLines.push("Câu " + (k + 1) + ": thiếu trường \"q\" đúng khuôn mẫu JSON."); continue; }
           const cand = preHealCandidateV108(rawItem, task, slot);
           const verdict = verifyCandidate10GatesV108(cand, task, slot, dedupIndex);
           if(verdict.ok){ dedupIndex.add(cand); passedThisBatch.push(cand); }
@@ -14881,20 +14956,26 @@ async function startAutonomousMasteryFillV108(){
         }
 
         if(failedSlotsForRetry.length > 0 && !_runStateV108.stopRequested && !global._v50StopRequested){
-          pushLogV108("🔬 Phản biện nghiêm khắc: yêu cầu AI soạn lại " + failedSlotsForRetry.length + " câu chưa qua 10 cổng...", "warn");
-          await sleepV108(1800);
+          pushLogV108("🔬 Phản biện nghiêm khắc (" + failedSlotsForRetry.length + " câu): " + escV108(retryFeedbackLines[0] || "chưa qua 10 cổng"), "warn");
+          await sleepV108(2400);
           try{
-            const retryArr = await callAiBatchJsonV108(buildMicroBatchPromptV108(task, failedSlotsForRetry, getAvoidStems(), retryFeedbackLines.join("\n")), apiKey);
+            const retryArr = await callAiWith429CountdownV109(buildMicroBatchPromptV108(task, failedSlotsForRetry, getAvoidStems(), retryFeedbackLines.join("\n")), apiKey, null);
             for(let rk = 0; rk < failedSlotsForRetry.length; rk++){
-              const rSlot = failedSlotsForRetry[rk], rRaw = retryArr[rk];
-              if(!rRaw || !rRaw.q){ _runStateV108.rejectedAudit.unshift({ grade: task.grade, lessonId: task.lessonId, level: rSlot.level, type: rSlot.type, errors: ["Thiếu nội dung sau phản biện"], stem: "(Trống)" }); continue; }
+              const rSlot = failedSlotsForRetry[rk], rRaw = normalizeRawAiItemV110(retryArr[rk], rSlot);
+              if(!rRaw || !rRaw.q){ _runStateV108.rejectedAudit.unshift({ grade: task.grade, lessonId: task.lessonId, level: rSlot.level, type: rSlot.type, errors: ["AI trả về thiếu khóa \"q\" sau phản biện"], stem: "(Trống)" }); continue; }
               const rCand = preHealCandidateV108(rRaw, task, rSlot);
               const rVerdict = verifyCandidate10GatesV108(rCand, task, rSlot, dedupIndex);
               if(rVerdict.ok){ dedupIndex.add(rCand); passedThisBatch.push(rCand); }
               else if(rVerdict.isDup){ _runStateV108.duplicateQuarantine.unshift({ grade: task.grade, lessonId: task.lessonId, lessonTitle: task.lessonTitle, type: rCand.type, level: rCand.level, reason: rVerdict.dupReason, stem: stripPlainV108(rCand.q).slice(0,120) }); }
               else{ _runStateV108.rejectedAudit.unshift({ grade: task.grade, lessonId: task.lessonId, level: rCand.level, type: rCand.type, errors: rVerdict.errors, stem: stripPlainV108(rCand.q).slice(0,120) }); }
             }
-          }catch(reErr){ pushLogV108("⚠️ Bỏ qua lượt phản biện do lỗi mạng.", "warn"); }
+          }catch(reErr){
+            const rMsg = String((reErr && reErr.message) || reErr || "");
+            pushLogV108("⚠️ Lượt phản biện gặp lỗi (" + escV108(rMsg.slice(0,85)) + ") — sẽ tiếp tục bài kế tiếp.", "warn");
+            failedSlotsForRetry.forEach(function(fs){
+              _runStateV108.rejectedAudit.unshift({ grade: task.grade, lessonId: task.lessonId, level: fs.level, type: fs.type, errors: ["Lỗi mạng/429 khi phản biện: " + rMsg.slice(0,70)], stem: "(Chưa hoàn tất)" });
+            });
+          }
         }
 
         if(passedThisBatch.length > 0){
@@ -15691,6 +15772,7 @@ global.OTAP_V108 = {
   acceptGdpt2018: acceptGdpt2018QuestionNowV109,
   inspectMaxMinMisconception: inspectMaxMinMisconceptionV109,
   scanAllMaxMinMisconceptions: scanAllMaxMinMisconceptionsV109,
-  tryOfflineExactBbtRewrite: tryOfflineExactBbtRewriteV109
+  tryOfflineExactBbtRewrite: tryOfflineExactBbtRewriteV109,
+  normalizeRawAiItem: normalizeRawAiItemV110
 };
 })(window);

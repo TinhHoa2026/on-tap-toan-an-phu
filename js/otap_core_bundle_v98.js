@@ -3624,8 +3624,15 @@ function parseResilientQuestionJsonV92(rawTxt){
     throw new Error("Không tìm thấy mảng JSON [...] hoặc object JSON {...} hợp lệ.");
   }
   if(Array.isArray(parsed))return parsed;
-  if(parsed&&Array.isArray(parsed.questions))return parsed.questions;
-  if(parsed&&typeof parsed==="object"&&parsed.q)return [parsed];
+  if(parsed&&typeof parsed==="object"){
+    if(Array.isArray(parsed.questions))return parsed.questions;
+    if(Array.isArray(parsed.items))return parsed.items;
+    if(Array.isArray(parsed.data))return parsed.data;
+    if(Array.isArray(parsed.results))return parsed.results;
+    const arrKey=Object.keys(parsed).find(function(k){return Array.isArray(parsed[k])&&parsed[k].length>0&&typeof parsed[k][0]==="object";});
+    if(arrKey)return parsed[arrKey];
+    if(parsed.q||parsed.question||parsed.stem||parsed.de_bai)return [parsed];
+  }
   return [];
 }
 
@@ -4241,6 +4248,8 @@ function extractConclusionNumbersV96(plainSol){
   };
   const rxList=[
     /(?:là|bằng|tại\s*[a-zA-Z]\s*=|đáp\s*số\s*[:=]?|kết\s*quả\s*[:=]?)\s*(-?\d+(?:[.,]\d+)?(?:\s*\/\s*-?\d+(?:[.,]\d+)?)?)/gi,
+    /(?:có|tồn\s*tại|gồm|được|tìm\s*được|thu\s*được|chứa)\s+(?:tất\s*cả\s+|tổng\s*cộng\s+|đúng\s+|duy\s*nhất\s+|nhiều\s*nhất\s+|ít\s*nhất\s+)?(\d+)\s+(?:cặp|nghiệm|giá\s*trị|điểm|số|phần\s*tử|cách|hình|đường|mặt|vectơ|phương\s*án|tập|mệnh\s*đề|khẳng\s*định|biến\s*cố|trường\s*hợp|nhóm|học\s*sinh|người|bộ)/gi,
+    /^(?:vậy|do\s*đó|suy\s*ra|kết\s*luận|như\s*vậy)[^.\n]{0,35}?\bcó\s+(\d+)\b/gi,
     /(?:≈|=)\s*(-?\d+(?:[.,]\d+)?)/g
   ];
   rxList.forEach(function(rx){
@@ -4257,6 +4266,9 @@ function extractConclusionNumbersV96(plainSol){
 
 function inspectSolutionArithmeticV95(qObj){
   if(!qObj)return {arithMismatches:[],finalValue:NaN,explicitFinalVal:NaN,finalExpr:"",conclusionNums:[],conclusionMatchesStored:false,isBoundaryOnly:false,confidence:"low"};
+  const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
+  const plainQ=stripHtmlPlainV93(rawQ);
+  const isCountingQ=/(?:có\s*bao\s*nhiêu|bao\s*nhiêu\s*(?:cặp|nghiệm|giá\s*trị|điểm|số|cách|đường|mặt|phần\s*tử|hình|biến\s*cố|trường\s*hợp|tập|vectơ|mệnh\s*đề)|có\s*mấy|tìm\s*số\s*(?:nghiệm|giá\s*trị|cặp|điểm|đường\s*tiệm\s*cận|điểm\s*cực\s*trị)|số\s*(?:nghiệm|cặp\s*số|giá\s*trị\s*nguyên|điểm\s*cực\s*trị|đường\s*tiệm\s*cận))/i.test(plainQ);
   const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
   const plainSol=normalizeSpacedThousandsV96(stripHtmlPlainV93(rawSol));
   const arithMismatches=[];
@@ -4277,7 +4289,7 @@ function inspectSolutionArithmeticV95(qObj){
   const chunks=plainSol.split(/[\n;]|(?<=\d|[)])\.\s+(?=[A-ZÀ-Ỹ\-•])/).map(function(c){return c.trim();}).filter(Boolean);
   chunks.forEach(function(chunk){
     if(chunk.indexOf("=")===-1&&chunk.indexOf("≈")===-1)return;
-    const isBoundaryChunk=/(?:^|\s)(?:tại|khi|với)\s*[a-zA-Z]\s*=|nhóm\s*\d+|[RfFgPh]\s*\(\s*-?\d+(?:[.,]\d+)?\s*\)\s*=/i.test(chunk);
+    const isBoundaryChunk=/(?:^|\s)(?:tại|khi|với|thay|thử)\s*(?:[a-zA-Z]\s*=|(?:cặp\s*(?:số\s*)?|điểm\s*[A-Z]?\s*)?\(\s*-?\d+(?:[.,]\d+)?\s*[,;]\s*-?\d+)|nhóm\s*\d+|[RfFgPh]\s*\(\s*-?\d+(?:[.,]\d+)?\s*\)\s*=|\((?:đúng|sai|nhận|loại|thỏa\s*mãn|không\s*thỏa[^)]*)\)|(?:>=|<=|≥|≤|(?<![=<])\s[<>]\s)\s*-?\d/i.test(chunk);
     const tokens=[];
     const ops=[];
     const splitRe=/([=≈])/g;
@@ -4326,7 +4338,8 @@ function inspectSolutionArithmeticV95(qObj){
   });
 
   let explicitFinalVal=NaN;
-  const mExplicitAns=plainSol.match(/(?:kết\s*quả\s*chuẩn\s*là|vậy\s*đáp\s*số\s*(?:là)?|đáp\s*án\s*chuẩn\s*(?:là)?|vậy[^.\n]{0,75}(?:là|bằng))\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)/i);
+  const mExplicitAns=plainSol.match(/(?:kết\s*quả\s*chuẩn\s*là|vậy\s*đáp\s*số\s*(?:là)?|đáp\s*án\s*chuẩn\s*(?:là)?|vậy[^.\n]{0,75}(?:là|bằng))\s*[:=]?\s*(-?\d+(?:[.,]\d+)?)/i)
+    ||plainSol.match(/(?:vậy|do\s*đó|suy\s*ra|kết\s*luận|như\s*vậy)[^.\n]{0,40}?(?:có|tồn\s*tại|gồm|được)\s+(?:tất\s*cả\s+|tổng\s*cộng\s+|đúng\s+|duy\s*nhất\s+)?(\d+)\s+(?:cặp|nghiệm|giá\s*trị|điểm|số|phần\s*tử|cách|hình|đường|mặt|vectơ|phương\s*án|tập|mệnh\s*đề|biến\s*cố|trường\s*hợp)/i);
   if(mExplicitAns){
     const p=parseNumericExprV93(mExplicitAns[1]);
     if(isFinite(p.num))explicitFinalVal=p.num;
@@ -4335,9 +4348,9 @@ function inspectSolutionArithmeticV95(qObj){
   const hasProvenArithErr=arithMismatches.length>0;
   const bestVal=hasProvenArithErr
     ?arithMismatches[arithMismatches.length-1].trueVal
-    :(isFinite(explicitFinalVal)?explicitFinalVal:lastComputedVal);
-  const isBoundaryOnly=!hasProvenArithErr&&!isFinite(explicitFinalVal)&&(lastWasBoundary||boundaryCalcCount>=2);
-  const confidence=hasProvenArithErr?"high":((!isBoundaryOnly&&isFinite(explicitFinalVal))?"high":((!isBoundaryOnly&&nonBoundaryCalcCount>0&&concInfo.nums.length===0)?"medium":"low"));
+    :(isFinite(explicitFinalVal)?explicitFinalVal:(isCountingQ?NaN:lastComputedVal));
+  const isBoundaryOnly=!hasProvenArithErr&&!isFinite(explicitFinalVal)&&(isCountingQ||lastWasBoundary||boundaryCalcCount>=2);
+  const confidence=hasProvenArithErr?"high":((!isBoundaryOnly&&isFinite(explicitFinalVal))?"high":((!isBoundaryOnly&&!isCountingQ&&nonBoundaryCalcCount>0&&concInfo.nums.length===0)?"medium":"low"));
 
   return {
     arithMismatches:arithMismatches,
@@ -7814,7 +7827,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20270101v109";
+    sc.src="js/otap_staff_bundle_v98.js?v=20270101v110";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
