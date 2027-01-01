@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T16:17:01.583Z",
+  "updatedAt": "2027-01-01T16:24:18.851Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_my8s1rge",
-      "qFp": "cho hàm số y = x^3 - 3x^2 + 2 xét tính đúng sai của các khẳng định sau",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Cho hàm số y = x3 - 3x2 + 2. Xét tính đúng sai của các khẳng định sau:\"",
-      "updatedAt": "29/12/2026"
-    },
     {
       "id": "AUTO_ED_my8s1soi",
       "generalize": true,
@@ -318,16 +311,16 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho tam giác ABC có trọng tâm G. Biểu thị vectơ AG theo hai vectơ AB và AC \"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd7djfl",
+      "qFp": "cho hình hộp abcd a'b'c'd' khi đó overrightarrow cd + overrightarrow cc' bằng",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hình hộp ABCD.A'B'C'D'. Khi đó CD+ CC' bằng\"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
-    {
-      "id": "ERR_MATRIX_LOCK",
-      "code": "ERR_MATRIX_LOCK",
-      "directive": "Mọi câu sinh mới hoặc thay thế BẮT BUỘC đúng Chương, Bài, Dạng và Mức độ (NB/TH/VD) theo Ma trận đã chọn.",
-      "count": 1,
-      "updatedAt": "19/12/2026"
-    },
     {
       "id": "ERR_GRADE_FIREWALL",
       "code": "ERR_GRADE_FIREWALL",
@@ -575,6 +568,14 @@
       "id": "OVR_myd74619",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho tam giác ABC có trọng tâm G. Biểu thị vectơ AG theo hai vectơ AB và AC \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd7djfl",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hình hộp ABCD.A'B'C'D'. Khi đó CD+ CC' bằng\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
