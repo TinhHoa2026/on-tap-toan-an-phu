@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2027-01-01T12:17:43.721Z",
+  "updatedAt": "2027-01-01T12:57:24.064Z",
   "acceptedRules": [
     {
       "id": "TOVR_my7beisj",
@@ -522,7 +522,7 @@
       "sceneKeys": [
         "sensor_network_data"
       ],
-      "mergedCount": 64,
+      "mergedCount": 128,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -542,7 +542,7 @@
       "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
       "archetypeKey": "T10_C5__GHEP_KHONG_LIEU_NHOM",
       "sceneKeys": [],
-      "mergedCount": 2.937689741663549e+26,
+      "mergedCount": 5.875379483327098e+26,
       "levelTier": "chuan"
     },
     {
@@ -564,7 +564,7 @@
       "archetypeKey": "T10_C5__GHEP_KHOANG_KHONG_LIEU_NHOM_THIEN",
       "canonicalTitle": "Cho mẫu số liệu không ghép nhóm: $2, 4, 6, 8, 10$. Khoảng biến thiên",
       "sceneKeys": [],
-      "mergedCount": 2.937689741663549e+26,
+      "mergedCount": 5.875379483327098e+26,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -587,7 +587,7 @@
       "archetypeKey": "T10_C6_PARABOL_THUC_TIEN",
       "canonicalTitle": "Ứng dụng đồ thị hàm số bậc hai (Parabol) trong thực tiễn",
       "sceneKeys": [],
-      "mergedCount": 15564440312192434000,
+      "mergedCount": 31128880624384870000,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -607,7 +607,7 @@
       "archetypeKey": "T10_C6__BINH_PH_PHUONG_TA_TRINH",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -626,7 +626,7 @@
       "archetypeKey": "T10_C6__DAY_GIA_NAO_NGHIEM_PHUONG_TRI",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -645,7 +645,7 @@
       "archetypeKey": "T10_C6__AN_DIEU_DINH_KIEN_PHUONG_TRINH",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -669,7 +669,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 8.663599570934805e+31,
+      "mergedCount": 1.732719914186961e+32,
       "updatedAt": "1/1/2027"
     },
     {
@@ -693,7 +693,7 @@
       "sceneKeys": [
         "robot_lo_trinh_oxy"
       ],
-      "mergedCount": 8.663599570934805e+31,
+      "mergedCount": 1.732719914186961e+32,
       "updatedAt": "1/1/2027",
       "level": "TH",
       "manualOverride": true
@@ -714,7 +714,7 @@
       "lessonTitle": "Bài 19. Phương trình đường thẳng",
       "archetypeKey": "T10_C7__MAT_OVERRIGHTARROW_OXY_PHANG_VECTO",
       "sceneKeys": [],
-      "mergedCount": 7.344224354158872e+25,
+      "mergedCount": 1.4688448708317744e+26,
       "levelTier": "chuan"
     },
     {
@@ -733,7 +733,7 @@
       "archetypeKey": "T10_C7__HYPEBOL_MAT_PHANG",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -755,7 +755,7 @@
       "archetypeKey": "T10_C7__ABC_DO_GIAC_MAT_OXY_PHANG",
       "canonicalTitle": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4;",
       "sceneKeys": [],
-      "mergedCount": 7.344224354158872e+25,
+      "mergedCount": 1.4688448708317744e+26,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027",
       "manualOverride": true
@@ -781,7 +781,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 8.663599570934805e+31,
+      "mergedCount": 1.732719914186961e+32,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -801,7 +801,7 @@
       "archetypeKey": "T10_C9__SUAT_XAC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -820,7 +820,7 @@
       "archetypeKey": "T10_C9__CHON_DE_NGAU_NHIEN_SUAT_XAC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -839,7 +839,7 @@
       "archetypeKey": "T10_C9__CAN_CHAT_CON_DOI_DONG_GIEO",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -861,7 +861,7 @@
       "archetypeKey": "T11_C1__FRAC_GIAC_GOC_LUONG_MAN_SIN",
       "canonicalTitle": "Cho góc lượng giác $a$ thỏa mãn $\\sin a = \\frac{3}{5}$ với $\\frac{\\p",
       "sceneKeys": [],
-      "mergedCount": 77309411328,
+      "mergedCount": 154618822656,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -886,7 +886,7 @@
       "sceneKeys": [
         "tidal_wave"
       ],
-      "mergedCount": 8.663599570934805e+31,
+      "mergedCount": 1.732719914186961e+32,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -909,7 +909,7 @@
       "archetypeKey": "T11_C3__BANG_CAO_CHIEU_CM_GHEP_LIEU",
       "canonicalTitle": "Cho mẫu số liệu ghép nhóm về chiều cao của 40 học sinh (cm) như bảng",
       "sceneKeys": [],
-      "mergedCount": 1056,
+      "mergedCount": 2112,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -932,7 +932,7 @@
       "archetypeKey": "T11_C3__DUNG_GIAN_GIO_KHAO_NHOM_SAT",
       "canonicalTitle": "Khảo sát thời gian sử dụng thư viện trong tuần (giờ) của một nhóm họ",
       "sceneKeys": [],
-      "mergedCount": 2,
+      "mergedCount": 4,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -955,7 +955,7 @@
       "archetypeKey": "T11_C3__BANG_CU_GIAN_GIAO_KE_MOI",
       "canonicalTitle": "Một giáo viên thống kê thời gian tự học mỗi ngày (tính bằng phút) củ",
       "sceneKeys": [],
-      "mergedCount": 1.1475350553373238e+24,
+      "mergedCount": 2.2950701106746476e+24,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027",
       "manualOverride": true
@@ -976,7 +976,7 @@
       "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
       "archetypeKey": "T11_C3__BAN_BANG_CAO_CHIEU_CM_LIEU",
       "sceneKeys": [],
-      "mergedCount": 1024,
+      "mergedCount": 2048,
       "levelTier": "chuan"
     },
     {
@@ -1000,7 +1000,7 @@
       "sceneKeys": [
         "textile_factory"
       ],
-      "mergedCount": 618475290624,
+      "mergedCount": 1236950581248,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1020,7 +1020,7 @@
       "archetypeKey": "T11_C6__NGHIEM_PHUONG_TRINH",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -1039,7 +1039,7 @@
       "archetypeKey": "T11_C6__BAT_LOG_LT_NGHIEM_PHUONG_TAP",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -1058,7 +1058,7 @@
       "archetypeKey": "T11_C6__DINH_HAM_LOG_TAP_XAC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -1077,7 +1077,7 @@
       "archetypeKey": "T11_C6__DINH_DUONG_KHANG_MAN_THOA_THUC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 309237645312,
+      "mergedCount": 618475290624,
       "levelTier": "chuan"
     },
     {
@@ -1096,7 +1096,7 @@
       "archetypeKey": "T11_C6__BANG_GIA_GT_LOG_TRI",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 618475290624,
+      "mergedCount": 1236950581248,
       "levelTier": "chuan"
     },
     {
@@ -1118,7 +1118,7 @@
       "archetypeKey": "T12_C1__DAO_HAM_IN_MOI",
       "canonicalTitle": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2(x - 1)$ với mọi $x \\in",
       "sceneKeys": [],
-      "mergedCount": 15564440312192434000,
+      "mergedCount": 31128880624384870000,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1141,7 +1141,7 @@
       "archetypeKey": "T12_C1__3X_DIN_DUNG_HAM_KHANG_SAI",
       "canonicalTitle": "Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng địn",
       "sceneKeys": [],
-      "mergedCount": 618475290880,
+      "mergedCount": 1236950581760,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027",
       "manualOverride": true
@@ -1165,7 +1165,7 @@
       "archetypeKey": "T12_C1_DON_DIEU_CUC_TRI_BBT",
       "canonicalTitle": "Nhận diện tính đơn điệu & cực trị từ bảng biến thiên / đồ thị",
       "sceneKeys": [],
-      "mergedCount": 1026,
+      "mergedCount": 2052,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1185,7 +1185,7 @@
       "lessonTitle": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
       "archetypeKey": "T12_C1__4X_GIA_LON_NHAT_TRI",
       "sceneKeys": [],
-      "mergedCount": 3891110078048108500,
+      "mergedCount": 7782220156096217000,
       "levelTier": "chuan"
     },
     {
@@ -1209,7 +1209,7 @@
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 5.414749731834253e+32,
+      "mergedCount": 1.0829499463668507e+33,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1233,7 +1233,7 @@
       "sceneKeys": [
         "c1_notebook_avg_cost"
       ],
-      "mergedCount": 5.4147497318354985e+32,
+      "mergedCount": 1.0829499463670997e+33,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1255,7 +1255,7 @@
       "archetypeKey": "T12_C1__2X_FRAC_HAM",
       "canonicalTitle": "Cho hàm số $y = \\frac{2x - 1}{x + 1}$.",
       "sceneKeys": [],
-      "mergedCount": 32,
+      "mergedCount": 64,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1280,7 +1280,7 @@
       "sceneKeys": [
         "b2_c1_hydroponic_conc"
       ],
-      "mergedCount": 8.663599570934805e+31,
+      "mergedCount": 1.732719914186961e+32,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1304,7 +1304,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 8.663599570934805e+31,
+      "mergedCount": 1.732719914186961e+32,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1328,7 +1328,7 @@
       "sceneKeys": [
         "travel_revenue"
       ],
-      "mergedCount": 32,
+      "mergedCount": 64,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1353,7 +1353,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 3.8251168511244126e+23,
+      "mergedCount": 7.650233702248825e+23,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1378,7 +1378,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 8.663599570934805e+31,
+      "mergedCount": 1.732719914186961e+32,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1404,7 +1404,7 @@
         "c1_river_fiber_cable",
         "b2_c1_glass_tank_2x"
       ],
-      "mergedCount": 6.281109688927734e+32,
+      "mergedCount": 1.2562219377855468e+33,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1427,7 +1427,7 @@
         "c2_stage_lamp_3cables",
         "can_bang_den_treo"
       ],
-      "mergedCount": 7.147469646021214e+32,
+      "mergedCount": 1.429493929204243e+33,
       "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
       "updatedAt": "1/1/2027"
@@ -1453,7 +1453,7 @@
       "sceneKeys": [
         "single_balloon_xyz"
       ],
-      "mergedCount": 1024,
+      "mergedCount": 2048,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1479,7 +1479,7 @@
         "c2_laser_mirror_oxy",
         "drone_xyz"
       ],
-      "mergedCount": 5.414749731834253e+32,
+      "mergedCount": 1.0829499463668507e+33,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1501,7 +1501,7 @@
       "archetypeKey": "T12_C2__ABCD_GIAN_HOP_KHONG_OXYZ",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1; 0; 0)",
       "sceneKeys": [],
-      "mergedCount": 1.1475350553373238e+24,
+      "mergedCount": 2.2950701106746476e+24,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1526,7 +1526,7 @@
       "sceneKeys": [
         "drone_xyz"
       ],
-      "mergedCount": 498062089990157900000,
+      "mergedCount": 996124179980315800000,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1551,7 +1551,7 @@
       "sceneKeys": [
         "c2_flycam_stadium_xyz"
       ],
-      "mergedCount": 5.414749731834253e+32,
+      "mergedCount": 1.0829499463668507e+33,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1575,7 +1575,7 @@
       "sceneKeys": [
         "b2_c2_two_balloons_xyz"
       ],
-      "mergedCount": 1.732719914186961e+32,
+      "mergedCount": 3.465439828373922e+32,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1599,7 +1599,7 @@
       "sceneKeys": [
         "b2_c2_crane_work_xyz"
       ],
-      "mergedCount": 1.732719914186961e+32,
+      "mergedCount": 3.465439828373922e+32,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1621,7 +1621,7 @@
       "archetypeKey": "T12_C2__GIAN_KHONG_OXYZ_VEC_VECTO",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -3)$ và $ve",
       "sceneKeys": [],
-      "mergedCount": 2.2561457215976056e+29,
+      "mergedCount": 4.512291443195211e+29,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1644,7 +1644,7 @@
       "archetypeKey": "T12_C3__DON_GIAN_GIO_KHAO_NGAY_SAT",
       "canonicalTitle": "Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học si",
       "sceneKeys": [],
-      "mergedCount": 512,
+      "mergedCount": 1024,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1673,7 +1673,7 @@
         "b2_c3_cycling_iqr_hist",
         "thong_ke_gop_mau"
       ],
-      "mergedCount": 8.880189560208175e+32,
+      "mergedCount": 1.776037912041635e+33,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1695,7 +1695,7 @@
       "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
       "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
       "sceneKeys": [],
-      "mergedCount": 8.663599570934805e+31,
+      "mergedCount": 1.732719914186961e+32,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027",
       "manualOverride": true
@@ -1721,7 +1721,7 @@
       "sceneKeys": [
         "c3_missing_freq_bars"
       ],
-      "mergedCount": 2.2561457215976056e+29,
+      "mergedCount": 4.512291443195211e+29,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1741,7 +1741,7 @@
       "lessonTitle": "Bài 9. Khoảng biến thiên và khoảng tứ phân vị",
       "archetypeKey": "T12_C3__DO_GIAN_HOAN_NHOM_PHUT_TA",
       "sceneKeys": [],
-      "mergedCount": 1024,
+      "mergedCount": 2048,
       "levelTier": "chuan"
     },
     {
@@ -1763,7 +1763,7 @@
       "archetypeKey": "T12_C3__DO_GIAN_HOAN_NHOM_PHUT_TAP",
       "canonicalTitle": "Một nhóm học sinh đo thời gian (phút) hoàn thành bài tập về nhà như",
       "sceneKeys": [],
-      "mergedCount": 1024,
+      "mergedCount": 2048,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1783,7 +1783,7 @@
       "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
       "archetypeKey": "T12_C3__CONG_DO_GIAN_HIEN_KHAO_SAT",
       "sceneKeys": [],
-      "mergedCount": 1024,
+      "mergedCount": 2048,
       "levelTier": "chuan"
     },
     {
@@ -1809,7 +1809,7 @@
         "c3_missing_freq",
         "b2_c3_orange_q1_variance"
       ],
-      "mergedCount": 6.281109688927734e+32,
+      "mergedCount": 1.2562219377855468e+33,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1834,7 +1834,7 @@
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 5.414749731834253e+32,
+      "mergedCount": 1.0829499463668507e+33,
       "updatedAt": "1/1/2027"
     }
   ],
