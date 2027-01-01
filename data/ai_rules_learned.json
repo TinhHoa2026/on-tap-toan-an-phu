@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T16:01:56.216Z",
+  "updatedAt": "2027-01-01T16:05:49.292Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_my8d1lse",
-      "qFp": "một xưởng cơ khí sản xuất hai loại khung cửa lưới bảo vệ x và y mỗi mét khung x cần 2 kg sắt mỗi mét khung y c",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một xưởng cơ khí sản xuất hai loại khung cửa lưới bảo vệ X và Y. Mỗi mét kh\"",
-      "updatedAt": "29/12/2026"
-    },
     {
       "id": "TOVR_my8jvtkk",
       "qFp": "một giáo viên thống kê thời gian tự học mỗi ngày tính bằng phút của 40 học sinh lớp 11a kết quả được ghi lại t",
@@ -318,6 +311,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ trục tọa độ Oxyz, cho hai điểm A(1;4;-2) và B(4;-2;\"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd6praj",
+      "qFp": "trong không gian với hệ tọa độ oxyz đơn vị trên mỗi trục là mét một thiết bị bay không người lái flycam xuất p",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ tọa độ Oxyz (đơn vị trên mỗi trục là mét), một thiế\"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
@@ -559,6 +559,14 @@
       "id": "OVR_myd6krg7",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ trục tọa độ Oxyz, cho hai điểm A(1;4;-2) và B(4;-2;\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd6praj",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ tọa độ Oxyz (đơn vị trên mỗi trục là mét), một thiế\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
