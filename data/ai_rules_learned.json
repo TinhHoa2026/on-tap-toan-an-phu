@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T15:43:16.811Z",
+  "updatedAt": "2027-01-01T16:01:56.216Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_my8cjpwm",
-      "qFp": "một xưởng sản xuất hai loại sản phẩm a và b để sản xuất một tấn sản phẩm a cần 2 giờ máy và 3 kg nguyên liệu s",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một xưởng sản xuất hai loại sản phẩm A và B. Để sản xuất một tấn sản phẩm A\"",
-      "updatedAt": "29/12/2026"
-    },
     {
       "id": "TOVR_my8d1lse",
       "qFp": "một xưởng cơ khí sản xuất hai loại khung cửa lưới bảo vệ x và y mỗi mét khung x cần 2 kg sắt mỗi mét khung y c",
@@ -318,6 +311,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Thống kê điểm kiểm tra môn Toán của 50 học sinh lớp 12 được cho trong bảng \"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd6krg7",
+      "qFp": "trong không gian với hệ trục tọa độ oxyz cho hai điểm a 1 4 -2 và b 4 -2 4 xét điểm m thay đổi trên mặt phẳng ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ trục tọa độ Oxyz, cho hai điểm A(1;4;-2) và B(4;-2;\"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
@@ -554,28 +554,17 @@
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd6krg7",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong không gian với hệ trục tọa độ Oxyz, cho hai điểm A(1;4;-2) và B(4;-2;\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_V91_1798607272143_62",
-      "title": "Bình phương hai vế của phương trình x + 2 = x − 2 ta được ph",
-      "canonicalTitle": "Bình phương hai vế của phương trình x + 2 = x − 2 ta được ph",
-      "grade": "10",
-      "chapterId": "T10_C6",
-      "lessonId": "T10_C6_B18",
-      "level": "NB",
-      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:06:14 30/12/2026).",
-      "manualOverride": true,
-      "updatedAt": "1/1/2027",
-      "chapterTitle": "Chương 6. Hàm số, đồ thị và ứng dụng",
-      "lessonTitle": "Bài 18. Phương trình quy về phương trình bậc hai",
-      "archetypeKey": "T10_C6__BINH_PH_PHUONG_TA_TRINH",
-      "sceneKey": "",
-      "sceneKeys": [],
-      "mergedCount": 618475290624,
-      "levelTier": "chuan"
-    },
     {
       "id": "PAT_V91_1798607272143_79",
       "title": "Giá trị nào sau đây là nghiệm của phương trình x 2 − 4 = x −",
@@ -1875,6 +1864,21 @@
       "title": "Dạng GV chuẩn hóa (T12_C1): Một cơ sở sản xuất khăn mặt đang bán mỗi chiếc khăn với giá $30 000$",
       "exemplarStem": "Một cơ sở sản xuất khăn mặt đang bán mỗi chiếc khăn với giá $30 000$ đồng một chiếc và mỗi tháng cơ sở bán được trung bình $3000$ chiếc khăn. Cơ sở sản xuất đang có kế hoạch tăng giá bán để có lợi nhận tốt hơn. Sau khi t",
       "methodSummary": "Một cơ sở sản xuất khăn mặt đang bán mỗi chiếc khăn với giá $30 000$ đồng một chiếc và mỗi tháng cơ sở bán được trung bình $3000$ chiếc khăn. Cơ sở sản xuất đang có kế hoạch tăng giá bán để có lợi nhận tốt hơn. Sau khi t",
+      "sceneKey": "",
+      "createdAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_myd5wsrd",
+      "_fp": "thống kê điểm kiểm tra môn toán của 50 học sinh lớp 12 được cho trong bảng ghép nhóm sau điểm số [4 5 [5 6 [6 ",
+      "grade": "12",
+      "chapterId": "T12_C3",
+      "lessonId": "T12_C3_B9",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T12_C3_EDIT_169",
+      "title": "Dạng GV chuẩn hóa (T12_C3 · VD): Thống kê điểm kiểm tra môn Toán của $50$ học sinh lớp 12 được cho tr",
+      "exemplarStem": "Thống kê điểm kiểm tra môn Toán của $50$ học sinh lớp 12 được cho trong bảng ghép nhóm sau: Điểm số$[4;5) [5;6) [6;7) [7;8) [8;9) [9;10)$Số học sinh$4 8 14 14 6 4$ Tính khoảng tứ phân vị $\\Delta _{Q}$ của mẫu số liệu ghé",
+      "methodSummary": "Cỡ mẫu $n = 50$. $Q_1 = 6 + \\frac{12,5 - 12}{14}\\cdot 1 \\approx 6,0357$; $Q_3 = 7 + \\frac{37,5 - 26}{14}\\cdot 1 \\approx 7,8214$. Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 \\approx 1,79$. Đáp số: **1,79**.",
       "sceneKey": "",
       "createdAt": "1/1/2027"
     }
