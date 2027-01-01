@@ -7827,7 +7827,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20270101v113";
+    sc.src="js/otap_staff_bundle_v98.js?v=20270101v114";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -8240,7 +8240,7 @@ function getBankInventoryByGradeV98(grade){
 function unlockMatrixCellInputsV99(){
   const tbl=document.getElementById("mb-table-container");
   if(!tbl)return;
-  tbl.querySelectorAll("input.mb-cell, input[type='number']").forEach(function(inp){
+  tbl.querySelectorAll("input.mb-cell").forEach(function(inp){
     const origMax=inp.getAttribute("max");
     if(origMax!==null&&!inp.dataset.origAvail){
       inp.dataset.origAvail=origMax;
@@ -8308,7 +8308,7 @@ function autoFillMatrixFromBankV98(preset){
   if(!tbl)return;
 
   // Đặt lại toàn bộ ô ma trận về 0
-  const inputs=[...tbl.querySelectorAll("input[type='number']")];
+  const inputs=[...tbl.querySelectorAll("input.mb-cell")];
   inputs.forEach(function(inp){inp.value="0";});
 
   const targets=preset==="tx"
@@ -8376,6 +8376,7 @@ function autoFillMatrixFromBankV98(preset){
     }
   });
 
+  if(typeof global.updateManualMatrixTotalsSummary==="function")global.updateManualMatrixTotalsSummary();
   if(totalPlaced===0){
     alert("⚠️ Ngân hàng Toán "+grade+" chưa có câu hỏi phù hợp cho mẫu này. Thầy/cô bấm nút '⚡ Nạp thêm câu vào Ngân hàng' để nạp nhanh trong 5 giây!");
   }
@@ -8394,7 +8395,7 @@ function drawAndPreviewFromBankNowV98(){
   const usedIds=new Set();
   const drawn=[];
 
-  const inputs=[...tbl.querySelectorAll("input[type='number']")].filter(function(i){return (parseInt(i.value,10)||0)>0;});
+  const inputs=[...tbl.querySelectorAll("input.mb-cell")].filter(function(i){return (parseInt(i.value,10)||0)>0;});
   if(!inputs.length){
     alert("Thầy/cô hãy chọn 1 trong 3 nút điền nhanh Ma trận (Thường xuyên / Giữa kì / Cuối kì) hoặc nhập số câu > 0 trên bảng trước khi bốc đề!");
     return;
