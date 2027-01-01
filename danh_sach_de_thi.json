@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T16:05:56.623Z",
+  "updatedAt": "2027-01-01T16:24:28.538Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -582,7 +582,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -707,7 +707,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -855,7 +855,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -987,7 +987,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1126,7 +1126,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1265,7 +1265,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1471,7 +1471,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "shared",
       "ownerId": "admin",
       "ownerName": "Admin THPT An Phú",
@@ -1681,7 +1681,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "shared",
       "ownerId": "admin",
       "ownerName": "Admin THPT An Phú",
@@ -1891,7 +1891,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "ownerId": "admin",
       "ownerName": "Admin THPT An Phú",
@@ -2101,7 +2101,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2309,7 +2309,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2506,7 +2506,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2717,7 +2717,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2930,7 +2930,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3164,7 +3164,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3323,7 +3323,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3538,7 +3538,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -3753,7 +3753,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3970,7 +3970,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4187,7 +4187,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4402,7 +4402,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4617,7 +4617,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4834,7 +4834,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5079,7 +5079,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5324,7 +5324,7 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "seqNumber": 3
     },
     {
@@ -5550,7 +5550,7 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "seqNumber": 5,
       "visibility": "private",
       "_forceOverride": true
@@ -5760,7 +5760,7 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "seqNumber": 7,
       "visibility": "private",
       "_forceOverride": true
@@ -5978,7 +5978,7 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "seqNumber": 8,
       "visibility": "private",
       "_forceOverride": true
@@ -6452,7 +6452,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6670,7 +6670,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -6888,7 +6888,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7102,7 +7102,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7348,7 +7348,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7562,7 +7562,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -7767,7 +7767,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -7988,7 +7988,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -8188,7 +8188,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "seqNumber": 1,
       "visibility": "shared",
       "ownerId": "admin",
@@ -8410,7 +8410,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "manualPlacement": true,
       "seqNumber": 5,
       "visibility": "private",
@@ -8666,7 +8666,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "manualPlacement": true,
       "seqNumber": 4,
       "visibility": "private",
@@ -8922,7 +8922,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "manualPlacement": true,
       "seqNumber": 3,
       "visibility": "shared",
@@ -9120,7 +9120,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "manualPlacement": true,
       "seqNumber": 2,
       "visibility": "shared",
@@ -9336,7 +9336,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.132Z",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_67492_D20_1",
@@ -9555,7 +9555,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.145Z",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_67492_D21_2",
@@ -9765,7 +9765,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.159Z",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_67492_D22_3",
@@ -9968,7 +9968,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.177Z",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10189,7 +10189,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.203Z",
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10303,7 +10303,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 2,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_11852_D03_2",
@@ -10424,7 +10424,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 3,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_11852_D01_0",
@@ -10545,7 +10545,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 1,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_11852_D04_3",
@@ -10666,7 +10666,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 4,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_11852_D05_4",
@@ -10771,7 +10771,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 5,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DE_IMP_10_1797962722722",
@@ -10973,7 +10973,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": false,
       "teacherDraftOnly": false,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1
     },
@@ -11220,7 +11220,7 @@
       "seqNumber": 14,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -11424,7 +11424,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1,
       "_uniquePctTarget": 75
@@ -11599,7 +11599,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "seqNumber": 2
     },
     {
@@ -11815,7 +11815,7 @@
         }
       ],
       "seqNumber": 8,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_93443_D06_0",
@@ -11938,7 +11938,7 @@
       "seqNumber": 6,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "AI_DE_12_49029_D24_0",
@@ -12009,7 +12009,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 24,
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DE_MT_12_3285",
@@ -12229,7 +12229,7 @@
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 25,
-      "_updatedTs": 1798817561339,
+      "_updatedTs": 1798819568870,
       "_forceOverride": true
     },
     {
@@ -12264,7 +12264,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C01_D02",
@@ -12298,7 +12298,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C02_D01",
@@ -12332,7 +12332,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C03_D01",
@@ -12366,7 +12366,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C04_D01",
@@ -12400,7 +12400,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C04_D02",
@@ -12434,7 +12434,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C05_D01",
@@ -12468,7 +12468,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C06_D01",
@@ -12502,7 +12502,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C06_D02",
@@ -12536,7 +12536,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C07_D01",
@@ -12570,7 +12570,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C07_D02",
@@ -12604,7 +12604,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C07_D03",
@@ -12638,7 +12638,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C08_D01",
@@ -12672,7 +12672,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C09_D01",
@@ -12706,7 +12706,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C09_D02",
@@ -12740,7 +12740,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K11_C10_D01",
@@ -12774,7 +12774,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C01_D01",
@@ -12808,7 +12808,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C01_D02",
@@ -12843,7 +12843,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C02_D01",
@@ -12877,7 +12877,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C03_D01",
@@ -12911,7 +12911,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C04_D01",
@@ -12945,7 +12945,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C04_D02",
@@ -12980,7 +12980,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C05_D01",
@@ -13015,7 +13015,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C05_D02",
@@ -13083,7 +13083,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C06_D02",
@@ -13218,7 +13218,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C08_D01",
@@ -13252,7 +13252,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C08_D02",
@@ -13286,7 +13286,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C09_D01",
@@ -13320,7 +13320,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C09_D02",
@@ -13354,14 +13354,14 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K12_C10_D01",
       "grade": "12",
       "chapterId": "T12_C1",
       "lessonId": "T12_C1_B1",
-      "title": "Đề các trường – THPT Phú Quốc – Cụm 10 (HK1) – Khối 12",
+      "title": "Đề các trường – Khối 12 – Đề 18",
       "examCategory": "test",
       "testSubCategory": "de_cac_truong",
       "manualPlacement": true,
@@ -13389,7 +13389,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C01_D01",
@@ -13423,7 +13423,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C01_D02",
@@ -13457,7 +13457,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C02_D01",
@@ -13491,7 +13491,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C03_D01",
@@ -13525,7 +13525,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C04_D01",
@@ -13559,7 +13559,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C04_D02",
@@ -13593,7 +13593,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C05_D01",
@@ -13627,7 +13627,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C06_D01",
@@ -13661,7 +13661,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C06_D02",
@@ -13695,7 +13695,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C07_D01",
@@ -13729,7 +13729,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C07_D02",
@@ -13763,7 +13763,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C07_D03",
@@ -13797,7 +13797,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C07_D04",
@@ -13831,7 +13831,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C08_D01",
@@ -13865,7 +13865,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C09_D01",
@@ -13899,7 +13899,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C09_D02",
@@ -13933,7 +13933,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     },
     {
       "id": "DCT_AG2627_K10_C10_D01",
@@ -13967,7 +13967,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798817561339
+      "_updatedTs": 1798819568870
     }
   ],
   "pools": {
@@ -20748,9 +20748,9 @@
       },
       {
         "id": "AI_DE_12_60618_D06_0_Q6",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B10",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -20764,7 +20764,8 @@
         "answer": 1,
         "solution": "Trong hình lăng trụ tam giác $ABC.A'B'C'$, các cạnh bên đôi một song song và bằng nhau. Hai vectơ $\\overrightarrow{AA'}$ và $\\overrightarrow{BB'}$ có cùng hướng và cùng độ dài nên $\\overrightarrow{AA'} = \\overrightarrow{BB'}$.",
         "subtopic_tag": "",
-        "realworld_scene": ""
+        "realworld_scene": "",
+        "_bankEditedTs": 1798820081127
       },
       {
         "id": "AI_DE_12_60618_D06_0_Q7",
@@ -22681,9 +22682,9 @@
       },
       {
         "id": "AI_DE_12_00849_D08_0_Q20",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B31",
         "type": "short",
         "level": "TH",
         "points": 0.5,
@@ -22700,7 +22701,8 @@
           "lessonId": "T12_C1_B1",
           "lessonTitle": ""
         },
-        "_prevAnswerBeforeAudit": "2"
+        "_prevAnswerBeforeAudit": "2",
+        "_bankEditedTs": 1798820081133
       },
       {
         "id": "AI_DE_12_00849_D08_0_Q21",
@@ -25724,9 +25726,9 @@
       },
       {
         "id": "AI_DE_12_50507_D10_0_Q18",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C7",
+        "lessonId": "T11_C7_B22",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -25743,7 +25745,7 @@
           "lessonId": "T12_C2_B6",
           "lessonTitle": "T12_C1 – Ứng dụng đạo hàm để khảo sát hàm số"
         },
-        "_bankEditedTs": 1798702700373
+        "_bankEditedTs": 1798820081146
       },
       {
         "id": "AI_DE_12_50507_D10_0_Q19",
@@ -27336,9 +27338,9 @@
       },
       {
         "id": "AI_DE_11_89009_D04_0_Q13",
-        "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B6",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B10",
         "type": "tf",
         "level": "NB",
         "points": 1,
@@ -27381,7 +27383,7 @@
           "lessonId": "T11_C4_B13",
           "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian"
         },
-        "_bankEditedTs": 1798783556842,
+        "_bankEditedTs": 1798820081151,
         "_sharedFromAdminBank": true,
         "_sharedSource": "published_exam_pool",
         "_v92NormDone": true,
@@ -33992,9 +33994,9 @@
       },
       {
         "id": "AI_DE_11_17940_D06_1_Q18",
-        "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B6",
+        "grade": "11",
+        "chapterId": "T11_C4",
+        "lessonId": "T11_C4_B10",
         "type": "short",
         "level": "TH",
         "points": 0.5,
@@ -34011,7 +34013,7 @@
           "lessonId": "T11_C4_BT",
           "lessonTitle": "Bài tập cuối chương IV"
         },
-        "_bankEditedTs": 1798528741032
+        "_bankEditedTs": 1798820081172
       },
       {
         "id": "AI_DE_11_17940_D06_1_Q19",
@@ -44953,9 +44955,9 @@
       },
       {
         "id": "AI_DE_12_11852_D03_2_Q10",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B4",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B31",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -44971,7 +44973,8 @@
           "chapterId": "T12_C1",
           "lessonId": "T12_C1_B4",
           "lessonTitle": "Bài 4. Khảo sát và vẽ đồ thị một số hàm số"
-        }
+        },
+        "_bankEditedTs": 1798820081209
       }
     ],
     "AI_DE_12_11852_D01_0": [
@@ -54013,8 +54016,8 @@
       {
         "id": "DCT_AG2627_K11_C06_D01_Q03",
         "grade": "11",
-        "chapterId": "T11_C1",
-        "lessonId": "T11_C1_B3",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -54038,7 +54041,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081239
       },
       {
         "id": "DCT_AG2627_K11_C06_D01_Q04",
@@ -54133,8 +54137,8 @@
       {
         "id": "DCT_AG2627_K11_C06_D01_Q07",
         "grade": "11",
-        "chapterId": "T11_C1",
-        "lessonId": "T11_C1_B1",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -54158,7 +54162,8 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081239
       },
       {
         "id": "DCT_AG2627_K11_C06_D01_Q08",
@@ -54193,8 +54198,8 @@
       {
         "id": "DCT_AG2627_K11_C06_D01_Q09",
         "grade": "11",
-        "chapterId": "T11_C1",
-        "lessonId": "T11_C1_B1",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -54218,7 +54223,8 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081239
       },
       {
         "id": "DCT_AG2627_K11_C06_D01_Q10",
@@ -54403,8 +54409,8 @@
       {
         "id": "DCT_AG2627_K11_C06_D01_Q15",
         "grade": "11",
-        "chapterId": "T11_C5",
-        "lessonId": "T11_C5_B17",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "tf",
         "level": "VD",
         "points": 1,
@@ -54443,7 +54449,8 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081240
       },
       {
         "id": "DCT_AG2627_K11_C06_D01_Q16",
@@ -54472,8 +54479,8 @@
       {
         "id": "DCT_AG2627_K11_C06_D01_Q17",
         "grade": "11",
-        "chapterId": "T11_C1",
-        "lessonId": "T11_C1_B1",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -54492,7 +54499,8 @@
         "answer": "10,4",
         "_v92NormDone": true,
         "_mtNormalized": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081240
       },
       {
         "id": "DCT_AG2627_K11_C06_D01_Q18",
@@ -54542,9 +54550,9 @@
       },
       {
         "id": "DCT_AG2627_K11_C06_D01_Q20",
-        "grade": "11",
-        "chapterId": "T11_C2",
-        "lessonId": "T11_C2_B7",
+        "grade": "10",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -54561,7 +54569,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081241
       }
     ],
     "DCT_AG2627_K11_C06_D02": [
@@ -56416,8 +56425,8 @@
       {
         "id": "DCT_AG2627_K11_C07_D03_Q01",
         "grade": "11",
-        "chapterId": "T11_C1",
-        "lessonId": "T11_C1_B3",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -56441,7 +56450,8 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081247
       },
       {
         "id": "DCT_AG2627_K11_C07_D03_Q02",
@@ -56777,8 +56787,8 @@
       {
         "id": "DCT_AG2627_K11_C07_D03_Q13",
         "grade": "11",
-        "chapterId": "T11_C5",
-        "lessonId": "T11_C5_B17",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -56817,13 +56827,14 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081248
       },
       {
         "id": "DCT_AG2627_K11_C07_D03_Q14",
         "grade": "11",
-        "chapterId": "T11_C2",
-        "lessonId": "T11_C2_B6",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -56863,7 +56874,8 @@
         ],
         "_v92NormDone": true,
         "_mtNormalized": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081248
       },
       {
         "id": "DCT_AG2627_K11_C07_D03_Q15",
@@ -56937,8 +56949,8 @@
       {
         "id": "DCT_AG2627_K11_C07_D03_Q17",
         "grade": "11",
-        "chapterId": "T11_C1",
-        "lessonId": "T11_C1_B1",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -56956,7 +56968,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "50",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081249
       },
       {
         "id": "DCT_AG2627_K11_C07_D03_Q18",
@@ -56983,9 +56996,9 @@
       },
       {
         "id": "DCT_AG2627_K11_C07_D03_Q19",
-        "grade": "11",
-        "chapterId": "T11_C1",
-        "lessonId": "T11_C1_B1",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -57002,7 +57015,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081249
       },
       {
         "id": "DCT_AG2627_K11_C07_D03_Q20",
@@ -59622,9 +59636,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C01_D01_Q03",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -59648,7 +59662,8 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081257
       },
       {
         "id": "DCT_AG2627_K12_C01_D01_Q04",
@@ -59832,9 +59847,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C01_D01_Q10",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -59858,7 +59873,8 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081258
       },
       {
         "id": "DCT_AG2627_K12_C01_D01_Q11",
@@ -60102,9 +60118,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C01_D01_Q17",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -60122,7 +60138,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "24",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081259
       },
       {
         "id": "DCT_AG2627_K12_C01_D01_Q18",
@@ -60528,9 +60545,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C01_D02_Q10",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -60555,7 +60572,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081260
       },
       {
         "id": "DCT_AG2627_K12_C01_D02_Q11",
@@ -60905,9 +60923,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C01_D02_Q21",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -60926,7 +60944,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "5",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081262
       },
       {
         "id": "DCT_AG2627_K12_C01_D02_Q22",
@@ -61452,9 +61471,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C02_D01_Q16",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
+        "grade": "10",
+        "chapterId": "T10_C9",
+        "lessonId": "T10_C9_B26",
         "type": "tf",
         "level": "VD",
         "points": 1,
@@ -61493,7 +61512,8 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081264
       },
       {
         "id": "DCT_AG2627_K12_C02_D01_Q17",
@@ -61546,8 +61566,8 @@
       {
         "id": "DCT_AG2627_K12_C02_D01_Q19",
         "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B7",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -61565,7 +61585,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "6",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081264
       },
       {
         "id": "DCT_AG2627_K12_C02_D01_Q20",
@@ -61914,9 +61935,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C03_D01_Q10",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -61940,13 +61961,14 @@
         ],
         "answer": 1,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081267
       },
       {
         "id": "DCT_AG2627_K12_C03_D01_Q11",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B10",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -61971,7 +61993,8 @@
         "answer": 3,
         "_v92NormDone": true,
         "_mtNormalized": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081268
       },
       {
         "id": "DCT_AG2627_K12_C03_D01_Q12",
@@ -63586,7 +63609,7 @@
         "level": "VD",
         "points": 0.5,
         "q": "Một khu du lịch sinh thái tại An Giang bán vé tham quan trọn gói với giá $120$ nghìn đồng/vé, trung bình mỗi ngày đón được $400$ lượt khách. Nhằm kích cầu du lịch dịp lễ, ban quản lí dự định giảm giá vé. Qua khảo sát thực tế, nếu giảm giá vé $10$ nghìn đồng/vé thì số lượt khách đến tham quan mỗi ngày tăng thêm $50$ lượt. Biết chi phí vận hành cố định mỗi ngày là $15$ triệu đồng và chi phí phục vụ phát sinh tính theo mỗi lượt khách là $20$ nghìn đồng/khách. Hỏi ban quản lí nên định giá vé mới là bao nhiêu nghìn đồng để lợi nhuận thu được mỗi ngày là lớn nhất?",
-        "solution": "Đổi chi phí cố định: $15 triệu đồng=15 000 nghìn đồng$.\nGọi $x$ (nghìn đồng) là mức giảm giá mỗi vé tham quan ($0< x<100$).\nGiá vé mới là $120-x$ (nghìn đồng); số lượt khách đến tham quan mỗi ngày là $400+50\\cdot \\frac{x}{10}=400+5x$ (lượt).\nLợi nhuận $L(x)$ (nghìn đồng) thu được mỗi ngày là:\n$L(x)=(120-x-20)(400+5x)-15 000=(100-x)(400+5x)-15 000=-5x^{2}+100x+25 000.$\nTa có $L'(x)=-10x+100=0\\Leftrightarrow x=10\\in (0;100)$. Lập bảng biến thiên suy ra $L(x)$ đạt giá trị lớn nhất khi $x=10$. Vậy ban quản lí nên định giá vé mới là $120-10=110$ (nghìn đồng).",
+        "solution": "Đổi chi phí cố định: 15 triệu đồng=15 000 nghìn đồng.\nGọi $x$ (nghìn đồng) là mức giảm giá mỗi vé tham quan ($0< x<100$).\nGiá vé mới là $120-x$ (nghìn đồng); số lượt khách đến tham quan mỗi ngày là $400+50\\cdot \\frac{x}{10}=400+5x$ (lượt).\nLợi nhuận $L(x)$ (nghìn đồng) thu được mỗi ngày là:\n$L(x)=(120-x-20)(400+5x)-15 000=(100-x)(400+5x)-15 000=-5x^{2}+100x+25 000.$\nTa có $L'(x)=-10x+100=0\\Leftrightarrow x=10\\in (0;100)$. Lập bảng biến thiên suy ra $L(x)$ đạt giá trị lớn nhất khi $x=10$. Vậy ban quản lí nên định giá vé mới là $120-10=110$ (nghìn đồng).",
         "sourceExamId": "DCT_AG2627_K12_C04_D02",
         "sourceExamTitle": "Đề các trường – THPT Võ Thị Sáu – Cụm 04 (HK1) – Khối 12",
         "examTags": [
@@ -63600,13 +63623,14 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "110",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081275
       },
       {
         "id": "DCT_AG2627_K12_C04_D02_Q18",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C7",
+        "lessonId": "T11_C7_B22",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -63625,13 +63649,14 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "10",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081276
       },
       {
         "id": "DCT_AG2627_K12_C04_D02_Q19",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "grade": "11",
+        "chapterId": "T11_C7",
+        "lessonId": "T11_C7_B22",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -63650,7 +63675,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "34,6",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081276
       },
       {
         "id": "DCT_AG2627_K12_C04_D02_Q20",
@@ -63762,9 +63788,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C05_D01_Q02",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -63789,7 +63815,8 @@
         ],
         "answer": 0,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081277
       },
       {
         "id": "DCT_AG2627_K12_C05_D01_Q03",
@@ -64041,9 +64068,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C05_D01_Q11",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "grade": "10",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -64068,7 +64095,8 @@
         ],
         "answer": 0,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081277
       },
       {
         "id": "DCT_AG2627_K12_C05_D01_Q12",
@@ -65192,9 +65220,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C06_D01_Q03",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -65218,7 +65246,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081283
       },
       {
         "id": "DCT_AG2627_K12_C06_D01_Q04",
@@ -65540,9 +65569,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C06_D01_Q14",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
+        "grade": "10",
+        "chapterId": "T10_C9",
+        "lessonId": "T10_C9_B26",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -65581,7 +65610,8 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081284
       },
       {
         "id": "DCT_AG2627_K12_C06_D01_Q15",
@@ -65675,9 +65705,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C06_D01_Q17",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -65695,7 +65725,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "2,83",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081284
       },
       {
         "id": "DCT_AG2627_K12_C06_D01_Q18",
@@ -66188,7 +66219,7 @@
         "level": "TH",
         "points": 1,
         "q": "Cho hàm số $y=f(x)=\\frac{x^{2}+3}{x-1}$ có đồ thị $(C)$.\n[DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"oblique_rational\"}]",
-        "solution": "Vận dụng kiến thức trọng tâm Toán 12 HK1 (GDPT 2018 – Kết nối tri thức) để phân tích và đối chiếu kết quả.\na) **Đúng**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **đúng**.\nb) **Đúng**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **đúng**.\nc) **Sai**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **sai**.\nd) **Đúng**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **đúng**.\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"-∞\",\"-1\",\"1\",\"3\",\"+∞\"],\"yp\":[\"+\",\"0\",\"-\",\"||\",\"-\",\"0\",\"+\"],\"y\":[\"-∞\",\"-2\",\"-∞||+∞\",\"6\",\"+∞\"],\"yPos\":[\"low\",\"high\",\"low_high\",\"low\",\"high\"]}]",
+        "solution": "Vận dụng kiến thức trọng tâm Toán 12 HK1 (GDPT 2018 – Kết nối tri thức) để phân tích và đối chiếu kết quả.\na) **Đúng**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **đúng**.\nb) **Đúng**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **đúng**.\nc) **Sai**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **sai**.\nd) **Đúng**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **đúng**.",
         "sourceExamId": "DCT_AG2627_K12_C06_D02",
         "sourceExamTitle": "Đề các trường – Cụm 06 An Giang – Đề 02 (HK1) – Khối 12",
         "examTags": [
@@ -66227,7 +66258,7 @@
         ],
         "_v92NormDone": true,
         "_v93VerifiedDone": true,
-        "_bankEditedTs": 1798816522483,
+        "_bankEditedTs": 1798820081286,
         "_noQVisual": false,
         "_noSolVisual": false,
         "_teacherOverride": true,
@@ -66235,9 +66266,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C06_D02_Q14",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "10",
+        "chapterId": "T10_C9",
+        "lessonId": "T10_C9_B26",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -66276,7 +66307,8 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081287
       },
       {
         "id": "DCT_AG2627_K12_C06_D02_Q15",
@@ -66371,8 +66403,8 @@
       {
         "id": "DCT_AG2627_K12_C06_D02_Q17",
         "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B7",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -66390,13 +66422,14 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "21,1",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081287
       },
       {
         "id": "DCT_AG2627_K12_C06_D02_Q18",
         "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -66414,7 +66447,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "1099",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081287
       },
       {
         "id": "DCT_AG2627_K12_C06_D02_Q19",
@@ -66443,8 +66477,8 @@
       {
         "id": "DCT_AG2627_K12_C06_D02_Q20",
         "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B7",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -66462,7 +66496,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "11,5",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081288
       },
       {
         "id": "DCT_AG2627_K12_C06_D02_Q21",
@@ -66549,9 +66584,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C07_D01_Q02",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -66575,7 +66610,8 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081289
       },
       {
         "id": "DCT_AG2627_K12_C07_D01_Q03",
@@ -66823,9 +66859,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C07_D01_Q11",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -66849,7 +66885,8 @@
         ],
         "answer": 0,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081290
       },
       {
         "id": "DCT_AG2627_K12_C07_D01_Q12",
@@ -67063,9 +67100,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C07_D01_Q17",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -67083,7 +67120,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "15",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081292
       },
       {
         "id": "DCT_AG2627_K12_C07_D01_Q18",
@@ -67140,8 +67178,8 @@
       {
         "id": "DCT_AG2627_K12_C07_D01_Q20",
         "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B8",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -67159,7 +67197,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "5",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081292
       },
       {
         "id": "DCT_AG2627_K12_C07_D01_Q21",
@@ -67719,7 +67758,7 @@
         "level": "VD",
         "points": 1,
         "q": "Một cơ sở sản xuất khăn mặt đang bán mỗi chiếc khăn với giá $30 000$ đồng một chiếc và mỗi tháng cơ sở bán được trung bình $3000$ chiếc khăn. Cơ sở sản xuất đang có kế hoạch tăng giá bán để có lợi nhận tốt hơn. Sau khi tham khảo thị trường, người quản lý thấy rằng nếu từ mức giá $30 000$ đồng mà cứ tăng giá thêm $1000$ đồng thì mỗi tháng sẽ bán ít hơn $100$ chiếc. Biết vốn sản xuất một chiếc khăn không thay đổi là $18 000$\n<div class=\"ms-svg-wrap\" data-gemini-sol=\"1\"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 265' style='max-width:420px;width:100%;height:auto;background:#fff;border-radius:8px'><rect x='0' y='0' width='420' height='265' fill='#fff'/><text x='210' y='30' text-anchor='middle' font-family='Times New Roman' font-size='16' font-weight='bold' fill='#0f172a'>MÔ HÌNH KINH DOANH KHĂN MẶT</text><rect x='25' y='52' width='165' height='88' rx='8' fill='#eff6ff' stroke='#1d4ed8' stroke-width='1.6'/><text x='107' y='74' text-anchor='middle' font-family='Times New Roman' font-size='15' font-weight='bold' fill='#1d4ed8'>Hiện tại</text><text x='107' y='96' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#0f172a'>Giá bán: 30 000 đ/chiếc</text><text x='107' y='115' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#0f172a'>Bán được: 3 000 chiếc</text><text x='107' y='133' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#475569'>Giá vốn: 18 000 đ/chiếc</text><line x1='190' y1='96' x2='228' y2='96' stroke='#0f172a' stroke-width='1.8'/><polygon points='228,96 218,91 218,101' fill='#0f172a'/><rect x='230' y='52' width='165' height='88' rx='8' fill='#f8fafc' stroke='#0f172a' stroke-width='1.6'/><text x='312' y='74' text-anchor='middle' font-family='Times New Roman' font-size='15' font-weight='bold' fill='#0f172a'>Kế hoạch tăng giá</text><text x='312' y='98' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#0f172a'>Tăng thêm: +1 000 đ</text><text x='312' y='120' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#0f172a'>Sản lượng: -100 chiếc</text><rect x='45' y='168' width='330' height='68' rx='8' fill='#fff' stroke='#64748b' stroke-width='1.4' stroke-dasharray='5,4'/><text x='210' y='193' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#0f172a'>Gọi x (nghìn đồng) là mức tăng giá (0 ≤ x ≤ 30)</text><text x='210' y='218' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#1d4ed8'>Lợi nhuận L(x) = (Giá bán - Giá vốn) × Số lượng</text></svg></div>",
-        "solution": "Một cơ sở sản xuất khăn mặt đang bán mỗi chiếc khăn với giá $30 000$ đồng một chiếc và mỗi tháng cơ sở bán được trung bình $3000$ chiếc khăn. Cơ sở sản xuất đang có kế hoạch tăng giá bán để có lợi nhận tốt hơn. Sau khi tham khảo thị trường, người quản lý thấy rằng nếu từ mức giá $30 000$ đồng mà cứ tăng giá thêm $1000$ đồng thì mỗi tháng sẽ bán ít hơn $100$ chiếc. Biết vốn sản xuất một chiếc khăn không thay đổi là $18 000$.\na) Để đạt lợi nhuận lớn nhất thì mỗi chiếc khăn cần tăng thêm $10000$ đồng\nb) Để đạt lợi nhuận lớn nhất thì mỗi chiếc khăn cần bán với giá $39000$ đồng\nc) Để đạt lợi nhuận lớn nhất thì sau khi tăng giá mỗi chiếc khăn lãi $21000$ đồng\nd) Để đạt lợi nhuận lớn nhất thì số khăn bán ra giảm $800$ chiếc\n[DIAGRAM:{\"diagramType\":\"variation\",\"x\":[\"0\",\"9\",\"30\"],\"yp\":[\"+\",\"0\",\"-\"],\"y\":[\"36\",\"44,1\",\"0\"],\"yPos\":[\"mid\",\"high\",\"low\"]}]",
+        "solution": "Một cơ sở sản xuất khăn mặt đang bán mỗi chiếc khăn với giá $30 000$ đồng một chiếc và mỗi tháng cơ sở bán được trung bình $3000$ chiếc khăn. Cơ sở sản xuất đang có kế hoạch tăng giá bán để có lợi nhận tốt hơn. Sau khi tham khảo thị trường, người quản lý thấy rằng nếu từ mức giá $30 000$ đồng mà cứ tăng giá thêm $1000$ đồng thì mỗi tháng sẽ bán ít hơn $100$ chiếc. Biết vốn sản xuất một chiếc khăn không thay đổi là $18 000$.\na) Để đạt lợi nhuận lớn nhất thì mỗi chiếc khăn cần tăng thêm $10000$ đồng\nb) Để đạt lợi nhuận lớn nhất thì mỗi chiếc khăn cần bán với giá $39000$ đồng\nc) Để đạt lợi nhuận lớn nhất thì sau khi tăng giá mỗi chiếc khăn lãi $21000$ đồng\nd) Để đạt lợi nhuận lớn nhất thì số khăn bán ra giảm $800$ chiếc",
         "sourceExamId": "DCT_AG2627_K12_C07_D02",
         "sourceExamTitle": "Đề các trường – Cụm 07 An Giang – Đề 02 (HK1) – Khối 12",
         "examTags": [
@@ -67758,7 +67797,7 @@
         ],
         "_v92NormDone": true,
         "_v93VerifiedDone": true,
-        "_bankEditedTs": 1798817545208,
+        "_bankEditedTs": 1798820081295,
         "_noQVisual": false,
         "_noSolVisual": false,
         "_teacherOverride": true,
@@ -67792,8 +67831,8 @@
       {
         "id": "DCT_AG2627_K12_C07_D02_Q18",
         "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B3",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -67811,7 +67850,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "7",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081295
       },
       {
         "id": "DCT_AG2627_K12_C07_D02_Q19",
@@ -68319,8 +68359,8 @@
       {
         "id": "DCT_AG2627_K12_C07_D03_Q14",
         "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B2",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -68359,13 +68399,14 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081297
       },
       {
         "id": "DCT_AG2627_K12_C07_D03_Q15",
         "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
         "type": "tf",
         "level": "VD",
         "points": 1,
@@ -68404,7 +68445,8 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081298
       },
       {
         "id": "DCT_AG2627_K12_C07_D03_Q16",
@@ -68477,9 +68519,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C07_D03_Q18",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "10",
+        "chapterId": "T10_C9",
+        "lessonId": "T10_C9_B26",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -68497,13 +68539,14 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "71",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081298
       },
       {
         "id": "DCT_AG2627_K12_C07_D03_Q19",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -68521,7 +68564,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "1941",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081298
       },
       {
         "id": "DCT_AG2627_K12_C07_D03_Q20",
@@ -68629,9 +68673,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C08_D01_Q02",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -68655,13 +68699,14 @@
         ],
         "answer": 0,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081300
       },
       {
         "id": "DCT_AG2627_K12_C08_D01_Q03",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -68685,7 +68730,8 @@
         ],
         "answer": 0,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081300
       },
       {
         "id": "DCT_AG2627_K12_C08_D01_Q04",
@@ -68966,7 +69012,7 @@
         "level": "TH",
         "points": 1,
         "q": "Cho hàm số $y=f(x)=\\frac{x^{2}-2x+2}{x-1}$.",
-        "solution": "a) Đúng vì $x-1\\ne 0\\Leftrightarrow x\\ne 1$. b) Sai vì f'(x)=\\frac{x^{2}-2x}{(x-1)^{2}}<0\\Leftrightarrow x\\in (0; 1)\\cup (1; 2)$ (hàm số gián đoạn tại $x=1$ nên không kết luận nghịch biến trên khoảng $(0; 2)$). c) Đúng vì hàm số đồng biến trên $[2; 4]$ nên $\\min _{[2;4]}f(x)=f(2)=2$. d) Sai vì hai điểm cực trị là $A(0; -2)$ và $B(2; 2)$, đường thẳng $AB: y=2x-2$ cắt $Ox$ tại $M(1; 0).\n<div class=\"q-img-wrap q-img-std\" style=\"text-align:center;margin:8px 0;\"></div>",
+        "solution": "a) Đúng vì $x-1\\ne 0\\Leftrightarrow x\\ne 1$. b) Sai vì f'(x)=\\frac{x^{2}-2x}{(x-1)^{2}}<0\\Leftrightarrow x\\in (0; 1)\\cup (1; 2)(hàm số gián đoạn tạix=1nên không kết luận nghịch biến trên khoảng(0; 2)). c) Đúng vì hàm số đồng biến trên[2; 4]$nên$\\min _{[2;4]}f(x)=f(2)=2. d) Sai vì hai điểm cực trị làA(0; -2)$và$B(2; 2), đường thẳngAB: y=2x-2$cắt$Ox$tại$M(1; 0).\n<div class=\"q-img-wrap q-img-std\" style=\"text-align:center;margin:8px 0;\"></div>",
         "sourceExamId": "DCT_AG2627_K12_C08_D01",
         "sourceExamTitle": "Đề các trường – Cụm 08 An Giang – Đề 01 (HK1) – Khối 12",
         "examTags": [
@@ -69000,13 +69046,14 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081301
       },
       {
         "id": "DCT_AG2627_K12_C08_D01_Q14",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "grade": "11",
+        "chapterId": "T11_C7",
+        "lessonId": "T11_C7_B22",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -69045,7 +69092,8 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081301
       },
       {
         "id": "DCT_AG2627_K12_C08_D01_Q15",
@@ -69495,9 +69543,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q08",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C5",
+        "lessonId": "T11_C5_B17",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -69521,7 +69569,8 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081303
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q09",
@@ -69585,9 +69634,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q11",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -69611,13 +69660,14 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081304
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q12",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "grade": "11",
+        "chapterId": "T11_C7",
+        "lessonId": "T11_C7_B22",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -69641,7 +69691,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081304
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q13",
@@ -69873,9 +69924,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q19",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -69893,7 +69944,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "63",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081305
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q20",
@@ -69921,9 +69973,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q21",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B1",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -69941,7 +69993,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "-15",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081305
       },
       {
         "id": "DCT_AG2627_K12_C08_D02_Q22",
@@ -70241,9 +70294,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C09_D01_Q10",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -70267,7 +70320,8 @@
         ],
         "answer": 1,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081306
       },
       {
         "id": "DCT_AG2627_K12_C09_D01_Q11",
@@ -70535,9 +70589,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C09_D01_Q18",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B8",
+        "grade": "11",
+        "chapterId": "T11_C9",
+        "lessonId": "T11_C9_B32",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -70559,13 +70613,14 @@
         "_prevBadAnswer": "4",
         "_v95ShortHealed": true,
         "_v95ShortReason": "Khớp kết quả kết luận cuối lời giải (1,6 thay vì 4)",
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081308
       },
       {
         "id": "DCT_AG2627_K12_C09_D01_Q19",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "grade": "11",
+        "chapterId": "T11_C7",
+        "lessonId": "T11_C7_B22",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -70583,7 +70638,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "8,62",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081308
       },
       {
         "id": "DCT_AG2627_K12_C09_D01_Q20",
@@ -70662,8 +70718,8 @@
       {
         "id": "DCT_AG2627_K12_C09_D02_Q01",
         "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B7",
+        "chapterId": "T12_C1",
+        "lessonId": "T12_C1_B1",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -70688,7 +70744,8 @@
         "answer": 0,
         "_v92NormDone": true,
         "_prevAnswerBeforeAudit": 1,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081308
       },
       {
         "id": "DCT_AG2627_K12_C09_D02_Q02",
@@ -70873,8 +70930,8 @@
       {
         "id": "DCT_AG2627_K12_C09_D02_Q08",
         "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "chapterId": "T12_C2",
+        "lessonId": "T12_C2_B7",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -70898,7 +70955,8 @@
         ],
         "answer": 1,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081309
       },
       {
         "id": "DCT_AG2627_K12_C09_D02_Q09",
@@ -70932,9 +70990,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C09_D02_Q10",
-        "grade": "12",
-        "chapterId": "T12_C3",
-        "lessonId": "T12_C3_B9",
+        "grade": "11",
+        "chapterId": "T11_C3",
+        "lessonId": "T11_C3_B8",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -70958,7 +71016,8 @@
         ],
         "answer": 0,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081309
       },
       {
         "id": "DCT_AG2627_K12_C09_D02_Q11",
@@ -71067,9 +71126,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C09_D02_Q14",
-        "grade": "12",
-        "chapterId": "T12_C1",
-        "lessonId": "T12_C1_B3",
+        "grade": "10",
+        "chapterId": "T10_C9",
+        "lessonId": "T10_C9_B26",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -71108,7 +71167,8 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081310
       },
       {
         "id": "DCT_AG2627_K12_C09_D02_Q15",
@@ -71300,9 +71360,9 @@
       },
       {
         "id": "DCT_AG2627_K12_C09_D02_Q21",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B11",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -71320,7 +71380,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "26",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081312
       },
       {
         "id": "DCT_AG2627_K12_C09_D02_Q22",
@@ -71505,14 +71566,14 @@
       },
       {
         "id": "DCT_AG2627_K12_C10_D01_Q06",
-        "grade": "12",
-        "chapterId": "T12_C2",
-        "lessonId": "T12_C2_B6",
+        "grade": "10",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
-        "q": "Cho hình hộp $ABCD.A'B'C'D'$. Khi đó $\\overrightarrow{CD}+\\overrightarrow{CC'}$ bằng",
-        "solution": "Trong hình hộp $ABCD.A'B'C'D'$, mặt bên $CDD'C'$ là hình bình hành nên theo quy tắc hình bình hành: $\\overrightarrow{CD}+\\overrightarrow{CC'}=\\overrightarrow{CD'}$.",
+        "q": "Cho hình hộp $ABCD.A'B'C'D'$. Khi đó $\\overrightarrow{CD}+\\overrightarrow{CC'}$ bằng\n[DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"hinh_hop\"}]",
+        "solution": "Trong hình hộp $ABCD.A'B'C'D'$, mặt bên $CDD'C'$ là hình bình hành nên theo quy tắc hình bình hành: $\\overrightarrow{CD}+\\overrightarrow{CC'}=\\overrightarrow{CD'}$.\n<div class=\"ms-svg-wrap\" data-gemini-sol=\"1\"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 265' style='max-width:420px;width:100%;height:auto;background:#fff;border-radius:8px'><rect x='0' y='0' width='420' height='265' fill='#fff'/><polygon points='265,215 315,165 335,55 285,105' fill='#15803d' fill-opacity='0.08' stroke='none'/><line x1='135' y1='165' x2='315' y2='165' stroke='#0f172a' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='135' y1='165' x2='85' y2='215' stroke='#0f172a' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='135' y1='165' x2='155' y2='55' stroke='#0f172a' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='85' y1='215' x2='265' y2='215' stroke='#0f172a' stroke-width='1.8'/><line x1='85' y1='215' x2='105' y2='105' stroke='#0f172a' stroke-width='1.8'/><line x1='315' y1='165' x2='335' y2='55' stroke='#0f172a' stroke-width='1.8'/><line x1='155' y1='55' x2='105' y2='105' stroke='#0f172a' stroke-width='1.8'/><line x1='105' y1='105' x2='285' y2='105' stroke='#0f172a' stroke-width='1.8'/><line x1='285' y1='105' x2='335' y2='55' stroke='#0f172a' stroke-width='1.8'/><line x1='155' y1='55' x2='335' y2='55' stroke='#0f172a' stroke-width='1.8'/><line x1='265' y1='215' x2='315' y2='165' stroke='#15803d' stroke-width='2.3'/><polygon points='315,165 304,169 311,176' fill='#15803d'/><line x1='265' y1='215' x2='285' y2='105' stroke='#15803d' stroke-width='2.3'/><polygon points='285,105 279,114 288,116' fill='#15803d'/><line x1='265' y1='215' x2='335' y2='55' stroke='#dc2626' stroke-width='2.4' stroke-dasharray='6,4'/><polygon points='335,55 326,63 335,67' fill='#dc2626'/><circle cx='135' cy='165' r='3' fill='#0f172a'/><circle cx='85' cy='215' r='3' fill='#0f172a'/><circle cx='265' cy='215' r='3.5' fill='#15803d'/><circle cx='315' cy='165' r='3.5' fill='#15803d'/><circle cx='155' cy='55' r='3' fill='#0f172a'/><circle cx='105' cy='105' r='3' fill='#0f172a'/><circle cx='285' cy='105' r='3.5' fill='#15803d'/><circle cx='335' cy='55' r='3.5' fill='#dc2626'/><text x='120' y='163' font-family='Times New Roman' font-size='16' fill='#0f172a'>A</text><text x='68' y='223' font-family='Times New Roman' font-size='16' fill='#0f172a'>B</text><text x='270' y='229' font-family='Times New Roman' font-size='16' fill='#15803d'>C</text><text x='322' y='170' font-family='Times New Roman' font-size='16' fill='#15803d'>D</text><text x='145' y='45' font-family='Times New Roman' font-size='16' fill='#0f172a'>A'</text><text x='86' y='107' font-family='Times New Roman' font-size='16' fill='#0f172a'>B'</text><text x='266' y='98' font-family='Times New Roman' font-size='16' fill='#15803d'>C'</text><text x='342' y='57' font-family='Times New Roman' font-size='16' fill='#dc2626'>D'</text><text x='142' y='254' font-family='Times New Roman' font-size='15' fill='#15803d'>CD</text><path d='M 141,240 L 163,240 M 159,237.5 L 163,240 L 159,242.5' fill='none' stroke='#15803d' stroke-width='1.2'/><text x='170' y='254' font-family='Times New Roman' font-size='15' fill='#0f172a'>+</text><text x='184' y='254' font-family='Times New Roman' font-size='15' fill='#15803d'>CC'</text><path d='M 183,240 L 208,240 M 204,237.5 L 208,240 L 204,242.5' fill='none' stroke='#15803d' stroke-width='1.2'/><text x='216' y='254' font-family='Times New Roman' font-size='15' fill='#0f172a'>=</text><text x='231' y='254' font-family='Times New Roman' font-size='15' fill='#dc2626'>CD'</text><path d='M 230,240 L 256,240 M 252,237.5 L 256,240 L 252,242.5' fill='none' stroke='#dc2626' stroke-width='1.2'/></svg></div>",
         "sourceExamId": "DCT_AG2627_K12_C10_D01",
         "sourceExamTitle": "Đề các trường – THPT Phú Quốc – Cụm 10 (HK1) – Khối 12",
         "examTags": [
@@ -71532,7 +71593,12 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_v91FastCleaned": true,
+        "_bankEditedTs": 1798820658843,
+        "_noQVisual": false,
+        "_noSolVisual": false,
+        "_teacherOverride": true
       },
       {
         "id": "DCT_AG2627_K12_C10_D01_Q07",
@@ -72269,9 +72335,9 @@
       },
       {
         "id": "DCT_AG2627_K10_C01_D01_Q08",
-        "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -72295,7 +72361,8 @@
         ],
         "answer": 1,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081315
       },
       {
         "id": "DCT_AG2627_K10_C01_D01_Q09",
@@ -72579,8 +72646,8 @@
       {
         "id": "DCT_AG2627_K10_C01_D01_Q17",
         "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -72598,7 +72665,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "600",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081316
       },
       {
         "id": "DCT_AG2627_K10_C01_D01_Q18",
@@ -73558,8 +73626,8 @@
       {
         "id": "DCT_AG2627_K10_C02_D01_Q10",
         "grade": "10",
-        "chapterId": "T10_C4",
-        "lessonId": "T10_C4_B8",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -73583,7 +73651,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081320
       },
       {
         "id": "DCT_AG2627_K10_C02_D01_Q11",
@@ -73618,8 +73687,8 @@
       {
         "id": "DCT_AG2627_K10_C02_D01_Q12",
         "grade": "10",
-        "chapterId": "T10_C4",
-        "lessonId": "T10_C4_B8",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -73643,7 +73712,8 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081320
       },
       {
         "id": "DCT_AG2627_K10_C02_D01_Q13",
@@ -73782,9 +73852,9 @@
       },
       {
         "id": "DCT_AG2627_K10_C02_D01_Q16",
-        "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -73802,7 +73872,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "87",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081323
       },
       {
         "id": "DCT_AG2627_K10_C02_D01_Q17",
@@ -73854,8 +73925,8 @@
       {
         "id": "DCT_AG2627_K10_C02_D01_Q19",
         "grade": "10",
-        "chapterId": "T10_C5",
-        "lessonId": "T10_C5_B13",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -73872,7 +73943,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081323
       },
       {
         "id": "DCT_AG2627_K10_C02_D01_Q20",
@@ -74609,9 +74681,9 @@
       },
       {
         "id": "DCT_AG2627_K10_C04_D01_Q04",
-        "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -74635,13 +74707,14 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081327
       },
       {
         "id": "DCT_AG2627_K10_C04_D01_Q05",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -74665,7 +74738,8 @@
         ],
         "answer": 1,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081327
       },
       {
         "id": "DCT_AG2627_K10_C04_D01_Q06",
@@ -75039,8 +75113,8 @@
       {
         "id": "DCT_AG2627_K10_C04_D01_Q17",
         "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -75058,7 +75132,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "4500",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081328
       },
       {
         "id": "DCT_AG2627_K10_C04_D01_Q18",
@@ -75132,8 +75207,8 @@
       {
         "id": "DCT_AG2627_K10_C04_D01_Q21",
         "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -75150,7 +75225,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081329
       }
     ],
     "DCT_AG2627_K10_C04_D02": [
@@ -77749,8 +77825,8 @@
       {
         "id": "DCT_AG2627_K10_C07_D01_Q07",
         "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -77774,7 +77850,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081340
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q08",
@@ -77809,8 +77886,8 @@
       {
         "id": "DCT_AG2627_K10_C07_D01_Q09",
         "grade": "10",
-        "chapterId": "T10_C4",
-        "lessonId": "T10_C4_B8",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -77834,13 +77911,14 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081340
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q10",
         "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B11",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -77864,7 +77942,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081340
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q11",
@@ -78018,9 +78097,9 @@
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q15",
-        "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "tf",
         "level": "VD",
         "points": 1,
@@ -78059,13 +78138,14 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081341
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q16",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -78083,7 +78163,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "10",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081341
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q17",
@@ -78111,9 +78192,9 @@
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q18",
-        "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B2",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "essay",
         "level": "TH",
         "points": 1,
@@ -78130,7 +78211,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081341
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q19",
@@ -78157,9 +78239,9 @@
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q20",
-        "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -78176,13 +78258,14 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081342
       },
       {
         "id": "DCT_AG2627_K10_C07_D01_Q21",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -78199,7 +78282,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081342
       }
     ],
     "DCT_AG2627_K10_C07_D02": [
@@ -78355,9 +78439,9 @@
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q06",
-        "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -78381,13 +78465,14 @@
         ],
         "answer": 2,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081343
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q07",
         "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -78411,7 +78496,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081343
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q08",
@@ -78446,8 +78532,8 @@
       {
         "id": "DCT_AG2627_K10_C07_D02_Q09",
         "grade": "10",
-        "chapterId": "T10_C4",
-        "lessonId": "T10_C4_B8",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "mcq",
         "level": "TH",
         "points": 0.25,
@@ -78471,7 +78557,8 @@
         ],
         "answer": 3,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081343
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q10",
@@ -78566,8 +78653,8 @@
       {
         "id": "DCT_AG2627_K10_C07_D02_Q13",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -78606,13 +78693,14 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081343
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q14",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B2",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
         "type": "tf",
         "level": "TH",
         "points": 1,
@@ -78651,13 +78739,14 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081343
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q15",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C2",
+        "lessonId": "T10_C2_B4",
         "type": "tf",
         "level": "VD",
         "points": 1,
@@ -78696,13 +78785,14 @@
           }
         ],
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081343
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q16",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C3",
+        "lessonId": "T10_C3_B6",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -78720,13 +78810,14 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "5",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081344
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q17",
         "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "chapterId": "T10_C5",
+        "lessonId": "T10_C5_B12",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -78745,13 +78836,14 @@
         "answer": "30",
         "_v92NormDone": true,
         "_mtNormalized": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081344
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q18",
-        "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "essay",
         "level": "TH",
         "points": 1,
@@ -78768,7 +78860,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081344
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q19",
@@ -78796,8 +78889,8 @@
       {
         "id": "DCT_AG2627_K10_C07_D02_Q20",
         "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B6",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -78814,13 +78907,14 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081344
       },
       {
         "id": "DCT_AG2627_K10_C07_D02_Q21",
-        "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -78837,7 +78931,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081344
       }
     ],
     "DCT_AG2627_K10_C07_D03": [
@@ -80071,9 +80166,9 @@
     "DCT_AG2627_K10_C08_D01": [
       {
         "id": "DCT_AG2627_K10_C08_D01_Q01",
-        "grade": "10",
-        "chapterId": "T10_C1",
-        "lessonId": "T10_C1_B1",
+        "grade": "11",
+        "chapterId": "T11_C1",
+        "lessonId": "T11_C1_B3",
         "type": "mcq",
         "level": "NB",
         "points": 0.25,
@@ -80097,7 +80192,8 @@
         ],
         "answer": 1,
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081350
       },
       {
         "id": "DCT_AG2627_K10_C08_D01_Q02",
@@ -80590,9 +80686,9 @@
       },
       {
         "id": "DCT_AG2627_K10_C08_D01_Q17",
-        "grade": "10",
-        "chapterId": "T10_C2",
-        "lessonId": "T10_C2_B4",
+        "grade": "12",
+        "chapterId": "T12_CD",
+        "lessonId": "T12_CD2_B3_4",
         "type": "short",
         "level": "VD",
         "points": 0.5,
@@ -80610,7 +80706,8 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "340",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081351
       },
       {
         "id": "DCT_AG2627_K10_C08_D01_Q18",
@@ -80638,8 +80735,8 @@
       {
         "id": "DCT_AG2627_K10_C08_D01_Q19",
         "grade": "10",
-        "chapterId": "T10_C3",
-        "lessonId": "T10_C3_B5",
+        "chapterId": "T10_C4",
+        "lessonId": "T10_C4_B8",
         "type": "essay",
         "level": "VD",
         "points": 1,
@@ -80656,7 +80753,8 @@
         "_gdpt2018Approved": true,
         "_schoolExamBundle": "V115_AG2627",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798820081352
       },
       {
         "id": "DCT_AG2627_K10_C08_D01_Q20",
