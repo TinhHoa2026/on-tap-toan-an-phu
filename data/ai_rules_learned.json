@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2027-01-01T03:38:49.497Z",
+  "updatedAt": "2027-01-01T03:40:45.449Z",
   "acceptedRules": [
     {
       "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
@@ -503,25 +503,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_V91_1798616734913_64",
-      "title": "Chứng minh 2 n > 2n + 1 với mọi số tự nhiên n ≥ 3 bằng quy n",
-      "canonicalTitle": "Chứng minh 2 n > 2n + 1 với mọi số tự nhiên n ≥ 3 bằng quy n",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "lessonId": "T10_C1_B1",
-      "level": "NB",
-      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:40:33 30/12/2026).",
-      "manualOverride": true,
-      "updatedAt": "1/1/2027",
-      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
-      "lessonTitle": "Bài 1. Mệnh đề",
-      "archetypeKey": "T10_C1__2N_BANG_CHUNG_MINH_MOI_NHIEN",
-      "sceneKey": "",
-      "sceneKeys": [],
-      "mergedCount": 201326592,
-      "levelTier": "chuan"
-    },
     {
       "id": "PAT_V91_1798616734913_23",
       "title": "Đường conic có tâm sai e thỏa mãn điều kiện nào sau đây là m",
@@ -1814,6 +1795,19 @@
       ],
       "mergedCount": 5.287841534994388e+29,
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_MOVED_1798774842945",
+      "title": "Cho bảng số liệu chiều cao (cm) của 40 học sinh như bản",
+      "canonicalTitle": "Cho bảng số liệu chiều cao (cm) của 40 học sinh như bản",
+      "grade": "11",
+      "chapterId": "T11_C3",
+      "lessonId": "T11_C3_B9",
+      "level": "TH",
+      "sceneKey": "",
+      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 11 – T11_C3 [TH].",
+      "manualOverride": true,
+      "updatedAt": "10:40:42 1/1/2027"
     }
   ],
   "runtimePatches": [
