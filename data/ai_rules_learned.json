@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T16:45:01.446Z",
+  "updatedAt": "2027-01-01T16:47:01.862Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_mycg66vi",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một nhóm học sinh đo thời gian (phút) hoàn thành bài tập về nhà như sau: [DIAGRAM:{\"d\" phải gắn đúng T12_C3/T12_C3_B9 mức ĐS.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một nhóm học sinh đo thời gian (phút) hoàn thành bài tập về nhà như sau: [DIAGRAM:{\"d\" phải gắn đúng T12_C3/T12_C3_B9 mức ĐS.",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "TOVR_mycg7bzd",
       "qFp": "công ty viễn thông thực hiện khảo sát thời gian gián đoạn mạng giây của hai trạm phát sóng a và b trạm a có ph",
@@ -318,16 +311,16 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một hệ thống kiểm soát xe tải vận chuyển hàng hóa trên một tuyến đường cao \"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd86r51",
+      "qFp": "một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và loại thượng hạng để sản xuất một lí",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và \"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
-    {
-      "id": "ERR_GRADE10_OXYZ_LEAK",
-      "code": "ERR_GRADE10_OXYZ_LEAK",
-      "directive": "Toán 10 tuyệt đối CẤM dùng không gian Oxyz, tọa độ 3D (x; y; z) và các mô hình drone_xyz / two_objects_xyz / drone_sphere (thuộc Toán 12).",
-      "count": 1,
-      "updatedAt": "20/12/2026"
-    },
     {
       "id": "ERR_BBT_SIGN_MISMATCH",
       "code": "ERR_BBT_SIGN_MISMATCH",
@@ -581,6 +574,14 @@
       "id": "OVR_myd84684",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một hệ thống kiểm soát xe tải vận chuyển hàng hóa trên một tuyến đường cao \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd86r51",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một cơ sở sản xuất nước mắm sản xuất hai loại sản phẩm là loại đặc biệt và \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
