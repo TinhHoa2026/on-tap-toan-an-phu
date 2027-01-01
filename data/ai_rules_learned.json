@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2027-01-01T06:24:35.285Z",
+  "updatedAt": "2027-01-01T06:43:53.466Z",
   "acceptedRules": [
     {
       "id": "TOVR_my73tw77",
@@ -469,9 +469,9 @@
       "updatedAt": "21/12/2026"
     },
     {
-      "id": "OVR_myckd2m7",
+      "id": "OVR_mycllap5",
       "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [ĐS] cho câu \"Cho hàm số y = x3 - 3x2 + 2. Xét tính đúng sai của các khẳng định sau về hà\"",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong mặt phẳng tọa độ Oxy, cho ba điểm A(1; 2), B(3; 5) và điểm D thỏa mãn\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
@@ -498,33 +498,55 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
-    },
-    {
-      "id": "OVR_myclabci",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [NB] → [ĐS] cho câu \"Cho hình lăng trụ tam giác ABC.A'B'C'. Gọi M, N lần lượt là trung điểm của \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "1/1/2027"
-    },
-    {
-      "id": "OVR_myclj1ve",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [NB] → [TH] cho câu \"Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 thiết bị \"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "1/1/2027"
-    },
-    {
-      "id": "OVR_mycllap5",
-      "code": "TEACHER_OVERRIDE",
-      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong mặt phẳng tọa độ Oxy, cho ba điểm A(1; 2), B(3; 5) và điểm D thỏa mãn\"",
-      "count": 1,
-      "source": "teacher_override",
-      "updatedAt": "1/1/2027"
     }
   ],
   "learnedPatterns": [
+    {
+      "id": "PAT_EDIT_mycly8el",
+      "_fp": "cho hai mệnh đề p \"tứ giác abcd là hình vuông\" và q \"tứ giác abcd có hai đường chéo bằng nhau\" phát biểu nào s",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "lessonId": "T10_C1_B1",
+      "level": "TH",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C1_EDIT_781",
+      "title": "Cho hai mệnh đề $P$: \"Tứ giác $ABCD$ là hình vuông\" và $Q$: \"Tứ giác",
+      "exemplarStem": "Cho hai mệnh đề $P$: \"Tứ giác $ABCD$ là hình vuông\" và $Q$: \"Tứ giác $ABCD$ có hai đường chéo bằng nhau\". Phát biểu nào sau đây đúng về mệnh đề kéo theo $P\\RightarrowQ$?",
+      "methodSummary": "Mệnh đề kéo theo $P\\RightarrowQ$ được phát biểu dưới dạng \"Nếu $P$ thì $Q$\", tức là: \"Nếu tứ giác $ABCD$ là hình vuông thì tứ giác $ABCD$ có hai đường chéo bằng nhau\". Khi $P\\RightarrowQ$ là mệnh đề đúng, $P$ là điều kiệ",
+      "sceneKey": "",
+      "createdAt": "1/1/2027",
+      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
+      "lessonTitle": "Bài 1. Mệnh đề",
+      "archetypeKey": "T10_C1__ABCD_DE_GIAC_MENH_VUONG",
+      "canonicalTitle": "Cho hai mệnh đề $P$: \"Tứ giác $ABCD$ là hình vuông\" và $Q$: \"Tứ giác",
+      "sceneKeys": [],
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_myclacbs",
+      "_fp": "cho hình lăng trụ tam giác abc a'b'c' gọi m n lần lượt là trung điểm của các cạnh aa' và bb' xét tính đúng sai",
+      "grade": "10",
+      "chapterId": "T10_C3",
+      "lessonId": "T10_C3_B6",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "HAI_MAT_PHANG_SONG_SONG_LANG_TRU",
+      "title": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $N$ lần lượt là tr",
+      "exemplarStem": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $AA'$ và $BB'$. Xét tính đúng sai của các khẳng định sau về vị trí tương đối giữa các đường thẳng và mặt phẳng trong không gian. [",
+      "methodSummary": "a) [NB] Vì $M$, $N$ lần lượt là trung điểm của $AA'$ và $BB'$ trong hình lăng trụ $ABC.A'B'C'$, ta có $MN \\parallel AB$. Mà $AB \\subset (ABC)$ và $MN \\not\\subset (ABC)$, suy ra $MN \\parallel (ABC)$ (Đúng). b) [NB] Xét ha",
+      "sceneKey": "",
+      "createdAt": "1/1/2027",
+      "chapterTitle": "Chương 3. Hệ thức lượng trong tam giác",
+      "lessonTitle": "Bài 6. Hệ thức lượng trong tam giác",
+      "archetypeKey": "T10_C3__ABC_GIAC_GOI_LAN_LANG_LUOT",
+      "canonicalTitle": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $N$ lần lượt là tr",
+      "sceneKeys": [],
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "1/1/2027"
+    },
     {
       "id": "PAT_V91_1798625217384_7",
       "title": "Cho tam giác ABC có trọng tâm G. Khẳng định nào sau đây đúng",
@@ -541,7 +563,7 @@
       "archetypeKey": "T10_C4__ABC_DAY_DINH_DUNG_GIAC_KHANG",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -560,8 +582,33 @@
       "archetypeKey": "T10_C4__DAY_DINH_KHANG_LT_NAO_THUC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
+    },
+    {
+      "id": "PAT_EDIT_myclj2t2",
+      "_fp": "một trạm phát sóng wi-fi ghi lại thời gian truy cập giây của 10 thiết bị kết nối như sau 12 15 18 20 22 25 28 ",
+      "grade": "10",
+      "chapterId": "T10_C5",
+      "lessonId": "T10_C5_B12",
+      "level": "TH",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "SO_GAN_DUNG_LAM_TRON",
+      "title": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 th",
+      "exemplarStem": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 thiết bị kết nối như sau: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Hãy tính giá trị trung vị của mẫu số liệu trên.",
+      "methodSummary": "Bước 1: Sắp xếp mẫu số liệu theo thứ tự không giảm: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Bước 2: Vì cỡ mẫu $n = 10$ là số chẵn, trung vị là trung bình cộng của hai giá trị chính giữa là số thứ 5 và số thứ 6. Bước 3: G",
+      "sceneKey": "sensor_network_data",
+      "createdAt": "1/1/2027",
+      "chapterTitle": "Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "lessonTitle": "Bài 12. Số gần đúng và sai số",
+      "archetypeKey": "T10_C5__CAP_FI_GHI_GIAN_GIAY_LAI",
+      "canonicalTitle": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 th",
+      "sceneKeys": [
+        "sensor_network_data"
+      ],
+      "mergedCount": 2,
+      "levelTier": "chuan",
+      "updatedAt": "1/1/2027"
     },
     {
       "id": "PAT_MOVED_1798442592421",
@@ -579,7 +626,7 @@
       "lessonTitle": "Bài 13. Các số đặc trưng đo xu thế trung tâm",
       "archetypeKey": "T10_C5__GHEP_KHONG_LIEU_NHOM",
       "sceneKeys": [],
-      "mergedCount": 4.590140221349295e+24,
+      "mergedCount": 9.18028044269859e+24,
       "levelTier": "chuan"
     },
     {
@@ -601,7 +648,7 @@
       "archetypeKey": "T10_C5__GHEP_KHOANG_KHONG_LIEU_NHOM_THIEN",
       "canonicalTitle": "Cho mẫu số liệu không ghép nhóm: $2, 4, 6, 8, 10$. Khoảng biến thiên",
       "sceneKeys": [],
-      "mergedCount": 4.590140221349295e+24,
+      "mergedCount": 9.18028044269859e+24,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -624,7 +671,7 @@
       "archetypeKey": "T10_C6_PARABOL_THUC_TIEN",
       "canonicalTitle": "Ứng dụng đồ thị hàm số bậc hai (Parabol) trong thực tiễn",
       "sceneKeys": [],
-      "mergedCount": 243194379878006800,
+      "mergedCount": 486388759756013600,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -644,7 +691,7 @@
       "archetypeKey": "T10_C6__BINH_PH_PHUONG_TA_TRINH",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -663,7 +710,7 @@
       "archetypeKey": "T10_C6__DAY_GIA_NAO_NGHIEM_PHUONG_TRI",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -682,7 +729,7 @@
       "archetypeKey": "T10_C6__AN_DIEU_DINH_KIEN_PHUONG_TRINH",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -706,7 +753,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 1.3536874329585633e+30,
+      "mergedCount": 2.7073748659171267e+30,
       "updatedAt": "1/1/2027"
     },
     {
@@ -730,7 +777,7 @@
       "sceneKeys": [
         "robot_lo_trinh_oxy"
       ],
-      "mergedCount": 1.3536874329585633e+30,
+      "mergedCount": 2.7073748659171267e+30,
       "updatedAt": "1/1/2027",
       "level": "TH",
       "manualOverride": true
@@ -751,7 +798,7 @@
       "lessonTitle": "Bài 19. Phương trình đường thẳng",
       "archetypeKey": "T10_C7__MAT_OVERRIGHTARROW_OXY_PHANG_VECTO",
       "sceneKeys": [],
-      "mergedCount": 1.1475350553373238e+24,
+      "mergedCount": 2.2950701106746476e+24,
       "levelTier": "chuan"
     },
     {
@@ -770,15 +817,15 @@
       "archetypeKey": "T10_C7__HYPEBOL_MAT_PHANG",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
       "id": "PAT_EDIT_my70kzn5",
       "_fp": "trong mặt phẳng tọa độ oxy cho tam giác abc có a 1 1 b 4 1 và c 1 5 xét tính đúng sai của các khẳng định sau",
       "grade": "10",
-      "chapterId": "T10_C4",
-      "lessonId": "T10_C4_B11",
+      "chapterId": "T10_C7",
+      "lessonId": "T10_C7_B19",
       "level": "TH",
       "source": "teacher_pasted_realworld",
       "subtopic_tag": "T10_C4_EDIT_081",
@@ -792,7 +839,7 @@
       "archetypeKey": "T10_C7__ABC_DO_GIAC_MAT_OXY_PHANG",
       "canonicalTitle": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4;",
       "sceneKeys": [],
-      "mergedCount": 1.1475350553373238e+24,
+      "mergedCount": 2.2950701106746476e+24,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027",
       "manualOverride": true
@@ -818,7 +865,7 @@
       "sceneKeys": [
         "b2_c2_equidistant_sensors_oxy"
       ],
-      "mergedCount": 1.3536874329585633e+30,
+      "mergedCount": 2.7073748659171267e+30,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -838,7 +885,7 @@
       "archetypeKey": "T10_C9__SUAT_XAC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -857,7 +904,7 @@
       "archetypeKey": "T10_C9__CHON_DE_NGAU_NHIEN_SUAT_XAC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -876,7 +923,7 @@
       "archetypeKey": "T10_C9__CAN_CHAT_CON_DOI_DONG_GIEO",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -898,7 +945,7 @@
       "archetypeKey": "T11_C1__FRAC_GIAC_GOC_LUONG_MAN_SIN",
       "canonicalTitle": "Cho góc lượng giác $a$ thỏa mãn $\\sin a = \\frac{3}{5}$ với $\\frac{\\p",
       "sceneKeys": [],
-      "mergedCount": 1207959552,
+      "mergedCount": 2415919104,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -923,7 +970,7 @@
       "sceneKeys": [
         "tidal_wave"
       ],
-      "mergedCount": 1.3536874329585633e+30,
+      "mergedCount": 2.7073748659171267e+30,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -946,7 +993,7 @@
       "archetypeKey": "T11_C3__BANG_CAO_CHIEU_CM_GHEP_LIEU",
       "canonicalTitle": "Cho mẫu số liệu ghép nhóm về chiều cao của 40 học sinh (cm) như bảng",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -969,7 +1016,7 @@
       "archetypeKey": "T11_C3__BANG_CU_GIAN_GIAO_KE_MOI",
       "canonicalTitle": "Một giáo viên thống kê thời gian tự học mỗi ngày (tính bằng phút) củ",
       "sceneKeys": [],
-      "mergedCount": 1.7930235239645684e+22,
+      "mergedCount": 3.586047047929137e+22,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027",
       "manualOverride": true
@@ -990,7 +1037,7 @@
       "lessonTitle": "Bài 9. Các số đặc trưng đo xu thế trung tâm",
       "archetypeKey": "T11_C3__BAN_BANG_CAO_CHIEU_CM_LIEU",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan"
     },
     {
@@ -1014,7 +1061,7 @@
       "sceneKeys": [
         "textile_factory"
       ],
-      "mergedCount": 9663676416,
+      "mergedCount": 19327352832,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1034,7 +1081,7 @@
       "archetypeKey": "T11_C6__NGHIEM_PHUONG_TRINH",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -1053,7 +1100,7 @@
       "archetypeKey": "T11_C6__BAT_LOG_LT_NGHIEM_PHUONG_TAP",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -1072,7 +1119,7 @@
       "archetypeKey": "T11_C6__DINH_HAM_LOG_TAP_XAC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -1091,7 +1138,7 @@
       "archetypeKey": "T11_C6__DINH_DUONG_KHANG_MAN_THOA_THUC",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 4831838208,
+      "mergedCount": 9663676416,
       "levelTier": "chuan"
     },
     {
@@ -1110,7 +1157,7 @@
       "archetypeKey": "T11_C6__BANG_GIA_GT_LOG_TRI",
       "sceneKey": "",
       "sceneKeys": [],
-      "mergedCount": 9663676416,
+      "mergedCount": 19327352832,
       "levelTier": "chuan"
     },
     {
@@ -1132,7 +1179,7 @@
       "archetypeKey": "T12_C1__DAO_HAM_IN_MOI",
       "canonicalTitle": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^2(x - 1)$ với mọi $x \\in",
       "sceneKeys": [],
-      "mergedCount": 243194379878006800,
+      "mergedCount": 486388759756013600,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1155,7 +1202,7 @@
       "archetypeKey": "T12_C1__3X_DIN_DUNG_HAM_KHANG_SAI",
       "canonicalTitle": "Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng địn",
       "sceneKeys": [],
-      "mergedCount": 9663676420,
+      "mergedCount": 19327352840,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027",
       "manualOverride": true
@@ -1179,7 +1226,7 @@
       "archetypeKey": "T12_C1_DON_DIEU_CUC_TRI_BBT",
       "canonicalTitle": "Nhận diện tính đơn điệu & cực trị từ bảng biến thiên / đồ thị",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1199,7 +1246,7 @@
       "lessonTitle": "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
       "archetypeKey": "T12_C1__4X_GIA_LON_NHAT_TRI",
       "sceneKeys": [],
-      "mergedCount": 60798594969501700,
+      "mergedCount": 121597189939003400,
       "levelTier": "chuan"
     },
     {
@@ -1223,7 +1270,7 @@
       "sceneKeys": [
         "c1_solar_car_stem"
       ],
-      "mergedCount": 8.460546455991021e+30,
+      "mergedCount": 1.6921092911982042e+31,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1247,7 +1294,7 @@
       "sceneKeys": [
         "c1_notebook_avg_cost"
       ],
-      "mergedCount": 8.460546455992966e+30,
+      "mergedCount": 1.6921092911985933e+31,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1271,7 +1318,7 @@
       "sceneKeys": [
         "b2_c1_hydroponic_conc"
       ],
-      "mergedCount": 1.3536874329585633e+30,
+      "mergedCount": 2.7073748659171267e+30,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1295,7 +1342,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 1.3536874329585633e+30,
+      "mergedCount": 2.7073748659171267e+30,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1319,7 +1366,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 5.976745079881895e+21,
+      "mergedCount": 1.195349015976379e+22,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1344,7 +1391,7 @@
       "sceneKeys": [
         "b2_c1_movie_ticket_rev"
       ],
-      "mergedCount": 1.3536874329585633e+30,
+      "mergedCount": 2.7073748659171267e+30,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1370,7 +1417,7 @@
         "c1_river_fiber_cable",
         "b2_c1_glass_tank_2x"
       ],
-      "mergedCount": 9.814233888949584e+30,
+      "mergedCount": 1.9628467777899168e+31,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1393,7 +1440,7 @@
         "c2_stage_lamp_3cables",
         "can_bang_den_treo"
       ],
-      "mergedCount": 1.1167921321908147e+31,
+      "mergedCount": 2.2335842643816295e+31,
       "chapterTitle": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
       "lessonTitle": "Bài 6. Vectơ trong không gian",
       "updatedAt": "1/1/2027"
@@ -1419,7 +1466,7 @@
       "sceneKeys": [
         "single_balloon_xyz"
       ],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1445,7 +1492,7 @@
         "c2_laser_mirror_oxy",
         "drone_xyz"
       ],
-      "mergedCount": 8.460546455991021e+30,
+      "mergedCount": 1.6921092911982042e+31,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1467,7 +1514,7 @@
       "archetypeKey": "T12_C2__ABCD_GIAN_HOP_KHONG_OXYZ",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1; 0; 0)",
       "sceneKeys": [],
-      "mergedCount": 1.7930235239645684e+22,
+      "mergedCount": 3.586047047929137e+22,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1492,7 +1539,7 @@
       "sceneKeys": [
         "drone_xyz"
       ],
-      "mergedCount": 7782220156096217000,
+      "mergedCount": 15564440312192434000,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1517,7 +1564,7 @@
       "sceneKeys": [
         "c2_flycam_stadium_xyz"
       ],
-      "mergedCount": 8.460546455991021e+30,
+      "mergedCount": 1.6921092911982042e+31,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1541,7 +1588,7 @@
       "sceneKeys": [
         "b2_c2_two_balloons_xyz"
       ],
-      "mergedCount": 2.7073748659171267e+30,
+      "mergedCount": 5.414749731834253e+30,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1565,7 +1612,7 @@
       "sceneKeys": [
         "b2_c2_crane_work_xyz"
       ],
-      "mergedCount": 2.7073748659171267e+30,
+      "mergedCount": 5.414749731834253e+30,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1587,7 +1634,7 @@
       "archetypeKey": "T12_C2__GIAN_KHONG_OXYZ_VEC_VECTO",
       "canonicalTitle": "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (1; 2; -3)$ và $ve",
       "sceneKeys": [],
-      "mergedCount": 3.5252276899962587e+27,
+      "mergedCount": 7.050455379992517e+27,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1610,7 +1657,7 @@
       "archetypeKey": "T12_C3__DON_GIAN_GIO_KHAO_NGAY_SAT",
       "canonicalTitle": "Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học si",
       "sceneKeys": [],
-      "mergedCount": 8,
+      "mergedCount": 16,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1639,7 +1686,7 @@
         "b2_c3_cycling_iqr_hist",
         "thong_ke_gop_mau"
       ],
-      "mergedCount": 1.3875296187825274e+31,
+      "mergedCount": 2.775059237565055e+31,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1661,7 +1708,7 @@
       "archetypeKey": "T12_C3__BO_CAU_DUC_GIAN_KHAO_LAC",
       "canonicalTitle": "Một câu lạc bộ thể thao khảo sát thời gian tập thể dục mỗi ngày (tín",
       "sceneKeys": [],
-      "mergedCount": 1.3536874329585633e+30,
+      "mergedCount": 2.7073748659171267e+30,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027",
       "manualOverride": true
@@ -1687,7 +1734,7 @@
       "sceneKeys": [
         "c3_missing_freq_bars"
       ],
-      "mergedCount": 3.5252276899962587e+27,
+      "mergedCount": 7.050455379992517e+27,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1707,7 +1754,7 @@
       "lessonTitle": "Bài 9. Khoảng biến thiên và khoảng tứ phân vị",
       "archetypeKey": "T12_C3__DO_GIAN_HOAN_NHOM_PHUT_TA",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan"
     },
     {
@@ -1729,7 +1776,7 @@
       "archetypeKey": "T12_C3__DO_GIAN_HOAN_NHOM_PHUT_TAP",
       "canonicalTitle": "Một nhóm học sinh đo thời gian (phút) hoàn thành bài tập về nhà như",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan",
       "updatedAt": "1/1/2027"
     },
@@ -1749,7 +1796,7 @@
       "lessonTitle": "Bài 10. Phương sai và độ lệch chuẩn",
       "archetypeKey": "T12_C3__CONG_DO_GIAN_HIEN_KHAO_SAT",
       "sceneKeys": [],
-      "mergedCount": 16,
+      "mergedCount": 32,
       "levelTier": "chuan"
     },
     {
@@ -1775,7 +1822,7 @@
         "c3_missing_freq",
         "b2_c3_orange_q1_variance"
       ],
-      "mergedCount": 9.814233888949584e+30,
+      "mergedCount": 1.9628467777899168e+31,
       "updatedAt": "1/1/2027"
     },
     {
@@ -1800,53 +1847,8 @@
         "c3_battery_stddev_hist",
         "c3_battery_stddev"
       ],
-      "mergedCount": 8.460546455991021e+30,
+      "mergedCount": 1.6921092911982042e+31,
       "updatedAt": "1/1/2027"
-    },
-    {
-      "id": "PAT_EDIT_myclacbs",
-      "_fp": "cho hình lăng trụ tam giác abc a'b'c' gọi m n lần lượt là trung điểm của các cạnh aa' và bb' xét tính đúng sai",
-      "grade": "10",
-      "chapterId": "T10_C3",
-      "lessonId": "T10_C3_B6",
-      "level": "VD",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "HAI_MAT_PHANG_SONG_SONG_LANG_TRU",
-      "title": "Dạng GV chuẩn hóa (T10_C3): Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $N$ lần lượt là tr",
-      "exemplarStem": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $AA'$ và $BB'$. Xét tính đúng sai của các khẳng định sau về vị trí tương đối giữa các đường thẳng và mặt phẳng trong không gian. [",
-      "methodSummary": "a) [NB] Vì $M$, $N$ lần lượt là trung điểm của $AA'$ và $BB'$ trong hình lăng trụ $ABC.A'B'C'$, ta có $MN \\parallel AB$. Mà $AB \\subset (ABC)$ và $MN \\not\\subset (ABC)$, suy ra $MN \\parallel (ABC)$ (Đúng). b) [NB] Xét ha",
-      "sceneKey": "",
-      "createdAt": "1/1/2027"
-    },
-    {
-      "id": "PAT_EDIT_myclj2t2",
-      "_fp": "một trạm phát sóng wi-fi ghi lại thời gian truy cập giây của 10 thiết bị kết nối như sau 12 15 18 20 22 25 28 ",
-      "grade": "10",
-      "chapterId": "T10_C5",
-      "lessonId": "T10_C5_BT",
-      "level": "TH",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "SO_GAN_DUNG_LAM_TRON",
-      "title": "Dạng GV chuẩn hóa (T10_C5 · TH): Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 th",
-      "exemplarStem": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 thiết bị kết nối như sau: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Hãy tính giá trị trung vị của mẫu số liệu trên.",
-      "methodSummary": "Bước 1: Sắp xếp mẫu số liệu theo thứ tự không giảm: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Bước 2: Vì cỡ mẫu $n = 10$ là số chẵn, trung vị là trung bình cộng của hai giá trị chính giữa là số thứ 5 và số thứ 6. Bước 3: G",
-      "sceneKey": "sensor_network_data",
-      "createdAt": "1/1/2027"
-    },
-    {
-      "id": "PAT_EDIT_mycly8el",
-      "_fp": "cho hai mệnh đề p \"tứ giác abcd là hình vuông\" và q \"tứ giác abcd có hai đường chéo bằng nhau\" phát biểu nào s",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "lessonId": "T10_C1_B1",
-      "level": "TH",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "T10_C1_EDIT_781",
-      "title": "Dạng GV chuẩn hóa (T10_C1 · TH): Cho hai mệnh đề $P$: \"Tứ giác $ABCD$ là hình vuông\" và $Q$: \"Tứ giác",
-      "exemplarStem": "Cho hai mệnh đề $P$: \"Tứ giác $ABCD$ là hình vuông\" và $Q$: \"Tứ giác $ABCD$ có hai đường chéo bằng nhau\". Phát biểu nào sau đây đúng về mệnh đề kéo theo $P\\RightarrowQ$?",
-      "methodSummary": "Mệnh đề kéo theo $P\\RightarrowQ$ được phát biểu dưới dạng \"Nếu $P$ thì $Q$\", tức là: \"Nếu tứ giác $ABCD$ là hình vuông thì tứ giác $ABCD$ có hai đường chéo bằng nhau\". Khi $P\\RightarrowQ$ là mệnh đề đúng, $P$ là điều kiệ",
-      "sceneKey": "",
-      "createdAt": "1/1/2027"
     }
   ],
   "runtimePatches": [
