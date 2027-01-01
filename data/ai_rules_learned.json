@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T16:26:13.665Z",
+  "updatedAt": "2027-01-01T16:27:18.857Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_my8s1soi",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng định sau: [DIAGRAM:{\" phải gắn đúng T12_C1/T12_C1_B1 mức ĐS.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng định sau: [DIAGRAM:{\" phải gắn đúng T12_C1/T12_C1_B1 mức ĐS.",
-      "updatedAt": "29/12/2026"
-    },
     {
       "id": "TOVR_my8v333z",
       "qFp": "cặp số 1 2 là nghiệm của hệ bất phương trình nào sau đây",
@@ -318,16 +311,16 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hình hộp ABCD.A'B'C'D'. Khi đó CD+ CC' bằng\"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd7hebr",
+      "qFp": "để khảo sát thực tế thời gian sử dụng internet trung bình mỗi ngày của học sinh lớp 10a8 bạn lớp trưởng thống ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Để khảo sát thực tế thời gian sử dụng Internet trung bình mỗi ngày của học \"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
-    {
-      "id": "ERR_GRADE_FIREWALL",
-      "code": "ERR_GRADE_FIREWALL",
-      "directive": "TUYỆT ĐỐI KHÔNG đem kiến thức vượt hoặc ngoài chương trình vào câu hỏi (Toán 10 cấm đạo hàm, cực trị, tiệm cận, hàm bậc ba, Oxyz, tích phân, lôgarit, mẫu ghép nhóm; Toán 11 cấm Oxyz, tích phân, tiệm cận, Bayes; Toán 12 cấm hàm trùng phương, số phức).",
-      "count": 2,
-      "updatedAt": "20/12/2026"
-    },
     {
       "id": "ERR_VD_REALWORLD_DUAL_VISUAL",
       "code": "ERR_VD_REALWORLD_DUAL_VISUAL",
@@ -576,6 +569,14 @@
       "id": "OVR_myd7djfl",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hình hộp ABCD.A'B'C'D'. Khi đó CD+ CC' bằng\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd7hebr",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Để khảo sát thực tế thời gian sử dụng Internet trung bình mỗi ngày của học \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
