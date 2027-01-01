@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:21:19.562Z",
+  "updatedAt": "2027-01-01T15:27:07.345Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -42,7 +42,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_22720",
@@ -84,7 +84,7 @@
       ],
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_27694",
@@ -127,7 +127,7 @@
       "examCategory": "practice",
       "seqNumber": 2,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_64914",
@@ -170,7 +170,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_14181",
@@ -213,7 +213,7 @@
       "examCategory": "practice",
       "seqNumber": 1,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_91057",
@@ -392,7 +392,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 13,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -582,7 +582,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -707,7 +707,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -855,7 +855,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 11,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -987,7 +987,7 @@
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 12,
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -1126,7 +1126,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_95850_D06_1",
@@ -1265,7 +1265,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_01262_D03_0",
@@ -1471,7 +1471,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "shared",
       "ownerId": "admin",
       "ownerName": "Admin THPT An Phú",
@@ -1681,7 +1681,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "shared",
       "ownerId": "admin",
       "ownerName": "Admin THPT An Phú",
@@ -1891,7 +1891,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "ownerId": "admin",
       "ownerName": "Admin THPT An Phú",
@@ -2101,7 +2101,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2309,7 +2309,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_51125_D08_0",
@@ -2506,7 +2506,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2717,7 +2717,7 @@
       "seqNumber": 5,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -2930,7 +2930,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_10_65146_D02_1",
@@ -3164,7 +3164,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3323,7 +3323,7 @@
       "seqNumber": 1,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_57721_D02_1",
@@ -3538,7 +3538,7 @@
       "seqNumber": 2,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_50507_D10_0",
@@ -3753,7 +3753,7 @@
       "seqNumber": 7,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -3970,7 +3970,7 @@
       "seqNumber": 8,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4187,7 +4187,7 @@
       "seqNumber": 3,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_89009_D04_0",
@@ -4402,7 +4402,7 @@
       "seqNumber": 4,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_40723_D11_0",
@@ -4617,7 +4617,7 @@
       "seqNumber": 9,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -4834,7 +4834,7 @@
       "seqNumber": 10,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5079,7 +5079,7 @@
       "seqNumber": 6,
       "testSubCategory": "cuoi_ki_1",
       "levelTier": "co_ban",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -5324,7 +5324,7 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "seqNumber": 3
     },
     {
@@ -5550,7 +5550,7 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "seqNumber": 5,
       "visibility": "private",
       "_forceOverride": true
@@ -5760,7 +5760,7 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "seqNumber": 7,
       "visibility": "private",
       "_forceOverride": true
@@ -5978,7 +5978,7 @@
       "levelTier": "co_ban",
       "testSubCategory": "cuoi_ki_1",
       "manualPlacement": true,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "seqNumber": 8,
       "visibility": "private",
       "_forceOverride": true
@@ -6452,7 +6452,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 5,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_17940_D06_1",
@@ -6670,7 +6670,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 6,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_17940_D07_2",
@@ -6888,7 +6888,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 7,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_73364_D08_0",
@@ -7102,7 +7102,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.416Z",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_73364_D09_1",
@@ -7348,7 +7348,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.443Z",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_73364_D10_2",
@@ -7562,7 +7562,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.465Z",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_73364_D11_3",
@@ -7767,7 +7767,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.483Z",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_11_73364_D12_4",
@@ -7988,7 +7988,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T13:02:17.501Z",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_08169_D01_0",
@@ -8188,7 +8188,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "seqNumber": 1,
       "visibility": "shared",
       "ownerId": "admin",
@@ -8410,7 +8410,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "manualPlacement": true,
       "seqNumber": 5,
       "visibility": "private",
@@ -8666,7 +8666,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "manualPlacement": true,
       "seqNumber": 4,
       "visibility": "private",
@@ -8922,7 +8922,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "manualPlacement": true,
       "seqNumber": 3,
       "visibility": "shared",
@@ -9120,7 +9120,7 @@
       ],
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "manualPlacement": true,
       "seqNumber": 2,
       "visibility": "shared",
@@ -9336,7 +9336,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.132Z",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_67492_D20_1",
@@ -9555,7 +9555,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.145Z",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_67492_D21_2",
@@ -9765,7 +9765,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.159Z",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_67492_D22_3",
@@ -9968,7 +9968,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.177Z",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10189,7 +10189,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "draftSavedAt": "2026-12-20T17:45:11.203Z",
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -10303,7 +10303,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 2,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_11852_D03_2",
@@ -10424,7 +10424,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 3,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_11852_D01_0",
@@ -10545,7 +10545,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 1,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_11852_D04_3",
@@ -10666,7 +10666,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 4,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_11852_D05_4",
@@ -10771,7 +10771,7 @@
       ],
       "testSubCategory": "thuong_xuyen",
       "seqNumber": 5,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DE_IMP_10_1797962722722",
@@ -10973,7 +10973,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": false,
       "teacherDraftOnly": false,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1
     },
@@ -11220,7 +11220,7 @@
       "seqNumber": 14,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "visibility": "private",
       "_forceOverride": true
     },
@@ -11424,7 +11424,7 @@
       "sourceWordFile": "DE 1- Latex -UP.pdf",
       "isGvDraft": true,
       "teacherDraftOnly": true,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "testSubCategory": "tot_nghiep",
       "seqNumber": 1,
       "_uniquePctTarget": 75
@@ -11599,7 +11599,7 @@
       "isDraft": false,
       "draftErrorsCount": 0,
       "manualPlacement": true,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "seqNumber": 2
     },
     {
@@ -11815,7 +11815,7 @@
         }
       ],
       "seqNumber": 8,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_93443_D06_0",
@@ -11938,7 +11938,7 @@
       "seqNumber": 6,
       "isDraft": false,
       "draftErrorsCount": 0,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "AI_DE_12_49029_D24_0",
@@ -12009,7 +12009,7 @@
       ],
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 24,
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DE_MT_12_3285",
@@ -12229,7 +12229,7 @@
       "examCategory": "test",
       "testSubCategory": "cuoi_ki_1",
       "seqNumber": 25,
-      "_updatedTs": 1798816580636,
+      "_updatedTs": 1798816894018,
       "_forceOverride": true
     },
     {
@@ -12264,7 +12264,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C01_D02",
@@ -12298,7 +12298,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C02_D01",
@@ -12332,7 +12332,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C03_D01",
@@ -12366,7 +12366,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C04_D01",
@@ -12400,7 +12400,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C04_D02",
@@ -12434,7 +12434,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C05_D01",
@@ -12468,7 +12468,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C06_D01",
@@ -12502,7 +12502,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C06_D02",
@@ -12536,7 +12536,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C07_D01",
@@ -12570,7 +12570,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C07_D02",
@@ -12604,7 +12604,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C07_D03",
@@ -12638,7 +12638,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C08_D01",
@@ -12672,7 +12672,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C09_D01",
@@ -12706,7 +12706,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C09_D02",
@@ -12740,7 +12740,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K11_C10_D01",
@@ -12774,7 +12774,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C01_D01",
@@ -12808,7 +12808,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C01_D02",
@@ -12843,7 +12843,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C02_D01",
@@ -12877,7 +12877,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C03_D01",
@@ -12911,7 +12911,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C04_D01",
@@ -12945,7 +12945,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C04_D02",
@@ -12980,7 +12980,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C05_D01",
@@ -13015,7 +13015,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C05_D02",
@@ -13049,7 +13049,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C06_D01",
@@ -13083,7 +13083,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C06_D02",
@@ -13150,7 +13150,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C07_D02",
@@ -13184,7 +13184,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C07_D03",
@@ -13218,7 +13218,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C08_D01",
@@ -13252,7 +13252,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C08_D02",
@@ -13286,7 +13286,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C09_D01",
@@ -13320,7 +13320,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C09_D02",
@@ -13354,7 +13354,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K12_C10_D01",
@@ -13389,7 +13389,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C01_D01",
@@ -13423,7 +13423,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C01_D02",
@@ -13457,7 +13457,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C02_D01",
@@ -13491,7 +13491,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C03_D01",
@@ -13525,7 +13525,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C04_D01",
@@ -13559,7 +13559,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C04_D02",
@@ -13593,7 +13593,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C05_D01",
@@ -13627,7 +13627,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C06_D01",
@@ -13661,7 +13661,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C06_D02",
@@ -13695,7 +13695,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C07_D01",
@@ -13729,7 +13729,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C07_D02",
@@ -13763,7 +13763,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C07_D03",
@@ -13797,7 +13797,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C07_D04",
@@ -13831,7 +13831,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C08_D01",
@@ -13865,7 +13865,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C09_D01",
@@ -13899,7 +13899,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C09_D02",
@@ -13933,7 +13933,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     },
     {
       "id": "DCT_AG2627_K10_C10_D01",
@@ -13967,7 +13967,7 @@
         }
       ],
       "createdAt": "01/01/2027",
-      "_updatedTs": 1798816580636
+      "_updatedTs": 1798816894018
     }
   ],
   "pools": {
@@ -67179,8 +67179,8 @@
         "type": "short",
         "level": "VD",
         "points": 0.5,
-        "q": "Tại một cánh đồng ở An Giang, một thiết bị bay không người lái (drone) được sử dụng để khảo sát tình hình sinh trưởng của cây lúa. Trong hệ tọa độ $Oxyz$(đơn vị trên mỗi trục là mét), thiết bị xuất phát từ vị trí $A(10;20;5),$ bay theo hướng của vectơ$\\overrightarrow{u}=(3;4;0)$ một quãng đường $50$ m, sau đó bay thẳng đứng lên cao thêm $10$ mđến vị trí $B.$ Tính khoảng cách từ vị trí $B$đến vị trí xuất phát $A$(làm tròn kết quả đến hàng đơn vị).",
-        "solution": "Áp dụng phương trình chuyển động thẳng đều theo vectơ chỉ phương từ vị trí $A(10;20;5)$ trong không gian $Oxyz$, tìm tọa độ drone tại thời điểm yêu cầu và tính kết quả bằng **7**.",
+        "q": "Tại một cánh đồng ở An Giang, một thiết bị bay không người lái (drone) được sử dụng để khảo sát tình hình sinh trưởng của cây lúa. Trong hệ tọa độ $Oxyz$(đơn vị trên mỗi trục là mét), thiết bị xuất phát từ vị trí $A(10;20;5),$ bay theo hướng của vectơ$\\overrightarrow{u}=(3;4;0)$ một quãng đường $50$ m, sau đó bay thẳng đứng lên cao thêm $10$ mđến vị trí $B.$ Tính khoảng cách từ vị trí $B$đến vị trí xuất phát $A$(làm tròn kết quả đến hàng đơn vị).\n<div class=\"ms-svg-wrap\" data-gemini-sol=\"1\"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 265' style='max-width:420px;width:100%;height:auto;background:#fff;border-radius:8px'><rect x='0' y='0' width='420' height='265' fill='#fff'/><line x1='95' y1='195' x2='95' y2='30' stroke='#0f172a' stroke-width='1.6'/><polygon points='95,30 91,40 99,40' fill='#0f172a'/><line x1='95' y1='195' x2='385' y2='195' stroke='#0f172a' stroke-width='1.6'/><polygon points='385,195 375,191 375,199' fill='#0f172a'/><line x1='95' y1='195' x2='35' y2='245' stroke='#0f172a' stroke-width='1.6'/><polygon points='35,245 45,242 40,235' fill='#0f172a'/><text x='103' y='38' font-family='Times New Roman' font-size='15' fill='#0f172a'>z</text><text x='390' y='200' font-family='Times New Roman' font-size='15' fill='#0f172a'>y</text><text x='22' y='252' font-family='Times New Roman' font-size='15' fill='#0f172a'>x</text><text x='78' y='192' font-family='Times New Roman' font-size='15' fill='#0f172a'>O</text><line x1='145' y1='165' x2='300' y2='150' stroke='#1d4ed8' stroke-width='2.2'/><polygon points='300,150 289,147 290,155' fill='#1d4ed8'/><line x1='300' y1='150' x2='300' y2='85' stroke='#1d4ed8' stroke-width='2.2'/><polygon points='300,85 296,95 304,95' fill='#1d4ed8'/><circle cx='145' cy='165' r='3.5' fill='#0f172a'/><circle cx='300' cy='150' r='3' fill='#1d4ed8'/><circle cx='300' cy='85' r='3.5' fill='#0f172a'/><text x='110' y='152' font-family='Times New Roman' font-size='14' fill='#0f172a'>A(10; 20; 5)</text><text x='310' y='88' font-family='Times New Roman' font-size='15' fill='#0f172a'>B</text><text x='222' y='175' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#1d4ed8'>50 m</text><text x='308' y='122' font-family='Times New Roman' font-size='14' fill='#1d4ed8'>10 m</text><text x='195' y='142' font-family='Times New Roman' font-size='14' fill='#1d4ed8'>u = (3; 4; 0)</text><path d='M 194,130 L 204,130 M 201,128 L 204,130 L 201,132' fill='none' stroke='#1d4ed8' stroke-width='1.1'/></svg></div>",
+        "solution": "Áp dụng phương trình chuyển động thẳng đều theo vectơ chỉ phương từ vị trí $A(10;20;5)$ trong không gian $Oxyz$, tìm tọa độ drone tại thời điểm yêu cầu và tính kết quả bằng **7**.\n<div class=\"ms-svg-wrap\" data-gemini-sol=\"1\"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 265' style='max-width:420px;width:100%;height:auto;background:#fff;border-radius:8px'><rect x='0' y='0' width='420' height='265' fill='#fff'/><line x1='95' y1='195' x2='95' y2='30' stroke='#0f172a' stroke-width='1.6'/><polygon points='95,30 91,40 99,40' fill='#0f172a'/><line x1='95' y1='195' x2='385' y2='195' stroke='#0f172a' stroke-width='1.6'/><polygon points='385,195 375,191 375,199' fill='#0f172a'/><line x1='95' y1='195' x2='35' y2='245' stroke='#0f172a' stroke-width='1.6'/><polygon points='35,245 45,242 40,235' fill='#0f172a'/><text x='103' y='38' font-family='Times New Roman' font-size='15' fill='#0f172a'>z</text><text x='390' y='200' font-family='Times New Roman' font-size='15' fill='#0f172a'>y</text><text x='22' y='252' font-family='Times New Roman' font-size='15' fill='#0f172a'>x</text><text x='78' y='192' font-family='Times New Roman' font-size='15' fill='#0f172a'>O</text><line x1='145' y1='165' x2='300' y2='150' stroke='#15803d' stroke-width='2.2'/><polygon points='300,150 289,147 290,155' fill='#15803d'/><line x1='300' y1='150' x2='300' y2='85' stroke='#15803d' stroke-width='2.2'/><polygon points='300,85 296,95 304,95' fill='#15803d'/><polyline points='288,151 288,139 300,138' fill='none' stroke='#15803d' stroke-width='1.4'/><line x1='145' y1='165' x2='300' y2='85' stroke='#dc2626' stroke-width='2.4' stroke-dasharray='6,4'/><circle cx='145' cy='165' r='3.5' fill='#0f172a'/><circle cx='300' cy='150' r='3.5' fill='#15803d'/><circle cx='300' cy='85' r='3.5' fill='#dc2626'/><text x='108' y='152' font-family='Times New Roman' font-size='14' fill='#0f172a'>A(10; 20; 5)</text><text x='308' y='156' font-family='Times New Roman' font-size='14' fill='#15803d'>M(40; 60; 5)</text><text x='308' y='86' font-family='Times New Roman' font-size='14' fill='#dc2626'>B(40; 60; 15)</text><text x='225' y='175' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#15803d'>AM = 50 m</text><text x='308' y='122' font-family='Times New Roman' font-size='14' fill='#15803d'>MB = 10 m</text><text x='208' y='118' font-family='Times New Roman' font-size='14' fill='#dc2626'>AB</text><text x='225' y='246' text-anchor='middle' font-family='Times New Roman' font-size='14' fill='#dc2626'>AM ⊥ MB ⇒ AB = √(50² + 10²) ≈ 51 m</text></svg></div>",
         "sourceExamId": "DCT_AG2627_K12_C07_D01",
         "sourceExamTitle": "Đề các trường – Cụm 07 An Giang – Đề 01 (HK1) – Khối 12",
         "examTags": [
@@ -67193,7 +67193,11 @@
         "_schoolExamBundle": "V115_AG2627",
         "answer": "7",
         "_v92NormDone": true,
-        "_v93VerifiedDone": true
+        "_v93VerifiedDone": true,
+        "_bankEditedTs": 1798817220033,
+        "_noQVisual": false,
+        "_noSolVisual": false,
+        "_teacherOverride": true
       }
     ],
     "DCT_AG2627_K12_C07_D02": [
