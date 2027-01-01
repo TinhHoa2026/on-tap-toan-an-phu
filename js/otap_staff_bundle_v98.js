@@ -16268,6 +16268,8 @@ global.OTAP_V111 = {
   ];
   const SUBCAT_LABELS = {
     "de_cac_truong": "🏫 Đề các trường",
+    "tot_nghiep_cac_truong": "🎓 Đề tốt nghiệp các trường",
+    "tot_nghiep": "🎓 Ôn thi TN THPT",
     "thuong_xuyen": "📌 Thường xuyên",
     "giua_ki_1": "📘 Giữa kì 1",
     "cuoi_ki_1": "📕 Cuối kì 1",
@@ -16351,6 +16353,7 @@ global.OTAP_V111 = {
   function ensureAllSchoolPacksLoadedV113(cb){
     if(typeof global.otapEnsureSchoolExamPackLoadedV112 !== "function"){ if(cb) cb(); return; }
     let left = 3;
+    if(typeof global.otapEnsureTnSchoolPacksLoadedV116 === "function") global.otapEnsureTnSchoolPacksLoadedV116();
     ["10", "11", "12"].forEach(function(gr){
       global.otapEnsureSchoolExamPackLoadedV112(gr, function(){
         left--;
@@ -16585,7 +16588,8 @@ global.OTAP_V111 = {
       const cur = new Set(getExamTags(ex));
       const t = String(ex.title || "");
       const sub = (typeof global.getTestExamSubCategory === "function") ? global.getTestExamSubCategory(ex) : (ex.testSubCategory || "");
-      if(sub === "de_cac_truong") cur.add("Đề các trường");
+      if(sub === "tot_nghiep_cac_truong"){ cur.add("Đề tốt nghiệp các trường"); cur.add("Tốt nghiệp THPT 2027"); }
+      else if(sub === "de_cac_truong") cur.add("Đề các trường");
       else if(sub === "giua_ki_1") cur.add("Giữa kì 1");
       else if(sub === "cuoi_ki_1") cur.add("Cuối kì 1");
       else if(sub === "giua_ki_2") cur.add("Giữa kì 2");
