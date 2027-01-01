@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T16:36:08.467Z",
+  "updatedAt": "2027-01-01T16:45:01.446Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_mycg65rc",
-      "qFp": "một nhóm học sinh đo thời gian phút hoàn thành bài tập về nhà như sau",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Một nhóm học sinh đo thời gian (phút) hoàn thành bài tập về nhà như sau:\"",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "AUTO_ED_mycg66vi",
       "generalize": true,
@@ -318,16 +311,16 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Vectơ có điểm đầu là M, điểm cuối là N được kí hiệu là\"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd84684",
+      "qFp": "một hệ thống kiểm soát xe tải vận chuyển hàng hóa trên một tuyến đường cao tốc quy định khung giờ hoạt động hợ",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một hệ thống kiểm soát xe tải vận chuyển hàng hóa trên một tuyến đường cao \"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
-    {
-      "id": "ERR_VERTEX_ENTITY_MISMATCH",
-      "code": "ERR_VERTEX_ENTITY_MISMATCH",
-      "directive": "Cấm vẽ đa giác phẳng ABCD khi đề/lời giải chỉ nhắc 'quy tắc hình chữ nhật/hình bình hành' cho bài toán hợp lực vectơ F1, F2; bắt buộc dùng force_vectors_2d có đủ mũi tên vectơ và số đo.",
-      "count": 1,
-      "updatedAt": "20/12/2026"
-    },
     {
       "id": "ERR_GRADE10_OXYZ_LEAK",
       "code": "ERR_GRADE10_OXYZ_LEAK",
@@ -580,6 +573,14 @@
       "id": "OVR_myd7sqz5",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Vectơ có điểm đầu là M, điểm cuối là N được kí hiệu là\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd84684",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một hệ thống kiểm soát xe tải vận chuyển hàng hóa trên một tuyến đường cao \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
