@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2027-01-01T03:40:45.449Z",
+  "updatedAt": "2027-01-01T03:42:35.137Z",
   "acceptedRules": [
     {
       "id": "ACC_VISION_LEARN_AND_CLOSED_SELF_HEAL",
@@ -503,25 +503,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_V91_1798616734913_23",
-      "title": "Đường conic có tâm sai e thỏa mãn điều kiện nào sau đây là m",
-      "canonicalTitle": "Đường conic có tâm sai e thỏa mãn điều kiện nào sau đây là m",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "lessonId": "T10_C1_B1",
-      "level": "NB",
-      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:40:33 30/12/2026).",
-      "manualOverride": true,
-      "updatedAt": "1/1/2027",
-      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
-      "lessonTitle": "Bài 1. Mệnh đề",
-      "archetypeKey": "T10_C1__CONIC_DAY_DIEU_DUONG_KIEN_MAN",
-      "sceneKey": "",
-      "sceneKeys": [],
-      "mergedCount": 301989888,
-      "levelTier": "chuan"
-    },
     {
       "id": "PAT_V91_1798616734913_96",
       "title": "Khi chứng minh quy nạp với mọi n ≥ 3, giả sử mệnh đề đúng vớ",
@@ -1808,6 +1789,19 @@
       "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 11 – T11_C3 [TH].",
       "manualOverride": true,
       "updatedAt": "10:40:42 1/1/2027"
+    },
+    {
+      "id": "PAT_MOVED_1798774952629",
+      "title": "Một nhóm học sinh đo thời gian (phút) hoàn thành bài tậ",
+      "canonicalTitle": "Một nhóm học sinh đo thời gian (phút) hoàn thành bài tậ",
+      "grade": "12",
+      "chapterId": "T12_C3",
+      "lessonId": "T12_C3_B9",
+      "level": "TH",
+      "sceneKey": "",
+      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 12 – T12_C3 [TH].",
+      "manualOverride": true,
+      "updatedAt": "10:42:32 1/1/2027"
     }
   ],
   "runtimePatches": [
