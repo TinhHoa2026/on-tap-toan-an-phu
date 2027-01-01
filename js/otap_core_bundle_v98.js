@@ -7827,7 +7827,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20270101v110";
+    sc.src="js/otap_staff_bundle_v98.js?v=20270101v112";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -9140,6 +9140,7 @@ global.OTAP_V98={
   downloadTemplate:downloadTemplateFileV98,
   parseExTestLatexFast:parseExTestLatexFastV98,
   parsePlainWordTextFast:parsePlainWordTextFastV98,
+  extractTextFromDocxFile:extractTextFromDocxFileV98,
   quickCreateRoomForExam:quickCreateRoomForExamV100,
   fastPushBankToGitHub:fastPushBankToGitHubV100
 };
@@ -9311,6 +9312,7 @@ function ensureAdminBugReviewButtonsV107(){
       +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0f766e;color:#0f766e;font-weight:700;' onclick='window.OTAP_V84&&window.OTAP_V84.openAuditModal(\"t11_deriv\")'>📐 Rà soát Đạo hàm K11 → C9</button>"
       +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#b91c1c;background:#fff;font-weight:800;' onclick='window.OTAP_V107&&window.OTAP_V107.openY2AuditorV108()'>📊 Rà soát y'' &amp; Max–Min (GDPT 2018)</button>"
       +"<button type='button' class='btn btn-sm' style='background:linear-gradient(135deg,#059669,#0284c7);color:#fff;font-weight:800;' onclick='window.OTAP_V107&&window.OTAP_V107.openMasteryAutoFillV108()'>🤖 AI Tự soạn bù đủ Tháp 10 Tầng</button>"
+      +"<button type='button' class='btn btn-sm' style='background:#0d9488;color:#fff;font-weight:800;' onclick='window.OTAP_V107&&window.OTAP_V107.openSchoolExamsBatchImporterV111()'>🏫 Nạp Đề các trường (10/11/12)</button>"
       +"</div>";
     const firstCard=admView.querySelector(".card");
     if(firstCard&&firstCard.parentNode)firstCard.parentNode.insertBefore(barCard,firstCard);
@@ -9538,6 +9540,16 @@ global.OTAP_V107={
   deleteVisualDirectV108:deleteVisualDirectV108Launcher,
   isQuestionGdpt2018Accepted:isQuestionGdpt2018AcceptedV109,
   markQuestionGdpt2018Accepted:markQuestionGdpt2018AcceptedV109,
-  handleGlobalEscKey:handleGlobalEscKeyV109
+  handleGlobalEscKey:handleGlobalEscKeyV109,
+  openSchoolExamsBatchImporterV111:async function(defaultGrade){
+    const u=global.currentUser||{};
+    if(u.role!=="admin"&&u.role!=="teacher"){alert("Chức năng này dành cho Admin và Giáo viên.");return;}
+    await ensureStaffV108Ready();
+    if(global.OTAP_V111&&typeof global.OTAP_V111.openModal==="function"){
+      global.OTAP_V111.openModal(defaultGrade||global.selectedFolderGrade||"12");
+    }else{
+      alert("⏳ Đang nạp mô-đun Nạp Đề các trường (V111), thầy vui lòng thử lại sau 2 giây.");
+    }
+  }
 };
 })(window);

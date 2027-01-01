@@ -15776,3 +15776,482 @@ global.OTAP_V108 = {
   normalizeRawAiItem: normalizeRawAiItemV110
 };
 })(window);
+/* === MODULE: v111_school_exams_folder_and_batch_importer.js === */
+(function(global){
+"use strict";
+
+let _v111Queue = [];
+let _v111Busy = false;
+let _v111StopReq = false;
+
+function escV111(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function stripPlainV111(html){
+  return String(html || "").replace(/<svg\b[\s\S]*?<\/svg>|<img\b[^>]*>/gi," ").replace(/<[^>]+>/g," ").replace(/\$+/g," ").replace(/\s+/g," ").trim();
+}
+function detectGradeFromFileAndTextV111(fileName, text, fallbackGrade){
+  const fn = String(fileName || "");
+  const mFn = fn.match(/(?:toan|toán|khoi|khối|lop|lớp|k|t)\s*[-_\s]?(10|11|12)(?!\d)/i)
+    || fn.match(/(?:^|[^0-9])(10|11|12)(?:[^0-9]|$)/);
+  if(mFn) return mFn[1];
+  const head = String(text || "").slice(0, 700);
+  const mHd = head.match(/(?:toán|lớp|khối)\s*(10|11|12)(?!\d)/i);
+  if(mHd) return mHd[1];
+  return String(fallbackGrade || global.selectedFolderGrade || "12");
+}
+function cleanSchoolExamTitleV111(fileName, grade){
+  const base = String(fileName || "Đề các trường").replace(/\.[^.]+$/,"").replace(/[_]+/g," ").replace(/\s{2,}/g," ").trim();
+  if(/^đề\s*các\s*trường/i.test(base)) return base;
+  return "Đề các trường – " + base + (new RegExp("Khối\\s*" + grade, "i").test(base) ? "" : (" – Khối " + grade));
+}
+function getDefaultChapterLessonForGradeV111(grade){
+  const g = String(grade || "12");
+  const tree = global.CURRICULUM_TREE || {};
+  const ch = (tree[g] && tree[g].chapters && tree[g].chapters[0]) || null;
+  const ls = (ch && ch.lessons && ch.lessons[0]) || null;
+  return { chapterId: (ch && ch.id) || ("T" + g + "_C1"), lessonId: (ls && ls.id) || ("T" + g + "_C1_B1") };
+}
+function autoClassifyImportedQuestionV111(q, grade){
+  const def = getDefaultChapterLessonForGradeV111(grade);
+  q.grade = String(grade);
+  q.chapterId = q.chapterId || def.chapterId;
+  q.lessonId = q.lessonId || def.lessonId;
+  if(global.OTAP_V84 && typeof global.OTAP_V84.classifyQuestionByYccd === "function"){
+    try{
+      const cls = global.OTAP_V84.classifyQuestionByYccd(q);
+      if(cls && String(cls.grade) === String(grade) && cls.chapterId){
+        q.chapterId = cls.chapterId;
+        if(cls.lessonId) q.lessonId = cls.lessonId;
+      }
+    }catch(_){}
+  }
+  return q;
+}
+
+async function parseSingleSchoolFileV111(file, fallbackGrade){
+  const name = String((file && file.name) || "De_truong.docx");
+  const relPath = String((file && file.webkitRelativePath) || name);
+  const ext = (name.split(".").pop() || "").toLowerCase();
+  let rawText = "";
+  let parsedQs = [];
+
+  if(ext === "json"){
+    rawText = await file.text();
+    const obj = JSON.parse(rawText);
+    const arr = Array.isArray(obj) ? obj : (Array.isArray(obj && obj.questions) ? obj.questions : (Array.isArray(obj && obj.pool) ? obj.pool : []));
+    const g = String((obj && obj.grade) || detectGradeFromFileAndTextV111(relPath, rawText, fallbackGrade));
+    parsedQs = arr.filter(function(x){ return x && (x.q || x.question); }).map(function(x, idx){
+      const norm = (global.OTAP_V108 && typeof global.OTAP_V108.normalizeRawAiItem === "function")
+        ? global.OTAP_V108.normalizeRawAiItem(x, { type: x.type || "mcq", level: x.level || "TH" }) : x;
+      const qObj = Object.assign({}, norm, {
+        id: norm.id || ("DCT_" + g + "_" + Date.now().toString(36) + "_" + idx + "_" + Math.floor(Math.random() * 900 + 100)),
+        grade: g, level: String(norm.level || "TH").toUpperCase()
+      });
+      return autoClassifyImportedQuestionV111(qObj, g);
+    });
+    return {
+      uid: "V111_EX_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 9000 + 1000),
+      fileName: name, grade: g,
+      title: (obj && obj.title) ? String(obj.title) : cleanSchoolExamTitleV111(name, g),
+      durationMinutes: Number((obj && obj.durationMinutes) || 90),
+      questions: parsedQs, selected: true, saved: false
+    };
+  }
+
+  if(ext === "docx"){
+    if(global.OTAP_V98 && typeof global.OTAP_V98.extractTextFromDocxFile === "function"){
+      rawText = await global.OTAP_V98.extractTextFromDocxFile(file);
+    }else throw new Error("Thiếu trình đọc tệp .docx.");
+  }else if(ext === "tex" || ext === "txt"){
+    rawText = await file.text();
+  }else throw new Error("Định dạng ." + ext + " chưa hỗ trợ trực tiếp (hỗ trợ .docx, .tex, .txt, .json).");
+
+  const g = detectGradeFromFileAndTextV111(relPath, rawText, fallbackGrade);
+  const defLoc = getDefaultChapterLessonForGradeV111(g);
+  const meta = { grade: g, chapterId: defLoc.chapterId, lessonId: defLoc.lessonId };
+
+  if(ext === "tex" || /\\begin\{ex\}/i.test(rawText)){
+    if(global.OTAP_V98 && typeof global.OTAP_V98.parseExTestLatexFast === "function"){
+      parsedQs = global.OTAP_V98.parseExTestLatexFast(rawText, meta) || [];
+    }
+  }else{
+    if(global.OTAP_V98 && typeof global.OTAP_V98.parsePlainWordTextFast === "function"){
+      parsedQs = global.OTAP_V98.parsePlainWordTextFast(rawText, meta) || [];
+    }
+  }
+
+  const cleanQs = parsedQs.map(function(q, idx){
+    const c = Object.assign({}, q, {
+      id: "DCT_" + g + "_" + Date.now().toString(36) + "_" + idx + "_" + Math.floor(Math.random() * 900 + 100),
+      grade: g, level: String(q.level || "TH").toUpperCase(),
+      points: q.type === "tf" ? 1.0 : (q.type === "short" ? 0.5 : (q.type === "essay" ? 1.0 : 0.25)),
+      _schoolExamSource: name
+    });
+    return autoClassifyImportedQuestionV111(c, g);
+  });
+
+  return {
+    uid: "V111_EX_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 9000 + 1000),
+    fileName: name, grade: g, title: cleanSchoolExamTitleV111(name, g),
+    durationMinutes: 90, questions: cleanQs, selected: true, saved: false
+  };
+}
+
+function countMissingSolutionsInExamV111(exItem){
+  return (exItem.questions || []).filter(function(q){ return stripPlainV111((q._rawSource && q._rawSource.solution) || q.solution || "").length < 15; }).length;
+}
+
+function buildMissingSolPromptV111(grade, qBatch){
+  const items = qBatch.map(function(q){
+    return {
+      id: q.id, type: q.type,
+      q: stripPlainV111((q._rawSource && q._rawSource.q) || q.q || ""),
+      options: Array.isArray(q.options) ? q.options.map(stripPlainV111) : undefined,
+      statements: Array.isArray(q.statements) ? q.statements.map(function(s){ return { text: stripPlainV111(s && s.text), correct: Boolean(s && s.correct) }; }) : undefined,
+      answer: q.answer
+    };
+  });
+  return "Bạn là Chuyên gia Toán THPT GDPT 2018 (Kết nối tri thức – Bộ GD&ĐT).\n"
+    + "NHIỆM VỤ: Bổ sung LỜI GIẢI CHI TIẾT (và chốt đúng đáp án nếu đang trống) cho " + items.length + " câu Toán " + grade + " dưới đây:\n"
+    + "1. Trình bày từng bước rõ ràng, chính xác số học, dễ hiểu cho học sinh.\n"
+    + "2. Với Toán 12: TUYỆT ĐỐI KHÔNG dùng đạo hàm cấp hai y'' / f''(x) và không dùng Bất đẳng thức để chốt Max–Min; bắt buộc dùng xét dấu đạo hàm cấp một y' & Bảng biến thiên.\n"
+    + "3. Công thức bọc trong $...$ cân bằng chẵn, dùng 2 dấu \\\\ trong JSON. Cấm viết độc thoại nháp 'Khoan, ta sửa lại...'.\n"
+    + "4. Với câu Đúng/Sai phải giải thích rõ từng ý a), b), c), d) khớp cờ correct; với câu MCQ phải khớp đúng phương án đã lưu.\n"
+    + "\nDANH SÁCH CÂU THIẾU LỜI GIẢI:\n" + JSON.stringify(items)
+    + "\n\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON: [{\"id\":\"...\",\"solution\":\"Bước 1: ... Vậy ...\",\"answer\":<chỉ bổ sung nếu đáp án gốc đang trống>}]";
+}
+
+function getAllMissingSolRefsV111(){
+  const refs = [];
+  _v111Queue.forEach(function(ex){
+    if(!ex.selected) return;
+    (ex.questions || []).forEach(function(q){
+      if(stripPlainV111((q._rawSource && q._rawSource.solution) || q.solution || "").length < 15){
+        refs.push({ ex: ex, q: q });
+      }
+    });
+  });
+  return refs;
+}
+
+async function aiCompleteMissingSolutionsV111(){
+  if(_v111Busy){ _v111StopReq = true; return; }
+  const missing = getAllMissingSolRefsV111();
+  if(!missing.length){ alert("✅ Tất cả các câu trong danh sách đã có lời giải đầy đủ!"); return; }
+  const apiKey = (typeof global.athGetGeminiApiKey === "function" ? global.athGetGeminiApiKey() : "") || (localStorage.getItem("GEMINI_API_KEY_CFG") || "").trim();
+  if(!apiKey){ alert("⚠️ Chưa có Gemini API Key. Thầy bấm '📋 Copy Prompt 0đ bổ sung lời giải' ngay bên cạnh!"); return; }
+
+  _v111Busy = true; _v111StopReq = false;
+  const stEl = document.getElementById("v111-status");
+  let filled = 0;
+  try{
+    for(let i = 0; i < missing.length; i += 3){
+      if(_v111StopReq) break;
+      const chunk = missing.slice(i, i + 3);
+      const g = chunk[0].ex.grade;
+      if(stEl){ stEl.style.color = "#1d4ed8"; stEl.textContent = "⏳ AI đang bổ sung lời giải chuẩn GDPT 2018 cho câu " + (i + 1) + "–" + Math.min(missing.length, i + chunk.length) + "/" + missing.length + " (đã xong " + filled + ")..."; }
+      try{
+        const prompt = buildMissingSolPromptV111(g, chunk.map(function(x){ return x.q; }));
+        const payload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.25, responseMimeType: "application/json" } };
+        let rawTxt = "";
+        if(typeof global.otapCallGeminiWithFallback === "function"){
+          const res = await global.otapCallGeminiWithFallback(apiKey, payload, { maxModels: 4, timeoutMs: 38000 });
+          rawTxt = (res && res.text) || "";
+        }
+        const arr = (global.OTAP_V92 && typeof global.OTAP_V92.parseResilientQuestionJson === "function")
+          ? global.OTAP_V92.parseResilientQuestionJson(rawTxt) : JSON.parse(rawTxt);
+        chunk.forEach(function(item, k){
+          const hit = (Array.isArray(arr) ? arr : []).find(function(x){ return x && String(x.id) === String(item.q.id); }) || (Array.isArray(arr) ? arr[k] : null);
+          if(hit && hit.solution && stripPlainV111(hit.solution).length >= 15){
+            const cleanSol = (global.OTAP_V66 && typeof global.OTAP_V66.fixLiteralNewlines === "function") ? global.OTAP_V66.fixLiteralNewlines(hit.solution) : String(hit.solution);
+            if(String(g) === "12" && /(?:(?<![a-zA-Z])(?:y|f|g|h)\s*(?:''|′′)(?![a-zA-Z0-9])|đạo\s*hàm\s*cấp\s*(?:hai|2))/i.test(cleanSol)) return;
+            item.q.solution = cleanSol;
+            if(item.q._rawSource) item.q._rawSource.solution = cleanSol;
+            if((item.q.answer === undefined || item.q.answer === "" || item.q.answer === null) && hit.answer !== undefined && hit.answer !== null){
+              item.q.answer = hit.answer;
+            }
+            filled++;
+          }
+        });
+      }catch(err){
+        const msg = String((err && err.message) || err || "");
+        if(/429|RPM/i.test(msg) && !/RPD|trong ngày|daily/i.test(msg)){
+          if(stEl){ stEl.style.color = "#b45309"; stEl.textContent = "⏳ Chạm giới hạn phút (RPM 429) — tự chờ 18 giây rồi tiếp tục..."; }
+          await new Promise(function(r){ setTimeout(r, 18000); });
+          i -= 3; continue;
+        }
+        if(/RPD|trong ngày|daily|limit\s*:\s*0/i.test(msg)){
+          if(stEl){ stEl.style.color = "#dc2626"; stEl.textContent = "🛑 API Key hết lượt ngày (RPD). Đã bổ sung " + filled + " câu — thầy dùng '📋 Copy Prompt 0đ' cho phần còn lại!"; }
+          break;
+        }
+      }
+      renderV111QueueUi();
+      await new Promise(function(r){ setTimeout(r, 2200); });
+    }
+    if(stEl && !/RPD/i.test(stEl.textContent || "")){
+      stEl.style.color = "#065f46";
+      stEl.textContent = "✅ Đã bổ sung lời giải chuẩn GDPT 2018 cho " + filled + "/" + missing.length + " câu thiếu!";
+    }
+    renderV111QueueUi();
+  }finally{
+    _v111Busy = false; _v111StopReq = false;
+  }
+}
+
+function copyMissingSolPrompt0dV111(){
+  const missing = getAllMissingSolRefsV111();
+  if(!missing.length){ alert("✅ Không còn câu nào thiếu lời giải!"); return; }
+  const chunk = missing.slice(0, 8);
+  const prompt = buildMissingSolPromptV111(chunk[0].ex.grade, chunk.map(function(x){ return x.q; }));
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(prompt).then(function(){
+      alert("📋 Đã copy Prompt 0đ bổ sung lời giải cho " + chunk.length + "/" + missing.length + " câu! Dán sang Gemini Pro Web rồi dán JSON trả về vào ô bên dưới.");
+    }, function(){ window.prompt("Ctrl+C để sao chép:", prompt); });
+  }else window.prompt("Ctrl+C để sao chép:", prompt);
+}
+
+function importMissingSolJson0dV111(){
+  const ta = document.getElementById("v111-sol-json");
+  const raw = String((ta && ta.value) || "").trim();
+  if(!raw){ alert("Hãy dán mảng JSON [{\"id\":\"...\",\"solution\":\"...\"}] vào ô trước."); return; }
+  try{
+    const arr = (global.OTAP_V92 && typeof global.OTAP_V92.parseResilientQuestionJson === "function")
+      ? global.OTAP_V92.parseResilientQuestionJson(raw) : JSON.parse(raw);
+    const byId = new Map();
+    _v111Queue.forEach(function(ex){ (ex.questions || []).forEach(function(q){ byId.set(String(q.id), q); }); });
+    let applied = 0;
+    (Array.isArray(arr) ? arr : []).forEach(function(hit){
+      if(!hit || !hit.id || !hit.solution) return;
+      const q = byId.get(String(hit.id));
+      if(!q) return;
+      const cleanSol = (global.OTAP_V66 && typeof global.OTAP_V66.fixLiteralNewlines === "function") ? global.OTAP_V66.fixLiteralNewlines(hit.solution) : String(hit.solution);
+      q.solution = cleanSol;
+      if(q._rawSource) q._rawSource.solution = cleanSol;
+      if((q.answer === undefined || q.answer === "" || q.answer === null) && hit.answer !== undefined) q.answer = hit.answer;
+      applied++;
+    });
+    if(ta) ta.value = "";
+    renderV111QueueUi();
+    alert("✅ Đã nạp lời giải bổ sung cho " + applied + " câu hỏi!");
+  }catch(err){ alert("❌ Lỗi đọc JSON: " + (err && err.message ? err.message : String(err))); }
+}
+
+function saveAllSchoolExamsToFoldersV111(){
+  const selected = _v111Queue.filter(function(ex){ return ex.selected && ex.questions && ex.questions.length > 0; });
+  if(!selected.length){ alert("⚠️ Chưa có đề hợp lệ nào được tích chọn để lưu."); return; }
+
+  const stillMissing = selected.reduce(function(acc, ex){ return acc + countMissingSolutionsInExamV111(ex); }, 0);
+  if(stillMissing > 0 && !confirm("⚠️ Còn " + stillMissing + " câu chưa có lời giải chi tiết.\nThầy nên bấm '⚡ AI bổ sung lời giải thiếu' trước, hoặc bấm OK để vẫn lưu ngay vào 🏫 Đề các trường?")){
+    return;
+  }
+
+  const localExams = (typeof global.otapReadJson === "function") ? global.otapReadJson("CUSTOM_MATRIX_EXAMS", []) : [];
+  const pools = (typeof global.otapReadJson === "function") ? global.otapReadJson("AI_CLONED_EXAM_POOLS", {}) : {};
+  const savedBank = (typeof global.otapReadJson === "function") ? global.otapReadJson("CUSTOM_WORD_QUESTIONS", []) : [];
+  const existBankIds = new Set(savedBank.map(function(x){ return x && x.id; }));
+  const oid = (typeof global.otapGetCurrentUserOwnerId === "function") ? global.otapGetCurrentUserOwnerId() : "admin";
+  const byGradeCnt = { "10": 0, "11": 0, "12": 0 };
+  const allNewQs = [];
+
+  selected.forEach(function(item, idx){
+    const g = String(item.grade || "12");
+    const defLoc = getDefaultChapterLessonForGradeV111(g);
+    const examId = "DCT_" + g + "_" + Date.now().toString(36) + "_" + idx;
+    const readyQs = item.questions.map(function(q){
+      const copy = Object.assign({}, q, {
+        grade: g, _ownerId: oid,
+        _rawSource: {
+          q: (q._rawSource && q._rawSource.q) || q.q || "",
+          options: Array.isArray(q.options) ? q.options.slice() : undefined,
+          statements: Array.isArray(q.statements) ? q.statements.map(function(s){ return Object.assign({}, s); }) : undefined,
+          answer: q.answer,
+          solution: (q._rawSource && q._rawSource.solution) || q.solution || ""
+        }
+      });
+      if(typeof global.applyMathTypeConversionToQuestion === "function"){ try{ global.applyMathTypeConversionToQuestion(copy, false); }catch(_){} }
+      return copy;
+    });
+
+    const seqNo = (typeof global.getNextSequentialExamNumber === "function")
+      ? global.getNextSequentialExamNumber(g, "de_cac_truong", false, "test", "") + byGradeCnt[g]
+      : (byGradeCnt[g] + 1);
+
+    const examObj = {
+      id: examId, grade: g,
+      chapterId: (readyQs[0] && readyQs[0].chapterId) || defLoc.chapterId,
+      lessonId: (readyQs[0] && readyQs[0].lessonId) || defLoc.lessonId,
+      title: String(item.title || ("Đề các trường – Khối " + g)).trim(),
+      examCategory: "test", testSubCategory: "de_cac_truong", manualPlacement: true,
+      levelTier: "co_ban", durationMinutes: Number(item.durationMinutes || 90),
+      strictMode: false, password: "", maxTabSwitches: 2, seqNumber: seqNo,
+      visibility: "public", ownerId: oid,
+      ownerName: (global.currentUser && global.currentUser.name) || "Admin",
+      matrix: [{ lessonId: (readyQs[0] && readyQs[0].lessonId) || defLoc.lessonId, type: "mcq", level: "TH", count: readyQs.length }],
+      createdAt: new Date().toLocaleString("vi-VN")
+    };
+
+    localExams.push(examObj);
+    pools[examId] = readyQs.map(function(q){ return (typeof global.otapCompactQuestionForStorage === "function") ? global.otapCompactQuestionForStorage(q) : q; });
+    if(global.PUBLISHED_EXAM_POOLS) global.PUBLISHED_EXAM_POOLS[examId] = readyQs;
+    readyQs.forEach(function(q){
+      allNewQs.push(q);
+      if(!existBankIds.has(q.id)){
+        savedBank.push((typeof global.otapCompactQuestionForStorage === "function") ? global.otapCompactQuestionForStorage(q) : q);
+        existBankIds.add(q.id);
+      }
+    });
+    item.saved = true;
+    byGradeCnt[g] = (byGradeCnt[g] || 0) + 1;
+  });
+
+  if(typeof global.REGISTER_QUESTIONS === "function" && allNewQs.length){
+    global.REGISTER_QUESTIONS(allNewQs, { overrideExisting: false });
+  }
+  if(typeof global.otapWriteJson === "function"){
+    global.otapWriteJson("CUSTOM_MATRIX_EXAMS", localExams);
+    global.otapWriteJson("AI_CLONED_EXAM_POOLS", pools);
+    global.otapWriteJson("CUSTOM_WORD_QUESTIONS", savedBank);
+  }
+  if(typeof global.renderExamsPanel === "function"){
+    const ep = document.getElementById("panel-exams");
+    if(ep && !ep.classList.contains("hidden")) global.renderExamsPanel();
+  }
+  renderV111QueueUi();
+  alert("✅ ĐÃ NẠP THÀNH CÔNG " + selected.length + " ĐỀ VÀO THƯ MỤC 🏫 ĐỀ CÁC TRƯỜNG!\n• Toán 10: +" + byGradeCnt["10"] + " đề\n• Toán 11: +" + byGradeCnt["11"] + " đề\n• Toán 12: +" + byGradeCnt["12"] + " đề\n(Tổng +" + allNewQs.length + " câu hỏi đã nạp vào Ngân hàng. Bấm '☁️ Phát hành lên Web' để học sinh các máy khác nhận ngay!)");
+}
+
+async function handleSchoolFilesSelectedV111(fileList){
+  const files = Array.from(fileList || []).filter(function(f){
+    const ext = (String(f.name || "").split(".").pop() || "").toLowerCase();
+    return ["docx","tex","txt","json"].indexOf(ext) >= 0;
+  });
+  if(!files.length){ alert("Không tìm thấy tệp .docx / .tex / .txt / .json hợp lệ."); return; }
+
+  const lockGrade = document.getElementById("v111-grade-mode")?.value || "AUTO";
+  const stEl = document.getElementById("v111-status");
+  let ok = 0, fail = 0;
+  for(let i = 0; i < files.length; i++){
+    if(stEl){ stEl.style.color = "#0369a1"; stEl.textContent = "⏳ Đang đọc tệp " + (i + 1) + "/" + files.length + ": " + files[i].name + "..."; }
+    try{
+      const parsed = await parseSingleSchoolFileV111(files[i], lockGrade === "AUTO" ? (global.selectedFolderGrade || "12") : lockGrade);
+      if(lockGrade !== "AUTO") parsed.grade = lockGrade;
+      _v111Queue.push(parsed);
+      ok++;
+    }catch(err){
+      fail++;
+      console.warn("V111 parse error:", files[i].name, err);
+    }
+  }
+  if(stEl){
+    stEl.style.color = "#065f46";
+    stEl.textContent = "✅ Đã phân tích " + ok + " tệp đề" + (fail ? (" (" + fail + " tệp bỏ qua)") : "") + ". Hãy kiểm tra Khối / số câu thiếu lời giải rồi bấm Lưu vào 🏫 Đề các trường!";
+  }
+  renderV111QueueUi();
+}
+
+function renderV111QueueUi(){
+  const host = document.getElementById("v111-queue-list");
+  const sum = document.getElementById("v111-summary");
+  if(!host || !sum) return;
+  const totQ = _v111Queue.reduce(function(a, e){ return a + (e.questions ? e.questions.length : 0); }, 0);
+  const totMiss = _v111Queue.reduce(function(a, e){ return a + countMissingSolutionsInExamV111(e); }, 0);
+  const c10 = _v111Queue.filter(function(e){ return e.grade === "10"; }).length;
+  const c11 = _v111Queue.filter(function(e){ return e.grade === "11"; }).length;
+  const c12 = _v111Queue.filter(function(e){ return e.grade === "12"; }).length;
+
+  sum.innerHTML = "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 11px;border-radius:8px;background:#f0fdfa;border:1px solid #99f6e4;font-size:0.82rem;'>"
+    +"<span>📊 <b>Tổng: " + _v111Queue.length + " đề</b> (" + totQ + " câu)</span>"
+    +"<span class='badge'>Toán 10: " + c10 + "</span>"
+    +"<span class='badge'>Toán 11: " + c11 + "</span>"
+    +"<span class='badge'>Toán 12: " + c12 + "</span>"
+    +(totMiss > 0 ? "<span style='background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;padding:2px 8px;border-radius:999px;font-weight:800;'>⚠️ Thiếu lời giải: " + totMiss + " câu</span>" : "<span style='background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:800;'>✅ 100% đủ lời giải</span>")
+    +"</div>";
+
+  if(!_v111Queue.length){
+    host.innerHTML = "<div style='padding:20px;text-align:center;color:#64748b;'>Chọn nhiều tệp <b>.docx / .tex / .txt / .json</b> (hoặc cả thư mục đã giải nén từ file .rar) để phân tách tự động vào 3 khối 10 / 11 / 12.</div>";
+    return;
+  }
+
+  host.innerHTML = _v111Queue.map(function(ex, idx){
+    const miss = countMissingSolutionsInExamV111(ex);
+    return "<div style='border:1.5px solid " + (ex.saved ? "#86efac" : "#cbd5e1") + ";border-radius:8px;padding:9px 11px;margin-bottom:7px;background:" + (ex.saved ? "#f0fdf4" : "#fff") + ";display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.82rem;'>"
+      +"<input type='checkbox' " + (ex.selected ? "checked" : "") + " style='width:auto;' onchange='window.OTAP_V111.toggleSelect(" + idx + ",this.checked)'>"
+      +"<select onchange='window.OTAP_V111.setExamGrade(" + idx + ",this.value)' style='padding:3px 6px;border-radius:6px;border:1px solid #94a3b8;font-weight:700;'>"
+        +["10","11","12"].map(function(gv){ return "<option value='" + gv + "' " + (ex.grade === gv ? "selected" : "") + ">Toán " + gv + "</option>"; }).join("")
+      +"</select>"
+      +"<input type='text' value='" + escV111(ex.title) + "' onchange='window.OTAP_V111.setExamTitle(" + idx + ",this.value)' style='flex:1;min-width:210px;padding:4px 7px;border-radius:6px;border:1px solid #cbd5e1;font-weight:700;'>"
+      +"<span class='badge' style='background:#eff6ff;color:#1d4ed8;'>" + ex.questions.length + " câu</span>"
+      +(miss > 0 ? "<span style='color:#b91c1c;font-weight:700;'>⚠️ Thiếu " + miss + " lời giải</span>" : "<span style='color:#059669;font-weight:700;'>✅ Đủ lời giải</span>")
+      +(ex.saved ? "<span style='color:#059669;font-weight:800;'>✔ Đã lưu</span>" : "")
+      +"<button type='button' class='btn btn-ghost btn-xs' style='color:#dc2626;' onclick='window.OTAP_V111.removeExam(" + idx + ")'>🗑️</button>"
+    +"</div>";
+  }).join("");
+}
+
+function openSchoolBatchModalV111(defaultGrade){
+  let m = document.getElementById("v111-school-batch-modal");
+  if(!m){
+    m = document.createElement("div");
+    m.id = "v111-school-batch-modal";
+    m.className = "modal-backdrop hidden";
+    m.style.zIndex = "1448";
+    m.onclick = function(e){ if(e.target === m && !_v111Busy) m.classList.add("hidden"); };
+    m.innerHTML =
+      "<div class='modal-box' style='max-width:940px;width:96vw;max-height:92vh;display:flex;flex-direction:column;padding:18px 20px;'>"
+        +"<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;'>"
+          +"<div><h3 style='margin:0;color:#115e59;font-size:1.05rem;'>🏫 NẠP HÀNG LOẠT ĐỀ CÁC TRƯỜNG (KHỐI 10 / 11 / 12) + BỔ SUNG LỜI GIẢI</h3>"
+          +"<div style='font-size:0.79rem;color:#475569;'>Chọn nhiều tệp .docx / .tex / .txt / .json đã giải nén → Tự phân khối 10/11/12 → Bổ sung lời giải cho câu thiếu → Lưu thẳng vào thư mục <b>🏫 Đề các trường</b>.</div></div>"
+          +"<button type='button' class='btn btn-outline btn-sm' onclick=\"document.getElementById('v111-school-batch-modal').classList.add('hidden')\">✖ Đóng (Esc)</button>"
+        +"</div>"
+        +"<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;margin-bottom:8px;'>"
+          +"<label style='font-size:0.82rem;font-weight:700;margin:0;'>Phân khối:</label>"
+          +"<select id='v111-grade-mode' style='padding:5px 8px;border-radius:6px;border:1px solid #94a3b8;font-weight:700;'>"
+            +"<option value='AUTO'>🤖 Tự nhận diện Khối 10 / 11 / 12 theo tên tệp</option>"
+            +"<option value='10'>Ép toàn bộ vào Toán 10</option>"
+            +"<option value='11'>Ép toàn bộ vào Toán 11</option>"
+            +"<option value='12'>Ép toàn bộ vào Toán 12</option>"
+          +"</select>"
+          +"<input type='file' id='v111-file-input' multiple accept='.docx,.tex,.txt,.json' style='display:none;' onchange='window.OTAP_V111.onFilesPicked(this.files);this.value=\"\";'>"
+          +"<button type='button' class='btn btn-sm' style='background:#0d9488;color:#fff;font-weight:800;' onclick=\"document.getElementById('v111-file-input').click()\">📂 Chọn nhiều tệp đề (.docx / .tex / .json)</button>"
+          +"<button type='button' class='btn btn-ghost btn-sm' style='color:#dc2626;' onclick='window.OTAP_V111.clearQueue()'>🧹 Xóa danh sách tạm</button>"
+        +"</div>"
+        +"<div id='v111-summary' style='margin-bottom:8px;'></div>"
+        +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;'>"
+          +"<button type='button' class='btn btn-sm' style='background:#7c3aed;color:#fff;font-weight:800;' onclick='window.OTAP_V111.aiCompleteMissingSolutions()'>⚡ AI Tự bổ sung lời giải thiếu (GDPT 2018)</button>"
+          +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0284c7;color:#0369a1;font-weight:700;' onclick='window.OTAP_V111.copyMissingSolPrompt0d()'>📋 Copy Prompt 0đ bổ sung lời giải</button>"
+          +"<button type='button' class='btn btn-success btn-sm' style='font-weight:800;margin-left:auto;' onclick='window.OTAP_V111.saveAllToFolders()'>🚀 Lưu tất cả vào 🏫 Đề các trường</button>"
+          +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#059669;color:#065f46;font-weight:700;' onclick='if(typeof pushAllLocalExamsToGoogleSheets===\"function\")pushAllLocalExamsToGoogleSheets(true);'>☁️ Phát hành lên Web</button>"
+        +"</div>"
+        +"<div id='v111-status' style='font-size:0.82rem;font-weight:700;margin-bottom:6px;'></div>"
+        +"<details style='margin-bottom:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;'>"
+          +"<summary style='cursor:pointer;font-size:0.8rem;font-weight:700;color:#0369a1;'>📥 Dán JSON lời giải bổ sung từ Gemini Pro Web (0đ)</summary>"
+          +"<textarea id='v111-sol-json' rows='2' placeholder='Dán mảng JSON [{\"id\":\"...\",\"solution\":\"...\"}] rồi bấm Nạp lời giải...' style='width:100%;margin-top:6px;font-family:monospace;font-size:0.78rem;padding:6px;border:1px solid #94a3b8;border-radius:6px;'></textarea>"
+          +"<div style='display:flex;justify-content:flex-end;margin-top:4px;'><button type='button' class='btn btn-success btn-xs' onclick='window.OTAP_V111.importMissingSolJson0d()'>📥 Nạp lời giải bổ sung</button></div>"
+        +"</details>"
+        +"<div id='v111-queue-list' style='flex:1 1 auto;overflow-y:auto;border:1px solid #e2e8f0;border-radius:8px;padding:8px;background:#f8fafc;min-height:170px;'></div>"
+      +"</div>";
+    document.body.appendChild(m);
+  }
+  const gm = document.getElementById("v111-grade-mode");
+  if(gm && defaultGrade && ["10","11","12"].indexOf(String(defaultGrade)) >= 0) gm.value = "AUTO";
+  m.classList.remove("hidden");
+  renderV111QueueUi();
+}
+
+global.OTAP_V111 = {
+  version: "111.0-de-cac-truong-folder-and-batch-importer",
+  openModal: openSchoolBatchModalV111,
+  onFilesPicked: handleSchoolFilesSelectedV111,
+  aiCompleteMissingSolutions: aiCompleteMissingSolutionsV111,
+  copyMissingSolPrompt0d: copyMissingSolPrompt0dV111,
+  importMissingSolJson0d: importMissingSolJson0dV111,
+  saveAllToFolders: saveAllSchoolExamsToFoldersV111,
+  toggleSelect: function(idx, val){ if(_v111Queue[idx]) _v111Queue[idx].selected = Boolean(val); renderV111QueueUi(); },
+  setExamGrade: function(idx, g){ if(_v111Queue[idx]){ _v111Queue[idx].grade = String(g); (_v111Queue[idx].questions || []).forEach(function(q){ q.grade = String(g); }); } renderV111QueueUi(); },
+  setExamTitle: function(idx, t){ if(_v111Queue[idx]) _v111Queue[idx].title = String(t || "").trim(); },
+  removeExam: function(idx){ _v111Queue.splice(idx, 1); renderV111QueueUi(); },
+  clearQueue: function(){ _v111Queue = []; renderV111QueueUi(); },
+  detectGradeFromFileAndText: detectGradeFromFileAndTextV111
+};
+})(window);
