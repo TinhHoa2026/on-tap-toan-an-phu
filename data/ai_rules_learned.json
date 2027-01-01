@@ -1,6 +1,6 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T16:47:01.862Z",
+  "updatedAt": "2027-01-01T16:56:07.134Z",
   "acceptedRules": [
     {
       "id": "TOVR_mycg7bzd",
@@ -588,25 +588,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_V91_1798625410926_45",
-      "title": "Trong mặt phẳng O x y , cho hypebol ( H ): x 2 9 − y 2 16 =",
-      "canonicalTitle": "Trong mặt phẳng O x y , cho hypebol ( H ): x 2 9 − y 2 16 =",
-      "grade": "10",
-      "chapterId": "T10_C7",
-      "lessonId": "T10_C7_B19",
-      "level": "NB",
-      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (17:10:06 30/12/2026).",
-      "manualOverride": true,
-      "updatedAt": "1/1/2027",
-      "chapterTitle": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
-      "lessonTitle": "Bài 19. Phương trình đường thẳng",
-      "archetypeKey": "T10_C7__HYPEBOL_MAT_PHANG",
-      "sceneKey": "",
-      "sceneKeys": [],
-      "mergedCount": 618475290624,
-      "levelTier": "chuan"
-    },
     {
       "id": "PAT_EDIT_my70kzn5",
       "_fp": "trong mặt phẳng tọa độ oxy cho tam giác abc có a 1 1 b 4 1 và c 1 5 xét tính đúng sai của các khẳng định sau",
@@ -1870,6 +1851,21 @@
       "title": "Dạng GV chuẩn hóa (T10_C4): Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{u}=2\\overrightarr",
       "exemplarStem": "Trong mặt phẳng tọa độ $Oxy$, cho $\\overrightarrow{u}=2\\overrightarrow{i}-3\\overrightarrow{j}$ và $\\overrightarrow{v}=(-4;1)$. Xét tính đúng, sai của các khẳng định sau:",
       "methodSummary": "Tọa độ của các vectơ là $\\overrightarrow{u} = (2; -3)$ và $\\overrightarrow{v} = (-4; 1)$. a) Đúng: Do $\\overrightarrow{u}=2\\overrightarrow{i}-3\\overrightarrow{j}$ nên tọa độ của vectơ $\\overrightarrow{u}$ là $(2;-3)$. b)",
+      "sceneKey": "",
+      "createdAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_myd8ifvg",
+      "_fp": "một nhóm học sinh gồm 5 nam và 4 nữ chọn ngẫu nhiên đồng thời 3 học sinh từ nhóm đó tính xác suất để trong 3 h",
+      "grade": "10",
+      "chapterId": "T10_C9",
+      "lessonId": "T10_C9_B26",
+      "level": "TH",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C9_EDIT_132",
+      "title": "Dạng GV chuẩn hóa (T10_C9 · TH): Một nhóm học sinh gồm 5 nam và 4 nữ. Chọn ngẫu nhiên đồng thời 3 học",
+      "exemplarStem": "Một nhóm học sinh gồm 5 nam và 4 nữ. Chọn ngẫu nhiên đồng thời 3 học sinh từ nhóm đó. Tính xác suất để trong 3 học sinh được chọn có số học sinh nam nhiều hơn số học sinh nữ (làm tròn đến hàng phần mười).",
+      "methodSummary": "Số cách chọn ngẫu nhiên 3 học sinh từ 9 học sinh là $n(\\Omega) = C_{9}^{3} = 84$. Gọi $A$ là biến cố '3 học sinh được chọn có số nam nhiều hơn số nữ'. Trường hợp 1: Chọn 3 nam, 0 nữ có $C_{5}^{3} \\times C_{4}^{0} = 10$ c",
       "sceneKey": "",
       "createdAt": "1/1/2027"
     }
