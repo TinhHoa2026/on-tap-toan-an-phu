@@ -1,21 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T15:15:22.492Z",
+  "updatedAt": "2027-01-01T15:21:10.827Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_my7dd6er",
-      "qFp": "một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 m và chiều cao là h giả sử phương t",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 \"",
-      "updatedAt": "28/12/2026"
-    },
-    {
-      "id": "TOVR_my7dg8zf",
-      "qFp": "cho hàm số y = f x có đạo hàm f' x = x^2 x - 1 với mọi x in mathbb r số điểm cực trị của hàm số đã cho là",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hàm số y = f(x) có đạo hàm f'(x) = x2(x - 1) với mọi x ∈ ℝ. Số điểm cực\"",
-      "updatedAt": "28/12/2026"
-    },
     {
       "id": "TOVR_my7do93t",
       "qFp": "một công ty du lịch tổ chức tour tham quan địa phương và xác định rằng nếu giá vé là x triệu đồng cho một ngườ",
@@ -318,6 +304,20 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Cho hàm số y=f(x)=x2+3x-1 có đồ thị (C).\"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "AUTO_ED_myd4wwyb",
+      "generalize": true,
+      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho hàm số $y=f(x)=\\frac{x^{2}+3}{x-1}$ có đồ thị $(C)$. [DIAGRAM:{\"diagramType\":\"gra\" phải gắn đúng T12_C1/T12_C1_B3 mức ĐS.",
+      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho hàm số $y=f(x)=\\frac{x^{2}+3}{x-1}$ có đồ thị $(C)$. [DIAGRAM:{\"diagramType\":\"gra\" phải gắn đúng T12_C1/T12_C1_B3 mức ĐS.",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd54ckp",
+      "qFp": "cho hình hộp abcd a'b'c'd' tổng overrightarrow ab + overrightarrow bb' + overrightarrow a'd' bằng",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hình hộp ABCD.A'B'C'D'. Tổng AB+ BB'+ A'D' bằng\"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
@@ -514,34 +514,17 @@
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd54ckp",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hình hộp ABCD.A'B'C'D'. Tổng AB+ BB'+ A'D' bằng\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_EDIT_myclj2t2",
-      "_fp": "một trạm phát sóng wi-fi ghi lại thời gian truy cập giây của 10 thiết bị kết nối như sau 12 15 18 20 22 25 28 ",
-      "grade": "10",
-      "chapterId": "T10_C5",
-      "lessonId": "T10_C5_B12",
-      "level": "TH",
-      "source": "teacher_pasted_realworld",
-      "subtopic_tag": "SO_GAN_DUNG_LAM_TRON",
-      "title": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 th",
-      "exemplarStem": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 thiết bị kết nối như sau: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Hãy tính giá trị trung vị của mẫu số liệu trên.",
-      "methodSummary": "Bước 1: Sắp xếp mẫu số liệu theo thứ tự không giảm: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Bước 2: Vì cỡ mẫu $n = 10$ là số chẵn, trung vị là trung bình cộng của hai giá trị chính giữa là số thứ 5 và số thứ 6. Bước 3: G",
-      "sceneKey": "sensor_network_data",
-      "createdAt": "1/1/2027",
-      "chapterTitle": "Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm",
-      "lessonTitle": "Bài 12. Số gần đúng và sai số",
-      "archetypeKey": "T10_C5__CAP_FI_GHI_GIAN_GIAY_LAI",
-      "canonicalTitle": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 th",
-      "sceneKeys": [
-        "sensor_network_data"
-      ],
-      "mergedCount": 128,
-      "levelTier": "chuan",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "PAT_MOVED_1798442592421",
       "title": "Cho mẫu số liệu không ghép nhóm: $2, 4, 6, 8, 10$",
@@ -1865,6 +1848,21 @@
       "title": "Dạng GV chuẩn hóa (T12_C2 · VD): Trong hệ trục tọa độ $Oxyz$ (đơn vị: mét) gắn với khu du lịch Núi Cấ",
       "exemplarStem": "Trong hệ trục tọa độ $Oxyz$ (đơn vị: mét) gắn với khu du lịch Núi Cấm, tuyến cáp treo vắt qua đỉnh một trụ đỡ cáp nên gồm hai đoạn thẳng: từ nhà ga $A(0;0;10)$ dưới chân núi đến đỉnh trụ $B(1200;300;410)$, rồi từ $B$ đến",
       "methodSummary": "Áp dụng quy tắc hình hộp, biểu thức tọa độ các phép toán vectơ, khoảng cách và tích vô hướng trong không gian $Oxyz$. Thực hiện tính toán theo dữ kiện đề bài (làm tròn đúng quy định nếu có), ta được đáp số **338**.",
+      "sceneKey": "",
+      "createdAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_myd4wwyb",
+      "_fp": "cho hàm số y=f x = frac x^ 2 +3 x-1 có đồ thị c",
+      "grade": "12",
+      "chapterId": "T12_C1",
+      "lessonId": "T12_C1_B3",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T12_C1_EDIT_987",
+      "title": "Dạng GV chuẩn hóa (T12_C1): Cho hàm số $y=f(x)=\\frac{x^{2}+3}{x-1}$ có đồ thị $(C)$. [DIAGRAM:{\"",
+      "exemplarStem": "Cho hàm số $y=f(x)=\\frac{x^{2}+3}{x-1}$ có đồ thị $(C)$. [DIAGRAM:{\"diagramType\":\"graph\",\"kind\":\"oblique_rational\"}]",
+      "methodSummary": "Vận dụng kiến thức trọng tâm Toán 12 HK1 (GDPT 2018 - Kết nối tri thức) để phân tích và đối chiếu kết quả. a) **Đúng**: Xét mệnh đề theo giả thiết đề bài, khẳng định này **đúng**. b) **Đúng**: Xét mệnh đề theo giả thiết ",
       "sceneKey": "",
       "createdAt": "1/1/2027"
     }
