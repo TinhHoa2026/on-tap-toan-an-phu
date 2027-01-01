@@ -3395,8 +3395,19 @@ function suggestRealworldTargetV53(qObj){
     };
   }
 
-  // 9. Toán 12 - Chương 1: Ứng dụng đạo hàm
+  // 9. Toán 11 - Chương 9 (Đạo hàm cơ bản & Đạo hàm cấp hai Bài 33) vs Toán 12 - Chương 1
   if(hasDerivative){
+    const hasT12Analysis=/(cực\s*đại|cực\s*tiểu|cực\s*trị|tiệm\s*cận|bảng\s*biến\s*thiên|đồng\s*biến|nghịch\s*biến|giá\s*trị\s*lớn\s*nhất|giá\s*trị\s*nhỏ\s*nhất|tối\s*ưu|chi\s*phí|lợi\s*nhuận|doanh\s*thu|cắt.*góc|bể\s*chứa)/i.test(combined);
+    const isK11SecondD=/(?:(?<![a-zA-Z])(?:y|f|g|s)\s*(?:''|′′|″)(?![a-zA-Z0-9])|đạo\s*hàm\s*cấp\s*(?:hai|2)|gia\s*tốc\s*tức\s*thời)/i.test(String(qObj.q||"")+" "+combined);
+    if(!hasT12Analysis){
+      return{
+        grade:"11",
+        chapterId:"T11_C9",
+        lessonId:isK11SecondD?"T11_C9_B33":"T11_C9_B32",
+        level:"TH",
+        reason:isK11SecondD?"Bài toán Đạo hàm cấp hai thuộc Toán 11 – Chương 9 (Bài 33).":"Bài toán tính Đạo hàm cơ bản / Tiếp tuyến thuộc Toán 11 – Chương 9."
+      };
+    }
     return{
       grade:"12",
       chapterId:"T12_C1",
@@ -14231,16 +14242,25 @@ function getActiveApiKeyV108(){
   ).trim();
 }
 
+function isQuestionAcceptedV109(qObj){
+  if(!qObj || typeof qObj !== "object") return false;
+  if(global.OTAP_V107 && typeof global.OTAP_V107.isQuestionGdpt2018Accepted === "function"){
+    return global.OTAP_V107.isQuestionGdpt2018Accepted(qObj);
+  }
+  return Boolean(qObj._gdpt2018Approved || qObj._teacherCertified || qObj._teacherOverride);
+}
+
 function isIllegalY2SolutionV108(qObj){
   if(!qObj || typeof qObj !== "object") return false;
+  if(isQuestionAcceptedV109(qObj)) return false;
   const g = String(qObj.grade || "");
   const ls = String(qObj.lessonId || "").toUpperCase();
   const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
   const rawSol = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "");
   const plainQ = stripPlainV108(rawQ);
   const plainSol = stripPlainV108(rawSol);
-  // Miễn trừ duy nhất: Bài 33 Toán 11 (Đạo hàm cấp hai & gia tốc tức thời)
-  if(g === "11" && (ls.indexOf("T11_C9_B33") === 0 || /gia\s*tốc\s*tức\s*thời|tính\s*đạo\s*hàm\s*cấp\s*(?:hai|2)|tính\s*(?:y|f)\s*(?:''|′′)/i.test(plainQ))){
+  const stemAsksY2 = /(?:(?<![a-zA-Z])(?:y|f|g|s)\s*(?:''|′′|″|\^\{\s*''\s*\}|\^\{\s*\\prime\\prime\s*\})(?![a-zA-Z0-9])|đạo\s*hàm\s*cấp\s*(?:hai|2)|gia\s*tốc\s*tức\s*thời)/i.test(rawQ + " " + plainQ);
+  if(g === "11" && (ls.indexOf("T11_C9_B33") === 0 || stemAsksY2)){
     return false;
   }
   return Y2_FORBIDDEN_RX_V108.test(rawSol + " " + plainSol);
@@ -14941,8 +14961,15 @@ function refreshAllBankViewsAfterV108(){
 }
 
 /* ============================================================================
-   4. PHẦN B: THỐNG KÊ & CHỈNH SỬA LỜI GIẢI DÙNG y'' CHUẨN SGK GDPT 2018
+   4. PHẦN B (V109): KIỂM SOÁT & CHUẨN HÓA LỜI GIẢI GDPT 2018 (2 TAB)
+      • Tab 1: Lời giải dùng đạo hàm cấp hai y'' / f''(x) ngoài Bài 33 Toán 11
+      • Tab 2: Lời giải Max–Min Toán 12 dùng Cực trị / Bất đẳng thức sai bản chất
+        → Đổi sang chuẩn y' + Bảng biến thiên / so sánh đầu mút [a;b]
+      • Chống lỗi RPM 429: Tự đếm ngược thử lại + Bộ tự sửa 0đ cho bài chuẩn + Prompt 0đ
+      • Chấp nhận vĩnh viễn khi GV đã chỉnh xong hoặc bấm Chấp nhận (không báo lại!)
    ============================================================================ */
+let _v109AuditTab = "y2";
+
 function scanAllY2ViolationsV108(){
   const list = (Array.isArray(global.ALL_QUESTIONS) ? global.ALL_QUESTIONS : []).filter(function(q){
     return q && q.id && isIllegalY2SolutionV108(q);
@@ -14958,17 +14985,101 @@ function scanAllY2ViolationsV108(){
   return { total: list.length, byGrade: byGrade, byChapter: byChapter, items: list };
 }
 
-function verifyRewrittenGdpt2018SolutionV108(qObj, newSolRaw){
+function inspectMaxMinMisconceptionV109(qObj){
+  if(!qObj || typeof qObj !== "object" || !qObj.id) return null;
+  if(String(qObj.grade || "") !== "12") return null;
+  if(isQuestionAcceptedV109(qObj)) return null;
+
+  const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
+  const stTexts = Array.isArray(qObj.statements) ? qObj.statements.map(function(s){ return String((s && s.text) || ""); }).join(" ") : "";
+  const rawSol = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "");
+  const plainQ = stripPlainV108(rawQ + " " + stTexts);
+  const plainSol = stripPlainV108(rawSol);
+
+  const asksMaxMin = /(?:giá\s*trị\s*(?:lớn|nhỏ)\s*nhất|\bGTLN\b|\bGTNN\b|\\max\b|\\min\b|(?:thể\s*tích|diện\s*tích|doanh\s*thu|lợi\s*nhuận|chi\s*phí|quãng\s*đường|khoảng\s*cách|chu\s*vi|vận\s*tốc|nồng\s*độ|sản\s*lượng|tốc\s*độ|độ\s*cao)\s*(?:đạt\s*)?(?:lớn\s*nhất|nhỏ\s*nhất|cao\s*nhất|thấp\s*nhất|tối\s*đa|tối\s*thiểu|ngắn\s*nhất|dài\s*nhất|ít\s*nhất|nhiều\s*nhất)|đạt\s*(?:lớn\s*nhất|nhỏ\s*nhất|tối\s*đa|tối\s*thiểu))/i.test(plainQ);
+  if(!asksMaxMin) return null;
+
+  const hasBbtOrSign = /(?:bảng\s*biến\s*thiên|lập\s*BBT|diagramType["']?\s*:\s*["']variation["']|đổi\s*dấu\s*từ\s*(?:dương\s*sang\s*âm|âm\s*sang\s*dương|\+\s*sang\s*-|-\s*sang\s*\+)|xét\s*dấu\s*(?:đạo\s*hàm|[yfgVSCPLR]'\s*\(?)|đồng\s*biến\s*trên.*nghịch\s*biến\s*trên|nghịch\s*biến\s*trên.*đồng\s*biến\s*trên)/i.test(rawSol + " " + plainSol);
+  const hasClosedEndpointCmp = /(?:tại\s*các\s*(?:đầu\s*mút|điểm)|trên\s*đoạn\s*\[|so\s*sánh\s*(?:các\s*)?giá\s*trị|[yfgVSCPLR]\s*\([^)]+\)\s*=.*(?:[yfgVSCPLR]\s*\([^)]+\)\s*=).*(?:suy\s*ra|vậy|nên)\s*(?:\\max|\\min|GTLN|GTNN|giá\s*trị\s*(?:lớn|nhỏ)\s*nhất))/i.test(rawSol + " " + plainSol);
+  const hasDerivSign = /(?:[yfgVSCPLR]\s*['′]\s*(?:\(|=)|đạo\s*hàm)/i.test(rawSol + " " + plainSol);
+
+  const reasons = [];
+  let code = "";
+
+  const usesInequality = /(?:bất\s*đẳng\s*thức|cô\s*-?\s*si|cauchy|AM\s*-\s*GM|bunhiacopxki|bunyakovsky|schwarz|dấu\s*(?:bằng|"="\s*)\s*xảy\s*ra\s*khi|luôn\s*(?:lớn\s*hơn\s*hoặc\s*bằng|nhỏ\s*hơn\s*hoặc\s*bằng)\s*0\s*nên\s*(?:giá\s*trị\s*(?:lớn|nhỏ)\s*nhất|max|min))/i.test(plainSol);
+  if(usesInequality && !hasBbtOrSign){
+    code = "INEQUALITY_MAXMIN";
+    reasons.push("Dùng Bất đẳng thức (Cô-si / AM-GM / đánh giá) để kết luận Max–Min ở Toán 12 thay vì khảo sát bằng y' + Bảng biến thiên");
+  }
+
+  const concludesExtremaForMaxMin = /(?:(?:đạt|là)\s*(?:cực\s*đại|cực\s*tiểu)(?:\s*(?:tại|khi))|(?:cực\s*đại|cực\s*tiểu)\s*khi\s*[a-z]\s*=|y''|f''|V''|S''|C''|L'')/i.test(rawSol + " " + plainSol);
+  if(!hasBbtOrSign && !hasClosedEndpointCmp && (concludesExtremaForMaxMin || (hasDerivSign && /(?:=\s*0\s*(?:⇔|\\Leftrightarrow|⇒|\\Rightarrow)[^.]{0,90}(?:suy\s*ra|vậy|nên|đạt|lớn\s*nhất|nhỏ\s*nhất|cực\s*đại|cực\s*tiểu))/i.test(rawSol + " " + plainSol)))){
+    if(!code) code = "EXTREMA_AS_MAXMIN";
+    reasons.push("Kết luận Max–Min trực tiếp từ nghiệm y'=0 / điểm cực đại–cực tiểu mà THIẾU Bảng biến thiên (hoặc xét dấu y' trên miền xác định) → dễ làm HS hiểu nhầm Cực trị = GTLN/GTNN");
+  }
+
+  if(!reasons.length) return null;
+  return { q: qObj, code: code, reasons: reasons };
+}
+
+function scanAllMaxMinMisconceptionsV109(){
+  const findings = [];
+  const byCode = { EXTREMA_AS_MAXMIN: 0, INEQUALITY_MAXMIN: 0 };
+  (Array.isArray(global.ALL_QUESTIONS) ? global.ALL_QUESTIONS : []).forEach(function(q){
+    const hit = inspectMaxMinMisconceptionV109(q);
+    if(hit){
+      findings.push(hit);
+      byCode[hit.code] = (byCode[hit.code] || 0) + 1;
+    }
+  });
+  return { total: findings.length, byCode: byCode, items: findings };
+}
+
+function tryOfflineExactBbtRewriteV109(qObj){
+  if(!qObj) return null;
+  const rawSol = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "");
+  const mBox = rawSol.match(/V\s*\(\s*x\s*\)\s*=\s*x\s*\(\s*(\d+(?:[.,]\d+)?)\s*-\s*2x\s*\)\s*\^2/i);
+  if(mBox && !Y2_FORBIDDEN_RX_V108.test(rawSol)){
+    const aVal = parseFloat(mBox[1].replace(",","."));
+    if(isFinite(aVal) && aVal > 0){
+      const halfA = +(aVal / 2).toFixed(4);
+      const xOpt = +(aVal / 6).toFixed(4);
+      const vOpt = +(xOpt * Math.pow(aVal - 2 * xOpt, 2)).toFixed(4);
+      const fmtN = function(v){ return String(v).replace(".",","); };
+      const bbtSpec = {
+        diagramType: "variation",
+        x: ["0", fmtN(xOpt), fmtN(halfA)],
+        yp: ["", "+", "0", "-", ""],
+        y: ["0", fmtN(vOpt), "0"],
+        yPos: ["bot", "top", "bot"]
+      };
+      const addExplain = "Xét dấu $V'(x)$ trên khoảng $(0; " + fmtN(halfA) + ")$: $V'(x) > 0$ trên $(0; " + fmtN(xOpt) + ")$ và $V'(x) < 0$ trên $(" + fmtN(xOpt) + "; " + fmtN(halfA) + ")$. Lập bảng biến thiên trên $(0; " + fmtN(halfA) + ")$, suy ra giá trị lớn nhất $\\max_{(0; " + fmtN(halfA) + ")} V(x) = V(" + fmtN(xOpt) + ") = " + fmtN(vOpt) + "$ đạt được khi $x = " + fmtN(xOpt) + "$.\n[DIAGRAM:" + JSON.stringify(bbtSpec) + "]";
+      const patched = rawSol.replace(/Thể tích đạt cực đại khi[^\n.<]*/i, addExplain);
+      if(patched !== rawSol) return patched;
+    }
+  }
+  return null;
+}
+
+function verifyRewrittenGdpt2018SolutionV108(qObj, newSolRaw, mode){
   const errs = [];
   const s = String(newSolRaw || "").trim();
   const plain = stripPlainV108(s);
+  const isMaxMinMode = (mode === "maxmin");
   if(plain.length < 25) errs.push("Lời giải mới quá ngắn (< 25 ký tự)");
   if(Y2_FORBIDDEN_RX_V108.test(s + " " + plain)) errs.push("Lời giải mới VẪN còn chứa đạo hàm cấp hai (y'' / f'')!");
-  if(!/(?:bảng\s*biến\s*thiên|xét\s*dấu|đổi\s*dấu|diagramType.*variation|y'\s*(?:>|<|=|đổi\s*dấu)|f'\s*\(.*(?:>|<|=)|giá\s*trị\s*(?:lớn|nhỏ)\s*nhất\s*tại\s*các\s*điểm)/i.test(s + " " + plain)){
-    errs.push("Lời giải chưa nêu rõ phương pháp xét dấu y' / Bảng biến thiên / so sánh tại các điểm đầu mút theo SGK GDPT 2018");
+
+  const hasBbtOrSign = /(?:bảng\s*biến\s*thiên|xét\s*dấu|đổi\s*dấu|diagramType["']?\s*:\s*["']variation["']|y'\s*(?:>|<|=|đổi\s*dấu)|[fgVSCPLR]'\s*\(.*(?:>|<|=)|đồng\s*biến\s*trên.*nghịch\s*biến|nghịch\s*biến\s*trên.*đồng\s*biến)/i.test(s + " " + plain);
+  const hasEndpoint = /(?:so\s*sánh.*giá\s*trị|trên\s*đoạn\s*\[|tại\s*các\s*đầu\s*mút)/i.test(s + " " + plain);
+  if(!hasBbtOrSign && !hasEndpoint){
+    errs.push("Lời giải chưa trình bày rõ bước xét dấu đạo hàm cấp một / Bảng biến thiên (hoặc so sánh giá trị trên đoạn [a;b]) theo SGK GDPT 2018");
+  }
+  if(isMaxMinMode && /(?:bất\s*đẳng\s*thức|cô\s*-?\s*si|cauchy|AM\s*-\s*GM|bunhiacopxki)/i.test(plain) && !hasBbtOrSign){
+    errs.push("Lời giải Max–Min mới vẫn dùng bất đẳng thức mà chưa khảo sát bằng đạo hàm + Bảng biến thiên");
   }
   if(((s.match(/(?<!\\)\$/g) || []).length % 2) === 1) errs.push("Lẻ cặp dấu $ LaTeX");
   if(/(Khoan\s*,|Ta\s*sửa\s*lại|để\s*ra\s*số\s*đẹp)/i.test(plain)) errs.push("Lẫn câu độc thoại nháp AI");
+
   const testQ = Object.assign({}, qObj, { solution: s, _rawSource: Object.assign({}, qObj._rawSource || {}, { solution: s }) });
   if(qObj.type === "mcq" && global.OTAP_V93 && typeof global.OTAP_V93.inferTrueMcqAnswerFromSolution === "function"){
     const stored = global.OTAP_V93.parseMcqAnswerIndex(qObj.answer, (qObj.options || []).length);
@@ -14980,17 +15091,16 @@ function verifyRewrittenGdpt2018SolutionV108(qObj, newSolRaw){
   return { ok: errs.length === 0, errors: errs };
 }
 
-function applyVerifiedGdpt2018SolutionV108(qId, newSolRaw){
+function applyVerifiedGdpt2018SolutionV108(qId, newSolRaw, mode){
   const qObj = (global.ALL_QUESTIONS || []).find(function(x){ return x && String(x.id) === String(qId); });
   if(!qObj) return { ok: false, errors: ["Không tìm thấy câu " + qId] };
   let cleanSol = String(newSolRaw || "").trim();
   if(global.OTAP_V66 && typeof global.OTAP_V66.fixLiteralNewlines === "function"){
     cleanSol = global.OTAP_V66.fixLiteralNewlines(cleanSol);
   }
-  const chk = verifyRewrittenGdpt2018SolutionV108(qObj, cleanSol);
+  const chk = verifyRewrittenGdpt2018SolutionV108(qObj, cleanSol, mode);
   if(!chk.ok) return chk;
 
-  // Tự gắn BBT 0ms nếu câu T12_C1 chưa có [DIAGRAM:{"diagramType":"variation",...}]
   if(String(qObj.chapterId || "").toUpperCase() === "T12_C1" && !/\[DIAGRAM:|<svg\b/i.test(cleanSol)){
     if(global.OTAP_V72 && typeof global.OTAP_V72.tryAutoBuildBbtSpec === "function"){
       try{ const sp = global.OTAP_V72.tryAutoBuildBbtSpec(Object.assign({}, qObj, { solution: cleanSol })); if(sp) cleanSol += "\n[DIAGRAM:" + JSON.stringify(sp) + "]"; }catch(_){}
@@ -15002,11 +15112,15 @@ function applyVerifiedGdpt2018SolutionV108(qId, newSolRaw){
     obj.solution = cleanSol;
     if(obj._rawSource) obj._rawSource.solution = cleanSol;
     obj._mtNormalized = false;
+    obj._gdpt2018Approved = true;
     obj._bankEditedTs = Date.now();
     if(typeof global.applyMathTypeConversionToQuestion === "function"){ try{ global.applyMathTypeConversionToQuestion(obj, false); }catch(_){} }
     return true;
   };
   (global.ALL_QUESTIONS || []).forEach(updateOne);
+  if(global.OTAP_V107 && typeof global.OTAP_V107.markQuestionGdpt2018Accepted === "function"){
+    global.OTAP_V107.markQuestionGdpt2018Accepted(qId, mode === "maxmin" ? "Đã chuẩn hóa Max–Min bằng y' + BBT" : "Đã chuẩn hóa lời giải GDPT 2018 (không dùng y'')");
+  }
   try{
     if(typeof global.otapReadJson === "function" && typeof global.otapWriteJson === "function"){
       const saved = global.otapReadJson("CUSTOM_WORD_QUESTIONS", []);
@@ -15023,99 +15137,181 @@ function applyVerifiedGdpt2018SolutionV108(qId, newSolRaw){
   return { ok: true, errors: [] };
 }
 
-function buildY2RewritePromptV108(items){
+function buildY2RewritePromptV108(items, mode){
+  const isMaxMin = (mode === "maxmin");
   const payload = items.map(function(q){
     return {
-      id: q.id,
-      grade: q.grade,
-      chapterId: q.chapterId,
-      type: q.type,
+      id: q.id, grade: q.grade, chapterId: q.chapterId, type: q.type,
       q: stripPlainV108((q._rawSource && q._rawSource.q) || q.q || ""),
       options: Array.isArray(q.options) ? q.options.map(stripPlainV108) : undefined,
+      statements: Array.isArray(q.statements) ? q.statements.map(function(s){ return { text: stripPlainV108(s && s.text), correct: Boolean(s && s.correct) }; }) : undefined,
       answer: q.answer,
-      old_solution_using_y2: stripPlainV108((q._rawSource && q._rawSource.solution) || q.solution || "")
+      old_solution: stripPlainV108((q._rawSource && q._rawSource.solution) || q.solution || "")
     };
   });
   return "Bạn là Chuyên gia SGK Toán GDPT 2018 (Kết nối tri thức – Bộ GD&ĐT).\n"
-    + "NHIỆM VỤ: Viết lại LỜI GIẢI CHI TIẾT cho " + items.length + " câu sau sao cho:\n"
-    + "1. TUYỆT ĐỐI KHÔNG dùng đạo hàm cấp hai (y'', f''(x), quy tắc 2 tìm cực trị).\n"
-    + "2. BẮT BUỘC trình bày đúng chuẩn SGK GDPT 2018: tính đạo hàm cấp một y', giải y' = 0, lập Bảng biến thiên / xét dấu y' đổi dấu qua nghiệm (hoặc so sánh giá trị tại các điểm tới hạn và đầu mút đoạn [a;b] với GTLN–GTNN).\n"
-    + "3. Gắn thẻ Bảng biến thiên siêu nhẹ [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[...],\"yp\":[...],\"y\":[...],\"yPos\":[...]}] ở cuối lời giải nếu là bài cực trị/đơn điệu/tối ưu.\n"
-    + "4. GIỮ NGUYÊN 100% đáp án gốc của từng câu. Cặp $...$ cân bằng chẵn, không nhét câu tiếng Việt vào $...$, dùng 2 dấu \\\\ trong JSON.\n"
-    + "\nDANH SÁCH CÂU CẦN SỬA LỜI GIẢI:\n" + JSON.stringify(payload)
-    + "\n\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON: [{\"id\":\"...\",\"solution\":\"Lời giải mới chuẩn GDPT 2018 không dùng y''...\"}]";
+    + "NHIỆM VỤ: Viết lại LỜI GIẢI CHI TIẾT chuẩn mực toán học cho " + items.length + " câu sau:\n"
+    + "1. TUYỆT ĐỐI KHÔNG dùng đạo hàm cấp hai (y'', f''(x), quy tắc 2 tìm cực trị) và KHÔNG dùng bất đẳng thức (Cô-si/AM-GM/Bunhiacopxki) để kết luận GTLN–GTNN ở Toán 12.\n"
+    + (isMaxMin
+      ? "2. BẮT BUỘC PHÂN BIỆT RÕ CỰC TRỊ VỚI GTLN–GTNN (MAX–MIN): nêu rõ miền xác định $D$, tính đạo hàm cấp một ($y'$ / $V'$ / $C'$...), tìm nghiệm trên $D$, LẬP BẢNG BIẾN THIÊN / XÉT DẤU đạo hàm trên toàn miền $D$ (chỉ rõ đồng biến trên khoảng trước, nghịch biến trên khoảng sau — hoặc so sánh giá trị tại các điểm tới hạn và hai đầu mút đoạn $[a;b]$) rồi mới kết luận $\\max_D$ hoặc $\\min_D$. KHÔNG được viết cộc lốc 'đạt cực đại nên là lớn nhất'!\n"
+      : "2. BẮT BUỘC trình bày đúng chuẩn SGK GDPT 2018: tính đạo hàm cấp một $y'$, giải $y' = 0$, lập Bảng biến thiên / xét dấu $y'$ đổi dấu qua nghiệm (hoặc so sánh giá trị tại các điểm tới hạn và đầu mút đoạn $[a;b]$ với GTLN–GTNN).\n")
+    + "3. Gắn thẻ Bảng biến thiên siêu nhẹ [DIAGRAM:{\"diagramType\":\"variation\",\"x\":[...],\"yp\":[...],\"y\":[...],\"yPos\":[...]}] ở cuối lời giải.\n"
+    + "4. GIỮ NGUYÊN 100% đáp án (và đúng/sai từng ý a,b,c,d) của câu gốc. Cặp $...$ cân bằng chẵn, dùng 2 dấu \\\\ trong JSON.\n"
+    + "\nDANH SÁCH CÂU CẦN SỬA:\n" + JSON.stringify(payload)
+    + "\n\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON: [{\"id\":\"...\",\"solution\":\"Lời giải mới chuẩn GDPT 2018 bằng y' + Bảng biến thiên...\"}]";
 }
 
-async function rewriteSingleY2ViaApiV108(qId){
+async function callAiWith429CountdownV109(promptText, apiKey, stEl){
+  let lastErr = null;
+  for(let attempt = 0; attempt < 3; attempt++){
+    try{
+      if(attempt > 0 && global._otapModelCooldown){
+        const now = Date.now();
+        Object.keys(global._otapModelCooldown).forEach(function(k){
+          if(global._otapModelCooldown[k] - now < 120000) delete global._otapModelCooldown[k];
+        });
+      }
+      return await callAiBatchJsonV108(promptText, apiKey);
+    }catch(err){
+      lastErr = err;
+      const msg = String((err && err.message) || err || "");
+      const isRpm429 = /429|RPM|quá giới hạn/i.test(msg) && !/trong ngày|RPD|daily|limit\s*:\s*0/i.test(msg);
+      if(isRpm429 && attempt < 2){
+        const waitSec = attempt === 0 ? 16 : 26;
+        for(let sec = waitSec; sec > 0; sec--){
+          if(_y2StopReqV108) throw new Error("Đã dừng theo yêu cầu của giáo viên.");
+          if(stEl){
+            stEl.style.color = "#b45309";
+            stEl.textContent = "⏳ API đang chạm giới hạn lượt/phút (RPM 429) — tự động thử lại sau " + sec + " giây (lượt " + (attempt + 2) + "/3)...";
+          }
+          await sleepV108(1000);
+        }
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr || new Error("Không kết nối được Gemini API.");
+}
+
+async function rewriteSingleY2ViaApiV108(qId, modeOpt){
+  const mode = modeOpt || _v109AuditTab || "y2";
   const qObj = (global.ALL_QUESTIONS || []).find(function(x){ return x && String(x.id) === String(qId); });
   if(!qObj) return;
-  const apiKey = getActiveApiKeyV108();
-  if(!apiKey){ alert("⚠️ Chưa có Gemini API Key. Thầy có thể bấm '📋 Copy Prompt 0đ (Gemini Pro)' ở trên để sửa miễn phí!"); return; }
   const stEl = document.getElementById("v108-y2-status");
+
+  const offlineSol = tryOfflineExactBbtRewriteV109(qObj);
+  if(offlineSol){
+    const offRes = applyVerifiedGdpt2018SolutionV108(qId, offlineSol, mode);
+    if(offRes.ok){
+      if(stEl){ stEl.style.color = "#065f46"; stEl.textContent = "✅ Đã tự đổi sang y' + Bảng biến thiên (0đ tức thì, đạt kiểm chứng 100%) cho " + qId + "!"; }
+      renderY2AuditModalBodyV108();
+      refreshAllBankViewsAfterV108();
+      return;
+    }
+  }
+
+  const apiKey = getActiveApiKeyV108();
+  if(!apiKey){
+    alert("⚠️ Chưa có Gemini API Key. Thầy bấm '📋 Copy Prompt 0đ' ngay phía trên để sửa miễn phí bằng Gemini Pro Web!");
+    return;
+  }
   if(stEl){ stEl.style.color = "#1d4ed8"; stEl.textContent = "⏳ AI đang viết lại lời giải chuẩn GDPT 2018 (xét dấu y' + BBT) cho " + qId + "..."; }
   try{
-    const arr = await callAiBatchJsonV108(buildY2RewritePromptV108([qObj]), apiKey);
+    const arr = await callAiWith429CountdownV109(buildY2RewritePromptV108([qObj], mode), apiKey, stEl);
     const hit = (Array.isArray(arr) ? arr : []).find(function(x){ return x && String(x.id) === String(qId); }) || arr[0];
     if(!hit || !hit.solution) throw new Error("AI chưa trả về lời giải mới.");
-    const res = applyVerifiedGdpt2018SolutionV108(qId, hit.solution);
+    const res = applyVerifiedGdpt2018SolutionV108(qId, hit.solution, mode);
     if(!res.ok) throw new Error("Phản biện chặn lời giải mới: " + res.errors.join("; "));
     if(stEl){ stEl.style.color = "#065f46"; stEl.textContent = "✅ Đã sửa & kiểm chứng 100% lời giải chuẩn GDPT 2018 cho " + qId + "!"; }
     renderY2AuditModalBodyV108();
     refreshAllBankViewsAfterV108();
   }catch(err){
-    if(stEl){ stEl.style.color = "#dc2626"; stEl.textContent = "❌ " + (err && err.message ? err.message : String(err)); }
+    const msg = (err && err.message) ? err.message : String(err);
+    if(stEl){
+      stEl.style.color = "#dc2626";
+      stEl.innerHTML = "❌ " + escV108(msg) + " — <button type='button' class='btn btn-outline btn-xs' style='margin-left:4px;' onclick=\"window.OTAP_V108.copySinglePrompt0d('" + escV108(qId).replace(/'/g,"\\'") + "','" + escV108(mode) + "')\">📋 Copy Prompt 0đ câu này</button>";
+    }
   }
 }
 
 async function batchRewriteAllY2ViaApiV108(){
   if(_y2BatchRunningV108){ _y2StopReqV108 = true; return; }
+  const mode = _v109AuditTab || "y2";
   const apiKey = getActiveApiKeyV108();
   if(!apiKey){ alert("⚠️ Chưa có Gemini API Key. Thầy dùng nút '📋 Copy Prompt 0đ' miễn phí nhé!"); return; }
-  const scan = scanAllY2ViolationsV108();
-  if(!scan.total){ alert("✅ Không còn câu nào dùng y'' trái chuẩn GDPT 2018!"); return; }
-  if(!confirm("🚀 Chạy AI tự viết lại lời giải chuẩn GDPT 2018 (xét dấu y' + BBT) cho " + scan.total + " câu?\nMỗi câu đều qua kiểm chứng chặt trước khi lưu.")) return;
+  const list = (mode === "maxmin")
+    ? scanAllMaxMinMisconceptionsV109().items.map(function(x){ return x.q; })
+    : scanAllY2ViolationsV108().items;
+  if(!list.length){ alert("✅ Không còn câu nào cần chuẩn hóa ở tab này!"); return; }
+  if(!confirm("🚀 Chạy AI tự chuẩn hóa lời giải bằng y' + Bảng biến thiên (GDPT 2018) cho " + list.length + " câu?\nTự động chờ nhịp khi gặp 429 RPM và kiểm chứng chặt trước khi lưu.")) return;
 
   _y2BatchRunningV108 = true; _y2StopReqV108 = false;
   const stEl = document.getElementById("v108-y2-status");
   let fixed = 0, failed = 0;
   try{
-    for(let i = 0; i < scan.items.length; i += 3){
+    for(let i = 0; i < list.length; i += 2){
       if(_y2StopReqV108) break;
-      const chunk = scan.items.slice(i, i + 3);
-      if(stEl){ stEl.style.color = "#1d4ed8"; stEl.textContent = "⏳ Đang chuẩn hóa GDPT 2018 lô " + (i + 1) + "–" + Math.min(scan.total, i + chunk.length) + "/" + scan.total + " (đã sửa " + fixed + ")..."; }
+      const chunk = list.slice(i, i + 2);
+      if(stEl){ stEl.style.color = "#1d4ed8"; stEl.textContent = "⏳ Đang chuẩn hóa GDPT 2018 lô " + (i + 1) + "–" + Math.min(list.length, i + chunk.length) + "/" + list.length + " (đã sửa " + fixed + ")..."; }
       try{
-        const arr = await callAiBatchJsonV108(buildY2RewritePromptV108(chunk), apiKey);
+        const arr = await callAiWith429CountdownV109(buildY2RewritePromptV108(chunk, mode), apiKey, stEl);
         chunk.forEach(function(q, k){
           const hit = (Array.isArray(arr) ? arr : []).find(function(x){ return x && String(x.id) === String(q.id); }) || arr[k];
           if(hit && hit.solution){
-            const res = applyVerifiedGdpt2018SolutionV108(q.id, hit.solution);
+            const res = applyVerifiedGdpt2018SolutionV108(q.id, hit.solution, mode);
             if(res.ok) fixed++; else failed++;
           }else failed++;
         });
-      }catch(_){ failed += chunk.length; }
+      }catch(e){
+        const m = String((e && e.message) || e || "");
+        if(/RPD|trong ngày|daily|limit\s*:\s*0/i.test(m)){
+          if(stEl){ stEl.style.color = "#dc2626"; stEl.textContent = "🛑 API Key đã hết lượt ngày (RPD). Đã lưu " + fixed + " câu thành công — thầy dùng '📋 Copy Prompt 0đ' cho phần còn lại!"; }
+          break;
+        }
+        failed += chunk.length;
+      }
       renderY2AuditModalBodyV108();
-      await sleepV108(1800);
+      await sleepV108(3500);
     }
     refreshAllBankViewsAfterV108();
-    if(stEl){ stEl.style.color = "#065f46"; stEl.textContent = "✅ Hoàn tất chuẩn hóa GDPT 2018: Đã sửa đạt kiểm chứng " + fixed + "/" + scan.total + " câu" + (failed ? (" (" + failed + " câu chưa đạt cần sửa tay)") : "") + "!"; }
+    if(stEl && !/hết lượt ngày/i.test(stEl.textContent || "")){
+      stEl.style.color = "#065f46";
+      stEl.textContent = "✅ Hoàn tất chuẩn hóa GDPT 2018: Đạt kiểm chứng " + fixed + "/" + list.length + " câu" + (failed ? (" (" + failed + " câu chưa đạt cần sửa tay)") : "") + "!";
+    }
   }finally{
     _y2BatchRunningV108 = false; _y2StopReqV108 = false;
   }
 }
 
-function copyY2Prompt0dV108(){
-  const scan = scanAllY2ViolationsV108();
-  if(!scan.total){ alert("✅ Không còn câu nào dùng y'' cần sửa!"); return; }
-  const batch = scan.items.slice(0, 8);
-  const prompt = buildY2RewritePromptV108(batch);
+function copySinglePrompt0dV109(qId, modeOpt){
+  const qObj = (global.ALL_QUESTIONS || []).find(function(x){ return x && String(x.id) === String(qId); });
+  if(!qObj) return;
+  const prompt = buildY2RewritePromptV108([qObj], modeOpt || _v109AuditTab || "y2");
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(prompt).then(function(){
-      alert("📋 Đã copy Prompt chuẩn hóa GDPT 2018 cho " + batch.length + "/" + scan.total + " câu dùng y''! Thầy dán sang Gemini Pro Web rồi dán mảng JSON trả về vào ô bên dưới.");
+      alert("📋 Đã copy Prompt 0đ cho câu " + qId + "! Dán sang Gemini Pro Web rồi dán JSON trả về vào ô Nạp bên trên.");
+    }, function(){ window.prompt("Ctrl+C để sao chép:", prompt); });
+  }else window.prompt("Ctrl+C để sao chép:", prompt);
+}
+
+function copyY2Prompt0dV108(){
+  const mode = _v109AuditTab || "y2";
+  const list = (mode === "maxmin")
+    ? scanAllMaxMinMisconceptionsV109().items.map(function(x){ return x.q; })
+    : scanAllY2ViolationsV108().items;
+  if(!list.length){ alert("✅ Không còn câu nào cần sửa ở tab này!"); return; }
+  const batch = list.slice(0, 6);
+  const prompt = buildY2RewritePromptV108(batch, mode);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(prompt).then(function(){
+      alert("📋 Đã copy Prompt 0đ chuẩn GDPT 2018 cho " + batch.length + "/" + list.length + " câu! Thầy dán sang Gemini Pro Web rồi dán mảng JSON trả về vào ô bên dưới.");
     }, function(){ window.prompt("Ctrl+C để sao chép:", prompt); });
   }else window.prompt("Ctrl+C để sao chép:", prompt);
 }
 
 function importY2FixedJson0dV108(){
+  const mode = _v109AuditTab || "y2";
   const ta = document.getElementById("v108-y2-json-inp");
   const raw = String((ta && ta.value) || "").trim();
   if(!raw){ alert("Thầy dán mảng JSON [...] trả về từ Gemini Pro vào ô trước."); return; }
@@ -15126,7 +15322,7 @@ function importY2FixedJson0dV108(){
     let okCnt = 0; const rej = [];
     arr.forEach(function(item){
       if(!item || !item.id || !item.solution) return;
-      const r = applyVerifiedGdpt2018SolutionV108(item.id, item.solution);
+      const r = applyVerifiedGdpt2018SolutionV108(item.id, item.solution, mode);
       if(r.ok) okCnt++; else rej.push("• " + item.id + ": " + r.errors.join("; "));
     });
     if(ta) ta.value = "";
@@ -15136,7 +15332,28 @@ function importY2FixedJson0dV108(){
   }catch(err){ alert("❌ Lỗi đọc JSON: " + (err && err.message ? err.message : String(err))); }
 }
 
-function openY2AuditModalV108(){
+function acceptGdpt2018QuestionNowV109(qId){
+  if(global.OTAP_V107 && typeof global.OTAP_V107.markQuestionGdpt2018Accepted === "function"){
+    global.OTAP_V107.markQuestionGdpt2018Accepted(qId, "GV chấp nhận dạng toán từ Trạm GDPT 2018");
+  }
+  renderY2AuditModalBodyV108();
+}
+
+function switchY2AuditTabV109(tab){
+  _v109AuditTab = (tab === "maxmin") ? "maxmin" : "y2";
+  const b1 = document.getElementById("v109-tab-y2"), b2 = document.getElementById("v109-tab-maxmin");
+  [[b1,"y2"],[b2,"maxmin"]].forEach(function(p){
+    if(!p[0]) return;
+    const act = (_v109AuditTab === p[1]);
+    p[0].className = act ? "btn btn-sm" : "btn btn-outline btn-sm";
+    p[0].style.background = act ? (p[1] === "maxmin" ? "#7c3aed" : "#b91c1c") : "";
+    p[0].style.color = act ? "#fff" : "";
+  });
+  renderY2AuditModalBodyV108();
+}
+
+function openY2AuditModalV108(initialTab){
+  _v109AuditTab = (initialTab === "maxmin") ? "maxmin" : "y2";
   let m = document.getElementById("v108-y2-modal");
   if(!m){
     m = document.createElement("div");
@@ -15145,16 +15362,20 @@ function openY2AuditModalV108(){
     m.style.zIndex = "1445";
     m.onclick = function(e){ if(e.target === m && !_y2BatchRunningV108) m.classList.add("hidden"); };
     m.innerHTML =
-      "<div class='modal-box' style='max-width:920px;width:96vw;max-height:90vh;display:flex;flex-direction:column;padding:18px 20px;'>"
+      "<div class='modal-box' style='max-width:950px;width:96vw;max-height:91vh;display:flex;flex-direction:column;padding:18px 20px;'>"
         +"<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;'>"
-          +"<div><h3 style='margin:0;color:#991b1b;font-size:1.04rem;'>📊 THỐNG KÊ &amp; CHỈNH SỬA LỜI GIẢI DÙNG y'' THEO SGK GDPT 2018</h3>"
-          +"<div style='font-size:0.78rem;color:#475569;'>Quét toàn kho câu dùng đạo hàm cấp hai (y'', f''(x)) ngoài Bài 33 Toán 11 → đổi sang xét dấu y' &amp; Bảng biến thiên có kiểm chứng chặt.</div></div>"
-          +"<button type='button' class='btn btn-outline btn-sm' onclick=\"document.getElementById('v108-y2-modal').classList.add('hidden')\">✖ Đóng</button>"
+          +"<div><h3 style='margin:0;color:#991b1b;font-size:1.04rem;'>📊 TRẠM RÀ SOÁT &amp; CHUẨN HÓA LỜI GIẢI GDPT 2018 (y'' &amp; MAX–MIN)</h3>"
+          +"<div style='font-size:0.78rem;color:#475569;'>1) Chặn lời giải dùng y'' ngoài Bài 33 Toán 11 &nbsp;•&nbsp; 2) Chặn lời giải Max–Min Toán 12 đánh đồng Cực trị / dùng Bất đẳng thức → đổi sang y' + BBT.</div></div>"
+          +"<button type='button' class='btn btn-outline btn-sm' onclick=\"document.getElementById('v108-y2-modal').classList.add('hidden')\">✖ Đóng (Esc)</button>"
+        +"</div>"
+        +"<div style='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;'>"
+          +"<button type='button' id='v109-tab-y2' class='btn btn-sm' style='background:#b91c1c;color:#fff;font-weight:800;' onclick=\"window.OTAP_V108.switchY2Tab('y2')\">🚫 Lời giải dùng y'' (0)</button>"
+          +"<button type='button' id='v109-tab-maxmin' class='btn btn-outline btn-sm' style='font-weight:800;' onclick=\"window.OTAP_V108.switchY2Tab('maxmin')\">📈 Max–Min Toán 12 dùng Cực trị / BĐT (0)</button>"
         +"</div>"
         +"<div id='v108-y2-summary' style='margin-bottom:8px;'></div>"
         +"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;'>"
-          +"<button type='button' class='btn btn-success btn-sm' style='font-weight:800;' onclick='window.OTAP_V108.batchRewriteY2()'>⚡ AI Tự sửa hàng loạt (API)</button>"
-          +"<button type='button' class='btn btn-sm' style='background:#0284c7;color:#fff;font-weight:800;' onclick='window.OTAP_V108.copyY2Prompt0d()'>📋 Copy Prompt 0đ (lô 8 câu)</button>"
+          +"<button type='button' class='btn btn-success btn-sm' style='font-weight:800;' onclick='window.OTAP_V108.batchRewriteY2()'>⚡ AI Tự đổi sang y' + BBT hàng loạt (API)</button>"
+          +"<button type='button' class='btn btn-sm' style='background:#0284c7;color:#fff;font-weight:800;' onclick='window.OTAP_V108.copyY2Prompt0d()'>📋 Copy Prompt 0đ (lô 6 câu)</button>"
           +"<button type='button' class='btn btn-outline btn-sm' onclick='window.OTAP_V108.renderY2Body()'>🔄 Quét lại toàn kho</button>"
         +"</div>"
         +"<div id='v108-y2-status' style='font-size:0.82rem;font-weight:700;margin-bottom:6px;'></div>"
@@ -15167,6 +15388,7 @@ function openY2AuditModalV108(){
     document.body.appendChild(m);
   }
   m.classList.remove("hidden");
+  switchY2AuditTabV109(_v109AuditTab);
   ensureAllSelectedGradesLoadedV108(["10","11","12"]).then(function(){ renderY2AuditModalBodyV108(); });
 }
 
@@ -15174,30 +15396,69 @@ function renderY2AuditModalBodyV108(){
   const sumEl = document.getElementById("v108-y2-summary");
   const listEl = document.getElementById("v108-y2-list");
   if(!sumEl || !listEl) return;
-  const scan = scanAllY2ViolationsV108();
-  const chBadges = Object.keys(scan.byChapter).map(function(ch){
-    return "<span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-size:0.76rem;font-weight:700;'>" + escV108(ch) + ": " + scan.byChapter[ch] + "</span>";
-  }).join(" ");
 
-  sumEl.innerHTML = "<div style='padding:9px 12px;border-radius:8px;background:" + (scan.total ? "#fef2f2" : "#ecfdf5") + ";border:1px solid " + (scan.total ? "#fecaca" : "#6ee7b7") + ";font-size:0.83rem;'>"
-    + (scan.total
-      ? ("⚠️ Phát hiện <b>" + scan.total + " câu</b> có lời giải dùng đạo hàm cấp hai (<code>y'' / f''</code>) chưa đúng SGK GDPT 2018: Toán 12 (<b>" + scan.byGrade["12"] + "</b>) · Toán 11 ngoài Bài 33 (<b>" + scan.byGrade["11"] + "</b>) · Toán 10 (<b>" + scan.byGrade["10"] + "</b>)<div style='margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;'>" + chBadges + "</div>")
+  const y2Scan = scanAllY2ViolationsV108();
+  const mmScan = scanAllMaxMinMisconceptionsV109();
+
+  const b1 = document.getElementById("v109-tab-y2"), b2 = document.getElementById("v109-tab-maxmin");
+  if(b1) b1.textContent = "🚫 Lời giải dùng y'' (" + y2Scan.total + ")";
+  if(b2) b2.textContent = "📈 Max–Min Toán 12 dùng Cực trị / BĐT (" + mmScan.total + ")";
+
+  if(_v109AuditTab === "maxmin"){
+    sumEl.innerHTML = "<div style='padding:9px 12px;border-radius:8px;background:" + (mmScan.total ? "#f5f3ff" : "#ecfdf5") + ";border:1px solid " + (mmScan.total ? "#c4b5fd" : "#6ee7b7") + ";font-size:0.83rem;'>"
+      + (mmScan.total
+        ? ("⚠️ Phát hiện <b>" + mmScan.total + " câu Max–Min Toán 12</b> có lời giải dễ gây hiểu sai bản chất toán học: "
+          + "Đánh đồng Cực trị = Max/Min (<b>" + (mmScan.byCode.EXTREMA_AS_MAXMIN || 0) + "</b>) · Dùng Bất đẳng thức thay y' + BBT (<b>" + (mmScan.byCode.INEQUALITY_MAXMIN || 0) + "</b>).")
+        : "✅ <b>Sạch chuẩn GDPT 2018!</b> Không còn câu Max–Min Toán 12 nào đánh đồng cực trị hay dùng bất đẳng thức thiếu BBT.")
+      + "</div>";
+    if(!mmScan.total){
+      listEl.innerHTML = "<div style='text-align:center;color:#059669;padding:22px;font-weight:700;'>🎉 Toàn bộ bài Max–Min Toán 12 đã trình bày chuẩn y' + Bảng biến thiên!</div>";
+      return;
+    }
+    listEl.innerHTML = mmScan.items.slice(0, 60).map(function(hit){
+      const q = hit.q;
+      const solP = stripPlainV108((q._rawSource && q._rawSource.solution) || q.solution || "");
+      const qidEsc = escV108(q.id).replace(/'/g,"\\'");
+      return "<div style='border:1.5px solid #c4b5fd;border-radius:9px;padding:10px 12px;background:#fff;font-size:0.82rem;'>"
+        +"<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;'>"
+          +"<div><b>" + escV108(q.id) + "</b> <span class='badge'>Toán " + escV108(q.grade) + " · " + escV108(q.lessonId || q.chapterId) + "</span> <span class='badge'>" + escV108(q.level || "VD") + "</span></div>"
+          +"<div style='display:flex;gap:5px;flex-wrap:wrap;'>"
+            +"<button type='button' class='btn btn-success btn-xs' onclick=\"window.OTAP_V108.rewriteOneY2('" + qidEsc + "','maxmin')\">⚡ AI Đổi sang y' + BBT</button>"
+            +"<button type='button' class='btn btn-outline btn-xs' onclick=\"if(typeof openEditQuestionModal==='function'){openEditQuestionModal('" + qidEsc + "');const em=document.getElementById('edit-question-modal');if(em)em.style.zIndex='1470';}\">✏️ Sửa đề</button>"
+            +"<button type='button' class='btn btn-ghost btn-xs' style='color:#059669;font-weight:700;' onclick=\"window.OTAP_V108.acceptGdpt2018('" + qidEsc + "')\">✅ Chấp nhận (Không báo lại)</button>"
+          +"</div>"
+        +"</div>"
+        +"<div style='color:#6d28d9;font-weight:700;margin-bottom:4px;'>⚠️ " + escV108(hit.reasons.join(" • ")) + "</div>"
+        +"<div style='color:#0f172a;margin-bottom:4px;'><b>Đề:</b> " + escV108(stripPlainV108((q._rawSource && q._rawSource.q) || q.q).slice(0,160)) + "…</div>"
+        +"<div style='color:#5b21b6;background:#f5f3ff;padding:5px 8px;border-radius:6px;'><b>Lời giải hiện tại:</b> " + escV108(solP.slice(0,240)) + "…</div>"
+      +"</div>";
+    }).join("");
+    return;
+  }
+
+  const chBadges = Object.keys(y2Scan.byChapter).map(function(ch){
+    return "<span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-size:0.76rem;font-weight:700;'>" + escV108(ch) + ": " + y2Scan.byChapter[ch] + "</span>";
+  }).join(" ");
+  sumEl.innerHTML = "<div style='padding:9px 12px;border-radius:8px;background:" + (y2Scan.total ? "#fef2f2" : "#ecfdf5") + ";border:1px solid " + (y2Scan.total ? "#fecaca" : "#6ee7b7") + ";font-size:0.83rem;'>"
+    + (y2Scan.total
+      ? ("⚠️ Phát hiện <b>" + y2Scan.total + " câu</b> có lời giải dùng đạo hàm cấp hai (<code>y'' / f''</code>) chưa đúng SGK GDPT 2018: Toán 12 (<b>" + y2Scan.byGrade["12"] + "</b>) · Toán 11 ngoài Bài 33 (<b>" + y2Scan.byGrade["11"] + "</b>) · Toán 10 (<b>" + y2Scan.byGrade["10"] + "</b>)<div style='margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;'>" + chBadges + "</div>")
       : "✅ <b>Tuyệt vời!</b> Toàn bộ ngân hàng đã sạch 0 câu dùng <code>y''</code> trái chuẩn SGK GDPT 2018!")
     + "</div>";
 
-  if(!scan.total){
-    listEl.innerHTML = "<div style='text-align:center;color:#059669;padding:22px;font-weight:700;'>🎉 Không còn câu hỏi nào cần chỉnh sửa!</div>";
+  if(!y2Scan.total){
+    listEl.innerHTML = "<div style='text-align:center;color:#059669;padding:22px;font-weight:700;'>🎉 Không còn câu hỏi nào dùng y'' trái chuẩn cần chỉnh sửa!</div>";
     return;
   }
-  listEl.innerHTML = scan.items.slice(0, 60).map(function(q){
+  listEl.innerHTML = y2Scan.items.slice(0, 60).map(function(q){
     const solP = stripPlainV108((q._rawSource && q._rawSource.solution) || q.solution || "");
     const qidEsc = escV108(q.id).replace(/'/g,"\\'");
     return "<div style='border:1.5px solid #fca5a5;border-radius:9px;padding:10px 12px;background:#fff;font-size:0.82rem;'>"
       +"<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;'>"
         +"<div><b>" + escV108(q.id) + "</b> <span class='badge'>Toán " + escV108(q.grade) + " · " + escV108(q.lessonId || q.chapterId) + "</span> <span class='badge'>" + escV108(q.level || "TH") + "</span></div>"
         +"<div style='display:flex;gap:5px;flex-wrap:wrap;'>"
-          +"<button type='button' class='btn btn-success btn-xs' onclick=\"window.OTAP_V108.rewriteOneY2('" + qidEsc + "')\">⚡ AI Đổi sang y' + BBT</button>"
+          +"<button type='button' class='btn btn-success btn-xs' onclick=\"window.OTAP_V108.rewriteOneY2('" + qidEsc + "','y2')\">⚡ AI Đổi sang y' + BBT</button>"
           +"<button type='button' class='btn btn-outline btn-xs' onclick=\"if(typeof openEditQuestionModal==='function'){openEditQuestionModal('" + qidEsc + "');const em=document.getElementById('edit-question-modal');if(em)em.style.zIndex='1470';}\">✏️ Sửa tay</button>"
+          +"<button type='button' class='btn btn-ghost btn-xs' style='color:#059669;font-weight:700;' onclick=\"window.OTAP_V108.acceptGdpt2018('" + qidEsc + "')\">✅ Chấp nhận (Không báo lại)</button>"
         +"</div>"
       +"</div>"
       +"<div style='color:#0f172a;margin-bottom:4px;'><b>Đề:</b> " + escV108(stripPlainV108((q._rawSource && q._rawSource.q) || q.q).slice(0,150)) + "…</div>"
@@ -15424,6 +15685,12 @@ global.OTAP_V108 = {
   rewriteOneY2: rewriteSingleY2ViaApiV108,
   batchRewriteY2: batchRewriteAllY2ViaApiV108,
   copyY2Prompt0d: copyY2Prompt0dV108,
-  importY2Json0d: importY2FixedJson0dV108
+  copySinglePrompt0d: copySinglePrompt0dV109,
+  importY2Json0d: importY2FixedJson0dV108,
+  switchY2Tab: switchY2AuditTabV109,
+  acceptGdpt2018: acceptGdpt2018QuestionNowV109,
+  inspectMaxMinMisconception: inspectMaxMinMisconceptionV109,
+  scanAllMaxMinMisconceptions: scanAllMaxMinMisconceptionsV109,
+  tryOfflineExactBbtRewrite: tryOfflineExactBbtRewriteV109
 };
 })(window);

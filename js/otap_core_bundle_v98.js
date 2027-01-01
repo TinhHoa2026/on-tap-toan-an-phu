@@ -6682,9 +6682,11 @@ function auditQuestionForMastery10LevelsV95(q){
   const plainSol=stripPlain(rawSol);
 
   // Cổng GDPT 2018: Chặn dùng đạo hàm cấp hai y''/f''(x) cho bài cực trị/tối ưu Toán 12 (và các bài không phải Bài 33 Toán 11)
-  const _isLegitT11B33=(String(q.grade)==="11"&&/T11_C9_B33|gia\s*tốc\s*tức\s*thời|đạo\s*hàm\s*cấp\s*(?:hai|2)/i.test(String(q.lessonId||"")+" "+plainQ));
+  const _isGdptAcc=(global.OTAP_V107&&typeof global.OTAP_V107.isQuestionGdpt2018Accepted==="function"&&global.OTAP_V107.isQuestionGdpt2018Accepted(q));
+  const _stemAsksY2=/(?:(?<![a-zA-Z])(?:y|f|g|s)\s*(?:''|′′|″|\^\{\s*''\s*\}|\^\{\s*\\prime\\prime\s*\})(?![a-zA-Z0-9])|đạo\s*hàm\s*cấp\s*(?:hai|2)|gia\s*tốc\s*tức\s*thời)/i.test(rawQ+" "+plainQ);
+  const _isLegitT11B33=(String(q.grade)==="11"&&(/T11_C9_B33/i.test(String(q.lessonId||""))||_stemAsksY2));
   const _usesY2Sol=/(?:(?<![a-zA-Z])(?:y|f|g|h|C|V|S|P|R|L)\s*(?:''|′′|″|\^\{\s*''\s*\}|\^\{\s*\\prime\\prime\s*\})(?![a-zA-Z0-9])|\\frac\{\s*d\^2\s*[yf]\s*\}\{\s*d\s*x\^2\s*\}|đạo\s*hàm\s*cấp\s*(?:hai|2)|quy\s*tắc\s*(?:2|hai)\s*tìm\s*cực\s*trị)/i.test(rawSol+" "+plainSol);
-  if(_usesY2Sol&&!_isLegitT11B33){
+  if(_usesY2Sol&&!_isLegitT11B33&&!_isGdptAcc){
     issues.push({code:"GDPT2018_Y2_FORBIDDEN",severity:"hard",msg:"Lời giải dùng đạo hàm cấp 2 (y'') không đúng chuẩn SGK GDPT 2018 — cần đổi sang xét dấu y' / Bảng biến thiên"});
   }
 
@@ -7321,7 +7323,7 @@ function ensureMasteryAuditorModalV95(){
           +"<button type='button' id='v95-tab-issues' class='btn btn-sm' style='background:#5b21b6;color:#fff;' onclick=\"window.OTAP_V95.switchAuditorTab('issues')\">🔎 Câu cần chuẩn hóa</button>"
           +"<button type='button' id='v95-tab-history' class='btn btn-outline btn-sm' onclick=\"window.OTAP_V95.switchAuditorTab('history')\">📜 Lịch sử &amp; Hoàn tác</button>"
           +"<button type='button' id='v95-tab-coverage' class='btn btn-outline btn-sm' onclick=\"window.OTAP_V95.switchAuditorTab('coverage')\">📊 Độ phủ 10 Tầng</button>"
-          +"<button type='button' id='v108-btn-open-y2' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#b91c1c;font-weight:800;' onclick=\"window.OTAP_V107&&window.OTAP_V107.openY2AuditorV108()\">📊 Sửa câu y'' (GDPT 2018)</button>"
+          +"<button type='button' id='v108-btn-open-y2' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#b91c1c;font-weight:800;' onclick=\"window.OTAP_V107&&window.OTAP_V107.openY2AuditorV108()\">📊 Rà soát y'' &amp; Max–Min (GDPT 2018)</button>"
           +"<button type='button' id='v108-btn-open-autofill' class='btn btn-sm' style='background:linear-gradient(135deg,#059669,#0284c7);color:#fff;font-weight:800;' onclick=\"window.OTAP_V107&&window.OTAP_V107.openMasteryAutoFillV108()\">🤖 AI Tự soạn bù đủ Tháp (1–3 Khối)</button>"
           +"<button type='button' class='btn btn-ghost btn-sm' onclick=\"document.getElementById('v95-mastery-auditor-modal').classList.add('hidden')\">✖ Đóng</button>"
         +"</div>"
@@ -7812,7 +7814,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20270101v108";
+    sc.src="js/otap_staff_bundle_v98.js?v=20270101v109";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -9294,7 +9296,7 @@ function ensureAdminBugReviewButtonsV107(){
       +"<div style='display:flex;gap:8px;flex-wrap:wrap;'>"
       +"<button type='button' id='v107-adm-bug-btn' class='btn btn-danger btn-sm' style='font-weight:800;' onclick='window.OTAP_V94&&window.OTAP_V94.openBugInboxModal()'>🚩 Rà soát Báo lỗi HS/GV ("+openCnt+" chưa xử lý)</button>"
       +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0f766e;color:#0f766e;font-weight:700;' onclick='window.OTAP_V84&&window.OTAP_V84.openAuditModal(\"t11_deriv\")'>📐 Rà soát Đạo hàm K11 → C9</button>"
-      +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#b91c1c;background:#fff;font-weight:800;' onclick='window.OTAP_V107&&window.OTAP_V107.openY2AuditorV108()'>📊 Thống kê &amp; Sửa câu y'' (GDPT 2018)</button>"
+      +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#b91c1c;background:#fff;font-weight:800;' onclick='window.OTAP_V107&&window.OTAP_V107.openY2AuditorV108()'>📊 Rà soát y'' &amp; Max–Min (GDPT 2018)</button>"
       +"<button type='button' class='btn btn-sm' style='background:linear-gradient(135deg,#059669,#0284c7);color:#fff;font-weight:800;' onclick='window.OTAP_V107&&window.OTAP_V107.openMasteryAutoFillV108()'>🤖 AI Tự soạn bù đủ Tháp 10 Tầng</button>"
       +"</div>";
     const firstCard=admView.querySelector(".card");
@@ -9393,13 +9395,116 @@ async function openMasteryAutoFillV108Launcher(presetGrades){
   }
 }
 
-async function openY2AuditorV108Launcher(){
+const GDPT2018_ACCEPTED_KEY_V109="OTAP_V109_GDPT2018_ACCEPTED_IDS";
+
+function readGdpt2018AcceptedMapV109(){
+  try{
+    const obj=JSON.parse(localStorage.getItem(GDPT2018_ACCEPTED_KEY_V109)||"{}");
+    return (obj&&typeof obj==="object"&&!Array.isArray(obj))?obj:{};
+  }catch(_){return {};}
+}
+
+function isQuestionGdpt2018AcceptedV109(qOrId){
+  const id=typeof qOrId==="string"?qOrId:(qOrId&&qOrId.id);
+  if(qOrId&&typeof qOrId==="object"){
+    if(qOrId._gdpt2018Approved||qOrId._teacherCertified||qOrId._teacherOverride)return true;
+    if(global.OTAP_V94&&typeof global.OTAP_V94.isQuestionCertified==="function"&&global.OTAP_V94.isQuestionCertified(qOrId))return true;
+  }
+  if(!id)return false;
+  const map=readGdpt2018AcceptedMapV109();
+  return Boolean(map[String(id)]);
+}
+
+function markQuestionGdpt2018AcceptedV109(qId,reason){
+  const id=String(qId||"").trim();
+  if(!id)return;
+  const map=readGdpt2018AcceptedMapV109();
+  map[id]={ts:Date.now(),reason:String(reason||"GV xác nhận đạt chuẩn GDPT 2018")};
+  try{localStorage.setItem(GDPT2018_ACCEPTED_KEY_V109,JSON.stringify(map));}catch(_){}
+  try{
+    if(Array.isArray(global.ALL_QUESTIONS)){
+      global.ALL_QUESTIONS.forEach(function(q){
+        if(q&&String(q.id)===id){q._gdpt2018Approved=true;q._teacherCertified=true;}
+      });
+    }
+    if(global.OTAP_V94&&typeof global.OTAP_V94.setQuestionCertified==="function"){
+      global.OTAP_V94.setQuestionCertified(id,true,reason||"GV xác nhận chuẩn GDPT 2018");
+    }
+  }catch(_){}
+  setTimeout(function(){
+    try{
+      const ym=document.getElementById("v108-y2-modal");
+      if(ym&&!ym.classList.contains("hidden")&&global.OTAP_V108&&typeof global.OTAP_V108.renderY2Body==="function"){
+        global.OTAP_V108.renderY2Body();
+      }
+      const mm=document.getElementById("v95-mastery-auditor-modal");
+      if(mm&&!mm.classList.contains("hidden")&&global.OTAP_V95&&typeof global.OTAP_V95.renderAuditorBody==="function"){
+        global.OTAP_V95.renderAuditorBody();
+      }
+    }catch(_){}
+  },80);
+}
+
+function handleGlobalEscKeyV109(e){
+  if(!e||e.key!=="Escape"||e.isComposing)return;
+  const role=(global.currentUser&&global.currentUser.role)||"";
+  // Không tự đóng màn hình đang làm bài thi khi bấm nhầm Esc
+  const examScr=document.getElementById("exam-screen");
+  if(examScr&&!examScr.classList.contains("hidden"))return;
+
+  // 1. Ưu tiên đóng đúng 1 modal/popup đang nằm trên cùng (z-index cao nhất)
+  const visibleModals=Array.from(document.querySelectorAll(".modal-backdrop:not(.hidden)")).filter(function(m){
+    const cs=global.getComputedStyle?global.getComputedStyle(m):null;
+    return !cs||(cs.display!=="none"&&cs.visibility!=="hidden");
+  });
+  if(visibleModals.length>0){
+    visibleModals.sort(function(a,b){
+      const za=parseInt((global.getComputedStyle&&global.getComputedStyle(a).zIndex)||a.style.zIndex||"1000",10)||1000;
+      const zb=parseInt((global.getComputedStyle&&global.getComputedStyle(b).zIndex)||b.style.zIndex||"1000",10)||1000;
+      return za-zb;
+    });
+    const topM=visibleModals[visibleModals.length-1];
+    e.preventDefault();
+    if(topM.id==="v108-autofill-modal"&&global.OTAP_V108&&typeof global.OTAP_V108.closeModal==="function"){
+      global.OTAP_V108.closeModal();return;
+    }
+    if(topM.id==="preview-question-modal"&&typeof global.closePreviewQuestionModal==="function"){
+      global.closePreviewQuestionModal();return;
+    }
+    if(topM.id==="edit-question-modal"&&typeof global.closeEditQuestionModal==="function"){
+      global.closeEditQuestionModal();return;
+    }
+    const closeBtn=topM.querySelector("button[onclick*='close'], button[onclick*=\"classList.add('hidden')\"]");
+    if(closeBtn&&typeof closeBtn.click==="function"){closeBtn.click();return;}
+    topM.classList.add("hidden");
+    return;
+  }
+
+  // 2. Nếu không có modal nào mở → đóng tab / màn hình hiện hành và trở về màn hình liền kề trước đó!
+  if(role==="admin"||role==="teacher"||role==="student"){
+    const rootView=document.getElementById("view-root-folders");
+    const loginScr=document.getElementById("login-screen");
+    if(loginScr&&!loginScr.classList.contains("hidden"))return;
+    if(rootView&&!rootView.classList.contains("hidden"))return;
+    if(typeof global.goBackPreviousFolder==="function"){
+      e.preventDefault();
+      global.goBackPreviousFolder();
+    }
+  }
+}
+
+if(!global._v109EscBound){
+  global._v109EscBound=true;
+  document.addEventListener("keydown",handleGlobalEscKeyV109);
+}
+
+async function openY2AuditorV108Launcher(initialTab){
   const u=global.currentUser||{};
   if(u.role!=="admin"&&u.role!=="teacher"){alert("Chức năng này dành cho Admin và Giáo viên.");return;}
   if(await ensureStaffV108Ready()&&typeof global.OTAP_V108.openY2Modal==="function"){
-    global.OTAP_V108.openY2Modal();
+    global.OTAP_V108.openY2Modal(initialTab||"y2");
   }else{
-    alert("⏳ Đang nạp mô-đun rà soát y'' (GDPT 2018), thầy vui lòng thử lại sau 2 giây.");
+    alert("⏳ Đang nạp mô-đun rà soát chuẩn lời giải GDPT 2018, thầy vui lòng thử lại sau 2 giây.");
   }
 }
 
@@ -9411,12 +9516,15 @@ async function deleteVisualDirectV108Launcher(qId,kind){
 }
 
 global.OTAP_V107={
-  version:"108.0-mastery-autofill-y2-gdpt2018-and-hard-delete-visual",
+  version:"109.0-esc-close-gdpt2018-y2-and-maxmin-bbt",
   findMatchedTeacherAccount:findMatchedTeacherAccountV107,
   updateTeacherLoginHint:updateTeacherLoginHintV107,
   ensureAdminBugReviewButtons:ensureAdminBugReviewButtonsV107,
   openMasteryAutoFillV108:openMasteryAutoFillV108Launcher,
   openY2AuditorV108:openY2AuditorV108Launcher,
-  deleteVisualDirectV108:deleteVisualDirectV108Launcher
+  deleteVisualDirectV108:deleteVisualDirectV108Launcher,
+  isQuestionGdpt2018Accepted:isQuestionGdpt2018AcceptedV109,
+  markQuestionGdpt2018Accepted:markQuestionGdpt2018AcceptedV109,
+  handleGlobalEscKey:handleGlobalEscKeyV109
 };
 })(window);
