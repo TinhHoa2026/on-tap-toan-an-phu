@@ -1,6 +1,6 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T16:24:18.851Z",
+  "updatedAt": "2027-01-01T16:26:13.665Z",
   "acceptedRules": [
     {
       "id": "AUTO_ED_my8s1soi",
@@ -582,44 +582,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_V91_1798607272143_79",
-      "title": "Giá trị nào sau đây là nghiệm của phương trình x 2 − 4 = x −",
-      "canonicalTitle": "Giá trị nào sau đây là nghiệm của phương trình x 2 − 4 = x −",
-      "grade": "10",
-      "chapterId": "T10_C6",
-      "lessonId": "T10_C6_B18",
-      "level": "NB",
-      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:06:14 30/12/2026).",
-      "manualOverride": true,
-      "updatedAt": "1/1/2027",
-      "chapterTitle": "Chương 6. Hàm số, đồ thị và ứng dụng",
-      "lessonTitle": "Bài 18. Phương trình quy về phương trình bậc hai",
-      "archetypeKey": "T10_C6__DAY_GIA_NAO_NGHIEM_PHUONG_TRI",
-      "sceneKey": "",
-      "sceneKeys": [],
-      "mergedCount": 618475290624,
-      "levelTier": "chuan"
-    },
-    {
-      "id": "PAT_V91_1798607272143_64",
-      "title": "Phương trình 2 x − 3 = x − 3 có điều kiện xác định của ẩn x",
-      "canonicalTitle": "Phương trình 2 x − 3 = x − 3 có điều kiện xác định của ẩn x",
-      "grade": "10",
-      "chapterId": "T10_C6",
-      "lessonId": "T10_C6_B18",
-      "level": "NB",
-      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (12:06:14 30/12/2026).",
-      "manualOverride": true,
-      "updatedAt": "1/1/2027",
-      "chapterTitle": "Chương 6. Hàm số, đồ thị và ứng dụng",
-      "lessonTitle": "Bài 18. Phương trình quy về phương trình bậc hai",
-      "archetypeKey": "T10_C6__AN_DIEU_DINH_KIEN_PHUONG_TRINH",
-      "sceneKey": "",
-      "sceneKeys": [],
-      "mergedCount": 618475290624,
-      "levelTier": "chuan"
-    },
     {
       "id": "PAT_PDF_my293fc6_5",
       "grade": "10",
@@ -1896,6 +1858,36 @@
       "title": "Dạng GV chuẩn hóa (T12_C3 · VD): Thống kê điểm kiểm tra môn Toán của $50$ học sinh lớp 12 được cho tr",
       "exemplarStem": "Thống kê điểm kiểm tra môn Toán của $50$ học sinh lớp 12 được cho trong bảng ghép nhóm sau: Điểm số$[4;5) [5;6) [6;7) [7;8) [8;9) [9;10)$Số học sinh$4 8 14 14 6 4$ Tính khoảng tứ phân vị $\\Delta _{Q}$ của mẫu số liệu ghé",
       "methodSummary": "Cỡ mẫu $n = 50$. $Q_1 = 6 + \\frac{12,5 - 12}{14}\\cdot 1 \\approx 6,0357$; $Q_3 = 7 + \\frac{37,5 - 26}{14}\\cdot 1 \\approx 7,8214$. Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1 \\approx 1,79$. Đáp số: **1,79**.",
+      "sceneKey": "",
+      "createdAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_myd7dket",
+      "_fp": "cho hình hộp abcd a'b'c'd' khi đó overrightarrow cd + overrightarrow cc' bằng",
+      "grade": "10",
+      "chapterId": "T10_C4",
+      "lessonId": "T10_C4_B8",
+      "level": "NB",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C4_EDIT_117",
+      "title": "Dạng GV chuẩn hóa (T10_C4 · NB): Cho hình hộp $ABCD.A'B'C'D'$. Khi đó $\\overrightarrow{CD}+\\overright",
+      "exemplarStem": "Cho hình hộp $ABCD.A'B'C'D'$. Khi đó $\\overrightarrow{CD}+\\overrightarrow{CC'}$ bằng [DIAGRAM:{\"diagramType\":\"solid_3d\",\"shape\":\"hinh_hop\"}]",
+      "methodSummary": "Trong hình hộp $ABCD.A'B'C'D'$, mặt bên $CDD'C'$ là hình bình hành nên theo quy tắc hình bình hành: $\\overrightarrow{CD}+\\overrightarrow{CC'}=\\overrightarrow{CD'}$.",
+      "sceneKey": "",
+      "createdAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_myd7g00u",
+      "_fp": "để theo dõi tiến độ tự học của học sinh giáo viên ghi nhận thời gian tính bằng phút hoàn thành một bài luyện t",
+      "grade": "10",
+      "chapterId": "T10_C5",
+      "lessonId": "T10_C5_B14",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C5_EDIT_662",
+      "title": "Dạng GV chuẩn hóa (T10_C5 · VD): Để theo dõi tiến độ tự học của học sinh, giáo viên ghi nhận thời gia",
+      "exemplarStem": "Để theo dõi tiến độ tự học của học sinh, giáo viên ghi nhận thời gian (tính bằng phút) hoàn thành một bài luyện tập trực tuyến của 8 học sinh câu lạc bộ Toán trường PT Thực hành Sư phạm như sau: $15; 25; 25; 28; 30; 35; ",
+      "methodSummary": "Mẫu số liệu đã cho gồm $n = 8$ giá trị được sắp xếp theo thứ tự không giảm: $15; 25; 25; 28; 30; 35; 40; 45$. - Vì $n = 8$ là số chẵn nên trung vị (tứ phân vị thứ hai) là: $Q_{2} = \\frac{28 + 30}{2} = 29$. - Nửa số liệu ",
       "sceneKey": "",
       "createdAt": "1/1/2027"
     }
