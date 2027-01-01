@@ -2479,7 +2479,7 @@ async function otapCallGeminiWithFallback(apiKey,payloadObj,opts){
   if(!cleanKey)throw new Error("Chưa có Gemini API Key.");
   const o=opts||{};
   const onStatus=typeof o.onStatus==="function"?o.onStatus:null;
-  const maxModels=Math.max(1,Math.min(10,o.maxModels||7));
+  const maxModels=Math.max(1,Math.min(5,o.maxModels||4));
   const candidates=(await otapDiscoverPriorityGeminiModels(cleanKey)).slice(0,maxModels);
   let lastCode=0,lastMsg="",allLimitZero=true,sawDaily=false,sawRpm=false;
   const tried=[];
@@ -2490,7 +2490,12 @@ async function otapCallGeminiWithFallback(apiKey,payloadObj,opts){
     const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`;
     for(let attempt=0;attempt<2;attempt++){
       try{
-        const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payloadObj)});
+        if(window._v50StopRequested)throw new Error("Đã dừng theo yêu cầu của giáo viên.");
+        const _fbCtrl=(typeof AbortController!=="undefined")?new AbortController():null;
+        const _fbMs=Math.max(12000,Math.min(55000,Number(o.timeoutMs)||35000));
+        const _fbTimer=_fbCtrl?setTimeout(()=>{try{_fbCtrl.abort();}catch(_){}},_fbMs):null;
+        let resp=null;
+        try{resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payloadObj),signal:_fbCtrl?_fbCtrl.signal:undefined});}finally{if(_fbTimer)clearTimeout(_fbTimer);}
         if(resp.ok){
           const data=await resp.json();
           const outTxt=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"";
@@ -2522,7 +2527,7 @@ async function otapCallGeminiWithFallback(apiKey,payloadObj,opts){
         }
         break;
       }catch(netErr){
-        allLimitZero=false;lastCode=0;lastMsg=netErr?.message||"Lỗi mạng";break;
+        allLimitZero=false;lastCode=0;const _isAbort=(netErr&&netErr.name==="AbortError");lastMsg=_isAbort?`Quá thời gian phản hồi (${Math.round(_fbMs/1000)}s) — tự chuyển model nhanh hơn`:(netErr?.message||"Lỗi mạng");if(_isAbort){window._otapModelCooldown[model]=Date.now()+90*1000;}if(window._v50StopRequested)throw netErr;break;
       }
     }
   }
@@ -4117,8 +4122,9 @@ Cấu trúc phần tử:
 2) Đúng / Sai (đủ 4 ý a, b, c, d khớp đúng mức độ NB/TH/VD từ Ma trận; KHÔNG 4Đ-0S hay 0Đ-4S): {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"tf","level":"NB|TH|VD","points":1.0,"q":"Giả thuyết đúng chương đã chọn","statements":[{"text":"Ý a [NB]","correct":true},{"text":"Ý b [NB]","correct":false},{"text":"Ý c [TH]","correct":true},{"text":"Ý d [VD]","correct":false}],"solution":"a) ...\\nb) ...\\nc) ...\\nd) ..."}
 3) Trả lời ngắn (1 SỐ DUY NHẤT <= 4 ký tự, CẤM tọa độ (x;y;z)): {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"short","level":"VD","points":0.5,"realworld_archetype":"<MÃ DẠNG>","realworld_scene":"<SCENE KHỚP 100% ĐỀ>","q":"Đề bài thực tế ngắn gọn 55–85 từ (kèm [DIAGRAM:{...}] ở cuối)","answer":"12,5","solution":"Bước 1: ...\\nBước 2: ...\\nVậy đáp số là 12,5."}
 4) Tự luận (CHỈ sinh khi ma trận có > 0 câu tự luận; BẮT BUỘC có mảng "rubric" câu hỏi dẫn dắt khớp ĐÚNG chương/bài/mức độ và đề bài, KHÔNG lộ đáp án, tổng pts=points): {"chapterId":"<ĐÚNG chapterId từ Ma trận>","lessonId":"<ĐÚNG lessonId từ Ma trận>","type":"essay","level":"VD","points":1.0,"q":"Đề bài","answer":"Đáp số","rubric":[{"id":"S1","ask":"Câu hỏi dẫn dắt ý 1 bám sát đề bài (không lộ ĐA)","key":"đáp án ngắn hoặc rỗng","desc":"ý lời giải 1","pts":0.25}],"solution":"Lời giải chi tiết từng bước (mỗi ý ghi rõ (0,25đ) hoặc (0,5đ))"}`;const models=await otapDiscoverPriorityGeminiModels(cleanKey);let lastErr="";for(const model of models){const url="https://"+"generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(cleanKey);for(let attempt=1;attempt<=2;attempt++){try{const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:promptText+schemaGuide}]}],generationConfig:{temperature:_genTemp,maxOutputTokens:16384,responseMimeType:"application/json"
-}})
-});const rawRespText=await resp.text();if(rawRespText.trim().startsWith("<")){lastErr=`Máy chủ trả về trang HTML lỗi (HTTP ${resp.status}).`;if(attempt<2){await new Promise(r=>setTimeout(r,1500));continue;}
+}}),
+  signal:(function(){if(typeof AbortController==="undefined")return undefined;const c=new AbortController();window._otapLastGenAbort=c;clearTimeout(window._otapLastGenTimer);window._otapLastGenTimer=setTimeout(()=>{try{c.abort();}catch(_){}},Math.max(15000,Math.min(55000,Number(callOpts&&callOpts.timeoutMs)||45000)));return c.signal;})()
+});clearTimeout(window._otapLastGenTimer);const rawRespText=await resp.text();if(rawRespText.trim().startsWith("<")){lastErr=`Máy chủ trả về trang HTML lỗi (HTTP ${resp.status}).`;if(attempt<2){await new Promise(r=>setTimeout(r,1500));continue;}
 break;}
 let data=null;try{data=JSON.parse(rawRespText);}catch(parseErr){lastErr=`Phản hồi không phải JSON hợp lệ (${model}).`;break;}
 if(!resp.ok){lastErr=data?.error?.message||`HTTP ${resp.status} (${model})`;if(resp.status===404||/not found|unsupported/i.test(lastErr)){break;}
@@ -5555,17 +5561,17 @@ currentUser={name:tName,cls:"Tổ Toán",grade:"10",role:"teacher",email:""};con
 showLoginInlineMessage("");applyRolePermissions();document.getElementById('login-screen')?.classList.add('hidden');document.getElementById('portal-screen')?.classList.remove('hidden');showRootFolders();window.scrollTo(0,0);}catch(err){showLoginInlineMessage("Lỗi đăng nhập: "+err.message,false);}}
 function logoutPortal(){document.getElementById('portal-screen').classList.add('hidden');document.getElementById('login-screen').classList.remove('hidden');}
 window._otapNavStack=window._otapNavStack||[];window._otapCurrentSubTab=window._otapCurrentSubTab||'lectures';function otapCaptureCurrentPortalSnapshot(){const ids=['view-root-folders','view-grade-detail','view-matrix-builder','view-ai-exam-generator','view-ai-task-hub','view-stats-dashboard','view-admin-panel'];let activeView='view-root-folders';for(const id of ids){const el=document.getElementById(id);if(el&&!el.classList.contains('hidden')){activeView=id;break;}}
-return{view:activeView,grade:selectedFolderGrade||'10',subTab:window._otapCurrentSubTab||'lectures',examFilter:window._activeExamCategoryFilter||'ALL'
+return{view:activeView,grade:selectedFolderGrade||'10',subTab:window._otapCurrentSubTab||'lectures',examFilter:window._activeExamCategoryFilter||'ALL',levelFilter:window._activeExamLevelFilter||'ALL',scrollY:window.scrollY||0
 };}
-function otapPushNavSnapshot(){const snap=otapCaptureCurrentPortalSnapshot();const top=window._otapNavStack[window._otapNavStack.length-1];if(!top||top.view!==snap.view||top.grade!==snap.grade||top.subTab!==snap.subTab){window._otapNavStack.push(snap);if(window._otapNavStack.length>20)window._otapNavStack.shift();}}
+function otapPushNavSnapshot(){const snap=otapCaptureCurrentPortalSnapshot();const top=window._otapNavStack[window._otapNavStack.length-1];if(!top||top.view!==snap.view||top.grade!==snap.grade||top.subTab!==snap.subTab){window._otapNavStack.push(snap);if(window._otapNavStack.length>30)window._otapNavStack.shift();}}
 function otapRestorePortalSnapshot(snap){if(!snap||!snap.view||snap.view==='view-root-folders'){showRootFolders();return;}
-if(snap.view==='view-grade-detail'){window._activeExamCategoryFilter=snap.examFilter||'ALL';openGradeFolder(snap.grade||selectedFolderGrade||'10',snap.subTab||'exams',true);return;}
-hideAllPortalViews();const el=document.getElementById(snap.view);if(el)el.classList.remove('hidden');else showRootFolders();}
-function goBackPreviousFolder(){const examScreen=document.getElementById('exam-screen');const resScreen=document.getElementById('result-screen');const gradeView=document.getElementById('view-grade-detail');if(examScreen&&!examScreen.classList.contains('hidden')){clearInterval(timerInterval);isSubmitted=true;examScreen.classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');const prevSnap=window._otapNavStack.pop()||{view:'view-grade-detail',grade:selectedFolderGrade||'12',subTab:window._otapCurrentSubTab||'exams',examFilter:window._activeExamCategoryFilter||'ALL'};otapRestorePortalSnapshot(prevSnap);window.scrollTo(0,0);return;}
-if(resScreen&&!resScreen.classList.contains('hidden')){resScreen.classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');const prevSnap=window._otapNavStack.pop()||{view:'view-grade-detail',grade:selectedFolderGrade||'12',subTab:window._otapCurrentSubTab||'exams',examFilter:window._activeExamCategoryFilter||'ALL'};otapRestorePortalSnapshot(prevSnap);window.scrollTo(0,0);return;}
-if(gradeView&&!gradeView.classList.contains('hidden')){window._otapNavStack=[];showRootFolders();window.scrollTo(0,0);return;}
-const prevSnap=window._otapNavStack.pop();if(prevSnap){otapRestorePortalSnapshot(prevSnap);}else{showRootFolders();}
-window.scrollTo(0,0);}
+if(snap.view==='view-grade-detail'){window._activeExamCategoryFilter=snap.examFilter||'ALL';if(snap.levelFilter)window._activeExamLevelFilter=snap.levelFilter;openGradeFolder(snap.grade||selectedFolderGrade||'10',snap.subTab||'exams',true);if(typeof snap.scrollY==='number'&&snap.scrollY>0){requestAnimationFrame(()=>window.scrollTo(0,snap.scrollY));}return;}
+hideAllPortalViews();const el=document.getElementById(snap.view);if(el){el.classList.remove('hidden');if(typeof snap.scrollY==='number'&&snap.scrollY>0){requestAnimationFrame(()=>window.scrollTo(0,snap.scrollY));}}else showRootFolders();}
+function goBackPreviousFolder(){const examScreen=document.getElementById('exam-screen');const resScreen=document.getElementById('result-screen');const gradeView=document.getElementById('view-grade-detail');if(examScreen&&!examScreen.classList.contains('hidden')){clearInterval(timerInterval);isSubmitted=true;examScreen.classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');const prevSnap=window._otapNavStack.pop()||{view:'view-grade-detail',grade:selectedFolderGrade||'12',subTab:window._otapCurrentSubTab||'exams',examFilter:window._activeExamCategoryFilter||'ALL'};otapRestorePortalSnapshot(prevSnap);return;}
+if(resScreen&&!resScreen.classList.contains('hidden')){resScreen.classList.add('hidden');document.getElementById('portal-screen').classList.remove('hidden');const prevSnap=window._otapNavStack.pop()||{view:'view-grade-detail',grade:selectedFolderGrade||'12',subTab:window._otapCurrentSubTab||'exams',examFilter:window._activeExamCategoryFilter||'ALL'};otapRestorePortalSnapshot(prevSnap);return;}
+const prevSnap=window._otapNavStack.pop();if(prevSnap){otapRestorePortalSnapshot(prevSnap);return;}
+if(gradeView&&!gradeView.classList.contains('hidden')){showRootFolders();window.scrollTo(0,0);return;}
+showRootFolders();window.scrollTo(0,0);}
 function hideAllPortalViews(){['view-root-folders','view-grade-detail','view-matrix-builder','view-ai-exam-generator','view-ai-task-hub','view-stats-dashboard','view-admin-panel'].forEach(id=>{document.getElementById(id).classList.add('hidden');});}
 function otapGetStudentNumericGrade(){
   if(!currentUser||currentUser.role!=="student")return 12;

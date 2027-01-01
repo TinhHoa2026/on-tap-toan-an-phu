@@ -1902,7 +1902,7 @@ async function repairSingleExamToZeroErrorsV51(exOrig,qsInit,opts){
   const auditOpts=o.auditOpts||{enforceCrossExam:false,existingExamAudit:true,enforceMatrix:true,inferStandardBlueprint:true};
   const aiActive=Boolean(o.aiActive&&o.apiKey);
   const apiKey=o.apiKey||"";
-  const maxFixCycles=aiActive?(o.maxCycles||5):1;
+  const maxFixCycles=aiActive?Math.min(3,o.maxCycles||3):1;
   const onStatus=typeof o.onStatus==="function"?o.onStatus:function(){};
 
   let qsWork=(qsInit||[]).map(function(q){
@@ -9832,7 +9832,7 @@ function detectTrueGradeLessonV78(qObj){
 
   // 4. TOÁN 11 — Hàm số lượng giác & Phương trình lượng giác (sin/cos thủy triều, vòng quay, nhân đôi — KHÔNG dùng đạo hàm/tích phân)
   if(/(?:sin\s*\(|cos\s*\(|tan\s*\(|phương\s*trình\s*lượng\s*giác|công\s*thức\s*nhân\s*đôi)/i.test(all)
-     &&!/(?:đạo\s*hàm|y['′]|f['′]|v['′]|h['′]|nguyên\s*hàm|tích\s*phân|Oxyz|vectơ)/i.test(all)){
+     &&!/(?:đạo\s*hàm|tiếp\s*tuyến|tiếp\s*điểm|vận\s*tốc\s*tức\s*thời|gia\s*tốc\s*tức\s*thời|y\s*['′]|f\s*['′]|g\s*['′]|s\s*['′]|v\s*['′]|h\s*['′]|\)\s*['′]|nguyên\s*hàm|tích\s*phân|Oxyz|vectơ)/i.test(all)){
     const isEq=/phương\s*trình\s*lượng\s*giác|\+\s*k2\\pi|\+\s*k2π/i.test(all);
     return {grade:"11",chapterId:"T11_C1",lessonId:isEq?"T11_C1_B4":"T11_C1_B3",reason:"Hàm số / PT lượng giác (Toán 11 C1)"};
   }
@@ -11191,7 +11191,8 @@ function classifyQuestionByYccdV84(qObj){
   if(full.length<12)return null;
 
   const has3DCoord=/\bOxyz\b|hệ\s*tọa\s*độ\s*Oxyz|trong\s*không\s*gian\s*Oxyz|tọa\s*độ\s*trong\s*không\s*gian|trục\s*Oz|mặt\s*phẳng\s*\((?:Oxy|Oyz|Oxz)\)|\(\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*;\s*-?\d+(?:[.,]\d+)?\s*\)/i.test(full);
-  const hasRealDerivative=/(đạo\s*hàm|\by\s*['′]\s*=|\bf\s*['′]\s*\(|\b[SVCLRPgh]\s*['′]\s*\(|cực\s*đại|cực\s*tiểu|cực\s*trị|tiệm\s*cận|bảng\s*biến\s*thiên)/i.test(full);
+  const hasT11DerivCore=/(đạo\s*hàm(?:\s*cấp\s*(?:hai|2|một|1))?|phương\s*trình\s*tiếp\s*tuyến|hệ\s*số\s*góc\s*(?:của\s*)?tiếp\s*tuyến|tiếp\s*tuyến\s*(?:của\s*đồ\s*thị|tại\s*(?:điểm|tiếp\s*điểm))|vận\s*tốc\s*tức\s*thời|gia\s*tốc\s*tức\s*thời|cường\s*độ\s*dòng\s*điện\s*tức\s*thời|\by\s*['′]{1,2}\s*(?:=|\(|\\left\()|\b[fgsSvVhCLRP]\s*['′]{1,2}\s*(?:\(|\\left\()|(?:sin|cos|tan|cot)\s*[^)\n]{0,18}\)\s*['′]|\\right\)\s*['′]|\\frac\{\s*d[yfs]\s*\}\{\s*d[xt]\s*\})/i.test(full);
+  const hasRealDerivative=hasT11DerivCore||/(cực\s*đại|cực\s*tiểu|cực\s*trị|tiệm\s*cận|bảng\s*biến\s*thiên)/i.test(full);
   const hasT12AnalysisSignals=/(cực\s*đại|cực\s*tiểu|cực\s*trị|tiệm\s*cận\s*(?:đứng|ngang|xiên)|đường\s*tiệm\s*cận|bảng\s*biến\s*thiên|khoảng\s*đồng\s*biến|khoảng\s*nghịch\s*biến|đồng\s*biến\s*trên|nghịch\s*biến\s*trên)/i.test(full);
   const hasIntegral=/(nguyên\s*hàm|tích\s*phân|\\int\b|diện\s*tích\s*hình\s*phẳng|thể\s*tích\s*(?:khối|vật\s*thể)\s*tròn\s*xoay)/i.test(full);
   const hasBayes=/(xác\s*suất\s*có\s*điều\s*kiện|công\s*thức\s*bayes|xác\s*suất\s*toàn\s*phần|P\s*\(\s*[A-Z]\s*\|\s*[A-Z]\s*\)|dương\s*tính\s*giả|âm\s*tính\s*giả|độ\s*nhạy|độ\s*đặc\s*hiệu)/i.test(full);
@@ -11467,9 +11468,31 @@ function classifyQuestionByYccdV84(qObj){
     };
   }
 
-  // --- YCCD 15: Toán 11 – Chương 9 (Đạo hàm cơ bản) vs Toán 12 – Chương 1 (Khảo sát hàm số & Ứng dụng đạo hàm) ---
+  // --- YCCD 15: Toán 11 – Chương 9 (Đạo hàm HKII: Bài 31/32/33 + NB/TH/VD) vs Toán 12 – Chương 1 ---
+  const isT11SecondDeriv=/(đạo\s*hàm\s*cấp\s*(?:hai|2)|\by\s*['′]{2}|\bf\s*['′]{2}\s*\(|\bs\s*['′]{2}\s*\(|gia\s*tốc\s*tức\s*thời|\ba\s*\(\s*t\s*\)\s*=\s*(?:v\s*['′]|s\s*['′]{2}))/i.test(full);
+  const isT11DefOrTangent=/(định\s*nghĩa\s*(?:của\s*)?đạo\s*hàm|ý\s*nghĩa\s*(?:hình\s*học|vật\s*l[íý])\s*(?:của\s*)?đạo\s*hàm|phương\s*trình\s*tiếp\s*tuyến|hệ\s*số\s*góc\s*(?:của\s*)?tiếp\s*tuyến|tiếp\s*tuyến\s*(?:của\s*đồ\s*thị|tại)|tiếp\s*điểm|vận\s*tốc\s*tức\s*thời|\\Delta\s*x\s*\\to\s*0)/i.test(full);
   const isRationalOrCubic=/(hàm\s*số\s*bậc\s*ba|y\s*=\s*(?:f\(x\)\s*=\s*)?\\frac\{[^}]*x[^}]*\}\{[^}]*x[^}]*\}|y\s*=\s*-?\d*x\^3)/i.test(full);
   const isT12Optimization=/(bể\s*chứa.*không\s*nắp|cắt\s*(?:bốn|4)\s*góc|chi\s*phí\s*trung\s*bình|tối\s*ưu\s*hóa\s*ngân\s*sách|lợi\s*nhuận\s*(?:đạt\s*)?lớn\s*nhất.*C\(x\)|C'\(|L'\(|V'\(|S'\()/i.test(full);
+
+  if(hasT11DerivCore&&!hasT12AnalysisSignals&&!isT12Optimization&&(curG==="11"||isT11SecondDeriv||isT11DefOrTangent||!isRationalOrCubic)){
+    const t11Lesson=isT11SecondDeriv
+      ?getCurriculumLessonV84("11","T11_C9",["cấp hai","cấp 2"])
+      :(isT11DefOrTangent
+        ?getCurriculumLessonV84("11","T11_C9",["định nghĩa","ý nghĩa"])
+        :getCurriculumLessonV84("11","T11_C9",["quy tắc tính đạo hàm","quy tắc"]));
+    const wordCntQ=q.split(/\s+/).filter(Boolean).length;
+    const isVdDeriv=/(tham\s*số\s*m|vận\s*tốc\s*tức\s*thời|gia\s*tốc\s*tức\s*thời|chuyển\s*động|quãng\s*đường|vật\s*rơi|song\s*song\s*với\s*đường\s*thẳng|vuông\s*góc\s*với\s*đường\s*thẳng|đi\s*qua\s*điểm\s*[A-Z]\s*\(|bất\s*phương\s*trình.*['′]|tìm\s*m\s*để)/i.test(full)||wordCntQ>=55;
+    const isNbDeriv=!isVdDeriv&&wordCntQ<=28&&!/(hàm\s*hợp|tiếp\s*tuyến|phương\s*trình\s*f'|bất\s*phương\s*trình|tại\s*x_?0\s*=|tính\s*(?:f|y)'\s*\()/i.test(q);
+    const inferredLv=isVdDeriv?"VD":(isNbDeriv?"NB":"TH");
+    const lessonNameHint=isT11SecondDeriv?"Bài 33 (Đạo hàm cấp hai)":(isT11DefOrTangent?"Bài 31 (Định nghĩa, tiếp tuyến & ý nghĩa vật lí)":"Bài 32 (Các quy tắc tính đạo hàm)");
+    return{
+      grade:"11",chapterId:"T11_C9",lessonId:t11Lesson,
+      level:inferredLv,
+      yccdCode:"YCCD-T11_C9",
+      reason:"YCCD Toán 11 – Chương 9 (HKII) • "+lessonNameHint+" • Mức "+inferredLv+".",
+      validChapters:curG==="11"?["T11_C9"]:["T11_C9","T12_C1"]
+    };
+  }
 
   if(hasT12AnalysisSignals||isRationalOrCubic||isT12Optimization){
     const ls=getCurriculumLessonV84("12","T12_C1",
@@ -11482,17 +11505,6 @@ function classifyQuestionByYccdV84(qObj){
       yccdCode:"YCCD-T12_C1",
       reason:"YCCD Toán 12 – Chương 1: Ứng dụng đạo hàm để khảo sát hàm số (Đơn điệu, Cực trị, Tiệm cận, GTLN–GTNN, Tối ưu 1 biến).",
       validChapters:["T12_C1"]
-    };
-  }
-
-  // Đạo hàm cơ bản Toán 11 (tính f'(x), quy tắc đạo hàm tích/thương/hợp, tiếp tuyến, vận tốc tức thời) — KHÔNG đẩy sang T12_C1!
-  if(hasRealDerivative&&!hasT12AnalysisSignals){
-    return{
-      grade:"11",chapterId:"T11_C9",lessonId:getCurriculumLessonV84("11","T11_C9",["quy tắc tính đạo hàm","đạo hàm"]),
-      level:curLv||"TH",
-      yccdCode:"YCCD-T11_C9",
-      reason:"YCCD Toán 11 – Chương 9: Đạo hàm cơ bản (quy tắc tính đạo hàm, tiếp tuyến, ý nghĩa vật lí).",
-      validChapters:["T11_C9","T12_C1"]
     };
   }
 
@@ -11644,9 +11656,12 @@ function openYccdAuditModalV84(filterMode){
 
   const mode=filterMode||"all";
   const allFindings=scanAllBankByYccdV84();
+  const isT11DerivItem=function(f){return f&&String(f.curGrade)==="11"&&String(f.targetCh).toUpperCase()==="T11_C9";};
+  const t11DerivCnt=allFindings.filter(isT11DerivItem).length;
   const filtered=allFindings.filter(function(f){
     if(mode==="cross")return f.isCrossGrade;
     if(mode==="same")return !f.isCrossGrade;
+    if(mode==="t11_deriv")return isT11DerivItem(f);
     return true;
   });
   global._v84Findings=filtered;
@@ -11658,6 +11673,7 @@ function openYccdAuditModalV84(filterMode){
   if(tb){
     tb.innerHTML=
       "<button type='button' class='btn btn-sm "+(mode==="all"?"btn-primary":"btn-outline")+"' onclick=\"window.OTAP_V84.openAuditModal('all')\">Tất cả ("+allFindings.length+")</button>"
+      +"<button type='button' class='btn btn-sm "+(mode==="t11_deriv"?"btn-primary":"btn-outline")+"' style='"+(mode==="t11_deriv"?"background:#7c3aed;border-color:#7c3aed;color:#fff;":"border-color:#7c3aed;color:#5b21b6;")+"font-weight:800;' onclick=\"window.OTAP_V84.openAuditModal('t11_deriv')\">📐 Đạo hàm K11 lạc → C9 ("+t11DerivCnt+")</button>"
       +"<button type='button' class='btn btn-sm "+(mode==="cross"?"btn-danger":"btn-outline")+"' onclick=\"window.OTAP_V84.openAuditModal('cross')\">🚨 Lệch Khối ("+crossCnt+")</button>"
       +"<button type='button' class='btn btn-sm "+(mode==="same"?"btn-success":"btn-outline")+"' onclick=\"window.OTAP_V84.openAuditModal('same')\">📂 Lệch Chương cùng khối ("+sameCnt+")</button>";
   }
@@ -11815,6 +11831,9 @@ function applySelectedRelocationsV84(){
     q.grade=f.targetGrade;
     q.chapterId=f.targetCh;
     q.lessonId=f.targetLs;
+    if(f.targetLevel&&["NB","TH","VD"].indexOf(String(f.targetLevel).toUpperCase())>=0){
+      q.level=String(f.targetLevel).toUpperCase();
+    }
     q._bankEditedTs=Date.now();
     const sIdx=savedBank.findIndex(function(x){return x&&x.id===q.id;});
     if(sIdx>=0)savedBank[sIdx]=q;else savedBank.push(q);
@@ -11822,12 +11841,32 @@ function applySelectedRelocationsV84(){
   });
   if(typeof global.otapWriteJson==="function"){
     global.otapWriteJson("CUSTOM_WORD_QUESTIONS",savedBank);
+    try{
+      const pools=global.otapReadJson("AI_CLONED_EXAM_POOLS",{});
+      let pDirty=false;
+      const movedMap=new Map(indices.map(function(i){return [findings[i].ref.id,findings[i].ref];}));
+      Object.keys(pools||{}).forEach(function(exId){
+        if(!Array.isArray(pools[exId]))return;
+        pools[exId].forEach(function(it){
+          if(it&&movedMap.has(it.id)){
+            const src=movedMap.get(it.id);
+            it.grade=src.grade;it.chapterId=src.chapterId;it.lessonId=src.lessonId;if(src.level)it.level=src.level;
+            pDirty=true;
+          }
+        });
+      });
+      if(pDirty)global.otapWriteJson("AI_CLONED_EXAM_POOLS",pools);
+    }catch(_){}
   }
   if(typeof global.renderQuestionBankTreePanel==="function"){
     const bp=document.getElementById("panel-bank");
     if(bp&&!bp.classList.contains("hidden"))global.renderQuestionBankTreePanel();
   }
-  alert("✅ Đã di chuyển chuẩn YCCD thành công "+moved+" câu hỏi về đúng Khối / Chương / Bài!");
+  if(typeof global.renderMatrixBuilderTable==="function"){
+    const mb=document.getElementById("view-matrix-builder");
+    if(mb&&!mb.classList.contains("hidden"))global.renderMatrixBuilderTable();
+  }
+  alert("✅ Đã di chuyển chuẩn YCCD thành công "+moved+" câu hỏi về đúng Khối / Chương / Bài / Mức độ!");
   openYccdAuditModalV84("all");
 }
 

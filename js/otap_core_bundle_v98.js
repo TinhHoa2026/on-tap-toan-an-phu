@@ -5445,6 +5445,8 @@ function openEditorFor(qid, examId, qIdx, bugReportId){
       qIndex: typeof qIdx === "number" ? qIdx : -1
     };
     global.openEditQuestionModal(q.id);
+    const eqModal = document.getElementById("edit-question-modal");
+    if(eqModal) eqModal.style.zIndex = "1460";
   }else{
     alert("Không tìm thấy câu hỏi gốc trong bộ nhớ hiện tại.");
   }
@@ -5594,7 +5596,9 @@ function refreshFloatingBugCounterV95(){
   const btn1 = document.querySelector("#v94-floating-tools button[onclick*='openBugInboxModal']");
   if(btn1) btn1.innerHTML = `🚩 Lỗi HS báo (${openCnt})`;
   const btn2 = document.getElementById("v95-top-bug-btn");
-  if(btn2) btn2.innerHTML = `🚩 Lỗi HS báo (${openCnt})`;
+  if(btn2) btn2.innerHTML = `🚩 Báo lỗi HS/GV (${openCnt})`;
+  const btnAdm = document.getElementById("v107-adm-bug-btn");
+  if(btnAdm) btnAdm.innerHTML = `🚩 Rà soát Báo lỗi HS/GV (${openCnt} chưa xử lý)`;
   const btn3 = document.getElementById("v95-mastery-bug-btn");
   if(btn3) btn3.innerHTML = `🚩 Lỗi HS báo (${openCnt})`;
 }
@@ -5614,14 +5618,25 @@ function openBugInboxModal(){
 function renderBugInbox(){
   const host = document.getElementById("v94-bi-list");
   if(!host) return;
+  const allReports = readBugReports();
+  const openCnt = allReports.filter(r => r && r.status === "OPEN").length;
+  const fixedCnt = allReports.filter(r => r && r.status === "FIXED").length;
+  const ignCnt = allReports.filter(r => r && r.status === "IGNORED").length;
   const stFilter = document.getElementById("v94-bi-status")?.value || "OPEN";
-  const list = readBugReports().filter(r => stFilter === "ALL" || r.status === stFilter);
+  const list = allReports.filter(r => stFilter === "ALL" || r.status === stFilter);
+  const statsBar = `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 11px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;margin-bottom:10px;font-size:0.83rem;">
+    <span>📊 <b>Tổng hợp báo lỗi HS/GV:</b></span>
+    <span style="background:#dc2626;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">🚩 Chưa xử lý: ${openCnt}</span>
+    <span style="background:#059669;color:#fff;padding:2px 8px;border-radius:999px;font-weight:700;">✔ Đã sửa: ${fixedCnt}</span>
+    <span style="background:#64748b;color:#fff;padding:2px 8px;border-radius:999px;font-weight:700;">Bỏ qua: ${ignCnt}</span>
+    <span style="color:#475569;margin-left:auto;">Mỗi câu có sẵn <b>🏷️ Dán nhãn (Khối/Chương/Bài/Mức độ)</b> &amp; <b>✏️ Sửa đề trực tiếp</b></span>
+  </div>`;
   if(!list.length){
-    host.innerHTML = `<div style="padding:18px;text-align:center;color:#64748b;">Chưa có báo lỗi nào ở mục này.</div>`;
+    host.innerHTML = statsBar + `<div style="padding:18px;text-align:center;color:#64748b;">Chưa có báo lỗi nào ở mục này.</div>`;
     return;
   }
   const tree = getTree();
-  host.innerHTML = list.map(r => {
+  host.innerHTML = statsBar + list.map(r => {
     const q = findQuestionById(r.questionId, r.examId, r.qIndex) || r.snapshot || { id: r.questionId };
     const g = String(q.grade || r.grade || "12");
     const chs = (tree[g] && tree[g].chapters) || [];
@@ -5629,32 +5644,35 @@ function renderBugInbox(){
     const chObj = chs.find(c => c.id === curCh) || chs[0];
     const lss = (chObj && chObj.lessons) || [];
     const curLs = q.lessonId || r.lessonId || (lss[0] && lss[0].id) || "";
+    const grOpts = ["10","11","12"].map(gv => `<option value="${gv}" ${gv === g ? "selected" : ""}>Toán ${gv}</option>`).join("");
     const chOpts = chs.map(c => `<option value="${escH(c.id)}" ${c.id === curCh ? "selected" : ""}>${escH(c.title)}</option>`).join("");
     const lsOpts = lss.map(l => `<option value="${escH(l.id)}" ${l.id === curLs ? "selected" : ""}>${escH(l.title)}</option>`).join("");
+    const qLvl = String(q.level || "TH").toUpperCase();
     return `
       <div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff;">
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <div>
             <b>${escH(r.questionId)}</b>
             ${r.sourceMode ? `<span style="background:#dbeafe;color:#1d4ed8;padding:1px 7px;border-radius:999px;font-size:0.73rem;font-weight:800;">${escH(r.sourceMode)}</span>` : ""}
-            <span style="font-size:0.8rem;color:#475569;">• ${escH(r.reporterName)} (${escH(r.reporterClass || "HS")}) • ${escH(r.createdAt)}</span>
+            <span style="font-size:0.8rem;color:#475569;">• ${escH(r.reporterName)} (${escH(r.reporterClass || "HS/GV")}) • ${escH(r.createdAt)}</span>
           </div>
           <span style="font-size:0.78rem;font-weight:700;color:#b91c1c;">${escH(r.reason)}</span>
         </div>
-        ${(r.userAnsText || r.systemAnsText) ? `<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:5px 9px;font-size:0.82rem;color:#9a3412;margin-bottom:6px;">📝 <b>HS chọn/nhập:</b> ${escH(r.userAnsText || "(Trống)")} &nbsp;|&nbsp; 🎯 <b>Web chấm lúc báo:</b> ${escH(r.systemAnsText || "—")}</div>` : ""}
-        ${r.note ? `<div style="background:#fef2f2;border-left:3px solid #dc2626;padding:6px 9px;font-size:0.85rem;margin-bottom:6px;">💬 HS ghi chú: ${escH(r.note)}</div>` : ""}
+        ${(r.userAnsText || r.systemAnsText) ? `<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:5px 9px;font-size:0.82rem;color:#9a3412;margin-bottom:6px;">📝 <b>Chọn/nhập:</b> ${escH(r.userAnsText || "(Trống)")} &nbsp;|&nbsp; 🎯 <b>Web chấm lúc báo:</b> ${escH(r.systemAnsText || "—")}</div>` : ""}
+        ${r.note ? `<div style="background:#fef2f2;border-left:3px solid #dc2626;padding:6px 9px;font-size:0.85rem;margin-bottom:6px;">💬 Ghi chú: ${escH(r.note)}</div>` : ""}
         <details open style="margin-bottom:8px;">
-          <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:#1e3a8a;">👁️ Xem toàn câu</summary>
+          <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:#1e3a8a;">👁️ Xem toàn câu (Toán ${escH(g)} · ${escH(curCh)} · ${escH(curLs)} · ${escH(qLvl)})</summary>
           <div style="margin-top:6px;">${renderFullQuestionHtml(q)}</div>
         </details>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <select id="v94-bch-${escH(r.id)}" onchange="OTAP_V94.syncBugLessons('${escH(r.id)}','${escH(g)}')" style="padding:4px 6px;border-radius:6px;border:1px solid #cbd5e1;max-width:220px;">${chOpts}</select>
-          <select id="v94-bls-${escH(r.id)}" style="padding:4px 6px;border-radius:6px;border:1px solid #cbd5e1;max-width:220px;">${lsOpts}</select>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <select id="v94-bgr-${escH(r.id)}" onchange="OTAP_V94.syncBugChapters('${escH(r.id)}')" style="padding:4px 6px;border-radius:6px;border:1px solid #94a3b8;font-weight:700;">${grOpts}</select>
+          <select id="v94-bch-${escH(r.id)}" onchange="OTAP_V94.syncBugLessons('${escH(r.id)}')" style="padding:4px 6px;border-radius:6px;border:1px solid #cbd5e1;max-width:210px;">${chOpts}</select>
+          <select id="v94-bls-${escH(r.id)}" style="padding:4px 6px;border-radius:6px;border:1px solid #cbd5e1;max-width:210px;">${lsOpts}</select>
           <select id="v94-blv-${escH(r.id)}" style="padding:4px 6px;border-radius:6px;border:1px solid #cbd5e1;">
-            ${["NB","TH","VD",""].map(lv => `<option value="${lv}" ${(q.level||"")===lv?"selected":""}>${lv||"ĐS"}</option>`).join("")}
+            ${["NB","TH","VD"].map(lv => `<option value="${lv}" ${qLvl===lv?"selected":""}>${lv}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm" onclick="OTAP_V94.saveBugLabel('${escH(r.id)}','${escH(g)}')">🏷️ Lưu nhãn</button>
-          <button type="button" class="btn btn-sm" onclick="OTAP_V94.openEditorFor('${escH(r.questionId)}','${escH(r.examId)}',${r.qIndex},'${escH(r.id)}')">✏️ Sửa đề</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:#2563eb;color:#1d4ed8;font-weight:700;" onclick="OTAP_V94.saveBugLabel('${escH(r.id)}')">🏷️ Lưu nhãn</button>
+          <button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;font-weight:700;" onclick="OTAP_V94.openEditorFor('${escH(r.questionId)}','${escH(r.examId)}',${r.qIndex},'${escH(r.id)}')">✏️ Sửa đề</button>
           <button type="button" class="btn btn-success btn-sm" onclick="OTAP_V94.certifyBugQuestion('${escH(r.id)}')">🔒 Xác nhận đúng</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="OTAP_V94.setBugStatus('${escH(r.id)}','FIXED')">✔ Đã sửa</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="OTAP_V94.setBugStatus('${escH(r.id)}','IGNORED')">Bỏ qua</button>
@@ -5664,8 +5682,19 @@ function renderBugInbox(){
   if(typeof global.renderMath === "function") global.renderMath();
 }
 
-function syncBugLessons(reportId, grade){
+function syncBugChapters(reportId){
   const tree = getTree();
+  const grade = document.getElementById("v94-bgr-" + reportId)?.value || "12";
+  const chSel = document.getElementById("v94-bch-" + reportId);
+  if(!chSel) return;
+  const chs = (tree[grade] && tree[grade].chapters) || [];
+  chSel.innerHTML = chs.map(c => `<option value="${escH(c.id)}">${escH(c.title)}</option>`).join("");
+  syncBugLessons(reportId, grade);
+}
+
+function syncBugLessons(reportId, gradeOpt){
+  const tree = getTree();
+  const grade = document.getElementById("v94-bgr-" + reportId)?.value || gradeOpt || "12";
   const chId = document.getElementById("v94-bch-" + reportId)?.value;
   const lsSel = document.getElementById("v94-bls-" + reportId);
   if(!lsSel) return;
@@ -5674,19 +5703,26 @@ function syncBugLessons(reportId, grade){
   lsSel.innerHTML = lss.map(l => `<option value="${escH(l.id)}">${escH(l.title)}</option>`).join("");
 }
 
-function saveBugLabel(reportId, grade){
+function saveBugLabel(reportId, gradeOpt){
   const list = readBugReports();
   const r = list.find(x => x.id === reportId);
   if(!r) return;
+  const grade = document.getElementById("v94-bgr-" + reportId)?.value || gradeOpt || r.grade || "12";
   const chId = document.getElementById("v94-bch-" + reportId)?.value || r.chapterId;
   const lsId = document.getElementById("v94-bls-" + reportId)?.value || r.lessonId;
-  const lv   = document.getElementById("v94-blv-" + reportId)?.value ?? "";
+  const lv   = document.getElementById("v94-blv-" + reportId)?.value || "TH";
   const base = findQuestionById(r.questionId, r.examId, r.qIndex) || { id: r.questionId, grade };
   persistQuestionUpdate({ ...base, grade: String(grade), chapterId: chId, lessonId: lsId, level: lv }, r.examId, r.qIndex);
+  r.grade = String(grade);
   r.chapterId = chId;
   r.lessonId = lsId;
   r.status = "FIXED";
+  r.updatedTs = Date.now();
   writeBugReports(list);
+  if(global.OTAP_V95 && typeof global.OTAP_V95.postBugStatusToCloud === "function"){
+    try{ global.OTAP_V95.postBugStatusToCloud(r.id, "FIXED"); }catch(_){}
+  }
+  refreshFloatingBugCounterV95();
   renderBugInbox();
 }
 
@@ -5828,6 +5864,7 @@ global.OTAP_V94 = {
   readBugReports,
   writeBugReports,
   refreshFloatingBugCounter: refreshFloatingBugCounterV95,
+  syncBugChapters,
   syncBugLessons,
   saveBugLabel,
   certifyBugQuestion,
@@ -6599,7 +6636,7 @@ function mountTopbarBugInboxButtonV95(){
     if(grpBtn&&grpBtn.parentNode===bar)bar.insertBefore(btn,grpBtn.nextSibling);
     else bar.appendChild(btn);
   }
-  btn.textContent="🚩 Lỗi HS báo ("+openCnt+")";
+  btn.textContent="🚩 Báo lỗi HS/GV ("+openCnt+")";btn.title="Mở hộp thư rà soát lỗi HS/GV báo — chỉnh sửa đề & dán nhãn trực tiếp";
   btn.classList.toggle("hidden",!isStaff);
 }
 
@@ -7762,7 +7799,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20261231v106";
+    sc.src="js/otap_staff_bundle_v98.js?v=20270101v107";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -9076,3 +9113,251 @@ global.OTAP_V98={
   fastPushBankToGitHub:fastPushBankToGitHubV100
 };
 })(window);;
+/* === MODULE: v107_teacher_gmail_login_bug_topbar_and_nav_guard.js === */
+(function(global){
+"use strict";
+
+function readGovAccountsV107(){
+  try{
+    if(global.OTAP_GOV_V40&&typeof global.OTAP_GOV_V40.loadGovState==="function"){
+      const st=global.OTAP_GOV_V40.loadGovState();
+      if(st&&Array.isArray(st.accounts))return st.accounts;
+    }
+  }catch(_){}
+  try{
+    const raw=JSON.parse(localStorage.getItem("OTAP_GOVERNANCE_V40")||"null");
+    if(raw&&Array.isArray(raw.accounts))return raw.accounts;
+  }catch(_){}
+  return [];
+}
+
+function findMatchedTeacherAccountV107(query){
+  const q=String(query||"").trim().toLowerCase();
+  if(!q)return null;
+  const accs=readGovAccountsV107().filter(function(a){return a&&a.role==="teacher";});
+  let hit=accs.find(function(a){return String(a.email||"").trim().toLowerCase()===q;});
+  if(hit)return hit;
+  hit=accs.find(function(a){return String(a.fullName||"").trim().toLowerCase()===q;});
+  if(hit)return hit;
+  if(q.indexOf("@")===-1){
+    hit=accs.find(function(a){return String(a.email||"").trim().toLowerCase().split("@")[0]===q;});
+  }
+  return hit||null;
+}
+
+function updateTeacherLoginHintV107(){
+  const hintEl=document.getElementById("teacher-gmail-match-hint");
+  const inp=document.getElementById("teacher-name-input");
+  if(!hintEl||!inp)return;
+  const q=String(inp.value||"").trim();
+  if(!q){hintEl.classList.add("hidden");hintEl.innerHTML="";return;}
+  const acc=findMatchedTeacherAccountV107(q);
+  if(!acc){hintEl.classList.add("hidden");hintEl.innerHTML="";return;}
+  hintEl.classList.remove("hidden");
+  const safeName=String(acc.fullName||"").replace(/</g,"&lt;");
+  const safeEmail=String(acc.email||"").replace(/</g,"&lt;");
+  if(acc.status==="locked"){
+    hintEl.style.background="#fef2f2";hintEl.style.borderColor="#fca5a5";hintEl.style.color="#991b1b";
+    hintEl.innerHTML="🔒 Tài khoản <b>"+safeName+"</b> ("+safeEmail+") đang bị Admin khóa.";
+  }else if(acc.status==="need_info"){
+    hintEl.style.background="#f5f3ff";hintEl.style.borderColor="#c4b5fd";hintEl.style.color="#5b21b6";
+    hintEl.innerHTML="📝 Admin yêu cầu bổ sung cho <b>"+safeEmail+"</b>. Hãy bấm <b>🔑 Đăng nhập Gmail đã ĐK</b> để cập nhật.";
+  }else if(acc.status==="pending"){
+    hintEl.style.background="#fffbeb";hintEl.style.borderColor="#fcd34d";hintEl.style.color="#92400e";
+    hintEl.innerHTML="⏳ Gmail <b>"+safeEmail+"</b> đang chờ Admin duyệt (hoặc nhập mật khẩu GV để vào).";
+  }else{
+    hintEl.style.background="#f0fdf4";hintEl.style.borderColor="#86efac";hintEl.style.color="#166534";
+    hintEl.innerHTML="✅ Khớp Gmail đã đăng ký: <b>"+safeName+"</b> ("+safeEmail+") — có thể đăng nhập trực tiếp tại đây.";
+  }
+}
+
+function installTeacherLoginBridgeV107(){
+  if(typeof global.enterStaffPortal!=="function"||global.enterStaffPortal._v107Wrapped)return;
+  const origEnter=global.enterStaffPortal;
+  const wrappedEnter=function(role){
+    if(role!=="teacher")return origEnter.apply(this,arguments);
+    const nameInp=document.getElementById("teacher-name-input");
+    const passInp=document.getElementById("teacher-pass-input");
+    const rawName=String((nameInp&&nameInp.value)||"").trim();
+    const rawPass=String((passInp&&passInp.value)||"").trim();
+    const matchedAcc=findMatchedTeacherAccountV107(rawName);
+
+    if(matchedAcc){
+      if(matchedAcc.status==="locked"){
+        if(typeof global.showLoginInlineMessage==="function"){
+          global.showLoginInlineMessage("🔒 Tài khoản Gmail "+matchedAcc.email+" đã bị Admin khóa.",false);
+        }
+        return;
+      }
+      if(matchedAcc.status==="need_info"){
+        if(typeof global.showLoginInlineMessage==="function"){
+          global.showLoginInlineMessage("📝 Admin yêu cầu bổ sung thông tin cho "+matchedAcc.email+". Vui lòng bấm '🔑 Đăng nhập Gmail đã ĐK' để cập nhật.",false);
+        }
+        return;
+      }
+    }
+
+    const hasStdPw=(typeof global.isValidTeacherPassword==="function")?global.isValidTeacherPassword(rawPass):false;
+    const isApprovedGmailLogin=Boolean(matchedAcc&&matchedAcc.status==="approved"&&(!rawPass||hasStdPw));
+
+    if(isApprovedGmailLogin&&!hasStdPw){
+      const displayName=matchedAcc.fullName||rawName||matchedAcc.email;
+      global.currentUser={name:displayName,cls:matchedAcc.cls||"Tổ Toán",grade:"10",role:"teacher",email:matchedAcc.email};
+      const lbl=document.getElementById("portal-user-label");
+      if(lbl)lbl.innerText=displayName+" ("+matchedAcc.email+")";
+      if(typeof global.showLoginInlineMessage==="function")global.showLoginInlineMessage("",true);
+      if(typeof global.applyRolePermissions==="function")global.applyRolePermissions();
+      const ls=document.getElementById("login-screen");if(ls)ls.classList.add("hidden");
+      const ps=document.getElementById("portal-screen");if(ps)ps.classList.remove("hidden");
+      if(typeof global.showRootFolders==="function")global.showRootFolders();
+      window.scrollTo(0,0);
+      return;
+    }
+
+    const res=origEnter.apply(this,arguments);
+    if(global.currentUser&&global.currentUser.role==="teacher"&&matchedAcc&&!global.currentUser.email){
+      global.currentUser.email=matchedAcc.email;
+      const lbl=document.getElementById("portal-user-label");
+      if(lbl&&lbl.innerText.indexOf(matchedAcc.email)===-1){
+        lbl.innerText=(matchedAcc.fullName||global.currentUser.name)+" ("+matchedAcc.email+")";
+      }
+    }
+
+    const msgBox=document.getElementById("login-inline-msg");
+    if(msgBox&&!msgBox.classList.contains("hidden")&&/sai tên tài khoản|mật khẩu/i.test(msgBox.textContent||"")){
+      if(matchedAcc&&matchedAcc.status==="pending"){
+        msgBox.textContent="⏳ Gmail "+matchedAcc.email+" đang chờ Admin duyệt. Vui lòng bấm '🔑 Đăng nhập Gmail đã ĐK' hoặc liên hệ Admin.";
+      }else if(rawName.indexOf("@")!==-1){
+        msgBox.textContent="⚠️ Chưa khớp Gmail/mật khẩu giáo viên. Nếu đã đăng ký Gmail, hãy bấm '🔑 Đăng nhập Gmail đã ĐK' để tránh nhầm.";
+      }
+    }
+    return res;
+  };
+  wrappedEnter._v107Wrapped=true;
+  global.enterStaffPortal=wrappedEnter;
+}
+
+function ensureAdminBugReviewButtonsV107(){
+  const role=(global.currentUser&&global.currentUser.role)||"";
+  const isStaff=(role==="admin"||role==="teacher");
+  const openCnt=(global.OTAP_V94&&typeof global.OTAP_V94.readBugReports==="function")
+    ?global.OTAP_V94.readBugReports().filter(function(r){return r&&r.status==="OPEN";}).length:0;
+
+  const bar=document.getElementById("staff-topbar-actions");
+  if(bar){
+    let topBtn=document.getElementById("v95-top-bug-btn");
+    if(!topBtn){
+      topBtn=document.createElement("button");
+      topBtn.id="v95-top-bug-btn";
+      topBtn.type="button";
+      topBtn.className="btn btn-outline btn-sm";
+      topBtn.style.cssText="border-color:#dc2626;color:#b91c1c;background:#fef2f2;font-weight:800;";
+      topBtn.onclick=function(){
+        if(global.OTAP_V94&&typeof global.OTAP_V94.openBugInboxModal==="function"){
+          global.OTAP_V94.openBugInboxModal();
+        }
+      };
+      const admBtn=document.getElementById("btn-top-admin");
+      if(admBtn&&admBtn.parentNode===bar)bar.insertBefore(topBtn,admBtn);
+      else bar.appendChild(topBtn);
+    }
+    topBtn.textContent="🚩 Báo lỗi HS/GV ("+openCnt+")";
+    topBtn.title="Mở hộp thư rà soát lỗi HS/GV báo — xem số lỗi, dán nhãn và sửa đề trực tiếp";
+    topBtn.classList.toggle("hidden",!isStaff);
+  }
+
+  const admView=document.getElementById("view-admin-panel");
+  if(admView&&role==="admin"&&!document.getElementById("v107-adm-bug-bar")){
+    const barCard=document.createElement("div");
+    barCard.id="v107-adm-bug-bar";
+    barCard.className="card";
+    barCard.style.cssText="padding:12px 16px;border:1.5px solid #fca5a5;background:#fef2f2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;";
+    barCard.innerHTML=
+      "<div><b style='color:#991b1b;font-size:0.95rem;'>🚩 TRUNG TÂM RÀ SOÁT BÁO LỖI HS / GV</b>"
+      +"<div style='font-size:0.8rem;color:#7f1d1d;'>Xem ngay số câu bị báo lỗi, dán lại nhãn Khối/Chương/Bài/Mức độ hoặc bấm Sửa đề trực tiếp.</div></div>"
+      +"<div style='display:flex;gap:8px;flex-wrap:wrap;'>"
+      +"<button type='button' id='v107-adm-bug-btn' class='btn btn-danger btn-sm' style='font-weight:800;' onclick='window.OTAP_V94&&window.OTAP_V94.openBugInboxModal()'>🚩 Rà soát Báo lỗi HS/GV ("+openCnt+" chưa xử lý)</button>"
+      +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0f766e;color:#0f766e;font-weight:700;' onclick='window.OTAP_V84&&window.OTAP_V84.openAuditModal(\"t11_deriv\")'>📐 Rà soát Đạo hàm K11 → C9</button>"
+      +"</div>";
+    const firstCard=admView.querySelector(".card");
+    if(firstCard&&firstCard.parentNode)firstCard.parentNode.insertBefore(barCard,firstCard);
+    else admView.appendChild(barCard);
+  }
+  const admBtn2=document.getElementById("v107-adm-bug-btn");
+  if(admBtn2)admBtn2.textContent="🚩 Rà soát Báo lỗi HS/GV ("+openCnt+" chưa xử lý)";
+}
+
+function installV107CoreHooks(){
+  installTeacherLoginBridgeV107();
+  if(typeof global.switchSubTab==="function"&&!global.switchSubTab._v107Wrapped){
+    const origSw=global.switchSubTab;
+    const wrapSw=function(tabName,skipPush){
+      if(!skipPush&&global._otapCurrentSubTab&&global._otapCurrentSubTab!==tabName&&typeof global.otapPushNavSnapshot==="function"){
+        global.otapPushNavSnapshot();
+      }
+      return origSw.apply(this,arguments);
+    };
+    wrapSw._v107Wrapped=true;
+    global.switchSubTab=wrapSw;
+  }
+  if(typeof global.applyRolePermissions==="function"&&!global.applyRolePermissions._v107Wrapped){
+    const origApply=global.applyRolePermissions;
+    const wrapApply=function(){
+      const r=origApply.apply(this,arguments);
+      setTimeout(ensureAdminBugReviewButtonsV107,80);
+      return r;
+    };
+    wrapApply._v107Wrapped=true;
+    global.applyRolePermissions=wrapApply;
+  }
+  if(typeof global.openAdminManagementView==="function"&&!global.openAdminManagementView._v107Wrapped){
+    const origAdm=global.openAdminManagementView;
+    const wrapAdm=function(){
+      const r=origAdm.apply(this,arguments);
+      setTimeout(ensureAdminBugReviewButtonsV107,80);
+      return r;
+    };
+    wrapAdm._v107Wrapped=true;
+    global.openAdminManagementView=wrapAdm;
+  }
+  if(typeof global.saveEditedQuestionInBank==="function"&&!global.saveEditedQuestionInBank._v107BugRefresh){
+    const origSave=global.saveEditedQuestionInBank;
+    const wrapSave=function(){
+      const ctx=global._editingQuestionContext;
+      const r=origSave.apply(this,arguments);
+      if(ctx&&ctx.source==="bug_inbox"&&ctx.reportId&&global.OTAP_V94&&typeof global.OTAP_V94.setBugStatus==="function"){
+        setTimeout(function(){
+          try{
+            global.OTAP_V94.setBugStatus(ctx.reportId,"FIXED");
+            ensureAdminBugReviewButtonsV107();
+          }catch(_){}
+        },120);
+      }
+      return r;
+    };
+    wrapSave._v107BugRefresh=true;
+    global.saveEditedQuestionInBank=wrapSave;
+  }
+}
+
+function bootV107Core(){
+  installV107CoreHooks();
+  updateTeacherLoginHintV107();
+  ensureAdminBugReviewButtonsV107();
+  setTimeout(function(){
+    installV107CoreHooks();
+    updateTeacherLoginHintV107();
+    ensureAdminBugReviewButtonsV107();
+  },700);
+}
+
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootV107Core);
+else bootV107Core();
+
+global.OTAP_V107={
+  version:"107.0-teacher-login-bug-inbox-t11-yccd-nav-fast-ai",
+  findMatchedTeacherAccount:findMatchedTeacherAccountV107,
+  updateTeacherLoginHint:updateTeacherLoginHintV107,
+  ensureAdminBugReviewButtons:ensureAdminBugReviewButtonsV107
+};
+})(window);
