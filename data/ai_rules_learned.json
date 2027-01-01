@@ -1,14 +1,7 @@
 {
   "version": "36.0",
-  "updatedAt": "2027-01-01T05:29:47.552Z",
+  "updatedAt": "2027-01-01T05:34:46.106Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_my6zo8bb",
-      "qFp": "một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí bằng gỗ là loại a và loại b để làm ",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một xưởng thủ công mỹ nghệ dự định sản xuất hai loại khung tranh trang trí \"",
-      "updatedAt": "28/12/2026"
-    },
     {
       "id": "ACC_my6zodag_6wb",
       "code": "GENERAL_ACCEPTED",
@@ -318,6 +311,15 @@
       "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học sinh khối 12 thu đư\" phải gắn đúng T12_C3/T12_C3_B9 mức ĐS.",
       "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học sinh khối 12 thu đư\" phải gắn đúng T12_C3/T12_C3_B9 mức ĐS.",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "ACC_myck65xg",
+      "code": "ALL_OK",
+      "generalize": false,
+      "qFp": "cho hàm số y = cos x tính giá trị của biểu thức p = y'' + y tại điểm x = frac pi 3",
+      "reasonKey": "ALL",
+      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = \\cos x$. Tính giá trị của biểu thức $P = y'' + y$ tạ...\"",
+      "createdAt": "1/1/2027"
     }
   ],
   "errorRules": [
