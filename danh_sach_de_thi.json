@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T03:55:29.347Z",
+  "updatedAt": "2027-01-01T06:14:34.652Z",
   "exams": [
     {
       "id": "AI_DE_12_04349",
@@ -25609,19 +25609,27 @@
         "statements": [
           {
             "text": "Đường thẳng $MN$ song song với mặt phẳng $(ABC)$.",
-            "correct": true
+            "correct": true,
+            "level": "",
+            "explain": ""
           },
           {
             "text": "Mặt phẳng $(A'BC')$ song song với mặt phẳng $(AB'C')$.",
-            "correct": false
+            "correct": false,
+            "level": "",
+            "explain": ""
           },
           {
             "text": "Giao tuyến của hai mặt phẳng $(AMN)$ và $(A'B'C')$ là đường thẳng đi qua $M$ và song song với $B'C'$.",
-            "correct": true
+            "correct": true,
+            "level": "",
+            "explain": ""
           },
           {
             "text": "Nếu mặt phẳng $(\\alpha)$ đi qua trung điểm của đoạn $CC'$ và song song với mặt phẳng $(ABC)$ thì $(\\alpha)$ cắt lăng trụ theo thiết diện là một tam giác có diện tích bằng một nửa diện tích tam giác $ABC$.",
-            "correct": false
+            "correct": false,
+            "level": "",
+            "explain": ""
           }
         ],
         "solution": "a) [NB] Vì $M$, $N$ lần lượt là trung điểm của $AA'$ và $BB'$ trong hình lăng trụ $ABC.A'B'C'$, ta có $MN \\parallel AB$. Mà $AB \\subset (ABC)$ và $MN \\not\\subset (ABC)$, suy ra $MN \\parallel (ABC)$ (Đúng).\nb) [NB] Xét hai mặt phẳng $(A'BC')$ và $(AB'C')$, chúng cắt nhau theo giao tuyến không song song với nhau và không trùng nhau, do đó hai mặt phẳng này không song song (Sai).\nc) [TH] Mặt phẳng $(AMN)$ chứa đường thẳng $MN$ song song với $A'B'$ (do $MN \\parallel AB \\parallel A'B'$). Áp dụng tính chất giao tuyến của hai mặt phẳng chứa hai đường thẳng song song, giao tuyến của $(AMN)$ và $(A'B'C')$ đi qua điểm $M$ (hoặc $N$) và song song với $A'B'$ (và $B'C'$) (Đúng).\nd) [VD] Mặt phẳng $(\\alpha)$ song song với đáy $(ABC)$ và đi qua trung điểm của $CC'$ sẽ cắt hình lăng trụ theo một thiết diện là tam giác $A''B''C''$ đồng dạng với tam giác $ABC$ theo tỉ số $k = \\frac{1}{2}$. Khi đó tỉ số diện tích là $k^2 = \\frac{1}{4}$, tức là diện tích thiết diện bằng một phần tư diện tích tam giác $ABC$ chứ không phải bằng một nửa (Sai).",
@@ -25632,7 +25640,16 @@
           "lessonId": "T11_C4_B13",
           "lessonTitle": "Bài 10. Đường thẳng và mặt phẳng trong không gian"
         },
-        "_bankEditedTs": 1798528741014
+        "_bankEditedTs": 1798783556842,
+        "_sharedFromAdminBank": true,
+        "_sharedSource": "published_exam_pool",
+        "_v92NormDone": true,
+        "_v93VerifiedDone": true,
+        "_v91FastCleaned": true,
+        "_noQVisual": false,
+        "_teacherOverride": true,
+        "_gdpt2018Approved": true,
+        "_lockedLevel": true
       },
       {
         "id": "AI_DE_11_89009_D04_0_Q14",
@@ -29666,7 +29683,7 @@
         "subtopic_tag": "SO_GAN_DUNG_LAM_TRON",
         "realworld_archetype": "sensor_network_data",
         "realworld_scene": "sensor_network_data",
-        "q": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 thiết bị kết nối như sau: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Hãy tính giá trị trung vị của mẫu số liệu trên. [DIAGRAM:{\"diagramType\":\"freq_table\",\"row1Label\":\"Thời gian (s)\",\"row2Label\":\"Số thiết bị\",\"groups\":[\"10-20\",\"20-30\",\"30-40\",\"40-50\"],\"freqs\":[3,4,2,1]}]",
+        "q": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 thiết bị kết nối như sau: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Hãy tính giá trị trung vị của mẫu số liệu trên.",
         "answer": "23,5",
         "solution": "Bước 1: Sắp xếp mẫu số liệu theo thứ tự không giảm: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45.\nBước 2: Vì cỡ mẫu $n = 10$ là số chẵn, trung vị là trung bình cộng của hai giá trị chính giữa là số thứ 5 và số thứ 6.\nBước 3: Giá trị trung vị là $\\frac{22 + 25}{2} = 23,5$.\nVậy đáp số là 23,5.",
         "_slotContract": {
@@ -29676,7 +29693,14 @@
           "lessonTitle": "Bài tập cuối chương V",
           "chapterId": "T10_C5",
           "slotIndex": 17
-        }
+        },
+        "_bankEditedTs": 1798783964470,
+        "_v91FastCleaned": true,
+        "_v92NormDone": true,
+        "_v93VerifiedDone": true,
+        "_noQVisual": true,
+        "_teacherOverride": true,
+        "_gdpt2018Approved": true
       },
       {
         "id": "AI_DE_10_50652_D03_2_Q19",
@@ -30761,7 +30785,13 @@
           "lessonTitle": "Bài 10. Vectơ trong mặt phẳng tọa độ",
           "chapterId": "T10_C4",
           "slotIndex": 11
-        }
+        },
+        "_bankEditedTs": 1798784069220,
+        "_v91FastCleaned": true,
+        "_v92NormDone": true,
+        "_v93VerifiedDone": true,
+        "_teacherOverride": true,
+        "_gdpt2018Approved": true
       },
       {
         "id": "AI_DE_10_50652_D05_4_Q13",
