@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2027-01-01T03:42:48.864Z",
+  "updatedAt": "2027-01-01T03:43:37.988Z",
   "acceptedRules": [
     {
       "id": "TOVR_my60zl44",
@@ -515,25 +515,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_V91_1798587055426_44",
-      "title": "Phủ định của mệnh đề ∀ x ∈ ℝ, x 2 + 1 &gt; 0 là mệnh đề nào?",
-      "canonicalTitle": "Phủ định của mệnh đề ∀ x ∈ ℝ, x 2 + 1 &gt; 0 là mệnh đề nào?",
-      "grade": "10",
-      "chapterId": "T10_C1",
-      "lessonId": "T10_C1_B1",
-      "level": "NB",
-      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (00:49:13 30/12/2026).",
-      "manualOverride": true,
-      "updatedAt": "1/1/2027",
-      "chapterTitle": "Chương 1. Mệnh đề và Tập hợp",
-      "lessonTitle": "Bài 1. Mệnh đề",
-      "archetypeKey": "T10_C1__DE_DINH_GT_MENH_NAO_PHU",
-      "sceneKey": "",
-      "sceneKeys": [],
-      "mergedCount": 603979776,
-      "levelTier": "chuan"
-    },
     {
       "id": "PAT_V91_1798639407480_53",
       "title": "Số các số hạng trong khai triển của nhị thức ( x + 2 ) 5 là",
@@ -1810,6 +1791,19 @@
       "methodSummary": "a) Tổng số học sinh là 5 + 12 + 9 + 4 = 30 (Đúng). b) Trung vị nằm ở vị trí thứ 15 và 16, thuộc nhóm [20; 30) (Đúng). c) Q_1 là giá trị tại vị trí 30/4 = 7,5, thuộc nhóm [20; 30) (Sai). d) Q_1 = 20 + \\frac{7,5 - 5}{12} \\",
       "sceneKey": "",
       "createdAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_MOVED_1798775015480",
+      "title": "Công ty viễn thông thực hiện khảo sát thời gian gián đo",
+      "canonicalTitle": "Công ty viễn thông thực hiện khảo sát thời gian gián đo",
+      "grade": "12",
+      "chapterId": "T12_C3",
+      "lessonId": "T12_C3_B10",
+      "level": "TH",
+      "sceneKey": "",
+      "methodSummary": "Dạng toán thực tế đã di chuyển chuẩn về Toán 12 – T12_C3 [TH].",
+      "manualOverride": true,
+      "updatedAt": "10:43:35 1/1/2027"
     }
   ],
   "runtimePatches": [
