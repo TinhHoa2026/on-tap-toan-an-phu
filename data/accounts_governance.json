@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2026-12-31T00:55:53.629Z",
+  "updatedAt": "2027-01-01T03:05:47.275Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -70,6 +70,21 @@
   },
   "deletedAccountEmails": {},
   "accounts": [
+    {
+      "id": "ACC_mycepnkp",
+      "email": "giaap2@gmail.com",
+      "role": "teacher",
+      "fullName": "KIỀU CÔNG GIA",
+      "cls": "TỔ TOÁN",
+      "phone": "0389293414",
+      "note": "Toán",
+      "status": "pending",
+      "adminNote": "",
+      "passHash": "v41p:db2a6faca50a5ba6",
+      "createdAt": "10:01:55 1/1/2027",
+      "updatedTs": 1798772515225,
+      "_fromCloudSheets": true
+    },
     {
       "id": "ACC_my9dgzpx",
       "email": "andongnguyentrieu@gmail.com",
