@@ -1,6 +1,6 @@
 {
   "version": "36.0",
-  "updatedAt": "2027-01-01T05:35:02.897Z",
+  "updatedAt": "2027-01-01T05:36:17.834Z",
   "acceptedRules": [
     {
       "id": "ACC_my6zodag_6wb",
@@ -1157,8 +1157,8 @@
       "_fp": "cho hàm số y = x^3 - 3x^2 + 2 xét tính đúng sai của các khẳng định sau",
       "grade": "12",
       "chapterId": "T12_C1",
-      "lessonId": "T12_C1_B1",
-      "level": "VD",
+      "lessonId": "T12_C1_BT",
+      "level": "TH",
       "source": "teacher_pasted_realworld",
       "subtopic_tag": "T12_C1_EDIT_018",
       "title": "Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng địn",
@@ -1173,7 +1173,8 @@
       "sceneKeys": [],
       "mergedCount": 2415919104,
       "levelTier": "chuan",
-      "updatedAt": "1/1/2027"
+      "updatedAt": "1/1/2027",
+      "manualOverride": true
     },
     {
       "id": "PAT_EDIT_mycggeuc",
