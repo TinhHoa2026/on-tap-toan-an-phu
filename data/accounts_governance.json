@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2027-01-01T16:11:33.319Z",
+  "updatedAt": "2027-01-01T16:18:42.665Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -85,11 +85,11 @@
       "cls": "TỔ TOÁN",
       "phone": "0917905632",
       "note": "GV toán khối 10",
-      "status": "pending",
+      "status": "approved",
       "adminNote": "",
       "passHash": "v41p:aad7468e0b7ba4d3",
       "createdAt": "21:47:19 1/1/2027",
-      "updatedTs": 1798814839528,
+      "updatedTs": 1798820322665,
       "_fromCloudSheets": true
     },
     {
