@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T13:14:08.314Z",
+  "updatedAt": "2027-01-01T15:15:22.492Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_my7d64sx",
-      "qFp": "một phòng khám dinh dưỡng thống kê số lượng bệnh nhân đến khám trong một tuần ghi nhận tập hợp học viên tham g",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một phòng khám dinh dưỡng thống kê số lượng bệnh nhân đến khám trong một tu\"",
-      "updatedAt": "28/12/2026"
-    },
     {
       "id": "TOVR_my7dd6er",
       "qFp": "một kiến trúc sư thiết kế một cổng vòm parabol có chiều rộng mặt đất là 12 m và chiều cao là h giả sử phương t",
@@ -318,6 +311,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Trong hệ trục tọa độ Oxyz (đơn vị: mét) gắn với khu du lịch Núi Cấm, tuyến \"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd4wvsq",
+      "qFp": "cho hàm số y=f x = frac x^ 2 +3 x-1 có đồ thị c",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Cho hàm số y=f(x)=x2+3x-1 có đồ thị (C).\"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
@@ -503,6 +503,14 @@
       "id": "OVR_myd0kz03",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Trong hệ trục tọa độ Oxyz (đơn vị: mét) gắn với khu du lịch Núi Cấm, tuyến \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd4wvsq",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [ĐS] cho câu \"Cho hàm số y=f(x)=x2+3x-1 có đồ thị (C).\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
@@ -1844,6 +1852,21 @@
       ],
       "mergedCount": 1.0829499463668507e+33,
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_myd0la2s",
+      "_fp": "trong hệ trục tọa độ oxyz đơn vị mét gắn với khu du lịch núi cấm tuyến cáp treo vắt qua đỉnh một trụ đỡ cáp nê",
+      "grade": "12",
+      "chapterId": "T12_C2",
+      "lessonId": "T12_C2_B7",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T12_C2_EDIT_660",
+      "title": "Dạng GV chuẩn hóa (T12_C2 · VD): Trong hệ trục tọa độ $Oxyz$ (đơn vị: mét) gắn với khu du lịch Núi Cấ",
+      "exemplarStem": "Trong hệ trục tọa độ $Oxyz$ (đơn vị: mét) gắn với khu du lịch Núi Cấm, tuyến cáp treo vắt qua đỉnh một trụ đỡ cáp nên gồm hai đoạn thẳng: từ nhà ga $A(0;0;10)$ dưới chân núi đến đỉnh trụ $B(1200;300;410)$, rồi từ $B$ đến",
+      "methodSummary": "Áp dụng quy tắc hình hộp, biểu thức tọa độ các phép toán vectơ, khoảng cách và tích vô hướng trong không gian $Oxyz$. Thực hiện tính toán theo dữ kiện đề bài (làm tròn đúng quy định nếu có), ta được đáp số **338**.",
+      "sceneKey": "",
+      "createdAt": "1/1/2027"
     }
   ]
 }
