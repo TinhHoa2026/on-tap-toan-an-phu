@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2027-01-01T03:05:47.275Z",
+  "updatedAt": "2027-01-01T03:06:10.200Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -78,11 +78,11 @@
       "cls": "TỔ TOÁN",
       "phone": "0389293414",
       "note": "Toán",
-      "status": "pending",
+      "status": "approved",
       "adminNote": "",
       "passHash": "v41p:db2a6faca50a5ba6",
       "createdAt": "10:01:55 1/1/2027",
-      "updatedTs": 1798772515225,
+      "updatedTs": 1798772770200,
       "_fromCloudSheets": true
     },
     {
