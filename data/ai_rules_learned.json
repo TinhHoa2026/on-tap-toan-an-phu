@@ -1,6 +1,6 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T06:14:29.227Z",
+  "updatedAt": "2027-01-01T06:24:32.783Z",
   "acceptedRules": [
     {
       "id": "TOVR_my73tw77",
@@ -525,25 +525,6 @@
     }
   ],
   "learnedPatterns": [
-    {
-      "id": "PAT_V91_1798625217384_18",
-      "title": "Cho đoạn thẳng AB có trung điểm là I. Với điểm M bất kì, khẳ",
-      "canonicalTitle": "Cho đoạn thẳng AB có trung điểm là I. Với điểm M bất kì, khẳ",
-      "grade": "10",
-      "chapterId": "T10_C4",
-      "lessonId": "T10_C4_B9",
-      "level": "NB",
-      "methodSummary": "Mẫu câu chuẩn 0 lỗi đã được Admin thẩm định & xác nhận (17:04:40 30/12/2026).",
-      "manualOverride": true,
-      "updatedAt": "1/1/2027",
-      "chapterTitle": "Chương 4. Vectơ",
-      "lessonTitle": "Bài 9. Tích của một vectơ với một số",
-      "archetypeKey": "T10_C4__AB_BAT_DIEM_DOAN_KHA_KI",
-      "sceneKey": "",
-      "sceneKeys": [],
-      "mergedCount": 4831838208,
-      "levelTier": "chuan"
-    },
     {
       "id": "PAT_V91_1798625217384_7",
       "title": "Cho tam giác ABC có trọng tâm G. Khẳng định nào sau đây đúng",
@@ -1850,6 +1831,21 @@
       "exemplarStem": "Một trạm phát sóng Wi-Fi ghi lại thời gian truy cập (giây) của 10 thiết bị kết nối như sau: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Hãy tính giá trị trung vị của mẫu số liệu trên.",
       "methodSummary": "Bước 1: Sắp xếp mẫu số liệu theo thứ tự không giảm: 12; 15; 18; 20; 22; 25; 28; 30; 35; 45. Bước 2: Vì cỡ mẫu $n = 10$ là số chẵn, trung vị là trung bình cộng của hai giá trị chính giữa là số thứ 5 và số thứ 6. Bước 3: G",
       "sceneKey": "sensor_network_data",
+      "createdAt": "1/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_mycly8el",
+      "_fp": "cho hai mệnh đề p \"tứ giác abcd là hình vuông\" và q \"tứ giác abcd có hai đường chéo bằng nhau\" phát biểu nào s",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "lessonId": "T10_C1_B1",
+      "level": "TH",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C1_EDIT_781",
+      "title": "Dạng GV chuẩn hóa (T10_C1 · TH): Cho hai mệnh đề $P$: \"Tứ giác $ABCD$ là hình vuông\" và $Q$: \"Tứ giác",
+      "exemplarStem": "Cho hai mệnh đề $P$: \"Tứ giác $ABCD$ là hình vuông\" và $Q$: \"Tứ giác $ABCD$ có hai đường chéo bằng nhau\". Phát biểu nào sau đây đúng về mệnh đề kéo theo $P\\RightarrowQ$?",
+      "methodSummary": "Mệnh đề kéo theo $P\\RightarrowQ$ được phát biểu dưới dạng \"Nếu $P$ thì $Q$\", tức là: \"Nếu tứ giác $ABCD$ là hình vuông thì tứ giác $ABCD$ có hai đường chéo bằng nhau\". Khi $P\\RightarrowQ$ là mệnh đề đúng, $P$ là điều kiệ",
+      "sceneKey": "",
       "createdAt": "1/1/2027"
     }
   ]
