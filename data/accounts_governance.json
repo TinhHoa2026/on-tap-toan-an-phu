@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2027-01-01T03:12:58.253Z",
+  "updatedAt": "2027-01-01T03:13:38.256Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -68,12 +68,23 @@
       "updatedTs": 1798676131093
     }
   },
-  "deletedAccountEmails": {
-    "giaap2@gmail.com": {
-      "updatedTs": 1798773178251
-    }
-  },
+  "deletedAccountEmails": {},
   "accounts": [
+    {
+      "id": "ACC_mycf4q1c",
+      "email": "giaap2@gmail.com",
+      "role": "teacher",
+      "fullName": "KIỀU CÔNG GIA",
+      "cls": "TỔ TOÁN",
+      "phone": "",
+      "note": "Admin cấp & duyệt trực tiếp",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:1f63cb9f85b31e50",
+      "customLimits": null,
+      "createdAt": "10:13:38 1/1/2027",
+      "updatedTs": 1798773218256
+    },
     {
       "id": "ACC_my9dgzpx",
       "email": "andongnguyentrieu@gmail.com",
