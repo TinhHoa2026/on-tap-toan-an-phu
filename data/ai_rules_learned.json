@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T15:27:00.041Z",
+  "updatedAt": "2027-01-01T15:29:20.289Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_my7du4vj",
-      "qFp": "một câu lạc bộ bơi lội tổ chức giải đấu thường niên và khảo sát chi phí tổng cộng c x triệu đồng để vận hành c",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một câu lạc bộ bơi lội tổ chức giải đấu thường niên và khảo sát chi phí tổn\"",
-      "updatedAt": "28/12/2026"
-    },
     {
       "id": "TOVR_my87a4xw",
       "qFp": "hai đường thẳng song song a và b có khoảng cách bằng 5 m đường thẳng c cắt a và b lần lượt tại a và b biết góc",
@@ -318,6 +311,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Tại một cánh đồng ở An Giang, một thiết bị bay không người lái (drone) được\"",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_myd5eu8w",
+      "qFp": "cho hình lập phương abcd a'b'c'd' có cạnh bằng 4 tính tích vô hướng overrightarrow ac overrightarrow b'c",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hình lập phương (ABCD.A'B'C'D') có cạnh bằng 4. Tính tích vô hướng AC.B\"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
@@ -527,6 +527,14 @@
       "id": "OVR_myd5bu13",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Tại một cánh đồng ở An Giang, một thiết bị bay không người lái (drone) được\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "OVR_myd5eu8w",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hình lập phương (ABCD.A'B'C'D') có cạnh bằng 4. Tính tích vô hướng AC.B\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "1/1/2027"
