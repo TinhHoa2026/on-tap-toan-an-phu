@@ -1229,7 +1229,7 @@ function otapStripMismatchedRealworldVisual(qObj){
     const stripSolVis=(s)=>String(s||"").replace(/<div class="otap-sol-vis-wrap"[^>]*>[\s\S]*?<\/svg><\/div><\/div>/gi,blk=>/(?:Bảng biến thiên|Đồ thị hàm số|Sơ đồ hợp lực)/i.test(blk)?blk:"");
     qObj.solution=stripTags(stripSolVis(qObj.solution));
     if(qObj._rawSource&&qObj._rawSource.solution)qObj._rawSource.solution=stripTags(stripSolVis(qObj._rawSource.solution));
-    if(resolvedScene&&resolvedScene.scene&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){
+    if(!qObj._noSolVisual&&resolvedScene&&resolvedScene.scene&&window.MATH_SVG_ENGINE&&typeof window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg==="function"){
       const solSvg=window.MATH_SVG_ENGINE.renderDualModeRealWorldSvg(resolvedScene.scene,{...(resolvedScene.params||{}),contextText:plainQ,solutionText:plainSol},true);
       if(solSvg)qObj.solution=`<div class="otap-sol-vis-wrap" style="margin:6px 0 8px;"><div style="font-size:0.82rem;font-weight:700;color:#059669;margin-bottom:3px;">🎨 Hình minh họa lời giải (bổ sung đường phụ &amp; tô màu trực quan):</div>${solSvg}</div>`+qObj.solution;
     }
@@ -1268,7 +1268,7 @@ function ensureVisualConsistency(qHtml,isSolutionMode,qObj){if(!qHtml||typeof qH
 let out=renderDiagramTagInText(cleanedInput,isSolutionMode,qObj);out=autoParsePlainVariationBlock(out);out=autoParsePlainFreqTableBlock(out);if(!isSolutionMode){out=otapSanitizeRenderedQuestionVisuals(out,false);}if(isSolutionMode)return out;if(!isSolutionMode&&/bảng biến thiên/i.test(out)&&!otapHasRealVisualMedia(out,true)){const vImg=synthesizeVariationTableFromQuestion(out,qObj);if(/như sau\s*:/i.test(out)){out=out.replace(/(như sau\s*:)/i,`$1${vImg}`);}else{out+=vImg;}}
 const asksToReadGraph=/hình vẽ bên|đường cong trong hình|đồ thị như hình|như hình vẽ|hình bên dưới/i.test(out);if(!isSolutionMode&&asksToReadGraph&&!otapHasRealVisualMedia(out,false)){const ratMatch=out.match(/y\s*=\s*\\frac\{\s*([+-]?\d*)\s*x\s*([+-]\s*\d+)?\s*\}\{\s*([+-]?\d*)\s*x\s*([+-]\s*\d+)?\s*\}/i);if(ratMatch){const a1=ratMatch[1]==="-"?-1:(ratMatch[1]===""||ratMatch[1]==="+"?1:Number(ratMatch[1]));const b1=ratMatch[2]?Number(ratMatch[2].replace(/\s+/g,"")):0;const c1=ratMatch[3]==="-"?-1:(ratMatch[3]===""||ratMatch[3]==="+"?1:Number(ratMatch[3]));const d1=ratMatch[4]?Number(ratMatch[4].replace(/\s+/g,"")):0;const va=c1!==0?+(-d1/c1).toFixed(2):1;const ha=c1!==0?+(a1/c1).toFixed(2):2;const k=c1!==0?+((b1*c1-a1*d1)/(c1*c1)).toFixed(2):-1;out+=drawFunctionGraphPng({kind:"rational",va,ha,k});}else{const inferredSpec=inferFunctionGraphSpecFromCorrectOption(qObj);if(inferredSpec){out+=drawFunctionGraphPng(inferredSpec);}else if(/parabol|y\s*=\s*-?\s*\d*\s*x\^2/i.test(out)){const pm=out.replace(/\$/g,"").replace(/\s+/g,"").match(/y=([+-]?\d*)x\^2(?:([+-]?\d*)x)?([+-]\d+)?/i);const pa=pm?parseCoeffToken(pm[1],1):-1,pb=pm&&pm[2]!==undefined?parseCoeffToken(pm[2],1):4,pc=pm&&pm[3]?parseCoeffToken(pm[3],0):0;out+=drawFunctionGraphPng({kind:"parabola",a:pa||-1,b:pb,c:pc});}else if(/tiệm cận|phân thức|\\frac/i.test(out)){out+=drawFunctionGraphPng({kind:"rational",va:-1,ha:2,k:-3});}else{out+=drawFunctionGraphPng({kind:"cubic_pos",a:1,b:0,c:-3,d:1});}}}
 if(!isSolutionMode&&!otapHasRealVisualMedia(out,true)){const mentionsGrouped=/mẫu số liệu ghép nhóm/i.test(out);const alreadyGivenParams=/\[\s*\d+\s*;\s*\d+\s*[\)\]]|tứ phân vị|khoảng biến thiên\s*R|phương sai\s*s|độ lệch chuẩn\s*s|Q_1|Q_3|s\^2/i.test(out);const asksFromTable=/như bảng|bảng tần số|bảng sau|xét tính đúng sai|của\s*\d+\s*học sinh/i.test(out);if(mentionsGrouped&&asksFromTable&&!alreadyGivenParams){out+=buildContextAwareFallbackFreqTable(out);}}
-if(!otapHasRealVisualMedia(out,true)){
+if(!otapHasRealVisualMedia(out,true)&&!((!isSolutionMode&&qObj&&qObj._noQVisual)||(isSolutionMode&&qObj&&qObj._noSolVisual))){
   const _plainVis=otapStripHtmlKeepTokens(out);
   const _svgRw=(scName,paramsObj)=>{
     if(!otapIsRealworldSceneCompatible(scName,_plainVis,paramsObj,qObj&&qObj.grade))return"";
@@ -2184,6 +2184,14 @@ function otapSolutionNeedsAuxFigure(qObj,rawQ,solPlain,qPlain){
 }
 function otapEnsureDualModeSolutionVisual(qObj){
 if(!qObj||!qObj.solution)return qObj;
+if(qObj._noSolVisual){
+  const _hasExpSol=/<svg\b|<img\b|\[(?:DIAGRAM|WEB_MODEL):/i.test(String((qObj._rawSource&&qObj._rawSource.solution)||""));
+  if(!_hasExpSol){
+    if(typeof otapExtractBalancedDivBlocks==="function"){qObj.solution=otapExtractBalancedDivBlocks(String(qObj.solution||""),/class="[^"]*\botap-sol-vis-wrap\b/i,()=>"");}
+    return qObj;
+  }
+  qObj._noSolVisual=false;
+}
 const rawQ=String((qObj._rawSource&&qObj._rawSource.q)||qObj.q||"");
 const rawSol=String((qObj._rawSource&&qObj._rawSource.solution)||qObj.solution||"");
 let solStr=String(qObj.solution||"");
@@ -6350,6 +6358,10 @@ function saveEditedQuestionInBank(){
     answer:updated.answer,
     solution:rawSol
   };
+  const _hasNewQVis=/<svg\b|<img\b|\[(?:DIAGRAM|WEB_MODEL):/i.test(rawQ);
+  const _hasNewSolVis=/<svg\b|<img\b|\[(?:DIAGRAM|WEB_MODEL):/i.test(rawSol);
+  if(_hasNewQVis)updated._noQVisual=false;
+  if(_hasNewSolVis)updated._noSolVisual=false;
   updated._mtNormalized=false;
   applyMathTypeConversionToQuestion(updated,true);
   if(typeof otapStripMismatchedRealworldVisual==="function")otapStripMismatchedRealworldVisual(updated);

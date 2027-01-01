@@ -6681,6 +6681,13 @@ function auditQuestionForMastery10LevelsV95(q){
   const plainQ=stripPlain(rawQ);
   const plainSol=stripPlain(rawSol);
 
+  // Cổng GDPT 2018: Chặn dùng đạo hàm cấp hai y''/f''(x) cho bài cực trị/tối ưu Toán 12 (và các bài không phải Bài 33 Toán 11)
+  const _isLegitT11B33=(String(q.grade)==="11"&&/T11_C9_B33|gia\s*tốc\s*tức\s*thời|đạo\s*hàm\s*cấp\s*(?:hai|2)/i.test(String(q.lessonId||"")+" "+plainQ));
+  const _usesY2Sol=/(?:(?<![a-zA-Z])(?:y|f|g|h|C|V|S|P|R|L)\s*(?:''|′′|″|\^\{\s*''\s*\}|\^\{\s*\\prime\\prime\s*\})(?![a-zA-Z0-9])|\\frac\{\s*d\^2\s*[yf]\s*\}\{\s*d\s*x\^2\s*\}|đạo\s*hàm\s*cấp\s*(?:hai|2)|quy\s*tắc\s*(?:2|hai)\s*tìm\s*cực\s*trị)/i.test(rawSol+" "+plainSol);
+  if(_usesY2Sol&&!_isLegitT11B33){
+    issues.push({code:"GDPT2018_Y2_FORBIDDEN",severity:"hard",msg:"Lời giải dùng đạo hàm cấp 2 (y'') không đúng chuẩn SGK GDPT 2018 — cần đổi sang xét dấu y' / Bảng biến thiên"});
+  }
+
   // Cổng 1: Lời giải chi tiết (bắt buộc cho Tháp 10 Tầng để HS tự học & vá lỗ hổng)
   if(plainSol.length<10){
     issues.push({code:"NO_SOLUTION",severity:"soft",msg:"Thiếu lời giải chi tiết (học sinh làm sai trên Tháp sẽ không có hướng dẫn vá lỗ hổng)"});
@@ -7314,6 +7321,8 @@ function ensureMasteryAuditorModalV95(){
           +"<button type='button' id='v95-tab-issues' class='btn btn-sm' style='background:#5b21b6;color:#fff;' onclick=\"window.OTAP_V95.switchAuditorTab('issues')\">🔎 Câu cần chuẩn hóa</button>"
           +"<button type='button' id='v95-tab-history' class='btn btn-outline btn-sm' onclick=\"window.OTAP_V95.switchAuditorTab('history')\">📜 Lịch sử &amp; Hoàn tác</button>"
           +"<button type='button' id='v95-tab-coverage' class='btn btn-outline btn-sm' onclick=\"window.OTAP_V95.switchAuditorTab('coverage')\">📊 Độ phủ 10 Tầng</button>"
+          +"<button type='button' id='v108-btn-open-y2' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#b91c1c;font-weight:800;' onclick=\"window.OTAP_V107&&window.OTAP_V107.openY2AuditorV108()\">📊 Sửa câu y'' (GDPT 2018)</button>"
+          +"<button type='button' id='v108-btn-open-autofill' class='btn btn-sm' style='background:linear-gradient(135deg,#059669,#0284c7);color:#fff;font-weight:800;' onclick=\"window.OTAP_V107&&window.OTAP_V107.openMasteryAutoFillV108()\">🤖 AI Tự soạn bù đủ Tháp (1–3 Khối)</button>"
           +"<button type='button' class='btn btn-ghost btn-sm' onclick=\"document.getElementById('v95-mastery-auditor-modal').classList.add('hidden')\">✖ Đóng</button>"
         +"</div>"
       +"</div>"
@@ -7601,7 +7610,8 @@ function renderCoverageTableV95(host){
     chs.forEach(function(c){
       if(chFilter!=="ALL"&&c.id!==chFilter)return;
       (c.lessons||[]).forEach(function(l){
-        const sub=readyQs.filter(function(q){return String(q.grade)===g&&String(q.lessonId)===l.id;});
+        const _lNorm=String(l.id||"").toUpperCase().replace(/_BTCC$/,"_BT");
+        const sub=readyQs.filter(function(q){if(String(q.grade)!==g)return false;const ql=String(q.lessonId||"").toUpperCase();return ql===String(l.id||"").toUpperCase()||ql.replace(/_BTCC$/,"_BT")===_lNorm;});
         let nb=0,th=0,vd=0,tf=0,sh=0;
         sub.forEach(function(q){
           const lv=String(q.level||"TH").toUpperCase();
@@ -7629,7 +7639,10 @@ function renderCoverageTableV95(host){
   });
 
   host.innerHTML=
-    "<div style='font-size:0.81rem;color:#334155;margin-bottom:8px;'>💡 <b>Chuẩn khuyến nghị cho Tháp 10 Tầng (Theo Bài):</b> Mỗi bài nên có tối thiểu <b>4 câu NB, 3 câu TH, 3 câu VD</b> đạt chuẩn (0 lỗi) để đủ xoay vòng từ Level 1 → Level 10 và Vòng Vá Lỗ Hổng.</div>"
+    "<div style='display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border:1.5px solid #6ee7b7;margin-bottom:10px;'>"
+      +"<div style='font-size:0.82rem;color:#1e293b;flex:1;min-width:240px;'>💡 <b>Chuẩn Tháp 10 Tầng (Theo Bài):</b> Tối thiểu <b>4 NB · 3 TH · 3 VD</b> đạt chuẩn 0 lỗi (Level 1 → Level 10 &amp; Vá Lỗ Hổng). Bấm nút bên phải để AI <b>tự động soạn bù lần lượt hết các bài thiếu (1, 2 hoặc 3 khối)</b>, kiểm chứng 10 cổng, tách câu trùng &amp; tự nạp Ngân hàng không chạm trần bộ nhớ!</div>"
+      +"<button type='button' class='btn btn-success btn-sm' style='background:linear-gradient(135deg,#059669,#0284c7);border:none;font-weight:800;white-space:nowrap;' onclick=\"window.OTAP_V107&&window.OTAP_V107.openMasteryAutoFillV108()\">🤖 AI Tự động soạn bù đủ Tháp (1–3 Khối)</button>"
+    +"</div>"
     +"<div style='overflow-x:auto;'><table style='width:100%;border-collapse:collapse;font-size:0.82rem;background:#fff;'>"
       +"<thead><tr style='background:#f1f5f9;'>"
         +"<th style='padding:7px;border:1px solid #cbd5e1;'>Khối / Chương</th>"
@@ -7799,7 +7812,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20270101v107";
+    sc.src="js/otap_staff_bundle_v98.js?v=20270101v108";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -7899,17 +7912,20 @@ function installPerformanceOptimizationsV98(){
         if(pqm&&isStaffV98()&&qArg&&typeof qArg==="object"&&qArg.id){
           const oldBar=document.getElementById("v106-prev-del-vis-bar");
           if(oldBar)oldBar.remove();
-          const hasQVis=/<svg\b|<img\b|\[DIAGRAM:/i.test(String(qArg.q||""));
-          const hasSolVis=/<svg\b|<img\b|\[DIAGRAM:/i.test(String(qArg.solution||""));
-          if(hasQVis||hasSolVis){
-            const box=pqm.querySelector(".modal-box")||pqm;
+          const box=pqm.querySelector(".modal-box")||pqm;
+          const domHtml=String(box.innerHTML||"");
+          const hasQVis=/<svg\b|<img\b|\[(?:DIAGRAM|WEB_MODEL):/i.test(String(qArg.q||"")+" "+String((qArg._rawSource&&qArg._rawSource.q)||""));
+          const hasSolVis=/<svg\b|<img\b|\[(?:DIAGRAM|WEB_MODEL):|otap-sol-vis-wrap/i.test(String(qArg.solution||"")+" "+String((qArg._rawSource&&qArg._rawSource.solution)||""))||/otap-sol-vis-wrap|Hình minh họa lời giải|Bảng biến thiên minh họa/i.test(domHtml);
+          const anyDomSvg=Boolean(box.querySelector("svg:not(.mt-sqrt-svg):not(.mt-hat-svg):not(.mt-delim-svg), img, .otap-sol-vis-wrap, .ms-svg-wrap"));
+          if(hasQVis||hasSolVis||anyDomSvg){
             const bar=document.createElement("div");
             bar.id="v106-prev-del-vis-bar";
-            bar.style.cssText="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:8px 0 4px;padding:6px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;";
+            bar.style.cssText="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin:8px 0 4px;padding:7px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;";
             const qidEsc=String(qArg.id).replace(/'/g,"\\'");
-            bar.innerHTML="<span style='font-size:0.78rem;color:#991b1b;font-weight:700;margin-right:auto;'>Hình sai? Xóa nhanh tại đây:</span>"
-              +(hasQVis?"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#dc2626;font-weight:700;padding:2px 9px;font-size:0.75rem;' onclick=\"window.OTAP_V70&&window.OTAP_V70.deleteQuestionVisualDirect('"+qidEsc+"','question')\">🗑️ Xóa hình Đề bài</button>":"")
-              +(hasSolVis?"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#dc2626;font-weight:700;padding:2px 9px;font-size:0.75rem;' onclick=\"window.OTAP_V70&&window.OTAP_V70.deleteQuestionVisualDirect('"+qidEsc+"','solution')\">🗑️ Xóa hình Lời giải</button>":"");
+            bar.innerHTML="<span style='font-size:0.78rem;color:#991b1b;font-weight:700;margin-right:auto;'>Hình sai? Xóa sạch để vẽ lại:</span>"
+              +(hasQVis||anyDomSvg?"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#dc2626;font-weight:700;padding:2px 8px;font-size:0.74rem;' onclick=\"window.OTAP_V107&&window.OTAP_V107.deleteVisualDirectV108('"+qidEsc+"','question')\">🗑️ Xóa hình Đề bài</button>":"")
+              +(hasSolVis||anyDomSvg?"<button type='button' class='btn btn-outline btn-sm' style='border-color:#b91c1c;color:#b91c1c;background:#fff;font-weight:700;padding:2px 8px;font-size:0.74rem;' onclick=\"window.OTAP_V107&&window.OTAP_V107.deleteVisualDirectV108('"+qidEsc+"','solution')\">🗑️ Xóa hình Lời giải</button>":"")
+              +"<button type='button' class='btn btn-danger btn-sm' style='font-weight:700;padding:2px 8px;font-size:0.74rem;' onclick=\"window.OTAP_V107&&window.OTAP_V107.deleteVisualDirectV108('"+qidEsc+"','both')\">🧹 Xóa sạch cả 2</button>";
             const footer=box.querySelector(".modal-footer");
             if(footer&&footer.parentNode===box)box.insertBefore(bar,footer);
             else box.appendChild(bar);
@@ -9278,6 +9294,8 @@ function ensureAdminBugReviewButtonsV107(){
       +"<div style='display:flex;gap:8px;flex-wrap:wrap;'>"
       +"<button type='button' id='v107-adm-bug-btn' class='btn btn-danger btn-sm' style='font-weight:800;' onclick='window.OTAP_V94&&window.OTAP_V94.openBugInboxModal()'>🚩 Rà soát Báo lỗi HS/GV ("+openCnt+" chưa xử lý)</button>"
       +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#0f766e;color:#0f766e;font-weight:700;' onclick='window.OTAP_V84&&window.OTAP_V84.openAuditModal(\"t11_deriv\")'>📐 Rà soát Đạo hàm K11 → C9</button>"
+      +"<button type='button' class='btn btn-outline btn-sm' style='border-color:#dc2626;color:#b91c1c;background:#fff;font-weight:800;' onclick='window.OTAP_V107&&window.OTAP_V107.openY2AuditorV108()'>📊 Thống kê &amp; Sửa câu y'' (GDPT 2018)</button>"
+      +"<button type='button' class='btn btn-sm' style='background:linear-gradient(135deg,#059669,#0284c7);color:#fff;font-weight:800;' onclick='window.OTAP_V107&&window.OTAP_V107.openMasteryAutoFillV108()'>🤖 AI Tự soạn bù đủ Tháp 10 Tầng</button>"
       +"</div>";
     const firstCard=admView.querySelector(".card");
     if(firstCard&&firstCard.parentNode)firstCard.parentNode.insertBefore(barCard,firstCard);
@@ -9354,10 +9372,51 @@ function bootV107Core(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootV107Core);
 else bootV107Core();
 
+async function ensureStaffV108Ready(){
+  if(!global.OTAP_V108){
+    if(global.OTAP_V98&&typeof global.OTAP_V98.ensureStaffBundle==="function"){
+      await global.OTAP_V98.ensureStaffBundle();
+    }else if(typeof ensureStaffBundleLoadedV98==="function"){
+      await ensureStaffBundleLoadedV98();
+    }
+  }
+  return Boolean(global.OTAP_V108);
+}
+
+async function openMasteryAutoFillV108Launcher(presetGrades){
+  const u=global.currentUser||{};
+  if(u.role!=="admin"&&u.role!=="teacher"){alert("Chức năng này dành cho Admin và Giáo viên.");return;}
+  if(await ensureStaffV108Ready()&&typeof global.OTAP_V108.openModal==="function"){
+    global.OTAP_V108.openModal(presetGrades);
+  }else{
+    alert("⏳ Đang nạp mô-đun V108, thầy vui lòng thử lại sau 2 giây.");
+  }
+}
+
+async function openY2AuditorV108Launcher(){
+  const u=global.currentUser||{};
+  if(u.role!=="admin"&&u.role!=="teacher"){alert("Chức năng này dành cho Admin và Giáo viên.");return;}
+  if(await ensureStaffV108Ready()&&typeof global.OTAP_V108.openY2Modal==="function"){
+    global.OTAP_V108.openY2Modal();
+  }else{
+    alert("⏳ Đang nạp mô-đun rà soát y'' (GDPT 2018), thầy vui lòng thử lại sau 2 giây.");
+  }
+}
+
+async function deleteVisualDirectV108Launcher(qId,kind){
+  await ensureStaffV108Ready();
+  if(global.OTAP_V70&&typeof global.OTAP_V70.deleteQuestionVisualDirect==="function"){
+    global.OTAP_V70.deleteQuestionVisualDirect(qId,kind);
+  }
+}
+
 global.OTAP_V107={
-  version:"107.0-teacher-login-bug-inbox-t11-yccd-nav-fast-ai",
+  version:"108.0-mastery-autofill-y2-gdpt2018-and-hard-delete-visual",
   findMatchedTeacherAccount:findMatchedTeacherAccountV107,
   updateTeacherLoginHint:updateTeacherLoginHintV107,
-  ensureAdminBugReviewButtons:ensureAdminBugReviewButtonsV107
+  ensureAdminBugReviewButtons:ensureAdminBugReviewButtonsV107,
+  openMasteryAutoFillV108:openMasteryAutoFillV108Launcher,
+  openY2AuditorV108:openY2AuditorV108Launcher,
+  deleteVisualDirectV108:deleteVisualDirectV108Launcher
 };
 })(window);
