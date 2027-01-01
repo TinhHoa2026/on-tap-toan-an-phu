@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-01T05:16:43.381Z",
+  "updatedAt": "2027-01-01T05:21:49.549Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_my6zly7t",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nhóm học sinh: $4, \" phải gắn đúng T10_C5/T10_C5_BT mức ĐS.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho mẫu số liệu không ghép nhóm về điểm kiểm tra môn Toán của một nhóm học sinh: $4, \" phải gắn đúng T10_C5/T10_C5_BT mức ĐS.",
-      "updatedAt": "28/12/2026"
-    },
     {
       "id": "ACC_my6zm2pd_ehg",
       "code": "GENERAL_ACCEPTED",
@@ -320,6 +313,13 @@
       "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một vận động viên nhảy dù thực hiện cú nhảy mô hình hóa trong không gian $Oxyz$ (với \" phải gắn đúng T12_C2/T12_C2_BT mức TH.",
       "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một vận động viên nhảy dù thực hiện cú nhảy mô hình hóa trong không gian $Oxyz$ (với \" phải gắn đúng T12_C2/T12_C2_BT mức TH.",
       "updatedAt": "1/1/2027"
+    },
+    {
+      "id": "TOVR_mycjpkob",
+      "qFp": "khảo sát thời gian tự học ở nhà đơn vị giờ/ngày của một số học sinh khối 12 thu được mẫu số liệu ghép nhóm như",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học sinh khối\"",
+      "updatedAt": "1/1/2027"
     }
   ],
   "errorRules": [
@@ -500,6 +500,14 @@
       "directive": "Tự chuẩn hóa MathType 20 luật R01–R20, bọc cặp $...$ cân đối và loại bỏ ký hiệu lỗi trước khi xuất.",
       "count": 1,
       "updatedAt": "25/12/2026"
+    },
+    {
+      "id": "OVR_mycjpkob",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [TH] → [ĐS] cho câu \"Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học sinh khối\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "1/1/2027"
     }
   ],
   "learnedPatterns": [
