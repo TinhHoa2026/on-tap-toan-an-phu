@@ -18708,237 +18708,120 @@ global.OTAP_V118 = {
 };
 })(window);
 
-/* === MODULE: v119_force_mount_bulk_delete_and_import_ui.js === */
+/* === MODULE: v120_dedup_bulk_delete_and_import_buttons.js === */
 (function(global){
 "use strict";
 
-function forceMountBulkDeleteEntryButtonsV119(){
-  const admPanel = document.getElementById("view-admin-panel");
-  if(admPanel && !document.getElementById("v119-btn-adm-bulkdel")){
-    const anchor = document.getElementById("v84-btn-admin-yccd")
-      || document.getElementById("v78-btn-sitewide-hygiene")
-      || admPanel.querySelector("button[onclick*='exportQuestionBankJsCode']")
-      || admPanel.querySelector(".panel-actions");
-    const btn = document.createElement("button");
-    btn.id = "v119-btn-adm-bulkdel";
-    btn.type = "button";
-    btn.className = "btn btn-danger btn-sm";
-    btn.style.cssText = "font-weight:800;white-space:nowrap;margin-left:4px;";
-    btn.textContent = "🗑️ Xóa câu lỗi";
-    btn.title = "Mở hộp thoại rà soát, nhập gói JSON đã sửa, chấp nhận & xóa đồng loạt câu lỗi";
-    btn.onclick = function(){
-      if(global.OTAP_V117 && typeof global.OTAP_V117.openBulkDeleteErrorsModal === "function"){
-        global.OTAP_V117.openBulkDeleteErrorsModal();
-      }
-      setTimeout(forceInjectImportAndAcceptControlsV119, 50);
-    };
-    if(anchor && anchor.parentNode){
-      anchor.parentNode.insertBefore(btn, anchor.nextSibling);
-    }else{
-      const h3 = admPanel.querySelector("h3");
-      if(h3 && h3.parentNode) h3.parentNode.insertBefore(btn, h3.nextSibling);
-    }
+function dedupToolbarAndModalButtonsV120(){
+  // 1. Dọn nút trùng trong thanh công cụ Quản trị (#view-admin-panel): chỉ giữ 1 nút "🗑️ Xóa câu lỗi"
+  const admBtn117 = document.getElementById("v117-btn-adm-bulkdel");
+  const admBtn119 = document.getElementById("v119-btn-adm-bulkdel");
+  if(admBtn117 && admBtn119){
+    admBtn119.remove();
   }
 
-  const bankPanel = document.getElementById("panel-bank");
-  if(bankPanel && !bankPanel.classList.contains("hidden") && !document.getElementById("v119-btn-bank-bulkdel")){
-    const actions = bankPanel.querySelector(".panel-actions");
-    if(actions){
+  // 2. Dọn nút trùng trong Tab Ngân hàng (#panel-bank): chỉ giữ 1 nút "🗑️ Xóa câu lỗi"
+  const bankBtn117 = document.getElementById("v117-btn-bank-bulkdel");
+  const bankBtn119 = document.getElementById("v119-btn-bank-bulkdel");
+  if(bankBtn117 && bankBtn119){
+    bankBtn119.remove();
+  }
+
+  // 3. Dọn nút trùng bên trong hộp thoại #v117-bulk-del-modal
+  const modal = document.getElementById("v117-bulk-del-modal");
+  if(!modal) return;
+
+  // Giữ duy nhất 1 nút "📥 Nhập gói JSON đã sửa" (ưu tiên bản V118)
+  const imp118 = document.getElementById("v118-btn-import-fixed-json");
+  const imp119 = document.getElementById("v119-btn-import-fixed-json");
+  const inp119 = document.getElementById("v119-inp-import-fixed-json");
+  if(imp118 && imp119){
+    imp119.remove();
+    if(inp119) inp119.remove();
+  }
+  // Xóa thêm nếu còn nút trùng cùng text
+  const allImp = Array.from(modal.querySelectorAll("button")).filter(function(b){
+    return /Nhập gói JSON đã sửa/i.test(String(b.textContent || ""));
+  });
+  for(let i = 1; i < allImp.length; i++){
+    allImp[i].remove();
+  }
+
+  // Giữ duy nhất 1 nút "✅ Chấp nhận đã sửa" (ưu tiên bản V118)
+  const acc118 = document.getElementById("v118-bd-accept-bulk-btn");
+  const acc119 = document.getElementById("v119-bd-accept-bulk-btn");
+  if(acc118 && acc119){
+    acc119.remove();
+  }
+  const allAcc = Array.from(modal.querySelectorAll("button")).filter(function(b){
+    return /^\s*✅?\s*Chấp nhận đã sửa\s*$/i.test(String(b.textContent || ""));
+  });
+  for(let i = 1; i < allAcc.length; i++){
+    allAcc[i].remove();
+  }
+}
+
+// Đảm bảo chỉ gắn đúng 1 nút "🗑️ Xóa câu lỗi" nếu chưa có nút nào
+function ensureSingleEntryButtonV120(){
+  const admPanel = document.getElementById("view-admin-panel");
+  if(admPanel && !document.getElementById("v117-btn-adm-bulkdel") && !document.getElementById("v119-btn-adm-bulkdel")){
+    const anchor = document.getElementById("v84-btn-admin-yccd")
+      || document.getElementById("v78-btn-sitewide-hygiene")
+      || admPanel.querySelector("button[onclick*='exportQuestionBankJsCode']");
+    if(anchor && anchor.parentNode){
       const b = document.createElement("button");
-      b.id = "v119-btn-bank-bulkdel";
+      b.id = "v117-btn-adm-bulkdel";
       b.type = "button";
       b.className = "btn btn-danger btn-sm";
-      b.style.cssText = "font-weight:800;white-space:nowrap;flex-shrink:0;";
+      b.style.cssText = "font-weight:800;white-space:nowrap;";
       b.textContent = "🗑️ Xóa câu lỗi";
       b.onclick = function(){
         if(global.OTAP_V117 && typeof global.OTAP_V117.openBulkDeleteErrorsModal === "function"){
           global.OTAP_V117.openBulkDeleteErrorsModal();
         }
-        setTimeout(forceInjectImportAndAcceptControlsV119, 50);
+        setTimeout(dedupToolbarAndModalButtonsV120, 40);
       };
-      actions.appendChild(b);
+      anchor.parentNode.insertBefore(b, anchor.nextSibling);
     }
   }
+  dedupToolbarAndModalButtonsV120();
 }
 
-function forceInjectImportAndAcceptControlsV119(){
-  const modal = document.getElementById("v117-bulk-del-modal");
-  if(!modal) return;
-
-  // Ensure top toolbar inside modal always has green "📥 Nhập gói JSON đã sửa"
-  if(!document.getElementById("v119-btn-import-fixed-json")){
-    const filterBar = modal.querySelector("div[style*='background:#fef2f2']") || modal.querySelector(".modal-box > div:nth-child(2)");
-    if(filterBar){
-      const inp = document.createElement("input");
-      inp.type = "file";
-      inp.id = "v119-inp-import-fixed-json";
-      inp.accept = ".json";
-      inp.style.display = "none";
-      inp.onchange = function(ev){
-        const file = ev && ev.target && ev.target.files && ev.target.files[0];
-        if(!file) return;
-        const reader = new FileReader();
-        reader.onload = function(){
-          try{
-            const parsed = JSON.parse(String(reader.result || "{}"));
-            const list = Array.isArray(parsed) ? parsed
-              : (Array.isArray(parsed && parsed.updates) ? parsed.updates
-              : (Array.isArray(parsed && parsed.questions) ? parsed.questions : []));
-            if(!list.length){ alert("File JSON không có mảng updates/questions hợp lệ."); return; }
-            const byId = new Map();
-            list.forEach(function(it){ if(it && it.id) byId.set(String(it.id), it); });
-            let matchedAll = 0;
-            const touched = [];
-            const applyOne = function(t){
-              if(!t || !t.id) return false;
-              const p = byId.get(String(t.id));
-              if(!p) return false;
-              const raw = (t._rawSource && typeof t._rawSource === "object") ? t._rawSource : {};
-              if(typeof p.q === "string" && p.q.trim()){ t.q = p.q; raw.q = p.q; }
-              if(typeof p.solution === "string" && p.solution.trim()){ t.solution = p.solution; raw.solution = p.solution; }
-              if(Array.isArray(p.options) && p.options.length >= 4){ t.options = p.options.slice(); raw.options = p.options.slice(); }
-              if(Array.isArray(p.statements) && p.statements.length >= 4){
-                t.statements = p.statements.map(function(s){ return Object.assign({}, s); });
-                raw.statements = p.statements.map(function(s){ return Object.assign({}, s); });
-              }else if(Array.isArray(p.statementExplains) && Array.isArray(t.statements)){
-                t.statements.forEach(function(st, si){
-                  if(st && p.statementExplains[si]){
-                    st.explain = p.statementExplains[si];
-                    if(Array.isArray(raw.statements) && raw.statements[si]) raw.statements[si].explain = p.statementExplains[si];
-                  }
-                });
-              }
-              if(p.answer !== undefined && p.answer !== null){ t.answer = p.answer; raw.answer = p.answer; }
-              if(p.grade) t.grade = String(p.grade);
-              if(p.chapterId) t.chapterId = String(p.chapterId);
-              if(p.lessonId) t.lessonId = String(p.lessonId);
-              if(p.level !== undefined) t.level = String(p.level);
-              t._rawSource = raw;
-              t._v118Accepted = true;
-              t._teacherCertified = true;
-              delete t._quarantineNeedRewrite;
-              delete t._quarantineReasons;
-              delete t._v95QCacheSig;
-              delete t._v95QCacheVal;
-              t._bankEditedTs = Date.now();
-              t._mtNormalized = false;
-              try{ if(typeof global.applyMathTypeConversionToQuestion === "function") global.applyMathTypeConversionToQuestion(t, true); }catch(_){}
-              return true;
-            };
-            if(Array.isArray(global.ALL_QUESTIONS)){
-              global.ALL_QUESTIONS.forEach(function(q){ if(applyOne(q)){ matchedAll++; touched.push(q); } });
-            }
-            try{
-              const readJ = function(k, fb){
-                try{ if(typeof global.otapReadJson === "function") return global.otapReadJson(k, fb); }catch(_){}
-                try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; }catch(_){ return fb; }
-              };
-              const writeJ = function(k, v){
-                try{ if(typeof global.otapWriteJson === "function"){ global.otapWriteJson(k, v); return; } }catch(_){}
-                try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){}
-              };
-              const saved = readJ("CUSTOM_WORD_QUESTIONS", []);
-              const arr = Array.isArray(saved) ? saved : [];
-              const sMap = new Map();
-              arr.forEach(function(q, i){ if(q && q.id) sMap.set(String(q.id), i); });
-              touched.forEach(function(q){
-                const k = String(q.id);
-                const c = JSON.parse(JSON.stringify(q));
-                if(sMap.has(k)) arr[sMap.get(k)] = c; else arr.push(c);
-              });
-              writeJ("CUSTOM_WORD_QUESTIONS", arr);
-              const pools = readJ("AI_CLONED_EXAM_POOLS", {});
-              let pDirty = false;
-              if(pools && typeof pools === "object"){
-                Object.keys(pools).forEach(function(eid){
-                  if(Array.isArray(pools[eid])) pools[eid].forEach(function(q){ if(applyOne(q)) pDirty = true; });
-                });
-                if(pDirty) writeJ("AI_CLONED_EXAM_POOLS", pools);
-              }
-            }catch(_){}
-            if(global.OTAP_V117 && typeof global.OTAP_V117.renderBulkDeleteList === "function"){
-              global.OTAP_V117.renderBulkDeleteList();
-            }
-            setTimeout(forceInjectImportAndAcceptControlsV119, 60);
-            alert("✅ Đã nhập gói " + file.name + ": cập nhật " + matchedAll + " câu vào Ngân hàng & đồng bộ Đề thi!");
-          }catch(err){
-            alert("❌ Lỗi đọc JSON: " + (err && err.message ? err.message : String(err)));
-          }finally{
-            ev.target.value = "";
-          }
-        };
-        reader.readAsText(file, "utf-8");
-      };
-
-      const btn = document.createElement("button");
-      btn.id = "v119-btn-import-fixed-json";
-      btn.type = "button";
-      btn.className = "btn btn-success btn-sm";
-      btn.style.cssText = "font-weight:800;white-space:nowrap;";
-      btn.textContent = "📥 Nhập gói JSON đã sửa";
-      btn.onclick = function(){ inp.click(); };
-      filterBar.appendChild(inp);
-      filterBar.appendChild(btn);
-    }
-  }
-
-  // Ensure bottom bar has "✅ Chấp nhận đã sửa"
-  const execBtn = document.getElementById("v117-bd-exec-btn");
-  if(execBtn && execBtn.parentNode && !document.getElementById("v119-bd-accept-bulk-btn")){
-    const bAcc = document.createElement("button");
-    bAcc.id = "v119-bd-accept-bulk-btn";
-    bAcc.type = "button";
-    bAcc.className = "btn btn-success btn-sm";
-    bAcc.style.cssText = "font-weight:800;";
-    bAcc.textContent = "✅ Chấp nhận đã sửa";
-    bAcc.onclick = function(){
-      if(global.OTAP_V118 && typeof global.OTAP_V118.bulkAcceptChecked === "function"){
-        global.OTAP_V118.bulkAcceptChecked();
-        setTimeout(forceInjectImportAndAcceptControlsV119, 60);
-      }
-    };
-    execBtn.parentNode.insertBefore(bAcc, execBtn);
-  }
-}
-
-// Wrap openBulkDeleteErrorsModal & renderBulkDeleteList unconditionally
+// Móc nối vào hàm mở modal & render list để luôn giữ đúng 1 nút duy nhất
 if(global.OTAP_V117){
-  if(typeof global.OTAP_V117.openBulkDeleteErrorsModal === "function" && !global.OTAP_V117.openBulkDeleteErrorsModal._v119){
-    const origOpen = global.OTAP_V117.openBulkDeleteErrorsModal;
-    const wrapOpen = function(){
-      const r = origOpen.apply(this, arguments);
-      setTimeout(forceInjectImportAndAcceptControlsV119, 40);
-      return r;
-    };
-    wrapOpen._v119 = true;
-    global.OTAP_V117.openBulkDeleteErrorsModal = wrapOpen;
-  }
-  if(typeof global.OTAP_V117.renderBulkDeleteList === "function" && !global.OTAP_V117.renderBulkDeleteList._v119){
-    const origRen = global.OTAP_V117.renderBulkDeleteList;
-    const wrapRen = function(){
-      const r = origRen.apply(this, arguments);
-      setTimeout(forceInjectImportAndAcceptControlsV119, 20);
-      return r;
-    };
-    wrapRen._v119 = true;
-    global.OTAP_V117.renderBulkDeleteList = wrapRen;
-  }
+  ["openBulkDeleteErrorsModal", "renderBulkDeleteList"].forEach(function(fn){
+    if(typeof global.OTAP_V117[fn] === "function" && !global.OTAP_V117[fn]._v120){
+      const orig = global.OTAP_V117[fn];
+      const wrap = function(){
+        const r = orig.apply(this, arguments);
+        setTimeout(dedupToolbarAndModalButtonsV120, 25);
+        return r;
+      };
+      wrap._v120 = true;
+      global.OTAP_V117[fn] = wrap;
+    }
+  });
 }
 
-["renderAdminQuestionManager","renderQuestionBankTreePanel","openAdminManagementView"].forEach(function(fn){
-  if(typeof global[fn] === "function" && !global[fn]._v119Mount){
+["renderAdminQuestionManager", "renderQuestionBankTreePanel", "openAdminManagementView"].forEach(function(fn){
+  if(typeof global[fn] === "function" && !global[fn]._v120){
     const orig = global[fn];
     const wrap = function(){
       const r = orig.apply(this, arguments);
-      setTimeout(forceMountBulkDeleteEntryButtonsV119, 80);
+      setTimeout(ensureSingleEntryButtonV120, 90);
       return r;
     };
-    wrap._v119Mount = true;
+    wrap._v120 = true;
     global[fn] = wrap;
   }
 });
 
-forceMountBulkDeleteEntryButtonsV119();
-setTimeout(forceMountBulkDeleteEntryButtonsV119, 300);
-setTimeout(forceMountBulkDeleteEntryButtonsV119, 1200);
+ensureSingleEntryButtonV120();
+setTimeout(ensureSingleEntryButtonV120, 350);
+setTimeout(dedupToolbarAndModalButtonsV120, 1200);
+
+global.OTAP_V120 = {
+  version: "120.0-dedup-buttons",
+  dedupNow: dedupToolbarAndModalButtonsV120
+};
 })(window);
