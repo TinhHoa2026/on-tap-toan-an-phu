@@ -6278,14 +6278,10 @@ const EXTRA_CHAPTER_JSON_FILES={
     "ngan-hang-de/khoi-10/T10_C4.json",
     "ngan-hang-de/khoi-10/T10_C5.json",
     "ngan-hang-de/khoi-10/T10_C6.json",
+    "ngan-hang-de/khoi-10/T10_C7.json",
     "ngan-hang-de/khoi-10/T10_C8.json",
     "ngan-hang-de/khoi-10/T10_C9.json",
-    "ngan-hang-de/khoi-12/T10_C3.json",
-    "ngan-hang-de/khoi-12/T10_C5.json",
-    "ngan-hang-de/khoi-12/T10_C6.json",
-    "ngan-hang-de/khoi-12/T10_C7.json",
-    "ngan-hang-de/khoi-12/T10_C8.json",
-    "ngan-hang-de/khoi-12/T10_C9.json"
+    "ngan-hang-de/khoi-10/T10_CD.json"
   ],
   "11":[
     "ngan-hang-de/khoi-11/T11_C1.json",
@@ -10770,7 +10766,7 @@ function buildTargetedPromptV80(){
     +"- Dạng câu: "+typeDesc+".\n"
     +"- Mức độ: \""+qLevel+"\" (NB: 1 bước, ≤ 25 từ; TH: 2 bước, 25–55 từ; VD: ≥ 3 bước tự mô hình hóa thực tế, 55–90 từ).\n"
     +tfLevelRule
-    +"- Số liệu ĐẸP, giải chi tiết từng bước khớp 100% đáp án. JSON thuần chuẩn (true/false viết thường, không dấu phẩy thừa, mọi LaTeX dùng 2 dấu gạch chéo \\\\frac, \\\\sqrt, KHÔNG nhét câu tiếng Việt vào $...$). KHÔNG dùng y''.\n"
+    +"- Số liệu ĐẸP, giải chi tiết từng bước khớp 100% đáp án. CẤM TUYỆT ĐỐI viết đáp án chữ cái/vị trí cứng ('Vậy chọn A/B/C/D', 'phương án thứ hai', 'Câu A...') trong lời giải MCQ vì hệ thống tự xáo trộn phương án khi thi; tập hợp liệt kê BẮT BUỘC bọc ngoặc nhọn $\\{...\\}$. JSON thuần chuẩn (true/false viết thường, không dấu phẩy thừa, mọi LaTeX dùng 2 dấu gạch chéo \\\\frac, \\\\sqrt, KHÔNG nhét câu tiếng Việt vào $...$). KHÔNG dùng y''.\n"
     +diagramClause
     +(note?"- Yêu cầu thêm của giáo viên: "+note+"\n":"")
     +"\nCHỈ TRẢ VỀ ĐÚNG 1 MẢNG JSON [...] gồm đủ "+count+" câu đúng cấu trúc sau:\n"
@@ -14704,13 +14700,13 @@ function buildMicroBatchPromptV108(task, batchSlots, avoidStems, critiqueFeedbac
     + (isBtcc ? "• Đây là Bài tập cuối chương: tổng hợp kiến thức " + task.chapterId + " nhưng GIỮ NGUYÊN \"lessonId\":\"" + task.lessonId + "\".\n" : "")
     + "• PHÂN BỔ BẮT BUỘC (" + batchSlots.length + " phần tử theo ĐÚNG THỨ TỰ):\n" + slotLines + "\n"
     + "• KHUÔN MẪU JSON BẮT BUỘC (PHẢI DÙNG ĐÚNG TÊN KHÓA \"q\", \"options\", \"statements\", \"answer\", \"solution\"):\n"
-    + "  - Nếu type=\"mcq\": {\"grade\":\"" + g + "\",\"chapterId\":\"" + task.chapterId + "\",\"lessonId\":\"" + task.lessonId + "\",\"type\":\"mcq\",\"level\":\"NB\",\"q\":\"Đề bài rõ ràng...\",\"options\":[\"PA A\",\"PA B\",\"PA C\",\"PA D\"],\"answer\":0,\"solution\":\"Bước 1: ... Vậy chọn A.\"}\n"
+    + "  - Nếu type=\"mcq\": {\"grade\":\"" + g + "\",\"chapterId\":\"" + task.chapterId + "\",\"lessonId\":\"" + task.lessonId + "\",\"type\":\"mcq\",\"level\":\"NB\",\"q\":\"Đề bài rõ ràng...\",\"options\":[\"PA A\",\"PA B\",\"PA C\",\"PA D\"],\"answer\":0,\"solution\":\"Bước 1: ... Vậy kết quả đúng là <giá trị/biểu thức cụ thể> (TUYỆT ĐỐI KHÔNG ghi chọn A/B/C/D hay vị trí phương án vì đề thi tự xáo trộn).\"}\n"
     + "  - Nếu type=\"tf\": {\"grade\":\"" + g + "\",\"chapterId\":\"" + task.chapterId + "\",\"lessonId\":\"" + task.lessonId + "\",\"type\":\"tf\",\"level\":\"TH\",\"q\":\"Đề dẫn...\",\"statements\":[{\"text\":\"Ý a\",\"correct\":true,\"explain\":\"Giải thích a\"},{\"text\":\"Ý b\",\"correct\":false,\"explain\":\"Giải thích b\"},{\"text\":\"Ý c\",\"correct\":true,\"explain\":\"Giải thích c\"},{\"text\":\"Ý d\",\"correct\":false,\"explain\":\"Giải thích d\"}],\"solution\":\"a) Đúng... b) Sai... c) Đúng... d) Sai...\"}\n"
     + "  - Nếu type=\"short\": {\"grade\":\"" + g + "\",\"chapterId\":\"" + task.chapterId + "\",\"lessonId\":\"" + task.lessonId + "\",\"type\":\"short\",\"level\":\"VD\",\"q\":\"Đề bài thực tế/vận dụng (nêu quy tắc làm tròn nếu là số thập phân)...\",\"answer\":\"12,5\",\"solution\":\"Bước 1: ... Bước 2: ... Vậy kết quả là 12,5.\"}\n"
     + "• QUY TẮC KIỂM CHỨNG 10 CỔNG (GDPT 2018):\n"
     + "  1. Mức NB (≤ 30 từ, 1 bước); Mức TH (2 bước, lời giải ≥ 40 ký tự); Mức VD (≥ 3 bước, số liệu ĐẸP, lời giải ≥ 60 ký tự).\n"
     + "  2. Công thức Toán bọc trong $...$ cân bằng chẵn; CẤM nhét chữ tiếng Việt vào $...$; CẤM \\left./\\right.; TUYỆT ĐỐI CẤM dùng đạo hàm cấp hai y'' / f''(x) ở Toán 12 (bắt buộc xét dấu y' + Bảng biến thiên).\n"
-    + "  3. Tự giải & kiểm chứng Đáp án khớp 100% Lời giải. CẤM viết câu nháp 'Khoan, ta sửa lại...'. Câu ĐS không được toàn Đúng (4Đ-0S) hay toàn Sai (0Đ-4S). Câu TLN answer là 1 số ≤ 4 ký tự dùng dấu phẩy.\n"
+    + "  3. Tự giải & kiểm chứng Đáp án khớp 100% Lời giải. CẤM TUYỆT ĐỐI viết đáp án cứng 'Vậy chọn A/B/C/D', 'Câu A...', 'phương án thứ nhất/hai/ba/tư' (vì hệ thống xáo trộn đề). Tập hợp liệt kê BẮT BUỘC bọc trong $\\{...\\}$. CẤM viết câu nháp 'Khoan', 'Xin lỗi', 'Chỉnh lại số liệu'. Câu ĐS không được toàn Đúng (4Đ-0S) hay toàn Sai (0Đ-4S). Câu TLN answer là 1 số ≤ 4 ký tự dùng dấu phẩy.\n"
     + "  4. CẤM viết <svg> tự do hay ảnh base64; chỉ dùng chữ & LaTeX sạch (hoặc [DIAGRAM:{...}] hợp lệ cho đồ thị/BBT).\n"
     + avoidBlock
     + (critiqueFeedback ? ("\n⚠️ SỬA DỨT ĐIỂM LỖI VÒNG PHẢN BIỆN TRƯỚC:\n" + critiqueFeedback + "\n") : "")
@@ -16724,4 +16720,1495 @@ global.OTAP_V111 = {
       else alert("⚠️ Chưa cấu hình công cụ đẩy GitHub. Thầy mở Trung tâm đồng bộ để nhập GitHub Token trước.");
     }
   };
+})(window);
+
+/* === MODULE: v117_yccd_ai_guards_bulk_delete_and_level_export.js === */
+(function(global){
+"use strict";
+
+/* ============================================================================
+   V117 — HỆ THỐNG CHUẨN HÓA YCCĐ GDPT 2018 + 12 CỔNG KHÓA AI SINH CÂU
+        + VỆ SINH KHO AN TOÀN + XÓA ĐỒNG LOẠT CÂU LỖI + XUẤT FILE LEVEL HS
+   ============================================================================ */
+
+const V117_BOILER_RE = /đối\s+chiếu\s+bốn\s+phương\s+án|xét\s+mệnh\s+đề\s+theo\s+giả\s+thiết\s+đề\s+bài,\s*khẳng\s+định\s+này|thực\s+hiện\s+tính\s+toán\s+theo\s+dữ\s+kiện\s+đề\s+bài.*ta\s+được\s+đáp\s+số|vận\s+dụng\s+kiến\s+thức\s+trọng\s+tâm\s+toán\s+\d+|trình\s+bày\s+đầy\s+đủ\s+các\s+bước\s+lập\s+luận,\s*tính\s+toán\s+chính\s+xác|áp\s+dụng\s+quy\s+tắc\s+làm\s+tròn\s+số\s+gần\s+đúng\s+và\s+các\s+số\s+đặc\s+trưng|áp\s+dụng\s+định\s+nghĩa\s+mệnh\s+đề\s+toán\s+học\s+và\s+quy\s+tắc\s+lập\s+mệnh\s+đề\s+phủ\s+định|áp\s+dụng\s+giá\s+trị\s+lượng\s+giác\s+của\s+góc\s+từ\s+0|biểu\s+diễn\s+các\s+tập\s+hợp\s+trên\s+trục\s+số\s+và\s+thực\s+hiện\s+các\s+phép\s+toán|thay\s+tọa\s+độ\s+điểm\s+vào\s+bất\s+phương\s+trình\s*\/\s*hệ\s+bất\s+phương\s+trình/i;
+
+const V117_SELF_CONTRA_RE = /(?:khoan[\s,]|đợi\s+chút|xin\s+lỗi|xin\s+tính\s+lại|tính\s+lại\s+theo|chỉnh\s+lại\s+(?:số\s+liệu|phương\s+án|điểm|đề|hệ\s+số)|sửa\s+lại\s+(?:đáp\s+án|ý|điểm|đề)|đổi\s+ý\s+[a-d]|hãy\s+đổi\s+số\s+liệu|cho\s+khớp\s+phương\s+án|cho\s+hợp\s+lý\s+với|giả\s+thiết\s+chuẩn\s+hóa\s+cho\s+kết\s+quả|vô\s+lý\.\s*hãy|ta\s+điều\s+chỉnh|để\s+ra\s+số\s+đẹp|hoặc\s+chỉnh\s+lại\s+theo|ta\s+chọn\s+lại\s+số\s+liệu)/i;
+
+const V117_HARDCODED_OPT_RE = /(?:vậy\s+chọn|do\s+đó\s+chọn|suy\s+ra\s+chọn|chọn\s+(?:đáp\s+án|phương\s+án)?|đáp\s+án\s+đúng\s+là|phương\s+án\s+đúng\s+là|đáp\s+án\s*:)\s*(?:\*{0,2})\s*(?:[A-D]\b|phương\s+án\s+(?:thứ\s+)?(?:nhất|hai|ba|tư|đầu\s+tiên|[A-D]\b))|(?:^|[\n.;])\s*(?:câu|ý|phương\s+án)\s+[A-D]\s*(?:\(|là|:|sai|đúng)|phương\s+án\s+[A-D]\s+(?:là|đúng|sai|hoàn\s+toàn)/im;
+
+const V117_TRAILING_CHOICE_RE = /(?:(?:\s*(?:\.|<br\s*\/?>|\n)\s*)|\s+)(?:vậy|do\s+đó|suy\s+ra|từ\s+đó)?\s*,?\s*(?:ta\s+)?(?:chọn|đáp\s+án\s+đúng\s+là|phương\s+án\s+đúng\s+là|đáp\s+án\s*:)\s*(?:\*{0,2})\s*(?:đáp\s+án\s+|phương\s+án\s+)?(?:[A-D]|thứ\s+(?:nhất|hai|ba|tư)|đầu\s+tiên)(?:\*{0,2})\s*\.?\s*$/i;
+
+const V117_MULTI_Q_RE = /Câu\s*1\s*(?:\([^)]*\))?[\s\S]{15,}Câu\s*2\s*(?:\([^)]*\))?/i;
+
+const V117_LEGACY_LS_MAP = {
+  "T10_C3_BTCC": "T10_C3_B6",
+  "T10_C3_BT": "T10_C3_B6",
+  "T10_C7_BTCC": "T10_C7_B22",
+  "T10_C7_BT": "T10_C7_B22",
+  "T10_C8_BTCC": "T10_C8_B25",
+  "T10_C8_BT": "T10_C8_B25"
+};
+
+let _v117LastDeleteUndo = null;
+let _v117LastHygieneUndo = null;
+let _v117LastYccdUndo = null;
+let _v117BulkCandidates = [];
+let _v117MasteryRows = [];
+
+function escV117(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+function readJsonV117(k, fb){
+  try{
+    if(typeof global.otapReadJson === "function"){
+      const v = global.otapReadJson(k, fb);
+      if(v !== undefined && v !== null) return v;
+    }
+  }catch(_){}
+  try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; }catch(_){ return fb; }
+}
+
+function writeJsonV117(k, v){
+  try{
+    if(typeof global.otapWriteJson === "function"){ global.otapWriteJson(k, v); return; }
+  }catch(_){}
+  try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){}
+}
+
+function isStaffV117(){
+  return Boolean(global.currentUser && (global.currentUser.role === "admin" || global.currentUser.role === "teacher"));
+}
+function isAdminV117(){
+  return Boolean(global.currentUser && global.currentUser.role === "admin");
+}
+
+function stripPlainV117(s){
+  return String(s || "")
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi," ")
+    .replace(/<img\b[^>]*>/gi," ")
+    .replace(/\[(?:DIAGRAM|WEB_MODEL)\s*:[\s\S]*?\]/gi," ")
+    .replace(/<[^>]+>/g," ")
+    .replace(/&nbsp;/gi," ").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&amp;/gi,"&")
+    .replace(/\\text\{([^}]*)\}/g," $1 ")
+    .replace(/\\(?:left|right|displaystyle|mathrm|mathbf|widehat)\b/g," ")
+    .replace(/\s+/g," ").trim();
+}
+
+function cleanNeutralOpenersV117(s){
+  return String(s || "")
+    .replace(/^\s*(?:\(|\[)?(?:NB|TH|VD|VDC)(?:\)|\])?\s*/i,"")
+    .replace(/xét\s+tính\s+đúng(?:,|\s+hoặc)?\s*sai\s+của\s+các\s+(?:mệnh\s+đề|khẳng\s+định)\s+(?:sau|dưới\s+đây)/gi," ")
+    .replace(/(?:mệnh\s+đề|khẳng\s+định|phát\s+biểu)\s+nào\s+(?:sau\s+đây|dưới\s+đây)\s+(?:là\s+)?(?:đúng|sai)/gi," ")
+    .replace(/tập\s+hợp\s+(?:tất\s+cả\s+)?các\s+(?:giá\s+trị|điểm)/gi," ")
+    .replace(/tập\s+nghiệm\s+của\s+(?:phương\s+trình|bất\s+phương\s+trình)/gi," ")
+    .replace(/\s+/g," ").trim();
+}
+
+function fixBrokenEscapesV117(s){
+  if(typeof s !== "string") return s;
+  return s
+    .replace(/\x0crac/g,"\\frac")
+    .replace(/\x0corall/g,"\\forall")
+    .replace(/\x08(eta|inom|ar|egin|ig)/g,"\\b$1")
+    .replace(/\n(eq\b|e\b|otin\b|abla\b)/g,"\\n$1")
+    .replace(/Oxyt/g,"Oxy")
+    .replace(/\.\.(?!\.)/g,".");
+}
+
+function cleanTrailingMcqChoiceV117(sol){
+  if(typeof sol !== "string" || !sol.trim()) return sol;
+  let s = sol.trim();
+  for(let k = 0; k < 3; k++){
+    const prev = s;
+    s = s.replace(V117_TRAILING_CHOICE_RE, "").trim();
+    s = s.replace(/(?:<br\s*\/?>|\n|\s)+$/i, "").trim();
+    if(s === prev) break;
+  }
+  s = s.replace(/\s*(?:Bước\s*\d+\s*:\s*)?(?:Đối\s+chiếu|So\s+sánh)\s+(?:với\s+)?(?:các\s+|bốn\s+)?phương\s+án[^.\n<]{0,110}\.?\s*$/i, "").trim();
+  if(s && !/[.!?:$}>)]$/.test(s)) s += ".";
+  return s;
+}
+
+function fixSetOptionBracesV117(opt, qText){
+  if(typeof opt !== "string") return opt;
+  if(!/\\\{[^}]*;[^}]*\\\}/.test(String(qText || ""))) return opt;
+  const s = opt.trim();
+  const m = s.match(/^\$?\s*(-?\d+(?:\s*;\s*-?\d+)+)\s*\.?\s*\$?\.?$/);
+  if(m) return "$\\{" + m[1].trim() + "\\}$";
+  return opt;
+}
+
+function recoverCharSpreadTfStatementV117(st){
+  if(!st || typeof st !== "object") return { st: st, recovered: false };
+  if(String(st.text || "").trim().length > 0) return { st: st, recovered: false };
+  const numKeys = Object.keys(st).filter(function(k){ return /^\d+$/.test(k); }).map(Number).sort(function(a, b){ return a - b; });
+  if(numKeys.length >= 6 && numKeys[0] === 0){
+    const rebuilt = numKeys.map(function(k){ return String(st[String(k)]); }).join("").replace(/^\s*[a-dA-D][\.\)]\s*/,"").trim();
+    const out = { text: rebuilt, correct: Boolean(st.correct) };
+    if(st.explain) out.explain = st.explain;
+    if(st.level) out.level = st.level;
+    return { st: out, recovered: true };
+  }
+  return { st: st, recovered: false };
+}
+
+function isValidLessonInTreeV117(grade, lessonId){
+  const tree = global.CURRICULUM_TREE && global.CURRICULUM_TREE[String(grade)];
+  if(!tree || !Array.isArray(tree.chapters)) return false;
+  const lsU = String(lessonId || "").toUpperCase();
+  return tree.chapters.some(function(c){
+    return Array.isArray(c.lessons) && c.lessons.some(function(l){ return String(l.id || "").toUpperCase() === lsU; });
+  });
+}
+
+/* ============================================================================
+   PHẦN 1: BỘ PHÂN LOẠI CHUẨN YCCĐ GDPT 2018 (VÒNG 3 — 0 BẪY GIAO THOA)
+   ============================================================================ */
+function classifyQuestionByYccdV117(qObj){
+  if(!qObj || typeof qObj !== "object") return null;
+  const curG = String(qObj.grade || "").trim();
+  const curCh = String(qObj.chapterId || (qObj.lessonId ? String(qObj.lessonId).split("_").slice(0,2).join("_") : "") || "").toUpperCase().trim();
+  const curLv = String(qObj.level || "TH").toUpperCase().trim();
+
+  const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
+  const rawSol = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "");
+  const opts = Array.isArray(qObj.options) ? qObj.options.join(" ") : "";
+  const stmts = Array.isArray(qObj.statements) ? qObj.statements.map(function(s){ return (s && s.text) || ""; }).join(" ") : "";
+  const isBoiler = V117_BOILER_RE.test(rawSol);
+  const stemRaw = stripPlainV117(rawQ + " " + opts + " " + stmts);
+  const solRaw = isBoiler ? "" : stripPlainV117(rawSol);
+  const stem = cleanNeutralOpenersV117(stemRaw);
+  const full = cleanNeutralOpenersV117(stemRaw + " " + solRaw);
+  if(stem.length < 8) return null;
+
+  const mk = function(g, ch, ls, code, reason, validChs){
+    return {
+      grade: g,
+      chapterId: ch,
+      lessonId: ls,
+      level: (curLv === "NB" || curLv === "TH" || curLv === "VD") ? curLv : (curLv === "VDC" ? "VD" : "TH"),
+      yccdCode: code,
+      reason: reason,
+      validChapters: validChs || [ch]
+    };
+  };
+
+  const hasIntegral = /nguyên\s+hàm|tích\s+phân|\\int\b|diện\s+tích\s+hình\s+phẳng|thể\s+tích\s+(?:khối|vật\s+thể)\s+tròn\s+xoay/i.test(full);
+  const hasBayes = /xác\s+suất\s+có\s+điều\s+kiện|công\s+thức\s+bayes|xác\s+suất\s+toàn\s+phần|P\s*\(\s*[A-Z]\s*\|\s*[A-Z]\s*\)|dương\s+tính\s+giả|âm\s+tính\s+giả|độ\s+nhạy|độ\s+đặc\s+hiệu/i.test(full);
+  const has3dCoord = /\bOxyz\b|hệ\s+tọa\s+độ\s+Oxyz|hệ\s+trục\s+tọa\s+độ\s+Oxyz|trục\s+Oz|mặt\s+phẳng\s*\((?:Oyz|Oxz)\)|\(\s*-?\d+(?:[.,]\d+)?\s*[;,]\s*-?\d+(?:[.,]\d+)?\s*[;,]\s*-?\d+(?:[.,]\d+)?\s*\)/i.test(full);
+  const hasRealDeriv = /đạo\s+hàm|\by\s*['′]\s*(?:=|\()|\bf\s*['′]\s*\(|\b[SVCLRPgh]\s*['′]\s*\(/i.test(full);
+  const hasT12Analysis = /cực\s+đại|cực\s+tiểu|cực\s+trị|tiệm\s+cận\s*(?:đứng|ngang|xiên)|đường\s+tiệm\s+cận|bảng\s+biến\s+thiên|bảng\s+xét\s+dấu.*f\s*['′]|đồ\s+thị.*f\s*['′]|khảo\s+sát\s+(?:sự\s+biến\s+thiên|và\s+vẽ\s+đồ\s+thị)/i.test(full)
+    || (/đồng\s+biến\s+trên\s+khoảng|nghịch\s+biến\s+trên\s+khoảng/i.test(full) && !/hàm\s+số\s+lượng\s+giác|y\s*=\s*(?:\\?sin|\\?cos|\\?tan|\\?cot)\s*x|hàm\s+số\s+bậc\s+hai|parabol/i.test(stem));
+  const hasLim = /\\lim\b|\blim_|\blim\s*\(|giới\s+hạn\s+của\s+(?:dãy\s+số|hàm\s+số)|hàm\s+số\s+(?:nào\s+sau\s+đây\s+)?liên\s+tục|định\s+l[íý]\s+giá\s+trị\s+trung\s+gian|bông\s+tuyết\s+koch|tiếp\s+diễn\s+vô\s+hạn/i.test(full);
+  const hasExpLog = /\\log\b|\\ln\b|logarit|lôgarit|phương\s+trình\s+mũ|bất\s+phương\s+trình\s+mũ|hàm\s+số\s+mũ|lũy\s+thừa\s+với\s+số\s+mũ\s+thực|chu\s+k[ìỳ]\s+bán\s+rã|phóng\s+xạ|độ\s+pH|decibel|thang\s+richter/i.test(full);
+  const has3dSolid = /hình\s+chóp|lăng\s+trụ|hình\s+hộp\s*(?:chữ\s+nhật|đứng|[A-Z]{4}\.[A-Z'’]{4})|hình\s+lập\s+phương|tứ\s+diện/i.test(stem);
+  const hasInSpace = /trong\s+không\s+gian|mặt\s+phẳng\s*\([A-ZαβγPQR']+\)/i.test(stem);
+  const hasVecStem = /\\overrightarrow|\\vec\b|vectơ|véctơ|tích\s+vô\s+hướng|quy\s+tắc\s+hình\s+hộp/i.test(stem);
+  const has3dLamp = /(?:ba|3)\s+sợi\s+dây|ba\s+dây\s+cáp|đèn\s+chùm|lực\s+căng.*ba\s+sợi/i.test(stem);
+
+  // 1. T11_CD3 Bản vẽ kĩ thuật
+  if(/hình\s+chiếu\s+(?:đứng|bằng|cạnh|trục\s+đo)|bản\s+vẽ\s+k[ĩỹ]\s+thuật/i.test(stem)){
+    return mk("11","T11_CD","T11_CD3_B11_12","YCCD-T11_CD3","Chuyên đề Toán 11 – Hình chiếu & Bản vẽ kĩ thuật.");
+  }
+
+  // 2. T12_C4 Nguyên hàm & Tích phân
+  if(hasIntegral || (curCh === "T12_C4" && /diện\s+tích|thể\s+tích|cổng\s+chào|parabol|quãng\s+đường/i.test(full))){
+    const ls = /diện\s+tích|thể\s+tích|ứng\s+dụng|cổng\s+chào/i.test(full) ? "T12_C4_B13" : (/tích\s+phân|\\int_/i.test(full) ? "T12_C4_B12" : "T12_C4_B11");
+    return mk("12","T12_C4",ls,"YCCD-T12_C4","Toán 12 – Chương 4: Nguyên hàm, Tích phân và ứng dụng.");
+  }
+
+  // 3. T12_C6 Xác suất có điều kiện & Bayes
+  if(hasBayes){
+    const ls = /bayes|toàn\s+phần|dương\s+tính|âm\s+tính|độ\s+nhạy/i.test(full) ? "T12_C6_B19" : "T12_C6_B18";
+    return mk("12","T12_C6",ls,"YCCD-T12_C6","Toán 12 – Chương 6: Xác suất có điều kiện và công thức Bayes.");
+  }
+
+  // 4. T12_C2 & T12_C5 Hệ tọa độ Oxyz
+  if(has3dCoord){
+    const isC5 = /phương\s+trình\s*(?:tổng\s+quát\s+của\s*)?mặt\s+phẳng|phương\s+trình\s*(?:tham\s+số|chính\s+tắc)\s+của\s+đường\s+thẳng|phương\s+trình\s+mặt\s+cầu|mặt\s+cầu\s*\(S\)|vectơ\s+pháp\s+tuyến\s+của\s+mặt\s+phẳng|khoảng\s+cách\s+từ.*đến\s+mặt\s+phẳng|góc\s+giữa\s+(?:hai\s+mặt\s+phẳng|đường\s+thẳng\s+và\s+mặt\s+phẳng)/i.test(full);
+    if(isC5){
+      const ls = /mặt\s+cầu/i.test(full) ? "T12_C5_B17" : (/góc\s+giữa/i.test(full) ? "T12_C5_B16" : (/đường\s+thẳng/i.test(full) ? "T12_C5_B15" : "T12_C5_B14"));
+      return mk("12","T12_C5",ls,"YCCD-T12_C5","Toán 12 – Chương 5: Mặt phẳng, Đường thẳng, Mặt cầu trong Oxyz.",["T12_C5","T12_C2"]);
+    }
+    const ls = /tích\s+vô\s+hướng|góc\s+giữa|độ\s+dài|khoảng\s+cách|trung\s+điểm|trọng\s+tâm|công\s+cơ\s+học|vùng\s+phủ\s+sóng|tốc\s+độ/i.test(full) ? "T12_C2_B8" : "T12_C2_B7";
+    return mk("12","T12_C2",ls,"YCCD-T12_C2","Toán 12 – Chương 2: Vectơ & Hệ trục tọa độ Oxyz.",["T12_C2","T12_C5"]);
+  }
+
+  // 5. T12_C2_B6 Vectơ trong không gian
+  if(has3dLamp || (has3dSolid && hasVecStem && !/góc\s+giữa\s+.*mặt\s+(?:đáy|phẳng)|khoảng\s+cách\s+từ|thể\s+tích|song\s+song|giao\s+tuyến|\\perp|⊥/i.test(stem))){
+    return mk("12","T12_C2","T12_C2_B6","YCCD-T12_C2_B6","Toán 12 – Bài 6: Vectơ trong không gian.");
+  }
+
+  // 6. T12_CD1 Biến ngẫu nhiên rời rạc / Bernoulli
+  if(/biến\s+ngẫu\s+nhiên\s+rời\s+rạc|phân\s+bố\s+nhị\s+thức|bernoulli|k[ìỳ]\s+vọng\s+E\(/i.test(full)){
+    return mk("12","T12_CD","T12_CD1_B1_2","YCCD-T12_CD1","Chuyên đề Toán 12 – Biến ngẫu nhiên rời rạc & Bernoulli.");
+  }
+
+  // 7. Thống kê 10 – 11 – 12
+  const isStats = /mẫu\s+số\s+liệu|bảng\s+tần\s+số|khoảng\s+biến\s+thiên|khoảng\s+tứ\s+phân\s+vị|tứ\s+phân\s+vị|số\s+trung\s+bình|điểm\s+trung\s+bình|thời\s+gian.*trung\s+bình|trung\s+vị|mốt\s+của\s+mẫu|phương\s+sai|độ\s+lệch\s+chuẩn|số\s+gần\s+đúng|sai\s+số\s+(?:tuyệt\s+đối|tương\s+đối)/i.test(stem);
+  if(isStats && !hasRealDeriv && !hasLim){
+    const hasUngrouped = /không\s+ghép\s+nhóm|số\s+gần\s+đúng|sai\s+số\s+(?:tuyệt\s+đối|tương\s+đối)/i.test(full);
+    const hasGrouped = !hasUngrouped && /ghép\s+nhóm|nhóm\s+chứa\s+mốt|tần\s+số\s+bị\s+mờ|khôi\s+phục\s+tần\s+số|giá\s+trị\s+đại\s+diện|\[\s*\d+(?:[.,]\d+)?\s*;\s*\d+(?:[.,]\d+)?\s*\)/i.test(rawQ + " " + stemRaw + " " + solRaw);
+    if(hasGrouped){
+      const isDisp = /khoảng\s+biến\s+thiên|khoảng\s+tứ\s+phân\s+vị|\\Delta_Q|\bIQR\b|phương\s+sai|độ\s+lệch\s+chuẩn|ngoại\s+lệ|bất\s+thường|ổn\s+định|đồng\s+đều/i.test(full);
+      if(isDisp){
+        const ls = /phương\s+sai|độ\s+lệch\s+chuẩn|s\^2/i.test(full) ? "T12_C3_B10" : "T12_C3_B9";
+        return mk("12","T12_C3",ls,"YCCD-T12_C3","Toán 12 – Chương 3: Độ phân tán mẫu số liệu ghép nhóm.");
+      }
+      const ls = /trung\s+bình|trung\s+vị|tứ\s+phân\s+vị|mốt/i.test(full) ? "T11_C3_B9" : "T11_C3_B8";
+      return mk("11","T11_C3",ls,"YCCD-T11_C3","Toán 11 – Chương 3: Xu thế trung tâm mẫu số liệu ghép nhóm.",["T11_C3","T12_C3"]);
+    }
+    if(/số\s+gần\s+đúng|sai\s+số\s+(?:tuyệt\s+đối|tương\s+đối)|độ\s+chính\s+xác\s+d|quy\s+tròn/i.test(full)){
+      return mk("10","T10_C5","T10_C5_B12","YCCD-T10_C5_B12","Toán 10 – Bài 12: Số gần đúng và sai số.");
+    }
+    if(/khoảng\s+biến\s+thiên|khoảng\s+tứ\s+phân\s+vị|\\Delta_Q|phương\s+sai|độ\s+lệch\s+chuẩn|ngoại\s+lệ|bất\s+thường|đồng\s+đều/i.test(full)){
+      return mk("10","T10_C5","T10_C5_B14","YCCD-T10_C5_B14","Toán 10 – Bài 14: Độ phân tán mẫu số liệu không ghép nhóm.");
+    }
+    return mk("10","T10_C5","T10_C5_B13","YCCD-T10_C5_B13","Toán 10 – Bài 13: Xu thế trung tâm mẫu số liệu không ghép nhóm.");
+  }
+
+  // 8. T12_C1 Ứng dụng đạo hàm khảo sát hàm số (CHẠY TRƯỚC hasLim!)
+  const isTrigFuncOnly = /hàm\s+số\s+lượng\s+giác|y\s*=\s*(?:\\?sin|\\?cos|\\?tan|\\?cot)\s*\(?x/i.test(stem) && !hasRealDeriv && !/cực\s+trị|tiệm\s+cận/i.test(stem);
+  const isCubicOrRat = /hàm\s+số\s+bậc\s+ba|(?:y|f\(x\))\s*=\s*(?:[^.,;\n]{0,18}x\^3|\\frac\{[^}]*x[^}]*\}\{[^}]*x[^}]*\})/i.test(stem);
+  const isT12Opt = /bể\s+chứa.*không\s+nắp|cắt\s*(?:bốn|4)\s+góc|chi\s+phí\s+trung\s+bình|tối\s+ưu\s+hóa\s+ngân\s+sách|C'\(|L'\(|V'\(|S'\(|R'\(|lợi\s+nhuận.*lớn\s+nhất.*(?:x\^3|C\(x\)|đạo\s+hàm)|doanh\s+thu.*lớn\s+nhất.*giá\s+vé/i.test(full);
+  const isPureLimOnly = hasLim && !hasT12Analysis && !isT12Opt && !/tiệm\s+cận/i.test(full);
+  if(!isTrigFuncOnly && !isPureLimOnly && (hasT12Analysis || isCubicOrRat || isT12Opt)){
+    const isG10QuadOnly = curG === "10" && !hasRealDeriv && !/tiệm\s+cận|cực\s+trị|cực\s+đại|cực\s+tiểu|x\^3|\\frac\{[^}]*x[^}]*\}\{[^}]*x/i.test(full);
+    if(!isG10QuadOnly){
+      const ls = /chi\s+phí|lợi\s+nhuận|doanh\s+thu|giá\s+vé|bể\s+chứa|cắt.*góc|rạp\s+chiếu|căn\s+hộ|khăn\s+mặt|nồng\s+độ|tối\s+ưu|xe\s+khách/i.test(full) ? "T12_C1_B5"
+        : (/tiệm\s+cận/i.test(full) ? "T12_C1_B3"
+        : (/giá\s+trị\s+lớn\s+nhất|giá\s+trị\s+nhỏ\s+nhất|\bGTLN\b|\bGTNN\b/i.test(full) ? "T12_C1_B2"
+        : (/đồ\s+thị\s+(?:của\s+)?hàm\s+số\s+nào|đường\s+cong\s+trong\s+hình/i.test(full) ? "T12_C1_B4" : "T12_C1_B1")));
+      return mk("12","T12_C1",ls,"YCCD-T12_C1","Toán 12 – Chương 1: Ứng dụng đạo hàm để khảo sát hàm số.");
+    }
+  }
+
+  // 9. T11_C5 Giới hạn & Liên tục
+  if(hasLim && !hasRealDeriv){
+    const ls = /liên\s+tục|giá\s+trị\s+trung\s+gian/i.test(full) ? "T11_C5_B17" : (/x\s*(?:\\to|->|→)|hàm\s+số/i.test(full) ? "T11_C5_B16" : "T11_C5_B15");
+    return mk("11","T11_C5",ls,"YCCD-T11_C5","Toán 11 – Chương 5: Giới hạn và Hàm số liên tục.");
+  }
+
+  // 10. T11_C2 Dãy số, CSC, CSN
+  if(/cấp\s+số\s+cộng|cấp\s+số\s+nhân|công\s+sai\s+d|công\s+bội\s+q|dãy\s+số\s*\(u_n\)|số\s+hạng\s+tổng\s+quát\s+u_n/i.test(full) && !hasRealDeriv){
+    const ls = /cấp\s+số\s+nhân|công\s+bội/i.test(full) ? "T11_C2_B7" : (/cấp\s+số\s+cộng|công\s+sai/i.test(full) ? "T11_C2_B6" : "T11_C2_B5");
+    return mk("11","T11_C2",ls,"YCCD-T11_C2","Toán 11 – Chương 2: Dãy số, Cấp số cộng, Cấp số nhân.");
+  }
+
+  // 11. T11_C6 Mũ – Lôgarit & T12_CD3 Tài chính
+  const isFinance = /lãi\s+kép|lãi\s+suất\s+danh\s+nghĩa|vay\s+trả\s+góp|gửi\s+tiết\s+kiệm/i.test(full);
+  if((hasExpLog || isFinance) && !hasRealDeriv){
+    if(isFinance && curCh === "T12_CD") return mk("12","T12_CD","T12_CD3_B1_3","YCCD-T12_CD3","Chuyên đề Toán 12 – Toán học tài chính.",["T12_CD","T11_C6"]);
+    if(isFinance && curCh === "T10_C8" && /nhị\s+thức|khai\s+triển/i.test(full)) return mk("10","T10_C8","T10_C8_B25","YCCD-T10_C8","Toán 10 – Bài 25: Nhị thức Newton.",["T10_C8","T11_C6"]);
+    if(curCh === "T10_CD" && /ba\s+phần|ba\s+kênh|ba\s+loại|hệ\s+phương\s+trình/i.test(full) && !hasExpLog) return mk("10","T10_CD","T10_CD1_B2","YCCD-T10_CD1","Chuyên đề Toán 10 – Ứng dụng hệ PT bậc nhất ba ẩn.");
+    const ls = /phương\s+trình|bất\s+phương\s+trình|tập\s+nghiệm|nghiệm\s+của/i.test(full) ? "T11_C6_B21"
+      : (/hàm\s+số|tập\s+xác\s+định|đồ\s+thị/i.test(full) ? "T11_C6_B20"
+      : (/logarit|lôgarit|\\log|\\ln/i.test(full) ? "T11_C6_B19" : "T11_C6_B18"));
+    return mk("11","T11_C6",ls,"YCCD-T11_C6","Toán 11 – Chương 6: Hàm số mũ và hàm số lôgarit.",isFinance ? ["T11_C6","T12_CD"] : ["T11_C6"]);
+  }
+
+  // 12. T11_C4 & T11_C7 Hình học không gian tổng hợp 11
+  if((has3dSolid || (hasInSpace && /đường\s+thẳng|mặt\s+phẳng|song\s+song|chéo\s+nhau|vuông\s+góc|\\perp|⊥|giao\s+tuyến/i.test(stem))) && !has3dCoord){
+    const isParStem = /song\s+song|giao\s+tuyến|chéo\s+nhau|phép\s+chiếu\s+song\s+song|thiết\s+diện/i.test(stem);
+    const isPerpStem = /vuông\s+góc|\\perp|⊥|góc\s+nhị\s+diện|góc\s+giữa.*mặt\s+(?:đáy|phẳng)|góc\s+giữa\s+hai\s+đường\s+thẳng|khoảng\s+cách|thể\s+tích|hình\s+chiếu\s+vuông\s+góc/i.test(stem);
+    if(isPerpStem && !(curCh === "T11_C4" && isParStem && !/\\perp|⊥|vuông\s+góc\s+với\s+mặt/i.test(stem))){
+      const ls = /thể\s+tích/i.test(stem) ? "T11_C7_B27"
+        : (/khoảng\s+cách/i.test(stem) ? "T11_C7_B26"
+        : (/hai\s+mặt\s+phẳng\s+vuông\s+góc|nhị\s+diện/i.test(stem) ? "T11_C7_B25"
+        : (/góc\s+giữa.*mặt|phép\s+chiếu\s+vuông\s+góc/i.test(stem) ? "T11_C7_B24"
+        : (/vuông\s+góc\s+với\s+mặt|\\perp\s*\(/i.test(stem) ? "T11_C7_B23" : "T11_C7_B22"))));
+      return mk("11","T11_C7",ls,"YCCD-T11_C7","Toán 11 – Chương 7: Quan hệ vuông góc trong không gian.");
+    }
+    const ls = /phép\s+chiếu\s+song\s+song/i.test(full) ? "T11_C4_B14"
+      : (/hai\s+mặt\s+phẳng\s+song\s+song/i.test(full) ? "T11_C4_B13"
+      : (/đường\s+thẳng.*song\s+song.*mặt\s+phẳng/i.test(full) ? "T11_C4_B12"
+      : (/hai\s+đường\s+thẳng\s+song\s+song|chéo\s+nhau/i.test(full) ? "T11_C4_B11" : "T11_C4_B10")));
+    return mk("11","T11_C4",ls,"YCCD-T11_C4","Toán 11 – Chương 4: Quan hệ song song trong không gian.");
+  }
+
+  // 13. T11_CD1–2 & T11_C9 Đạo hàm cơ bản
+  if(/phép\s+(?:tịnh\s+tiến|đối\s+xứng|quay|dời\s+hình|vị\s+tự|đồng\s+dạng|biến\s+hình)/i.test(stem)){
+    return mk("11","T11_CD","T11_CD1_B1_7","YCCD-T11_CD1","Chuyên đề Toán 11 – Phép biến hình.");
+  }
+  if(/đồ\s+thị\s+(?:euler|hamilton)|chu\s+trình\s+(?:euler|hamilton)|lý\s+thuyết\s+đồ\s+thị|đường\s+đi\s+euler/i.test(stem)){
+    return mk("11","T11_CD","T11_CD2_B8_10","YCCD-T11_CD2","Chuyên đề Toán 11 – Lý thuyết đồ thị.");
+  }
+  if(hasRealDeriv && !hasT12Analysis){
+    const ls = /đạo\s+hàm\s+cấp\s+(?:hai|2)|y''|f''|gia\s+tốc/i.test(full) ? "T11_C9_B33" : (/tiếp\s+tuyến|định\s+nghĩa|vận\s+tốc\s+tức\s+thời/i.test(full) ? "T11_C9_B31" : "T11_C9_B32");
+    return mk("11","T11_C9",ls,"YCCD-T11_C9","Toán 11 – Chương 9: Đạo hàm cơ bản.",["T11_C9","T12_C1"]);
+  }
+
+  // 14. Xác suất T11_C8 & T10_C9 (KHÔNG bắt nhầm P(x), P(n)!)
+  if(/biến\s+cố\s+(?:độc\s+lập|xung\s+khắc|hợp|giao)|công\s+thức\s+(?:cộng|nhân)\s+xác\s+suất|quy\s+tắc\s+(?:cộng|nhân)\s+xác\s+suất|P\s*\(\s*A\s*(?:\\cup|\\cap|∪|∩)\s*B\s*\)|P\s*\(\s*AB\s*\)/i.test(full)){
+    const ls = /độc\s+lập|công\s+thức\s+nhân|quy\s+tắc\s+nhân|P\s*\(\s*AB\s*\)/i.test(full) ? "T11_C8_B30" : (/công\s+thức\s+cộng|quy\s+tắc\s+cộng|xung\s+khắc|P\s*\(\s*A\s*(?:\\cup|∪)/i.test(full) ? "T11_C8_B29" : "T11_C8_B28");
+    return mk("11","T11_C8",ls,"YCCD-T11_C8","Toán 11 – Chương 8: Quy tắc tính xác suất.");
+  }
+  if(/tính\s+xác\s+suất|xác\s+suất\s+(?:để|của\s+biến\s+cố|là|bằng|lấy\s+được)|không\s+gian\s+mẫu|biến\s+cố\s+đối/i.test(full)){
+    const ls = /chọn\s+ngẫu\s+nhiên|gieo|rút\s+ngẫu\s+nhiên|hộp\s+chứa|đa\s+giác\s+đều/i.test(full) ? "T10_C9_B27" : "T10_C9_B26";
+    return mk("10","T10_C9",ls,"YCCD-T10_C9","Toán 10 – Chương 9: Xác suất cổ điển.",["T10_C9","T11_C8"]);
+  }
+
+  // 15. T11_C1 Lượng giác 11
+  const isT11Trig = isTrigFuncOnly || /radian|góc\s+lượng\s+giác|phương\s+trình\s+lượng\s+giác|hàm\s+số\s+lượng\s+giác|công\s+thức\s+(?:cộng|nhân\s+đôi|hạ\s+bậc|biến\s+đổi)|(?:\\sin|\\cos|\\tan|\\cot)\s*(?:2[a-zα]|x\s*[+-]\s*\\frac|\\left\(\s*[^)]*\\pi)|\+\s*k2?\\pi|\+\s*k2?π|vòng\s+quay\s+(?:ferris|mặt\s+trời|cabin)|đu\s+quay|thủy\s+triều|dao\s+động\s+điều\s+hòa|chu\s+k[ìỳ]\s+tuần\s+hoàn/i.test(full)
+    || (/\\pi\b/.test(full) && /\\sin|\\cos|\\tan|\\cot|\bsin\b|\bcos\b/i.test(full) && !/đa\s+giác\s+đều|đường\s+tròn\s*\(C\)/i.test(full));
+  if(isT11Trig){
+    const ls = /phương\s+trình|nghiệm\s+của|k2?\\pi|k2?π|\\sin\s*x\s*=|\\cos\s*x\s*=/i.test(full) ? "T11_C1_B4"
+      : (/hàm\s+số|tập\s+xác\s+định|chu\s+k[ìỳ]|tuần\s+hoàn|vòng\s+quay|đu\s+quay|thủy\s+triều/i.test(full) ? "T11_C1_B3"
+      : (/công\s+thức|nhân\s+đôi|\\sin\s*2|\\cos\s*2|biến\s+đổi/i.test(full) ? "T11_C1_B2" : "T11_C1_B1"));
+    return mk("11","T11_C1",ls,"YCCD-T11_C1","Toán 11 – Chương 1: Hàm số lượng giác & PT lượng giác.");
+  }
+
+  // 16. T10_CD Chuyên đề 10
+  if(/bậc\s+nhất\s+ba\s+ẩn|hệ\s+phương\s+trình.*ba\s+ẩn/i.test(full) || (curCh === "T10_CD" && /ba\s+loại|3\s+loại|ba\s+kênh/i.test(stem))){
+    const ls = /cửa\s+hàng|nông\s+trại|quỹ\s+đầu\s+tư|nhà\s+máy|bác\s+|bạn\s+.*mua|hỗn\s+hợp|cân\s+bằng\s+hóa\s+học|thực\s+tế|nhà\s+đầu\s+tư/i.test(full) ? "T10_CD1_B2" : "T10_CD1_B1";
+    return mk("10","T10_CD",ls,"YCCD-T10_CD1","Chuyên đề Toán 10 – Hệ PT bậc nhất ba ẩn.");
+  }
+  if(/quy\s+nạp\s+toán\s+học|phương\s+pháp\s+quy\s+nạp|giả\s+thiết\s+quy\s+nạp/i.test(full)){
+    return mk("10","T10_CD","T10_CD2_B3","YCCD-T10_CD2","Chuyên đề Toán 10 – Phương pháp quy nạp toán học.");
+  }
+
+  // 17. T10_C8 Đại số tổ hợp (LOẠI TRỪ vectơ!)
+  if(!hasVecStem && /quy\s+tắc\s+cộng|quy\s+tắc\s+nhân|hoán\s+vị|chỉnh\s+hợp|tổ\s+hợp|nhị\s+thức\s+newton|khai\s+triển\s*\([^)]+\)\^\{?[3456]\}?|có\s+bao\s+nhiêu\s+cách\s+(?:chọn|xếp|lập)|lập\s+được\s+bao\s+nhiêu\s+số\s+tự\s+nhiên/i.test(full)){
+    if(curCh === "T10_CD" && /nhị\s+thức|khai\s+triển/i.test(full)) return mk("10","T10_CD","T10_CD2_B4","YCCD-T10_CD2_B4","Chuyên đề Toán 10 – Nhị thức Newton.",["T10_CD","T10_C8"]);
+    const ls = /nhị\s+thức|khai\s+triển/i.test(full) ? "T10_C8_B25" : (/hoán\s+vị|chỉnh\s+hợp|tổ\s+hợp|A_\d|C_\d|P_\d/i.test(full) ? "T10_C8_B24" : "T10_C8_B23");
+    return mk("10","T10_C8",ls,"YCCD-T10_C8","Toán 10 – Chương 8: Đại số tổ hợp.");
+  }
+
+  // 18. T10_C7 Phương pháp tọa độ trong mặt phẳng Oxy
+  const isConic = /\belip\b|\bhypebol\b|ba\s+đường\s+conic|tiêu\s+cự|tiêu\s+điểm|đường\s+chuẩn|tâm\s+sai|trục\s+lớn|trục\s+bé|trục\s+thực|y\^2\s*=\s*\d+x/i.test(full);
+  const isCircle = /phương\s+trình\s+đường\s+tròn|đường\s+tròn\s*\(C\)|tâm.*bán\s+kính\s+R.*đường\s+tròn/i.test(full);
+  const isLineOxy = !hasInSpace && (
+    /phương\s+trình\s*(?:tổng\s+quát|tham\s+số)\s+của\s+đường\s+thẳng|đường\s+thẳng.*(?:vectơ\s+pháp\s+tuyến|vectơ\s+chỉ\s+phương)|(?:vectơ\s+pháp\s+tuyến|vectơ\s+chỉ\s+phương).*đường\s+thẳng|khoảng\s+cách\s+từ.*đến\s+đường\s+thẳng|khoảng\s+cách\s+giữa\s+hai\s+đường\s+thẳng|vị\s+trí\s+tương\s+đối.*đường\s+thẳng|góc\s+giữa\s+hai\s+đường\s+thẳng/i.test(full)
+    || (/\bOxy\b/i.test(full) && /đường\s+thẳng\s*(?:d|\\Delta|Δ)\b/i.test(full) && !/bất\s+phương\s+trình|miền\s+nghiệm/i.test(full))
+  );
+  if(isConic || isCircle || isLineOxy){
+    if(isConic && curCh === "T10_CD") return mk("10","T10_CD","T10_CD3_B5","YCCD-T10_CD3","Chuyên đề Toán 10 – Ba đường conic.",["T10_CD","T10_C7"]);
+    const ls = isConic ? "T10_C7_B22" : (isCircle ? "T10_C7_B21" : (/khoảng\s+cách|vị\s+trí\s+tương\s+đối|góc\s+giữa|song\s+song|vuông\s+góc/i.test(full) ? "T10_C7_B20" : "T10_C7_B19"));
+    return mk("10","T10_C7",ls,"YCCD-T10_C7","Toán 10 – Chương 7: Phương pháp tọa độ trong mặt phẳng Oxy.");
+  }
+
+  // 19. T10_C2 BPT & Hệ BPT bậc nhất hai ẩn (BẮT BUỘC 2 ẩn!)
+  const has2VarLin = /bất\s+phương\s+trình\s+bậc\s+nhất\s+hai\s+ẩn|hệ\s+bất\s+phương\s+trình\s+bậc\s+nhất\s+hai\s+ẩn|miền\s+nghiệm\s+(?:là|của)|nửa\s+mặt\s+phẳng\s+(?:bờ|chứa|không\s+chứa)|quy\s+hoạch\s+tuyến\s+tính/i.test(full)
+    || /\b\d*\s*x\s*[+-]\s*\d*\s*y\s*(?:\\le|\\ge|≤|≥|<=|>=|<|>)/i.test(stem)
+    || (/hai\s+loại\s+(?:sản\s+phẩm|thực\s+phẩm|bánh|khung|phân\s+bón|thức\s+ăn|cây|nước\s+mắm|xe|gạo|kiện\s+hàng)/i.test(stem) && /tối\s+đa|tối\s+thiểu|ít\s+nhất|không\s+vượt\s+quá|lợi\s+nhuận|chi\s+phí\s+nhỏ\s+nhất/i.test(stem) && !/ba\s+loại|3\s+loại/i.test(stem));
+  if(has2VarLin){
+    if(curCh === "T12_CD" || /quy\s+hoạch\s+tuyến\s+tính|hàm\s+mục\s+tiêu/i.test(full)) return mk("12","T12_CD","T12_CD2_B3_4","YCCD-T12_CD2","Chuyên đề Toán 12 – Quy hoạch tuyến tính.",["T12_CD","T10_C2"]);
+    const isSys = /hệ\s+bất\s+phương\s+trình|\\begin\{cases\}|miền\s+đa\s+giác|lớn\s+nhất|nhỏ\s+nhất|chi\s+phí|lợi\s+nhuận|hai\s+loại/i.test(full);
+    return mk("10","T10_C2",isSys ? "T10_C2_B4" : "T10_C2_B3","YCCD-T10_C2","Toán 10 – Chương 2: BPT & Hệ BPT bậc nhất hai ẩn.",["T10_C2","T12_CD"]);
+  }
+
+  // 20. T10_C6 Hàm số, Bậc hai, Tam thức, PT quy về bậc hai
+  if(/\\sqrt\{[^}]*x[^}]*\}\s*=|=\s*\\sqrt\{[^}]*x[^}]*\}|phương\s+trình\s+quy\s+về\s+phương\s+trình\s+bậc\s+hai|MA\s*=\s*2x\s*-\s*3/i.test(full) && !/tập\s+xác\s+định/i.test(stem)){
+    return mk("10","T10_C6","T10_C6_B18","YCCD-T10_C6_B18","Toán 10 – Bài 18: Phương trình quy về phương trình bậc hai.");
+  }
+  if(/tam\s+thức\s+bậc\s+hai|dấu\s+của\s+tam\s+thức|bất\s+phương\s+trình\s+bậc\s+hai|h\(t\)\s*=\s*.*t\^2/i.test(full) && !/mệnh\s+đề\s+phủ\s+định|mệnh\s+đề\s+chứa\s+biến|\\forall|\\exists/i.test(stem)){
+    return mk("10","T10_C6","T10_C6_B17","YCCD-T10_C6_B17","Toán 10 – Bài 17: Dấu của tam thức bậc hai.");
+  }
+  if(/hàm\s+số\s+bậc\s+hai|đỉnh\s+của\s+parabol|trục\s+đối\s+xứng\s+của\s+parabol|cổng\s+(?:chào|vòm).*parabol|cầu\s+treo.*parabol|cung\s+parabol|y\s*=\s*-?\d*(?:[.,]\d+)?x\^2/i.test(full)){
+    return mk("10","T10_C6","T10_C6_B16","YCCD-T10_C6_B16","Toán 10 – Bài 16: Hàm số bậc hai (Parabol).");
+  }
+  if(/tập\s+xác\s+định\s+của\s+hàm\s+số|hãng\s+taxi.*tính\s+cước|cước\s+taxi|bảng\s+giá\s+điện\s+bậc\s+thang|chi\s+phí\s+cố\s+định.*chi\s+phí\s+biến\s+đổi|thuế\s+giá\s+trị\s+gia\s+tăng|VAT/i.test(full)){
+    return mk("10","T10_C6","T10_C6_B15","YCCD-T10_C6_B15","Toán 10 – Bài 15: Hàm số.");
+  }
+
+  // 21. T10_C4 Vectơ 2D
+  const has2dOxyVec = /\bOxy\b|mặt\s+phẳng\s+tọa\s+độ/i.test(stem) && /vectơ|\\overrightarrow|\\vec\b|trọng\s+tâm|trung\s+điểm|A\s*\(\s*-?\d+\s*;\s*-?\d+\s*\)/i.test(stem);
+  if(hasVecStem || has2dOxyVec || /hợp\s+lực|hai\s+lực|lực\s+kéo|công\s+(?:của|do)\s+lực|máy\s+bay.*gặp\s+(?:luồng\s+)?gió|vận\s+tốc\s+gió/i.test(stem)){
+    const ls = /tích\s+vô\s+hướng|\\cdot|\\perp|vuông\s+góc|góc\s+giữa\s+hai\s+vectơ|hợp\s+lực|hai\s+lực|công\s+(?:của|do)\s+lực|máy\s+bay.*gió/i.test(full) ? "T10_C4_B11"
+      : (has2dOxyVec ? "T10_C4_B10"
+      : (/trọng\s+tâm|trung\s+điểm|phân\s+tích\s+vectơ|biểu\s+thị.*vectơ|thẳng\s+hàng|\d\s*\\(?:vec|overrightarrow)/i.test(full) ? "T10_C4_B9"
+      : (/tổng.*hiệu|quy\s+tắc\s+(?:ba\s+điểm|hình\s+bình\s+hành)|\\(?:vec|overrightarrow)\{[A-Z]{2}\}\s*[+-]\s*\\(?:vec|overrightarrow)\{[A-Z]{2}\}/i.test(full) ? "T10_C4_B8" : "T10_C4_B7")));
+    return mk("10","T10_C4",ls,"YCCD-T10_C4","Toán 10 – Chương 4: Vectơ trong mặt phẳng.");
+  }
+
+  // 22. T10_C3 Hệ thức lượng tam giác & Giá trị lượng giác 0°–180°
+  const isT10TrigVal = /góc\s+(?:tù|nhọn|bù)|0\s*(?:\^\{?\\circ\}?|°)\s*(?:<|\\le|≤)\s*[^0-9]{1,12}(?:<|\\le|≤)\s*180|(?:\\sin|\\cos|\\tan|\\cot|\bsin|\bcos|\btan|\bcot)\s*\(?\s*(?:0|30|45|60|90|120|135|150|180)\s*(?:\^\{?\\circ\}?|°)|(?:\\sin|\\cos|\\tan|\\cot)\s*\(\s*(?:90|180)\s*(?:\^\{?\\circ\}?|°)\s*-|\\cot\s*\\?alpha|\\tan\s*\\?alpha/i.test(full);
+  const isT10Tri = /định\s+l[íý]\s*(?:côsin|cosin|sin)|hê-?rông|heron|bán\s+kính\s+đường\s+tròn\s+(?:ngoại|nội)\s+tiếp|diện\s+tích\s+(?:của\s+)?tam\s+giác|con\s+dốc.*nghiêng|xe\s+cứu\s+hỏa|thang\s+dài|góc\s+(?:nghiêng|nâng|hạ)|giác\s+kế|đo\s+chiều\s+cao|hai\s+bờ\s+sông|lề\s+đường.*xe\s+buýt/i.test(full)
+    || (/tam\s+giác\s+ABC/i.test(stem) && /BC\s*=|AC\s*=|AB\s*=|\\widehat|góc\s*[ABC]\s*=|\^\{\\circ\}|°/i.test(stem));
+  if(isT10TrigVal || isT10Tri){
+    if(curG === "11" && curCh === "T11_C1" && isT10TrigVal && !isT10Tri && !/góc\s+tù|0\s*(?:\^\{?\\circ\}?|°).*180/i.test(full)){
+      return mk("11","T11_C1","T11_C1_B1","YCCD-T11_C1","Toán 11 – Bài 1: Giá trị lượng giác góc lượng giác.");
+    }
+    return mk("10","T10_C3",isT10Tri ? "T10_C3_B6" : "T10_C3_B5","YCCD-T10_C3","Toán 10 – Chương 3: Hệ thức lượng trong tam giác.");
+  }
+
+  // 23. T10_C1_B2 Tập hợp & Biểu đồ Ven
+  const isSet = /tập\s+hợp|tập\s+con|\\subset|\\cap|\\cup|\\setminus|\\backslash|phần\s+bù|biểu\s+đồ\s+ven|nửa\s+khoảng/i.test(stem)
+    || (/(?:lớp|câu\s+lạc\s+bộ|cuộc\s+khảo\s+sát|công\s+ty|cửa\s+hàng).*có\s+\d+/i.test(stem) && /thích\s+cả\s+hai|tham\s+gia\s+cả\s+hai|không\s+(?:thích|tham\s+gia|dùng)\s+(?:cả\s+hai|môn\s+nào|tiết\s+mục\s+nào|sản\s+phẩm\s+nào)|ít\s+nhất\s+một\s+trong\s+hai|đúng\s+một\s+trong\s+hai/i.test(stem));
+  if(isSet) return mk("10","T10_C1","T10_C1_B2","YCCD-T10_C1_B2","Toán 10 – Bài 2: Tập hợp và các phép toán trên tập hợp.");
+
+  // 24. T10_C1_B1 Mệnh đề (chỉ sau khi đã bóc câu dẫn trung tính!)
+  const isProp = /mệnh\s+đề\s+(?:toán\s+học|chứa\s+biến|phủ\s+định|kéo\s+theo|đảo|tương\s+đương)|là\s+(?:một\s+)?mệnh\s+đề|không\s+phải\s+(?:là\s+)?(?:một\s+)?mệnh\s+đề|điều\s+kiện\s+(?:cần|đủ)|\\forall|\\exists|P\s*\\Rightarrow\s*Q|Q\s*\\Rightarrow\s*P|P\s*\\Leftrightarrow\s*Q|có\s+bao\s+nhiêu\s+mệnh\s+đề/i.test(stem);
+  if(isProp) return mk("10","T10_C1","T10_C1_B1","YCCD-T10_C1_B1","Toán 10 – Bài 1: Mệnh đề.");
+
+  return null;
+}
+
+function isQuestionTrulyMisplacedV117(qObj){
+  if(!qObj || typeof qObj !== "object") return null;
+  if(qObj._yccdVerifiedV117) return null;
+  const cls = classifyQuestionByYccdV117(qObj);
+  if(!cls) return null;
+  const curG = String(qObj.grade || "").trim();
+  const curCh = String(qObj.chapterId || (qObj.lessonId ? String(qObj.lessonId).split("_").slice(0,2).join("_") : "") || "").toUpperCase().trim();
+  const curLs = String(qObj.lessonId || "").toUpperCase().trim();
+  const invalidLs = !isValidLessonInTreeV117(curG, curLs);
+  if(curG === String(cls.grade) && Array.isArray(cls.validChapters) && cls.validChapters.indexOf(curCh) >= 0 && !invalidLs){
+    return null;
+  }
+  if(curG === String(cls.grade) && curCh === String(cls.chapterId).toUpperCase() && !invalidLs){
+    return null;
+  }
+  return cls;
+}
+
+/* ============================================================================
+   PHẦN 2: BỘ CHẨN ĐOÁN LỖI CÂU HỎI & 12 CỔNG KHÓA CỨNG AI SINH CÂU
+   ============================================================================ */
+function detectDefectsInQuestionV117(qObj){
+  const defects = [];
+  if(!qObj || typeof qObj !== "object") return [{ code: "EMPTY", msg: "Bản ghi câu hỏi rỗng" }];
+  const rawQ = String((qObj._rawSource && qObj._rawSource.q) || qObj.q || "");
+  const rawSol = String((qObj._rawSource && qObj._rawSource.solution) || qObj.solution || "");
+  const plainQ = stripPlainV117(rawQ);
+  const plainSol = stripPlainV117(rawSol);
+  const tp = String(qObj.type || "mcq").toLowerCase();
+  const lv = String(qObj.level || "TH").toUpperCase();
+  const stExp = Array.isArray(qObj.statements) ? qObj.statements.map(function(s){ return String((s && s.explain) || ""); }).join(" ") : "";
+
+  if(qObj._quarantineNeedRewrite === true){
+    const rs = Array.isArray(qObj._quarantineReasons) && qObj._quarantineReasons.length
+      ? qObj._quarantineReasons.join("; ")
+      : "Câu đang gắn cờ cách ly cần viết lại lời giải";
+    defects.push({ code: "QUARANTINE", msg: rs });
+  }
+  if(V117_BOILER_RE.test(rawSol)){
+    defects.push({ code: "BOILERPLATE", msg: "Lời giải khuôn mẫu rỗng nội dung (boilerplate)" });
+  }
+  if(V117_SELF_CONTRA_RE.test(rawSol + " " + stExp)){
+    defects.push({ code: "SELF_CONTRA", msg: "Lời giải AI tự mâu thuẫn / tự bịa lại số liệu" });
+  }
+  if(tp === "mcq" && V117_HARDCODED_OPT_RE.test(rawSol)){
+    defects.push({ code: "HARDCODED_MCQ", msg: "Lời giải MCQ chứa đáp án chữ cái/vị trí cứng A/B/C/D (lỗi khi xáo trộn đề)" });
+  }
+  if(V117_MULTI_Q_RE.test(plainQ)){
+    defects.push({ code: "MERGED_MULTI", msg: "Gộp nhiều câu (Câu 1, Câu 2...) vào cùng 1 bản ghi" });
+  }
+  if((/\\cot|\\tan|\\sin|\\cos|\bcot\b|\btan\b/i.test(plainQ) && /tứ\s+phân\s+vị|cỡ\s+mẫu|Q_1|cân\s+nặng/i.test(plainSol) && !/\\cot|\\tan|\\sin|\\cos/i.test(plainSol))
+    || (/điểm\s+kiểm\s+tra|mẫu\s+số\s+liệu/i.test(plainQ) && /máy\s+bay|vận\s+tốc\s+gió/i.test(plainSol) && !/máy\s+bay/i.test(plainQ))){
+    defects.push({ code: "MISMATCH_STEM_SOL", msg: "Tráo chéo Đề bài ↔ Lời giải khác chủ đề" });
+  }
+  if(tp === "mcq"){
+    if(!Array.isArray(qObj.options) || qObj.options.length < 4){
+      defects.push({ code: "BAD_OPTIONS", msg: "Trắc nghiệm thiếu đủ 4 phương án" });
+    }else{
+      const uniq = new Set(qObj.options.map(function(o){ return stripPlainV117(o).toLowerCase(); }).filter(Boolean));
+      if(uniq.size < 4) defects.push({ code: "BAD_OPTIONS", msg: "Trắc nghiệm có phương án trùng nhau hoặc rỗng" });
+      if(/\\\{[^}]*;[^}]*\\\}/.test(rawQ)){
+        const badSetOpt = qObj.options.some(function(o){ return /^\$?\s*-?\d+(?:\s*;\s*-?\d+)+\s*\.?\s*\$?\.?$/.test(String(o || "").trim()); });
+        if(badSetOpt) defects.push({ code: "SET_NOTATION", msg: "Phương án tập hợp liệt kê thiếu dấu ngoặc nhọn { ... }" });
+      }
+    }
+  }else if(tp === "tf"){
+    if(!Array.isArray(qObj.statements) || qObj.statements.length < 4){
+      defects.push({ code: "BAD_TF", msg: "Câu Đúng/Sai thiếu đủ 4 mệnh đề a–d" });
+    }else{
+      if(qObj.statements.some(function(s){ return !s || stripPlainV117(s.text).length < 3; })){
+        defects.push({ code: "BAD_TF", msg: "Câu Đúng/Sai có mệnh đề bị trống" });
+      }
+      if(plainSol.length < 35 && !V117_BOILER_RE.test(rawSol)){
+        defects.push({ code: "WEAK_SOL", msg: "Lời giải Đúng/Sai quá sơ sài (< 35 ký tự)" });
+      }
+      // Chặn câu Đúng/Sai ghép 4 ý rời rạc không chung ngữ cảnh
+      const newCtxCnt = qObj.statements.filter(function(s){
+        return /^\s*(?:Cho\s+(?:hai\s+)?(?:tập\s+hợp|phương\s+trình|tam\s+giác|hàm\s+số)|Trong\s+một\s+cuộc\s+khảo\s+sát|Mệnh\s+đề\s+đảo\s+của)/i.test(stripPlainV117(s && s.text));
+      }).length;
+      if(newCtxCnt >= 2){
+        defects.push({ code: "TF_MIXED_CONTEXT", msg: "Câu Đúng/Sai ghép nhiều bài rời rạc, không chung 1 giả thiết" });
+      }
+    }
+  }else if(tp === "short"){
+    if(!String(qObj.answer == null ? "" : qObj.answer).trim()){
+      defects.push({ code: "BAD_SHORT", msg: "Trả lời ngắn thiếu đáp số" });
+    }
+  }
+  if(!V117_BOILER_RE.test(rawSol) && plainSol.length < 12){
+    defects.push({ code: "WEAK_SOL", msg: "Thiếu lời giải chi tiết (< 12 ký tự)" });
+  }
+  if(lv === "VD" && tp !== "tf" && plainSol.length < 60 && (plainSol.match(/=|⇒|⇔|Bước/g) || []).length <= 1 && !V117_BOILER_RE.test(rawSol)){
+    defects.push({ code: "FAKE_VD", msg: "Gắn mức VD nhưng lời giải chỉ có 1 phép tính ngắn" });
+  }
+  return defects;
+}
+
+const V117_AI_SHUFFLE_SAFE_RULE_TEXT =
+  "\n=== QUY TẮC CỨNG V117 (BẮT BUỘC — VI PHẠM BỊ LOẠI NGAY) ===\n"
+  + "1. LỜI GIẢI BẤT BIẾN KHI XÁO TRỘN (SHUFFLE-SAFE): Hệ thống tự xáo trộn 4 phương án A/B/C/D khi học sinh thi. TUYỆT ĐỐI CẤM viết 'Vậy chọn A/B/C/D', 'Đáp án đúng là A/B/C/D', 'Phương án thứ nhất/hai/ba/tư', 'Câu A/B/C/D sai vì...' trong 'solution' của câu MCQ. Hãy kết luận trực tiếp bằng giá trị/biểu thức/phát biểu đúng (VD: 'Vậy $A \\\\setminus B = \\\\{1; 3; 5\\\\}$.').\n"
+  + "2. KÝ HIỆU TẬP HỢP CHUẨN: Với bài tập hợp liệt kê phần tử, mọi phương án tập hợp hữu hạn BẮT BUỘC bọc trong dấu ngoặc nhọn LaTeX $\\\\{...\\\\}$ (CẤM viết trần $1; 3; 5.$).\n"
+  + "3. ĐÚNG/SAI 1 NGỮ CẢNH THỐNG NHẤT: Cả 4 ý a), b), c), d) bắt buộc khai thác chung 1 giả thiết từ đề dẫn và mỗi ý có phép biến đổi/lập luận riêng trong lời giải.\n"
+  + "4. MỨC ĐỘ ĐÚNG SỐ BƯỚC: NB (≤ 1 bước đọc/công thức); TH (2 bước biến đổi); VD (≥ 3 bước giải tư duy/mô hình hóa — CẤM gán VD cho bài 1 phép tính).\n"
+  + "5. CẤM LỜI GIẢI KHUÔN MẪU & TỰ MÂU THUẪN: Tuyệt đối cấm viết 'Xét mệnh đề theo giả thiết...', 'Đối chiếu bốn phương án...', 'Khoan', 'Xin lỗi', 'Chỉnh lại số liệu', 'Sửa đáp án thành'. Tự giải kiểm tra kỹ trước khi xuất JSON.\n";
+
+function verifyAiCandidateV117(cand, task, slot){
+  const errs = [];
+  const defs = detectDefectsInQuestionV117(cand);
+  defs.forEach(function(d){ errs.push("Cổng V117 (" + d.code + "): " + d.msg); });
+  const rawQ = String((cand && cand._rawSource && cand._rawSource.q) || (cand && cand.q) || "");
+  if(String((task && task.grade) || (cand && cand.grade) || "") === "10" && /"diagramType"\s*:\s*"(?:variation|tree_probability)"/i.test(rawQ + " " + String((cand && cand.solution) || ""))){
+    errs.push("Cổng V117 (VISUAL_WALL): Cấm gắn sơ đồ cây xác suất / BBT đạo hàm lớp 12 vào câu Toán 10");
+  }
+  return errs;
+}
+
+/* ============================================================================
+   PHẦN 3: VỆ SINH KHO AN TOÀN (KHÔNG TỰ ĐẨY LỆCH NHÃN, CÓ HOÀN TÁC)
+   ============================================================================ */
+function runSafeSitewideHygieneV117(){
+  if(!confirm(
+    "🧹 VỆ SINH KHO AN TOÀN (V117 — KHÔNG TỰ ĐẨY LỆCH KHỐI/CHƯƠNG):\n\n"
+    + "1. Lưu bản sao dự phòng để có thể Hoàn tác.\n"
+    + "2. Sửa lỗi '\\n', lỗi thoát ký tự JSON (\\neq, \\frac), khôi phục câu Đúng/Sai bị vỡ ký tự, bỏ tiền tố thừa (NB)/(TH)/(VD) và A./B./C./D. lặp.\n"
+    + "3. Chuẩn hóa dấu ngoặc nhọn { ... } cho phương án tập hợp liệt kê.\n"
+    + "4. Gỡ sạch chữ cái đáp án cứng cuối lời giải MCQ ('Vậy chọn A/B/C/D.') để an toàn khi xáo trộn đề thi.\n"
+    + "5. Gỡ BBT/sơ đồ cây Toán 12 gắn nhầm vào câu Toán 10 và gắn cờ cách ly (_quarantineNeedRewrite) cho câu lời giải khuôn mẫu/tự mâu thuẫn.\n"
+    + "⚠️ Mọi thay đổi Khối/Chương/Bài được chuyển riêng sang nút '🎯 Rà soát & Chuẩn hóa YCCĐ' để thầy duyệt Trước → Sau.\n\nBấm OK để chạy ngay!"
+  )) return;
+
+  const qs = Array.isArray(global.ALL_QUESTIONS) ? global.ALL_QUESTIONS : [];
+  _v117LastHygieneUndo = qs.map(function(q){ return q ? JSON.parse(JSON.stringify(q)) : q; });
+
+  const tot = { scanned: 0, nl: 0, optFix: 0, tfRecovered: 0, hardTailStripped: 0, diagStripped: 0, quarantined: 0 };
+
+  qs.forEach(function(q){
+    if(!q || typeof q !== "object") return;
+    tot.scanned++;
+    let dirty = false;
+
+    if(q.type === "tf" && Array.isArray(q.statements)){
+      q.statements = q.statements.map(function(st){
+        const r = recoverCharSpreadTfStatementV117(st);
+        if(r.recovered){ tot.tfRecovered++; dirty = true; }
+        return r.st;
+      });
+    }
+
+    const fixStr = function(val){
+      if(typeof val !== "string") return val;
+      let out = fixBrokenEscapesV117(val);
+      if(global.OTAP_V66 && typeof global.OTAP_V66.fixLiteralNewlines === "function"){
+        const n = global.OTAP_V66.fixLiteralNewlines(out);
+        if(n !== out){ out = n; tot.nl++; }
+      }
+      return out;
+    };
+
+    const nextQ = fixStr(q.q).replace(/^\s*<\/strong>\s*/i,"").replace(/^\s*(?:\(|\[)(?:NB|TH|VD|VDC)(?:\)|\])\s*/i,"");
+    if(nextQ !== q.q){ q.q = nextQ; dirty = true; }
+
+    let nextSol = fixStr(q.solution);
+    if(nextSol !== q.solution){ q.solution = nextSol; dirty = true; }
+
+    if(q.type === "mcq" && Array.isArray(q.options)){
+      q.options = q.options.map(function(o){
+        let o2 = fixStr(String(o || "")).replace(/^\s*[A-D][\.\)]\s+/,"");
+        o2 = fixSetOptionBracesV117(o2, q.q);
+        if(o2 !== o){ tot.optFix++; dirty = true; }
+        return o2;
+      });
+      if(!V117_BOILER_RE.test(q.solution || "")){
+        const cleanSol = cleanTrailingMcqChoiceV117(q.solution);
+        if(cleanSol !== q.solution){
+          q.solution = cleanSol;
+          tot.hardTailStripped++;
+          dirty = true;
+        }
+      }
+    }
+
+    if(String(q.grade) === "10"){
+      ["q","solution"].forEach(function(fld){
+        const cur = String(q[fld] || "");
+        if(/"diagramType"\s*:\s*"(?:variation|tree_probability)"/i.test(cur)){
+          q[fld] = cur.replace(/\[DIAGRAM\s*:\s*\{[^[\]]*"diagramType"\s*:\s*"(?:variation|tree_probability)"[\s\S]*?\}\s*\]/gi,"").trim();
+          tot.diagStripped++;
+          dirty = true;
+        }
+      });
+    }
+
+    if(q.lessonId && V117_LEGACY_LS_MAP[String(q.lessonId).toUpperCase()]){
+      q.lessonId = V117_LEGACY_LS_MAP[String(q.lessonId).toUpperCase()];
+      dirty = true;
+    }
+
+    const defs = detectDefectsInQuestionV117(q).filter(function(d){ return d.code !== "QUARANTINE"; });
+    if(defs.length > 0){
+      q._quarantineNeedRewrite = true;
+      q._quarantineReasons = defs.map(function(d){ return d.msg; });
+      tot.quarantined++;
+      dirty = true;
+    }else if(q._quarantineNeedRewrite){
+      delete q._quarantineNeedRewrite;
+      delete q._quarantineReasons;
+      dirty = true;
+    }
+
+    if(dirty){
+      if(q._rawSource && typeof q._rawSource === "object"){
+        q._rawSource.q = q.q;
+        q._rawSource.solution = q.solution;
+        if(Array.isArray(q.options)) q._rawSource.options = q.options.slice();
+      }
+      delete q._v95QCacheSig;
+      delete q._v95QCacheVal;
+      q._bankEditedTs = Date.now();
+    }
+  });
+
+  try{
+    const saved = readJsonV117("CUSTOM_WORD_QUESTIONS", []);
+    if(Array.isArray(saved) && saved.length){
+      const byId = new Map(qs.filter(Boolean).map(function(x){ return [String(x.id), x]; }));
+      const nextSaved = saved.map(function(x){ return (x && x.id && byId.has(String(x.id))) ? byId.get(String(x.id)) : x; });
+      writeJsonV117("CUSTOM_WORD_QUESTIONS", nextSaved);
+    }
+  }catch(_){}
+
+  if(typeof global.renderQuestionBankTreePanel === "function"){
+    const bp = document.getElementById("panel-bank");
+    if(bp && !bp.classList.contains("hidden")) global.renderQuestionBankTreePanel();
+  }
+  if(typeof global.renderAdminQuestionManager === "function"){
+    const ap = document.getElementById("view-admin-panel");
+    if(ap && !ap.classList.contains("hidden")) global.renderAdminQuestionManager(true);
+  }
+
+  alert(
+    "✅ HOÀN TẤT VỆ SINH KHO AN TOÀN V117 (" + tot.scanned + " câu)!\n"
+    + "• KHÔNG tự ý di chuyển lệch Khối/Chương/Bài (an toàn 100%)\n"
+    + "• Gỡ đáp án cứng cuối lời giải MCQ (an toàn xáo trộn đề): " + tot.hardTailStripped + " câu\n"
+    + "• Chuẩn hóa phương án / ngoặc nhọn tập hợp {}: " + tot.optFix + " phương án\n"
+    + "• Khôi phục câu Đúng/Sai vỡ ký tự: " + tot.tfRecovered + " ý\n"
+    + "• Gỡ hình lớp 12 gắn nhầm vào Toán 10: " + tot.diagStripped + " vị trí\n"
+    + "• Cách ly câu lỗi đề/lời giải cần viết lại hoặc xóa: " + tot.quarantined + " câu\n\n"
+    + "👉 Dùng nút '🗑️ Xóa câu lỗi' để xem/xóa đồng loạt các câu bị cách ly, hoặc '🎯 Rà soát & Chuẩn hóa YCCĐ' để duyệt chuyển nhãn."
+  );
+}
+
+/* ============================================================================
+   PHẦN 4: CHỨC NĂNG 🗑️ XÓA ĐỒNG LOẠT CÂU BỊ LỖI ĐỀ / LỜI GIẢI
+   ============================================================================ */
+function openBulkDeleteErrorsModalV117(){
+  if(!isStaffV117()){
+    alert("Chức năng này dành cho Giáo viên và Admin.");
+    return;
+  }
+  let m = document.getElementById("v117-bulk-del-modal");
+  if(!m){
+    m = document.createElement("div");
+    m.id = "v117-bulk-del-modal";
+    m.className = "modal-backdrop hidden";
+    m.style.zIndex = "1460";
+    m.onclick = function(e){ if(e.target === m) m.classList.add("hidden"); };
+    m.innerHTML =
+      "<div class='modal-box' style='max-width:980px;width:96vw;max-height:92vh;display:flex;flex-direction:column;padding:18px 20px;'>"
+        + "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;'>"
+          + "<div><h3 style='margin:0;color:#b91c1c;font-size:1.05rem;'>🗑️ RÀ SOÁT &amp; XÓA ĐỒNG LOẠT CÂU BỊ LỖI ĐỀ / LỜI GIẢI (V117)</h3>"
+          + "<div style='font-size:0.79rem;color:#475569;'>Lọc chính xác các câu bị cách ly, lời giải khuôn mẫu, AI tự mâu thuẫn, đáp án cứng A/B/C/D, thiếu phương án hoặc tráo đề → Xuất JSON dự phòng hoặc Xóa đồng loạt (có Hoàn tác).</div></div>"
+          + "<button type='button' class='btn btn-outline btn-sm' onclick=\"document.getElementById('v117-bulk-del-modal').classList.add('hidden')\">✖ Đóng</button>"
+        + "</div>"
+        + "<div style='display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:9px;padding:9px 11px;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;'>"
+          + "<select id='v117-bd-grade' onchange='window.OTAP_V117.renderBulkDeleteList()' style='width:auto;padding:5px 8px;font-size:0.82rem;font-weight:700;'>"
+            + "<option value='ALL'>Tất cả 3 khối</option><option value='10'>Toán 10</option><option value='11'>Toán 11</option><option value='12'>Toán 12</option>"
+          + "</select>"
+          + "<select id='v117-bd-cat' onchange='window.OTAP_V117.renderBulkDeleteList()' style='width:auto;padding:5px 8px;font-size:0.82rem;font-weight:700;'>"
+            + "<option value='ALL'>📌 Tất cả nhóm lỗi</option>"
+            + "<option value='QUARANTINE'>🔒 Đang cách ly (_quarantineNeedRewrite)</option>"
+            + "<option value='BOILERPLATE'>📄 Lời giải khuôn mẫu rỗng</option>"
+            + "<option value='SELF_CONTRA'>🤖 AI tự mâu thuẫn / bịa số liệu</option>"
+            + "<option value='HARDCODED_MCQ'>🔀 Đáp án cứng A/B/C/D trong lời giải</option>"
+            + "<option value='BAD_OPTIONS'>⚠️ Thiếu / trùng phương án &amp; ý Đúng/Sai</option>"
+            + "<option value='MISMATCH_STEM_SOL'>❌ Tráo đề – lời giải / Gộp câu / VD giả</option>"
+          + "</select>"
+          + "<input type='text' id='v117-bd-search' placeholder='🔍 Lọc theo ID, bài học, cụm từ...' oninput='window.OTAP_V117.renderBulkDeleteList()' style='flex:1;min-width:170px;padding:5px 9px;font-size:0.82rem;'>"
+          + "<button type='button' class='btn btn-outline btn-sm' onclick='window.OTAP_V117.exportDefectiveJson()'>💾 Xuất JSON câu lỗi</button>"
+        + "</div>"
+        + "<div id='v117-bd-summary' style='font-size:0.83rem;font-weight:700;color:#991b1b;margin-bottom:8px;'></div>"
+        + "<div id='v117-bd-list' style='flex:1 1 auto;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px;'></div>"
+        + "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;'>"
+          + "<label style='display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;cursor:pointer;margin:0;'><input type='checkbox' id='v117-bd-chk-all' checked style='width:auto;' onchange=\"document.querySelectorAll('.v117-bd-chk').forEach(function(c){c.checked=this.checked;}.bind(this))\"> Chọn tất cả đang hiện</label>"
+          + "<div style='display:flex;gap:7px;flex-wrap:wrap;'>"
+            + "<button type='button' id='v117-bd-undo-btn' class='btn btn-outline btn-sm hidden' onclick='window.OTAP_V117.undoLastBulkDelete()'>↩️ Hoàn tác lần xóa gần nhất</button>"
+            + "<button type='button' id='v117-bd-exec-btn' class='btn btn-danger btn-sm' style='font-weight:800;' onclick='window.OTAP_V117.executeBulkDelete()'>🗑️ Xóa đồng loạt các câu đã chọn</button>"
+          + "</div>"
+        + "</div>"
+      + "</div>";
+    document.body.appendChild(m);
+  }
+  m.classList.remove("hidden");
+  renderBulkDeleteListV117();
+}
+
+function renderBulkDeleteListV117(){
+  const gSel = (document.getElementById("v117-bd-grade") && document.getElementById("v117-bd-grade").value) || "ALL";
+  const catSel = (document.getElementById("v117-bd-cat") && document.getElementById("v117-bd-cat").value) || "ALL";
+  const kw = String((document.getElementById("v117-bd-search") && document.getElementById("v117-bd-search").value) || "").trim().toLowerCase();
+
+  const qs = Array.isArray(global.ALL_QUESTIONS) ? global.ALL_QUESTIONS : [];
+  const hits = [];
+  qs.forEach(function(q){
+    if(!q || !q.id) return;
+    if(gSel !== "ALL" && String(q.grade) !== gSel) return;
+    const defs = detectDefectsInQuestionV117(q);
+    if(!defs.length) return;
+    if(catSel !== "ALL"){
+      const codes = defs.map(function(d){ return d.code; });
+      if(catSel === "BAD_OPTIONS"){
+        if(codes.indexOf("BAD_OPTIONS") === -1 && codes.indexOf("BAD_TF") === -1 && codes.indexOf("BAD_SHORT") === -1 && codes.indexOf("SET_NOTATION") === -1 && codes.indexOf("WEAK_SOL") === -1) return;
+      }else if(catSel === "MISMATCH_STEM_SOL"){
+        if(codes.indexOf("MISMATCH_STEM_SOL") === -1 && codes.indexOf("MERGED_MULTI") === -1 && codes.indexOf("FAKE_VD") === -1 && codes.indexOf("TF_MIXED_CONTEXT") === -1) return;
+      }else if(codes.indexOf(catSel) === -1){
+        return;
+      }
+    }
+    const plainQ = stripPlainV117(q.q);
+    if(kw){
+      const hay = (String(q.id) + " " + String(q.lessonId || "") + " " + plainQ + " " + defs.map(function(d){ return d.msg; }).join(" ")).toLowerCase();
+      if(hay.indexOf(kw) === -1) return;
+    }
+    hits.push({ q: q, defs: defs, preview: plainQ.slice(0, 150) });
+  });
+
+  _v117BulkCandidates = hits;
+  const sumEl = document.getElementById("v117-bd-summary");
+  const listEl = document.getElementById("v117-bd-list");
+  const execBtn = document.getElementById("v117-bd-exec-btn");
+  const undoBtn = document.getElementById("v117-bd-undo-btn");
+  if(undoBtn) undoBtn.classList.toggle("hidden", !(_v117LastDeleteUndo && _v117LastDeleteUndo.removed.length > 0));
+
+  if(sumEl){
+    sumEl.innerHTML = hits.length
+      ? ("⚠️ Tìm thấy <b>" + hits.length + " câu hỏi có lỗi đề/lời giải</b> khớp bộ lọc (toàn bộ đã được cách ly khỏi Tháp 10 Tầng và Tạo đề).")
+      : "<span style='color:#059669;'>✅ Sạch lỗi! Không còn câu hỏi lỗi nào khớp bộ lọc hiện tại.</span>";
+  }
+  if(execBtn) execBtn.disabled = hits.length === 0;
+  if(!listEl) return;
+
+  if(!hits.length){
+    listEl.innerHTML = "<div style='text-align:center;color:#059669;padding:24px;font-weight:700;'>🎉 Ngân hàng đang ở trạng thái sạch trong phạm vi lọc này!</div>";
+    return;
+  }
+
+  listEl.innerHTML = hits.slice(0, 200).map(function(item, idx){
+    const q = item.q;
+    const tags = item.defs.slice(0, 3).map(function(d){
+      return "<span style='background:#fee2e2;color:#b91c1c;padding:1px 7px;border-radius:5px;font-size:0.73rem;font-weight:700;'>❌ " + escV117(d.msg) + "</span>";
+    }).join(" ");
+    return "<div style='display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:8px;background:#fff;'>"
+      + "<input type='checkbox' class='v117-bd-chk' value='" + idx + "' checked style='width:auto;margin-top:4px;'>"
+      + "<div style='flex:1;min-width:0;'>"
+        + "<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;'>"
+          + "<div style='font-size:0.79rem;font-weight:800;color:#0f172a;'>"
+            + "<span class='badge'>Toán " + escV117(q.grade) + "</span> "
+            + "<span class='badge'>" + escV117(q.lessonId || q.chapterId) + "</span> "
+            + "<span class='badge'>" + escV117(String(q.type || "").toUpperCase()) + " · " + escV117(q.level || "TH") + "</span> "
+            + "<code style='font-size:0.72rem;color:#64748b;'>" + escV117(q.id) + "</code>"
+          + "</div>"
+          + "<div style='display:flex;gap:5px;'>"
+            + "<button type='button' class='btn btn-outline btn-xs' style='padding:2px 7px;font-size:0.73rem;' onclick='window.OTAP_V117.previewBulkItem(" + idx + ")'>👁️ Xem thử</button>"
+            + "<button type='button' class='btn btn-outline btn-xs' style='padding:2px 7px;font-size:0.73rem;border-color:#0284c7;color:#0369a1;' onclick='window.OTAP_V117.editBulkItem(" + idx + ")'>✏️ Sửa</button>"
+          + "</div>"
+        + "</div>"
+        + "<div style='font-size:0.81rem;color:#1e293b;margin-bottom:4px;'>" + escV117(item.preview) + (item.preview.length >= 150 ? "…" : "") + "</div>"
+        + "<div style='display:flex;gap:5px;flex-wrap:wrap;'>" + tags + "</div>"
+      + "</div>"
+    + "</div>";
+  }).join("") + (hits.length > 200 ? "<div style='text-align:center;font-size:0.79rem;color:#64748b;padding:6px;'>Đang hiển thị 200/" + hits.length + " câu đầu. Xóa đợt này rồi quét tiếp hoặc lọc theo từng Khối.</div>" : "");
+}
+
+function executeBulkDeleteV117(){
+  const checked = Array.from(document.querySelectorAll(".v117-bd-chk:checked")).map(function(cb){ return parseInt(cb.value, 10); }).filter(function(i){ return !isNaN(i) && _v117BulkCandidates[i]; });
+  if(!checked.length){ alert("Thầy chưa tích chọn câu hỏi nào để xóa."); return; }
+  if(!confirm("⚠️ XÁC NHẬN XÓA ĐỒNG LOẠT " + checked.length + " CÂU HỎI LỖI KHỎI NGÂN HÀNG?\n\n• Các câu này sẽ bị gỡ khỏi Ngân hàng & chặn nạp lại từ tệp tĩnh.\n• Thầy vẫn có thể bấm '↩️ Hoàn tác lần xóa gần nhất' ngay trong cửa sổ này nếu cần khôi phục.")) return;
+
+  const delIdSet = new Set();
+  const removedObjs = [];
+  checked.forEach(function(i){
+    const q = _v117BulkCandidates[i].q;
+    if(q && q.id){
+      delIdSet.add(String(q.id));
+      removedObjs.push(JSON.parse(JSON.stringify(q)));
+    }
+  });
+
+  // 1. Remove from ALL_QUESTIONS
+  if(Array.isArray(global.ALL_QUESTIONS)){
+    global.ALL_QUESTIONS = global.ALL_QUESTIONS.filter(function(q){ return !(q && q.id && delIdSet.has(String(q.id))); });
+  }
+  // 2. Remove from CUSTOM_WORD_QUESTIONS
+  const saved = readJsonV117("CUSTOM_WORD_QUESTIONS", []);
+  if(Array.isArray(saved)){
+    writeJsonV117("CUSTOM_WORD_QUESTIONS", saved.filter(function(q){ return !(q && q.id && delIdSet.has(String(q.id))); }));
+  }
+  // 3. Add to permanent blocklist OTAP_DEDUP_HIDDEN_Q_IDS + deleted bank IDs set
+  const hiddenArr = readJsonV117("OTAP_DEDUP_HIDDEN_Q_IDS", []);
+  const hiddenSet = new Set(Array.isArray(hiddenArr) ? hiddenArr.map(String) : []);
+  delIdSet.forEach(function(id){ hiddenSet.add(id); });
+  writeJsonV117("OTAP_DEDUP_HIDDEN_Q_IDS", Array.from(hiddenSet));
+
+  try{
+    if(typeof global.getDeletedBankQuestionIdsSet === "function" && typeof global.saveDeletedBankQuestionIdsSet === "function"){
+      const dSet = global.getDeletedBankQuestionIdsSet();
+      delIdSet.forEach(function(id){ dSet.add(id); });
+      global.saveDeletedBankQuestionIdsSet(dSet);
+    }
+  }catch(_){}
+
+  _v117LastDeleteUndo = { ids: Array.from(delIdSet), removed: removedObjs, at: new Date().toLocaleTimeString("vi-VN") };
+
+  if(typeof global.renderQuestionBankTreePanel === "function"){
+    const bp = document.getElementById("panel-bank");
+    if(bp && !bp.classList.contains("hidden")) global.renderQuestionBankTreePanel();
+  }
+  if(typeof global.renderAdminQuestionManager === "function"){
+    const ap = document.getElementById("view-admin-panel");
+    if(ap && !ap.classList.contains("hidden")) global.renderAdminQuestionManager(true);
+  }
+  renderBulkDeleteListV117();
+  alert("✅ Đã xóa đồng loạt thành công " + removedObjs.length + " câu bị lỗi đề/lời giải!\n(Thầy có thể bấm '↩️ Hoàn tác lần xóa gần nhất' nếu muốn khôi phục, hoặc bấm '☁️ Đẩy tách Khối–Chương lên GitHub' để đồng bộ kho sạch.)");
+}
+
+function undoLastBulkDeleteV117(){
+  if(!_v117LastDeleteUndo || !_v117LastDeleteUndo.removed.length) return;
+  const ids = new Set(_v117LastDeleteUndo.ids.map(String));
+  const hiddenArr = readJsonV117("OTAP_DEDUP_HIDDEN_Q_IDS", []);
+  writeJsonV117("OTAP_DEDUP_HIDDEN_Q_IDS", (Array.isArray(hiddenArr) ? hiddenArr : []).filter(function(id){ return !ids.has(String(id)); }));
+  try{
+    if(typeof global.getDeletedBankQuestionIdsSet === "function" && typeof global.saveDeletedBankQuestionIdsSet === "function"){
+      const dSet = global.getDeletedBankQuestionIdsSet();
+      ids.forEach(function(id){ dSet.delete(id); });
+      global.saveDeletedBankQuestionIdsSet(dSet);
+    }
+  }catch(_){}
+
+  const toRestore = _v117LastDeleteUndo.removed;
+  if(typeof global.REGISTER_QUESTIONS === "function"){
+    global.REGISTER_QUESTIONS(toRestore, { overrideExisting: false });
+  }else if(Array.isArray(global.ALL_QUESTIONS)){
+    toRestore.forEach(function(q){ global.ALL_QUESTIONS.push(q); });
+  }
+  const saved = readJsonV117("CUSTOM_WORD_QUESTIONS", []);
+  const sIds = new Set((Array.isArray(saved) ? saved : []).map(function(x){ return x && String(x.id); }));
+  toRestore.forEach(function(q){ if(!sIds.has(String(q.id))) saved.push(q); });
+  writeJsonV117("CUSTOM_WORD_QUESTIONS", saved);
+
+  const cnt = toRestore.length;
+  _v117LastDeleteUndo = null;
+  renderBulkDeleteListV117();
+  if(typeof global.renderQuestionBankTreePanel === "function"){
+    const bp = document.getElementById("panel-bank");
+    if(bp && !bp.classList.contains("hidden")) global.renderQuestionBankTreePanel();
+  }
+  alert("↩️ Đã hoàn tác và khôi phục lại " + cnt + " câu hỏi!");
+}
+
+function exportDefectiveJsonV117(){
+  if(!_v117BulkCandidates.length){ alert("Không có câu lỗi nào để xuất."); return; }
+  const payload = {
+    version: "117.0",
+    exportedAt: new Date().toISOString(),
+    totalCount: _v117BulkCandidates.length,
+    questions: _v117BulkCandidates.map(function(it){
+      return Object.assign({}, it.q, { quarantineReasons: it.defs.map(function(d){ return d.msg; }) });
+    })
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "can_viet_lai_loi_giai_" + _v117BulkCandidates.length + "cau.json";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 600);
+}
+
+/* ============================================================================
+   PHẦN 5: XUẤT FILE LIỆT KÊ CÁC LEVEL HỌC SINH ĐÃ ĐẠT ĐƯỢC (EXCEL .XLSX & CSV)
+   ============================================================================ */
+function collectAllStudentMasteryRecordsV117(){
+  if(global.OTAP_V117_CORE && typeof global.OTAP_V117_CORE.syncCurrentMasteryProgressLog === "function"){
+    global.OTAP_V117_CORE.syncCurrentMasteryProgressLog();
+  }
+  const byKey = new Map();
+  const modeLbl = function(m){ return (global.OTAP_V117_CORE && global.OTAP_V117_CORE.getModeLabel) ? global.OTAP_V117_CORE.getModeLabel(m) : String(m || "Theo Chương"); };
+  const targetLbl = function(g, m, t){ return (global.OTAP_V117_CORE && global.OTAP_V117_CORE.getTargetLabel) ? global.OTAP_V117_CORE.getTargetLabel(g, m, t) : String(t || "ALL"); };
+
+  // 1. From centralized progress log OTAP_MASTERY_PROGRESS_LOG_V117
+  const logObj = readJsonV117("OTAP_MASTERY_PROGRESS_LOG_V117", {});
+  if(logObj && typeof logObj === "object"){
+    Object.keys(logObj).forEach(function(k){
+      const r = logObj[k];
+      if(!r || typeof r !== "object") return;
+      byKey.set(k, Object.assign({}, r));
+    });
+  }
+
+  // 2. From every OTAP_MASTERY_V81_* key directly in localStorage
+  try{
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(!k || k.indexOf("OTAP_MASTERY_V81_") !== 0) continue;
+      if(byKey.has(k)) continue;
+      let st = null;
+      try{ st = JSON.parse(localStorage.getItem(k) || "null"); }catch(_){}
+      if(!st || typeof st !== "object") continue;
+      const mWho = k.match(/^OTAP_MASTERY_V81_(.+?)_G(10|11|12)_/);
+      const whoFallback = mWho ? mWho[1] : "Học sinh";
+      const passed = (global.OTAP_V117_CORE && global.OTAP_V117_CORE.computePassedLevels) ? global.OTAP_V117_CORE.computePassedLevels(st) : [];
+      byKey.set(k, {
+        key: k,
+        studentName: st.studentName || whoFallback,
+        studentClass: st.studentClass || "",
+        studentEmail: st.studentEmail || "",
+        studentRole: st.studentRole || "student",
+        grade: String(st.grade || (mWho ? mWho[2] : "12")),
+        modeKey: String(st.modeKey || "chapter"),
+        modeLabel: st.modeLabel || modeLbl(st.modeKey),
+        targetId: String(st.targetId || "ALL"),
+        targetLabel: st.targetLabel || targetLbl(st.grade, st.modeKey, st.targetId),
+        maxLevelReached: Number(st.maxLevelReached || 0),
+        currentLevel: Number(st.currentLevel || 1),
+        passedLevels: passed,
+        totalPacks: Number(st.totalPacks || 0),
+        totalCorrect: Number(st.totalCorrect || 0),
+        totalAnswered: Number(st.totalAnswered || 0),
+        remediatedCount: Number(st.remediatedCount || 0),
+        updatedAt: st.updatedAt || ""
+      });
+    }
+  }catch(_){}
+
+  // 3. From Google Sheets / examRecords entries tagged [THÁP 10 TẦNG]
+  const recs = Array.isArray(global.examRecords) ? global.examRecords : [];
+  recs.forEach(function(r, idx){
+    if(!r || !r.exam || String(r.exam).indexOf("[THÁP 10 TẦNG]") === -1) return;
+    const mEx = String(r.exam).match(/\[THÁP 10 TẦNG\]\s*K(10|11|12)\s*•\s*([^•]+)\s*•\s*(.+)/);
+    const gr = mEx ? mEx[1] : "12";
+    const mLbl = mEx ? mEx[2].trim() : "Theo Chương";
+    const tLbl = mEx ? mEx[3].trim() : String(r.exam);
+    const note = String(r.note || "");
+    const mLv = note.match(/LEVEL:(\d+)/) || String(r.status || "").match(/Level\s*(\d+)/i);
+    const maxLv = mLv ? parseInt(mLv[1], 10) : Math.round(parseFloat(r.score || "0") || 0);
+    const mPass = note.match(/PASSED:([0-9,]+)/);
+    let passed = mPass ? mPass[1].split(",").map(Number).filter(function(n){ return n >= 1 && n <= 10; }) : [];
+    if(!passed.length && maxLv > 0){ for(let lv = 1; lv <= maxLv; lv++) passed.push(lv); }
+    const mCorr = String(r.correct || "0/0").split("/");
+    const cNum = parseInt(mCorr[0], 10) || 0;
+    const aNum = parseInt(mCorr[1], 10) || 0;
+    const mPacks = note.match(/PACKS:(\d+)/);
+    const mRem = note.match(/REM:(\d+)/);
+
+    const k = "SHEET_" + String(r.cls || "") + "_" + String(r.name || "") + "_" + gr + "_" + tLbl + "_" + idx;
+    const dupKey = Array.from(byKey.values()).find(function(x){
+      return x.studentClass === (r.cls || "") && x.studentName === (r.name || "") && x.grade === gr && x.targetLabel === tLbl;
+    });
+    if(dupKey){
+      if(maxLv > dupKey.maxLevelReached){
+        dupKey.maxLevelReached = maxLv;
+        dupKey.passedLevels = passed;
+      }
+      return;
+    }
+    byKey.set(k, {
+      key: k,
+      studentName: r.name || "Học sinh",
+      studentClass: r.cls || "",
+      studentEmail: "",
+      studentRole: "student",
+      grade: gr,
+      modeKey: /bài/i.test(mLbl) ? "lesson" : (/học kì 1/i.test(mLbl) ? "hk1" : (/học kì 2/i.test(mLbl) ? "hk2" : (/tốt nghiệp/i.test(mLbl) ? "tot_nghiep" : "chapter"))),
+      modeLabel: mLbl,
+      targetId: tLbl,
+      targetLabel: tLbl,
+      maxLevelReached: maxLv,
+      currentLevel: Math.min(10, maxLv + 1),
+      passedLevels: passed,
+      totalPacks: mPacks ? parseInt(mPacks[1], 10) : 1,
+      totalCorrect: cNum,
+      totalAnswered: aNum,
+      remediatedCount: mRem ? parseInt(mRem[1], 10) : 0,
+      updatedAt: r.time || ""
+    });
+  });
+
+  // Enrich class from STUDENT_ROSTER if missing
+  const roster = (typeof global.getStudentRosterMap === "function") ? global.getStudentRosterMap() : (global.STUDENT_ROSTER || {});
+  const nameToCls = {};
+  Object.keys(roster || {}).forEach(function(cls){
+    (roster[cls] || []).forEach(function(nm){ nameToCls[String(nm).trim().toLowerCase()] = cls; });
+  });
+  const rows = Array.from(byKey.values()).map(function(r){
+    if(!r.studentClass && r.studentName && nameToCls[String(r.studentName).trim().toLowerCase()]){
+      r.studentClass = nameToCls[String(r.studentName).trim().toLowerCase()];
+    }
+    return r;
+  });
+  return rows;
+}
+
+function getFilteredMasteryExportRowsV117(){
+  const clsSel = (document.getElementById("v117-ml-class") && document.getElementById("v117-ml-class").value) || "ALL";
+  const gradeSel = (document.getElementById("v117-ml-grade") && document.getElementById("v117-ml-grade").value) || "ALL";
+  const modeSel = (document.getElementById("v117-ml-mode") && document.getElementById("v117-ml-mode").value) || "ALL";
+  const includeZero = Boolean(document.getElementById("v117-ml-inc-zero") && document.getElementById("v117-ml-inc-zero").checked);
+  const kw = String((document.getElementById("v117-ml-search") && document.getElementById("v117-ml-search").value) || "").trim().toLowerCase();
+
+  const raw = collectAllStudentMasteryRecordsV117().filter(function(r){
+    if(clsSel !== "ALL" && String(r.studentClass || "") !== clsSel) return false;
+    if(gradeSel !== "ALL" && String(r.grade || "") !== gradeSel) return false;
+    if(modeSel !== "ALL" && String(r.modeKey || "") !== modeSel) return false;
+    if(kw){
+      const hay = (String(r.studentName) + " " + String(r.studentClass) + " " + String(r.targetLabel)).toLowerCase();
+      if(hay.indexOf(kw) === -1) return false;
+    }
+    return true;
+  });
+
+  // Optionally append students in roster who haven't practiced yet (Level 0)
+  if(includeZero){
+    const roster = (typeof global.getStudentRosterMap === "function") ? global.getStudentRosterMap() : (global.STUDENT_ROSTER || {});
+    const seenStu = new Set(raw.map(function(r){ return (String(r.studentClass || "") + "|" + String(r.studentName || "")).toLowerCase(); }));
+    const classes = clsSel !== "ALL" ? [clsSel] : Object.keys(roster || {}).sort();
+    classes.forEach(function(cls){
+      const clsGrade = (String(cls).match(/^(10|11|12)/) || ["",""])[1];
+      if(gradeSel !== "ALL" && clsGrade && clsGrade !== gradeSel) return;
+      (roster[cls] || []).forEach(function(nm){
+        const k = (String(cls) + "|" + String(nm)).toLowerCase();
+        if(seenStu.has(k)) return;
+        if(kw && (String(nm) + " " + String(cls)).toLowerCase().indexOf(kw) === -1) return;
+        raw.push({
+          studentName: nm,
+          studentClass: cls,
+          studentEmail: "",
+          grade: clsGrade || (gradeSel !== "ALL" ? gradeSel : ""),
+          modeKey: "",
+          modeLabel: "Chưa luyện",
+          targetLabel: "—",
+          maxLevelReached: 0,
+          currentLevel: 1,
+          passedLevels: [],
+          totalPacks: 0,
+          totalCorrect: 0,
+          totalAnswered: 0,
+          remediatedCount: 0,
+          updatedAt: ""
+        });
+      });
+    });
+  }
+
+  raw.sort(function(a, b){
+    const cCmp = String(a.studentClass || "ZZZ").localeCompare(String(b.studentClass || "ZZZ"), "vi");
+    if(cCmp !== 0) return cCmp;
+    if(b.maxLevelReached !== a.maxLevelReached) return b.maxLevelReached - a.maxLevelReached;
+    return String(a.studentName || "").localeCompare(String(b.studentName || ""), "vi");
+  });
+  return raw;
+}
+
+function openMasteryLevelsExportModalV117(){
+  if(!isStaffV117()){
+    alert("Chức năng xuất danh sách Level học sinh dành cho Giáo viên và Admin.");
+    return;
+  }
+  let m = document.getElementById("v117-mastery-export-modal");
+  if(!m){
+    m = document.createElement("div");
+    m.id = "v117-mastery-export-modal";
+    m.className = "modal-backdrop hidden";
+    m.style.zIndex = "1465";
+    m.onclick = function(e){ if(e.target === m) m.classList.add("hidden"); };
+    m.innerHTML =
+      "<div class='modal-box' style='max-width:1020px;width:96vw;max-height:92vh;display:flex;flex-direction:column;padding:18px 20px;'>"
+        + "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;'>"
+          + "<div><h3 style='margin:0;color:#065f46;font-size:1.05rem;'>📊 XUẤT FILE LIỆT KÊ CÁC LEVEL HỌC SINH ĐÃ ĐẠT ĐƯỢC (THÁP 10 TẦNG)</h3>"
+          + "<div style='font-size:0.79rem;color:#475569;'>Tổng hợp tự động từ lịch sử Tháp 10 Tầng trên máy &amp; Google Sheets — xuất ngay file <b>Excel (.xlsx 2 sheet)</b> hoặc <b>CSV</b>.</div></div>"
+          + "<button type='button' class='btn btn-outline btn-sm' onclick=\"document.getElementById('v117-mastery-export-modal').classList.add('hidden')\">✖ Đóng</button>"
+        + "</div>"
+        + "<div style='display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:9px;padding:9px 11px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9px;'>"
+          + "<select id='v117-ml-class' onchange='window.OTAP_V117.renderMasteryExportTable()' style='width:auto;padding:5px 8px;font-size:0.82rem;font-weight:700;'><option value='ALL'>Tất cả các lớp</option></select>"
+          + "<select id='v117-ml-grade' onchange='window.OTAP_V117.renderMasteryExportTable()' style='width:auto;padding:5px 8px;font-size:0.82rem;font-weight:700;'>"
+            + "<option value='ALL'>Tất cả khối</option><option value='10'>Toán 10</option><option value='11'>Toán 11</option><option value='12'>Toán 12</option>"
+          + "</select>"
+          + "<select id='v117-ml-mode' onchange='window.OTAP_V117.renderMasteryExportTable()' style='width:auto;padding:5px 8px;font-size:0.82rem;font-weight:700;'>"
+            + "<option value='ALL'>Mọi chế độ Tháp</option><option value='lesson'>📄 Theo Bài học</option><option value='chapter'>📂 Theo Chương</option><option value='hk1'>📅 Học kì 1</option><option value='hk2'>📅 Học kì 2</option><option value='tot_nghiep'>🎓 Tốt nghiệp THPT</option>"
+          + "</select>"
+          + "<input type='text' id='v117-ml-search' placeholder='🔍 Tìm họ tên HS / tên bài...' oninput='window.OTAP_V117.renderMasteryExportTable()' style='flex:1;min-width:160px;padding:5px 9px;font-size:0.82rem;'>"
+          + "<label style='display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;font-weight:700;color:#065f46;margin:0;cursor:pointer;'><input type='checkbox' id='v117-ml-inc-zero' onchange='window.OTAP_V117.renderMasteryExportTable()' style='width:auto;'> Đủ sĩ số lớp (kèm HS chưa luyện)</label>"
+        + "</div>"
+        + "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px;'>"
+          + "<div id='v117-ml-summary' style='font-size:0.83rem;font-weight:700;color:#1e3a8a;'></div>"
+          + "<div style='display:flex;gap:7px;flex-wrap:wrap;'>"
+            + "<button type='button' class='btn btn-outline btn-sm' onclick='window.OTAP_V117.syncSheetsThenRefreshMastery()'>🔄 Tải mới từ Sheets</button>"
+            + "<button type='button' class='btn btn-success btn-sm' style='font-weight:800;' onclick='window.OTAP_V117.exportMasteryExcel()'>📥 Xuất Excel (.xlsx)</button>"
+            + "<button type='button' class='btn btn-outline btn-sm' style='border-color:#0284c7;color:#0369a1;font-weight:700;' onclick='window.OTAP_V117.exportMasteryCsv()'>📄 Xuất CSV</button>"
+          + "</div>"
+        + "</div>"
+        + "<div id='v117-ml-table-wrap' style='flex:1 1 auto;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff;'></div>"
+      + "</div>";
+    document.body.appendChild(m);
+  }
+
+  // Populate class dropdown from STUDENT_ROSTER + existing mastery records
+  const clsSel = document.getElementById("v117-ml-class");
+  if(clsSel){
+    const prev = clsSel.value || "ALL";
+    const roster = (typeof global.getStudentRosterMap === "function") ? global.getStudentRosterMap() : (global.STUDENT_ROSTER || {});
+    const allCls = new Set(Object.keys(roster || {}));
+    collectAllStudentMasteryRecordsV117().forEach(function(r){ if(r.studentClass) allCls.add(r.studentClass); });
+    clsSel.innerHTML = "<option value='ALL'>Tất cả các lớp (" + allCls.size + ")</option>"
+      + Array.from(allCls).sort().map(function(c){ return "<option value='" + escV117(c) + "'>" + escV117(c) + "</option>"; }).join("");
+    if(prev && Array.from(clsSel.options).some(function(o){ return o.value === prev; })) clsSel.value = prev;
+  }
+
+  m.classList.remove("hidden");
+  renderMasteryExportTableV117();
+}
+
+function renderMasteryExportTableV117(){
+  const rows = getFilteredMasteryExportRowsV117();
+  _v117MasteryRows = rows;
+  const sumEl = document.getElementById("v117-ml-summary");
+  const wrap = document.getElementById("v117-ml-table-wrap");
+
+  const practiced = rows.filter(function(r){ return r.totalPacks > 0 || r.maxLevelReached > 0; });
+  const maxL = practiced.reduce(function(mx, r){ return Math.max(mx, r.maxLevelReached || 0); }, 0);
+  const avgL = practiced.length ? (practiced.reduce(function(s, r){ return s + (r.maxLevelReached || 0); }, 0) / practiced.length).toFixed(1) : "0.0";
+  if(sumEl){
+    sumEl.innerHTML = "📋 Tổng: <b>" + rows.length + " dòng</b> (" + practiced.length + " lượt đã luyện) • Level cao nhất: <b>L" + maxL + "/10</b> • Level TB: <b>" + avgL + "</b>";
+  }
+  if(!wrap) return;
+  if(!rows.length){
+    wrap.innerHTML = "<div style='padding:24px;text-align:center;color:#64748b;'>Chưa có dữ liệu luyện Tháp 10 Tầng nào. Hãy tích <b>Đủ sĩ số lớp</b> hoặc bấm <b>🔄 Tải mới từ Sheets</b> để đồng bộ kết quả học sinh.</div>";
+    return;
+  }
+
+  wrap.innerHTML = "<table class='data-table' style='width:100%;border-collapse:collapse;font-size:0.8rem;margin:0;'>"
+    + "<thead><tr style='background:#f1f5f9;'>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>STT</th>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>Lớp</th>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>Họ và tên</th>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>Khối</th>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>Chế độ / Nội dung</th>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>Level đạt cao nhất</th>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>Các Level đã vượt qua</th>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>Chính xác</th>"
+      + "<th style='padding:7px;border:1px solid #cbd5e1;'>Cập nhật</th>"
+    + "</tr></thead><tbody>"
+    + rows.slice(0, 300).map(function(r, i){
+      const acc = r.totalAnswered > 0 ? Math.round((r.totalCorrect / r.totalAnswered) * 100) + "% (" + r.totalCorrect + "/" + r.totalAnswered + ")" : "—";
+      const lvList = (r.passedLevels && r.passedLevels.length) ? r.passedLevels.map(function(n){ return "L" + n; }).join(", ") : "Chưa vượt L1";
+      const lvColor = r.maxLevelReached >= 8 ? "#059669" : (r.maxLevelReached >= 5 ? "#2563eb" : (r.maxLevelReached >= 1 ? "#d97706" : "#64748b"));
+      return "<tr>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;text-align:center;'>" + (i + 1) + "</td>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;text-align:center;font-weight:700;'>" + escV117(r.studentClass || "—") + "</td>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;font-weight:700;'>" + escV117(r.studentName) + "</td>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;text-align:center;'>" + escV117(r.grade ? ("Toán " + r.grade) : "—") + "</td>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;'><b>" + escV117(r.modeLabel) + "</b><br><small style='color:#475569;'>" + escV117(r.targetLabel) + "</small></td>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;text-align:center;font-weight:900;color:" + lvColor + ";'>Level " + r.maxLevelReached + "/10</td>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;'>" + escV117(lvList) + "</td>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;text-align:center;'>" + escV117(acc) + "</td>"
+        + "<td style='padding:6px;border:1px solid #e2e8f0;font-size:0.75rem;color:#64748b;'>" + escV117(r.updatedAt || "—") + "</td>"
+      + "</tr>";
+    }).join("")
+    + "</tbody></table>";
+}
+
+function buildMasteryExportAoAV117(rows){
+  const detailAoA = [[
+    "STT", "Lớp", "Họ và tên", "Khối", "Chế độ luyện", "Nội dung (Bài/Chương/Học kì)",
+    "Level cao nhất", "Các Level đã đạt", "Số Level đạt", "Số lượt luyện",
+    "Số câu đúng", "Tổng câu đã làm", "Tỉ lệ đúng (%)", "Lỗ hổng đã vá", "Thời điểm cập nhật"
+  ]];
+  const byCls = {};
+  rows.forEach(function(r, idx){
+    const acc = r.totalAnswered > 0 ? Math.round((r.totalCorrect / r.totalAnswered) * 100) : 0;
+    const lvStr = (r.passedLevels && r.passedLevels.length) ? r.passedLevels.map(function(n){ return "L" + n; }).join(", ") : "Chưa đạt";
+    detailAoA.push([
+      idx + 1,
+      r.studentClass || "",
+      r.studentName || "",
+      r.grade ? ("Toán " + r.grade) : "",
+      r.modeLabel || "",
+      r.targetLabel || "",
+      r.maxLevelReached || 0,
+      lvStr,
+      (r.passedLevels && r.passedLevels.length) || 0,
+      r.totalPacks || 0,
+      r.totalCorrect || 0,
+      r.totalAnswered || 0,
+      acc,
+      r.remediatedCount || 0,
+      r.updatedAt || ""
+    ]);
+    const ck = r.studentClass || "Chưa phân lớp";
+    if(!byCls[ck]) byCls[ck] = { total: 0, practiced: 0, sumLv: 0, maxLv: 0, ge5: 0, ge8: 0, lv10: 0 };
+    byCls[ck].total++;
+    if(r.maxLevelReached > 0 || r.totalPacks > 0){
+      byCls[ck].practiced++;
+      byCls[ck].sumLv += (r.maxLevelReached || 0);
+      byCls[ck].maxLv = Math.max(byCls[ck].maxLv, r.maxLevelReached || 0);
+      if(r.maxLevelReached >= 5) byCls[ck].ge5++;
+      if(r.maxLevelReached >= 8) byCls[ck].ge8++;
+      if(r.maxLevelReached >= 10) byCls[ck].lv10++;
+    }
+  });
+
+  const sumAoA = [[
+    "STT", "Lớp", "Tổng số dòng/HS", "Đã luyện Tháp", "Level TB (đã luyện)",
+    "Level cao nhất", "Đạt ≥ Level 5", "Đạt ≥ Level 8", "Hoàn thành Level 10"
+  ]];
+  Object.keys(byCls).sort().forEach(function(ck, idx){
+    const s = byCls[ck];
+    const avg = s.practiced > 0 ? Number((s.sumLv / s.practiced).toFixed(2)) : 0;
+    sumAoA.push([idx + 1, ck, s.total, s.practiced, avg, s.maxLv, s.ge5, s.ge8, s.lv10]);
+  });
+  return { detailAoA: detailAoA, sumAoA: sumAoA };
+}
+
+function exportMasteryCsvV117(){
+  const rows = _v117MasteryRows.length ? _v117MasteryRows : getFilteredMasteryExportRowsV117();
+  if(!rows.length){ alert("Không có dữ liệu Level học sinh để xuất."); return; }
+  const { detailAoA } = buildMasteryExportAoAV117(rows);
+  const csv = "\uFEFF" + detailAoA.map(function(row){
+    return row.map(function(cell){
+      const s = String(cell == null ? "" : cell);
+      return /[",\n\r]/.test(s) ? ("\"" + s.replace(/"/g, "\"\"") + "\"") : s;
+    }).join(",");
+  }).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Danh_Sach_Level_Thap_10_Tang_HS_" + new Date().toISOString().slice(0,10) + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 600);
+}
+
+async function exportMasteryExcelV117(){
+  const rows = _v117MasteryRows.length ? _v117MasteryRows : getFilteredMasteryExportRowsV117();
+  if(!rows.length){ alert("Không có dữ liệu Level học sinh để xuất."); return; }
+  if(typeof global.XLSX === "undefined" && typeof global.otapEnsureVendorLib === "function"){
+    try{ await global.otapEnsureVendorLib("xlsx"); }catch(_){}
+  }
+  if(typeof global.XLSX === "undefined"){
+    exportMasteryCsvV117();
+    return;
+  }
+  const { detailAoA, sumAoA } = buildMasteryExportAoAV117(rows);
+  const wb = global.XLSX.utils.book_new();
+  const ws1 = global.XLSX.utils.aoa_to_sheet(detailAoA);
+  ws1["!cols"] = [
+    {wch:5},{wch:10},{wch:26},{wch:10},{wch:18},{wch:34},
+    {wch:14},{wch:26},{wch:12},{wch:13},{wch:12},{wch:14},{wch:13},{wch:13},{wch:20}
+  ];
+  const ws2 = global.XLSX.utils.aoa_to_sheet(sumAoA);
+  ws2["!cols"] = [{wch:5},{wch:14},{wch:15},{wch:14},{wch:18},{wch:14},{wch:14},{wch:14},{wch:18}];
+  global.XLSX.utils.book_append_sheet(wb, ws1, "Chi_Tiet_Level_HS");
+  global.XLSX.utils.book_append_sheet(wb, ws2, "Tong_Hop_Theo_Lop");
+  global.XLSX.writeFile(wb, "Danh_Sach_Level_Thap_10_Tang_HS_" + new Date().toISOString().slice(0,10) + ".xlsx");
+}
+
+async function syncSheetsThenRefreshMasteryV117(){
+  if(typeof global.syncFromGoogleSheets === "function"){
+    try{ await global.syncFromGoogleSheets(); }catch(_){}
+  }
+  renderMasteryExportTableV117();
+}
+
+/* ============================================================================
+   PHẦN 6: GẮN NÚT VÀO GIAO DIỆN & KHÓA CỨNG TẤT CẢ MODULE CŨ (V84, V78, V80, V91, V108)
+   ============================================================================ */
+function mountV117Buttons(){
+  if(!isStaffV117()) return;
+
+  // 1. Nút "🗑️ Xóa câu lỗi" trong Tab Ngân hàng
+  const bankPanel = document.getElementById("panel-bank");
+  if(bankPanel && !bankPanel.classList.contains("hidden")){
+    const actions = bankPanel.querySelector(".panel-actions");
+    if(actions && !document.getElementById("v117-btn-bank-bulkdel")){
+      const b = document.createElement("button");
+      b.id = "v117-btn-bank-bulkdel";
+      b.type = "button";
+      b.className = "btn btn-danger btn-sm";
+      b.style.cssText = "font-weight:800;white-space:nowrap;flex-shrink:0;";
+      b.textContent = "🗑️ Xóa câu lỗi";
+      b.title = "Rà soát & xóa đồng loạt các câu bị lỗi đề, lời giải khuôn mẫu, tự mâu thuẫn hoặc đáp án cứng A/B/C/D";
+      b.onclick = openBulkDeleteErrorsModalV117;
+      actions.appendChild(b);
+    }
+  }
+
+  // 2. Nút "🗑️ Xóa câu lỗi" và "📊 Xuất Level HS" trong Quản trị
+  const yccdAdm = document.getElementById("v84-btn-admin-yccd") || document.getElementById("v78-btn-sitewide-hygiene");
+  if(yccdAdm && yccdAdm.parentNode && !document.getElementById("v117-btn-adm-bulkdel")){
+    const b1 = document.createElement("button");
+    b1.id = "v117-btn-adm-bulkdel";
+    b1.type = "button";
+    b1.className = "btn btn-danger btn-sm";
+    b1.style.cssText = "font-weight:800;white-space:nowrap;";
+    b1.textContent = "🗑️ Xóa đồng loạt câu lỗi";
+    b1.onclick = openBulkDeleteErrorsModalV117;
+    yccdAdm.parentNode.insertBefore(b1, yccdAdm.nextSibling);
+  }
+
+  // 3. Nút "📥 Xuất Level HS" trên Thẻ Tháp Năng Lực 10 Cấp
+  const masteryCard = document.getElementById("v79-practice-mastery-card");
+  if(masteryCard && !document.getElementById("v117-btn-mastery-export-levels")){
+    const audBtn = document.getElementById("v95-btn-mastery-auditor") || masteryCard.querySelector("button[onclick*='openEvidenceModal']");
+    if(audBtn && audBtn.parentNode){
+      const bExp = document.createElement("button");
+      bExp.id = "v117-btn-mastery-export-levels";
+      bExp.type = "button";
+      bExp.className = "btn btn-sm";
+      bExp.style.cssText = "background:#059669;color:#fff;font-weight:800;";
+      bExp.textContent = "📥 Xuất Level HS";
+      bExp.title = "Xuất file Excel (.xlsx) / CSV liệt kê các Level Tháp 10 Tầng mà học sinh đã đạt được";
+      bExp.onclick = openMasteryLevelsExportModalV117;
+      audBtn.parentNode.insertBefore(bExp, audBtn.nextSibling);
+    }
+  }
+
+  // 4. Nút "📥 Xuất Level Tháp 10 Tầng" trong Bảng Thống kê (#view-stats-dashboard)
+  const statsView = document.getElementById("view-stats-dashboard");
+  if(statsView && !document.getElementById("v117-btn-stats-mastery-export")){
+    const expBtn = statsView.querySelector("button[onclick*='exportCurrentViewToExcel']");
+    if(expBtn && expBtn.parentNode){
+      const bSt = document.createElement("button");
+      bSt.id = "v117-btn-stats-mastery-export";
+      bSt.type = "button";
+      bSt.className = "btn btn-sm";
+      bSt.style.cssText = "background:#0f766e;color:#fff;font-weight:800;";
+      bSt.textContent = "🏆 Xuất Level Tháp HS";
+      bSt.title = "Xuất file Excel/CSV liệt kê tất cả các Level mà học sinh đã đạt được trên Tháp 10 Tầng";
+      bSt.onclick = openMasteryLevelsExportModalV117;
+      expBtn.parentNode.insertBefore(bSt, expBtn.nextSibling);
+    }
+  }
+}
+
+function installV117StaffHooks(){
+  // 1. Nâng cấp OTAP_V84 (Rà soát nhãn YCCĐ) sang bộ phân loại Vòng 3
+  if(global.OTAP_V84){
+    global.OTAP_V84.classifyQuestionByYccd = classifyQuestionByYccdV117;
+    global.OTAP_V84.isQuestionTrulyMisplaced = isQuestionTrulyMisplacedV117;
+    global.OTAP_V84.version = "117.0-yccd-gdpt2018-r3-strict";
+  }
+
+  // 2. Nâng cấp OTAP_V78 (Vệ sinh kho) sang chế độ an toàn KHÔNG tự đẩy lệch nhãn
+  if(global.OTAP_V78){
+    global.OTAP_V78.runSitewideHygiene = runSafeSitewideHygieneV117;
+    global.OTAP_V78.version = "117.0-safe-hygiene-no-blind-move";
+  }
+  const hyBtn = document.getElementById("v78-btn-sitewide-hygiene");
+  if(hyBtn && !hyBtn._v117Bound){
+    hyBtn._v117Bound = true;
+    hyBtn.onclick = runSafeSitewideHygieneV117;
+  }
+
+  // 3. Khóa cứng 12 cổng V117 vào OTAP_V108.verifyCandidate10Gates (AI tự soạn bù Tháp 10 Tầng)
+  if(global.OTAP_V108 && typeof global.OTAP_V108.verifyCandidate10Gates === "function" && !global.OTAP_V108.verifyCandidate10Gates._v117){
+    const origVer = global.OTAP_V108.verifyCandidate10Gates;
+    const wrapVer = function(cand, task, slot, dedupIndex){
+      const baseRes = origVer.apply(this, arguments);
+      if(baseRes && baseRes.isDup) return baseRes;
+      const extraErrs = verifyAiCandidateV117(cand, task, slot);
+      if(!extraErrs.length) return baseRes;
+      const merged = (Array.isArray(baseRes && baseRes.errors) ? baseRes.errors : []).concat(extraErrs);
+      return { ok: false, isDup: false, errors: merged };
+    };
+    wrapVer._v117 = true;
+    global.OTAP_V108.verifyCandidate10Gates = wrapVer;
+  }
+
+  // 4. Khóa cứng 12 cổng V117 vào OTAP_V91.auditQuestion8Gates (Giao việc AI)
+  if(global.OTAP_V91 && typeof global.OTAP_V91.auditQuestion8Gates === "function" && !global.OTAP_V91.auditQuestion8Gates._v117){
+    const origG8 = global.OTAP_V91.auditQuestion8Gates;
+    const wrapG8 = function(qObj, opts){
+      const res = origG8.apply(this, arguments);
+      const extra = verifyAiCandidateV117(qObj, { grade: (opts && opts.expectedGrade) || (qObj && qObj.grade) }, null);
+      if(!extra.length) return res;
+      const merged = (Array.isArray(res && res.errors) ? res.errors : []).concat(extra);
+      return { passed: false, errors: merged };
+    };
+    wrapG8._v117 = true;
+    global.OTAP_V91.auditQuestion8Gates = wrapG8;
+  }
+
+  // 5. Tiêm quy tắc Shuffle-Safe & ngoặc tập hợp vào AI_STRICT_PROMPT_RULES
+  if(typeof global.AI_STRICT_PROMPT_RULES === "string" && global.AI_STRICT_PROMPT_RULES.indexOf("QUY TẮC CỨNG V117") === -1){
+    global.AI_STRICT_PROMPT_RULES = global.AI_STRICT_PROMPT_RULES + V117_AI_SHUFFLE_SAFE_RULE_TEXT;
+  }
+
+  // 6. Hook UI renderers to mount new buttons
+  ["renderQuestionBankTreePanel","renderPracticePanel","openAdminManagementView","openStatsDashboard"].forEach(function(fn){
+    if(typeof global[fn] === "function" && !global[fn]._v117UiHook){
+      const orig = global[fn];
+      const wrap = function(){
+        const r = orig.apply(this, arguments);
+        setTimeout(mountV117Buttons, 90);
+        return r;
+      };
+      wrap._v117UiHook = true;
+      global[fn] = wrap;
+    }
+  });
+
+  mountV117Buttons();
+}
+
+installV117StaffHooks();
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(installV117StaffHooks, 150); });
+}else{
+  setTimeout(installV117StaffHooks, 150);
+}
+
+global.OTAP_V117 = {
+  version: "117.0-yccd-ai-guards-bulkdel-level-export",
+  classifyQuestionByYccd: classifyQuestionByYccdV117,
+  isQuestionTrulyMisplaced: isQuestionTrulyMisplacedV117,
+  detectDefectsInQuestion: detectDefectsInQuestionV117,
+  verifyAiCandidate: verifyAiCandidateV117,
+  runSafeSitewideHygiene: runSafeSitewideHygieneV117,
+  openBulkDeleteErrorsModal: openBulkDeleteErrorsModalV117,
+  renderBulkDeleteList: renderBulkDeleteListV117,
+  executeBulkDelete: executeBulkDeleteV117,
+  undoLastBulkDelete: undoLastBulkDeleteV117,
+  exportDefectiveJson: exportDefectiveJsonV117,
+  previewBulkItem: function(idx){
+    const it = _v117BulkCandidates[idx];
+    if(it && it.q && typeof global.openPreviewQuestionModal === "function"){
+      global.openPreviewQuestionModal(it.q, "👁️ Xem thử câu lỗi: " + (it.q.id || ""));
+    }
+  },
+  editBulkItem: function(idx){
+    const it = _v117BulkCandidates[idx];
+    if(it && it.q && typeof global.openEditQuestionModal === "function"){
+      global._editingQuestionBaseObj = it.q;
+      global.openEditQuestionModal(it.q.id);
+      const em = document.getElementById("edit-question-modal");
+      if(em) em.style.setProperty("z-index", "1520", "important");
+    }
+  },
+  openMasteryLevelsExportModal: openMasteryLevelsExportModalV117,
+  renderMasteryExportTable: renderMasteryExportTableV117,
+  exportMasteryExcel: exportMasteryExcelV117,
+  exportMasteryCsv: exportMasteryCsvV117,
+  syncSheetsThenRefreshMastery: syncSheetsThenRefreshMasteryV117
+};
 })(window);

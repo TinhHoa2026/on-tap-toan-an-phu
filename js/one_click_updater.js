@@ -2,7 +2,7 @@
 "use strict";
 
 const ALLOWED_ROOT_FILES=new Set(["index.html","danh_sach_de_thi.json","danh_sach_de_thi.js"]);
-const ALLOWED_PREFIXES=["css/","js/","du-lieu/","data/",".github/workflows/"];
+const ALLOWED_PREFIXES=["css/","js/","du-lieu/","data/","ngan-hang-de/",".github/workflows/"];
 
 function escH(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function setLog(msg,isErr){

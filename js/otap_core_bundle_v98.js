@@ -4625,7 +4625,7 @@ function resolveVerifiedShortAnswerV95(qObj,applyHeal){
     }
   }
   // Trường hợp 2 (CHỈ sửa khi có độ tin cậy CAO — không phải phép tính đầu mút R(50)/R(110) và không khớp câu kết luận!)
-  else if(arith.confidence==="high"&&!arith.isBoundaryOnly&&!arith.conclusionMatchesStored&&isFinite(arith.finalValue)&&isFinite(parsedStored.num)&&Math.abs(arith.finalValue-parsedStored.num)>0.15){
+  else if(false&&arith.confidence==="high"&&!arith.isBoundaryOnly&&!arith.conclusionMatchesStored&&isFinite(arith.finalValue)&&isFinite(parsedStored.num)&&Math.abs(arith.finalValue-parsedStored.num)>0.15){
     const decMatch=rawAns.match(/[.,](\d+)$/);
     const preferDec=decMatch?decMatch[1].length:1;
     const fixedStr=formatCleanViNumberV95(arith.finalValue,preferDec);
@@ -6856,6 +6856,7 @@ function auditQuestionForMastery10LevelsV95(q){
 
 function isQuestionQuarantinedFromMasteryV95(q){
   if(!q||typeof q!=="object")return false;
+  if(q._quarantineNeedRewrite===true)return true;
   const sig=(q._bankEditedTs||0)+":"+(q.grade||"")+":"+(q.type||"")+":"+(q.answer==null?"":String(q.answer))+":"+(q.q?String(q.q).length:0)+":"+(q.solution?String(q.solution).length:0);
   if(q._v95QCacheSig===sig)return Boolean(q._v95QCacheVal);
   const res=auditQuestionForMastery10LevelsV95(q);
@@ -7827,7 +7828,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20270101v116";
+    sc.src="js/otap_staff_bundle_v98.js?v=20270102v117";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -9552,5 +9553,262 @@ global.OTAP_V107={
       alert("⏳ Đang nạp mô-đun Nạp Đề các trường (V111), thầy vui lòng thử lại sau 2 giây.");
     }
   }
+};
+})(window);
+
+/* === MODULE: v117_core_quarantine_and_mastery_tracker.js === */
+(function(global){
+"use strict";
+
+const V117_MASTERY_LOG_KEY = "OTAP_MASTERY_PROGRESS_LOG_V117";
+const V117_BOILERPLATE_RE = /đối\s+chiếu\s+bốn\s+phương\s+án|xét\s+mệnh\s+đề\s+theo\s+giả\s+thiết\s+đề\s+bài,\s*khẳng\s+định\s+này|thực\s+hiện\s+tính\s+toán\s+theo\s+dữ\s+kiện\s+đề\s+bài.*ta\s+được\s+đáp\s+số|vận\s+dụng\s+kiến\s+thức\s+trọng\s+tâm\s+toán\s+\d+|trình\s+bày\s+đầy\s+đủ\s+các\s+bước\s+lập\s+luận,\s*tính\s+toán\s+chính\s+xác|áp\s+dụng\s+quy\s+tắc\s+làm\s+tròn\s+số\s+gần\s+đúng\s+và\s+các\s+số\s+đặc\s+trưng|áp\s+dụng\s+định\s+nghĩa\s+mệnh\s+đề\s+toán\s+học\s+và\s+quy\s+tắc\s+lập\s+mệnh\s+đề\s+phủ\s+định|áp\s+dụng\s+giá\s+trị\s+lượng\s+giác\s+của\s+góc\s+từ\s+0|biểu\s+diễn\s+các\s+tập\s+hợp\s+trên\s+trục\s+số\s+và\s+thực\s+hiện\s+các\s+phép\s+toán|thay\s+tọa\s+độ\s+điểm\s+vào\s+bất\s+phương\s+trình\s*\/\s*hệ\s+bất\s+phương\s+trình/i;
+const V117_SELF_CONTRA_RE = /(?:khoan[\s,]|đợi\s+chút|xin\s+lỗi|xin\s+tính\s+lại|tính\s+lại\s+theo|chỉnh\s+lại\s+(?:số\s+liệu|phương\s+án|điểm|đề|hệ\s+số)|sửa\s+lại\s+(?:đáp\s+án|ý|điểm|đề)|đổi\s+ý\s+[a-d]|hãy\s+đổi\s+số\s+liệu|cho\s+khớp\s+phương\s+án|cho\s+hợp\s+lý\s+với|giả\s+thiết\s+chuẩn\s+hóa\s+cho\s+kết\s+quả|vô\s+lý\.\s*hãy|ta\s+điều\s+chỉnh|để\s+ra\s+số\s+đẹp)/i;
+
+function readJsonCoreV117(k, fb){
+  try{
+    if(typeof global.otapReadJson === "function"){
+      const v = global.otapReadJson(k, fb);
+      if(v !== undefined && v !== null) return v;
+    }
+  }catch(_){}
+  try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; }catch(_){ return fb; }
+}
+function writeJsonCoreV117(k, v){
+  try{
+    if(typeof global.otapWriteJson === "function"){ global.otapWriteJson(k, v); return; }
+  }catch(_){}
+  try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){}
+}
+
+function getHiddenOrDeletedIdSetV117(){
+  const s = new Set();
+  try{
+    const a1 = readJsonCoreV117("OTAP_DEDUP_HIDDEN_Q_IDS", []);
+    if(Array.isArray(a1)) a1.forEach(function(id){ if(id) s.add(String(id)); });
+    if(typeof global.getDeletedBankQuestionIdsSet === "function"){
+      const d = global.getDeletedBankQuestionIdsSet();
+      if(d && typeof d.forEach === "function") d.forEach(function(id){ if(id) s.add(String(id)); });
+    }
+  }catch(_){}
+  return s;
+}
+
+function isQuestionQuarantinedV117(q){
+  if(!q || typeof q !== "object") return true;
+  if(q._quarantineNeedRewrite === true) return true;
+  if(q.id && getHiddenOrDeletedIdSetV117().has(String(q.id))) return true;
+  const sol = String((q._rawSource && q._rawSource.solution) || q.solution || "");
+  if(V117_BOILERPLATE_RE.test(sol) || V117_SELF_CONTRA_RE.test(sol)) return true;
+  return false;
+}
+
+function computePassedLevelsV117(st){
+  const set = new Set();
+  const maxLv = Math.max(0, Math.min(10, parseInt(st && st.maxLevelReached, 10) || 0));
+  for(let i = 1; i <= maxLv; i++) set.add(i);
+  if(Array.isArray(st && st.history)){
+    st.history.forEach(function(h){
+      if(h && h.passed && h.lv >= 1 && h.lv <= 10) set.add(Number(h.lv));
+    });
+  }
+  return Array.from(set).sort(function(a, b){ return a - b; });
+}
+
+function getModeLabelCoreV117(modeKey){
+  if(modeKey === "lesson") return "Theo Bài học";
+  if(modeKey === "chapter") return "Theo Chương";
+  if(modeKey === "hk1") return "Học kì 1 (3 phần)";
+  if(modeKey === "hk2") return "Học kì 2 (3 phần)";
+  if(modeKey === "tot_nghiep") return "Tốt nghiệp THPT (3 phần)";
+  return String(modeKey || "Theo Chương");
+}
+
+function getTargetLabelCoreV117(grade, modeKey, targetId){
+  if(modeKey === "hk1") return "Học kì 1 – Toán " + grade;
+  if(modeKey === "hk2") return "Học kì 2 – Toán " + grade;
+  if(modeKey === "tot_nghiep") return "Ôn thi TN THPT";
+  if(!targetId || targetId === "ALL") return "Toàn Khối " + grade;
+  try{
+    const tree = global.CURRICULUM_TREE && global.CURRICULUM_TREE[String(grade)];
+    if(tree && Array.isArray(tree.chapters)){
+      for(let i = 0; i < tree.chapters.length; i++){
+        const ch = tree.chapters[i];
+        if(ch.id === targetId) return ch.title || ch.id;
+        const ls = (ch.lessons || []).find(function(l){ return l && l.id === targetId; });
+        if(ls) return ls.title || ls.id;
+      }
+    }
+  }catch(_){}
+  return String(targetId);
+}
+
+function syncCurrentMasteryProgressLogV117(){
+  try{
+    const u = global.currentUser || {};
+    const who = String(u.email || u.accountCode || u.name || "guest").trim().toLowerCase().replace(/[^a-z0-9_@.-]/g,"_");
+    const prefix = "OTAP_MASTERY_V81_" + who + "_";
+    const log = readJsonCoreV117(V117_MASTERY_LOG_KEY, {});
+    let dirty = false;
+
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(!k || k.indexOf(prefix) !== 0) continue;
+      let st = null;
+      try{ st = JSON.parse(localStorage.getItem(k) || "null"); }catch(_){}
+      if(!st || typeof st !== "object") continue;
+
+      const passedLevels = computePassedLevelsV117(st);
+      const enriched = Object.assign({}, st, {
+        studentName: u.name || st.studentName || "Khách",
+        studentClass: u.cls || st.studentClass || "",
+        studentEmail: u.email || st.studentEmail || "",
+        studentRole: u.role || st.studentRole || "student",
+        passedLevels: passedLevels,
+        modeLabel: getModeLabelCoreV117(st.modeKey),
+        targetLabel: getTargetLabelCoreV117(st.grade, st.modeKey, st.targetId),
+        updatedTs: Date.now()
+      });
+      try{ localStorage.setItem(k, JSON.stringify(enriched)); }catch(_){}
+
+      log[k] = {
+        key: k,
+        studentName: enriched.studentName,
+        studentClass: enriched.studentClass,
+        studentEmail: enriched.studentEmail,
+        studentRole: enriched.studentRole,
+        grade: String(enriched.grade || "12"),
+        modeKey: String(enriched.modeKey || "chapter"),
+        modeLabel: enriched.modeLabel,
+        targetId: String(enriched.targetId || "ALL"),
+        targetLabel: enriched.targetLabel,
+        maxLevelReached: Number(enriched.maxLevelReached || 0),
+        currentLevel: Number(enriched.currentLevel || 1),
+        passedLevels: passedLevels,
+        totalPacks: Number(enriched.totalPacks || 0),
+        totalCorrect: Number(enriched.totalCorrect || 0),
+        totalAnswered: Number(enriched.totalAnswered || 0),
+        remediatedCount: Number(enriched.remediatedCount || 0),
+        updatedAt: enriched.updatedAt || new Date().toLocaleString("vi-VN"),
+        updatedTs: enriched.updatedTs
+      };
+      dirty = true;
+    }
+
+    if(dirty) writeJsonCoreV117(V117_MASTERY_LOG_KEY, log);
+  }catch(_){}
+}
+
+function pushMasteryLevelToSheetIfConfiguredV117(latestRec){
+  try{
+    const u = global.currentUser || {};
+    if(!latestRec || u.role !== "student") return;
+    const examTag = "[THÁP 10 TẦNG] K" + latestRec.grade + " • " + latestRec.modeLabel + " • " + latestRec.targetLabel;
+    const detail = "LEVEL:" + latestRec.maxLevelReached + "/10|PASSED:" + (latestRec.passedLevels || []).join(",") + "|PACKS:" + latestRec.totalPacks + "|ACC:" + (latestRec.totalAnswered > 0 ? Math.round((latestRec.totalCorrect / latestRec.totalAnswered) * 100) : 0) + "%|REM:" + latestRec.remediatedCount;
+    const rec = {
+      time: latestRec.updatedAt || new Date().toLocaleString("vi-VN"),
+      cls: u.cls || "",
+      name: u.name || "",
+      exam: examTag,
+      score: Number(latestRec.maxLevelReached || 0).toFixed(2),
+      correct: String(latestRec.totalCorrect || 0) + "/" + String(latestRec.totalAnswered || 0),
+      violations: 0,
+      status: "Đạt Level " + latestRec.maxLevelReached + "/10",
+      note: detail
+    };
+    if(Array.isArray(global.examRecords)){
+      const idx = global.examRecords.findIndex(function(r){ return r && r.cls === rec.cls && r.name === rec.name && r.exam === rec.exam; });
+      if(idx >= 0) global.examRecords[idx] = rec;
+      else global.examRecords.push(rec);
+      if(typeof global.saveExamRecordsToStorage === "function") global.saveExamRecordsToStorage();
+    }
+    const url = global.siteConfig && global.siteConfig.sheetsUrl;
+    if(url && /^https?:\/\//i.test(url)){
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(rec)
+      }).catch(function(){});
+    }
+  }catch(_){}
+}
+
+function installV117CoreHooks(){
+  if(global.OTAP_V95 && typeof global.OTAP_V95.isQuestionQuarantinedFromMastery === "function" && !global.OTAP_V95.isQuestionQuarantinedFromMastery._v117){
+    const origQ = global.OTAP_V95.isQuestionQuarantinedFromMastery;
+    const wrapQ = function(q){
+      if(isQuestionQuarantinedV117(q)) return true;
+      return origQ.apply(this, arguments);
+    };
+    wrapQ._v117 = true;
+    global.OTAP_V95.isQuestionQuarantinedFromMastery = wrapQ;
+  }
+
+  if(typeof global.runExamFromMatrixObject === "function" && !global.runExamFromMatrixObject._v117){
+    const origRun = global.runExamFromMatrixObject;
+    const wrapRun = function(){
+      if(Array.isArray(global.ALL_QUESTIONS)){
+        const hidden = getHiddenOrDeletedIdSetV117();
+        const origAll = global.ALL_QUESTIONS;
+        const cleanAll = origAll.filter(function(q){ return q && !isQuestionQuarantinedV117(q) && !hidden.has(String(q.id || "")); });
+        if(cleanAll.length > 0){
+          global.ALL_QUESTIONS = cleanAll;
+          try{ return origRun.apply(this, arguments); }
+          finally{ global.ALL_QUESTIONS = origAll; }
+        }
+      }
+      return origRun.apply(this, arguments);
+    };
+    wrapRun._v117 = true;
+    global.runExamFromMatrixObject = wrapRun;
+  }
+
+  if(global.OTAP_V79 && typeof global.OTAP_V79.submitPack === "function" && !global.OTAP_V79.submitPack._v117){
+    const origSub = global.OTAP_V79.submitPack;
+    const wrapSub = function(){
+      const r = origSub.apply(this, arguments);
+      setTimeout(function(){
+        syncCurrentMasteryProgressLogV117();
+        try{
+          const log = readJsonCoreV117(V117_MASTERY_LOG_KEY, {});
+          const vals = Object.values(log).sort(function(a, b){ return (b.updatedTs || 0) - (a.updatedTs || 0); });
+          if(vals[0]) pushMasteryLevelToSheetIfConfiguredV117(vals[0]);
+        }catch(_){}
+      }, 60);
+      return r;
+    };
+    wrapSub._v117 = true;
+    global.OTAP_V79.submitPack = wrapSub;
+  }
+
+  if(typeof global.REGISTER_QUESTIONS === "function" && !global.REGISTER_QUESTIONS._v117){
+    const origReg = global.REGISTER_QUESTIONS;
+    const wrapReg = function(list, opts){
+      if(Array.isArray(list) && list.length){
+        const hidden = getHiddenOrDeletedIdSetV117();
+        const filtered = list.filter(function(q){ return q && q.id && !hidden.has(String(q.id)); });
+        return origReg.call(this, filtered, opts);
+      }
+      return origReg.apply(this, arguments);
+    };
+    wrapReg._v117 = true;
+    global.REGISTER_QUESTIONS = wrapReg;
+  }
+}
+
+installV117CoreHooks();
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", installV117CoreHooks);
+}
+setTimeout(installV117CoreHooks, 400);
+
+global.OTAP_V117_CORE = {
+  version: "117.0-core",
+  isQuestionQuarantined: isQuestionQuarantinedV117,
+  syncCurrentMasteryProgressLog: syncCurrentMasteryProgressLogV117,
+  getMasteryLogKey: function(){ return V117_MASTERY_LOG_KEY; },
+  getModeLabel: getModeLabelCoreV117,
+  getTargetLabel: getTargetLabelCoreV117,
+  computePassedLevels: computePassedLevelsV117
 };
 })(window);
