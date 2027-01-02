@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-02T00:54:37.339Z",
+  "updatedAt": "2027-01-02T00:58:27.018Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_mycgmg40",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một vận động viên nhảy dù thực hiện cú nhảy mô hình hóa trong không gian $Oxyz$ (với \" phải gắn đúng T12_C2/T12_C2_BT mức TH.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Một vận động viên nhảy dù thực hiện cú nhảy mô hình hóa trong không gian $Oxyz$ (với \" phải gắn đúng T12_C2/T12_C2_BT mức TH.",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "TOVR_mycjpkob",
       "qFp": "khảo sát thời gian tự học ở nhà đơn vị giờ/ngày của một số học sinh khối 12 thu được mẫu số liệu ghép nhóm như",
@@ -318,6 +311,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hai tập hợp A=[-4;3), B=(2;+∞ ). Khi đó A∩ B là tập nào sau đây?\"",
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "TOVR_mydpqq0x",
+      "qFp": "dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách nhau 80 text m có dạng một cung pa",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [ĐS] cho câu \"Dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách\"",
+      "updatedAt": "2/1/2027"
     }
   ],
   "errorRules": [
@@ -456,6 +456,14 @@
       "id": "OVR_mydplst0",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hai tập hợp A=[-4;3), B=(2;+∞ ). Khi đó A∩ B là tập nào sau đây?\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "OVR_mydpqq0x",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [ĐS] cho câu \"Dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "2/1/2027"
