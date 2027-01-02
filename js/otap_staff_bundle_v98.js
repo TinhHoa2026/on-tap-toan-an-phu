@@ -5912,7 +5912,7 @@ async function solveAndBeautifyNumbersKeepStemV69(){
       +"   - Nếu thông số của đề gốc dẫn tới nghiệm xấu/cồng kềnh, vô nghiệm sai ý đồ, hoặc số lẻ dài quá 4 ký tự (với Trả lời ngắn): CHỈ TINH CHỈNH NHẸ 1–2 hệ số/số liệu trong đề để nghiệm & đáp số thật ĐẸP (số nguyên hoặc thập phân gọn ≤ 4 ký tự, dùng dấu phẩy thập phân VD: '12,5').\n"
       +"3. Tự giải lại chi tiết, mạch lạc từng bước bằng LaTeX chuẩn ($...$, trong JSON dùng 2 dấu gạch chéo \\\\frac, \\\\sqrt) khớp 100% với đề và đáp án.\n"
       +"4. Nếu đề/lời giải gốc đang có thẻ [DIAGRAM:{...}], GIỮ NGUYÊN thẻ đó và chỉ cập nhật các con số trong [DIAGRAM:{...}] nếu thông số đề vừa thay đổi.\n"
-      +(qType==="mcq"?"5. Trả đủ 4 phương án phân biệt trong 'options' (không ghi A. B. C. D.) và 'answer' là chỉ số 0..3 khớp chính xác lời giải.\n":"")
+      +(qType==="mcq"?"5. Trả đủ 4 phương án phân biệt trong 'options' (không ghi A. B. C. D.) và 'answer' là chỉ số 0..3 khớp chính xác lời giải. TUYỆT ĐỐI CẤM viết 'Phương án A/B/C/D', 'Câu A/B/C/D', 'Đối chiếu với các đáp án/phương án', 'Vậy chọn A/B/C/D' hay vị trí phương án trong 'solution' vì hệ thống tự xáo trộn đáp án khi thi — hãy giải trực tiếp và kết luận bằng giá trị/khẳng định toán học đúng!\n":"")
       +(qType==="tf"?"5. Trả đủ 4 ý trong 'statements' gồm {text, correct (boolean), explain}, đảm bảo KHÔNG toàn Đúng hoặc toàn Sai và khớp 100% lời giải.\n":"")
       +(qType==="short"?"5. 'answer' là 1 SỐ DUY NHẤT tối đa 4 ký tự (dấu phẩy thập phân, VD '12,5'), khớp 100% lời giải.\n":"")
       +(note?"Ghi chú thêm của giáo viên: "+note+"\n":"")
@@ -18210,5 +18210,500 @@ global.OTAP_V117 = {
   exportMasteryExcel: exportMasteryExcelV117,
   exportMasteryCsv: exportMasteryCsvV117,
   syncSheetsThenRefreshMastery: syncSheetsThenRefreshMasteryV117
+};
+})(window);
+
+/* === MODULE: v118_batch_json_importer_accept_and_save_sync.js === */
+(function(global){
+"use strict";
+
+function readJsonV118(k, fb){
+  try{
+    if(typeof global.otapReadJson === "function"){
+      const v = global.otapReadJson(k, fb);
+      if(v !== undefined && v !== null) return v;
+    }
+  }catch(_){}
+  try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; }catch(_){ return fb; }
+}
+function writeJsonV118(k, v){
+  try{
+    if(typeof global.otapWriteJson === "function"){ global.otapWriteJson(k, v); return; }
+  }catch(_){}
+  try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){}
+}
+
+const V118_ACCEPTED_IDS_KEY = "OTAP_V118_ACCEPTED_Q_IDS";
+function getAcceptedIdSetV118(){
+  const arr = readJsonV118(V118_ACCEPTED_IDS_KEY, []);
+  return new Set(Array.isArray(arr) ? arr.map(String) : []);
+}
+function saveAcceptedIdSetV118(s){
+  writeJsonV118(V118_ACCEPTED_IDS_KEY, Array.from(s));
+}
+
+function stripTrailingChoiceV118(sol){
+  if(typeof sol !== "string" || !sol.trim()) return sol;
+  let s = sol.trim();
+  const trailRe = /(?:(?:\s*(?:\.|<br\s*\/?>|\n)\s*)|\s+)(?:vậy|do\s+đó|suy\s+ra|từ\s+đó)?\s*,?\s*(?:ta\s+)?(?:chọn|đáp\s+án\s+đúng\s+là|phương\s+án\s+đúng\s+là|đáp\s+án\s*:)\s*(?:\*{0,2})\s*(?:đáp\s+án\s+|phương\s+án\s+)?(?:[A-D]|thứ\s+(?:nhất|hai|ba|tư)|đầu\s+tiên)(?:\*{0,2})\s*(?:\([^\n]{0,180}\))?\s*\.?\s*$/i;
+  const leadRe = /^\s*(?:<[^>]+>\s*)*(?:đáp\s+án\s*:?\s*)?(?:chọn|đáp\s+án\s+đúng\s+là|phương\s+án\s+đúng\s+là)\s*(?:\*{0,2})\s*(?:đáp\s+án\s+|phương\s+án\s+)?[A-D](?:\*{0,2})\s*(?:\([^\n]{0,160}\))?\s*[\.\:\-–—]?\s*(?:<br\s*\/?>|\n|\s)*/i;
+  for(let k = 0; k < 3; k++){
+    const prev = s;
+    s = s.replace(leadRe, "").replace(trailRe, "").trim();
+    if(s === prev) break;
+  }
+  return s;
+}
+
+function syncQuestionUpdateEverywhereV118(qId, patchObj, markAccepted){
+  const idStr = String(qId || "").trim();
+  if(!idStr) return false;
+  let touched = false;
+
+  const applyToTarget = function(target){
+    if(!target || typeof target !== "object") return false;
+    if(String(target.id || "") !== idStr) return false;
+    const raw = (target._rawSource && typeof target._rawSource === "object") ? target._rawSource : {};
+
+    if(typeof patchObj.q === "string" && patchObj.q.trim()){
+      target.q = patchObj.q;
+      raw.q = patchObj.q;
+    }
+    if(typeof patchObj.solution === "string" && patchObj.solution.trim()){
+      target.solution = patchObj.solution;
+      raw.solution = patchObj.solution;
+    }
+    if(Array.isArray(patchObj.options) && patchObj.options.length >= 4){
+      target.options = patchObj.options.slice();
+      raw.options = patchObj.options.slice();
+    }
+    if(Array.isArray(patchObj.statements) && patchObj.statements.length >= 4){
+      target.statements = patchObj.statements.map(function(st){ return Object.assign({}, st); });
+      raw.statements = patchObj.statements.map(function(st){ return Object.assign({}, st); });
+    }else if(Array.isArray(patchObj.statementExplains) && Array.isArray(target.statements)){
+      target.statements.forEach(function(st, si){
+        if(st && patchObj.statementExplains[si]){
+          st.explain = patchObj.statementExplains[si];
+          if(Array.isArray(raw.statements) && raw.statements[si]) raw.statements[si].explain = patchObj.statementExplains[si];
+        }
+      });
+    }
+    if(patchObj.answer !== undefined && patchObj.answer !== null){
+      target.answer = patchObj.answer;
+      raw.answer = patchObj.answer;
+    }
+    if(patchObj.grade) target.grade = String(patchObj.grade);
+    if(patchObj.chapterId) target.chapterId = String(patchObj.chapterId);
+    if(patchObj.lessonId) target.lessonId = String(patchObj.lessonId);
+    if(patchObj.level !== undefined) target.level = String(patchObj.level);
+
+    target._rawSource = raw;
+    delete target._quarantineNeedRewrite;
+    delete target._quarantineReasons;
+    delete target._v95QCacheSig;
+    delete target._v95QCacheVal;
+    target._bankEditedTs = Date.now();
+    target._mtNormalized = false;
+    if(markAccepted){
+      target._v118Accepted = true;
+      target._teacherCertified = true;
+      target._teacherOverride = true;
+    }
+    try{
+      if(typeof global.applyMathTypeConversionToQuestion === "function"){
+        global.applyMathTypeConversionToQuestion(target, true);
+      }
+    }catch(_){}
+    return true;
+  };
+
+  // 1. Update ALL_QUESTIONS
+  if(Array.isArray(global.ALL_QUESTIONS)){
+    global.ALL_QUESTIONS.forEach(function(q){ if(applyToTarget(q)) touched = true; });
+  }
+  // 2. Update CUSTOM_WORD_QUESTIONS (upsert edited copy so localStorage preserves fix across reloads)
+  try{
+    const saved = readJsonV118("CUSTOM_WORD_QUESTIONS", []);
+    const arr = Array.isArray(saved) ? saved : [];
+    let foundS = false;
+    arr.forEach(function(q){ if(applyToTarget(q)){ foundS = true; touched = true; } });
+    if(!foundS && Array.isArray(global.ALL_QUESTIONS)){
+      const liveHit = global.ALL_QUESTIONS.find(function(q){ return q && String(q.id || "") === idStr; });
+      if(liveHit){ arr.push(JSON.parse(JSON.stringify(liveHit))); }
+    }
+    writeJsonV118("CUSTOM_WORD_QUESTIONS", arr);
+  }catch(_){}
+  // 3. Sync into AI_CLONED_EXAM_POOLS & PUBLISHED_EXAM_POOLS (updates exam solutions cleanly WITHOUT altering exam structure!)
+  try{
+    const pools = readJsonV118("AI_CLONED_EXAM_POOLS", {});
+    let poolDirty = false;
+    if(pools && typeof pools === "object"){
+      Object.keys(pools).forEach(function(eid){
+        if(Array.isArray(pools[eid])){
+          pools[eid].forEach(function(q){ if(applyToTarget(q)) poolDirty = true; });
+        }
+      });
+      if(poolDirty) writeJsonV118("AI_CLONED_EXAM_POOLS", pools);
+    }
+  }catch(_){}
+  try{
+    if(global.PUBLISHED_EXAM_POOLS && typeof global.PUBLISHED_EXAM_POOLS === "object"){
+      Object.keys(global.PUBLISHED_EXAM_POOLS).forEach(function(eid){
+        const arr = global.PUBLISHED_EXAM_POOLS[eid];
+        if(Array.isArray(arr)) arr.forEach(function(q){ applyToTarget(q); });
+      });
+    }
+  }catch(_){}
+
+  if(markAccepted){
+    const accSet = getAcceptedIdSetV118();
+    accSet.add(idStr);
+    saveAcceptedIdSetV118(accSet);
+  }
+  return touched;
+}
+
+function acceptQuestionByIdV118(qId, silent){
+  const idStr = String(qId || "").trim();
+  if(!idStr) return;
+  syncQuestionUpdateEverywhereV118(idStr, {}, true);
+  if(global.OTAP_V117 && typeof global.OTAP_V117.renderBulkDeleteList === "function"){
+    global.OTAP_V117.renderBulkDeleteList();
+  }
+  if(!silent){
+    const sumEl = document.getElementById("v117-bd-summary");
+    if(sumEl){
+      const note = document.createElement("div");
+      note.style.cssText = "color:#059669;font-size:0.8rem;margin-top:4px;";
+      note.textContent = "✅ Đã xác nhận chấp nhận câu " + idStr + " (gỡ khỏi danh sách lỗi & cách ly).";
+      sumEl.appendChild(note);
+    }
+  }
+}
+
+function bulkAcceptCheckedV118(){
+  const checks = Array.from(document.querySelectorAll(".v117-bd-chk:checked"));
+  if(!checks.length){ alert("Thầy chưa tích chọn câu hỏi nào để xác nhận chấp nhận."); return; }
+  if(!confirm("✅ XÁC NHẬN CHẤP NHẬN " + checks.length + " CÂU ĐANG CHỌN LÀ ĐÃ SỬA / ĐẠT CHUẨN?\n\nCác câu này sẽ lập tức thoát khỏi danh sách lỗi và mở khóa dùng lại trong Tháp 10 Tầng & Tạo đề.")) return;
+
+  let cnt = 0;
+  const accSet = getAcceptedIdSetV118();
+  const cards = checks.map(function(cb){ return cb.closest("div"); });
+  checks.forEach(function(cb){
+    const row = cb.parentNode;
+    const codeEl = row ? row.querySelector("code") : null;
+    const qid = codeEl ? String(codeEl.textContent || "").trim() : "";
+    if(qid){
+      accSet.add(qid);
+      syncQuestionUpdateEverywhereV118(qid, {}, true);
+      cnt++;
+    }
+  });
+  saveAcceptedIdSetV118(accSet);
+  if(global.OTAP_V117 && typeof global.OTAP_V117.renderBulkDeleteList === "function"){
+    global.OTAP_V117.renderBulkDeleteList();
+  }
+  alert("✅ Đã xác nhận chấp nhận " + cnt + " câu hỏi!");
+}
+
+async function importFixedBatchJsonFileV118(ev){
+  const file = ev && ev.target && ev.target.files && ev.target.files[0];
+  if(!file) return;
+  try{
+    const txt = await file.text();
+    const parsed = JSON.parse(txt);
+    const list = Array.isArray(parsed) ? parsed
+      : (Array.isArray(parsed && parsed.updates) ? parsed.updates
+      : (Array.isArray(parsed && parsed.questions) ? parsed.questions : []));
+    if(!list.length){
+      alert("File JSON không chứa mảng updates/questions hợp lệ.");
+      return;
+    }
+
+    // Batch update in memory first, then write storage ONCE for speed!
+    const byId = new Map();
+    list.forEach(function(it){
+      if(it && it.id) byId.set(String(it.id), it);
+    });
+
+    const applyPatchFast = function(target){
+      if(!target || !target.id) return false;
+      const p = byId.get(String(target.id));
+      if(!p) return false;
+      const raw = (target._rawSource && typeof target._rawSource === "object") ? target._rawSource : {};
+      if(typeof p.q === "string" && p.q.trim()){ target.q = p.q; raw.q = p.q; }
+      if(typeof p.solution === "string" && p.solution.trim()){ target.solution = p.solution; raw.solution = p.solution; }
+      if(Array.isArray(p.options) && p.options.length >= 4){ target.options = p.options.slice(); raw.options = p.options.slice(); }
+      if(Array.isArray(p.statements) && p.statements.length >= 4){
+        target.statements = p.statements.map(function(s){ return Object.assign({}, s); });
+        raw.statements = p.statements.map(function(s){ return Object.assign({}, s); });
+      }else if(Array.isArray(p.statementExplains) && Array.isArray(target.statements)){
+        target.statements.forEach(function(st, si){
+          if(st && p.statementExplains[si]){
+            st.explain = p.statementExplains[si];
+            if(Array.isArray(raw.statements) && raw.statements[si]) raw.statements[si].explain = p.statementExplains[si];
+          }
+        });
+      }
+      if(p.answer !== undefined && p.answer !== null){ target.answer = p.answer; raw.answer = p.answer; }
+      if(p.grade) target.grade = String(p.grade);
+      if(p.chapterId) target.chapterId = String(p.chapterId);
+      if(p.lessonId) target.lessonId = String(p.lessonId);
+      if(p.level !== undefined) target.level = String(p.level);
+
+      target._rawSource = raw;
+      delete target._quarantineNeedRewrite;
+      delete target._quarantineReasons;
+      delete target._v95QCacheSig;
+      delete target._v95QCacheVal;
+      target._bankEditedTs = Date.now();
+      target._mtNormalized = false;
+      target._v118FixedBatch = p._v118FixTag || parsed.batchName || file.name;
+      try{
+        if(typeof global.applyMathTypeConversionToQuestion === "function"){
+          global.applyMathTypeConversionToQuestion(target, true);
+        }
+      }catch(_){}
+      return true;
+    };
+
+    let matchedAll = 0;
+    const touchedObjs = [];
+    if(Array.isArray(global.ALL_QUESTIONS)){
+      global.ALL_QUESTIONS.forEach(function(q){
+        if(applyPatchFast(q)){ matchedAll++; touchedObjs.push(q); }
+      });
+    }
+
+    // Persist into CUSTOM_WORD_QUESTIONS in 1 write
+    try{
+      const saved = readJsonV118("CUSTOM_WORD_QUESTIONS", []);
+      const arr = Array.isArray(saved) ? saved : [];
+      const sMap = new Map();
+      arr.forEach(function(q, idx){ if(q && q.id) sMap.set(String(q.id), idx); });
+      touchedObjs.forEach(function(q){
+        const k = String(q.id);
+        const clone = JSON.parse(JSON.stringify(q));
+        if(sMap.has(k)) arr[sMap.get(k)] = clone;
+        else arr.push(clone);
+      });
+      writeJsonV118("CUSTOM_WORD_QUESTIONS", arr);
+    }catch(_){}
+
+    // Sync into exam pools (AI_CLONED_EXAM_POOLS + PUBLISHED_EXAM_POOLS)
+    let matchedPools = 0;
+    try{
+      const pools = readJsonV118("AI_CLONED_EXAM_POOLS", {});
+      let pDirty = false;
+      if(pools && typeof pools === "object"){
+        Object.keys(pools).forEach(function(eid){
+          if(Array.isArray(pools[eid])){
+            pools[eid].forEach(function(q){ if(applyPatchFast(q)){ matchedPools++; pDirty = true; } });
+          }
+        });
+        if(pDirty) writeJsonV118("AI_CLONED_EXAM_POOLS", pools);
+      }
+    }catch(_){}
+    try{
+      if(global.PUBLISHED_EXAM_POOLS && typeof global.PUBLISHED_EXAM_POOLS === "object"){
+        Object.keys(global.PUBLISHED_EXAM_POOLS).forEach(function(eid){
+          const arr = global.PUBLISHED_EXAM_POOLS[eid];
+          if(Array.isArray(arr)) arr.forEach(function(q){ if(applyPatchFast(q)) matchedPools++; });
+        });
+      }
+    }catch(_){}
+
+    if(global.OTAP_V117 && typeof global.OTAP_V117.renderBulkDeleteList === "function"){
+      global.OTAP_V117.renderBulkDeleteList();
+    }
+    if(typeof global.renderQuestionBankTreePanel === "function"){
+      const bp = document.getElementById("panel-bank");
+      if(bp && !bp.classList.contains("hidden")) global.renderQuestionBankTreePanel();
+    }
+    if(typeof global.renderAdminQuestionManager === "function"){
+      const ap = document.getElementById("view-admin-panel");
+      if(ap && !ap.classList.contains("hidden")) global.renderAdminQuestionManager(true);
+    }
+
+    alert(
+      "✅ NHẬP GÓI SỬA THÀNH CÔNG (" + file.name + ")!\n\n"
+      + "• Tổng câu trong gói: " + list.length + " câu\n"
+      + "• Đã cập nhật sạch vào Ngân hàng: " + matchedAll + " câu\n"
+      + "• Đã đồng bộ lời giải vào Kho đề thi (giữ nguyên cấu trúc đề): " + matchedPools + " lượt câu\n\n"
+      + "👉 Thầy có thể bấm '☁️ Đẩy tách Khối–Chương lên GitHub' (trong tab Ngân hàng) và '🚀 Phát hành lên GitHub' (trong tab Đề kiểm tra) để lưu vĩnh viễn lên GitHub!"
+    );
+  }catch(err){
+    alert("❌ Lỗi đọc file JSON gói sửa: " + (err && err.message ? err.message : String(err)));
+  }finally{
+    if(ev && ev.target) ev.target.value = "";
+  }
+}
+
+function enhanceBulkDeleteModalUiV118(){
+  const modal = document.getElementById("v117-bulk-del-modal");
+  if(!modal) return;
+
+  // 1. Add "📥 Nhập gói JSON đã sửa" button right next to "💾 Xuất JSON câu lỗi"
+  const expBtn = modal.querySelector("button[onclick*='exportDefectiveJson']");
+  if(expBtn && expBtn.parentNode && !document.getElementById("v118-btn-import-fixed-json")){
+    const inp = document.createElement("input");
+    inp.type = "file";
+    inp.id = "v118-inp-import-fixed-json";
+    inp.accept = ".json";
+    inp.style.display = "none";
+    inp.onchange = importFixedBatchJsonFileV118;
+
+    const btnImp = document.createElement("button");
+    btnImp.id = "v118-btn-import-fixed-json";
+    btnImp.type = "button";
+    btnImp.className = "btn btn-success btn-sm";
+    btnImp.style.cssText = "font-weight:800;white-space:nowrap;";
+    btnImp.textContent = "📥 Nhập gói JSON đã sửa";
+    btnImp.title = "Nhập tệp JSON lời giải đã sửa theo từng đợt (DOT1, DOT2...) để cập nhật đồng loạt vào Ngân hàng & Đề thi";
+    btnImp.onclick = function(){ inp.click(); };
+
+    expBtn.parentNode.insertBefore(inp, expBtn);
+    expBtn.parentNode.insertBefore(btnImp, expBtn);
+  }
+
+  // 2. Add "✅ Chấp nhận các câu đã chọn" button next to "🗑️ Xóa đồng loạt"
+  const execBtn = document.getElementById("v117-bd-exec-btn");
+  if(execBtn && execBtn.parentNode && !document.getElementById("v118-bd-accept-bulk-btn")){
+    const bAcc = document.createElement("button");
+    bAcc.id = "v118-bd-accept-bulk-btn";
+    bAcc.type = "button";
+    bAcc.className = "btn btn-success btn-sm";
+    bAcc.style.cssText = "font-weight:800;";
+    bAcc.textContent = "✅ Chấp nhận đã sửa";
+    bAcc.title = "Xác nhận các câu đã tích chọn là đạt chuẩn và gỡ khỏi danh sách lỗi/cách ly";
+    bAcc.onclick = bulkAcceptCheckedV118;
+    execBtn.parentNode.insertBefore(bAcc, execBtn);
+  }
+
+  // 3. Inject per-row "✅ Chấp nhận" button into every visible card
+  const listEl = document.getElementById("v117-bd-list");
+  if(listEl){
+    listEl.querySelectorAll("button[onclick*='editBulkItem']").forEach(function(edBtn){
+      if(edBtn.parentNode && !edBtn.parentNode.querySelector(".v118-row-accept-btn")){
+        const card = edBtn.closest("div[style*='border-left']") || edBtn.parentNode.parentNode;
+        const codeEl = card ? card.querySelector("code") : null;
+        const qid = codeEl ? String(codeEl.textContent || "").trim() : "";
+        if(!qid) return;
+        const bRow = document.createElement("button");
+        bRow.type = "button";
+        bRow.className = "btn btn-outline btn-xs v118-row-accept-btn";
+        bRow.style.cssText = "padding:2px 7px;font-size:0.73rem;border-color:#059669;color:#059669;font-weight:700;";
+        bRow.textContent = "✅ Chấp nhận";
+        bRow.title = "Xác nhận câu này đã sửa đạt chuẩn và gỡ khỏi danh sách lỗi";
+        bRow.onclick = function(){ acceptQuestionByIdV118(qid, false); };
+        edBtn.parentNode.appendChild(bRow);
+      }
+    });
+  }
+}
+
+function installV118Hooks(){
+  // 1. Respect _v118Accepted & V118_ACCEPTED_IDS_KEY in detectDefectsInQuestion
+  if(global.OTAP_V117 && typeof global.OTAP_V117.detectDefectsInQuestion === "function" && !global.OTAP_V117.detectDefectsInQuestion._v118){
+    const origDet = global.OTAP_V117.detectDefectsInQuestion;
+    const wrapDet = function(qObj){
+      if(!qObj) return origDet.apply(this, arguments);
+      if(qObj._v118Accepted === true) return [];
+      if(qObj.id && getAcceptedIdSetV118().has(String(qObj.id))) return [];
+      return origDet.apply(this, arguments);
+    };
+    wrapDet._v118 = true;
+    global.OTAP_V117.detectDefectsInQuestion = wrapDet;
+  }
+
+  // 2. Hook renderBulkDeleteList & openBulkDeleteErrorsModal to mount V118 UI buttons
+  if(global.OTAP_V117 && typeof global.OTAP_V117.renderBulkDeleteList === "function" && !global.OTAP_V117.renderBulkDeleteList._v118){
+    const origRen = global.OTAP_V117.renderBulkDeleteList;
+    const wrapRen = function(){
+      const r = origRen.apply(this, arguments);
+      enhanceBulkDeleteModalUiV118();
+      return r;
+    };
+    wrapRen._v118 = true;
+    global.OTAP_V117.renderBulkDeleteList = wrapRen;
+  }
+  if(global.OTAP_V117 && typeof global.OTAP_V117.openBulkDeleteErrorsModal === "function" && !global.OTAP_V117.openBulkDeleteErrorsModal._v118){
+    const origOp = global.OTAP_V117.openBulkDeleteErrorsModal;
+    const wrapOp = function(){
+      const r = origOp.apply(this, arguments);
+      setTimeout(enhanceBulkDeleteModalUiV118, 40);
+      return r;
+    };
+    wrapOp._v118 = true;
+    global.OTAP_V117.openBulkDeleteErrorsModal = wrapOp;
+  }
+
+  // 3. Hook saveEditedQuestionInBank: fix "Lưu rồi ra ngoài vẫn báo chưa sửa"!
+  if(typeof global.saveEditedQuestionInBank === "function" && !global.saveEditedQuestionInBank._v118){
+    const origSave = global.saveEditedQuestionInBank;
+    const wrapSave = function(){
+      const qId = String((document.getElementById("eq-id") && document.getElementById("eq-id").value) || "").trim();
+      const rawQ = String((document.getElementById("eq-q") && document.getElementById("eq-q").value) || "");
+      let rawSol = String((document.getElementById("eq-solution") && document.getElementById("eq-solution").value) || "");
+      const qType = String((document.getElementById("eq-type") && document.getElementById("eq-type").value) || "mcq");
+      if(qType === "mcq" && rawSol){
+        const stripped = stripTrailingChoiceV118(rawSol);
+        if(stripped && stripped !== rawSol){
+          rawSol = stripped;
+          const solEl = document.getElementById("eq-solution");
+          if(solEl) solEl.value = rawSol;
+        }
+      }
+      const res = origSave.apply(this, arguments);
+      setTimeout(function(){
+        if(qId && Array.isArray(global.ALL_QUESTIONS)){
+          const liveQ = global.ALL_QUESTIONS.find(function(x){ return x && String(x.id || "") === qId; });
+          if(liveQ){
+            liveQ._rawSource = Object.assign({}, liveQ._rawSource || {}, { q: rawQ, solution: rawSol });
+            delete liveQ._quarantineNeedRewrite;
+            delete liveQ._quarantineReasons;
+            delete liveQ._v95QCacheSig;
+            delete liveQ._v95QCacheVal;
+            const remDefs = (global.OTAP_V117 && typeof global.OTAP_V117.detectDefectsInQuestion === "function")
+              ? global.OTAP_V117.detectDefectsInQuestion(liveQ) : [];
+            // Sync updated question cleanly into pools & localStorage; if 0 defects remain, mark clean!
+            syncQuestionUpdateEverywhereV118(qId, { q: rawQ, solution: rawSol }, remDefs.length === 0);
+          }
+        }
+        const bdModal = document.getElementById("v117-bulk-del-modal");
+        if(bdModal && !bdModal.classList.contains("hidden") && global.OTAP_V117 && typeof global.OTAP_V117.renderBulkDeleteList === "function"){
+          global.OTAP_V117.renderBulkDeleteList();
+        }
+      }, 120);
+      return res;
+    };
+    wrapSave._v118 = true;
+    global.saveEditedQuestionInBank = wrapSave;
+  }
+
+  // 4. Auto-apply persisted V118 accepted flags onto ALL_QUESTIONS
+  try{
+    const accSet = getAcceptedIdSetV118();
+    if(accSet.size > 0 && Array.isArray(global.ALL_QUESTIONS)){
+      global.ALL_QUESTIONS.forEach(function(q){
+        if(q && q.id && accSet.has(String(q.id))){
+          q._v118Accepted = true;
+          delete q._quarantineNeedRewrite;
+          delete q._quarantineReasons;
+        }
+      });
+    }
+  }catch(_){}
+}
+
+installV118Hooks();
+setTimeout(installV118Hooks, 300);
+setTimeout(installV118Hooks, 1200);
+
+global.OTAP_V118 = {
+  version: "118.0-batch-import-accept-sync",
+  acceptQuestionById: acceptQuestionByIdV118,
+  bulkAcceptChecked: bulkAcceptCheckedV118,
+  syncQuestionUpdateEverywhere: syncQuestionUpdateEverywhereV118
 };
 })(window);

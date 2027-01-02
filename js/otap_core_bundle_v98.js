@@ -6856,6 +6856,7 @@ function auditQuestionForMastery10LevelsV95(q){
 
 function isQuestionQuarantinedFromMasteryV95(q){
   if(!q||typeof q!=="object")return false;
+  if(q._v118Accepted===true)return false;
   if(q._quarantineNeedRewrite===true)return true;
   const sig=(q._bankEditedTs||0)+":"+(q.grade||"")+":"+(q.type||"")+":"+(q.answer==null?"":String(q.answer))+":"+(q.q?String(q.q).length:0)+":"+(q.solution?String(q.solution).length:0);
   if(q._v95QCacheSig===sig)return Boolean(q._v95QCacheVal);
@@ -7828,7 +7829,7 @@ function ensureStaffBundleLoadedV98(){
   if(_staffBundlePromiseV98)return _staffBundlePromiseV98;
   _staffBundlePromiseV98=new Promise(function(resolve){
     const sc=document.createElement("script");
-    sc.src="js/otap_staff_bundle_v98.js?v=20270102v117";
+    sc.src="js/otap_staff_bundle_v98.js?v=20270102v118";
     sc.async=false;
     sc.onload=function(){
       _staffBundleLoadedV98=true;
@@ -9595,6 +9596,7 @@ function getHiddenOrDeletedIdSetV117(){
 
 function isQuestionQuarantinedV117(q){
   if(!q || typeof q !== "object") return true;
+  if(q._v118Accepted === true) return false;
   if(q._quarantineNeedRewrite === true) return true;
   if(q.id && getHiddenOrDeletedIdSetV117().has(String(q.id))) return true;
   const sol = String((q._rawSource && q._rawSource.solution) || q.solution || "");
