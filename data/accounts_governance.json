@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2027-01-01T16:18:42.665Z",
+  "updatedAt": "2027-01-02T03:45:23.608Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -78,6 +78,51 @@
   },
   "accounts": [
     {
+      "id": "ACC_mydvdcqg",
+      "email": "lyprodz220@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Kha",
+      "cls": "10A6",
+      "phone": "0367067135",
+      "note": "GV TOÁN KHỐI 10",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:d2ed978fe7728498",
+      "createdAt": "10:36:00 2/1/2027",
+      "updatedTs": 1798860960952,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_myds5ykb",
+      "email": "nguyenngockhanhquynh14052011@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Ngọc Khánh Quỳnh",
+      "cls": "10A8",
+      "phone": "0914338774",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:60f0a26d17be1af7",
+      "createdAt": "09:06:17 2/1/2027",
+      "updatedTs": 1798855577147,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_mydqz3hd",
+      "email": "khoi70567@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Hoàng Khôi Nguyên",
+      "cls": "10A8",
+      "phone": "0931308601",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:97533a4f38d200a2",
+      "createdAt": "08:32:57 2/1/2027",
+      "updatedTs": 1798853577313,
+      "_fromCloudSheets": true
+    },
+    {
       "id": "ACC_myd3wt7s",
       "email": "levuson1909@gmail.con",
       "role": "teacher",
@@ -90,6 +135,21 @@
       "passHash": "v41p:aad7468e0b7ba4d3",
       "createdAt": "21:47:19 1/1/2027",
       "updatedTs": 1798820322665,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_myd7320i",
+      "email": "phuongthao17nhcc@gmail.com",
+      "role": "student",
+      "fullName": "Lương Diệu Phương Thảo",
+      "cls": "10A8",
+      "phone": "0348107211",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:d66ff8f6bf4fbcb0",
+      "createdAt": "23:16:09 1/1/2027",
+      "updatedTs": 1798820169714,
       "_fromCloudSheets": true
     },
     {
