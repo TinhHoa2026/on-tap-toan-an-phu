@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-02T01:26:00.412Z",
+  "updatedAt": "2027-01-02T01:28:47.658Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_myclabci",
-      "qFp": "cho hình lăng trụ tam giác abc a'b'c' gọi m n lần lượt là trung điểm của các cạnh aa' và bb' xét tính đúng sai",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [NB] → [ĐS] cho câu \"Cho hình lăng trụ tam giác ABC.A'B'C'. Gọi M, N lần lượt là trung điểm của \"",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "AUTO_ED_myclacbs",
       "generalize": true,
@@ -316,6 +309,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho tam giác ABC có độ dài các cạnh BC=a, AC=b, AB=c. Mệnh đề nào sau đây đ\"",
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "TOVR_mydqtqua",
+      "qFp": "1 0 điểm cho hình bình hành abcd có tâm o a chứng minh rằng với điểm m bất kì ta có overrightarrow ma + overri",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"(1,0 điểm) Cho hình bình hành ABCD có tâm O. a) Chứng minh rằng với điểm M \"",
+      "updatedAt": "2/1/2027"
     }
   ],
   "errorRules": [
@@ -494,6 +494,14 @@
       "id": "OVR_mydqq5sk",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho tam giác ABC có độ dài các cạnh BC=a, AC=b, AB=c. Mệnh đề nào sau đây đ\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "OVR_mydqtqua",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"(1,0 điểm) Cho hình bình hành ABCD có tâm O. a) Chứng minh rằng với điểm M \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "2/1/2027"
