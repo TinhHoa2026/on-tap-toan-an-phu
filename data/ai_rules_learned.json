@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-02T01:15:14.972Z",
+  "updatedAt": "2027-01-02T01:25:05.689Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_myckd2m7",
-      "qFp": "cho hàm số y = x^3 - 3x^2 + 2 xét tính đúng sai của các khẳng định sau về hàm số đã cho và các ứng dụng thực t",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Cho hàm số y = x3 - 3x2 + 2. Xét tính đúng sai của các khẳng định sau về hà\"",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "AUTO_ED_myckd3kk",
       "generalize": true,
@@ -316,6 +309,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?\"",
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "TOVR_mydqozkf",
+      "qFp": "nb cho góc alpha với 0^ circ< alpha <90^ circ khi đó sin 90^ circ- alpha bằng",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"(NB) Cho góc α với 0°< α <90°. Khi đó sin (90°-α ) bằng\"",
+      "updatedAt": "2/1/2027"
     }
   ],
   "errorRules": [
@@ -478,6 +478,14 @@
       "id": "OVR_mydqcbrs",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "OVR_mydqozkf",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"(NB) Cho góc α với 0°< α <90°. Khi đó sin (90°-α ) bằng\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "2/1/2027"
