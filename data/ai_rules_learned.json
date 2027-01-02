@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-02T00:51:27.329Z",
+  "updatedAt": "2027-01-02T00:54:37.339Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_mycgmeyn",
-      "qFp": "một vận động viên nhảy dù thực hiện cú nhảy mô hình hóa trong không gian oxyz với đơn vị mét tại thời điểm t g",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chuyển nhãn bài T12_C2_B8 → T12_C2_BT",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "AUTO_ED_mycgmg40",
       "generalize": true,
@@ -318,6 +311,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"(VD) Một con dốc thẳng AB dài 200 m, nghiêng một góc 8° so với phương nằm n\"",
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "TOVR_mydplst0",
+      "qFp": "cho hai tập hợp a=[-4 3 b= 2 + infty khi đó a cap b là tập nào sau đây",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho hai tập hợp A=[-4;3), B=(2;+∞ ). Khi đó A∩ B là tập nào sau đây?\"",
+      "updatedAt": "2/1/2027"
     }
   ],
   "errorRules": [
@@ -448,6 +448,14 @@
       "id": "OVR_mydphq6y",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"(VD) Một con dốc thẳng AB dài 200 m, nghiêng một góc 8° so với phương nằm n\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "OVR_mydplst0",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho hai tập hợp A=[-4;3), B=(2;+∞ ). Khi đó A∩ B là tập nào sau đây?\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "2/1/2027"
