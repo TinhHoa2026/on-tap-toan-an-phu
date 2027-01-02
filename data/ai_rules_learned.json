@@ -1,16 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-02T01:12:11.221Z",
+  "updatedAt": "2027-01-02T01:15:14.972Z",
   "acceptedRules": [
-    {
-      "id": "ACC_myck65xg",
-      "code": "ALL_OK",
-      "generalize": false,
-      "qFp": "cho hàm số y = cos x tính giá trị của biểu thức p = y'' + y tại điểm x = frac pi 3",
-      "reasonKey": "ALL",
-      "label": "GV xác nhận đạt chuẩn: \"Cho hàm số $y = \\cos x$. Tính giá trị của biểu thức $P = y'' + y$ tạ...\"",
-      "createdAt": "1/1/2027"
-    },
     {
       "id": "TOVR_myckd2m7",
       "qFp": "cho hàm số y = x^3 - 3x^2 + 2 xét tính đúng sai của các khẳng định sau về hàm số đã cho và các ứng dụng thực t",
@@ -318,6 +309,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một xưởng sản xuất cần dùng lưới thép để rào một khu đất hình chữ nhật sát \"",
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "TOVR_mydqcbrs",
+      "qFp": "bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?\"",
+      "updatedAt": "2/1/2027"
     }
   ],
   "errorRules": [
@@ -472,6 +470,14 @@
       "id": "OVR_mydq8dzh",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một xưởng sản xuất cần dùng lưới thép để rào một khu đất hình chữ nhật sát \"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "OVR_mydqcbrs",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "2/1/2027"
