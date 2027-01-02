@@ -1,21 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-02T00:58:27.018Z",
+  "updatedAt": "2027-01-02T01:12:11.221Z",
   "acceptedRules": [
-    {
-      "id": "TOVR_mycjpkob",
-      "qFp": "khảo sát thời gian tự học ở nhà đơn vị giờ/ngày của một số học sinh khối 12 thu được mẫu số liệu ghép nhóm như",
-      "code": "ALL_OK",
-      "directive": "GV tạm chấp nhận: Chỉnh mức độ [TH] → [ĐS] cho câu \"Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học sinh khối\"",
-      "updatedAt": "1/1/2027"
-    },
-    {
-      "id": "AUTO_ED_mycjplmj",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học sinh khối 12 thu đư\" phải gắn đúng T12_C3/T12_C3_B9 mức ĐS.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Khảo sát thời gian tự học ở nhà (đơn vị: giờ/ngày) của một số học sinh khối 12 thu đư\" phải gắn đúng T12_C3/T12_C3_B9 mức ĐS.",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "ACC_myck65xg",
       "code": "ALL_OK",
@@ -318,6 +304,20 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: Chỉnh mức độ [VD] → [ĐS] cho câu \"Dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách\"",
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "AUTO_ED_mydpqr0y",
+      "generalize": true,
+      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách nhau $80\\\" phải gắn đúng T10_C1/T10_C1_B2 mức ĐS.",
+      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách nhau $80\\\" phải gắn đúng T10_C1/T10_C1_B2 mức ĐS.",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "TOVR_mydq8dzh",
+      "qFp": "một xưởng sản xuất cần dùng lưới thép để rào một khu đất hình chữ nhật sát tường đá không cần rào phần tường b",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một xưởng sản xuất cần dùng lưới thép để rào một khu đất hình chữ nhật sát \"",
+      "updatedAt": "2/1/2027"
     }
   ],
   "errorRules": [
@@ -464,6 +464,14 @@
       "id": "OVR_mydpqq0x",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] Chỉnh mức độ [VD] → [ĐS] cho câu \"Dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "OVR_mydq8dzh",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một xưởng sản xuất cần dùng lưới thép để rào một khu đất hình chữ nhật sát \"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "2/1/2027"
@@ -1795,6 +1803,21 @@
       ],
       "mergedCount": 4.3317997854674027e+33,
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "PAT_EDIT_mydpqr0y",
+      "_fp": "dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách nhau 80 text m có dạng một cung pa",
+      "grade": "10",
+      "chapterId": "T10_C1",
+      "lessonId": "T10_C1_B2",
+      "level": "VD",
+      "source": "teacher_pasted_realworld",
+      "subtopic_tag": "T10_C1_EDIT_306",
+      "title": "Dạng GV chuẩn hóa (T10_C1): Dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nh",
+      "exemplarStem": "Dây cáp chính của một cây cầu treo bắc giữa hai trụ tháp cao bằng nhau cách nhau $80\\text{ m}$ có dạng một cung parabol. Điểm thấp nhất của dây cáp nằm chính giữa hai trụ và cách mặt cầu $4\\text{ m}$, còn điểm gắn cáp tr",
+      "methodSummary": "a) Đúng. Parabol $y = ax^2 + 4$ đi qua $(40; 20) \\Rightarrow a = \\frac{20 - 4}{40^2} = 0,01$. b) Đúng. Tại $x = 20$, $y(20) = 0,01 \\cdot 20^2 + 4 = 8\\text{ m}$. c) Sai. Bất phương trình $0,01x^2 + 4 \\le 13 \\Leftrightarro",
+      "sceneKey": "",
+      "createdAt": "2/1/2027"
     }
   ]
 }
