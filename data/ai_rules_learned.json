@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-02T00:36:06.261Z",
+  "updatedAt": "2027-01-02T00:51:27.329Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_mycggeuc",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho hàm số $y = f(x)$ có bảng biến thiên như hình vẽ dưới đây. Hàm số đã cho đồng biế\" phải gắn đúng T12_C1/T12_C1_BT mức NB.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho hàm số $y = f(x)$ có bảng biến thiên như hình vẽ dưới đây. Hàm số đã cho đồng biế\" phải gắn đúng T12_C1/T12_C1_BT mức NB.",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "TOVR_mycgmeyn",
       "qFp": "một vận động viên nhảy dù thực hiện cú nhảy mô hình hóa trong không gian oxyz với đơn vị mét tại thời điểm t g",
@@ -318,6 +311,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Một cửa hàng bán áo quần thống kê trong một đợt khảo sát có 50 khách hàng m\"",
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "TOVR_mydphq6y",
+      "qFp": "vd một con dốc thẳng ab dài 200 m nghiêng một góc 8^ circ so với phương nằm ngang hình vẽ một người đi từ chân",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"(VD) Một con dốc thẳng AB dài 200 m, nghiêng một góc 8° so với phương nằm n\"",
+      "updatedAt": "2/1/2027"
     }
   ],
   "errorRules": [
@@ -440,6 +440,14 @@
       "id": "OVR_mydoxzhm",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Một cửa hàng bán áo quần thống kê trong một đợt khảo sát có 50 khách hàng m\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "OVR_mydphq6y",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"(VD) Một con dốc thẳng AB dài 200 m, nghiêng một góc 8° so với phương nằm n\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "2/1/2027"
