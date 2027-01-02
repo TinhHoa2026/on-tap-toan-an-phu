@@ -1,6 +1,6 @@
 {
   "version": "95.0-pro-cloud",
-  "updatedAt": "2027-01-02T03:45:23.608Z",
+  "updatedAt": "2027-01-02T05:55:14.221Z",
   "sharedScope": {
     "grades": [
       "10",
@@ -77,6 +77,36 @@
     }
   },
   "accounts": [
+    {
+      "id": "ACC_mye05c26",
+      "email": "ngophuongcanh11@gmail.com",
+      "role": "student",
+      "fullName": "Ngô Phương Cảnh",
+      "cls": "10A8",
+      "phone": "0382847147",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:8d152ebb5c55a2bf",
+      "createdAt": "12:49:44 2/1/2027",
+      "updatedTs": 1798868984910,
+      "_fromCloudSheets": true
+    },
+    {
+      "id": "ACC_mydz729b",
+      "email": "tuyetngannguyenho236@gmail.com",
+      "role": "student",
+      "fullName": "Nguyễn Hồ Tuyết Ngân",
+      "cls": "10A8",
+      "phone": "0911464240",
+      "note": "",
+      "status": "approved",
+      "adminNote": "",
+      "passHash": "v41p:875ba9d182577b6d",
+      "createdAt": "12:23:05 2/1/2027",
+      "updatedTs": 1798867385903,
+      "_fromCloudSheets": true
+    },
     {
       "id": "ACC_mydvdcqg",
       "email": "lyprodz220@gmail.com",
