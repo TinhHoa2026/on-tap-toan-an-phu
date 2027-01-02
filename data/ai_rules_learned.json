@@ -1,14 +1,7 @@
 {
   "version": "42.0",
-  "updatedAt": "2027-01-02T01:25:05.689Z",
+  "updatedAt": "2027-01-02T01:26:00.412Z",
   "acceptedRules": [
-    {
-      "id": "AUTO_ED_myckd3kk",
-      "generalize": true,
-      "label": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng định sau về hàm số đ\" phải gắn đúng T12_C1/T12_C1_BT mức ĐS.",
-      "directive": "[TỰ HỌC TỪ GV SỬA] Dạng \"Cho hàm số $y = x^3 - 3x^2 + 2$. Xét tính đúng sai của các khẳng định sau về hàm số đ\" phải gắn đúng T12_C1/T12_C1_BT mức ĐS.",
-      "updatedAt": "1/1/2027"
-    },
     {
       "id": "TOVR_myclabci",
       "qFp": "cho hình lăng trụ tam giác abc a'b'c' gọi m n lần lượt là trung điểm của các cạnh aa' và bb' xét tính đúng sai",
@@ -316,6 +309,13 @@
       "code": "ALL_OK",
       "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"(NB) Cho góc α với 0°< α <90°. Khi đó sin (90°-α ) bằng\"",
       "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "TOVR_mydqq5sk",
+      "qFp": "cho tam giác abc có độ dài các cạnh bc=a ac=b ab=c mệnh đề nào sau đây đúng",
+      "code": "ALL_OK",
+      "directive": "GV tạm chấp nhận: GV chuẩn hóa nội dung/đáp án câu \"Cho tam giác ABC có độ dài các cạnh BC=a, AC=b, AB=c. Mệnh đề nào sau đây đ\"",
+      "updatedAt": "2/1/2027"
     }
   ],
   "errorRules": [
@@ -486,6 +486,14 @@
       "id": "OVR_mydqozkf",
       "code": "TEACHER_OVERRIDE",
       "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"(NB) Cho góc α với 0°< α <90°. Khi đó sin (90°-α ) bằng\"",
+      "count": 1,
+      "source": "teacher_override",
+      "updatedAt": "2/1/2027"
+    },
+    {
+      "id": "OVR_mydqq5sk",
+      "code": "TEACHER_OVERRIDE",
+      "directive": "[GV DẠY AI – TẠM CHẤP NHẬN] GV chuẩn hóa nội dung/đáp án câu \"Cho tam giác ABC có độ dài các cạnh BC=a, AC=b, AB=c. Mệnh đề nào sau đây đ\"",
       "count": 1,
       "source": "teacher_override",
       "updatedAt": "2/1/2027"
